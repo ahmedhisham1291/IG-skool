@@ -1,0 +1,22 @@
+{
+  "name": "ig-skool",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "lint": "turbo run lint && pnpm run format:check",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "build": "turbo run build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.10.2",
+    "turbo": "2.11.14",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,12 @@
+// Shared code for the phone app, the web panel and the Edge Functions.
+// Keep this package pure TypeScript with no Node, DOM or React Native APIs, so it runs everywhere.
+
+export const APP_DEFAULT_NAME = 'IG Skool';
+
+/** Roles a profile can have. Matches `profiles.role` in the database. */
+export const ROLES = ['parent', 'kid', 'teacher', 'editor', 'admin'] as const;
+export type Role = (typeof ROLES)[number];
+
+export function isRole(value: unknown): value is Role {
+  return typeof value === 'string' && (ROLES as readonly string[]).includes(value);
+}

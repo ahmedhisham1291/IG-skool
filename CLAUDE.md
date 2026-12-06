@@ -8,7 +8,14 @@ Read this file first, then your work item in `docs/WORK_ITEMS.md`.
 
 - One work item = one branch `wNN-short-name` = one pull request into `main`.
 - Start only when the items you depend on are merged. `git fetch`, then branch from the latest `origin/main`.
-- Before merging: rebase on `origin/main`, make every CI check green (`gh pr checks --watch`), then `gh pr merge --squash --delete-branch`. Never push to `main` directly, never force-push `main`, never skip or weaken a check to get green.
+- Before merging: rebase on `origin/main` and make every CI check green. Never push to `main` directly, never force-push `main`, never skip or weaken a check to get green.
+- GitHub's GraphQL API is closed in this workspace, so `gh pr ...` commands fail. Use REST instead:
+  - open the pull request: `gh api repos/ahmedhisham1291/ig-skool/pulls -f title='...' -f head='<branch>' -f base='main' -f body='...'`
+  - follow the checks: `gh run list --branch <branch>`, `gh run watch <run id>`, `gh run view <run id> --log-failed`, or `gh api repos/ahmedhisham1291/ig-skool/commits/<sha>/check-runs`
+  - merge when green: `gh api -X PUT repos/ahmedhisham1291/ig-skool/pulls/<number>/merge -f merge_method=squash`
+  - delete the branch: `gh api -X DELETE repos/ahmedhisham1291/ig-skool/git/refs/heads/<branch>`
+- The clone is shallow. Fetch with `git fetch --depth=50 origin main` and push with `git -c push.negotiate=true push -u origin <branch>`. If git answers HTTP 429, wait 5 seconds and try again; other agents share the connection.
+- Docker does not run in this workspace, so the local Supabase stack is not available here. Write database and function tests so that they run in the CI `db` and `functions` jobs, and read the CI logs to fix them.
 - In the same pull request, update your row in `docs/STATUS.md`, and add anything a human must set up (accounts, keys, store settings) to `docs/SETUP.md`.
 - Nobody is available to answer questions. When something is unclear, take the option closest to this file, note the choice in the pull request description, and continue.
 - When you are blocked by something only a human can do (an account, a key, a real device), build everything up to that line behind an environment variable, test it with a mock, record it in `docs/SETUP.md`, and finish the item.
