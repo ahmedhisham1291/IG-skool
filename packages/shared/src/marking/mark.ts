@@ -5,6 +5,7 @@ import { markExact } from './exact.ts';
 import { markNumeric } from './numeric.ts';
 import {
   answerSchemaFor,
+  anyTextAnswerSchema,
   keySchemaFor,
   markingQuestionSchema,
   type McqQuestion,
@@ -57,12 +58,12 @@ function judge(q: MarkingQuestion, key: unknown, answer: unknown): Verdict {
     }
     case 'numeric': {
       const k = parseOrThrow(keySchemaFor('numeric'), key, 'key');
-      const text = readText(answer, 'numeric');
+      const text = readText(answer);
       return text === null ? invalid() : markNumeric(k, text);
     }
     case 'exact': {
       const k = parseOrThrow(keySchemaFor('exact'), key, 'key');
-      const text = readText(answer, 'exact');
+      const text = readText(answer);
       return text === null ? invalid() : markExact(k, text);
     }
   }
@@ -83,9 +84,9 @@ function markMcq(q: McqQuestion, correct: string, answer: unknown): Verdict {
 }
 
 /** The typed text of a numeric or exact answer, '' when absent, or null when malformed. */
-function readText(answer: unknown, type: 'numeric' | 'exact'): string | null {
+function readText(answer: unknown): string | null {
   if (answer === null || answer === undefined) return '';
-  const parsed = answerSchemaFor(type).safeParse(answer);
+  const parsed = anyTextAnswerSchema.safeParse(answer);
   return parsed.success ? parsed.data.text : null;
 }
 

@@ -64,7 +64,7 @@ export function cleanMathText(input: string): string {
  */
 export function normaliseUnit(input: string): string {
   if (input.trim() === '$') return '$';
-  let s = input.replace(/\\(?:text|mathrm|rm)\s*\{([^}]*)\}/g, '$1');
+  let s = unwrapTextCommands(input);
   s = cleanMathText(s).toLowerCase();
   s = s.replace(/[\s{}()]/g, '');
   s = s.replace(/\\/g, '');
@@ -72,6 +72,42 @@ export function normaliseUnit(input: string): string {
   s = s.replace(/([a-z])(\d)/g, '$1^$2');
   return s;
 }
+
+const TEXT_COMMANDS = ['\\text', '\\mathrm', '\\rm'];
+
+/**
+ * Replaces `\text{cm}`, `\mathrm{cm}` and `\rm{cm}` by `cm`. A hand-written scan in one pass,
+ * so no input can make it backtrack.
+ */
+export function unwrapTextCommands(input: string): string {
+  let out = '';
+  let i = 0;
+  let noMoreCloses = false;
+  while (i < input.length) {
+    const command =
+      input[i] === '\\' ? TEXT_COMMANDS.find((c) => input.startsWith(c, i)) : undefined;
+    if (command && !noMoreCloses) {
+      let open = i + command.length;
+      while (input[open] === ' ') open++;
+      if (input[open] === '{') {
+        const close = input.indexOf('}', open + 1);
+        if (close === -1) {
+          noMoreCloses = true;
+        } else {
+          out += input.slice(open + 1, close);
+          i = close + 1;
+          continue;
+        }
+      }
+    }
+    out += input[i];
+    i++;
+  }
+  return out;
+}
+
+/** Longest raw text tried as a unit at the end of an answer, such as `\text{cm}^{2}`. */
+const MAX_UNIT_TEXT = 40;
 
 /**
  * Splits a unit from the end of an answer when the unit is one of `units`.
@@ -83,7 +119,7 @@ export function splitTrailingUnit(
 ): { rest: string; unit: string | null } {
   const wanted = new Set(units.map(normaliseUnit));
   const trimmed = text.trim();
-  for (let start = 1; start < trimmed.length; start++) {
+  for (let start = Math.max(1, trimmed.length - MAX_UNIT_TEXT); start < trimmed.length; start++) {
     const candidate = normaliseUnit(trimmed.slice(start));
     if (candidate !== '' && wanted.has(candidate)) {
       return { rest: trimmed.slice(0, start).trim(), unit: candidate };

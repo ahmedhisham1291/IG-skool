@@ -120,6 +120,8 @@ export type AnswerKey = McqKey | NumericKey | ExactKey;
 
 /** `{ "choice": "b" }` */
 export const mcqAnswerSchema = z.strictObject({ choice: optionId });
+/** Any `{ "text": ... }` answer, of any length; the engine reports a long one as `too_long`. */
+export const anyTextAnswerSchema = z.strictObject({ text: z.string() });
 /** `{ "text": "0.4" }`: the text as typed, so precision can be checked. */
 export const numericAnswerSchema = z.strictObject({ text: z.string().max(MAX_ANSWER_LENGTH) });
 /** `{ "text": "25π" }` */

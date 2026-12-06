@@ -20,16 +20,20 @@ mark(question, key, answer);
   throws: it is marked wrong with `feedback: 'invalid'`.
 - `feedback` is one of `MARK_FEEDBACK`: `correct`, `incorrect`, `no_answer`, `invalid`, `precision`
   (right value, wrong rounding), `wrong_form` (a fraction where a decimal was asked), `missing_unit`,
-  `wrong_unit`. Apps turn the code into a message from their `strings.ts`.
+  `wrong_unit`, `too_long`. Apps turn the code into a message from their `strings.ts`.
 - `normalised` is the answer in normal form, for storing and showing back.
+- Answers longer than `MAX_ANSWER_LENGTH` (200 characters) are marked wrong as `too_long` before
+  anything else reads them. Every pattern and scan in the engine is linear in the length of its
+  input, so typed answers cannot stall an Edge Function; `slow-input.test.ts` holds the
+  adversarial cases.
 
 ## Multiple choice
 
-| | shape |
-| --- | --- |
+|          | shape                                                                                                                |
+| -------- | -------------------------------------------------------------------------------------------------------------------- |
 | question | `{ "type": "mcq", "marks": 1, "options": [{ "id": "a", "text_md": "$0.34$" }, { "id": "b", "text_md": "$0.75$" }] }` |
-| key | `{ "correct": "b" }` |
-| answer | `{ "choice": "b" }` |
+| key      | `{ "correct": "b" }`                                                                                                 |
+| answer   | `{ "choice": "b" }`                                                                                                  |
 
 ```ts
 mark(q, { correct: 'b' }, { choice: 'b' }); // correct
@@ -38,11 +42,11 @@ mark(q, { correct: 'b' }, { choice: 'z' }); // invalid: not an option
 
 ## Numeric
 
-| | shape |
-| --- | --- |
-| question | `{ "type": "numeric", "marks": 2 }` |
-| key | `{ "value": 12.566, "sig_figs": 3, "units": ["cm^2"], "unit_required": false }` |
-| answer | `{ "text": "12.6 cm²" }` (the text as typed, so precision can be checked) |
+|          | shape                                                                           |
+| -------- | ------------------------------------------------------------------------------- |
+| question | `{ "type": "numeric", "marks": 2 }`                                             |
+| key      | `{ "value": 12.566, "sig_figs": 3, "units": ["cm^2"], "unit_required": false }` |
+| answer   | `{ "text": "12.6 cm²" }` (the text as typed, so precision can be checked)       |
 
 Key fields, all optional except `value`:
 
@@ -68,11 +72,11 @@ mark(q, { value: 3.14159, tolerance: { abs: 0.01 } }, { text: '3.14' }); // corr
 
 ## Exact
 
-| | shape |
-| --- | --- |
-| question | `{ "type": "exact", "marks": 2 }` |
-| key | `{ "accepted": ["25pi"], "units": ["cm^2"], "case_sensitive": false }` |
-| answer | `{ "text": "25π cm²" }` |
+|          | shape                                                                  |
+| -------- | ---------------------------------------------------------------------- |
+| question | `{ "type": "exact", "marks": 2 }`                                      |
+| key      | `{ "accepted": ["25pi"], "units": ["cm^2"], "case_sensitive": false }` |
+| answer   | `{ "text": "25π cm²" }`                                                |
 
 Answers and accepted forms are read as maths (plain text, Unicode or LaTeX) and written in one normal
 form before they are compared. Nothing is evaluated: `25π` and `78.5` stay different, and so do `1/2`

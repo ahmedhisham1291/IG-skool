@@ -1,6 +1,8 @@
 // Reads a maths expression as pupils type it (plain text, Unicode or LaTeX) into a small tree.
 // Only structure is read: nothing is evaluated, so `25π` and `78.5` stay different.
 
+import { trimTrailingZeros } from './numbers.ts';
+import { MAX_ANSWER_LENGTH } from './schemas.ts';
 import { cleanMathText } from './text.ts';
 
 export type Expr =
@@ -24,6 +26,10 @@ type Token =
   | { t: 'fn'; v: 'sqrt' | 'cbrt' | 'frac' };
 
 const MAX_DEPTH = 40;
+// Sticky patterns: matched at one position only, with no unbounded backtracking.
+const NUMBER_RE = /\d+(?:\.\d+)?|\.\d+/y;
+const COMMAND_RE = /\\([a-zA-Z]+)/y;
+const WORDS = ['sqrt', 'cbrt', 'pi'] as const;
 const SEPARATORS = new Set(['=', ',', ':', ';']);
 const COMMANDS: Record<string, Token> = {
   pi: { t: 'sym', v: 'π' },
@@ -38,6 +44,7 @@ export class ExpressionError extends Error {}
 /** Splits cleaned text into tokens. `pi`, `sqrt` and `cbrt` are words; other letters are single symbols. */
 export function tokenize(input: string): Token[] {
   const s = cleanMathText(input);
+  const lower = s.toLowerCase();
   const out: Token[] = [];
   let i = 0;
   while (i < s.length) {
@@ -45,12 +52,14 @@ export function tokenize(input: string): Token[] {
     if (c === ' ') {
       i++;
     } else if (/[0-9.]/.test(c)) {
-      const m = /^(?:\d+(?:\.\d+)?|\.\d+)/.exec(s.slice(i));
+      NUMBER_RE.lastIndex = i;
+      const m = NUMBER_RE.exec(s);
       if (!m) throw new ExpressionError('Bad number');
       out.push({ t: 'num', v: normaliseNumber(m[0]) });
       i += m[0].length;
     } else if (c === '\\') {
-      const m = /^\\([a-zA-Z]+)/.exec(s.slice(i));
+      COMMAND_RE.lastIndex = i;
+      const m = COMMAND_RE.exec(s);
       const cmd = m ? COMMANDS[m[1] as string] : undefined;
       if (!m || !cmd) throw new ExpressionError('Unknown command');
       out.push(cmd);
@@ -62,8 +71,7 @@ export function tokenize(input: string): Token[] {
       out.push({ t: 'fn', v: c === '√' ? 'sqrt' : 'cbrt' });
       i++;
     } else if (/\p{L}/u.test(c)) {
-      const rest = s.slice(i).toLowerCase();
-      const word = ['sqrt', 'cbrt', 'pi'].find((w) => rest.startsWith(w));
+      const word = WORDS.find((w) => lower.startsWith(w, i));
       if (word === 'pi') out.push({ t: 'sym', v: 'π' });
       else if (word === 'sqrt' || word === 'cbrt') out.push({ t: 'fn', v: word });
       else out.push({ t: 'sym', v: c });
@@ -83,12 +91,13 @@ export function tokenize(input: string): Token[] {
 function normaliseNumber(raw: string): string {
   let [int = '', frac = ''] = raw.split('.');
   int = int.replace(/^0+(?=\d)/, '') || '0';
-  frac = frac.replace(/0+$/, '');
+  frac = trimTrailingZeros(frac);
   return frac ? `${int}.${frac}` : int;
 }
 
 /** Parses an answer into a statement. Throws ExpressionError when it cannot be read. */
 export function parseStatement(input: string): Statement {
+  if (input.length > MAX_ANSWER_LENGTH) throw new ExpressionError('Too long');
   const parser = new Parser(tokenize(input));
   return parser.statement();
 }

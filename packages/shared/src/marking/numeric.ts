@@ -8,13 +8,14 @@ import {
   roundToSigFigs,
 } from './numbers.ts';
 import type { ParsedNumber } from './numbers.ts';
-import type { NumericKey } from './schemas.ts';
+import { MAX_ANSWER_LENGTH, type NumericKey } from './schemas.ts';
 import { cleanMathText, splitLeadingUnit, splitTrailingUnit } from './text.ts';
-import type { Verdict } from './verdict.ts';
+import { TOO_LONG, type Verdict } from './verdict.ts';
 
 export function markNumeric(key: NumericKey, text: string): Verdict {
   const trimmed = text.trim();
   if (trimmed === '') return { correct: false, feedback: 'no_answer', normalised: null };
+  if (trimmed.length > MAX_ANSWER_LENGTH) return TOO_LONG;
 
   const units = key.units ?? [];
   let { rest, unit } = splitLeadingUnit(trimmed, units);
@@ -83,11 +84,17 @@ function closeToUnrounded(value: number, answer: ParsedNumber): boolean {
 
 /** True when the text is a number followed by letters that are not an accepted unit. */
 function hasUnknownUnit(text: string, allowFraction: boolean): boolean {
-  const m = /^(.*?[\d)])\s*([^\d\s.,+\-*/^()][^]*)$/u.exec(text.trim());
-  if (!m) return false;
-  const head = m[1] as string;
+  const trimmed = text.trim();
+  let start = 0;
+  while (start < trimmed.length && NUMBER_CHARS.has(trimmed[start] as string)) start++;
+  if (start === 0 || start === trimmed.length) return false;
+  const head = trimmed.slice(0, start).trim();
+  if (!/[\d)]$/.test(head)) return false;
   return parseDecimal(head) !== null || (allowFraction && parseFraction(head) !== null);
 }
+
+/** Characters a written number can contain before its unit. */
+const NUMBER_CHARS = new Set('0123456789 .,+-*/^()');
 
 function compact(text: string): string {
   return cleanMathText(text)

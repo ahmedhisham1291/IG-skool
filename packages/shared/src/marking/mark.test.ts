@@ -92,7 +92,10 @@ describe('mark: inputs', () => {
 
   it('marks malformed numeric and exact answers invalid', () => {
     const tooLong = { text: '1'.repeat(201) };
-    expect(mark({ type: 'numeric', marks: 1 }, { value: 1 }, tooLong).feedback).toBe('invalid');
+    expect(mark({ type: 'numeric', marks: 1 }, { value: 1 }, tooLong).feedback).toBe('too_long');
+    expect(mark({ type: 'exact', marks: 1 }, { accepted: ['1'] }, tooLong).feedback).toBe(
+      'too_long',
+    );
     expect(mark({ type: 'exact', marks: 1 }, { accepted: ['1'] }, { choice: 'a' }).feedback).toBe(
       'invalid',
     );

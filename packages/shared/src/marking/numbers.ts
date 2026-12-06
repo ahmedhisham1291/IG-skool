@@ -1,5 +1,6 @@
 // Reading numbers as pupils write them, and rounding as taught in school (half away from zero).
 
+import { MAX_ANSWER_LENGTH } from './schemas.ts';
 import { cleanMathText } from './text.ts';
 
 /** A number read from an answer, with the precision it was written to. */
@@ -16,13 +17,16 @@ export interface ParsedNumber {
 const DIGITS = String.raw`(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?: \d{3})+|\d+)`;
 const MANTISSA = String.raw`(${DIGITS})?(?:\.(\d+))?`;
 const E_NOTATION = String.raw`[eE]([+-]?\d+)`;
-const TIMES_TEN = String.raw`\s*[*xX]\s*10\s*\^\s*[({]?\s*([+-]?\d+)\s*[)}]?`;
-const DECIMAL_RE = new RegExp(String.raw`^([+-])?\s*${MANTISSA}(?:${E_NOTATION}|${TIMES_TEN})?$`);
-const FRACTION_RE = /^([+-])?\s*\(?\s*(\d+)\s*\/\s*(\d+)\s*\)?$/;
-const LATEX_FRACTION_RE = /^([+-])?\s*\\[dt]?frac\s*\{\s*(\d+)\s*\}\s*\{\s*(\d+)\s*\}$/;
+// These patterns run on text from cleanMathText, where spaces are single, so ` ?` is enough and
+// no two repeats can overlap. Every pattern is anchored at both ends.
+const TIMES_TEN = String.raw` ?[*xX] ?10 ?\^ ?[({]? ?([+-]?\d+) ?[)}]?`;
+const DECIMAL_RE = new RegExp(String.raw`^([+-])? ?${MANTISSA}(?:${E_NOTATION}|${TIMES_TEN})?$`);
+const FRACTION_RE = /^([+-])?\(?(\d+)\/(\d+)\)?$/;
+const LATEX_FRACTION_RE = /^([+-])?\\[dt]?frac\{(\d+)\}\{(\d+)\}$/;
 
 /** Reads a plain number: `-0.4`, `.4`, `1,200`, `1.2e3`, `1.2 × 10^3`, `1.2×10⁻³`. Null when it is not one. */
 export function parseDecimal(text: string): ParsedNumber | null {
+  if (text.length > MAX_ANSWER_LENGTH) return null;
   const s = cleanMathText(text);
   const m = DECIMAL_RE.exec(s);
   if (!m) return null;
@@ -45,7 +49,8 @@ export function parseDecimal(text: string): ParsedNumber | null {
 
 /** Reads `a/b`, `(a/b)` or `\frac{a}{b}` with whole a and b. Null when it is not one. */
 export function parseFraction(text: string): ParsedNumber | null {
-  const s = cleanMathText(text);
+  if (text.length > MAX_ANSWER_LENGTH) return null;
+  const s = cleanMathText(text).replace(/ /g, '');
   const m = FRACTION_RE.exec(s) ?? LATEX_FRACTION_RE.exec(s);
   if (!m) return null;
   const den = Number(m[3]);
@@ -61,13 +66,27 @@ export function parseFraction(text: string): ParsedNumber | null {
 
 /** Counts the significant figures of a written number from its digits before and after the point. */
 export function countSigFigs(intDigits: string, fracDigits: string): { min: number; max: number } {
-  const all = (intDigits + fracDigits).replace(/^0+/, '');
+  const all = trimLeadingZeros(intDigits + fracDigits);
   if (all === '') {
     const shown = Math.max(1, fracDigits.length);
     return { min: shown, max: shown };
   }
   if (fracDigits.length > 0) return { min: all.length, max: all.length };
-  return { min: all.replace(/0+$/, '').length, max: all.length };
+  return { min: trimTrailingZeros(all).length, max: all.length };
+}
+
+/** `'00120'` → `'120'`, by a plain scan. */
+export function trimLeadingZeros(digits: string): string {
+  let start = 0;
+  while (digits[start] === '0') start++;
+  return digits.slice(start);
+}
+
+/** `'1200'` → `'12'`, by a plain scan (a `0+$` pattern backtracks on long runs of zeros). */
+export function trimTrailingZeros(digits: string): string {
+  let end = digits.length;
+  while (end > 0 && digits[end - 1] === '0') end--;
+  return digits.slice(0, end);
 }
 
 /** Rounds half away from zero to `places` decimal places; negative places round to tens, hundreds... */
