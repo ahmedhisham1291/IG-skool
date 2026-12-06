@@ -1,0 +1,148 @@
+// Types and zod schemas for questions, answer keys and answers.
+// Field names inside jsonb use snake_case, like the rest of the database (`text_md`).
+
+import { z } from 'zod';
+
+/** Longest answer the engine reads. Longer answers are marked wrong as invalid. */
+export const MAX_ANSWER_LENGTH = 200;
+
+export const QUESTION_TYPES = ['mcq', 'numeric', 'exact'] as const;
+export const questionTypeSchema = z.enum(QUESTION_TYPES);
+export type QuestionType = z.infer<typeof questionTypeSchema>;
+
+const optionId = z.string().trim().min(1).max(20);
+const marks = z.number().int().min(0).max(100);
+
+/** One choice of a multiple-choice question, as stored in `questions.options`. */
+export const mcqOptionSchema = z.object({
+  id: optionId,
+  text_md: z.string(),
+});
+export type McqOption = z.infer<typeof mcqOptionSchema>;
+
+// Questions: what the engine needs from a `questions` row. `marks` is the mark for this
+// question in its assessment (`assessment_questions.marks` when set, else `questions.marks`).
+
+export const mcqQuestionSchema = z.object({
+  type: z.literal('mcq'),
+  marks,
+  options: z
+    .array(mcqOptionSchema)
+    .min(2)
+    .refine((opts) => new Set(opts.map((o) => o.id)).size === opts.length, {
+      message: 'Option ids must be unique',
+    }),
+});
+export const numericQuestionSchema = z.object({
+  type: z.literal('numeric'),
+  marks,
+  options: z.null().optional(),
+});
+export const exactQuestionSchema = z.object({
+  type: z.literal('exact'),
+  marks,
+  options: z.null().optional(),
+});
+export const markingQuestionSchema = z.discriminatedUnion('type', [
+  mcqQuestionSchema,
+  numericQuestionSchema,
+  exactQuestionSchema,
+]);
+export type McqQuestion = z.infer<typeof mcqQuestionSchema>;
+export type NumericQuestion = z.infer<typeof numericQuestionSchema>;
+export type ExactQuestion = z.infer<typeof exactQuestionSchema>;
+export type MarkingQuestion = z.infer<typeof markingQuestionSchema>;
+
+// Answer keys: the jsonb in `question_keys.answer_key`.
+
+/** `{ "correct": "b" }`: the id of the one correct option. */
+export const mcqKeySchema = z.strictObject({
+  correct: optionId,
+});
+
+const unitList = z.array(z.string().trim().min(1).max(20)).min(1);
+
+/**
+ * `{ "value": 0.4 }` plus optional rules:
+ * - `tolerance`: `{ "abs": 0.01 }` or `{ "rel": 0.001 }` (0.1%). Without it the answer must equal the value.
+ * - `sig_figs` or `decimal_places`: the answer must be the value rounded to that precision and
+ *   written with exactly that precision (`0.40` for 2 decimal places).
+ * - `units`: accepted spellings of the unit, such as `["cm^2"]`; `cm2`, `cm²` and `CM^2` match too.
+ *   With `unit_required` an answer without a unit is wrong; otherwise the unit may be left out.
+ * - `allow_fraction`: accept `2/5` for 0.4. Off by default, so "write as a decimal" means a decimal.
+ */
+export const numericKeySchema = z
+  .strictObject({
+    value: z.number(),
+    tolerance: z
+      .union([
+        z.strictObject({ abs: z.number().min(0) }),
+        z.strictObject({ rel: z.number().min(0).max(1) }),
+      ])
+      .optional(),
+    sig_figs: z.number().int().min(1).max(15).optional(),
+    decimal_places: z.number().int().min(0).max(10).optional(),
+    units: unitList.optional(),
+    unit_required: z.boolean().optional(),
+    allow_fraction: z.boolean().optional(),
+  })
+  .refine((k) => !(k.sig_figs !== undefined && k.decimal_places !== undefined), {
+    message: 'Use sig_figs or decimal_places, not both',
+  })
+  .refine((k) => !k.unit_required || k.units !== undefined, {
+    message: 'unit_required needs units',
+  });
+
+/**
+ * `{ "accepted": ["25pi"] }`: every accepted form. Answers and accepted forms are both normalised
+ * (spaces, `×`, `*`, `π`/`pi`, fractions, powers, roots, order of terms and factors) before comparing,
+ * so one accepted form covers `25π`, `25 pi`, `25*pi` and `\pi \times 25`.
+ * - `case_sensitive`: letters are compared ignoring case unless this is true.
+ * - `units` and `unit_required`: as for numeric keys.
+ */
+export const exactKeySchema = z
+  .strictObject({
+    accepted: z.array(z.string().trim().min(1).max(MAX_ANSWER_LENGTH)).min(1),
+    case_sensitive: z.boolean().optional(),
+    units: unitList.optional(),
+    unit_required: z.boolean().optional(),
+  })
+  .refine((k) => !k.unit_required || k.units !== undefined, {
+    message: 'unit_required needs units',
+  });
+
+export type McqKey = z.infer<typeof mcqKeySchema>;
+export type NumericKey = z.infer<typeof numericKeySchema>;
+export type ExactKey = z.infer<typeof exactKeySchema>;
+export type AnswerKey = McqKey | NumericKey | ExactKey;
+
+// Answers: the jsonb in `attempt_answers.answer`.
+
+/** `{ "choice": "b" }` */
+export const mcqAnswerSchema = z.strictObject({ choice: optionId });
+/** `{ "text": "0.4" }`: the text as typed, so precision can be checked. */
+export const numericAnswerSchema = z.strictObject({ text: z.string().max(MAX_ANSWER_LENGTH) });
+/** `{ "text": "25π" }` */
+export const exactAnswerSchema = z.strictObject({ text: z.string().max(MAX_ANSWER_LENGTH) });
+
+export type McqAnswer = z.infer<typeof mcqAnswerSchema>;
+export type NumericAnswer = z.infer<typeof numericAnswerSchema>;
+export type ExactAnswer = z.infer<typeof exactAnswerSchema>;
+export type Answer = McqAnswer | NumericAnswer | ExactAnswer;
+
+const keySchemas = { mcq: mcqKeySchema, numeric: numericKeySchema, exact: exactKeySchema } as const;
+const answerSchemas = {
+  mcq: mcqAnswerSchema,
+  numeric: numericAnswerSchema,
+  exact: exactAnswerSchema,
+} as const;
+
+/** The schema of an answer key for a question type, for editors and Edge Functions. */
+export function keySchemaFor<T extends QuestionType>(type: T): (typeof keySchemas)[T] {
+  return keySchemas[type];
+}
+
+/** The schema of an answer for a question type, for clients and Edge Functions. */
+export function answerSchemaFor<T extends QuestionType>(type: T): (typeof answerSchemas)[T] {
+  return answerSchemas[type];
+}

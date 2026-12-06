@@ -66,7 +66,7 @@ insert into public.lessons (id, section_id, title, summary, notes_md, position, 
     E'# Standard form\n\n$45\\,000 = 4.5 \\times 10^4$.',
     3, 'draft');
 
--- Questions and keys. Key shapes are placeholders until the marking engine (W09) fixes them.
+-- Questions and keys. Key shapes are defined by the marking engine in packages/shared/src/marking.
 insert into public.questions (id, type, stem_md, options, marks, calculator, tags) values
   ('00000000-0000-4000-8400-000000000001', 'mcq', 'Which is equal to $\frac{3}{4}$?',
     '[{"id": "a", "text_md": "$0.34$"}, {"id": "b", "text_md": "$0.75$"}, {"id": "c", "text_md": "$7.5$"}, {"id": "d", "text_md": "$34\\%$"}]',
@@ -80,9 +80,9 @@ insert into public.questions (id, type, stem_md, options, marks, calculator, tag
 
 insert into public.question_keys (question_id, answer_key, solution_md) values
   ('00000000-0000-4000-8400-000000000001', '{"correct": "b"}', '$3 \div 4 = 0.75$.'),
-  ('00000000-0000-4000-8400-000000000002', '{"value": 0.4, "tolerance": {"abs": 0}}', '$2 \div 5 = 0.4$.'),
-  ('00000000-0000-4000-8400-000000000003', '{"accepted": ["25pi"]}', 'Area $= \pi r^2 = \pi \times 5^2 = 25\pi$ cm$^2$.'),
-  ('00000000-0000-4000-8400-000000000004', '{"value": 84, "tolerance": {"abs": 0}}', '$0.35 \times 240 = 84$.');
+  ('00000000-0000-4000-8400-000000000002', '{"value": 0.4}', '$2 \div 5 = 0.4$.'),
+  ('00000000-0000-4000-8400-000000000003', '{"accepted": ["25pi"], "units": ["cm^2"]}', 'Area $= \pi r^2 = \pi \times 5^2 = 25\pi$ cm$^2$.'),
+  ('00000000-0000-4000-8400-000000000004', '{"value": 84}', '$0.35 \times 240 = 84$.');
 
 insert into public.assessments (id, kind, lesson_id, title, published) values
   ('00000000-0000-4000-8500-000000000001', 'quiz', '00000000-0000-4000-8300-000000000001', 'Fractions quiz', true),

@@ -1,0 +1,66 @@
+// Proves the marking engine in packages/shared runs under Deno, and that every answer key in
+// supabase/seed.sql has the shape the engine expects and marks its model answer correct.
+
+import assert from 'node:assert/strict';
+import {
+  keySchemaFor,
+  mark,
+  MarkingError,
+  type QuestionType,
+} from '../../../packages/shared/src/marking/index.ts';
+
+Deno.test('marks each question type under Deno', () => {
+  const mcq = {
+    type: 'mcq',
+    marks: 1,
+    options: [
+      { id: 'a', text_md: '1' },
+      { id: 'b', text_md: '2' },
+    ],
+  };
+  assert.equal(mark(mcq, { correct: 'b' }, { choice: 'b' }).marksAwarded, 1);
+  assert.equal(mark({ type: 'numeric', marks: 2 }, { value: 0.4 }, { text: '.4' }).marksAwarded, 2);
+  assert.equal(
+    mark({ type: 'exact', marks: 2 }, { accepted: ['25pi'] }, { text: '25 × π' }).marksAwarded,
+    2,
+  );
+  assert.equal(
+    mark({ type: 'exact', marks: 2 }, { accepted: ['25pi'] }, { text: '78.5' }).marksAwarded,
+    0,
+  );
+});
+
+Deno.test('refuses a malformed key', () => {
+  assert.throws(
+    () => mark({ type: 'numeric', marks: 1 }, { value: 'x' }, { text: '1' }),
+    MarkingError,
+  );
+});
+
+/** A model answer for each seeded question, keyed by question id. */
+const SEED_ANSWERS: Record<string, unknown> = {
+  '00000000-0000-4000-8400-000000000001': { choice: 'b' },
+  '00000000-0000-4000-8400-000000000002': { text: '0.4' },
+  '00000000-0000-4000-8400-000000000003': { text: '25π cm²' },
+  '00000000-0000-4000-8400-000000000004': { text: '84' },
+};
+
+Deno.test('the seed keys fit the engine', async () => {
+  const sql = await Deno.readTextFile(new URL('../../seed.sql', import.meta.url));
+  const questions = new Map<string, { type: QuestionType; options: unknown }>();
+  const questionRe =
+    /\('([0-9a-f-]{36})', '(mcq|numeric|exact)', '(?:[^']|'')*',\s*(null|'(\[.*?\])')/g;
+  for (const m of sql.matchAll(questionRe)) {
+    questions.set(m[1]!, { type: m[2] as QuestionType, options: m[4] ? JSON.parse(m[4]) : null });
+  }
+  const keyRe = /\('([0-9a-f-]{36})', '(\{.*?\})', '/g;
+  const keys = [...sql.matchAll(keyRe)].filter((m) => questions.has(m[1]!));
+  assert.equal(keys.length, Object.keys(SEED_ANSWERS).length);
+  for (const [, id, json] of keys) {
+    const question = questions.get(id!)!;
+    const key: unknown = JSON.parse(json!);
+    assert(keySchemaFor(question.type).safeParse(key).success, `key of ${id}`);
+    const result = mark({ ...question, marks: 1 }, key, SEED_ANSWERS[id!]);
+    assert(result.isCorrect, `model answer of ${id}: ${result.feedback}`);
+  }
+});

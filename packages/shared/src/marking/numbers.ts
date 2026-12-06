@@ -1,0 +1,102 @@
+// Reading numbers as pupils write them, and rounding as taught in school (half away from zero).
+
+import { cleanMathText } from './text.ts';
+
+/** A number read from an answer, with the precision it was written to. */
+export interface ParsedNumber {
+  value: number;
+  /** Significant figures shown. `min` and `max` differ only for integers ending in zeros (`1200`: 2 to 4). */
+  sigFigs: { min: number; max: number };
+  /** Decimal places shown (`0.40`: 2, `1.2e3`: 0). */
+  decimalPlaces: number;
+  /** True when written as a fraction (`2/5`). */
+  isFraction: boolean;
+}
+
+const DIGITS = String.raw`(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?: \d{3})+|\d+)`;
+const MANTISSA = String.raw`(${DIGITS})?(?:\.(\d+))?`;
+const E_NOTATION = String.raw`[eE]([+-]?\d+)`;
+const TIMES_TEN = String.raw`\s*[*xX]\s*10\s*\^\s*[({]?\s*([+-]?\d+)\s*[)}]?`;
+const DECIMAL_RE = new RegExp(String.raw`^([+-])?\s*${MANTISSA}(?:${E_NOTATION}|${TIMES_TEN})?$`);
+const FRACTION_RE = /^([+-])?\s*\(?\s*(\d+)\s*\/\s*(\d+)\s*\)?$/;
+const LATEX_FRACTION_RE = /^([+-])?\s*\\[dt]?frac\s*\{\s*(\d+)\s*\}\s*\{\s*(\d+)\s*\}$/;
+
+/** Reads a plain number: `-0.4`, `.4`, `1,200`, `1.2e3`, `1.2 × 10^3`, `1.2×10⁻³`. Null when it is not one. */
+export function parseDecimal(text: string): ParsedNumber | null {
+  const s = cleanMathText(text);
+  const m = DECIMAL_RE.exec(s);
+  if (!m) return null;
+  const [, sign, intRaw, frac, expE, expTen] = m;
+  if (intRaw === undefined && frac === undefined) return null;
+  const intDigits = (intRaw ?? '').replace(/[, ]/g, '');
+  const fracDigits = frac ?? '';
+  const exponent = Number(expE ?? expTen ?? '0');
+  const value = Number(
+    `${sign === '-' ? '-' : ''}${intDigits || '0'}.${fracDigits || '0'}e${exponent}`,
+  );
+  if (!Number.isFinite(value)) return null;
+  return {
+    value: Object.is(value, -0) ? 0 : value,
+    sigFigs: countSigFigs(intDigits, fracDigits),
+    decimalPlaces: Math.max(0, fracDigits.length - exponent),
+    isFraction: false,
+  };
+}
+
+/** Reads `a/b`, `(a/b)` or `\frac{a}{b}` with whole a and b. Null when it is not one. */
+export function parseFraction(text: string): ParsedNumber | null {
+  const s = cleanMathText(text);
+  const m = FRACTION_RE.exec(s) ?? LATEX_FRACTION_RE.exec(s);
+  if (!m) return null;
+  const den = Number(m[3]);
+  if (den === 0) return null;
+  const value = (m[1] === '-' ? -1 : 1) * (Number(m[2]) / den);
+  return {
+    value: Object.is(value, -0) ? 0 : value,
+    sigFigs: { min: 1, max: 15 },
+    decimalPlaces: 0,
+    isFraction: true,
+  };
+}
+
+/** Counts the significant figures of a written number from its digits before and after the point. */
+export function countSigFigs(intDigits: string, fracDigits: string): { min: number; max: number } {
+  const all = (intDigits + fracDigits).replace(/^0+/, '');
+  if (all === '') {
+    const shown = Math.max(1, fracDigits.length);
+    return { min: shown, max: shown };
+  }
+  if (fracDigits.length > 0) return { min: all.length, max: all.length };
+  return { min: all.replace(/0+$/, '').length, max: all.length };
+}
+
+/** Rounds half away from zero to `places` decimal places; negative places round to tens, hundreds... */
+export function roundToDecimalPlaces(value: number, places: number): number {
+  if (!Number.isFinite(value) || value === 0) return value;
+  const sign = value < 0 ? -1 : 1;
+  const shifted = shift(Math.abs(value), places);
+  const rounded = shift(Math.round(shifted), -places);
+  return sign * rounded;
+}
+
+/** Rounds half away from zero to `figures` significant figures. */
+export function roundToSigFigs(value: number, figures: number): number {
+  if (!Number.isFinite(value) || value === 0) return value;
+  const magnitude = Math.floor(Math.log10(Math.abs(value)));
+  let rounded = roundToDecimalPlaces(value, figures - 1 - magnitude);
+  // log10 can be one off near powers of ten; recheck the magnitude after rounding.
+  const after = Math.floor(Math.log10(Math.abs(rounded)));
+  if (after > magnitude) rounded = roundToDecimalPlaces(value, figures - 1 - after);
+  return rounded;
+}
+
+/** Multiplies by 10^places through the decimal text, so 1.005 shifted by 2 is exactly 100.5. */
+function shift(value: number, places: number): number {
+  const [mantissa, exp] = String(value).split('e');
+  return Number(`${mantissa}e${Number(exp ?? '0') + places}`);
+}
+
+/** True when `a` and `b` are equal up to floating point noise. */
+export function nearlyEqual(a: number, b: number): boolean {
+  return Math.abs(a - b) <= 1e-12 * Math.max(1, Math.abs(a), Math.abs(b));
+}
