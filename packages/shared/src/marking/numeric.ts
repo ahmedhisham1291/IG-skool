@@ -1,0 +1,103 @@
+// Marks a numeric answer against a numeric key.
+
+import {
+  nearlyEqual,
+  parseDecimal,
+  parseFraction,
+  roundToDecimalPlaces,
+  roundToSigFigs,
+} from './numbers.ts';
+import type { ParsedNumber } from './numbers.ts';
+import { MAX_ANSWER_LENGTH, type NumericKey } from './schemas.ts';
+import { cleanMathText, splitLeadingUnit, splitTrailingUnit } from './text.ts';
+import { TOO_LONG, type Verdict } from './verdict.ts';
+
+export function markNumeric(key: NumericKey, text: string): Verdict {
+  const trimmed = text.trim();
+  if (trimmed === '') return { correct: false, feedback: 'no_answer', normalised: null };
+  if (trimmed.length > MAX_ANSWER_LENGTH) return TOO_LONG;
+
+  const units = key.units ?? [];
+  let { rest, unit } = splitLeadingUnit(trimmed, units);
+  if (unit === null) ({ rest, unit } = splitTrailingUnit(trimmed, units));
+
+  const allowFraction = key.allow_fraction === true;
+  const parsed = parseDecimal(rest) ?? (allowFraction ? parseFraction(rest) : null);
+  if (!parsed) {
+    if (parseFraction(rest))
+      return { correct: false, feedback: 'wrong_form', normalised: compact(rest) };
+    const feedback = hasUnknownUnit(rest, allowFraction) ? 'wrong_unit' : 'invalid';
+    return { correct: false, feedback, normalised: null };
+  }
+
+  const normalised = unit ? `${compact(rest)} ${unit}` : compact(rest);
+  const valueFeedback = checkValue(key, parsed);
+  if (valueFeedback !== 'correct') return { correct: false, feedback: valueFeedback, normalised };
+  if (key.unit_required && unit === null)
+    return { correct: false, feedback: 'missing_unit', normalised };
+  return { correct: true, feedback: 'correct', normalised };
+}
+
+function checkValue(key: NumericKey, answer: ParsedNumber): Verdict['feedback'] {
+  const expected = expectedValue(key);
+  const precisionAsked = key.sig_figs !== undefined || key.decimal_places !== undefined;
+  if (withinTolerance(key, answer.value, expected)) {
+    return !precisionAsked || hasRequestedPrecision(key, answer) ? 'correct' : 'precision';
+  }
+  if (precisionAsked && !answer.isFraction && closeToUnrounded(key.value, answer))
+    return 'precision';
+  return 'incorrect';
+}
+
+function expectedValue(key: NumericKey): number {
+  if (key.sig_figs !== undefined) return roundToSigFigs(key.value, key.sig_figs);
+  if (key.decimal_places !== undefined) return roundToDecimalPlaces(key.value, key.decimal_places);
+  return key.value;
+}
+
+function withinTolerance(key: NumericKey, actual: number, expected: number): boolean {
+  if (nearlyEqual(actual, expected)) return true;
+  const tol = key.tolerance;
+  if (!tol) return false;
+  const allowed = 'abs' in tol ? tol.abs : tol.rel * Math.abs(expected);
+  return Math.abs(actual - expected) <= allowed * (1 + 1e-12);
+}
+
+function hasRequestedPrecision(key: NumericKey, answer: ParsedNumber): boolean {
+  if (answer.isFraction) return false;
+  if (key.sig_figs !== undefined) {
+    if (answer.value === 0) return true;
+    return answer.sigFigs.min <= key.sig_figs && key.sig_figs <= answer.sigFigs.max;
+  }
+  return answer.decimalPlaces === key.decimal_places;
+}
+
+/** True when the answer is the exact value written to some other precision (a rounding slip). */
+function closeToUnrounded(value: number, answer: ParsedNumber): boolean {
+  if (answer.value === 0) return false;
+  const lastPlace =
+    answer.decimalPlaces > 0
+      ? 10 ** -answer.decimalPlaces
+      : 10 ** (Math.floor(Math.log10(Math.abs(answer.value))) - answer.sigFigs.min + 1);
+  return Math.abs(answer.value - value) <= lastPlace / 2 + 1e-12 * Math.abs(value);
+}
+
+/** True when the text is a number followed by letters that are not an accepted unit. */
+function hasUnknownUnit(text: string, allowFraction: boolean): boolean {
+  const trimmed = text.trim();
+  let start = 0;
+  while (start < trimmed.length && NUMBER_CHARS.has(trimmed[start] as string)) start++;
+  if (start === 0 || start === trimmed.length) return false;
+  const head = trimmed.slice(0, start).trim();
+  if (!/[\d)]$/.test(head)) return false;
+  return parseDecimal(head) !== null || (allowFraction && parseFraction(head) !== null);
+}
+
+/** Characters a written number can contain before its unit. */
+const NUMBER_CHARS = new Set('0123456789 .,+-*/^()');
+
+function compact(text: string): string {
+  return cleanMathText(text)
+    .replace(/[\s,]/g, '')
+    .replace(/^([+-]?)\./, (_, sign: string) => `${sign}0.`);
+}

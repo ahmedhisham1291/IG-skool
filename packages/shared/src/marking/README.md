@@ -1,0 +1,117 @@
+# Marking engine
+
+Marks one answer to one question. Pure TypeScript with zod as its only dependency, so it runs in
+Node, Deno (Edge Functions) and React Native. Marking happens only in Edge Functions: clients never
+receive a key before their answer is submitted.
+
+```ts
+import { mark } from '@ig-skool/shared';
+
+mark(question, key, answer);
+// → { isCorrect, marksAwarded, maxMarks, feedback, normalised }
+```
+
+- `question`: the `questions` row (`type`, `options`) with `marks` set to the mark for this question
+  in its assessment (`assessment_questions.marks` when set, else `questions.marks`).
+- `key`: `question_keys.answer_key`.
+- `answer`: `attempt_answers.answer`.
+- Marking is all or nothing: `marksAwarded` is `marks` or `0`.
+- A malformed question or key throws `MarkingError` (a content error). A malformed answer never
+  throws: it is marked wrong with `feedback: 'invalid'`.
+- `feedback` is one of `MARK_FEEDBACK`: `correct`, `incorrect`, `no_answer`, `invalid`, `precision`
+  (right value, wrong rounding), `wrong_form` (a fraction where a decimal was asked), `missing_unit`,
+  `wrong_unit`, `too_long`. Apps turn the code into a message from their `strings.ts`.
+- `normalised` is the answer in normal form, for storing and showing back.
+- Answers longer than `MAX_ANSWER_LENGTH` (200 characters) are marked wrong as `too_long` before
+  anything else reads them. Every pattern and scan in the engine is linear in the length of its
+  input, so typed answers cannot stall an Edge Function; `slow-input.test.ts` holds the
+  adversarial cases.
+
+## Multiple choice
+
+|          | shape                                                                                                                |
+| -------- | -------------------------------------------------------------------------------------------------------------------- |
+| question | `{ "type": "mcq", "marks": 1, "options": [{ "id": "a", "text_md": "$0.34$" }, { "id": "b", "text_md": "$0.75$" }] }` |
+| key      | `{ "correct": "b" }`                                                                                                 |
+| answer   | `{ "choice": "b" }`                                                                                                  |
+
+```ts
+mark(q, { correct: 'b' }, { choice: 'b' }); // correct
+mark(q, { correct: 'b' }, { choice: 'z' }); // invalid: not an option
+```
+
+## Numeric
+
+|          | shape                                                                           |
+| -------- | ------------------------------------------------------------------------------- |
+| question | `{ "type": "numeric", "marks": 2 }`                                             |
+| key      | `{ "value": 12.566, "sig_figs": 3, "units": ["cm^2"], "unit_required": false }` |
+| answer   | `{ "text": "12.6 cm²" }` (the text as typed, so precision can be checked)       |
+
+Key fields, all optional except `value`:
+
+- `tolerance`: `{ "abs": 0.01 }` or `{ "rel": 0.001 }`. Without it the value must be equal.
+- `sig_figs` or `decimal_places`: the answer must be the value rounded (half away from zero) to that
+  precision and written with exactly that precision. `1200` counts as 2, 3 or 4 significant figures.
+- `units`: accepted units. `cm^2`, `cm²`, `cm2` and `CM^2` are the same unit. Currency signs may come
+  first (`$12.50`). With `unit_required: true` an answer without a unit is `missing_unit`.
+- `allow_fraction`: accept `2/5` for 0.4. Off by default.
+
+Numbers may be written `0.4`, `.4`, `-0.4`, `−0.4`, `1,200`, `1 200`, `1.2e3`, `1.2 × 10^3`, `1.2×10³`
+or `1.2 \times 10^{3}`.
+
+```ts
+const q = { type: 'numeric', marks: 2 };
+mark(q, { value: 12.56637, sig_figs: 3 }, { text: '12.6' }); // correct
+mark(q, { value: 12.56637, sig_figs: 3 }, { text: '12.57' }); // precision
+mark(q, { value: 0.4, decimal_places: 2 }, { text: '0.40' }); // correct
+mark(q, { value: 0.4 }, { text: '2/5' }); // wrong_form
+mark(q, { value: 84, units: ['cm^2'] }, { text: '84cm²' }); // correct, normalised '84 cm^2'
+mark(q, { value: 3.14159, tolerance: { abs: 0.01 } }, { text: '3.14' }); // correct
+```
+
+## Exact
+
+|          | shape                                                                  |
+| -------- | ---------------------------------------------------------------------- |
+| question | `{ "type": "exact", "marks": 2 }`                                      |
+| key      | `{ "accepted": ["25pi"], "units": ["cm^2"], "case_sensitive": false }` |
+| answer   | `{ "text": "25π cm²" }`                                                |
+
+Answers and accepted forms are read as maths (plain text, Unicode or LaTeX) and written in one normal
+form before they are compared. Nothing is evaluated: `25π` and `78.5` stay different, and so do `1/2`
+and `0.5`, `2√3` and `√12`, `3(x+2)` and `3x+6`. List every form you accept.
+
+What counts as the same:
+
+- spaces, `$` delimiters, `\left`, `\right`;
+- `×`, `*`, `·`, `\times`, `\cdot` and writing factors side by side (`25π`);
+- `π`, `pi`, `\pi`;
+- `a/b`, `÷`, `\div`, `\frac{a}{b}`, `\dfrac{a}{b}` and `½`;
+- `x^2`, `x²`, `x**2`, `x^{2}`;
+- `√3`, `sqrt(3)`, `sqrt 3`, `\sqrt{3}`; `∛x`, `cbrt(x)`, `\sqrt[3]{x}`;
+- the order of terms (`3x+2`, `2+3x`) and of factors (`2πr`, `2rπ`); brackets that change nothing;
+- `0.50` and `.5` as `0.5`;
+- capital and small letters, unless `case_sensitive` is true.
+
+Equations, coordinates and ratios keep their order: `x = 3` is not `3 = x`. Text that cannot be read
+as maths is compared as lower-case text without spaces.
+
+```ts
+const q = { type: 'exact', marks: 2 };
+const key = { accepted: ['25pi'] };
+mark(q, key, { text: '25π' }); // correct, normalised '25*π'
+mark(q, key, { text: '25 × pi' }); // correct
+mark(q, key, { text: '$\\pi \\times 25$' }); // correct
+mark(q, key, { text: '78.5' }); // incorrect
+mark(q, { accepted: ['pi/2'] }, { text: '\\frac{\\pi}{2}' }); // correct
+mark(q, { accepted: ['2sqrt(3)'] }, { text: '2√3' }); // correct
+```
+
+## Other exports
+
+`normaliseExact(text)`, `normaliseUnit(text)`, `parseDecimal(text)`, `roundToSigFigs(value, n)`,
+`roundToDecimalPlaces(value, n)`, the zod schemas (`mcqKeySchema`, `numericKeySchema`,
+`exactKeySchema`, `mcqAnswerSchema`, `numericAnswerSchema`, `exactAnswerSchema`,
+`markingQuestionSchema`, …) and `keySchemaFor(type)` and `answerSchemaFor(type)` to pick one by
+question type.

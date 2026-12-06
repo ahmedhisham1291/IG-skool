@@ -1,0 +1,258 @@
+// Reads a maths expression as pupils type it (plain text, Unicode or LaTeX) into a small tree.
+// Only structure is read: nothing is evaluated, so `25π` and `78.5` stay different.
+
+import { trimTrailingZeros } from './numbers.ts';
+import { MAX_ANSWER_LENGTH } from './schemas.ts';
+import { cleanMathText } from './text.ts';
+
+export type Expr =
+  | { k: 'num'; v: string }
+  | { k: 'sym'; v: string }
+  | { k: 'sum'; terms: Expr[] }
+  | { k: 'prod'; neg: boolean; num: Expr[]; den: Expr[] }
+  | { k: 'pow'; base: Expr; exp: Expr }
+  | { k: 'root'; index: Expr | null; arg: Expr };
+
+/** A list of expressions joined by `=`, `,`, `:` or `;` (equations, coordinates, ratios). */
+export interface Statement {
+  parts: Expr[];
+  seps: string[];
+}
+
+type Token =
+  | { t: 'num'; v: string }
+  | { t: 'sym'; v: string }
+  | { t: 'op'; v: string }
+  | { t: 'fn'; v: 'sqrt' | 'cbrt' | 'frac' };
+
+const MAX_DEPTH = 40;
+// Sticky patterns: matched at one position only, with no unbounded backtracking.
+const NUMBER_RE = /\d+(?:\.\d+)?|\.\d+/y;
+const COMMAND_RE = /\\([a-zA-Z]+)/y;
+const WORDS = ['sqrt', 'cbrt', 'pi'] as const;
+const SEPARATORS = new Set(['=', ',', ':', ';']);
+const COMMANDS: Record<string, Token> = {
+  pi: { t: 'sym', v: 'π' },
+  sqrt: { t: 'fn', v: 'sqrt' },
+  frac: { t: 'fn', v: 'frac' },
+  dfrac: { t: 'fn', v: 'frac' },
+  tfrac: { t: 'fn', v: 'frac' },
+};
+
+export class ExpressionError extends Error {}
+
+/** Splits cleaned text into tokens. `pi`, `sqrt` and `cbrt` are words; other letters are single symbols. */
+export function tokenize(input: string): Token[] {
+  const s = cleanMathText(input);
+  const lower = s.toLowerCase();
+  const out: Token[] = [];
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i] as string;
+    if (c === ' ') {
+      i++;
+    } else if (/[0-9.]/.test(c)) {
+      NUMBER_RE.lastIndex = i;
+      const m = NUMBER_RE.exec(s);
+      if (!m) throw new ExpressionError('Bad number');
+      out.push({ t: 'num', v: normaliseNumber(m[0]) });
+      i += m[0].length;
+    } else if (c === '\\') {
+      COMMAND_RE.lastIndex = i;
+      const m = COMMAND_RE.exec(s);
+      const cmd = m ? COMMANDS[m[1] as string] : undefined;
+      if (!m || !cmd) throw new ExpressionError('Unknown command');
+      out.push(cmd);
+      i += m[0].length;
+    } else if (c === 'π') {
+      out.push({ t: 'sym', v: 'π' });
+      i++;
+    } else if (c === '√' || c === '∛') {
+      out.push({ t: 'fn', v: c === '√' ? 'sqrt' : 'cbrt' });
+      i++;
+    } else if (/\p{L}/u.test(c)) {
+      const word = WORDS.find((w) => lower.startsWith(w, i));
+      if (word === 'pi') out.push({ t: 'sym', v: 'π' });
+      else if (word === 'sqrt' || word === 'cbrt') out.push({ t: 'fn', v: word });
+      else out.push({ t: 'sym', v: c });
+      i += word ? word.length : 1;
+    } else if ('+-*/^()[]{}=,:;'.includes(c)) {
+      const v = c === '{' ? '(' : c === '}' ? ')' : c;
+      out.push({ t: 'op', v });
+      i++;
+    } else {
+      throw new ExpressionError(`Unexpected ${c}`);
+    }
+  }
+  return out;
+}
+
+/** `007` is `7`, `0.50` is `0.5`, `.5` is `0.5`, `2.0` is `2`. */
+function normaliseNumber(raw: string): string {
+  let [int = '', frac = ''] = raw.split('.');
+  int = int.replace(/^0+(?=\d)/, '') || '0';
+  frac = trimTrailingZeros(frac);
+  return frac ? `${int}.${frac}` : int;
+}
+
+/** Parses an answer into a statement. Throws ExpressionError when it cannot be read. */
+export function parseStatement(input: string): Statement {
+  if (input.length > MAX_ANSWER_LENGTH) throw new ExpressionError('Too long');
+  const parser = new Parser(tokenize(input));
+  return parser.statement();
+}
+
+class Parser {
+  private pos = 0;
+  private depth = 0;
+  private readonly tokens: Token[];
+
+  constructor(tokens: Token[]) {
+    this.tokens = tokens;
+  }
+
+  statement(): Statement {
+    if (this.tokens.length === 0) throw new ExpressionError('Empty');
+    const parts = [this.expr()];
+    const seps: string[] = [];
+    while (this.peekOp() !== null && SEPARATORS.has(this.peekOp() as string)) {
+      seps.push(this.take().v);
+      parts.push(this.expr());
+    }
+    if (this.pos < this.tokens.length) throw new ExpressionError('Unexpected token');
+    return { parts, seps };
+  }
+
+  private expr(): Expr {
+    this.enter();
+    const terms = [this.term()];
+    for (let op = this.peekOp(); op === '+' || op === '-'; op = this.peekOp()) {
+      this.pos++;
+      const term = this.term();
+      terms.push(op === '-' ? negate(term) : term);
+    }
+    this.depth--;
+    return terms.length === 1 ? (terms[0] as Expr) : { k: 'sum', terms };
+  }
+
+  private term(): Expr {
+    const product: Extract<Expr, { k: 'prod' }> = { k: 'prod', neg: false, num: [], den: [] };
+    let last = this.unary();
+    product.num.push(last);
+    for (;;) {
+      const op = this.peekOp();
+      if (op === '*' || op === '/') {
+        this.pos++;
+        last = this.unary();
+        (op === '*' ? product.num : product.den).push(last);
+      } else if (this.startsFactor()) {
+        if (this.tokens[this.pos - 1]?.t === 'num' && this.peek()?.t === 'num') {
+          throw new ExpressionError('Two numbers side by side');
+        }
+        last = this.power();
+        product.num.push(last);
+      } else break;
+    }
+    return product.num.length === 1 && product.den.length === 0
+      ? (product.num[0] as Expr)
+      : product;
+  }
+
+  private unary(): Expr {
+    const op = this.peekOp();
+    if (op === '-' || op === '+') {
+      this.pos++;
+      this.enter();
+      const inner = this.unary();
+      this.depth--;
+      return op === '-' ? negate(inner) : inner;
+    }
+    return this.power();
+  }
+
+  private power(): Expr {
+    const base = this.primary();
+    if (this.peekOp() !== '^') return base;
+    this.pos++;
+    this.enter();
+    const exp = this.unary();
+    this.depth--;
+    return { k: 'pow', base, exp };
+  }
+
+  private primary(): Expr {
+    const tok = this.peek();
+    if (!tok) throw new ExpressionError('Unexpected end');
+    if (tok.t === 'num' || tok.t === 'sym') {
+      this.pos++;
+      return tok.t === 'num' ? { k: 'num', v: tok.v } : { k: 'sym', v: tok.v };
+    }
+    if (tok.t === 'op' && tok.v === '(') return this.group();
+    if (tok.t === 'fn') {
+      this.pos++;
+      this.enter();
+      let result: Expr;
+      if (tok.v === 'frac') {
+        const num = this.group();
+        const den = this.group();
+        result = { k: 'prod', neg: false, num: [num], den: [den] };
+      } else {
+        let index: Expr | null = tok.v === 'cbrt' ? { k: 'num', v: '3' } : null;
+        if (tok.v === 'sqrt' && this.peekOp() === '[') {
+          this.pos++;
+          index = this.expr();
+          this.expectOp(']');
+        }
+        if (index?.k === 'num' && index.v === '2') index = null;
+        result = { k: 'root', index, arg: this.power() };
+      }
+      this.depth--;
+      return result;
+    }
+    throw new ExpressionError('Unexpected token');
+  }
+
+  private group(): Expr {
+    this.expectOp('(');
+    const inner = this.expr();
+    this.expectOp(')');
+    return inner;
+  }
+
+  private startsFactor(): boolean {
+    const tok = this.peek();
+    if (!tok) return false;
+    return tok.t !== 'op' || tok.v === '(';
+  }
+
+  private enter(): void {
+    this.depth++;
+    if (this.depth > MAX_DEPTH) throw new ExpressionError('Too deep');
+  }
+
+  private peek(): Token | undefined {
+    return this.tokens[this.pos];
+  }
+
+  private peekOp(): string | null {
+    const tok = this.peek();
+    return tok?.t === 'op' ? tok.v : null;
+  }
+
+  private take(): Token {
+    const tok = this.peek();
+    if (!tok) throw new ExpressionError('Unexpected end');
+    this.pos++;
+    return tok;
+  }
+
+  private expectOp(v: string): void {
+    if (this.peekOp() !== v) throw new ExpressionError(`Expected ${v}`);
+    this.pos++;
+  }
+}
+
+function negate(e: Expr): Expr {
+  if (e.k === 'prod') return { ...e, neg: !e.neg };
+  return { k: 'prod', neg: true, num: [e], den: [] };
+}
