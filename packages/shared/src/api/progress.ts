@@ -1,0 +1,159 @@
+// Progress and grades (W13): the rows of the SQL functions the kid, parent and teacher screens
+// call with `supabase.rpc(...)`, and their arguments. The numbers are computed in SQL
+// (supabase/migrations/*_progress_grades.sql); these schemas only describe them, so no rule is
+// written twice. Percentages have 2 decimals; times are ISO 8601 strings in UTC.
+import { z } from 'zod';
+import { assessmentKindSchema, attemptStatusSchema } from './attempts.ts';
+
+/** Names of the functions, for `supabase.rpc(PROGRESS_RPC.kidLessons, args)`. */
+export const PROGRESS_RPC = {
+  kidLessons: 'kid_lesson_progress',
+  kidSections: 'kid_section_progress',
+  kidSubjects: 'kid_subject_progress',
+  kidAttempts: 'kid_attempt_history',
+  kidsSummary: 'kids_progress_summary',
+  classLessons: 'class_lesson_progress',
+} as const;
+
+/** Most rows one kid_attempt_history call returns; the function refuses more. */
+export const MAX_HISTORY_PAGE = 200;
+export const DEFAULT_HISTORY_PAGE = 50;
+
+/** Error code the functions raise when the caller may not read the kid or class (or the session is weak). */
+export const PROGRESS_FORBIDDEN_SQLSTATE = '42501';
+
+const pct = z.number().min(0).max(100);
+const count = z.number().int().min(0);
+const timestamp = z.string();
+
+export const lessonStatusSchema = z.enum(['not_started', 'in_progress', 'completed']);
+export type LessonStatus = z.infer<typeof lessonStatusSchema>;
+
+// Arguments (strict: unknown fields refused) -------------------------------------------------
+
+export const kidProgressArgs = z.strictObject({ p_kid: z.uuid(), p_subject: z.uuid().optional() });
+export const kidSubjectsArgs = z.strictObject({ p_kid: z.uuid() });
+export const kidAttemptsArgs = z.strictObject({
+  p_kid: z.uuid(),
+  p_lesson: z.uuid().optional(),
+  p_limit: z.number().int().min(1).max(MAX_HISTORY_PAGE).optional(),
+  /** Pages back: pass the started_at of the last row of the previous page. */
+  p_before: z.iso.datetime({ offset: true }).optional(),
+});
+export const kidsSummaryArgs = z.strictObject({
+  p_class: z.uuid().optional(),
+  p_subject: z.uuid().optional(),
+});
+export const classLessonsArgs = z.strictObject({ p_class: z.uuid() });
+
+// Rows -------------------------------------------------------------------------------------------
+
+/** kid_lesson_progress and class_lesson_progress: one row per kid and live lesson. */
+export const lessonProgressRow = z.object({
+  kid_id: z.uuid(),
+  subject_id: z.uuid(),
+  subject_position: z.number().int(),
+  section_id: z.uuid(),
+  section_position: z.number().int(),
+  lesson_id: z.uuid(),
+  lesson_title: z.string(),
+  lesson_position: z.number().int(),
+  watched_pct: pct,
+  last_position_s: count,
+  quiz_attempts_submitted: count,
+  /** Best submitted quiz; null until a quiz try is finished. */
+  best_quiz_pct: pct.nullable(),
+  /** Every started exam attempt, expired ones included: compare with exam_max_attempts. */
+  exam_attempts_used: count,
+  /** Null when the lesson has no published exam. */
+  exam_max_attempts: z.number().int().positive().nullable(),
+  /** The lesson grade: best submitted exam. Null until an exam is submitted in time. */
+  best_exam_pct: pct.nullable(),
+  completed_at: timestamp.nullable(),
+  last_activity_at: timestamp.nullable(),
+  status: lessonStatusSchema,
+});
+
+/** kid_section_progress: one row per published section of a published subject. */
+export const sectionProgressRow = z.object({
+  kid_id: z.uuid(),
+  section_id: z.uuid(),
+  lessons_total: count,
+  lessons_completed: count,
+  completed_pct: pct,
+  /** Average of the lesson grades that exist; null when no exam is submitted yet. */
+  avg_best_exam_pct: pct.nullable(),
+  subject_id: z.uuid(),
+  section_title: z.string(),
+  section_position: z.number().int(),
+  last_activity_at: timestamp.nullable(),
+});
+
+/** kid_subject_progress: one row per published subject. */
+export const subjectProgressRow = z.object({
+  kid_id: z.uuid(),
+  subject_id: z.uuid(),
+  subject_slug: z.string(),
+  subject_title: z.string(),
+  subject_position: z.number().int(),
+  lessons_total: count,
+  lessons_completed: count,
+  completed_pct: pct,
+  avg_best_exam_pct: pct.nullable(),
+  last_activity_at: timestamp.nullable(),
+});
+
+/** kid_attempt_history: one row per attempt, newest first. */
+export const attemptHistoryRow = z.object({
+  attempt_id: z.uuid(),
+  kid_id: z.uuid(),
+  assessment_id: z.uuid(),
+  kind: assessmentKindSchema,
+  assessment_title: z.string(),
+  /** Null for a section-level assessment. */
+  lesson_id: z.uuid().nullable(),
+  lesson_title: z.string().nullable(),
+  section_id: z.uuid().nullable(),
+  subject_id: z.uuid().nullable(),
+  status: attemptStatusSchema,
+  /** 1 for the kid's first attempt at this assessment. */
+  attempt_number: z.number().int().positive(),
+  max_attempts: z.number().int().positive().nullable(),
+  started_at: timestamp,
+  deadline_at: timestamp.nullable(),
+  submitted_at: timestamp.nullable(),
+  score: z.number().min(0).nullable(),
+  max_score: z.number().min(0).nullable(),
+  percent: pct.nullable(),
+  /** False for open and expired attempts: they count for neither grade nor completion. */
+  counts_for_grade: z.boolean(),
+});
+
+/** kids_progress_summary: one row per active kid the caller may see. */
+export const kidSummaryRow = z.object({
+  kid_id: z.uuid(),
+  username: z.string(),
+  display_name: z.string().nullable(),
+  lessons_total: count,
+  lessons_completed: count,
+  completed_pct: pct,
+  avg_best_exam_pct: pct.nullable(),
+  last_activity_at: timestamp.nullable(),
+});
+
+export type KidProgressArgs = z.infer<typeof kidProgressArgs>;
+export type KidAttemptsArgs = z.infer<typeof kidAttemptsArgs>;
+export type KidsSummaryArgs = z.infer<typeof kidsSummaryArgs>;
+export type LessonProgressRow = z.infer<typeof lessonProgressRow>;
+export type SectionProgressRow = z.infer<typeof sectionProgressRow>;
+export type SubjectProgressRow = z.infer<typeof subjectProgressRow>;
+export type AttemptHistoryRow = z.infer<typeof attemptHistoryRow>;
+export type KidSummaryRow = z.infer<typeof kidSummaryRow>;
+
+/** Exam attempts the kid may still start; null when the lesson has no exam. */
+export function examAttemptsLeft(
+  row: Pick<LessonProgressRow, 'exam_attempts_used' | 'exam_max_attempts'>,
+): number | null {
+  if (row.exam_max_attempts === null) return null;
+  return Math.max(0, row.exam_max_attempts - row.exam_attempts_used);
+}
