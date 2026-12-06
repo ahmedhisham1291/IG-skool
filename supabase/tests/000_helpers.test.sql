@@ -1,0 +1,207 @@
+-- pgTAP helpers for every test file. This file runs first (files run in name order) and is
+-- not wrapped in a transaction, so the `tests` schema stays for the files that follow.
+-- It lives only in the local and CI databases, never in a migration.
+--
+-- Use in a test file (inside begin; ... rollback;):
+--   select tests.make_world();                        -- fixture users and content, as postgres
+--   select tests.authenticate_as(tests.uid('parent1'));            -- aal2 adult session
+--   select tests.authenticate_as(tests.uid('parent1'), 'aal1');    -- weak adult session
+--   select tests.authenticate_kid(tests.uid('kid1'));              -- registered kid session
+--   select tests.authenticate_as(tests.uid('kid1'), 'aal1', gen_random_uuid()); -- unregistered
+--   select tests.authenticate_anon();
+--   select tests.clear_authentication();             -- back to postgres
+
+create extension if not exists pgtap with schema extensions;
+
+select plan(1);
+
+create schema if not exists tests;
+grant usage on schema tests to anon, authenticated;
+
+-- Sets the user, aal and session_id claims of the request and switches to `authenticated`.
+create or replace function tests.authenticate_as(p_user uuid, p_aal text default 'aal2', p_session_id uuid default null)
+returns void
+language plpgsql
+as $$
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object(
+    'sub', p_user, 'role', 'authenticated', 'aal', p_aal,
+    'session_id', coalesce(p_session_id, gen_random_uuid())
+  )::text, true);
+  perform set_config('role', 'authenticated', true);
+end;
+$$;
+
+create or replace function tests.authenticate_anon()
+returns void
+language plpgsql
+as $$
+begin
+  perform set_config('request.jwt.claims', '{"role": "anon"}', true);
+  perform set_config('role', 'anon', true);
+end;
+$$;
+
+create or replace function tests.clear_authentication()
+returns void
+language plpgsql
+as $$
+begin
+  perform set_config('role', 'none', true);
+  perform set_config('request.jwt.claims', '', true);
+end;
+$$;
+
+-- Registers a session for the kid in kid_sessions and signs in with it.
+create or replace function tests.authenticate_kid(p_kid uuid)
+returns uuid
+language plpgsql
+as $$
+declare
+  v_session uuid := gen_random_uuid();
+begin
+  perform tests.clear_authentication();
+  insert into public.kid_sessions (kid_id, device_id, session_id)
+  values (p_kid, 'test-device', v_session)
+  on conflict (kid_id) do update set session_id = excluded.session_id, device_id = excluded.device_id;
+  perform tests.authenticate_as(p_kid, 'aal1', v_session);
+  return v_session;
+end;
+$$;
+
+-- Creates an auth user; the on_auth_user_created trigger makes the profile from app_metadata.
+create or replace function tests.create_user(
+  p_id uuid, p_role public.app_role, p_username text default null, p_parent uuid default null
+)
+returns uuid
+language sql
+as $$
+  insert into auth.users (instance_id, id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
+  values (
+    '00000000-0000-0000-0000-000000000000', p_id, 'authenticated', 'authenticated',
+    coalesce(p_username, replace(p_id::text, '-', '')) || '@test.invalid',
+    jsonb_strip_nulls(jsonb_build_object('role', p_role, 'username', p_username, 'parent_id', p_parent,
+      'display_name', initcap(coalesce(p_username, p_role::text)))),
+    '{}'::jsonb, now(), now()
+  )
+  returning id
+$$;
+
+-- Fixed ids of the fixture world.
+create or replace function tests.uid(p_name text)
+returns uuid
+language sql
+immutable
+as $$
+  select case p_name
+    when 'admin' then '10000000-0000-4000-8000-000000000001'
+    when 'editor' then '10000000-0000-4000-8000-000000000002'
+    when 'teacher1' then '10000000-0000-4000-8000-000000000003'
+    when 'teacher2' then '10000000-0000-4000-8000-000000000004'
+    when 'parent1' then '10000000-0000-4000-8000-000000000005'
+    when 'parent2' then '10000000-0000-4000-8000-000000000006'
+    when 'kid1' then '10000000-0000-4000-8000-000000000007'
+    when 'kid2' then '10000000-0000-4000-8000-000000000008'
+    when 'kid3' then '10000000-0000-4000-8000-000000000009'
+    when 'subject' then '20000000-0000-4000-8000-000000000001'
+    when 'section' then '20000000-0000-4000-8000-000000000002'
+    when 'lesson1' then '20000000-0000-4000-8000-000000000003'
+    when 'lesson2' then '20000000-0000-4000-8000-000000000004'
+    when 'quiz1' then '20000000-0000-4000-8000-000000000005'
+    when 'exam1' then '20000000-0000-4000-8000-000000000006'
+    when 'question1' then '20000000-0000-4000-8000-000000000007'
+    when 'class1' then '20000000-0000-4000-8000-000000000008'
+    when 'class2' then '20000000-0000-4000-8000-000000000009'
+    when 'attempt1' then '20000000-0000-4000-8000-000000000010'
+    when 'attempt3' then '20000000-0000-4000-8000-000000000011'
+    when 'att_lesson' then '20000000-0000-4000-8000-000000000012'
+    when 'att_class1' then '20000000-0000-4000-8000-000000000013'
+    when 'att_kid3' then '20000000-0000-4000-8000-000000000014'
+    when 'att_draft' then '20000000-0000-4000-8000-000000000015'
+  end::uuid
+$$;
+
+-- Two families (parent1 with kid1 and kid2, parent2 with kid3), two teachers
+-- (teacher1 teaches kid1 in class1, teacher2 teaches kid3 in class2), an editor, an admin,
+-- a published lesson1 with a quiz and an exam, a draft lesson2, attempts, progress,
+-- notifications and attachments of every scope.
+create or replace function tests.make_world()
+returns void
+language plpgsql
+as $$
+begin
+  perform tests.clear_authentication();
+  perform tests.create_user(tests.uid('admin'), 'admin');
+  perform tests.create_user(tests.uid('editor'), 'editor');
+  perform tests.create_user(tests.uid('teacher1'), 'teacher');
+  perform tests.create_user(tests.uid('teacher2'), 'teacher');
+  perform tests.create_user(tests.uid('parent1'), 'parent');
+  perform tests.create_user(tests.uid('parent2'), 'parent');
+  perform tests.create_user(tests.uid('kid1'), 'kid', 't_kid1', tests.uid('parent1'));
+  perform tests.create_user(tests.uid('kid2'), 'kid', 't_kid2', tests.uid('parent1'));
+  perform tests.create_user(tests.uid('kid3'), 'kid', 't_kid3', tests.uid('parent2'));
+
+  insert into public.consents (parent_id, kid_id, text_version) values
+    (tests.uid('parent1'), tests.uid('kid1'), 'test'),
+    (tests.uid('parent2'), tests.uid('kid3'), 'test');
+
+  insert into public.subjects (id, slug, title, published) values (tests.uid('subject'), 'test-subject', 'Test subject', true);
+  insert into public.sections (id, subject_id, title, published) values (tests.uid('section'), tests.uid('subject'), 'Test section', true);
+  insert into public.lessons (id, section_id, title, status) values
+    (tests.uid('lesson1'), tests.uid('section'), 'Live lesson', 'published'),
+    (tests.uid('lesson2'), tests.uid('section'), 'Draft lesson', 'draft');
+  insert into public.lesson_videos (lesson_id, mux_playback_id, duration_s, status) values
+    (tests.uid('lesson1'), 'play1', 600, 'ready'),
+    (tests.uid('lesson2'), 'play2', 300, 'ready');
+
+  insert into public.questions (id, type, stem_md, marks) values (tests.uid('question1'), 'numeric', 'What is $2+2$?', 10);
+  insert into public.question_keys (question_id, answer_key, solution_md) values (tests.uid('question1'), '{"value": 4}', '$4$');
+  insert into public.assessments (id, kind, lesson_id, title, published) values
+    (tests.uid('quiz1'), 'quiz', tests.uid('lesson1'), 'Quiz', true),
+    (tests.uid('exam1'), 'exam', tests.uid('lesson1'), 'Exam', true);
+  insert into public.assessment_questions (assessment_id, question_id, position, marks) values
+    (tests.uid('quiz1'), tests.uid('question1'), 1, 10),
+    (tests.uid('exam1'), tests.uid('question1'), 1, 10);
+
+  insert into public.classes (id, subject_id, name, teacher_id) values
+    (tests.uid('class1'), tests.uid('subject'), 'Class 1', tests.uid('teacher1')),
+    (tests.uid('class2'), tests.uid('subject'), 'Class 2', tests.uid('teacher2'));
+  insert into public.class_members (class_id, kid_id) values
+    (tests.uid('class1'), tests.uid('kid1')),
+    (tests.uid('class2'), tests.uid('kid3'));
+
+  insert into public.attempts (id, assessment_id, kid_id, status, submitted_at, score, max_score) values
+    (tests.uid('attempt1'), tests.uid('exam1'), tests.uid('kid1'), 'submitted', now(), 8, 10),
+    (tests.uid('attempt3'), tests.uid('exam1'), tests.uid('kid3'), 'submitted', now(), 5, 10);
+  insert into public.attempt_answers (attempt_id, question_id, answer, is_correct, marks_awarded) values
+    (tests.uid('attempt1'), tests.uid('question1'), '"4"', true, 8),
+    (tests.uid('attempt3'), tests.uid('question1'), '"5"', false, 5);
+  insert into public.lesson_progress (kid_id, lesson_id, watched_s, watched_pct, completed_at) values
+    (tests.uid('kid1'), tests.uid('lesson1'), 590, 98, now()),
+    (tests.uid('kid3'), tests.uid('lesson1'), 300, 50, null);
+
+  insert into public.notifications (user_id, kind, title) values
+    (tests.uid('parent1'), 'test', 'For parent1'),
+    (tests.uid('kid1'), 'test', 'For kid1'),
+    (tests.uid('kid3'), 'test', 'For kid3');
+  insert into public.push_tokens (user_id, token, platform) values
+    (tests.uid('parent1'), 'token-parent1', 'ios'),
+    (tests.uid('parent2'), 'token-parent2', 'android');
+  insert into public.notification_prefs (user_id) values (tests.uid('parent1')), (tests.uid('parent2'));
+
+  insert into public.attachments (id, lesson_id, class_id, kid_id, created_by, kind, url) values
+    (tests.uid('att_lesson'), tests.uid('lesson1'), null, null, tests.uid('editor'), 'link', 'https://example.com/all'),
+    (tests.uid('att_class1'), tests.uid('lesson1'), tests.uid('class1'), null, tests.uid('teacher1'), 'link', 'https://example.com/c1'),
+    (tests.uid('att_kid3'), tests.uid('lesson1'), null, tests.uid('kid3'), tests.uid('teacher2'), 'link', 'https://example.com/k3'),
+    (tests.uid('att_draft'), tests.uid('lesson2'), null, null, tests.uid('editor'), 'link', 'https://example.com/draft');
+
+  insert into public.app_settings (key, value, is_public) values ('test.private', '1', false), ('test.public', '1', true);
+  insert into public.audit_log (actor_id, action, entity) values (tests.uid('admin'), 'test', 'test');
+end;
+$$;
+
+grant execute on all functions in schema tests to anon, authenticated;
+
+select ok(true, 'test helpers are installed');
+
+select * from finish();

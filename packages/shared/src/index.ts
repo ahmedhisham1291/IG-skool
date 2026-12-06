@@ -1,6 +1,17 @@
 // Shared code for the phone app, the web panel and the Edge Functions.
 // Keep this package pure TypeScript with no Node, DOM or React Native APIs, so it runs everywhere.
 
+export type {
+  CompositeTypes,
+  Database,
+  Enums,
+  Json,
+  Tables,
+  TablesInsert,
+  TablesUpdate,
+} from './database.types.ts';
+export { Constants } from './database.types.ts';
+
 export const APP_DEFAULT_NAME = 'IG Skool';
 
 /** Roles a profile can have. Matches `profiles.role` in the database. */
