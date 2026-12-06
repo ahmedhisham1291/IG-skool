@@ -1,11 +1,33 @@
 packages:
   - apps/*
   - packages/*
+  - tooling/*
 
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
-  - unrs-resolver
+# Supply chain (see docs/ARCHITECTURE.md, "Supply chain").
+# Wait one day after a version is published before installing it, so a hijacked release is
+# usually caught and pulled before it reaches us.
+minimumReleaseAge: 1440
+# Exact versions already in the lockfile before this rule existed. Remove each entry once its
+# version is older than a day (any later update is held back by the rule).
+minimumReleaseAgeExclude:
+  - turbo@2.11.14
+  - '@turbo/darwin-64@2.11.14'
+  - '@turbo/darwin-arm64@2.11.14'
+  - '@turbo/linux-64@2.11.14'
+  - '@turbo/linux-arm64@2.11.14'
+  - '@turbo/windows-64@2.11.14'
+  - '@turbo/windows-arm64@2.11.14'
 
-ignoredBuiltDependencies:
-  - '@parcel/watcher'
+# Only these packages may run install scripts. Any other package with a build script fails the
+# install until it is reviewed and listed here as true (allowed) or false (blocked).
+strictDepBuilds: true
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+  '@parcel/watcher': false
+
+# Advisories that `pnpm audit --audit-level high` may ignore. Each entry needs a comment with
+# the reason and the date it was reviewed; remove it as soon as a fixed version exists.
+auditConfig:
+  ignoreGhsas: []

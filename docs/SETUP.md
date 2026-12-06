@@ -29,4 +29,5 @@ Also choose the final app name and bundle identifier (`APP_NAME`, `APP_BUNDLE_ID
 
 ## Repository settings (optional)
 
-- Branch protection on `main` that requires the CI jobs `checks`, `web-build`, `mobile-bundle`, `db`, `functions` and `secrets`. Agents do not change repository settings.
+- Branch protection on `main` that requires the CI jobs `checks`, `web-build`, `mobile-bundle`, `db`, `functions`, `secrets` and `supply-chain`, and the `CodeQL` checks. Agents do not change repository settings.
+- Security settings: turn on private vulnerability reporting (used by `SECURITY.md`), Dependabot alerts and Dependabot security updates. `.github/dependabot.yml` already limits version updates to 5 open pull requests a week.

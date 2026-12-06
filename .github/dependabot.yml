@@ -1,0 +1,56 @@
+# Weekly, grouped updates so the owner gets at most 5 open pull requests (4 npm + 1 actions).
+# The cooldown matches pnpm's minimumReleaseAge: new releases wait before they are proposed.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 4
+    cooldown:
+      default-days: 3
+    versioning-strategy: increase
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ['*']
+      expo-and-react-native:
+        patterns:
+          - 'expo'
+          - 'expo-*'
+          - '@expo/*'
+          - 'jest-expo'
+          - 'eslint-config-expo'
+          - 'react-native'
+          - 'react-native-*'
+          - '@react-native/*'
+      web:
+        patterns:
+          - 'next'
+          - 'eslint-config-next'
+          - 'react'
+          - 'react-dom'
+          - '@types/react'
+          - '@types/react-dom'
+          - 'tailwindcss'
+          - '@tailwindcss/*'
+          - 'radix-ui'
+      tooling:
+        patterns: ['*']
+    ignore:
+      # Expo SDK and React Native majors move together; they are upgraded by hand as a work item.
+      - dependency-name: 'expo'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react-native'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+
+  - package-ecosystem: github-actions
+    directories: ['/', '/.github/actions/setup']
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ['*']

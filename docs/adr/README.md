@@ -1,0 +1,10 @@
+# Architecture decision records
+
+One short record for each choice that later readers will ask about. Copy [`0000-template.md`](0000-template.md) to the next number, keep it to a page, and link it from the pull request. A record is not edited once accepted; a new record replaces it and the old one's status points to the new one.
+
+| Record | Decision |
+| --- | --- |
+| [0001](0001-stack.md) | The stack: Expo, Next.js, Supabase, one pnpm monorepo |
+| [0002](0002-two-step-sign-in.md) | Two-step sign-in for adults, parent-approved devices for kids |
+| [0003](0003-no-drm-at-launch.md) | No DRM at launch: signed, short-lived video playback |
+| [0004](0004-boundaries-in-a-local-eslint-plugin.md) | Layer and feature boundaries checked by a local ESLint plugin |
