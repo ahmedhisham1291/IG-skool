@@ -16,6 +16,7 @@ const schema = z.object({
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: optionalText,
   SENTRY_DSN: optionalUrl,
   APP_NAME: optionalText,
+  WEB_GALLERY: optionalText,
 });
 
 export type RawEnv = z.input<typeof schema>;
@@ -28,6 +29,8 @@ export interface Env {
   /** Error monitoring, server side only; null means errors go to the console. */
   sentry: { dsn: string } | null;
   appName: string;
+  /** The development gallery at /gallery (every component and screen with mock data). Off in production. */
+  gallery: boolean;
 }
 
 export function parseEnv(raw: RawEnv): Env {
@@ -45,6 +48,7 @@ export function parseEnv(raw: RawEnv): Env {
     turnstile: serviceConfig({ siteKey: vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }),
     sentry: serviceConfig({ dsn: vars.SENTRY_DSN }),
     appName: vars.APP_NAME ?? APP_DEFAULT_NAME,
+    gallery: vars.WEB_GALLERY === 'on',
   };
 }
 
@@ -54,4 +58,5 @@ export const env: Env = parseEnv({
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
   SENTRY_DSN: process.env.SENTRY_DSN,
   APP_NAME: process.env.APP_NAME,
+  WEB_GALLERY: process.env.WEB_GALLERY,
 });

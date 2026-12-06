@@ -1,0 +1,31 @@
+// Runs before every page (Next.js "proxy", formerly middleware): a fresh CSP nonce, the session
+// refresh and the route guard. Static files are skipped by the matcher below.
+
+import type { NextRequest } from 'next/server';
+
+import { guardRequest } from '@/features/access';
+import { env } from '@/lib/env';
+import { buildCsp, createNonce } from '@/lib/security-headers';
+
+export async function proxy(request: NextRequest) {
+  const nonce = createNonce();
+  const csp = buildCsp({
+    nonce,
+    dev: process.env.NODE_ENV === 'development',
+    supabaseUrl: env.supabase?.url,
+    upgradeInsecure: request.nextUrl.protocol === 'https:',
+  });
+  // Next.js reads the nonce from the request's CSP header and puts it on its own scripts.
+  const response = await guardRequest(request, {
+    'x-nonce': nonce,
+    'Content-Security-Policy': csp,
+  });
+  response.headers.set('Content-Security-Policy', csp);
+  return response;
+}
+
+export const config = {
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|robots.txt|.*\\.(?:png|jpg|jpeg|svg|webp|ico|woff2?)$).*)',
+  ],
+};

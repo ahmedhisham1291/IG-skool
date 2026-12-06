@@ -39,6 +39,14 @@ Also choose the final app name and bundle identifier (`APP_NAME`, `APP_BUNDLE_ID
 6. Site URL: the web panel address. Teacher invites from `invite-teacher` link there, so the web panel's set-password page must live under it.
 7. Edge Function secrets: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID` (for the kid's WhatsApp device code), `RESEND_API_KEY`, `EMAIL_FROM` (the email after `reset-two-step`). `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are set by Supabase.
 
+## Web panel (W05)
+
+1. Hosting: set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` at build time (they are inlined). Leave `WEB_GALLERY` empty in production; `WEB_GALLERY=on` serves the development gallery at `/gallery`. Serve the panel over HTTPS only (cookies are `secure`, HSTS is sent).
+2. Invite email: the panel reads invite and reset links at `/auth/confirm` with a token hash. In the dashboard (Authentication, Email templates, Invite user), make the link `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite`. Add `<panel address>/auth/confirm` to the redirect URLs. The local stack still uses the default invite template; add the same template to `supabase/config.jsonc` when the invite flow is tested locally.
+3. Staff second step: TOTP must be on (step 2 above). WhatsApp appears on the panel only when the `feature.whatsapp_codes` switch in `app_settings` is `true` and public (`is_public`); turn it on once Twilio Verify and the WhatsApp sender work.
+4. CAPTCHA: the panel's sign-in sends no Turnstile token yet (W24 adds the widget). Keep `SUPABASE_AUTH_CAPTCHA_ENABLED` off on a project the panel signs in to until W24 is merged.
+5. The first admin: invite or create the account, set `profiles.role` to `admin`, then sign in at `/sign-in`; the panel asks the admin to add an authenticator app before anything else.
+
 ## Repository settings (optional)
 
 - Branch protection on `main` that requires the CI jobs `checks`, `web-build`, `mobile-bundle`, `db`, `functions`, `secrets` and `supply-chain`, and the `CodeQL` checks. Agents do not change repository settings.

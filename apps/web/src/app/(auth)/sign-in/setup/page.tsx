@@ -1,0 +1,29 @@
+import type { Metadata } from 'next';
+
+import {
+  SetupScreen,
+  finishEnrolment,
+  getSetupContext,
+  signOut,
+  startPhoneEnrolment,
+  startTotpEnrolment,
+} from '@/features/auth';
+import { strings } from '@/strings';
+
+export const metadata: Metadata = { title: strings.auth.setup.title };
+
+export default async function SetupPage({ searchParams }: PageProps<'/sign-in/setup'>) {
+  const [params, context] = await Promise.all([searchParams, getSetupContext()]);
+  return (
+    <SetupScreen
+      whatsappOn={context.whatsappOn}
+      actions={{
+        startTotp: startTotpEnrolment,
+        startPhone: startPhoneEnrolment,
+        finish: finishEnrolment,
+      }}
+      signOut={signOut}
+      next={typeof params.next === 'string' ? params.next : undefined}
+    />
+  );
+}

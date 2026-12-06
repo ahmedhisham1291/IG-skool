@@ -8,6 +8,7 @@ describe('parseEnv', () => {
       turnstile: null,
       sentry: null,
       appName: 'IG Skool',
+      gallery: false,
     });
   });
 
@@ -21,6 +22,11 @@ describe('parseEnv', () => {
     expect(env.supabase).toEqual({ url: 'https://project.supabase.co', anonKey: 'publishable' });
     expect(env.turnstile).toBeNull();
     expect(env.appName).toBe('Maths Room');
+  });
+
+  it('turns the gallery on only with the exact value "on"', () => {
+    expect(parseEnv({ WEB_GALLERY: 'on' }).gallery).toBe(true);
+    expect(parseEnv({ WEB_GALLERY: 'yes' }).gallery).toBe(false);
   });
 
   it('keeps a service off when only part of it is set', () => {
