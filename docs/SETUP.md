@@ -55,6 +55,20 @@ Also choose the final app name and bundle identifier (`APP_NAME`, `APP_BUNDLE_ID
 4. Screenshot blocking, the app switcher blur and one device per kid only show on a real build (a development build or TestFlight); check them once on an iPhone and an Android phone before launch.
 5. `EXPO_PUBLIC_GALLERY` stays empty in every real build. It is set to `1` only by `pnpm screenshots`.
 
+## Video with Mux (W07)
+
+Until all five `MUX_*` secrets are set, `playback-token`, `mux-upload-url` and `mux-webhook` answer `not_configured` and everything else works.
+
+1. Create a Mux account and one **environment per Supabase project** (for example "Development" and "Production"). Do not share an environment between projects: the webhook removes assets of this app that no lesson points at any more.
+2. In that environment, Settings > Access Tokens: create a token with **Mux Video** read and write (Mux Data is not needed). Its id and secret are `MUX_TOKEN_ID` and `MUX_TOKEN_SECRET`.
+3. Settings > Signing Keys: create a **video** signing key. Its id is `MUX_SIGNING_KEY_ID`; the private key Mux shows once, base64 encoded, is `MUX_SIGNING_PRIVATE_KEY` (paste it as it is).
+4. Deploy the functions, with `mux-webhook` without the JWT check: `supabase functions deploy mux-webhook --no-verify-jwt` (the local stack reads this from `config.jsonc`), and `supabase functions deploy playback-token mux-upload-url`.
+5. Settings > Webhooks: add `https://<project ref>.supabase.co/functions/v1/mux-webhook` for the same environment. Its signing secret is `MUX_WEBHOOK_SECRET`.
+6. Set the secrets on the Supabase project: `supabase secrets set MUX_TOKEN_ID=... MUX_TOKEN_SECRET=... MUX_SIGNING_KEY_ID=... MUX_SIGNING_PRIVATE_KEY=... MUX_WEBHOOK_SECRET=...`, and `MUX_UPLOAD_CORS_ORIGIN=https://<web panel address>` so only the web panel can upload (default `*`).
+7. Check: upload a short video from the lesson editor, see the status turn ready (the webhook delivered `video.asset.ready`; Mux lists deliveries under Webhooks), then play the lesson in the phone app.
+
+Videos are created with a **signed** playback policy only, so a stream needs a token from `playback-token` (2 hours). No DRM. Caption files go to the private `captions` Storage bucket (created by the migration); Mux fetches them through a 10-minute signed link.
+
 ## Repository settings (optional)
 
 - Branch protection on `main` that requires the CI jobs `checks`, `web-build`, `mobile-bundle`, `db`, `functions`, `secrets` and `supply-chain`, and the `CodeQL` checks. Agents do not change repository settings.

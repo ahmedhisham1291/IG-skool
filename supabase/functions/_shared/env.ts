@@ -21,6 +21,15 @@ export interface ResendEnv {
   from: string;
 }
 
+export interface MuxEnv {
+  tokenId: string;
+  tokenSecret: string;
+  signingKeyId: string;
+  /** Base64 of the PEM private key, as Mux gives it. */
+  signingPrivateKey: string;
+  webhookSecret: string;
+}
+
 export interface FunctionsEnv {
   supabaseUrl: string;
   anonKey: string;
@@ -30,6 +39,10 @@ export interface FunctionsEnv {
   /** Null while the Resend key or sender is missing: emails are then not sent. */
   resend: ResendEnv | null;
   appName: string;
+  /** Null while any Mux variable is missing: uploads and playback then answer not_configured. */
+  mux: MuxEnv | null;
+  /** Origin allowed to PUT to Mux direct uploads: the web panel. Default `*`. */
+  muxUploadCorsOrigin: string;
 }
 
 /** Validates the variables. Throws with the names (never the values) of bad required ones. */
@@ -56,6 +69,14 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
     twilio,
     resend,
     appName: presentValue(raw.APP_NAME) ?? 'IG Skool',
+    mux: serviceConfig({
+      tokenId: raw.MUX_TOKEN_ID,
+      tokenSecret: raw.MUX_TOKEN_SECRET,
+      signingKeyId: raw.MUX_SIGNING_KEY_ID,
+      signingPrivateKey: raw.MUX_SIGNING_PRIVATE_KEY,
+      webhookSecret: raw.MUX_WEBHOOK_SECRET,
+    }),
+    muxUploadCorsOrigin: presentValue(raw.MUX_UPLOAD_CORS_ORIGIN) ?? '*',
   };
 }
 
