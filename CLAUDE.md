@@ -13,7 +13,8 @@ Read this file first, then your work item in `docs/WORK_ITEMS.md`.
   - open the pull request: `gh api repos/ahmedhisham1291/ig-skool/pulls -f title='...' -f head='<branch>' -f base='main' -f body='...'`
   - follow the checks: `gh run list --branch <branch>`, `gh run watch <run id>`, `gh run view <run id> --log-failed`, or `gh api repos/ahmedhisham1291/ig-skool/commits/<sha>/check-runs`
   - merge when green: `gh api -X PUT repos/ahmedhisham1291/ig-skool/pulls/<number>/merge -f merge_method=squash`
-  - delete the branch: `gh api -X DELETE repos/ahmedhisham1291/ig-skool/git/refs/heads/<branch>`
+  - leave the merged branch where it is: this workspace may not delete branches, and the owner removes them later
+  - if the merge call answers 405 or 409, another item merged first: rebase on `origin/main`, wait for the checks and merge again
 - The clone is shallow. Fetch with `git fetch --depth=50 origin main` and push with `git -c push.negotiate=true push -u origin <branch>`. If git answers HTTP 429, wait 5 seconds and try again; other agents share the connection.
 - Docker does not run in this workspace, so the local Supabase stack is not available here. Write database and function tests so that they run in the CI `db` and `functions` jobs, and read the CI logs to fix them.
 - In the same pull request, update your row in `docs/STATUS.md`, and add anything a human must set up (accounts, keys, store settings) to `docs/SETUP.md`.
@@ -23,16 +24,35 @@ Read this file first, then your work item in `docs/WORK_ITEMS.md`.
 - Do not create accounts, projects or paid resources anywhere. Do not change repository settings.
 - Check the current official docs of a library before you use it; versions move. Do not add a dependency for something small.
 - Keep to the stack below. No third-party analytics or advertising SDKs: the users are children.
+- Several agents work at the same time, each in its own git worktree. Change only what your item needs. In shared files (`strings.ts`, route lists, `docs/STATUS.md`, `docs/SETUP.md`) make small edits next to related lines, and never reorder or reformat them.
 
 ## Stack
 
 - Node 22, pnpm workspaces, Turborepo, TypeScript strict everywhere, ESLint and Prettier.
-- `apps/mobile`: Expo SDK 58, Expo Router, TanStack Query, Zustand, react-hook-form with zod, an in-house UI kit on StyleSheet with design tokens, expo-video, expo-screen-capture, expo-secure-store, expo-notifications. Jest with React Native Testing Library.
+- `apps/mobile`: Expo SDK 58, Expo Router, TanStack Query, Zustand, react-hook-form with zod, an in-house UI kit on StyleSheet with design tokens, expo-video, expo-screen-capture, expo-secure-store, expo-notifications, expo-updates, react-native-webview, react-native-svg. Jest with React Native Testing Library.
 - `apps/web`: Next.js App Router, Tailwind CSS, shadcn/ui, TanStack Table, react-hook-form with zod, `@supabase/ssr`. Vitest for units, Playwright for flows.
 - `supabase/`: SQL migrations, `seed.sql`, `functions/` (Deno, TypeScript), `tests/` (pgTAP). Local stack with the Supabase CLI, which needs Docker.
 - `packages/shared`: generated database types, zod schemas, the marking engine and the lesson pack schema. Pure TypeScript that runs in Node, Deno and React Native. Vitest.
 - Video: Mux with signed playback. Email: Resend. Push: Expo push service. Monitoring: Sentry and Expo Observe. Each is switched by environment variables: with a variable missing the feature is off and everything else still runs.
+- Sign-in: Supabase Auth with multi-factor authentication: a phone factor on the WhatsApp channel through Twilio Verify, and TOTP for authenticator apps. Bot protection: Cloudflare Turnstile through Supabase Auth CAPTCHA.
+- Fonts (Jost and Inter) and icons (Lucide) come from npm packages and are bundled; nothing loads from a CDN at run time.
 - Maths: content holds LaTeX between `$...$`. The web renders it with KaTeX. The phone app renders it with KaTeX in a WebView from bundled assets, never from a CDN.
+
+## Architecture rules
+
+The aim: a feature can be added, changed or removed without touching the others, and a bug has one place to live.
+
+- Feature folders. In both apps, code lives in `src/features/<feature>/` with `api/` (data access), `model/` (types, zod schemas, pure logic), `hooks/`, `components/` and `screens/`. Route files only compose screens. A feature shows the rest of the app one `index.ts`; nothing imports another feature's inner files. Removing a feature means deleting its folder, its routes and its lines in the registries.
+- Layers point one way: routes, then features, then `src/ui` (the kit) and `src/lib` (Supabase client, query client, env, logger), then `packages/shared`. Nothing imports upwards, and `packages/shared` imports nothing from the apps. ESLint enforces this and CI fails on a violation.
+- No Supabase or `fetch` calls in components or screens. Data access is typed functions in a feature's `api/`, built on the generated database types. Server state goes through TanStack Query with one query-key factory per feature; Zustand holds only small client state.
+- A rule lives once: in `packages/shared` when it is logic (marking, password policy, schemas), in SQL when it is access (RLS, constraints). Screens never repeat it.
+- Each Edge Function is a folder with a thin `index.ts` (guard, parse, call, respond), a pure `logic.ts` that the tests cover, and a `schema.ts`. Common code is in `functions/_shared`. Every outside service (Mux, Resend, Expo push, Twilio Verify, Sentry) sits behind a small interface with a real and a mock implementation, chosen by environment variables.
+- Environment variables are read in one validated `env.ts` per app and one for the functions. A missing variable turns its feature off there, not in scattered checks.
+- Feature switches are `app_settings` keys named `feature.<name>`, read through one typed helper. A feature that is off shows no entry point.
+- One error shape end to end: a typed `AppError` with a `code`. User messages come from `strings.ts` by code; unknown errors go to the logger.
+- Migrations are small and forward-only; a merged migration is never edited. A table change comes with its RLS policies and pgTAP tests in the same pull request.
+- Keep files under about 300 lines and functions to one job. No `any`, no dead or commented-out code, no copy-paste between features: lift shared code to `src/lib`, `src/ui` or `packages/shared`.
+- A choice that later readers will ask about gets a short record in `docs/adr/`.
 
 ## Product rules
 
@@ -50,6 +70,32 @@ Read this file first, then your work item in `docs/WORK_ITEMS.md`.
 - Account deletion works inside the app: a parent can delete the family, with all kids and their data.
 - All user-facing text lives in one `strings.ts` per app. Times are stored in UTC and shown in the device time zone.
 
+## Accounts and sign-in
+
+- One password policy, written once in `packages/shared` and used by both apps and the functions: 10 to 72 characters, no forced symbols or capitals, refused when it contains the username, the email name or the first name, and refused by the server when it is on a list of leaked passwords (Supabase leaked password protection). Every password field has a strength meter, a show and hide control, and works with password managers. Passwords and codes are never logged, stored in plain text or sent by email.
+- Parents sign up with email and password, or with Apple or Google. The email is confirmed with a 6-digit code. Then the parent verifies a WhatsApp number with a code sent on WhatsApp, which becomes their second step.
+- Two-step sign-in is required for `parent`, `teacher`, `editor` and `admin`: after the first step, a 6-digit code sent to the verified WhatsApp number (Supabase phone MFA on the `whatsapp` channel) or a code from an authenticator app (TOTP). Parents enrol right after sign-up, staff at their first sign-in, and a user may enrol both. Until the session is `aal2`, the server gives these roles nothing but their own profile row.
+- Kids have no phone number and no email. A kid's sign-in on a device that is not their registered one needs a one-time 6-digit code from the parent: sent to the parent's verified WhatsApp number, or shown in the parent's app by `device-code`. `register-session` checks the code, stores the device and the session id in `kid_sessions`, and signs the older device out. Until then the server gives the kid's session nothing but their own profile row.
+- `strong_session()` is the one SQL check for the two rules above. It is a restrictive policy on every table except a user's own `profiles` row and the public keys of `app_settings`, and the shared auth guard of the functions applies the same check.
+- Codes last 10 minutes, lock after 5 wrong tries, and are limited to 3 sends in 15 minutes and 10 a day per number. Sign-up, sign-in, password reset and code requests carry a Turnstile token and are rate limited. Answers never reveal whether an email, a username or a number is registered.
+- A password change or reset signs out every other session. A lost second step is reset by an admin with `reset-two-step` after an identity check; the reset is written to `audit_log` and the user is told by email.
+- WhatsApp codes go through one `CodeSender` interface with a Twilio Verify implementation and a mock. While the Twilio variables are missing, WhatsApp is not offered, and the authenticator app and the code shown in the parent's app keep every flow working.
+
+## Security rules
+
+- Treat every client as hostile. Each permission is enforced by RLS or by an Edge Function; the apps only hide what the server already refuses.
+- Every function: verify the session and the role through the shared guard, validate input with zod and refuse unknown fields, rate limit with `check_rate_limit()`, write privileged actions to `audit_log`, and answer with the shared error shape without internal details. The service role key exists only inside functions.
+- Take the caller's id from the session, never from the request body. Check ownership of every id that arrives (kid, family, class, attempt, attachment).
+- Never log or return passwords, codes, tokens, keys or full phone numbers. Show a number masked, like `+20 ••• ••• 4821`.
+- Webhooks are verified by signature and timestamp before anything is read from them.
+- Files: private buckets, type and size checked on the server, signed links that last 10 minutes at most.
+- Web panel: a nonce-based Content-Security-Policy, HSTS, no framing, no inline scripts, `noindex`, cookies `httpOnly`, `secure` and `sameSite=lax`, sign-out after 30 idle minutes.
+- Phone app: sessions in the keychain and keystore, only publishable keys in the bundle, Android backup off, deep links validated, WebViews load bundled content only with JavaScript messages checked.
+- Markdown and LaTeX are rendered as untrusted input: HTML is stripped and KaTeX runs with `trust` off.
+- Supply chain: frozen lockfile in CI, GitHub Actions pinned to commit SHAs with least permissions, `pnpm audit` clean of high findings, no new dependency without need.
+- Personal data is kept to the minimum a feature needs, and a kid's data is a username and a first name. No third-party trackers.
+- A new endpoint or table ships with abuse tests: the wrong role, another family's ids, a weak session, a repeated call and oversized input.
+
 ## Data model
 
 Table and column names are fixed so that work items fit together. Add columns when needed; do not rename.
@@ -57,7 +103,8 @@ Table and column names are fixed so that work items fit together. Add columns wh
 ```
 profiles(id = auth.users.id, role, display_name, username unique, parent_id, deactivated_at, created_at)
 consents(id, parent_id, kid_id, text_version, accepted_at)
-kid_sessions(kid_id pk, device_id, started_at)
+kid_sessions(kid_id pk, device_id, session_id, started_at)
+device_codes(id, kid_id, created_by, code_hash, expires_at, attempts, used_at, created_at)    rate_limits(key, window_start, count)
 classes(id, subject_id, name, teacher_id)            class_members(class_id, kid_id)
 subjects(id, slug, title, position, published)
 sections(id, subject_id, title, position, published)
@@ -76,33 +123,38 @@ push_tokens(user_id, token, platform, updated_at)    notification_prefs(user_id 
 plans, subscriptions, entitlements                    app_settings(key pk, value jsonb)
 audit_log(id, actor_id, action, entity, entity_id, data jsonb, created_at)
 views: v_lesson_grades(kid_id, lesson_id, best_quiz_pct, best_exam_pct, completed_at), v_section_progress
-sql helpers: is_admin(), is_editor(), is_parent_of(kid), teaches_kid(kid), can_access_lesson(user, lesson)
+sql helpers: is_admin(), is_editor(), is_parent_of(kid), teaches_kid(kid), can_access_lesson(user, lesson), strong_session(), check_rate_limit(key, max, window_s)
 ```
 
-Row-level security is on for every table and denies by default. A kid reads their own rows, a parent the rows of their kids, a teacher the rows of kids in their classes, an editor the content tables, an admin everything. `question_keys` is readable by editors and admins only.
+Row-level security is on for every table and denies by default. A kid reads their own rows, a parent the rows of their kids, a teacher the rows of kids in their classes, an editor the content tables, an admin everything. `question_keys` is readable by editors and admins only. `device_codes` and `rate_limits` are reached only by functions with the service role.
 
 ## Edge Functions
 
-`create-kid`, `update-kid`, `delete-kid`, `delete-family`, `invite-teacher`, `set-role`, `register-session`, `playback-token`, `mux-upload-url`, `mux-webhook`, `start-attempt`, `answer-question`, `submit-attempt`, `get-attempt-review`, `save-progress`, `attachment-url`, `send-notification`, `weekly-report`.
+`create-kid`, `update-kid`, `delete-kid`, `delete-family`, `invite-teacher`, `set-role`, `register-session`, `device-code`, `reset-two-step`, `playback-token`, `mux-upload-url`, `mux-webhook`, `start-attempt`, `answer-question`, `submit-attempt`, `get-attempt-review`, `save-progress`, `attachment-url`, `send-notification`, `weekly-report`, `health`.
 
 Every function checks the caller's role, validates input with zod, returns JSON `{ data }` or `{ error: { code, message } }`, and has Deno tests for the happy path, bad input and the wrong role.
 
 ## Environment variables
 
-`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `SENTRY_DSN`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `APP_NAME`, `APP_BUNDLE_ID`.
+`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `SENTRY_DSN`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `APP_NAME`, `APP_BUNDLE_ID`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`, `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_WEB_URL`.
 
 ## Design standard
 
-- Modern, calm and consistent. Every screen is designed, including its loading, empty and error states.
-- Colours: navy `#0F2542` for brand and headers, blue `#3498DB` for primary actions, light blue `#8FD0FF`, yellow `#FFC857` for highlights and rewards, mint `#6EE7B7` for success, red `#FF8585` for errors, slate neutrals. Font: Inter. Spacing on a 4-point grid. Radius 12 on cards and 10 on buttons. Tap targets at least 44 points. Contrast at WCAG AA.
-- Kid screens use large cards and progress rings, friendly without being childish: the kids are 13 to 16. Parent and teacher screens favour clear summaries and tables.
-- Light theme first, with tokens structured so a dark theme can follow.
-- Every control has an accessibility label, and text respects the device's font size setting.
+The full specification is `docs/DESIGN.md`. Read it before any screen or component. In short:
+
+- The look is a precise drawing instrument: navy ink on cool paper, fine lines, one brass accent, a lot of space. Elegant because nothing is extra; easy because each screen has one clear next step. Friendly without being childish: the kids are 13 to 16.
+- Colours: ink `#0F2542`, paper `#F5F7FA`, surface `#FFFFFF`, line `#DCE2EA`, brass `#C9A35B`, sky `#3498DB`, with the deeper shades for text on light surfaces in `docs/DESIGN.md`. Components use semantic tokens, never raw hex, so that a dark theme can follow.
+- Type: Jost for titles, numbers and buttons; Inter for reading and data. Sentence case everywhere, no all-caps labels.
+- Shape: a 4-point grid, hairlines in place of shadows, radius by size (inputs and buttons 14, cards 20, sheets 28), tap targets at least 44 points.
+- The signature is the arc: progress, timers and grades are drawn as a thin brass arc with a point at its end. It is the only decoration.
+- Every screen is designed in its loading, empty and error states, has an accessibility label on every control, respects the device font size, and meets WCAG AA contrast.
+- A screen is finished when it is in the gallery and its screenshot has been checked against `docs/DESIGN.md`.
 
 ## Definition of done
 
 - Lint, typecheck, unit tests and builds pass locally and in CI.
 - New tables come with RLS policies and pgTAP tests that prove who can and who cannot read and write.
-- New Edge Functions come with Deno tests. New screens come with tests of their logic.
+- New Edge Functions come with Deno tests, including the abuse cases of the security rules. New screens come with tests of their logic, a place in the gallery and a checked screenshot.
+- The architecture rules hold: no boundary violation, no data access in components, no rule written twice.
 - `docs/STATUS.md` is updated, and `docs/SETUP.md` when a human has something to set up.
 - The pull request description says what was built, which choices were made, how to test it, and what a human must still do.

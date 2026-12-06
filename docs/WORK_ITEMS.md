@@ -20,50 +20,69 @@ Wave 2. Depends on: W01.
 
 Build:
 - Migrations for every table, view and helper in the data model of `CLAUDE.md`, with enums, foreign keys, indexes and `updated_at` triggers where useful.
-- RLS policies for every table as the rules describe.
+- RLS policies for every table as the rules describe, with `strong_session()` as a restrictive policy on every table (see "Accounts and sign-in" in `CLAUDE.md`), `check_rate_limit()`, and the `device_codes` and `rate_limits` tables for functions only.
 - `seed.sql` for local use: subject Mathematics, one section, three lessons, a quiz and an exam with invented questions of the three types, and one demo user per role.
 - Generated database types in `packages/shared`, with a script to regenerate them.
-- pgTAP tests per role: a kid cannot read another kid's rows, a parent sees only their kids, a teacher only their classes, nobody but editors and admins reads `question_keys`, anonymous reads nothing.
+- pgTAP tests per role: a kid cannot read another kid's rows, a parent sees only their kids, a teacher only their classes, nobody but editors and admins reads `question_keys`, anonymous reads nothing. An adult session at `aal1` and a kid session that is not the registered one read nothing but their own profile row. Include a pgTAP helper that sets the user, `aal` and `session_id` of a test session.
 
 Done when: the `db` job resets the database and passes the pgTAP tests.
+
+## W26 Architecture and supply-chain guardrails
+
+Wave 2. Depends on: W01.
+
+Build:
+- ESLint rules that enforce the layers and feature boundaries of `CLAUDE.md` in both apps and in `packages/shared`, with a fixture that proves a violation fails.
+- The folder skeleton in both apps (`src/features`, `src/ui`, `src/lib`), one validated `env.ts` per app, the typed `AppError`, and the helper that reads `feature.<name>` switches.
+- `docs/ARCHITECTURE.md`: the folder map, the layers, and short recipes: add a feature, remove a feature, add a function, add a table, add an outside service. An ADR template in `docs/adr/` with the first records (the stack, two-step sign-in, no DRM at launch).
+- CI hardening: actions pinned to commit SHAs with least `permissions`, a frozen lockfile, `pnpm audit` failing on high severity with a reviewed allow-list, a CodeQL workflow, `.github/dependabot.yml`, pnpm `minimumReleaseAge` and a build-script allow-list.
+- `SECURITY.md` with how to report a vulnerability.
+
+Done when: CI is green with the new checks.
 
 ## W03 Accounts API
 
 Wave 3. Depends on: W02.
 
 Build:
-- Edge Functions `create-kid`, `update-kid` (name, password reset), `delete-kid`, `delete-family`, `invite-teacher`, `set-role`, `register-session`.
-- Shared function helpers: auth guard by role, zod validation, the JSON error shape, a simple rate limit, audit log writes.
-- Auth configuration in `supabase/config.toml`: email confirmation for parents, Apple and Google providers read from environment variables.
-- `create-kid` requires a consent record, enforces unique usernames and a password rule, and links the kid to the calling parent.
-- `register-session` records the kid's device and invalidates the previous one.
+- Edge Functions `create-kid`, `update-kid` (name, password reset), `delete-kid`, `delete-family`, `invite-teacher`, `set-role`, `register-session`, `device-code`, `reset-two-step`.
+- Shared function helpers: the auth guard (role and `strong_session()`), zod validation, the JSON error shape, the rate limit on `check_rate_limit()`, audit log writes, the validated `env.ts`, and the `CodeSender` interface with Twilio Verify and mock implementations.
+- The password policy in `packages/shared`, with tests.
+- Auth configuration in the Supabase config file: email confirmation by 6-digit code for parents, Apple and Google providers from environment variables, password minimum 10, refresh token rotation, phone MFA on the WhatsApp channel through Twilio Verify with fixed test numbers for local runs and CI, TOTP MFA, and CAPTCHA (Turnstile) from environment variables.
+- `create-kid` requires a consent record, enforces unique usernames and the password policy, and links the kid to the calling parent.
+- `device-code` gives a parent a one-time code for one of their kids and stores only its hash. `register-session` accepts the registered device at once; for a new device it needs a code, from `device-code` or sent to the parent's WhatsApp on request, then stores the device and the session id and signs the older session out.
+- `reset-two-step` lets an admin remove a user's second step, with an audit log entry and an email to the user.
 
-Done when: Deno tests cover the happy paths, bad input, the wrong role and a parent touching another family's kid.
+Done when: Deno tests cover the happy paths, bad input, the wrong role, a weak session, a parent touching another family's kid, and a wrong, expired, reused and over-tried code.
 
 ## W04 Phone app shell and sign-in
 
-Wave 3. Depends on: W01. Uses the function names of W03; mock them in tests.
+Wave 3. Depends on: W26. Uses the function names of W03; mock them in tests.
 
 Build:
-- Design tokens and a UI kit: Screen, Button, Input, Card, ListItem, ProgressRing, Badge, EmptyState, ErrorState, Toast, Skeleton.
-- Navigation with route groups `(auth)`, `(kid)`, `(parent)`, `(teacher)` and a redirect by role.
-- Screens: welcome, parent sign-up and sign-in (email, Apple, Google), email check notice, parent password reset, kid sign-in (username and password), teacher sign-in. Placeholder home per role.
+- Design tokens and the UI kit of `docs/DESIGN.md`: Screen, Text, Button, Input, PasswordInput (strength meter, show and hide), CodeInput, Card, Row, Arc, ConstructionLines, Badge, Segmented, Sheet, EmptyState, ErrorState, Toast, Skeleton. Jost, Inter and Lucide icons from npm packages.
+- `features/auth` as the first feature in the layout of `CLAUDE.md`.
+- Navigation with route groups `(auth)`, `(kid)`, `(parent)`, `(teacher)` and a redirect by role and by session strength.
+- Screens: welcome; parent sign-up (email and password, Apple, Google), email code, verify the WhatsApp number; sign-in with the second step (WhatsApp code or authenticator app) for parents and teachers; add an authenticator app; parent password reset; kid sign-in (username and password) followed by the code for a new device. Placeholder home per role.
 - Supabase client with secure session storage, TanStack Query provider, global error boundary, `strings.ts`.
 - Screenshots and recording blocked on every screen, with the iOS app-switcher blur.
+- A development gallery route that shows every kit component and every screen state with mock data, and a `screenshots` script that exports the app for the web and captures the gallery and the screens at 390 by 844 with Playwright. CI uploads the pictures as an artifact.
 
-Done when: logic and components are tested and the `mobile-bundle` job passes.
+Done when: logic and components are tested, the screenshots have been checked against `docs/DESIGN.md`, and the `mobile-bundle` job passes.
 
 ## W05 Web panel shell and sign-in
 
-Wave 3. Depends on: W02.
+Wave 3. Depends on: W02, W26.
 
 Build:
-- Supabase SSR auth, a sign-in page, and a set-password page for invited teachers.
-- Route guards: admins and editors reach the admin area, teachers the teacher area, everyone else is refused.
-- Layout with sidebar and header, and base components: DataTable, Form fields, Dialog, Toast, PageHeader, EmptyState.
+- Supabase SSR auth; a sign-in page with the second step (WhatsApp code or authenticator app); enrolment of the second step at a staff member's first sign-in; a set-password page for invited teachers with the password policy.
+- Route guards in middleware: an `aal2` session everywhere in the panel; admins and editors reach the admin area, teachers the teacher area, everyone else is refused. Sign-out after 30 idle minutes.
+- The tokens of `docs/DESIGN.md` in Tailwind, Jost and Inter from npm packages, a layout with the ink sidebar and a header, and base components: DataTable, Form fields, PasswordInput, CodeInput, Dialog, Toast, PageHeader, EmptyState.
+- Security headers with a nonce-based Content-Security-Policy, and `noindex`.
 - Placeholder pages for content, questions, people, classes and reports.
+- A `screenshots` script that captures the main pages with Playwright. CI uploads the pictures as an artifact.
 
-Done when: unit tests and a Playwright smoke flow (sign-in page, guarded redirect) pass, and `web-build` passes.
+Done when: unit tests and a Playwright smoke flow (sign-in page, guarded redirect) pass, the screenshots have been checked against `docs/DESIGN.md`, and `web-build` passes.
 
 ## W09 Marking engine
 
@@ -130,6 +149,19 @@ Build:
 
 Done when: Deno tests cover limits, timing, repeated calls and the wrong role.
 
+## W24 Sign-in hardening
+
+Wave 4. Depends on: W03, W04, W05.
+
+Build:
+- Turnstile on sign-up, sign-in, password reset and code requests: the widget on the web, and in the phone app a small page served by the web app and shown in a WebView. Off while the keys are missing.
+- A Security screen in the phone app and in the web panel: change the password (signs out the other sessions), change the WhatsApp number (needs the current second step), add or remove an authenticator app, sign out everywhere.
+- The flows tested end to end in the CI stack with the fixed test numbers and generated TOTP codes: sign-up to a strong session, sign-in with each second step, a kid on a new device, an admin reset.
+- Rate limits and the lock on every code and password endpoint, with tests that prove them, and messages that do not reveal whether an account exists.
+- `docs/SETUP.md`, in order: the Twilio Verify service, the WhatsApp sender and its approval by Meta, and the Supabase settings (phone MFA, leaked password protection, CAPTCHA).
+
+Done when: the flows pass in CI.
+
 ## W08 Lesson pages in the phone app
 
 Wave 5. Depends on: W04, W07, W11.
@@ -173,6 +205,7 @@ Wave 6. Depends on: W03, W13.
 
 Build:
 - List of kids; add a kid (consent screen, then `create-kid`), edit, reset password, remove.
+- For each kid, "Code for a new device": calls `device-code` and shows the code with the time it has left.
 - A page per kid: lessons, quiz and exam history with review, time spent.
 - Attachments for each kid.
 - Settings: notifications, legal links, delete the family account with a clear confirmation.
@@ -231,7 +264,7 @@ Done when: tests with mocked providers pass.
 Wave 6. Depends on: W05, W13.
 
 Build:
-- Users by role with search; user detail; deactivate and reactivate; resend a teacher invite; reset a kid's password.
+- Users by role with search; user detail; deactivate and reactivate; resend a teacher invite; reset a kid's password; reset a user's second step with `reset-two-step`.
 - Audit log viewer.
 - Reports with charts and CSV export: active kids over 7 and 30 days, completion by lesson, average exam grade by lesson, questions most often answered wrong.
 
@@ -242,11 +275,13 @@ Done when: tests pass.
 Wave 7. Depends on: all of waves 1 to 6.
 
 Build:
-- One device per kid, end to end: the older device is signed out.
-- Rate limits on account functions. Review of token lifetimes, storage policies and input validation.
-- A test that fails when a table has no RLS policy.
-- `pnpm audit` and the secrets scan clean. Security headers on the web panel.
-- Account deletion verified end to end. `docs/DATA_MAP.md`: what personal data is stored, where and why.
+- `docs/THREAT_MODEL.md`: what is worth stealing or breaking, who would try, and the threats for each part (phone app, web panel, functions, database, video, files, sign-in), each with its control and the test that proves it.
+- An abuse suite that runs in CI against the local stack: read and write another family's or class's rows by id; raise one's own role; read `question_keys` before submission; repeat `submit-attempt`; answer after the deadline; use a deactivated or signed-out session, an `aal1` adult session, and a kid session on a device that is not registered; send oversized and malformed input; forge a Mux webhook; upload a file type that is not allowed; guess codes past the limit.
+- A test that fails when a table has no RLS policy or lacks the `strong_session()` policy, and one that fails when a function skips the shared guard.
+- Review and fix: token lifetimes, storage policies, CORS, security headers, messages that leak details, logs that hold personal data. Scan the exported phone bundle and the web build for secrets.
+- Phone app: Android backup off, a warning on jailbroken and rooted devices, deep links validated, WebViews limited to bundled content. Check the official Expo module for app attestation (App Attest and Play Integrity) and wire it behind an environment variable if it is stable.
+- One device per kid, end to end: the older device is signed out. Account deletion verified end to end.
+- `pnpm audit`, CodeQL and the secrets scan clean. `docs/DATA_MAP.md`: what personal data is stored, where and why.
 
 Done when: the new tests pass and findings are fixed or listed.
 
@@ -259,6 +294,7 @@ Build:
 - Accessibility pass and performance pass on long lists.
 - Playwright flow for the admin: create a lesson, a question and a quiz. Maestro flow files for the phone app: sign in, watch, quiz, exam.
 - Flaky tests fixed; a coverage report in CI.
+- The `health` function and `/api/health` on the web for an uptime monitor. `docs/OPERATIONS.md`: backups and a restore drill, what to do in an incident, key rotation, and how to turn a feature off.
 
 Done when: CI is green with the new flows.
 
@@ -273,6 +309,19 @@ Build:
 - `docs/RELEASE.md`: store checklist, privacy answers, review notes and demo accounts.
 
 Done when: CI is green and the two documents are complete.
+
+## W25 Design review and polish
+
+Wave 7. Depends on: all of waves 1 to 6.
+
+Build:
+- Run both `screenshots` scripts and look at every picture next to `docs/DESIGN.md`: space, type, colour, alignment, the states, one primary action per screen, and the words.
+- Fix every mismatch. The same component looks the same everywhere; one-off styles give way to the kit.
+- Check each flow for ease: taps to reach a lesson, form errors, empty and failed screens with a next step, large text, screen reader labels.
+- The arc, motion and haptics as specified, with Reduce Motion honoured.
+- `docs/DESIGN_REVIEW.md`: what was checked, what was fixed and what is left, with pictures of the main screens.
+
+Done when: CI is green and the review file is complete.
 
 ## W23 Integration sweep
 
