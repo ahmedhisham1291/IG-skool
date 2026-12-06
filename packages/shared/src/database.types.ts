@@ -192,6 +192,7 @@ export type Database = {
           answer: Json;
           answered_at: string;
           attempt_id: string;
+          feedback: string | null;
           is_correct: boolean | null;
           marks_awarded: number | null;
           question_id: string;
@@ -200,6 +201,7 @@ export type Database = {
           answer: Json;
           answered_at?: string;
           attempt_id: string;
+          feedback?: string | null;
           is_correct?: boolean | null;
           marks_awarded?: number | null;
           question_id: string;
@@ -208,6 +210,7 @@ export type Database = {
           answer?: Json;
           answered_at?: string;
           attempt_id?: string;
+          feedback?: string | null;
           is_correct?: boolean | null;
           marks_awarded?: number | null;
           question_id?: string;
@@ -1153,12 +1156,31 @@ export type Database = {
         };
         Returns: boolean;
       };
+      record_lesson_progress: {
+        Args: {
+          p_completed_at?: string;
+          p_kid: string;
+          p_lesson: string;
+          p_position_s?: number;
+          p_watched_pct?: number;
+          p_watched_s?: number;
+        };
+        Returns: Database['public']['Tables']['lesson_progress']['Row'];
+      };
       revoke_sessions: {
         Args: {
           p_keep?: string;
           p_user: string;
         };
         Returns: number;
+      };
+      score_attempt: {
+        Args: {
+          p_at?: string;
+          p_attempt: string;
+          p_close?: Database['public']['Enums']['attempt_status'];
+        };
+        Returns: Database['public']['Tables']['attempts']['Row'];
       };
       strong_session: {
         Args: never;

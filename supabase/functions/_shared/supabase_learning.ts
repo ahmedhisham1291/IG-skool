@@ -1,0 +1,240 @@
+// The real LearningStore on supabase-js with the service role.
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type {
+  Assessment,
+  AssessmentQuestion,
+  Attempt,
+  LearningStore,
+  LessonVideo,
+  Progress,
+  ProgressWrite,
+  QuestionKey,
+  StoredAnswer,
+} from './learning_ports.ts';
+
+const ASSESSMENT_COLUMNS =
+  'id, kind, lesson_id, section_id, title, time_limit_s, max_attempts, published';
+const ATTEMPT_COLUMNS =
+  'id, assessment_id, kid_id, status, started_at, deadline_at, submitted_at, score, max_score';
+const ANSWER_COLUMNS =
+  'attempt_id, question_id, answer, is_correct, marks_awarded, feedback, answered_at';
+const PROGRESS_COLUMNS =
+  'kid_id, lesson_id, watched_s, watched_pct, last_position_s, completed_at, updated_at';
+
+type Result<T> = { data: T; error: { message: string; code?: string } | null };
+
+function check<T>(result: Result<T>, what: string): T {
+  if (result.error) throw new Error(`${what}: ${result.error.message}`);
+  return result.data;
+}
+
+/** numeric columns arrive as numbers or strings; keep them numbers. */
+function num(value: unknown): number | null {
+  return value === null || value === undefined ? null : Number(value);
+}
+
+function toAttempt(row: Record<string, unknown>): Attempt {
+  return {
+    ...(row as unknown as Attempt),
+    score: num(row.score),
+    max_score: num(row.max_score),
+  };
+}
+
+function toProgress(row: Record<string, unknown>): Progress {
+  return {
+    ...(row as unknown as Progress),
+    watched_pct: Number(row.watched_pct),
+  };
+}
+
+interface QuestionJoin {
+  question_id: string;
+  position: number;
+  marks: number;
+  questions: Omit<AssessmentQuestion, 'question_id' | 'position' | 'marks'> | null;
+}
+
+export class SupabaseLearningStore implements LearningStore {
+  constructor(private readonly db: SupabaseClient) {}
+
+  async getAssessment(id: string): Promise<Assessment | null> {
+    const res = await this.db
+      .from('assessments')
+      .select(ASSESSMENT_COLUMNS)
+      .eq('id', id)
+      .maybeSingle();
+    return check(res, 'assessments.select') as Assessment | null;
+  }
+
+  async getLessonExam(lessonId: string): Promise<Assessment | null> {
+    const res = await this.db
+      .from('assessments')
+      .select(ASSESSMENT_COLUMNS)
+      .eq('lesson_id', lessonId)
+      .eq('kind', 'exam')
+      .eq('published', true)
+      .maybeSingle();
+    return check(res, 'assessments.exam') as Assessment | null;
+  }
+
+  async listQuestions(assessmentId: string): Promise<AssessmentQuestion[]> {
+    const res = await this.db
+      .from('assessment_questions')
+      .select(
+        'question_id, position, marks, questions (type, stem_md, options, calculator, image_path)',
+      )
+      .eq('assessment_id', assessmentId)
+      .order('position', { ascending: true })
+      .order('question_id', { ascending: true });
+    const rows = (check(res, 'assessment_questions.select') ?? []) as unknown as QuestionJoin[];
+    return rows.flatMap((r) =>
+      r.questions
+        ? [{ question_id: r.question_id, position: r.position, marks: r.marks, ...r.questions }]
+        : [],
+    );
+  }
+
+  async getKeys(questionIds: string[]): Promise<Map<string, QuestionKey>> {
+    if (questionIds.length === 0) return new Map();
+    const res = await this.db
+      .from('question_keys')
+      .select('question_id, answer_key, solution_md')
+      .in('question_id', questionIds);
+    const rows = (check(res, 'question_keys.select') ?? []) as QuestionKey[];
+    return new Map(rows.map((k) => [k.question_id, k]));
+  }
+
+  async canAccessLesson(userId: string, lessonId: string): Promise<boolean> {
+    const res = await this.db.rpc('can_access_lesson', { user: userId, lesson: lessonId });
+    return check(res, 'can_access_lesson') === true;
+  }
+
+  async teachesKid(teacherId: string, kidId: string): Promise<boolean> {
+    const res = await this.db
+      .from('class_members')
+      .select('class_id, classes!inner (teacher_id)')
+      .eq('kid_id', kidId)
+      .eq('classes.teacher_id', teacherId)
+      .limit(1);
+    return (check(res, 'class_members.teacher') ?? []).length > 0;
+  }
+
+  async getAttempt(id: string): Promise<Attempt | null> {
+    const res = await this.db.from('attempts').select(ATTEMPT_COLUMNS).eq('id', id).maybeSingle();
+    const row = check(res, 'attempts.select');
+    return row ? toAttempt(row) : null;
+  }
+
+  async openAttempt(assessmentId: string, kidId: string): Promise<Attempt | null> {
+    const res = await this.db
+      .from('attempts')
+      .select(ATTEMPT_COLUMNS)
+      .eq('assessment_id', assessmentId)
+      .eq('kid_id', kidId)
+      .eq('status', 'in_progress')
+      .maybeSingle();
+    const row = check(res, 'attempts.open');
+    return row ? toAttempt(row) : null;
+  }
+
+  async countAttempts(assessmentId: string, kidId: string): Promise<number> {
+    const res = await this.db
+      .from('attempts')
+      .select('id', { count: 'exact', head: true })
+      .eq('assessment_id', assessmentId)
+      .eq('kid_id', kidId);
+    if (res.error) throw new Error(`attempts.count: ${res.error.message}`);
+    return res.count ?? 0;
+  }
+
+  async hasSubmittedAttempt(assessmentId: string, kidId: string): Promise<boolean> {
+    const res = await this.db
+      .from('attempts')
+      .select('id')
+      .eq('assessment_id', assessmentId)
+      .eq('kid_id', kidId)
+      .eq('status', 'submitted')
+      .limit(1);
+    return (check(res, 'attempts.submitted') ?? []).length > 0;
+  }
+
+  async insertAttempt(
+    row: Pick<Attempt, 'assessment_id' | 'kid_id' | 'started_at' | 'deadline_at' | 'max_score'>,
+  ): Promise<Attempt | null> {
+    const res = await this.db.from('attempts').insert(row).select(ATTEMPT_COLUMNS).single();
+    if (res.error?.code === '23505') return null;
+    return toAttempt(check(res, 'attempts.insert') as Record<string, unknown>);
+  }
+
+  async listAnswers(attemptId: string): Promise<StoredAnswer[]> {
+    const res = await this.db
+      .from('attempt_answers')
+      .select(ANSWER_COLUMNS)
+      .eq('attempt_id', attemptId);
+    const rows = (check(res, 'attempt_answers.select') ?? []) as Record<string, unknown>[];
+    return rows.map((r) => ({
+      ...(r as unknown as StoredAnswer),
+      marks_awarded: num(r.marks_awarded),
+    }));
+  }
+
+  async insertAnswers(rows: StoredAnswer[]): Promise<void> {
+    if (rows.length === 0) return;
+    check(
+      await this.db
+        .from('attempt_answers')
+        .upsert(rows, { onConflict: 'attempt_id,question_id', ignoreDuplicates: true }),
+      'attempt_answers.insert',
+    );
+  }
+
+  async scoreAttempt(
+    id: string,
+    close: { status: 'submitted' | 'expired'; at: string | null } | null,
+  ): Promise<Attempt> {
+    const res = await this.db.rpc('score_attempt', {
+      p_attempt: id,
+      p_close: close?.status ?? null,
+      p_at: close?.at ?? null,
+    });
+    const row = check(res, 'score_attempt') as Record<string, unknown> | null;
+    if (!row?.id) throw new Error('score_attempt: no such attempt');
+    return toAttempt(row);
+  }
+
+  async getVideo(lessonId: string): Promise<LessonVideo | null> {
+    const res = await this.db
+      .from('lesson_videos')
+      .select('duration_s, status')
+      .eq('lesson_id', lessonId)
+      .maybeSingle();
+    const row = check(res, 'lesson_videos.select') as Record<string, unknown> | null;
+    return row
+      ? { status: row.status as LessonVideo['status'], duration_s: num(row.duration_s) }
+      : null;
+  }
+
+  async getProgress(kidId: string, lessonId: string): Promise<Progress | null> {
+    const res = await this.db
+      .from('lesson_progress')
+      .select(PROGRESS_COLUMNS)
+      .eq('kid_id', kidId)
+      .eq('lesson_id', lessonId)
+      .maybeSingle();
+    const row = check(res, 'lesson_progress.select');
+    return row ? toProgress(row) : null;
+  }
+
+  async recordProgress(write: ProgressWrite): Promise<Progress> {
+    const res = await this.db.rpc('record_lesson_progress', {
+      p_kid: write.kid_id,
+      p_lesson: write.lesson_id,
+      p_watched_s: write.watched_s ?? null,
+      p_watched_pct: write.watched_pct ?? null,
+      p_position_s: write.position_s ?? null,
+      p_completed_at: write.completed_at ?? null,
+    });
+    return toProgress(check(res, 'record_lesson_progress') as Record<string, unknown>);
+  }
+}

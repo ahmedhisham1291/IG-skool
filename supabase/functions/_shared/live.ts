@@ -3,6 +3,7 @@ import { codeSenderFromEnv } from './code_sender.ts';
 import { emailSenderFromEnv } from './email.ts';
 import { loadEnv } from './env.ts';
 import type { Deps } from './handler.ts';
+import { SupabaseLearningStore } from './supabase_learning.ts';
 import {
   serviceClient,
   SupabaseAuthAdmin,
@@ -18,6 +19,7 @@ export function liveDeps(): Deps {
   const db = serviceClient(env.supabaseUrl, env.serviceRoleKey);
   cached = {
     store: new SupabaseStore(db),
+    learning: new SupabaseLearningStore(db),
     auth: new SupabaseAuthAdmin(db),
     verifyToken: tokenVerifier(db),
     codeSender: codeSenderFromEnv(env.twilio),

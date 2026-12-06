@@ -1,0 +1,114 @@
+// The data the attempts and progress functions need (W11), as one small interface.
+// `supabase_learning.ts` implements it with the service role; `testing/fake_learning.ts` in memory.
+import type { AnswerInput, AttemptStatus } from '@ig-skool/shared';
+
+export type AssessmentKind = 'quiz' | 'exam';
+
+export interface Assessment {
+  id: string;
+  kind: AssessmentKind;
+  lesson_id: string | null;
+  section_id: string | null;
+  title: string;
+  time_limit_s: number | null;
+  max_attempts: number | null;
+  published: boolean;
+}
+
+/** A question of an assessment, with the marks it carries there. Holds no answer data. */
+export interface AssessmentQuestion {
+  question_id: string;
+  position: number;
+  marks: number;
+  type: 'mcq' | 'numeric' | 'exact';
+  stem_md: string;
+  options: unknown;
+  calculator: boolean;
+  image_path: string | null;
+}
+
+export interface QuestionKey {
+  question_id: string;
+  answer_key: unknown;
+  solution_md: string;
+}
+
+export interface Attempt {
+  id: string;
+  assessment_id: string;
+  kid_id: string;
+  status: AttemptStatus;
+  started_at: string;
+  deadline_at: string | null;
+  submitted_at: string | null;
+  score: number | null;
+  max_score: number | null;
+}
+
+export interface StoredAnswer {
+  attempt_id: string;
+  question_id: string;
+  answer: AnswerInput;
+  is_correct: boolean | null;
+  marks_awarded: number | null;
+  feedback: string | null;
+  answered_at: string;
+}
+
+export interface LessonVideo {
+  duration_s: number | null;
+  status: 'uploading' | 'ready' | 'errored';
+}
+
+export interface Progress {
+  kid_id: string;
+  lesson_id: string;
+  watched_s: number;
+  watched_pct: number;
+  last_position_s: number;
+  completed_at: string | null;
+  updated_at: string;
+}
+
+export interface ProgressWrite {
+  kid_id: string;
+  lesson_id: string;
+  watched_s?: number;
+  watched_pct?: number;
+  position_s?: number;
+  completed_at?: string;
+}
+
+export interface LearningStore {
+  getAssessment(id: string): Promise<Assessment | null>;
+  /** The published exam of a lesson, if any. */
+  getLessonExam(lessonId: string): Promise<Assessment | null>;
+  /** Questions in order of position. */
+  listQuestions(assessmentId: string): Promise<AssessmentQuestion[]>;
+  getKeys(questionIds: string[]): Promise<Map<string, QuestionKey>>;
+  /** can_access_lesson() in SQL. */
+  canAccessLesson(userId: string, lessonId: string): Promise<boolean>;
+  teachesKid(teacherId: string, kidId: string): Promise<boolean>;
+
+  getAttempt(id: string): Promise<Attempt | null>;
+  openAttempt(assessmentId: string, kidId: string): Promise<Attempt | null>;
+  countAttempts(assessmentId: string, kidId: string): Promise<number>;
+  hasSubmittedAttempt(assessmentId: string, kidId: string): Promise<boolean>;
+  /** Null when another open attempt exists (the one-open-attempt index refused it). */
+  insertAttempt(
+    row: Pick<Attempt, 'assessment_id' | 'kid_id' | 'started_at' | 'deadline_at' | 'max_score'>,
+  ): Promise<Attempt | null>;
+  listAnswers(attemptId: string): Promise<StoredAnswer[]>;
+  /** Inserts answers; an answer already stored for the question is kept as it is. */
+  insertAnswers(rows: StoredAnswer[]): Promise<void>;
+  /** score_attempt() in SQL: rescores an open attempt and, with `close`, closes it. */
+  scoreAttempt(
+    id: string,
+    close: { status: 'submitted' | 'expired'; at: string | null } | null,
+  ): Promise<Attempt>;
+
+  getVideo(lessonId: string): Promise<LessonVideo | null>;
+  getProgress(kidId: string, lessonId: string): Promise<Progress | null>;
+  /** record_lesson_progress() in SQL: never lowers progress, sets completion once. */
+  recordProgress(write: ProgressWrite): Promise<Progress>;
+}

@@ -1,0 +1,255 @@
+// In-memory LearningStore for the Deno tests: a live lesson with a 600-second video, a quiz of
+// two questions and an exam of three; a draft lesson with its own quiz; teacher teaches kid1.
+import type {
+  Assessment,
+  AssessmentQuestion,
+  Attempt,
+  LearningStore,
+  LessonVideo,
+  Progress,
+  ProgressWrite,
+  QuestionKey,
+  StoredAnswer,
+} from '../learning_ports.ts';
+import { IDS } from './fakes.ts';
+
+export const LEARN = {
+  lesson1: '50000000-0000-4000-8000-000000000001',
+  lesson2: '50000000-0000-4000-8000-000000000002',
+  quiz1: '50000000-0000-4000-8000-000000000011',
+  exam1: '50000000-0000-4000-8000-000000000012',
+  draftQuiz: '50000000-0000-4000-8000-000000000013',
+  sectionQuiz: '50000000-0000-4000-8000-000000000014',
+  hiddenExam: '50000000-0000-4000-8000-000000000015',
+  qMcq: '50000000-0000-4000-8000-000000000021',
+  qNum: '50000000-0000-4000-8000-000000000022',
+  qExact: '50000000-0000-4000-8000-000000000023',
+} as const;
+
+const OPTIONS = [
+  { id: 'a', text_md: '$3$' },
+  { id: 'b', text_md: '$4$' },
+];
+
+const QUESTIONS: Record<string, Omit<AssessmentQuestion, 'position' | 'marks'>> = {
+  [LEARN.qMcq]: {
+    question_id: LEARN.qMcq,
+    type: 'mcq',
+    stem_md: 'What is $2+2$?',
+    options: OPTIONS,
+    calculator: false,
+    image_path: null,
+  },
+  [LEARN.qNum]: {
+    question_id: LEARN.qNum,
+    type: 'numeric',
+    stem_md: 'Write $2/5$ as a decimal.',
+    options: null,
+    calculator: true,
+    image_path: null,
+  },
+  [LEARN.qExact]: {
+    question_id: LEARN.qExact,
+    type: 'exact',
+    stem_md: 'Area of a circle of radius 5, in terms of $\\pi$.',
+    options: null,
+    calculator: false,
+    image_path: null,
+  },
+};
+
+const KEYS: QuestionKey[] = [
+  { question_id: LEARN.qMcq, answer_key: { correct: 'b' }, solution_md: '$2+2=4$' },
+  { question_id: LEARN.qNum, answer_key: { value: 0.4 }, solution_md: '$2 \\div 5 = 0.4$' },
+  { question_id: LEARN.qExact, answer_key: { accepted: ['25pi'] }, solution_md: '$\\pi r^2$' },
+];
+
+function assessment(
+  id: string,
+  kind: 'quiz' | 'exam',
+  lesson: string | null,
+  extra: Partial<Assessment> = {},
+): Assessment {
+  return {
+    id,
+    kind,
+    lesson_id: lesson,
+    section_id: null,
+    title: `${kind} ${id.slice(-2)}`,
+    time_limit_s: kind === 'exam' ? 1200 : null,
+    max_attempts: kind === 'exam' ? 2 : null,
+    published: true,
+    ...extra,
+  };
+}
+
+let nextId = 0;
+function newId(): string {
+  nextId++;
+  return `60000000-0000-4000-8000-${String(nextId).padStart(12, '0')}`;
+}
+
+export class FakeLearning implements LearningStore {
+  assessments = new Map<string, Assessment>([
+    [LEARN.quiz1, assessment(LEARN.quiz1, 'quiz', LEARN.lesson1)],
+    [LEARN.exam1, assessment(LEARN.exam1, 'exam', LEARN.lesson1)],
+    [LEARN.draftQuiz, assessment(LEARN.draftQuiz, 'quiz', LEARN.lesson2)],
+    [LEARN.sectionQuiz, assessment(LEARN.sectionQuiz, 'quiz', null, { section_id: newId() })],
+    [LEARN.hiddenExam, assessment(LEARN.hiddenExam, 'exam', LEARN.lesson1, { published: false })],
+  ]);
+  links = new Map<string, { question_id: string; position: number; marks: number }[]>([
+    [
+      LEARN.quiz1,
+      [
+        { question_id: LEARN.qMcq, position: 1, marks: 1 },
+        { question_id: LEARN.qNum, position: 2, marks: 2 },
+      ],
+    ],
+    [
+      LEARN.exam1,
+      [
+        { question_id: LEARN.qMcq, position: 1, marks: 1 },
+        { question_id: LEARN.qNum, position: 2, marks: 2 },
+        { question_id: LEARN.qExact, position: 3, marks: 3 },
+      ],
+    ],
+    [LEARN.draftQuiz, [{ question_id: LEARN.qMcq, position: 1, marks: 1 }]],
+    [LEARN.hiddenExam, [{ question_id: LEARN.qMcq, position: 1, marks: 1 }]],
+  ]);
+  keys = new Map(KEYS.map((k) => [k.question_id, k]));
+  /** Lessons can_access_lesson() lets kids into: live lessons during the free period. */
+  accessible = new Set<string>([LEARN.lesson1]);
+  videos = new Map<string, LessonVideo>([
+    [LEARN.lesson1, { duration_s: 600, status: 'ready' }],
+    [LEARN.lesson2, { duration_s: 300, status: 'ready' }],
+  ]);
+  teaching = new Set<string>([`${IDS.teacher}:${IDS.kid1}`]);
+  attempts: Attempt[] = [];
+  answers: StoredAnswer[] = [];
+  progress = new Map<string, Progress>();
+
+  constructor(private readonly now: () => Date) {}
+
+  getAssessment(id: string) {
+    const a = this.assessments.get(id);
+    return Promise.resolve(a ? { ...a } : null);
+  }
+  getLessonExam(lessonId: string) {
+    const a = [...this.assessments.values()].find(
+      (x) => x.lesson_id === lessonId && x.kind === 'exam' && x.published,
+    );
+    return Promise.resolve(a ? { ...a } : null);
+  }
+  listQuestions(assessmentId: string) {
+    const rows = [...(this.links.get(assessmentId) ?? [])].sort((a, b) => a.position - b.position);
+    return Promise.resolve(rows.map((r) => ({ ...QUESTIONS[r.question_id]!, ...r })));
+  }
+  getKeys(questionIds: string[]) {
+    return Promise.resolve(
+      new Map(questionIds.flatMap((id) => (this.keys.has(id) ? [[id, this.keys.get(id)!]] : []))),
+    );
+  }
+  canAccessLesson(_userId: string, lessonId: string) {
+    return Promise.resolve(this.accessible.has(lessonId));
+  }
+  teachesKid(teacherId: string, kidId: string) {
+    return Promise.resolve(this.teaching.has(`${teacherId}:${kidId}`));
+  }
+
+  getAttempt(id: string) {
+    const a = this.attempts.find((x) => x.id === id);
+    return Promise.resolve(a ? { ...a } : null);
+  }
+  openAttempt(assessmentId: string, kidId: string) {
+    const a = this.attempts.find(
+      (x) => x.assessment_id === assessmentId && x.kid_id === kidId && x.status === 'in_progress',
+    );
+    return Promise.resolve(a ? { ...a } : null);
+  }
+  countAttempts(assessmentId: string, kidId: string) {
+    return Promise.resolve(
+      this.attempts.filter((x) => x.assessment_id === assessmentId && x.kid_id === kidId).length,
+    );
+  }
+  hasSubmittedAttempt(assessmentId: string, kidId: string) {
+    return Promise.resolve(
+      this.attempts.some(
+        (x) => x.assessment_id === assessmentId && x.kid_id === kidId && x.status === 'submitted',
+      ),
+    );
+  }
+  insertAttempt(
+    row: Pick<Attempt, 'assessment_id' | 'kid_id' | 'started_at' | 'deadline_at' | 'max_score'>,
+  ) {
+    // Like the one-open-attempt index: checked and inserted in one step.
+    const open = this.attempts.some(
+      (x) =>
+        x.assessment_id === row.assessment_id &&
+        x.kid_id === row.kid_id &&
+        x.status === 'in_progress',
+    );
+    if (open) return Promise.resolve(null);
+    const a: Attempt = {
+      ...row,
+      id: newId(),
+      status: 'in_progress',
+      submitted_at: null,
+      score: null,
+    };
+    this.attempts.push(a);
+    return Promise.resolve({ ...a });
+  }
+  listAnswers(attemptId: string) {
+    return Promise.resolve(
+      this.answers.filter((x) => x.attempt_id === attemptId).map((x) => ({ ...x })),
+    );
+  }
+  insertAnswers(rows: StoredAnswer[]) {
+    for (const r of rows) {
+      const exists = this.answers.some(
+        (x) => x.attempt_id === r.attempt_id && x.question_id === r.question_id,
+      );
+      if (!exists) this.answers.push({ ...r });
+    }
+    return Promise.resolve();
+  }
+  scoreAttempt(id: string, close: { status: 'submitted' | 'expired'; at: string | null } | null) {
+    const a = this.attempts.find((x) => x.id === id);
+    if (!a) return Promise.reject(new Error('score_attempt: no such attempt'));
+    if (a.status === 'in_progress') {
+      const sum = this.answers
+        .filter((x) => x.attempt_id === id)
+        .reduce((s, x) => s + (x.marks_awarded ?? 0), 0);
+      a.score = Math.min(sum, a.max_score ?? Infinity);
+      if (close) {
+        a.status = close.status;
+        a.submitted_at = close.at;
+      }
+    }
+    return Promise.resolve({ ...a });
+  }
+
+  getVideo(lessonId: string) {
+    const v = this.videos.get(lessonId);
+    return Promise.resolve(v ? { ...v } : null);
+  }
+  getProgress(kidId: string, lessonId: string) {
+    const p = this.progress.get(`${kidId}:${lessonId}`);
+    return Promise.resolve(p ? { ...p } : null);
+  }
+  recordProgress(w: ProgressWrite) {
+    const key = `${w.kid_id}:${w.lesson_id}`;
+    const old = this.progress.get(key);
+    const row: Progress = {
+      kid_id: w.kid_id,
+      lesson_id: w.lesson_id,
+      watched_s: Math.max(old?.watched_s ?? 0, w.watched_s ?? 0),
+      watched_pct: Math.max(old?.watched_pct ?? 0, w.watched_pct ?? 0),
+      last_position_s: w.position_s ?? old?.last_position_s ?? 0,
+      completed_at: old?.completed_at ?? w.completed_at ?? null,
+      updated_at: this.now().toISOString(),
+    };
+    this.progress.set(key, row);
+    return Promise.resolve({ ...row });
+  }
+}
