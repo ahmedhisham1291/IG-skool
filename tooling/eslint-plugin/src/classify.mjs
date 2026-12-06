@@ -26,14 +26,16 @@ export const FEATURE_PART_RANK = {
 export const FEATURE_PARTS = Object.keys(FEATURE_PART_RANK).filter((p) => p !== 'index');
 
 const SOURCE_EXT = /\.(?:[cm]?[jt]sx?)$/;
-const TEST_FILE = /(?:^|\/)(?:__tests__|__mocks__)\/|\.(?:test|spec)\.[cm]?[jt]sx?$/;
+// A test lives in a __tests__ or __mocks__ folder at any depth, or is named *.test.* / *.spec.*.
+const TEST_FOLDER = /(?:^|\/)(?:__tests__|__mocks__)\//;
+const TEST_NAME = /\.(?:test|spec)\.[cm]?[jt]sx?$/;
 
 export function toPosix(p) {
   return p.split(path.sep).join('/');
 }
 
 export function isTestFile(rel) {
-  return TEST_FILE.test(rel);
+  return TEST_FOLDER.test(rel) || TEST_NAME.test(rel);
 }
 
 function stripExt(rel) {

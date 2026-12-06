@@ -84,7 +84,7 @@ They run in `pnpm lint`, so the CI `checks` job fails on a violation. Test files
 - Install scripts run only for packages listed as `true` under `allowBuilds`; with `strictDepBuilds` any new package with a build script fails the install until someone reviews it and adds a line.
 - The `supply-chain` job checks that every GitHub Action is pinned to a full commit SHA (the tag goes in a comment) and runs `pnpm audit --audit-level high`. An advisory with no fix may go in `auditConfig.ignoreGhsas` with a comment giving the reason and the review date.
 - Workflows declare `permissions: contents: read` and widen it per job only when needed; checkouts do not keep credentials.
-- CodeQL scans JavaScript, TypeScript and the workflows on every pull request and weekly.
+- CodeQL scans JavaScript, TypeScript and the workflows on every pull request and weekly. A new high alert fails the `CodeQL` check: fix the code, never dismiss or exclude the alert. The code-scanning alerts API answers 403 in the agents' workspace, so read the findings from the check run's annotations: find the id with `gh api repos/ahmedhisham1291/ig-skool/commits/<sha>/check-runs --jq '.check_runs[] | "\(.id) \(.name) \(.conclusion)"'`, then `gh api repos/ahmedhisham1291/ig-skool/check-runs/<id>/annotations`.
 - Dependabot opens grouped updates weekly, at most 5 pull requests at a time, after a 3-day cooldown.
 
 ## Recipes
