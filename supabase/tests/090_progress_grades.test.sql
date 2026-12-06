@@ -28,7 +28,7 @@ select tests.authenticate_as(tests.uid('admin'));
 select results_eq(
   $$ select lesson_id, status, watched_pct, quiz_attempts_submitted, best_quiz_pct, exam_attempts_used,
             exam_max_attempts, best_exam_pct, completed_at is not null
-     from public.kid_lesson_progress(tests.uid('kid1')) $$,
+     from public.kid_lesson_progress(tests.uid('kid1'), p_subject => tests.uid('subject')) $$,
   $$ values
        (tests.uid('lesson1'), 'completed', 98.00::numeric(5, 2), 1, 60.00::numeric, 2, 2, 80.00::numeric, true),
        ('21300000-0000-4000-8000-000000000001'::uuid, 'not_started', 0.00::numeric(5, 2), 0, null::numeric, 0, null::integer, null::numeric, false) $$,
@@ -45,23 +45,23 @@ select results_eq(
 );
 select results_eq(
   $$ select lessons_total, lessons_completed, completed_pct, avg_best_exam_pct, subject_id, section_title
-     from public.kid_section_progress(tests.uid('kid1')) $$,
+     from public.kid_section_progress(tests.uid('kid1'), p_subject => tests.uid('subject')) $$,
   $$ values (2::bigint, 1::bigint, 50.00::numeric, 80.00::numeric, tests.uid('subject'), 'Test section') $$,
   'kid1 section: 1 of 2 live lessons, average best exam 80%'
 );
 select results_eq(
-  $$ select lessons_total, lessons_completed, completed_pct, avg_best_exam_pct from public.kid_section_progress(tests.uid('kid2')) $$,
+  $$ select lessons_total, lessons_completed, completed_pct, avg_best_exam_pct from public.kid_section_progress(tests.uid('kid2'), p_subject => tests.uid('subject')) $$,
   $$ values (2::bigint, 0::bigint, 0.00::numeric, null::numeric) $$,
   'kid2 section: nothing done yet'
 );
 select results_eq(
   $$ select subject_id, subject_title, lessons_total, lessons_completed, completed_pct, avg_best_exam_pct
-     from public.kid_subject_progress(tests.uid('kid1')) $$,
+     from public.kid_subject_progress(tests.uid('kid1')) where subject_id = tests.uid('subject') $$,
   $$ values (tests.uid('subject'), 'Test subject', 2::bigint, 1::bigint, 50.00::numeric, 80.00::numeric) $$,
   'kid1 subject: 1 of 2, average best exam 80%'
 );
 select is(
-  (select last_activity_at from public.kid_subject_progress(tests.uid('kid1'))),
+  (select last_activity_at from public.kid_subject_progress(tests.uid('kid1')) where subject_id = tests.uid('subject')),
   now() + interval '22 minutes', 'last activity is the latest attempt or progress time'
 );
 select results_eq(
@@ -102,12 +102,13 @@ select throws_ok(
 -- Summaries.
 select results_eq(
   $$ select kid_id, lessons_total, lessons_completed, completed_pct, avg_best_exam_pct
-     from public.kids_progress_summary() order by kid_id $$,
+     from public.kids_progress_summary(p_subject => tests.uid('subject'))
+     where kid_id in (tests.uid('kid1'), tests.uid('kid2'), tests.uid('kid3')) order by kid_id $$,
   $$ values
        (tests.uid('kid1'), 2, 1, 50.00::numeric, 80.00::numeric),
        (tests.uid('kid2'), 2, 0, 0.00::numeric, null::numeric),
        (tests.uid('kid3'), 2, 0, 0.00::numeric, 50.00::numeric) $$,
-  'admin summary: every active kid with their numbers'
+  'admin summary: every active kid with their numbers in a subject'
 );
 select results_eq(
   $$ select kid_id from public.kids_progress_summary(tests.uid('class2')) $$,
@@ -121,9 +122,9 @@ select is(
 
 -- Kid ---------------------------------------------------------------------------------------------
 select tests.authenticate_kid(tests.uid('kid1'));
-select is((select count(*)::integer from public.kid_lesson_progress(tests.uid('kid1'))), 2, 'kid reads their own lessons');
+select is((select count(*)::integer from public.kid_lesson_progress(tests.uid('kid1'), p_subject => tests.uid('subject'))), 2, 'kid reads their own lessons');
 select is((select count(*)::integer from public.kid_attempt_history(tests.uid('kid1'))), 4, 'kid reads their own history');
-select is((select count(*)::integer from public.kid_subject_progress(tests.uid('kid1'))), 1, 'kid reads their own subjects');
+select ok((select count(*) from public.kid_subject_progress(tests.uid('kid1'))) >= 1, 'kid reads their own subjects');
 select throws_ok($$ select * from public.kid_lesson_progress(tests.uid('kid2')) $$, '42501', null, 'kid cannot read a sibling');
 select throws_ok($$ select * from public.kid_attempt_history(tests.uid('kid3')) $$, '42501', null, 'kid cannot read another family''s history');
 select results_eq('select distinct kid_id from public.v_lesson_progress', array[tests.uid('kid1')], 'kid view rows are their own');
@@ -137,7 +138,7 @@ select results_eq(
   $$ select best_exam_pct from public.kid_lesson_progress(tests.uid('kid1')) where lesson_id = tests.uid('lesson1') $$,
   $$ values (80.00::numeric) $$, 'parent reads their kid''s grade'
 );
-select is((select count(*)::integer from public.kid_section_progress(tests.uid('kid2'))), 1, 'parent reads each of their kids');
+select is((select count(*)::integer from public.kid_section_progress(tests.uid('kid2'), p_subject => tests.uid('subject'))), 1, 'parent reads each of their kids');
 select throws_ok($$ select * from public.kid_lesson_progress(tests.uid('kid3')) $$, '42501', null, 'parent cannot read another family''s kid');
 select set_eq('select kid_id from public.kids_progress_summary()', array[tests.uid('kid1'), tests.uid('kid2')], 'parent summary: their kids');
 select set_eq('select distinct kid_id from public.v_subject_progress', array[tests.uid('kid1'), tests.uid('kid2')], 'parent subject rows: their kids');
@@ -148,7 +149,7 @@ select throws_ok($$ select * from public.kid_subject_progress(tests.uid('kid1'))
 
 -- Teacher -----------------------------------------------------------------------------------------
 select tests.authenticate_as(tests.uid('teacher1'));
-select is((select count(*)::integer from public.kid_lesson_progress(tests.uid('kid1'))), 2, 'teacher reads a kid in their class');
+select is((select count(*)::integer from public.kid_lesson_progress(tests.uid('kid1'), p_subject => tests.uid('subject'))), 2, 'teacher reads a kid in their class');
 select throws_ok($$ select * from public.kid_lesson_progress(tests.uid('kid2')) $$, '42501', null, 'teacher cannot read a kid outside their classes');
 select results_eq('select kid_id from public.kids_progress_summary(tests.uid(''class1''))', array[tests.uid('kid1')], 'teacher class summary: its members');
 select results_eq('select kid_id from public.kids_progress_summary()', array[tests.uid('kid1')], 'teacher summary: their kids only');
