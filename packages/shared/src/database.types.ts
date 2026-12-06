@@ -427,7 +427,8 @@ export type Database = {
       device_codes: {
         Row: {
           attempts: number;
-          code_hash: string;
+          channel: string;
+          code_hash: string | null;
           created_at: string;
           created_by: string;
           expires_at: string;
@@ -437,7 +438,8 @@ export type Database = {
         };
         Insert: {
           attempts?: number;
-          code_hash: string;
+          channel?: string;
+          code_hash?: string | null;
           created_at?: string;
           created_by: string;
           expires_at?: string;
@@ -447,7 +449,8 @@ export type Database = {
         };
         Update: {
           attempts?: number;
-          code_hash?: string;
+          channel?: string;
+          code_hash?: string | null;
           created_at?: string;
           created_by?: string;
           expires_at?: string;
@@ -1149,6 +1152,13 @@ export type Database = {
           lesson: string;
         };
         Returns: boolean;
+      };
+      revoke_sessions: {
+        Args: {
+          p_keep?: string;
+          p_user: string;
+        };
+        Returns: number;
       };
       strong_session: {
         Args: never;
