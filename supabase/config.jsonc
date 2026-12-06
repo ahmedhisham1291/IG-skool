@@ -502,11 +502,14 @@
   },
 
   // Per-function settings. mux-webhook is called by Mux, which signs its requests instead of
-  // sending a user's JWT; the function verifies that signature itself.
+  // sending a user's JWT; the function verifies that signature itself. The scheduled functions
+  // take the cron secret instead (functions/_shared/scheduled.ts).
   "functions": {
     "mux-webhook": {
       "verify_jwt": false
-    }
+    },
+    "send-notification": { "verify_jwt": false },
+    "weekly-report": { "verify_jwt": false },
   },
 
   "analytics": {
