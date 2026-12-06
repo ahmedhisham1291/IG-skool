@@ -13,7 +13,11 @@ select has_column('public', 'lesson_videos', 'next_upload_id', 'lesson_videos.ne
 select has_column('public', 'lesson_videos', 'next_asset_id', 'lesson_videos.next_asset_id');
 select has_column('public', 'lesson_videos', 'next_status', 'lesson_videos.next_status');
 select has_column('public', 'lesson_videos', 'next_error_message', 'lesson_videos.next_error_message');
-select col_default_is('public', 'lesson_videos', 'text_tracks', '''[]''::jsonb', 'text_tracks starts empty');
+select is(
+  (select column_default from information_schema.columns
+   where table_schema = 'public' and table_name = 'lesson_videos' and column_name = 'text_tracks'),
+  '''[]''::jsonb', 'text_tracks starts empty'
+);
 
 select throws_ok(
   $$ update public.lesson_videos set next_upload_id = 'up9', next_status = 'ready' where lesson_id = tests.uid('lesson1') $$,
