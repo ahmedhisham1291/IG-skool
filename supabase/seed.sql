@@ -1,0 +1,1 @@
+-- Local seed data. Filled in by W02 (demo content and one demo user per role).
