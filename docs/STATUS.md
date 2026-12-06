@@ -4,7 +4,7 @@ One row per work item in `docs/WORK_ITEMS.md`. Update your row in your pull requ
 
 | ID | Work item | Wave | Status | Pull request | Notes |
 | --- | --- | --- | --- | --- | --- |
-| W01 | Repository, tooling and CI | 1 | not started | | |
+| W01 | Repository, tooling and CI | 1 | merged | [#1](https://github.com/ahmedhisham1291/ig-skool/pull/1) | CI jobs: checks, web-build, mobile-bundle, db, functions, secrets |
 | W02 | Database schema, access rules and seed | 2 | not started | | |
 | W03 | Accounts API | 3 | not started | | |
 | W04 | Phone app shell and sign-in | 3 | not started | | |
