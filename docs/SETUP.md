@@ -69,6 +69,19 @@ Until all five `MUX_*` secrets are set, `playback-token`, `mux-upload-url` and `
 
 Videos are created with a **signed** playback policy only, so a stream needs a token from `playback-token` (2 hours). No DRM. Caption files go to the private `captions` Storage bucket (created by the migration); Mux fetches them through a 10-minute signed link.
 
+## Notifications and the weekly report (W18)
+
+Inbox rows are written as soon as the schedule below runs; pushes and emails need their keys. Each part is off while its values are missing.
+
+1. Push: in the Expo account, turn on enhanced push security (Project settings, Credentials) and create an access token. Set it as the Edge Function secret `EXPO_ACCESS_TOKEN`. Without it no push is sent. Upload the Apple push key (APNs) and the Firebase (FCM v1) credentials to EAS, or Expo cannot deliver to the phones.
+2. Email: `RESEND_API_KEY` and `EMAIL_FROM` (see above) also send the weekly report to parents.
+3. Scheduler secret: make a long random value (for example `openssl rand -hex 32`). Set it as the Edge Function secret `CRON_SECRET`, and store the same value in Vault, with the project address, in the SQL editor:
+   `select vault.create_secret('<the value>', 'cron_secret'); select vault.create_secret('https://<project ref>.supabase.co', 'project_url');`
+   Until both Vault secrets exist the schedules call nothing; until `CRON_SECRET` is set the functions refuse every call.
+4. Deploy `send-notification` and `weekly-report` with JWT verification off (`supabase/config.jsonc` says so; with the CLI, `supabase functions deploy send-notification --no-verify-jwt`, the same for `weekly-report`). They check the scheduler secret themselves.
+5. The migration enables `pg_cron` and `pg_net` and creates two jobs (Integrations, Cron): `send-notification` every minute (it calls the function only when there is work) and `weekly-report` every 10 minutes on Sundays from 15:00 to 18:59 UTC; the function works only from 18:00 to 20:59 Cairo time, so summer time needs no change. To test the report by hand: `select net.http_post(url := '<project url>/functions/v1/weekly-report', headers := jsonb_build_object('authorization', 'Bearer <cron secret>', 'content-type', 'application/json'), body := '{"force": true}'::jsonb);` (each parent still gets one report per week).
+6. Note that `pg_net` keeps the request, with the secret header, in `net.http_request_queue` for a short time; only database roles that can log in can read it.
+
 ## Repository settings (optional)
 
 - Branch protection on `main` that requires the CI jobs `checks`, `web-build`, `mobile-bundle`, `db`, `functions`, `secrets` and `supply-chain`, and the `CodeQL` checks. Agents do not change repository settings.
