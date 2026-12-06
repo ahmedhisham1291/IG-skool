@@ -27,6 +27,18 @@ Accounts, keys and settings that coding agents cannot create. Each feature is sw
 
 Also choose the final app name and bundle identifier (`APP_NAME`, `APP_BUNDLE_ID`); "IG Skool" and `com.igskool.app` are working values.
 
+## Sign-in settings (W03)
+
+`supabase/config.jsonc` holds the auth settings for the local stack and CI. On the hosted project, set the same in the dashboard (Authentication) or with `supabase config push`, and then:
+
+1. Email: confirmations on, with the 6-digit code templates in `supabase/templates/` (`confirmation.html`, `recovery.html`); minimum password length 10; refresh token rotation on; turn on leaked password protection (Pro plan).
+2. Phone MFA and TOTP MFA: enroll and verify on (phone MFA is a paid add-on on the hosted plan). SMS provider: Twilio Verify with the `TWILIO_*` values, and a WhatsApp sender connected to the Verify service. In `config.jsonc` this is `SUPABASE_AUTH_SMS_TWILIO_VERIFY_ENABLED=true`.
+3. Do not enable the `send_sms` hook on the hosted project. It points at `local_dev.send_sms`, which exists only on the local stack (a seed file) and keeps codes for the test numbers +1 555 555 0100 to 0109. When running locally with real Twilio, set `SUPABASE_AUTH_HOOK_SEND_SMS_ENABLED=false`.
+4. Apple and Google sign-in: create the keys, then set `SUPABASE_AUTH_EXTERNAL_APPLE_CLIENT_ID`, `SUPABASE_AUTH_EXTERNAL_APPLE_SECRET`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` and `SUPABASE_AUTH_EXTERNAL_APPLE_ENABLED=true`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_ENABLED=true`.
+5. CAPTCHA: with the Turnstile key, set `TURNSTILE_SECRET_KEY` and `SUPABASE_AUTH_CAPTCHA_ENABLED=true`.
+6. Site URL: the web panel address. Teacher invites from `invite-teacher` link there, so the web panel's set-password page must live under it.
+7. Edge Function secrets: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID` (for the kid's WhatsApp device code), `RESEND_API_KEY`, `EMAIL_FROM` (the email after `reset-two-step`). `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are set by Supabase.
+
 ## Repository settings (optional)
 
 - Branch protection on `main` that requires the CI jobs `checks`, `web-build`, `mobile-bundle`, `db`, `functions`, `secrets` and `supply-chain`, and the `CodeQL` checks. Agents do not change repository settings.

@@ -1,0 +1,106 @@
+// The frame of every function: method and size checks, the auth guard, the rate limit, input
+// validation, then the function's own logic, answering `{ data }` or `{ error: { code, message } }`.
+import type { z } from 'zod';
+import type { CodeSender } from './code_sender.ts';
+import type { EmailSender } from './email.ts';
+import { AppError, toErrorBody } from '@ig-skool/shared';
+import { authorize, bearerToken, type Caller, type GuardRule, resolveCaller } from './guard.ts';
+import type { AuthAdmin, Store, VerifyToken } from './ports.ts';
+import { enforceRateLimit, type Limit } from './rate_limit.ts';
+import { parseInput } from './validate.ts';
+
+export const MAX_BODY_BYTES = 16 * 1024;
+
+export interface Logger {
+  error(event: string, data?: Record<string, unknown>): void;
+}
+
+export interface Deps {
+  store: Store;
+  auth: AuthAdmin;
+  verifyToken: VerifyToken;
+  /** Null while Twilio is not set up: WhatsApp codes are then not offered. */
+  codeSender: CodeSender | null;
+  /** Null while Resend is not set up: emails are then skipped. */
+  email: EmailSender | null;
+  /** Server secret that keys the hashes of device codes. */
+  codeSecret: string;
+  appName: string;
+  now: () => Date;
+  log: Logger;
+}
+
+export interface Ctx extends Deps {
+  caller: Caller;
+}
+
+export interface FunctionSpec<S extends z.ZodType, O> {
+  name: string;
+  guard: GuardRule;
+  input: S;
+  /** Calls per caller, on top of any limit inside the logic. */
+  rateLimit: readonly Limit[];
+  run(ctx: Ctx, input: z.infer<S>): Promise<O>;
+}
+
+const CORS_HEADERS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-headers': 'authorization, x-client-info, apikey, content-type',
+  'access-control-allow-methods': 'POST, OPTIONS',
+};
+
+export function json(status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      ...CORS_HEADERS,
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+    },
+  });
+}
+
+/** The failure answer: an AppError keeps its code; anything else is `internal` without details. */
+export function errorResponse(error: unknown): Response {
+  return json(error instanceof AppError ? error.status : 500, toErrorBody(error));
+}
+
+async function readJson(req: Request): Promise<unknown> {
+  const declared = Number(req.headers.get('content-length') ?? '0');
+  if (declared > MAX_BODY_BYTES) throw new AppError('bad_request', 'The body is too large.');
+  const bytes = new Uint8Array(await req.arrayBuffer());
+  if (bytes.byteLength > MAX_BODY_BYTES)
+    throw new AppError('bad_request', 'The body is too large.');
+  if (bytes.byteLength === 0) return {};
+  try {
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    throw new AppError('bad_request', 'The body is not valid JSON.');
+  }
+}
+
+export function createHandler<S extends z.ZodType, O>(
+  spec: FunctionSpec<S, O>,
+  getDeps: () => Deps,
+): (req: Request) => Promise<Response> {
+  return async (req) => {
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
+    let deps: Deps | null = null;
+    try {
+      if (req.method !== 'POST') throw new AppError('bad_request', 'Use POST.');
+      deps = getDeps();
+      const caller = await resolveCaller(bearerToken(req), deps.verifyToken, deps.store);
+      authorize(caller, spec.guard);
+      await enforceRateLimit(deps.store, `fn:${spec.name}:${caller.id}`, spec.rateLimit);
+      const input = parseInput(spec.input, await readJson(req));
+      const data = await spec.run({ ...deps, caller }, input);
+      return json(200, { data });
+    } catch (error) {
+      if (!(error instanceof AppError)) {
+        const message = error instanceof Error ? error.message : String(error);
+        (deps?.log ?? console).error(`${spec.name}.failed`, { message });
+      }
+      return errorResponse(error);
+    }
+  };
+}

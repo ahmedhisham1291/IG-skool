@@ -1,0 +1,119 @@
+import assert from 'node:assert/strict';
+import { abuseTests } from '../_shared/testing/abuse.ts';
+import { call, IDS, setup } from '../_shared/testing/fakes.ts';
+import { MAX_KIDS, spec } from './logic.ts';
+
+const body = {
+  first_name: 'Sara',
+  username: 'Sara_K',
+  password: 'maple river 2026',
+  consent_text_version: 'v1',
+};
+
+abuseTests({
+  spec,
+  body,
+  goodToken: 'parent1:aal2',
+  weakToken: 'parent1:aal1',
+  wrongRoleTokens: ['admin:aal2', 'teacher:aal2', 'editor:aal2', `kid1:aal2`],
+});
+
+Deno.test('create-kid: makes the kid, links it to the parent and stores the consent', async () => {
+  const env = setup();
+  const res = await call(spec, env, 'parent1:aal2', body);
+  assert.equal(res.status, 200);
+  const kid = res.body.data?.kid as { id: string; username: string; first_name: string };
+  assert.deepEqual(
+    { username: kid.username, first_name: kid.first_name },
+    { username: 'sara_k', first_name: 'Sara' },
+  );
+  assert.equal(env.world.emails.get(kid.id), 'sara_k@kids.igskool.invalid');
+  assert.deepEqual(env.world.appMetadata.get(kid.id), {
+    role: 'kid',
+    username: 'sara_k',
+    parent_id: IDS.parent1,
+    display_name: 'Sara',
+  });
+  const profile = env.world.profiles.get(kid.id);
+  assert.equal(profile?.role, 'kid');
+  assert.equal(profile?.parent_id, IDS.parent1);
+  assert.deepEqual(
+    env.world.consents.map((c) => [c.parent_id, c.kid_id, c.text_version]),
+    [[IDS.parent1, kid.id, 'v1']],
+  );
+  const entry = env.world.auditLog[0];
+  assert.equal(entry?.action, 'kid.create');
+  assert.ok(!JSON.stringify(env.world.auditLog).includes(body.password));
+});
+
+Deno.test('create-kid: needs the consent', async () => {
+  const env = setup();
+  const res = await call(spec, env, 'parent1:aal2', { ...body, consent_text_version: '  ' });
+  assert.equal(res.body.error?.code, 'consent_required');
+  const missing = await call(spec, env, 'parent1:aal2', {
+    ...body,
+    consent_text_version: undefined,
+  });
+  assert.equal(missing.body.error?.code, 'bad_request');
+  assert.equal(env.world.profiles.size, 8);
+});
+
+Deno.test('create-kid: refuses a taken username, also on a repeated call', async () => {
+  const env = setup();
+  assert.equal(
+    (await call(spec, env, 'parent1:aal2', { ...body, username: 'kid_three' })).body.error?.code,
+    'username_taken',
+  );
+  assert.equal((await call(spec, env, 'parent1:aal2', body)).status, 200);
+  const again = await call(spec, env, 'parent1:aal2', body);
+  assert.equal(again.status, 409);
+  assert.equal(again.body.error?.code, 'username_taken');
+  assert.equal(env.world.consents.length, 1);
+});
+
+Deno.test('create-kid: applies the password policy', async () => {
+  const env = setup();
+  for (const password of ['Zq9!x', 'my name is sara!', 'i am sara_k here']) {
+    const res = await call(spec, env, 'parent1:aal2', { ...body, password });
+    assert.equal(res.body.error?.code, 'password_weak', password);
+    assert.ok(!res.body.error?.message.includes(password));
+  }
+  assert.equal(env.world.profiles.size, 8);
+});
+
+Deno.test('create-kid: refuses bad usernames and names', async () => {
+  const env = setup();
+  assert.equal(
+    (await call(spec, env, 'parent1:aal2', { ...body, username: 'a!' })).body.error?.code,
+    'bad_request',
+  );
+  assert.equal(
+    (await call(spec, env, 'parent1:aal2', { ...body, first_name: '<script>' })).body.error?.code,
+    'bad_request',
+  );
+});
+
+Deno.test('create-kid: caps the kids of a family', async () => {
+  const env = setup();
+  for (let i = 0; i < MAX_KIDS - 2; i++) {
+    assert.equal(
+      (await call(spec, env, 'parent1:aal2', { ...body, username: `sara_${i}` })).status,
+      200,
+    );
+  }
+  const res = await call(spec, env, 'parent1:aal2', { ...body, username: 'sara_last' });
+  assert.equal(res.body.error?.code, 'conflict');
+});
+
+Deno.test('create-kid: removes the kid when the consent cannot be stored', async () => {
+  const env = setup();
+  env.world.insertConsent = () => Promise.reject(new Error('db down'));
+  const res = await call(spec, env, 'parent1:aal2', body);
+  assert.equal(res.status, 500);
+  assert.deepEqual(res.body.error, { code: 'internal', message: 'internal' });
+  assert.equal(
+    [...env.world.profiles.values()].some((p) => p.username === 'sara_k'),
+    false,
+  );
+  assert.equal(env.errors[0]?.event, 'create-kid.failed');
+});

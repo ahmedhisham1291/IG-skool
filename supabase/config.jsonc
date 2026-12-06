@@ -79,7 +79,7 @@
       "enabled": true,
       // Specifies an ordered list of seed files to load during db reset.
       // Supports glob patterns relative to supabase directory: "./seeds/*.sql"
-      "sql_paths": ["./seed.sql"]
+      "sql_paths": ["./seed.sql", "./seeds/local_auth_hooks.sql"]
     },
 
     "network_restrictions": {
@@ -209,7 +209,7 @@
     // Allow/disallow testing manual linking of accounts
     "enable_manual_linking": false,
     // Passwords shorter than this value will be rejected as weak. Minimum 6, recommended 8 or more.
-    "minimum_password_length": 6,
+    "minimum_password_length": 10,
     // Passwords that do not meet the following requirements will be rejected as weak. Supported values
     // are: `letters_digits`, `lower_upper_letters_digits`, `lower_upper_letters_digits_symbols`
     "password_requirements": "",
@@ -244,11 +244,13 @@
     },
 
     // Configure one of the supported captcha providers: `hcaptcha`, `turnstile`.
-    // "captcha": {
-    //   "enabled": true,
-    //   "provider": "hcaptcha",
-    //   "secret": ""
-    // },
+    // Cloudflare Turnstile. Off until the key exists: set TURNSTILE_SECRET_KEY and
+    // SUPABASE_AUTH_CAPTCHA_ENABLED=true (see docs/SETUP.md).
+    "captcha": {
+      "enabled": false,
+      "provider": "turnstile",
+      "secret": "env(TURNSTILE_SECRET_KEY)"
+    },
 
     "email": {
       // Allow/disallow the email provider. When false, users can't sign up or sign in with email.
@@ -258,9 +260,9 @@
       // addresses. If disabled, only the new email is required to confirm.
       "double_confirm_changes": true,
       // If enabled, users need to confirm their email address before signing in.
-      "enable_confirmations": false,
+      "enable_confirmations": true,
       // If enabled, users will need to reauthenticate or have logged in recently to change their password.
-      "secure_password_change": false,
+      "secure_password_change": true,
       // If enabled, users will need to provide their current password to change their password, unless
       // they signed in with a one-time password, magic link, or recovery link.
       // "require_current_password": true,
@@ -282,13 +284,17 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
+      // Parents confirm their email and reset their password with the 6-digit code ({{ .Token }}).
+      "template": {
+        "confirmation": {
+          "subject": "Your confirmation code",
+          "content_path": "./supabase/templates/confirmation.html"
+        },
+        "recovery": {
+          "subject": "Your password reset code",
+          "content_path": "./supabase/templates/recovery.html"
+        }
+      },
 
       // Uncomment to customize notification email template
       // "notification": {
@@ -324,6 +330,15 @@
         "message_service_sid": "",
         // DO NOT commit your Twilio auth token to git. Use environment variable substitution instead:
         "auth_token": "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+      },
+      // Twilio Verify sends the WhatsApp codes of phone MFA. Off until the account exists: set the
+      // TWILIO_* variables and SUPABASE_AUTH_SMS_TWILIO_VERIFY_ENABLED=true, and switch the local
+      // send_sms hook off with SUPABASE_AUTH_HOOK_SEND_SMS_ENABLED=false (see docs/SETUP.md).
+      "twilio_verify": {
+        "enabled": false,
+        "account_sid": "env(TWILIO_ACCOUNT_SID)",
+        "message_service_sid": "env(TWILIO_VERIFY_SERVICE_SID)",
+        "auth_token": "env(TWILIO_AUTH_TOKEN)"
       }
     },
 
@@ -334,6 +349,15 @@
     //   // Force log out if the user has been inactive longer than the specified duration.
     //   "inactivity_timeout": "8h"
     // },
+
+    // Local runs and CI: phone MFA codes go to local_dev.sms_outbox for the fixed test numbers
+    // +1 555 555 0100 to 0109 (supabase/seeds/local_auth_hooks.sql). Never enable it on the hosted project.
+    "hook": {
+      "send_sms": {
+        "enabled": true,
+        "uri": "pg-functions://postgres/local_dev/send_sms"
+      }
+    },
 
     // This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
     // "hook": {
@@ -355,16 +379,17 @@
 
       // Control MFA via App Authenticator (TOTP)
       "totp": {
-        "enroll_enabled": false,
-        "verify_enabled": false
+        "enroll_enabled": true,
+        "verify_enabled": true
       },
 
       // Configure MFA via Phone Messaging
+      // Sent on the `whatsapp` channel (the client passes channel: "whatsapp" to the challenge).
       "phone": {
-        "enroll_enabled": false,
-        "verify_enabled": false,
+        "enroll_enabled": true,
+        "verify_enabled": true,
         "otp_length": 6,
-        "template": "Your code is {{ .Code }}",
+        "template": "Your IG Skool code is {{ .Code }}. It works for 10 minutes.",
         "max_frequency": "5s"
       },
 
@@ -379,9 +404,11 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
+      // Apple and Google sign-in for parents. Off until the keys exist: set the variables and
+      // SUPABASE_AUTH_EXTERNAL_APPLE_ENABLED=true or SUPABASE_AUTH_EXTERNAL_GOOGLE_ENABLED=true.
       "apple": {
         "enabled": false,
-        "client_id": "",
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_APPLE_CLIENT_ID)",
         // DO NOT commit your OAuth provider secret to git. Use environment variable substitution instead:
         "secret": "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)",
         // Overrides the default auth callback URL derived from auth.external_url.
@@ -392,6 +419,15 @@
         // If enabled, the nonce check will be skipped. Required for local sign in with Google auth.
         "skip_nonce_check": false,
         // If enabled, it will allow the user to successfully authenticate when the provider does not return an email address.
+        "email_optional": false
+      },
+      "google": {
+        "enabled": false,
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
+        "redirect_uri": "",
+        "url": "",
+        "skip_nonce_check": false,
         "email_optional": false
       }
     },
