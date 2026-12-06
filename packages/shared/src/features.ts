@@ -1,0 +1,57 @@
+// Feature switches (CLAUDE.md, "Architecture rules"): `app_settings` keys named
+// `feature.<name>` with a JSON boolean value. This is the one typed helper that reads them.
+// A switch that is missing or not a boolean takes its default from the registry below.
+
+/**
+ * Every switch the apps know, with its default. Add a line here when a feature gets a switch;
+ * remove it with the feature.
+ */
+export const FEATURE_DEFAULTS = {
+  whatsapp_codes: false,
+  attachments: true,
+  notifications: true,
+  weekly_email: false,
+  teacher_mode: true,
+} as const satisfies Record<string, boolean>;
+
+export type FeatureName = keyof typeof FEATURE_DEFAULTS;
+export type FeatureSwitches = Readonly<Record<FeatureName, boolean>>;
+
+const PREFIX = 'feature.';
+
+export function featureKey(name: FeatureName): `feature.${FeatureName}` {
+  return `${PREFIX}${name}`;
+}
+
+function isFeatureName(value: string): value is FeatureName {
+  return Object.prototype.hasOwnProperty.call(FEATURE_DEFAULTS, value);
+}
+
+/** One row of `app_settings` as the client reads it. */
+export interface AppSettingRow {
+  key: string;
+  value: unknown;
+}
+
+/** Build the switches from `app_settings` rows. Other keys and unknown features are ignored. */
+export function readFeatureSwitches(rows: readonly AppSettingRow[]): FeatureSwitches {
+  const switches: Record<FeatureName, boolean> = { ...FEATURE_DEFAULTS };
+  for (const { key, value } of rows) {
+    if (!key.startsWith(PREFIX)) continue;
+    const name = key.slice(PREFIX.length);
+    if (isFeatureName(name) && typeof value === 'boolean') switches[name] = value;
+  }
+  return switches;
+}
+
+/**
+ * Whether a feature is on. Pass `requires: false` when the app's env.ts says the outside
+ * service behind it is not configured: a feature without its keys is off whatever the switch.
+ */
+export function isFeatureOn(
+  switches: FeatureSwitches,
+  name: FeatureName,
+  options: { requires?: boolean } = {},
+): boolean {
+  return switches[name] && options.requires !== false;
+}

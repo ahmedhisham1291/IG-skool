@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { strings } from '@/strings';
-import { colors, radius, space } from '@/theme';
+import { colors, radius, space } from '@/ui/theme';
 
 export default function HomeScreen() {
   return (

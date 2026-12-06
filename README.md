@@ -12,6 +12,9 @@ Rules for contributors and coding agents are in [`CLAUDE.md`](CLAUDE.md). Work i
 | `apps/web` | Web panel: Next.js App Router, Tailwind CSS, shadcn/ui. Vitest. |
 | `packages/shared` | Pure TypeScript shared by the apps and the Edge Functions. Vitest. |
 | `supabase` | Supabase CLI config, SQL migrations, `seed.sql`, Edge Functions (Deno) and pgTAP tests. |
+| `tooling/eslint-plugin` | Local ESLint rules for the layers and feature boundaries. |
+
+How the code is organised, and recipes for common changes, are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). To report a vulnerability, see [`SECURITY.md`](SECURITY.md).
 
 ## Run it on a Mac
 
@@ -68,4 +71,4 @@ supabase test db                        # pgTAP, needs the local stack
 pnpm format      # fix formatting
 ```
 
-CI jobs: `checks` (install, lint, typecheck, unit tests), `web-build`, `mobile-bundle`, `db` (Supabase start, `db reset`, `test db`), `functions` (`deno lint`, `deno test`) and `secrets` (gitleaks).
+CI jobs: `checks` (install, lint, typecheck, unit tests), `web-build`, `mobile-bundle`, `db` (Supabase start, `db reset`, `test db`), `functions` (`deno lint`, `deno test`), `secrets` (gitleaks) and `supply-chain` (actions pinned to SHAs, `pnpm audit --audit-level high`). The `CodeQL` workflow scans the code on every pull request and weekly.
