@@ -1,0 +1,26 @@
+// invite-teacher: an admin invites a teacher by email. Supabase Auth sends the invite link; the
+// teacher sets a password on the web panel and enrols the second step at first sign-in.
+import { AppError } from '@ig-skool/shared';
+import type { z } from 'zod';
+import { audit } from '../_shared/audit.ts';
+import type { FunctionSpec } from '../_shared/handler.ts';
+import { input, type output } from './schema.ts';
+
+export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
+  name: 'invite-teacher',
+  guard: { roles: ['admin'] },
+  input,
+  rateLimit: [{ max: 30, windowS: 3600 }],
+  async run(ctx, body) {
+    const { store, auth, caller } = ctx;
+    const invited = await auth.inviteUser(body.email, body.display_name);
+    if (!invited) throw new AppError('conflict', 'This email address already has an account.');
+    // The profile starts as a parent (the trigger's default for users without app_metadata).
+    await auth.updateUser(invited.id, {
+      appMetadata: { role: 'teacher', display_name: body.display_name },
+    });
+    await store.updateProfile(invited.id, { role: 'teacher', display_name: body.display_name });
+    await audit(store, caller, 'teacher.invite', 'profiles', invited.id);
+    return { ok: true, user_id: invited.id };
+  },
+};

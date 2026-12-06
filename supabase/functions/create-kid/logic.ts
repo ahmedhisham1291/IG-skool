@@ -1,0 +1,56 @@
+// create-kid: a parent adds a kid account. The parent's acceptance of the guardian consent text
+// is stored in `consents`, linked to the new kid; without it no kid is made.
+import { AppError, kidAuthEmail } from '@ig-skool/shared';
+import type { z } from 'zod';
+import { audit } from '../_shared/audit.ts';
+import type { FunctionSpec } from '../_shared/handler.ts';
+import { assertPassword } from '../_shared/password.ts';
+import { input, type output } from './schema.ts';
+
+/** Most kids one family may have: a guard against abuse, far above a real family. */
+export const MAX_KIDS = 8;
+
+export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
+  name: 'create-kid',
+  guard: { roles: ['parent'] },
+  input,
+  rateLimit: [{ max: 10, windowS: 3600 }],
+  async run(ctx, body) {
+    const { store, auth, caller } = ctx;
+    if (body.consent_text_version === '') throw new AppError('consent_required');
+    assertPassword(body.password, { username: body.username, firstName: body.first_name });
+
+    const kids = await store.listKids(caller.id);
+    if (kids.length >= MAX_KIDS)
+      throw new AppError('conflict', `A family can have at most ${MAX_KIDS} kids.`);
+    if (await store.usernameExists(body.username)) throw new AppError('username_taken');
+
+    const created = await auth.createUser({
+      email: kidAuthEmail(body.username),
+      password: body.password,
+      appMetadata: {
+        role: 'kid',
+        username: body.username,
+        parent_id: caller.id,
+        display_name: body.first_name,
+      },
+    });
+    if (!created) throw new AppError('username_taken');
+
+    try {
+      await store.insertConsent({
+        parent_id: caller.id,
+        kid_id: created.id,
+        text_version: body.consent_text_version,
+      });
+    } catch (error) {
+      // No consent stored, so no kid either.
+      await auth.deleteUser(created.id);
+      throw error;
+    }
+    await audit(store, caller, 'kid.create', 'profiles', created.id, {
+      consent_text_version: body.consent_text_version,
+    });
+    return { kid: { id: created.id, username: body.username, first_name: body.first_name } };
+  },
+};

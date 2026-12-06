@@ -11,6 +11,8 @@ export type {
   TablesUpdate,
 } from './database.types.ts';
 export { Constants } from './database.types.ts';
+export * from './password/index.ts';
+export * from './api/index.ts';
 
 export const APP_DEFAULT_NAME = 'IG Skool';
 

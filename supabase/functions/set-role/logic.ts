@@ -1,0 +1,33 @@
+// set-role: an admin changes the role of an adult account. Kids keep their role, an admin cannot
+// change their own role, and a parent with kids stays a parent.
+import { AppError } from '@ig-skool/shared';
+import type { z } from 'zod';
+import { audit } from '../_shared/audit.ts';
+import type { FunctionSpec } from '../_shared/handler.ts';
+import { input, type output } from './schema.ts';
+
+export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
+  name: 'set-role',
+  guard: { roles: ['admin'] },
+  input,
+  rateLimit: [{ max: 60, windowS: 3600 }],
+  async run(ctx, body) {
+    const { store, auth, caller } = ctx;
+    if (body.user_id === caller.id)
+      throw new AppError('forbidden', 'Ask another admin to change your role.');
+    const target = await store.getProfile(body.user_id);
+    if (!target) throw new AppError('not_found');
+    if (target.role === 'kid') throw new AppError('forbidden', 'A kid account keeps its role.');
+    if (target.role === body.role) return { ok: true };
+    if (target.role === 'parent' && (await store.listKids(target.id)).length > 0) {
+      throw new AppError('conflict', 'A parent with kids stays a parent.');
+    }
+    await store.updateProfile(target.id, { role: body.role });
+    await auth.updateUser(target.id, { appMetadata: { role: body.role } });
+    await audit(store, caller, 'user.set_role', 'profiles', target.id, {
+      from: target.role,
+      to: body.role,
+    });
+    return { ok: true };
+  },
+};

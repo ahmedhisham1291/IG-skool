@@ -8,3 +8,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0002](0002-two-step-sign-in.md) | Two-step sign-in for adults, parent-approved devices for kids |
 | [0003](0003-no-drm-at-launch.md) | No DRM at launch: signed, short-lived video playback |
 | [0004](0004-boundaries-in-a-local-eslint-plugin.md) | Layer and feature boundaries checked by a local ESLint plugin |
+| [0005](0005-sign-in-codes-local-and-hashed.md) | Sign-in codes: hashed device codes, and a Send SMS hook on the local stack |
