@@ -1,0 +1,196 @@
+// Rules shared by the attempts and progress functions (W11): ownership of an attempt, the exam
+// deadline with its grace period, marking one answer, the shapes sent to clients, and completion.
+import {
+  type AnswerInput,
+  AppError,
+  type AttemptQuestion,
+  type AttemptSummary,
+  COMPLETION_WATCHED_PCT,
+  EXAM_GRACE_S,
+  type MarkedAnswer,
+  type MarkFeedback,
+  mark,
+} from '@ig-skool/shared';
+import type {
+  Assessment,
+  AssessmentQuestion,
+  Attempt,
+  LearningStore,
+  QuestionKey,
+  StoredAnswer,
+} from './learning_ports.ts';
+
+export function percent(score: number | null, max: number | null): number | null {
+  if (score === null || max === null || max <= 0) return null;
+  return Math.round((10_000 * score) / max) / 100;
+}
+
+export function toSummary(attempt: Attempt, assessment: Assessment): AttemptSummary {
+  return {
+    id: attempt.id,
+    assessment_id: attempt.assessment_id,
+    kind: assessment.kind,
+    title: assessment.title,
+    status: attempt.status,
+    started_at: attempt.started_at,
+    deadline_at: attempt.deadline_at,
+    submitted_at: attempt.submitted_at,
+    score: attempt.score,
+    max_score: attempt.max_score,
+    percent: percent(attempt.score, attempt.max_score),
+  };
+}
+
+function mcqOptions(options: unknown): { id: string; text_md: string }[] {
+  if (!Array.isArray(options)) return [];
+  return options.flatMap((o) =>
+    o && typeof o === 'object' && typeof o.id === 'string' && typeof o.text_md === 'string'
+      ? [{ id: o.id, text_md: o.text_md }]
+      : [],
+  );
+}
+
+/** A question as a kid may see it: only the fields below, and mcq options without extras. */
+export function toPublicQuestion(q: AssessmentQuestion): AttemptQuestion {
+  return {
+    question_id: q.question_id,
+    position: q.position,
+    type: q.type,
+    stem_md: q.stem_md,
+    options: q.type === 'mcq' ? mcqOptions(q.options) : null,
+    marks: q.marks,
+    calculator: q.calculator,
+    image_path: q.image_path,
+  };
+}
+
+export interface Marked {
+  is_correct: boolean;
+  feedback: MarkFeedback;
+  marks_awarded: number;
+}
+
+function requireKey(keys: Map<string, QuestionKey>, questionId: string): QuestionKey {
+  const key = keys.get(questionId);
+  if (!key) throw new Error(`question ${questionId} has no answer key`);
+  return key;
+}
+
+/** Marks one answer (null: not answered) with the engine of packages/shared. */
+export function markOne(
+  q: AssessmentQuestion,
+  keys: Map<string, QuestionKey>,
+  answer: AnswerInput | null,
+): Marked {
+  const key = requireKey(keys, q.question_id);
+  const question = { type: q.type, marks: q.marks, options: q.type === 'mcq' ? q.options : null };
+  const result = mark(question, key.answer_key, answer);
+  return {
+    is_correct: result.isCorrect,
+    feedback: result.feedback,
+    marks_awarded: result.marksAwarded,
+  };
+}
+
+export function correctChoice(q: AssessmentQuestion, key: QuestionKey): string | null {
+  if (q.type !== 'mcq') return null;
+  const k = key.answer_key as { correct?: unknown };
+  return typeof k.correct === 'string' ? k.correct : null;
+}
+
+/** The marked result of a stored answer, with the solution; for after the answer is given. */
+export function toMarkedAnswer(
+  q: AssessmentQuestion,
+  keys: Map<string, QuestionKey>,
+  stored: StoredAnswer,
+): MarkedAnswer {
+  const key = requireKey(keys, q.question_id);
+  const marked: Marked =
+    stored.is_correct === null || stored.feedback === null
+      ? markOne(q, keys, stored.answer)
+      : {
+          is_correct: stored.is_correct,
+          feedback: stored.feedback as MarkFeedback,
+          marks_awarded: stored.marks_awarded ?? 0,
+        };
+  return {
+    question_id: q.question_id,
+    answer: stored.answer,
+    ...marked,
+    max_marks: q.marks,
+    correct_choice: correctChoice(q, key),
+    solution_md: key.solution_md,
+  };
+}
+
+export function newAnswer(
+  attemptId: string,
+  questionId: string,
+  answer: AnswerInput,
+  marked: Marked,
+  at: Date,
+): StoredAnswer {
+  return {
+    attempt_id: attemptId,
+    question_id: questionId,
+    answer,
+    is_correct: marked.is_correct,
+    marks_awarded: marked.marks_awarded,
+    feedback: marked.feedback,
+    answered_at: at.toISOString(),
+  };
+}
+
+/** The attempt and its assessment, when the attempt is the kid's. Otherwise not_found. */
+export async function requireKidAttempt(
+  learning: LearningStore,
+  kidId: string,
+  attemptId: string,
+): Promise<{ attempt: Attempt; assessment: Assessment }> {
+  const attempt = await learning.getAttempt(attemptId);
+  if (!attempt || attempt.kid_id !== kidId) throw new AppError('not_found');
+  const assessment = await learning.getAssessment(attempt.assessment_id);
+  if (!assessment) throw new AppError('not_found');
+  return { attempt, assessment };
+}
+
+/** True while a submission of the attempt still counts: before the deadline plus the grace. */
+export function withinTime(attempt: Attempt, now: Date): boolean {
+  if (!attempt.deadline_at) return true;
+  return now.getTime() <= new Date(attempt.deadline_at).getTime() + EXAM_GRACE_S * 1000;
+}
+
+/** Closes an open exam past its deadline and grace as expired, with the answers it has. */
+export async function settleOverdue(
+  learning: LearningStore,
+  attempt: Attempt,
+  now: Date,
+): Promise<Attempt> {
+  if (attempt.status !== 'in_progress' || withinTime(attempt, now)) return attempt;
+  return await learning.scoreAttempt(attempt.id, { status: 'expired', at: null });
+}
+
+/**
+ * Sets completion by the rule in CLAUDE.md: at least 90% of the video watched and the exam
+ * submitted once. A lesson without a ready video or without a published exam skips that part.
+ */
+export async function completeIfDone(
+  learning: LearningStore,
+  kidId: string,
+  lessonId: string,
+  now: Date,
+): Promise<void> {
+  const progress = await learning.getProgress(kidId, lessonId);
+  if (progress?.completed_at) return;
+  const video = await learning.getVideo(lessonId);
+  const hasVideo = video?.status === 'ready' && (video.duration_s ?? 0) > 0;
+  if (hasVideo && (progress?.watched_pct ?? 0) < COMPLETION_WATCHED_PCT) return;
+  const exam = await learning.getLessonExam(lessonId);
+  if (exam && !(await learning.hasSubmittedAttempt(exam.id, kidId))) return;
+  if (!hasVideo && !exam) return;
+  await learning.recordProgress({
+    kid_id: kidId,
+    lesson_id: lessonId,
+    completed_at: now.toISOString(),
+  });
+}

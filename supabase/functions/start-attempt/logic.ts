@@ -1,0 +1,94 @@
+// start-attempt: a kid starts a quiz or an exam of a lesson they can access. An open attempt is
+// returned again (resumed), so the call is safe to repeat; an exam past its deadline and grace is
+// closed as expired first. Exams get a server deadline and count against max_attempts.
+import type { z } from 'zod';
+import { AppError } from '@ig-skool/shared';
+import { settleOverdue, toMarkedAnswer, toPublicQuestion, toSummary } from '../_shared/attempts.ts';
+import type { FunctionSpec } from '../_shared/handler.ts';
+import type {
+  Assessment,
+  AssessmentQuestion,
+  Attempt,
+  LearningStore,
+} from '../_shared/learning_ports.ts';
+import { input, type output } from './schema.ts';
+
+type Output = z.infer<typeof output>;
+
+async function openOrNew(
+  learning: LearningStore,
+  assessment: Assessment,
+  kidId: string,
+  questions: AssessmentQuestion[],
+  now: Date,
+): Promise<{ attempt: Attempt; resumed: boolean }> {
+  const open = await learning.openAttempt(assessment.id, kidId);
+  if (open) {
+    const settled = await settleOverdue(learning, open, now);
+    if (settled.status === 'in_progress') return { attempt: settled, resumed: true };
+  }
+  if (assessment.kind === 'exam') {
+    const used = await learning.countAttempts(assessment.id, kidId);
+    if (used >= (assessment.max_attempts ?? 0))
+      throw new AppError('conflict', 'No attempts left at this exam.');
+  }
+  const deadline =
+    assessment.kind === 'exam'
+      ? new Date(now.getTime() + (assessment.time_limit_s ?? 0) * 1000).toISOString()
+      : null;
+  const created = await learning.insertAttempt({
+    assessment_id: assessment.id,
+    kid_id: kidId,
+    started_at: now.toISOString(),
+    deadline_at: deadline,
+    max_score: questions.reduce((sum, q) => sum + q.marks, 0),
+  });
+  if (created) return { attempt: created, resumed: false };
+  // A call at the same moment opened one first: return that one.
+  const raced = await learning.openAttempt(assessment.id, kidId);
+  if (!raced) throw new AppError('conflict', 'Try again.');
+  return { attempt: raced, resumed: true };
+}
+
+export const spec: FunctionSpec<typeof input, Output> = {
+  name: 'start-attempt',
+  guard: { roles: ['kid'] },
+  input,
+  rateLimit: [
+    { max: 30, windowS: 60 },
+    { max: 300, windowS: 3600 },
+  ],
+  async run(ctx, body) {
+    const { learning, caller } = ctx;
+    const now = ctx.now();
+    const assessment = await learning.getAssessment(body.assessment_id);
+    // Only published assessments of a lesson: section-level ones have no access rule yet.
+    if (!assessment?.published || !assessment.lesson_id) throw new AppError('not_found');
+    if (!(await learning.canAccessLesson(caller.id, assessment.lesson_id)))
+      throw new AppError('forbidden', 'No access to this lesson.');
+    const questions = await learning.listQuestions(assessment.id);
+    if (questions.length === 0) throw new AppError('not_found', 'The assessment has no questions.');
+
+    const { attempt, resumed } = await openOrNew(learning, assessment, caller.id, questions, now);
+
+    let answered: Output['answered'] = [];
+    if (assessment.kind === 'quiz' && resumed) {
+      const stored = await learning.listAnswers(attempt.id);
+      const keys = await learning.getKeys(stored.map((a) => a.question_id));
+      const byId = new Map(questions.map((q) => [q.question_id, q]));
+      answered = stored.flatMap((a) => {
+        const q = byId.get(a.question_id);
+        return q ? [toMarkedAnswer(q, keys, a)] : [];
+      });
+    }
+    return {
+      attempt: toSummary(attempt, assessment),
+      resumed,
+      server_now: now.toISOString(),
+      attempt_number: await learning.countAttempts(assessment.id, caller.id),
+      max_attempts: assessment.kind === 'exam' ? assessment.max_attempts : null,
+      questions: questions.map(toPublicQuestion),
+      answered,
+    };
+  },
+};

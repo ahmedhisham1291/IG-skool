@@ -5,6 +5,7 @@ import type { z } from 'zod';
 import { MockCodeSender } from '../code_sender.ts';
 import { MockEmailSender } from '../email.ts';
 import { createHandler, type Deps, type FunctionSpec } from '../handler.ts';
+import { FakeLearning } from './fake_learning.ts';
 import type {
   AuditEntry,
   AuthAdmin,
@@ -246,6 +247,7 @@ export class FakeWorld implements Store, AuthAdmin {
 
 export interface TestEnv {
   world: FakeWorld;
+  learning: FakeLearning;
   deps: Deps;
   whatsapp: MockCodeSender;
   email: MockEmailSender;
@@ -254,11 +256,13 @@ export interface TestEnv {
 
 export function setup(options: { whatsapp?: boolean; email?: boolean } = {}): TestEnv {
   const world = new FakeWorld();
+  const learning = new FakeLearning(() => new Date(world.clock));
   const whatsapp = new MockCodeSender('246810');
   const email = new MockEmailSender();
   const errors: TestEnv['errors'] = [];
   const deps: Deps = {
     store: world,
+    learning,
     auth: world,
     verifyToken: world.verifyToken,
     codeSender: options.whatsapp === false ? null : whatsapp,
@@ -268,7 +272,7 @@ export function setup(options: { whatsapp?: boolean; email?: boolean } = {}): Te
     now: () => new Date(world.clock),
     log: { error: (event, data) => errors.push({ event, data }) },
   };
-  return { world, deps, whatsapp, email, errors };
+  return { world, learning, deps, whatsapp, email, errors };
 }
 
 export interface Answer {

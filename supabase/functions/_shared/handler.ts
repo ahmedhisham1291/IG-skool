@@ -5,6 +5,7 @@ import type { CodeSender } from './code_sender.ts';
 import type { EmailSender } from './email.ts';
 import { AppError, toErrorBody } from '@ig-skool/shared';
 import { authorize, bearerToken, type Caller, type GuardRule, resolveCaller } from './guard.ts';
+import type { LearningStore } from './learning_ports.ts';
 import type { AuthAdmin, Store, VerifyToken } from './ports.ts';
 import { enforceRateLimit, type Limit } from './rate_limit.ts';
 import { parseInput } from './validate.ts';
@@ -17,6 +18,8 @@ export interface Logger {
 
 export interface Deps {
   store: Store;
+  /** Assessments, attempts and progress (W11). */
+  learning: LearningStore;
   auth: AuthAdmin;
   verifyToken: VerifyToken;
   /** Null while Twilio is not set up: WhatsApp codes are then not offered. */

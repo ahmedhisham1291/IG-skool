@@ -1,0 +1,175 @@
+// Requests and answers of the attempts and progress Edge Functions (W11): start-attempt,
+// answer-question, submit-attempt, get-attempt-review and save-progress. Request objects are
+// strict: unknown fields are refused. Times are ISO 8601 strings in UTC.
+import { z } from 'zod';
+import { MARK_FEEDBACK } from '../marking/verdict.ts';
+import { QUESTION_TYPES } from '../marking/schemas.ts';
+
+// Rules -----------------------------------------------------------------------------------------
+
+/** Seconds after an exam's deadline in which a submission still counts (network and clock slack). */
+export const EXAM_GRACE_S = 15;
+/** Share of the video that counts as watched for completion. */
+export const COMPLETION_WATCHED_PCT = 90;
+/** Longest answer text a request may carry. The engine marks text over MAX_ANSWER_LENGTH `too_long`. */
+export const MAX_ANSWER_INPUT_LENGTH = 1000;
+/** Most answers one submit-attempt may carry. */
+export const MAX_ANSWERS_PER_SUBMIT = 100;
+/** Longest video position or watched time save-progress accepts, in seconds (12 hours). */
+export const MAX_VIDEO_SECONDS = 43_200;
+
+// Fields ----------------------------------------------------------------------------------------
+
+/** An answer as sent: `{ choice }` for multiple choice, `{ text }` for numeric and exact. */
+export const answerInputSchema = z.union([
+  z.strictObject({ choice: z.string().trim().min(1).max(20) }),
+  z.strictObject({ text: z.string().max(MAX_ANSWER_INPUT_LENGTH) }),
+]);
+export const markFeedbackSchema = z.enum(MARK_FEEDBACK);
+export const attemptStatusSchema = z.enum(['in_progress', 'submitted', 'expired']);
+export const assessmentKindSchema = z.enum(['quiz', 'exam']);
+
+/** A question as a kid sees it during an attempt: no key, no solution. */
+export const attemptQuestion = z.object({
+  question_id: z.uuid(),
+  position: z.number().int(),
+  type: z.enum(QUESTION_TYPES),
+  stem_md: z.string(),
+  /** Multiple choice only; null otherwise. */
+  options: z.array(z.object({ id: z.string(), text_md: z.string() })).nullable(),
+  marks: z.number(),
+  calculator: z.boolean(),
+  image_path: z.string().nullable(),
+});
+
+/** The marked result of one answer. */
+export const markedAnswer = z.object({
+  question_id: z.uuid(),
+  answer: answerInputSchema.nullable(),
+  is_correct: z.boolean(),
+  feedback: markFeedbackSchema,
+  marks_awarded: z.number(),
+  max_marks: z.number(),
+  /** The id of the right option for multiple choice; null for other types. */
+  correct_choice: z.string().nullable(),
+  solution_md: z.string(),
+});
+
+export const attemptSummary = z.object({
+  id: z.uuid(),
+  assessment_id: z.uuid(),
+  kind: assessmentKindSchema,
+  title: z.string(),
+  status: attemptStatusSchema,
+  started_at: z.string(),
+  /** Exams only: the server deadline. Submissions count until EXAM_GRACE_S after it. */
+  deadline_at: z.string().nullable(),
+  submitted_at: z.string().nullable(),
+  score: z.number().nullable(),
+  max_score: z.number().nullable(),
+  /** score / max_score in percent with 2 decimals; null while there is no score. */
+  percent: z.number().nullable(),
+});
+
+// start-attempt --------------------------------------------------------------------------------
+
+export const startAttemptRequest = z.strictObject({ assessment_id: z.uuid() });
+export const startAttemptResponse = z.object({
+  attempt: attemptSummary,
+  /** True when an open attempt was returned instead of a new one. */
+  resumed: z.boolean(),
+  /** The server's clock, so the app can run the exam countdown without trusting the device clock. */
+  server_now: z.string(),
+  /** 1 for the first attempt at this assessment. */
+  attempt_number: z.number().int(),
+  /** Exams only; null for quizzes, which are unlimited. */
+  max_attempts: z.number().int().nullable(),
+  questions: z.array(attemptQuestion),
+  /** Quiz answers already given in this attempt, so a resumed quiz shows them. Empty for exams. */
+  answered: z.array(markedAnswer),
+});
+
+// answer-question (quizzes) --------------------------------------------------------------------
+
+export const answerQuestionRequest = z.strictObject({
+  attempt_id: z.uuid(),
+  question_id: z.uuid(),
+  answer: answerInputSchema,
+});
+export const answerQuestionResponse = z.object({
+  result: markedAnswer,
+  /** The attempt after this answer; `submitted` once every question is answered. */
+  attempt: attemptSummary,
+  answered_count: z.number().int(),
+  question_count: z.number().int(),
+});
+
+// submit-attempt -------------------------------------------------------------------------------
+
+export const submittedAnswer = z.strictObject({ question_id: z.uuid(), answer: answerInputSchema });
+export const submitAttemptRequest = z
+  .strictObject({
+    attempt_id: z.uuid(),
+    /** Exams: every answer given. Quizzes: leave out; their answers came through answer-question. */
+    answers: z.array(submittedAnswer).max(MAX_ANSWERS_PER_SUBMIT).optional(),
+  })
+  .refine(
+    (v) => new Set((v.answers ?? []).map((a) => a.question_id)).size === (v.answers ?? []).length,
+    { message: 'Each question at most once.', path: ['answers'] },
+  );
+export const submitAttemptResponse = z.object({
+  /** `submitted`, or `expired` when it came after the deadline and the grace period. */
+  attempt: attemptSummary,
+});
+
+// get-attempt-review ---------------------------------------------------------------------------
+
+export const attemptReviewRequest = z.strictObject({ attempt_id: z.uuid() });
+export const reviewQuestion = attemptQuestion.extend({
+  /** Null when the question was not answered. */
+  answer: answerInputSchema.nullable(),
+  is_correct: z.boolean(),
+  feedback: markFeedbackSchema,
+  marks_awarded: z.number(),
+  correct_choice: z.string().nullable(),
+  solution_md: z.string(),
+});
+export const attemptReviewResponse = z.object({
+  attempt: attemptSummary,
+  kid_id: z.uuid(),
+  questions: z.array(reviewQuestion),
+});
+
+// save-progress --------------------------------------------------------------------------------
+
+const seconds = z.number().int().min(0).max(MAX_VIDEO_SECONDS);
+export const saveProgressRequest = z.strictObject({
+  lesson_id: z.uuid(),
+  /** Seconds of the video watched so far, as counted by the player. */
+  watched_s: seconds,
+  /** Where the player is now, to resume from. */
+  position_s: seconds,
+});
+export const saveProgressResponse = z.object({
+  watched_s: z.number().int(),
+  watched_pct: z.number(),
+  last_position_s: z.number().int(),
+  completed_at: z.string().nullable(),
+});
+
+export type AnswerInput = z.infer<typeof answerInputSchema>;
+export type AttemptStatus = z.infer<typeof attemptStatusSchema>;
+export type AttemptQuestion = z.infer<typeof attemptQuestion>;
+export type MarkedAnswer = z.infer<typeof markedAnswer>;
+export type AttemptSummary = z.infer<typeof attemptSummary>;
+export type StartAttemptRequest = z.infer<typeof startAttemptRequest>;
+export type StartAttemptResponse = z.infer<typeof startAttemptResponse>;
+export type AnswerQuestionRequest = z.infer<typeof answerQuestionRequest>;
+export type AnswerQuestionResponse = z.infer<typeof answerQuestionResponse>;
+export type SubmitAttemptRequest = z.infer<typeof submitAttemptRequest>;
+export type SubmitAttemptResponse = z.infer<typeof submitAttemptResponse>;
+export type AttemptReviewRequest = z.infer<typeof attemptReviewRequest>;
+export type ReviewQuestion = z.infer<typeof reviewQuestion>;
+export type AttemptReviewResponse = z.infer<typeof attemptReviewResponse>;
+export type SaveProgressRequest = z.infer<typeof saveProgressRequest>;
+export type SaveProgressResponse = z.infer<typeof saveProgressResponse>;

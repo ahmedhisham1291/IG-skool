@@ -1,0 +1,180 @@
+import assert from 'node:assert/strict';
+import { EXAM_GRACE_S, submitAttemptResponse } from '@ig-skool/shared';
+import { abuseTests } from '../_shared/testing/abuse.ts';
+import { advance, IDS, setup, type TestEnv } from '../_shared/testing/fakes.ts';
+import { LEARN } from '../_shared/testing/fake_learning.ts';
+import {
+  answer,
+  KID1,
+  KID3,
+  registerKid3,
+  start,
+  submit,
+} from '../_shared/testing/learning_calls.ts';
+import { spec } from './logic.ts';
+
+const ALL_RIGHT = [
+  { question_id: LEARN.qMcq, answer: { choice: 'b' } },
+  { question_id: LEARN.qNum, answer: { text: '0.4' } },
+  { question_id: LEARN.qExact, answer: { text: '25 × π' } },
+];
+
+abuseTests({
+  spec,
+  body: { attempt_id: '60000000-0000-4000-8000-000000000001', answers: ALL_RIGHT },
+  goodToken: KID1,
+  weakToken: 'kid2:aal2',
+  wrongRoleTokens: ['parent1:aal2', 'teacher:aal2', 'editor:aal2', 'admin:aal2'],
+});
+
+function summary(res: { body: { data?: unknown } }) {
+  return submitAttemptResponse.parse(res.body.data).attempt;
+}
+
+function watched(env: TestEnv, pct: number): void {
+  env.learning.progress.set(`${IDS.kid1}:${LEARN.lesson1}`, {
+    kid_id: IDS.kid1,
+    lesson_id: LEARN.lesson1,
+    watched_s: Math.round(6 * pct),
+    watched_pct: pct,
+    last_position_s: 0,
+    completed_at: null,
+    updated_at: env.world.clock.toISOString(),
+  });
+}
+
+Deno.test('submit-attempt: marks every exam answer and stores the score', async () => {
+  const env = setup();
+  const { attempt } = await start(env, LEARN.exam1);
+  advance(env, 300_000);
+  const res = await submit(env, attempt.id, ALL_RIGHT);
+  const s = summary(res);
+  assert.equal(s.status, 'submitted');
+  assert.equal(s.score, 6);
+  assert.equal(s.max_score, 6);
+  assert.equal(s.percent, 100);
+  assert.equal(s.submitted_at, env.world.clock.toISOString());
+  assert.equal(env.learning.answers.length, 3);
+  assert.ok(env.learning.answers.every((a) => a.is_correct && a.feedback === 'correct'));
+  assert.ok(!JSON.stringify(res.body).includes('solution'), 'no solutions in the submit answer');
+});
+
+Deno.test('submit-attempt: unanswered and wrong answers score nothing', async () => {
+  const env = setup();
+  const { attempt } = await start(env, LEARN.exam1);
+  const s = summary(
+    await submit(env, attempt.id, [{ question_id: LEARN.qNum, answer: { text: '2/5' } }]),
+  );
+  assert.equal(s.score, 0);
+  assert.equal(env.learning.answers[0]?.feedback, 'wrong_form');
+});
+
+Deno.test('submit-attempt: counts until the grace period ends, then expires', async () => {
+  const inGrace = setup();
+  const a = await start(inGrace, LEARN.exam1);
+  advance(inGrace, 1200_000 + EXAM_GRACE_S * 1000);
+  assert.equal(summary(await submit(inGrace, a.attempt.id, ALL_RIGHT)).status, 'submitted');
+
+  const late = setup();
+  watched(late, 95);
+  const b = await start(late, LEARN.exam1);
+  advance(late, 1200_000 + EXAM_GRACE_S * 1000 + 1);
+  const s = summary(await submit(late, b.attempt.id, ALL_RIGHT));
+  assert.equal(s.status, 'expired');
+  assert.equal(s.score, 6, 'a late exam is marked for the review');
+  assert.equal(
+    late.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`)?.completed_at,
+    null,
+    'a late exam does not complete the lesson',
+  );
+});
+
+Deno.test(
+  'submit-attempt: a repeated call returns the stored result and changes nothing',
+  async () => {
+    const env = setup();
+    const { attempt } = await start(env, LEARN.exam1);
+    const first = await submit(env, attempt.id, ALL_RIGHT);
+    advance(env, 5_000);
+    const again = await submit(env, attempt.id, [
+      { question_id: LEARN.qMcq, answer: { choice: 'a' } },
+    ]);
+    assert.deepEqual(again.body, first.body);
+    advance(env, 3600_000);
+    assert.deepEqual((await submit(env, attempt.id, [])).body, first.body);
+    assert.equal(env.learning.answers.length, 3);
+    assert.equal(env.learning.answers.find((x) => x.question_id === LEARN.qMcq)?.is_correct, true);
+  },
+);
+
+Deno.test('submit-attempt: two submissions at once store one result', async () => {
+  const env = setup();
+  const { attempt } = await start(env, LEARN.exam1);
+  const [a, b] = await Promise.all([
+    submit(env, attempt.id, ALL_RIGHT),
+    submit(env, attempt.id, ALL_RIGHT),
+  ]);
+  assert.equal(summary(a).score, 6);
+  assert.equal(summary(b).score, 6);
+  assert.equal(env.learning.answers.length, 3);
+});
+
+Deno.test('submit-attempt: a submitted exam completes a watched lesson', async () => {
+  const env = setup();
+  watched(env, 92);
+  const { attempt } = await start(env, LEARN.exam1);
+  await submit(env, attempt.id, []);
+  assert.equal(
+    env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`)?.completed_at,
+    env.world.clock.toISOString(),
+  );
+});
+
+Deno.test('submit-attempt: an unwatched lesson is not completed', async () => {
+  const env = setup();
+  watched(env, 50);
+  const { attempt } = await start(env, LEARN.exam1);
+  await submit(env, attempt.id, ALL_RIGHT);
+  assert.equal(env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`)?.completed_at, null);
+});
+
+Deno.test('submit-attempt: closes a quiz with the answers it has', async () => {
+  const env = setup();
+  const { attempt } = await start(env, LEARN.quiz1);
+  await answer(env, attempt.id, LEARN.qNum, { text: '0.4' });
+  const s = summary(await submit(env, attempt.id));
+  assert.equal(s.status, 'submitted');
+  assert.equal(s.score, 2);
+  const withAnswers = await submit(env, attempt.id, ALL_RIGHT.slice(0, 1));
+  assert.equal(withAnswers.body.error?.code, 'bad_request');
+});
+
+Deno.test('submit-attempt: refuses answers to other questions and duplicates', async () => {
+  const env = setup();
+  const quiz = await start(env, LEARN.quiz1);
+  const { attempt } = await start(env, LEARN.exam1);
+  const foreign = await submit(env, attempt.id, [
+    { question_id: quiz.attempt.id, answer: { text: '1' } },
+  ]);
+  assert.equal(foreign.body.error?.code, 'bad_request');
+  const twice = await submit(env, attempt.id, [ALL_RIGHT[0], ALL_RIGHT[0]]);
+  assert.equal(twice.body.error?.code, 'bad_request');
+  const tooMany = await submit(
+    env,
+    attempt.id,
+    Array.from({ length: 101 }, () => ({ question_id: crypto.randomUUID(), answer: { text: '' } })),
+  );
+  assert.equal(tooMany.body.error?.code, 'bad_request');
+  assert.equal(env.learning.attempts.find((a) => a.id === attempt.id)?.status, 'in_progress');
+});
+
+Deno.test("submit-attempt: another kid's attempt and unknown ids answer not_found", async () => {
+  const env = setup();
+  registerKid3(env);
+  const { attempt } = await start(env, LEARN.exam1, KID3);
+  for (const id of [attempt.id, crypto.randomUUID()]) {
+    const res = await submit(env, id, ALL_RIGHT);
+    assert.equal(res.status, 404);
+  }
+  assert.equal(env.learning.attempts[0]?.status, 'in_progress');
+});
