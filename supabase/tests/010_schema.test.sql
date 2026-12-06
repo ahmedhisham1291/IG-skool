@@ -13,7 +13,9 @@ select tables_are('public', array[
   'plans', 'subscriptions', 'entitlements', 'app_settings', 'audit_log'
 ], 'public has exactly the tables of the data model');
 
-select views_are('public', array['v_lesson_grades', 'v_section_progress'], 'public has the two views');
+select views_are('public', array[
+  'v_lesson_grades', 'v_section_progress', 'v_lesson_progress', 'v_subject_progress', 'v_attempt_history'
+], 'public has the progress and grade views');
 
 select is_empty(
   $$ select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace

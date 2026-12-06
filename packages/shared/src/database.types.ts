@@ -1076,6 +1076,30 @@ export type Database = {
       };
     };
     Views: {
+      v_attempt_history: {
+        Row: {
+          assessment_id: string | null;
+          assessment_title: string | null;
+          attempt_id: string | null;
+          attempt_number: number | null;
+          counts_for_grade: boolean | null;
+          deadline_at: string | null;
+          kid_id: string | null;
+          kind: Database['public']['Enums']['assessment_kind'] | null;
+          lesson_id: string | null;
+          lesson_title: string | null;
+          max_attempts: number | null;
+          max_score: number | null;
+          percent: number | null;
+          score: number | null;
+          section_id: string | null;
+          started_at: string | null;
+          status: Database['public']['Enums']['attempt_status'] | null;
+          subject_id: string | null;
+          submitted_at: string | null;
+        };
+        Relationships: [];
+      };
       v_lesson_grades: {
         Row: {
           best_exam_pct: number | null;
@@ -1086,19 +1110,67 @@ export type Database = {
         };
         Relationships: [];
       };
+      v_lesson_progress: {
+        Row: {
+          best_exam_pct: number | null;
+          best_quiz_pct: number | null;
+          completed_at: string | null;
+          exam_attempts_used: number | null;
+          exam_max_attempts: number | null;
+          kid_id: string | null;
+          last_activity_at: string | null;
+          last_position_s: number | null;
+          lesson_id: string | null;
+          lesson_position: number | null;
+          lesson_title: string | null;
+          quiz_attempts_submitted: number | null;
+          section_id: string | null;
+          section_position: number | null;
+          status: string | null;
+          subject_id: string | null;
+          subject_position: number | null;
+          watched_pct: number | null;
+        };
+        Relationships: [];
+      };
       v_section_progress: {
         Row: {
           avg_best_exam_pct: number | null;
           completed_pct: number | null;
           kid_id: string | null;
+          last_activity_at: string | null;
           lessons_completed: number | null;
           lessons_total: number | null;
           section_id: string | null;
+          section_position: number | null;
+          section_title: string | null;
+          subject_id: string | null;
+        };
+        Relationships: [];
+      };
+      v_subject_progress: {
+        Row: {
+          avg_best_exam_pct: number | null;
+          completed_pct: number | null;
+          kid_id: string | null;
+          last_activity_at: string | null;
+          lessons_completed: number | null;
+          lessons_total: number | null;
+          subject_id: string | null;
+          subject_position: number | null;
+          subject_slug: string | null;
+          subject_title: string | null;
         };
         Relationships: [];
       };
     };
     Functions: {
+      assert_can_see_kid: {
+        Args: {
+          p_kid: string;
+        };
+        Returns: undefined;
+      };
       can_access_lesson: {
         Args: {
           lesson: string;
@@ -1126,6 +1198,12 @@ export type Database = {
         };
         Returns: boolean;
       };
+      class_lesson_progress: {
+        Args: {
+          p_class: string;
+        };
+        Returns: Database['public']['Views']['v_lesson_progress']['Row'][];
+      };
       current_app_role: {
         Args: never;
         Returns: Database['public']['Enums']['app_role'];
@@ -1149,6 +1227,51 @@ export type Database = {
           kid: string;
         };
         Returns: boolean;
+      };
+      kid_attempt_history: {
+        Args: {
+          p_before?: string;
+          p_kid: string;
+          p_lesson?: string;
+          p_limit?: number;
+        };
+        Returns: Database['public']['Views']['v_attempt_history']['Row'][];
+      };
+      kid_lesson_progress: {
+        Args: {
+          p_kid: string;
+          p_subject?: string;
+        };
+        Returns: Database['public']['Views']['v_lesson_progress']['Row'][];
+      };
+      kid_section_progress: {
+        Args: {
+          p_kid: string;
+          p_subject?: string;
+        };
+        Returns: Database['public']['Views']['v_section_progress']['Row'][];
+      };
+      kid_subject_progress: {
+        Args: {
+          p_kid: string;
+        };
+        Returns: Database['public']['Views']['v_subject_progress']['Row'][];
+      };
+      kids_progress_summary: {
+        Args: {
+          p_class?: string;
+          p_subject?: string;
+        };
+        Returns: {
+          avg_best_exam_pct: number;
+          completed_pct: number;
+          display_name: string;
+          kid_id: string;
+          last_activity_at: string;
+          lessons_completed: number;
+          lessons_total: number;
+          username: string;
+        }[];
       };
       lesson_is_live: {
         Args: {
