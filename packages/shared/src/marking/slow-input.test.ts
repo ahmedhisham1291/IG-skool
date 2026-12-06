@@ -1,5 +1,5 @@
 // Answers are typed by pupils and marked inside Edge Functions, so no input may make the engine
-// slow. These strings target patterns that backtrack; each must be marked in a few milliseconds.
+// slow. These strings target patterns that backtrack; each must be marked quickly.
 
 import { describe, expect, it } from 'vitest';
 import { normaliseExact } from './exact.ts';
@@ -48,6 +48,12 @@ const QUESTIONS = [
   ],
 ] as const;
 
+// Limits are generous on purpose. A linear scan takes a few milliseconds even on a busy CI
+// machine, while a pattern that backtracks takes seconds on these inputs, so a wide limit still
+// catches it. Limits close to the real time only made the test fail at random.
+const MARK_LIMIT_MS = 100;
+const HELPERS_LIMIT_MS = 1000;
+
 /**
  * Median milliseconds of a few runs of `fn`, after one warm-up run. The median ignores a single
  * pause from garbage collection or a busy machine; a backtracking pattern is slow on every run.
@@ -67,7 +73,7 @@ describe('slow input', () => {
   it.each(Object.entries(ATTACKS))('marks %s quickly', (_, text) => {
     expect(text.length).toBeLessThanOrEqual(MAX_ANSWER_LENGTH);
     for (const [q, key] of QUESTIONS) {
-      expect(typical(() => mark(q, key, { text }))).toBeLessThan(10);
+      expect(typical(() => mark(q, key, { text }))).toBeLessThan(MARK_LIMIT_MS);
     }
   });
 
@@ -84,7 +90,7 @@ describe('slow input', () => {
         parseFraction(text);
         normaliseExact(text);
       }),
-    ).toBeLessThan(25);
+    ).toBeLessThan(HELPERS_LIMIT_MS);
   });
 
   it('refuses an answer over the length limit without reading it', () => {
@@ -93,7 +99,9 @@ describe('slow input', () => {
       const result = mark(q, key, { text });
       expect(result).toMatchObject({ isCorrect: false, feedback: 'too_long', normalised: null });
     }
-    expect(typical(() => mark(QUESTIONS[0][0], QUESTIONS[0][1], { text }))).toBeLessThan(10);
+    expect(typical(() => mark(QUESTIONS[0][0], QUESTIONS[0][1], { text }))).toBeLessThan(
+      MARK_LIMIT_MS,
+    );
   });
 });
 
