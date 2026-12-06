@@ -1,0 +1,153 @@
+import { describe, expect, it } from 'vitest';
+import { decideAccess, destinationAfterSignIn, type SessionState } from './decide';
+
+const staff = (over: Partial<SessionState> = {}): SessionState => ({
+  aal: 'aal2',
+  hasSecondStep: true,
+  role: 'admin',
+  idleExpired: false,
+  ...over,
+});
+
+describe('decideAccess without a session', () => {
+  it('shows the sign-in page', () => {
+    expect(decideAccess('/sign-in', '', null)).toEqual({ kind: 'allow', touch: false });
+  });
+
+  it('sends a panel page to sign-in and remembers where the user was going', () => {
+    expect(decideAccess('/admin/content', '?q=1', null)).toEqual({
+      kind: 'redirect',
+      to: '/sign-in?next=%2Fadmin%2Fcontent%3Fq%3D1',
+      signOut: false,
+    });
+  });
+
+  it('sends the second step, set-password and the root to plain sign-in', () => {
+    for (const path of ['/sign-in/verify', '/sign-in/setup', '/set-password', '/']) {
+      expect(decideAccess(path, '', null)).toMatchObject({ kind: 'redirect', to: '/sign-in' });
+    }
+  });
+
+  it('leaves the confirm link handler and the gallery open', () => {
+    expect(decideAccess('/auth/confirm', '?token_hash=x', null).kind).toBe('allow');
+    expect(decideAccess('/gallery/sign-in', '', null).kind).toBe('allow');
+  });
+});
+
+describe('decideAccess with a weak session', () => {
+  it('asks for the second step before any panel page', () => {
+    expect(decideAccess('/admin/content', '', staff({ aal: 'aal1' }))).toEqual({
+      kind: 'redirect',
+      to: '/sign-in/verify?next=%2Fadmin%2Fcontent',
+      signOut: false,
+    });
+  });
+
+  it('allows the code page and keeps the session alive', () => {
+    expect(decideAccess('/sign-in/verify', '', staff({ aal: 'aal1' }))).toEqual({
+      kind: 'allow',
+      touch: true,
+    });
+  });
+
+  it('sends a user without a second step to enrol, from anywhere but set-password', () => {
+    const fresh = staff({ aal: 'aal1', hasSecondStep: false, role: 'teacher' });
+    expect(decideAccess('/teacher/classes', '', fresh)).toMatchObject({
+      to: '/sign-in/setup?next=%2Fteacher%2Fclasses',
+    });
+    expect(decideAccess('/sign-in/verify', '', fresh)).toMatchObject({ to: '/sign-in/setup' });
+    expect(decideAccess('/set-password', '', fresh).kind).toBe('allow');
+    expect(decideAccess('/sign-in/setup', '', fresh).kind).toBe('allow');
+  });
+
+  it('asks for the second step before a password change when one exists', () => {
+    expect(decideAccess('/set-password', '', staff({ aal: 'aal1' }))).toMatchObject({
+      to: '/sign-in/verify?next=%2Fset-password',
+    });
+  });
+
+  it('keeps next through the steps', () => {
+    expect(
+      decideAccess('/sign-in', '?next=%2Fadmin%2Fquestions', staff({ aal: 'aal1' })),
+    ).toMatchObject({ to: '/sign-in/verify?next=%2Fadmin%2Fquestions' });
+  });
+});
+
+describe('decideAccess with a strong session', () => {
+  it('lets admins and editors into the admin area', () => {
+    expect(decideAccess('/admin/content', '', staff()).kind).toBe('allow');
+    expect(decideAccess('/admin/questions', '', staff({ role: 'editor' })).kind).toBe('allow');
+  });
+
+  it('keeps people and reports for admins only', () => {
+    expect(decideAccess('/admin/people', '', staff({ role: 'editor' }))).toMatchObject({
+      to: '/admin/content',
+    });
+    expect(decideAccess('/admin/people', '', staff()).kind).toBe('allow');
+  });
+
+  it('keeps teachers to the teacher area and others out of it', () => {
+    expect(decideAccess('/admin/content', '', staff({ role: 'teacher' }))).toMatchObject({
+      to: '/teacher/classes',
+    });
+    expect(decideAccess('/teacher/classes', '', staff({ role: 'teacher' })).kind).toBe('allow');
+    expect(decideAccess('/teacher/classes', '', staff({ role: 'editor' }))).toMatchObject({
+      to: '/admin/content',
+    });
+  });
+
+  it('moves a signed-in user off the sign-in pages, to next when allowed', () => {
+    expect(decideAccess('/sign-in', '', staff())).toMatchObject({ to: '/admin/content' });
+    expect(decideAccess('/', '', staff({ role: 'teacher' }))).toMatchObject({
+      to: '/teacher/classes',
+    });
+    expect(decideAccess('/sign-in/verify', '?next=%2Fadmin%2Fpeople', staff())).toMatchObject({
+      to: '/admin/people',
+    });
+    expect(
+      decideAccess('/sign-in/verify', '?next=%2Fadmin%2Fpeople', staff({ role: 'editor' })),
+    ).toMatchObject({ to: '/admin/content' });
+  });
+
+  it('touches the idle timer on allowed pages', () => {
+    expect(decideAccess('/admin/content', '', staff())).toEqual({ kind: 'allow', touch: true });
+  });
+});
+
+describe('decideAccess refusals', () => {
+  it('signs out an idle session', () => {
+    expect(decideAccess('/admin/content', '', staff({ idleExpired: true }))).toEqual({
+      kind: 'redirect',
+      to: '/sign-in?reason=idle',
+      signOut: true,
+    });
+  });
+
+  it('signs out parents, kids and deactivated accounts', () => {
+    for (const role of ['parent', 'kid', null] as const) {
+      expect(decideAccess('/admin/content', '', staff({ role }))).toEqual({
+        kind: 'redirect',
+        to: '/sign-in?reason=refused',
+        signOut: true,
+      });
+    }
+  });
+
+  it('lets the page handle a role that could not be read', () => {
+    expect(decideAccess('/admin/content', '', staff({ role: undefined }))).toEqual({
+      kind: 'allow',
+      touch: false,
+    });
+  });
+});
+
+describe('destinationAfterSignIn', () => {
+  it('ignores foreign and unsafe destinations', () => {
+    expect(destinationAfterSignIn('admin', 'https://evil.example')).toBe('/admin/content');
+    expect(destinationAfterSignIn('admin', '//evil.example')).toBe('/admin/content');
+    expect(destinationAfterSignIn('teacher', '/admin/content')).toBe('/teacher/classes');
+    expect(destinationAfterSignIn('admin', '/admin/questions?tag=algebra')).toBe(
+      '/admin/questions?tag=algebra',
+    );
+  });
+});

@@ -1,0 +1,58 @@
+// Security headers of the web panel (CLAUDE.md, "Security rules"): a nonce-based
+// Content-Security-Policy, HSTS, no framing, no inline scripts, noindex.
+// The proxy sets the CSP per request (it carries a fresh nonce); next.config.ts sets the rest
+// on every response, static files included.
+
+interface CspOptions {
+  nonce: string;
+  /** Development needs 'unsafe-eval' for React's debugging tools; production never does. */
+  dev: boolean;
+  /** The Supabase project origin, when configured. */
+  supabaseUrl?: string;
+  /** Ask the browser to upgrade http subresources: only when the page itself came over https. */
+  upgradeInsecure: boolean;
+}
+
+/** A fresh, unguessable nonce for one response. */
+export function createNonce(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return btoa(String.fromCharCode(...bytes));
+}
+
+export function buildCsp({ nonce, dev, supabaseUrl, upgradeInsecure }: CspOptions): string {
+  const supabaseOrigin = supabaseUrl ? new URL(supabaseUrl).origin : null;
+  const connect = ["'self'", supabaseOrigin].filter(Boolean).join(' ');
+  const directives = [
+    "default-src 'self'",
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
+    `style-src 'self' 'nonce-${nonce}'`,
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    `connect-src ${connect}${dev ? ' ws: wss:' : ''}`,
+    "media-src 'self' blob:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    "frame-src 'none'",
+    "worker-src 'self' blob:",
+    "manifest-src 'self'",
+  ];
+  if (upgradeInsecure) directives.push('upgrade-insecure-requests');
+  return directives.join('; ');
+}
+
+/** Headers for every response. */
+export const STATIC_SECURITY_HEADERS: ReadonlyArray<{ key: string; value: string }> = [
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  {
+    key: 'Permissions-Policy',
+    value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+  },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+];

@@ -12,3 +12,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0006](0006-marking-compares-structure.md) | Marking compares the structure of an answer, not its value |
 | [0007](0007-attempts-marked-on-the-server.md) | Attempts: server deadlines, exam answers in one submission, first answer stands |
 | [0008](0008-progress-read-through-invoker-views.md) | Progress and grades: invoker views and functions under the tables' RLS |
+| [0009](0009-web-panel-server-only-sessions.md) | Web panel: server-only sessions, a per-request nonce, and a guard in the proxy |

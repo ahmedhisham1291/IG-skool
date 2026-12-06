@@ -2,46 +2,81 @@
 @import 'tw-animate-css';
 
 /*
- * Design tokens from CLAUDE.md. Light theme first; a dark theme can override these variables later.
- * shadcn/ui components read the semantic names (primary, muted, ...).
+ * Design tokens from docs/DESIGN.md. Components use these names, never a hex value, so that a
+ * dark theme can override the variables below without touching a component.
+ * The shadcn/ui names (primary, muted, ...) point at the same tokens, so a component added with
+ * the shadcn CLI starts on-brand.
  */
 :root {
-  --navy: #0f2542;
-  --blue: #3498db;
-  --light-blue: #8fd0ff;
-  --yellow: #ffc857;
-  --mint: #6ee7b7;
-  --red: #ff8585;
+  /* Colour */
+  --ink: #0f2542;
+  --ink-deep: #0a1a30;
+  --paper: #f5f7fa;
+  --surface: #ffffff;
+  --line: #dce2ea;
+  --text-muted: #51607a;
+  --brass: #c9a35b;
+  --brass-deep: #8a6a24;
+  --sky: #3498db;
+  --sky-deep: #1c6fb7;
+  --success: #0e7a5b;
+  --success-soft: #e3f6ef;
+  --success-on-ink: #6ee7b7;
+  --danger: #c23b3b;
+  --danger-soft: #fbeaea;
+  --danger-on-ink: #ff8585;
+  /* Text and lines on ink surfaces (white at fixed strengths, all AA on ink). */
+  --on-ink: #ffffff;
+  --on-ink-muted: rgb(255 255 255 / 0.72);
+  --on-ink-line: rgb(255 255 255 / 0.12);
+  --on-ink-fill: rgb(255 255 255 / 0.06);
+  /* A quiet fill for hover and skeletons on light surfaces. */
+  --fill: #edf1f6;
 
-  --radius: 0.75rem;
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #1f78b4;
-  --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f2542;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --accent: #e0f2fe;
-  --accent-foreground: #0f2542;
-  --destructive: #b91c1c;
-  --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #3498db;
+  /* shadcn/ui aliases */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--on-ink);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--ink);
+  --muted: var(--fill);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--fill);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--on-ink);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--sky-deep);
 }
 
 @theme inline {
-  --color-navy: var(--navy);
-  --color-blue: var(--blue);
-  --color-light-blue: var(--light-blue);
-  --color-yellow: var(--yellow);
-  --color-mint: var(--mint);
-  --color-red: var(--red);
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text-muted: var(--text-muted);
+  --color-brass: var(--brass);
+  --color-brass-deep: var(--brass-deep);
+  --color-sky: var(--sky);
+  --color-sky-deep: var(--sky-deep);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-on-ink: var(--success-on-ink);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-on-ink: var(--danger-on-ink);
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-muted: var(--on-ink-muted);
+  --color-on-ink-line: var(--on-ink-line);
+  --color-on-ink-fill: var(--on-ink-fill);
+  --color-fill: var(--fill);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -63,19 +98,107 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  /* Shape: radius grows with size. */
+  --radius-control: 14px;
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
 
+  /* One elevation, for layers that float. */
+  --shadow-float: 0 12px 32px rgb(15 37 66 / 0.14);
+
+  /* Type: Jost is the voice, Inter is for reading and data. */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Jost Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-press: 180ms;
+  --duration-screen: 260ms;
+}
+
+/* The type scale of the web panel (docs/DESIGN.md, "Type"). Sizes are in rem so text follows
+ * the browser's font size setting. */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: 2.125rem;
+  line-height: 2.5rem;
+  font-weight: 500;
+}
+@utility type-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  font-weight: 500;
+}
+@utility type-heading {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+}
+@utility type-numeral {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  line-height: 3rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-button {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+@utility type-body-lg {
+  font-size: 1rem;
+  line-height: 1.625rem;
+}
+@utility type-body {
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+@utility type-table {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+@utility type-label {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  font-weight: 500;
+}
+@utility type-caption {
+  font-size: 0.75rem;
+  line-height: 1rem;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-line outline-sky-deep;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-paper font-sans text-ink antialiased type-body;
+  }
+  ::selection {
+    background: rgb(52 152 219 / 0.22);
+  }
+  :focus-visible {
+    outline: 2px solid var(--sky-deep);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
   }
 }
