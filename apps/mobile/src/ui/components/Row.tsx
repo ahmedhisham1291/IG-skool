@@ -1,0 +1,97 @@
+import type { LucideIcon } from 'lucide-react-native';
+import { ChevronRight } from 'lucide-react-native';
+import type { ReactNode } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { colors, layout, space } from '../theme';
+import { Icon } from './Icon';
+import { Text } from './Text';
+
+export interface RowProps {
+  title: string;
+  subtitle?: string;
+  /** Short text at the end, such as "7 of 12". Tabular figures. */
+  value?: string;
+  /** Anything at the end: an Arc, a Badge, a switch. */
+  trailing?: ReactNode;
+  icon?: LucideIcon;
+  onPress?: () => void;
+  /** Rows are separated by hairlines; the last row of a list has none. */
+  last?: boolean;
+  destructive?: boolean;
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
+  testID?: string;
+}
+
+/** One line of a list. Lists are rows separated by hairlines, not grids of cards. */
+export function Row({
+  title,
+  subtitle,
+  value,
+  trailing,
+  icon,
+  onPress,
+  last = false,
+  destructive = false,
+  accessibilityLabel,
+  accessibilityHint,
+  testID,
+}: RowProps) {
+  const content = (
+    <>
+      {icon ? <Icon icon={icon} tone={destructive ? 'danger' : 'textMuted'} /> : null}
+      <View style={styles.text}>
+        <Text variant="bodyLarge" tone={destructive ? 'danger' : 'text'}>
+          {title}
+        </Text>
+        {subtitle ? (
+          <Text variant="body" tone="textMuted">
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
+      {value ? (
+        <Text variant="body" tone="textMuted" tabular>
+          {value}
+        </Text>
+      ) : null}
+      {trailing ? <View style={styles.trailing}>{trailing}</View> : null}
+      {onPress && !destructive ? <Icon icon={ChevronRight} tone="textMuted" size={20} /> : null}
+    </>
+  );
+  const label = accessibilityLabel ?? [title, subtitle, value].filter(Boolean).join(', ');
+  const rowStyle = [styles.row, !last && styles.divider];
+  if (!onPress) {
+    return (
+      <View testID={testID} style={rowStyle} accessible accessibilityLabel={label}>
+        {content}
+      </View>
+    );
+  }
+  return (
+    <Pressable
+      testID={testID}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={accessibilityHint}
+      style={({ pressed }) => [rowStyle, pressed && styles.pressed]}
+    >
+      {content}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    minHeight: 56,
+    paddingVertical: layout.rowPadding,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space(3),
+  },
+  divider: { borderBottomWidth: layout.hairline, borderBottomColor: colors.line },
+  text: { flex: 1, gap: space(0.5) },
+  trailing: { alignSelf: 'center' },
+  pressed: { opacity: 0.6 },
+});

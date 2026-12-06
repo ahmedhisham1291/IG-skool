@@ -1,0 +1,51 @@
+import { AppError } from '@ig-skool/shared';
+import { FunctionsFetchError, FunctionsHttpError } from '@supabase/supabase-js';
+
+import { callFunction } from '../functions';
+
+const mockInvoke = jest.fn();
+jest.mock('../supabase', () => ({
+  supabase: { functions: { invoke: (...a: unknown[]) => mockInvoke(...a) } },
+}));
+
+const parse = (data: unknown) => data as { status: string };
+
+describe('callFunction', () => {
+  beforeEach(() => mockInvoke.mockReset());
+
+  it('returns the parsed data of `{ data }`', async () => {
+    mockInvoke.mockResolvedValue({ data: { data: { status: 'registered' } }, error: null });
+    await expect(callFunction('register-session', { device_id: 'x' }, { parse })).resolves.toEqual({
+      status: 'registered',
+    });
+    expect(mockInvoke).toHaveBeenCalledWith('register-session', { body: { device_id: 'x' } });
+  });
+
+  it('turns `{ error }` into an AppError with its code', async () => {
+    const response = new Response(
+      JSON.stringify({ error: { code: 'code_expired', message: 'x' } }),
+      {
+        status: 410,
+      },
+    );
+    mockInvoke.mockResolvedValue({ data: null, error: new FunctionsHttpError(response) });
+    await expect(callFunction('register-session', {}, { parse })).rejects.toMatchObject({
+      code: 'code_expired',
+    });
+  });
+
+  it('reports a network failure as such', async () => {
+    mockInvoke.mockResolvedValue({
+      data: null,
+      error: new FunctionsFetchError(new Error('offline')),
+    });
+    const error = await callFunction('x', {}, { parse }).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(AppError);
+    expect((error as AppError).code).toBe('network');
+  });
+
+  it('refuses an answer without `data`', async () => {
+    mockInvoke.mockResolvedValue({ data: { status: 'registered' }, error: null });
+    await expect(callFunction('x', {}, { parse })).rejects.toMatchObject({ code: 'internal' });
+  });
+});

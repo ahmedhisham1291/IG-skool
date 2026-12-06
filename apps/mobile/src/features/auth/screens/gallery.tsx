@@ -1,0 +1,302 @@
+// Screen states of the auth feature for the development gallery, with mock data only.
+import type { GalleryEntry } from '@/ui';
+import { AddAuthenticatorView } from './AddAuthenticatorScreen';
+import { EmailCodeView } from './EmailCodeScreen';
+import { KidDeviceView } from './KidDeviceScreen';
+import { ResetPasswordView } from './ResetPasswordScreen';
+import { SignInView } from './SignInScreen';
+import { SignUpView } from './SignUpScreen';
+import { TwoStepView } from './TwoStepScreen';
+import { VerifyWhatsappView } from './VerifyWhatsappScreen';
+import { WebOnlyView } from './WebOnlyScreen';
+import { WelcomeView } from './WelcomeScreen';
+import { Splash } from '../components/Splash';
+import { maskPhone } from '../model/phone';
+import {
+  SAMPLE_EMAIL,
+  SAMPLE_PASSPHRASE,
+  SAMPLE_SETUP_KEY,
+  SAMPLE_SHORT_PASSWORD,
+} from '../model/samples';
+
+const noop = () => undefined;
+const SAMPLE_PHONE = maskPhone('+201001234821');
+
+/** A made-up QR-like pattern: the gallery never shows a real secret. */
+function sampleQr(): string {
+  const cells: string[] = [];
+  for (let y = 0; y < 21; y++) {
+    for (let x = 0; x < 21; x++) {
+      const finder = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+      const on = finder
+        ? x % 6 === 0 || y % 6 === 0 || (x % 7 > 1 && x % 7 < 5 && y % 7 > 1 && y % 7 < 5)
+        : (x * 7 + y * 13 + x * y) % 3 === 0;
+      if (on) cells.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`);
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" fill="#0F2542">${cells.join('')}</svg>`;
+}
+
+const totp = {
+  factorId: 'sample',
+  qrSvg: sampleQr(),
+  secret: SAMPLE_SETUP_KEY,
+  uri: 'otpauth://totp/IG%20Skool:sample',
+};
+
+const signIn = {
+  onWhoChange: noop,
+  onKidSubmit: noop,
+  onAdultSubmit: noop,
+  submitting: false,
+  error: null,
+  onForgot: noop,
+  onCreateAccount: noop,
+  onBack: noop,
+};
+
+const whatsapp = {
+  onSendCode: noop,
+  sending: false,
+  onVerify: noop,
+  verifying: false,
+  onResend: noop,
+  resending: false,
+  resendIn: 0,
+  onChangeNumber: noop,
+  onUseAuthenticator: noop,
+  error: null,
+};
+
+const twoStep = {
+  methods: ['whatsapp', 'app'] as const,
+  onMethodChange: noop,
+  maskedPhone: SAMPLE_PHONE,
+  onSend: noop,
+  sending: false,
+  resendIn: 0,
+  onVerify: noop,
+  verifying: false,
+  error: null,
+  onSignOut: noop,
+};
+
+const reset = {
+  onSendCode: noop,
+  sending: false,
+  onSave: noop,
+  saving: false,
+  resendIn: 0,
+  error: null,
+  onBack: noop,
+};
+
+const kid = {
+  whatsappAvailable: true,
+  onSubmit: noop,
+  submitting: false,
+  onSendWhatsapp: noop,
+  sending: false,
+  sentTo: null,
+  error: null,
+  onSignOut: noop,
+};
+
+const g = 'Sign-in';
+
+export const authGallery: GalleryEntry[] = [
+  { id: 'splash', title: 'Splash', group: g, render: () => <Splash /> },
+  {
+    id: 'welcome',
+    title: 'Welcome',
+    group: g,
+    render: () => <WelcomeView configured onCreateAccount={noop} onSignIn={noop} />,
+  },
+  {
+    id: 'sign-in-student',
+    title: 'Sign in, student',
+    group: g,
+    render: () => <SignInView {...signIn} who="kid" />,
+  },
+  {
+    id: 'sign-in-adult-error',
+    title: 'Sign in, adult, wrong password',
+    group: g,
+    render: () => (
+      <SignInView
+        {...signIn}
+        who="adult"
+        initial={{ email: SAMPLE_EMAIL }}
+        error="That email or password is not right. Check both and try again."
+      />
+    ),
+  },
+  {
+    id: 'sign-up',
+    title: 'Create a parent account',
+    group: g,
+    render: () => (
+      <SignUpView
+        onSubmit={noop}
+        onProvider={noop}
+        submitting={false}
+        providerBusy={null}
+        error={null}
+        onSignIn={noop}
+        onBack={noop}
+        showApple
+        initial={{ email: SAMPLE_EMAIL, password: SAMPLE_PASSPHRASE }}
+      />
+    ),
+  },
+  {
+    id: 'sign-up-errors',
+    title: 'Create account, field errors',
+    group: g,
+    render: () => (
+      <SignUpView
+        onSubmit={noop}
+        onProvider={noop}
+        submitting={false}
+        providerBusy={null}
+        error={null}
+        onSignIn={noop}
+        onBack={noop}
+        showApple={false}
+        initial={{ email: 'mona@', password: SAMPLE_SHORT_PASSWORD }}
+        validateOnMount
+      />
+    ),
+  },
+  {
+    id: 'email-code',
+    title: 'Email code',
+    group: g,
+    render: () => (
+      <EmailCodeView
+        email={SAMPLE_EMAIL}
+        onSubmit={noop}
+        submitting={false}
+        error={null}
+        onResend={noop}
+        resending={false}
+        resendIn={42}
+        onBack={noop}
+        initialCode="482"
+      />
+    ),
+  },
+  {
+    id: 'whatsapp-number',
+    title: 'WhatsApp number',
+    group: g,
+    render: () => <VerifyWhatsappView {...whatsapp} sentTo={null} />,
+  },
+  {
+    id: 'whatsapp-code',
+    title: 'WhatsApp code, expired',
+    group: g,
+    render: () => (
+      <VerifyWhatsappView
+        {...whatsapp}
+        sentTo={SAMPLE_PHONE}
+        error="That code has expired or was already used. Ask for a new one."
+      />
+    ),
+  },
+  {
+    id: 'authenticator',
+    title: 'Add an authenticator app',
+    group: g,
+    render: () => (
+      <AddAuthenticatorView
+        state={{ status: 'ready', setup: totp }}
+        onRetry={noop}
+        onOpenApp={noop}
+        onVerify={noop}
+        verifying={false}
+        error={null}
+        onUseWhatsapp={noop}
+      />
+    ),
+  },
+  {
+    id: 'authenticator-loading',
+    title: 'Add an authenticator app, loading',
+    group: g,
+    render: () => (
+      <AddAuthenticatorView
+        state={{ status: 'loading' }}
+        onRetry={noop}
+        onOpenApp={noop}
+        onVerify={noop}
+        verifying={false}
+        error={null}
+      />
+    ),
+  },
+  {
+    id: 'authenticator-qr',
+    title: 'Add an authenticator app, QR code',
+    group: g,
+    render: () => (
+      <AddAuthenticatorView
+        state={{ status: 'ready', setup: totp }}
+        onRetry={noop}
+        onOpenApp={noop}
+        onVerify={noop}
+        verifying={false}
+        error={null}
+        qrOpen
+      />
+    ),
+  },
+  {
+    id: 'two-step-whatsapp',
+    title: 'Second step, WhatsApp',
+    group: g,
+    render: () => <TwoStepView {...twoStep} method="whatsapp" codeSent={false} />,
+  },
+  {
+    id: 'two-step-app',
+    title: 'Second step, authenticator app',
+    group: g,
+    render: () => <TwoStepView {...twoStep} method="app" codeSent={false} />,
+  },
+  {
+    id: 'reset-email',
+    title: 'Reset password, email',
+    group: g,
+    render: () => <ResetPasswordView {...reset} email={null} />,
+  },
+  {
+    id: 'reset-new-password',
+    title: 'Reset password, new password',
+    group: g,
+    render: () => <ResetPasswordView {...reset} email={SAMPLE_EMAIL} resendIn={51} />,
+  },
+  {
+    id: 'kid-device',
+    title: 'Kid, new device',
+    group: g,
+    render: () => <KidDeviceView {...kid} />,
+  },
+  {
+    id: 'kid-device-wrong',
+    title: 'Kid, new device, wrong code',
+    group: g,
+    render: () => (
+      <KidDeviceView
+        {...kid}
+        sentTo={SAMPLE_PHONE}
+        error="That code is not right. Check it and try again."
+      />
+    ),
+  },
+  {
+    id: 'web-only',
+    title: 'Editor or admin on the phone',
+    group: g,
+    render: () => <WebOnlyView onSignOut={noop} />,
+  },
+];

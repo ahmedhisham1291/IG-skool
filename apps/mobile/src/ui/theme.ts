@@ -1,17 +1,137 @@
-// Design tokens from CLAUDE.md. Structured so a dark theme can follow.
-export const colors = {
-  navy: '#0F2542',
-  blue: '#3498DB',
-  lightBlue: '#8FD0FF',
-  yellow: '#FFC857',
-  mint: '#6EE7B7',
-  red: '#FF8585',
-  slate50: '#F8FAFC',
-  slate600: '#475569',
+// Design tokens of docs/DESIGN.md. Components use these names, never a hex value, so that a
+// dark theme can follow: a dark palette only has to provide the same keys.
+
+import type { TextStyle } from 'react-native';
+
+export const palette = {
+  ink: '#0F2542',
+  inkDeep: '#0A1A30',
+  paper: '#F5F7FA',
+  surface: '#FFFFFF',
+  line: '#DCE2EA',
+  textMuted: '#51607A',
+  brass: '#C9A35B',
+  brassDeep: '#8A6A24',
+  sky: '#3498DB',
+  skyDeep: '#1C6FB7',
+  success: '#0E7A5B',
+  successSoft: '#E3F6EF',
+  successOnInk: '#6EE7B7',
+  danger: '#C23B3B',
+  dangerSoft: '#FBEAEA',
+  dangerOnInk: '#FF8585',
   white: '#FFFFFF',
 } as const;
 
-/** 4-point spacing grid. */
+/** Semantic colours. Read these in components; the palette above is only their source. */
+export const colors = {
+  ink: palette.ink,
+  inkDeep: palette.inkDeep,
+  paper: palette.paper,
+  surface: palette.surface,
+  line: palette.line,
+  text: palette.ink,
+  textMuted: palette.textMuted,
+  brass: palette.brass,
+  brassText: palette.brassDeep,
+  sky: palette.sky,
+  link: palette.skyDeep,
+  success: palette.success,
+  successSoft: palette.successSoft,
+  danger: palette.danger,
+  dangerSoft: palette.dangerSoft,
+  /** Text and icons on ink surfaces. */
+  onInk: palette.white,
+  onInkMuted: 'rgba(255,255,255,0.72)',
+  onInkLine: 'rgba(255,255,255,0.16)',
+  /** Construction lines on ink: white at 6%. */
+  construction: 'rgba(255,255,255,0.06)',
+  linkOnInk: palette.sky,
+  successOnInk: palette.successOnInk,
+  dangerOnInk: palette.dangerOnInk,
+  /** Behind a sheet. */
+  scrim: 'rgba(10,26,48,0.40)',
+  /** Skeleton blocks: the line colour, lighter. */
+  skeleton: '#E8ECF1',
+} as const;
+
+export type ColorToken = keyof typeof colors;
+
+/** The 4-point grid. `space(6)` is 24. */
 export const space = (steps: number) => steps * 4;
 
-export const radius = { card: 12, button: 10 } as const;
+export const layout = {
+  screenPadding: 24,
+  sectionGap: 32,
+  itemGap: 12,
+  rowPadding: 16,
+  /** The content column never grows wider than this (tablets, web). */
+  maxContentWidth: 560,
+  tapTarget: 44,
+  buttonHeight: 52,
+  inputHeight: 52,
+  hairline: 1,
+} as const;
+
+export const radius = {
+  control: 14,
+  card: 20,
+  sheet: 28,
+  round: 999,
+} as const;
+
+/** The one elevation, for layers that float: sheet, menu, toast. */
+export const elevation = {
+  shadowColor: palette.ink,
+  shadowOpacity: 0.14,
+  shadowOffset: { width: 0, height: 12 },
+  shadowRadius: 16,
+  elevation: 12,
+} as const;
+
+export const motion = {
+  press: 180,
+  screen: 260,
+  arc: 600,
+} as const;
+
+export const fonts = {
+  jost: 'Jost_500Medium',
+  inter: 'Inter_400Regular',
+  interMedium: 'Inter_500Medium',
+  interSemiBold: 'Inter_600SemiBold',
+} as const;
+
+export type TypeVariant =
+  | 'display'
+  | 'title'
+  | 'heading'
+  | 'numeral'
+  | 'button'
+  | 'bodyLarge'
+  | 'body'
+  | 'label'
+  | 'caption';
+
+/** The type scale of docs/DESIGN.md (phone sizes). Weights come from the font files. */
+export const type: Record<TypeVariant, TextStyle> = {
+  display: { fontFamily: fonts.jost, fontSize: 34, lineHeight: 40 },
+  title: { fontFamily: fonts.jost, fontSize: 26, lineHeight: 32 },
+  heading: { fontFamily: fonts.jost, fontSize: 20, lineHeight: 26 },
+  numeral: {
+    fontFamily: fonts.jost,
+    fontSize: 44,
+    lineHeight: 48,
+    fontVariant: ['tabular-nums'],
+  },
+  button: { fontFamily: fonts.jost, fontSize: 17, lineHeight: 24 },
+  bodyLarge: { fontFamily: fonts.inter, fontSize: 17, lineHeight: 26 },
+  body: { fontFamily: fonts.inter, fontSize: 15, lineHeight: 22 },
+  label: { fontFamily: fonts.interMedium, fontSize: 13, lineHeight: 18 },
+  caption: { fontFamily: fonts.inter, fontSize: 12, lineHeight: 16 },
+};
+
+/** Text follows the device size setting up to 200%. */
+export const maxFontScale = 2;
+
+export const icon = { size: 24, stroke: 1.5 } as const;

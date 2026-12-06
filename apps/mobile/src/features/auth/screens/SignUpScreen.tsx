@@ -1,0 +1,150 @@
+import { useRouter } from 'expo-router';
+import { Controller, useWatch } from 'react-hook-form';
+import { Platform, StyleSheet, View } from 'react-native';
+import { strings } from '@/strings';
+import { Button, Input, Notice, PasswordInput, Screen, Text, space } from '@/ui';
+import { OrDivider } from '../components/OrDivider';
+import { useZodForm } from '../components/useZodForm';
+import { useAuthFlowStore } from '../hooks/sessionStore';
+import { useOAuthSignIn, useSignUp } from '../hooks/useAuthActions';
+import { authMessage } from '../model/messages';
+import type { OAuthProvider } from '../api/oauth';
+import { meterLevel } from '../model/password';
+import { ROUTES } from '../model/route';
+import { signUpSchema, type SignUpValues } from '../model/schemas';
+
+export interface SignUpViewProps {
+  onSubmit: (values: SignUpValues) => void;
+  onProvider: (provider: OAuthProvider) => void;
+  submitting: boolean;
+  /** Which provider button is busy. */
+  providerBusy: OAuthProvider | null;
+  error: string | null;
+  onSignIn: () => void;
+  onBack?: () => void;
+  /** Apple sign-in is offered on iOS (App Store rule) and hidden on Android. */
+  showApple: boolean;
+  initial?: Partial<SignUpValues>;
+  validateOnMount?: boolean;
+}
+
+export function SignUpView(props: SignUpViewProps) {
+  const words = strings.auth.signUp;
+  const form = useZodForm(
+    signUpSchema,
+    { email: props.initial?.email ?? '', password: props.initial?.password ?? '' },
+    props.validateOnMount,
+  );
+  const errors = form.formState.errors;
+  const [email, password] = useWatch({ control: form.control, name: ['email', 'password'] });
+  const submit = () => void form.handleSubmit(props.onSubmit)();
+  const busy = props.submitting || props.providerBusy !== null;
+  return (
+    <Screen
+      testID="sign-up"
+      title={words.title}
+      subtitle={words.subtitle}
+      onBack={props.onBack}
+      footer={<Button label={words.haveAccount} variant="text" onPress={props.onSignIn} />}
+    >
+      {props.error ? <Notice tone="danger" message={props.error} /> : null}
+      <View style={styles.form}>
+        <Controller
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+            <Input
+              label={words.email}
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              error={errors.email?.message}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="email"
+              textContentType="emailAddress"
+              returnKeyType="next"
+            />
+          )}
+        />
+        <Controller
+          control={form.control}
+          name="password"
+          render={({ field }) => (
+            <PasswordInput
+              label={words.password}
+              purpose="new"
+              hint={words.passwordHint}
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              error={errors.password?.message}
+              strength={meterLevel(password ?? '', { email })}
+              returnKeyType="go"
+              onSubmitEditing={submit}
+            />
+          )}
+        />
+        <Button label={words.submit} onPress={submit} loading={props.submitting} disabled={busy} />
+      </View>
+      <OrDivider label={words.or} />
+      <View style={styles.providers}>
+        {props.showApple ? (
+          <Button
+            label={words.apple}
+            variant="secondary"
+            onPress={() => props.onProvider('apple')}
+            loading={props.providerBusy === 'apple'}
+            disabled={busy}
+          />
+        ) : null}
+        <Button
+          label={words.google}
+          variant="secondary"
+          onPress={() => props.onProvider('google')}
+          loading={props.providerBusy === 'google'}
+          disabled={busy}
+        />
+      </View>
+      <Text variant="caption" tone="textMuted">
+        {words.terms}
+      </Text>
+    </Screen>
+  );
+}
+
+export function SignUpScreen() {
+  const router = useRouter();
+  const signUp = useSignUp();
+  const oauth = useOAuthSignIn();
+  const setPendingEmail = useAuthFlowStore((s) => s.setPendingEmail);
+  const error = signUp.error ?? oauth.error;
+  return (
+    <SignUpView
+      onSubmit={(values) =>
+        signUp.mutate(values, {
+          onSuccess: () => {
+            setPendingEmail(values.email);
+            router.push(ROUTES.emailCode);
+          },
+        })
+      }
+      onProvider={(provider) => {
+        signUp.reset();
+        oauth.mutate(provider);
+      }}
+      submitting={signUp.isPending}
+      providerBusy={oauth.isPending ? (oauth.variables ?? null) : null}
+      error={error ? authMessage(error) : null}
+      onSignIn={() => router.replace(ROUTES.signIn)}
+      onBack={router.canGoBack() ? () => router.back() : undefined}
+      showApple={Platform.OS !== 'android'}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  form: { gap: space(5) },
+  providers: { gap: space(3) },
+});

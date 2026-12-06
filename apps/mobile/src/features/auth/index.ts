@@ -1,0 +1,16 @@
+// The auth feature: sign-in, sign-up, the second step, the kid's device and the session gate.
+export { AuthProvider } from './components/AuthProvider';
+export { AuthGroupLayout, RoleGroupGuard, SessionRedirect } from './components/Guards';
+export { useSignOut } from './hooks/useAuthActions';
+export { useCurrentName } from './hooks/useCurrentPerson';
+export { AddAuthenticatorScreen } from './screens/AddAuthenticatorScreen';
+export { EmailCodeScreen } from './screens/EmailCodeScreen';
+export { KidDeviceScreen } from './screens/KidDeviceScreen';
+export { ResetPasswordScreen } from './screens/ResetPasswordScreen';
+export { SignInScreen } from './screens/SignInScreen';
+export { SignUpScreen } from './screens/SignUpScreen';
+export { TwoStepScreen } from './screens/TwoStepScreen';
+export { VerifyWhatsappScreen } from './screens/VerifyWhatsappScreen';
+export { WebOnlyScreen } from './screens/WebOnlyScreen';
+export { WelcomeScreen } from './screens/WelcomeScreen';
+export { authGallery } from './screens/gallery';

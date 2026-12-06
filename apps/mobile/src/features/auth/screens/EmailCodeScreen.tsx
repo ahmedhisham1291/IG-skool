@@ -1,0 +1,84 @@
+import { Redirect, useRouter } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
+import { strings } from '@/strings';
+import { Notice, Screen, space, toast } from '@/ui';
+import { CodeStep } from '../components/CodeStep';
+import { ResendButton } from '../components/ResendButton';
+import { useAuthFlowStore } from '../hooks/sessionStore';
+import { useCooldown } from '../hooks/useCooldown';
+import { useResendEmail, useVerifyEmail } from '../hooks/useAuthActions';
+import { authMessage } from '../model/messages';
+import { ROUTES } from '../model/route';
+
+export interface EmailCodeViewProps {
+  email: string;
+  onSubmit: (code: string) => void;
+  submitting: boolean;
+  error: string | null;
+  onResend: () => void;
+  resending: boolean;
+  resendIn: number;
+  onBack?: () => void;
+  initialCode?: string;
+}
+
+export function EmailCodeView(props: EmailCodeViewProps) {
+  const words = strings.auth.emailCode;
+  return (
+    <Screen
+      testID="email-code"
+      title={words.title}
+      subtitle={words.subtitle(props.email)}
+      onBack={props.onBack}
+    >
+      {props.error ? <Notice tone="danger" message={props.error} /> : null}
+      <View style={styles.form}>
+        <CodeStep
+          label={words.code}
+          submitLabel={words.submit}
+          onSubmit={props.onSubmit}
+          submitting={props.submitting}
+          initialCode={props.initialCode}
+        />
+        <ResendButton
+          secondsLeft={props.resendIn}
+          onPress={props.onResend}
+          loading={props.resending}
+        />
+      </View>
+    </Screen>
+  );
+}
+
+export function EmailCodeScreen() {
+  const router = useRouter();
+  const email = useAuthFlowStore((s) => s.pendingEmail);
+  const verify = useVerifyEmail();
+  const resend = useResendEmail();
+  const cooldown = useCooldown(true);
+  if (!email) return <Redirect href={ROUTES.signUp} />;
+  const error = verify.error ?? resend.error;
+  return (
+    <EmailCodeView
+      email={email}
+      onSubmit={(code) => verify.mutate({ email, code })}
+      submitting={verify.isPending}
+      error={error ? authMessage(error) : null}
+      onResend={() =>
+        resend.mutate(email, {
+          onSuccess: () => {
+            cooldown.start();
+            toast.show(strings.auth.emailCode.sent, 'success');
+          },
+        })
+      }
+      resending={resend.isPending}
+      resendIn={cooldown.left}
+      onBack={router.canGoBack() ? () => router.back() : undefined}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  form: { gap: space(5) },
+});

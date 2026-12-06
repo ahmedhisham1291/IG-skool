@@ -47,6 +47,14 @@ Also choose the final app name and bundle identifier (`APP_NAME`, `APP_BUNDLE_ID
 4. CAPTCHA: the panel's sign-in sends no Turnstile token yet (W24 adds the widget). Keep `SUPABASE_AUTH_CAPTCHA_ENABLED` off on a project the panel signs in to until W24 is merged.
 5. The first admin: invite or create the account, set `profiles.role` to `admin`, then sign in at `/sign-in`; the panel asks the admin to add an authenticator app before anything else.
 
+## Phone app sign-in (W04)
+
+1. Apple and Google on the phone: add `igskool://auth/callback` to Authentication, URL Configuration, Redirect URLs (and to `additional_redirect_urls` for a local stack that uses them). The app accepts only that exact address back from the browser.
+2. The phone app needs only `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` (the publishable key) in `apps/mobile/.env`. Without them it opens on the welcome screen with a "not connected" note and every sign-in answers "not set up yet".
+3. The WhatsApp choice shows only when the `feature.whatsapp_codes` row in `app_settings` is `true` and public (`is_public`), which an admin sets once Twilio and the WhatsApp sender work. Until then parents and staff add an authenticator app.
+4. Screenshot blocking, the app switcher blur and one device per kid only show on a real build (a development build or TestFlight); check them once on an iPhone and an Android phone before launch.
+5. `EXPO_PUBLIC_GALLERY` stays empty in every real build. It is set to `1` only by `pnpm screenshots`.
+
 ## Repository settings (optional)
 
 - Branch protection on `main` that requires the CI jobs `checks`, `web-build`, `mobile-bundle`, `db`, `functions`, `secrets` and `supply-chain`, and the `CodeQL` checks. Agents do not change repository settings.

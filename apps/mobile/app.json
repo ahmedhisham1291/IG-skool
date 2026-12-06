@@ -11,11 +11,17 @@
       "bundleIdentifier": "com.igskool.app"
     },
     "android": {
-      "package": "com.igskool.app"
+      "package": "com.igskool.app",
+      "allowBackup": false
     },
-    "plugins": ["expo-router"],
+    "plugins": ["expo-router", "expo-secure-store", "expo-font", "expo-web-browser"],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro"
+    },
+    "backgroundColor": "#F5F7FA"
   }
 }

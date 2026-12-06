@@ -8,7 +8,7 @@ import { logger } from './logger';
 export function userMessage(error: unknown): string {
   const appError: AppError = toAppError(error);
   if (!isAppError(error) || appError.code === 'internal') {
-    logger.error('Unexpected error', { code: appError.code, message: appError.message });
+    logger.error('Unexpected error', { reason: appError.code });
   }
   return strings.errors[appError.code];
 }
