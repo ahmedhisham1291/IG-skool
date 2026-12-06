@@ -79,7 +79,7 @@ jobs:
   mobile-bundle:
     name: mobile-bundle
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -88,6 +88,22 @@ jobs:
       - name: Export iOS and Android bundles
         working-directory: apps/mobile
         run: pnpm bundle
+      # The gallery exported for the web and captured at 390 by 844 (docs/DESIGN.md, "Gallery
+      # and screenshots"). The runner's Google Chrome is used, so no browser is downloaded.
+      - name: Capture the gallery screenshots
+        working-directory: apps/mobile
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
+        run: pnpm screenshots
+      - name: Upload the screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mobile-screenshots
+          path: apps/mobile/.screenshots/png
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
 
   db:
     name: db

@@ -15,6 +15,7 @@ const schema = z.object({
   EXPO_PUBLIC_SUPABASE_ANON_KEY: optionalText,
   EXPO_PUBLIC_TURNSTILE_SITE_KEY: optionalText,
   EXPO_PUBLIC_WEB_URL: optionalUrl,
+  EXPO_PUBLIC_GALLERY: optionalText,
 });
 
 export type RawEnv = z.input<typeof schema>;
@@ -26,9 +27,11 @@ export interface Env {
   turnstile: { siteKey: string } | null;
   /** The web panel, for links such as the privacy page; null hides those links. */
   webUrl: string | null;
+  /** The development gallery: on in development builds and in the screenshots export. */
+  gallery: boolean;
 }
 
-export function parseEnv(raw: RawEnv): Env {
+export function parseEnv(raw: RawEnv, isDev = false): Env {
   const result = schema.safeParse(raw);
   if (!result.success) {
     const names = result.error.issues.map((issue) => issue.path.join('.')).join(', ');
@@ -40,12 +43,17 @@ export function parseEnv(raw: RawEnv): Env {
     anonKey: vars.EXPO_PUBLIC_SUPABASE_ANON_KEY,
   });
   const turnstile = serviceConfig({ siteKey: vars.EXPO_PUBLIC_TURNSTILE_SITE_KEY });
-  return { supabase, turnstile, webUrl: vars.EXPO_PUBLIC_WEB_URL ?? null };
+  const gallery = isDev || vars.EXPO_PUBLIC_GALLERY === '1';
+  return { supabase, turnstile, webUrl: vars.EXPO_PUBLIC_WEB_URL ?? null, gallery };
 }
 
-export const env: Env = parseEnv({
-  EXPO_PUBLIC_SUPABASE_URL: process.env.EXPO_PUBLIC_SUPABASE_URL,
-  EXPO_PUBLIC_SUPABASE_ANON_KEY: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
-  EXPO_PUBLIC_TURNSTILE_SITE_KEY: process.env.EXPO_PUBLIC_TURNSTILE_SITE_KEY,
-  EXPO_PUBLIC_WEB_URL: process.env.EXPO_PUBLIC_WEB_URL,
-});
+export const env: Env = parseEnv(
+  {
+    EXPO_PUBLIC_SUPABASE_URL: process.env.EXPO_PUBLIC_SUPABASE_URL,
+    EXPO_PUBLIC_SUPABASE_ANON_KEY: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
+    EXPO_PUBLIC_TURNSTILE_SITE_KEY: process.env.EXPO_PUBLIC_TURNSTILE_SITE_KEY,
+    EXPO_PUBLIC_WEB_URL: process.env.EXPO_PUBLIC_WEB_URL,
+    EXPO_PUBLIC_GALLERY: process.env.EXPO_PUBLIC_GALLERY,
+  },
+  __DEV__,
+);

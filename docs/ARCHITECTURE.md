@@ -97,6 +97,13 @@ They run in `pnpm lint`, so the CI `checks` job fails on a violation. Test files
 4. Add its text to `strings.ts`. If it can be switched off, add a line to `FEATURE_DEFAULTS` and hide its entry point when `isFeatureOn` is false.
 5. Tests next to the code: logic in `model/`, hooks and screens with Testing Library.
 
+### Add a screen to the phone gallery and the screenshots
+
+1. Split the screen into a `XView` that takes plain props (state, callbacks, `initial` values, `validateOnMount` for error states) and a `XScreen` that wires the hooks to it.
+2. List its states in the feature's `screens/gallery.tsx` as `GalleryEntry` objects (`id`, `title`, `group`, `render`) with mock data only, export the list from the feature's `index.ts`, and add it to `apps/mobile/src/gallery.ts`. Kit components go in `src/ui/gallery/kit.tsx`.
+3. `pnpm --filter @ig-skool/mobile screenshots` exports the app for the web with the gallery on and writes `apps/mobile/.screenshots/png/<id>.png` at 390 by 844 (`-- <id> ...` for some, `--no-export` to reuse the last export). CI uploads them as the `mobile-screenshots` artifact. Look at each picture next to `docs/DESIGN.md`; put the main ones in `docs/screenshots/mobile/`.
+4. `src/__tests__/gallery.test.tsx` renders every entry, so a broken state fails the tests.
+
 ### Remove a feature
 
 1. Delete `src/features/<name>/` and its route files.

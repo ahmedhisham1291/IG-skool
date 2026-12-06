@@ -1,0 +1,33 @@
+// The UI kit of docs/DESIGN.md. Screens build from these and the tokens; no one-off styles.
+export * from './theme';
+export { fontAssets } from './fonts';
+export { haptics } from './haptics';
+export { useReducedMotion } from './hooks/useReducedMotion';
+export { Arc, type ArcProps, type ArcTone } from './components/Arc';
+export { Badge, type BadgeProps, type BadgeTone } from './components/Badge';
+export { Button, type ButtonProps, type ButtonVariant } from './components/Button';
+export { Card, type CardProps } from './components/Card';
+export { CodeInput, cleanCode, type CodeInputProps } from './components/CodeInput';
+export { ConstructionLines } from './components/ConstructionLines';
+export { EmptyState, type EmptyStateProps } from './components/EmptyState';
+export { ErrorState, type ErrorStateProps } from './components/ErrorState';
+export { Hero } from './components/Hero';
+export { Icon } from './components/Icon';
+export { Input, type InputProps } from './components/Input';
+export { Notice, type NoticeTone } from './components/Notice';
+export {
+  PasswordInput,
+  StrengthMeter,
+  type PasswordInputProps,
+  type StrengthLevel,
+} from './components/PasswordInput';
+export { Row, type RowProps } from './components/Row';
+export { Screen, type ScreenProps } from './components/Screen';
+export { Segmented, type SegmentedOption, type SegmentedProps } from './components/Segmented';
+export { Sheet, type SheetProps } from './components/Sheet';
+export { Skeleton, SkeletonGroup, SkeletonRow, SkeletonText } from './components/Skeleton';
+export { TabIcon, tabBarOptions } from './components/TabIcon';
+export { Text, type TextProps } from './components/Text';
+export { ToastHost, toast, useToastStore, type ToastTone } from './components/Toast';
+export type { GalleryEntry } from './gallery/types';
+export { kitGallery } from './gallery/kit';

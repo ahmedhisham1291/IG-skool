@@ -1,11 +1,50 @@
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { useFonts } from 'expo-font';
+import { Stack, type ErrorBoundaryProps } from 'expo-router';
+import { useEffect } from 'react';
+import { View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AuthProvider } from '@/features/auth';
+import { logger } from '@/lib/logger';
+import { queryClient } from '@/lib/queryClient';
+import { useScreenProtection } from '@/lib/screenProtection';
+import { strings } from '@/strings';
+import { CircleAlert } from 'lucide-react-native';
+import { EmptyState, Screen, ToastHost, colors, fontAssets } from '@/ui';
 
 export default function RootLayout() {
+  useScreenProtection();
+  const [fontsLoaded, fontError] = useFonts(fontAssets);
+  if (!fontsLoaded && !fontError) return <View style={{ flex: 1, backgroundColor: colors.ink }} />;
   return (
-    <>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }} />
-    </>
+    <SafeAreaProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
+          <ToastHost />
+        </AuthProvider>
+      </QueryClientProvider>
+    </SafeAreaProvider>
+  );
+}
+
+/** The global error boundary: what happened and Try again. Never a stack trace. */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  useEffect(() => {
+    logger.error('Unhandled render error', { name: error.name });
+  }, [error]);
+  return (
+    <SafeAreaProvider>
+      <Screen>
+        <EmptyState
+          icon={CircleAlert}
+          title={strings.boundary.title}
+          body={strings.boundary.body}
+          actionLabel={strings.boundary.retry}
+          onAction={() => void retry()}
+          primary
+        />
+      </Screen>
+    </SafeAreaProvider>
   );
 }

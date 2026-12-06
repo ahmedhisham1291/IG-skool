@@ -9,6 +9,6 @@ export default defineConfig([
   // Layers and feature boundaries (docs/ARCHITECTURE.md). Routes live in app/.
   igSkool.configs.app({ root: import.meta.dirname, routesDir: 'app' }),
   {
-    ignores: ['dist/**', '.expo/**', 'ios/**', 'android/**', 'expo-env.d.ts'],
+    ignores: ['dist/**', '.screenshots/**', '.expo/**', 'ios/**', 'android/**', 'expo-env.d.ts'],
   },
 ]);

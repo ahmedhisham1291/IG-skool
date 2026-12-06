@@ -1,0 +1,91 @@
+// Where a person belongs, from their session: the redirect by role and by session strength.
+// Pure, so every case is covered by tests. The server enforces the same rules (strong_session()).
+
+import type { Role } from '@ig-skool/shared';
+import type { Gate, RoleGroup } from './types';
+
+export const ROUTES = {
+  welcome: '/welcome',
+  signIn: '/sign-in',
+  signUp: '/sign-up',
+  emailCode: '/email-code',
+  verifyWhatsapp: '/verify-whatsapp',
+  addAuthenticator: '/add-authenticator',
+  twoStep: '/two-step',
+  resetPassword: '/reset-password',
+  kidDevice: '/kid-device',
+  webOnly: '/web-only',
+  kidHome: '/kid',
+  parentHome: '/parent',
+  teacherHome: '/teacher',
+} as const;
+
+export type AppRoute = (typeof ROUTES)[keyof typeof ROUTES];
+
+const ADULT_ROLES: readonly Role[] = ['parent', 'teacher', 'editor', 'admin'];
+
+export function isAdult(role: Role): boolean {
+  return ADULT_ROLES.includes(role);
+}
+
+/** The phone app's home group for a role; editors and admins work in the web panel. */
+export function groupFor(role: Role): RoleGroup | null {
+  if (role === 'kid') return 'kid';
+  if (role === 'parent') return 'parent';
+  if (role === 'teacher') return 'teacher';
+  return null;
+}
+
+const HOME: Record<RoleGroup, AppRoute> = {
+  kid: ROUTES.kidHome,
+  parent: ROUTES.parentHome,
+  teacher: ROUTES.teacherHome,
+};
+
+/** The one route a session should be on right now, or null while it is still loading. */
+export function routeFor(gate: Gate): AppRoute | null {
+  if (gate.status === 'loading') return null;
+  if (gate.status === 'signedOut') return ROUTES.welcome;
+  const { role, secondStep, device, whatsappAvailable } = gate;
+
+  if (role === 'kid') {
+    return device?.status === 'registered' ? ROUTES.kidHome : ROUTES.kidDevice;
+  }
+
+  const enrolled = secondStep.hasPhone || secondStep.hasTotp;
+  if (!enrolled) {
+    // Parents enrol right after sign-up, staff at their first sign-in. WhatsApp first for
+    // parents when it is offered; the authenticator app keeps every flow working without it.
+    return role === 'parent' && whatsappAvailable ? ROUTES.verifyWhatsapp : ROUTES.addAuthenticator;
+  }
+  if (secondStep.current !== 'aal2') return ROUTES.twoStep;
+
+  const group = groupFor(role);
+  return group ? HOME[group] : ROUTES.webOnly;
+}
+
+/** Whether a session may see the screens of a role group. */
+export function canEnter(group: RoleGroup, gate: Gate): boolean {
+  if (gate.status !== 'signedIn') return false;
+  return routeFor(gate) === HOME[group];
+}
+
+/** Auth screens a signed-in session may still be on while it finishes its steps. */
+export function isAllowedAuthRoute(route: string, gate: Gate): boolean {
+  const target = routeFor(gate);
+  if (target === null) return true;
+  if (gate.status === 'signedOut') {
+    const open: readonly string[] = [
+      ROUTES.welcome,
+      ROUTES.signIn,
+      ROUTES.signUp,
+      ROUTES.emailCode,
+      ROUTES.resetPassword,
+    ];
+    return open.includes(route);
+  }
+  if (route === target) return true;
+  // While enrolling, a person may switch between the two ways of adding a second step.
+  const enrolling: readonly string[] = [ROUTES.verifyWhatsapp, ROUTES.addAuthenticator];
+  return enrolling.includes(target) && enrolling.includes(route);
+}

@@ -2,7 +2,7 @@ import { parseEnv } from '../env';
 
 describe('parseEnv', () => {
   it('turns every service off when nothing is set', () => {
-    expect(parseEnv({})).toEqual({ supabase: null, turnstile: null, webUrl: null });
+    expect(parseEnv({})).toEqual({ supabase: null, turnstile: null, webUrl: null, gallery: false });
   });
 
   it('treats empty values from .env.example as missing', () => {
@@ -22,6 +22,12 @@ describe('parseEnv', () => {
 
   it('keeps a service off when only part of it is set', () => {
     expect(parseEnv({ EXPO_PUBLIC_SUPABASE_URL: 'https://p.supabase.co' }).supabase).toBeNull();
+  });
+
+  it('turns the gallery on in development or with EXPO_PUBLIC_GALLERY=1 only', () => {
+    expect(parseEnv({}, true).gallery).toBe(true);
+    expect(parseEnv({ EXPO_PUBLIC_GALLERY: '1' }).gallery).toBe(true);
+    expect(parseEnv({ EXPO_PUBLIC_GALLERY: 'yes' }).gallery).toBe(false);
   });
 
   it('refuses a malformed value and names the variable only', () => {
