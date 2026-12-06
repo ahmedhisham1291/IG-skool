@@ -17,6 +17,8 @@ Accounts, keys and settings that coding agents cannot create. Each feature is sw
 | Mux | Lesson video upload and signed playback. Create an access token and a signing key, and a webhook pointing at the `mux-webhook` function. | `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET` |
 | Resend | Email (teacher invites, weekly reports). Verify the sending domain. | `RESEND_API_KEY`, `EMAIL_FROM` |
 | Sentry | Error monitoring for the apps and functions. | `SENTRY_DSN` |
+| Twilio (Verify) with a WhatsApp Business sender | Sign-in codes on WhatsApp. Meta has to approve the business and the sender, which can take days: start early. Until it is connected, the authenticator app and the code in the parent's app are the second step. | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID` |
+| Cloudflare Turnstile | Bot protection on sign-up, sign-in and code requests. | `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_TURNSTILE_SITE_KEY` |
 | Expo (EAS) | Builds, store submission, push notifications and Expo Observe. | Logged in with `eas login`; no variable in the repo. |
 | Apple Developer Program | Publish the iPhone app; push notification key. | `APP_BUNDLE_ID` (default `com.igskool.app`) |
 | Google Play Console | Publish the Android app. | `APP_BUNDLE_ID` |
