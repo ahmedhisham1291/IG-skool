@@ -1,7 +1,7 @@
 // Reads of the family feature as TanStack queries.
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { familyKeys } from '../api/keys';
-import { fetchKids } from '../api/kids';
+import { fetchKidDevice, fetchKids } from '../api/kids';
 import { ATTEMPTS_PAGE, fetchAttempts, fetchLessons, fetchSections } from '../api/progress';
 
 export function useKids() {
@@ -32,4 +32,9 @@ export function useKidAttempts(kidId: string, enabled = true) {
       last.length < ATTEMPTS_PAGE ? undefined : last[last.length - 1]?.started_at,
     enabled,
   });
+}
+
+/** The child's signed-in device, if any. */
+export function useKidDevice(kidId: string) {
+  return useQuery({ queryKey: familyKeys.device(kidId), queryFn: () => fetchKidDevice(kidId) });
 }

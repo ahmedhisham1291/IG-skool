@@ -2,7 +2,6 @@
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import type { SessionInfo } from '../model/types';
 import { runBeforeSignOut } from '@/lib/signOutTasks';
-import { kidEmail } from '../model/schemas';
 import { check, client, unwrap } from './client';
 
 function toInfo(session: Session | null): SessionInfo | null {
@@ -34,20 +33,6 @@ export async function signInAdult(
   captchaToken?: string,
 ): Promise<void> {
   unwrap(await client().auth.signInWithPassword({ email, password, options: { captchaToken } }));
-}
-
-export async function signInKid(
-  username: string,
-  password: string,
-  captchaToken?: string,
-): Promise<void> {
-  unwrap(
-    await client().auth.signInWithPassword({
-      email: kidEmail(username),
-      password,
-      options: { captchaToken },
-    }),
-  );
 }
 
 /** Creates the parent account; Supabase then emails a 6-digit code. */

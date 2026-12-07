@@ -5,6 +5,7 @@ import {
   deviceCodeRequest,
   inviteTeacherRequest,
   kidAuthEmail,
+  formatKidCode,
   kidCodeSchema,
   kidSignInRequest,
   kidSignInResponse,
@@ -49,6 +50,13 @@ describe('kid-sign-in', () => {
     expect(normalizeKidCode(' 1234 5678 ')).toBe('12345678');
     expect(normalizeKidCode('1234-5678')).toBe('12345678');
     expect(kidCodeSchema.safeParse(normalizeKidCode('1234 567a')).success).toBe(false);
+  });
+
+  it('shows a code in two groups of four, also while it is typed', () => {
+    expect(formatKidCode('12345678')).toBe('1234 5678');
+    expect(formatKidCode('12345')).toBe('1234 5');
+    expect(formatKidCode('1234')).toBe('1234');
+    expect(formatKidCode('12 34-56 78 9')).toBe('1234 5678');
   });
 
   it('reads the answer', () => {

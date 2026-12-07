@@ -1,23 +1,22 @@
-// "Code for a new device": device-code makes a one-time code that lets the child sign in on a
-// new phone. The code is shown with the time it has left; it is never stored or logged.
+// "Code for a new device": device-code makes a one-time code, the only thing the child types to
+// sign in (adr 0022). The code is shown with the time it has left; it is never stored or logged.
+// The parent shares it, or uses it on this phone, which signs the parent out here first.
+import { formatKidCode } from '@ig-skool/shared';
 import { KeyRound } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Share, StyleSheet, View } from 'react-native';
+import { useHandOverToKid } from '@/features/auth';
 import { formatClock } from '@/lib/format';
 import { userMessage } from '@/lib/errors';
+import { logger } from '@/lib/logger';
 import { strings } from '@/strings';
-import { Arc, Button, Card, EmptyState, Notice, Screen, Text, space } from '@/ui';
+import { Arc, Button, Card, EmptyState, Notice, Screen, Sheet, Text, space } from '@/ui';
 import { KidGate } from '../components/KidGate';
 import { useBack } from '../hooks/useBack';
 import { useKid } from '../hooks/useFamily';
 import { useDeviceCode } from '../hooks/useKidActions';
 import { useNow } from '../hooks/useNow';
-import {
-  groupCode,
-  secondsLeft,
-  shareLeft,
-  spokenCode,
-  type IssuedCode,
-} from '../model/deviceCode';
+import { secondsLeft, shareLeft, spokenCode, type IssuedCode } from '../model/deviceCode';
 import { familyRoutes } from '../model/routes';
 import { kidName } from '../model/summary';
 
@@ -31,7 +30,12 @@ export interface DeviceCodeViewProps {
   loading: boolean;
   error: string | null;
   onRequest: () => void;
+  onShare: (code: string) => void;
+  onUseHere: (code: string) => void;
+  usingHere: boolean;
   onBack: () => void;
+  /** Open the "Use on this phone" confirmation at once (gallery). */
+  confirmOpen?: boolean;
 }
 
 function CodeCard({ issued, now }: { issued: IssuedCode; now: number }) {
@@ -48,7 +52,7 @@ function CodeCard({ issued, now }: { issued: IssuedCode; now: number }) {
         accessibilityLabel={`${words.code}: ${spokenCode(issued.code)}`}
         selectable
       >
-        {groupCode(issued.code)}
+        {formatKidCode(issued.code)}
       </Text>
       <View style={styles.timer}>
         <Arc
@@ -66,43 +70,78 @@ function CodeCard({ issued, now }: { issued: IssuedCode; now: number }) {
   );
 }
 
-export function DeviceCodeView({
-  name,
-  issued,
-  now,
-  loading,
-  error,
-  onRequest,
-  onBack,
-}: DeviceCodeViewProps) {
-  const live = issued !== null && secondsLeft(issued.expiresAt, now) > 0;
+function Actions(props: DeviceCodeViewProps & { live: IssuedCode | null }) {
+  const { live } = props;
+  if (!live) {
+    return (
+      <Button
+        label={props.issued ? words.again : words.get}
+        onPress={props.onRequest}
+        loading={props.loading}
+      />
+    );
+  }
+  return (
+    <View style={styles.actions}>
+      <Button label={words.share} onPress={() => props.onShare(live.code)} />
+      <Button
+        label={words.useHere}
+        variant="secondary"
+        onPress={() => props.onUseHere(live.code)}
+      />
+      <Button
+        label={words.again}
+        variant="text"
+        onPress={props.onRequest}
+        loading={props.loading}
+      />
+    </View>
+  );
+}
+
+export function DeviceCodeView(props: DeviceCodeViewProps) {
+  const { name, issued, now, error } = props;
+  const [confirm, setConfirm] = useState(props.confirmOpen ?? false);
+  const live = issued !== null && secondsLeft(issued.expiresAt, now) > 0 ? issued : null;
   const expired = issued !== null && !live;
   return (
     <Screen
       testID="device-code-screen"
       title={words.title}
       subtitle={words.subtitle(name)}
-      onBack={onBack}
-      footer={
-        <Button
-          label={issued ? words.again : words.get}
-          variant={live ? 'secondary' : 'primary'}
-          onPress={onRequest}
-          loading={loading}
-        />
-      }
+      onBack={props.onBack}
+      footer={<Actions {...props} live={live} onUseHere={() => setConfirm(true)} />}
     >
       {error ? <Notice tone="danger" message={error} /> : null}
       {expired && !error ? <Notice tone="danger" message={words.expired} /> : null}
       {live ? (
         <>
-          <CodeCard issued={issued} now={now} />
+          <CodeCard issued={live} now={now} />
           <Text variant="body" tone="textMuted">
-            {words.private}
+            {words.rules(name)}
           </Text>
         </>
       ) : null}
-      {!issued ? <EmptyState icon={KeyRound} title={words.idle} body={words.private} /> : null}
+      {!issued ? <EmptyState icon={KeyRound} title={words.idle} body={words.rules(name)} /> : null}
+      <Sheet
+        visible={confirm && live !== null}
+        onClose={() => setConfirm(false)}
+        title={words.useHereTitle}
+        description={words.useHereBody(name)}
+      >
+        <View style={styles.actions}>
+          <Button
+            label={words.useHereConfirm(name)}
+            onPress={() => live && props.onUseHere(live.code)}
+            loading={props.usingHere}
+          />
+          <Button
+            label={words.useHereCancel}
+            variant="secondary"
+            onPress={() => setConfirm(false)}
+          />
+        </View>
+      </Sheet>
     </Screen>
   );
 }
@@ -111,7 +150,9 @@ export function DeviceCodeScreen({ kidId }: { kidId: string }) {
   const back = useBack(familyRoutes.kid(kidId));
   const query = useKid(kidId);
   const code = useDeviceCode(kidId);
+  const handOver = useHandOverToKid();
   const now = useNow(code.data !== undefined);
+  const failure = code.error ?? handOver.error;
   return (
     <KidGate query={query} onBack={back}>
       {(kid) => (
@@ -120,8 +161,15 @@ export function DeviceCodeScreen({ kidId }: { kidId: string }) {
           issued={code.data ?? null}
           now={now}
           loading={code.isPending}
-          error={code.error ? userMessage(code.error) : null}
+          error={failure ? userMessage(failure) : null}
           onRequest={() => code.mutate()}
+          onShare={(value) =>
+            Share.share({ message: words.shareMessage(kidName(kid), formatKidCode(value)) }).catch(
+              () => logger.error('device_code_share_failed', { where: 'DeviceCodeScreen' }),
+            )
+          }
+          onUseHere={(value) => handOver.mutate(value)}
+          usingHere={handOver.isPending}
           onBack={back}
         />
       )}
@@ -132,4 +180,5 @@ export function DeviceCodeScreen({ kidId }: { kidId: string }) {
 const styles = StyleSheet.create({
   card: { alignItems: 'center', paddingVertical: space(8), gap: space(4) },
   timer: { flexDirection: 'row', alignItems: 'center', gap: space(2) },
+  actions: { gap: space(3) },
 });

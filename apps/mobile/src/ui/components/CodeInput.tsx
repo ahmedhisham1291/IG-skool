@@ -11,6 +11,8 @@ export interface CodeInputProps {
   /** Called once all digits are in, typed, pasted or picked from the system suggestion. */
   onComplete?: (code: string) => void;
   length?: number;
+  /** Cells per group, with a wider gap between groups: 4 shows "1234 5678". */
+  groupSize?: number;
   error?: string;
   hint?: string;
   autoFocus?: boolean;
@@ -34,6 +36,7 @@ export function CodeInput({
   onChangeText,
   onComplete,
   length = 6,
+  groupSize,
   error,
   hint,
   autoFocus,
@@ -70,6 +73,7 @@ export function CodeInput({
               style={[
                 styles.cell,
                 { borderColor: error ? colors.danger : isActive ? colors.ink : colors.line },
+                groupSize && index > 0 && index % groupSize === 0 ? styles.groupStart : null,
               ]}
             >
               {digits[index] ? (
@@ -135,6 +139,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  groupStart: { marginLeft: space(3) },
   digit: { fontSize: 26, lineHeight: 32 },
   caret: { width: 1.5, height: 26, backgroundColor: colors.ink },
   hidden: {

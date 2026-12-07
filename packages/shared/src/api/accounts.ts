@@ -35,6 +35,12 @@ export function normalizeKidCode(value: string): string {
   return value.replace(/[\s.\u2010-\u2015-]/g, '');
 }
 
+/** A kid code as it is shown and typed: two groups of four digits, "1234 5678". */
+export function formatKidCode(value: string): string {
+  const digits = value.replace(/\D/g, '').slice(0, KID_CODE_LENGTH);
+  return digits.length > 4 ? `${digits.slice(0, 4)} ${digits.slice(4)}` : digits;
+}
+
 /** Roles set-role may give. A kid is made only by create-kid. */
 export const ASSIGNABLE_ROLES = ['parent', 'teacher', 'editor', 'admin'] as const;
 

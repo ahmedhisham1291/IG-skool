@@ -1,6 +1,12 @@
 // One notification: what kind, its title and text, when; unread ones carry a dot.
 import type { NotificationKind, NotificationRow } from '@ig-skool/shared';
-import { BookOpen, ClipboardCheck, Paperclip, type LucideIcon } from 'lucide-react-native';
+import {
+  BookOpen,
+  ClipboardCheck,
+  Paperclip,
+  Smartphone,
+  type LucideIcon,
+} from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Icon, Text, colors, fonts, layout, radius, space } from '@/ui';
@@ -11,6 +17,7 @@ const KIND_ICON: Record<NotificationKind, LucideIcon> = {
   lesson_published: BookOpen,
   attachment_added: Paperclip,
   exam_result: ClipboardCheck,
+  kid_signed_in: Smartphone,
 };
 
 export interface InboxRowProps {

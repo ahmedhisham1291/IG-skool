@@ -37,6 +37,15 @@ export const sampleParentInbox: NotificationRow[] = [
     read_at: '2026-12-02T19:00:00Z',
     created_at: '2026-12-02T18:40:00Z',
   },
+  {
+    id: id(6),
+    kind: 'kid_signed_in',
+    title: 'New device',
+    body: 'Laila signed in on a new device.',
+    data: { kid_id: KID },
+    read_at: '2026-12-01T19:00:00Z',
+    created_at: '2026-12-01T18:30:00Z',
+  },
 ];
 
 export const sampleKidInbox: NotificationRow[] = [

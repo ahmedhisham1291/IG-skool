@@ -62,8 +62,9 @@ describe('person actions', () => {
 
   it('resets a password for kids and a second step for adults who have one', () => {
     const kid = { ...base, role: 'kid' as const, email: null, secondSteps: [] };
-    expect(personActions(kid, admin)).toMatchObject({ resetPassword: true, resetTwoStep: false });
-    expect(personActions(base, admin)).toMatchObject({ resetPassword: false, resetTwoStep: true });
+    expect(personActions(kid, admin)).toMatchObject({ resetTwoStep: false });
+    expect(personActions(kid, admin)).not.toHaveProperty('resetPassword');
+    expect(personActions(base, admin)).toMatchObject({ resetTwoStep: true });
     expect(personActions({ ...base, secondSteps: [] }, admin).resetTwoStep).toBe(false);
   });
 

@@ -4,6 +4,7 @@ import { Text } from 'react-native';
 import { strings } from '@/strings';
 import { ConsentStep } from '../components/ConsentStep';
 import { KidDetailsStep } from '../components/KidDetailsStep';
+import { KidDevice } from '../components/KidDevice';
 import type { KidTabState } from '../components/KidTabBody';
 import {
   SAMPLE_NOW,
@@ -126,16 +127,10 @@ describe('adding a child', () => {
     expect(onSubmit).not.toHaveBeenCalled();
     await fireEvent.changeText(screen.getByLabelText(words.form.firstName), 'Nour');
     await fireEvent.changeText(screen.getByLabelText(words.form.username), 'Nour.H');
-    await fireEvent.changeText(
-      screen.getByLabelText(words.form.password),
-      'a sunny walk by the nile',
-    );
+    expect(screen.queryByText(/password/i)).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: words.form.add }));
     await screen.findByRole('button', { name: words.form.add });
-    expect(onSubmit).toHaveBeenCalledWith(
-      { firstName: 'Nour', username: 'nour.h', password: 'a sunny walk by the nile' },
-      undefined,
-    );
+    expect(onSubmit).toHaveBeenCalledWith({ firstName: 'Nour', username: 'nour.h' }, undefined);
   });
 
   it('puts a taken username under its field', async () => {
@@ -146,7 +141,7 @@ describe('adding a child', () => {
         error={null}
         fieldError={{ field: 'username', message: strings.errors.username_taken }}
         onBack={jest.fn()}
-        initial={{ firstName: 'Nour', username: 'nour', password: 'a sunny walk by the nile' }}
+        initial={{ firstName: 'Nour', username: 'nour' }}
       />,
     );
     expect(await screen.findByText(strings.errors.username_taken)).toBeTruthy();
@@ -162,7 +157,7 @@ function kidProps(body: KidTabState) {
     body,
     onDeviceCode: jest.fn(),
     onEdit: jest.fn(),
-    onPassword: jest.fn(),
+    device: null,
     onRemove: jest.fn(),
     removing: false,
     removeError: null,
@@ -238,32 +233,88 @@ describe('KidView', () => {
   });
 });
 
+describe('KidDevice', () => {
+  const base = { name: 'Laila', onSignOut: jest.fn(), signingOut: false, error: null };
+
+  it('shows since when a device is signed in, and signs it out after one confirmation', async () => {
+    const onSignOut = jest.fn();
+    await render(
+      <KidDevice
+        {...base}
+        onSignOut={onSignOut}
+        state={{ status: 'ready', startedAt: '2026-12-06T14:05:00Z' }}
+      />,
+    );
+    expect(screen.getByText(/^Signed in on a device since/)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: words.kid.device.signOut }));
+    expect(screen.getByText(words.kid.device.confirmTitle('Laila'))).toBeTruthy();
+    expect(onSignOut).not.toHaveBeenCalled();
+    const buttons = screen.getAllByRole('button', { name: words.kid.device.signOut });
+    await fireEvent.press(buttons[buttons.length - 1]!);
+    expect(onSignOut).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers no sign-out without a device, and a retry when it could not check', async () => {
+    const view = await render(<KidDevice {...base} state={{ status: 'ready', startedAt: null }} />);
+    expect(screen.getByText(words.kid.device.none)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: words.kid.device.signOut })).toBeNull();
+    const onRetry = jest.fn();
+    await view.rerender(<KidDevice {...base} state={{ status: 'error', onRetry }} />);
+    await fireEvent.press(screen.getByRole('button', { name: strings.kit.errorState.retry }));
+    expect(onRetry).toHaveBeenCalled();
+  });
+});
+
 describe('DeviceCodeView', () => {
   const now = SAMPLE_NOW.getTime();
-  const base = { name: 'Laila', now, loading: false, error: null, onBack: jest.fn() };
-
-  it('shows the code with the time it has left', async () => {
-    const issued = {
-      code: '482913',
-      expiresAt: new Date(now + 582_000).toISOString(),
-      issuedAt: now - 18_000,
+  const live = {
+    code: '48207153',
+    expiresAt: new Date(now + 582_000).toISOString(),
+    issuedAt: now - 18_000,
+  };
+  function props() {
+    return {
+      name: 'Laila',
+      now,
+      loading: false,
+      error: null,
+      onBack: jest.fn(),
+      onRequest: jest.fn(),
+      onShare: jest.fn(),
+      onUseHere: jest.fn(),
+      usingHere: false,
     };
-    await render(<DeviceCodeView {...base} issued={issued} onRequest={jest.fn()} />);
-    expect(screen.getByText('482 913')).toBeTruthy();
+  }
+
+  it('shows the code as two groups of four with the time it has left', async () => {
+    await render(<DeviceCodeView {...props()} issued={live} />);
+    expect(screen.getByText('4820 7153')).toBeTruthy();
     expect(screen.getByText(words.device.left('9:42'))).toBeTruthy();
+    expect(screen.getByText(words.device.rules('Laila'))).toBeTruthy();
+  });
+
+  it('shares the code, and uses it here only after a confirmation', async () => {
+    const p = props();
+    await render(<DeviceCodeView {...p} issued={live} />);
+    await fireEvent.press(screen.getByRole('button', { name: words.device.share }));
+    expect(p.onShare).toHaveBeenCalledWith('48207153');
+    await fireEvent.press(screen.getByRole('button', { name: words.device.useHere }));
+    expect(p.onUseHere).not.toHaveBeenCalled();
+    expect(screen.getByText(words.device.useHereTitle)).toBeTruthy();
+    await fireEvent.press(
+      screen.getByRole('button', { name: words.device.useHereConfirm('Laila') }),
+    );
+    expect(p.onUseHere).toHaveBeenCalledWith('48207153');
   });
 
   it('says when the code has expired and offers a new one', async () => {
-    const onRequest = jest.fn();
-    const issued = {
-      code: '482913',
-      expiresAt: new Date(now - 1_000).toISOString(),
-      issuedAt: now - 601_000,
-    };
-    await render(<DeviceCodeView {...base} issued={issued} onRequest={onRequest} />);
-    expect(screen.queryByText('482 913')).toBeNull();
+    const p = props();
+    const issued = { ...live, expiresAt: new Date(now - 1_000).toISOString() };
+    await render(<DeviceCodeView {...p} issued={issued} />);
+    expect(screen.queryByText('4820 7153')).toBeNull();
+    expect(screen.queryByRole('button', { name: words.device.share })).toBeNull();
     expect(screen.getByText(words.device.expired)).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: words.device.again }));
-    expect(onRequest).toHaveBeenCalled();
+    expect(p.onRequest).toHaveBeenCalled();
   });
 });

@@ -13,7 +13,6 @@ export const ROUTES = {
   addAuthenticator: '/add-authenticator',
   twoStep: '/two-step',
   resetPassword: '/reset-password',
-  kidDevice: '/kid-device',
   webOnly: '/web-only',
   kidHome: '/kid',
   parentHome: '/parent',
@@ -61,11 +60,11 @@ const HOME: Record<RoleGroup, AppRoute> = {
 export function routeFor(gate: Gate): AppRoute | null {
   if (gate.status === 'loading') return null;
   if (gate.status === 'signedOut') return ROUTES.welcome;
-  const { role, secondStep, device, whatsappAvailable } = gate;
+  const { role, secondStep, whatsappAvailable } = gate;
 
-  if (role === 'kid') {
-    return device?.status === 'registered' ? ROUTES.kidHome : ROUTES.kidDevice;
-  }
+  // A kid session exists only after kid-sign-in registered it; one that is no longer the
+  // registered one is signed out by the gate (useSessionGate).
+  if (role === 'kid') return ROUTES.kidHome;
 
   const enrolled = secondStep.hasPhone || secondStep.hasTotp;
   if (!enrolled) {

@@ -1,20 +1,41 @@
 // Every auth action as a TanStack mutation. Screens call these; none of them touches Supabase.
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'expo-router';
 import * as auth from '../api/auth';
 import { authKeys } from '../api/keys';
 import * as mfa from '../api/mfa';
 import { signInWithProvider, type OAuthProvider } from '../api/oauth';
-import { registerSession, type RegisterOptions } from '../api/registerSession';
-import { useSessionStore } from './sessionStore';
+import { signInWithKidCode } from '../api/kidSignIn';
+import { ROUTES } from '../model/route';
+import { useAuthFlowStore, useSessionStore } from './sessionStore';
 
 function useUserId(): string {
   return useSessionStore((s) => s.session?.userId ?? '');
 }
 
 export function useKidSignIn() {
+  const setNotice = useAuthFlowStore((s) => s.setNotice);
   return useMutation({
-    mutationFn: (v: { username: string; password: string; captchaToken?: string }) =>
-      auth.signInKid(v.username, v.password, v.captchaToken),
+    mutationFn: (v: { code: string; captchaToken?: string }) =>
+      signInWithKidCode(v.code, v.captchaToken),
+    onMutate: () => setNotice(null),
+  });
+}
+
+/**
+ * The parent's "Use on this phone": signs the parent out of this phone and hands the code to
+ * the student sign-in, which signs the child in with it (after its Turnstile check).
+ */
+export function useHandOverToKid() {
+  const router = useRouter();
+  const setHandoverCode = useAuthFlowStore((s) => s.setHandoverCode);
+  return useMutation({
+    mutationFn: async (code: string) => {
+      setHandoverCode(code);
+      await auth.signOut();
+    },
+    onError: () => setHandoverCode(null),
+    onSuccess: () => router.replace(ROUTES.signIn),
   });
 }
 
@@ -106,15 +127,6 @@ export function useVerifyTotp() {
 export function useVerifySignInTotp() {
   const done = useSecondStepDone();
   return useMutation({ mutationFn: (code: string) => mfa.verifySignInTotp(code), onSuccess: done });
-}
-
-export function useRegisterDevice() {
-  const queryClient = useQueryClient();
-  const userId = useUserId();
-  return useMutation({
-    mutationFn: (options: RegisterOptions) => registerSession(options),
-    onSuccess: (device) => queryClient.setQueryData(authKeys.device(userId), device),
-  });
 }
 
 /** Refreshes the second steps after a change on the Security screen. */

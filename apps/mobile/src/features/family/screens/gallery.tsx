@@ -5,6 +5,7 @@ import { strings } from '@/strings';
 import type { GalleryEntry } from '@/ui';
 import { ConsentStep } from '../components/ConsentStep';
 import { KidDetailsStep } from '../components/KidDetailsStep';
+import { KidDevice, type KidDeviceState } from '../components/KidDevice';
 import type { KidTabState } from '../components/KidTabBody';
 import {
   SAMPLE_CODE,
@@ -18,7 +19,6 @@ import {
 import { DeviceCodeView } from './DeviceCodeScreen';
 import { EditKidView } from './EditKidScreen';
 import { FamilyHomeView } from './FamilyHomeScreen';
-import { KidPasswordView } from './KidPasswordScreen';
 import { KidView, type KidViewProps } from './KidScreen';
 import { KidsListView } from './KidsListScreen';
 import { SectionView } from './SectionScreen';
@@ -61,6 +61,19 @@ const attemptsBody: KidTabState = {
   onMore: noop,
 };
 
+function deviceSection(state: KidDeviceState, confirmOpen = false) {
+  return (
+    <KidDevice
+      name="Laila"
+      state={state}
+      onSignOut={noop}
+      signingOut={false}
+      error={null}
+      confirmOpen={confirmOpen}
+    />
+  );
+}
+
 function kidPage(overrides: Partial<KidViewProps>) {
   return (
     <KidView
@@ -71,7 +84,7 @@ function kidPage(overrides: Partial<KidViewProps>) {
       body={progressBody}
       onDeviceCode={noop}
       onEdit={noop}
-      onPassword={noop}
+      device={deviceSection({ status: 'ready', startedAt: '2026-12-06T14:05:00Z' })}
       onRemove={noop}
       removing={false}
       removeError={null}
@@ -93,6 +106,9 @@ const device = {
   loading: false,
   error: null,
   onRequest: noop,
+  onShare: noop,
+  onUseHere: noop,
+  usingHere: false,
   onBack: noop,
 };
 
@@ -157,7 +173,7 @@ export const familyGallery: GalleryEntry[] = [
         error={null}
         fieldError={{ field: 'username', message: strings.errors.username_taken }}
         onBack={noop}
-        initial={{ firstName: 'Nour', username: 'nour', password: 'a sunny walk by the nile' }}
+        initial={{ firstName: 'Nour', username: 'nour' }}
       />
     ),
   },
@@ -172,7 +188,7 @@ export const familyGallery: GalleryEntry[] = [
         error={null}
         fieldError={null}
         onBack={noop}
-        initial={{ firstName: 'Nour', username: 'N', password: 'nour12' }}
+        initial={{ firstName: 'Nour', username: 'N' }}
         validateOnMount
       />
     ),
@@ -249,20 +265,31 @@ export const familyGallery: GalleryEntry[] = [
     ),
   },
   {
-    id: 'kid-password',
-    title: 'Child, new password',
+    id: 'kid-device-none',
+    title: 'Child, no device signed in',
     group: g,
-    render: () => (
-      <KidPasswordView
-        name="Laila"
-        username="laila.h"
-        onSubmit={noop}
-        submitting={false}
-        error={null}
-        onBack={noop}
-        initial="a sunny walk by the nile"
-      />
-    ),
+    render: () => kidPage({ device: deviceSection({ status: 'ready', startedAt: null }) }),
+  },
+  {
+    id: 'kid-device-loading',
+    title: 'Child, device loading',
+    group: g,
+    render: () => kidPage({ device: deviceSection({ status: 'loading' }) }),
+  },
+  {
+    id: 'kid-device-error',
+    title: 'Child, device not checked',
+    group: g,
+    render: () => kidPage({ device: deviceSection({ status: 'error', onRetry: noop }) }),
+  },
+  {
+    id: 'kid-device-sign-out',
+    title: 'Child, sign the device out',
+    group: g,
+    render: () =>
+      kidPage({
+        device: deviceSection({ status: 'ready', startedAt: '2026-12-06T14:05:00Z' }, true),
+      }),
   },
   {
     id: 'device-code-idle',
@@ -275,6 +302,18 @@ export const familyGallery: GalleryEntry[] = [
     title: 'Code for a new device',
     group: g,
     render: () => <DeviceCodeView {...device} issued={code(582_000)} />,
+  },
+  {
+    id: 'device-code-use-here',
+    title: 'Code for a new device, use on this phone',
+    group: g,
+    render: () => <DeviceCodeView {...device} issued={code(540_000)} confirmOpen />,
+  },
+  {
+    id: 'device-code-error',
+    title: 'Code for a new device, not made',
+    group: g,
+    render: () => <DeviceCodeView {...device} issued={null} error={strings.errors.rate_limited} />,
   },
   {
     id: 'device-code-last-minute',

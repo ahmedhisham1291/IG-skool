@@ -1,10 +1,11 @@
-// The second step of adding a child: first name, username and password.
+// The second step of adding a child: first name and username. Kids have no password: they
+// sign in with a code from the parent's app (adr 0022).
 import { useEffect } from 'react';
-import { Controller, useWatch } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
-import { meterLevel, useZodForm } from '@/features/auth';
+import { useZodForm } from '@/features/auth';
 import { strings } from '@/strings';
-import { Button, Input, Notice, PasswordInput, Screen, space } from '@/ui';
+import { Button, Input, Notice, Screen, space } from '@/ui';
 import { addKidSchema, type AddKidValues } from '../model/schemas';
 import type { KidField } from '../model/errors';
 
@@ -28,7 +29,6 @@ export function KidDetailsStep(props: KidDetailsStepProps) {
     {
       firstName: props.initial?.firstName ?? '',
       username: props.initial?.username ?? '',
-      password: props.initial?.password ?? '',
     },
     props.validateOnMount,
   );
@@ -38,10 +38,6 @@ export function KidDetailsStep(props: KidDetailsStepProps) {
     if (fieldError) setError(fieldError.field, { message: fieldError.message });
   }, [fieldError, setError]);
   const errors = form.formState.errors;
-  const [firstName, username, password] = useWatch({
-    control: form.control,
-    name: ['firstName', 'username', 'password'],
-  });
   const submit = () => void form.handleSubmit(props.onSubmit)();
   return (
     <Screen
@@ -87,23 +83,6 @@ export function KidDetailsStep(props: KidDetailsStepProps) {
               autoCorrect={false}
               autoComplete="off"
               textContentType="none"
-              returnKeyType="next"
-            />
-          )}
-        />
-        <Controller
-          control={form.control}
-          name="password"
-          render={({ field }) => (
-            <PasswordInput
-              label={words.password}
-              purpose="new"
-              hint={words.passwordHint}
-              value={field.value}
-              onChangeText={field.onChange}
-              onBlur={field.onBlur}
-              error={errors.password?.message}
-              strength={meterLevel(password ?? '', { username, firstName })}
               returnKeyType="go"
               onSubmitEditing={submit}
             />

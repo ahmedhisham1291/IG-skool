@@ -1,19 +1,17 @@
 'use client';
 
-import { passwordStrength } from '@ig-skool/shared';
 import * as React from 'react';
 
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { ConfirmDialog } from '@/ui/confirm-dialog';
-import { PasswordInput } from '@/ui/password-input';
 import { useAdminAction } from '../hooks/use-admin-action';
 import type { PeopleActions } from '../model/actions';
 import { personActions, personName } from '../model/person';
 import type { Person } from '../model/types';
 
 const t = strings.people;
-type Open = 'deactivate' | 'reactivate' | 'twoStep' | 'password' | null;
+type Open = 'deactivate' | 'reactivate' | 'twoStep' | null;
 
 function ActionRow({ hint, children }: { hint: string; children: React.ReactNode }) {
   return (
@@ -35,7 +33,6 @@ function PersonActionsPanel({
   actions: PeopleActions;
 }) {
   const [open, setOpen] = React.useState<Open>(null);
-  const [password, setPassword] = React.useState('');
   const allowed = personActions(person, viewerId);
   const name = personName(person);
   const userId = person.id;
@@ -44,13 +41,9 @@ function PersonActionsPanel({
   const reactivate = useAdminAction(actions.setDeactivated, t.toasts.reactivated);
   const invite = useAdminAction(actions.resendInvite, t.toasts.inviteSent);
   const twoStep = useAdminAction(actions.resetTwoStep, t.toasts.twoStepReset);
-  const reset = useAdminAction(actions.resetKidPassword, t.toasts.passwordReset);
 
   const close = (next: boolean) => {
-    if (!next) {
-      setOpen(null);
-      setPassword('');
-    }
+    if (!next) setOpen(null);
   };
   const any = Object.values(allowed).some(Boolean);
 
@@ -72,13 +65,6 @@ function PersonActionsPanel({
               onClick={() => void invite.run({ userId })}
             >
               {t.actions.resendInvite}
-            </Button>
-          </ActionRow>
-        ) : null}
-        {allowed.resetPassword ? (
-          <ActionRow hint={t.actions.resetPasswordHint}>
-            <Button variant="secondary" onClick={() => setOpen('password')}>
-              {t.actions.resetPassword}
             </Button>
           </ActionRow>
         ) : null}
@@ -140,30 +126,6 @@ function PersonActionsPanel({
         pending={twoStep.pending}
         onConfirm={async () => (await twoStep.run({ userId }))?.ok === true}
       />
-      <ConfirmDialog
-        cancelLabel={strings.ui.dialog.cancel}
-        tone="primary"
-        open={open === 'password'}
-        onOpenChange={close}
-        title={t.dialogs.resetPasswordTitle(name)}
-        body={t.dialogs.resetPasswordBody}
-        confirmLabel={t.actions.resetPassword}
-        pending={reset.pending}
-        onConfirm={async () => (await reset.run({ kidId: userId, password }))?.ok === true}
-      >
-        <PasswordInput
-          label={t.dialogs.newPassword}
-          autoComplete="new-password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          required
-          minLength={10}
-          strength={passwordStrength(password, {
-            username: person.username,
-            firstName: person.displayName,
-          })}
-        />
-      </ConfirmDialog>
     </section>
   );
 }

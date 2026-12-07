@@ -7,7 +7,6 @@ export interface PersonActions {
   deactivate: boolean;
   reactivate: boolean;
   resendInvite: boolean;
-  resetPassword: boolean;
   resetTwoStep: boolean;
 }
 
@@ -27,7 +26,6 @@ export function personActions(person: Person, viewerId: string): PersonActions {
     deactivate: !self && active,
     reactivate: !self && !active,
     resendInvite: active && person.role === 'teacher' && person.invitePending && !!person.email,
-    resetPassword: active && kid,
     resetTwoStep: active && !self && !kid && person.secondSteps.length > 0,
   };
 }

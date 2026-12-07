@@ -29,7 +29,6 @@ export type AdminState =
 const peopleActions = {
   setDeactivated: mockAdminAction,
   resendInvite: mockAdminAction,
-  resetKidPassword: mockAdminAction,
   resetTwoStep: mockAdminAction,
 };
 

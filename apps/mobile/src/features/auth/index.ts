@@ -1,4 +1,5 @@
-// The auth feature: sign-in, sign-up, the second step, the kid's device and the session gate.
+// The auth feature: sign-in (adults by password and second step, kids by a parent's code),
+// sign-up and the session gate.
 export { AuthProvider } from './components/AuthProvider';
 export {
   AuthGroupLayout,
@@ -7,14 +8,13 @@ export {
   SessionRedirect,
 } from './components/Guards';
 export { SECURITY_ROUTES } from './model/route';
-export { useSignOut } from './hooks/useAuthActions';
+export { useHandOverToKid, useSignOut } from './hooks/useAuthActions';
 export { useCurrentName, useCurrentUserId, useFeature } from './hooks/useCurrentPerson';
 // Form plumbing other features reuse, so the password policy has one set of words.
 export { useZodForm } from './components/useZodForm';
 export { meterLevel } from './model/password';
 export { AddAuthenticatorScreen } from './screens/AddAuthenticatorScreen';
 export { EmailCodeScreen } from './screens/EmailCodeScreen';
-export { KidDeviceScreen } from './screens/KidDeviceScreen';
 export { ResetPasswordScreen } from './screens/ResetPasswordScreen';
 export { SignInScreen } from './screens/SignInScreen';
 export { SecurityScreen } from './screens/SecurityScreen';

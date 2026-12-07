@@ -1,7 +1,7 @@
 // Form schemas. Messages come from strings.ts; the rules from the policy in password.ts.
 import { z } from 'zod';
 import { strings } from '@/strings';
-import { kidAuthEmail, oneTimeCodeSchema, usernameSchema } from '@ig-skool/shared';
+import { kidCodeSchema, normalizeKidCode, oneTimeCodeSchema } from '@ig-skool/shared';
 import { passwordMessage } from './password';
 import { toE164 } from './phone';
 
@@ -20,10 +20,11 @@ function matches(schema: z.ZodType, message: string) {
 
 export const codeSchema = matches(oneTimeCodeSchema, v.code);
 
+/** The kid's code as typed or pasted ("1234 5678"); the digits are what is sent. */
 export const kidSignInSchema = z.object({
-  username: z.string().trim().toLowerCase().pipe(matches(usernameSchema, v.username)),
-  password: currentPassword,
+  code: z.string().transform(normalizeKidCode).pipe(matches(kidCodeSchema, v.kidCode)),
 });
+export type KidSignInInput = z.input<typeof kidSignInSchema>;
 export type KidSignInValues = z.infer<typeof kidSignInSchema>;
 
 export const adultSignInSchema = z.object({ email, password: currentPassword });
@@ -59,8 +60,3 @@ export const phoneSchema = z.object({
 });
 export type PhoneInput = z.input<typeof phoneSchema>;
 export type PhoneValues = z.output<typeof phoneSchema>;
-
-/** The internal sign-in address of a kid. Never shown and never emailed. */
-export function kidEmail(username: string): string {
-  return kidAuthEmail(username.trim().toLowerCase());
-}

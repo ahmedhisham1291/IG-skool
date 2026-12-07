@@ -13,10 +13,6 @@ export interface SecondStep {
   maskedPhone: string | null;
 }
 
-export type KidDevice =
-  | { status: 'registered' }
-  | { status: 'code_required'; whatsappAvailable: boolean; sentTo: string | null };
-
 /** Everything the app needs to decide where a person may be. */
 export type Gate =
   | { status: 'loading' }
@@ -25,8 +21,6 @@ export type Gate =
       status: 'signedIn';
       role: Role;
       secondStep: SecondStep;
-      /** Kids only: whether this device is the registered one. */
-      device: KidDevice | null;
       /** The WhatsApp channel is configured and switched on. */
       whatsappAvailable: boolean;
     };

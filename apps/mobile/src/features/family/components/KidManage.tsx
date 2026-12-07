@@ -1,5 +1,5 @@
 // The account actions at the end of a child's page; removing asks once and names the child.
-import { KeySquare, PencilLine, UserMinus } from 'lucide-react-native';
+import { PencilLine, UserMinus } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
@@ -11,7 +11,6 @@ const words = strings.family.kid;
 export interface KidManageProps {
   name: string;
   onEdit: () => void;
-  onPassword: () => void;
   onRemove: () => void;
   removing: boolean;
   error: string | null;
@@ -24,7 +23,6 @@ export function KidManage(props: KidManageProps) {
     <View>
       <SectionHead title={words.manage} />
       <Row title={words.edit} icon={PencilLine} onPress={props.onEdit} />
-      <Row title={words.password} icon={KeySquare} onPress={props.onPassword} />
       <Row
         title={words.remove(props.name)}
         icon={UserMinus}

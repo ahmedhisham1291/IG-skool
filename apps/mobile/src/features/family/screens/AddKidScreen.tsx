@@ -44,7 +44,6 @@ export function AddKidScreen() {
           {
             first_name: values.firstName,
             username: values.username,
-            password: values.password,
             consent_text_version: GUARDIAN_CONSENT_VERSION,
           },
           {

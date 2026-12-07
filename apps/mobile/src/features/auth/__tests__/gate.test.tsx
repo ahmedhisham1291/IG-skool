@@ -2,14 +2,15 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import type { OwnProfile } from '../api/profile';
-import { useSessionStore } from '../hooks/sessionStore';
+import { useAuthFlowStore, useSessionStore } from '../hooks/sessionStore';
+import { useKidSessionWatch } from '../hooks/useKidSessionWatch';
 import { useSessionGate } from '../hooks/useSessionGate';
 import { routeFor, ROUTES } from '../model/route';
-import type { KidDevice, SecondStep } from '../model/types';
+import type { SecondStep } from '../model/types';
 
 const mockProfile = jest.fn<Promise<OwnProfile>, [string]>();
 const mockSecondStep = jest.fn<Promise<SecondStep>, []>();
-const mockRegister = jest.fn<Promise<KidDevice>, []>();
+const mockKidSession = jest.fn<Promise<boolean>, []>();
 const mockSwitches = jest.fn();
 
 jest.mock('../api/profile', () => ({
@@ -17,7 +18,9 @@ jest.mock('../api/profile', () => ({
   fetchFeatureSwitches: () => mockSwitches(),
 }));
 jest.mock('../api/mfa', () => ({ fetchSecondStep: () => mockSecondStep() }));
-jest.mock('../api/registerSession', () => ({ registerSession: () => mockRegister() }));
+jest.mock('../api/kidSignIn', () => ({ isRegisteredKidSession: () => mockKidSession() }));
+const mockSignOut = jest.fn<Promise<void>, []>();
+jest.mock('../api/auth', () => ({ signOut: () => mockSignOut() }));
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({
@@ -44,14 +47,24 @@ describe('useSessionGate', () => {
     await waitFor(() => expect(result.current.gate.status).toBe('signedOut'));
   });
 
-  it("registers a kid's device and never asks for an adult second step", async () => {
+  it('lets a registered kid session in, with no adult second step', async () => {
     useSessionStore.setState({ ready: true, session: { userId: 'u1' } });
     mockProfile.mockResolvedValue(profile('kid'));
-    mockRegister.mockResolvedValue({ status: 'registered' });
+    mockKidSession.mockResolvedValue(true);
     const { result } = await renderHook(() => useSessionGate(), { wrapper });
     await waitFor(() => expect(routeFor(result.current.gate)).toBe(ROUTES.kidHome));
     expect(mockSecondStep).not.toHaveBeenCalled();
     expect(result.current.displayName).toBe('Omar');
+    expect(result.current.kidReplaced).toBe(false);
+  });
+
+  it('marks a kid session that another device replaced, and never lets it in', async () => {
+    useSessionStore.setState({ ready: true, session: { userId: 'u1' } });
+    mockProfile.mockResolvedValue(profile('kid'));
+    mockKidSession.mockResolvedValue(false);
+    const { result } = await renderHook(() => useSessionGate(), { wrapper });
+    await waitFor(() => expect(result.current.kidReplaced).toBe(true));
+    expect(result.current.gate.status).toBe('loading');
   });
 
   it('sends a parent with a factor and a weak session to the second step', async () => {
@@ -66,7 +79,7 @@ describe('useSessionGate', () => {
     });
     const { result } = await renderHook(() => useSessionGate(), { wrapper });
     await waitFor(() => expect(routeFor(result.current.gate)).toBe(ROUTES.twoStep));
-    expect(mockRegister).not.toHaveBeenCalled();
+    expect(mockKidSession).not.toHaveBeenCalled();
   });
 
   it('keeps going with default switches when they cannot be read', async () => {
@@ -90,5 +103,33 @@ describe('useSessionGate', () => {
     const { result } = await renderHook(() => useSessionGate(), { wrapper });
     await waitFor(() => expect(result.current.error).toBeTruthy());
     expect(result.current.gate.status).toBe('loading');
+  });
+});
+
+describe('useKidSessionWatch', () => {
+  it('signs a replaced kid out of this device and says why', async () => {
+    useSessionStore.setState({ ready: true, session: { userId: 'u1' } });
+    useAuthFlowStore.setState({ notice: null });
+    mockProfile.mockResolvedValue(profile('kid'));
+    mockKidSession.mockResolvedValue(false);
+    mockSignOut.mockResolvedValue();
+    await renderHook(() => useKidSessionWatch(), { wrapper });
+    await waitFor(() => expect(mockSignOut).toHaveBeenCalled());
+    expect(useAuthFlowStore.getState().notice).toBe('kid_replaced');
+  });
+
+  it('leaves a registered kid and every adult signed in', async () => {
+    useSessionStore.setState({ ready: true, session: { userId: 'u1' } });
+    mockProfile.mockResolvedValue(profile('kid'));
+    mockKidSession.mockResolvedValue(true);
+    const { result } = await renderHook(
+      () => {
+        useKidSessionWatch();
+        return useSessionGate();
+      },
+      { wrapper },
+    );
+    await waitFor(() => expect(routeFor(result.current.gate)).toBe(ROUTES.kidHome));
+    expect(mockSignOut).not.toHaveBeenCalled();
   });
 });

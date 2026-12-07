@@ -1,5 +1,5 @@
-// One child's page: the summary, progress by section, the attempts with their review, and the
-// account actions (edit, password, remove).
+// One child's page: the summary, progress by section, the attempts with their review, the
+// signed-in device, and the account actions (edit, remove).
 import type { AttemptHistoryRow, KidSummaryRow, SectionProgressRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
@@ -11,12 +11,13 @@ import { toViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { Screen, Segmented, space, toast } from '@/ui';
 import { KidGate } from '../components/KidGate';
+import { KidDevice, type KidDeviceState } from '../components/KidDevice';
 import { KidManage } from '../components/KidManage';
 import { KidSummaryCard } from '../components/KidSummaryCard';
 import { KidTabBody, type KidTabState } from '../components/KidTabBody';
 import { useBack } from '../hooks/useBack';
-import { useKid, useKidAttempts, useKidSections } from '../hooks/useFamily';
-import { useRemoveKid } from '../hooks/useKidActions';
+import { useKid, useKidAttempts, useKidDevice, useKidSections } from '../hooks/useFamily';
+import { useRemoveKid, useSignOutKidDevice } from '../hooks/useKidActions';
 import { familyRoutes } from '../model/routes';
 import { activityLabel, kidName } from '../model/summary';
 
@@ -34,8 +35,9 @@ export interface KidViewProps {
   files?: ReactNode;
   onDeviceCode: () => void;
   onEdit: () => void;
-  onPassword: () => void;
   onRemove: () => void;
+  /** The signed-in device section (KidDevice). */
+  device: ReactNode;
   removing: boolean;
   removeError: string | null;
   onBack: () => void;
@@ -66,10 +68,10 @@ export function KidView(props: KidViewProps) {
         />
         {props.tab === 'files' ? props.files : <KidTabBody state={props.body} />}
       </View>
+      {props.device}
       <KidManage
         name={name}
         onEdit={props.onEdit}
-        onPassword={props.onPassword}
         onRemove={props.onRemove}
         removing={props.removing}
         error={props.removeError}
@@ -103,6 +105,30 @@ function useTabBody(kidId: string, tab: Exclude<KidTab, 'files'>): KidTabState {
   };
 }
 
+function KidDeviceSection({ kidId, name }: { kidId: string; name: string }) {
+  const device = useKidDevice(kidId);
+  const signOut = useSignOutKidDevice(kidId);
+  const state: KidDeviceState = device.isPending
+    ? { status: 'loading' }
+    : device.isError
+      ? { status: 'error', onRetry: () => void device.refetch() }
+      : { status: 'ready', startedAt: device.data?.startedAt ?? null };
+  return (
+    <KidDevice
+      key={state.status === 'ready' ? String(state.startedAt) : state.status}
+      name={name}
+      state={state}
+      onSignOut={() =>
+        signOut.mutate(undefined, {
+          onSuccess: () => toast.show(strings.family.kid.device.done, 'success'),
+        })
+      }
+      signingOut={signOut.isPending}
+      error={signOut.error ? userMessage(signOut.error) : null}
+    />
+  );
+}
+
 export function KidScreen({ kidId }: { kidId: string }) {
   const router = useRouter();
   const back = useBack(familyRoutes.home);
@@ -123,7 +149,7 @@ export function KidScreen({ kidId }: { kidId: string }) {
           files={filesOn ? <KidFiles kidId={kidId} /> : undefined}
           onDeviceCode={() => router.push(familyRoutes.deviceCode(kidId))}
           onEdit={() => router.push(familyRoutes.edit(kidId))}
-          onPassword={() => router.push(familyRoutes.password(kidId))}
+          device={<KidDeviceSection kidId={kidId} name={kidName(kid)} />}
           removing={remove.isPending}
           removeError={remove.error ? userMessage(remove.error) : null}
           onRemove={() =>

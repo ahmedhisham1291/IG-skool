@@ -4,8 +4,8 @@ import { DetailedError } from '@/lib/functions';
 import { toAuthError } from '../api/client';
 import { svgFromQr } from '../api/mfa';
 import { codeFromRedirect } from '../api/oauth';
-import { registerSession } from '../api/registerSession';
-import { signInKid } from '../api/auth';
+import { signInWithKidCode } from '../api/kidSignIn';
+import { signInAdult } from '../api/auth';
 import { authMessage } from '../model/messages';
 import { strings } from '@/strings';
 
@@ -19,70 +19,41 @@ jest.mock('@/lib/supabase', () => ({ supabase: null }));
 
 type Parse = (data: unknown) => unknown;
 
-describe('registerSession', () => {
+describe('signInWithKidCode', () => {
   beforeEach(() => mockCallFunction.mockReset());
 
-  it('sends the Turnstile pass with a WhatsApp request only', async () => {
+  it('sends the code, the device id and the pass, and refuses an odd answer', async () => {
     mockCallFunction.mockImplementation(async (_n: string, _b: unknown, o: { parse: Parse }) =>
-      o.parse({ status: 'code_required', whatsapp_available: true, sent_to: null }),
+      o.parse({ access_token: '' }),
     );
-    await registerSession({ sendWhatsapp: true, captchaToken: 'a pass' });
-    await registerSession({ code: '123456', captchaToken: 'a pass' });
-    expect(mockCallFunction.mock.calls[0][1]).toEqual({
-      device_id: 'device-1234567890abcdef',
-      send_whatsapp: true,
-      captcha_token: 'a pass',
+    await expect(signInWithKidCode('48207153', 'a pass')).rejects.toMatchObject({
+      code: 'internal',
     });
-    expect(mockCallFunction.mock.calls[1][1]).toEqual({
-      device_id: 'device-1234567890abcdef',
-      code: '123456',
-    });
-  });
-
-  it('sends the device id and reads "registered"', async () => {
-    mockCallFunction.mockImplementation(async (_n: string, _b: unknown, o: { parse: Parse }) =>
-      o.parse({ status: 'registered' }),
-    );
-    await expect(registerSession()).resolves.toEqual({ status: 'registered' });
     expect(mockCallFunction).toHaveBeenCalledWith(
-      'register-session',
-      { device_id: 'device-1234567890abcdef' },
+      'kid-sign-in',
+      { code: '48207153', device_id: 'device-1234567890abcdef', turnstile_token: 'a pass' },
       expect.anything(),
     );
   });
 
-  it('sends a code, or asks for WhatsApp, never both', async () => {
-    mockCallFunction.mockImplementation(async (_n: string, _b: unknown, o: { parse: Parse }) =>
-      o.parse({ status: 'code_required', whatsapp_available: true, sent_to: '+20 ••• 4821' }),
-    );
-    await registerSession({ code: '123456' });
+  it('sends no pass while Turnstile is off, and never a malformed code', async () => {
+    mockCallFunction.mockResolvedValue({ access_token: 'a', refresh_token: 'b' });
+    await expect(signInWithKidCode('48207153')).rejects.toMatchObject({
+      code: 'not_configured',
+    });
     expect(mockCallFunction.mock.calls[0][1]).toEqual({
+      code: '48207153',
       device_id: 'device-1234567890abcdef',
-      code: '123456',
     });
-    const device = await registerSession({ sendWhatsapp: true });
-    expect(mockCallFunction.mock.calls[1][1]).toEqual({
-      device_id: 'device-1234567890abcdef',
-      send_whatsapp: true,
-    });
-    expect(device).toEqual({
-      status: 'code_required',
-      whatsappAvailable: true,
-      sentTo: '+20 ••• 4821',
-    });
+    await expect(signInWithKidCode('4820 7153')).rejects.toBeDefined();
+    expect(mockCallFunction).toHaveBeenCalledTimes(1);
   });
 
-  it('refuses an answer outside the contract', async () => {
-    mockCallFunction.mockImplementation(async (_n: string, _b: unknown, o: { parse: Parse }) =>
-      o.parse({ status: 'maybe' }),
-    );
-    await expect(registerSession()).rejects.toMatchObject({ code: 'internal' });
-  });
-
-  it("passes the function's code errors through for the screen", async () => {
-    mockCallFunction.mockRejectedValue(new AppError('code_locked'));
-    const error = await registerSession({ code: '000000' }).catch((e: unknown) => e);
-    expect(authMessage(error, 'kid')).toBe(strings.errors.code_locked);
+  it('words a code that did not work for the kid', async () => {
+    mockCallFunction.mockRejectedValue(new AppError('code_invalid'));
+    const error = await signInWithKidCode('00000000').catch((e: unknown) => e);
+    expect(authMessage(error, 'kid')).toBe(strings.auth.signIn.codeInvalid);
+    expect(authMessage(new AppError('rate_limited'), 'kid')).toBe(strings.errors.rate_limited);
   });
 });
 
@@ -94,7 +65,6 @@ describe('Supabase Auth errors', () => {
       message: 'Invalid login credentials',
     });
     expect(wrong).toBeInstanceOf(DetailedError);
-    expect(authMessage(wrong, 'kid')).toBe(strings.auth.signIn.failed);
     expect(authMessage(wrong, 'adult')).toBe(strings.auth.signIn.failedAdult);
     expect(toAuthError({ code: 'otp_expired' }).code).toBe('code_expired');
     expect(toAuthError({ status: 429 }).code).toBe('rate_limited');
@@ -105,7 +75,9 @@ describe('Supabase Auth errors', () => {
   });
 
   it('answer "not configured" when there is no Supabase project', async () => {
-    await expect(signInKid('omar', 'pw')).rejects.toMatchObject({ code: 'not_configured' });
+    await expect(signInAdult('a@example.com', 'pw')).rejects.toMatchObject({
+      code: 'not_configured',
+    });
   });
 });
 

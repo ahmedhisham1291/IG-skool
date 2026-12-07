@@ -1,5 +1,5 @@
 import { strings } from '@/strings';
-import { groupCode, secondsLeft, shareLeft, spokenCode } from '../model/deviceCode';
+import { secondsLeft, shareLeft, spokenCode } from '../model/deviceCode';
 import { fieldOfError } from '../model/errors';
 import { lessonGrade, lessonStatus, lessonsOf, sortSections } from '../model/progress';
 import { familyRoutes } from '../model/routes';
@@ -10,7 +10,7 @@ import {
   sampleNewKid,
   sampleSections,
 } from '../model/samples';
-import { addKidSchema, editKidSchema, kidPasswordSchema } from '../model/schemas';
+import { addKidSchema, editKidSchema } from '../model/schemas';
 import { activityLabel, familyTotals, kidName } from '../model/summary';
 import { AppError } from '@ig-skool/shared';
 
@@ -66,7 +66,6 @@ describe('code for a new device', () => {
   });
 
   it('groups the digits to read and spells them for a screen reader', () => {
-    expect(groupCode('482913')).toBe('482 913');
     expect(spokenCode('482913')).toBe('4 8 2 9 1 3');
   });
 });
@@ -98,44 +97,20 @@ describe('progress words', () => {
 });
 
 describe('forms', () => {
-  it('checks a new child against the shared rules, with their names as context', () => {
-    const ok = addKidSchema.safeParse({
-      firstName: ' Nour ',
-      username: 'Nour.H',
-      password: 'a sunny walk by the nile',
-    });
-    expect(ok.success && ok.data).toEqual({
-      firstName: 'Nour',
-      username: 'nour.h',
-      password: 'a sunny walk by the nile',
-    });
-    const named = addKidSchema.safeParse({
-      firstName: 'Nour',
-      username: 'star.h',
-      password: 'nour is the best kid',
-    });
-    expect(named.success).toBe(false);
-    if (!named.success) {
-      expect(named.error.issues[0]?.message).toBe(
-        strings.family.form.passwordProblems.contains_first_name,
-      );
-    }
-    expect(addKidSchema.safeParse({ firstName: '1', username: 'n', password: '' }).success).toBe(
-      false,
-    );
+  it('checks a new child against the shared rules, with no password at all', () => {
+    const ok = addKidSchema.safeParse({ firstName: ' Nour ', username: 'Nour.H' });
+    expect(ok.success && ok.data).toEqual({ firstName: 'Nour', username: 'nour.h' });
+    expect(addKidSchema.safeParse({ firstName: '1', username: 'n' }).success).toBe(false);
   });
 
-  it('checks a renamed child and a new password', () => {
+  it('checks a renamed child', () => {
     expect(editKidSchema.safeParse({ firstName: 'Laila' }).success).toBe(true);
     expect(editKidSchema.safeParse({ firstName: '' }).success).toBe(false);
-    const schema = kidPasswordSchema({ username: 'laila.h', firstName: 'Laila' });
-    expect(schema.safeParse({ password: 'laila.h forever and ever' }).success).toBe(false);
-    expect(schema.safeParse({ password: 'a sunny walk by the nile' }).success).toBe(true);
   });
 
   it('puts a server refusal under its field', () => {
     expect(fieldOfError(new AppError('username_taken'))).toBe('username');
-    expect(fieldOfError(new AppError('password_weak'))).toBe('password');
+    expect(fieldOfError(new AppError('password_weak'))).toBeNull();
     expect(fieldOfError(new AppError('conflict'))).toBeNull();
     expect(fieldOfError(new Error('x'))).toBeNull();
   });

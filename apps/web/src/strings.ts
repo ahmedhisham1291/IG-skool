@@ -1021,9 +1021,6 @@ export const strings = {
       reactivateHint: 'They can sign in again with their password and second step.',
       resendInvite: 'Resend invite',
       resendInviteHint: 'Emails a new invitation link. The old link stops working.',
-      resetPassword: 'Reset password',
-      resetPasswordHint:
-        'Set a new password and give it to the parent. The student is signed out everywhere.',
       resetTwoStep: 'Reset second step',
       resetTwoStepHint:
         'Only after you have checked who they are. They set it up again at the next sign-in, and we email them.',
@@ -1038,16 +1035,11 @@ export const strings = {
       resetTwoStepTitle: (name: string) => `Reset the second step of ${name}?`,
       resetTwoStepBody:
         'Their WhatsApp number and authenticator apps are removed and they are signed out everywhere. Do this only after checking who they are.',
-      resetPasswordTitle: (name: string) => `New password for ${name}`,
-      resetPasswordBody:
-        'At least 10 characters. Avoid the student’s name and username. Give it to the parent in person or by phone.',
-      newPassword: 'New password',
     },
     toasts: {
       deactivated: 'Account deactivated',
       reactivated: 'Account reactivated',
       inviteSent: 'Invite sent',
-      passwordReset: 'Password reset',
       twoStepReset: 'Second step reset',
       failed: 'That did not work',
     },

@@ -38,29 +38,17 @@ const ok = vi.fn(async () => ({ ok: true as const, data: undefined }));
 const actionsMock = () => ({
   setDeactivated: vi.fn(ok),
   resendInvite: vi.fn(ok),
-  resetKidPassword: vi.fn(ok),
   resetTwoStep: vi.fn(ok),
 });
 const wrap = (node: React.ReactNode) => render(<ToastProvider>{node}</ToastProvider>);
 
 describe('PersonActionsPanel', () => {
-  it('resets a kid password from the dialog and signs nothing else', async () => {
+  it('offers a kid no password reset and no second-step reset', async () => {
     const actions = actionsMock();
     wrap(<PersonActionsPanel person={kid} viewerId={admin} actions={actions} />);
     expect(screen.queryByRole('button', { name: t.actions.resetTwoStep })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: t.actions.resetPassword }));
-    fireEvent.change(await screen.findByLabelText(t.dialogs.newPassword), {
-      target: { value: 'harbour lights 9' },
-    });
-    const confirm = screen.getAllByRole('button', { name: t.actions.resetPassword });
-    fireEvent.click(confirm[confirm.length - 1]!);
-    await waitFor(() =>
-      expect(actions.resetKidPassword).toHaveBeenCalledWith({
-        kidId: kid.id,
-        password: 'harbour lights 9',
-      }),
-    );
-    expect(await screen.findByText(t.toasts.passwordReset)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /password/i })).toBeNull();
+    expect(screen.getByRole('button', { name: t.actions.deactivate })).toBeTruthy();
   });
 
   it('deactivates after asking once, and shows a refusal from the server', async () => {
