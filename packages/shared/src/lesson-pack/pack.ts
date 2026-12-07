@@ -1,0 +1,162 @@
+// The lesson pack: one lesson, its questions with keys and solutions, its quiz and its exam, as
+// one JSON file, so lessons can be prepared as files and moved between projects.
+// docs/LESSON_PACK.md documents it with a complete example.
+
+import { z } from 'zod';
+
+import { authoredQuestionSchema } from './question.ts';
+
+export const LESSON_PACK_FORMAT = 'ig-skool/lesson-pack';
+export const LESSON_PACK_VERSION = 1;
+/** Largest pack file the panel reads, in bytes. */
+export const LESSON_PACK_MAX_BYTES = 1_000_000;
+export const PACK_QUESTIONS_MAX = 200;
+export const ASSESSMENT_QUESTIONS_MAX = 100;
+export const TIME_LIMIT_MIN_S = 60;
+export const TIME_LIMIT_MAX_S = 4 * 60 * 60;
+export const MAX_ATTEMPTS_MAX = 10;
+/** Exam defaults (CLAUDE.md, "Product rules"); the database applies the same ones. */
+export const EXAM_DEFAULTS = { time_limit_s: 1200, max_attempts: 2 } as const;
+
+const refSchema = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,39}$/, {
+  message: 'Use 1 to 40 lower-case letters, digits, - and _',
+});
+
+const itemSchema = z.strictObject({
+  ref: refSchema,
+  /** The mark in this quiz or exam; the question's own marks when left out. */
+  marks: z.number().int().min(1).max(100).optional(),
+});
+
+const itemsSchema = z.array(itemSchema).min(1).max(ASSESSMENT_QUESTIONS_MAX);
+
+const title = z.string().trim().min(1).max(160);
+
+export const packQuizSchema = z.strictObject({ title, questions: itemsSchema });
+
+export const packExamSchema = z.strictObject({
+  title,
+  time_limit_s: z
+    .number()
+    .int()
+    .min(TIME_LIMIT_MIN_S)
+    .max(TIME_LIMIT_MAX_S)
+    .default(EXAM_DEFAULTS.time_limit_s),
+  max_attempts: z.number().int().min(1).max(MAX_ATTEMPTS_MAX).default(EXAM_DEFAULTS.max_attempts),
+  questions: itemsSchema,
+});
+
+/** Each question is its `ref` plus an authored question; issues keep their place in the file. */
+const packQuestionsSchema = z
+  .array(z.unknown())
+  .min(1)
+  .max(PACK_QUESTIONS_MAX)
+  .transform((items, ctx) => {
+    const out: PackQuestion[] = [];
+    items.forEach((item, index) => {
+      const ref = z.object({ ref: refSchema }).safeParse(item);
+      const body =
+        item !== null && typeof item === 'object'
+          ? Object.fromEntries(Object.entries(item).filter(([k]) => k !== 'ref'))
+          : item;
+      const question = authoredQuestionSchema.safeParse(body);
+      if (!ref.success) {
+        for (const issue of ref.error.issues) {
+          ctx.addIssue({ code: 'custom', path: [index, ...issue.path], message: issue.message });
+        }
+      }
+      if (!question.success) {
+        for (const issue of question.error.issues) {
+          ctx.addIssue({ code: 'custom', path: [index, ...issue.path], message: issue.message });
+        }
+      }
+      if (ref.success && question.success) out.push({ ref: ref.data.ref, ...question.data });
+    });
+    return out;
+  });
+
+export const lessonPackSchema = z
+  .strictObject({
+    format: z.literal(LESSON_PACK_FORMAT),
+    version: z.literal(LESSON_PACK_VERSION),
+    lesson: z.strictObject({
+      title,
+      summary: z.string().trim().max(500).default(''),
+      notes_md: z.string().max(100_000).default(''),
+    }),
+    questions: packQuestionsSchema,
+    quiz: packQuizSchema.optional(),
+    exam: packExamSchema.optional(),
+  })
+  .superRefine((pack, ctx) => {
+    const refs = new Set<string>();
+    pack.questions.forEach((q, index) => {
+      if (refs.has(q.ref)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['questions', index, 'ref'],
+          message: `The ref "${q.ref}" is used twice`,
+        });
+      }
+      refs.add(q.ref);
+    });
+    for (const kind of ['quiz', 'exam'] as const) {
+      const seen = new Set<string>();
+      pack[kind]?.questions.forEach((item, index) => {
+        const path = [kind, 'questions', index, 'ref'];
+        if (!refs.has(item.ref)) {
+          ctx.addIssue({ code: 'custom', path, message: `No question has the ref "${item.ref}"` });
+        } else if (seen.has(item.ref)) {
+          ctx.addIssue({ code: 'custom', path, message: `The ref "${item.ref}" is listed twice` });
+        }
+        seen.add(item.ref);
+      });
+    }
+  });
+
+export type PackQuestion = { ref: string } & z.output<typeof authoredQuestionSchema>;
+export type LessonPack = z.output<typeof lessonPackSchema>;
+export type LessonPackInput = z.input<typeof lessonPackSchema>;
+
+export interface PackIssue {
+  /** Where in the file, such as `questions[2].answer_key.correct`. */
+  path: string;
+  message: string;
+}
+
+export type PackParseResult =
+  | { ok: true; pack: LessonPack }
+  | { ok: false; reason: 'too_large' | 'not_json' | 'invalid'; issues: PackIssue[] };
+
+/** Formats a zod path as `questions[2].answer_key`. */
+export function formatPath(path: ReadonlyArray<PropertyKey>): string {
+  return path
+    .map((part, i) =>
+      typeof part === 'number' ? `[${part}]` : `${i === 0 ? '' : '.'}${String(part)}`,
+    )
+    .join('');
+}
+
+const MAX_ISSUES = 50;
+
+/** Reads a pack from the text of a file. Never throws. */
+export function parseLessonPack(text: string): PackParseResult {
+  if (new TextEncoder().encode(text).length > LESSON_PACK_MAX_BYTES) {
+    return { ok: false, reason: 'too_large', issues: [] };
+  }
+  let json: unknown;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    return { ok: false, reason: 'not_json', issues: [] };
+  }
+  const parsed = lessonPackSchema.safeParse(json);
+  if (parsed.success) return { ok: true, pack: parsed.data };
+  return {
+    ok: false,
+    reason: 'invalid',
+    issues: parsed.error.issues
+      .slice(0, MAX_ISSUES)
+      .map((issue) => ({ path: formatPath(issue.path), message: issue.message })),
+  };
+}

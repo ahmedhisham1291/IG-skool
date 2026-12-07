@@ -1334,6 +1334,13 @@ export type Database = {
         Args: never;
         Returns: number;
       };
+      import_lesson_pack: {
+        Args: {
+          p_pack: Json;
+          p_section_id: string;
+        };
+        Returns: string;
+      };
       in_class: {
         Args: {
           class: string;
@@ -1483,6 +1490,23 @@ export type Database = {
           p_user: string;
         };
         Returns: number;
+      };
+      save_assessment: {
+        Args: {
+          p_assessment: Json;
+          p_id: string | null;
+          p_questions: Json;
+        };
+        Returns: string;
+      };
+      save_question: {
+        Args: {
+          p_answer_key: Json;
+          p_id: string | null;
+          p_question: Json;
+          p_solution_md: string;
+        };
+        Returns: string;
       };
       score_attempt: {
         Args: {
