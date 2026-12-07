@@ -28,6 +28,12 @@ export const main: Shot[] = [
   { name: '12-content-subject', path: '/gallery/content-subject' },
   { name: '13-lesson-editor', path: '/gallery/content-lesson' },
   { name: '14-lesson-preview', path: '/gallery/content-preview' },
+  { name: '11-question-bank', path: '/gallery/questions-bank' },
+  { name: '12-question-editor', path: '/gallery/question-editor', fullPage: true },
+  { name: '13-question-numeric', path: '/gallery/question-editor-numeric', fullPage: true },
+  { name: '14-quizzes-and-exams', path: '/gallery/assessments' },
+  { name: '15-exam-builder', path: '/gallery/assessment-builder', fullPage: true },
+  { name: '16-lesson-packs', path: '/gallery/packs' },
 ];
 
 export const states: Shot[] = [
@@ -40,6 +46,11 @@ export const states: Shot[] = [
   { name: 'setup-phone-code', path: '/gallery/setup-phone-code' },
   { name: 'panel-loading', path: '/gallery/panel-loading' },
   { name: 'panel-error', path: '/gallery/panel-error' },
+  { name: 'questions-bank-empty', path: '/gallery/questions-bank-empty' },
+  { name: 'questions-bank-loading', path: '/gallery/questions-bank-loading' },
+  { name: 'question-editor-errors', path: '/gallery/question-editor-errors', fullPage: true },
+  { name: 'question-editor-phone', path: '/gallery/question-editor', viewport: phone },
+  { name: 'packs-problems', path: '/gallery/packs-problems' },
   { name: 'gallery-full', path: '/gallery', fullPage: true },
   { name: 'content-empty', path: '/gallery/content-empty' },
   { name: 'content-loading', path: '/gallery/content-loading' },

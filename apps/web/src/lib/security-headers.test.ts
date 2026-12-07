@@ -26,6 +26,7 @@ describe('buildCsp', () => {
   it('lets the page reach the Supabase origin only, without its path', () => {
     const csp = buildCsp({ ...base, supabaseUrl: 'https://abc.supabase.co/rest/v1' });
     expect(csp).toContain("connect-src 'self' https://abc.supabase.co;");
+    expect(csp).toContain("img-src 'self' data: blob: https://abc.supabase.co;");
   });
 
   it('upgrades insecure requests only when asked', () => {

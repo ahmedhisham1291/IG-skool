@@ -1,0 +1,202 @@
+// Reads for the question pages. Server-only: they run in server components with the editor's
+// session, and only the editor's own pages receive answer keys.
+
+import 'server-only';
+import type { QuestionType } from '@ig-skool/shared';
+
+import type { AssessmentFormValues, AssessmentKind } from '../model/assessment-form';
+import { PAGE_SIZE, likePattern, stemPreview, type QuestionFilters } from '../model/filters';
+import { IMAGE_LINK_SECONDS } from '../model/image';
+import type {
+  AssessmentListRow,
+  QuestionDetail,
+  QuestionListRow,
+  QuestionPage,
+  SectionOption,
+} from '../model/types';
+import { IMAGE_BUCKET, editorClient, fromDbError } from './client';
+
+const LIST_COLUMNS = 'id, type, stem_md, tags, marks, created_at';
+
+export async function listQuestions(filters: QuestionFilters): Promise<QuestionPage> {
+  const supabase = await editorClient();
+  const embed =
+    filters.usage === 'used'
+      ? 'assessment_questions!inner(assessment_id)'
+      : 'assessment_questions(assessment_id)';
+  let query = supabase
+    .from('questions')
+    .select(`${LIST_COLUMNS}, ${embed}`, { count: 'exact' })
+    .order('created_at', { ascending: false })
+    .order('id');
+  if (filters.q) query = query.ilike('stem_md', likePattern(filters.q));
+  if (filters.type) query = query.eq('type', filters.type);
+  if (filters.tag) query = query.contains('tags', [filters.tag]);
+  if (filters.usage === 'unused') query = query.is('assessment_questions', null);
+  const from = (filters.page - 1) * PAGE_SIZE;
+  const { data, error, count } = await query.range(from, from + PAGE_SIZE - 1);
+  if (error) throw fromDbError('listQuestions', error);
+  return {
+    total: count ?? 0,
+    rows: data.map((row): QuestionListRow => ({
+      id: row.id,
+      type: row.type,
+      stem: stemPreview(row.stem_md),
+      tags: row.tags,
+      marks: row.marks,
+      usedIn: row.assessment_questions.length,
+    })),
+  };
+}
+
+/** Bank search for the builder's picker: words in the stem, or an exact tag. */
+export async function searchQuestions(text: string): Promise<QuestionListRow[]> {
+  const supabase = await editorClient();
+  let query = supabase
+    .from('questions')
+    .select(`${LIST_COLUMNS}, assessment_questions(assessment_id)`)
+    .order('created_at', { ascending: false })
+    .limit(20);
+  const term = text.trim();
+  if (term) {
+    const tag = term.toLowerCase();
+    query = /^[a-z0-9 -]+$/.test(tag)
+      ? query.or(
+          `stem_md.ilike.${JSON.stringify(likePattern(term))},tags.cs.{${JSON.stringify(tag)}}`,
+        )
+      : query.ilike('stem_md', likePattern(term));
+  }
+  const { data, error } = await query;
+  if (error) throw fromDbError('searchQuestions', error);
+  return data.map((row) => ({
+    id: row.id,
+    type: row.type,
+    stem: stemPreview(row.stem_md),
+    tags: row.tags,
+    marks: row.marks,
+    usedIn: row.assessment_questions.length,
+  }));
+}
+
+export async function getQuestion(id: string): Promise<QuestionDetail | null> {
+  const supabase = await editorClient();
+  const { data, error } = await supabase
+    .from('questions')
+    .select(
+      'id, type, stem_md, options, marks, calculator, tags, image_path, question_keys(answer_key, solution_md), assessment_questions(assessment_id)',
+    )
+    .eq('id', id)
+    .maybeSingle();
+  if (error) throw fromDbError('getQuestion', error);
+  if (!data) return null;
+  let imageUrl: string | null = null;
+  if (data.image_path) {
+    const signed = await supabase.storage
+      .from(IMAGE_BUCKET)
+      .createSignedUrl(data.image_path, IMAGE_LINK_SECONDS);
+    imageUrl = signed.data?.signedUrl ?? null;
+  }
+  return {
+    id: data.id,
+    type: data.type,
+    stem_md: data.stem_md,
+    options: data.options,
+    marks: data.marks,
+    calculator: data.calculator,
+    tags: data.tags,
+    answer_key: data.question_keys?.answer_key ?? null,
+    solution_md: data.question_keys?.solution_md ?? '',
+    imageUrl,
+    hasImage: Boolean(data.image_path),
+    usedIn: data.assessment_questions.length,
+  };
+}
+
+export async function listAssessments(): Promise<AssessmentListRow[]> {
+  const supabase = await editorClient();
+  const { data, error } = await supabase
+    .from('assessments')
+    .select(
+      'id, kind, title, published, lessons(title), sections(title), assessment_questions(marks)',
+    )
+    .order('updated_at', { ascending: false })
+    .limit(500);
+  if (error) throw fromDbError('listAssessments', error);
+  return data.map((row) => ({
+    id: row.id,
+    kind: row.kind,
+    title: row.title,
+    published: row.published,
+    place: row.lessons
+      ? { kind: 'lesson', title: row.lessons.title }
+      : row.sections
+        ? { kind: 'section', title: row.sections.title }
+        : null,
+    questions: row.assessment_questions.length,
+    marks: row.assessment_questions.reduce((sum, q) => sum + q.marks, 0),
+  }));
+}
+
+export interface AssessmentDetail {
+  id: string;
+  values: AssessmentFormValues;
+}
+
+export async function getAssessment(id: string): Promise<AssessmentDetail | null> {
+  const supabase = await editorClient();
+  const { data, error } = await supabase
+    .from('assessments')
+    .select(
+      'id, kind, title, lesson_id, section_id, time_limit_s, max_attempts, published, assessment_questions(position, marks, questions(id, type, stem_md))',
+    )
+    .eq('id', id)
+    .maybeSingle();
+  if (error) throw fromDbError('getAssessment', error);
+  if (!data) return null;
+  const items = [...data.assessment_questions]
+    .sort((a, b) => a.position - b.position)
+    .flatMap((aq) =>
+      aq.questions
+        ? [
+            {
+              questionId: aq.questions.id,
+              stem: stemPreview(aq.questions.stem_md),
+              type: aq.questions.type as QuestionType,
+              marks: String(aq.marks),
+            },
+          ]
+        : [],
+    );
+  return {
+    id: data.id,
+    values: {
+      kind: data.kind as AssessmentKind,
+      title: data.title,
+      placement: data.lesson_id ? 'lesson' : data.section_id ? 'section' : 'none',
+      lessonId: data.lesson_id ?? '',
+      sectionId: data.section_id ?? '',
+      timeLimitMin: String(Math.round((data.time_limit_s ?? 1200) / 60)),
+      maxAttempts: String(data.max_attempts ?? 2),
+      published: data.published,
+      items,
+    },
+  };
+}
+
+/** Subjects, sections and lessons in order, for the pickers. */
+export async function getContentTree(): Promise<SectionOption[]> {
+  const supabase = await editorClient();
+  const { data, error } = await supabase
+    .from('subjects')
+    .select('title, position, sections(id, title, position, lessons(id, title, position))')
+    .order('position');
+  if (error) throw fromDbError('getContentTree', error);
+  const byPosition = (a: { position: number }, b: { position: number }) => a.position - b.position;
+  return data.flatMap((subject) =>
+    [...subject.sections].sort(byPosition).map((section) => ({
+      id: section.id,
+      title: `${subject.title}: ${section.title}`,
+      lessons: [...section.lessons].sort(byPosition).map((l) => ({ id: l.id, title: l.title })),
+    })),
+  );
+}

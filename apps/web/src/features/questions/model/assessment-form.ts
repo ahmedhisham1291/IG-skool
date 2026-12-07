@@ -1,0 +1,154 @@
+// The quiz and exam builder: form values, the payload for save_assessment, and list helpers.
+
+import {
+  ASSESSMENT_QUESTIONS_MAX,
+  EXAM_DEFAULTS,
+  MAX_ATTEMPTS_MAX,
+  QUESTION_MARKS_MAX,
+  TIME_LIMIT_MAX_S,
+  TIME_LIMIT_MIN_S,
+  type QuestionType,
+} from '@ig-skool/shared';
+import { z } from 'zod';
+
+export type AssessmentKind = 'quiz' | 'exam';
+export type Placement = 'none' | 'lesson' | 'section';
+
+export interface BuilderItem {
+  questionId: string;
+  stem: string;
+  type: QuestionType;
+  /** The mark in this assessment, as typed. */
+  marks: string;
+}
+
+export interface AssessmentFormValues {
+  kind: AssessmentKind;
+  title: string;
+  placement: Placement;
+  lessonId: string;
+  sectionId: string;
+  timeLimitMin: string;
+  maxAttempts: string;
+  published: boolean;
+  items: BuilderItem[];
+}
+
+export function emptyAssessmentValues(): AssessmentFormValues {
+  return {
+    kind: 'quiz',
+    title: '',
+    placement: 'none',
+    lessonId: '',
+    sectionId: '',
+    timeLimitMin: String(EXAM_DEFAULTS.time_limit_s / 60),
+    maxAttempts: String(EXAM_DEFAULTS.max_attempts),
+    published: false,
+    items: [],
+  };
+}
+
+const uuid = z.uuid();
+
+/** What the server action receives and checks again. */
+export const assessmentInputSchema = z
+  .strictObject({
+    id: uuid.nullable(),
+    kind: z.enum(['quiz', 'exam']),
+    title: z.string().trim().min(1).max(160),
+    lesson_id: uuid.nullable(),
+    section_id: uuid.nullable(),
+    time_limit_s: z.number().int().min(TIME_LIMIT_MIN_S).max(TIME_LIMIT_MAX_S).nullable(),
+    max_attempts: z.number().int().min(1).max(MAX_ATTEMPTS_MAX).nullable(),
+    published: z.boolean(),
+    items: z
+      .array(
+        z.strictObject({
+          question_id: uuid,
+          marks: z.number().int().min(1).max(QUESTION_MARKS_MAX),
+        }),
+      )
+      .max(ASSESSMENT_QUESTIONS_MAX)
+      .refine((items) => new Set(items.map((i) => i.question_id)).size === items.length),
+  })
+  .superRefine((a, ctx) => {
+    if (a.lesson_id && a.section_id)
+      ctx.addIssue({ code: 'custom', path: ['lesson_id'], message: 'one' });
+    const exam = a.kind === 'exam';
+    if (exam !== (a.time_limit_s !== null))
+      ctx.addIssue({ code: 'custom', path: ['time_limit_s'], message: 'kind' });
+    if (exam !== (a.max_attempts !== null))
+      ctx.addIssue({ code: 'custom', path: ['max_attempts'], message: 'kind' });
+    if (a.published && a.items.length === 0)
+      ctx.addIssue({ code: 'custom', path: ['items'], message: 'empty' });
+  });
+
+export type AssessmentInput = z.infer<typeof assessmentInputSchema>;
+
+export type BuilderField =
+  'title' | 'lessonId' | 'sectionId' | 'timeLimitMin' | 'maxAttempts' | 'items' | 'marks';
+
+export type AssessmentCheck =
+  { ok: true; input: AssessmentInput } | { ok: false; errors: Partial<Record<BuilderField, true>> };
+
+function whole(text: string): number {
+  const t = text.trim();
+  return /^\d+$/.test(t) ? Number(t) : Number.NaN;
+}
+
+export function toAssessmentInput(
+  values: AssessmentFormValues,
+  id: string | null,
+): AssessmentInput {
+  const exam = values.kind === 'exam';
+  return {
+    id,
+    kind: values.kind,
+    title: values.title,
+    lesson_id: values.placement === 'lesson' ? values.lessonId || 'missing' : null,
+    section_id: values.placement === 'section' ? values.sectionId || 'missing' : null,
+    time_limit_s: exam ? whole(values.timeLimitMin) * 60 : null,
+    max_attempts: exam ? whole(values.maxAttempts) : null,
+    published: values.published,
+    items: values.items.map((item) => ({ question_id: item.questionId, marks: whole(item.marks) })),
+  };
+}
+
+const FIELD_BY_PATH: Record<string, BuilderField> = {
+  title: 'title',
+  lesson_id: 'lessonId',
+  section_id: 'sectionId',
+  time_limit_s: 'timeLimitMin',
+  max_attempts: 'maxAttempts',
+  items: 'items',
+};
+
+export function checkAssessment(values: AssessmentFormValues, id: string | null): AssessmentCheck {
+  const parsed = assessmentInputSchema.safeParse(toAssessmentInput(values, id));
+  if (parsed.success) return { ok: true, input: parsed.data };
+  const errors: Partial<Record<BuilderField, true>> = {};
+  for (const issue of parsed.error.issues) {
+    const [head, , leaf] = issue.path;
+    const field = head === 'items' && leaf === 'marks' ? 'marks' : FIELD_BY_PATH[String(head)];
+    if (field) errors[field] = true;
+  }
+  return { ok: false, errors };
+}
+
+/** Moves one item up (-1) or down (+1); out of range leaves the list as it was. */
+export function moveItem<T>(items: readonly T[], index: number, delta: -1 | 1): T[] {
+  const target = index + delta;
+  const next = [...items];
+  if (index < 0 || index >= items.length || target < 0 || target >= items.length) return next;
+  const [moved] = next.splice(index, 1);
+  if (moved !== undefined) next.splice(target, 0, moved);
+  return next;
+}
+
+/** The sum of the marks typed so far; unreadable marks count as 0. */
+export function totalMarks(items: ReadonlyArray<BuilderItem>): number {
+  return items.reduce((sum, item) => {
+    const n = whole(item.marks);
+    return sum + (Number.isNaN(n) ? 0 : n);
+  }, 0);
+}

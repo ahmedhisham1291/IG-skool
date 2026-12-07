@@ -19,6 +19,7 @@ import { MOCK_IDS, mockPhoneEnrolment, mockTotpEnrolment, mockUsers } from '../m
 import type { GalleryScreenId } from '../model/screens';
 import { GalleryContent } from './gallery-content';
 import { GalleryPanel } from './gallery-panel';
+import { GalleryQuestions } from './gallery-questions';
 
 const totp: Method = { factorId: MOCK_IDS.totpFactor, kind: 'totp' };
 const whatsapp: Method = {
@@ -114,6 +115,17 @@ function GalleryScreen({ id }: { id: GalleryScreenId }) {
       return <GalleryPanel state="loading" />;
     case 'panel-error':
       return <GalleryPanel state="error" />;
+    case 'questions-bank':
+    case 'questions-bank-empty':
+    case 'questions-bank-loading':
+    case 'question-editor':
+    case 'question-editor-errors':
+    case 'question-editor-numeric':
+    case 'assessments':
+    case 'assessment-builder':
+    case 'packs':
+    case 'packs-problems':
+      return <GalleryQuestions id={id} />;
     case 'idle-warning':
       return (
         <>

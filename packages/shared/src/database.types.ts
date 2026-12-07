@@ -1494,7 +1494,7 @@ export type Database = {
       save_assessment: {
         Args: {
           p_assessment: Json;
-          p_id: string | null;
+          p_id?: string;
           p_questions: Json;
         };
         Returns: string;
@@ -1502,7 +1502,7 @@ export type Database = {
       save_question: {
         Args: {
           p_answer_key: Json;
-          p_id: string | null;
+          p_id?: string;
           p_question: Json;
           p_solution_md: string;
         };
