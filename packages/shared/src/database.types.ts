@@ -1707,6 +1707,117 @@ export type Database = {
           },
         ];
       };
+      totp_steps: {
+        Row: {
+          confirmed_at: string | null;
+          last_step: number | null;
+          pending_expires_at: string | null;
+          pending_secret_enc: string | null;
+          secret_enc: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          confirmed_at?: string | null;
+          last_step?: number | null;
+          pending_expires_at?: string | null;
+          pending_secret_enc?: string | null;
+          secret_enc?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          confirmed_at?: string | null;
+          last_step?: number | null;
+          pending_expires_at?: string | null;
+          pending_secret_enc?: string | null;
+          secret_enc?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'totp_steps_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'totp_steps_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'totp_steps_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'totp_steps_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
+      };
+      verified_sessions: {
+        Row: {
+          method: string;
+          session_id: string;
+          user_id: string;
+          verified_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          method: string;
+          session_id: string;
+          user_id: string;
+          verified_at?: string;
+        };
+        Update: {
+          method?: string;
+          session_id?: string;
+          user_id?: string;
+          verified_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'verified_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'verified_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'verified_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'verified_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
+      };
       weekly_reports: {
         Row: {
           kids: number;
@@ -1753,6 +1864,63 @@ export type Database = {
             foreignKeyName: 'weekly_reports_parent_id_fkey';
             columns: ['parent_id'];
             isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
+      };
+      whatsapp_steps: {
+        Row: {
+          pending_expires_at: string | null;
+          pending_phone_e164: string | null;
+          phone_e164: string | null;
+          updated_at: string;
+          user_id: string;
+          verified_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          pending_expires_at?: string | null;
+          pending_phone_e164?: string | null;
+          phone_e164?: string | null;
+          updated_at?: string;
+          user_id: string;
+          verified_at?: string | null;
+        };
+        Update: {
+          pending_expires_at?: string | null;
+          pending_phone_e164?: string | null;
+          phone_e164?: string | null;
+          updated_at?: string;
+          user_id?: string;
+          verified_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'whatsapp_steps_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'whatsapp_steps_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'whatsapp_steps_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'whatsapp_steps_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
             referencedRelation: 'v_subject_progress';
             referencedColumns: ['kid_id'];
           },
@@ -2120,11 +2288,16 @@ export type Database = {
         Args: { p_code: string; p_device: string; p_kid: string; p_session: string };
         Returns: boolean;
       };
+      confirm_second_step: {
+        Args: { p_first_only: boolean; p_last_step?: number; p_method: string; p_user: string };
+        Returns: boolean;
+      };
       current_app_role: {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['app_role'];
       };
       dispatch_notifications_if_due: { Args: Record<PropertyKey, never>; Returns: number };
+      end_session: { Args: { p_session: string; p_user: string }; Returns: undefined };
       find_kid_code: {
         Args: { p_hash: string };
         Returns: {
@@ -2134,7 +2307,6 @@ export type Database = {
           parent_id: string;
         }[];
       };
-      hook_mfa_verification_attempt: { Args: { event: Json }; Returns: Json };
       hook_password_verification_attempt: { Args: { event: Json }; Returns: Json };
       housekeeping_if_due: { Args: Record<PropertyKey, never>; Returns: number };
       import_lesson_pack: { Args: { p_pack: Json; p_section_id: string }; Returns: string };
@@ -2263,6 +2435,14 @@ export type Database = {
       };
       lesson_is_live: { Args: { lesson: string }; Returns: boolean };
       mark_notifications_read: { Args: { p_ids?: string[] }; Returns: number };
+      my_access: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          has_second_step: boolean;
+          role: Database['public']['Enums']['app_role'];
+          strong: boolean;
+        }[];
+      };
       my_notification_prefs: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -2291,6 +2471,7 @@ export type Database = {
           user_id: string;
         }[];
       };
+      prune_second_steps: { Args: Record<PropertyKey, never>; Returns: undefined };
       purge_auth_audit: { Args: { p_users: string[] }; Returns: number };
       raise_notification_event: { Args: { p_entity: string; p_kind: string }; Returns: undefined };
       rate_limit_count: { Args: { p_key: string; p_window_s: number }; Returns: number };
@@ -2324,6 +2505,7 @@ export type Database = {
         Returns: undefined;
       };
       release_rate_limit: { Args: { p_key: string; p_window_s: number }; Returns: undefined };
+      remove_second_step: { Args: { p_method: string; p_user: string }; Returns: boolean };
       require_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
       restore_kid_code: { Args: { p_code: string }; Returns: undefined };
       revoke_sessions: { Args: { p_keep?: string; p_user: string }; Returns: number };
@@ -2359,7 +2541,13 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      second_step_locked: { Args: { p_method: string; p_user: string }; Returns: boolean };
+      second_step_try: {
+        Args: { p_method: string; p_user: string; p_valid: boolean };
+        Returns: string;
+      };
       session_is_active: { Args: { p_session: string; p_user: string }; Returns: boolean };
+      session_strength: { Args: { p_session: string; p_user: string }; Returns: string };
       set_notification_prefs: {
         Args: { p_push?: boolean; p_weekly_email?: boolean };
         Returns: {
@@ -2382,6 +2570,7 @@ export type Database = {
       unread_notification_count: { Args: Record<PropertyKey, never>; Returns: number };
       unregister_push_token: { Args: { p_token: string }; Returns: boolean };
       use_kid_code: { Args: { p_code: string; p_kid: string }; Returns: boolean };
+      use_totp_step: { Args: { p_step: number; p_user: string }; Returns: boolean };
       weekly_report_candidates: {
         Args: { p_limit?: number; p_week: string };
         Returns: {

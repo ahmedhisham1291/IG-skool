@@ -1,8 +1,18 @@
 // Turnstile through Supabase Auth CAPTCHA. The e2e job runs every file twice: with CAPTCHA off
 // (no token anywhere) and on (Cloudflare's always-pass test secret). With it on, sign-up,
-// sign-in, password reset, email code requests and kid-sign-in without a pass are refused.
+// sign-in, password reset, email code requests, WhatsApp code sends and kid-sign-in without a
+// pass are refused.
 import assert from 'node:assert/strict';
-import { ANON, CAPTCHA_ON, makeUser, PASSWORD, testEmail, URL } from './helpers.ts';
+import {
+  ANON,
+  CAPTCHA_ON,
+  callFn,
+  clearSendLimits,
+  makeUser,
+  PASSWORD,
+  testEmail,
+  URL,
+} from './helpers.ts';
 
 async function kidSignInWithoutPass() {
   const res = await fetch(`${URL}/functions/v1/kid-sign-in`, {
@@ -42,4 +52,15 @@ Deno.test(`captcha ${CAPTCHA_ON ? 'on' : 'off'}: requests without a Turnstile pa
   const kid = await kidSignInWithoutPass();
   if (CAPTCHA_ON) assert.deepEqual(kid, { status: 400, code: 'captcha_failed' });
   else assert.deepEqual(kid, { status: 422, code: 'code_invalid' });
+});
+
+Deno.test(`captcha ${CAPTCHA_ON ? 'on' : 'off'}: a WhatsApp code send without a pass`, async () => {
+  const teacher = await makeUser('teacher', 'captchawa');
+  await clearSendLimits();
+  const res = await callFn(teacher.client, 'two-step-whatsapp', {
+    action: 'start',
+    phone: '+15555550107',
+  });
+  if (CAPTCHA_ON) assert.equal(res.body.error?.code, 'captcha_failed');
+  else assert.equal(res.status, 200, JSON.stringify(res.body));
 });

@@ -25,7 +25,7 @@ export async function mockSignIn(): Promise<Failure> {
 export async function mockSendCode() {
   guard();
   await pause();
-  return { ok: true as const, data: { challengeId: MOCK_IDS.challenge } };
+  return { ok: true as const, data: mockPhoneEnrolment };
 }
 
 export async function mockVerify(): Promise<Failure> {

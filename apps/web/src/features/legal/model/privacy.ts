@@ -39,6 +39,7 @@ export const privacyPolicy: LegalDocument = {
           'Email address and password, to create the account and sign in. The password is stored only in a scrambled form (a hash) that cannot be read back.',
           'Name, to address you in the app and in emails.',
           'WhatsApp number, if you choose it for the second sign-in step. We use it only to send sign-in codes, through Twilio on WhatsApp.',
+          'If you choose an authenticator app for the second sign-in step: the key it shares with us, stored encrypted.',
           'If you sign in with Apple or Google: the account identifier and email address they share with us.',
           'Your acceptance of the guardian consent, with its version and time, as a record that you agreed before a child account was made.',
           'Notification settings and, if you allow notifications, a push token for your phone.',
@@ -126,7 +127,8 @@ export const privacyPolicy: LegalDocument = {
         list(
           'Account and learning data: while the account exists.',
           'After an account is deleted: removed from the live service within [Deletion period] and from backups within [Backup retention].',
-          'Sign-in codes: they expire after 10 minutes and are stored only in a scrambled form.',
+          'Sign-in codes: they expire after 10 minutes. WhatsApp codes are made and checked by Twilio and never stored by us; children’s codes are stored only in a scrambled form.',
+          'The WhatsApp number and the authenticator key of the second step: while the account exists; removed when you remove that step or delete the account.',
           'The security record of important actions: [Audit retention].',
         ),
       ],

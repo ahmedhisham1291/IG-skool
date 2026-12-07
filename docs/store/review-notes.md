@@ -8,7 +8,7 @@ IG Skool is an IGCSE Mathematics learning app. A parent creates the family accou
 PARENT ACCOUNT
 Email: <review parent email>
 Password: <review parent password>
-Second step: when asked for the WhatsApp code, enter <fixed review code>. This code works only for this review account.
+Second step: on "Confirm it is you", tap "Send code" (no message is sent to this review account) and enter <fixed review code>. This code works only for this review account.
 
 CHILD ACCOUNT (the demo child "<first name>" in the parent's family)
 1. Signed in as the parent, open the Family tab, tap the child, then "Code for a new device" and "Show a code". Note the 8-digit code (valid 10 minutes, used once).

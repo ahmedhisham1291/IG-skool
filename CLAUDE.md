@@ -38,7 +38,7 @@ Read this file first, then your work item in `docs/WORK_ITEMS.md`.
 - `supabase/`: SQL migrations, `seed.sql`, `functions/` (Deno, TypeScript), `tests/` (pgTAP). Local stack with the Supabase CLI, which needs Docker.
 - `packages/shared`: generated database types, zod schemas, the marking engine and the lesson pack schema. Pure TypeScript that runs in Node, Deno and React Native. Vitest.
 - Video: Mux with signed playback. Email: Resend. Push: Expo push service. Monitoring: Sentry and Expo Observe. Each is switched by environment variables: with a variable missing the feature is off and everything else still runs.
-- Sign-in: Supabase Auth with multi-factor authentication: a phone factor on the WhatsApp channel through Twilio Verify, and TOTP for authenticator apps. Bot protection: Cloudflare Turnstile through Supabase Auth CAPTCHA.
+- Sign-in: Supabase Auth for the first step (password, Apple, Google). The second step is our own, in Edge Functions: a code on WhatsApp through Twilio Verify, or a code from an authenticator app (TOTP). Supabase's own MFA is switched off. Bot protection: Cloudflare Turnstile through Supabase Auth CAPTCHA.
 - Fonts (Jost and Inter) and icons (Lucide) come from npm packages and are bundled; nothing loads from a CDN at run time.
 - Maths: content holds LaTeX between `$...$`. The web renders it with KaTeX. The phone app renders it with KaTeX in a WebView from bundled assets, never from a CDN.
 
@@ -78,12 +78,12 @@ The aim: a feature can be added, changed or removed without touching the others,
 
 - One password policy, written once in `packages/shared` and used by both apps and the functions: 10 to 72 characters, no forced symbols or capitals, refused when it contains the username, the email name or the first name, and refused by the server when it is on a list of leaked passwords (Supabase leaked password protection). Every password field has a strength meter, a show and hide control, and works with password managers. Passwords and codes are never logged, stored in plain text or sent by email.
 - Parents sign up with email and password, or with Apple or Google. The email is confirmed with a 6-digit code. Then the parent verifies a WhatsApp number with a code sent on WhatsApp, which becomes their second step.
-- Two-step sign-in is required for `parent`, `teacher`, `editor` and `admin`: after the first step, a 6-digit code sent to the verified WhatsApp number (Supabase phone MFA on the `whatsapp` channel) or a code from an authenticator app (TOTP). Parents enrol right after sign-up, staff at their first sign-in, and a user may enrol both. Until the session is `aal2`, the server gives these roles nothing but their own profile row.
+- Two-step sign-in is required for `parent`, `teacher`, `editor` and `admin`: after the first step, a 6-digit code sent to the verified WhatsApp number or a code from an authenticator app (TOTP). Both are checked by our own functions, and a session that passed is recorded in `verified_sessions`; the `aal` claim of Supabase Auth is not used. Parents enrol right after sign-up, staff at their first sign-in, and a user may enrol both. Except for the first one, a second step is added, changed or removed only from a strong session, and the last one cannot be removed. Until the session is recorded, the server gives these roles nothing but their own profile row.
 - Kids have no phone number, no email and no password. Every kid sign-in needs a one-time code from a parent: 8 random digits made for one child by `device-code` and shown in the parent's app, valid for 10 minutes and for one use; a new code replaces the child's older one. `kid-sign-in` takes only the code and the device id, finds the child, creates the session, stores the device and the session id in `kid_sessions`, signs the older device out and tells the parent. A kid session that is not the one in `kid_sessions` gets nothing but the kid's own profile row. A parent can sign a child's device out at any time.
 - `strong_session()` is the one SQL check for the two rules above. It is a restrictive policy on every table except a user's own `profiles` row and the public keys of `app_settings`, and the shared auth guard of the functions applies the same check.
-- Codes last 10 minutes, lock after 5 wrong tries, and are limited to 3 sends in 15 minutes and 10 a day per number. Kid codes are limited to 3 in 15 minutes and 10 a day per child, and `kid-sign-in` allows 5 wrong codes in 15 minutes per device id, 20 wrong codes and 60 calls an hour per client address. Sign-up, sign-in, password reset and code requests carry a Turnstile token and are rate limited. Answers never reveal whether an email, a username or a number is registered.
+- Codes last 10 minutes, lock after 5 wrong tries, and are limited to 3 sends in 15 minutes and 10 a day per number. Five wrong second-step codes lock that method for 10 minutes and sign the session out; our functions keep the count. Kid codes are limited to 3 in 15 minutes and 10 a day per child, and `kid-sign-in` allows 5 wrong codes in 15 minutes per device id, 20 wrong codes and 60 calls an hour per client address. Sign-up, sign-in, password reset and code requests carry a Turnstile token and are rate limited. Answers never reveal whether an email, a username or a number is registered.
 - A password change or reset signs out every other session. A lost second step is reset by an admin with `reset-two-step` after an identity check; the reset is written to `audit_log` and the user is told by email.
-- WhatsApp codes go through one `CodeSender` interface with a Twilio Verify implementation and a mock. While the Twilio variables are missing, WhatsApp is not offered, and the authenticator app and the code shown in the parent's app keep every flow working.
+- WhatsApp codes go through one `CodeSender` port with a Twilio Verify implementation and a mock. While the Twilio variables are missing, WhatsApp is not offered. Authenticator secrets are stored encrypted with `SECOND_STEP_KEY`; while it is missing, the authenticator app is not offered. `REVIEW_ACCOUNT_EMAIL` and `REVIEW_ACCOUNT_CODE` together let one demo parent account pass the WhatsApp step with a fixed code for store review, and are unset otherwise.
 
 ## Security rules
 
@@ -126,21 +126,24 @@ notifications(id, user_id, kind, title, body, data jsonb, read_at, created_at)
 push_tokens(user_id, token, platform, updated_at)    notification_prefs(user_id pk, push bool, weekly_email bool)
 plans, subscriptions, entitlements                    app_settings(key pk, value jsonb)
 audit_log(id, actor_id, action, entity, entity_id, data jsonb, created_at)
+whatsapp_steps(user_id pk, phone_e164, verified_at, pending_phone_e164, pending_expires_at, updated_at)
+totp_steps(user_id pk, secret_enc, confirmed_at, last_step, pending_secret_enc, pending_expires_at, updated_at)
+verified_sessions(session_id pk, user_id, method whatsapp|totp, verified_at)
 views: v_lesson_grades(kid_id, lesson_id, best_quiz_pct, best_exam_pct, completed_at), v_section_progress
 sql helpers: is_admin(), is_editor(), is_parent_of(kid), teaches_kid(kid), can_access_lesson(user, lesson), strong_session(), check_rate_limit(key, max, window_s)
 ```
 
-Row-level security is on for every table and denies by default. A kid reads their own rows, a parent the rows of their kids, a teacher the rows of kids in their classes, an editor the content tables, an admin everything. `question_keys` is readable by editors and admins only. `device_codes` and `rate_limits` are reached only by functions with the service role.
+Row-level security is on for every table and denies by default. A kid reads their own rows, a parent the rows of their kids, a teacher the rows of kids in their classes, an editor the content tables, an admin everything. `question_keys` is readable by editors and admins only. `device_codes`, `rate_limits`, `whatsapp_steps`, `totp_steps` and `verified_sessions` are reached only by functions with the service role.
 
 ## Edge Functions
 
-`create-kid`, `update-kid`, `delete-kid`, `delete-family`, `invite-teacher`, `set-role`, `kid-sign-in`, `kid-sign-out`, `device-code`, `reset-two-step`, `playback-token`, `mux-upload-url`, `mux-webhook`, `start-attempt`, `answer-question`, `submit-attempt`, `get-attempt-review`, `save-progress`, `attachment-url`, `send-notification`, `weekly-report`, `health`.
+`create-kid`, `update-kid`, `delete-kid`, `delete-family`, `invite-teacher`, `set-role`, `kid-sign-in`, `kid-sign-out`, `device-code`, `two-step-state`, `two-step-whatsapp`, `two-step-app`, `two-step-verify`, `reset-two-step`, `playback-token`, `mux-upload-url`, `mux-webhook`, `start-attempt`, `answer-question`, `submit-attempt`, `get-attempt-review`, `save-progress`, `attachment-url`, `send-notification`, `weekly-report`, `health`.
 
 Every function checks the caller's role, validates input with zod, returns JSON `{ data }` or `{ error: { code, message } }`, and has Deno tests for the happy path, bad input and the wrong role.
 
 ## Environment variables
 
-`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `SENTRY_DSN`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `APP_NAME`, `APP_BUNDLE_ID`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`, `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_WEB_URL`, `EAS_PROJECT_ID`, `APP_VARIANT`.
+`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `SENTRY_DSN`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `APP_NAME`, `APP_BUNDLE_ID`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`, `SECOND_STEP_KEY`, `WHATSAPP_COUNTRY_CODES`, `REVIEW_ACCOUNT_EMAIL`, `REVIEW_ACCOUNT_CODE`, `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_WEB_URL`, `EAS_PROJECT_ID`, `APP_VARIANT`.
 
 ## Design standard
 

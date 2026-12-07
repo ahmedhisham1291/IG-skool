@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { groupSecret } from './enrolment';
-import { maskPhone, methodsFrom } from './factors';
-import { authFailureFrom } from './failures';
+import { AppError } from '@ig-skool/shared';
+import { allMethods, methodsFrom } from './factors';
+import { authFailureFrom, failureFromAppError } from './failures';
 import { formatCountdown, idlePhase } from './idle-timer';
 import { readNotice, readSignInReason, withNotice } from './notices';
-import { normalisePhone, phoneSchema, signInSchema, verifySchema } from './schemas';
+import { phoneSchema, sendSchema, signInSchema, verifySchema } from './schemas';
 import { canRemove, changePasswordSchema, hasMethod } from './security';
 
 describe('authFailureFrom', () => {
@@ -13,8 +14,7 @@ describe('authFailureFrom', () => {
       'invalid_credentials',
     );
     expect(authFailureFrom({ code: 'user_not_found' })).toBe('invalid_credentials');
-    expect(authFailureFrom({ code: 'mfa_verification_failed' })).toBe('code_wrong');
-    expect(authFailureFrom({ code: 'mfa_challenge_expired' })).toBe('code_expired');
+    expect(authFailureFrom({ code: 'otp_expired' })).toBe('code_expired');
     expect(authFailureFrom({ code: 'weak_password' })).toBe('weak_password');
   });
 
@@ -26,32 +26,39 @@ describe('authFailureFrom', () => {
   });
 });
 
-describe('maskPhone', () => {
-  it('keeps the country code and the last four digits', () => {
-    expect(maskPhone('+201001234821')).toBe('+20 ••• ••• 4821');
-    expect(maskPhone('201001234821')).toBe('+20 ••• ••• 4821');
+describe('methodsFrom', () => {
+  const state = {
+    strong: false,
+    methods: { whatsapp: { masked: '+20 ••• ••• 4821' }, totp: true },
+    whatsapp_available: true,
+    totp_available: true,
+  };
+
+  it('lists confirmed methods, authenticator app first', () => {
+    expect(methodsFrom(state).map((m) => m.kind)).toEqual(['totp', 'whatsapp']);
+    expect(methodsFrom(state)[1]?.maskedPhone).toBe('+20 ••• ••• 4821');
   });
 
-  it('shows nothing of a short or missing number', () => {
-    expect(maskPhone('12345')).toBe('••• •••');
-    expect(maskPhone(undefined)).toBe('••• •••');
+  it('hides a method the server does not offer, unless it is the only way', () => {
+    expect(methodsFrom({ ...state, whatsapp_available: false }).map((m) => m.kind)).toEqual([
+      'totp',
+    ]);
+    const onlyPhone = { ...state, methods: { ...state.methods, totp: false } };
+    expect(methodsFrom({ ...onlyPhone, whatsapp_available: false }).map((m) => m.kind)).toEqual([
+      'whatsapp',
+    ]);
+    expect(allMethods({ ...state, whatsapp_available: false })).toHaveLength(2);
   });
 });
 
-describe('methodsFrom', () => {
-  const factors = [
-    { id: 'p', factor_type: 'phone', status: 'verified', phone: '201001234821' },
-    { id: 't', factor_type: 'totp', status: 'verified' },
-    { id: 'u', factor_type: 'totp', status: 'unverified' },
-  ];
-
-  it('lists verified methods, authenticator app first', () => {
-    expect(methodsFrom(factors, true).map((m) => m.factorId)).toEqual(['t', 'p']);
-  });
-
-  it('hides WhatsApp while it is switched off, unless it is the only way', () => {
-    expect(methodsFrom(factors, false).map((m) => m.kind)).toEqual(['totp']);
-    expect(methodsFrom([factors[0]!], false).map((m) => m.kind)).toEqual(['whatsapp']);
+describe('failureFromAppError', () => {
+  it('maps the second-step functions to words the user can act on', () => {
+    expect(failureFromAppError(new AppError('code_invalid'))).toBe('code_wrong');
+    expect(failureFromAppError(new AppError('code_locked'))).toBe('code_locked');
+    expect(failureFromAppError(new AppError('last_step'))).toBe('last_method');
+    expect(failureFromAppError(new AppError('phone_unsupported'))).toBe('phone_unsupported');
+    expect(failureFromAppError(new AppError('not_configured'))).toBe('step_unavailable');
+    expect(failureFromAppError(new Error('boom'))).toBe('internal');
   });
 });
 
@@ -87,20 +94,18 @@ describe('schemas', () => {
   });
 
   it('accepts only six digits as a code', () => {
-    const base = {
-      factorId: '6f1c1f9e-3b7a-4d61-9a0e-6d1f7a8b2c01',
-      challengeId: 'c0ffee00-1234-4abc-9def-0123456789ab',
-    };
+    const base = { method: 'totp' };
     expect(verifySchema.safeParse({ ...base, code: '123456' }).success).toBe(true);
     expect(verifySchema.safeParse({ ...base, code: '12345' }).success).toBe(false);
     expect(verifySchema.safeParse({ ...base, code: '12345a' }).success).toBe(false);
   });
 
-  it('normalises international numbers', () => {
-    expect(normalisePhone('+20 100 123 4821')).toBe('+201001234821');
-    expect(normalisePhone('0020 100 123 4821')).toBe('+201001234821');
-    expect(phoneSchema.safeParse({ phone: '+20 100 123 4821' }).success).toBe(true);
+  it('reads international numbers by the shared E.164 rule', () => {
+    expect(phoneSchema.parse({ phone: '+20 100 123 4821' }).phone).toBe('+201001234821');
+    expect(phoneSchema.parse({ phone: '0020 100 123 4821' }).phone).toBe('+201001234821');
     expect(phoneSchema.safeParse({ phone: '0100 123 4821' }).success).toBe(false);
+    expect(verifySchema.safeParse({ method: 'sms', code: '123456' }).success).toBe(false);
+    expect(sendSchema.safeParse({ phone: '+201001234821' }).success).toBe(false);
   });
 });
 
@@ -123,23 +128,18 @@ describe('notices', () => {
 });
 
 describe('security', () => {
-  const totp = { factorId: '00000000-0000-4000-8000-000000000001', kind: 'totp' as const };
-  const phone = {
-    factorId: '00000000-0000-4000-8000-000000000002',
-    kind: 'whatsapp' as const,
-    maskedPhone: '+20 ••• ••• 4821',
-  };
+  const totp = { kind: 'totp' as const };
+  const phone = { kind: 'whatsapp' as const, maskedPhone: '+20 ••• ••• 4821' };
 
   it('never lets the last second step go', () => {
-    expect(canRemove([totp], totp.factorId)).toBe(false);
-    expect(canRemove([totp, phone], totp.factorId)).toBe(true);
-    expect(canRemove([totp, phone], '00000000-0000-4000-8000-000000000009')).toBe(false);
+    expect(canRemove([totp], 'totp')).toBe(false);
+    expect(canRemove([totp, phone], 'totp')).toBe(true);
+    expect(canRemove([totp], 'whatsapp')).toBe(false);
     expect(hasMethod([phone], 'totp')).toBe(false);
   });
 
   it('maps the new Auth answers to words the user can act on', () => {
     expect(authFailureFrom({ code: 'captcha_failed', status: 400 })).toBe('captcha_failed');
-    expect(authFailureFrom({ code: 'mfa_verification_rejected', status: 403 })).toBe('code_locked');
     expect(authFailureFrom({ code: 'current_password_mismatch', status: 400 })).toBe(
       'current_wrong',
     );

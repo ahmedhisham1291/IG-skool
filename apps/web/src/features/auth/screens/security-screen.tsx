@@ -31,7 +31,7 @@ export interface SecurityActions {
   authenticator: SetupActions;
   /** Change the WhatsApp number: start (send to the new number) and finish. */
   number: SetupActions;
-  removeMethod: (input: { factorId: string }) => Promise<AuthResult>;
+  removeMethod: (input: { kind: Method['kind'] }) => Promise<AuthResult>;
   signOutEverywhere: () => Promise<void>;
 }
 
@@ -41,6 +41,8 @@ interface SecurityScreenProps {
   state: SecurityState;
   passwordContext: PasswordContext;
   actions: SecurityActions;
+  /** Turnstile site key for WhatsApp sends; null while Turnstile is off. */
+  siteKey?: string | null;
   /** For the gallery: open a dialog at once. */
   initialOpen?: Open;
   initialFailure?: AuthFailure;
@@ -102,6 +104,7 @@ function SecurityScreen({
   state,
   passwordContext,
   actions,
+  siteKey = null,
   initialOpen = null,
   initialFailure,
 }: SecurityScreenProps) {
@@ -119,7 +122,7 @@ function SecurityScreen({
   function remove(method: Method) {
     startTransition(async () => {
       try {
-        const result = await actions.removeMethod({ factorId: method.factorId });
+        const result = await actions.removeMethod({ kind: method.kind });
         if (result.ok) close();
         else setFailure(result.failure);
       } catch {
@@ -138,9 +141,9 @@ function SecurityScreen({
         <ul aria-label={t.methods.title}>
           {methods.map((method) => (
             <MethodRow
-              key={method.factorId}
+              key={method.kind}
               method={method}
-              removable={canRemove(methods, method.factorId)}
+              removable={canRemove(methods, method.kind)}
               onChange={
                 method.kind === 'whatsapp' && state.whatsappOn ? () => setOpen('number') : undefined
               }
@@ -149,7 +152,7 @@ function SecurityScreen({
           ))}
         </ul>
         <div className="mt-4 flex flex-wrap gap-3">
-          {hasMethod(methods, 'totp') ? null : (
+          {hasMethod(methods, 'totp') || !state.totpOn ? null : (
             <Button variant="secondary" onClick={() => setOpen('authenticator')}>
               <KeyRound strokeWidth={1.5} aria-hidden />
               {t.methods.addTotp}
@@ -182,6 +185,7 @@ function SecurityScreen({
             key={String(open)}
             actions={open === 'number' ? actions.number : actions.authenticator}
             whatsappOn={false}
+            siteKey={siteKey}
             submitLabel={t.methods.save}
             onDone={close}
             initial={{ step: open === 'number' ? 'phone' : 'totp' }}

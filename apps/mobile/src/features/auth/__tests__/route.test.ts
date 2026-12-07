@@ -2,14 +2,15 @@ import { canEnter, isAllowedAuthRoute, routeFor, ROUTES } from '../model/route';
 import type { Gate, SecondStep } from '../model/types';
 
 const noFactor: SecondStep = {
-  current: 'aal1',
-  next: 'aal1',
+  strong: false,
   hasPhone: false,
   hasTotp: false,
   maskedPhone: null,
+  whatsappAvailable: true,
+  totpAvailable: true,
 };
-const weak: SecondStep = { ...noFactor, next: 'aal2', hasPhone: true };
-const strong: SecondStep = { ...weak, current: 'aal2' };
+const weak: SecondStep = { ...noFactor, hasPhone: true };
+const strong: SecondStep = { ...weak, strong: true };
 
 function signedIn(partial: Partial<Extract<Gate, { status: 'signedIn' }>>): Gate {
   return {
@@ -38,6 +39,11 @@ describe('routeFor', () => {
     );
   });
 
+  it('enrols staff on WhatsApp when the authenticator app is not offered', () => {
+    const noApp = { ...noFactor, totpAvailable: false };
+    expect(routeFor(signedIn({ role: 'teacher', secondStep: noApp }))).toBe(ROUTES.verifyWhatsapp);
+  });
+
   it('enrols staff with an authenticator app at their first sign-in', () => {
     expect(routeFor(signedIn({ role: 'teacher', secondStep: noFactor }))).toBe(
       ROUTES.addAuthenticator,
@@ -47,7 +53,7 @@ describe('routeFor', () => {
     );
   });
 
-  it('asks for the second step until the session is aal2', () => {
+  it('asks for the second step until the server records the session as strong', () => {
     expect(routeFor(signedIn({ secondStep: weak }))).toBe(ROUTES.twoStep);
     expect(
       routeFor(

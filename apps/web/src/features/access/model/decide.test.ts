@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { decideAccess, destinationAfterSignIn, type SessionState } from './decide';
 
 const staff = (over: Partial<SessionState> = {}): SessionState => ({
-  aal: 'aal2',
+  strong: true,
   hasSecondStep: true,
   role: 'admin',
   idleExpired: false,
@@ -36,7 +36,7 @@ describe('decideAccess without a session', () => {
 
 describe('decideAccess with a weak session', () => {
   it('asks for the second step before any panel page', () => {
-    expect(decideAccess('/admin/content', '', staff({ aal: 'aal1' }))).toEqual({
+    expect(decideAccess('/admin/content', '', staff({ strong: false }))).toEqual({
       kind: 'redirect',
       to: '/sign-in/verify?next=%2Fadmin%2Fcontent',
       signOut: false,
@@ -44,14 +44,14 @@ describe('decideAccess with a weak session', () => {
   });
 
   it('allows the code page and keeps the session alive', () => {
-    expect(decideAccess('/sign-in/verify', '', staff({ aal: 'aal1' }))).toEqual({
+    expect(decideAccess('/sign-in/verify', '', staff({ strong: false }))).toEqual({
       kind: 'allow',
       touch: true,
     });
   });
 
   it('sends a user without a second step to enrol, from anywhere but set-password', () => {
-    const fresh = staff({ aal: 'aal1', hasSecondStep: false, role: 'teacher' });
+    const fresh = staff({ strong: false, hasSecondStep: false, role: 'teacher' });
     expect(decideAccess('/teacher/classes', '', fresh)).toMatchObject({
       to: '/sign-in/setup?next=%2Fteacher%2Fclasses',
     });
@@ -61,14 +61,14 @@ describe('decideAccess with a weak session', () => {
   });
 
   it('asks for the second step before a password change when one exists', () => {
-    expect(decideAccess('/set-password', '', staff({ aal: 'aal1' }))).toMatchObject({
+    expect(decideAccess('/set-password', '', staff({ strong: false }))).toMatchObject({
       to: '/sign-in/verify?next=%2Fset-password',
     });
   });
 
   it('keeps next through the steps', () => {
     expect(
-      decideAccess('/sign-in', '?next=%2Fadmin%2Fquestions', staff({ aal: 'aal1' })),
+      decideAccess('/sign-in', '?next=%2Fadmin%2Fquestions', staff({ strong: false })),
     ).toMatchObject({ to: '/sign-in/verify?next=%2Fadmin%2Fquestions' });
   });
 });

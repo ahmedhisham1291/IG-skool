@@ -18,6 +18,8 @@ export const strings = {
     code_invalid: 'That code is not right. Check it and try again.',
     code_expired: 'That code has expired or was already used. Ask for a new one.',
     code_locked: 'Too many wrong tries. Ask for a new code.',
+    last_step: 'Keep at least one second step. Add another one before removing this one.',
+    phone_unsupported: 'We cannot send WhatsApp codes to this country yet. Try another number.',
     rate_limited: 'Too many tries. Wait a few minutes and try again.',
     captcha_failed: 'We could not check that you are not a robot. Try again.',
     feature_off: 'This is not available yet.',
@@ -162,6 +164,9 @@ export const strings = {
       signOut: 'Sign out',
       wrong: 'That code is not right. Check it and try again.',
       expired: 'That code has expired. Send a new one.',
+      locked:
+        'Too many wrong codes. This second step is locked for 10 minutes and you have been signed out.',
+      unavailable: 'This second step is not available right now. Use the other one, or try later.',
     },
     reset: {
       title: 'Reset your password',

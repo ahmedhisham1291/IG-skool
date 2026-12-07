@@ -8,8 +8,9 @@ choices in `docs/adr/0023-security-pass.md`.
 
 Out of scope for now, by the owner's decision: the adults' WhatsApp second step (moving from
 Supabase phone MFA to Twilio Verify called by our own functions) and kid sign-in (moving to a
-parent's one-time code only). Kid sign-in was rebuilt in W27 (ADR 0025), the second step is
-rebuilt in W28; each gets its own attack pass.
+parent's one-time code only). Kid sign-in was rebuilt in W27 (ADR 0025), the second step in
+W28 (ADR 0026: our own functions, `verified_sessions`, Supabase MFA off); each gets its own
+attack pass.
 
 ## Findings and fixes
 
@@ -87,7 +88,7 @@ analytics, advertising or tracking package is present. `pnpm audit --audit-level
 5. Privacy policy: say what is kept after deletion (id-only audit entries, backups for their
    retention period).
 6. When the store accounts exist: App Attest and Play Integrity (ADR 0023).
-7. After W27 merges: the attack pass on the new WhatsApp second step and kid sign-in (session
+7. Now that W27 and W28 have merged: the attack pass on the new WhatsApp second step and kid sign-in (session
    binding, code replay on another session, number change without the current second step,
    guessing across families, limits and locks, what a minted session can do before its device is
    registered).

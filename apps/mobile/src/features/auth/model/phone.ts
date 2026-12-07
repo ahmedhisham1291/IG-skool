@@ -1,13 +1,13 @@
 // WhatsApp numbers: kept in E.164 (+201001234567), shown masked (+20 ••• ••• 4567).
+import { e164Schema } from '@ig-skool/shared';
 
-/** Digits with one leading "+", or null when it cannot be an international number. */
+/**
+ * The number in E.164 by the shared rule the server applies, or null. A leading "00" is read as
+ * "+", as people type it.
+ */
 export function toE164(input: string): string | null {
-  const trimmed = input.trim();
-  const plus = trimmed.startsWith('+') || trimmed.startsWith('00');
-  const digits = trimmed.replace(/\D/g, '').replace(/^00/, '');
-  if (!plus) return null;
-  if (digits.length < 8 || digits.length > 15 || digits.startsWith('0')) return null;
-  return `+${digits}`;
+  const parsed = e164Schema.safeParse(input.trim().replace(/^00/, '+'));
+  return parsed.success ? parsed.data : null;
 }
 
 /** Country codes we can split off for display. Others show their first two digits. */

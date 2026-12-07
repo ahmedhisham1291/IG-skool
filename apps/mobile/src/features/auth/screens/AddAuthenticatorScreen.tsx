@@ -21,9 +21,9 @@ import {
 } from '@/ui';
 import type { TotpSetup } from '../api/mfa';
 import { CodeStep } from '../components/CodeStep';
-import { useEnrollTotp, useVerifyTotp } from '../hooks/useAuthActions';
+import { useConfirmTotp, useStartTotp } from '../hooks/useAuthActions';
 import { useSessionGate } from '../hooks/useSessionGate';
-import { authMessage } from '../model/messages';
+import { stepMessage } from '../model/messages';
 import { ROUTES } from '../model/route';
 import { groupKey, isOtpauthUri } from '../model/totp';
 
@@ -151,8 +151,8 @@ export function AddAuthenticatorView(props: AddAuthenticatorViewProps) {
 
 export function AddAuthenticatorScreen() {
   const router = useRouter();
-  const enroll = useEnrollTotp();
-  const verify = useVerifyTotp();
+  const enroll = useStartTotp();
+  const verify = useConfirmTotp();
   const { gate } = useSessionGate();
   const whatsapp = gate.status === 'signedIn' && gate.whatsappAvailable;
   const { mutate } = enroll;
@@ -163,7 +163,7 @@ export function AddAuthenticatorScreen() {
   const state: SetupState = enroll.data
     ? { status: 'ready', setup: enroll.data }
     : enroll.error
-      ? { status: 'error', message: authMessage(enroll.error) }
+      ? { status: 'error', message: stepMessage(enroll.error) }
       : { status: 'loading' };
   const setup = enroll.data;
   return (
@@ -177,13 +177,12 @@ export function AddAuthenticatorScreen() {
       }}
       onVerify={(code) =>
         setup &&
-        verify.mutate(
-          { factorId: setup.factorId, code },
-          { onSuccess: () => toast.show(strings.auth.authenticator.done, 'success') },
-        )
+        verify.mutate(code, {
+          onSuccess: () => toast.show(strings.auth.authenticator.done, 'success'),
+        })
       }
       verifying={verify.isPending}
-      error={verify.error ? authMessage(verify.error) : null}
+      error={verify.error ? stepMessage(verify.error) : null}
       onUseWhatsapp={whatsapp ? () => router.replace(ROUTES.verifyWhatsapp) : undefined}
     />
   );

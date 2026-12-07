@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { MockCodeSender, TwilioVerifySender } from './code_sender.ts';
+import { FixedCodeSender, MockCodeSender, TwilioVerifySender } from './code_sender.ts';
 import { generateKidCode, kidCodeHash, maskPhone, timingSafeEqual, toE164 } from './codes.ts';
 import { ResendSender } from './email.ts';
 import { parseEnv } from './env.ts';
@@ -84,7 +84,10 @@ Deno.test('Twilio Verify: sends on WhatsApp and reads the check', async () => {
     new Response(JSON.stringify({ status: 'approved' })),
     new Response(JSON.stringify({ status: 'pending' })),
     new Response('{}', { status: 404 }),
+    new Response(JSON.stringify({ code: 60202 }), { status: 429 }),
     new Response('{}', { status: 500 }),
+    new Response(JSON.stringify({ code: 60203 }), { status: 429 }),
+    new Response(JSON.stringify({ code: 60200 }), { status: 400 }),
   ];
   const fakeFetch: typeof fetch = (input, init) => {
     calls.push({
@@ -98,24 +101,35 @@ Deno.test('Twilio Verify: sends on WhatsApp and reads the check', async () => {
     { accountSid: 'AC1', authToken: 'tok', verifyServiceSid: 'VA1' },
     fakeFetch,
   );
-  await sender.send('+201001234821');
+  await sender.start('+201001234821');
   assert.equal(calls[0]?.url, 'https://verify.twilio.com/v2/Services/VA1/Verifications');
   assert.equal(calls[0]?.body, 'To=%2B201001234821&Channel=whatsapp');
   assert.equal(calls[0]?.auth, `Basic ${btoa('AC1:tok')}`);
-  assert.equal(await sender.check('+201001234821', '123456'), true);
+  assert.equal(await sender.check('+201001234821', '123456'), 'approved');
   assert.equal(calls[1]?.url, 'https://verify.twilio.com/v2/Services/VA1/VerificationCheck');
-  assert.equal(await sender.check('+201001234821', '000000'), false);
-  assert.equal(await sender.check('+201001234821', '000000'), false);
+  assert.equal(await sender.check('+201001234821', '000000'), 'wrong');
+  assert.equal(await sender.check('+201001234821', '000000'), 'expired');
+  assert.equal(await sender.check('+201001234821', '000000'), 'expired');
   await assert.rejects(() => sender.check('+201001234821', '000000'), /status 500/);
+  await assert.rejects(() => sender.start('+201001234821'), /^Error: rate_limited:/);
+  await assert.rejects(() => sender.start('+201001234821'), /code 60200/);
+  assert.ok(calls.every((c) => !c.body.includes('sms')));
+});
+
+Deno.test('fixed code sender (local stack): sends nothing and accepts its code', async () => {
+  const sender = new FixedCodeSender('135790');
+  await sender.start('+15555550100');
+  assert.equal(await sender.check('+15555550100', '135790'), 'approved');
+  assert.equal(await sender.check('+15555550100', '000000'), 'wrong');
 });
 
 Deno.test('mock code sender: accepts its code once per send', async () => {
   const sender = new MockCodeSender('111111');
-  assert.equal(await sender.check('+1', '111111'), false);
-  await sender.send('+1');
-  assert.equal(await sender.check('+1', '222222'), false);
-  assert.equal(await sender.check('+1', '111111'), true);
-  assert.equal(await sender.check('+1', '111111'), false);
+  assert.equal(await sender.check('+1', '111111'), 'expired');
+  await sender.start('+1');
+  assert.equal(await sender.check('+1', '222222'), 'wrong');
+  assert.equal(await sender.check('+1', '111111'), 'approved');
+  assert.equal(await sender.check('+1', '111111'), 'expired');
 });
 
 Deno.test('Resend: posts the message and fails on an error status', async () => {

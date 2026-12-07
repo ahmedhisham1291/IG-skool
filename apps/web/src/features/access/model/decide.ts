@@ -7,9 +7,9 @@ import { safeNextPath, withNext } from './next-path';
 import { ROUTES, canReach, classifyPath, homeFor, isStaffRole, type StaffRole } from './routes';
 
 export interface SessionState {
-  /** `aal1` after the password, `aal2` after the second step. */
-  aal: string | null;
-  /** The user has a verified second step (authenticator app or WhatsApp). */
+  /** The server recorded this session as having passed the second step (strong_session()). */
+  strong: boolean;
+  /** The user has a confirmed second step (authenticator app or WhatsApp). */
   hasSecondStep: boolean;
   /** The profile's role; null when there is no active profile. Undefined when it could not be read. */
   role: Role | null | undefined;
@@ -45,7 +45,7 @@ export function decideAccess(path: string, search: string, session: SessionState
 
   const role = session.role;
 
-  if (session.aal !== 'aal2') {
+  if (!session.strong) {
     if (session.hasSecondStep) {
       if (path === ROUTES.verify) return allow(true);
       return go(

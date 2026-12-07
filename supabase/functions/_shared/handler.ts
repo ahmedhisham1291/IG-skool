@@ -4,6 +4,9 @@ import type { z } from 'zod';
 import type { CaptchaVerifier } from './captcha.ts';
 import type { CodeSender } from './code_sender.ts';
 import type { EmailSender } from './email.ts';
+import type { ReviewAccountEnv } from './env.ts';
+import { clientAddress } from './client_address.ts';
+import type { StepStore } from './step_ports.ts';
 import { AppError, toErrorBody } from '@ig-skool/shared';
 import { authorize, bearerToken, type Caller, type GuardRule, resolveCaller } from './guard.ts';
 import type { LearningStore } from './learning_ports.ts';
@@ -18,8 +21,21 @@ export interface Logger {
   error(event: string, data?: Record<string, unknown>): void;
 }
 
+/** The adults' second step (adr 0026). */
+export interface SecondStepDeps {
+  /** AES-256-GCM key of authenticator secrets; null: the authenticator app is not offered. */
+  key: Promise<CryptoKey> | null;
+  /** Calling codes a WhatsApp number may have; null accepts every country. */
+  countryCodes: string[] | null;
+  /** The store-review switch; null unless both secrets are set. */
+  review: ReviewAccountEnv | null;
+}
+
 export interface Deps {
   store: Store;
+  /** WhatsApp numbers, authenticator secrets, verified sessions and their locks. */
+  steps: StepStore;
+  secondStep: SecondStepDeps;
   /** Assessments, attempts and progress (W11). */
   learning: LearningStore;
   auth: AuthAdmin;
@@ -41,6 +57,8 @@ export interface Deps {
 
 export interface Ctx extends Deps {
   caller: Caller;
+  /** See client_address.ts. */
+  clientAddress: string;
 }
 
 export interface FunctionSpec<S extends z.ZodType, O> {
@@ -103,7 +121,7 @@ export function createHandler<S extends z.ZodType, O>(
       authorize(caller, spec.guard);
       await enforceRateLimit(deps.store, `fn:${spec.name}:${caller.id}`, spec.rateLimit);
       const input = parseInput(spec.input, await readJson(req));
-      const data = await spec.run({ ...deps, caller }, input);
+      const data = await spec.run({ ...deps, caller, clientAddress: clientAddress(req) }, input);
       return json(200, { data });
     } catch (error) {
       if (!(error instanceof AppError)) {

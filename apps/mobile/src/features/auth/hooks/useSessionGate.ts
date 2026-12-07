@@ -1,4 +1,3 @@
-import { FEATURE_DEFAULTS, isFeatureOn } from '@ig-skool/shared';
 import { useQuery } from '@tanstack/react-query';
 import { setMonitoringRole } from '@/lib/monitoring';
 import { authKeys } from '../api/keys';
@@ -19,7 +18,7 @@ export interface GateResult {
   kidReplaced: boolean;
 }
 
-/** The feature switches of app_settings, shared by the gate and useFeature. */
+/** The feature switches of app_settings, for useFeature. */
 export function switchesQuery(userId: string, enabled: boolean) {
   return {
     queryKey: authKeys.switches(userId),
@@ -33,7 +32,10 @@ export function switchesQuery(userId: string, enabled: boolean) {
 /** How often a kid's session is checked while the app is open. */
 const KID_CHECK_MS = 2 * 60_000;
 
-/** Combines the session, the profile, the second step and the kid's session into one Gate. */
+/**
+ * Combines the session, the profile, the second step (two-step-state, not the `aal` level) and
+ * the kid's session into one Gate.
+ */
 export function useSessionGate(): GateResult {
   const ready = useSessionStore((s) => s.ready);
   const session = useSessionStore((s) => s.session);
@@ -57,7 +59,6 @@ export function useSessionGate(): GateResult {
     queryFn: fetchSecondStep,
     enabled: signedIn && adult,
   });
-  const switches = useQuery(switchesQuery(userId, signedIn));
   const kidSession = useQuery({
     queryKey: authKeys.kidSession(userId),
     queryFn: isRegisteredKidSession,
@@ -78,24 +79,23 @@ export function useSessionGate(): GateResult {
 
   if (!ready) return { gate: { status: 'loading' }, error: null, ...base };
   if (!session) return { gate: { status: 'signedOut' }, error: null, ...base };
-  const switchesDone = switches.isSuccess || switches.isError;
-  const pending =
-    !profile.data || !switchesDone || (adult && !secondStep.data) || (kid && !kidSession.data);
+  const pending = !profile.data || (adult && !secondStep.data) || (kid && !kidSession.data);
   if (pending || !role) return { gate: { status: 'loading' }, error, ...base };
 
-  const flags = switches.data ?? FEATURE_DEFAULTS;
+  const step = secondStep.data ?? {
+    strong: false,
+    hasPhone: false,
+    hasTotp: false,
+    maskedPhone: null,
+    whatsappAvailable: false,
+    totpAvailable: false,
+  };
   return {
     gate: {
       status: 'signedIn',
       role,
-      secondStep: secondStep.data ?? {
-        current: 'aal1',
-        next: 'aal1',
-        hasPhone: false,
-        hasTotp: false,
-        maskedPhone: null,
-      },
-      whatsappAvailable: isFeatureOn(flags, 'whatsapp_codes'),
+      secondStep: step,
+      whatsappAvailable: step.whatsappAvailable,
     },
     error: null,
     ...base,

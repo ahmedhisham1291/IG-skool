@@ -2,11 +2,11 @@
 import assert from 'node:assert/strict';
 import {
   addTotp,
-  ageFactor,
   addWhatsapp,
   anonClient,
   callFn,
   captchaToken,
+  clearSendLimits,
   kidCode,
   kidCodeSignIn,
   makeKid,
@@ -14,10 +14,13 @@ import {
   NUMBERS,
   PASSWORD,
   rawAuth,
+  sendWhatsapp,
   sql,
   strong,
   testEmail,
   totp,
+  verifyStep,
+  WHATSAPP_CODE,
   wrongCode,
   wrongKidCode,
 } from './helpers.ts';
@@ -38,9 +41,9 @@ Deno.test('password: 10 wrong tries lock the account for 15 minutes, silently', 
   assert.equal((unknown.body as { error_code?: string }).error_code, 'invalid_credentials');
 });
 
-Deno.test('second step: 5 wrong codes lock the factor and sign the user out', async () => {
+Deno.test('second step: 5 wrong codes lock the method and sign the session out', async () => {
   const teacher = await makeUser('teacher');
-  const { factorId, secret } = await addTotp(teacher.client);
+  const { secret } = await addTotp(teacher.client);
   const again = anonClient();
   await again.auth.signInWithPassword({
     email: teacher.email,
@@ -48,25 +51,42 @@ Deno.test('second step: 5 wrong codes lock the factor and sign the user out', as
     options: { captchaToken },
   });
   const right = await totp(secret, Date.now() + 30_000);
-  for (let i = 0; i < 5; i++) {
-    const res = await again.auth.mfa.challengeAndVerify({ factorId, code: wrongCode(right) });
-    assert.equal(res.error?.code, 'mfa_verification_failed');
+  for (let i = 0; i < 4; i++) {
+    const res = await verifyStep(again, 'totp', wrongCode(right));
+    assert.equal(res.body.error?.code, 'code_invalid');
   }
-  const refused = await again.auth.mfa.challengeAndVerify({ factorId, code: right });
-  assert.equal(refused.error?.code, 'mfa_verification_rejected');
-  assert.equal(refused.error?.status, 403);
-  const refresh = await teacher.client.auth.refreshSession();
-  assert.notEqual(refresh.error, null, 'every session of the user was signed out');
+  const fifth = await verifyStep(again, 'totp', wrongCode(right));
+  assert.equal(fifth.body.error?.code, 'code_locked');
+  assert.equal(fifth.status, 423);
+  const refresh = await again.auth.refreshSession();
+  assert.notEqual(refresh.error, null, 'the session was signed out');
+
+  const third = anonClient();
+  await third.auth.signInWithPassword({
+    email: teacher.email,
+    password: PASSWORD,
+    options: { captchaToken },
+  });
+  const locked = await verifyStep(third, 'totp', right);
+  assert.equal(locked.body.error?.code, 'code_locked', 'even the right code for 10 minutes');
+  assert.equal(await strong(third), false);
+  assert.equal(await strong(teacher.client), true, 'other sessions are not touched');
 });
 
-Deno.test('WhatsApp: one code a minute per number', async () => {
+Deno.test('WhatsApp: one code a minute per number, and its own lock', async () => {
   const parent = await makeUser('parent');
-  const factorId = await addWhatsapp(parent.client, NUMBERS.locks);
-  await ageFactor(factorId);
-  const first = await parent.client.auth.mfa.challenge({ factorId, channel: 'whatsapp' });
-  assert.equal(first.error, null);
-  const second = await parent.client.auth.mfa.challenge({ factorId, channel: 'whatsapp' });
-  assert.equal(second.error?.status, 429);
+  await addWhatsapp(parent.client, NUMBERS.locks);
+  await clearSendLimits();
+  const first = await sendWhatsapp(parent.client);
+  assert.equal(first.status, 200, JSON.stringify(first.body));
+  const second = await sendWhatsapp(parent.client);
+  assert.equal(second.status, 429);
+  assert.equal(second.body.error?.code, 'rate_limited');
+  // Wrong codes on WhatsApp lock WhatsApp; a right one still works before the lock.
+  const wrong = await verifyStep(parent.client, 'whatsapp', wrongCode(WHATSAPP_CODE));
+  assert.equal(wrong.body.error?.code, 'code_invalid');
+  const right = await verifyStep(parent.client, 'whatsapp', WHATSAPP_CODE);
+  assert.equal(right.status, 200);
 });
 
 Deno.test('kid codes: 3 in 15 minutes per kid, 5 wrong tries per device id', async () => {

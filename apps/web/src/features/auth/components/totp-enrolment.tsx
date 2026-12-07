@@ -29,7 +29,7 @@ function TotpEnrolment({ enrolment }: { enrolment: Enrolment | null }) {
     <div className="flex flex-col gap-5 rounded-card border border-line bg-surface p-5 sm:flex-row sm:items-center">
       <div className="flex size-44 shrink-0 items-center justify-center rounded-control border border-line bg-surface p-2">
         {enrolment ? (
-          // A data URL made by Supabase; next/image adds nothing here.
+          // A data URL of the SVG made by two-step-app; next/image adds nothing here.
           // eslint-disable-next-line @next/next/no-img-element
           <img src={enrolment.qrCode} alt={t.qrAlt} width={160} height={160} className="size-40" />
         ) : (

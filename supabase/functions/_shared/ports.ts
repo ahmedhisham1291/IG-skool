@@ -88,20 +88,16 @@ export interface Store {
   /** release_rate_limit(): gives back one call of a rateLimit key in its current window. */
   releaseRateLimit(key: string, windowS: number): Promise<void>;
   audit(entry: AuditEntry): Promise<void>;
-  /** True while the session is live in auth.sessions (not signed out, revoked or timed out). */
-  sessionActive(userId: string, sessionId: string): Promise<boolean>;
+  /** session_strength(), the rule of strong_session(): null unless live and the user active. */
+  sessionStrength(userId: string, sessionId: string): Promise<SessionStrength>;
   /** Removes Auth's own audit entries of deleted users (they hold emails). */
   purgeAuthAudit(userIds: string[]): Promise<void>;
   /** Signs the user out of every session but `keep`. */
   revokeSessions(userId: string, keep: string | null): Promise<void>;
 }
 
-export interface Factor {
-  id: string;
-  type: string;
-  status: string;
-  phone: string | null;
-}
+/** null: no live session of an active user. */
+export type SessionStrength = 'strong' | 'weak' | null;
 
 /** A confirmed user without a password: kids never have one (adr 0025). */
 export interface NewAuthUser {
@@ -117,8 +113,6 @@ export interface AuthAdmin {
   updateUser(id: string, patch: { appMetadata: Record<string, string> }): Promise<void>;
   deleteUser(id: string): Promise<void>;
   getEmail(id: string): Promise<string | null>;
-  listFactors(userId: string): Promise<Factor[]>;
-  deleteFactor(userId: string, factorId: string): Promise<void>;
 }
 
 export interface NewSession {
@@ -138,7 +132,6 @@ export interface SessionMinter {
 /** Claims of a verified access token. */
 export interface TokenClaims {
   sub: string;
-  aal: string | null;
   sessionId: string | null;
   isAnonymous: boolean;
 }

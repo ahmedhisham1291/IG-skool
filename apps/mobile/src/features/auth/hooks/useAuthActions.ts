@@ -84,49 +84,48 @@ export function useResetPassword() {
   });
 }
 
-/** Refreshes the second step after a factor is added or used, so the redirect follows. */
+/** Refreshes the second step after a method is added or used, so the redirect follows. */
 function useSecondStepDone() {
   const queryClient = useQueryClient();
   const userId = useUserId();
   return () => queryClient.invalidateQueries({ queryKey: authKeys.secondStep(userId) });
 }
 
-export function useEnrollWhatsapp() {
-  return useMutation({ mutationFn: (phone: string) => mfa.enrollWhatsapp(phone) });
+/** Sends a code to a new number (set up or change); answers the number masked. */
+export function useStartWhatsapp() {
+  return useMutation({
+    mutationFn: (v: { phone: string; captchaToken?: string }) =>
+      mfa.startWhatsapp(v.phone, v.captchaToken),
+  });
 }
 
-export function useResendWhatsapp() {
-  return useMutation({ mutationFn: (factorId: string) => mfa.challengeWhatsapp(factorId) });
+/** Proves the number at first set-up: the session becomes strong. */
+export function useConfirmWhatsapp() {
+  const done = useSecondStepDone();
+  return useMutation({ mutationFn: (code: string) => mfa.confirmWhatsapp(code), onSuccess: done });
 }
 
 export function useSendSignInCode() {
-  return useMutation({ mutationFn: () => mfa.sendSignInCode() });
+  return useMutation({ mutationFn: (captchaToken?: string) => mfa.sendSignInCode(captchaToken) });
 }
 
-export function useVerifyChallenge() {
+export function useVerifyStep() {
   const done = useSecondStepDone();
   return useMutation({
-    mutationFn: (v: { pending: mfa.PendingChallenge; code: string }) =>
-      mfa.verifyChallenge(v.pending, v.code),
+    mutationFn: (v: { method: 'whatsapp' | 'totp'; code: string }) =>
+      mfa.verifyStep(v.method, v.code),
     onSuccess: done,
   });
 }
 
-export function useEnrollTotp() {
-  return useMutation({ mutationFn: () => mfa.enrollTotp() });
+export function useStartTotp() {
+  return useMutation({ mutationFn: () => mfa.startTotp() });
 }
 
-export function useVerifyTotp() {
+/** Proves the authenticator app at first set-up: the session becomes strong. */
+export function useConfirmTotp() {
   const done = useSecondStepDone();
-  return useMutation({
-    mutationFn: (v: { factorId: string; code: string }) => mfa.verifyTotp(v.factorId, v.code),
-    onSuccess: done,
-  });
-}
-
-export function useVerifySignInTotp() {
-  const done = useSecondStepDone();
-  return useMutation({ mutationFn: (code: string) => mfa.verifySignInTotp(code), onSuccess: done });
+  return useMutation({ mutationFn: (code: string) => mfa.confirmTotp(code), onSuccess: done });
 }
 
 /** Refreshes the second steps after a change on the Security screen. */
@@ -152,27 +151,24 @@ export function useChangePassword() {
   });
 }
 
-export function useRemoveFactor() {
+export function useRemoveMethod() {
   const changed = useMethodsChanged();
-  return useMutation({ mutationFn: mfa.removeFactor, onSuccess: changed });
+  return useMutation({ mutationFn: mfa.removeMethod, onSuccess: changed });
 }
 
+/** Proves a new number from the Security screen: it replaces the old one on the server. */
 export function useReplaceWhatsapp() {
   const changed = useMethodsChanged();
   return useMutation({
-    mutationFn: (v: { pending: mfa.PendingChallenge; code: string }) =>
-      mfa.replaceWhatsapp(v.pending, v.code),
+    mutationFn: (code: string) => mfa.confirmWhatsapp(code),
     onSuccess: changed,
   });
 }
 
-/** Adds an authenticator app from the Security screen. */
+/** Adds or replaces the authenticator app from the Security screen. */
 export function useAddTotp() {
   const changed = useMethodsChanged();
-  return useMutation({
-    mutationFn: (v: { factorId: string; code: string }) => mfa.verifyTotp(v.factorId, v.code),
-    onSuccess: changed,
-  });
+  return useMutation({ mutationFn: (code: string) => mfa.confirmTotp(code), onSuccess: changed });
 }
 
 export function useSignOutEverywhere() {

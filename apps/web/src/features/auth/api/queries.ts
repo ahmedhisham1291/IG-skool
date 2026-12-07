@@ -1,16 +1,16 @@
 // What the sign-in pages need to know, read on the server.
 
 import 'server-only';
-import { isFeatureOn } from '@ig-skool/shared';
-
 import { env } from '@/lib/env';
-import { getFeatureSwitches } from '@/lib/feature-switches';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { methodsFrom, type Method } from '../model/factors';
+import { allMethods, methodsFrom, type Method } from '../model/factors';
 import type { SecurityState } from '../model/security';
+import { stepState } from './steps';
 
-async function whatsappOn(supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>) {
-  return isFeatureOn(await getFeatureSwitches(supabase), 'whatsapp_codes');
+/** two-step-state of the signed-in user (adr 0026), or null when it cannot be read. */
+async function readState() {
+  const result = await stepState(await createSupabaseServerClient());
+  return result.ok ? result.data : null;
 }
 
 /** Whether sign-in can work at all on this server. */
@@ -27,34 +27,35 @@ export interface VerifyContext {
   methods: Method[];
 }
 
-/** The verified second steps of the signed-in user. */
+/** The confirmed second steps of the signed-in user that can be used now. */
 export async function getVerifyContext(): Promise<VerifyContext> {
-  const supabase = await createSupabaseServerClient();
-  const [{ data }, whatsapp] = await Promise.all([
-    supabase.auth.mfa.listFactors(),
-    whatsappOn(supabase),
-  ]);
-  return { methods: methodsFrom(data?.all ?? [], whatsapp) };
+  const state = await readState();
+  return { methods: state ? methodsFrom(state) : [] };
 }
 
-/** Every verified second step of the signed-in user, for the Security page. */
+/** Every confirmed second step of the signed-in user, for the Security page. */
 export async function getSecurityContext(): Promise<SecurityState> {
-  const supabase = await createSupabaseServerClient();
-  const [{ data }, whatsapp] = await Promise.all([
-    supabase.auth.mfa.listFactors(),
-    whatsappOn(supabase),
-  ]);
-  return { methods: methodsFrom(data?.all ?? [], true), whatsappOn: whatsapp };
+  const state = await readState();
+  return {
+    methods: state ? allMethods(state) : [],
+    whatsappOn: state?.whatsapp_available ?? false,
+    totpOn: state?.totp_available ?? false,
+  };
 }
 
 export interface SetupContext {
-  /** WhatsApp is offered only when its switch is on (Twilio Verify is set up). */
+  /** WhatsApp is offered only while the server offers it (Twilio Verify and its switch). */
   whatsappOn: boolean;
+  /** The authenticator app is offered only while the server has SECOND_STEP_KEY. */
+  totpOn: boolean;
 }
 
 export async function getSetupContext(): Promise<SetupContext> {
-  const supabase = await createSupabaseServerClient();
-  return { whatsappOn: await whatsappOn(supabase) };
+  const state = await readState();
+  return {
+    whatsappOn: state?.whatsapp_available ?? false,
+    totpOn: state?.totp_available ?? true,
+  };
 }
 
 export interface PasswordPageContext {

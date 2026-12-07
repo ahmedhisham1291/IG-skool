@@ -8,17 +8,19 @@ import { deviceKey } from '../codes.ts';
 import { MockEmailSender } from '../email.ts';
 import { createHandler, type Deps, type FunctionSpec } from '../handler.ts';
 import { FakeSessions } from './fake_sessions.ts';
+import { FakeSteps, STRONG_SESSION } from './fake_steps.ts';
+import { importStepKey, sealSecret } from '../step_crypto.ts';
 import { FakeLearning } from './fake_learning.ts';
 import type {
   AuditEntry,
   AuthAdmin,
   Consent,
-  Factor,
   KidCodeMatch,
   KidSession,
   KidSignInRecord,
   NewAuthUser,
   Profile,
+  SessionStrength,
   Store,
   TokenClaims,
 } from '../ports.ts';
@@ -47,7 +49,20 @@ export const IDS = {
 } as const;
 export type Person = keyof typeof IDS;
 
-export const PARENT1_PHONE = '201001234821';
+export const PARENT1_PHONE = '+201001234821';
+/** The session id of `<person>:aal2` tokens (verified) and `<person>:aal1` tokens (first step). */
+export { STRONG_SESSION };
+export const WEAK_SESSION = '40000000-0000-4000-8000-000000000001';
+/** SECOND_STEP_KEY of the tests: 32 bytes of plain words, not a real key. */
+export const TEST_STEP_KEY_B64 = btoa('a fixed test key for unit tests!');
+export const TEST_STEP_KEY = await importStepKey(TEST_STEP_KEY_B64);
+/** parent1's authenticator secret: the RFC 6238 test secret. */
+export const PARENT1_TOTP_SECRET = new TextEncoder().encode('12345678901234567890');
+const PARENT1_TOTP_SEALED = await sealSecret(
+  TEST_STEP_KEY,
+  '10000000-0000-4000-8000-000000000005',
+  PARENT1_TOTP_SECRET,
+);
 export const KID1_SESSION = '30000000-0000-4000-8000-000000000001';
 export const KID1_DEVICE = 'device-kid1-registered-0001';
 /** What kid_sessions holds for KID1_DEVICE. */
@@ -64,7 +79,12 @@ export class FakeWorld implements Store, AuthAdmin {
   profiles = new Map<string, Profile>();
   emails = new Map<string, string>();
   appMetadata = new Map<string, Record<string, string>>();
-  factors = new Map<string, Factor[]>();
+  /** `${user}|${session}` of verified_sessions rows. */
+  verified = new Set<string>();
+  /** Adults whose `aal2` test session was signed out or reset; every other one is verified. */
+  forgotten = new Set<string>();
+  /** app_settings by key. */
+  settings = new Map<string, unknown>([['feature.whatsapp_codes', true]]);
   consents: Consent[] = [];
   kidSessions = new Map<string, KidSession>();
   codes: FakeCode[] = [];
@@ -104,10 +124,6 @@ export class FakeWorld implements Store, AuthAdmin {
     add('kid1', 'kid', { username: 'kid_one', display_name: 'Laila', parent_id: IDS.parent1 });
     add('kid2', 'kid', { username: 'kid_two', display_name: 'Omar', parent_id: IDS.parent1 });
     add('kid3', 'kid', { username: 'kid_three', display_name: 'Nour', parent_id: IDS.parent2 });
-    this.factors.set(IDS.parent1, [
-      { id: 'f-phone', type: 'phone', status: 'verified', phone: PARENT1_PHONE },
-      { id: 'f-totp', type: 'totp', status: 'verified', phone: null },
-    ]);
     this.kidSessions.set(IDS.kid1, {
       kid_id: IDS.kid1,
       device_id: KID1_DEVICE_KEY,
@@ -123,8 +139,8 @@ export class FakeWorld implements Store, AuthAdmin {
     if (!id) return Promise.resolve(null);
     return Promise.resolve({
       sub: id,
-      aal: kind === 'aal2' ? 'aal2' : 'aal1',
-      sessionId: kind === 'session' ? (session ?? null) : '40000000-0000-4000-8000-000000000000',
+      sessionId:
+        kind === 'session' ? (session ?? null) : kind === 'aal2' ? STRONG_SESSION : WEAK_SESSION,
       isAnonymous: false,
     });
   };
@@ -227,7 +243,12 @@ export class FakeWorld implements Store, AuthAdmin {
     this.events.push({ kind: 'kid_signed_in', entity_id: r.codeId });
     return Promise.resolve(true);
   }
-  rateLimit(key: string, max: number) {
+  /** Set to count each window separately by the clock, as check_rate_limit() does. */
+  windowedRateLimits = false;
+  rateLimit(rawKey: string, max: number, windowS: number) {
+    const key = this.windowedRateLimits
+      ? `${rawKey}@${Math.floor(this.clock.getTime() / 1000 / windowS)}`
+      : rawKey;
     const count = (this.rateCounts.get(key) ?? 0) + 1;
     this.rateCounts.set(key, count);
     return Promise.resolve(!this.rateLimitsExhausted && count <= max);
@@ -243,8 +264,17 @@ export class FakeWorld implements Store, AuthAdmin {
     this.auditLog.push(entry);
     return Promise.resolve();
   }
-  sessionActive(_userId: string, sessionId: string) {
-    return Promise.resolve(!this.endedSessions.has(sessionId));
+  sessionStrength(userId: string, sessionId: string): Promise<SessionStrength> {
+    const p = this.profiles.get(userId);
+    if (!p || p.deactivated_at || this.endedSessions.has(sessionId)) return Promise.resolve(null);
+    if (p.role === 'kid') {
+      const registered = this.kidSessions.get(userId)?.session_id === sessionId;
+      return Promise.resolve(registered ? 'strong' : 'weak');
+    }
+    const verified =
+      this.verified.has(`${userId}|${sessionId}`) ||
+      (sessionId === STRONG_SESSION && !this.forgotten.has(userId));
+    return Promise.resolve(verified ? 'strong' : 'weak');
   }
   purgeAuthAudit(userIds: string[]) {
     this.purgedAuthAudit.push(...userIds);
@@ -303,20 +333,11 @@ export class FakeWorld implements Store, AuthAdmin {
   getEmail(id: string) {
     return Promise.resolve(this.emails.get(id) ?? null);
   }
-  listFactors(userId: string) {
-    return Promise.resolve([...(this.factors.get(userId) ?? [])]);
-  }
-  deleteFactor(userId: string, factorId: string) {
-    this.factors.set(
-      userId,
-      (this.factors.get(userId) ?? []).filter((f) => f.id !== factorId),
-    );
-    return Promise.resolve();
-  }
 }
 
 export interface TestEnv {
   world: FakeWorld;
+  steps: FakeSteps;
   learning: FakeLearning;
   deps: Deps;
   whatsapp: MockCodeSender;
@@ -327,9 +348,31 @@ export interface TestEnv {
 }
 
 export function setup(
-  options: { whatsapp?: boolean; email?: boolean; captcha?: boolean } = {},
+  options: {
+    whatsapp?: boolean;
+    email?: boolean;
+    captcha?: boolean;
+    totp?: boolean;
+    countryCodes?: string[];
+    review?: { email: string; code: string };
+  } = {},
 ): TestEnv {
   const world = new FakeWorld();
+  const steps = new FakeSteps(world);
+  // parent1 has both methods; the other adults have none yet.
+  steps.whatsapp.set(IDS.parent1, {
+    phone_e164: PARENT1_PHONE,
+    verified_at: T0.toISOString(),
+    pending_phone_e164: null,
+    pending_expires_at: null,
+  });
+  steps.totp.set(IDS.parent1, {
+    secret_enc: PARENT1_TOTP_SEALED,
+    confirmed_at: T0.toISOString(),
+    last_step: null,
+    pending_secret_enc: null,
+    pending_expires_at: null,
+  });
   const learning = new FakeLearning(() => new Date(world.clock));
   const whatsapp = new MockCodeSender('246810');
   const email = new MockEmailSender();
@@ -338,6 +381,12 @@ export function setup(
   const sessions = new FakeSessions();
   const deps: Deps = {
     store: world,
+    steps,
+    secondStep: {
+      key: options.totp === false ? null : Promise.resolve(TEST_STEP_KEY),
+      countryCodes: options.countryCodes ?? null,
+      review: options.review ?? null,
+    },
     learning,
     auth: world,
     verifyToken: world.verifyToken,
@@ -350,7 +399,7 @@ export function setup(
     now: () => new Date(world.clock),
     log: { error: (event, data) => errors.push({ event, data }) },
   };
-  return { world, learning, deps, whatsapp, email, captcha, sessions, errors };
+  return { world, steps, learning, deps, whatsapp, email, captcha, sessions, errors };
 }
 
 export interface Answer {

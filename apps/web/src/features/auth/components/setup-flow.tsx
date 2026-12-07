@@ -10,11 +10,13 @@ import { TextField } from '@/ui/field';
 import type { PhoneEnrolment, TotpEnrolment as TotpData } from '../model/enrolment';
 import type { MethodKind } from '../model/factors';
 import type { AuthFailure, AuthResult } from '../model/failures';
+import { useStepCaptcha } from '../hooks/use-step-captcha';
 import { phoneSchema, type PhoneInput, type VerifyInput } from '../model/schemas';
 import { AuthHeading } from './auth-frame';
 import { CodeForm } from './code-form';
 import { FailureNotice } from './failure-notice';
 import { MethodChoice } from './method-choice';
+import { StepCaptcha } from './step-captcha';
 import { TotpEnrolment } from './totp-enrolment';
 
 export interface SetupActions {
@@ -28,6 +30,10 @@ export type SetupStep = 'choose' | 'totp' | 'phone' | 'phone-code';
 interface SetupFlowProps {
   actions: SetupActions;
   whatsappOn: boolean;
+  /** The authenticator app is offered by the server; default on. */
+  totpOn?: boolean;
+  /** Turnstile site key for WhatsApp sends; null while Turnstile is off. */
+  siteKey?: string | null;
   next?: string;
   /** The final button; "Turn on two-step sign-in" by default. */
   submitLabel?: string;
@@ -42,10 +48,20 @@ interface SetupFlowProps {
   };
 }
 
-function SetupFlow({ actions, whatsappOn, next, submitLabel, onDone, initial }: SetupFlowProps) {
+function SetupFlow({
+  actions,
+  whatsappOn,
+  totpOn = true,
+  siteKey = null,
+  next,
+  submitLabel,
+  onDone,
+  initial,
+}: SetupFlowProps) {
   const t = strings.auth.setup;
   const turnOn = submitLabel ?? t.turnOn;
-  const firstStep: SetupStep = initial?.step ?? (whatsappOn ? 'choose' : 'totp');
+  const both = whatsappOn && totpOn;
+  const firstStep: SetupStep = initial?.step ?? (both ? 'choose' : whatsappOn ? 'phone' : 'totp');
   const [step, setStep] = React.useState<SetupStep>(firstStep);
   const [choice, setChoice] = React.useState<MethodKind>('totp');
   const [totp, setTotp] = React.useState<TotpData | null>(initial?.totp ?? null);
@@ -71,10 +87,10 @@ function SetupFlow({ actions, whatsappOn, next, submitLabel, onDone, initial }: 
     setStep(next);
   }
 
-  function finish(enrolment: { factorId: string; challengeId: string }, code: string) {
+  function finish(method: MethodKind, code: string) {
     startTransition(async () => {
       try {
-        const result = await actions.finish({ ...enrolment, code, next });
+        const result = await actions.finish({ method, code, next });
         if (!result.ok) setFailure(result.failure);
         else onDone?.();
       } catch {
@@ -83,7 +99,7 @@ function SetupFlow({ actions, whatsappOn, next, submitLabel, onDone, initial }: 
     });
   }
 
-  const back = whatsappOn ? (
+  const back = both ? (
     <Button type="button" variant="tertiary" className="mt-4" onClick={() => go('choose')}>
       {t.back}
     </Button>
@@ -114,7 +130,7 @@ function SetupFlow({ actions, whatsappOn, next, submitLabel, onDone, initial }: 
         <TotpEnrolment enrolment={totp} />
         <div className="mt-8">
           <CodeForm
-            onSubmit={(code) => totp && finish(totp, code)}
+            onSubmit={(code) => totp && finish('totp', code)}
             pending={pending}
             failure={failure}
             submitLabel={turnOn}
@@ -131,11 +147,11 @@ function SetupFlow({ actions, whatsappOn, next, submitLabel, onDone, initial }: 
       <div>
         <AuthHeading title={strings.auth.verify.title} body={t.phoneCodeBody(phone.maskedPhone)} />
         <CodeForm
-          onSubmit={(code) => finish(phone, code)}
+          onSubmit={(code) => finish('whatsapp', code)}
           pending={pending}
           failure={failure}
           submitLabel={turnOn}
-          resetKey={phone.challengeId}
+          resetKey={phone.maskedPhone}
         />
         <Button type="button" variant="tertiary" className="mt-4" onClick={() => go('phone')}>
           {t.changeNumber}
@@ -147,6 +163,7 @@ function SetupFlow({ actions, whatsappOn, next, submitLabel, onDone, initial }: 
   return (
     <PhoneStep
       startPhone={actions.startPhone}
+      siteKey={siteKey}
       initialFailure={failure}
       onSent={(enrolment) => {
         setPhone(enrolment);
@@ -159,11 +176,13 @@ function SetupFlow({ actions, whatsappOn, next, submitLabel, onDone, initial }: 
 
 function PhoneStep({
   startPhone,
+  siteKey,
   initialFailure,
   onSent,
   back,
 }: {
   startPhone: SetupActions['startPhone'];
+  siteKey: string | null;
   initialFailure: AuthFailure | null;
   onSent: (enrolment: PhoneEnrolment) => void;
   back: React.ReactNode;
@@ -171,6 +190,7 @@ function PhoneStep({
   const t = strings.auth.setup;
   const [failure, setFailure] = React.useState<AuthFailure | null>(initialFailure);
   const [pending, startTransition] = React.useTransition();
+  const captcha = useStepCaptcha(siteKey);
   const form = useForm<PhoneInput>({
     resolver: zodResolver(phoneSchema),
     mode: 'onTouched',
@@ -185,11 +205,13 @@ function PhoneStep({
         onSubmit={form.handleSubmit((values) =>
           startTransition(async () => {
             try {
-              const result = await startPhone(values);
+              const result = await startPhone({ ...values, captchaToken: captcha.token });
               if (result.ok) onSent(result.data);
               else setFailure(result.failure);
             } catch {
               setFailure('network');
+            } finally {
+              captcha.renew();
             }
           }),
         )}
@@ -204,7 +226,15 @@ function PhoneStep({
           error={form.formState.errors.phone?.message}
           {...form.register('phone')}
         />
-        <Button type="submit" size="lg" block loading={pending} className="mt-8">
+        <StepCaptcha captcha={captcha} />
+        <Button
+          type="submit"
+          size="lg"
+          block
+          loading={pending}
+          disabled={!captcha.ready}
+          className="mt-8"
+        >
           {t.sendCode}
         </Button>
       </form>

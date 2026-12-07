@@ -7,6 +7,7 @@ import {
   finishNumberChange,
   getPasswordContext,
   getSecurityContext,
+  getTurnstileSiteKey,
   removeMethod,
   signOutEverywhere,
   startPhoneEnrolment,
@@ -22,6 +23,7 @@ export default async function SecurityPage() {
     <SecurityScreen
       state={state}
       passwordContext={passwordContext}
+      siteKey={getTurnstileSiteKey()}
       actions={{
         changePassword,
         authenticator: {

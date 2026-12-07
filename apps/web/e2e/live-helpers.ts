@@ -50,20 +50,30 @@ export async function staffWithApp(
   });
   if (made.error) throw new Error(made.error.code);
   const client = createClient(url, anonKey, options);
-  await client.auth.signInWithPassword({
+  const signedIn = await client.auth.signInWithPassword({
     email: address,
     password: PASSWORD,
     options: { captchaToken },
   });
-  const enrolled = await client.auth.mfa.enroll({ factorType: 'totp' });
-  if (enrolled.error) throw new Error(enrolled.error.code);
-  const done = await client.auth.mfa.challengeAndVerify({
-    factorId: enrolled.data.id,
-    code: totp(enrolled.data.totp.secret),
-  });
-  if (done.error) throw new Error(done.error.code);
+  const token = signedIn.data.session?.access_token;
+  if (!token) throw new Error('sign-in failed');
+  // The authenticator app is set up through our own function (adr 0026).
+  const app = (body: Record<string, string>) =>
+    fetch(`${url}/functions/v1/two-step-app`, {
+      method: 'POST',
+      headers: {
+        apikey: anonKey,
+        authorization: `Bearer ${token}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify(body),
+    }).then((res) => res.json() as Promise<{ data?: { secret?: string } }>);
+  const secret = (await app({ action: 'start' })).data?.secret;
+  if (!secret) throw new Error('two-step-app start failed');
+  const done = await app({ action: 'confirm', code: totp(secret) });
+  if (!done.data) throw new Error('two-step-app confirm failed');
   await client.auth.signOut({ scope: 'local' });
-  return enrolled.data.totp.secret;
+  return secret;
 }
 
 /** Signs in through the panel's pages: password, then the authenticator app's code. */

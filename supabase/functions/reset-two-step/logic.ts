@@ -1,9 +1,10 @@
 // reset-two-step: after checking the person's identity outside the app, an admin removes a
-// user's second sign-in step (WhatsApp number and authenticator apps) and signs them out
+// user's second sign-in step (WhatsApp number and authenticator app, adr 0026) and signs them out
 // everywhere. The user enrols again at the next sign-in, and is told by email.
 import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
+import { safeFailure } from '../_shared/log_safe.ts';
 import type { Deps, FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
 
@@ -23,9 +24,7 @@ async function tellUser(ctx: Deps, userId: string): Promise<boolean> {
     });
     return true;
   } catch (error) {
-    ctx.log.error('reset-two-step.email_failed', {
-      message: error instanceof Error ? error.message : String(error),
-    });
+    ctx.log.error('reset-two-step.email_failed', { ...safeFailure(error) });
     return false;
   }
 }
@@ -36,19 +35,18 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   input,
   rateLimit: [{ max: 20, windowS: 3600 }],
   async run(ctx, body) {
-    const { store, auth, caller } = ctx;
+    const { store, caller } = ctx;
     if (body.user_id === caller.id)
       throw new AppError('forbidden', 'Ask another admin to reset your second step.');
     const target = await store.getProfile(body.user_id);
     if (!target) throw new AppError('not_found');
     if (target.role === 'kid') throw new AppError('forbidden', 'Kids have no second step.');
 
-    const factors = await auth.listFactors(target.id);
-    for (const factor of factors) await auth.deleteFactor(target.id, factor.id);
+    const removed = await ctx.steps.resetAll(target.id);
     await store.revokeSessions(target.id, null);
     const emailed = await tellUser(ctx, target.id);
     await audit(store, caller, 'user.reset_two_step', 'profiles', target.id, {
-      removed_factors: factors.map((f) => f.type),
+      removed_methods: removed,
       emailed,
     });
     return { ok: true };

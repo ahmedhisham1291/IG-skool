@@ -4,6 +4,7 @@ import {
   SetupScreen,
   finishEnrolment,
   getSetupContext,
+  getTurnstileSiteKey,
   signOut,
   startPhoneEnrolment,
   startTotpEnrolment,
@@ -17,6 +18,8 @@ export default async function SetupPage({ searchParams }: PageProps<'/sign-in/se
   return (
     <SetupScreen
       whatsappOn={context.whatsappOn}
+      totpOn={context.totpOn}
+      siteKey={getTurnstileSiteKey()}
       actions={{
         startTotp: startTotpEnrolment,
         startPhone: startPhoneEnrolment,

@@ -79,7 +79,7 @@
       "enabled": true,
       // Specifies an ordered list of seed files to load during db reset.
       // Supports glob patterns relative to supabase directory: "./seeds/*.sql"
-      "sql_paths": ["./seed.sql", "./seeds/local_auth_hooks.sql"]
+      "sql_paths": ["./seed.sql"]
     },
 
     "network_restrictions": {
@@ -340,14 +340,12 @@
         // DO NOT commit your Twilio auth token to git. Use environment variable substitution instead:
         "auth_token": "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
       },
-      // Twilio Verify sends the WhatsApp codes of phone MFA. Off until the account exists: set the
-      // TWILIO_* variables and SUPABASE_AUTH_SMS_TWILIO_VERIFY_ENABLED=true, and switch the local
-      // send_sms hook off with SUPABASE_AUTH_HOOK_SEND_SMS_ENABLED=false (see docs/SETUP.md).
+      // Not used: WhatsApp codes go through Twilio Verify from our own functions (adr 0026).
       "twilio_verify": {
         "enabled": false,
-        "account_sid": "env(TWILIO_ACCOUNT_SID)",
-        "message_service_sid": "env(TWILIO_VERIFY_SERVICE_SID)",
-        "auth_token": "env(TWILIO_AUTH_TOKEN)"
+        "account_sid": "",
+        "message_service_sid": "",
+        "auth_token": ""
       }
     },
 
@@ -359,23 +357,13 @@
     //   "inactivity_timeout": "8h"
     // },
 
-    // Local runs and CI: phone MFA codes go to local_dev.sms_outbox for the fixed test numbers
-    // +1 555 555 0100 to 0109 (supabase/seeds/local_auth_hooks.sql). Never enable it on the hosted project.
     "hook": {
-      "send_sms": {
-        "enabled": true,
-        "uri": "pg-functions://postgres/local_dev/send_sms"
-      },
-      // W24 locks (migration 20261208100000_sign_in_locks.sql): 10 wrong passwords lock an
-      // account for 15 minutes, 5 wrong second-step codes lock a factor for 10 minutes.
-      // On the hosted project these two hooks need the Team plan (docs/SETUP.md).
+      // W24 lock (migration 20261208100000_sign_in_locks.sql): 10 wrong passwords lock an
+      // account for 15 minutes. On the hosted project this hook needs the Team plan
+      // (docs/SETUP.md). Wrong second-step codes are counted by our own functions (adr 0026).
       "password_verification_attempt": {
         "enabled": true,
         "uri": "pg-functions://postgres/public/hook_password_verification_attempt"
-      },
-      "mfa_verification_attempt": {
-        "enabled": true,
-        "uri": "pg-functions://postgres/public/hook_mfa_verification_attempt"
       }
     },
 
@@ -392,33 +380,18 @@
     //   }
     // },
 
-    // Multi-factor-authentication is available to Supabase Pro plan.
+    // Supabase's own MFA is off (adr 0026): the second step is ours, in Edge Functions, so no
+    // Auth factor can exist and no session can reach aal2 behind our functions' back.
     "mfa": {
-      // Control how many MFA factors can be enrolled at once per user.
       "max_enrolled_factors": 10,
-
-      // Control MFA via App Authenticator (TOTP)
       "totp": {
-        "enroll_enabled": true,
-        "verify_enabled": true
+        "enroll_enabled": false,
+        "verify_enabled": false
       },
-
-      // Configure MFA via Phone Messaging
-      // Sent on the `whatsapp` channel (the client passes channel: "whatsapp" to the challenge).
       "phone": {
-        "enroll_enabled": true,
-        "verify_enabled": true,
-        "otp_length": 6,
-        "template": "Your IG Skool code is {{ .Code }}. It works for 10 minutes.",
-        // W24: one WhatsApp code a minute per number (the apps' resend wait matches).
-        "max_frequency": "60s"
-      },
-
-      // Configure MFA via WebAuthn
-      // "web_authn": {
-      //   "enroll_enabled": true,
-      //   "verify_enabled": true
-      // },
+        "enroll_enabled": false,
+        "verify_enabled": false
+      }
     },
 
     // Use an external OAuth provider. The full list of providers are: `apple`, `azure`, `bitbucket`,

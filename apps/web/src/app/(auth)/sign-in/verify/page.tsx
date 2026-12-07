@@ -1,6 +1,13 @@
 import type { Metadata } from 'next';
 
-import { VerifyScreen, getVerifyContext, sendCode, signOut, verifyCode } from '@/features/auth';
+import {
+  VerifyScreen,
+  getTurnstileSiteKey,
+  getVerifyContext,
+  sendCode,
+  signOut,
+  verifyCode,
+} from '@/features/auth';
 import { strings } from '@/strings';
 
 export const metadata: Metadata = { title: strings.auth.verify.title };
@@ -13,6 +20,7 @@ export default async function VerifyPage({ searchParams }: PageProps<'/sign-in/v
       sendCode={sendCode}
       verifyCode={verifyCode}
       signOut={signOut}
+      siteKey={getTurnstileSiteKey()}
       next={typeof params.next === 'string' ? params.next : undefined}
     />
   );

@@ -1,0 +1,58 @@
+// The data of the adults' second step (adr 0026), as one small interface. `supabase_steps.ts`
+// implements it with the service role on the SQL functions of migration 20261210090000;
+// `testing/fake_steps.ts` implements it in memory for the Deno tests.
+import type { SecondStepMethod } from '@ig-skool/shared';
+
+export type StepMethod = SecondStepMethod;
+
+export interface WhatsappStep {
+  phone_e164: string | null;
+  verified_at: string | null;
+  pending_phone_e164: string | null;
+  pending_expires_at: string | null;
+}
+
+export interface TotpStep {
+  secret_enc: string | null;
+  confirmed_at: string | null;
+  last_step: number | null;
+  pending_secret_enc: string | null;
+  pending_expires_at: string | null;
+}
+
+/** What one checked code did to the lock: still fine, counted as wrong, or locked. */
+export type TryResult = 'ok' | 'wrong' | 'locked';
+
+export interface StepStore {
+  getWhatsapp(userId: string): Promise<WhatsappStep | null>;
+  /** Keeps a number being set up, replacing an older pending one. */
+  setWhatsappPending(userId: string, phone: string, expiresAt: string): Promise<void>;
+  getTotp(userId: string): Promise<TotpStep | null>;
+  setTotpPending(userId: string, secretEnc: string, expiresAt: string): Promise<void>;
+  /**
+   * confirm_second_step(): the pending number or secret becomes the confirmed one. With
+   * `firstOnly`, only while the user has no confirmed method. False when nothing valid is pending
+   * or the rule refuses.
+   */
+  confirm(
+    userId: string,
+    method: StepMethod,
+    firstOnly: boolean,
+    lastStep: number | null,
+  ): Promise<boolean>;
+  /** remove_second_step(): false when it is the user's last method or not there. */
+  remove(userId: string, method: StepMethod): Promise<boolean>;
+  /** use_totp_step(): false when this step or a later one was used already. */
+  useTotpStep(userId: string, step: number): Promise<boolean>;
+  locked(userId: string, method: StepMethod): Promise<boolean>;
+  /** second_step_try(): counts a checked code; 5 wrong lock the method for 10 minutes. */
+  tryCode(userId: string, method: StepMethod, valid: boolean): Promise<TryResult>;
+  /** Records that this session passed the second step. */
+  markVerified(sessionId: string, userId: string, method: StepMethod): Promise<void>;
+  /** end_session(): signs one session out. */
+  endSession(userId: string, sessionId: string): Promise<void>;
+  /** Deletes both methods and every verified session of the user (reset-two-step). */
+  resetAll(userId: string): Promise<StepMethod[]>;
+  /** The `feature.<name>` switch of app_settings, default off. */
+  featureOn(name: 'whatsapp_codes'): Promise<boolean>;
+}

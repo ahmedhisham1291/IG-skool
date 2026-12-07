@@ -6,3 +6,4 @@ export * from './notifications.ts';
 export * from './attachments.ts';
 export * from './settings.ts';
 export * from './captcha.ts';
+export * from './second-step.ts';

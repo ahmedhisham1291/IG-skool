@@ -45,7 +45,7 @@ The full path to the stores, in order, with the time each step takes, is in [`RE
 
 1. Hosting: set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` at build time (they are inlined). Leave `WEB_GALLERY` empty in production; `WEB_GALLERY=on` serves the development gallery at `/gallery`. Serve the panel over HTTPS only (cookies are `secure`, HSTS is sent).
 2. Invite email: the panel reads invite and reset links at `/auth/confirm` with a token hash. In the dashboard (Authentication, Email templates, Invite user), make the link `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite`. Add `<panel address>/auth/confirm` to the redirect URLs. The local stack uses the same link (`supabase/templates/invite.html`, set in `supabase/config.jsonc` by W24); paste that file's content into the dashboard template.
-3. Staff second step: TOTP must be on (step 2 above). WhatsApp appears on the panel only when the `feature.whatsapp_codes` switch in `app_settings` is `true` and public (`is_public`); turn it on once Twilio Verify and the WhatsApp sender work.
+3. Staff second step (W28): the authenticator app needs the function secret `SECOND_STEP_KEY` ("Sign-in hardening", step 3). WhatsApp appears on the panel only when the Twilio secrets are set and the `feature.whatsapp_codes` switch in `app_settings` is `true`; turn it on once Twilio Verify and the WhatsApp sender work.
 4. CAPTCHA: the panel's sign-in sends a Turnstile pass since W24; see "Sign-in hardening (W24)" below.
 5. The first admin: invite or create the account, set `profiles.role` to `admin`, then sign in at `/sign-in`; the panel asks the admin to add an authenticator app before anything else.
 
@@ -53,11 +53,15 @@ The full path to the stores, in order, with the time each step takes, is in [`RE
 
 Do these in order. Until each is done, the part it switches stays off and everything else works: no WhatsApp codes (authenticator app and the device code in the parent's app instead), no Turnstile.
 
-### 1. Twilio Verify service
+### 1. Twilio Verify service (W28: our own second step, no monthly fee)
+
+Since W28 the adults' second step runs in our own Edge Functions (docs/adr/0026-own-second-step.md). Supabase phone MFA and its paid add-on are not used; Twilio Verify is paid per verification only.
 
 1. Create a Twilio account (a paid account: trial accounts only send to verified numbers). Note the Account SID and Auth Token (Console, Account info).
-2. Verify, Services, Create: name it "IG Skool", code length 6. Under the service settings, set the code expiry to 10 minutes and keep Fraud Guard on. Note the Service SID (`VA...`).
-3. In the service's Rate limits, the default per-number send limit of Twilio applies; our own limit of one code a minute per number is set in Supabase (step 3 below).
+2. Verify, Services, Create: name it "IG Skool", code length 6, code expiry 10 minutes. Keep Fraud Guard on. Note the Service SID (`VA...`).
+3. Channels of the service: turn **SMS off** and leave only WhatsApp on. Our functions ask only for `Channel=whatsapp`, but Twilio documents that a WhatsApp verification falls back to SMS when the SMS channel is enabled. With SMS off no SMS can be sent. Turn SMS on only if the owner decides to pay for SMS codes.
+4. Geo permissions (Verify, Settings, Geo permissions): allow only the countries you serve. Our function secret `WHATSAPP_COUNTRY_CODES` (step 3 below) refuses other numbers before Twilio is asked.
+5. Our own limits come first (one code a minute, 3 in 15 minutes and 10 a day per number, plus per user and per client address, and the lock after 5 wrong codes); Twilio's own per-number limits and its 5 checks per code stay behind them.
 
 ### 2. The WhatsApp sender and its approval by Meta
 
@@ -66,17 +70,21 @@ Do these in order. Until each is done, the part it switches stays off and everyt
 3. When the sender is approved, open the Verify service, WhatsApp channel, and select this sender. Verify uses its own pre-approved authentication template; no template of ours is needed.
 4. Test: Verify, Services, the service, "Try it": send to your own WhatsApp.
 
-### 3. Supabase settings (hosted project, Authentication)
+### 3. Edge Function secrets of the second step, and Supabase settings
 
-1. Phone MFA: Multi-Factor, phone "Enroll" and "Verify" on (a paid add-on), code length 6, message "Your IG Skool code is {{ .Code }}. It works for 10 minutes.", minimum time between codes 60 seconds. SMS provider: Twilio Verify with `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and the Service SID. Do not enable the Send SMS hook there (it is local only).
-2. Then set the Edge Function secrets `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID` (the kid's code to the parent's WhatsApp), and turn the switch on: `update app_settings set value = 'true', is_public = true where key = 'feature.whatsapp_codes';`
+1. Supabase MFA stays **off**: Authentication, Multi-Factor: TOTP and phone "Enroll" and "Verify" off (config.jsonc does the same locally). No phone add-on, no SMS provider in Supabase.
+2. Function secrets for WhatsApp: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`; optionally `WHATSAPP_COUNTRY_CODES`, comma-separated calling codes such as `20,971,966` (unset accepts every country). Then turn the switch on: `update app_settings set value = 'true', is_public = true where key = 'feature.whatsapp_codes';`
+3. Function secret for the authenticator app: `SECOND_STEP_KEY`, 32 random bytes in base64, made once with `openssl rand -base64 32`. It encrypts the authenticator secrets (AES-256-GCM). Keep a copy in the password manager: if it is lost or changed, every authenticator app must be set up again (an admin uses `reset-two-step`). While it is missing the authenticator app is not offered. With neither WhatsApp nor this key no adult can finish signing in, and the functions log `env.no_second_step_available` at start-up.
+4. Never set `WHATSAPP_MOCK_CODE` on the hosted project (local stack and CI only; the functions refuse it unless Supabase is reached over the local address).
+5. Deploy the new functions: `supabase functions deploy two-step-state two-step-whatsapp two-step-app two-step-verify reset-two-step`.
+6. Store review switch: see "Release" below (`REVIEW_ACCOUNT_EMAIL`, `REVIEW_ACCOUNT_CODE`).
 3. Passwords: minimum length 10, no character rules, "Prevent use of leaked passwords" on (Pro plan), "Require current password when updating" on, "Secure password change" on.
 4. Email: one email per minute per address (rate limits, and Email "Minimum interval" 60 seconds); OTP expiry 600 seconds (codes last 10 minutes). Templates as in `supabase/templates/` (confirmation, recovery, invite).
-5. Locks (Team plan or above): Auth Hooks, add a Postgres "Password verification attempt" hook on `public.hook_password_verification_attempt` and an "MFA verification attempt" hook on `public.hook_mfa_verification_attempt` (both made by the migration). They lock a password after 10 wrong tries for 15 minutes and a second step after 5 wrong codes for 10 minutes. On the Pro plan these hooks are not offered; Supabase's own per-IP limits and Turnstile then carry the load.
+5. Locks: wrong second-step codes are counted by our own functions (5 wrong codes lock that method for 10 minutes and sign the session out) and need no plan. Wrong passwords still need Auth's hook (Team plan or above): Auth Hooks, add a Postgres "Password verification attempt" hook on `public.hook_password_verification_attempt`; it locks a password after 10 wrong tries for 15 minutes. On the Pro plan this hook is not offered; Supabase's own per-IP limits and Turnstile then carry the load. The old "MFA verification attempt" hook is gone (W28): remove it if it was added.
 6. CAPTCHA (Cloudflare Turnstile):
    1. Cloudflare dashboard, Turnstile, Add widget: name "IG Skool", hostname the web panel's domain (the phone app's widget is served from the panel too), mode "Managed". Note the site key and the secret key.
    2. Supabase, Authentication, Attack protection: CAPTCHA on, provider Turnstile, the secret key.
-   3. Edge Function secret `TURNSTILE_SECRET_KEY` (the kid's WhatsApp code request).
+   3. Edge Function secret `TURNSTILE_SECRET_KEY` (kid sign-in and every WhatsApp code send of the second step).
    4. Web hosting: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (build time).
    5. Phone app: `EXPO_PUBLIC_TURNSTILE_SITE_KEY` and `EXPO_PUBLIC_WEB_URL` (the panel address; the app shows `<panel>/captcha` in a WebView). Both are needed, or the app sends no pass.
    Turn CAPTCHA on in Supabase only after the panel and an app build with the site key are live, or sign-in fails with "could not check that you are not a robot".
@@ -97,7 +105,7 @@ Kids have no password; they sign in with the 8-digit code from the parent's app 
 
 1. Apple and Google on the phone: add `igskool://auth/callback` to Authentication, URL Configuration, Redirect URLs (and to `additional_redirect_urls` for a local stack that uses them). The app accepts only that exact address back from the browser.
 2. The phone app needs only `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` (the publishable key) in `apps/mobile/.env`. Without them it opens on the welcome screen with a "not connected" note and every sign-in answers "not set up yet".
-3. The WhatsApp choice shows only when the `feature.whatsapp_codes` row in `app_settings` is `true` and public (`is_public`), which an admin sets once Twilio and the WhatsApp sender work. Until then parents and staff add an authenticator app.
+3. The WhatsApp choice shows only when `two-step-state` says it is offered: the Twilio secrets are set and the `feature.whatsapp_codes` row in `app_settings` is `true`, which an admin sets once Twilio and the WhatsApp sender work. Until then parents and staff add an authenticator app (which needs `SECOND_STEP_KEY`).
 4. Screenshot blocking, the app switcher blur and one device per kid only show on a real build (a development build or TestFlight); check them once on an iPhone and an Android phone before launch.
 5. `EXPO_PUBLIC_GALLERY` stays empty in every real build. It is set to `1` only by `pnpm screenshots`.
 
@@ -211,6 +219,7 @@ The steps, in order, are in [`RELEASE.md`](RELEASE.md). The values it needs:
 | `APP_VARIANT` | Set by each profile in `apps/mobile/eas.json`; leave it out of `.env` (blank means `production`). |
 | `EXPO_PUBLIC_*` | The EAS environment variables of each environment (the build does not read `.env` files from the computer). |
 | App Store Connect API key, Apple push key, Android upload key, FCM v1 service account | Kept by EAS (`eas credentials`); never in the repository. |
+| `REVIEW_ACCOUNT_EMAIL`, `REVIEW_ACCOUNT_CODE` | Edge Function secrets (`supabase secrets set ...`), only while a version is in store review (W28). The email of the review parent and a fixed code of exactly 6 digits. Only when both are set, and only for that account while it is a `parent`, the WhatsApp step sends nothing and accepts that code (each use is written to `audit_log`; 5 wrong codes still lock). Staff and every other account are never affected. Unset both (`supabase secrets unset REVIEW_ACCOUNT_EMAIL REVIEW_ACCOUNT_CODE`) as soon as the stores approve. |
 
 The icon and splash are drawn by `pnpm --filter @ig-skool/mobile brand-assets` (needs `rsvg-convert` from librsvg). Run it again only if the mark changes.
 

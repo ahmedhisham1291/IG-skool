@@ -338,6 +338,18 @@ Build:
 
 Done when: CI is green and the end-to-end jobs prove a kid signs in with the code only.
 
+## W28 Second step on our own functions
+
+Depends on: W24, W20, W27. Owner decision: WhatsApp through Twilio, without a monthly fee.
+
+Build:
+- The adults' second step moves out of Supabase MFA (switched off) into our functions `two-step-state`, `two-step-whatsapp`, `two-step-app`, `two-step-verify`; `reset-two-step` clears them. A strong adult session is a `verified_sessions` row for a live session; `strong_session()` no longer reads `aal`.
+- Tables `whatsapp_steps`, `totp_steps`, `verified_sessions` (functions only). TOTP (RFC 6238) and AES-256-GCM secrets under `SECOND_STEP_KEY`; QR code as SVG from the function.
+- Our own locks (5 wrong codes per method, 10 minutes, session signed out) and WhatsApp send limits; country allow-list; the store-review switch.
+- Both apps use the state function; Deno, pgTAP, end-to-end and unit tests; ADR 0026.
+
+Done when: CI is green and the end-to-end jobs prove sign-up and sign-in with each method, the lock and the admin reset.
+
 ## W23 Integration sweep
 
 Wave 8. Depends on: everything above.

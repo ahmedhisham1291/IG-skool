@@ -1,19 +1,15 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Button, Notice, Screen, Segmented, Text, space, toast } from '@/ui';
-import type { PendingChallenge } from '../api/mfa';
+import { CaptchaView } from '../components/CaptchaView';
 import { CodeStep } from '../components/CodeStep';
 import { ResendButton } from '../components/ResendButton';
+import { useCaptcha } from '../hooks/useCaptcha';
 import { useCooldown } from '../hooks/useCooldown';
-import {
-  useSendSignInCode,
-  useSignOut,
-  useVerifyChallenge,
-  useVerifySignInTotp,
-} from '../hooks/useAuthActions';
+import { useSendSignInCode, useSignOut, useVerifyStep } from '../hooks/useAuthActions';
 import { useSessionGate } from '../hooks/useSessionGate';
-import { authMessage } from '../model/messages';
+import { stepMessage } from '../model/messages';
 
 export type TwoStepMethod = 'whatsapp' | 'app';
 
@@ -31,6 +27,9 @@ export interface TwoStepViewProps {
   verifying: boolean;
   error: string | null;
   onSignOut: () => void;
+  /** The Turnstile widget for a WhatsApp send while Turnstile is on. */
+  captcha?: ReactNode;
+  captchaReady?: boolean;
 }
 
 export function TwoStepView(props: TwoStepViewProps) {
@@ -62,8 +61,14 @@ export function TwoStepView(props: TwoStepViewProps) {
           : words.appBody}
       </Text>
       {props.error ? <Notice tone="danger" message={props.error} /> : null}
+      {whatsapp ? props.captcha : null}
       {whatsapp && !props.codeSent ? (
-        <Button label={words.send} onPress={props.onSend} loading={props.sending} />
+        <Button
+          label={words.send}
+          onPress={props.onSend}
+          loading={props.sending}
+          disabled={props.captchaReady === false}
+        />
       ) : (
         <View style={styles.form}>
           <CodeStep
@@ -96,18 +101,17 @@ export function TwoStepScreen() {
   const methods: TwoStepMethod[] = [];
   if (step?.hasPhone && gate.status === 'signedIn' && gate.whatsappAvailable)
     methods.push('whatsapp');
-  if (step?.hasTotp) methods.push('app');
+  if (step?.hasTotp && step.totpAvailable) methods.push('app');
   if (methods.length === 0 && step?.hasPhone) methods.push('whatsapp');
 
   const [chosen, setChosen] = useState<TwoStepMethod | null>(null);
   const method = chosen ?? methods[0] ?? 'app';
-  const [pending, setPending] = useState<PendingChallenge | null>(null);
+  const [sentTo, setSentTo] = useState<string | null>(null);
   const send = useSendSignInCode();
-  const verifyPhone = useVerifyChallenge();
-  const verifyApp = useVerifySignInTotp();
+  const verify = useVerifyStep();
   const signOut = useSignOut();
   const cooldown = useCooldown();
-  const verify = method === 'whatsapp' ? verifyPhone : verifyApp;
+  const captcha = useCaptcha();
   const error = (method === 'whatsapp' ? send.error : null) ?? verify.error;
 
   return (
@@ -115,30 +119,30 @@ export function TwoStepScreen() {
       methods={methods}
       method={method}
       onMethodChange={(next) => {
-        verifyPhone.reset();
-        verifyApp.reset();
+        verify.reset();
         setChosen(next);
       }}
-      maskedPhone={step?.maskedPhone ?? null}
-      codeSent={pending !== null}
-      onSend={() =>
-        send.mutate(undefined, {
-          onSuccess: (challenge) => {
-            setPending(challenge);
+      maskedPhone={sentTo ?? step?.maskedPhone ?? null}
+      codeSent={sentTo !== null}
+      onSend={() => {
+        if (!captcha.ready) return;
+        send.mutate(captcha.token, {
+          onSuccess: (masked) => {
+            setSentTo(masked);
             cooldown.start();
             toast.show(strings.auth.emailCode.sent, 'success');
           },
-        })
-      }
+          onSettled: captcha.renew,
+        });
+      }}
       sending={send.isPending}
       resendIn={cooldown.left}
-      onVerify={(code) => {
-        if (method === 'app') verifyApp.mutate(code);
-        else if (pending) verifyPhone.mutate({ pending, code });
-      }}
+      onVerify={(code) => verify.mutate({ method: method === 'app' ? 'totp' : 'whatsapp', code })}
       verifying={verify.isPending}
-      error={error ? authMessage(error) : null}
+      error={error ? stepMessage(error) : null}
       onSignOut={() => signOut.mutate()}
+      captcha={<CaptchaView captcha={captcha} />}
+      captchaReady={captcha.ready}
     />
   );
 }
