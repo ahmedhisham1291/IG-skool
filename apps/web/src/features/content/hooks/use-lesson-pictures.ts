@@ -3,12 +3,12 @@
 import * as React from 'react';
 
 import type { ContentResult } from '../model/result';
-import { missingLinks } from '../model/pictures';
+import { missingLinks, type PictureLink } from '../model/pictures';
 
 export type SignPictures = (input: {
   lessonId: string;
   names: string[];
-}) => Promise<ContentResult<Record<string, string>>>;
+}) => Promise<ContentResult<PictureLink[]>>;
 
 /**
  * Signed links for the pictures the notes name, asked for when a new name appears and again when
@@ -16,7 +16,7 @@ export type SignPictures = (input: {
  * remembered as missing, so it is not asked for again until the picture is renamed.
  */
 export function useLessonPictures(lessonId: string, notes: string, sign: SignPictures) {
-  const [links, setLinks] = React.useState<Record<string, string>>({});
+  const [links, setLinks] = React.useState<ReadonlyMap<string, string>>(new Map());
   const [missing, setMissing] = React.useState<ReadonlySet<string>>(new Set());
   const wanted = missingLinks(notes, links).filter((n) => !missing.has(n));
   const key = wanted.join(',');
@@ -25,8 +25,9 @@ export function useLessonPictures(lessonId: string, notes: string, sign: SignPic
     (names: string[]) =>
       sign({ lessonId, names }).then((result) => {
         if (!result.ok) return;
-        setLinks((old) => ({ ...old, ...result.data }));
-        const absent = names.filter((n) => !(n in result.data));
+        const found = new Map(result.data.map((l) => [l.name, l.url]));
+        setLinks((old) => new Map([...old, ...found]));
+        const absent = names.filter((n) => !found.has(n));
         if (absent.length > 0) setMissing((old) => new Set([...old, ...absent]));
       }),
     [lessonId, sign],
@@ -37,7 +38,7 @@ export function useLessonPictures(lessonId: string, notes: string, sign: SignPic
   }, [key, fetchLinks]);
 
   const add = React.useCallback((name: string, url: string) => {
-    setLinks((old) => ({ ...old, [name]: url }));
+    setLinks((old) => new Map([...old, [name, url]]));
   }, []);
   const refresh = React.useCallback(
     (name: string) => void fetchLinks([name]).catch(() => undefined),

@@ -42,7 +42,7 @@ function actionsMock() {
     saveLesson: vi.fn(() => ok({ updatedAt: '2026-12-07T10:00:00Z' })),
     uploadLessonImage: vi.fn(() => ok({ name: PICTURE, url: 'https://storage.test/new.png' })),
     signLessonImages: vi.fn((input: { names: string[] }) =>
-      ok(Object.fromEntries(input.names.map((n) => [n, `https://storage.test/${n}`]))),
+      ok(input.names.map((n) => ({ name: n, url: `https://storage.test/${n}` }))),
     ),
   };
 }

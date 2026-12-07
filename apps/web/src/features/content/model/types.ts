@@ -80,5 +80,5 @@ export interface ContentActions {
   signLessonImages: (input: {
     lessonId: string;
     names: string[];
-  }) => Promise<ContentResult<Record<string, string>>>;
+  }) => Promise<ContentResult<Array<{ name: string; url: string }>>>;
 }

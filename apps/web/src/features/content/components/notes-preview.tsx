@@ -12,7 +12,7 @@ const t = strings.content.editor;
 interface NotesPreviewProps {
   source: string;
   /** Signed links by picture name. */
-  links: Readonly<Record<string, string>>;
+  links: ReadonlyMap<string, string>;
   /** Names the server could not find. */
   missing?: ReadonlySet<string>;
   /** A picture failed to load: its link may have expired. */
@@ -30,7 +30,7 @@ function NotesPreview({ source, links, missing, onBroken, className }: NotesPrev
     <div className={cn('flex flex-col gap-4', className)}>
       {segments.map((segment, i) => {
         if (segment.t === 'text') return <MathMarkdown key={i} source={segment.v} />;
-        const url = links[segment.name];
+        const url = links.get(segment.name);
         if (!url) {
           return missing?.has(segment.name) ? (
             <p

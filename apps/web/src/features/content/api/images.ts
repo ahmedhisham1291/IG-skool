@@ -17,6 +17,7 @@ import {
 import { z } from 'zod';
 
 import type { ServerSupabase } from '@/lib/supabase/server';
+import { pictureLinks, type PictureLink } from '../model/pictures';
 import { done, failed, type ContentResult } from '../model/result';
 import { editorSession } from './session';
 
@@ -44,9 +45,8 @@ export async function uploadLessonImage(form: FormData): Promise<ContentResult<L
       upsert: false,
     });
   if (upload.error) return failed('bad_request');
-  const links = await signed(supabase, lessonId.data, [name]);
-  const url = links[name];
-  return url ? done({ name, url }) : failed('internal');
+  const [link] = await signed(supabase, lessonId.data, [name]);
+  return link ? done(link) : failed('internal');
 }
 
 const signSchema = z.strictObject({
@@ -57,7 +57,7 @@ const signSchema = z.strictObject({
 /** Fresh signed links for pictures of a lesson's notes, by name. */
 export async function signLessonImages(
   input: z.input<typeof signSchema>,
-): Promise<ContentResult<Record<string, string>>> {
+): Promise<ContentResult<PictureLink[]>> {
   const parsed = signSchema.safeParse(input);
   if (!parsed.success) return failed('bad_request');
   const session = await editorSession();
@@ -69,17 +69,12 @@ async function signed(
   supabase: ServerSupabase,
   lessonId: string,
   names: string[],
-): Promise<Record<string, string>> {
-  if (names.length === 0) return {};
+): Promise<PictureLink[]> {
+  if (names.length === 0) return [];
   const paths = names.map((n) => lessonImagePath(lessonId, n));
   const { data, error } = await supabase.storage
     .from(LESSON_IMAGES_BUCKET)
     .createSignedUrls(paths, IMAGE_LINK_SECONDS);
-  if (error || !data) return {};
-  const out: Record<string, string> = {};
-  data.forEach((row, i) => {
-    const name = names[i];
-    if (name && row.signedUrl && !row.error) out[name] = row.signedUrl;
-  });
-  return out;
+  if (error || !data) return [];
+  return pictureLinks(names, data);
 }

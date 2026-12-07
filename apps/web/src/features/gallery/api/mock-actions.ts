@@ -106,6 +106,6 @@ export async function mockSignLessonImages(input: { names: string[] }) {
   guard();
   return {
     ok: true as const,
-    data: Object.fromEntries(input.names.map((name) => [name, MOCK_PICTURE_URI])),
+    data: input.names.map((name) => ({ name, url: MOCK_PICTURE_URI })),
   };
 }

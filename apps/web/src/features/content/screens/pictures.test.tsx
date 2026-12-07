@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { strings } from '@/strings';
 import { ToastProvider } from '@/ui/toast';
-import { appendPicture, missingLinks } from '../model/pictures';
+import { appendPicture, missingLinks, pictureLinks } from '../model/pictures';
 import type { ContentResult } from '../model/result';
 import type { LessonDetail } from '../model/types';
 import { LessonEditorScreen } from './lesson-editor-screen';
@@ -41,7 +41,7 @@ function actions() {
     remove: vi.fn(() => ok(undefined)),
     uploadLessonImage: vi.fn(() => ok({ name: NEW, url: 'https://storage.test/new' })),
     signLessonImages: vi.fn((input: { names: string[] }) =>
-      ok(Object.fromEntries(input.names.map((n) => [n, `https://storage.test/${n}`]))),
+      ok(input.names.map((n) => ({ name: n, url: `https://storage.test/${n}` }))),
     ),
   };
 }
@@ -51,8 +51,17 @@ describe('pictures in notes', () => {
     expect(appendPicture('Text  \n', NEW)).toBe(
       `Text\n\n![Describe the picture](lesson-image:${NEW})\n`,
     );
-    expect(missingLinks(lesson.notesMd, {})).toEqual([OLD]);
-    expect(missingLinks(lesson.notesMd, { [OLD]: 'x' })).toEqual([]);
+    expect(missingLinks(lesson.notesMd, new Map())).toEqual([OLD]);
+    expect(missingLinks(lesson.notesMd, new Map([[OLD, 'x']]))).toEqual([]);
+  });
+
+  it('turns only stored picture names into links, never hostile keys', () => {
+    const row = { signedUrl: 'https://storage.test/x', error: null };
+    const names = ['__proto__', 'constructor', 'prototype', OLD, NEW];
+    const links = pictureLinks(names, [row, row, row, row, { signedUrl: null, error: 'gone' }]);
+    expect(links).toEqual([{ name: OLD, url: 'https://storage.test/x' }]);
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+    expect(Object.getPrototypeOf({})).toBe(Object.prototype);
   });
 
   it('previews our own pictures through signed links and outside addresses as text', async () => {
