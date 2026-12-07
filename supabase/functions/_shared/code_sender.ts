@@ -1,15 +1,33 @@
-// WhatsApp codes go through this one interface: Twilio Verify in production, a mock in tests.
-// Twilio Verify makes, sends and checks the code itself, so the code never passes through us.
+// WhatsApp codes go through this one port (adr 0026): Twilio Verify in production, a mock in
+// tests and on the local stack. Verify makes, sends and checks the code itself, so the code
+// never passes through us. Our own functions keep the locks and the send limits; Twilio's own
+// caps are a second line only.
 import type { TwilioEnv } from './env.ts';
 
+export type CheckResult = 'approved' | 'wrong' | 'expired';
+
 export interface CodeSender {
-  /** Sends a new 6-digit code to the number (E.164) on WhatsApp. */
-  send(to: string): Promise<void>;
-  /** True when the code is the pending one for the number. Twilio allows each code once. */
-  check(to: string, code: string): Promise<boolean>;
+  /** Asks for a new 6-digit code to the number (E.164) on WhatsApp. Throws `rate_limited:` or `failed:`. */
+  start(to: string): Promise<void>;
+  /** Checks a code against the pending verification of the number. Each code works once. */
+  check(to: string, code: string): Promise<CheckResult>;
 }
 
 type FetchFn = typeof fetch;
+
+/** Twilio's error codes we act on (Verify v2 error codes). */
+const MAX_SEND_ATTEMPTS = 60203;
+const MAX_CHECK_ATTEMPTS = 60202;
+
+async function twilioCode(res: Response): Promise<number | null> {
+  try {
+    const body: unknown = await res.json();
+    const code = (body as { code?: unknown } | null)?.code;
+    return typeof code === 'number' ? code : null;
+  } catch {
+    return null;
+  }
+}
 
 export class TwilioVerifySender implements CodeSender {
   readonly #env: TwilioEnv;
@@ -20,29 +38,34 @@ export class TwilioVerifySender implements CodeSender {
     this.#fetch = fetchFn;
   }
 
-  async send(to: string): Promise<void> {
+  async start(to: string): Promise<void> {
+    // Channel whatsapp only. Whether Verify may fall back to SMS is a setting of the Verify
+    // service (docs/SETUP.md): we never ask for SMS.
     const res = await this.#post('Verifications', { To: to, Channel: 'whatsapp' });
-    await res.body?.cancel();
-    if (!res.ok) throw new Error(`Twilio Verify send failed with status ${res.status}`);
+    if (res.ok) {
+      await res.body?.cancel();
+      return;
+    }
+    const code = await twilioCode(res);
+    if (res.status === 429 || code === MAX_SEND_ATTEMPTS) throw new Error('rate_limited: twilio');
+    throw new Error(`twilio.start: status ${res.status} code ${code ?? 'none'}`);
   }
 
-  async check(to: string, code: string): Promise<boolean> {
+  async check(to: string, code: string): Promise<CheckResult> {
     const res = await this.#post('VerificationCheck', { To: to, Code: code });
-    // 404: no pending verification (expired, used or never sent).
+    // 404 (20404): no pending verification, because it expired, was approved or ran out of tries.
     if (res.status === 404) {
       await res.body?.cancel();
-      return false;
+      return 'expired';
     }
     if (!res.ok) {
-      await res.body?.cancel();
-      throw new Error(`Twilio Verify check failed with status ${res.status}`);
+      const twilio = await twilioCode(res);
+      if (res.status === 429 || twilio === MAX_CHECK_ATTEMPTS) return 'expired';
+      throw new Error(`twilio.check: status ${res.status} code ${twilio ?? 'none'}`);
     }
     const body: unknown = await res.json();
-    return (
-      typeof body === 'object' &&
-      body !== null &&
-      (body as { status?: unknown }).status === 'approved'
-    );
+    const status = (body as { status?: unknown } | null)?.status;
+    return status === 'approved' ? 'approved' : 'wrong';
   }
 
   #post(path: string, form: Record<string, string>): Promise<Response> {
@@ -58,7 +81,7 @@ export class TwilioVerifySender implements CodeSender {
   }
 }
 
-/** Accepts `code` for every number it has sent to, once per send. */
+/** For the Deno tests: accepts `code` once for every number it has sent to. */
 export class MockCodeSender implements CodeSender {
   readonly sent: string[] = [];
   readonly #pending = new Set<string>();
@@ -68,19 +91,45 @@ export class MockCodeSender implements CodeSender {
     this.#code = code;
   }
 
-  send(to: string): Promise<void> {
+  start(to: string): Promise<void> {
     this.sent.push(to);
     this.#pending.add(to);
     return Promise.resolve();
   }
 
-  check(to: string, code: string): Promise<boolean> {
-    const ok = this.#pending.has(to) && code === this.#code;
-    if (ok) this.#pending.delete(to);
-    return Promise.resolve(ok);
+  check(to: string, code: string): Promise<CheckResult> {
+    if (!this.#pending.has(to)) return Promise.resolve('expired');
+    if (code !== this.#code) return Promise.resolve('wrong');
+    this.#pending.delete(to);
+    return Promise.resolve('approved');
   }
 }
 
-export function codeSenderFromEnv(twilio: TwilioEnv | null): CodeSender | null {
-  return twilio ? new TwilioVerifySender(twilio) : null;
+/**
+ * The local stack and CI only (WHATSAPP_MOCK_CODE, refused by env.ts for a hosted project):
+ * sends nothing and accepts one fixed code. Each function runs in its own worker, so it keeps
+ * no state; that a code was asked for is checked by the functions from their own rows.
+ */
+export class FixedCodeSender implements CodeSender {
+  readonly #code: string;
+
+  constructor(code: string) {
+    this.#code = code;
+  }
+
+  start(_to: string): Promise<void> {
+    return Promise.resolve();
+  }
+
+  check(_to: string, code: string): Promise<CheckResult> {
+    return Promise.resolve(code === this.#code ? 'approved' : 'wrong');
+  }
+}
+
+export function codeSenderFromEnv(
+  twilio: TwilioEnv | null,
+  mockCode: string | null,
+): CodeSender | null {
+  if (twilio) return new TwilioVerifySender(twilio);
+  return mockCode ? new FixedCodeSender(mockCode) : null;
 }

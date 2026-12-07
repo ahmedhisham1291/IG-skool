@@ -6,12 +6,12 @@ import type {
   AuditEntry,
   AuthAdmin,
   Consent,
-  Factor,
   KidCodeMatch,
   KidSession,
   KidSignInRecord,
   NewAuthUser,
   Profile,
+  SessionStrength,
   Store,
   TokenClaims,
   VerifyToken,
@@ -139,12 +139,13 @@ export class SupabaseStore implements Store {
     );
   }
 
-  async sessionActive(userId: string, sessionId: string): Promise<boolean> {
-    const res = await this.db.rpc('session_is_active', {
+  async sessionStrength(userId: string, sessionId: string): Promise<SessionStrength> {
+    const res = await this.db.rpc('session_strength', {
       p_user: userId,
       p_session: sessionId,
     });
-    return check(res, 'session_is_active') === true;
+    const value = check(res, 'session_strength');
+    return value === 'strong' || value === 'weak' ? value : null;
   }
 
   async purgeAuthAudit(userIds: string[]): Promise<void> {
@@ -208,23 +209,6 @@ export class SupabaseAuthAdmin implements AuthAdmin {
     failOnAuthError(error, 'auth.getUser');
     return data.user?.email ?? null;
   }
-
-  async listFactors(userId: string): Promise<Factor[]> {
-    const { data, error } = await this.db.auth.admin.mfa.listFactors({ userId });
-    failOnAuthError(error, 'auth.listFactors');
-    // Phone factors carry `phone` in the response, which the Factor type does not declare.
-    return (data?.factors ?? []).map((f) => ({
-      id: f.id,
-      type: f.factor_type,
-      status: f.status,
-      phone: (f as { phone?: string }).phone || null,
-    }));
-  }
-
-  async deleteFactor(userId: string, factorId: string): Promise<void> {
-    const { error } = await this.db.auth.admin.mfa.deleteFactor({ id: factorId, userId });
-    failOnAuthError(error, 'auth.deleteFactor');
-  }
 }
 
 /** Verifies an access token with Supabase Auth and returns its claims. */
@@ -235,7 +219,6 @@ export function tokenVerifier(db: SupabaseClient): VerifyToken {
     const c = data.claims as Record<string, unknown>;
     return {
       sub: String(c.sub),
-      aal: typeof c.aal === 'string' ? c.aal : null,
       sessionId: typeof c.session_id === 'string' ? c.session_id : null,
       isAnonymous: c.is_anonymous === true,
     };

@@ -1,8 +1,8 @@
--- W03: revoke_sessions() and the local Send SMS hook. (W27 removed the device code channels.)
+-- W03: revoke_sessions(). (W27 removed the device code channels; W28 the local Send SMS hook.)
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(9);
+select plan(5);
 
 select tests.make_world();
 
@@ -32,21 +32,6 @@ select ok(
 select ok(
   has_function_privilege('service_role', 'public.revoke_sessions(uuid, uuid)', 'execute'),
   'the service role can call revoke_sessions'
-);
-
--- The local Send SMS hook (seeds/local_auth_hooks.sql) keeps codes for the fixed test numbers only.
-select is(
-  local_dev.send_sms('{"sms": {"phone": "15555550100", "otp": "123456", "sms_type": "mfa"}}'),
-  '{}'::jsonb, 'the local hook accepts a test number'
-);
-select is(local_dev.latest_code('+1 555 555 0100'), '123456', 'the code is kept for the test');
-select is(
-  local_dev.send_sms('{"sms": {"phone": "201000000000", "otp": "654321"}}') -> 'error' ->> 'http_code',
-  '400', 'the local hook refuses any other number'
-);
-select ok(
-  not has_schema_privilege('authenticated', 'local_dev', 'usage'),
-  'signed-in users cannot reach the local outbox'
 );
 
 select * from finish();

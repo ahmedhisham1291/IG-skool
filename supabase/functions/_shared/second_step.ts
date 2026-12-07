@@ -1,0 +1,178 @@
+// The rules every second-step function shares (adr 0026): which methods are offered, who may set
+// one up, the store-review switch, the send limits of WhatsApp codes and the lock on wrong codes.
+import { AppError } from '@ig-skool/shared';
+import { audit } from './audit.ts';
+import { timingSafeEqual } from './codes.ts';
+import type { Ctx } from './handler.ts';
+import { enforceRateLimit, type Limit } from './rate_limit.ts';
+import type { StepMethod, WhatsappStep } from './step_ports.ts';
+
+export const ADULT_ROLES = ['parent', 'teacher', 'editor', 'admin'] as const;
+/** A number or an authenticator secret being set up waits this long for its code. */
+export const PENDING_MS = 10 * 60 * 1000;
+
+/** WhatsApp sends per number (CLAUDE.md), per user and per client address. */
+export const SEND_LIMITS: Record<'number' | 'user' | 'address', readonly Limit[]> = {
+  number: [
+    { max: 1, windowS: 60 },
+    { max: 3, windowS: 15 * 60 },
+    { max: 10, windowS: 24 * 60 * 60 },
+  ],
+  user: [
+    { max: 5, windowS: 15 * 60 },
+    { max: 15, windowS: 24 * 60 * 60 },
+  ],
+  address: [
+    { max: 10, windowS: 15 * 60 },
+    { max: 40, windowS: 24 * 60 * 60 },
+  ],
+};
+
+export interface Availability {
+  whatsapp: boolean;
+  totp: boolean;
+}
+
+/**
+ * The store-review switch: only when both secrets are set, only for the account with that email,
+ * and only while it is a parent. Every other account is never affected.
+ */
+export async function isReviewAccount(ctx: Ctx): Promise<boolean> {
+  const review = ctx.secondStep.review;
+  if (!review || ctx.caller.role !== 'parent') return false;
+  const email = (await ctx.auth.getEmail(ctx.caller.id))?.trim().toLowerCase();
+  return email === review.email;
+}
+
+export async function availability(ctx: Ctx): Promise<Availability> {
+  const whatsapp =
+    (ctx.codeSender !== null && (await ctx.steps.featureOn('whatsapp_codes'))) ||
+    (await isReviewAccount(ctx));
+  return { whatsapp, totp: ctx.secondStep.key !== null };
+}
+
+export async function requireAvailable(ctx: Ctx, method: StepMethod): Promise<void> {
+  if (!(await availability(ctx))[method]) throw new AppError('not_configured');
+}
+
+export function verifiedNumber(row: WhatsappStep | null): string | null {
+  return row?.verified_at ? row.phone_e164 : null;
+}
+
+export async function confirmedMethods(
+  ctx: Ctx,
+): Promise<{ whatsapp: string | null; totp: boolean }> {
+  const [wa, totp] = await Promise.all([
+    ctx.steps.getWhatsapp(ctx.caller.id),
+    ctx.steps.getTotp(ctx.caller.id),
+  ]);
+  return { whatsapp: verifiedNumber(wa), totp: totp?.confirmed_at != null };
+}
+
+/**
+ * Who may set up, change or remove a method: a strong session always; a first-step session only
+ * while the user has no confirmed method at all, which it may then set up (firstOnly). This is
+ * what stops a caller with only the password from adding their own second step.
+ */
+export async function setupMode(ctx: Ctx): Promise<{ firstOnly: boolean }> {
+  if (ctx.caller.strong) return { firstOnly: false };
+  const methods = await confirmedMethods(ctx);
+  if (methods.whatsapp || methods.totp) throw new AppError('weak_session');
+  return { firstOnly: true };
+}
+
+export async function refuseWhileLocked(ctx: Ctx, method: StepMethod): Promise<void> {
+  if (await ctx.steps.locked(ctx.caller.id, method)) throw new AppError('code_locked');
+}
+
+/**
+ * Counts a checked code. A wrong code answers code_invalid (or `failure`); the 5th wrong one
+ * locks the method for 10 minutes and signs this session out.
+ */
+export async function countTry(
+  ctx: Ctx,
+  method: StepMethod,
+  valid: boolean,
+  failure: 'code_invalid' | 'code_expired' = 'code_invalid',
+): Promise<void> {
+  const result = await ctx.steps.tryCode(ctx.caller.id, method, valid);
+  if (result === 'ok') return;
+  if (result === 'locked') {
+    await ctx.steps.endSession(ctx.caller.id, ctx.caller.sessionId);
+    throw new AppError('code_locked');
+  }
+  throw new AppError(failure);
+}
+
+/** Checks a WhatsApp code for `phone` (the stored one, never one from the request). */
+export async function checkWhatsappCode(ctx: Ctx, phone: string, code: string): Promise<void> {
+  await refuseWhileLocked(ctx, 'whatsapp');
+  if (await isReviewAccount(ctx)) {
+    const valid = timingSafeEqual(code, ctx.secondStep.review?.code ?? '');
+    await audit(ctx.store, ctx.caller, 'two_step.review_code', 'profiles', ctx.caller.id, {
+      valid,
+    });
+    return countTry(ctx, 'whatsapp', valid);
+  }
+  if (!ctx.codeSender) throw new AppError('not_configured');
+  const result = await ctx.codeSender.check(phone, code);
+  await countTry(
+    ctx,
+    'whatsapp',
+    result === 'approved',
+    result === 'expired' ? 'code_expired' : 'code_invalid',
+  );
+}
+
+async function numberKey(phone: string, secret: string): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const mac = await crypto.subtle.sign(
+    'HMAC',
+    key,
+    new TextEncoder().encode(`wa-number:v1:${phone}`),
+  );
+  return Array.from(new Uint8Array(mac).slice(0, 16), (b) => b.toString(16).padStart(2, '0')).join(
+    '',
+  );
+}
+
+/** Turnstile (when set up), the send limits, then the send. The review account sends nothing. */
+export async function sendWhatsappCode(
+  ctx: Ctx,
+  phone: string,
+  turnstileToken: string | undefined,
+): Promise<void> {
+  if (ctx.captcha) {
+    if (!turnstileToken || !(await ctx.captcha.verify(turnstileToken))) {
+      throw new AppError('captcha_failed');
+    }
+  }
+  // Rate-limit keys name a keyed hash of the number, never the number itself.
+  const number = await numberKey(phone, ctx.codeSecret);
+  await enforceRateLimit(ctx.store, `wa-send:number:${number}`, SEND_LIMITS.number);
+  await enforceRateLimit(ctx.store, `wa-send:user:${ctx.caller.id}`, SEND_LIMITS.user);
+  await enforceRateLimit(ctx.store, `wa-send:address:${ctx.clientAddress}`, SEND_LIMITS.address);
+  if (await isReviewAccount(ctx)) return;
+  if (!ctx.codeSender) throw new AppError('not_configured');
+  try {
+    await ctx.codeSender.start(phone);
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith('rate_limited:')) {
+      throw new AppError('rate_limited');
+    }
+    throw error;
+  }
+}
+
+/** The allow-list of country calling codes (WHATSAPP_COUNTRY_CODES); unset accepts all. */
+export function countryAllowed(phone: string, codes: readonly string[] | null): boolean {
+  if (codes === null) return true;
+  const digits = phone.slice(1);
+  return codes.some((code) => digits.startsWith(code));
+}

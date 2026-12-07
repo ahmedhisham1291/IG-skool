@@ -1,7 +1,7 @@
 // Helpers of the end-to-end tests. They run against the local Supabase stack in the CI `e2e`
 // job (.github/workflows/ci.yml): real Auth, real Edge Functions, real database. Codes come from
-// where the stack puts them: email codes from Mailpit, WhatsApp codes from the seed-only
-// local_dev.sms_outbox, authenticator codes are made here from the enrolment secret.
+// where the stack puts them: email codes from Mailpit, the WhatsApp code is the fixed code of the
+// functions' mock sender (WHATSAPP_MOCK_CODE), authenticator codes are made here from the secret.
 //
 // E2E_CAPTCHA=on means the stack runs with Supabase Auth CAPTCHA on and Cloudflare's always-pass
 // test secret; E2E_CAPTCHA_TOKEN is then the matching dummy pass.
@@ -49,8 +49,8 @@ export function testEmail(prefix: string): string {
   return `${unique(prefix)}@example.com`;
 }
 
-// The fixed test numbers of the local Send SMS hook (seeds/local_auth_hooks.sql). Each test file
-// uses its own numbers so that "the latest code" is always the one it asked for.
+// Numbers for the WhatsApp step. The local stack's functions run with WHATSAPP_MOCK_CODE: they
+// send nothing and accept that one code (adr 0026). Each test file uses its own numbers.
 export const NUMBERS = {
   signUp: '+15555550100',
   signIn: '+15555550101',
@@ -61,6 +61,9 @@ export const NUMBERS = {
   enumeration: '+15555550106',
 } as const;
 
+/** The fixed WhatsApp code of the local stack (WHATSAPP_MOCK_CODE of the functions). */
+export const WHATSAPP_CODE = Deno.env.get('E2E_WHATSAPP_CODE') ?? '135790';
+
 async function psql(sql: string): Promise<string> {
   const out = await new Deno.Command('psql', {
     args: [DB_URL, '-Atqc', sql],
@@ -69,14 +72,6 @@ async function psql(sql: string): Promise<string> {
   }).output();
   if (!out.success) throw new Error(`psql failed: ${new TextDecoder().decode(out.stderr)}`);
   return new TextDecoder().decode(out.stdout).trim();
-}
-
-/** The latest WhatsApp code the local hook kept for a test number. */
-export async function latestSms(phone: string): Promise<string> {
-  const digits = phone.replace(/\D/g, '');
-  const code = await psql(`set role service_role; select local_dev.latest_code('${digits}');`);
-  if (!/^\d{6}$/.test(code)) throw new Error(`no code for ${phone}`);
-  return code;
 }
 
 /** Runs SQL as the database owner, for checks the API does not expose. */
@@ -185,55 +180,54 @@ export async function makeUser(
   return { id: data.user.id, email, client };
 }
 
-/** Adds an authenticator app and returns its secret; the session becomes aal2. */
-export async function addTotp(
-  client: SupabaseClient,
-): Promise<{ factorId: string; secret: string }> {
-  const enrolled = await client.auth.mfa.enroll({
-    factorType: 'totp',
-    friendlyName: unique('app'),
+/** Sets up the authenticator app through two-step-app and returns its secret. */
+export async function addTotp(client: SupabaseClient): Promise<{ secret: string }> {
+  const started = await callFn(client, 'two-step-app', { action: 'start' });
+  const secret = started.body.data?.secret;
+  if (typeof secret !== 'string') throw new Error(`two-step-app start: ${started.status}`);
+  const confirmed = await callFn(client, 'two-step-app', {
+    action: 'confirm',
+    code: await totp(secret),
   });
-  if (enrolled.error) throw new Error(`enroll totp: ${enrolled.error.code}`);
-  const { id, totp: t } = enrolled.data;
-  const verified = await client.auth.mfa.challengeAndVerify({
-    factorId: id,
-    code: await totp(t.secret),
-  });
-  if (verified.error) throw new Error(`verify totp: ${verified.error.code}`);
-  return { factorId: id, secret: t.secret };
+  if (confirmed.status !== 200) throw new Error(`two-step-app confirm: ${confirmed.status}`);
+  return { secret };
 }
 
-/** Adds a WhatsApp number, reading the code from the local outbox; the session becomes aal2. */
-export async function addWhatsapp(client: SupabaseClient, phone: string): Promise<string> {
-  const enrolled = await client.auth.mfa.enroll({ factorType: 'phone', phone });
-  if (enrolled.error) throw new Error(`enroll phone: ${enrolled.error.code}`);
-  const challenge = await client.auth.mfa.challenge({
-    factorId: enrolled.data.id,
-    channel: 'whatsapp',
+/** Sets up a WhatsApp number through two-step-whatsapp with the local stack's fixed code. */
+export async function addWhatsapp(client: SupabaseClient, phone: string): Promise<void> {
+  const started = await callFn(client, 'two-step-whatsapp', {
+    action: 'start',
+    phone,
+    turnstile_token: captchaToken,
   });
-  if (challenge.error) throw new Error(`challenge phone: ${challenge.error.code}`);
-  const verified = await client.auth.mfa.verify({
-    factorId: enrolled.data.id,
-    challengeId: challenge.data.id,
-    code: await latestSms(phone),
+  if (started.status !== 200) throw new Error(`two-step-whatsapp start: ${started.status}`);
+  const confirmed = await callFn(client, 'two-step-whatsapp', {
+    action: 'confirm',
+    code: WHATSAPP_CODE,
   });
-  if (verified.error) throw new Error(`verify phone: ${verified.error.code}`);
-  return enrolled.data.id;
+  if (confirmed.status !== 200) throw new Error(`two-step-whatsapp confirm: ${confirmed.status}`);
+}
+
+/** Asks for a sign-in code on WhatsApp (to the stored number). */
+export function sendWhatsapp(client: SupabaseClient): Promise<FnAnswer> {
+  return callFn(client, 'two-step-whatsapp', { action: 'send', turnstile_token: captchaToken });
+}
+
+/** The second step at sign-in. */
+export function verifyStep(
+  client: SupabaseClient,
+  method: 'whatsapp' | 'totp',
+  code: string,
+): Promise<FnAnswer> {
+  return callFn(client, 'two-step-verify', { method, code });
 }
 
 /**
- * Moves a factor's last code request a few minutes back, as if time had passed. Auth sends one
- * WhatsApp code a minute per number; tests that enrol and then sign in at once need this.
+ * Forgets the WhatsApp send limits, as if time had passed: one send a minute per number, and
+ * tests set up a number and then sign in with it at once.
  */
-export async function ageFactor(factorId: string): Promise<void> {
-  await psql(
-    `update auth.mfa_factors set last_challenged_at = now() - interval '5 minutes' where id = '${factorId}'`,
-  );
-}
-
-export async function aal(client: SupabaseClient): Promise<string | null> {
-  const { data } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-  return data?.currentLevel ?? null;
+export async function clearSendLimits(): Promise<void> {
+  await psql(`delete from public.rate_limits where key like 'wa-send:%'`);
 }
 
 /** strong_session() as the server sees this client's session. */
@@ -278,9 +272,9 @@ export async function callFn(
 /** A kid of a fresh parent with an authenticator app (a strong session). */
 export async function makeKid(
   prefix: string,
-): Promise<{ parent: Person; kidId: string; username: string }> {
+): Promise<{ parent: Person; kidId: string; username: string; secret: string }> {
   const parent = await makeUser('parent', prefix);
-  await addTotp(parent.client);
+  const { secret } = await addTotp(parent.client);
   const username = unique(prefix);
   const created = await callFn(parent.client, 'create-kid', {
     first_name: 'Omar',
@@ -288,7 +282,8 @@ export async function makeKid(
     consent_text_version: '2026-12',
   });
   if (created.status !== 200) throw new Error(`create-kid: ${JSON.stringify(created.body)}`);
-  return { parent, kidId: String((created.body.data?.kid as { id: string }).id), username };
+  const kidId = String((created.body.data?.kid as { id: string }).id);
+  return { parent, kidId, username, secret };
 }
 
 /** A new sign-in code for the kid, from the parent's app. */

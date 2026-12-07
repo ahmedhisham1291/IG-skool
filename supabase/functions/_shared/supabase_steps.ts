@@ -1,0 +1,149 @@
+// The real StepStore, on supabase-js with the service role and the SQL functions of migration
+// 20261210090000_own_second_step.sql.
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { type AppSettingRow, featureKey, isFeatureOn, readFeatureSwitches } from '@ig-skool/shared';
+import type { StepMethod, StepStore, TotpStep, TryResult, WhatsappStep } from './step_ports.ts';
+
+function check<T>(result: { data: T; error: { message: string } | null }, what: string): T {
+  if (result.error) throw new Error(`${what}: ${result.error.message}`);
+  return result.data;
+}
+
+export class SupabaseStepStore implements StepStore {
+  constructor(private readonly db: SupabaseClient) {}
+
+  async getWhatsapp(userId: string): Promise<WhatsappStep | null> {
+    const res = await this.db
+      .from('whatsapp_steps')
+      .select('phone_e164, verified_at, pending_phone_e164, pending_expires_at')
+      .eq('user_id', userId)
+      .maybeSingle();
+    return check(res, 'whatsapp_steps.select') as WhatsappStep | null;
+  }
+
+  async setWhatsappPending(userId: string, phone: string, expiresAt: string): Promise<void> {
+    const res = await this.db.from('whatsapp_steps').upsert(
+      {
+        user_id: userId,
+        pending_phone_e164: phone,
+        pending_expires_at: expiresAt,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'user_id' },
+    );
+    check(res, 'whatsapp_steps.upsert');
+  }
+
+  async getTotp(userId: string): Promise<TotpStep | null> {
+    const res = await this.db
+      .from('totp_steps')
+      .select('secret_enc, confirmed_at, last_step, pending_secret_enc, pending_expires_at')
+      .eq('user_id', userId)
+      .maybeSingle();
+    return check(res, 'totp_steps.select') as TotpStep | null;
+  }
+
+  async setTotpPending(userId: string, secretEnc: string, expiresAt: string): Promise<void> {
+    const res = await this.db.from('totp_steps').upsert(
+      {
+        user_id: userId,
+        pending_secret_enc: secretEnc,
+        pending_expires_at: expiresAt,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'user_id' },
+    );
+    check(res, 'totp_steps.upsert');
+  }
+
+  async confirm(
+    userId: string,
+    method: StepMethod,
+    firstOnly: boolean,
+    lastStep: number | null,
+  ): Promise<boolean> {
+    const res = await this.db.rpc('confirm_second_step', {
+      p_user: userId,
+      p_method: method,
+      p_first_only: firstOnly,
+      p_last_step: lastStep,
+    });
+    return check(res, 'confirm_second_step') === true;
+  }
+
+  async remove(userId: string, method: StepMethod): Promise<boolean> {
+    const res = await this.db.rpc('remove_second_step', { p_user: userId, p_method: method });
+    return check(res, 'remove_second_step') === true;
+  }
+
+  async useTotpStep(userId: string, step: number): Promise<boolean> {
+    const res = await this.db.rpc('use_totp_step', { p_user: userId, p_step: step });
+    return check(res, 'use_totp_step') === true;
+  }
+
+  async locked(userId: string, method: StepMethod): Promise<boolean> {
+    const res = await this.db.rpc('second_step_locked', { p_user: userId, p_method: method });
+    return check(res, 'second_step_locked') === true;
+  }
+
+  async tryCode(userId: string, method: StepMethod, valid: boolean): Promise<TryResult> {
+    const res = await this.db.rpc('second_step_try', {
+      p_user: userId,
+      p_method: method,
+      p_valid: valid,
+    });
+    const value = check(res, 'second_step_try');
+    return value === 'ok' || value === 'wrong' ? value : 'locked';
+  }
+
+  async markVerified(sessionId: string, userId: string, method: StepMethod): Promise<void> {
+    const res = await this.db
+      .from('verified_sessions')
+      .upsert(
+        { session_id: sessionId, user_id: userId, method },
+        { onConflict: 'session_id', ignoreDuplicates: true },
+      );
+    check(res, 'verified_sessions.upsert');
+  }
+
+  async endSession(userId: string, sessionId: string): Promise<void> {
+    check(
+      await this.db.rpc('end_session', { p_user: userId, p_session: sessionId }),
+      'end_session',
+    );
+  }
+
+  async resetAll(userId: string): Promise<StepMethod[]> {
+    const removed: StepMethod[] = [];
+    const wa = await this.db
+      .from('whatsapp_steps')
+      .delete()
+      .eq('user_id', userId)
+      .not('verified_at', 'is', null)
+      .select('user_id');
+    if ((check(wa, 'whatsapp_steps.delete') ?? []).length > 0) removed.push('whatsapp');
+    const totp = await this.db
+      .from('totp_steps')
+      .delete()
+      .eq('user_id', userId)
+      .not('confirmed_at', 'is', null)
+      .select('user_id');
+    if ((check(totp, 'totp_steps.delete') ?? []).length > 0) removed.push('totp');
+    check(
+      await this.db.from('whatsapp_steps').delete().eq('user_id', userId),
+      'whatsapp_steps.clear',
+    );
+    check(await this.db.from('totp_steps').delete().eq('user_id', userId), 'totp_steps.clear');
+    check(
+      await this.db.from('verified_sessions').delete().eq('user_id', userId),
+      'verified_sessions.delete',
+    );
+    return removed;
+  }
+
+  async featureOn(name: 'whatsapp_codes'): Promise<boolean> {
+    const res = await this.db.from('app_settings').select('key, value').eq('key', featureKey(name));
+    const rows = (check(res, 'app_settings.select') ?? []) as AppSettingRow[];
+    return isFeatureOn(readFeatureSwitches(rows), name);
+  }
+}

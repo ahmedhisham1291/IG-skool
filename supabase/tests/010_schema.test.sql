@@ -11,6 +11,7 @@ select tables_are('public', array[
   'questions', 'question_keys', 'assessments', 'assessment_questions', 'attempts', 'attempt_answers',
   'lesson_progress', 'notifications', 'push_tokens', 'notification_prefs',
   'notification_events', 'push_tickets', 'weekly_reports', 'storage_deletions',
+  'whatsapp_steps', 'totp_steps', 'verified_sessions',
   'plans', 'subscriptions', 'entitlements', 'app_settings', 'audit_log'
 ], 'public has exactly the tables of the data model');
 

@@ -4,8 +4,10 @@
 --
 -- Use in a test file (inside begin; ... rollback;):
 --   select tests.make_world();                        -- fixture users and content, as postgres
---   select tests.authenticate_as(tests.uid('parent1'));            -- aal2 adult session
---   select tests.authenticate_as(tests.uid('parent1'), 'aal1');    -- weak adult session
+--   select tests.authenticate_as(tests.uid('parent1'));            -- strong adult session
+--   select tests.authenticate_as(tests.uid('parent1'), 'aal1');    -- weak adult session (first step)
+-- 'aal2' records the session in verified_sessions, as two-step-verify does (W28); the token's
+-- aal claim is always aal1, because strong_session() no longer reads it.
 --   select tests.authenticate_kid(tests.uid('kid1'));              -- registered kid session
 --   select tests.authenticate_as(tests.uid('kid1'), 'aal1', gen_random_uuid()); -- unregistered
 --   select tests.authenticate_as(tests.uid('parent1'), 'aal2', null, false); -- signed-out token
@@ -35,6 +37,19 @@ as $$
   on conflict (id) do nothing
 $$;
 
+-- Records a session as having passed the second step, as the functions do (W28).
+create or replace function tests.ensure_verified(p_user uuid, p_session uuid)
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  insert into public.verified_sessions (session_id, user_id, method)
+  select p_session, p_user, 'totp'
+  where exists (select 1 from public.profiles p where p.id = p_user)
+  on conflict (session_id) do nothing
+$$;
+
 -- Signs the current session out: its auth.sessions row goes, as at sign-out; the token stays.
 create or replace function tests.sign_out()
 returns void
@@ -46,8 +61,8 @@ as $$
   where s.id = (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'session_id')::uuid
 $$;
 
--- Sets the user, aal and session_id claims of the request and switches to `authenticated`.
--- The session is live unless p_live is false.
+-- Sets the user and session_id claims of the request and switches to `authenticated`.
+-- The session is live unless p_live is false; p_aal 'aal2' makes it a verified session.
 create or replace function tests.authenticate_as(
   p_user uuid, p_aal text default 'aal2', p_session_id uuid default null, p_live boolean default true
 )
@@ -60,8 +75,11 @@ begin
   if p_live then
     perform tests.ensure_session(p_user, v_session);
   end if;
+  if p_aal = 'aal2' then
+    perform tests.ensure_verified(p_user, v_session);
+  end if;
   perform set_config('request.jwt.claims', jsonb_build_object(
-    'sub', p_user, 'role', 'authenticated', 'aal', p_aal, 'session_id', v_session
+    'sub', p_user, 'role', 'authenticated', 'aal', 'aal1', 'session_id', v_session
   )::text, true);
   perform set_config('role', 'authenticated', true);
 end;

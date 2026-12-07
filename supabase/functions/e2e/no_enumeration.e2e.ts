@@ -6,7 +6,9 @@ import {
   addTotp,
   addWhatsapp,
   anonClient,
+  callFn,
   captchaToken,
+  clearSendLimits,
   kidCode,
   kidCodeSignIn,
   makeKid,
@@ -125,10 +127,12 @@ Deno.test('WhatsApp number: a number used by another account can still be added'
   await addWhatsapp(first.client, NUMBERS.enumeration);
   const second = await makeUser('parent', 'enumphone');
   await addTotp(second.client);
-  // Enrolling the same number answers like any new number: nothing tells it is taken.
-  const enrolled = await second.client.auth.mfa.enroll({
-    factorType: 'phone',
+  // Setting up the same number answers like any new number: nothing tells it is taken.
+  await clearSendLimits();
+  const started = await callFn(second.client, 'two-step-whatsapp', {
+    action: 'start',
     phone: NUMBERS.enumeration,
+    turnstile_token: captchaToken,
   });
-  assert.equal(enrolled.error, null);
+  assert.equal(started.status, 200, JSON.stringify(started.body));
 });

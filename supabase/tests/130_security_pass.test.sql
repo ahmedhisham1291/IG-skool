@@ -23,7 +23,7 @@ select set_eq(
      where n.nspname = 'public' and p.prorettype <> 'trigger'::regtype
        and has_function_privilege('authenticated', p.oid, 'execute') $$,
   array[
-    'is_admin()', 'is_editor()', 'current_app_role()', 'strong_session()',
+    'is_admin()', 'is_editor()', 'current_app_role()', 'strong_session()', 'my_access()',
     'is_parent_of(kid uuid)', 'teaches_class(class uuid)', 'teaches_kid(kid uuid)',
     'in_class(class uuid)', 'can_see_kid(kid uuid)', 'can_see_attempt(attempt uuid)',
     'lesson_is_live(lesson uuid)', 'assert_can_see_kid(p_kid uuid)',

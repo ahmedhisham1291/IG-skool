@@ -3,27 +3,28 @@
 // teacher invite whose link leads to the web panel's set-password page.
 import assert from 'node:assert/strict';
 import {
-  aal,
-  ageFactor,
   addTotp,
   addWhatsapp,
-  admin,
   anonClient,
   callFn,
   captchaToken,
+  clearSendLimits,
   emailCode,
   kidCode,
   kidCodeSignIn,
   latestMail,
-  latestSms,
   makeKid,
   makeUser,
   NUMBERS,
   PASSWORD,
+  sendWhatsapp,
   sql,
   strong,
   testEmail,
   totp,
+  verifyStep,
+  WHATSAPP_CODE,
+  wrongCode,
 } from './helpers.ts';
 
 Deno.test('sign-up: email code, WhatsApp number, then a strong session', async () => {
@@ -39,53 +40,73 @@ Deno.test('sign-up: email code, WhatsApp number, then a strong session', async (
     type: 'email',
   });
   assert.equal(verified.error, null);
-  assert.equal(await aal(client), 'aal1');
   assert.equal(await strong(client), false, 'a first-step session is weak');
+  const state = await callFn(client, 'two-step-state', {});
+  assert.deepEqual(state.body.data, {
+    strong: false,
+    methods: { whatsapp: null, totp: false },
+    whatsapp_available: true,
+    totp_available: true,
+  });
   const { data: weakRows } = await client.from('app_settings').select('key').eq('is_public', false);
   assert.deepEqual(weakRows, []);
 
   await addWhatsapp(client, NUMBERS.signUp);
-  assert.equal(await aal(client), 'aal2');
   assert.equal(await strong(client), true, 'the WhatsApp code makes the session strong');
+  const after = await callFn(client, 'two-step-state', {});
+  assert.deepEqual(after.body.data?.methods, {
+    whatsapp: { masked: '+1 ••• ••• 0100' },
+    totp: false,
+  });
+  // Supabase's own MFA is off: no Auth factor can be added behind our functions' back.
+  const enrol = await client.auth.mfa.enroll({ factorType: 'totp' });
+  assert.notEqual(enrol.error, null, 'Supabase MFA enrolment is refused');
   const { data: profile } = await client.from('profiles').select('role').single();
   assert.equal(profile?.role, 'parent');
 });
 
-Deno.test('sign-in: the authenticator app as second step', async () => {
+Deno.test('sign-up and sign-in with the authenticator app', async () => {
   const teacher = await makeUser('teacher');
   const { secret } = await addTotp(teacher.client);
+  assert.equal(await strong(teacher.client), true, 'the first set-up makes the session strong');
   await teacher.client.auth.signOut({ scope: 'local' });
 
   const again = await makeUserSession(teacher.email);
-  assert.equal(await aal(again), 'aal1');
   assert.equal(await strong(again), false);
-  const factors = await again.auth.mfa.listFactors();
-  const factor = factors.data?.totp[0];
-  assert.ok(factor);
-  // The code of the window just used at enrolment may be refused as reused: use the next one.
-  const verified = await again.auth.mfa.challengeAndVerify({
-    factorId: factor.id,
-    code: await totp(secret, Date.now() + 30_000),
-  });
-  assert.equal(verified.error, null);
+  // The step used at set-up is never accepted again: the next one is.
+  const replay = await verifyStep(again, 'totp', await totp(secret));
+  assert.equal(replay.body.error?.code, 'code_invalid');
+  const verified = await verifyStep(again, 'totp', await totp(secret, Date.now() + 30_000));
+  assert.equal(verified.status, 200, JSON.stringify(verified.body));
   assert.equal(await strong(again), true);
+
+  // A first-step session cannot add a method to an account that has one.
+  const third = await makeUserSession(teacher.email);
+  const added = await callFn(third, 'two-step-whatsapp', {
+    action: 'start',
+    phone: NUMBERS.signIn,
+    turnstile_token: captchaToken,
+  });
+  assert.equal(added.body.error?.code, 'weak_session');
+  assert.equal(await strong(third), false);
 });
 
 Deno.test('sign-in: WhatsApp as second step', async () => {
   const parent = await makeUser('parent');
-  const factorId = await addWhatsapp(parent.client, NUMBERS.signIn);
+  await addWhatsapp(parent.client, NUMBERS.signIn);
   await parent.client.auth.signOut({ scope: 'local' });
-  await ageFactor(factorId);
+  await clearSendLimits();
 
   const again = await makeUserSession(parent.email);
-  const challenge = await again.auth.mfa.challenge({ factorId, channel: 'whatsapp' });
-  assert.equal(challenge.error, null);
-  const verified = await again.auth.mfa.verify({
-    factorId,
-    challengeId: challenge.data!.id,
-    code: await latestSms(NUMBERS.signIn),
-  });
-  assert.equal(verified.error, null);
+  const sent = await sendWhatsapp(again);
+  assert.equal(sent.status, 200, JSON.stringify(sent.body));
+  assert.equal(sent.body.data?.masked, '+1 ••• ••• 0101');
+  const tooSoon = await sendWhatsapp(again);
+  assert.equal(tooSoon.body.error?.code, 'rate_limited', 'one send a minute per number');
+  const wrong = await verifyStep(again, 'whatsapp', wrongCode(WHATSAPP_CODE));
+  assert.equal(wrong.body.error?.code, 'code_invalid');
+  const verified = await verifyStep(again, 'whatsapp', WHATSAPP_CODE);
+  assert.equal(verified.status, 200, JSON.stringify(verified.body));
   assert.equal(await strong(again), true);
 });
 
@@ -139,8 +160,11 @@ Deno.test('admin reset: a lost second step is removed, audited and enrolled agai
 
   const reset = await callFn(adminUser.client, 'reset-two-step', { user_id: parent.id });
   assert.equal(reset.status, 200, JSON.stringify(reset.body));
-  const factors = await admin.auth.admin.mfa.listFactors({ userId: parent.id });
-  assert.equal(factors.data?.factors.length, 0);
+  const rows = await sql(
+    `select (select count(*) from public.totp_steps where user_id = '${parent.id}') + (select count(*) from public.verified_sessions where user_id = '${parent.id}')`,
+  );
+  assert.equal(rows, '0');
+  assert.equal(await strong(parent.client), false, 'signed out everywhere');
   const audit = await sql(
     `select count(*) from public.audit_log where action = 'user.reset_two_step' and entity_id = '${parent.id}'`,
   );

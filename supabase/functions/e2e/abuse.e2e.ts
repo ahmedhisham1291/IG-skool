@@ -19,6 +19,7 @@ import {
   totp,
   unique,
   URL,
+  verifyStep,
   ANON,
   wrongKidCode,
 } from './helpers.ts';
@@ -35,13 +36,15 @@ interface Family {
   kidId: string;
   username: string;
   kid: SupabaseClient;
+  /** The parent's authenticator secret. */
+  secret: string;
 }
 
-/** A parent on aal2 with one kid signed in on a registered device. */
+/** A parent with a strong session and one kid signed in on a registered device. */
 async function family(): Promise<Family> {
-  const { parent, kidId, username } = await makeKid('abuse');
+  const { parent, kidId, username, secret } = await makeKid('abuse');
   const kid = await registeredKid(parent, kidId, `device-${unique('d')}`);
-  return { parent, kidId, username, kid };
+  return { parent, kidId, username, kid, secret };
 }
 
 /** The kid signed in with a new code from the parent: the code is the only key (W27). */
@@ -225,41 +228,44 @@ Deno.test(
   },
 );
 
-Deno.test('abuse: signed-out, aal1, unregistered and replaced sessions get nothing', async () => {
-  const a = await family();
-  // A parent who signed out: the kept access token is still signed, but dead.
-  const kept = await accessToken(a.parent.client);
-  await a.parent.client.auth.signOut();
-  const rows = await withToken(kept, `/rest/v1/attempts?kid_id=eq.${a.kidId}&select=id`);
-  assert.deepEqual(await rows.json(), []);
-  assert.equal((await fnWithToken(kept, 'device-code', { kid_id: a.kidId })).status, 401);
+Deno.test(
+  'abuse: signed-out, first-step, unregistered and replaced sessions get nothing',
+  async () => {
+    const a = await family();
+    // A parent who signed out: the kept access token is still signed, but dead.
+    const kept = await accessToken(a.parent.client);
+    await a.parent.client.auth.signOut();
+    const rows = await withToken(kept, `/rest/v1/attempts?kid_id=eq.${a.kidId}&select=id`);
+    assert.deepEqual(await rows.json(), []);
+    assert.equal((await fnWithToken(kept, 'device-code', { kid_id: a.kidId })).status, 401);
 
-  // An adult on aal1.
-  const weak = await makeUser('parent');
-  assert.equal(await strong(weak.client), false);
-  const code = await callFn(weak.client, 'delete-family', { confirm: 'DELETE' });
-  assert.equal(code.body.error?.code, 'weak_session');
+    // An adult who passed only the first step.
+    const weak = await makeUser('parent');
+    assert.equal(await strong(weak.client), false);
+    const code = await callFn(weak.client, 'delete-family', { confirm: 'DELETE' });
+    assert.equal(code.body.error?.code, 'weak_session');
 
-  // A kid session that is not the registered one (made here as Auth would, without a code).
-  const other = await unregisteredKidSession(a.username);
-  assert.equal(await strong(other.client), false);
-  const start = await callFn(other.client, 'start-attempt', { assessment_id: QUIZ });
-  assert.equal(start.body.error?.code, 'weak_session');
-  const progress = await other.client.from('lesson_progress').select('*');
-  assert.deepEqual(progress.data ?? [], []);
-  const own = await other.client.from('profiles').select('id, role');
-  assert.deepEqual(own.data, [{ id: a.kidId, role: 'kid' }], 'only the own profile row');
+    // A kid session that is not the registered one (made here as Auth would, without a code).
+    const other = await unregisteredKidSession(a.username);
+    assert.equal(await strong(other.client), false);
+    const start = await callFn(other.client, 'start-attempt', { assessment_id: QUIZ });
+    assert.equal(start.body.error?.code, 'weak_session');
+    const progress = await other.client.from('lesson_progress').select('*');
+    assert.deepEqual(progress.data ?? [], []);
+    const own = await other.client.from('profiles').select('id, role');
+    assert.deepEqual(own.data, [{ id: a.kidId, role: 'kid' }], 'only the own profile row');
 
-  // One device per kid: registering a second device signs the first one out.
-  const firstToken = await accessToken(a.kid);
-  const parentAgain = await makeUserLike(a);
-  await registeredKid(parentAgain, a.kidId, `device-${unique('d')}`);
-  assert.equal(await strong(a.kid), false, 'the first device lost its session');
-  assert.equal(
-    (await fnWithToken(firstToken, 'start-attempt', { assessment_id: QUIZ })).status,
-    401,
-  );
-});
+    // One device per kid: registering a second device signs the first one out.
+    const firstToken = await accessToken(a.kid);
+    const parentAgain = await makeUserLike(a);
+    await registeredKid(parentAgain, a.kidId, `device-${unique('d')}`);
+    assert.equal(await strong(a.kid), false, 'the first device lost its session');
+    assert.equal(
+      (await fnWithToken(firstToken, 'start-attempt', { assessment_id: QUIZ })).status,
+      401,
+    );
+  },
+);
 
 /** The family's parent signed in again (the test above signed the first client out). */
 async function makeUserLike(f: Family): Promise<Person> {
@@ -270,15 +276,9 @@ async function makeUserLike(f: Family): Promise<Person> {
     options: { captchaToken },
   });
   assert.equal(res.error, null);
-  const { data } = await client.auth.mfa.listFactors();
-  const factor = data?.totp[0];
-  assert.ok(factor);
-  const secret = await sql(`select secret from auth.mfa_factors where id = '${factor.id}'`);
-  const verified = await client.auth.mfa.challengeAndVerify({
-    factorId: factor.id,
-    code: await totp(secret),
-  });
-  assert.equal(verified.error, null);
+  // The step used at set-up is spent: the next one signs in.
+  const verified = await verifyStep(client, 'totp', await totp(f.secret, Date.now() + 30_000));
+  assert.equal(verified.status, 200, JSON.stringify(verified.body));
   return { ...f.parent, client };
 }
 

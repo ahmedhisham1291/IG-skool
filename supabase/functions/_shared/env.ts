@@ -44,6 +44,23 @@ export interface SentryEnv {
   environment: string;
 }
 
+/** REVIEW_ACCOUNT_EMAIL and REVIEW_ACCOUNT_CODE: one demo parent passes WhatsApp with a fixed code. */
+export interface ReviewAccountEnv {
+  email: string;
+  code: string;
+}
+
+export interface SecondStepEnv {
+  /** SECOND_STEP_KEY, base64 of 32 bytes. Null: the authenticator app is not offered. */
+  key: string | null;
+  /** WHATSAPP_COUNTRY_CODES: calling codes accepted for a number; null accepts every country. */
+  countryCodes: string[] | null;
+  /** Null unless both review variables are set and the code is 6 digits. */
+  review: ReviewAccountEnv | null;
+  /** WHATSAPP_MOCK_CODE: the local stack's fixed code; null on a hosted project. */
+  mockCode: string | null;
+}
+
 export interface FunctionsEnv {
   supabaseUrl: string;
   anonKey: string;
@@ -65,6 +82,63 @@ export interface FunctionsEnv {
   sentry: SentryEnv | null;
   /** Origin allowed to PUT to Mux direct uploads: the web panel. Default `*`. */
   muxUploadCorsOrigin: string;
+  secondStep: SecondStepEnv;
+  /** Problems to log at start-up by event name (never values). */
+  warnings: string[];
+}
+
+/** The local stack and CI reach Auth through Kong or the loopback address, never over https. */
+function isLocalStack(url: string): boolean {
+  const { protocol, hostname } = new URL(url);
+  return (
+    protocol === 'http:' &&
+    ['kong', 'localhost', '127.0.0.1', 'host.docker.internal'].includes(hostname)
+  );
+}
+
+function isKey32(base64: string): boolean {
+  try {
+    return atob(base64).length === 32;
+  } catch {
+    return false;
+  }
+}
+
+function parseSecondStep(
+  raw: Record<string, string | undefined>,
+  supabaseUrl: string,
+  twilio: boolean,
+  warnings: string[],
+): SecondStepEnv {
+  const codes = presentValue(raw.WHATSAPP_COUNTRY_CODES);
+  let countryCodes: string[] | null = null;
+  if (codes) {
+    countryCodes = codes.split(',').map((c) => c.trim().replace(/^\+/, ''));
+    if (countryCodes.some((c) => !/^[1-9]\d{0,2}$/.test(c))) {
+      warnings.push('env.whatsapp_country_codes_invalid');
+      countryCodes = [];
+    }
+  }
+  const reviewEmail = presentValue(raw.REVIEW_ACCOUNT_EMAIL);
+  const reviewCode = presentValue(raw.REVIEW_ACCOUNT_CODE);
+  let review: ReviewAccountEnv | null = null;
+  if (reviewEmail && reviewCode) {
+    if (/^\d{6}$/.test(reviewCode))
+      review = { email: reviewEmail.trim().toLowerCase(), code: reviewCode };
+    else warnings.push('env.review_account_code_invalid');
+  }
+  let mockCode = presentValue(raw.WHATSAPP_MOCK_CODE) ?? null;
+  if (mockCode && (!/^\d{6}$/.test(mockCode) || !isLocalStack(supabaseUrl) || twilio)) {
+    warnings.push('env.whatsapp_mock_refused');
+    mockCode = null;
+  }
+  let key = presentValue(raw.SECOND_STEP_KEY)?.trim() ?? null;
+  if (key && !isKey32(key)) {
+    warnings.push('env.second_step_key_invalid');
+    key = null;
+  }
+  if (!key && !twilio && !mockCode) warnings.push('env.no_second_step_available');
+  return { key, countryCodes, review, mockCode };
 }
 
 /** Validates the variables. Throws with the names (never the values) of bad required ones. */
@@ -84,7 +158,11 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
     verifyServiceSid: raw.TWILIO_VERIFY_SERVICE_SID,
   });
   const resend = serviceConfig({ apiKey: raw.RESEND_API_KEY, from: raw.EMAIL_FROM });
+  const warnings: string[] = [];
+  const secondStep = parseSecondStep(raw, result.data.SUPABASE_URL, twilio !== null, warnings);
   return {
+    secondStep,
+    warnings,
     supabaseUrl: result.data.SUPABASE_URL,
     anonKey: result.data.SUPABASE_ANON_KEY,
     serviceRoleKey: result.data.SUPABASE_SERVICE_ROLE_KEY,
