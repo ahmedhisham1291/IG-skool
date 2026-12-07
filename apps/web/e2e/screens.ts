@@ -28,12 +28,12 @@ export const main: Shot[] = [
   { name: '12-content-subject', path: '/gallery/content-subject' },
   { name: '13-lesson-editor', path: '/gallery/content-lesson' },
   { name: '14-lesson-preview', path: '/gallery/content-preview' },
-  { name: '11-question-bank', path: '/gallery/questions-bank' },
-  { name: '12-question-editor', path: '/gallery/question-editor' },
-  { name: '13-question-numeric', path: '/gallery/question-editor-numeric' },
-  { name: '14-quizzes-and-exams', path: '/gallery/assessments' },
-  { name: '15-exam-builder', path: '/gallery/assessment-builder#questions' },
-  { name: '16-lesson-packs', path: '/gallery/packs' },
+  { name: '15-question-bank', path: '/gallery/questions-bank' },
+  { name: '16-question-editor', path: '/gallery/question-editor' },
+  { name: '17-question-numeric', path: '/gallery/question-editor-numeric' },
+  { name: '18-quizzes-and-exams', path: '/gallery/assessments' },
+  { name: '19-exam-builder', path: '/gallery/assessment-builder#questions' },
+  { name: '20-lesson-packs', path: '/gallery/packs' },
 ];
 
 export const states: Shot[] = [
