@@ -12,7 +12,9 @@
     "test": "turbo run test",
     "build": "turbo run build",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "functions:sync": "node tooling/functions-deploy/sync.mjs",
+    "functions:check": "node tooling/functions-deploy/check.mjs"
   },
   "devDependencies": {
     "prettier": "3.10.2",

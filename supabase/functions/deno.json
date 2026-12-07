@@ -3,16 +3,18 @@
     "strict": true
   },
   "imports": {
-    "@ig-skool/shared": "../../packages/shared/src/index.ts",
+    "@ig-skool/shared": "./_vendor/shared/index.ts",
     "@supabase/supabase-js": "npm:@supabase/supabase-js@2.119.2",
     "zod": "npm:zod@4.6.7"
   },
   "lint": {
+    "exclude": ["_vendor/"],
     "rules": {
       "tags": ["recommended"]
     }
   },
   "test": {
-    "include": ["./"]
+    "include": ["./"],
+    "exclude": ["_vendor/"]
   }
 }
