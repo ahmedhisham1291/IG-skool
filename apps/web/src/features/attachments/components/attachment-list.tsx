@@ -60,15 +60,11 @@ function AttachmentList({ classId, items, caption, onRemove }: AttachmentListPro
               >
                 {scopeLabel(item)}
               </span>
-              <span>{item.kind === 'link' ? t.link : t.size(item.sizeBytes ?? 0)}</span>
-              <span aria-hidden>·</span>
-              <LocalTime iso={item.createdAt} />
-              {item.mine ? (
-                <>
-                  <span aria-hidden>·</span>
-                  <span>{t.byYou}</span>
-                </>
-              ) : null}
+              <span>
+                {item.kind === 'link' ? t.link : t.size(item.sizeBytes ?? 0)},{' '}
+                <LocalTime iso={item.createdAt} />
+                {item.mine ? `. ${t.byYou}` : null}
+              </span>
             </p>
             {item.note ? (
               <p className="max-w-[68ch] pt-1 text-ink type-body whitespace-pre-line">

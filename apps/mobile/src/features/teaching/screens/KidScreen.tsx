@@ -162,7 +162,7 @@ export function KidView(props: KidViewProps) {
   return (
     <Screen
       title={kid ? kid.display_name?.trim() || kid.username : undefined}
-      subtitle={kid?.username}
+      subtitle={kid ? `@${kid.username}` : undefined}
       onBack={onBack}
       testID="teacher-kid"
       footer={

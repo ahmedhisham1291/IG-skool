@@ -77,8 +77,7 @@ function SubjectsScreen({ subjects, actions }: SubjectsScreenProps) {
                   <span className="truncate text-text-muted type-caption">/{subject.slug}</span>
                 </div>
                 <span className="hidden text-text-muted tabular-nums type-table sm:block">
-                  {t.counts.sections(subject.sectionCount)} ·{' '}
-                  {t.counts.lessons(subject.lessonCount)}
+                  {t.counts.sections(subject.sectionCount)}, {t.counts.lessons(subject.lessonCount)}
                 </span>
                 <StatusBadge status={subject.published ? 'published' : 'hidden'} />
                 <RowMenu

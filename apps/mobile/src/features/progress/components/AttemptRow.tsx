@@ -5,13 +5,14 @@ import { strings } from '@/strings';
 import { Badge, Row } from '@/ui';
 import { attemptMark, attemptTime } from '../model/summary';
 
-export function attemptSubtitle(row: AttemptHistoryRow): string {
+/** Two short lines: "Exam, attempt 2 of 2" and "2 Dec, 19:02". Short enough beside a badge. */
+export function attemptSubtitle(row: AttemptHistoryRow): [string, string] {
   const words = strings.progress;
+  const max = row.kind === 'exam' ? row.max_attempts : null;
   return [
-    words.kind[row.kind],
+    words.attemptLine(words.kind[row.kind], row.attempt_number, max),
     formatDayTime(attemptTime(row)),
-    words.attemptOf(row.attempt_number, row.kind === 'exam' ? row.max_attempts : null),
-  ].join(' · ');
+  ];
 }
 
 export interface AttemptRowProps {
@@ -27,6 +28,7 @@ export function AttemptRow({ row, last, onOpen }: AttemptRowProps) {
   const subtitle = attemptSubtitle(row);
   const title = row.lesson_title ?? row.assessment_title;
   const onPress = onOpen && mark.kind !== 'open' ? () => onOpen(row.attempt_id) : undefined;
+  const hint = onPress ? words.reviewHint : undefined;
   if (mark.kind === 'percent') {
     return (
       <Row
@@ -34,6 +36,7 @@ export function AttemptRow({ row, last, onOpen }: AttemptRowProps) {
         subtitle={subtitle}
         value={formatPercent(mark.pct)}
         onPress={onPress}
+        accessibilityHint={hint}
         last={last}
       />
     );
@@ -44,7 +47,8 @@ export function AttemptRow({ row, last, onOpen }: AttemptRowProps) {
         title={title}
         subtitle={subtitle}
         trailing={<Badge label={words.late} tone="danger" />}
-        accessibilityLabel={`${title}, ${subtitle}, ${words.late}. ${words.lateHint}`}
+        accessibilityLabel={`${title}, ${subtitle.join(', ')}, ${words.late}. ${words.lateHint}`}
+        accessibilityHint={hint}
         onPress={onPress}
         last={last}
       />
@@ -60,5 +64,7 @@ export function AttemptRow({ row, last, onOpen }: AttemptRowProps) {
       />
     );
   }
-  return <Row title={title} subtitle={subtitle} onPress={onPress} last={last} />;
+  return (
+    <Row title={title} subtitle={subtitle} onPress={onPress} accessibilityHint={hint} last={last} />
+  );
 }

@@ -49,7 +49,7 @@ export function KidView(props: KidViewProps) {
     <Screen
       testID="kid-page"
       title={name}
-      subtitle={`@${props.kid.username}  ·  ${activityLabel(props.kid.last_activity_at, props.now)}`}
+      subtitle={`@${props.kid.username}\n${activityLabel(props.kid.last_activity_at, props.now)}`}
       onBack={props.onBack}
     >
       <KidSummaryCard kid={props.kid} onDeviceCode={props.onDeviceCode} />

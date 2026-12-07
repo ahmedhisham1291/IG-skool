@@ -104,10 +104,10 @@ export function ResultsLoading() {
       hero={
         <Hero>
           <SkeletonGroup>
-            <Skeleton width="30%" height={14} />
-            <Skeleton width="70%" height={28} />
+            <Skeleton width="30%" height={14} onInk />
+            <Skeleton width="70%" height={28} onInk />
             <View style={styles.arc}>
-              <Skeleton width={168} height={168} round />
+              <Skeleton width={168} height={168} round onInk />
             </View>
           </SkeletonGroup>
         </Hero>

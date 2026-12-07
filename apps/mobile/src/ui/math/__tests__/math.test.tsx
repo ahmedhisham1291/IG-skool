@@ -8,6 +8,7 @@ import {
   parseHeightMessage,
 } from '../document';
 import { blocksToHtml, escapeHtml } from '../html';
+import { INTER_FAMILY } from '../interCss.generated';
 import { KATEX_VERSION } from '../katexCss.generated';
 import { hasMath, parseInline, parseMarkdown } from '../markdown';
 
@@ -122,6 +123,13 @@ describe('the WebView page', () => {
 
   it('bundles the installed KaTeX', () => {
     expect(KATEX_VERSION).toBe(katex.version);
+  });
+
+  it('sets the words around the maths in the bundled Inter, not the system font', () => {
+    const page = buildDocument('<p>x</p>', { ...style, fontFamily: `${INTER_FAMILY},sans-serif` });
+    expect(page).toContain("@font-face{font-family:'IG Inter'");
+    expect(page).toContain('src:url(data:font/woff2;base64,');
+    expect(page).toContain(`font-family:${INTER_FAMILY},sans-serif`);
   });
 
   it('reads only well-formed height messages', () => {

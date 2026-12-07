@@ -61,7 +61,11 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
           </Link>
         }
         title={subject.title}
-        description={`/${subject.slug} · ${t.counts.sections(subject.sections.length)} · ${t.counts.lessons(lessonCount)}`}
+        description={t.counts.subjectLine(
+          t.counts.sections(subject.sections.length),
+          t.counts.lessons(lessonCount),
+          subject.slug,
+        )}
         actions={
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="secondary" onClick={() => setDialog({ type: 'edit-subject' })}>

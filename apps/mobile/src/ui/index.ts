@@ -11,6 +11,7 @@ export { CodeInput, cleanCode, type CodeInputProps } from './components/CodeInpu
 export { ConstructionLines } from './components/ConstructionLines';
 export { EmptyState, type EmptyStateProps } from './components/EmptyState';
 export { ErrorState, type ErrorStateProps } from './components/ErrorState';
+export { HeaderButton, type HeaderButtonProps } from './components/HeaderButton';
 export { Hero } from './components/Hero';
 export { Icon } from './components/Icon';
 export { Input, type InputProps } from './components/Input';

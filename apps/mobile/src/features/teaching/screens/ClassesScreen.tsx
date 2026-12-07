@@ -79,7 +79,16 @@ function Body({ state, onRetry, onOpen }: Omit<ClassesViewProps, 'title'>) {
     );
   }
   const { classes, summary } = state.data;
-  if (classes.length === 0) return <EmptyState icon={Presentation} {...words.classes.empty} />;
+  if (classes.length === 0) {
+    return (
+      <EmptyState
+        icon={Presentation}
+        {...words.classes.empty}
+        actionLabel={strings.kit.checkAgain}
+        onAction={onRetry}
+      />
+    );
+  }
   return (
     <>
       <SummaryPanel

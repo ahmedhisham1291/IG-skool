@@ -91,10 +91,10 @@ function AdminClassScreen({ detail, teachers, actions, initialSearch }: AdminCla
           </Link>
         }
         title={detail.name}
-        description={`${detail.subjectTitle} · ${teacherName ? a.teacherLine(teacherName) : t.noTeacher}`}
+        description={`${detail.subjectTitle}, ${teacherName ? a.teacherLine(teacherName) : a.noTeacherLine}`}
         actions={
           <>
-            <Button variant="tertiary" onClick={() => setDialog('delete')}>
+            <Button variant="tertiary" className="text-danger" onClick={() => setDialog('delete')}>
               {a.delete}
             </Button>
             <Button variant="secondary" onClick={() => setDialog('edit')}>

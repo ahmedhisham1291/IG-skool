@@ -24,18 +24,14 @@ export interface AttachmentRowProps {
   last: boolean;
 }
 
-/** "PDF · 1.2 MB · 6 Dec", with the lesson first when the list spans lessons. */
-export function attachmentMeta(a: ListedAttachment, showLesson: boolean): string {
+/** "PDF, 1.2 MB, added 6 Dec", under the lesson's own line when the list spans lessons. */
+export function attachmentMeta(a: ListedAttachment, showLesson: boolean): string[] {
   const words = strings.attachments;
   const look: AttachmentLook = attachmentLook(a);
-  return [
-    showLesson ? a.lesson?.title : null,
-    words.kind[look],
-    a.kind === 'file' && a.size_bytes !== null ? formatSize(a.size_bytes) : null,
-    formatDay(a.created_at),
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  const size = a.kind === 'file' && a.size_bytes !== null ? formatSize(a.size_bytes) : null;
+  const facts = words.meta(words.kind[look], size, formatDay(a.created_at));
+  const lesson = showLesson ? a.lesson?.title : undefined;
+  return lesson ? [lesson, facts] : [facts];
 }
 
 export function AttachmentRow({
@@ -55,7 +51,7 @@ export function AttachmentRow({
       onPress={() => onOpen(attachment)}
       disabled={opening}
       accessibilityRole={look === 'link' ? 'link' : 'button'}
-      accessibilityLabel={[title, meta, note].filter(Boolean).join(', ')}
+      accessibilityLabel={[title, ...meta, note].filter(Boolean).join(', ')}
       accessibilityHint={look === 'link' ? words.hint.link : words.hint.file}
       accessibilityState={{ busy: opening }}
       testID={`attachment-${attachment.id}`}
@@ -72,9 +68,11 @@ export function AttachmentRow({
         <Text variant="bodyLarge" numberOfLines={2}>
           {title}
         </Text>
-        <Text variant="body" tone="textMuted">
-          {opening ? words.opening : meta}
-        </Text>
+        {(opening ? [words.opening] : meta).map((line) => (
+          <Text key={line} variant="body" tone="textMuted">
+            {line}
+          </Text>
+        ))}
         {note ? (
           <Text variant="body" style={styles.note}>
             {note}

@@ -8,7 +8,7 @@ import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { Button, EmptyState, ErrorState, Screen, Skeleton, SkeletonGroup, space } from '@/ui';
 import { FamilyStats } from '../components/FamilyStats';
-import { KidCard } from '../components/KidCard';
+import { KidRow } from '../components/KidRow';
 import { SectionHead } from '../components/SectionHead';
 import { useKids } from '../hooks/useFamily';
 import { familyRoutes } from '../model/routes';
@@ -62,9 +62,17 @@ function Kids({
       <FamilyStats totals={totals} />
       <View style={styles.group}>
         <SectionHead title={words.children} action={words.manage} onAction={onManage} />
-        {kids.map((kid) => (
-          <KidCard key={kid.kid_id} kid={kid} now={now} onPress={() => onOpenKid(kid.kid_id)} />
-        ))}
+        <View>
+          {kids.map((kid, i) => (
+            <KidRow
+              key={kid.kid_id}
+              kid={kid}
+              now={now}
+              onPress={() => onOpenKid(kid.kid_id)}
+              last={i === kids.length - 1}
+            />
+          ))}
+        </View>
       </View>
       <Button label={words.add} variant="secondary" icon={Plus} onPress={onAdd} />
     </>

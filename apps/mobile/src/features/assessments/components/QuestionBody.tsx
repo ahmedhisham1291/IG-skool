@@ -24,17 +24,9 @@ export function QuestionBody({ question, number, total, aside, children }: Quest
           <Text variant="label" tone="textMuted" tabular>
             {words.questionOf(number, total)}
           </Text>
-          <View style={styles.facts}>
-            <Text variant="caption" tone="textMuted">
-              {words.marks(question.marks)}
-            </Text>
-            <Text variant="caption" tone="textMuted">
-              ·
-            </Text>
-            <Text variant="caption" tone="textMuted">
-              {question.calculator ? words.calculator : words.noCalculator}
-            </Text>
-          </View>
+          <Text variant="caption" tone="textMuted">
+            {words.facts(question.marks, question.calculator)}
+          </Text>
         </View>
         {aside}
       </View>
@@ -48,5 +40,4 @@ const styles = StyleSheet.create({
   wrap: { gap: space(6) },
   meta: { flexDirection: 'row', alignItems: 'center', gap: space(3) },
   metaText: { flex: 1, gap: space(1) },
-  facts: { flexDirection: 'row', alignItems: 'center', gap: space(1.5) },
 });

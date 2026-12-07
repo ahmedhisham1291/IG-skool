@@ -77,7 +77,7 @@ describe('a kid’s lesson line', () => {
 
   it('says done, how much video, or not started, with the best quiz', () => {
     expect(kidLessonLine({ ...base, completedAt: '2026-12-01', bestQuizPct: 83 })).toBe(
-      'Done · quiz 83%',
+      'Done, quiz 83%',
     );
     expect(kidLessonLine({ ...base, completedAt: null, watchedPct: 40, bestQuizPct: null })).toBe(
       'Video 40% watched',

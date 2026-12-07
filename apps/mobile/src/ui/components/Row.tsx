@@ -8,7 +8,8 @@ import { Text } from './Text';
 
 export interface RowProps {
   title: string;
-  subtitle?: string;
+  /** One muted line, or a few short ones. Use lines, not a chain joined with middle dots. */
+  subtitle?: string | readonly string[];
   /** Short text at the end, such as "7 of 12". Tabular figures. */
   value?: string;
   /** Anything at the end: an Arc, a Badge, a switch. */
@@ -37,6 +38,7 @@ export function Row({
   accessibilityHint,
   testID,
 }: RowProps) {
+  const lines = (typeof subtitle === 'string' ? [subtitle] : (subtitle ?? [])).filter(Boolean);
   const content = (
     <>
       {icon ? <Icon icon={icon} tone={destructive ? 'danger' : 'textMuted'} /> : null}
@@ -44,11 +46,11 @@ export function Row({
         <Text variant="bodyLarge" tone={destructive ? 'danger' : 'text'}>
           {title}
         </Text>
-        {subtitle ? (
-          <Text variant="body" tone="textMuted">
-            {subtitle}
+        {lines.map((line) => (
+          <Text key={line} variant="body" tone="textMuted">
+            {line}
           </Text>
-        ) : null}
+        ))}
       </View>
       {value ? (
         <Text variant="body" tone="textMuted" tabular>
@@ -59,7 +61,7 @@ export function Row({
       {onPress && !destructive ? <Icon icon={ChevronRight} tone="textMuted" size={20} /> : null}
     </>
   );
-  const label = accessibilityLabel ?? [title, subtitle, value].filter(Boolean).join(', ');
+  const label = accessibilityLabel ?? [title, ...lines, value].filter(Boolean).join(', ');
   const rowStyle = [styles.row, !last && styles.divider];
   if (!onPress) {
     return (

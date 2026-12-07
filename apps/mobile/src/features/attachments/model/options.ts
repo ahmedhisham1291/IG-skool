@@ -72,7 +72,7 @@ export function targetChoices(
         .map((k): Choice => ({
           key: targetKey({ kind: 'kid', id: k.id }),
           label: k.name,
-          detail: k.username,
+          detail: `@${k.username}`,
         })),
     ],
   }));

@@ -106,7 +106,7 @@ export function FileField({ file, onPick, error }: FileFieldProps) {
             {file.name}
           </Text>
           <Text variant="body" tone="textMuted">
-            {file.size === null ? kind : `${kind} · ${formatSize(file.size)}`}
+            {file.size === null ? kind : `${kind}, ${formatSize(file.size)}`}
           </Text>
         </View>
       </View>

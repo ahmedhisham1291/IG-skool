@@ -40,17 +40,11 @@ export function AccountView({
         </Text>
         <Row title={name ?? strings.appName} icon={UserRound} />
         {onSecurity ? <Row title={words.security} icon={ShieldCheck} onPress={onSecurity} /> : null}
-        <Row
-          title={words.signOut}
-          icon={LogOut}
-          destructive
-          last
-          onPress={() => setConfirm(true)}
-        />
+        <Row title={words.signOut} icon={LogOut} last onPress={() => setConfirm(true)} />
       </View>
       <Sheet visible={confirm} onClose={() => setConfirm(false)} title={words.signOutConfirm}>
         <View style={styles.actions}>
-          <Button label={words.signOut} destructive onPress={onSignOut} loading={signingOut} />
+          <Button label={words.signOut} onPress={onSignOut} loading={signingOut} />
           <Button
             label={words.signOutCancel}
             variant="secondary"

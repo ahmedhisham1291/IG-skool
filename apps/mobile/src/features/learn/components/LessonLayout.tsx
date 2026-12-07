@@ -1,12 +1,10 @@
 // The lesson screen's frame: an ink band with Back under the status bar, the video edge to edge
 // and pinned, and the content scrolling below it on paper.
 import { StatusBar } from 'expo-status-bar';
-import { ChevronLeft } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { strings } from '@/strings';
-import { Icon, Text, colors, layout, radius, space } from '@/ui';
+import { HeaderButton, Text, colors, layout, space } from '@/ui';
 
 export interface LessonLayoutProps {
   onBack: () => void;
@@ -25,15 +23,7 @@ export function LessonLayout({ onBack, context, top, children, testID }: LessonL
       <StatusBar style="light" />
       <View style={[styles.band, { paddingTop: insets.top }]}>
         <View style={styles.bar}>
-          <Pressable
-            onPress={onBack}
-            accessibilityRole="button"
-            accessibilityLabel={strings.kit.back}
-            hitSlop={4}
-            style={({ pressed }) => [styles.back, pressed && styles.pressed]}
-          >
-            <Icon icon={ChevronLeft} tone="onInk" />
-          </Pressable>
+          <HeaderButton kind="back" onPress={onBack} onInk />
           {context ? (
             <Text variant="label" tone="onInkMuted" numberOfLines={1} style={styles.context}>
               {context}
@@ -59,17 +49,9 @@ const styles = StyleSheet.create({
     height: layout.tapTarget + space(2),
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: space(3.5),
+    paddingHorizontal: layout.screenPadding,
     gap: space(1),
   },
-  back: {
-    width: layout.tapTarget,
-    height: layout.tapTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.control,
-  },
-  pressed: { opacity: 0.6 },
   context: { flex: 1 },
   flex: { flex: 1 },
   content: { flexGrow: 1 },

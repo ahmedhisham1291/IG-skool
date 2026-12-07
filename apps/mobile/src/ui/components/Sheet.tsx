@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { strings } from '../../strings';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import { colors, elevation, layout, radius, space } from '../theme';
 import { Text } from './Text';
 
@@ -17,8 +18,16 @@ export interface SheetProps {
 /** A bottom sheet for a short task or a confirmation. Closes on the scrim and on back. */
 export function Sheet({ visible, onClose, title, description, children }: SheetProps) {
   const insets = useSafeAreaInsets();
+  // Reduce Motion turns the slide into a cross-fade (docs/DESIGN.md, Motion and touch).
+  const reduced = useReducedMotion();
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal
+      visible={visible}
+      transparent
+      animationType={reduced ? 'fade' : 'slide'}
+      onRequestClose={onClose}
+      testID="sheet"
+    >
       <View style={styles.root}>
         <Pressable
           style={styles.scrim}

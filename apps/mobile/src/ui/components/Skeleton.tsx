@@ -9,14 +9,23 @@ export interface SkeletonProps {
   /** Round for avatars and arcs. */
   round?: boolean;
   radius?: number;
+  /** On an ink surface: a faint white block instead of the paper grey. */
+  onInk?: boolean;
 }
 
 /** A still block in the shape of the content that is coming. Nothing pulses or loops. */
-export function Skeleton({ width = '100%', height = 16, round = false, radius: r }: SkeletonProps) {
+export function Skeleton({
+  width = '100%',
+  height = 16,
+  round = false,
+  radius: r,
+  onInk = false,
+}: SkeletonProps) {
   return (
     <View
       style={[
         styles.block,
+        onInk && styles.onInk,
         { width, height, borderRadius: round ? radius.round : (r ?? radius.control / 2) },
       ]}
     />
@@ -63,6 +72,7 @@ export function SkeletonGroup({ children }: { children: ReactNode }) {
 
 const styles = StyleSheet.create({
   block: { backgroundColor: colors.skeleton },
+  onInk: { backgroundColor: colors.onInkLine },
   text: { gap: space(2) },
   row: {
     minHeight: 56,

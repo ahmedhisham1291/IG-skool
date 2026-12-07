@@ -40,7 +40,7 @@ function AttemptReviewScreen({ data }: { data: AttemptReview }) {
             {name}
             {attempt.submitted_at ? (
               <>
-                {` · ${r.submitted} `}
+                {`, ${r.submitted} `}
                 <LocalTime iso={attempt.submitted_at} />
               </>
             ) : null}
@@ -109,7 +109,7 @@ function QuestionCard({ question: q, number }: { question: ReviewQuestion; numbe
           )}
           {q.is_correct ? r.correct : r.wrong}
           <span className="text-text-muted tabular-nums">
-            · {r.marks(q.marks_awarded, q.marks)}
+            , {r.marks(q.marks_awarded, q.marks)}
           </span>
         </span>
       </div>
