@@ -120,6 +120,7 @@ Left aligned. A large title at the top left, then the one thing the user came fo
 - A button names what it does: "Start exam", "Save changes", "Send code". The action keeps its name through the flow: "Publish" ends in "Published".
 - Errors state the problem and the fix: "That code has expired. Send a new one."
 - Numbers come with units. Dates read "6 Dec" and "Sunday 18:00".
+- A path, such as a subject and its section, reads "Mathematics › Mensuration". Facts are joined with plain words and commas, never with middle dots.
 
 ## Ease of use
 

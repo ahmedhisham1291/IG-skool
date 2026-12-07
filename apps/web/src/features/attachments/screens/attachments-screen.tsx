@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 
+import { pathText } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { ConfirmDialog } from '@/ui/confirm-dialog';
@@ -70,7 +71,7 @@ function AttachmentsScreen({ page, classHref, actions, initialDialog }: Attachme
               >
                 {lessons.map((l) => (
                   <option key={l.id} value={l.id}>
-                    {`${l.sectionTitle} · ${l.title}`}
+                    {pathText(l.sectionTitle, l.title)}
                   </option>
                 ))}
               </select>

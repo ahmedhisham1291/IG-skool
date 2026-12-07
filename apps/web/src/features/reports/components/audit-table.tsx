@@ -64,7 +64,7 @@ const columns = col.columns([
         {row.original.entity}
         {row.original.entityId ? (
           <>
-            {' · '}
+            {' '}
             <Link
               href={auditHref({ entity: row.original.entityId })}
               title={row.original.entityId}

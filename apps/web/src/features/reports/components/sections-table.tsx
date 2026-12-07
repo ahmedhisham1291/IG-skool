@@ -1,5 +1,6 @@
 'use client';
 
+import { PATH_SEPARATOR, pathText } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Arc } from '@/ui/arc';
 import { dataTableColumns, DataTable } from '@/ui/data-table';
@@ -9,12 +10,15 @@ const t = strings.reports.usage;
 const col = dataTableColumns<SectionUsage>();
 
 const columns = col.columns([
-  col.accessor((r) => `${r.subjectTitle} · ${r.sectionTitle}`, {
+  col.accessor((r) => pathText(r.subjectTitle, r.sectionTitle), {
     id: 'section',
     header: t.section,
     cell: ({ row }) => (
       <span>
-        <span className="text-text-muted">{row.original.subjectTitle} · </span>
+        <span className="text-text-muted">
+          {row.original.subjectTitle}
+          {PATH_SEPARATOR}
+        </span>
         <span className="text-ink">{row.original.sectionTitle}</span>
       </span>
     ),

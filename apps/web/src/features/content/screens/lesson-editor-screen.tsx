@@ -8,7 +8,7 @@ import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { IMAGE_MAX_BYTES } from '@ig-skool/shared';
 
-import { cn } from '@/lib/utils';
+import { cn, pathText } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { controlClass, Field, TextField } from '@/ui/field';
@@ -125,7 +125,7 @@ function LessonEditorScreen({ lesson, actions, videoPanel }: LessonEditorScreenP
             className="inline-flex min-h-11 items-center gap-1 text-sky-deep hover:underline hover:underline-offset-4"
           >
             <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
-            {lesson.subject.title} · {lesson.section.title}
+            {pathText(lesson.subject.title, lesson.section.title)}
           </Link>
         }
         title={lesson.title}

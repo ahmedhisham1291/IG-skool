@@ -101,11 +101,11 @@ function flatten(value: unknown, path: string, out: string[]): void {
   out.push(`${path}: ${typeof value === 'string' ? value : JSON.stringify(value)}`);
 }
 
-/** A short line of the entry's data for the table: `role: parent · new.version: v2`. */
+/** A short line of the entry's data for the table: `role: parent, new.version: v2`. */
 export function summarizeData(data: unknown, max = 120): string {
   if (data === null || typeof data !== 'object') return '';
   const parts: string[] = [];
   flatten(data, '', parts);
-  const text = parts.join(' · ');
+  const text = parts.join(', ');
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }

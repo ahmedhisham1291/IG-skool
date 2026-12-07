@@ -4,7 +4,7 @@ import { ChevronLeft, Play, VideoOff } from 'lucide-react';
 import Link from 'next/link';
 import * as React from 'react';
 
-import { cn } from '@/lib/utils';
+import { cn, pathText } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
@@ -74,7 +74,7 @@ function LessonPreviewScreen({
         <div className="flex flex-col gap-5 px-6 pt-6 pb-8">
           <div className="flex flex-col gap-2">
             <p className="text-text-muted type-caption">
-              {lesson.subject.title} · {lesson.section.title}
+              {pathText(lesson.subject.title, lesson.section.title)}
             </p>
             <h2 className="text-ink type-title">{lesson.title}</h2>
             {lesson.summary ? (

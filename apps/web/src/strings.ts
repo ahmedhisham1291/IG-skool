@@ -185,6 +185,7 @@ export const strings = {
   // The Security page (features/auth, W24).
   security: {
     title: 'Security',
+    crumb: 'Your account',
     description: 'Your password, your second step and where you are signed in.',
     cancel: 'Cancel',
     password: {
@@ -260,34 +261,6 @@ export const strings = {
       settings: 'Settings',
       classes: 'Classes',
     },
-    placeholders: {
-      content: {
-        title: 'Content',
-        description: 'Subjects, sections and lessons, with their videos and notes.',
-        empty: 'Lesson tools arrive in the next update of the panel.',
-      },
-      questions: {
-        title: 'Questions',
-        description: 'The question bank and the quizzes and exams built from it.',
-        empty: 'The question bank arrives in the next update of the panel.',
-      },
-      people: {
-        title: 'People',
-        description: 'Staff, families and students, with their roles and access.',
-        empty: 'People tools arrive in the next update of the panel.',
-      },
-      reports: {
-        title: 'Reports',
-        description: 'Progress and grades across classes and lessons.',
-        empty: 'Reports arrive in the next update of the panel.',
-      },
-      classes: {
-        title: 'Classes',
-        description: 'Your classes, their students and how each one is doing.',
-        empty: 'Your classes will appear here once an admin adds you to one.',
-      },
-    },
-    comingSoon: 'Coming soon',
   },
 
   // Content tools: subjects, sections and lessons (features/content).
