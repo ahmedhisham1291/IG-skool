@@ -1,0 +1,45 @@
+import { buildConfig, identity } from '../../app.config';
+
+describe('app config', () => {
+  it('uses the working name and id when nothing is set', () => {
+    const config = buildConfig({});
+    expect(config.name).toBe('IG Skool');
+    expect(config.ios?.bundleIdentifier).toBe('com.igskool.app');
+    expect(config.android?.package).toBe('com.igskool.app');
+    expect(config.android?.allowBackup).toBe(false);
+    expect(config.updates).toEqual({ enabled: false });
+    expect(config.extra).toEqual({});
+  });
+
+  it('takes the name and id from the environment, blanks counting as missing', () => {
+    expect(identity({ APP_NAME: 'Maths Studio', APP_BUNDLE_ID: 'com.example.maths' })).toEqual({
+      variant: 'production',
+      name: 'Maths Studio',
+      bundleId: 'com.example.maths',
+    });
+    expect(identity({ APP_NAME: '  ', APP_BUNDLE_ID: '' }).name).toBe('IG Skool');
+  });
+
+  it('gives development and preview builds their own name and id', () => {
+    expect(identity({ APP_VARIANT: 'development' })).toMatchObject({
+      name: 'IG Skool (dev)',
+      bundleId: 'com.igskool.app.dev',
+    });
+    expect(identity({ APP_VARIANT: 'preview' }).bundleId).toBe('com.igskool.app.preview');
+  });
+
+  it('refuses a malformed id, variant or project id', () => {
+    expect(() => identity({ APP_BUNDLE_ID: 'com.ig-skool.app' })).toThrow('APP_BUNDLE_ID');
+    expect(() => identity({ APP_BUNDLE_ID: 'igskool' })).toThrow('APP_BUNDLE_ID');
+    expect(() => identity({ APP_VARIANT: 'staging' })).toThrow('APP_VARIANT');
+    expect(() => buildConfig({ EAS_PROJECT_ID: 'not an id' })).toThrow('EAS_PROJECT_ID');
+  });
+
+  it('turns updates on and links the project once the EAS project id is set', () => {
+    const id = '00000000-0000-4000-8000-000000000000';
+    const config = buildConfig({ EAS_PROJECT_ID: id });
+    expect(config.updates).toMatchObject({ url: `https://u.expo.dev/${id}` });
+    expect(config.extra).toEqual({ eas: { projectId: id } });
+    expect(config.runtimeVersion).toEqual({ policy: 'appVersion' });
+  });
+});

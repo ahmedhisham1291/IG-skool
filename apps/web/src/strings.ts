@@ -1222,6 +1222,19 @@ export const strings = {
     },
   },
 
+  // Public privacy policy and terms (features/legal); the documents' words are in its model.
+  legal: {
+    draftTitle: 'Draft for legal review',
+    draftBody:
+      'This text has not been reviewed by a lawyer yet and is not in force. Words in brackets are filled in before launch.',
+    reviewLabel: 'Open question',
+    version: (version: string) => `Version ${version}`,
+    contents: 'On this page',
+    otherPages: 'Legal',
+    privacy: 'Privacy policy',
+    terms: 'Terms of use',
+  },
+
   // Development gallery (features/gallery).
   gallery: {
     title: 'Gallery',

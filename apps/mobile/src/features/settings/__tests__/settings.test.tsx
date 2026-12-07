@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { strings } from '@/strings';
-import { isDeleteConfirmed, legalUrl } from '../model/legal';
+import { legalPages, legalUrl } from '@/lib/legal';
+import { isDeleteConfirmed } from '../model/legal';
 import { DeleteFamilyView } from '../screens/DeleteFamilyScreen';
 import { SettingsView } from '../screens/SettingsScreen';
 
@@ -10,6 +11,8 @@ describe('legal links and the delete word', () => {
   it('builds links on the web panel, or none without it', () => {
     expect(legalUrl('https://igskool.example/', 'privacy')).toBe('https://igskool.example/privacy');
     expect(legalUrl(null, 'terms')).toBeNull();
+    expect(legalPages('https://igskool.example')).toEqual(['privacy', 'terms']);
+    expect(legalPages(null)).toEqual([]);
   });
 
   it('accepts the word whatever its case', () => {

@@ -19,13 +19,15 @@ Accounts, keys and settings that coding agents cannot create. Each feature is sw
 | Sentry | Error monitoring for the apps and functions. | `SENTRY_DSN` |
 | Twilio (Verify) with a WhatsApp Business sender | Sign-in codes on WhatsApp. Meta has to approve the business and the sender, which can take days: start early. Until it is connected, the authenticator app and the code in the parent's app are the second step. | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID` |
 | Cloudflare Turnstile | Bot protection on sign-up, sign-in and code requests. | `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_TURNSTILE_SITE_KEY` |
-| Expo (EAS) | Builds, store submission, push notifications and Expo Observe. | Logged in with `eas login`; no variable in the repo. |
+| Expo (EAS) | Builds, store submission, updates, push notifications and Expo Observe. | Logged in with `eas login`; `EAS_PROJECT_ID` (see "Release" below). |
 | Apple Developer Program | Publish the iPhone app; push notification key. | `APP_BUNDLE_ID` (default `com.igskool.app`) |
 | Google Play Console | Publish the Android app. | `APP_BUNDLE_ID` |
 | Web hosting (e.g. Vercel) | Host the web panel. | The `NEXT_PUBLIC_*` variables above. |
 | A domain | Web panel address and email sending domain. | `EMAIL_FROM` |
 
 Also choose the final app name and bundle identifier (`APP_NAME`, `APP_BUNDLE_ID`); "IG Skool" and `com.igskool.app` are working values.
+
+The full path to the stores, in order, with the time each step takes, is in [`RELEASE.md`](RELEASE.md).
 
 ## Sign-in settings (W03)
 
@@ -120,8 +122,8 @@ Inbox rows are written as soon as the schedule below runs; pushes and emails nee
 
 ### Push on the phone and the parent's area (W14, W18 phone part)
 
-7. EAS project id: run `eas init` in `apps/mobile` once (with the owner's Expo account). It writes `expo.extra.eas.projectId` into the app config, which `getExpoPushTokenAsync` needs. Without it the app treats push as unavailable: no offer, no token, and the push switch reads "Not available on this device"; the inbox and every other screen still work.
-8. A development or store build is needed: push does not work in Expo Go or on a simulator without push support. The `expo-notifications` config plugin is in `app.json`.
+7. EAS project id: run `eas init` in `apps/mobile` once (with the owner's Expo account) and set the id it prints as `EAS_PROJECT_ID` (see "Release" below); `app.config.ts` puts it in `expo.extra.eas.projectId`, which `getExpoPushTokenAsync` needs. Without it the app treats push as unavailable: no offer, no token, and the push switch reads "Not available on this device"; the inbox and every other screen still work.
+8. A development or store build is needed: push does not work in Expo Go or on a simulator without push support. The `expo-notifications` config plugin is in `app.config.ts`.
 9. Legal pages: the parent's Settings links to `<EXPO_PUBLIC_WEB_URL>/privacy` and `<EXPO_PUBLIC_WEB_URL>/terms`. Publish those two pages on the web panel before launch; while `EXPO_PUBLIC_WEB_URL` is empty the links are hidden.
 10. The guardian consent words are in `apps/mobile/src/strings.ts` (`family.consent`) with version `2026-12-v1` in `features/family/model/consent.ts`. Have them reviewed for the countries you launch in; when the words change, change the version too.
 11. Check on a real iPhone and a real Android phone (13 or later), signed in as a parent and as a kid:
@@ -177,3 +179,36 @@ Nothing to create: it uses the `attachment-url` function and the progress functi
 4. Kid, in the lesson's Files tab: the class file and a file sent to that kid appear, a file sent to another kid does not. A PDF and an image open in the in-app viewer (Safari View Controller on iPhone, Custom Tabs on Android) and show the file itself, not a download prompt; Close returns to the lesson. A link opens in the browser.
 5. Open a file, wait more than 5 minutes, reload it in the viewer: it is refused (the signed link expired). Tap the row again: it opens (a new link is asked for every time).
 6. Android: check that Chrome shows PDFs in Custom Tabs on the test phone. If it downloads them instead, note the Chrome version: the fallback is a PDF viewer in the app (not built).
+
+## Release (W22)
+
+The steps, in order, are in [`RELEASE.md`](RELEASE.md). The values it needs:
+
+| Value | Where it goes |
+| --- | --- |
+| `APP_NAME`, `APP_BUNDLE_ID` | `apps/mobile/.env` and the EAS environment variables of `preview` and `production`. Blank means "IG Skool" and `com.igskool.app`. The bundle id cannot change after the first store upload. |
+| `EAS_PROJECT_ID` | Printed by `eas init`. `apps/mobile/.env` and the EAS environment variables of every environment. Without it updates are off and push is unavailable. |
+| `APP_VARIANT` | Set by each profile in `apps/mobile/eas.json`; leave it out of `.env` (blank means `production`). |
+| `EXPO_PUBLIC_*` | The EAS environment variables of each environment (the build does not read `.env` files from the computer). |
+| App Store Connect API key, Apple push key, Android upload key, FCM v1 service account | Kept by EAS (`eas credentials`); never in the repository. |
+
+The icon and splash are drawn by `pnpm --filter @ig-skool/mobile brand-assets` (needs `rsvg-convert` from librsvg). Run it again only if the mark changes.
+
+## Legal pages (W22)
+
+`/privacy` and `/terms` on the web panel are public drafts. A lawyer must review them before launch, including what Egypt's Personal Data Protection Law (Law No. 151 of 2020) and its executive regulations (2025) require; the questions are listed in [`RELEASE.md`](RELEASE.md), step 1. The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`. Fill in every placeholder (they show highlighted on the pages; the tests fail on a placeholder not in this list):
+
+| Placeholder | What to put |
+| --- | --- |
+| `[Company name]` | The legal name of the company that publishes the app |
+| `[Company address]` | Its registered address |
+| `[Contact email]` | An address that is read, for privacy and deletion requests |
+| `[Country of law]` | The country whose law governs the terms |
+| `[Effective date]` | The date the documents take effect |
+| `[Hosting provider]` | The web panel's host (for example Vercel) |
+| `[Data locations]` | The countries or regions where Supabase and the other providers keep the data |
+| `[Deletion period]` | How soon a deleted account leaves the live database (deletion in the app is immediate; say so, or the period the lawyer prefers) |
+| `[Backup retention]` | How long Supabase backups keep deleted data (depends on the plan) |
+| `[Audit retention]` | How long `audit_log` rows are kept |
+
+Then remove the `review(...)` notes and the draft notice, and change each document's `version`. The phone app links to the pages only when `EXPO_PUBLIC_WEB_URL` is set.

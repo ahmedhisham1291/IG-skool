@@ -19,6 +19,8 @@ export const ROUTES = {
   confirm: '/auth/confirm',
   captcha: '/captcha',
   gallery: '/gallery',
+  privacy: '/privacy',
+  terms: '/terms',
   admin: '/admin',
   teacher: '/teacher',
 } as const;
@@ -57,6 +59,8 @@ export function classifyPath(path: string): PathKind {
     path === ROUTES.captcha
   )
     return 'open';
+  // The privacy policy and terms are public: the stores and the sign-up screen link to them.
+  if (path === ROUTES.privacy || path === ROUTES.terms) return 'open';
   if (path === ROUTES.verify || path === ROUTES.setup) return 'second-step';
   if (path === ROUTES.signIn) return 'sign-in';
   if (path === ROUTES.setPassword) return 'set-password';
