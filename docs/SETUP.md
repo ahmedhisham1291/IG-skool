@@ -222,3 +222,11 @@ The icon and splash are drawn by `pnpm --filter @ig-skool/mobile brand-assets` (
 | `[Audit retention]` | How long `audit_log` rows are kept |
 
 Then remove the `review(...)` notes and the draft notice, and change each document's `version`. The phone app links to the pages only when `EXPO_PUBLIC_WEB_URL` is set.
+
+## Accessibility check on a real phone (W25)
+
+Large text and the screen reader were checked in code and tests only (see `docs/DESIGN_REVIEW.md`). Before launch, on one iPhone and one Android phone:
+
+1. Set the largest text size (iOS: Display & Brightness, Text Size, with Larger Accessibility Sizes; Android: Font size at its maximum) and walk the kid flow: Learn, a lesson, its quiz, an exam, Progress. Nothing should clip or overlap; maths should grow with the text.
+2. Turn on VoiceOver or TalkBack and do the same flow. Every control should say what it is and what it does.
+3. Turn on Reduce Motion (iOS) or Remove animations (Android): the arc and the sheets should fade instead of drawing and sliding.

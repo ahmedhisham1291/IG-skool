@@ -83,7 +83,7 @@ function KidSearch({ memberIds, find, onAdd, addingId, initial }: KidSearchProps
                   <span className="truncate text-ink type-body">{name}</span>
                   <span className="truncate text-text-muted type-caption">
                     @{kid.username}
-                    {kid.parentName ? ` · ${t.parent(kid.parentName)}` : ''}
+                    {kid.parentName ? `, ${t.parent(kid.parentName)}` : ''}
                   </span>
                 </div>
                 {inClass ? (

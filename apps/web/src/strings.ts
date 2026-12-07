@@ -298,6 +298,9 @@ export const strings = {
     counts: {
       sections: (n: number) => `${n} ${n === 1 ? 'section' : 'sections'}`,
       lessons: (n: number) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`,
+      /** "3 sections and 6 lessons, at /mathematics". */
+      subjectLine: (sections: string, lessons: string, slug: string) =>
+        `${sections} and ${lessons}, at /${slug}`,
     },
     subjects: {
       add: 'Add subject',
@@ -774,11 +777,12 @@ export const strings = {
       searchButton: 'Find',
       searchTooShort: 'Type at least 2 characters.',
       noMatches: 'No students match. Check the spelling, or try the parent’s email.',
-      parent: (name: string) => `Parent: ${name}`,
+      parent: (name: string) => `child of ${name}`,
       addMember: 'Add',
       addLabel: (name: string) => `Add ${name} to the class`,
       inClass: 'In class',
-      teacherLine: (name: string) => `Teacher: ${name}`,
+      teacherLine: (name: string) => `taught by ${name}`,
+      noTeacherLine: 'no teacher yet',
     },
     toasts: {
       created: 'Class added',
@@ -1008,7 +1012,7 @@ export const strings = {
       caption: 'Family members',
       kids: (n: number) => `${n} ${n === 1 ? 'student' : 'students'}`,
       noKids: 'No students added yet.',
-      you: 'This page',
+      you: 'this page',
     },
     actions: {
       title: 'Access',

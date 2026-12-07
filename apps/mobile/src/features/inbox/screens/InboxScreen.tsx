@@ -38,7 +38,15 @@ export interface InboxViewProps {
 function Rows(props: InboxViewProps & { rows: NotificationRow[] }) {
   const { rows } = props;
   if (rows.length === 0) {
-    return <EmptyState icon={Inbox} title={words.empty.title} body={words.empty.body} />;
+    return (
+      <EmptyState
+        icon={Inbox}
+        title={words.empty.title}
+        body={words.empty.body}
+        actionLabel={strings.kit.checkAgain}
+        onAction={props.onRetry}
+      />
+    );
   }
   return (
     <View>

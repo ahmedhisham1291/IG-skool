@@ -1,18 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
-import { ChevronLeft } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { strings } from '../../strings';
-import { colors, layout, radius, space } from '../theme';
-import { Icon } from './Icon';
+import { colors, layout, space } from '../theme';
+import { HeaderButton } from './HeaderButton';
 import { Text } from './Text';
 
 export interface ScreenProps {
@@ -48,17 +39,7 @@ export function Screen({
   const head =
     onBack || title ? (
       <View style={styles.head}>
-        {onBack ? (
-          <Pressable
-            onPress={onBack}
-            accessibilityRole="button"
-            accessibilityLabel={strings.kit.back}
-            style={({ pressed }) => [styles.back, pressed && styles.pressed]}
-            hitSlop={4}
-          >
-            <Icon icon={ChevronLeft} />
-          </Pressable>
-        ) : null}
+        {onBack ? <HeaderButton kind="back" onPress={onBack} /> : null}
         {title ? (
           <View style={styles.titles}>
             <Text variant="title">{title}</Text>
@@ -125,15 +106,6 @@ const styles = StyleSheet.create({
     gap: space(6),
   },
   head: { gap: space(4) },
-  back: {
-    width: layout.tapTarget,
-    height: layout.tapTarget,
-    marginLeft: -space(2.5),
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.control,
-  },
-  pressed: { opacity: 0.6 },
   titles: { gap: space(2) },
   footer: {
     paddingTop: space(3),

@@ -25,8 +25,11 @@ function PanelShell({ items, user, signOut, activeHref, children }: PanelShellPr
       >
         {strings.panel.skipToContent}
       </a>
-      <aside className="sticky top-0 hidden h-dvh lg:block">
-        <Sidebar items={items} activeHref={activeHref} />
+      {/* The aside runs the full height of the page in ink; the sidebar inside stays in view. */}
+      <aside className="hidden bg-ink lg:block">
+        <div className="sticky top-0 h-dvh">
+          <Sidebar items={items} activeHref={activeHref} />
+        </div>
       </aside>
       <div className="flex min-w-0 flex-col">
         <Header items={items} user={user} signOut={signOut} activeHref={activeHref} />

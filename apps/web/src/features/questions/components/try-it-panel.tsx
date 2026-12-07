@@ -81,7 +81,7 @@ function TryItPanel({
             <p className="font-medium">{t.result[result.result.feedback]}</p>
             <p className="text-text-muted type-caption tabular-nums">
               {t.marks(result.result.marksAwarded, result.result.maxMarks)}
-              {result.result.normalised ? ` · ${t.readAs(result.result.normalised)}` : ''}
+              {result.result.normalised ? `. ${t.readAs(result.result.normalised)}` : ''}
             </p>
           </Notice>
         ) : null}

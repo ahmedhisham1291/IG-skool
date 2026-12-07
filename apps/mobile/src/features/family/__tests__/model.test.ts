@@ -1,19 +1,10 @@
 import { strings } from '@/strings';
 import { groupCode, secondsLeft, shareLeft, spokenCode } from '../model/deviceCode';
 import { fieldOfError } from '../model/errors';
-import {
-  attemptOutcome,
-  attemptSubtitle,
-  canReview,
-  lessonGrade,
-  lessonStatus,
-  lessonsOf,
-  sortSections,
-} from '../model/progress';
+import { lessonGrade, lessonStatus, lessonsOf, sortSections } from '../model/progress';
 import { familyRoutes } from '../model/routes';
 import {
   SAMPLE_NOW,
-  sampleAttempts,
   sampleKids,
   sampleLessons,
   sampleNewKid,
@@ -103,18 +94,6 @@ describe('progress words', () => {
     expect(lessonStatus(fresh)).toBe(words.lesson.notStarted);
     expect(lessonGrade(done)).toBe('92%');
     expect(lessonGrade(fresh)).toBeUndefined();
-  });
-
-  it('describes attempts and opens only closed ones', () => {
-    const [exam, , expired, , open] = sampleAttempts;
-    if (!exam || !expired || !open) throw new Error('samples');
-    expect(attemptSubtitle(exam)).toMatch(/^Exam, try 1 of 2, 4 Dec, \d\d:10$/);
-    expect(attemptOutcome(exam)).toEqual({ kind: 'score', text: '89%' });
-    expect(attemptOutcome(expired)).toEqual({ kind: 'expired' });
-    expect(attemptOutcome(open)).toEqual({ kind: 'open' });
-    expect(canReview(exam)).toBe(true);
-    expect(canReview(expired)).toBe(true);
-    expect(canReview(open)).toBe(false);
   });
 });
 

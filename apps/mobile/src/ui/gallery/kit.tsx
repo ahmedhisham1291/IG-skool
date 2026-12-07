@@ -1,5 +1,5 @@
 // Gallery pages of the kit. Text here is sample content for the development gallery only.
-import { BookOpen, Inbox, Play, Settings } from 'lucide-react-native';
+import { BookOpen, ChartLine, Inbox, Play, UserRound } from 'lucide-react-native';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import { Arc } from '../components/Arc';
@@ -17,12 +17,12 @@ import { Screen } from '../components/Screen';
 import { Segmented } from '../components/Segmented';
 import { Sheet } from '../components/Sheet';
 import { SkeletonGroup, SkeletonRow, SkeletonText, Skeleton } from '../components/Skeleton';
-import { TabIcon } from '../components/TabIcon';
 import { Text } from '../components/Text';
 import { useToastStore } from '../components/Toast';
 import { radius } from '../theme';
 import { KitRow, KitSection } from './KitSection';
 import { MathPage } from './mathPage';
+import { TabBarPreview } from './TabBarPreview';
 import type { GalleryEntry } from './types';
 
 const noop = () => undefined;
@@ -87,11 +87,14 @@ function ControlsPage() {
         </KitRow>
       </KitSection>
       <KitSection title="Tabs">
-        <KitRow>
-          <TabIcon icon={BookOpen} focused />
-          <TabIcon icon={Inbox} focused={false} />
-          <TabIcon icon={Settings} focused={false} />
-        </KitRow>
+        <TabBarPreview
+          tabs={[
+            { icon: BookOpen, label: 'Learn' },
+            { icon: ChartLine, label: 'Progress' },
+            { icon: Inbox, label: 'Inbox' },
+            { icon: UserRound, label: 'Me' },
+          ]}
+        />
       </KitSection>
     </Screen>
   );

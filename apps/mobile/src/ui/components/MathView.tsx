@@ -6,13 +6,14 @@ import { StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import type { ShouldStartLoadRequest } from 'react-native-webview/lib/WebViewTypes';
 import { buildDocument, parseHeightMessage } from '../math/document';
+import { INTER_FAMILY } from '../math/interCss.generated';
 import { NativeMarkdown } from '../math/NativeMarkdown';
 import { usePreparedMath, type MathViewProps } from '../math/useMath';
 
 export type { MathViewProps };
 
-/** Inter when the system has it, else the platform's own sans serif. */
-const FONT_STACK = "Inter,-apple-system,system-ui,Roboto,'Segoe UI',sans-serif";
+/** The bundled Inter (inlined in the page), with the platform's sans serif only as a fallback. */
+const FONT_STACK = `${INTER_FAMILY},-apple-system,system-ui,Roboto,sans-serif`;
 
 /** The page itself loads as about:blank; anything else is a navigation and is refused. */
 export function isOwnPage(url: string): boolean {

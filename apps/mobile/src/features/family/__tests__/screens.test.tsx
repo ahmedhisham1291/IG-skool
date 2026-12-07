@@ -37,7 +37,7 @@ describe('FamilyHomeView', () => {
     await render(<FamilyHomeView {...props} state={{ status: 'ready', data: sampleKids }} />);
     expect(screen.getByText(words.home.summary(2, 12))).toBeTruthy();
     expect(screen.getByTestId('family-stats')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('kid-card-laila.h'));
+    await fireEvent.press(screen.getByTestId('kid-row-laila.h'));
     expect(props.onOpenKid).toHaveBeenCalledWith(laila.kid_id);
     await fireEvent.press(screen.getByRole('button', { name: words.home.manage }));
     expect(props.onManage).toHaveBeenCalled();

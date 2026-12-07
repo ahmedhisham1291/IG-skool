@@ -48,10 +48,19 @@ function OutlineBody({
   outline,
   onOpenLesson,
   onOpenSection,
-}: Omit<LearnViewProps, 'title' | 'state' | 'onRetry'> & { outline: Outline }) {
+  onRetry,
+}: Omit<LearnViewProps, 'title' | 'state'> & { outline: Outline }) {
   const words = strings.learn;
   if (outline.lessonCount === 0) {
-    return <EmptyState icon={BookOpen} title={words.empty.title} body={words.empty.body} />;
+    return (
+      <EmptyState
+        icon={BookOpen}
+        title={words.empty.title}
+        body={words.empty.body}
+        actionLabel={strings.kit.checkAgain}
+        onAction={onRetry}
+      />
+    );
   }
   const several = outline.subjects.length > 1;
   return (
@@ -90,7 +99,9 @@ export function LearnView({ title, state, onRetry, ...open }: LearnViewProps) {
           retrying={state.retrying}
         />
       ) : null}
-      {state.status === 'ready' ? <OutlineBody outline={state.data} {...open} /> : null}
+      {state.status === 'ready' ? (
+        <OutlineBody outline={state.data} onRetry={onRetry} {...open} />
+      ) : null}
     </Screen>
   );
 }

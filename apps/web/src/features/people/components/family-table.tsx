@@ -22,7 +22,7 @@ const columns = col.columns([
       row.original.current ? (
         <span className="font-medium text-ink">
           {personName(row.original)}{' '}
-          <span className="font-normal text-text-muted">· {t.family.you}</span>
+          <span className="font-normal text-text-muted">({t.family.you})</span>
         </span>
       ) : (
         <Link

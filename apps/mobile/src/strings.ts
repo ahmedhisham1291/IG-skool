@@ -28,6 +28,7 @@ export const strings = {
   kit: {
     back: 'Back',
     close: 'Close',
+    checkAgain: 'Check again',
     dismiss: 'Double tap to dismiss',
     loading: 'Loading',
     password: { show: 'Show password', hide: 'Hide password' },
@@ -176,7 +177,7 @@ export const strings = {
       title: 'New device',
       subtitle: 'Your account is open on another phone. A code from your parent moves it here.',
       howTitle: 'How to get the code',
-      howBody: 'Your parent opens IG Skool, picks your name and taps "Show device code".',
+      howBody: 'Your parent opens IG Skool, picks your name and taps “Code for a new device”.',
       code: 'Code from your parent',
       submit: 'Use this device',
       sendWhatsapp: "Send the code to my parent's WhatsApp",
@@ -231,9 +232,9 @@ export const strings = {
   assessments: {
     close: 'Close',
     questionOf: (n: number, total: number) => `Question ${n} of ${total}`,
-    marks: (n: number) => (n === 1 ? '1 mark' : `${n} marks`),
-    calculator: 'Calculator allowed',
-    noCalculator: 'No calculator',
+    /** "2 marks, no calculator": plain words, not a chain of middle dots. */
+    facts: (marks: number, calculator: boolean) =>
+      `${marks === 1 ? '1 mark' : `${marks} marks`}, ${calculator ? 'calculator allowed' : 'no calculator'}`,
     choices: 'Choices',
     choice: (label: string) => `Choice ${label}`,
     loadError: 'This did not load. Check your connection and try again.',
@@ -323,7 +324,8 @@ export const strings = {
       timeUp: 'Time is up',
       submittingTitle: 'Sending your answers',
       submittingBody: 'Keep the app open for a moment.',
-      submitFailed: 'Your answers are saved on this phone. Check your connection and send them.',
+      submitFailed:
+        'Your answers are saved on this phone. Send them again when you are back online.',
       retrySubmit: 'Send answers',
     },
     results: {
@@ -453,12 +455,13 @@ export const strings = {
     gradeArc: 'Average grade',
     sections: 'Sections',
     sectionSubtitle: (done: number, total: number, grade: string | null) =>
-      grade === null ? `${done} of ${total} done` : `${done} of ${total} done · grade ${grade}`,
+      grade === null ? `${done} of ${total} done` : `${done} of ${total} done, grade ${grade}`,
     sectionArc: (title: string) => `${title} lessons done`,
     attempts: 'Attempts',
     kind: { quiz: 'Quiz', exam: 'Exam' },
-    attemptOf: (n: number, max: number | null) =>
-      max === null ? `Attempt ${n}` : `Attempt ${n} of ${max}`,
+    attemptLine: (kind: string, n: number, max: number | null) =>
+      max === null ? `${kind}, attempt ${n}` : `${kind}, attempt ${n} of ${max}`,
+    reviewHint: 'Opens the answers and worked solutions',
     open: 'Open',
     late: 'Late',
     lateHint: 'Sent after the time limit, so it does not count.',
@@ -491,6 +494,9 @@ export const strings = {
       lessons: (done: number, total: number) => `${done} of ${total} lessons`,
       average: (pct: string) => `Average ${pct}`,
       noGrade: 'No grade yet',
+      /** "9 of 27 lessons, average 86%". */
+      line: (lessons: string, pct: string | null) =>
+        pct === null ? `${lessons}, no grade yet` : `${lessons}, average ${pct}`,
       arc: 'Lessons completed',
       open: (name: string) => `Open ${name}'s progress`,
     },
@@ -589,14 +595,6 @@ export const strings = {
         title: 'No lessons in this section',
         body: 'Lessons appear here when they are published.',
       },
-    },
-    attempt: {
-      quiz: 'Quiz',
-      exam: 'Exam',
-      number: (n: number, max: number | null) => (max ? `try ${n} of ${max}` : `try ${n}`),
-      inProgress: 'In progress',
-      expired: 'Time ran out',
-      review: (title: string) => `Review answers of ${title}`,
     },
     device: {
       title: 'Code for a new device',
@@ -723,6 +721,9 @@ export const strings = {
   },
   attachments: {
     kind: { pdf: 'PDF', image: 'Image', link: 'Link' },
+    /** "PDF, 1.2 MB, added 6 Dec" or "Link, added 5 Dec". */
+    meta: (kind: string, size: string | null, day: string) =>
+      size === null ? `${kind}, added ${day}` : `${kind}, ${size}, added ${day}`,
     hint: { file: 'Opens in the viewer', link: 'Opens in your browser' },
     opening: 'Opening…',
     openFailed: 'This file did not open. Try again.',
@@ -795,7 +796,7 @@ export const strings = {
       off: { title: 'Teacher mode is off', body: 'Use the web panel to see your classes for now.' },
       heading: 'Your classes',
       classSubtitle: (kids: number, grade: string | null) =>
-        `${kids === 1 ? '1 kid' : `${kids} kids`} · ${grade === null ? 'no grade yet' : `grade ${grade}`}`,
+        `${kids === 1 ? '1 kid' : `${kids} kids`}, ${grade === null ? 'no grade yet' : `grade ${grade}`}`,
       arc: (name: string) => `${name}, lessons done`,
     },
     summary: {
@@ -814,11 +815,11 @@ export const strings = {
       noKids: { title: 'No kids in this class yet', body: 'An admin adds kids to the class.' },
       noLessons: { title: 'No lessons yet', body: 'Lessons appear here once they are published.' },
       kidSubtitle: (done: number, total: number, grade: string | null) =>
-        grade === null ? `${done} of ${total} done` : `${done} of ${total} done · grade ${grade}`,
+        grade === null ? `${done} of ${total} done` : `${done} of ${total} done, grade ${grade}`,
       kidCount: (n: number) => (n === 1 ? '1 kid' : `${n} kids`),
       kidArc: (name: string) => `${name}, lessons done`,
       lessonSubtitle: (done: number, kids: number, grade: string | null) =>
-        grade === null ? `${done} of ${kids} done` : `${done} of ${kids} done · average ${grade}`,
+        grade === null ? `${done} of ${kids} done` : `${done} of ${kids} done, average ${grade}`,
       lessonArc: (title: string) => `${title}, kids done`,
       addFile: 'Add a file for this class',
     },

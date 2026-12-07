@@ -162,9 +162,8 @@ export function LessonScreen() {
       savedWatchedS={detail.watchedS}
     />
   ) : (
-    <VideoFrame>
-      <VideoLoading />
-    </VideoFrame>
+    // When the lesson fails, the page below says so once, with Retry; the frame stays quiet.
+    <VideoFrame>{state.status === 'error' ? null : <VideoLoading />}</VideoFrame>
   );
 
   return (

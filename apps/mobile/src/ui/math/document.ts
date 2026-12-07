@@ -1,7 +1,8 @@
 // The page MathView shows: rendered content, the bundled KaTeX style sheet and one fixed script
-// that reports the page height. A Content-Security-Policy allows nothing else: no network, no
+// that reports the page height. Inter is bundled too, so the words around the maths match the app. A Content-Security-Policy allows nothing else: no network, no
 // other script (the script is allowed by its hash), fonts and images only from data URIs.
 import { colors } from '../theme';
+import { INTER_CSS } from './interCss.generated';
 import { KATEX_CSS } from './katexCss.generated';
 
 export interface MathTextStyle {
@@ -72,7 +73,7 @@ export function buildDocument(body: string, style: MathTextStyle): string {
     '<!DOCTYPE html><html><head><meta charset="utf-8">',
     `<meta http-equiv="Content-Security-Policy" content="${csp}">`,
     '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">',
-    `<style>${KATEX_CSS}</style>`,
+    `<style>${INTER_CSS}${KATEX_CSS}</style>`,
     '<style>html,body{margin:0;padding:0;background:transparent;-webkit-user-select:none;user-select:none}',
     `${contentCss('body', style)}</style>`,
     `</head><body>${body}<script>${HEIGHT_SCRIPT}</script></body></html>`,

@@ -40,7 +40,7 @@ function TeacherClassesScreen({ state }: { state: TeacherClassesState }) {
                     {c.name}
                   </span>
                   <span className="truncate text-text-muted type-body">
-                    {c.subjectTitle} · {t.students(c.kidCount)}
+                    {c.subjectTitle}, {t.students(c.kidCount)}
                   </span>
                 </div>
                 <Figure

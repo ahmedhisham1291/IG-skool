@@ -1,6 +1,6 @@
 // The learn screens in the development gallery, with mock data only. The player is mocked: a
 // still frame with the username and the toolbar, since expo-video needs a device.
-import { Clock, VideoOff } from 'lucide-react-native';
+import { Clock } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { AttachmentsView, attachmentSamples } from '@/features/attachments';
 import { formatClock } from '@/lib/format';
@@ -226,11 +226,7 @@ export const learnGallery: GalleryEntry[] = [
     render: () =>
       lesson('notes', {
         state: failed,
-        video: (
-          <VideoFrame>
-            <VideoMessage icon={VideoOff} message={strings.learn.video.failed} onRetry={noop} />
-          </VideoFrame>
-        ),
+        video: <VideoFrame>{null}</VideoFrame>,
       }),
   },
   {

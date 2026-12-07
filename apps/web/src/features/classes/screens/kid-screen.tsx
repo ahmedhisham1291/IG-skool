@@ -153,7 +153,7 @@ function KidScreen({ detail }: { detail: KidDetail }) {
           </Link>
         }
         title={name}
-        description={`${k.username(kid.username)} · ${info.subjectTitle}`}
+        description={`${k.username(kid.username)}, ${info.subjectTitle}`}
       />
       <StatRow>
         <Stat

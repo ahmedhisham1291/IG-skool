@@ -58,11 +58,11 @@ describe('summary', () => {
     expect(nextCursor([row()], 2)).toBeUndefined();
   });
 
-  it('reads an attempt as kind, time and try', () => {
-    const text = attemptSubtitle(row());
-    expect(text.startsWith('Exam · 2 Dec, ')).toBe(true);
-    expect(text.endsWith(' · Attempt 1 of 2')).toBe(true);
-    expect(attemptSubtitle(row({ kind: 'quiz', attempt_number: 3 }))).toMatch(/Attempt 3$/);
+  it('reads an attempt as two short lines: kind and try, then the time', () => {
+    const [what, when] = attemptSubtitle(row());
+    expect(what).toBe('Exam, attempt 1 of 2');
+    expect(when.startsWith('2 Dec, ')).toBe(true);
+    expect(attemptSubtitle(row({ kind: 'quiz', attempt_number: 3 }))[0]).toBe('Quiz, attempt 3');
   });
 });
 
