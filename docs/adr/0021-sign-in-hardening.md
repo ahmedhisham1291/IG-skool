@@ -1,4 +1,4 @@
-# 0020 Sign-in hardening: Turnstile through a panel page, locks in Auth hooks
+# 0021 Sign-in hardening: Turnstile through a panel page, locks in Auth hooks
 
 - Status: accepted
 - Date: 2026-12-07
