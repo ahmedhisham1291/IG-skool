@@ -1,0 +1,299 @@
+// The real NotifyStore on supabase-js with the service role. The weekly numbers come from the
+// W13 views (v_lesson_progress, v_attempt_history; docs/adr/0008), read for the given kids only
+// and parsed with the shared row schemas.
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { attemptHistoryRow, lessonProgressRow } from '@ig-skool/shared';
+import type {
+  EventContext,
+  KidRef,
+  KidWeekData,
+  NewNotification,
+  NotificationEvent,
+  NotifyStore,
+  PushTicketRow,
+  PushTokenRow,
+  Recipient,
+  StoredNotification,
+} from './notify_ports.ts';
+
+/** Ids per `in (...)` filter, to keep request URLs short. */
+const IN_CHUNK = 150;
+
+type Result<T> = { data: T; error: { message: string } | null };
+
+function check<T>(result: Result<T>, what: string): T {
+  if (result.error) throw new Error(`${what}: ${result.error.message}`);
+  return result.data;
+}
+
+function chunks<T>(items: T[], size = IN_CHUNK): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
+}
+
+function num(value: unknown): number | null {
+  return value === null || value === undefined ? null : Number(value);
+}
+
+const lessonRow = lessonProgressRow.pick({ kid_id: true, best_exam_pct: true, completed_at: true });
+const examRow = attemptHistoryRow.pick({ kid_id: true, percent: true });
+
+export class SupabaseNotifyStore implements NotifyStore {
+  constructor(private readonly db: SupabaseClient) {}
+
+  async claimEvents(limit: number): Promise<NotificationEvent[]> {
+    const res = await this.db.rpc('claim_notification_events', { p_limit: limit });
+    return (check(res, 'claim_notification_events') ?? []) as NotificationEvent[];
+  }
+
+  async eventContext(event: NotificationEvent): Promise<EventContext | null> {
+    if (event.kind === 'lesson_published') {
+      const res = await this.db
+        .from('lessons')
+        .select('id, title')
+        .eq('id', event.entity_id)
+        .maybeSingle();
+      const row = check(res, 'lessons.select') as { id: string; title: string } | null;
+      return row ? { kind: event.kind, lesson_id: row.id, lesson_title: row.title } : null;
+    }
+    if (event.kind === 'attachment_added') {
+      const res = await this.db
+        .from('attachments')
+        .select('id, lesson_id, lessons(title)')
+        .eq('id', event.entity_id)
+        .maybeSingle();
+      const row = check(res, 'attachments.select') as {
+        id: string;
+        lesson_id: string | null;
+        lessons: { title: string } | null;
+      } | null;
+      if (!row?.lesson_id || !row.lessons) return null;
+      return {
+        kind: event.kind,
+        attachment_id: row.id,
+        lesson_id: row.lesson_id,
+        lesson_title: row.lessons.title,
+      };
+    }
+    const res = await this.db
+      .from('attempts')
+      .select('id, score, max_score, assessments(title, lesson_id)')
+      .eq('id', event.entity_id)
+      .maybeSingle();
+    const row = check(res, 'attempts.select') as {
+      id: string;
+      score: unknown;
+      max_score: unknown;
+      assessments: { title: string; lesson_id: string | null } | null;
+    } | null;
+    if (!row?.assessments) return null;
+    return {
+      kind: 'exam_result',
+      attempt_id: row.id,
+      lesson_id: row.assessments.lesson_id,
+      exam_title: row.assessments.title,
+      score: num(row.score),
+      max_score: num(row.max_score),
+    };
+  }
+
+  async audience(event: NotificationEvent): Promise<Recipient[]> {
+    const res = await this.db.rpc('notification_audience', {
+      p_kind: event.kind,
+      p_entity: event.entity_id,
+    });
+    return (check(res, 'notification_audience') ?? []) as Recipient[];
+  }
+
+  async insertNotifications(rows: NewNotification[]): Promise<StoredNotification[]> {
+    const out: StoredNotification[] = [];
+    for (const part of chunks(rows, 500)) {
+      const res = await this.db
+        .from('notifications')
+        .upsert(part, { onConflict: 'user_id,dedupe_key', ignoreDuplicates: true })
+        .select('id, user_id, kind, title, body, data, dedupe_key');
+      out.push(...((check(res, 'notifications.insert') ?? []) as StoredNotification[]));
+    }
+    return out;
+  }
+
+  async pushAllowed(userIds: string[]): Promise<Set<string>> {
+    const off = new Set<string>();
+    for (const part of chunks(userIds)) {
+      const res = await this.db
+        .from('notification_prefs')
+        .select('user_id')
+        .in('user_id', part)
+        .eq('push', false);
+      for (const r of (check(res, 'notification_prefs.select') ?? []) as { user_id: string }[])
+        off.add(r.user_id);
+    }
+    return new Set(userIds.filter((id) => !off.has(id)));
+  }
+
+  async pushTokens(userIds: string[]): Promise<PushTokenRow[]> {
+    const out: PushTokenRow[] = [];
+    for (const part of chunks(userIds)) {
+      const res = await this.db.from('push_tokens').select('user_id, token').in('user_id', part);
+      out.push(...((check(res, 'push_tokens.select') ?? []) as PushTokenRow[]));
+    }
+    return out;
+  }
+
+  async removeTokens(tokens: string[]): Promise<number> {
+    let count = 0;
+    for (const part of chunks(tokens)) {
+      const res = await this.db.from('push_tokens').delete().in('token', part).select('token');
+      count += (check(res, 'push_tokens.delete') ?? []).length;
+    }
+    return count;
+  }
+
+  async saveTickets(rows: Omit<PushTicketRow, 'created_at'>[]): Promise<void> {
+    const res = await this.db.from('push_tickets').upsert(rows, { ignoreDuplicates: true });
+    check(res, 'push_tickets.insert');
+  }
+
+  async dueTickets(before: Date, limit: number): Promise<PushTicketRow[]> {
+    const res = await this.db
+      .from('push_tickets')
+      .select('ticket_id, user_id, token, created_at')
+      .lte('created_at', before.toISOString())
+      .order('created_at')
+      .limit(limit);
+    return (check(res, 'push_tickets.select') ?? []) as PushTicketRow[];
+  }
+
+  async deleteTickets(ticketIds: string[]): Promise<void> {
+    for (const part of chunks(ticketIds))
+      check(
+        await this.db.from('push_tickets').delete().in('ticket_id', part),
+        'push_tickets.delete',
+      );
+  }
+
+  async finishEvent(id: string, error: string | null, giveUp: boolean): Promise<void> {
+    const done = error === null || giveUp;
+    const patch = done
+      ? { processed_at: new Date().toISOString(), last_error: error }
+      : { claimed_at: null, last_error: error };
+    check(await this.db.from('notification_events').update(patch).eq('id', id), 'events.update');
+  }
+
+  async pruneEvents(before: Date): Promise<void> {
+    const res = await this.db
+      .from('notification_events')
+      .delete()
+      .lt('processed_at', before.toISOString());
+    check(res, 'events.prune');
+  }
+
+  async weeklyCandidates(weekEnding: string, limit: number): Promise<string[]> {
+    const res = await this.db.rpc('weekly_report_candidates', {
+      p_week: weekEnding,
+      p_limit: limit,
+    });
+    return ((check(res, 'weekly_report_candidates') ?? []) as { parent_id: string }[]).map(
+      (r) => r.parent_id,
+    );
+  }
+
+  async claimWeekly(parentId: string, weekEnding: string, kids: number): Promise<boolean> {
+    const res = await this.db
+      .from('weekly_reports')
+      .upsert(
+        { parent_id: parentId, week_ending: weekEnding, kids },
+        { onConflict: 'parent_id,week_ending', ignoreDuplicates: true },
+      )
+      .select('parent_id');
+    return (check(res, 'weekly_reports.insert') ?? []).length > 0;
+  }
+
+  async releaseWeekly(parentId: string, weekEnding: string): Promise<void> {
+    const res = await this.db
+      .from('weekly_reports')
+      .delete()
+      .eq('parent_id', parentId)
+      .eq('week_ending', weekEnding);
+    check(res, 'weekly_reports.delete');
+  }
+
+  async parentEmail(parentId: string): Promise<string | null> {
+    const { data, error } = await this.db.auth.admin.getUserById(parentId);
+    if (error) throw new Error(`auth.getUser: ${error.message}`);
+    return data.user?.email ?? null;
+  }
+
+  async activeKids(parentId: string): Promise<KidRef[]> {
+    const res = await this.db
+      .from('profiles')
+      .select('id, display_name')
+      .eq('parent_id', parentId)
+      .eq('role', 'kid')
+      .is('deactivated_at', null)
+      .order('created_at');
+    const rows = (check(res, 'profiles.kids') ?? []) as {
+      id: string;
+      display_name: string | null;
+    }[];
+    return rows.map((r) => ({ id: r.id, first_name: r.display_name }));
+  }
+
+  async kidWeek(kidIds: string[], since: Date, until: Date): Promise<KidWeekData[]> {
+    const lessons =
+      check(
+        await this.db
+          .from('v_lesson_progress')
+          .select('kid_id, best_exam_pct, completed_at')
+          .in('kid_id', kidIds),
+        'v_lesson_progress.select',
+      ) ?? [];
+    const exams =
+      check(
+        await this.db
+          .from('v_attempt_history')
+          .select('kid_id, percent')
+          .in('kid_id', kidIds)
+          .eq('kind', 'exam')
+          .eq('counts_for_grade', true)
+          .gte('submitted_at', since.toISOString())
+          .lt('submitted_at', until.toISOString()),
+        'v_attempt_history.select',
+      ) ?? [];
+    const out = new Map<string, KidWeekData & { grades: number[] }>(
+      kidIds.map((id) => [
+        id,
+        {
+          kid_id: id,
+          lessons_total: 0,
+          lessons_completed: 0,
+          avg_grade_pct: null,
+          lessons_completed_week: 0,
+          exam_pcts_week: [],
+          grades: [],
+        },
+      ]),
+    );
+    for (const raw of lessons as Record<string, unknown>[]) {
+      const row = lessonRow.parse({ ...raw, best_exam_pct: num(raw.best_exam_pct) });
+      const kid = out.get(row.kid_id);
+      if (!kid) continue;
+      kid.lessons_total++;
+      if (row.best_exam_pct !== null) kid.grades.push(row.best_exam_pct);
+      if (row.completed_at) {
+        kid.lessons_completed++;
+        const at = Date.parse(row.completed_at);
+        if (at >= since.getTime() && at < until.getTime()) kid.lessons_completed_week++;
+      }
+    }
+    for (const raw of exams as Record<string, unknown>[]) {
+      const row = examRow.parse({ ...raw, percent: num(raw.percent) });
+      if (row.percent !== null) out.get(row.kid_id)?.exam_pcts_week.push(row.percent);
+    }
+    return [...out.values()].map(({ grades, ...kid }) => ({
+      ...kid,
+      avg_grade_pct: grades.length ? grades.reduce((a, b) => a + b, 0) / grades.length : null,
+    }));
+  }
+}

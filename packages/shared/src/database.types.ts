@@ -703,6 +703,39 @@ export type Database = {
           },
         ];
       };
+      notification_events: {
+        Row: {
+          claimed_at: string | null;
+          created_at: string;
+          entity_id: string;
+          id: string;
+          kind: string;
+          last_error: string | null;
+          processed_at: string | null;
+          tries: number;
+        };
+        Insert: {
+          claimed_at?: string | null;
+          created_at?: string;
+          entity_id: string;
+          id?: string;
+          kind: string;
+          last_error?: string | null;
+          processed_at?: string | null;
+          tries?: number;
+        };
+        Update: {
+          claimed_at?: string | null;
+          created_at?: string;
+          entity_id?: string;
+          id?: string;
+          kind?: string;
+          last_error?: string | null;
+          processed_at?: string | null;
+          tries?: number;
+        };
+        Relationships: [];
+      };
       notification_prefs: {
         Row: {
           push: boolean;
@@ -737,6 +770,7 @@ export type Database = {
           body: string;
           created_at: string;
           data: Json;
+          dedupe_key: string | null;
           id: string;
           kind: string;
           read_at: string | null;
@@ -747,6 +781,7 @@ export type Database = {
           body?: string;
           created_at?: string;
           data?: Json;
+          dedupe_key?: string | null;
           id?: string;
           kind: string;
           read_at?: string | null;
@@ -757,6 +792,7 @@ export type Database = {
           body?: string;
           created_at?: string;
           data?: Json;
+          dedupe_key?: string | null;
           id?: string;
           kind?: string;
           read_at?: string | null;
@@ -841,6 +877,35 @@ export type Database = {
           {
             foreignKeyName: 'profiles_parent_id_fkey';
             columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      push_tickets: {
+        Row: {
+          created_at: string;
+          ticket_id: string;
+          token: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          ticket_id: string;
+          token: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          ticket_id?: string;
+          token?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'push_tickets_user_id_fkey';
+            columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
@@ -1092,6 +1157,35 @@ export type Database = {
           },
         ];
       };
+      weekly_reports: {
+        Row: {
+          kids: number;
+          parent_id: string;
+          sent_at: string;
+          week_ending: string;
+        };
+        Insert: {
+          kids?: number;
+          parent_id: string;
+          sent_at?: string;
+          week_ending: string;
+        };
+        Update: {
+          kids?: number;
+          parent_id?: string;
+          sent_at?: string;
+          week_ending?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'weekly_reports_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Views: {
       v_attempt_history: {
@@ -1189,6 +1283,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      assert_strong_user: {
+        Args: never;
+        Returns: string;
+      };
       can_access_lesson: {
         Args: {
           lesson: string;
@@ -1216,6 +1314,12 @@ export type Database = {
         };
         Returns: boolean;
       };
+      claim_notification_events: {
+        Args: {
+          p_limit?: number;
+        };
+        Returns: Database['public']['Tables']['notification_events']['Row'][];
+      };
       class_lesson_progress: {
         Args: {
           p_class: string;
@@ -1226,11 +1330,22 @@ export type Database = {
         Args: never;
         Returns: Database['public']['Enums']['app_role'];
       };
+      dispatch_notifications_if_due: {
+        Args: never;
+        Returns: number;
+      };
       in_class: {
         Args: {
           class: string;
         };
         Returns: boolean;
+      };
+      invoke_scheduled_function: {
+        Args: {
+          p_body?: Json;
+          p_name: string;
+        };
+        Returns: number;
       };
       is_admin: {
         Args: never;
@@ -1297,6 +1412,53 @@ export type Database = {
         };
         Returns: boolean;
       };
+      mark_notifications_read: {
+        Args: {
+          p_ids?: string[];
+        };
+        Returns: number;
+      };
+      my_notification_prefs: {
+        Args: never;
+        Returns: {
+          push: boolean;
+          weekly_email: boolean;
+        }[];
+      };
+      my_notifications: {
+        Args: {
+          p_before?: string;
+          p_limit?: number;
+        };
+        Returns: {
+          body: string;
+          created_at: string;
+          data: Json;
+          id: string;
+          kind: string;
+          read_at: string;
+          title: string;
+        }[];
+      };
+      notification_audience: {
+        Args: {
+          p_entity: string;
+          p_kind: string;
+        };
+        Returns: {
+          kid_first_name: string;
+          kid_id: string;
+          recipient: string;
+          user_id: string;
+        }[];
+      };
+      raise_notification_event: {
+        Args: {
+          p_entity: string;
+          p_kind: string;
+        };
+        Returns: undefined;
+      };
       record_lesson_progress: {
         Args: {
           p_completed_at?: string;
@@ -1307,6 +1469,13 @@ export type Database = {
           p_watched_s?: number;
         };
         Returns: Database['public']['Tables']['lesson_progress']['Row'];
+      };
+      register_push_token: {
+        Args: {
+          p_platform: Database['public']['Enums']['push_platform'];
+          p_token: string;
+        };
+        Returns: undefined;
       };
       revoke_sessions: {
         Args: {
@@ -1323,6 +1492,16 @@ export type Database = {
         };
         Returns: Database['public']['Tables']['attempts']['Row'];
       };
+      set_notification_prefs: {
+        Args: {
+          p_push?: boolean;
+          p_weekly_email?: boolean;
+        };
+        Returns: {
+          push: boolean;
+          weekly_email: boolean;
+        }[];
+      };
       strong_session: {
         Args: never;
         Returns: boolean;
@@ -1338,6 +1517,25 @@ export type Database = {
           kid: string;
         };
         Returns: boolean;
+      };
+      unread_notification_count: {
+        Args: never;
+        Returns: number;
+      };
+      unregister_push_token: {
+        Args: {
+          p_token: string;
+        };
+        Returns: boolean;
+      };
+      weekly_report_candidates: {
+        Args: {
+          p_limit?: number;
+          p_week: string;
+        };
+        Returns: {
+          parent_id: string;
+        }[];
       };
     };
     Enums: {

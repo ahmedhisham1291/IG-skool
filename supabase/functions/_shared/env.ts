@@ -30,6 +30,10 @@ export interface MuxEnv {
   webhookSecret: string;
 }
 
+export interface ExpoPushEnv {
+  accessToken: string;
+}
+
 export interface FunctionsEnv {
   supabaseUrl: string;
   anonKey: string;
@@ -38,6 +42,10 @@ export interface FunctionsEnv {
   twilio: TwilioEnv | null;
   /** Null while the Resend key or sender is missing: emails are then not sent. */
   resend: ResendEnv | null;
+  /** Null while EXPO_ACCESS_TOKEN is missing: pushes are then not sent (inbox rows still are). */
+  expoPush: ExpoPushEnv | null;
+  /** Null while CRON_SECRET is missing: the scheduled functions then refuse every call. */
+  cronSecret: string | null;
   appName: string;
   /** Null while any Mux variable is missing: uploads and playback then answer not_configured. */
   mux: MuxEnv | null;
@@ -68,6 +76,8 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
     serviceRoleKey: result.data.SUPABASE_SERVICE_ROLE_KEY,
     twilio,
     resend,
+    expoPush: serviceConfig({ accessToken: raw.EXPO_ACCESS_TOKEN }),
+    cronSecret: presentValue(raw.CRON_SECRET) ?? null,
     appName: presentValue(raw.APP_NAME) ?? 'IG Skool',
     mux: serviceConfig({
       tokenId: raw.MUX_TOKEN_ID,

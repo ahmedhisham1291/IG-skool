@@ -68,7 +68,7 @@ export function errorResponse(error: unknown): Response {
   return json(error instanceof AppError ? error.status : 500, toErrorBody(error));
 }
 
-async function readJson(req: Request): Promise<unknown> {
+export async function readJson(req: Request): Promise<unknown> {
   const declared = Number(req.headers.get('content-length') ?? '0');
   if (declared > MAX_BODY_BYTES) throw new AppError('bad_request', 'The body is too large.');
   const bytes = new Uint8Array(await req.arrayBuffer());
