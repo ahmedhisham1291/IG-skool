@@ -6,6 +6,7 @@ import { loadEnv } from './env.ts';
 import { createLogger, reporterFromEnv } from './monitoring.ts';
 import type { Deps, Logger } from './handler.ts';
 import { SupabaseLearningStore } from './supabase_learning.ts';
+import { SupabaseSessionMinter } from './supabase_sessions.ts';
 import {
   serviceClient,
   SupabaseAuthAdmin,
@@ -31,9 +32,11 @@ export function liveDeps(): Deps {
     learning: new SupabaseLearningStore(db),
     auth: new SupabaseAuthAdmin(db),
     verifyToken: tokenVerifier(db),
+    sessions: new SupabaseSessionMinter(db, env.supabaseUrl, env.anonKey),
     codeSender: codeSenderFromEnv(env.twilio),
     captcha: captchaFromEnv(env.turnstile),
     email: emailSenderFromEnv(env.resend),
+    // The key of the kid code hashes is derived from it (codes.ts); it is never stored.
     codeSecret: env.serviceRoleKey,
     appName: env.appName,
     now: () => new Date(),

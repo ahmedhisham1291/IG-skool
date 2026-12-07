@@ -1,5 +1,5 @@
 -- Local seed data only: never run against production.
--- One demo user per role (password for all: demo-demo-demo), and invented content:
+-- One demo user per role (password for the adults: demo-demo-demo), and invented content:
 -- subject Mathematics, one section, three lessons, a quiz and an exam on the first lesson.
 --
 --   admin    admin@example.com                  00000000-0000-4000-8000-000000000001
@@ -9,7 +9,8 @@
 --   kid      username demo_kid (first name Sam) 00000000-0000-4000-8000-000000000005
 --
 -- Adults have no second step enrolled yet, so their sessions stay aal1 until they enrol.
--- The kid's session is weak until register-session stores it in kid_sessions.
+-- The kid has no password (the auth user guard drops it): sign in with a code from the demo
+-- parent's app (device-code, then kid-sign-in).
 
 insert into auth.users (
   instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,

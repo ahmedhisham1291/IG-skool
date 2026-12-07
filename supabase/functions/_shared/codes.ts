@@ -1,21 +1,27 @@
-// One-time codes for a kid on a new device, and phone number masking.
+// One-time kid sign-in codes (adr 0022), constant-time comparison, and phone number masking.
 
-export const CODE_TTL_MS = 10 * 60 * 1000;
-export const CODE_MAX_TRIES = 5;
-/** Sends of a code per kid (device-code) or per parent number (WhatsApp). */
+/** Codes made by device-code per kid. */
 export const CODE_SEND_LIMITS = [
   { max: 3, windowS: 15 * 60 },
   { max: 10, windowS: 24 * 60 * 60 },
 ] as const;
 
-/** A uniformly random 6-digit code, from the platform's secure random source. */
-export function generateCode(): string {
+const KID_CODE_SPACE = 100_000_000;
+
+/**
+ * A uniformly random 8-digit kid code from the platform's secure random source. Values at or
+ * above the largest multiple of 10^8 below 2^32 are drawn again, so no code is more likely.
+ * `random` is for tests of the bounds.
+ */
+export function generateKidCode(
+  random: (buf: Uint32Array) => void = (buf) => crypto.getRandomValues(buf),
+): string {
   const buf = new Uint32Array(1);
-  const limit = Math.floor(0x100000000 / 1_000_000) * 1_000_000;
+  const limit = Math.floor(0x100000000 / KID_CODE_SPACE) * KID_CODE_SPACE;
   for (;;) {
-    crypto.getRandomValues(buf);
+    random(buf);
     const n = buf[0] ?? 0;
-    if (n < limit) return String(n % 1_000_000).padStart(6, '0');
+    if (n < limit) return String(n % KID_CODE_SPACE).padStart(8, '0');
   }
 }
 
@@ -23,20 +29,23 @@ function toHex(bytes: ArrayBuffer): string {
   return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+async function hmac(key: BufferSource, message: string): Promise<ArrayBuffer> {
+  const k = await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: 'SHA-256' }, false, [
+    'sign',
+  ]);
+  return crypto.subtle.sign('HMAC', k, new TextEncoder().encode(message));
+}
+
 /**
- * HMAC-SHA-256 of the code, keyed by a server secret and bound to the kid. Only this hash is
- * stored: a plain hash of 6 digits could be reversed by trying all million codes.
+ * The stored form of a kid code: HMAC-SHA-256 keyed by a key derived from a server secret the
+ * functions already hold (the service role key), never stored in the database. It is the same
+ * for the same code, so a code can be found by itself; without the key the 10^8 codes cannot be
+ * tried against a leaked table. When the secret rotates, live codes (10 minutes at most) stop
+ * working and the parent makes a new one.
  */
-export async function hashCode(code: string, kidId: string, secret: string): Promise<string> {
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    'raw',
-    enc.encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign'],
-  );
-  return toHex(await crypto.subtle.sign('HMAC', key, enc.encode(`device-code:${kidId}:${code}`)));
+export async function kidCodeHash(code: string, secret: string): Promise<string> {
+  const key = await hmac(new TextEncoder().encode(secret), 'ig-skool kid code key v1');
+  return toHex(await hmac(key, `kid-code:v1:${code}`));
 }
 
 /** Compares two strings in time that does not depend on where they differ. */

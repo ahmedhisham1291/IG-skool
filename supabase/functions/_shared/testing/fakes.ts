@@ -7,19 +7,33 @@ import { MockCodeSender } from '../code_sender.ts';
 import { deviceKey } from '../codes.ts';
 import { MockEmailSender } from '../email.ts';
 import { createHandler, type Deps, type FunctionSpec } from '../handler.ts';
+import { FakeSessions } from './fake_sessions.ts';
 import { FakeLearning } from './fake_learning.ts';
 import type {
   AuditEntry,
   AuthAdmin,
   Consent,
-  DeviceCode,
   Factor,
+  KidCodeMatch,
   KidSession,
+  KidSignInRecord,
   NewAuthUser,
   Profile,
   Store,
   TokenClaims,
 } from '../ports.ts';
+
+/** A row of device_codes. */
+export interface FakeCode {
+  id: string;
+  kid_id: string;
+  created_by: string;
+  code_hash: string;
+  expires_at: string;
+  used_at: string | null;
+}
+
+const CODE_TTL_MS = 10 * 60 * 1000;
 
 export const IDS = {
   admin: '10000000-0000-4000-8000-000000000001',
@@ -49,18 +63,21 @@ function newId(): string {
 export class FakeWorld implements Store, AuthAdmin {
   profiles = new Map<string, Profile>();
   emails = new Map<string, string>();
-  passwords = new Map<string, string>();
   appMetadata = new Map<string, Record<string, string>>();
   factors = new Map<string, Factor[]>();
   consents: Consent[] = [];
   kidSessions = new Map<string, KidSession>();
-  codes: DeviceCode[] = [];
+  codes: FakeCode[] = [];
+  /** notification_events raised: kind and entity. */
+  events: { kind: string; entity_id: string }[] = [];
   auditLog: AuditEntry[] = [];
   revoked: { userId: string; keep: string | null }[] = [];
   /** Sessions signed out or revoked: their tokens still verify, but the guard refuses them. */
   endedSessions = new Set<string>();
   purgedAuthAudit: string[] = [];
   invited: string[] = [];
+  /** What createUser was given, as Auth would receive it. */
+  created: NewAuthUser[] = [];
   rateCounts = new Map<string, number>();
   /** Set to make check_rate_limit refuse every call. */
   rateLimitsExhausted = false;
@@ -142,46 +159,71 @@ export class FakeWorld implements Store, AuthAdmin {
     this.kidSessions.set(session.kid_id, { ...session });
     return Promise.resolve();
   }
-  latestCode(kidId: string) {
-    const rows = this.codes.filter((c) => c.kid_id === kidId);
-    const row = rows[rows.length - 1];
-    return Promise.resolve(row ? { ...row } : null);
-  }
-  expireCodes(kidId: string, now: Date) {
-    for (const c of this.codes) {
-      if (c.kid_id === kidId && !c.used_at && new Date(c.expires_at) > now)
-        c.expires_at = now.toISOString();
-    }
+  deleteKidSession(kidId: string) {
+    this.kidSessions.delete(kidId);
     return Promise.resolve();
   }
-  insertCode(code: Omit<DeviceCode, 'id' | 'attempts' | 'used_at' | 'created_at'>) {
-    const row: DeviceCode = {
-      ...code,
-      id: newId(),
-      attempts: 0,
-      used_at: null,
-      created_at: this.clock.toISOString(),
-    };
-    this.codes.push(row);
-    return Promise.resolve({ ...row });
-  }
-  claimCodeTry(id: string, max: number) {
-    const row = this.codes.find((c) => c.id === id);
-    if (!row || row.used_at || new Date(row.expires_at) <= this.clock || row.attempts >= max)
+  issueCode(kidId: string, parentId: string, codeHash: string) {
+    const now = this.clock.getTime();
+    this.codes = this.codes.filter(
+      (c) => !(c.kid_id === kidId && !c.used_at) && Date.parse(c.expires_at) >= now - 86_400_000,
+    );
+    if (this.codes.some((c) => !c.used_at && c.code_hash === codeHash)) {
       return Promise.resolve(null);
-    row.attempts++;
-    return Promise.resolve(row.attempts);
+    }
+    const expires_at = new Date(now + CODE_TTL_MS).toISOString();
+    this.codes.push({
+      id: newId(),
+      kid_id: kidId,
+      created_by: parentId,
+      code_hash: codeHash,
+      expires_at,
+      used_at: null,
+    });
+    return Promise.resolve(expires_at);
   }
-  useCode(id: string, now: Date) {
-    const row = this.codes.find((c) => c.id === id);
-    if (!row || row.used_at) return Promise.resolve(false);
-    row.used_at = now.toISOString();
+  /** The kid and the parent are active, as find_kid_code() and complete_kid_sign_in() check. */
+  private familyActive(kidId: string): Profile | null {
+    const kid = this.profiles.get(kidId);
+    const parent = kid?.parent_id ? this.profiles.get(kid.parent_id) : undefined;
+    if (!kid || kid.role !== 'kid' || kid.deactivated_at) return null;
+    if (!parent || parent.role !== 'parent' || parent.deactivated_at) return null;
+    return kid;
+  }
+  private live(c: FakeCode): boolean {
+    return !c.used_at && Date.parse(c.expires_at) > this.clock.getTime();
+  }
+  findKidCode(codeHash: string): Promise<KidCodeMatch | null> {
+    const row = this.codes.find((c) => c.code_hash === codeHash && this.live(c));
+    const kid = row ? this.familyActive(row.kid_id) : null;
+    if (!row || !kid || kid.parent_id !== row.created_by) return Promise.resolve(null);
+    return Promise.resolve({
+      code_id: row.id,
+      kid_id: kid.id,
+      kid_first_name: kid.display_name,
+      parent_id: row.created_by,
+    });
+  }
+  completeKidSignIn(r: KidSignInRecord) {
+    const row = this.codes.find((c) => c.id === r.codeId && c.kid_id === r.kidId);
+    if (!row || !this.live(row) || !this.familyActive(r.kidId)) return Promise.resolve(false);
+    row.used_at = this.clock.toISOString();
+    this.kidSessions.set(r.kidId, {
+      kid_id: r.kidId,
+      device_id: r.deviceId,
+      session_id: r.sessionId,
+      started_at: this.clock.toISOString(),
+    });
+    this.events.push({ kind: 'kid_signed_in', entity_id: r.codeId });
     return Promise.resolve(true);
   }
   rateLimit(key: string, max: number) {
     const count = (this.rateCounts.get(key) ?? 0) + 1;
     this.rateCounts.set(key, count);
     return Promise.resolve(!this.rateLimitsExhausted && count <= max);
+  }
+  rateLimitCount(key: string) {
+    return Promise.resolve(this.rateCounts.get(key) ?? 0);
   }
   audit(entry: AuditEntry) {
     this.auditLog.push(entry);
@@ -202,10 +244,10 @@ export class FakeWorld implements Store, AuthAdmin {
   // AuthAdmin
   createUser(user: NewAuthUser) {
     if ([...this.emails.values()].includes(user.email)) return Promise.resolve(null);
+    this.created.push({ ...user });
     const id = newId();
     const m = user.appMetadata;
     this.emails.set(id, user.email);
-    this.passwords.set(id, user.password);
     this.appMetadata.set(id, { ...m });
     this.profiles.set(id, {
       id,
@@ -232,10 +274,8 @@ export class FakeWorld implements Store, AuthAdmin {
     });
     return Promise.resolve({ id });
   }
-  updateUser(id: string, patch: { password?: string; appMetadata?: Record<string, string> }) {
-    if (patch.password !== undefined) this.passwords.set(id, patch.password);
-    if (patch.appMetadata)
-      this.appMetadata.set(id, { ...this.appMetadata.get(id), ...patch.appMetadata });
+  updateUser(id: string, patch: { appMetadata: Record<string, string> }) {
+    this.appMetadata.set(id, { ...this.appMetadata.get(id), ...patch.appMetadata });
     return Promise.resolve();
   }
   deleteUser(id: string) {
@@ -268,6 +308,7 @@ export interface TestEnv {
   whatsapp: MockCodeSender;
   email: MockEmailSender;
   captcha: MockCaptchaVerifier;
+  sessions: FakeSessions;
   errors: { event: string; data?: Record<string, unknown> }[];
 }
 
@@ -280,11 +321,13 @@ export function setup(
   const email = new MockEmailSender();
   const captcha = new MockCaptchaVerifier();
   const errors: TestEnv['errors'] = [];
+  const sessions = new FakeSessions();
   const deps: Deps = {
     store: world,
     learning,
     auth: world,
     verifyToken: world.verifyToken,
+    sessions,
     codeSender: options.whatsapp === false ? null : whatsapp,
     captcha: options.captcha === true ? captcha : null,
     email: options.email === false ? null : email,
@@ -293,7 +336,7 @@ export function setup(
     now: () => new Date(world.clock),
     log: { error: (event, data) => errors.push({ event, data }) },
   };
-  return { world, learning, deps, whatsapp, email, captcha, errors };
+  return { world, learning, deps, whatsapp, email, captcha, sessions, errors };
 }
 
 export interface Answer {

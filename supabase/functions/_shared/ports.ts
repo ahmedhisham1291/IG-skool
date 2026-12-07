@@ -26,18 +26,19 @@ export interface KidSession {
   started_at: string;
 }
 
-export type CodeChannel = 'app' | 'whatsapp';
-
-export interface DeviceCode {
-  id: string;
+/** An unused, unexpired kid code whose kid and parent are active (find_kid_code() in SQL). */
+export interface KidCodeMatch {
+  code_id: string;
   kid_id: string;
-  created_by: string;
-  code_hash: string | null;
-  channel: CodeChannel;
-  expires_at: string;
-  attempts: number;
-  used_at: string | null;
-  created_at: string;
+  kid_first_name: string | null;
+  parent_id: string;
+}
+
+export interface KidSignInRecord {
+  codeId: string;
+  kidId: string;
+  deviceId: string;
+  sessionId: string;
 }
 
 export interface AuditEntry {
@@ -59,22 +60,24 @@ export interface Store {
   getKidSession(kidId: string): Promise<KidSession | null>;
   upsertKidSession(session: KidSession): Promise<void>;
 
-  latestCode(kidId: string): Promise<DeviceCode | null>;
-  /** Ends every unused, unexpired code of the kid, so only the newest one works. */
-  expireCodes(kidId: string, now: Date): Promise<void>;
-  insertCode(
-    code: Omit<DeviceCode, 'id' | 'attempts' | 'used_at' | 'created_at'>,
-  ): Promise<DeviceCode>;
+  deleteKidSession(kidId: string): Promise<void>;
+
   /**
-   * Takes one try of the code before it is checked, atomically, so parallel guesses each use one.
-   * Returns the tries used so far, or null when the code is used, expired or out of tries.
+   * issue_device_code(): replaces the kid's unused codes with this one. Returns the expiry, or
+   * null when another unused code has the same hash (make a new code and try again).
    */
-  claimCodeTry(id: string, max: number): Promise<number | null>;
-  /** Marks the code used. False when it was used meanwhile. */
-  useCode(id: string, now: Date): Promise<boolean>;
+  issueCode(kidId: string, parentId: string, codeHash: string): Promise<string | null>;
+  findKidCode(codeHash: string): Promise<KidCodeMatch | null>;
+  /**
+   * complete_kid_sign_in(): uses the code and registers the session in one transaction. False
+   * when the code was used meanwhile, expired, or its kid or parent is no longer active.
+   */
+  completeKidSignIn(record: KidSignInRecord): Promise<boolean>;
 
   /** check_rate_limit(): counts this call and returns true while within the limit. */
   rateLimit(key: string, max: number, windowS: number): Promise<boolean>;
+  /** rate_limit_count(): the count of a rateLimit key in its current window, not counting. */
+  rateLimitCount(key: string, windowS: number): Promise<number>;
   audit(entry: AuditEntry): Promise<void>;
   /** True while the session is live in auth.sessions (not signed out, revoked or timed out). */
   sessionActive(userId: string, sessionId: string): Promise<boolean>;
@@ -91,9 +94,9 @@ export interface Factor {
   phone: string | null;
 }
 
+/** A confirmed user without a password: kids never have one (adr 0022). */
 export interface NewAuthUser {
   email: string;
-  password: string;
   appMetadata: Record<string, string>;
 }
 
@@ -102,14 +105,25 @@ export interface AuthAdmin {
   createUser(user: NewAuthUser): Promise<{ id: string } | null>;
   /** Invites a user by email. Null when the email is taken. */
   inviteUser(email: string, displayName: string): Promise<{ id: string } | null>;
-  updateUser(
-    id: string,
-    patch: { password?: string; appMetadata?: Record<string, string> },
-  ): Promise<void>;
+  updateUser(id: string, patch: { appMetadata: Record<string, string> }): Promise<void>;
   deleteUser(id: string): Promise<void>;
   getEmail(id: string): Promise<string | null>;
   listFactors(userId: string): Promise<Factor[]>;
   deleteFactor(userId: string, factorId: string): Promise<void>;
+}
+
+export interface NewSession {
+  accessToken: string;
+  refreshToken: string;
+  sessionId: string;
+}
+
+/** Creates a session for an existing user from the server, and ends one (kid-sign-in). */
+export interface SessionMinter {
+  /** A new session of the user with this email. Throws when Auth refuses. */
+  create(email: string): Promise<NewSession>;
+  /** Signs this one session out. */
+  end(accessToken: string): Promise<void>;
 }
 
 /** Claims of a verified access token. */

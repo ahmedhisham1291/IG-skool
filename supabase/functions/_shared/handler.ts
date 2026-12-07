@@ -7,7 +7,7 @@ import type { EmailSender } from './email.ts';
 import { AppError, toErrorBody } from '@ig-skool/shared';
 import { authorize, bearerToken, type Caller, type GuardRule, resolveCaller } from './guard.ts';
 import type { LearningStore } from './learning_ports.ts';
-import type { AuthAdmin, Store, VerifyToken } from './ports.ts';
+import type { AuthAdmin, SessionMinter, Store, VerifyToken } from './ports.ts';
 import { enforceRateLimit, type Limit } from './rate_limit.ts';
 import { parseInput } from './validate.ts';
 import { safeFailure } from './log_safe.ts';
@@ -24,13 +24,15 @@ export interface Deps {
   learning: LearningStore;
   auth: AuthAdmin;
   verifyToken: VerifyToken;
+  /** Creates and ends sessions from the server (kid-sign-in). */
+  sessions: SessionMinter;
   /** Null while Twilio is not set up: WhatsApp codes are then not offered. */
   codeSender: CodeSender | null;
-  /** Null while Turnstile is not set up: code requests are then not bot-checked. */
+  /** Null while Turnstile is not set up: kid sign-ins are then not bot-checked. */
   captcha: CaptchaVerifier | null;
   /** Null while Resend is not set up: emails are then skipped. */
   email: EmailSender | null;
-  /** Server secret that keys the hashes of device codes. */
+  /** Server secret from which the key of the kid code hashes is derived. */
   codeSecret: string;
   appName: string;
   now: () => Date;
@@ -50,7 +52,7 @@ export interface FunctionSpec<S extends z.ZodType, O> {
   run(ctx: Ctx, input: z.infer<S>): Promise<O>;
 }
 
-const CORS_HEADERS = {
+export const CORS_HEADERS = {
   'access-control-allow-origin': '*',
   'access-control-allow-headers': 'authorization, x-client-info, apikey, content-type',
   'access-control-allow-methods': 'POST, OPTIONS',

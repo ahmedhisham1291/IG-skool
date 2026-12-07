@@ -1,0 +1,222 @@
+-- W27 kid sign-in by code (docs/adr/0022-kid-sign-in-by-code.md).
+--
+-- A kid has no password. A parent makes a one-time code of 8 random digits for one child
+-- (device-code); the kid types only that code (kid-sign-in). The code is the only key, so the
+-- functions store a keyed hash that can be looked up by the code alone, unique among unused
+-- codes. kid-sign-in creates the session in Auth, then complete_kid_sign_in() uses the code and
+-- registers the session in kid_sessions in one transaction, and raises the parent's
+-- "signed in on a new device" notification. Every function here is for the service role only.
+
+-- Device codes: 8 digits, one keyed hash, no channel and no per-code tries. ----------------------
+-- Live codes of the old design (6 digits, hash bound to the kid, WhatsApp channel) cannot be
+-- found by the new lookup: they are removed. They lasted 10 minutes at most.
+delete from public.device_codes;
+alter table public.device_codes
+  drop constraint device_codes_hash_by_channel,
+  drop column channel,
+  drop column attempts,
+  alter column code_hash set not null,
+  add constraint device_codes_code_hash_hex check (code_hash ~ '^[0-9a-f]{64}$');
+create unique index device_codes_unused_hash on public.device_codes (code_hash) where used_at is null;
+create index device_codes_expires_at_idx on public.device_codes (expires_at);
+comment on table public.device_codes is
+  'One-time kid sign-in codes made by device-code. Keyed hash only, unique among unused codes. Service role only.';
+comment on table public.kid_sessions is
+  'The one registered device and auth session of each kid. Written by kid-sign-in, removed by kid-sign-out.';
+
+-- A new code for a kid: replaces the kid's unused codes, clears rows older than a day, and
+-- inserts. Returns the expiry, or null when the hash is taken by another unused code (the
+-- caller then makes a new code).
+create function public.issue_device_code(p_kid uuid, p_parent uuid, p_hash text)
+returns timestamptz
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_expires timestamptz := now() + interval '10 minutes';
+begin
+  delete from public.device_codes d where d.kid_id = p_kid and d.used_at is null;
+  delete from public.device_codes d where d.expires_at < now() - interval '1 day';
+  begin
+    insert into public.device_codes (kid_id, created_by, code_hash, expires_at)
+    values (p_kid, p_parent, p_hash, v_expires);
+  exception when unique_violation then
+    return null;
+  end;
+  return v_expires;
+end;
+$$;
+
+-- The unused, unexpired code with this hash, when its kid and the kid's parent are active.
+create function public.find_kid_code(p_hash text)
+returns table (code_id uuid, kid_id uuid, kid_first_name text, parent_id uuid)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select d.id, k.id, k.display_name, p.id
+  from public.device_codes d
+  join public.profiles k on k.id = d.kid_id and k.role = 'kid' and k.deactivated_at is null
+  join public.profiles p on p.id = k.parent_id and p.id = d.created_by
+    and p.role = 'parent' and p.deactivated_at is null
+  where d.code_hash = p_hash and d.used_at is null and d.expires_at > now()
+  limit 1;
+$$;
+
+-- Uses the code and registers the session, in one transaction. False when the code is no
+-- longer unused, unexpired and that kid's (a parallel call used it first), or when the kid or
+-- the parent is no longer active: then nothing is written.
+create function public.complete_kid_sign_in(
+  p_code uuid,
+  p_kid uuid,
+  p_device text,
+  p_session uuid
+)
+returns boolean
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+begin
+  update public.device_codes d
+  set used_at = now()
+  where d.id = p_code and d.kid_id = p_kid and d.used_at is null and d.expires_at > now()
+    and exists (
+      select 1
+      from public.profiles k
+      join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
+      where k.id = p_kid and k.role = 'kid' and k.deactivated_at is null
+    );
+  if not found then
+    return false;
+  end if;
+  insert into public.kid_sessions as s (kid_id, device_id, session_id, started_at)
+  values (p_kid, p_device, p_session, now())
+  on conflict (kid_id) do update
+    set device_id = excluded.device_id, session_id = excluded.session_id, started_at = excluded.started_at;
+  perform public.raise_notification_event('kid_signed_in', p_code);
+  return true;
+end;
+$$;
+
+-- The count of a check_rate_limit() key in its current window, without counting a call: the
+-- wrong-code limits of kid-sign-in are read before the lookup and counted only on a miss.
+create function public.rate_limit_count(p_key text, p_window_s integer)
+returns integer
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce((
+    select r.count from public.rate_limits r
+    where r.key = p_key
+      and r.window_start = to_timestamp(floor(extract(epoch from now()) / p_window_s) * p_window_s)
+  ), 0);
+$$;
+
+-- A kid never has a password, an email they chose, or a phone. -----------------------------------
+-- Auth writes a user row on every change; this keeps a kid's password empty, so password
+-- sign-in can never work for a kid, and refuses a change of a kid's internal address or phone,
+-- so no email or SMS code can reach the kid's account.
+create function public.guard_kid_auth_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if coalesce(new.raw_app_meta_data ->> 'role', '') <> 'kid'
+     and not exists (select 1 from public.profiles p where p.id = new.id and p.role = 'kid') then
+    return new;
+  end if;
+  new.encrypted_password := '';
+  if tg_op = 'UPDATE' and (
+    new.email is distinct from old.email
+    or coalesce(new.email_change, '') <> ''
+    or new.phone is distinct from old.phone
+    or coalesce(new.phone_change, '') <> ''
+  ) then
+    raise exception 'a kid account keeps its internal address' using errcode = '42501';
+  end if;
+  return new;
+end;
+$$;
+
+update auth.users u set encrypted_password = ''
+where exists (select 1 from public.profiles p where p.id = u.id and p.role = 'kid');
+
+create trigger on_auth_user_kid_guard before insert or update on auth.users
+  for each row execute function public.guard_kid_auth_user();
+
+-- The parent's notification after a kid sign-in. -------------------------------------------------
+alter table public.notification_events drop constraint notification_events_kind_check;
+alter table public.notification_events add constraint notification_events_kind_check
+  check (kind in ('lesson_published', 'attachment_added', 'exam_result', 'kid_signed_in'));
+
+-- As before, plus kid_signed_in (entity: the used device code): the kid's active parent only.
+create or replace function public.notification_audience(p_kind text, p_entity uuid)
+returns table (user_id uuid, recipient text, kid_id uuid, kid_first_name text)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with kids as (
+    select k.id, k.display_name, k.parent_id, false as with_parent
+    from public.profiles k
+    where p_kind = 'lesson_published'
+      and k.role = 'kid' and k.deactivated_at is null
+      and public.can_access_lesson(k.id, p_entity)
+    union all
+    select k.id, k.display_name, k.parent_id, a.kid_id is not null
+    from public.attachments a
+    join public.profiles k on k.role = 'kid' and k.deactivated_at is null
+    where p_kind = 'attachment_added' and a.id = p_entity
+      and public.can_access_lesson(k.id, a.lesson_id)
+      and (
+        (a.kid_id is not null and k.id = a.kid_id)
+        or (a.kid_id is null and a.class_id is not null and exists (
+          select 1 from public.class_members m where m.class_id = a.class_id and m.kid_id = k.id))
+        or (a.kid_id is null and a.class_id is null)
+      )
+    union all
+    select k.id, k.display_name, k.parent_id, true
+    from public.attempts t
+    join public.assessments s on s.id = t.assessment_id and s.kind = 'exam'
+    join public.profiles k on k.id = t.kid_id and k.role = 'kid' and k.deactivated_at is null
+    where p_kind = 'exam_result' and t.id = p_entity and t.status = 'submitted'
+  )
+  select kids.id, 'kid', kids.id, kids.display_name from kids
+  union all
+  select p.id, 'parent', kids.id, kids.display_name
+  from kids
+  join public.profiles p on p.id = kids.parent_id and p.role = 'parent' and p.deactivated_at is null
+  where kids.with_parent
+  union all
+  select p.id, 'parent', k.id, k.display_name
+  from public.device_codes d
+  join public.profiles k on k.id = d.kid_id and k.role = 'kid' and k.deactivated_at is null
+  join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
+  where p_kind = 'kid_signed_in' and d.id = p_entity and d.used_at is not null;
+$$;
+
+-- Permissions: service role only. ------------------------------------------------------------
+revoke all on function
+  public.issue_device_code(uuid, uuid, text),
+  public.find_kid_code(text),
+  public.complete_kid_sign_in(uuid, uuid, text, uuid),
+  public.rate_limit_count(text, integer),
+  public.guard_kid_auth_user()
+from public, anon, authenticated;
+
+grant execute on function
+  public.issue_device_code(uuid, uuid, text),
+  public.find_kid_code(text),
+  public.complete_kid_sign_in(uuid, uuid, text, uuid),
+  public.rate_limit_count(text, integer)
+to service_role;

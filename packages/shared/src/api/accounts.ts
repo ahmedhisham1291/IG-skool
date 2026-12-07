@@ -18,13 +18,22 @@ export const firstNameSchema = z
   .trim()
   .regex(/^\p{L}[\p{L}\p{M} '-]{0,39}$/u);
 
-/** Checked against the password policy by the function, where the names are known. */
-export const passwordInputSchema = z.string().min(1).max(200);
-
 /** A random id the phone app makes once per install and keeps in secure storage. */
 export const deviceIdSchema = z.string().regex(/^[A-Za-z0-9._:-]{16,200}$/);
 
 export const oneTimeCodeSchema = z.string().regex(/^\d{6}$/);
+
+/** A kid's sign-in code: 8 random digits made by device-code (adr 0022). */
+export const KID_CODE_LENGTH = 8;
+export const kidCodeSchema = z.string().regex(/^\d{8}$/);
+
+/**
+ * The digits of a typed or pasted kid code: spaces, dashes and dots are dropped, so "1234 5678"
+ * and "1234-5678" read as "12345678". Anything else stays and fails kidCodeSchema.
+ */
+export function normalizeKidCode(value: string): string {
+  return value.replace(/[\s.\u2010-\u2015-]/g, '');
+}
 
 /** Roles set-role may give. A kid is made only by create-kid. */
 export const ASSIGNABLE_ROLES = ['parent', 'teacher', 'editor', 'admin'] as const;
@@ -36,33 +45,29 @@ export function kidAuthEmail(username: string): string {
 
 const ok = z.literal(true);
 
-// register-session -----------------------------------------------------------------------------
+// kid-sign-in --------------------------------------------------------------------------------
 
-export const registerSessionRequest = z
-  .strictObject({
-    device_id: deviceIdSchema,
-    code: oneTimeCodeSchema.optional(),
-    send_whatsapp: z.boolean().optional(),
-    /** Turnstile pass for a WhatsApp code request; checked while Turnstile is set up. */
-    captcha_token: z.string().min(1).max(2048).optional(),
-  })
-  .refine((v) => !(v.code !== undefined && v.send_whatsapp === true), {
-    message: 'Send either a code or send_whatsapp, not both.',
-    path: ['send_whatsapp'],
-  });
-export const registerSessionResponse = z.discriminatedUnion('status', [
-  z.object({ status: z.literal('registered') }),
-  z.object({
-    status: z.literal('code_required'),
-    whatsapp_available: z.boolean(),
-    sent_to: z.string().nullable(),
-  }),
-]);
+/** Called with the publishable key and no session: the code is the only key (adr 0022). */
+export const kidSignInRequest = z.strictObject({
+  code: kidCodeSchema,
+  device_id: deviceIdSchema,
+  /** Turnstile pass; required and checked while Turnstile is set up. */
+  turnstile_token: z.string().min(1).max(2048).optional(),
+});
+export const kidSignInResponse = z.object({
+  access_token: z.string().min(1),
+  refresh_token: z.string().min(1),
+});
+
+// kid-sign-out ---------------------------------------------------------------------------------
+
+export const kidSignOutRequest = z.strictObject({ kid_id: z.uuid() });
+export const kidSignOutResponse = z.object({ ok });
 
 // device-code ----------------------------------------------------------------------------------
 
 export const deviceCodeRequest = z.strictObject({ kid_id: z.uuid() });
-export const deviceCodeResponse = z.object({ code: oneTimeCodeSchema, expires_at: z.string() });
+export const deviceCodeResponse = z.object({ code: kidCodeSchema, expires_at: z.string() });
 
 // Kids -----------------------------------------------------------------------------------------
 
@@ -72,22 +77,13 @@ export const MAX_KIDS_PER_FAMILY = 8;
 export const createKidRequest = z.strictObject({
   first_name: firstNameSchema,
   username: usernameSchema,
-  password: passwordInputSchema,
   /** The version of the guardian consent text the parent accepted. Blank means not accepted. */
   consent_text_version: z.string().trim().max(40),
 });
 export const kidSummary = z.object({ id: z.uuid(), username: z.string(), first_name: z.string() });
 export const createKidResponse = z.object({ kid: kidSummary });
 
-export const updateKidRequest = z
-  .strictObject({
-    kid_id: z.uuid(),
-    first_name: firstNameSchema.optional(),
-    password: passwordInputSchema.optional(),
-  })
-  .refine((v) => v.first_name !== undefined || v.password !== undefined, {
-    message: 'Send a first_name or a password.',
-  });
+export const updateKidRequest = z.strictObject({ kid_id: z.uuid(), first_name: firstNameSchema });
 export const updateKidResponse = z.object({ ok });
 
 export const deleteKidRequest = z.strictObject({ kid_id: z.uuid() });
@@ -110,8 +106,10 @@ export const setRoleResponse = z.object({ ok });
 export const resetTwoStepRequest = z.strictObject({ user_id: z.uuid() });
 export const resetTwoStepResponse = z.object({ ok });
 
-export type RegisterSessionRequest = z.infer<typeof registerSessionRequest>;
-export type RegisterSessionResponse = z.infer<typeof registerSessionResponse>;
+export type KidSignInRequest = z.infer<typeof kidSignInRequest>;
+export type KidSignInResponse = z.infer<typeof kidSignInResponse>;
+export type KidSignOutRequest = z.infer<typeof kidSignOutRequest>;
+export type KidSignOutResponse = z.infer<typeof kidSignOutResponse>;
 export type DeviceCodeRequest = z.infer<typeof deviceCodeRequest>;
 export type DeviceCodeResponse = z.infer<typeof deviceCodeResponse>;
 export type CreateKidRequest = z.infer<typeof createKidRequest>;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { MockCodeSender, TwilioVerifySender } from './code_sender.ts';
-import { generateCode, hashCode, maskPhone, timingSafeEqual, toE164 } from './codes.ts';
+import { generateKidCode, kidCodeHash, maskPhone, timingSafeEqual, toE164 } from './codes.ts';
 import { ResendSender } from './email.ts';
 import { parseEnv } from './env.ts';
 import { authorize, resolveCaller } from './guard.ts';
@@ -47,13 +47,26 @@ Deno.test('env: names a missing or bad variable without its value', () => {
   }
 });
 
-Deno.test('codes: six digits, hashed with the secret and bound to the kid', async () => {
-  for (let i = 0; i < 50; i++) assert.match(generateCode(), /^\d{6}$/);
-  const a = await hashCode('123456', IDS.kid1, 's1');
+Deno.test('codes: eight digits from the secure source, every value reachable', () => {
+  for (let i = 0; i < 50; i++) assert.match(generateKidCode(), /^\d{8}$/);
+  const fixed = (values: number[]) => (buf: Uint32Array) => {
+    buf[0] = values.shift() ?? 0;
+  };
+  assert.equal(generateKidCode(fixed([0])), '00000000');
+  assert.equal(generateKidCode(fixed([99_999_999])), '99999999');
+  assert.equal(generateKidCode(fixed([100_000_007])), '00000007');
+  // 4_200_000_000 and above would make the low codes likelier: they are drawn again.
+  assert.equal(generateKidCode(fixed([4_200_000_000, 0xffffffff, 12_345_678])), '12345678');
+  assert.equal(generateKidCode(fixed([4_199_999_999])), '99999999');
+});
+
+Deno.test('codes: one keyed hash per code, found by the code alone', async () => {
+  const a = await kidCodeHash('12345678', 's1');
   assert.match(a, /^[0-9a-f]{64}$/);
-  assert.notEqual(a, await hashCode('123456', IDS.kid2, 's1'));
-  assert.notEqual(a, await hashCode('123456', IDS.kid1, 's2'));
-  assert.ok(timingSafeEqual(a, await hashCode('123456', IDS.kid1, 's1')));
+  assert.equal(a, await kidCodeHash('12345678', 's1'));
+  assert.notEqual(a, await kidCodeHash('12345679', 's1'));
+  assert.notEqual(a, await kidCodeHash('12345678', 's2'), 'a rotated secret ends live codes');
+  assert.ok(timingSafeEqual(a, await kidCodeHash('12345678', 's1')));
   assert.ok(!timingSafeEqual(a, a.slice(1)));
 });
 
@@ -136,7 +149,6 @@ Deno.test('guard: session strength follows strong_session()', async () => {
   assert.throws(() => authorize(strongAdult, { roles: ['admin'] }), { code: 'forbidden' });
   const weak = await resolveCaller('parent1:aal1', world.verifyToken, world);
   assert.throws(() => authorize(weak, { roles: ['parent'] }), { code: 'weak_session' });
-  authorize(weak, { roles: ['parent'], allowWeakSession: true });
 });
 
 Deno.test('guard: no token, an unknown token and a deactivated user are refused', async () => {

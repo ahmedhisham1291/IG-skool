@@ -234,3 +234,17 @@ Deno.test('send-notification: max_events limits one run', async () => {
   const bad = await callScheduled(spec, env, { max_events: 1000 });
   assert.equal(bad.body.error?.code, 'bad_request');
 });
+
+Deno.test('send-notification: a kid sign-in tells the parent only, by first name', async () => {
+  const env = notifySetup();
+  withTokens(env);
+  env.notify.addEvent('kid_signed_in', N.signInKid1);
+  const stats = await run(env);
+  assert.equal(stats.notifications, 1);
+  assert.equal(inbox(env, IDS.kid1).length, 0);
+  const [row] = inbox(env, IDS.parent1);
+  assert.equal(row?.title, 'New device');
+  assert.equal(row?.body, 'Laila signed in on a new device.');
+  assert.deepEqual(row?.data, { kid_id: IDS.kid1 });
+  assert.doesNotMatch(JSON.stringify(row), /kid_one/, 'no username');
+});

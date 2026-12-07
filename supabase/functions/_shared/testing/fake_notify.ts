@@ -31,6 +31,7 @@ export const N = {
   attDraft: '60000000-0000-4000-8000-000000000014',
   examKid1: '60000000-0000-4000-8000-000000000021',
   examKid3: '60000000-0000-4000-8000-000000000022',
+  signInKid1: '60000000-0000-4000-8000-000000000031',
 } as const;
 
 interface FakeKid {
@@ -86,6 +87,8 @@ export class FakeNotify implements NotifyStore {
     [N.examKid1, { kid_id: IDS.kid1, title: 'Fractions exam', score: 8, max_score: 10 }],
     [N.examKid3, { kid_id: IDS.kid3, title: 'Fractions exam', score: 5, max_score: 10 }],
   ]);
+  /** Used kid sign-in codes and their kid. */
+  signIns = new Map<string, string>([[N.signInKid1, IDS.kid1]]);
   events: (NotificationEvent & { processed: boolean; error: string | null })[] = [];
   notifications: StoredNotification[] = [];
   pushOff = new Set<string>();
@@ -134,6 +137,10 @@ export class FakeNotify implements NotifyStore {
           : null,
       );
     }
+    if (event.kind === 'kid_signed_in') {
+      const kidId = this.signIns.get(id);
+      return Promise.resolve(kidId ? { kind: event.kind, kid_id: kidId } : null);
+    }
     const x = this.exams.get(id);
     return Promise.resolve(
       x
@@ -169,6 +176,16 @@ export class FakeNotify implements NotifyStore {
       picked = active.filter((k) => k.id === x?.kid_id).map((kid) => ({ kid, withParent: true }));
     }
     const out: Recipient[] = [];
+    if (event.kind === 'kid_signed_in') {
+      const kid = active.find((k) => k.id === this.signIns.get(event.entity_id));
+      if (kid && this.parents.get(kid.parent_id)?.active)
+        out.push({
+          user_id: kid.parent_id,
+          recipient: 'parent',
+          kid_id: kid.id,
+          kid_first_name: kid.first_name,
+        });
+    }
     for (const { kid, withParent } of picked) {
       const base = { kid_id: kid.id, kid_first_name: kid.first_name };
       out.push({ user_id: kid.id, recipient: 'kid', ...base });

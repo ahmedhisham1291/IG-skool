@@ -24,7 +24,12 @@ export const MAX_NOTIFICATIONS_PAGE = 100;
 export const DEFAULT_NOTIFICATIONS_PAGE = 30;
 export const MAX_MARK_READ_IDS = 200;
 
-export const NOTIFICATION_KINDS = ['lesson_published', 'attachment_added', 'exam_result'] as const;
+export const NOTIFICATION_KINDS = [
+  'lesson_published',
+  'attachment_added',
+  'exam_result',
+  'kid_signed_in',
+] as const;
 export const notificationKindSchema = z.enum(NOTIFICATION_KINDS);
 export type NotificationKind = z.infer<typeof notificationKindSchema>;
 
