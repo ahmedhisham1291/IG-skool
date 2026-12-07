@@ -86,6 +86,31 @@ describe('decideAccess with a strong session', () => {
     expect(decideAccess('/admin/people', '', staff()).kind).toBe('allow');
   });
 
+  it('keeps every W19 address from editors and teachers, typed in or deep', () => {
+    const adminOnly = [
+      '/admin/people',
+      '/admin/people/10000000-0000-4000-8000-000000000007',
+      '/admin/reports',
+      '/admin/reports/audit',
+      '/admin/reports/audit?actor=10000000-0000-4000-8000-000000000001',
+      '/admin/settings',
+    ];
+    for (const address of adminOnly) {
+      const [path = '', query = ''] = address.split('?');
+      const search = query ? `?${query}` : '';
+      expect(decideAccess(path, search, staff({ role: 'editor' }))).toMatchObject({
+        to: '/admin/content',
+      });
+      expect(decideAccess(path, search, staff({ role: 'teacher' }))).toMatchObject({
+        to: '/teacher/classes',
+      });
+      expect(decideAccess(path, search, staff()).kind).toBe('allow');
+    }
+    expect(
+      decideAccess('/sign-in/verify', '?next=%2Fadmin%2Fsettings', staff({ role: 'editor' })),
+    ).toMatchObject({ to: '/admin/content' });
+  });
+
   it('keeps teachers to the teacher area and others out of it', () => {
     expect(decideAccess('/admin/content', '', staff({ role: 'teacher' }))).toMatchObject({
       to: '/teacher/classes',

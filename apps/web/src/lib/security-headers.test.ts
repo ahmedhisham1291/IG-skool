@@ -23,10 +23,21 @@ describe('buildCsp', () => {
     expect(buildCsp({ ...base, dev: true })).toContain("'unsafe-eval'");
   });
 
-  it('lets the page reach the Supabase origin only, without its path', () => {
+  it('lets the page reach the Supabase origin only, without its path, and Mux', () => {
     const csp = buildCsp({ ...base, supabaseUrl: 'https://abc.supabase.co/rest/v1' });
-    expect(csp).toContain("connect-src 'self' https://abc.supabase.co;");
-    expect(csp).toContain("img-src 'self' data: blob: https://abc.supabase.co;");
+    expect(csp).toContain("connect-src 'self' https://abc.supabase.co https://*.mux.com;");
+    expect(csp).toContain(
+      "img-src 'self' data: blob: https://abc.supabase.co https://image.mux.com;",
+    );
+  });
+
+  it('allows Mux only where the video upload and preview need it', () => {
+    const csp = buildCsp(base);
+    expect(csp).toContain("connect-src 'self' https://*.mux.com;");
+    expect(csp).toContain("media-src 'self' blob: https://*.mux.com;");
+    expect(csp).toContain("img-src 'self' data: blob: https://image.mux.com;");
+    expect(csp).toContain("frame-src 'none'");
+    expect(csp).not.toMatch(/script-src[^;]*mux/);
   });
 
   it('upgrades insecure requests only when asked', () => {

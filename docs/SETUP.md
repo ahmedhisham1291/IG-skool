@@ -67,6 +67,8 @@ Until all five `MUX_*` secrets are set, `playback-token`, `mux-upload-url` and `
 6. Set the secrets on the Supabase project: `supabase secrets set MUX_TOKEN_ID=... MUX_TOKEN_SECRET=... MUX_SIGNING_KEY_ID=... MUX_SIGNING_PRIVATE_KEY=... MUX_WEBHOOK_SECRET=...`, and `MUX_UPLOAD_CORS_ORIGIN=https://<web panel address>` so only the web panel can upload (default `*`).
 7. Check: upload a short video from the lesson editor, see the status turn ready (the webhook delivered `video.asset.ready`; Mux lists deliveries under Webhooks), then play the lesson in the phone app.
 
+The web panel's Content-Security-Policy already allows `https://*.mux.com` (upload and stream) and `https://image.mux.com` (thumbnails). The editor's preview plays HLS natively: use Safari, or Chrome or Edge 142 or later.
+
 Videos are created with a **signed** playback policy only, so a stream needs a token from `playback-token` (2 hours). No DRM. Caption files go to the private `captions` Storage bucket (created by the migration); Mux fetches them through a 10-minute signed link.
 
 ## Notifications and the weekly report (W18)
@@ -93,6 +95,12 @@ Nothing to create: the migration makes the private `attachments` bucket (PDF, PN
 The web panel sends a file from the browser straight to its signed upload link on the Supabase origin, which the panel's Content-Security-Policy already allows: nothing to set up.
 
 Files whose lesson, class or kid is deleted lose their row with it (cascade) but stay in the bucket, unreachable; a clean-up of such files is left to W20.
+
+## People, reports and settings (W19)
+
+1. Read the default guardian consent text in the panel (Settings, Guardian consent) and have it checked by whoever is responsible for privacy. Replace it with the approved words and a new version before launch; each kid's consent stores the version the parent accepted.
+2. Check the exam defaults (20 minutes, 2 attempts) and the free period switch in Settings.
+3. Resending a teacher invite uses the Supabase invite email: keep the invite template and its redirect to `/set-password` as set for W05.
 
 ## Repository settings (optional)
 

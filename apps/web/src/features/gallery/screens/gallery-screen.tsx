@@ -18,9 +18,11 @@ import {
 import { MOCK_IDS, mockPhoneEnrolment, mockTotpEnrolment, mockUsers } from '../model/mock-data';
 import type { GalleryScreenId } from '../model/screens';
 import { GalleryClasses } from './gallery-classes';
+import { GalleryAdmin } from './gallery-admin';
 import { GalleryContent } from './gallery-content';
 import { GalleryPanel } from './gallery-panel';
 import { GalleryQuestions } from './gallery-questions';
+import { GalleryVideo } from './gallery-video';
 
 const totp: Method = { factorId: MOCK_IDS.totpFactor, kind: 'totp' };
 const whatsapp: Method = {
@@ -160,6 +162,23 @@ function GalleryScreen({ id }: { id: GalleryScreenId }) {
       return <GalleryContent state="lesson" />;
     case 'content-preview':
       return <GalleryContent state="preview" />;
+    case 'people':
+    case 'people-empty':
+    case 'people-loading':
+    case 'person-kid':
+    case 'person-teacher':
+    case 'reports-usage':
+    case 'reports-audit':
+    case 'settings':
+      return <GalleryAdmin state={id} />;
+    case 'video-none':
+      return <GalleryVideo state="none" />;
+    case 'video-uploading':
+      return <GalleryVideo state="uploading" />;
+    case 'video-ready':
+      return <GalleryVideo state="ready" />;
+    case 'video-not-configured':
+      return <GalleryVideo state="not-configured" />;
   }
 }
 
