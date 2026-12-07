@@ -30,7 +30,7 @@ One row per work item in `docs/WORK_ITEMS.md`, from the merged pull requests. St
 | W22 | Release readiness | 7 | merged | [#27](https://github.com/ahmedhisham1291/ig-skool/pull/27) | App config, icons, legal pages and the release guide |
 | W25 | Design review and polish | 7 | merged | [#29](https://github.com/ahmedhisham1291/ig-skool/pull/29) | Design review against docs/DESIGN.md with fixes and updated pictures |
 | W27 | Kid sign-in by code | 8 | merged | [#31](https://github.com/ahmedhisham1291/ig-skool/pull/31) | Kids sign in with a one-time 8-digit code from the parent through kid-sign-in; parents sign a device out |
-| W23 | Integration sweep | 8 | merged | W23_PR | Question pictures for kids, pictures in lesson notes, atomic reorder, report CSVs and missed questions, admin attachments page, teacher removes files on the phone, time spent for parents, a deploy check for the functions |
+| W23 | Integration sweep | 8 | merged | [#33](https://github.com/ahmedhisham1291/ig-skool/pull/33) | Question pictures for kids, pictures in lesson notes, atomic reorder, report CSVs and missed questions, admin attachments page, teacher removes files on the phone, time spent for parents, a deploy check for the functions |
 
 Other merged pull requests: [#2](https://github.com/ahmedhisham1291/ig-skool/pull/2) project rules, [#16](https://github.com/ahmedhisham1291/ig-skool/pull/16) CI on every branch push.
 
