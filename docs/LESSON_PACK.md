@@ -42,8 +42,9 @@ Unknown fields are refused everywhere, so a typing mistake is reported instead o
 | `tags`        | list of text                      | Up to 12; lower-case letters, digits, spaces and hyphens. Default none.                                                                                                                                                           |
 
 In the quiz and the exam, `marks` is the mark for the question in that assessment; left out, the
-question's own `marks` is used. A question may be in both, or in neither (it is then only added to
-the bank).
+question's own `marks` is used. A question may be in the quiz or in the exam, not in both: the
+quiz shows its solution after each try, which would give the exam's answer away (the database
+refuses it). A question in neither is only added to the bank.
 
 ## Importing
 
@@ -117,7 +118,7 @@ fails. Publish the lesson and its quiz and exam when they have been checked.
   ],
   "quiz": {
     "title": "Area of a circle: practice",
-    "questions": [{ "ref": "area-formula" }, { "ref": "area-in-pi" }]
+    "questions": [{ "ref": "area-formula" }]
   },
   "exam": {
     "title": "Area of a circle: exam",

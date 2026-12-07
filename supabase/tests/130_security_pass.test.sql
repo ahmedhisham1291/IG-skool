@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(53);
+select plan(56);
 
 -- Functions ------------------------------------------------------------------------------------
 
@@ -141,6 +141,26 @@ select is((select count(*)::integer from public.question_keys), 0, 'teacher: no 
 select is((select count(*)::integer from public.questions), 0, 'teacher: no question bank');
 select tests.authenticate_as(tests.uid('editor'));
 select ok(exists (select 1 from public.question_keys where question_id = tests.uid('question1')), 'editor: reads the key');
+
+-- A question is in quizzes or in exams, never both: a quiz would give the exam's answer away.
+select tests.authenticate_as(tests.uid('editor'));
+select throws_ok(
+  $$ insert into public.assessment_questions (assessment_id, question_id, position, marks)
+     values (tests.uid('quiz1'), tests.uid('question1'), 2, 1) $$,
+  '23514', null, 'an exam question cannot join a quiz'
+);
+select throws_ok(
+  $$ insert into public.assessment_questions (assessment_id, question_id, position, marks)
+     values (tests.uid('exam1'), tests.uid('question2'), 2, 1) $$,
+  '23514', null, 'a quiz question cannot join an exam'
+);
+select tests.clear_authentication();
+insert into public.assessments (id, kind, section_id, title) values ('80000000-0000-4000-8000-000000000001', 'exam', tests.uid('section'), 'Section exam');
+insert into public.assessment_questions (assessment_id, question_id, position, marks) values ('80000000-0000-4000-8000-000000000001', tests.uid('question1'), 1, 1);
+select throws_ok(
+  $$ update public.assessments set kind = 'quiz', max_attempts = null, time_limit_s = null where id = tests.uid('exam1') $$,
+  '23514', null, 'an exam cannot turn into a quiz while its questions are in another exam'
+);
 
 -- Raising one's own role, adopting a kid, writing server-only rows --------------------------------
 

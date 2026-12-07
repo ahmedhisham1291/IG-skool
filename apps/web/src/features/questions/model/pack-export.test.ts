@@ -38,7 +38,7 @@ describe('buildLessonPack', () => {
         max_attempts: 1,
         items: [
           { question: q('x'), marks: 5 },
-          { question: choice, marks: 1 },
+          { question: q('y'), marks: 2 },
         ],
       },
       {
@@ -57,9 +57,13 @@ describe('buildLessonPack', () => {
   });
 
   it('names questions by first appearance, quiz first, and keeps assessment marks', () => {
-    expect((pack.questions as Array<{ ref: string }>).map((p) => p.ref)).toEqual(['q1', 'q2']);
+    expect((pack.questions as Array<{ ref: string }>).map((p) => p.ref)).toEqual([
+      'q1',
+      'q2',
+      'q3',
+    ]);
     expect(pack.quiz?.questions).toEqual([{ ref: 'q1' }]);
-    expect(pack.exam?.questions).toEqual([{ ref: 'q2', marks: 5 }, { ref: 'q1' }]);
+    expect(pack.exam?.questions).toEqual([{ ref: 'q2', marks: 5 }, { ref: 'q3' }]);
     expect(pack.exam).toMatchObject({ time_limit_s: 900, max_attempts: 1 });
   });
 

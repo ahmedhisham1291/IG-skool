@@ -153,6 +153,7 @@ as $$
     when 'att_class1' then '20000000-0000-4000-8000-000000000013'
     when 'att_kid3' then '20000000-0000-4000-8000-000000000014'
     when 'att_draft' then '20000000-0000-4000-8000-000000000015'
+    when 'question2' then '20000000-0000-4000-8000-000000000016'
   end::uuid
 $$;
 
@@ -189,13 +190,18 @@ begin
     (tests.uid('lesson1'), 'play1', 600, 'ready'),
     (tests.uid('lesson2'), 'play2', 300, 'ready');
 
-  insert into public.questions (id, type, stem_md, marks) values (tests.uid('question1'), 'numeric', 'What is $2+2$?', 10);
-  insert into public.question_keys (question_id, answer_key, solution_md) values (tests.uid('question1'), '{"value": 4}', '$4$');
+  -- A question is in quizzes or in exams, never both (W20): question2 is the quiz's.
+  insert into public.questions (id, type, stem_md, marks) values
+    (tests.uid('question1'), 'numeric', 'What is $2+2$?', 10),
+    (tests.uid('question2'), 'numeric', 'What is $3+3$?', 10);
+  insert into public.question_keys (question_id, answer_key, solution_md) values
+    (tests.uid('question1'), '{"value": 4}', '$4$'),
+    (tests.uid('question2'), '{"value": 6}', '$6$');
   insert into public.assessments (id, kind, lesson_id, title, published) values
     (tests.uid('quiz1'), 'quiz', tests.uid('lesson1'), 'Quiz', true),
     (tests.uid('exam1'), 'exam', tests.uid('lesson1'), 'Exam', true);
   insert into public.assessment_questions (assessment_id, question_id, position, marks) values
-    (tests.uid('quiz1'), tests.uid('question1'), 1, 10),
+    (tests.uid('quiz1'), tests.uid('question2'), 1, 10),
     (tests.uid('exam1'), tests.uid('question1'), 1, 10);
 
   insert into public.classes (id, subject_id, name, teacher_id) values

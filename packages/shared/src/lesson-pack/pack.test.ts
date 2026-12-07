@@ -114,6 +114,12 @@ describe('parseLessonPack', () => {
     ]);
   });
 
+  it('refuses a question in both the quiz and the exam', () => {
+    expect(issuePaths(withChange([['quiz', 'questions', 1], { ref: 'area-3sf' }]))).toEqual([
+      'exam.questions[1].ref',
+    ]);
+  });
+
   it('checks exam limits', () => {
     expect(issuePaths(withChange([['exam', 'time_limit_s'], 10]))).toEqual(['exam.time_limit_s']);
     expect(issuePaths(withChange([['exam', 'max_attempts'], 0]))).toEqual(['exam.max_attempts']);
