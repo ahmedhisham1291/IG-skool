@@ -40,6 +40,10 @@ export const attemptQuestion = z.object({
   marks: z.number(),
   calculator: z.boolean(),
   image_path: z.string().nullable(),
+  /** A signed link to the picture, null without one. Ask image-url again once it has expired. */
+  image_url: z.url().nullable(),
+  /** When image_url stops working. */
+  image_expires_at: z.string().nullable(),
 });
 
 /** The marked result of one answer. */

@@ -95,3 +95,14 @@ Deno.test('get-attempt-review: a repeated call answers the same', async () => {
   const b = await call(spec, env, KID1, { attempt_id: id });
   assert.deepEqual(a.body, b.body);
 });
+
+Deno.test('get-attempt-review: pictures come as signed links', async () => {
+  const env = setup();
+  const id = await submittedExam(env);
+  const res = await call(spec, env, 'parent1:aal2', { attempt_id: id });
+  const review = attemptReviewResponse.parse(res.body.data);
+  assert.deepEqual(
+    review.questions.map((q) => Boolean(q.image_url)),
+    [false, true, true],
+  );
+});
