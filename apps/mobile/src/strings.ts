@@ -358,6 +358,11 @@ export const strings = {
       mark: (awarded: number, max: number) => `${awarded} of ${max}`,
       right: 'Right',
       wrongBadge: 'Wrong',
+      locked: {
+        kid: 'Solutions open after your last attempt. See which answers were wrong, then try again.',
+        other: 'Worked solutions open after the last attempt or a full-marks attempt.',
+        tryAgain: 'Try again',
+      },
     },
   },
   dates: {

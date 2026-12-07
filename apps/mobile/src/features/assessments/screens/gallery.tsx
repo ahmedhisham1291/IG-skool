@@ -15,6 +15,7 @@ import {
   SAMPLE_MARKED,
   SAMPLE_QUESTIONS,
   SAMPLE_REVIEW,
+  SAMPLE_REVIEW_LOCKED,
   SAMPLE_SUMMARY,
 } from './samples';
 
@@ -288,6 +289,22 @@ export const assessmentsGallery: GalleryEntry[] = [
         filter="wrong"
         onFilter={noop}
         onBack={noop}
+      />
+    ),
+  },
+  {
+    id: 'review-locked',
+    title: 'Review, solutions after the last attempt',
+    group: g,
+    render: () => (
+      <ReviewView
+        title="Circles: exam"
+        questions={SAMPLE_REVIEW_LOCKED}
+        filter="all"
+        onFilter={noop}
+        onBack={noop}
+        solutionsOpen={false}
+        onTryAgain={noop}
       />
     ),
   },

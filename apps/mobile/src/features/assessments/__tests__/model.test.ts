@@ -241,7 +241,13 @@ describe('results', () => {
   };
 
   it('summarises an attempt', () => {
-    const s = summarise({ attempt, kid_id: attempt.id, questions: SAMPLE_REVIEW });
+    const s = summarise({
+      attempt,
+      kid_id: attempt.id,
+      solutions_open: true,
+      attempts_left: 0,
+      questions: SAMPLE_REVIEW,
+    });
     expect(s).toMatchObject({ correct: 3, total: 4, late: true, durationS: 742 });
     expect(percentLabel(89.5)).toBe('89%');
     expect(percentLabel(null)).toBe('–');

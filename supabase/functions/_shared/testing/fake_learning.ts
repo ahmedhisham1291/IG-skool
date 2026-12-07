@@ -189,6 +189,11 @@ export class FakeLearning implements LearningStore {
       this.attempts.filter((x) => x.assessment_id === assessmentId && x.kid_id === kidId).length,
     );
   }
+  listAttempts(assessmentId: string, kidId: string) {
+    return Promise.resolve(
+      this.attempts.filter((x) => x.assessment_id === assessmentId && x.kid_id === kidId),
+    );
+  }
   hasSubmittedAttempt(assessmentId: string, kidId: string) {
     return Promise.resolve(
       this.attempts.some(

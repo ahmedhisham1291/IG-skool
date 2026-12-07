@@ -131,10 +131,14 @@ function QuestionCard({ question: q, number }: { question: ReviewQuestion; numbe
             </dd>
           </>
         ) : null}
-        <dt className="text-text-muted type-label">{r.solution}</dt>
-        <dd>
-          <MathMarkdown source={q.solution_md} className="type-body" />
-        </dd>
+        {q.solution_md === undefined ? null : (
+          <>
+            <dt className="text-text-muted type-label">{r.solution}</dt>
+            <dd>
+              <MathMarkdown source={q.solution_md} className="type-body" />
+            </dd>
+          </>
+        )}
       </dl>
     </li>
   );

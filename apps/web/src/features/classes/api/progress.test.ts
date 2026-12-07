@@ -101,6 +101,8 @@ const fakeClient = {
             max_score: 10,
             percent: 50,
           },
+          solutions_open: true,
+          attempts_left: 1,
           questions: [],
         },
       },

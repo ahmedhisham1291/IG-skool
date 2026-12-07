@@ -31,3 +31,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0025](0025-kid-sign-in-by-code.md) | Kid sign-in by a one-time code from the parent: 8 digits, no password, limits by device and address |
 | [0026](0026-own-second-step.md) | Second step on our own functions: WhatsApp through Twilio Verify and TOTP, verified sessions, Supabase MFA off |
 | [0027](0027-pictures-reorder-and-function-deploy.md) | Pictures by reference with short links, reorder in one SQL call, functions deployed from one folder |
+| [0028](0028-exam-solutions-after-the-last-attempt.md) | Exam keys and solutions reach a kid or parent only after the last attempt or a full-marks attempt |

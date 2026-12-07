@@ -171,8 +171,19 @@ Deno.test(
     });
     assert.equal(bad.body.error?.code, 'bad_request');
     assert.doesNotMatch(JSON.stringify(bad.body), KEY_FIELDS);
-    // After submission the solutions are shown, as the product rules say.
+    // A blank first attempt shows the score and the marking, but no key or solution (W32).
     await callFn(a.kid, 'submit-attempt', { attempt_id: attemptId, answers: [] });
+    for (const client of [a.kid, a.parent.client]) {
+      const first = await callFn(client, 'get-attempt-review', { attempt_id: attemptId });
+      assert.equal(first.status, 200, JSON.stringify(first.body));
+      assert.doesNotMatch(JSON.stringify(first.body), KEY_FIELDS, 'before the last attempt');
+    }
+    const feedback = await a.kid.from('attempt_answers').select('feedback');
+    assert.notEqual(feedback.error, null, 'the feedback column is not readable by clients');
+    // After the last allowed attempt the solutions open for every attempt.
+    const last = await callFn(a.kid, 'start-attempt', { assessment_id: EXAM });
+    const lastId = (last.body.data?.attempt as { id: string }).id;
+    await callFn(a.kid, 'submit-attempt', { attempt_id: lastId, answers: [] });
     const after = await callFn(a.kid, 'get-attempt-review', { attempt_id: attemptId });
     assert.match(JSON.stringify(after.body), /solution_md/);
   },

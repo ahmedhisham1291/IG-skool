@@ -112,6 +112,14 @@ export const SAMPLE_REVIEW: ReviewQuestion[] = SAMPLE_QUESTIONS.map((q, i) => {
   };
 });
 
+/** The same review while the exam's solutions are closed: no key, no solution, plain feedback. */
+export const SAMPLE_REVIEW_LOCKED: ReviewQuestion[] = SAMPLE_REVIEW.map((q) => {
+  const locked: ReviewQuestion = { ...q };
+  delete locked.correct_choice;
+  delete locked.solution_md;
+  return locked;
+});
+
 export const SAMPLE_INTRO: ExamIntro = {
   assessmentId: SAMPLE_IDS.assessment,
   title: 'Circles: exam',

@@ -31,7 +31,8 @@ async function submittedExam(env: TestEnv, token = KID1): Promise<string> {
 Deno.test('get-attempt-review: answers, marking and solutions of every question', async () => {
   const env = setup();
   const id = await submittedExam(env);
-  const res = await call(spec, env, KID1, { attempt_id: id });
+  // A teacher always sees the solutions; the kid's view is in exam-solutions.test.ts (W32).
+  const res = await call(spec, env, 'teacher:aal2', { attempt_id: id });
   const review = attemptReviewResponse.parse(res.body.data);
   assert.equal(review.attempt.status, 'submitted');
   assert.equal(review.attempt.score, 2);

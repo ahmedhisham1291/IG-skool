@@ -93,6 +93,8 @@ export interface LearningStore {
   getAttempt(id: string): Promise<Attempt | null>;
   openAttempt(assessmentId: string, kidId: string): Promise<Attempt | null>;
   countAttempts(assessmentId: string, kidId: string): Promise<number>;
+  /** Every attempt of one kid at one assessment, any status. */
+  listAttempts(assessmentId: string, kidId: string): Promise<Attempt[]>;
   hasSubmittedAttempt(assessmentId: string, kidId: string): Promise<boolean>;
   /** Null when another open attempt exists (the one-open-attempt index refused it). */
   insertAttempt(

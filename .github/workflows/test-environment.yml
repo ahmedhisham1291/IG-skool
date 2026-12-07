@@ -26,6 +26,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # The inputs are personal (an email and a private address) and this repository is public, so
+      # its run logs are too. Mask them before any step can print them: the deploy step's
+      # environment is shown in its log header. They are read from the event file, never
+      # interpolated into the script, in every form configure.sh uses (as typed, without the end
+      # slash, lower case).
+      - name: Mask the inputs
+        run: |
+          for field in admin_email panel_url; do
+            value=$(jq -r --arg f "$field" '.inputs[$f] // empty' "$GITHUB_EVENT_PATH")
+            [ -n "$value" ] || continue
+            for form in "$value" "${value%/}" "$(tr '[:upper:]' '[:lower:]' <<<"$value")"; do
+              if [ -n "$form" ]; then echo "::add-mask::$form"; fi
+            done
+          done
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false

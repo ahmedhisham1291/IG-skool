@@ -28,5 +28,9 @@ export function ResultsRoute() {
 
 export function ReviewRoute() {
   const id = useId('attemptId');
-  return id ? <ReviewScreen key={id} attemptId={id} /> : <Redirect href={assessmentRoutes.home} />;
+  return id ? (
+    <ReviewScreen key={id} attemptId={id} canTryAgain />
+  ) : (
+    <Redirect href={assessmentRoutes.home} />
+  );
 }

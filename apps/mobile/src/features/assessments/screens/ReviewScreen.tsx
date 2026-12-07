@@ -1,13 +1,17 @@
-// Every question of a closed attempt with the kid's answer and the worked solution.
+// Every question of a closed attempt with the kid's answer and, once the server opens them, the
+// worked solutions. Before that (an exam with attempts left) it says why and offers one next step.
 import { isAppError } from '@ig-skool/shared';
+import { router } from 'expo-router';
 import { CircleCheck } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { userMessage } from '@/lib/errors';
 import { strings } from '@/strings';
 import {
+  Button,
   EmptyState,
   ErrorState,
+  Notice,
   Screen,
   Segmented,
   Skeleton,
@@ -20,6 +24,7 @@ import { useAttemptReview } from '../hooks/useAttempts';
 import { QuestionImagesProvider } from '../hooks/useQuestionImages';
 import { leave } from '../hooks/useLeave';
 import { filterReview, type ReviewFilter } from '../model/results';
+import { assessmentRoutes } from '../model/routes';
 import type { ReviewQuestion } from '../model/types';
 
 const words = strings.assessments.review;
@@ -30,12 +35,36 @@ export interface ReviewViewProps {
   filter: ReviewFilter;
   onFilter: (filter: ReviewFilter) => void;
   onBack: () => void;
+  /** False while the server keeps the keys and solutions back (an exam with attempts left). */
+  solutionsOpen?: boolean;
+  /** The kid's own copy only: start the exam again. */
+  onTryAgain?: () => void;
 }
 
-export function ReviewView({ title, questions, filter, onFilter, onBack }: ReviewViewProps) {
+export function ReviewView({
+  title,
+  questions,
+  filter,
+  onFilter,
+  onBack,
+  solutionsOpen = true,
+  onTryAgain,
+}: ReviewViewProps) {
   const shown = filterReview(questions, filter);
+  const locked = !solutionsOpen;
   return (
-    <Screen testID="review" title={words.title} subtitle={title} onBack={onBack}>
+    <Screen
+      testID="review"
+      title={words.title}
+      subtitle={title}
+      onBack={onBack}
+      footer={
+        locked && onTryAgain ? (
+          <Button label={words.locked.tryAgain} onPress={onTryAgain} />
+        ) : undefined
+      }
+    >
+      {locked ? <Notice message={onTryAgain ? words.locked.kid : words.locked.other} /> : null}
       <Segmented
         accessibilityLabel={words.filter}
         options={[
@@ -84,13 +113,18 @@ export function ReviewLoading({ onBack }: { onBack: () => void }) {
   );
 }
 
-/** `onBack` leaves to Learn by default; the parent's copy goes back to the child's page. */
+/**
+ * `onBack` leaves to Learn by default; the parent's copy goes back to the child's page.
+ * `canTryAgain` is for the kid's own copy: while solutions are closed it offers the exam again.
+ */
 export function ReviewScreen({
   attemptId,
   onBack = leave,
+  canTryAgain = false,
 }: {
   attemptId: string;
   onBack?: () => void;
+  canTryAgain?: boolean;
 }) {
   const review = useAttemptReview(attemptId);
   const [filter, setFilter] = useState<ReviewFilter>('all');
@@ -107,6 +141,7 @@ export function ReviewScreen({
     );
   }
   if (!review.data) return <ReviewLoading onBack={onBack} />;
+  const { assessment_id: assessmentId } = review.data.attempt;
   return (
     <QuestionImagesProvider attemptId={attemptId} questions={review.data.questions}>
       <ReviewView
@@ -115,6 +150,10 @@ export function ReviewScreen({
         filter={filter}
         onFilter={setFilter}
         onBack={onBack}
+        solutionsOpen={review.data.solutions_open}
+        onTryAgain={
+          canTryAgain ? () => router.replace(assessmentRoutes.exam(assessmentId)) : undefined
+        }
       />
     </QuestionImagesProvider>
   );
