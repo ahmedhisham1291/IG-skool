@@ -43,6 +43,8 @@ export interface AddAuthenticatorViewProps {
   onUseWhatsapp?: () => void;
   /** Open the QR sheet at once (gallery). */
   qrOpen?: boolean;
+  /** A back control, when opened from the Security screen. */
+  onBack?: () => void;
 }
 
 function SetupKey({ setup, onOpenApp }: { setup: TotpSetup; onOpenApp: () => void }) {
@@ -107,6 +109,7 @@ export function AddAuthenticatorView(props: AddAuthenticatorViewProps) {
       testID="add-authenticator"
       title={words.title}
       subtitle={words.subtitle}
+      onBack={props.onBack}
       footer={
         props.onUseWhatsapp ? (
           <Button label={words.useWhatsapp} variant="text" onPress={props.onUseWhatsapp} />

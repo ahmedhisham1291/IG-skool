@@ -43,6 +43,8 @@ export const registerSessionRequest = z
     device_id: deviceIdSchema,
     code: oneTimeCodeSchema.optional(),
     send_whatsapp: z.boolean().optional(),
+    /** Turnstile pass for a WhatsApp code request; checked while Turnstile is set up. */
+    captcha_token: z.string().min(1).max(2048).optional(),
   })
   .refine((v) => !(v.code !== undefined && v.send_whatsapp === true), {
     message: 'Send either a code or send_whatsapp, not both.',

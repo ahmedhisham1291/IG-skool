@@ -244,3 +244,45 @@ Deno.test(
     }
   },
 );
+
+Deno.test(
+  'register-session: with Turnstile on, a WhatsApp request needs a valid pass',
+  async () => {
+    const env = setup({ captcha: true });
+    const none = await call(spec, env, kid2, { device_id: NEW_DEVICE, send_whatsapp: true });
+    assert.equal(none.status, 400);
+    assert.equal(none.body.error?.code, 'captcha_failed');
+    const bad = await call(spec, env, kid2, {
+      device_id: NEW_DEVICE,
+      send_whatsapp: true,
+      captcha_token: 'a used pass',
+    });
+    assert.equal(bad.body.error?.code, 'captcha_failed');
+    assert.deepEqual(env.whatsapp.sent, []);
+    const good = await call(spec, env, kid2, {
+      device_id: NEW_DEVICE,
+      send_whatsapp: true,
+      captcha_token: 'test pass token',
+    });
+    assert.equal(good.body.data?.sent_to, '+20 ••• ••• 4821');
+    assert.equal(env.whatsapp.sent.length, 1);
+  },
+);
+
+Deno.test('register-session: with Turnstile off, no pass is needed', async () => {
+  const env = setup();
+  const res = await call(spec, env, kid2, { device_id: NEW_DEVICE, send_whatsapp: true });
+  assert.equal(res.body.data?.status, 'code_required');
+  assert.equal(env.captcha.seen.length, 0);
+});
+
+Deno.test('register-session: an oversized pass is refused before any check', async () => {
+  const env = setup({ captcha: true });
+  const res = await call(spec, env, kid2, {
+    device_id: NEW_DEVICE,
+    send_whatsapp: true,
+    captcha_token: 'x'.repeat(3000),
+  });
+  assert.equal(res.body.error?.code, 'bad_request');
+  assert.equal(env.captcha.seen.length, 0);
+});

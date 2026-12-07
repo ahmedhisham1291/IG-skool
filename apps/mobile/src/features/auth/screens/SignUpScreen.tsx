@@ -1,11 +1,14 @@
 import { useRouter } from 'expo-router';
+import type { ReactNode } from 'react';
 import { Controller, useWatch } from 'react-hook-form';
 import { Platform, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Button, Input, Notice, PasswordInput, Screen, Text, space } from '@/ui';
+import { CaptchaView } from '../components/CaptchaView';
 import { OrDivider } from '../components/OrDivider';
 import { useZodForm } from '../components/useZodForm';
 import { useAuthFlowStore } from '../hooks/sessionStore';
+import { useCaptcha } from '../hooks/useCaptcha';
 import { useOAuthSignIn, useSignUp } from '../hooks/useAuthActions';
 import { authMessage } from '../model/messages';
 import type { OAuthProvider } from '../api/oauth';
@@ -26,6 +29,9 @@ export interface SignUpViewProps {
   showApple: boolean;
   initial?: Partial<SignUpValues>;
   validateOnMount?: boolean;
+  /** The Turnstile widget while Turnstile is on (W24). */
+  captcha?: ReactNode;
+  captchaReady?: boolean;
 }
 
 export function SignUpView(props: SignUpViewProps) {
@@ -86,7 +92,13 @@ export function SignUpView(props: SignUpViewProps) {
             />
           )}
         />
-        <Button label={words.submit} onPress={submit} loading={props.submitting} disabled={busy} />
+        {props.captcha}
+        <Button
+          label={words.submit}
+          onPress={submit}
+          loading={props.submitting}
+          disabled={busy || props.captchaReady === false}
+        />
       </View>
       <OrDivider label={words.or} />
       <View style={styles.providers}>
@@ -120,15 +132,20 @@ export function SignUpScreen() {
   const oauth = useOAuthSignIn();
   const setPendingEmail = useAuthFlowStore((s) => s.setPendingEmail);
   const error = signUp.error ?? oauth.error;
+  const captcha = useCaptcha();
   return (
     <SignUpView
       onSubmit={(values) =>
-        signUp.mutate(values, {
-          onSuccess: () => {
-            setPendingEmail(values.email);
-            router.push(ROUTES.emailCode);
+        signUp.mutate(
+          { ...values, captchaToken: captcha.token },
+          {
+            onSettled: captcha.renew,
+            onSuccess: () => {
+              setPendingEmail(values.email);
+              router.push(ROUTES.emailCode);
+            },
           },
-        })
+        )
       }
       onProvider={(provider) => {
         signUp.reset();
@@ -140,6 +157,8 @@ export function SignUpScreen() {
       onSignIn={() => router.replace(ROUTES.signIn)}
       onBack={router.canGoBack() ? () => router.back() : undefined}
       showApple={Platform.OS !== 'android'}
+      captcha={<CaptchaView captcha={captcha} />}
+      captchaReady={captcha.ready}
     />
   );
 }

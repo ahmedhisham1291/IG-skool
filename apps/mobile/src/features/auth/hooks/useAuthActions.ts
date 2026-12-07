@@ -1,5 +1,5 @@
 // Every auth action as a TanStack mutation. Screens call these; none of them touches Supabase.
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as auth from '../api/auth';
 import { authKeys } from '../api/keys';
 import * as mfa from '../api/mfa';
@@ -13,20 +13,22 @@ function useUserId(): string {
 
 export function useKidSignIn() {
   return useMutation({
-    mutationFn: (v: { username: string; password: string }) =>
-      auth.signInKid(v.username, v.password),
+    mutationFn: (v: { username: string; password: string; captchaToken?: string }) =>
+      auth.signInKid(v.username, v.password, v.captchaToken),
   });
 }
 
 export function useAdultSignIn() {
   return useMutation({
-    mutationFn: (v: { email: string; password: string }) => auth.signInAdult(v.email, v.password),
+    mutationFn: (v: { email: string; password: string; captchaToken?: string }) =>
+      auth.signInAdult(v.email, v.password, v.captchaToken),
   });
 }
 
 export function useSignUp() {
   return useMutation({
-    mutationFn: (v: { email: string; password: string }) => auth.signUpParent(v.email, v.password),
+    mutationFn: (v: { email: string; password: string; captchaToken?: string }) =>
+      auth.signUpParent(v.email, v.password, v.captchaToken),
   });
 }
 
@@ -41,11 +43,17 @@ export function useVerifyEmail() {
 }
 
 export function useResendEmail() {
-  return useMutation({ mutationFn: (email: string) => auth.resendEmailCode(email) });
+  return useMutation({
+    mutationFn: (v: { email: string; captchaToken?: string }) =>
+      auth.resendEmailCode(v.email, v.captchaToken),
+  });
 }
 
 export function useSendResetCode() {
-  return useMutation({ mutationFn: (email: string) => auth.sendResetCode(email) });
+  return useMutation({
+    mutationFn: (v: { email: string; captchaToken?: string }) =>
+      auth.sendResetCode(v.email, v.captchaToken),
+  });
 }
 
 export function useResetPassword() {
@@ -107,6 +115,56 @@ export function useRegisterDevice() {
     mutationFn: (options: RegisterOptions) => registerSession(options),
     onSuccess: (device) => queryClient.setQueryData(authKeys.device(userId), device),
   });
+}
+
+/** Refreshes the second steps after a change on the Security screen. */
+function useMethodsChanged() {
+  const queryClient = useQueryClient();
+  const userId = useUserId();
+  return () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: authKeys.methods(userId) }),
+      queryClient.invalidateQueries({ queryKey: authKeys.secondStep(userId) }),
+    ]);
+}
+
+export function useMethods() {
+  const userId = useUserId();
+  return useQuery({ queryKey: authKeys.methods(userId), queryFn: mfa.listMethods });
+}
+
+export function useChangePassword() {
+  return useMutation({
+    mutationFn: (v: { current: string; password: string }) =>
+      auth.changePassword(v.current, v.password),
+  });
+}
+
+export function useRemoveFactor() {
+  const changed = useMethodsChanged();
+  return useMutation({ mutationFn: mfa.removeFactor, onSuccess: changed });
+}
+
+export function useReplaceWhatsapp() {
+  const changed = useMethodsChanged();
+  return useMutation({
+    mutationFn: (v: { pending: mfa.PendingChallenge; code: string }) =>
+      mfa.replaceWhatsapp(v.pending, v.code),
+    onSuccess: changed,
+  });
+}
+
+/** Adds an authenticator app from the Security screen. */
+export function useAddTotp() {
+  const changed = useMethodsChanged();
+  return useMutation({
+    mutationFn: (v: { factorId: string; code: string }) => mfa.verifyTotp(v.factorId, v.code),
+    onSuccess: changed,
+  });
+}
+
+export function useSignOutEverywhere() {
+  return useMutation({ mutationFn: () => auth.signOutEverywhere() });
 }
 
 export function useSignOut() {

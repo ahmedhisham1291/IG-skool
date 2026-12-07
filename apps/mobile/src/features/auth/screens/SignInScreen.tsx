@@ -1,10 +1,12 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Button, Input, Notice, PasswordInput, Screen, Segmented, Text, space } from '@/ui';
+import { CaptchaView } from '../components/CaptchaView';
 import { useZodForm } from '../components/useZodForm';
+import { useCaptcha } from '../hooks/useCaptcha';
 import { useAuthFlowStore } from '../hooks/sessionStore';
 import { useAdultSignIn, useKidSignIn } from '../hooks/useAuthActions';
 import { authMessage, authReason } from '../model/messages';
@@ -30,6 +32,14 @@ export interface SignInViewProps {
   onBack?: () => void;
   initial?: { username?: string; email?: string };
   validateOnMount?: boolean;
+  /** The Turnstile widget while Turnstile is on, and whether its pass is ready. */
+  captcha?: ReactNode;
+  captchaReady?: boolean;
+}
+
+interface FormSlots {
+  captcha?: ReactNode;
+  captchaReady?: boolean;
 }
 
 function KidForm({
@@ -37,12 +47,14 @@ function KidForm({
   submitting,
   initial,
   validateOnMount,
+  captcha,
+  captchaReady = true,
 }: {
   onSubmit: SignInViewProps['onKidSubmit'];
   submitting: boolean;
   initial?: string;
   validateOnMount?: boolean;
-}) {
+} & FormSlots) {
   const words = strings.auth.signIn;
   const form = useZodForm(
     kidSignInSchema,
@@ -90,7 +102,8 @@ function KidForm({
       <Text variant="body" tone="textMuted">
         {words.kidForgot}
       </Text>
-      <Button label={words.submit} onPress={submit} loading={submitting} />
+      {captcha}
+      <Button label={words.submit} onPress={submit} loading={submitting} disabled={!captchaReady} />
     </View>
   );
 }
@@ -101,13 +114,15 @@ function AdultForm({
   onForgot,
   initial,
   validateOnMount,
+  captcha,
+  captchaReady = true,
 }: {
   onSubmit: SignInViewProps['onAdultSubmit'];
   submitting: boolean;
   onForgot: () => void;
   initial?: string;
   validateOnMount?: boolean;
-}) {
+} & FormSlots) {
   const words = strings.auth.signIn;
   const form = useZodForm(
     adultSignInSchema,
@@ -153,7 +168,8 @@ function AdultForm({
         )}
       />
       <Button label={words.forgot} variant="text" onPress={onForgot} />
-      <Button label={words.submit} onPress={submit} loading={submitting} />
+      {captcha}
+      <Button label={words.submit} onPress={submit} loading={submitting} disabled={!captchaReady} />
     </View>
   );
 }
@@ -189,6 +205,8 @@ export function SignInView(props: SignInViewProps) {
           submitting={props.submitting}
           initial={props.initial?.username}
           validateOnMount={props.validateOnMount}
+          captcha={props.captcha}
+          captchaReady={props.captchaReady}
         />
       ) : (
         <AdultForm
@@ -198,6 +216,8 @@ export function SignInView(props: SignInViewProps) {
           onForgot={props.onForgot}
           initial={props.initial?.email}
           validateOnMount={props.validateOnMount}
+          captcha={props.captcha}
+          captchaReady={props.captchaReady}
         />
       )}
     </Screen>
@@ -210,6 +230,7 @@ export function SignInScreen() {
   const kid = useKidSignIn();
   const adult = useAdultSignIn();
   const setPendingEmail = useAuthFlowStore((s) => s.setPendingEmail);
+  const captcha = useCaptcha();
   const active = who === 'kid' ? kid : adult;
   const changeWho = (next: Who) => {
     kid.reset();
@@ -220,21 +241,29 @@ export function SignInScreen() {
     <SignInView
       who={who}
       onWhoChange={changeWho}
-      onKidSubmit={(values) => kid.mutate(values)}
+      onKidSubmit={(values) =>
+        kid.mutate({ ...values, captchaToken: captcha.token }, { onSettled: captcha.renew })
+      }
       onAdultSubmit={(values) =>
-        adult.mutate(values, {
-          onError: (error) => {
-            if (authReason(error) !== 'email_not_confirmed') return;
-            setPendingEmail(values.email);
-            router.push(ROUTES.emailCode);
+        adult.mutate(
+          { ...values, captchaToken: captcha.token },
+          {
+            onSettled: captcha.renew,
+            onError: (error) => {
+              if (authReason(error) !== 'email_not_confirmed') return;
+              setPendingEmail(values.email);
+              router.push(ROUTES.emailCode);
+            },
           },
-        })
+        )
       }
       submitting={active.isPending}
       error={active.error ? authMessage(active.error, who) : null}
       onForgot={() => router.push(ROUTES.resetPassword)}
       onCreateAccount={() => router.replace(ROUTES.signUp)}
       onBack={router.canGoBack() ? () => router.back() : undefined}
+      captcha={<CaptchaView captcha={captcha} />}
+      captchaReady={captcha.ready}
     />
   );
 }

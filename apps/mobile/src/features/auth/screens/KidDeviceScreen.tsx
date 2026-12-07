@@ -1,8 +1,11 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Button, Card, Notice, Screen, Text, space, toast } from '@/ui';
+import { CaptchaView } from '../components/CaptchaView';
 import { CodeStep } from '../components/CodeStep';
 import { useRegisterDevice, useSignOut } from '../hooks/useAuthActions';
+import { useCaptcha } from '../hooks/useCaptcha';
 import { useSessionGate } from '../hooks/useSessionGate';
 import { authMessage } from '../model/messages';
 
@@ -16,6 +19,8 @@ export interface KidDeviceViewProps {
   sentTo: string | null;
   error: string | null;
   onSignOut: () => void;
+  /** The Turnstile widget while Turnstile is on (W24). */
+  captcha?: ReactNode;
 }
 
 export function KidDeviceView(props: KidDeviceViewProps) {
@@ -45,6 +50,7 @@ export function KidDeviceView(props: KidDeviceViewProps) {
           submitting={props.submitting}
           autoFocus={false}
         />
+        {props.whatsappAvailable ? props.captcha : null}
         {props.whatsappAvailable ? (
           <Button
             label={words.sendWhatsapp}
@@ -67,21 +73,27 @@ export function KidDeviceScreen() {
   const signOut = useSignOut();
   const error = submit.error ?? send.error;
   const sent = send.data?.status === 'code_required' ? send.data.sentTo : null;
+  const captcha = useCaptcha();
   return (
     <KidDeviceView
       whatsappAvailable={pending?.whatsappAvailable ?? false}
       onSubmit={(code) => submit.mutate({ code })}
       submitting={submit.isPending}
       onSendWhatsapp={() =>
+        captcha.ready &&
         send.mutate(
-          { sendWhatsapp: true },
-          { onSuccess: () => toast.show(strings.auth.kidDevice.sent, 'success') },
+          { sendWhatsapp: true, captchaToken: captcha.token },
+          {
+            onSettled: captcha.renew,
+            onSuccess: () => toast.show(strings.auth.kidDevice.sent, 'success'),
+          },
         )
       }
       sending={send.isPending}
       sentTo={sent ?? null}
       error={error ? authMessage(error, 'kid') : null}
       onSignOut={() => signOut.mutate()}
+      captcha={<CaptchaView captcha={captcha} />}
     />
   );
 }

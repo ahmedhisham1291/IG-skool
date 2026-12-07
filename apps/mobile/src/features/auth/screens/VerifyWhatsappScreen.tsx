@@ -30,6 +30,10 @@ export interface VerifyWhatsappViewProps {
   error: string | null;
   initialPhone?: string;
   validateOnMount?: boolean;
+  /** A back control on the number step, when opened from the Security screen. */
+  onBack?: () => void;
+  /** Hides the switch to the authenticator app (the Security screen has its own). */
+  hideAuthenticator?: boolean;
 }
 
 function NumberStep(props: VerifyWhatsappViewProps) {
@@ -74,9 +78,15 @@ export function VerifyWhatsappView(props: VerifyWhatsappViewProps) {
       testID="verify-whatsapp"
       title={sent ? words.codeTitle : words.title}
       subtitle={sent ? words.codeSubtitle(props.sentTo ?? '') : words.subtitle}
-      onBack={sent ? props.onChangeNumber : undefined}
+      onBack={sent ? props.onChangeNumber : props.onBack}
       footer={
-        <Button label={words.useAuthenticator} variant="text" onPress={props.onUseAuthenticator} />
+        props.hideAuthenticator ? undefined : (
+          <Button
+            label={words.useAuthenticator}
+            variant="text"
+            onPress={props.onUseAuthenticator}
+          />
+        )
       }
     >
       {props.error ? <Notice tone="danger" message={props.error} /> : null}

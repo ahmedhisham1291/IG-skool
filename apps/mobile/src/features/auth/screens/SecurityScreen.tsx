@@ -1,0 +1,281 @@
+import { useRouter } from 'expo-router';
+import { KeyRound, LogOut, MessageCircle, Smartphone } from 'lucide-react-native';
+import { useMemo, useState } from 'react';
+import { Controller, useWatch } from 'react-hook-form';
+import { StyleSheet, View } from 'react-native';
+import type { PasswordContext } from '@ig-skool/shared';
+import { strings } from '@/strings';
+import {
+  Button,
+  ErrorState,
+  Notice,
+  PasswordInput,
+  Row,
+  Screen,
+  Sheet,
+  SkeletonGroup,
+  SkeletonRow,
+  Text,
+  space,
+} from '@/ui';
+import { useZodForm } from '../components/useZodForm';
+import {
+  useChangePassword,
+  useMethods,
+  useRemoveFactor,
+  useSignOutEverywhere,
+} from '../hooks/useAuthActions';
+import { useSessionGate } from '../hooks/useSessionGate';
+import { authMessage } from '../model/messages';
+import { meterLevel } from '../model/password';
+import { SECURITY_ROUTES } from '../model/route';
+import {
+  canRemove,
+  changePasswordSchema,
+  hasMethod,
+  type ChangePasswordValues,
+  type Method,
+} from '../model/security';
+
+export type MethodsState =
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | { status: 'ready'; methods: Method[] };
+
+type Confirm = null | 'everywhere' | Method;
+
+export interface SecurityViewProps {
+  methods: MethodsState;
+  whatsappOn: boolean;
+  context: PasswordContext;
+  onChangePassword: (values: ChangePasswordValues, done: () => void) => void;
+  changing: boolean;
+  passwordError: string | null;
+  passwordSaved: boolean;
+  onAddTotp: () => void;
+  onWhatsapp: () => void;
+  onRemove: (method: Method, done: () => void) => void;
+  removing: boolean;
+  removeError: string | null;
+  onRetry: () => void;
+  onSignOutEverywhere: () => void;
+  signingOut: boolean;
+  onBack?: () => void;
+  /** Open a confirmation at once (gallery). */
+  initialConfirm?: Confirm;
+  initial?: Partial<ChangePasswordValues>;
+}
+
+function PasswordSection(props: SecurityViewProps) {
+  const words = strings.security.password;
+  const schema = useMemo(() => changePasswordSchema(props.context), [props.context]);
+  const form = useZodForm(schema, {
+    current: props.initial?.current ?? '',
+    password: props.initial?.password ?? '',
+  });
+  const errors = form.formState.errors;
+  const password = useWatch({ control: form.control, name: 'password' });
+  const submit = () =>
+    void form.handleSubmit((values) => props.onChangePassword(values, () => form.reset()))();
+  return (
+    <View style={styles.section}>
+      <Text variant="heading">{words.title}</Text>
+      <Text variant="body" tone="textMuted">
+        {words.body}
+      </Text>
+      {props.passwordError ? <Notice tone="danger" message={props.passwordError} /> : null}
+      {props.passwordSaved ? <Notice tone="success" message={words.saved} /> : null}
+      <Controller
+        control={form.control}
+        name="current"
+        render={({ field }) => (
+          <PasswordInput
+            label={words.current}
+            value={field.value}
+            onChangeText={field.onChange}
+            onBlur={field.onBlur}
+            error={errors.current?.message}
+            returnKeyType="next"
+          />
+        )}
+      />
+      <Controller
+        control={form.control}
+        name="password"
+        render={({ field }) => (
+          <PasswordInput
+            label={words.next}
+            purpose="new"
+            hint={strings.auth.signUp.passwordHint}
+            value={field.value}
+            onChangeText={field.onChange}
+            onBlur={field.onBlur}
+            error={errors.password?.message}
+            strength={meterLevel(password ?? '', props.context)}
+            returnKeyType="go"
+            onSubmitEditing={submit}
+          />
+        )}
+      />
+      <Button label={words.submit} variant="secondary" onPress={submit} loading={props.changing} />
+    </View>
+  );
+}
+
+function MethodsSection(props: SecurityViewProps & { onAskRemove: (m: Method) => void }) {
+  const words = strings.security.methods;
+  const { methods } = props;
+  return (
+    <View style={styles.section}>
+      <Text variant="heading">{words.title}</Text>
+      <Text variant="body" tone="textMuted">
+        {words.body}
+      </Text>
+      {methods.status === 'loading' ? (
+        <SkeletonGroup>
+          <SkeletonRow />
+          <SkeletonRow last />
+        </SkeletonGroup>
+      ) : null}
+      {methods.status === 'error' ? (
+        <ErrorState message={methods.message} onRetry={props.onRetry} />
+      ) : null}
+      {methods.status === 'ready' ? (
+        <View>
+          {methods.methods.map((method, index) => {
+            const totp = method.kind === 'totp';
+            const removable = canRemove(methods.methods, method.factorId);
+            return (
+              <Row
+                key={method.factorId}
+                icon={totp ? Smartphone : MessageCircle}
+                title={totp ? words.totp : words.whatsapp}
+                subtitle={totp ? undefined : (method.maskedPhone ?? undefined)}
+                value={removable ? words.remove : undefined}
+                onPress={removable ? () => props.onAskRemove(method) : undefined}
+                accessibilityHint={removable ? words.removeHint : undefined}
+                last={index === methods.methods.length - 1}
+              />
+            );
+          })}
+          {hasMethod(methods.methods, 'totp') ? null : (
+            <Row icon={KeyRound} title={words.addTotp} onPress={props.onAddTotp} last />
+          )}
+          {props.whatsappOn ? (
+            <Button
+              label={hasMethod(methods.methods, 'whatsapp') ? words.change : words.addWhatsapp}
+              variant="text"
+              onPress={props.onWhatsapp}
+            />
+          ) : null}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+export function SecurityView(props: SecurityViewProps) {
+  const words = strings.security;
+  const [confirm, setConfirm] = useState<Confirm>(props.initialConfirm ?? null);
+  const removing = confirm && confirm !== 'everywhere' ? confirm : null;
+  return (
+    <Screen testID="security" title={words.title} subtitle={words.subtitle} onBack={props.onBack}>
+      <PasswordSection {...props} />
+      <MethodsSection {...props} onAskRemove={setConfirm} />
+      <View style={styles.section}>
+        <Text variant="heading">{words.sessions.title}</Text>
+        <Text variant="body" tone="textMuted">
+          {words.sessions.body}
+        </Text>
+        <Row
+          icon={LogOut}
+          title={words.sessions.everywhere}
+          destructive
+          last
+          onPress={() => setConfirm('everywhere')}
+        />
+      </View>
+      <Sheet
+        visible={confirm === 'everywhere'}
+        onClose={() => setConfirm(null)}
+        title={words.sessions.confirmTitle}
+      >
+        <View style={styles.actions}>
+          <Text variant="body" tone="textMuted">
+            {words.sessions.confirmBody}
+          </Text>
+          <Button
+            label={words.sessions.everywhere}
+            destructive
+            onPress={props.onSignOutEverywhere}
+            loading={props.signingOut}
+          />
+          <Button label={words.cancel} variant="secondary" onPress={() => setConfirm(null)} />
+        </View>
+      </Sheet>
+      <Sheet
+        visible={removing !== null}
+        onClose={() => setConfirm(null)}
+        title={
+          removing?.kind === 'totp'
+            ? words.methods.removeTotpTitle
+            : words.methods.removeWhatsappTitle
+        }
+      >
+        <View style={styles.actions}>
+          {props.removeError ? <Notice tone="danger" message={props.removeError} /> : null}
+          <Text variant="body" tone="textMuted">
+            {words.methods.removeBody}
+          </Text>
+          <Button
+            label={words.methods.remove}
+            destructive
+            loading={props.removing}
+            onPress={() => removing && props.onRemove(removing, () => setConfirm(null))}
+          />
+          <Button label={words.cancel} variant="secondary" onPress={() => setConfirm(null)} />
+        </View>
+      </Sheet>
+    </Screen>
+  );
+}
+
+export function SecurityScreen() {
+  const router = useRouter();
+  const { gate, displayName } = useSessionGate();
+  const methods = useMethods();
+  const change = useChangePassword();
+  const remove = useRemoveFactor();
+  const everywhere = useSignOutEverywhere();
+  const whatsappOn = gate.status === 'signedIn' && gate.whatsappAvailable;
+  const state: MethodsState = methods.data
+    ? { status: 'ready', methods: methods.data }
+    : methods.error
+      ? { status: 'error', message: authMessage(methods.error) }
+      : { status: 'loading' };
+  return (
+    <SecurityView
+      methods={state}
+      whatsappOn={whatsappOn}
+      context={{ firstName: displayName ?? undefined }}
+      onChangePassword={(values, done) => change.mutate(values, { onSuccess: done })}
+      changing={change.isPending}
+      passwordError={change.error ? authMessage(change.error) : null}
+      passwordSaved={change.isSuccess}
+      onAddTotp={() => router.push(SECURITY_ROUTES.addAuthenticator)}
+      onWhatsapp={() => router.push(SECURITY_ROUTES.whatsapp)}
+      onRemove={(method, done) => remove.mutate(method.factorId, { onSuccess: done })}
+      removing={remove.isPending}
+      removeError={remove.error ? authMessage(remove.error) : null}
+      onRetry={() => void methods.refetch()}
+      onSignOutEverywhere={() => everywhere.mutate()}
+      signingOut={everywhere.isPending}
+      onBack={router.canGoBack() ? () => router.back() : undefined}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  section: { gap: space(3), marginBottom: space(8) },
+  actions: { gap: space(3) },
+});

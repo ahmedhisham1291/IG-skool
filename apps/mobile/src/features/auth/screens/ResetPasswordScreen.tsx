@@ -1,11 +1,13 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Controller, useWatch } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Button, CodeInput, Input, Notice, PasswordInput, Screen, space, toast } from '@/ui';
+import { CaptchaView } from '../components/CaptchaView';
 import { ResendButton } from '../components/ResendButton';
 import { useZodForm } from '../components/useZodForm';
+import { useCaptcha } from '../hooks/useCaptcha';
 import { useCooldown } from '../hooks/useCooldown';
 import { useResetPassword, useSendResetCode } from '../hooks/useAuthActions';
 import { authMessage } from '../model/messages';
@@ -24,6 +26,8 @@ export interface ResetPasswordViewProps {
   error: string | null;
   onBack?: () => void;
   initialEmail?: string;
+  /** The Turnstile widget while Turnstile is on (W24). */
+  captcha?: ReactNode;
 }
 
 function EmailStep(props: ResetPasswordViewProps) {
@@ -52,6 +56,7 @@ function EmailStep(props: ResetPasswordViewProps) {
           />
         )}
       />
+      {props.captcha}
       <Button label={words.send} onPress={submit} loading={props.sending} />
     </View>
   );
@@ -98,6 +103,7 @@ function NewPasswordStep(props: ResetPasswordViewProps & { email: string }) {
         )}
       />
       <Button label={words.submit} onPress={submit} loading={props.saving} />
+      {props.captcha}
       <ResendButton
         secondsLeft={props.resendIn}
         onPress={() => props.onSendCode(props.email)}
@@ -130,17 +136,23 @@ export function ResetPasswordScreen() {
   const reset = useResetPassword();
   const cooldown = useCooldown();
   const error = send.error ?? reset.error;
+  const captcha = useCaptcha();
   return (
     <ResetPasswordView
       email={email}
       onSendCode={(address) =>
-        send.mutate(address, {
-          onSuccess: () => {
-            setEmail(address);
-            cooldown.start();
-            toast.show(strings.auth.reset.sentNeutral);
+        captcha.ready &&
+        send.mutate(
+          { email: address, captchaToken: captcha.token },
+          {
+            onSettled: captcha.renew,
+            onSuccess: () => {
+              setEmail(address);
+              cooldown.start();
+              toast.show(strings.auth.reset.sentNeutral);
+            },
           },
-        })
+        )
       }
       sending={send.isPending}
       onSave={(values) =>
@@ -159,6 +171,7 @@ export function ResetPasswordScreen() {
       resendIn={cooldown.left}
       error={error ? authMessage(error) : null}
       onBack={() => (email ? setEmail(null) : router.back())}
+      captcha={<CaptchaView captcha={captcha} />}
     />
   );
 }

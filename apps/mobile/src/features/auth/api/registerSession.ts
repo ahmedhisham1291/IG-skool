@@ -6,6 +6,8 @@ import type { KidDevice } from '../model/types';
 export interface RegisterOptions {
   code?: string;
   sendWhatsapp?: boolean;
+  /** The Turnstile pass of a WhatsApp code request, while Turnstile is on. */
+  captchaToken?: string;
 }
 
 /**
@@ -17,6 +19,9 @@ export async function registerSession(options: RegisterOptions = {}): Promise<Ki
     device_id: await getDeviceId(),
     ...(options.code ? { code: options.code } : {}),
     ...(options.sendWhatsapp ? { send_whatsapp: true } : {}),
+    ...(options.sendWhatsapp && options.captchaToken
+      ? { captcha_token: options.captchaToken }
+      : {}),
   });
   return callFunction('register-session', body, {
     parse: (data) => {

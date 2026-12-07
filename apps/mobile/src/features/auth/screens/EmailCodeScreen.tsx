@@ -1,10 +1,13 @@
 import { Redirect, useRouter } from 'expo-router';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Notice, Screen, space, toast } from '@/ui';
+import { CaptchaView } from '../components/CaptchaView';
 import { CodeStep } from '../components/CodeStep';
 import { ResendButton } from '../components/ResendButton';
 import { useAuthFlowStore } from '../hooks/sessionStore';
+import { useCaptcha } from '../hooks/useCaptcha';
 import { useCooldown } from '../hooks/useCooldown';
 import { useResendEmail, useVerifyEmail } from '../hooks/useAuthActions';
 import { authMessage } from '../model/messages';
@@ -20,6 +23,8 @@ export interface EmailCodeViewProps {
   resendIn: number;
   onBack?: () => void;
   initialCode?: string;
+  /** The Turnstile widget while Turnstile is on (W24). */
+  captcha?: ReactNode;
 }
 
 export function EmailCodeView(props: EmailCodeViewProps) {
@@ -40,6 +45,7 @@ export function EmailCodeView(props: EmailCodeViewProps) {
           submitting={props.submitting}
           initialCode={props.initialCode}
         />
+        {props.captcha}
         <ResendButton
           secondsLeft={props.resendIn}
           onPress={props.onResend}
@@ -56,6 +62,7 @@ export function EmailCodeScreen() {
   const verify = useVerifyEmail();
   const resend = useResendEmail();
   const cooldown = useCooldown(true);
+  const captcha = useCaptcha();
   if (!email) return <Redirect href={ROUTES.signUp} />;
   const error = verify.error ?? resend.error;
   return (
@@ -65,16 +72,22 @@ export function EmailCodeScreen() {
       submitting={verify.isPending}
       error={error ? authMessage(error) : null}
       onResend={() =>
-        resend.mutate(email, {
-          onSuccess: () => {
-            cooldown.start();
-            toast.show(strings.auth.emailCode.sent, 'success');
+        captcha.ready &&
+        resend.mutate(
+          { email, captchaToken: captcha.token },
+          {
+            onSettled: captcha.renew,
+            onSuccess: () => {
+              cooldown.start();
+              toast.show(strings.auth.emailCode.sent, 'success');
+            },
           },
-        })
+        )
       }
       resending={resend.isPending}
       resendIn={cooldown.left}
       onBack={router.canGoBack() ? () => router.back() : undefined}
+      captcha={<CaptchaView captcha={captcha} />}
     />
   );
 }

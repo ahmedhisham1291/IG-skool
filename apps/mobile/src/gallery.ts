@@ -2,7 +2,7 @@
 // A feature adds its screens by exporting a `<feature>Gallery` list and adding it here.
 import { assessmentsGallery } from '@/features/assessments';
 import { attachmentsGallery } from '@/features/attachments';
-import { authGallery } from '@/features/auth';
+import { authGallery, securityGallery } from '@/features/auth';
 import { familyGallery } from '@/features/family';
 import { homeGallery } from '@/features/home';
 import { inboxGallery } from '@/features/inbox';
@@ -24,6 +24,7 @@ export const gallery: GalleryEntry[] = [
   ...settingsGallery,
   ...teachingGallery,
   ...attachmentsGallery,
+  ...securityGallery,
 ];
 
 export function galleryEntry(id: string): GalleryEntry | undefined {

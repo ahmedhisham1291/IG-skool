@@ -34,7 +34,7 @@ async function readSession(
     .select('role, deactivated_at')
     .eq('id', claims.sub)
     .maybeSingle();
-  if (error) logger.error('Could not read the profile in the route guard', { code: error.code });
+  if (error) logger.error('Could not read the profile in the route guard', { reason: error.code });
 
   let role: SessionState['role'];
   if (error) role = undefined;

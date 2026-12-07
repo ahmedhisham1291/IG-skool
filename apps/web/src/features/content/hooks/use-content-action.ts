@@ -38,7 +38,7 @@ export function useContentAction<I, T>(
         onDone?.(result.data);
       } else {
         if (result.failure === 'internal') {
-          logger.error('Content action failed', { failure: result.failure });
+          logger.error('Content action failed', { reason: result.failure });
         }
         toast({
           title: strings.content.toasts.failed,

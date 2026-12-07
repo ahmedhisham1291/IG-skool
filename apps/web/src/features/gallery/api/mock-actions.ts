@@ -81,3 +81,15 @@ export async function mockSaveLesson() {
   await pause();
   return { ok: true as const, data: { updatedAt: new Date().toISOString() } };
 }
+
+export async function mockChangePassword(): Promise<{ ok: false; failure: 'current_wrong' }> {
+  guard();
+  await pause();
+  return { ok: false, failure: 'current_wrong' };
+}
+
+export async function mockRemoveMethod(): Promise<{ ok: true; data: undefined }> {
+  guard();
+  await pause();
+  return { ok: true, data: undefined };
+}

@@ -3,7 +3,8 @@ import { defineConfig } from '@playwright/test';
 // Runs against a production build (`next build` first). The gallery is switched on so the
 // screenshots can show every screen with mock data. Uses the installed Google Chrome.
 
-const PORT = 3100;
+// The live project (e2e/live.spec.ts) runs on 3000, the Site URL of the local Supabase stack.
+const PORT = Number(process.env.E2E_WEB_PORT ?? 3100);
 const baseURL = `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({
@@ -22,6 +23,7 @@ export default defineConfig({
   projects: [
     { name: 'smoke', testMatch: /smoke\.spec\.ts/ },
     { name: 'screenshots', testMatch: /screenshots\.spec\.ts/ },
+    { name: 'live', testMatch: /live\.spec\.ts/ },
   ],
   webServer: {
     command: `pnpm exec next start -p ${PORT} -H 127.0.0.1`,

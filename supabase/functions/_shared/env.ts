@@ -30,6 +30,10 @@ export interface MuxEnv {
   webhookSecret: string;
 }
 
+export interface TurnstileEnv {
+  secretKey: string;
+}
+
 export interface ExpoPushEnv {
   accessToken: string;
 }
@@ -42,6 +46,8 @@ export interface FunctionsEnv {
   twilio: TwilioEnv | null;
   /** Null while the Resend key or sender is missing: emails are then not sent. */
   resend: ResendEnv | null;
+  /** Null while TURNSTILE_SECRET_KEY is missing: code requests are then not bot-checked. */
+  turnstile: TurnstileEnv | null;
   /** Null while EXPO_ACCESS_TOKEN is missing: pushes are then not sent (inbox rows still are). */
   expoPush: ExpoPushEnv | null;
   /** Null while CRON_SECRET is missing: the scheduled functions then refuse every call. */
@@ -76,6 +82,7 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
     serviceRoleKey: result.data.SUPABASE_SERVICE_ROLE_KEY,
     twilio,
     resend,
+    turnstile: serviceConfig({ secretKey: raw.TURNSTILE_SECRET_KEY }),
     expoPush: serviceConfig({ accessToken: raw.EXPO_ACCESS_TOKEN }),
     cronSecret: presentValue(raw.CRON_SECRET) ?? null,
     appName: presentValue(raw.APP_NAME) ?? 'IG Skool',

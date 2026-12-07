@@ -15,7 +15,7 @@ import {
   withNext,
 } from '@/features/access';
 import { env } from '@/lib/env';
-import { createSupabaseServerClient, type ServerSupabase } from '@/lib/supabase/server';
+import type { ServerSupabase } from '@/lib/supabase/server';
 import { checkPassword } from '@ig-skool/shared';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
@@ -35,11 +35,9 @@ import {
   type VerifyInput,
 } from '../model/schemas';
 import { withNotice } from '../model/notices';
+import { authClient } from './server-client';
 
-async function client(): Promise<ServerSupabase | null> {
-  if (!env.supabase) return null;
-  return createSupabaseServerClient();
-}
+const client = authClient;
 
 async function touchSeen() {
   (await cookies()).set(SEEN_COOKIE, seenCookieValue(Date.now()), seenCookieOptions);
@@ -62,8 +60,12 @@ export async function signIn(input: SignInInput): Promise<AuthResult> {
   const supabase = await client();
   if (!supabase) return fail('not_configured');
 
-  const { email, password, next } = parsed.data;
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  const { email, password, next, captchaToken } = parsed.data;
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+    options: { captchaToken },
+  });
   if (error || !data.user) return fail(error ? authFailureFrom(error) : 'internal');
 
   if (!(await staffRole(supabase, data.user.id))) {

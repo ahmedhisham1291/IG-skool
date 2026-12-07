@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test --project=smoke",
-    "screenshots": "playwright test --project=screenshots"
+    "screenshots": "playwright test --project=screenshots",
+    "e2e:live": "playwright test --project=live"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

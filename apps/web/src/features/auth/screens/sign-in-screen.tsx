@@ -19,10 +19,19 @@ interface SignInScreenProps {
   reason?: SignInReason | null;
   /** False while Supabase is not set up on this server. */
   configured: boolean;
+  /** Null while Turnstile is off: the form then sends no pass. */
+  turnstileSiteKey?: string | null;
   initialFailure?: AuthFailure;
 }
 
-function SignInScreen({ action, next, reason, configured, initialFailure }: SignInScreenProps) {
+function SignInScreen({
+  action,
+  next,
+  reason,
+  configured,
+  turnstileSiteKey,
+  initialFailure,
+}: SignInScreenProps) {
   const t = strings.auth.signIn;
   return (
     <AuthFrame>
@@ -37,7 +46,12 @@ function SignInScreen({ action, next, reason, configured, initialFailure }: Sign
           {strings.auth.failures.not_configured}
         </Notice>
       )}
-      <SignInForm action={action} next={next} initialFailure={initialFailure} />
+      <SignInForm
+        action={action}
+        next={next}
+        siteKey={turnstileSiteKey ?? null}
+        initialFailure={initialFailure}
+      />
     </AuthFrame>
   );
 }

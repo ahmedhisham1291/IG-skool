@@ -17,6 +17,10 @@ export function authMessage(error: unknown, who: 'kid' | 'adult' = 'adult'): str
       return who === 'kid' ? words.signIn.failed : words.signIn.failedAdult;
     case 'email_not_confirmed':
       return words.emailNotConfirmed;
+    case 'current_password_wrong':
+      return strings.security.currentWrong;
+    case 'reauthentication_needed':
+      return strings.security.reauthenticate;
     default:
       return userMessage(error);
   }

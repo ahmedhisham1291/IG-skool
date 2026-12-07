@@ -7,4 +7,5 @@ export const authKeys = {
   secondStep: (userId: string) => ['auth', userId, 'second-step'] as const,
   device: (userId: string) => ['auth', userId, 'device'] as const,
   switches: (userId: string) => ['auth', userId, 'switches'] as const,
+  methods: (userId: string) => ['auth', userId, 'methods'] as const,
 };

@@ -7,6 +7,7 @@ import { env } from '@/lib/env';
 import { getFeatureSwitches } from '@/lib/feature-switches';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { methodsFrom, type Method } from '../model/factors';
+import type { SecurityState } from '../model/security';
 
 async function whatsappOn(supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>) {
   return isFeatureOn(await getFeatureSwitches(supabase), 'whatsapp_codes');
@@ -15,6 +16,11 @@ async function whatsappOn(supabase: Awaited<ReturnType<typeof createSupabaseServ
 /** Whether sign-in can work at all on this server. */
 export function isSignInConfigured(): boolean {
   return env.supabase !== null;
+}
+
+/** The Turnstile site key, or null while Turnstile is off (no key configured). */
+export function getTurnstileSiteKey(): string | null {
+  return env.turnstile?.siteKey ?? null;
 }
 
 export interface VerifyContext {
@@ -29,6 +35,16 @@ export async function getVerifyContext(): Promise<VerifyContext> {
     whatsappOn(supabase),
   ]);
   return { methods: methodsFrom(data?.all ?? [], whatsapp) };
+}
+
+/** Every verified second step of the signed-in user, for the Security page. */
+export async function getSecurityContext(): Promise<SecurityState> {
+  const supabase = await createSupabaseServerClient();
+  const [{ data }, whatsapp] = await Promise.all([
+    supabase.auth.mfa.listFactors(),
+    whatsappOn(supabase),
+  ]);
+  return { methods: methodsFrom(data?.all ?? [], true), whatsappOn: whatsapp };
 }
 
 export interface SetupContext {

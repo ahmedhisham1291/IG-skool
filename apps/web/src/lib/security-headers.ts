@@ -9,6 +9,8 @@ interface CspOptions {
   dev: boolean;
   /** The Supabase project origin, when configured. */
   supabaseUrl?: string;
+  /** Cloudflare Turnstile is configured: its challenge frame may load (ui/turnstile.tsx). */
+  turnstile?: boolean;
   /** Ask the browser to upgrade http subresources: only when the page itself came over https. */
   upgradeInsecure: boolean;
 }
@@ -23,7 +25,15 @@ export function createNonce(): string {
   return btoa(String.fromCharCode(...bytes));
 }
 
-export function buildCsp({ nonce, dev, supabaseUrl, upgradeInsecure }: CspOptions): string {
+export const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
+
+export function buildCsp({
+  nonce,
+  dev,
+  supabaseUrl,
+  turnstile = false,
+  upgradeInsecure,
+}: CspOptions): string {
   const supabaseOrigin = supabaseUrl ? new URL(supabaseUrl).origin : null;
   // Mux (docs/adr/0011): the lesson editor PUTs a video to its direct upload URL on a subdomain
   // of mux.com, and the preview plays the signed HLS stream of stream.mux.com, whose segments
@@ -43,7 +53,7 @@ export function buildCsp({ nonce, dev, supabaseUrl, upgradeInsecure }: CspOption
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    "frame-src 'none'",
+    turnstile ? `frame-src ${TURNSTILE_ORIGIN}` : "frame-src 'none'",
     "worker-src 'self' blob:",
     "manifest-src 'self'",
   ];

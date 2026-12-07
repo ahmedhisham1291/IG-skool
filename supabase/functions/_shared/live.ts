@@ -1,4 +1,5 @@
 // Builds the real dependencies of a function from the validated environment.
+import { captchaFromEnv } from './captcha.ts';
 import { codeSenderFromEnv } from './code_sender.ts';
 import { emailSenderFromEnv } from './email.ts';
 import { loadEnv } from './env.ts';
@@ -23,6 +24,7 @@ export function liveDeps(): Deps {
     auth: new SupabaseAuthAdmin(db),
     verifyToken: tokenVerifier(db),
     codeSender: codeSenderFromEnv(env.twilio),
+    captcha: captchaFromEnv(env.turnstile),
     email: emailSenderFromEnv(env.resend),
     codeSecret: env.serviceRoleKey,
     appName: env.appName,
