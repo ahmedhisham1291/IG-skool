@@ -35,6 +35,7 @@ One row per work item in `docs/WORK_ITEMS.md`, from the merged pull requests. St
 | W29 | Security follow-up on the new sign-in | 8 | merged | [#34](https://github.com/ahmedhisham1291/ig-skool/pull/34) | Limits per network against address rotation, random internal kid addresses, one check at a time for second-step codes, quieter logs |
 | W30 | Test environment | 9 | merged | [#35](https://github.com/ahmedhisham1291/ig-skool/pull/35) | A hosted test project, the web panel online and TestFlight builds, with deploy scripts and a deploy workflow |
 | W31 | Closing pass | 9 | merged | [#36](https://github.com/ahmedhisham1291/ig-skool/pull/36) | Design check of the W27 and W28 screens, the password meter before typing, this status page |
+| W32 | Exam solutions after the last attempt | 9 | merged | [#38](https://github.com/ahmedhisham1291/ig-skool/pull/38) | A kid or parent sees an exam's keys and solutions only after the last attempt or a full-marks attempt (closes A-01); the Test environment workflow masks its inputs |
 
 Other merged pull requests: [#2](https://github.com/ahmedhisham1291/ig-skool/pull/2) project rules, [#16](https://github.com/ahmedhisham1291/ig-skool/pull/16) CI on every branch push.
 
