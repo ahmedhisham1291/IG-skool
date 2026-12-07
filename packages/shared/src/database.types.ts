@@ -2172,9 +2172,7 @@ export type Database = {
         }[];
       };
       admin_question_misses: {
-        Args: {
-          p_limit?: number;
-        };
+        Args: { p_limit?: number };
         Returns: {
           answers: number;
           question_id: string;
@@ -2522,20 +2520,16 @@ export type Database = {
           isSetofReturn: false;
         };
       };
-      reorder_content: {
-        Args: {
-          p_ids: string[];
-          p_kind: string;
-          p_parent?: string;
-        };
-        Returns: number;
-      };
       register_push_token: {
         Args: { p_platform: Database['public']['Enums']['push_platform']; p_token: string };
         Returns: undefined;
       };
       release_rate_limit: { Args: { p_key: string; p_window_s: number }; Returns: undefined };
       remove_second_step: { Args: { p_method: string; p_user: string }; Returns: boolean };
+      reorder_content: {
+        Args: { p_ids: string[]; p_kind: string; p_parent?: string };
+        Returns: number;
+      };
       require_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
       restore_kid_code: { Args: { p_code: string }; Returns: undefined };
       revoke_sessions: { Args: { p_keep?: string; p_user: string }; Returns: number };

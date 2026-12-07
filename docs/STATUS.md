@@ -26,7 +26,7 @@ One row per work item in `docs/WORK_ITEMS.md`, from the merged pull requests. St
 | W18 | Notifications | 6 | merged | [#15](https://github.com/ahmedhisham1291/ig-skool/pull/15), [#25](https://github.com/ahmedhisham1291/ig-skool/pull/25) | send-notification, weekly-report, the inbox and push tokens; the phone screens |
 | W19 | People and reports in the web panel | 6 | merged | [#24](https://github.com/ahmedhisham1291/ig-skool/pull/24) | People with deactivation and resets, usage reports, the audit log, settings |
 | W20 | Security pass | 7 | merged | [#28](https://github.com/ahmedhisham1291/ig-skool/pull/28) | Live sessions only, atomic code tries, file clean-up, the abuse suite, the threat model |
-| W21 | Quality and monitoring | 7 | merged | [#30](https://github.com/ahmedhisham1291/ig-skool/pull/30) | Error monitoring behind environment variables and quality checks |
+| W21 | Quality and monitoring | 7 | merged | [#30](https://github.com/ahmedhisham1291/ig-skool/pull/30) | Scrubbed error monitoring behind environment variables, the health function, accessibility checks in CI |
 | W22 | Release readiness | 7 | merged | [#27](https://github.com/ahmedhisham1291/ig-skool/pull/27) | App config, icons, legal pages and the release guide |
 | W25 | Design review and polish | 7 | merged | [#29](https://github.com/ahmedhisham1291/ig-skool/pull/29) | Design review against docs/DESIGN.md with fixes and updated pictures |
 | W23 | Integration sweep | 8 | merged | W23_PR | Question pictures for kids, pictures in lesson notes, atomic reorder, report CSVs and missed questions, admin attachments page, teacher removes files on the phone, time spent for parents, a deploy check for the functions |

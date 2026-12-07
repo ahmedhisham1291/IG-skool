@@ -1088,7 +1088,7 @@ export const strings = {
       errorBody: 'Something went wrong on our side. Try again in a moment.',
       activeNote: 'A student is active when they watched a lesson or worked on a quiz or exam.',
       download: 'Download CSV',
-      downloadLabel: (report: string) => `Download ${report} as CSV`,
+      downloadLabel: (report: string) => `Download CSV, ${report}`,
       missesTitle: 'Questions most often answered wrong',
       missesNote: 'Marked answers of active students in quizzes and exams, most misses first.',
       missesCaption: 'Questions most often answered wrong',
