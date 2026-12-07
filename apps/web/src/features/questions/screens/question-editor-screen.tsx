@@ -1,0 +1,230 @@
+'use client';
+
+import * as React from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useForm, useWatch, type Resolver } from 'react-hook-form';
+import { QUESTION_TYPES, type QuestionType } from '@ig-skool/shared';
+
+import { useServerAction } from '@/lib/use-server-action';
+import { strings } from '@/strings';
+import { Button } from '@/ui/button';
+import { Field, TextField } from '@/ui/field';
+import { Notice } from '@/ui/notice';
+import { PageHeader } from '@/ui/page-header';
+import { useToast } from '@/ui/toast';
+import { CheckRow, ChoiceCards, FormSection, TextArea } from '../components/controls';
+import { DeleteDialog } from '../components/delete-dialog';
+import { ImageField, useObjectUrl, type ImageChoice } from '../components/image-field';
+import { KeyFields } from '../components/key-fields';
+import { QuestionPreview } from '../components/question-preview';
+import { TryItPanel } from '../components/try-it-panel';
+import { checkQuestion, type QuestionField, type QuestionFormValues } from '../model/question-form';
+import { QUESTION_ROUTES } from '../model/routes';
+import type { ActionResult } from '../model/types';
+
+const t = strings.questions.form;
+
+const resolver: Resolver<QuestionFormValues> = (values) => {
+  const check = checkQuestion(values);
+  if (check.ok) return { values, errors: {} };
+  const errors = Object.fromEntries(
+    (Object.keys(check.errors) as QuestionField[]).map((field) => [
+      field,
+      { type: 'custom', message: t.errors[field] },
+    ]),
+  );
+  return { values: {}, errors };
+};
+
+const networkFailure = (): ActionResult<never> => ({ ok: false, code: 'network' });
+
+export interface QuestionEditorProps {
+  id: string | null;
+  initial: QuestionFormValues;
+  image: { url: string | null; stored: boolean };
+  usedIn: number;
+  save: (form: FormData) => Promise<ActionResult<{ id: string }>>;
+  remove: (input: { id: string }) => Promise<ActionResult>;
+  /** Gallery: show the try-it result for this answer. */
+  initialAnswer?: string;
+  /** Gallery: show the field errors at once. */
+  validateOnMount?: boolean;
+}
+
+/** Create or edit one question: the form, a live preview and the try-it panel. */
+function QuestionEditorScreen(props: QuestionEditorProps) {
+  const { id, initial, image, usedIn } = props;
+  const router = useRouter();
+  const toast = useToast();
+  const form = useForm<QuestionFormValues>({ defaultValues: initial, resolver, mode: 'onTouched' });
+  const values = useWatch({ control: form.control }) as typeof props.initial;
+  const [imageChoice, setImageChoice] = React.useState<ImageChoice>({ file: null, remove: false });
+  const localUrl = useObjectUrl(imageChoice.file);
+  const previewUrl = localUrl ?? (imageChoice.remove ? null : image.url);
+  const saving = useServerAction(props.save, networkFailure);
+  const deleting = useServerAction(props.remove, networkFailure);
+  const failed =
+    saving.result?.ok === false
+      ? saving.result
+      : deleting.result?.ok === false
+        ? deleting.result
+        : null;
+  const { trigger } = form;
+  const { validateOnMount } = props;
+
+  React.useEffect(() => {
+    if (validateOnMount) void trigger();
+  }, [validateOnMount, trigger]);
+
+  const onSubmit = form.handleSubmit(async (submitted) => {
+    const check = checkQuestion(submitted);
+    if (!check.ok) return;
+    const data = new FormData();
+    if (id) data.set('id', id);
+    data.set('question', JSON.stringify(check.question));
+    if (imageChoice.file) data.set('image', imageChoice.file);
+    if (imageChoice.remove) data.set('removeImage', '1');
+    const result = await saving.run(data);
+    if (!result?.ok) return;
+    toast({ title: t.saved, tone: 'success' });
+    setImageChoice({ file: null, remove: false });
+    if (id) router.refresh();
+    else router.replace(QUESTION_ROUTES.question(result.data.id));
+  });
+
+  const onDelete = async () => {
+    if (!id) return;
+    const result = await deleting.run({ id });
+    if (!result?.ok) return;
+    toast({ title: t.deleted, tone: 'success' });
+    router.replace(QUESTION_ROUTES.bank);
+  };
+
+  const typeOptions = QUESTION_TYPES.map((type) => ({
+    value: type,
+    label: strings.questions.types[type],
+    hint: strings.questions.typeHints[type],
+  }));
+  const imageError = failed?.field === 'image';
+
+  return (
+    <>
+      <PageHeader
+        eyebrow={
+          <Link href={QUESTION_ROUTES.bank} className="hover:text-ink">
+            {t.back}
+          </Link>
+        }
+        title={id ? t.editTitle : t.newTitle}
+        description={t.description}
+      />
+      <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,640px)_minmax(0,1fr)]">
+        <form
+          onSubmit={onSubmit}
+          noValidate
+          className="flex flex-col gap-6"
+          aria-label={id ? t.editTitle : t.newTitle}
+        >
+          <FormSection title={t.questionSection}>
+            <ChoiceCards
+              legend={t.type}
+              name="type"
+              value={values.type}
+              options={typeOptions}
+              onChange={(type: QuestionType) => form.setValue('type', type, { shouldDirty: true })}
+            />
+            <Field
+              label={t.stem}
+              hint={t.stemHint}
+              error={form.formState.errors.stem_md ? t.errors.stem_md : undefined}
+            >
+              {(control) => <TextArea {...control} rows={5} {...form.register('stem_md')} />}
+            </Field>
+            <ImageField
+              hasStored={image.stored}
+              value={imageChoice}
+              onChange={setImageChoice}
+              error={imageError}
+            />
+          </FormSection>
+
+          <FormSection title={t.answerSection}>
+            <KeyFields form={form} />
+            <Field
+              label={t.solution}
+              hint={t.solutionHint}
+              error={form.formState.errors.solution_md ? t.errors.solution_md : undefined}
+            >
+              {(control) => <TextArea {...control} rows={5} {...form.register('solution_md')} />}
+            </Field>
+          </FormSection>
+
+          <FormSection title={t.detailsSection}>
+            <div className="grid gap-4 sm:grid-cols-[160px_minmax(0,1fr)]">
+              <TextField
+                label={t.marks}
+                inputMode="numeric"
+                error={form.formState.errors.marks ? t.errors.marks : undefined}
+                {...form.register('marks')}
+              />
+              <TextField
+                label={t.tags}
+                hint={t.tagsHint}
+                error={form.formState.errors.tags ? t.errors.tags : undefined}
+                {...form.register('tags')}
+              />
+            </div>
+            <CheckRow label={t.calculator} {...form.register('calculator')} />
+          </FormSection>
+
+          {failed && !imageError ? (
+            <Notice tone="error">
+              {id && failed.code === 'conflict' && deleting.result?.ok === false
+                ? t.deleteInUse(usedIn)
+                : strings.errors[failed.code]}
+            </Notice>
+          ) : null}
+
+          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+            {id ? (
+              usedIn > 0 ? (
+                <p className="max-w-[360px] text-text-muted type-caption">
+                  {t.deleteInUse(usedIn)}
+                </p>
+              ) : (
+                <DeleteDialog
+                  trigger={t.delete}
+                  title={t.deleteTitle(values.stem_md.slice(0, 60))}
+                  body={t.deleteBody}
+                  confirm={t.delete}
+                  pending={deleting.pending}
+                  onConfirm={onDelete}
+                />
+              )
+            ) : (
+              <span />
+            )}
+            <Button type="submit" size="lg" loading={saving.pending}>
+              {t.save}
+            </Button>
+          </div>
+        </form>
+
+        <aside className="flex flex-col gap-6 xl:sticky xl:top-8" aria-label={t.preview}>
+          <FormSection title={t.preview}>
+            <QuestionPreview values={values} imageUrl={previewUrl} />
+          </FormSection>
+          <FormSection
+            title={strings.questions.tryIt.title}
+            description={strings.questions.tryIt.description}
+          >
+            <TryItPanel values={values} initialAnswer={props.initialAnswer} />
+          </FormSection>
+        </aside>
+      </div>
+    </>
+  );
+}
+
+export { QuestionEditorScreen };

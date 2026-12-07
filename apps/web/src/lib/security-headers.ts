@@ -23,11 +23,13 @@ export function createNonce(): string {
 export function buildCsp({ nonce, dev, supabaseUrl, upgradeInsecure }: CspOptions): string {
   const supabaseOrigin = supabaseUrl ? new URL(supabaseUrl).origin : null;
   const connect = ["'self'", supabaseOrigin].filter(Boolean).join(' ');
+  // Question images are shown through signed Storage links on the Supabase origin.
+  const img = ["'self'", 'data:', 'blob:', supabaseOrigin].filter(Boolean).join(' ');
   const directives = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
     `style-src 'self' 'nonce-${nonce}'`,
-    "img-src 'self' data: blob:",
+    `img-src ${img}`,
     "font-src 'self'",
     `connect-src ${connect}${dev ? ' ws: wss:' : ''}`,
     "media-src 'self' blob:",

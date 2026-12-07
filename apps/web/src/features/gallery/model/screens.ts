@@ -24,6 +24,16 @@ export const GALLERY_SCREENS = [
   'content-subject',
   'content-lesson',
   'content-preview',
+  'questions-bank',
+  'questions-bank-empty',
+  'questions-bank-loading',
+  'question-editor',
+  'question-editor-errors',
+  'question-editor-numeric',
+  'assessments',
+  'assessment-builder',
+  'packs',
+  'packs-problems',
 ] as const;
 
 export type GalleryScreenId = (typeof GALLERY_SCREENS)[number];

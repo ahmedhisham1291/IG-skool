@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   transpilePackages: ['@ig-skool/shared'],
+  // Question images are up to 2 MiB (features/questions/model/image.ts) and arrive in a server
+  // action with the question; the default limit is 1 MB.
+  experimental: { serverActions: { bodySizeLimit: '3mb' } },
   turbopack: {
     rules: {
       '*.css': {

@@ -1,0 +1,76 @@
+import { parseLessonPack } from '@ig-skool/shared';
+import { describe, expect, it } from 'vitest';
+
+import { buildLessonPack, packFileName, type ExportQuestion } from './pack-export';
+
+const q = (id: string, change: Partial<ExportQuestion> = {}): ExportQuestion => ({
+  id,
+  type: 'numeric',
+  stem_md: `Stem ${id}`,
+  options: null,
+  marks: 2,
+  calculator: true,
+  tags: ['t'],
+  answer_key: { value: 1 },
+  solution_md: 'S',
+  ...change,
+});
+
+describe('buildLessonPack', () => {
+  const choice = q('c', {
+    type: 'mcq',
+    marks: 1,
+    options: [
+      { id: 'a', text_md: '1' },
+      { id: 'b', text_md: '2' },
+    ],
+    answer_key: { correct: 'a' },
+  });
+  const pack = buildLessonPack({
+    title: 'Circles',
+    summary: '',
+    notes_md: 'Notes',
+    assessments: [
+      {
+        kind: 'exam',
+        title: 'Exam',
+        time_limit_s: 900,
+        max_attempts: 1,
+        items: [
+          { question: q('x'), marks: 5 },
+          { question: choice, marks: 1 },
+        ],
+      },
+      {
+        kind: 'quiz',
+        title: 'Quiz',
+        time_limit_s: null,
+        max_attempts: null,
+        items: [{ question: choice, marks: 1 }],
+      },
+    ],
+  });
+
+  it('is a valid pack that imports back', () => {
+    const result = parseLessonPack(JSON.stringify(pack));
+    expect(result.ok).toBe(true);
+  });
+
+  it('names questions by first appearance, quiz first, and keeps assessment marks', () => {
+    expect((pack.questions as Array<{ ref: string }>).map((p) => p.ref)).toEqual(['q1', 'q2']);
+    expect(pack.quiz?.questions).toEqual([{ ref: 'q1' }]);
+    expect(pack.exam?.questions).toEqual([{ ref: 'q2', marks: 5 }, { ref: 'q1' }]);
+    expect(pack.exam).toMatchObject({ time_limit_s: 900, max_attempts: 1 });
+  });
+
+  it('leaves out empty assessments', () => {
+    const empty = buildLessonPack({ title: 'L', summary: '', notes_md: '', assessments: [] });
+    expect(empty.quiz).toBeUndefined();
+    expect(empty.exam).toBeUndefined();
+  });
+
+  it('names the file after the lesson', () => {
+    expect(packFileName('Área of a circle!')).toBe('area-of-a-circle.lesson-pack.json');
+    expect(packFileName('***')).toBe('lesson.lesson-pack.json');
+  });
+});

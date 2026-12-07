@@ -1,0 +1,36 @@
+export {
+  authoredQuestionSchema,
+  MCQ_OPTIONS_MAX,
+  MCQ_OPTIONS_MIN,
+  OPTION_TEXT_MAX,
+  QUESTION_MARKS_MAX,
+  SOLUTION_MAX,
+  STEM_MAX,
+  TAG_MAX_LENGTH,
+  TAGS_MAX,
+  tagSchema,
+} from './question.ts';
+export type { AuthoredQuestion, AuthoredQuestionInput } from './question.ts';
+export {
+  ASSESSMENT_QUESTIONS_MAX,
+  EXAM_DEFAULTS,
+  formatPath,
+  LESSON_PACK_FORMAT,
+  LESSON_PACK_MAX_BYTES,
+  LESSON_PACK_VERSION,
+  lessonPackSchema,
+  MAX_ATTEMPTS_MAX,
+  PACK_QUESTIONS_MAX,
+  packExamSchema,
+  packQuizSchema,
+  parseLessonPack,
+  TIME_LIMIT_MAX_S,
+  TIME_LIMIT_MIN_S,
+} from './pack.ts';
+export type {
+  LessonPack,
+  LessonPackInput,
+  PackIssue,
+  PackParseResult,
+  PackQuestion,
+} from './pack.ts';
