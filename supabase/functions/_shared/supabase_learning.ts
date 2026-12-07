@@ -149,6 +149,15 @@ export class SupabaseLearningStore implements LearningStore {
     return res.count ?? 0;
   }
 
+  async listAttempts(assessmentId: string, kidId: string): Promise<Attempt[]> {
+    const res = await this.db
+      .from('attempts')
+      .select(ATTEMPT_COLUMNS)
+      .eq('assessment_id', assessmentId)
+      .eq('kid_id', kidId);
+    return (check(res, 'attempts.list') ?? []).map(toAttempt);
+  }
+
   async hasSubmittedAttempt(assessmentId: string, kidId: string): Promise<boolean> {
     const res = await this.db
       .from('attempts')

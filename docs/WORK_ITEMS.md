@@ -361,6 +361,17 @@ Build:
 
 Done when: CI is green and `docs/STATUS.md` shows every item merged or its gap.
 
+## W32 Exam solutions after the last attempt
+
+Wave 9. Depends on: W11, W12. Owner decision: hide exam solutions until the last attempt (docs/SECURITY_REVIEW.md, A-01).
+
+Build:
+- `get-attempt-review` gives a kid or a parent an exam's answer keys and worked solutions only once the exam is finished for the kid: every allowed attempt closed (submitted or expired), or one attempt with full marks. Before that each question has the answer, right or wrong and its marks, with plain feedback, and the fields are absent from the JSON. Teachers and admins always see them. The rule is `examFinished()` in `packages/shared`, evaluated on every review, so raising `max_attempts` closes them again. Quizzes are unchanged.
+- Clients can no longer read `attempt_answers.feedback`, whose codes hint at the key.
+- The phone review says why solutions are missing and offers "Try again"; the parent's copy gives the reason only. Deno, pgTAP, end-to-end and phone tests; ADR 0028.
+
+Done when: CI is green and the Deno tests prove the JSON of each case (first of two, last, full marks, expired, in progress, parent, teacher, another family, weak session).
+
 ## Held until after launch
 
 Payment through RevenueCat, video DRM, written answers marked by teachers, and more subjects.

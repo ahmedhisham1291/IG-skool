@@ -135,12 +135,22 @@ export const reviewQuestion = attemptQuestion.extend({
   is_correct: z.boolean(),
   feedback: markFeedbackSchema,
   marks_awarded: z.number(),
-  correct_choice: z.string().nullable(),
-  solution_md: z.string(),
+  /** Absent until the solutions are open (see `solutions_open`). */
+  correct_choice: z.string().nullable().optional(),
+  /** Absent until the solutions are open (see `solutions_open`). */
+  solution_md: z.string().optional(),
 });
 export const attemptReviewResponse = z.object({
   attempt: attemptSummary,
   kid_id: z.uuid(),
+  /**
+   * False for a kid or parent while the exam is not finished (examFinished): then every question
+   * has only the answer, whether it was right and its marks, with feedback reduced to
+   * correct, incorrect or no_answer.
+   */
+  solutions_open: z.boolean(),
+  /** Exams: attempts the kid may still start. Null for quizzes. */
+  attempts_left: z.number().int().nullable(),
   questions: z.array(reviewQuestion),
 });
 

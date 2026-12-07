@@ -64,7 +64,7 @@ The aim: a feature can be added, changed or removed without touching the others,
 - Kids have no password. A kid signs in by typing a one-time code that a parent makes for that child in the parent's account. `create-kid` makes the auth user with the internal address `kid-<32 random hex>@kids.igskool.invalid` (never derived from the username, which is not secret), which is never shown and never emailed, and with no password. A kid profile holds a username and a first name only; the username is the name shown over the video and in class lists.
 - A kid account can be created only after the parent accepts the guardian consent text; the acceptance is stored in `consents`.
 - Content tree: subject, section, lesson. A lesson has one video, notes, one quiz and one exam. Maths is the first subject; adding a subject is data, not code.
-- Quiz: unlimited tries, feedback and worked solution after each answer. Exam: time limit and maximum attempts set per exam (defaults 20 minutes and 2 attempts), solutions after submission.
+- Quiz: unlimited tries, feedback and worked solution after each answer. Exam: time limit and maximum attempts set per exam (defaults 20 minutes and 2 attempts), solutions after the last attempt or a full-marks attempt; before that the kid sees the score and which answers were wrong.
 - A lesson is completed when at least 90% of its video has been watched and its exam has been submitted once. The lesson grade is the best exam percentage.
 - Answer keys live in `question_keys` and never reach a client before the answer is submitted. Marking happens only in Edge Functions, with the engine in `packages/shared`.
 - Attempts, answers, grades, completion and notifications are written only by Edge Functions with the service role.

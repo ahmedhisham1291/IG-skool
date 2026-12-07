@@ -57,7 +57,7 @@ some conditions), Low (defence in depth, hygiene).
 
 | ID | Severity | Risk | Why it is accepted |
 | --- | --- | --- | --- |
-| A-01 | Medium | With 2 exam attempts and solutions shown after submission, a kid can hand in a blank first attempt, read the solutions and score full marks on the second (the grade is the best attempt). | The product rules say "solutions after submission". **Owner decision needed**: show an exam's solutions only after the last attempt (or after a date), or count the first attempt. |
+| A-01 | Medium | With 2 exam attempts and solutions shown after submission, a kid can hand in a blank first attempt, read the solutions and score full marks on the second (the grade is the best attempt). | **Closed (W32, ADR 0028).** Owner decision: `get-attempt-review` gives a kid or parent an exam's keys and solutions only after the last allowed attempt or a full-marks attempt; before that only the score and which answers were right. The `attempt_answers.feedback` hint codes are no longer readable by clients. |
 | A-02 | Low | Supabase's signed upload links last 2 hours, though `attachment-url` reports 10 minutes. | Fixed by the platform. The path is fixed by the function, the upload cannot overwrite, and an upload that is never attached is removed after a day. |
 | A-03 | Low | The functions answer CORS with `*`. | They take bearer tokens, never cookies, so a foreign page gains nothing; the web panel calls them from its server. |
 | A-04 | Low | `register_push_token` moves a token to whoever registers it, so someone who knows another person's Expo push token could take their pushes. | Tokens are not exposed to other users; it is needed for shared phones. |
@@ -86,7 +86,7 @@ analytics, advertising or tracking package is present. `pnpm audit --audit-level
 
 ## Before launch: what the owner must do
 
-1. Decide A-01 (exam solutions with more than one attempt).
+1. A-01 is decided and closed (W32): exam solutions after the last attempt.
 2. Hosted Supabase: turn on leaked password protection, CAPTCHA with the Turnstile secret, the
    two Auth hooks (Team plan, docs/SETUP.md W24), session time box and inactivity timeout,
    asymmetric JWT signing keys; keep the service role key only in the functions' secrets.

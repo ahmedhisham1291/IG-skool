@@ -245,6 +245,8 @@ export const mockAttemptReview: AttemptReviewResponse = {
     max_score: 10,
     percent: 70,
   },
+  solutions_open: true,
+  attempts_left: 1,
   questions: [
     {
       question_id: id(501),
