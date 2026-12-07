@@ -1,13 +1,14 @@
 name: CI
 
+# Runs on every push to any branch, so a branch can be made green before its pull request is
+# opened. The checks attach to the commit, so a pull request shows the run of its head commit.
 on:
-  pull_request:
   push:
-    branches: [main]
+    branches: ['**']
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
