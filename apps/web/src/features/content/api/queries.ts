@@ -1,0 +1,111 @@
+// Reads of the content tree for the panel's server components. RLS lets editors and admins
+// read every row, drafts included. Throws an AppError when a read fails.
+
+import 'server-only';
+import { AppError } from '@ig-skool/shared';
+
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { failureFrom } from '../model/result';
+import type {
+  LessonDetail,
+  LessonSummary,
+  SectionWithLessons,
+  SubjectSummary,
+  SubjectTree,
+} from '../model/types';
+
+function fail(error: { code?: string }): never {
+  const failure = failureFrom(error);
+  throw new AppError(failure === 'slug_taken' ? 'conflict' : failure, 'Content read failed');
+}
+
+const byPosition = (a: { position: number }, b: { position: number }) => a.position - b.position;
+
+/** Every subject in order, with how many sections and lessons it holds. */
+export async function listSubjects(): Promise<SubjectSummary[]> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from('subjects')
+    .select('id, slug, title, position, published, sections(id, lessons(id))')
+    .order('position')
+    .order('created_at');
+  if (error) fail(error);
+  return data.map((s) => ({
+    id: s.id,
+    slug: s.slug,
+    title: s.title,
+    published: s.published,
+    sectionCount: s.sections.length,
+    lessonCount: s.sections.reduce((sum, section) => sum + section.lessons.length, 0),
+  }));
+}
+
+/** One subject with its sections and their lessons in order, or null when it does not exist. */
+export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from('subjects')
+    .select(
+      'id, slug, title, published, sections(id, title, position, published, lessons(id, title, position, status, updated_at, lesson_videos(status)))',
+    )
+    .eq('id', id)
+    .maybeSingle();
+  if (error) fail(error);
+  if (!data) return null;
+
+  const sections: SectionWithLessons[] = [...data.sections].sort(byPosition).map((section) => ({
+    id: section.id,
+    title: section.title,
+    published: section.published,
+    lessons: [...section.lessons].sort(byPosition).map((lesson): LessonSummary => ({
+      id: lesson.id,
+      title: lesson.title,
+      status: lesson.status,
+      videoStatus: lesson.lesson_videos?.status ?? null,
+      updatedAt: lesson.updated_at,
+    })),
+  }));
+  return {
+    id: data.id,
+    slug: data.slug,
+    title: data.title,
+    published: data.published,
+    sections,
+  };
+}
+
+/** One lesson with its place in the tree and its video, or null when it does not exist. */
+export async function getLesson(id: string): Promise<LessonDetail | null> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from('lessons')
+    .select(
+      'id, title, summary, notes_md, status, published_at, updated_at, sections(id, title, published, subjects(id, title, published)), lesson_videos(status, duration_s)',
+    )
+    .eq('id', id)
+    .maybeSingle();
+  if (error) fail(error);
+  if (!data) return null;
+
+  const section = data.sections;
+  const subject = section.subjects;
+  const video = data.lesson_videos;
+  return {
+    id: data.id,
+    title: data.title,
+    summary: data.summary,
+    notesMd: data.notes_md,
+    status: data.status,
+    publishedAt: data.published_at,
+    updatedAt: data.updated_at,
+    parentsPublished: section.published && subject.published,
+    section: { id: section.id, title: section.title },
+    subject: { id: subject.id, title: subject.title },
+    video: video
+      ? {
+          status: video.status,
+          durationS: video.duration_s === null ? null : Number(video.duration_s),
+        }
+      : null,
+  };
+}

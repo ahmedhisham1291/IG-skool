@@ -1,0 +1,114 @@
+'use client';
+
+import { Video, VideoOff } from 'lucide-react';
+import Link from 'next/link';
+import type * as React from 'react';
+
+import { cn } from '@/lib/utils';
+import { strings } from '@/strings';
+import { Button } from '@/ui/button';
+import { contentPaths } from '../model/paths';
+import type { LessonSummary, SectionWithLessons } from '../model/types';
+import { RowMenu } from './row-menu';
+import { SortableList } from './sortable-list';
+import { StatusBadge } from './status-badge';
+
+const t = strings.content;
+
+interface SectionCardProps {
+  section: SectionWithLessons;
+  handle: React.ReactNode;
+  onAddLesson: () => void;
+  onRename: () => void;
+  onTogglePublished: () => void;
+  onDelete: () => void;
+  onReorderLessons: (ids: string[]) => Promise<boolean>;
+}
+
+/** A section with its lessons: the section's own actions on top, its lessons as rows. */
+function SectionCard({
+  section,
+  handle,
+  onAddLesson,
+  onRename,
+  onTogglePublished,
+  onDelete,
+  onReorderLessons,
+}: SectionCardProps) {
+  const headingId = `section-${section.id}`;
+  return (
+    <section aria-labelledby={headingId} className="rounded-card border border-line bg-surface">
+      <header className="flex min-h-16 items-center gap-3 py-3 pr-3 pl-2 sm:gap-4">
+        {handle}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <h2 id={headingId} className="truncate text-ink type-heading">
+            {section.title}
+          </h2>
+          <span className="text-text-muted tabular-nums type-caption">
+            {t.counts.lessons(section.lessons.length)}
+          </span>
+        </div>
+        <StatusBadge status={section.published ? 'published' : 'hidden'} />
+        <Button variant="secondary" onClick={onAddLesson} className="hidden sm:inline-flex">
+          {t.section.addLesson}
+        </Button>
+        <RowMenu
+          label={t.section.actions(section.title)}
+          items={[
+            { label: t.section.addLesson, onSelect: onAddLesson },
+            { label: t.section.rename, onSelect: onRename },
+            {
+              label: section.published ? t.section.hide : t.section.publish,
+              onSelect: onTogglePublished,
+            },
+            { label: t.section.delete, onSelect: onDelete, danger: true },
+          ]}
+        />
+      </header>
+      {section.lessons.length === 0 ? (
+        <p className="border-t border-line px-6 py-5 text-text-muted type-body">
+          {t.section.empty}
+        </p>
+      ) : (
+        <SortableList
+          items={section.lessons}
+          getId={(l) => l.id}
+          getLabel={(l) => l.title}
+          label={t.section.lessonsLabel(section.title)}
+          className="divide-y divide-line border-t border-line"
+          onReorder={onReorderLessons}
+          renderItem={(lesson, lessonHandle) => <LessonRow lesson={lesson} handle={lessonHandle} />}
+        />
+      )}
+    </section>
+  );
+}
+
+function LessonRow({ lesson, handle }: { lesson: LessonSummary; handle: React.ReactNode }) {
+  const video = lesson.videoStatus ?? 'none';
+  const VideoIcon = video === 'none' || video === 'errored' ? VideoOff : Video;
+  return (
+    <div className="flex min-h-14 items-center gap-3 py-1.5 pr-4 pl-6 sm:gap-4">
+      {handle}
+      <Link
+        href={contentPaths.lesson(lesson.id)}
+        aria-label={t.lessonRow.edit(lesson.title)}
+        className="min-w-0 flex-1 truncate text-ink type-body hover:underline hover:underline-offset-4"
+      >
+        {lesson.title}
+      </Link>
+      <span
+        className={cn(
+          'hidden items-center gap-1.5 type-caption sm:flex',
+          video === 'errored' ? 'text-danger' : 'text-text-muted',
+        )}
+      >
+        <VideoIcon className="size-4" strokeWidth={1.5} aria-hidden />
+        {video === 'none' ? t.lessonRow.noVideo : t.video.statusLabel[video]}
+      </span>
+      <StatusBadge status={lesson.status} className="w-[92px] justify-center" />
+    </div>
+  );
+}
+
+export { SectionCard };

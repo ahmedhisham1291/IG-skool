@@ -1,0 +1,273 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import type * as React from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { strings } from '@/strings';
+import { ToastProvider } from '@/ui/toast';
+import type { ContentResult } from '../model/result';
+import type { LessonDetail, SubjectSummary, SubjectTree } from '../model/types';
+import { LessonEditorScreen } from './lesson-editor-screen';
+import { LessonPreviewScreen } from './lesson-preview-screen';
+import { SubjectScreen } from './subject-screen';
+import { SubjectsScreen } from './subjects-screen';
+
+const push = vi.fn();
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push, refresh: vi.fn() }) }));
+vi.mock('next/link', () => ({
+  default: ({ href, children, ...rest }: React.ComponentProps<'a'>) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
+}));
+
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+
+const t = strings.content;
+const id = (n: number) => `${n}0000000-0000-4000-8000-000000000000`;
+const ok = <T,>(data: T): Promise<ContentResult<T>> => Promise.resolve({ ok: true, data });
+
+function actionsMock() {
+  return {
+    create: vi.fn(() => ok({ id: id(9) })),
+    rename: vi.fn(() => ok(undefined)),
+    setPublished: vi.fn(() => ok(undefined)),
+    reorder: vi.fn(() => ok(undefined)),
+    remove: vi.fn(() => ok(undefined)),
+    saveLesson: vi.fn(() => ok({ updatedAt: '2026-12-07T10:00:00Z' })),
+  };
+}
+
+const wrap = (node: React.ReactNode) => render(<ToastProvider>{node}</ToastProvider>);
+
+const subjects: SubjectSummary[] = [
+  { id: id(1), slug: 'maths', title: 'Maths', published: true, sectionCount: 1, lessonCount: 2 },
+  { id: id(2), slug: 'stats', title: 'Stats', published: false, sectionCount: 0, lessonCount: 0 },
+];
+
+const titlesIn = (list: HTMLElement) =>
+  within(list)
+    .getAllByRole('link')
+    .map((a) => a.textContent);
+
+describe('SubjectsScreen', () => {
+  it('creates a subject with a web address made from its title', async () => {
+    const actions = actionsMock();
+    wrap(<SubjectsScreen subjects={subjects} actions={actions} />);
+    fireEvent.click(screen.getByRole('button', { name: t.subjects.add }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText(t.forms.title), {
+      target: { value: 'Further Mathematics' },
+    });
+    fireEvent.click(within(dialog).getByRole('button', { name: t.subjects.add }));
+    await waitFor(() =>
+      expect(actions.create).toHaveBeenCalledWith({
+        kind: 'subject',
+        title: 'Further Mathematics',
+        slug: 'further-mathematics',
+      }),
+    );
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('does not create a subject without a title', async () => {
+    const actions = actionsMock();
+    wrap(<SubjectsScreen subjects={[]} actions={actions} />);
+    fireEvent.click(screen.getAllByRole('button', { name: t.subjects.add })[0]!);
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: t.subjects.add }));
+    expect(await within(dialog).findByText(t.forms.titleRequired)).toBeTruthy();
+    expect(actions.create).not.toHaveBeenCalled();
+  });
+
+  it('reorders with the keyboard and saves the new order', async () => {
+    const actions = actionsMock();
+    wrap(<SubjectsScreen subjects={subjects} actions={actions} />);
+    const list = screen.getByRole('list', { name: t.subjects.listLabel });
+    fireEvent.keyDown(screen.getByRole('button', { name: t.order.handle('Stats') }), {
+      key: 'ArrowUp',
+    });
+    expect(titlesIn(list)).toEqual(['Stats', 'Maths']);
+    await waitFor(() =>
+      expect(actions.reorder).toHaveBeenCalledWith({ kind: 'subject', ids: [id(2), id(1)] }),
+    );
+    expect(screen.getByText(t.order.moved('Stats', 1, 2))).toBeTruthy();
+  });
+
+  it('puts the old order back when saving it fails', async () => {
+    const actions = actionsMock();
+    actions.reorder.mockImplementation(() =>
+      Promise.resolve({ ok: false as const, failure: 'forbidden' as const }),
+    );
+    wrap(<SubjectsScreen subjects={subjects} actions={actions} />);
+    const list = screen.getByRole('list', { name: t.subjects.listLabel });
+    fireEvent.keyDown(screen.getByRole('button', { name: t.order.handle('Maths') }), {
+      key: 'ArrowDown',
+    });
+    await waitFor(() => expect(titlesIn(list)).toEqual(['Maths', 'Stats']));
+    expect(await screen.findByText(strings.errors.forbidden)).toBeTruthy();
+  });
+});
+
+const tree: SubjectTree = {
+  id: id(1),
+  slug: 'maths',
+  title: 'Maths',
+  published: true,
+  sections: [
+    {
+      id: id(3),
+      title: 'Algebra',
+      published: false,
+      lessons: [
+        { id: id(4), title: 'Brackets', status: 'draft', videoStatus: null, updatedAt: '' },
+        {
+          id: id(5),
+          title: 'Quadratics',
+          status: 'published',
+          videoStatus: 'ready',
+          updatedAt: '',
+        },
+      ],
+    },
+  ],
+};
+
+describe('SubjectScreen', () => {
+  it('reorders lessons inside their section', async () => {
+    const actions = actionsMock();
+    wrap(<SubjectScreen subject={tree} actions={actions} />);
+    fireEvent.keyDown(screen.getByRole('button', { name: t.order.handle('Quadratics') }), {
+      key: 'ArrowUp',
+    });
+    await waitFor(() =>
+      expect(actions.reorder).toHaveBeenCalledWith({
+        kind: 'lesson',
+        parentId: id(3),
+        ids: [id(5), id(4)],
+      }),
+    );
+  });
+
+  it('adds a lesson to a section and opens it in the editor', async () => {
+    const actions = actionsMock();
+    wrap(<SubjectScreen subject={tree} actions={actions} />);
+    fireEvent.click(screen.getByRole('button', { name: t.section.addLesson }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText(t.forms.title), {
+      target: { value: 'Factorising' },
+    });
+    fireEvent.click(within(dialog).getByRole('button', { name: t.section.addLesson }));
+    await waitFor(() =>
+      expect(actions.create).toHaveBeenCalledWith({
+        kind: 'lesson',
+        parentId: id(3),
+        title: 'Factorising',
+      }),
+    );
+    await waitFor(() => expect(push).toHaveBeenCalledWith(`/admin/content/lessons/${id(9)}`));
+  });
+
+  it('publishes the subject', async () => {
+    const actions = actionsMock();
+    wrap(<SubjectScreen subject={{ ...tree, published: false }} actions={actions} />);
+    expect(screen.getByText(t.subject.hiddenNote)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: t.subject.publish }));
+    await waitFor(() =>
+      expect(actions.setPublished).toHaveBeenCalledWith({
+        kind: 'subject',
+        id: id(1),
+        published: true,
+      }),
+    );
+  });
+});
+
+const lesson: LessonDetail = {
+  id: id(4),
+  title: 'Area of a circle',
+  summary: 'Radius and area.',
+  notesMd: 'Area is $\\pi r^2$.',
+  status: 'draft',
+  publishedAt: null,
+  updatedAt: '2026-12-06T12:20:00Z',
+  parentsPublished: true,
+  section: { id: id(3), title: 'Mensuration' },
+  subject: { id: id(1), title: 'Maths' },
+  video: null,
+};
+
+describe('LessonEditorScreen', () => {
+  it('shows the notes in a live preview', () => {
+    wrap(<LessonEditorScreen lesson={lesson} actions={actionsMock()} videoPanel={null} />);
+    const notes = screen.getByLabelText(t.forms.notes);
+    fireEvent.change(notes, { target: { value: '## Circles\n\n$A = \\pi r^2$' } });
+    const preview = screen.getByRole('region', { name: t.editor.previewLabel });
+    expect(within(preview).getByRole('heading', { name: 'Circles' })).toBeTruthy();
+    expect(preview.querySelector('math')).toBeTruthy();
+  });
+
+  it('publishes the lesson with its edited notes', async () => {
+    const actions = actionsMock();
+    wrap(<LessonEditorScreen lesson={lesson} actions={actions} videoPanel={<p>Video slot</p>} />);
+    expect(screen.getByText('Video slot')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(t.forms.notes), { target: { value: 'New notes' } });
+    fireEvent.click(screen.getByRole('button', { name: t.editor.publish }));
+    await waitFor(() =>
+      expect(actions.saveLesson).toHaveBeenCalledWith({
+        id: id(4),
+        status: 'published',
+        title: 'Area of a circle',
+        summary: 'Radius and area.',
+        notesMd: 'New notes',
+      }),
+    );
+    // The badge and the toast both say Published.
+    await waitFor(() => expect(screen.getAllByText(t.toasts.published)).toHaveLength(2));
+    // Published: the primary action becomes Save changes, and it can go back to draft.
+    expect(screen.getByRole('button', { name: t.editor.save })).toBeTruthy();
+    expect(screen.getByRole('button', { name: t.editor.unpublish })).toBeTruthy();
+  });
+
+  it('moves a published lesson back to draft', async () => {
+    const actions = actionsMock();
+    wrap(
+      <LessonEditorScreen
+        lesson={{ ...lesson, status: 'published' }}
+        actions={actions}
+        videoPanel={null}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: t.editor.unpublish }));
+    await waitFor(() =>
+      expect(actions.saveLesson).toHaveBeenCalledWith(expect.objectContaining({ status: 'draft' })),
+    );
+  });
+
+  it('does not save without a title', async () => {
+    const actions = actionsMock();
+    wrap(<LessonEditorScreen lesson={lesson} actions={actions} videoPanel={null} />);
+    fireEvent.change(screen.getByLabelText(t.forms.title), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: t.editor.publish }));
+    expect(await screen.findByText(t.forms.titleRequired)).toBeTruthy();
+    expect(actions.saveLesson).not.toHaveBeenCalled();
+  });
+});
+
+describe('LessonPreviewScreen', () => {
+  it('shows the lesson as a student sees it, with a note while it is a draft', () => {
+    wrap(<LessonPreviewScreen lesson={lesson} />);
+    expect(screen.getByText(t.preview.draftBadge)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Area of a circle' })).toBeTruthy();
+    expect(
+      screen.getByRole('tab', { name: t.preview.tabs.notes }).getAttribute('aria-selected'),
+    ).toBe('true');
+    expect(screen.getByRole('tabpanel').querySelector('math')).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: t.preview.tabs.quiz }));
+    expect(screen.getByText(t.preview.elsewhere)).toBeTruthy();
+  });
+});

@@ -18,6 +18,12 @@ export const GALLERY_SCREENS = [
   'panel-loading',
   'panel-error',
   'idle-warning',
+  'content-subjects',
+  'content-empty',
+  'content-loading',
+  'content-subject',
+  'content-lesson',
+  'content-preview',
 ] as const;
 
 export type GalleryScreenId = (typeof GALLERY_SCREENS)[number];

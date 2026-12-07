@@ -24,6 +24,10 @@ export const main: Shot[] = [
   { name: '08-panel-teacher-phone', path: '/gallery/panel-teacher', viewport: phone },
   { name: '09-idle-warning', path: '/gallery/idle-warning' },
   { name: '10-components', path: '/gallery#fields', fullPage: false },
+  { name: '11-content-subjects', path: '/gallery/content-subjects' },
+  { name: '12-content-subject', path: '/gallery/content-subject', fullPage: true },
+  { name: '13-lesson-editor', path: '/gallery/content-lesson', fullPage: true },
+  { name: '14-lesson-preview', path: '/gallery/content-preview', fullPage: true },
 ];
 
 export const states: Shot[] = [
@@ -37,4 +41,12 @@ export const states: Shot[] = [
   { name: 'panel-loading', path: '/gallery/panel-loading' },
   { name: 'panel-error', path: '/gallery/panel-error' },
   { name: 'gallery-full', path: '/gallery', fullPage: true },
+  { name: 'content-empty', path: '/gallery/content-empty' },
+  { name: 'content-loading', path: '/gallery/content-loading' },
+  {
+    name: 'content-lesson-phone',
+    path: '/gallery/content-lesson',
+    viewport: phone,
+    fullPage: true,
+  },
 ];
