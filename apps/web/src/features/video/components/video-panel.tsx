@@ -4,7 +4,7 @@ import type { LessonVideoRow } from '@ig-skool/shared';
 import { Video } from 'lucide-react';
 import * as React from 'react';
 
-import { formatDuration } from '@/lib/format';
+import { formatDuration } from '@/lib/dates';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { Chip, type ChipTone } from '@/ui/chip';

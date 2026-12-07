@@ -4,7 +4,7 @@ import { MAX_CAPTIONS_BYTES, type LessonVideoRow, type TextTrack } from '@ig-sko
 import { X } from 'lucide-react';
 import * as React from 'react';
 
-import { unreachable } from '@/lib/action-result';
+import { fail } from '@/lib/results';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
@@ -15,6 +15,7 @@ import { isCaptionFile } from '../model/status';
 import type { VideoActions } from '../model/types';
 import { FileButton } from './file-button';
 
+const networkFailure = () => fail('network');
 const t = strings.video.captions;
 const TONE = {
   ready: 'success',
@@ -39,8 +40,8 @@ function CaptionsSection({
   onRow: (row: LessonVideoRow | null) => void;
 }) {
   const toast = useToast();
-  const add = useServerAction(actions.addCaptions, unreachable);
-  const remove = useServerAction(actions.removeCaptions, unreachable);
+  const add = useServerAction(actions.addCaptions, networkFailure);
+  const remove = useServerAction(actions.removeCaptions, networkFailure);
   const [removing, setRemoving] = React.useState<TextTrack | null>(null);
 
   const report = (
@@ -112,12 +113,12 @@ function CaptionsSection({
         </FileButton>
       ) : null}
       <ConfirmDialog
+        cancelLabel={strings.ui.dialog.cancel}
         open={removing !== null}
         onOpenChange={(open) => !open && setRemoving(null)}
         title={removing ? t.remove(removing.name) : ''}
         body={t.removeBody}
         confirmLabel={removing ? t.remove(removing.name) : ''}
-        danger
         pending={remove.pending}
         onConfirm={async () =>
           removing ? report(await remove.run({ lessonId, trackId: removing.id }), t.removed) : false

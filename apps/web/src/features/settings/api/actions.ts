@@ -7,8 +7,7 @@ import { adminSettingsSchema, consentNeedsNewVersion, type AdminSettings } from 
 import { revalidatePath } from 'next/cache';
 
 import { staffClient } from '@/features/access';
-import { failWith, succeed, type ActionResult } from '@/lib/action-result';
-import { dbError } from '@/lib/db-errors';
+import { failureOf, fromDbError, ok, type ActionResult } from '@/lib/results';
 import { getSettings } from './queries';
 import { rowsFromSettings } from './rows';
 
@@ -27,11 +26,11 @@ export async function saveSettings(input: AdminSettings): Promise<ActionResult<A
     );
     if (changed.length > 0) {
       const { error } = await supabase.from('app_settings').upsert(changed, { onConflict: 'key' });
-      if (error) throw dbError('settings: save', error);
+      if (error) throw fromDbError('settings: save', error);
     }
     revalidatePath('/admin/settings');
-    return succeed(parsed.data);
+    return ok(parsed.data);
   } catch (error) {
-    return failWith(error, 'settings: save');
+    return failureOf(error);
   }
 }

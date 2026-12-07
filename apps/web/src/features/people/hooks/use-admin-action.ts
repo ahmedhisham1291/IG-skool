@@ -1,38 +1,26 @@
 'use client';
 
-// Run a people action from the page: pending state, a toast for the outcome, and a page refresh
-// on success so the server data shows the change.
+// Run a people action from the page: the kit's useAction (pending state and a toast for the
+// outcome), and a page refresh on success so the server data shows the change.
 
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 
-import { unreachable, type ActionResult } from '@/lib/action-result';
-import { useServerAction } from '@/lib/use-server-action';
+import type { ActionResult } from '@/lib/results';
 import { strings } from '@/strings';
-import { useToast } from '@/ui/toast';
+import { useAction } from '@/ui/use-action';
 
 export function useAdminAction<I>(action: (input: I) => Promise<ActionResult>, success: string) {
-  const toast = useToast();
   const router = useRouter();
-  const { run, pending } = useServerAction(action, unreachable);
+  const { run, pending } = useAction(action, { success, failure: strings.people.toasts.failed });
 
   const execute = useCallback(
-    async (input: I): Promise<ActionResult | null> => {
+    async (input: I) => {
       const result = await run(input);
-      if (!result) return null;
-      if (result.ok) {
-        toast({ title: success, tone: 'success' });
-        router.refresh();
-      } else {
-        toast({
-          title: strings.people.toasts.failed,
-          description: strings.errors[result.code],
-          tone: 'error',
-        });
-      }
+      if (result?.ok) router.refresh();
       return result;
     },
-    [run, success, toast, router],
+    [run, router],
   );
 
   return { run: execute, pending };

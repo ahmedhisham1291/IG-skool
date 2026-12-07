@@ -23,6 +23,10 @@ interface ConfirmDialogProps {
   /** Resolve true when done: the dialog then closes. */
   onConfirm: () => Promise<boolean>;
   pending?: boolean;
+  /** `primary` for an action that is not destructive. */
+  tone?: 'danger' | 'primary';
+  /** Fields the action needs, such as a new password, between the text and the buttons. */
+  children?: React.ReactNode;
 }
 
 function ConfirmDialog({
@@ -34,6 +38,8 @@ function ConfirmDialog({
   cancelLabel,
   onConfirm,
   pending,
+  tone = 'danger',
+  children,
 }: ConfirmDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -42,6 +48,7 @@ function ConfirmDialog({
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{body}</DialogDescription>
         </DialogHeader>
+        {children}
         <DialogFooter>
           <DialogClose asChild>
             <Button type="button" variant="secondary">
@@ -50,7 +57,7 @@ function ConfirmDialog({
           </DialogClose>
           <Button
             type="button"
-            variant="danger"
+            variant={tone}
             loading={pending}
             onClick={async () => {
               if (await onConfirm()) onOpenChange(false);

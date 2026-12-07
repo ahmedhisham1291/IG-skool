@@ -17,9 +17,8 @@ import {
 import { z } from 'zod';
 
 import { staffClient } from '@/features/access';
-import { failWith, succeed, type ActionResult } from '@/lib/action-result';
-import { dbError } from '@/lib/db-errors';
-import { invokeFunction } from '@/lib/supabase/functions';
+import { failureOf, fromDbError, ok, type ActionResult } from '@/lib/results';
+import { callFunction } from '@/lib/supabase/functions';
 import { isCaptionFile } from '../model/status';
 import type { Playback, StartedUpload } from '../model/types';
 import { readLessonVideo } from './queries';
@@ -36,9 +35,9 @@ export async function refreshVideo(id: string): Promise<ActionResult<LessonVideo
   if (!lessonId.safeParse(id).success) return badRequest;
   try {
     const { supabase } = await staffClient(editors);
-    return succeed(await readLessonVideo(supabase, id));
+    return ok(await readLessonVideo(supabase, id));
   } catch (error) {
-    return failWith(error, 'video: refresh');
+    return failureOf(error);
   }
 }
 
@@ -47,15 +46,15 @@ export async function startUpload(id: string): Promise<ActionResult<StartedUploa
   if (!lessonId.safeParse(id).success) return badRequest;
   try {
     const { supabase } = await staffClient(editors);
-    const upload = await invokeFunction(
+    const upload = await callFunction(
       supabase,
       'mux-upload-url',
       { kind: 'video', lesson_id: id },
       videoUploadResponse,
     );
-    return succeed({ uploadUrl: upload.upload_url, replacing: upload.replacing });
+    return ok({ uploadUrl: upload.upload_url, replacing: upload.replacing });
   } catch (error) {
-    return failWith(error, 'video: startUpload');
+    return failureOf(error);
   }
 }
 
@@ -71,9 +70,9 @@ export async function addCaptions(form: FormData): Promise<ActionResult<LessonVi
     const stored = await supabase.storage
       .from(CAPTIONS_BUCKET)
       .upload(path, file, { contentType: 'text/vtt', upsert: false });
-    if (stored.error) throw dbError('video: captions upload', { code: 'storage' });
+    if (stored.error) throw fromDbError('video: captions upload', { code: 'storage' });
     try {
-      await invokeFunction(
+      await callFunction(
         supabase,
         'mux-upload-url',
         {
@@ -90,9 +89,9 @@ export async function addCaptions(form: FormData): Promise<ActionResult<LessonVi
       await supabase.storage.from(CAPTIONS_BUCKET).remove([path]);
       throw error;
     }
-    return succeed(await readLessonVideo(supabase, id));
+    return ok(await readLessonVideo(supabase, id));
   } catch (error) {
-    return failWith(error, 'video: addCaptions');
+    return failureOf(error);
   }
 }
 
@@ -104,15 +103,15 @@ export async function removeCaptions(input: {
   if (!parsed.success) return badRequest;
   try {
     const { supabase } = await staffClient(editors);
-    await invokeFunction(
+    await callFunction(
       supabase,
       'mux-upload-url',
       { kind: 'remove_captions', lesson_id: parsed.data.lessonId, track_id: parsed.data.trackId },
       removeCaptionsResponse,
     );
-    return succeed(await readLessonVideo(supabase, parsed.data.lessonId));
+    return ok(await readLessonVideo(supabase, parsed.data.lessonId));
   } catch (error) {
-    return failWith(error, 'video: removeCaptions');
+    return failureOf(error);
   }
 }
 
@@ -121,19 +120,19 @@ export async function getPlayback(id: string): Promise<ActionResult<Playback>> {
   if (!lessonId.safeParse(id).success) return badRequest;
   try {
     const { supabase } = await staffClient(editors);
-    const token = await invokeFunction(
+    const token = await callFunction(
       supabase,
       'playback-token',
       { lesson_id: id },
       playbackTokenResponse,
     );
-    return succeed({
+    return ok({
       streamUrl: token.stream_url,
       posterUrl: token.thumbnail_url,
       watermark: token.watermark,
       expiresAt: token.expires_at,
     });
   } catch (error) {
-    return failWith(error, 'video: playback');
+    return failureOf(error);
   }
 }

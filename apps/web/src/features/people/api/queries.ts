@@ -5,7 +5,7 @@ import 'server-only';
 import type { Database } from '@ig-skool/shared';
 
 import { staffClient } from '@/features/access';
-import { dbError } from '@/lib/db-errors';
+import { fromDbError } from '@/lib/results';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { PEOPLE_PAGE_SIZE, type PeopleFilters } from '../model/filters';
 import type { Family, PeoplePage, Person, PersonDetail, SecondStep } from '../model/types';
@@ -35,7 +35,7 @@ export function toPerson(row: Row): Person {
 
 async function people(supabase: ServerSupabase, args: Args): Promise<{ rows: Row[] }> {
   const { data, error } = await supabase.rpc('admin_people', args);
-  if (error) throw dbError('people: admin_people', error);
+  if (error) throw fromDbError('people: admin_people', error);
   return { rows: data ?? [] };
 }
 

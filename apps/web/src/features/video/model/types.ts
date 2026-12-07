@@ -3,7 +3,7 @@
 
 import type { LessonVideoRow } from '@ig-skool/shared';
 
-import type { ActionResult } from '@/lib/action-result';
+import type { ActionResult } from '@/lib/results';
 
 export interface StartedUpload {
   uploadUrl: string;

@@ -5,7 +5,7 @@
 import 'server-only';
 
 import { staffClient } from '@/features/access';
-import { dbError } from '@/lib/db-errors';
+import { fromDbError } from '@/lib/results';
 import { AUDIT_PAGE_SIZE, areaFilter, dayRange, type AuditFilters } from '../model/audit-filters';
 import type { AuditEntry, AuditPage, Usage } from '../model/types';
 
@@ -18,8 +18,8 @@ export async function getUsage(): Promise<Usage> {
     supabase.rpc('admin_usage_summary'),
     supabase.rpc('admin_section_usage'),
   ]);
-  if (summary.error) throw dbError('reports: admin_usage_summary', summary.error);
-  if (sections.error) throw dbError('reports: admin_section_usage', sections.error);
+  if (summary.error) throw fromDbError('reports: admin_usage_summary', summary.error);
+  if (sections.error) throw fromDbError('reports: admin_section_usage', sections.error);
   const s = summary.data?.[0];
   return {
     summary: {
@@ -57,7 +57,7 @@ export async function listAudit(filters: AuditFilters): Promise<AuditPage> {
   if (lt) query = query.lt('created_at', lt);
   const start = (filters.page - 1) * AUDIT_PAGE_SIZE;
   const { data, count, error } = await query.range(start, start + AUDIT_PAGE_SIZE - 1);
-  if (error) throw dbError('reports: audit_log', error);
+  if (error) throw fromDbError('reports: audit_log', error);
 
   const actorIds = [...new Set(data.map((r) => r.actor_id).filter((id) => id !== null))];
   const names = new Map<string, string>();
@@ -66,7 +66,7 @@ export async function listAudit(filters: AuditFilters): Promise<AuditPage> {
       .from('profiles')
       .select('id, display_name, username')
       .in('id', actorIds);
-    if (actorsError) throw dbError('reports: audit actors', actorsError);
+    if (actorsError) throw fromDbError('reports: audit actors', actorsError);
     for (const a of actors) names.set(a.id, a.display_name || a.username || '');
   }
 

@@ -5,7 +5,7 @@ import { consentNeedsNewVersion, type AdminSettings } from '@ig-skool/shared';
 import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
-import { unreachable } from '@/lib/action-result';
+import { fail } from '@/lib/results';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
@@ -17,6 +17,7 @@ import { useToast } from '@/ui/toast';
 import { fromForm, settingsFormSchema, toForm, type SettingsForm } from '../model/form';
 import type { SaveSettings } from '../model/types';
 
+const networkFailure = () => fail('network');
 const t = strings.settings;
 const FORM_ID = 'settings-form';
 
@@ -32,7 +33,7 @@ function SettingsScreen({ settings, save }: { settings: AdminSettings; save: Sav
   const [version, text] = useWatch({ control: form.control, name: ['version', 'text'] });
   const needsVersion = consentNeedsNewVersion(saved.guardian_consent, { version, text });
   const toast = useToast();
-  const { run, pending } = useServerAction(save, unreachable);
+  const { run, pending } = useServerAction(save, networkFailure);
 
   const submit = form.handleSubmit(async (values) => {
     if (needsVersion) {

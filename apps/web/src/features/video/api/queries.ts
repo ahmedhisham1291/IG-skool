@@ -4,7 +4,7 @@
 import 'server-only';
 import { LESSON_VIDEO_COLUMNS, lessonVideoRow, type LessonVideoRow } from '@ig-skool/shared';
 
-import { dbError } from '@/lib/db-errors';
+import { fromDbError } from '@/lib/results';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { staffClient } from '@/features/access';
 
@@ -17,10 +17,10 @@ export async function readLessonVideo(
     .select(LESSON_VIDEO_COLUMNS)
     .eq('lesson_id', lessonId)
     .maybeSingle();
-  if (error) throw dbError('video: read', error);
+  if (error) throw fromDbError('video: read', error);
   if (!data) return null;
   const parsed = lessonVideoRow.safeParse(data);
-  if (!parsed.success) throw dbError('video: parse', { code: 'unexpected_row' });
+  if (!parsed.success) throw fromDbError('video: parse', { code: 'unexpected_row' });
   return parsed.data;
 }
 

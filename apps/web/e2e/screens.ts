@@ -43,7 +43,7 @@ export const main: Shot[] = [
   { name: '27-attachments', path: '/gallery/attachments' },
   { name: '28-add-attachment', path: '/gallery/attachment-add' },
   { name: '29-people', path: '/gallery/people' },
-  { name: '30-person-family', path: '/gallery/person-kid', fullPage: true },
+  { name: '30-person-family', path: '/gallery/person-kid' },
   { name: '31-reports-usage', path: '/gallery/reports-usage' },
   { name: '32-audit-log', path: '/gallery/reports-audit' },
   { name: '33-settings', path: '/gallery/settings' },

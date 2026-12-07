@@ -8,9 +8,8 @@ import { inviteTeacherResponse, resetTwoStepResponse, updateKidResponse } from '
 import { revalidatePath } from 'next/cache';
 
 import { staffClient } from '@/features/access';
-import { failWith, succeed, type ActionResult } from '@/lib/action-result';
-import { dbError } from '@/lib/db-errors';
-import { invokeFunction } from '@/lib/supabase/functions';
+import { failureOf, fromDbError, ok, type ActionResult } from '@/lib/results';
+import { callFunction } from '@/lib/supabase/functions';
 import { PEOPLE_PATH } from '../model/filters';
 import {
   personIdSchema,
@@ -35,11 +34,11 @@ export async function setDeactivated(input: SetDeactivatedInput): Promise<Action
       p_user: parsed.data.userId,
       p_deactivated: parsed.data.deactivated,
     });
-    if (error) throw dbError('people: admin_set_deactivated', error);
+    if (error) throw fromDbError('people: admin_set_deactivated', error);
     refresh();
-    return succeed(undefined);
+    return ok(undefined);
   } catch (error) {
-    return failWith(error, 'people: setDeactivated');
+    return failureOf(error);
   }
 }
 
@@ -50,21 +49,21 @@ export async function resendInvite(input: PersonIdInput): Promise<ActionResult> 
   try {
     const { supabase } = await staffClient(['admin']);
     const { data, error } = await supabase.rpc('admin_people', { p_id: parsed.data.userId });
-    if (error) throw dbError('people: admin_people', error);
+    if (error) throw fromDbError('people: admin_people', error);
     const person = data?.[0] ? toPerson(data[0]) : null;
     if (!person?.email || person.role !== 'teacher' || !person.invitePending) {
       return { ok: false, code: 'conflict' };
     }
-    await invokeFunction(
+    await callFunction(
       supabase,
       'invite-teacher',
       { email: person.email, display_name: person.displayName || person.email },
       inviteTeacherResponse,
     );
     refresh();
-    return succeed(undefined);
+    return ok(undefined);
   } catch (error) {
-    return failWith(error, 'people: resendInvite');
+    return failureOf(error);
   }
 }
 
@@ -74,15 +73,15 @@ export async function resetKidPassword(input: ResetPasswordInput): Promise<Actio
   if (!parsed.success) return badRequest;
   try {
     const { supabase } = await staffClient(['admin']);
-    await invokeFunction(
+    await callFunction(
       supabase,
       'update-kid',
       { kid_id: parsed.data.kidId, password: parsed.data.password },
       updateKidResponse,
     );
-    return succeed(undefined);
+    return ok(undefined);
   } catch (error) {
-    return failWith(error, 'people: resetKidPassword');
+    return failureOf(error);
   }
 }
 
@@ -92,15 +91,15 @@ export async function resetTwoStep(input: PersonIdInput): Promise<ActionResult> 
   if (!parsed.success) return badRequest;
   try {
     const { supabase } = await staffClient(['admin']);
-    await invokeFunction(
+    await callFunction(
       supabase,
       'reset-two-step',
       { user_id: parsed.data.userId },
       resetTwoStepResponse,
     );
     refresh();
-    return succeed(undefined);
+    return ok(undefined);
   } catch (error) {
-    return failWith(error, 'people: resetTwoStep');
+    return failureOf(error);
   }
 }

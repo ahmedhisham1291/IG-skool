@@ -6,7 +6,7 @@
 import type { AdminSettings, LessonVideoRow } from '@ig-skool/shared';
 import { notFound } from 'next/navigation';
 
-import type { ActionResult } from '@/lib/action-result';
+import type { ActionResult } from '@/lib/results';
 import { env } from '@/lib/env';
 
 function guard() {

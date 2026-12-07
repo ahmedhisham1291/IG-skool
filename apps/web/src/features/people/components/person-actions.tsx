@@ -110,16 +110,18 @@ function PersonActionsPanel({
       </ul>
 
       <ConfirmDialog
+        cancelLabel={strings.ui.dialog.cancel}
         open={open === 'deactivate'}
         onOpenChange={close}
         title={t.dialogs.deactivateTitle(name)}
         body={t.dialogs.deactivateBody}
         confirmLabel={t.actions.deactivate}
-        danger
         pending={deactivate.pending}
         onConfirm={async () => (await deactivate.run({ userId, deactivated: true }))?.ok === true}
       />
       <ConfirmDialog
+        cancelLabel={strings.ui.dialog.cancel}
+        tone="primary"
         open={open === 'reactivate'}
         onOpenChange={close}
         title={t.dialogs.reactivateTitle(name)}
@@ -129,16 +131,18 @@ function PersonActionsPanel({
         onConfirm={async () => (await reactivate.run({ userId, deactivated: false }))?.ok === true}
       />
       <ConfirmDialog
+        cancelLabel={strings.ui.dialog.cancel}
         open={open === 'twoStep'}
         onOpenChange={close}
         title={t.dialogs.resetTwoStepTitle(name)}
         body={t.dialogs.resetTwoStepBody}
         confirmLabel={t.actions.resetTwoStep}
-        danger
         pending={twoStep.pending}
         onConfirm={async () => (await twoStep.run({ userId }))?.ok === true}
       />
       <ConfirmDialog
+        cancelLabel={strings.ui.dialog.cancel}
+        tone="primary"
         open={open === 'password'}
         onOpenChange={close}
         title={t.dialogs.resetPasswordTitle(name)}

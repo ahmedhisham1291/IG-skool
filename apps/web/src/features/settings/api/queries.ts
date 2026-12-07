@@ -4,7 +4,7 @@ import 'server-only';
 import { SETTING_KEYS, type AdminSettings } from '@ig-skool/shared';
 
 import { staffClient } from '@/features/access';
-import { dbError } from '@/lib/db-errors';
+import { fromDbError } from '@/lib/results';
 import { settingsFromRows } from './rows';
 
 export async function getSettings(): Promise<AdminSettings> {
@@ -13,6 +13,6 @@ export async function getSettings(): Promise<AdminSettings> {
     .from('app_settings')
     .select('key, value')
     .in('key', Object.values(SETTING_KEYS));
-  if (error) throw dbError('settings: read', error);
+  if (error) throw fromDbError('settings: read', error);
   return settingsFromRows(data);
 }

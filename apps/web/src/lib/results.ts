@@ -23,6 +23,8 @@ const BY_SQLSTATE: Record<string, ErrorCode> = {
   '22023': 'bad_request',
   '22P02': 'bad_request',
   '42501': 'forbidden',
+  P0002: 'not_found',
+  PT429: 'rate_limited',
   PGRST116: 'not_found',
   PGRST301: 'unauthenticated',
   PGRST303: 'unauthenticated',
