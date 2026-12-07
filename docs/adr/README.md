@@ -26,3 +26,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0020](0020-attachments-on-the-phone.md) | Attachments on the phone: system file picker, signed links shown in the in-app browser |
 | [0016](0016-sign-in-hardening.md) | Sign-in hardening: Turnstile through a panel page, locks in Auth hooks |
 | [0019](0019-sign-in-hardening.md) | Sign-in hardening: Turnstile through a panel page, locks in Auth hooks |
+| [0020](0020-sign-in-hardening.md) | Sign-in hardening: Turnstile through a panel page, locks in Auth hooks |

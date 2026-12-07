@@ -674,6 +674,8 @@ export const strings = {
       pushNoDevice: 'Not available on this device',
       weeklyEmail: 'Weekly email',
       weeklyEmailHint: 'A summary for each child, Sundays at 18:00',
+    },
+  },
   security: {
     title: 'Security',
     subtitle: 'Your password, your second step and where you are signed in.',
