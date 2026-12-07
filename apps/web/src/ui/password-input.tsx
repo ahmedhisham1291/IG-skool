@@ -6,10 +6,15 @@ import { Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Field, controlClass } from './field';
-import type { PasswordStrength } from '@ig-skool/shared';
+import { passwordStrength, type PasswordContext, type PasswordStrength } from '@ig-skool/shared';
 
 /** The score of `passwordStrength` in packages/shared: the meter shows it, the policy computes it. */
 export type StrengthScore = PasswordStrength;
+
+/** The meter's value for a field: `null` until something is typed, so an empty field is not judged. */
+function strengthFor(password: string, context: PasswordContext = {}): StrengthScore | null {
+  return password.length === 0 ? null : passwordStrength(password, context);
+}
 
 const SEGMENT_TONE: Record<StrengthScore, string> = {
   0: 'bg-line',
@@ -19,9 +24,12 @@ const SEGMENT_TONE: Record<StrengthScore, string> = {
   4: 'bg-success',
 };
 
-/** Four hairline segments and a label. The caller works out the score from the password policy. */
-function StrengthMeter({ score, className }: { score: StrengthScore; className?: string }) {
-  const label = strings.ui.password.strength[score];
+/**
+ * Four hairline segments and a label. The caller works out the score from the password policy;
+ * `null` (nothing typed yet) shows empty segments and no verdict.
+ */
+function StrengthMeter({ score, className }: { score: StrengthScore | null; className?: string }) {
+  const level = score ?? 0;
   return (
     <div className={cn('flex items-center gap-3', className)}>
       <div className="flex flex-1 gap-1" aria-hidden>
@@ -30,13 +38,15 @@ function StrengthMeter({ score, className }: { score: StrengthScore; className?:
             key={segment}
             className={cn(
               'h-1 flex-1 rounded-full transition-colors duration-(--duration-press)',
-              segment <= score ? SEGMENT_TONE[score] : 'bg-line',
+              score !== null && segment <= level ? SEGMENT_TONE[level] : 'bg-line',
             )}
           />
         ))}
       </div>
       <span className="min-w-24 text-right text-text-muted type-caption" aria-live="polite">
-        {strings.ui.password.strengthLabel(label)}
+        {score === null
+          ? ''
+          : strings.ui.password.strengthLabel(strings.ui.password.strength[score])}
       </span>
     </div>
   );
@@ -47,8 +57,8 @@ type PasswordInputProps = Omit<React.ComponentProps<'input'>, 'type' | 'id'> & {
   hint?: React.ReactNode;
   error?: string;
   id?: string;
-  /** Show the strength meter (for a new password). Leave out on a sign-in form. */
-  strength?: StrengthScore;
+  /** Show the strength meter (for a new password), from `strengthFor`. Leave out on a sign-in form. */
+  strength?: StrengthScore | null;
 };
 
 /**
@@ -106,4 +116,4 @@ function PasswordInput({
   );
 }
 
-export { PasswordInput, StrengthMeter };
+export { PasswordInput, StrengthMeter, strengthFor };

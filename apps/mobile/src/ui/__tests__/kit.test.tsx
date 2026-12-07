@@ -88,6 +88,12 @@ describe('PasswordInput', () => {
     expect(screen.getByLabelText('New password').props.autoComplete).toBe('new-password');
   });
 
+  it('gives no verdict before anything is typed', async () => {
+    await render(<StrengthMeter level={0} />);
+    expect(screen.queryByText(strings.kit.strength[1])).toBeNull();
+    expect(screen.getByRole('progressbar').props.accessibilityValue).toMatchObject({ now: 0 });
+  });
+
   it('speaks the strength', async () => {
     await render(<StrengthMeter level={3} />);
     const meter = screen.getByRole('progressbar');

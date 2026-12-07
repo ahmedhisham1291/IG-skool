@@ -172,6 +172,8 @@ export const strings = {
       locked:
         'Too many wrong codes. This second step is locked for 10 minutes and you have been signed out.',
       unavailable: 'This second step is not available right now. Use the other one, or try later.',
+      unavailableOnly: 'This second step is not available right now. Try again in a few minutes.',
+      backToSignIn: 'Back to sign in',
     },
     reset: {
       title: 'Reset your password',

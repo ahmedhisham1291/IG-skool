@@ -1,14 +1,14 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { checkPassword, passwordStrength, type PasswordContext } from '@ig-skool/shared';
+import { checkPassword, type PasswordContext } from '@ig-skool/shared';
 import { useCallback } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
-import { PasswordInput } from '@/ui/password-input';
+import { PasswordInput, strengthFor } from '@/ui/password-input';
 import { fail, type AuthFailure, type AuthResult } from '../model/failures';
 import {
   passwordProblemMessage,
@@ -62,7 +62,7 @@ function PasswordForm({
         label={t.label}
         hint={t.hint}
         autoComplete="new-password"
-        strength={passwordStrength(value, context)}
+        strength={strengthFor(value, context)}
         error={form.formState.errors.password?.message}
         {...form.register('password')}
       />
