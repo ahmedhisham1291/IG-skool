@@ -107,9 +107,9 @@ Deno.test('kid: a new device needs the parent code, and the old device is signed
   assert.equal(await strong(first.client), false, 'a new kid session is weak');
   const deviceA = 'device-a-e2e-0000000001';
   const ask = await callFn(first.client, 'register-session', { device_id: deviceA });
-  assert.equal(ask.body.data?.status, 'code_required');
+  assert.equal(ask.body.data?.status, 'code_required', JSON.stringify(ask.body));
   const code = await callFn(parent.client, 'device-code', { kid_id: kidId });
-  assert.equal(code.status, 200);
+  assert.equal(code.status, 200, JSON.stringify(code.body));
   const done = await callFn(first.client, 'register-session', {
     device_id: deviceA,
     code: code.body.data?.code,

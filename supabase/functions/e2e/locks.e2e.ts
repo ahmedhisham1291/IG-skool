@@ -82,7 +82,7 @@ Deno.test('kid device codes: 3 sends in 15 minutes, and 5 wrong tries lock the c
   const codes: string[] = [];
   for (let i = 0; i < 3; i++) {
     const res = await callFn(parent.client, 'device-code', { kid_id: kidId });
-    assert.equal(res.status, 200);
+    assert.equal(res.status, 200, JSON.stringify(res.body));
     codes.push(String(res.body.data?.code));
   }
   const fourth = await callFn(parent.client, 'device-code', { kid_id: kidId });
