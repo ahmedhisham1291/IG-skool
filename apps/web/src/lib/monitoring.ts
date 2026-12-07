@@ -34,11 +34,7 @@ export function startMonitoring(): void {
   const dsn = env.sentry ? parseSentryDsn(env.sentry.dsn) : null;
   if (started || !dsn) return;
   started = true;
-  const send = sentrySink(dsn);
-  logger.setSink((message, context) => {
-    console.error(message, context ?? '');
-    send(message, context);
-  });
+  logger.setMonitor(sentrySink(dsn));
 }
 
 /** What a failed request leaves in the log: the kind of route and the error's class. */
