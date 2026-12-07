@@ -4,20 +4,30 @@
 // anything else, an outside address included, stays text.
 import type { ImageUrlResponse, NoteSegment } from '@ig-skool/shared';
 import { StyleSheet, View } from 'react-native';
-import { useImageLinks } from '@/lib/images';
+import { useImageLinks, type ImageLinks } from '@/lib/images';
 import { MathView, RemoteImage, space } from '@/ui';
 
-export function NotesPictures({
+const noop = () => undefined;
+
+/** Links that are already at hand and never renewed (the gallery). */
+export function fixedLinks(given: ImageUrlResponse): ImageLinks {
+  const byRef = new Map(given.images.map((i) => [i.ref, i.url]));
+  return { url: (ref) => byRef.get(ref) ?? null, refresh: noop, loading: false, failed: false };
+}
+
+/** Notes with pictures whose links come from image-url. */
+export function LiveNotesPictures({
   lessonId,
   segments,
-  initial,
 }: {
   lessonId: string;
   segments: NoteSegment[];
-  /** Links already at hand (the gallery). */
-  initial?: ImageUrlResponse;
 }) {
-  const links = useImageLinks({ kind: 'lesson', lesson_id: lessonId }, initial);
+  const links = useImageLinks({ kind: 'lesson', lesson_id: lessonId });
+  return <NotesPictures segments={segments} links={links} />;
+}
+
+export function NotesPictures({ segments, links }: { segments: NoteSegment[]; links: ImageLinks }) {
   return (
     <View style={styles.wrap} testID="lesson-notes">
       {segments.map((s, i) =>

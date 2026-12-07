@@ -41,7 +41,8 @@ select set_eq(
     'can_add_attachment(p_lesson uuid, p_class uuid, p_kid uuid)',
     'can_read_attachment(p_lesson uuid, p_class uuid, p_kid uuid, p_created_by uuid)',
     'can_remove_attachment(p_created_by uuid)', 'admin_find_kids(p_query text)', 'require_admin()',
-    'admin_section_usage()', 'admin_usage_summary()',
+    'admin_section_usage()', 'admin_usage_summary()', 'admin_question_misses(p_limit integer)',
+    'reorder_content(p_kind text, p_ids uuid[], p_parent uuid)',
     'admin_people(p_search text, p_role app_role, p_id uuid, p_parent uuid, p_limit integer, p_offset integer)',
     'admin_set_deactivated(p_user uuid, p_deactivated boolean)'
   ],

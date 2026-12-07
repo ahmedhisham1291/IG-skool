@@ -7,7 +7,7 @@ import { strings } from '@/strings';
 import { Arc, Button, EmptyState, MathView, Notice, Row, Text, space } from '@/ui';
 import { examStanding, type AssessmentInfo } from '../model/lesson';
 import type { OutlineLesson } from '../model/outline';
-import { NotesPictures } from './NotesPictures';
+import { LiveNotesPictures, NotesPictures, fixedLinks } from './NotesPictures';
 
 type Stats = Pick<
   OutlineLesson,
@@ -35,7 +35,11 @@ export function NotesPanel({
   }
   const segments = splitNotes(notes);
   if (segments.some((s) => s.t === 'image')) {
-    return <NotesPictures lessonId={lessonId} segments={segments} initial={pictures} />;
+    return pictures ? (
+      <NotesPictures segments={segments} links={fixedLinks(pictures)} />
+    ) : (
+      <LiveNotesPictures lessonId={lessonId} segments={segments} />
+    );
   }
   return <MathView content={notes} testID="lesson-notes" />;
 }
