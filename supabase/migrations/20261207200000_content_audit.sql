@@ -1,6 +1,6 @@
 -- W06 content changes in audit_log. Editors write subjects, sections and lessons directly
 -- under RLS, and signed-in users have no write grant on audit_log, so a trigger records every
--- insert, update and delete with the actor from the session (docs/adr/0010).
+-- insert, update and delete with the actor from the session (docs/adr/0011).
 --
 -- data holds the title, and for an update the names of the changed columns with the old and
 -- new values of the short ones. Long text (summary, notes) is named but not copied.

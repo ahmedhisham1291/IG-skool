@@ -2,7 +2,7 @@
 
 // Server actions of the content tools. Each one checks that the caller is an editor or an
 // admin, parses its input again, and writes through RLS with the caller's session; database
-// triggers record every change in audit_log (docs/adr/0010).
+// triggers record every change in audit_log (docs/adr/0011).
 
 import { isAppError } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
