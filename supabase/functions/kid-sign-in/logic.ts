@@ -1,6 +1,6 @@
 // kid-sign-in: a kid signs in with the one-time code a parent made for them (adr 0024). The
-// code is the only key: it names the kid. Order: Turnstile, limits, find the code, create the
-// session, use the code and register the session in one transaction (which also raises the
+// code is the only key: it names the kid. Order: Turnstile, limits, find the code, use it (one
+// caller wins), create the session, register it (one transaction, which also raises the
 // parent's notification), sign the kid's other sessions out, audit, answer the tokens.
 //
 // The wrong-code limits are claimed before the lookup (check_rate_limit() counts atomically), so
@@ -97,7 +97,15 @@ export const spec: PublicSpec<typeof input, z.infer<typeof output>> = {
       throw invalid();
     }
 
-    const session = await ctx.sessions.create(email);
+    // One call per code goes on to Auth: two magic-link tokens of one user replace each other.
+    if (!(await store.useKidCode(match.code_id, match.kid_id))) throw invalid();
+    let session;
+    try {
+      session = await ctx.sessions.create(email);
+    } catch (error) {
+      await store.restoreKidCode(match.code_id);
+      throw error;
+    }
     const registered = await store.completeKidSignIn({
       codeId: match.code_id,
       kidId: match.kid_id,
@@ -105,7 +113,7 @@ export const spec: PublicSpec<typeof input, z.infer<typeof output>> = {
       sessionId: session.sessionId,
     });
     if (!registered) {
-      // A parallel call used the code first, or the family changed meanwhile.
+      // The family changed while the session was made.
       await ctx.sessions.end(session.accessToken);
       throw invalid();
     }

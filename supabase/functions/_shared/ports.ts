@@ -69,8 +69,15 @@ export interface Store {
   issueCode(kidId: string, parentId: string, codeHash: string): Promise<string | null>;
   findKidCode(codeHash: string): Promise<KidCodeMatch | null>;
   /**
-   * complete_kid_sign_in(): uses the code and registers the session in one transaction. False
-   * when the code was used meanwhile, expired, or its kid or parent is no longer active.
+   * use_kid_code(): marks the code used before a session is made; of parallel calls one wins.
+   * False when it is used, expired, another kid's, or the kid or parent is not active.
+   */
+  useKidCode(codeId: string, kidId: string): Promise<boolean>;
+  /** restore_kid_code(): gives the code back when Auth could not make the session. */
+  restoreKidCode(codeId: string): Promise<void>;
+  /**
+   * complete_kid_sign_in(): registers the session made with a used code and raises the parent's
+   * notification, in one transaction. False when the kid or parent is no longer active.
    */
   completeKidSignIn(record: KidSignInRecord): Promise<boolean>;
 

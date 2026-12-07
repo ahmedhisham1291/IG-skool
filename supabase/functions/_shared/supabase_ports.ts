@@ -96,6 +96,15 @@ export class SupabaseStore implements Store {
     return rows[0] ?? null;
   }
 
+  async useKidCode(codeId: string, kidId: string): Promise<boolean> {
+    const res = await this.db.rpc('use_kid_code', { p_code: codeId, p_kid: kidId });
+    return check(res, 'use_kid_code') === true;
+  }
+
+  async restoreKidCode(codeId: string): Promise<void> {
+    check(await this.db.rpc('restore_kid_code', { p_code: codeId }), 'restore_kid_code');
+  }
+
   async completeKidSignIn(r: KidSignInRecord): Promise<boolean> {
     const res = await this.db.rpc('complete_kid_sign_in', {
       p_code: r.codeId,

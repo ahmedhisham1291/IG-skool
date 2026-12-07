@@ -99,28 +99,16 @@ Deno.test('kid-sign-in: wrong, expired, used and replaced codes all answer the s
 Deno.test('kid-sign-in: two calls with one code leave exactly one registered session', async () => {
   const env = setup();
   const code = await codeFor(env);
-  // Hold both calls after their lookup until both have found the code: the worst interleaving.
-  const create = env.sessions.create.bind(env.sessions);
-  let arrived = 0;
-  let release: () => void = () => undefined;
-  const bothIn = new Promise<void>((resolve) => (release = resolve));
-  env.sessions.create = async (email) => {
-    if (++arrived === 2) release();
-    await bothIn;
-    return await create(email);
-  };
   const [a, b] = await Promise.all([
     signIn(env, { code, device_id: DEVICE }),
     signIn(env, { code, device_id: OTHER_DEVICE }, '198.51.100.9'),
   ]);
-  const statuses = [a.status, b.status].sort();
-  assert.deepEqual(statuses, [200, 422]);
+  assert.deepEqual([a.status, b.status].sort(), [200, 422]);
   const loser = a.status === 200 ? b : a;
   assert.equal(loser.body.error?.code, 'code_invalid');
-  assert.equal(env.sessions.created.length, 2, 'both found the code before either used it');
-  const registered = env.world.kidSessions.get(IDS.kid2)!.session_id;
-  const other = env.sessions.created.find((s) => s.session.sessionId !== registered)!;
-  assert.deepEqual(env.sessions.ended, [other.session.accessToken], 'the loser is signed out');
+  assert.equal(env.sessions.created.length, 1, 'only the winner reached Auth');
+  const winner = env.sessions.created[0]?.session.sessionId;
+  assert.equal(env.world.kidSessions.get(IDS.kid2)?.session_id, winner);
   assert.equal(env.world.events.length, 1);
 });
 

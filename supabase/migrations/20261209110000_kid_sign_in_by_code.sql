@@ -3,8 +3,8 @@
 -- A kid has no password. A parent makes a one-time code of 8 random digits for one child
 -- (device-code); the kid types only that code (kid-sign-in). The code is the only key, so the
 -- functions store a keyed hash that can be looked up by the code alone, unique among unused
--- codes. kid-sign-in creates the session in Auth, then complete_kid_sign_in() uses the code and
--- registers the session in kid_sessions in one transaction, and raises the parent's
+-- codes. kid-sign-in uses the code (use_kid_code(), one caller wins), creates the session in
+-- Auth, then complete_kid_sign_in() registers it in kid_sessions and raises the parent's
 -- "signed in on a new device" notification. Every function here is for the service role only.
 
 -- Device codes: 8 digits, one keyed hash, no channel and no per-code tries. ----------------------
@@ -69,9 +69,50 @@ as $$
   limit 1;
 $$;
 
--- Uses the code and registers the session, in one transaction. False when the code is no
--- longer unused, unexpired and that kid's (a parallel call used it first), or when the kid or
--- the parent is no longer active: then nothing is written.
+-- Uses the code before a session is made, so of two calls with one code only one goes on to
+-- Auth (two parallel magic-link tokens for one user would replace each other). False when the
+-- code is no longer unused, unexpired and that kid's, or the kid or the parent is not active.
+create function public.use_kid_code(p_code uuid, p_kid uuid)
+returns boolean
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  with used as (
+    update public.device_codes d
+    set used_at = now()
+    where d.id = p_code and d.kid_id = p_kid and d.used_at is null and d.expires_at > now()
+      and exists (
+        select 1
+        from public.profiles k
+        join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
+        where k.id = p_kid and k.role = 'kid' and k.deactivated_at is null
+      )
+    returning d.id
+  )
+  select exists (select 1 from used);
+$$;
+
+-- Gives a used code back when Auth could not make the session, so the kid can try again with it
+-- while it lasts. Only a code no session was registered with.
+create function public.restore_kid_code(p_code uuid)
+returns void
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  update public.device_codes d set used_at = null
+  where d.id = p_code and d.used_at is not null
+    and not exists (
+      select 1 from public.notification_events e where e.kind = 'kid_signed_in' and e.entity_id = p_code
+    );
+$$;
+
+-- Registers the session made with a used code, in one transaction: kid_sessions and the parent's
+-- notification. False when the code was not used for this kid, or the kid or the parent is no
+-- longer active (the caller then signs the new session out).
 create function public.complete_kid_sign_in(
   p_code uuid,
   p_kid uuid,
@@ -85,16 +126,13 @@ security definer
 set search_path = ''
 as $$
 begin
-  update public.device_codes d
-  set used_at = now()
-  where d.id = p_code and d.kid_id = p_kid and d.used_at is null and d.expires_at > now()
-    and exists (
-      select 1
-      from public.profiles k
-      join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
-      where k.id = p_kid and k.role = 'kid' and k.deactivated_at is null
-    );
-  if not found then
+  if not exists (
+    select 1
+    from public.device_codes d
+    join public.profiles k on k.id = d.kid_id and k.role = 'kid' and k.deactivated_at is null
+    join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
+    where d.id = p_code and d.kid_id = p_kid and d.used_at is not null
+  ) then
     return false;
   end if;
   insert into public.kid_sessions as s (kid_id, device_id, session_id, started_at)
@@ -228,6 +266,8 @@ $$;
 revoke all on function
   public.issue_device_code(uuid, uuid, text),
   public.find_kid_code(text),
+  public.use_kid_code(uuid, uuid),
+  public.restore_kid_code(uuid),
   public.complete_kid_sign_in(uuid, uuid, text, uuid),
   public.rate_limit_count(text, integer),
   public.release_rate_limit(text, integer),
@@ -237,6 +277,8 @@ from public, anon, authenticated;
 grant execute on function
   public.issue_device_code(uuid, uuid, text),
   public.find_kid_code(text),
+  public.use_kid_code(uuid, uuid),
+  public.restore_kid_code(uuid),
   public.complete_kid_sign_in(uuid, uuid, text, uuid),
   public.rate_limit_count(text, integer),
   public.release_rate_limit(text, integer)

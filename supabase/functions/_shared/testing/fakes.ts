@@ -204,10 +204,20 @@ export class FakeWorld implements Store, AuthAdmin {
       parent_id: row.created_by,
     });
   }
+  useKidCode(codeId: string, kidId: string) {
+    const row = this.codes.find((c) => c.id === codeId && c.kid_id === kidId);
+    if (!row || !this.live(row) || !this.familyActive(kidId)) return Promise.resolve(false);
+    row.used_at = this.clock.toISOString();
+    return Promise.resolve(true);
+  }
+  restoreKidCode(codeId: string) {
+    const row = this.codes.find((c) => c.id === codeId);
+    if (row && !this.events.some((e) => e.entity_id === codeId)) row.used_at = null;
+    return Promise.resolve();
+  }
   completeKidSignIn(r: KidSignInRecord) {
     const row = this.codes.find((c) => c.id === r.codeId && c.kid_id === r.kidId);
-    if (!row || !this.live(row) || !this.familyActive(r.kidId)) return Promise.resolve(false);
-    row.used_at = this.clock.toISOString();
+    if (!row?.used_at || !this.familyActive(r.kidId)) return Promise.resolve(false);
     this.kidSessions.set(r.kidId, {
       kid_id: r.kidId,
       device_id: r.deviceId,

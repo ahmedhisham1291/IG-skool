@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(38);
+select plan(40);
 
 select tests.make_world();
 
@@ -113,30 +113,36 @@ create temp table t_code on commit drop as
 
 update public.profiles set deactivated_at = now() where id = tests.uid('parent1');
 select is(
-  public.complete_kid_sign_in((select code_id from t_code), tests.uid('kid1'), 'device-tab', '50000000-0000-4000-8000-000000000001'),
-  false, 'nothing is registered while the parent is deactivated'
+  public.use_kid_code((select code_id from t_code), tests.uid('kid1')),
+  false, 'a code is not used while the parent is deactivated'
 );
 update public.profiles set deactivated_at = null where id = tests.uid('parent1');
 select is(
-  public.complete_kid_sign_in((select code_id from t_code), tests.uid('kid2'), 'device-tab', '50000000-0000-4000-8000-000000000001'),
+  public.use_kid_code((select code_id from t_code), tests.uid('kid2')),
   false, 'a code works only for its own kid'
 );
 select is(
   public.complete_kid_sign_in((select code_id from t_code), tests.uid('kid1'), 'device-tab', '50000000-0000-4000-8000-000000000001'),
-  true, 'the code registers the session'
+  false, 'no session is registered with an unused code'
+);
+select is(public.use_kid_code((select code_id from t_code), tests.uid('kid1')), true, 'the code is used');
+select is(
+  public.use_kid_code((select code_id from t_code), tests.uid('kid1')),
+  false, 'a used code works only once, so a second caller never reaches Auth'
+);
+select is(
+  public.complete_kid_sign_in((select code_id from t_code), tests.uid('kid1'), 'device-tab', '50000000-0000-4000-8000-000000000001'),
+  true, 'the session made with the used code is registered'
 );
 select results_eq(
   $$ select device_id, session_id from public.kid_sessions where kid_id = tests.uid('kid1') $$,
   $$ values ('device-tab'::text, '50000000-0000-4000-8000-000000000001'::uuid) $$,
   'the device and the session are stored'
 );
-select is(
-  public.complete_kid_sign_in((select code_id from t_code), tests.uid('kid1'), 'device-thief', '50000000-0000-4000-8000-000000000002'),
-  false, 'a used code works only once'
-);
-select is(
-  (select session_id from public.kid_sessions where kid_id = tests.uid('kid1')),
-  '50000000-0000-4000-8000-000000000001'::uuid, 'and the registered session stays'
+select public.restore_kid_code((select code_id from t_code));
+select ok(
+  (select used_at is not null from public.device_codes where id = (select code_id from t_code)),
+  'a code that registered a session is never given back'
 );
 select results_eq(
   $$ select user_id, recipient from public.notification_audience('kid_signed_in', (select code_id from t_code)) $$,
