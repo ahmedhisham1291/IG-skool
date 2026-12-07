@@ -4,14 +4,12 @@ import type { NotificationData, NotificationKind } from '@ig-skool/shared';
 import type { Href } from 'expo-router';
 import { assessmentRoutes } from '@/features/assessments';
 import { familyRoutes } from '@/features/family';
+import { learnRoutes } from '@/features/learn';
 import type { InboxRole } from './types';
-
-/** W08's lesson page; it opens on the lesson's files when the lesson has new ones. */
-const kidLesson = (lessonId: string) => `/kid/lesson/${encodeURIComponent(lessonId)}` as Href;
 
 function kidTarget(kind: NotificationKind, data: NotificationData): Href | null {
   if (kind === 'exam_result' && data.attempt_id) return assessmentRoutes.results(data.attempt_id);
-  if (data.lesson_id) return kidLesson(data.lesson_id);
+  if (data.lesson_id) return learnRoutes.lesson(data.lesson_id);
   return null;
 }
 
