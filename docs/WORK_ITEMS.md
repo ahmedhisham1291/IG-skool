@@ -323,6 +323,21 @@ Build:
 
 Done when: CI is green and the review file is complete.
 
+## W27 Kid sign-in by code
+
+Wave 7. Depends on: W24.
+
+Owner decision: no username and no password for the kid sign-in, only a random code.
+
+Build:
+- `kid-sign-in`, called with the publishable key and no session: an 8-digit one-time code from the parent, the device id and a Turnstile pass. It creates the kid's session, registers it in `kid_sessions`, signs the older device out and tells the parent. One `code_invalid` for every code that does not work; limits per device id, per client address and a global warning. It replaces `register-session`.
+- `device-code`: 8 random digits, a keyed hash that is looked up by the code alone, unique among unused codes; a new code replaces the older one. No WhatsApp channel for kid codes.
+- Kids have no password: `create-kid` makes none, `update-kid` sets none, every kid password reset is removed, and the database keeps a kid's password empty and address fixed. `kid-sign-out` lets a parent sign a child's device out.
+- Phone: the student sign-in is one code field; the parent's "Code for a new device" shares the code or uses it on this phone; the child's page shows the device and "Sign out this device". Web panel: no kid password reset.
+- Deno, pgTAP, end-to-end (Turnstile on and off) and Jest tests; ADR 0023.
+
+Done when: CI is green and the end-to-end jobs prove a kid signs in with the code only.
+
 ## W23 Integration sweep
 
 Wave 8. Depends on: everything above.

@@ -39,7 +39,7 @@ The full path to the stores, in order, with the time each step takes, is in [`RE
 4. Apple and Google sign-in: create the keys, then set `SUPABASE_AUTH_EXTERNAL_APPLE_CLIENT_ID`, `SUPABASE_AUTH_EXTERNAL_APPLE_SECRET`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` and `SUPABASE_AUTH_EXTERNAL_APPLE_ENABLED=true`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_ENABLED=true`.
 5. CAPTCHA: with the Turnstile key, set `TURNSTILE_SECRET_KEY` and `SUPABASE_AUTH_CAPTCHA_ENABLED=true`.
 6. Site URL: the web panel address. Teacher invites from `invite-teacher` link there, so the web panel's set-password page must live under it.
-7. Edge Function secrets: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID` (for the kid's WhatsApp device code), `RESEND_API_KEY`, `EMAIL_FROM` (the email after `reset-two-step`). `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are set by Supabase.
+7. Edge Function secrets: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID` (WhatsApp codes for adults; kid codes are shown in the parent's app only), `RESEND_API_KEY`, `EMAIL_FROM` (the email after `reset-two-step`). `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are set by Supabase.
 
 ## Web panel (W05)
 
@@ -80,8 +80,18 @@ Do these in order. Until each is done, the part it switches stays off and everyt
    4. Web hosting: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (build time).
    5. Phone app: `EXPO_PUBLIC_TURNSTILE_SITE_KEY` and `EXPO_PUBLIC_WEB_URL` (the panel address; the app shows `<panel>/captcha` in a WebView). Both are needed, or the app sends no pass.
    Turn CAPTCHA on in Supabase only after the panel and an app build with the site key are live, or sign-in fails with "could not check that you are not a robot".
-7. Edge Functions import `packages/shared`, which lives outside `supabase/`. The local edge runtime cannot see it (the CI `e2e` job copies `packages/shared/src` to `supabase/functions/_vendor_shared` and points `deno.json` there for the run). Before the first deploy, check that `supabase functions deploy register-session` bundles it; if not, deploy the same way.
+7. Edge Functions import `packages/shared`, which lives outside `supabase/`. The local edge runtime cannot see it (the CI `e2e` job copies `packages/shared/src` to `supabase/functions/_vendor_shared` and points `deno.json` there for the run). Before the first deploy, check that `supabase functions deploy kid-sign-in` bundles it; if not, deploy the same way.
 8. Locally: `SUPABASE_AUTH_CAPTCHA_ENABLED=true TURNSTILE_SECRET_KEY=<secret> supabase start`, and put `TURNSTILE_SECRET_KEY` in `supabase/functions/.env`. Cloudflare's test keys (site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`) always pass; CI uses them.
+
+## Kid sign-in by code (W27)
+
+Kids have no password; they sign in with the 8-digit code from the parent's app (docs/adr/0023-kid-sign-in-by-code.md). No new secret is needed.
+
+1. Auth rate limit for token verifications (Authentication, Rate Limits): every kid sign-in is one verification made by `kid-sign-in`, so they all count against the functions' address. The default (30 per 5 minutes per address) would throttle sign-ins at a busy hour: raise it to the largest value the dashboard allows. Our own limits stay in front (60 calls and 20 wrong codes an hour per client address, 5 wrong codes in 15 minutes per device).
+2. Deploy `kid-sign-in` without the gateway's JWT check: `supabase functions deploy kid-sign-in --no-verify-jwt` (config.jsonc sets `verify_jwt: false` for it). It checks Turnstile with the `TURNSTILE_SECRET_KEY` secret of W24 when that is set.
+3. The key of the code hashes is derived from `SUPABASE_SERVICE_ROLE_KEY`. Rotating that key ends the codes that are live at that moment (10 minutes at most); parents make new ones.
+4. Alerting: the function logs `kid-sign-in.wrong_codes_high` once an hour when more than 500 wrong codes arrive in total. Send that event to whoever watches the logs (Sentry or a log drain).
+5. Optional, recommended: Auth's own `/otp` and `/recover` endpoints still send an email to a kid's internal address when asked (it never arrives: `.invalid` does not resolve, and it gives no session). A Send Email hook that drops addresses ending in `@kids.igskool.invalid` stops these sends and keeps them out of the email quota.
 
 ## Phone app sign-in (W04)
 
@@ -132,7 +142,7 @@ Inbox rows are written as soon as the schedule below runs; pushes and emails nee
     - Send a test push (finish an exam as the kid): the parent's phone shows it; tapping it with the app closed and with the app in the background opens the child's review of that exam, and the inbox row is read. The kid's phone opens the exam result. A push that arrives while the app is open shows as a banner and the Inbox tab badge goes up.
     - Turn notifications off in the phone's settings: the Settings switch reads "Off in your phone settings" with "Open settings", which opens the app's page in the phone's settings.
     - The push switch off stops pushes (inbox rows still arrive); the weekly email switch shows for parents only.
-    - "Code for a new device": the code shows with its countdown, and signing the kid in on a second phone with it works and signs the first phone out.
+    - "Code for a new device": the 8-digit code shows with its countdown; "Share code" opens the phone's share sheet; the kid signs in on a second phone with the code only, which signs the first phone out and puts "signed in on a new device" in the parent's inbox; "Use on this phone" signs the parent out and the kid in; "Sign out this device" on the child's page signs the kid's phone out.
 
 ## Attachments (W16)
 

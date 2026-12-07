@@ -94,7 +94,7 @@ export interface Factor {
   phone: string | null;
 }
 
-/** A confirmed user without a password: kids never have one (adr 0022). */
+/** A confirmed user without a password: kids never have one (adr 0023). */
 export interface NewAuthUser {
   email: string;
   appMetadata: Record<string, string>;

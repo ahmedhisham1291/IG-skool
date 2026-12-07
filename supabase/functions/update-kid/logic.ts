@@ -1,4 +1,4 @@
-// update-kid: a parent changes a kid's first name. Kids have no password (adr 0022): a lost
+// update-kid: a parent changes a kid's first name. Kids have no password (adr 0023): a lost
 // device is answered by kid-sign-out and a new code.
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';

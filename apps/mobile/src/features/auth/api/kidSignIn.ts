@@ -1,4 +1,4 @@
-// A kid signs in with the one-time code from a parent (adr 0022): kid-sign-in answers the
+// A kid signs in with the one-time code from a parent (adr 0023): kid-sign-in answers the
 // tokens of a new session, which the client then keeps in the keychain like any session.
 import { AppError, kidSignInRequest, kidSignInResponse } from '@ig-skool/shared';
 import { getDeviceId } from '@/lib/deviceId';

@@ -1,4 +1,4 @@
-// kid-sign-in: a kid signs in with the one-time code a parent made for them (adr 0022). The
+// kid-sign-in: a kid signs in with the one-time code a parent made for them (adr 0023). The
 // code is the only key: it names the kid. Order: Turnstile, limits, find the code, create the
 // session, use the code and register the session in one transaction (which also raises the
 // parent's notification), sign the kid's other sessions out, audit, answer the tokens.
@@ -13,7 +13,7 @@ import { enforceRateLimit } from '../_shared/rate_limit.ts';
 import type { PublicCtx, PublicSpec } from '../_shared/public_handler.ts';
 import { input, type output } from './schema.ts';
 
-/** The limits in force (adr 0022 has the guessing arithmetic). */
+/** The limits in force (adr 0023 has the guessing arithmetic). */
 export const KID_SIGN_IN_LIMITS = {
   /** Every call, per client address. */
   calls: { max: 60, windowS: 3600 },

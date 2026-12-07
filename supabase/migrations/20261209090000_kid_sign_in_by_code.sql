@@ -1,4 +1,4 @@
--- W27 kid sign-in by code (docs/adr/0022-kid-sign-in-by-code.md).
+-- W27 kid sign-in by code (docs/adr/0023-kid-sign-in-by-code.md).
 --
 -- A kid has no password. A parent makes a one-time code of 8 random digits for one child
 -- (device-code); the kid types only that code (kid-sign-in). The code is the only key, so the
