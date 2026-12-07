@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(56);
+select plan(53);
 
 -- Functions ------------------------------------------------------------------------------------
 
@@ -177,20 +177,9 @@ select tests.authenticate_kid(tests.uid('kid1'));
 select throws_ok($$ update public.profiles set username = 'admin_x' where id = auth.uid() $$, '42501', null, 'a kid cannot change their username');
 select is((select count(*)::integer from public.profiles where id = tests.uid('kid2')), 0, 'a kid cannot see a sibling''s profile');
 
--- Device codes: tries are taken one by one, in one statement -------------------------------------
-
+-- Device codes: W27 replaced the per-code tries with kid-sign-in's claimed limits
+-- (140_kid_sign_in.test.sql).
 select tests.clear_authentication();
-insert into public.device_codes (id, kid_id, created_by, code_hash) values
-  ('60000000-0000-4000-8000-000000000001', tests.uid('kid1'), tests.uid('parent1'), 'hash'),
-  ('60000000-0000-4000-8000-000000000002', tests.uid('kid1'), tests.uid('parent1'), 'hash');
-select is(
-  array(select public.claim_device_code_try('60000000-0000-4000-8000-000000000001', 5) from generate_series(1, 7)),
-  array[1, 2, 3, 4, 5, null, null]::integer[],
-  'a code gives 5 tries and no more'
-);
-update public.device_codes set expires_at = now() - interval '1 second' where id = '60000000-0000-4000-8000-000000000002';
-select is(public.claim_device_code_try('60000000-0000-4000-8000-000000000002', 5), null, 'an expired code gives no try');
-select ok(not has_function_privilege('authenticated', 'public.claim_device_code_try(uuid, integer)', 'execute'), 'only functions take tries');
 
 -- Stored files: queued with their rows, removed when nothing uses them ---------------------------
 
@@ -226,7 +215,7 @@ insert into auth.audit_log_entries (id, payload, created_at) values
   (gen_random_uuid(), json_build_object('actor_id', tests.uid('admin')), now());
 insert into auth.sessions (id, user_id) values (gen_random_uuid(), tests.uid('kid3')), (gen_random_uuid(), tests.uid('parent2'));
 insert into public.kid_sessions (kid_id, device_id, session_id) values (tests.uid('kid3'), 'device hash', gen_random_uuid());
-insert into public.device_codes (kid_id, created_by, code_hash) values (tests.uid('kid3'), tests.uid('parent2'), 'hash');
+insert into public.device_codes (kid_id, created_by, code_hash) values (tests.uid('kid3'), tests.uid('parent2'), repeat('a', 64));
 insert into public.audit_log (actor_id, action, entity, entity_id, data) values
   (tests.uid('parent2'), 'kid.delete', 'profiles', tests.uid('kid3')::text, '{}');
 

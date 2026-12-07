@@ -6,7 +6,6 @@ import { MAX_KIDS, spec } from './logic.ts';
 const body = {
   first_name: 'Sara',
   username: 'Sara_K',
-  password: 'maple river 2026',
   consent_text_version: 'v1',
 };
 
@@ -43,7 +42,6 @@ Deno.test('create-kid: makes the kid, links it to the parent and stores the cons
   );
   const entry = env.world.auditLog[0];
   assert.equal(entry?.action, 'kid.create');
-  assert.ok(!JSON.stringify(env.world.auditLog).includes(body.password));
 });
 
 Deno.test('create-kid: needs the consent', async () => {
@@ -71,14 +69,18 @@ Deno.test('create-kid: refuses a taken username, also on a repeated call', async
   assert.equal(env.world.consents.length, 1);
 });
 
-Deno.test('create-kid: applies the password policy', async () => {
+Deno.test('create-kid: makes the auth user without a password, and refuses one', async () => {
   const env = setup();
-  for (const password of ['Zq9!x', 'my name is sara!', 'i am sara_k here']) {
-    const res = await call(spec, env, 'parent1:aal2', { ...body, password });
-    assert.equal(res.body.error?.code, 'password_weak', password);
-    assert.ok(!res.body.error?.message.includes(password));
-  }
-  assert.equal(env.world.profiles.size, 8);
+  const withPassword = await call(spec, env, 'parent1:aal2', {
+    ...body,
+    password: 'maple river two',
+  });
+  assert.equal(withPassword.body.error?.code, 'bad_request');
+  const created = env.world.created;
+  assert.equal(created.length, 0);
+  assert.equal((await call(spec, env, 'parent1:aal2', body)).status, 200);
+  assert.deepEqual(Object.keys(env.world.created[0] ?? {}).sort(), ['appMetadata', 'email']);
+  assert.equal(env.world.created[0]?.email, 'sara_k@kids.igskool.invalid');
 });
 
 Deno.test('create-kid: refuses bad usernames and names', async () => {

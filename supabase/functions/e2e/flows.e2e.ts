@@ -1,5 +1,5 @@
 // The sign-in flows end to end on the local stack (W24): sign-up to a strong session, sign-in
-// with each second step, a kid on a new device, an admin reset of a lost second step, and a
+// with each second step, a kid signing in by code, an admin reset of a lost second step, and a
 // teacher invite whose link leads to the web panel's set-password page.
 import assert from 'node:assert/strict';
 import {
@@ -12,9 +12,11 @@ import {
   callFn,
   captchaToken,
   emailCode,
-  kidSignIn,
+  kidCode,
+  kidCodeSignIn,
   latestMail,
   latestSms,
+  makeKid,
   makeUser,
   NUMBERS,
   PASSWORD,
@@ -22,7 +24,6 @@ import {
   strong,
   testEmail,
   totp,
-  unique,
 } from './helpers.ts';
 
 Deno.test('sign-up: email code, WhatsApp number, then a strong session', async () => {
@@ -88,52 +89,42 @@ Deno.test('sign-in: WhatsApp as second step', async () => {
   assert.equal(await strong(again), true);
 });
 
-Deno.test('kid: a new device needs the parent code, and the old device is signed out', async () => {
-  const parent = await makeUser('parent');
-  await addTotp(parent.client);
-  const username = unique('kid');
-  const created = await callFn(parent.client, 'create-kid', {
-    first_name: 'Omar',
-    username,
-    password: PASSWORD,
-    consent_text_version: '2026-12',
-  });
-  assert.equal(created.status, 200, JSON.stringify(created.body));
-  const kidId = String((created.body.data?.kid as { id: string }).id);
+Deno.test('kid: signs in with a code only; a new device signs the old one out', async () => {
+  const { parent, kidId } = await makeKid('kidflow');
 
-  // First device.
-  const first = await kidSignIn(username);
-  assert.equal(first.error, null);
-  assert.equal(await strong(first.client), false, 'a new kid session is weak');
-  const deviceA = 'device-a-e2e-0000000001';
-  const ask = await callFn(first.client, 'register-session', { device_id: deviceA });
-  assert.equal(ask.body.data?.status, 'code_required', JSON.stringify(ask.body));
-  const code = await callFn(parent.client, 'device-code', { kid_id: kidId });
-  assert.equal(code.status, 200, JSON.stringify(code.body));
-  const done = await callFn(first.client, 'register-session', {
-    device_id: deviceA,
-    code: code.body.data?.code,
-  });
-  assert.equal(done.body.data?.status, 'registered');
+  // First device: the code alone gives a strong session.
+  const firstCode = await kidCode(parent, kidId);
+  assert.match(firstCode, /^\d{8}$/);
+  const first = await kidCodeSignIn(firstCode, 'device-a-e2e-0000000001');
+  assert.equal(first.answer.status, 200, JSON.stringify(first.answer.body));
   assert.equal(await strong(first.client), true);
+  const { data: me } = await first.client.auth.getUser();
+  assert.equal(me.user?.id, kidId);
 
-  // A second device: weak until the parent's code, then the first is signed out.
-  const second = await kidSignIn(username);
-  const deviceB = 'device-b-e2e-0000000002';
-  assert.equal(
-    (await callFn(second.client, 'register-session', { device_id: deviceB })).body.data?.status,
-    'code_required',
-  );
-  const code2 = await callFn(parent.client, 'device-code', { kid_id: kidId });
-  const moved = await callFn(second.client, 'register-session', {
-    device_id: deviceB,
-    code: code2.body.data?.code,
-  });
-  assert.equal(moved.body.data?.status, 'registered');
+  // The code worked once.
+  const again = await kidCodeSignIn(firstCode, 'device-x-e2e-0000000009');
+  assert.equal(again.answer.body.error?.code, 'code_invalid');
+
+  // A second device with a new code: the first is signed out.
+  const second = await kidCodeSignIn(await kidCode(parent, kidId), 'device-b-e2e-0000000002');
+  assert.equal(second.answer.status, 200, JSON.stringify(second.answer.body));
   assert.equal(await strong(second.client), true);
   assert.equal(await strong(first.client), false, 'the older device lost its session');
   const refreshed = await first.client.auth.refreshSession();
   assert.notEqual(refreshed.error, null, 'the older device cannot refresh either');
+
+  // The parent is told, and sees the device on the child's page.
+  const events = await sql(
+    `select count(*) from public.notification_events e join public.device_codes d on d.id = e.entity_id where e.kind = 'kid_signed_in' and d.kid_id = '${kidId}'`,
+  );
+  assert.equal(events, '2');
+  const device = await parent.client.from('kid_sessions').select('started_at').eq('kid_id', kidId);
+  assert.equal(device.data?.length, 1);
+
+  // The parent signs the device out.
+  const out = await callFn(parent.client, 'kid-sign-out', { kid_id: kidId });
+  assert.equal(out.status, 200, JSON.stringify(out.body));
+  assert.equal(await strong(second.client), false);
 });
 
 Deno.test('admin reset: a lost second step is removed, audited and enrolled again', async () => {

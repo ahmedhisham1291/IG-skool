@@ -2,14 +2,14 @@
 // The service role key exists only here, inside the functions.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Role } from '@ig-skool/shared';
-import { AppError } from '@ig-skool/shared';
 import type {
   AuditEntry,
   AuthAdmin,
   Consent,
-  DeviceCode,
   Factor,
+  KidCodeMatch,
   KidSession,
+  KidSignInRecord,
   NewAuthUser,
   Profile,
   Store,
@@ -18,8 +18,6 @@ import type {
 } from './ports.ts';
 
 const PROFILE_COLUMNS = 'id, role, display_name, username, parent_id, deactivated_at';
-const CODE_COLUMNS =
-  'id, kid_id, created_by, code_hash, channel, expires_at, attempts, used_at, created_at';
 
 export function serviceClient(url: string, serviceRoleKey: string): SupabaseClient {
   return createClient(url, serviceRoleKey, {
@@ -78,59 +76,60 @@ export class SupabaseStore implements Store {
     );
   }
 
-  async latestCode(kidId: string): Promise<DeviceCode | null> {
-    const res = await this.db
-      .from('device_codes')
-      .select(CODE_COLUMNS)
-      .eq('kid_id', kidId)
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    return check(res, 'device_codes.latest') as DeviceCode | null;
+  async deleteKidSession(kidId: string): Promise<void> {
+    check(await this.db.from('kid_sessions').delete().eq('kid_id', kidId), 'kid_sessions.delete');
   }
 
-  async expireCodes(kidId: string, now: Date): Promise<void> {
-    const iso = now.toISOString();
-    check(
-      await this.db
-        .from('device_codes')
-        .update({ expires_at: iso })
-        .eq('kid_id', kidId)
-        .is('used_at', null)
-        .gt('expires_at', iso),
-      'device_codes.expire',
-    );
-  }
-
-  async insertCode(
-    code: Omit<DeviceCode, 'id' | 'attempts' | 'used_at' | 'created_at'>,
-  ): Promise<DeviceCode> {
-    const res = await this.db.from('device_codes').insert(code).select(CODE_COLUMNS).single();
-    return check(res, 'device_codes.insert') as DeviceCode;
-  }
-
-  async claimCodeTry(id: string, max: number): Promise<number | null> {
-    const res = await this.db.rpc('claim_device_code_try', {
-      p_code: id,
-      p_max: max,
+  async issueCode(kidId: string, parentId: string, codeHash: string): Promise<string | null> {
+    const res = await this.db.rpc('issue_device_code', {
+      p_kid: kidId,
+      p_parent: parentId,
+      p_hash: codeHash,
     });
-    const tries = check(res, 'claim_device_code_try') as number | null;
-    return typeof tries === 'number' ? tries : null;
+    const expires = check(res, 'issue_device_code') as string | null;
+    return expires ? new Date(expires).toISOString() : null;
   }
 
-  async useCode(id: string, now: Date): Promise<boolean> {
-    const res = await this.db
-      .from('device_codes')
-      .update({ used_at: now.toISOString() })
-      .eq('id', id)
-      .is('used_at', null)
-      .select('id');
-    return (check(res, 'device_codes.use') ?? []).length === 1;
+  async findKidCode(codeHash: string): Promise<KidCodeMatch | null> {
+    const res = await this.db.rpc('find_kid_code', { p_hash: codeHash });
+    const rows = (check(res, 'find_kid_code') ?? []) as KidCodeMatch[];
+    return rows[0] ?? null;
+  }
+
+  async useKidCode(codeId: string, kidId: string): Promise<boolean> {
+    const res = await this.db.rpc('use_kid_code', { p_code: codeId, p_kid: kidId });
+    return check(res, 'use_kid_code') === true;
+  }
+
+  async restoreKidCode(codeId: string): Promise<void> {
+    check(await this.db.rpc('restore_kid_code', { p_code: codeId }), 'restore_kid_code');
+  }
+
+  async completeKidSignIn(r: KidSignInRecord): Promise<boolean> {
+    const res = await this.db.rpc('complete_kid_sign_in', {
+      p_code: r.codeId,
+      p_kid: r.kidId,
+      p_device: r.deviceId,
+      p_session: r.sessionId,
+    });
+    return check(res, 'complete_kid_sign_in') === true;
   }
 
   async rateLimit(key: string, max: number, windowS: number): Promise<boolean> {
     const res = await this.db.rpc('check_rate_limit', { key, max, window_s: windowS });
     return check(res, 'check_rate_limit') === true;
+  }
+
+  async rateLimitCount(key: string, windowS: number): Promise<number> {
+    const res = await this.db.rpc('rate_limit_count', { p_key: key, p_window_s: windowS });
+    return Number(check(res, 'rate_limit_count') ?? 0);
+  }
+
+  async releaseRateLimit(key: string, windowS: number): Promise<void> {
+    check(
+      await this.db.rpc('release_rate_limit', { p_key: key, p_window_s: windowS }),
+      'release_rate_limit',
+    );
   }
 
   async audit(entry: AuditEntry): Promise<void> {
@@ -164,11 +163,6 @@ type AuthErr = { code?: string; message: string } | null;
 
 function failOnAuthError(error: AuthErr, what: string): void {
   if (!error) return;
-  if (error.code === 'weak_password')
-    throw new AppError(
-      'password_weak',
-      'The password is on a list of leaked passwords or too weak.',
-    );
   throw new Error(`${what}: ${error.code ?? error.message}`);
 }
 
@@ -180,7 +174,6 @@ export class SupabaseAuthAdmin implements AuthAdmin {
   async createUser(user: NewAuthUser): Promise<{ id: string } | null> {
     const { data, error } = await this.db.auth.admin.createUser({
       email: user.email,
-      password: user.password,
       email_confirm: true,
       app_metadata: user.appMetadata,
     });
@@ -198,13 +191,9 @@ export class SupabaseAuthAdmin implements AuthAdmin {
     return { id: data.user!.id };
   }
 
-  async updateUser(
-    id: string,
-    patch: { password?: string; appMetadata?: Record<string, string> },
-  ): Promise<void> {
+  async updateUser(id: string, patch: { appMetadata: Record<string, string> }): Promise<void> {
     const { error } = await this.db.auth.admin.updateUserById(id, {
-      ...(patch.password === undefined ? {} : { password: patch.password }),
-      ...(patch.appMetadata === undefined ? {} : { app_metadata: patch.appMetadata }),
+      app_metadata: patch.appMetadata,
     });
     failOnAuthError(error, 'auth.updateUser');
   }

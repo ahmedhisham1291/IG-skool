@@ -19,8 +19,6 @@ export interface Caller {
 
 export interface GuardRule {
   roles: readonly Role[];
-  /** Let a weak session through (only register-session needs this). */
-  allowWeakSession?: boolean;
 }
 
 export function bearerToken(req: Request): string | null {
@@ -68,5 +66,5 @@ export async function resolveCaller(
 
 export function authorize(caller: Caller, rule: GuardRule): void {
   if (!rule.roles.includes(caller.role)) throw new AppError('forbidden');
-  if (!caller.strong && !rule.allowWeakSession) throw new AppError('weak_session');
+  if (!caller.strong) throw new AppError('weak_session');
 }

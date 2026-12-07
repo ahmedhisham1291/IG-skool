@@ -13,16 +13,16 @@ a first name**; everything else about a kid is learning data tied to an id.
 | Data | Where | Why | Kept | Who reads it |
 | --- | --- | --- | --- | --- |
 | Adult email, password hash, email confirmation | `auth.users` (Supabase Auth) | Sign-in, codes, weekly report | Until the account is deleted | Auth; admins through `admin_people()` (email only); never clients |
-| Kid internal address `<username>@kids.igskool.invalid`, password hash | `auth.users` | Kid sign-in (Auth needs an address) | Until the kid is deleted | Nobody sees it; `admin_people()` hides it |
+| Kid internal address `<username>@kids.igskool.invalid` (no password: a trigger keeps it empty) | `auth.users` | Kid sign-in (Auth needs an address to make a session) | Until the kid is deleted | Nobody sees it; `admin_people()` hides it |
 | Apple or Google identity (provider id, email, name the provider sends) | `auth.identities` | Sign-in with Apple or Google | Until the account is deleted | Auth only |
-| WhatsApp number of an adult | `auth.mfa_factors.phone` | Second step; kid device codes by WhatsApp | Until removed or the account is deleted | Auth; the functions read it to send a code; shown masked (`+20 ••• ••• 4821`) |
+| WhatsApp number of an adult | `auth.mfa_factors.phone` | Second step | Until removed or the account is deleted | Auth; the functions read it to send a code; shown masked (`+20 ••• ••• 4821`) |
 | Authenticator secret | `auth.mfa_factors.secret` | Second step | Until removed | Auth only |
 | Sessions: IP address, user agent, times | `auth.sessions`, `auth.refresh_tokens` | Staying signed in, signing out other devices | Until sign-out, revocation or deletion | Auth; `revoke_sessions()` deletes them |
 | Auth's own audit trail: email, IP, action | `auth.audit_log_entries` | Supabase Auth security log | 90 days (`housekeeping_if_due()`); removed at once for a deleted kid or family (`purge_auth_audit()`) | Database owner only |
 | Role, display name (adults: full name; kids: first name), username, parent link, deactivation | `public.profiles` | Who is who, family links | Until deleted | Self; parent of a kid; teacher of a kid in a class; admin |
 | Guardian consent: parent, kid, text version, time | `public.consents` | Proof that a parent accepted before a kid account existed | Deleted with the parent; with the kid the link is cleared and the record kept for the parent | The parent; admin |
 | Kid's registered device: SHA-256 of the app's random install id, session id | `public.kid_sessions` | One signed-in device per kid | Until the kid is deleted | The kid, the parent, admin (the hash is useless to them) |
-| Device codes: HMAC of the code, tries, times | `public.device_codes` | A kid's new device | Until the kid or family is deleted | Functions only (service role) |
+| Kid sign-in codes: keyed HMAC of the code, times | `public.device_codes` | Every kid sign-in | Unused ones go when a new code is made; every row a day after it expires, or with the kid or family | Functions only (service role) |
 | Rate-limit and lock counters, keyed by user id or factor id | `public.rate_limits` | Rate limits, sign-in locks | Pruned after 2 days | Functions and Auth hooks only |
 
 ## Learning
@@ -76,7 +76,7 @@ longer with point-in-time recovery). The privacy policy must say so.
 | Service | What it receives | Why | Owner to check |
 | --- | --- | --- | --- |
 | Supabase (database, Auth, Storage, functions) | Everything above | Hosting | Region, DPA |
-| Twilio Verify | Adult WhatsApp numbers, the codes | Sending second-step and device codes | Data retention settings, DPA |
+| Twilio Verify | Adult WhatsApp numbers, the codes | Sending second-step codes | Data retention settings, DPA |
 | Resend | Adult emails, weekly report text (kids' first names and grades) | Email | Retention of sent messages, DPA |
 | Expo push service, Apple, Google | Push tokens, notification titles and bodies | Push | Keep bodies free of anything more than a first name |
 | Mux | Videos (no personal data); viewers' IP addresses through playback | Video | Mux Data is not used; no viewer ids are sent |

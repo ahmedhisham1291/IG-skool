@@ -20,11 +20,6 @@ export function shareLeft(issued: IssuedCode, now: number): number {
   return Math.min(1, Math.max(0, (Date.parse(issued.expiresAt) - now) / total));
 }
 
-/** "482 913": two groups of three, easier to read aloud. */
-export function groupCode(code: string): string {
-  return code.length === 6 ? `${code.slice(0, 3)} ${code.slice(3)}` : code;
-}
-
 /** The digits one by one for a screen reader: "4 8 2 9 1 3". */
 export function spokenCode(code: string): string {
   return code.split('').join(' ');

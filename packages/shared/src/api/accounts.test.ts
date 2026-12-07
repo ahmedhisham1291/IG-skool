@@ -5,8 +5,12 @@ import {
   deviceCodeRequest,
   inviteTeacherRequest,
   kidAuthEmail,
-  registerSessionRequest,
-  registerSessionResponse,
+  formatKidCode,
+  kidCodeSchema,
+  kidSignInRequest,
+  kidSignInResponse,
+  kidSignOutRequest,
+  normalizeKidCode,
   setRoleRequest,
   updateKidRequest,
 } from './accounts.ts';
@@ -14,45 +18,53 @@ import {
 const KID = '10000000-0000-4000-8000-000000000007';
 const DEVICE = 'b1f0c7e2-3a4d-4e5f-8a9b-0c1d2e3f4a5b';
 
-describe('register-session', () => {
-  it('accepts a device id alone, with a code, or with send_whatsapp', () => {
-    expect(registerSessionRequest.safeParse({ device_id: DEVICE }).success).toBe(true);
-    expect(registerSessionRequest.safeParse({ device_id: DEVICE, code: '012345' }).success).toBe(
-      true,
-    );
+describe('kid-sign-in', () => {
+  it('takes an 8-digit code, the device id and an optional Turnstile pass', () => {
+    expect(kidSignInRequest.safeParse({ code: '01234567', device_id: DEVICE }).success).toBe(true);
     expect(
-      registerSessionRequest.safeParse({ device_id: DEVICE, send_whatsapp: true }).success,
+      kidSignInRequest.safeParse({ code: '01234567', device_id: DEVICE, turnstile_token: 'p' })
+        .success,
     ).toBe(true);
   });
 
-  it('refuses a code with send_whatsapp, bad codes, short device ids and unknown fields', () => {
+  it('refuses other codes, short device ids, long passes and unknown fields', () => {
+    for (const code of ['0123456', '012345678', '0123 4567', '0123456a', '']) {
+      expect(kidSignInRequest.safeParse({ code, device_id: DEVICE }).success).toBe(false);
+    }
+    expect(kidSignInRequest.safeParse({ code: '01234567', device_id: 'short' }).success).toBe(
+      false,
+    );
     expect(
-      registerSessionRequest.safeParse({ device_id: DEVICE, code: '012345', send_whatsapp: true })
-        .success,
+      kidSignInRequest.safeParse({
+        code: '01234567',
+        device_id: DEVICE,
+        turnstile_token: 'x'.repeat(2049),
+      }).success,
     ).toBe(false);
-    expect(registerSessionRequest.safeParse({ device_id: DEVICE, code: '12345' }).success).toBe(
-      false,
-    );
-    expect(registerSessionRequest.safeParse({ device_id: DEVICE, code: '12345a' }).success).toBe(
-      false,
-    );
-    expect(registerSessionRequest.safeParse({ device_id: 'short' }).success).toBe(false);
-    expect(registerSessionRequest.safeParse({ device_id: DEVICE, kid_id: KID }).success).toBe(
-      false,
-    );
+    expect(
+      kidSignInRequest.safeParse({ code: '01234567', device_id: DEVICE, kid_id: KID }).success,
+    ).toBe(false);
   });
 
-  it('reads both answers', () => {
-    expect(registerSessionResponse.parse({ status: 'registered' })).toEqual({
-      status: 'registered',
+  it('reads a typed or pasted code', () => {
+    expect(normalizeKidCode(' 1234 5678 ')).toBe('12345678');
+    expect(normalizeKidCode('1234-5678')).toBe('12345678');
+    expect(kidCodeSchema.safeParse(normalizeKidCode('1234 567a')).success).toBe(false);
+  });
+
+  it('shows a code in two groups of four, also while it is typed', () => {
+    expect(formatKidCode('12345678')).toBe('1234 5678');
+    expect(formatKidCode('12345')).toBe('1234 5');
+    expect(formatKidCode('1234')).toBe('1234');
+    expect(formatKidCode('12 34-56 78 9')).toBe('1234 5678');
+  });
+
+  it('reads the answer', () => {
+    expect(kidSignInResponse.parse({ access_token: 'a', refresh_token: 'b' })).toEqual({
+      access_token: 'a',
+      refresh_token: 'b',
     });
-    expect(
-      registerSessionResponse.parse({
-        status: 'code_required',
-        whatsapp_available: true,
-        sent_to: '+20 ••• ••• 4821',
-      }),
-    ).toMatchObject({ status: 'code_required' });
+    expect(kidSignInResponse.safeParse({ access_token: 'a' }).success).toBe(false);
   });
 });
 
@@ -61,7 +73,6 @@ describe('create-kid', () => {
     const parsed = createKidRequest.parse({
       first_name: ' Laila ',
       username: ' Laila_K ',
-      password: 'river stone 42',
       consent_text_version: 'v1',
     });
     expect(parsed.username).toBe('laila_k');
@@ -74,7 +85,6 @@ describe('create-kid', () => {
         createKidRequest.safeParse({
           first_name: 'Laila',
           username,
-          password: 'x',
           consent_text_version: 'v1',
         }).success,
       ).toBe(false);
@@ -82,7 +92,7 @@ describe('create-kid', () => {
   });
 
   it('accepts names in any script and refuses digits', () => {
-    const base = { username: 'laila', password: 'x', consent_text_version: 'v1' };
+    const base = { username: 'laila', consent_text_version: 'v1' };
     expect(createKidRequest.safeParse({ ...base, first_name: 'ليلى' }).success).toBe(true);
     expect(createKidRequest.safeParse({ ...base, first_name: "Anne-Marie O'Neil" }).success).toBe(
       true,
@@ -92,9 +102,24 @@ describe('create-kid', () => {
 });
 
 describe('the other requests', () => {
-  it('needs something to change in update-kid', () => {
+  it('changes only the first name in update-kid: no kid password exists', () => {
     expect(updateKidRequest.safeParse({ kid_id: KID }).success).toBe(false);
     expect(updateKidRequest.safeParse({ kid_id: KID, first_name: 'Omar' }).success).toBe(true);
+    expect(
+      updateKidRequest.safeParse({ kid_id: KID, first_name: 'Omar', password: 'a b c d e f' })
+        .success,
+    ).toBe(false);
+  });
+
+  it('refuses a password in create-kid', () => {
+    expect(
+      createKidRequest.safeParse({
+        first_name: 'Laila',
+        username: 'laila',
+        consent_text_version: 'v1',
+        password: 'a b c d e f',
+      }).success,
+    ).toBe(false);
   });
 
   it('needs the exact confirm word to delete a family', () => {
@@ -118,6 +143,8 @@ describe('the other requests', () => {
 
   it('refuses ids that are not uuids', () => {
     expect(deviceCodeRequest.safeParse({ kid_id: 'kid1' }).success).toBe(false);
+    expect(kidSignOutRequest.safeParse({ kid_id: 'kid1' }).success).toBe(false);
+    expect(kidSignOutRequest.safeParse({ kid_id: KID }).success).toBe(true);
   });
 
   it('builds the internal kid address', () => {

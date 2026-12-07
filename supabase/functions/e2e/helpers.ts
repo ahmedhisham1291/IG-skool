@@ -6,7 +6,6 @@
 // E2E_CAPTCHA=on means the stack runs with Supabase Auth CAPTCHA on and Cloudflare's always-pass
 // test secret; E2E_CAPTCHA_TOKEN is then the matching dummy pass.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { kidAuthEmail } from '@ig-skool/shared';
 
 function need(...names: string[]): string {
   for (const name of names) {
@@ -276,15 +275,87 @@ export async function callFn(
   }
 }
 
-/** Signs a kid in with username and password, as the phone app does. */
-export async function kidSignIn(username: string, password = PASSWORD) {
-  const client = anonClient();
-  const res = await client.auth.signInWithPassword({
-    email: kidAuthEmail(username),
-    password,
-    options: { captchaToken },
+/** A kid of a fresh parent with an authenticator app (a strong session). */
+export async function makeKid(
+  prefix: string,
+): Promise<{ parent: Person; kidId: string; username: string }> {
+  const parent = await makeUser('parent', prefix);
+  await addTotp(parent.client);
+  const username = unique(prefix);
+  const created = await callFn(parent.client, 'create-kid', {
+    first_name: 'Omar',
+    username,
+    consent_text_version: '2026-12',
   });
-  return { client, error: res.error };
+  if (created.status !== 200) throw new Error(`create-kid: ${JSON.stringify(created.body)}`);
+  return { parent, kidId: String((created.body.data?.kid as { id: string }).id), username };
+}
+
+/** A new sign-in code for the kid, from the parent's app. */
+export async function kidCode(parent: Person, kidId: string): Promise<string> {
+  const res = await callFn(parent.client, 'device-code', { kid_id: kidId });
+  if (res.status !== 200) throw new Error(`device-code: ${JSON.stringify(res.body)}`);
+  return String(res.body.data?.code);
+}
+
+/** An 8-digit code that is not this one. */
+export function wrongKidCode(code: string): string {
+  return String((Number(code) + 1) % 100_000_000).padStart(8, '0');
+}
+
+/**
+ * A client address for one call. Every test call comes from the runner's one address, so the
+ * suite would share kid-sign-in's per-address limits; the local stack has no Cloudflare, so the
+ * test sets `cf-connecting-ip` itself, as Cloudflare does for every real client. The per-device
+ * limit, which these tests prove, does not depend on it.
+ */
+function testAddress(): string {
+  const n = crypto.getRandomValues(new Uint8Array(2));
+  return `198.18.${n[0]}.${n[1]}`;
+}
+
+/**
+ * Signs a kid in with a code only, as the phone app does: kid-sign-in with the publishable key
+ * and the Turnstile pass, then the session is set on a fresh client.
+ */
+export async function kidCodeSignIn(
+  code: string,
+  deviceId: string,
+): Promise<{ answer: FnAnswer; client: SupabaseClient }> {
+  const res = await fetch(`${URL}/functions/v1/kid-sign-in`, {
+    method: 'POST',
+    headers: {
+      apikey: ANON,
+      authorization: `Bearer ${ANON}`,
+      'content-type': 'application/json',
+      'cf-connecting-ip': testAddress(),
+    },
+    body: JSON.stringify({
+      code,
+      device_id: deviceId,
+      ...(captchaToken ? { turnstile_token: captchaToken } : {}),
+    }),
+  });
+  const text = await res.text();
+  let answer: FnAnswer;
+  try {
+    answer = { status: res.status, body: JSON.parse(text) };
+  } catch {
+    answer = {
+      status: res.status,
+      body: { error: { code: 'not_json', message: text.slice(0, 200) } },
+    };
+  }
+  const client = anonClient();
+  const tokens = answer.body.data;
+  if (tokens) {
+    const set = await client.auth.setSession({
+      access_token: String(tokens.access_token),
+      refresh_token: String(tokens.refresh_token),
+    });
+    if (set.error) throw new Error(`setSession: ${set.error.code}`);
+  }
+  return { answer, client };
 }
 
 /** A raw Auth request, to compare whole answers byte for byte. */

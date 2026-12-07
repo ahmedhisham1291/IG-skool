@@ -2,11 +2,10 @@
 // use stand-ins.
 
 import type { ActionResult } from '@/lib/results';
-import type { PersonIdInput, ResetPasswordInput, SetDeactivatedInput } from './schemas';
+import type { PersonIdInput, SetDeactivatedInput } from './schemas';
 
 export interface PeopleActions {
   setDeactivated: (input: SetDeactivatedInput) => Promise<ActionResult>;
   resendInvite: (input: PersonIdInput) => Promise<ActionResult>;
-  resetKidPassword: (input: ResetPasswordInput) => Promise<ActionResult>;
   resetTwoStep: (input: PersonIdInput) => Promise<ActionResult>;
 }

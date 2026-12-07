@@ -4,7 +4,7 @@
 // the caller, and calls the SQL function or Edge Function that enforces the same rules and
 // writes audit_log.
 
-import { inviteTeacherResponse, resetTwoStepResponse, updateKidResponse } from '@ig-skool/shared';
+import { inviteTeacherResponse, resetTwoStepResponse } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
 
 import { staffClient } from '@/features/access';
@@ -13,10 +13,8 @@ import { callFunction } from '@/lib/supabase/functions';
 import { PEOPLE_PATH } from '../model/filters';
 import {
   personIdSchema,
-  resetPasswordSchema,
   setDeactivatedSchema,
   type PersonIdInput,
-  type ResetPasswordInput,
   type SetDeactivatedInput,
 } from '../model/schemas';
 import { toPerson } from './queries';
@@ -61,24 +59,6 @@ export async function resendInvite(input: PersonIdInput): Promise<ActionResult> 
       inviteTeacherResponse,
     );
     refresh();
-    return ok(undefined);
-  } catch (error) {
-    return failureOf(error);
-  }
-}
-
-/** Set a new password for a kid; the kid is signed out everywhere. */
-export async function resetKidPassword(input: ResetPasswordInput): Promise<ActionResult> {
-  const parsed = resetPasswordSchema.safeParse(input);
-  if (!parsed.success) return badRequest;
-  try {
-    const { supabase } = await staffClient(['admin']);
-    await callFunction(
-      supabase,
-      'update-kid',
-      { kid_id: parsed.data.kidId, password: parsed.data.password },
-      updateKidResponse,
-    );
     return ok(undefined);
   } catch (error) {
     return failureOf(error);

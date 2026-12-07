@@ -25,7 +25,7 @@ tests on the local stack in `supabase/functions/e2e/` (CI job `e2e`), Playwright
 
 - **A kid** with their own account: wants answers before the exam, more attempts, a second
   phone without asking the parent, or to see classmates' grades.
-- **A classmate or sibling** who learned a kid's password: wants to sign in as them.
+- **A classmate or sibling** who sees a kid's sign-in code: wants to sign in as them (a kid has no password; each code works once, for 10 minutes).
 - **A parent** with a valid account: curious about another family, or wants to change their
   own role.
 - **A teacher** with a valid account: reads kids outside their classes.
@@ -43,7 +43,7 @@ tests on the local stack in `supabase/functions/e2e/` (CI job `e2e`), Playwright
 | Raise one's own role, adopt a kid, lift a deactivation | Column grants: clients may update `display_name` only; `set-role` is admin-only | `010_schema`, `130_security_pass`; e2e `abuse: nobody raises their own role` |
 | A new callable function or a definer function without a fixed search path | Allowlist of functions `authenticated` may call; none for `anon`; every definer pins `search_path` | `130_security_pass` |
 | A view that bypasses RLS | Every view is `security_invoker`; no view reads `question_keys` | `130_security_pass` |
-| Weak session (adult on aal1, kid on an unregistered device) reads data | `strong_session()` restrictive policy; only the own profile row and public settings | `060_weak_sessions`, `130_security_pass`; e2e `abuse: signed-out, aal1, unregistered...` |
+| Weak session (adult on aal1, a kid session that `kid-sign-in` did not register) reads data | `strong_session()` restrictive policy; only the own profile row and public settings | `060_weak_sessions`, `130_security_pass`; e2e `abuse: signed-out, aal1, unregistered...` |
 | A token kept after sign-out, password change or revocation | `strong_session()` requires the session in `auth.sessions` | `130_security_pass`; e2e same test |
 | Server-only rows written by clients (attempts, progress, sessions, codes, audit) | No client grants; written by functions with the service role | `010_schema`, `080_attempts_progress` |
 
@@ -52,10 +52,10 @@ tests on the local stack in `supabase/functions/e2e/` (CI job `e2e`), Playwright
 | Threat | Control | Test |
 | --- | --- | --- |
 | A function that skips the guard, the rate limit or strict input | Shared frames (`createHandler`, `createScheduledHandler`, `createWebhookHandler`); coverage test reads every function | `functions/tests/guard_coverage_test.ts` |
-| Wrong role, weak session, no or unknown token | Shared guard; same rule as `strong_session()`, plus a live session | `_shared/testing/abuse.ts` in every function's tests; `register-session/security.test.ts` |
+| Wrong role, weak session, no or unknown token | Shared guard; same rule as `strong_session()`, plus a live session | `_shared/testing/abuse.ts` in every function's tests; `kid-sign-in` tests |
 | Caller id from the body; ids of other families | Caller from the token only; `requireOwnKid()` and per-function ownership checks answer `not_found` | Each function's tests; e2e `abuse: another family...` |
 | Oversized, malformed or extra input | 16 KiB body limit, zod strict objects | `abuse.ts`; e2e `abuse: oversized, malformed...` |
-| Floods of messages, accounts or code checks | `check_rate_limit()` per caller; code sends limited per kid and per number; Turnstile on code requests | `guard_coverage_test.ts` (hourly limits), `device-code`, `register-session` tests |
+| Floods of messages, accounts or code checks | `check_rate_limit()` per caller; code sends limited per kid and per number; Turnstile on code requests and `kid-sign-in` | `guard_coverage_test.ts` (hourly limits), `device-code`, `kid-sign-in` tests |
 | Internal details in answers or logs | One error shape; unknown errors become `internal`; logs carry the error class and step only | `storage-cleanup.test.ts`, handler tests |
 | Scheduled functions called by users | Cron secret compared in constant time; users' tokens refused | `send-notification`, `weekly-report`, `storage-cleanup` tests |
 
@@ -66,13 +66,13 @@ tests on the local stack in `supabase/functions/e2e/` (CI job `e2e`), Playwright
 | Password guessing and stuffing | Turnstile, Auth rate limits, lock after 10 wrong passwords (Auth hook), leaked-password check | `e2e/locks.e2e.ts`, `e2e/captcha.e2e.ts` |
 | Learning whether an email, username or number exists | Identical answers | `e2e/no_enumeration.e2e.ts` |
 | Second-step code guessing | Lock after 5 wrong codes (Auth hook) | `e2e/locks.e2e.ts` |
-| Kid device code guessing, also in parallel | 6 random digits, HMAC bound to the kid, 10 minutes, newest only, 5 tries taken atomically before each check, sends limited | `register-session/security.test.ts`, `device-code.test.ts`; e2e `abuse: device codes lock...` |
-| A code for one child used by another | The hash includes the kid's id; codes are looked up by kid | `register-session/security.test.ts` |
-| A second phone for a kid without the parent | `register-session` needs the parent's code; the older device is signed out; the stored device id is a hash | `register-session` tests; e2e `kid: a new device...`, `abuse: signed-out...` |
+| Kid code guessing, also in parallel (the code is the only key) | 8 random digits, keyed HMAC looked up by the code, 10 minutes, one use, newest only; Turnstile; wrong-code slots claimed atomically before each lookup: 5 per 15 minutes per device id, 20 an hour and 60 calls an hour per client address; a global warning above 500 an hour; one `code_invalid` for every failure (ADR 0025) | `kid-sign-in.test.ts`, `device-code.test.ts`, `140_kid_sign_in`; e2e `abuse: kid codes sent at once...` |
+| A code used twice, or by two devices at once | `complete_kid_sign_in()` uses the code and registers the session in one transaction; the losing session is signed out | `kid-sign-in.test.ts`, `140_kid_sign_in`; e2e `abuse: kid codes sent at once...` |
+| A kid session without the parent, or a password way in | Kids have no password; a trigger keeps a kid's password empty and address fixed; every kid session comes from `kid-sign-in` with a parent's code; the older device is signed out; the parent is told and can sign a device out | `kid-sign-in`, `kid-sign-out` tests, `140_kid_sign_in`; e2e `kid: signs in with a code only...`, `kid accounts: the public Auth API...` |
 | Session kept after password change or admin reset | `revoke_sessions()`; live-session check | `070_accounts_sessions`, `130_security_pass` |
 
-The adults' WhatsApp second step and the kids' sign-in are being rebuilt (W27); this table will be
-extended when that lands.
+The kids' sign-in was rebuilt in W27 (rows above). The adults' WhatsApp second step is rebuilt in
+W28; this table will be extended when that lands.
 
 ## Exams and answer keys
 

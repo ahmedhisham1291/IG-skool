@@ -1,8 +1,8 @@
 // Screen states of the auth feature for the development gallery, with mock data only.
+import { strings } from '@/strings';
 import type { GalleryEntry } from '@/ui';
 import { AddAuthenticatorView } from './AddAuthenticatorScreen';
 import { EmailCodeView } from './EmailCodeScreen';
-import { KidDeviceView } from './KidDeviceScreen';
 import { ResetPasswordView } from './ResetPasswordScreen';
 import { SignInView } from './SignInScreen';
 import { SignUpView } from './SignUpScreen';
@@ -91,17 +91,6 @@ const reset = {
   onBack: noop,
 };
 
-const kid = {
-  whatsappAvailable: true,
-  onSubmit: noop,
-  submitting: false,
-  onSendWhatsapp: noop,
-  sending: false,
-  sentTo: null,
-  error: null,
-  onSignOut: noop,
-};
-
 const g = 'Sign-in';
 
 export const authGallery: GalleryEntry[] = [
@@ -117,6 +106,43 @@ export const authGallery: GalleryEntry[] = [
     title: 'Sign in, student',
     group: g,
     render: () => <SignInView {...signIn} who="kid" />,
+  },
+  {
+    id: 'sign-in-student-filled',
+    title: 'Sign in, student, code typed',
+    group: g,
+    render: () => <SignInView {...signIn} who="kid" initial={{ code: '48207153' }} />,
+  },
+  {
+    id: 'sign-in-student-wrong',
+    title: 'Sign in, student, code did not work',
+    group: g,
+    render: () => (
+      <SignInView
+        {...signIn}
+        who="kid"
+        initial={{ code: '48207153' }}
+        error={strings.auth.signIn.codeInvalid}
+      />
+    ),
+  },
+  {
+    id: 'sign-in-student-incomplete',
+    title: 'Sign in, student, code too short',
+    group: g,
+    render: () => <SignInView {...signIn} who="kid" initial={{ code: '482' }} validateOnMount />,
+  },
+  {
+    id: 'sign-in-student-replaced',
+    title: 'Sign in, student, signed out by another device',
+    group: g,
+    render: () => <SignInView {...signIn} who="kid" notice={strings.auth.signIn.replaced} />,
+  },
+  {
+    id: 'sign-in-student-sending',
+    title: 'Sign in, student, signing in',
+    group: g,
+    render: () => <SignInView {...signIn} who="kid" initial={{ code: '48207153' }} submitting />,
   },
   {
     id: 'sign-in-adult-error',
@@ -276,24 +302,6 @@ export const authGallery: GalleryEntry[] = [
     title: 'Reset password, new password',
     group: g,
     render: () => <ResetPasswordView {...reset} email={SAMPLE_EMAIL} resendIn={51} />,
-  },
-  {
-    id: 'kid-device',
-    title: 'Kid, new device',
-    group: g,
-    render: () => <KidDeviceView {...kid} />,
-  },
-  {
-    id: 'kid-device-wrong',
-    title: 'Kid, new device, wrong code',
-    group: g,
-    render: () => (
-      <KidDeviceView
-        {...kid}
-        sentTo={SAMPLE_PHONE}
-        error="That code is not right. Check it and try again."
-      />
-    ),
   },
   {
     id: 'web-only',

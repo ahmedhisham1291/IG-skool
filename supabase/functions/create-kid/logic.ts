@@ -1,10 +1,10 @@
-// create-kid: a parent adds a kid account. The parent's acceptance of the guardian consent text
-// is stored in `consents`, linked to the new kid; without it no kid is made.
+// create-kid: a parent adds a kid account, with no password: the kid signs in with a one-time
+// code from the parent (adr 0025). The parent's acceptance of the guardian consent text is
+// stored in `consents`, linked to the new kid; without it no kid is made.
 import { AppError, MAX_KIDS_PER_FAMILY, kidAuthEmail } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
-import { assertPassword } from '../_shared/password.ts';
 import { input, type output } from './schema.ts';
 
 /** Most kids one family may have; the rule lives in packages/shared so the app shows it too. */
@@ -18,7 +18,6 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   async run(ctx, body) {
     const { store, auth, caller } = ctx;
     if (body.consent_text_version === '') throw new AppError('consent_required');
-    assertPassword(body.password, { username: body.username, firstName: body.first_name });
 
     const kids = await store.listKids(caller.id);
     if (kids.length >= MAX_KIDS)
@@ -27,7 +26,6 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
 
     const created = await auth.createUser({
       email: kidAuthEmail(body.username),
-      password: body.password,
       appMetadata: {
         role: 'kid',
         username: body.username,

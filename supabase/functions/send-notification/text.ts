@@ -49,6 +49,8 @@ function textFor(ctx: EventContext, r: Recipient): { title: string; body: string
           : `You scored ${pct}% in ${exam}.`,
       };
     }
+    case 'kid_signed_in':
+      return { title: 'New device', body: `${kidName(r)} signed in on a new device.` };
   }
 }
 
@@ -65,6 +67,8 @@ function dataFor(ctx: EventContext, r: Recipient): NotificationData {
         ...(ctx.lesson_id ? { lesson_id: ctx.lesson_id } : {}),
         ...kid,
       };
+    case 'kid_signed_in':
+      return { kid_id: ctx.kid_id };
   }
 }
 

@@ -152,4 +152,4 @@ export const sampleAttempts: AttemptHistoryRow[] = [
 ];
 
 /** A made-up code for the gallery: not a code anyone could use. */
-export const SAMPLE_CODE = '482913';
+export const SAMPLE_CODE = '48207153';

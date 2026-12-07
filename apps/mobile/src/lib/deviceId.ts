@@ -1,5 +1,5 @@
 // A random id for this installation, kept in the keychain. It names the device to
-// `register-session` (one signed-in device per kid) and carries nothing about the person.
+// `kid-sign-in` (one signed-in device per kid) and carries nothing about the person.
 
 import { randomUUID } from 'expo-crypto';
 import { secureStorage, type KeyValueStore } from './secureStorage';

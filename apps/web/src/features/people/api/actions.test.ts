@@ -44,9 +44,6 @@ describe('admin-only actions and reads', () => {
       });
       expect(await people.resetTwoStep({ userId: kidId })).toMatchObject({ code: 'forbidden' });
       expect(await people.resendInvite({ userId: kidId })).toMatchObject({ code: 'forbidden' });
-      expect(await people.resetKidPassword({ kidId, password: 'harbour lights 9' })).toMatchObject({
-        code: 'forbidden',
-      });
       await expect(reports.getUsage()).rejects.toMatchObject({ code: 'forbidden' });
       expect(
         await settings.saveSettings({
@@ -61,12 +58,13 @@ describe('admin-only actions and reads', () => {
     expect(invoke).not.toHaveBeenCalled();
   });
 
+  it('offer no kid password reset: kids have no password', () => {
+    expect(people).not.toHaveProperty('resetKidPassword');
+  });
+
   it('refuse bad input before anything else', async () => {
     current.mockResolvedValue(staff('admin'));
     expect(await people.setDeactivated({ userId: 'nope', deactivated: true })).toMatchObject({
-      code: 'bad_request',
-    });
-    expect(await people.resetKidPassword({ kidId, password: 'x'.repeat(500) })).toMatchObject({
       code: 'bad_request',
     });
     expect(rpc).not.toHaveBeenCalled();
@@ -82,11 +80,7 @@ describe('admin-only actions and reads', () => {
       p_user: kidId,
       p_deactivated: true,
     });
-    expect(await people.resetKidPassword({ kidId, password: 'harbour lights 9' })).toMatchObject({
-      ok: true,
-    });
-    expect(invoke).toHaveBeenCalledWith('update-kid', {
-      body: { kid_id: kidId, password: 'harbour lights 9' },
-    });
+    expect(await people.resetTwoStep({ userId: kidId })).toMatchObject({ ok: true });
+    expect(invoke).toHaveBeenCalledWith('reset-two-step', { body: { user_id: kidId } });
   });
 });

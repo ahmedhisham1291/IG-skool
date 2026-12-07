@@ -13,6 +13,8 @@ export interface AccountViewProps {
   signingOut: boolean;
   /** Parents and teachers: password, second step and sessions (W24). */
   onSecurity?: () => void;
+  /** A kid: the confirmation says a new code from the parent is needed to come back. */
+  kid?: boolean;
   /** Open the confirmation at once (gallery). */
   confirmOpen?: boolean;
   /** Sections above the account, such as the notification preferences. */
@@ -26,6 +28,7 @@ export function AccountView({
   onSignOut,
   signingOut,
   onSecurity,
+  kid = false,
   confirmOpen,
   children,
 }: AccountViewProps) {
@@ -42,7 +45,12 @@ export function AccountView({
         {onSecurity ? <Row title={words.security} icon={ShieldCheck} onPress={onSecurity} /> : null}
         <Row title={words.signOut} icon={LogOut} last onPress={() => setConfirm(true)} />
       </View>
-      <Sheet visible={confirm} onClose={() => setConfirm(false)} title={words.signOutConfirm}>
+      <Sheet
+        visible={confirm}
+        onClose={() => setConfirm(false)}
+        title={kid ? words.kidSignOutConfirm : words.signOutConfirm}
+        description={kid ? words.kidSignOutBody : undefined}
+      >
         <View style={styles.actions}>
           <Button label={words.signOut} onPress={onSignOut} loading={signingOut} />
           <Button
@@ -59,10 +67,12 @@ export function AccountView({
 export function AccountScreen({
   title,
   security = false,
+  kid = false,
   children,
 }: {
   title: string;
   security?: boolean;
+  kid?: boolean;
   children?: ReactNode;
 }) {
   const router = useRouter();
@@ -75,6 +85,7 @@ export function AccountScreen({
       onSignOut={() => signOut.mutate()}
       signingOut={signOut.isPending}
       onSecurity={security ? () => router.push(SECURITY_ROUTES.security) : undefined}
+      kid={kid}
     >
       {children}
     </AccountView>

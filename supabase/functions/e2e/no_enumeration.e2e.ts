@@ -6,14 +6,18 @@ import {
   addTotp,
   addWhatsapp,
   anonClient,
-  callFn,
   captchaToken,
+  kidCode,
+  kidCodeSignIn,
+  makeKid,
   makeUser,
   NUMBERS,
   PASSWORD,
   rawAuth,
+  sql,
   testEmail,
   unique,
+  wrongKidCode,
 } from './helpers.ts';
 import { kidAuthEmail } from '@ig-skool/shared';
 
@@ -33,29 +37,50 @@ Deno.test(
   },
 );
 
-Deno.test(
-  'kid sign-in: a taken username with a wrong password answers like an unknown one',
-  async () => {
-    const parent = await makeUser('parent', 'enumkid');
-    await addTotp(parent.client);
-    const username = unique('kidenum');
-    await callFn(parent.client, 'create-kid', {
-      first_name: 'Sara',
-      username,
-      password: PASSWORD,
-      consent_text_version: '2026-12',
+Deno.test('kid codes: a used, replaced or unknown code answers the same', async () => {
+  const { parent, kidId } = await makeKid('enumkid');
+  const used = await kidCode(parent, kidId);
+  assert.equal((await kidCodeSignIn(used, 'device-enum-e2e-00000001')).answer.status, 200);
+  const replaced = await kidCode(parent, kidId);
+  await kidCode(parent, kidId);
+  const answers = [
+    await kidCodeSignIn(used, 'device-enum-e2e-00000002'),
+    await kidCodeSignIn(replaced, 'device-enum-e2e-00000003'),
+    await kidCodeSignIn(wrongKidCode(replaced), 'device-enum-e2e-00000004'),
+  ].map((r) => r.answer);
+  for (const answer of answers) {
+    assert.deepEqual(answer, {
+      status: 422,
+      body: { error: { code: 'code_invalid', message: 'code_invalid' } },
     });
-    const known = await rawAuth('/token?grant_type=password', {
-      email: kidAuthEmail(username),
-      password: 'not the password at all',
-    });
-    const unknown = await rawAuth('/token?grant_type=password', {
-      email: kidAuthEmail(unique('nokid')),
-      password: 'not the password at all',
-    });
-    assert.deepEqual(known, unknown);
-  },
-);
+  }
+});
+
+Deno.test('kid accounts: the public Auth API gives an attacker no kid session', async () => {
+  const { kidId, username } = await makeKid('enumapi');
+  const email = kidAuthEmail(username);
+  const known = await rawAuth('/token?grant_type=password', {
+    email,
+    password: 'not the password at all',
+  });
+  const unknown = await rawAuth('/token?grant_type=password', {
+    email: kidAuthEmail(unique('nokid')),
+    password: 'not the password at all',
+  });
+  assert.deepEqual(known, unknown, 'password sign-in: like an unknown account');
+  // A magic link, an email code or a recovery code would go to the internal address, which no
+  // one can receive (.invalid never resolves); none of them makes a session.
+  await rawAuth('/otp', { email, create_user: false });
+  await rawAuth('/recover', { email });
+  assert.equal(await sql(`select count(*) from auth.sessions where user_id = '${kidId}'`), '0');
+  // A kid's address or password cannot be changed to open another way in.
+  const { parent, kidId: otherKid } = await makeKid('enumown');
+  const signedIn = await kidCodeSignIn(await kidCode(parent, otherKid), 'device-enum-e2e-00000005');
+  const change = await signedIn.client.auth.updateUser({ email: testEmail('kidtakeover') });
+  assert.notEqual(change.error, null, 'the address stays');
+  await signedIn.client.auth.updateUser({ password: 'a long kid chosen phrase' });
+  assert.equal(await sql(`select encrypted_password from auth.users where id = '${otherKid}'`), '');
+});
 
 Deno.test('password reset: the same answer for a registered and an unknown email', async () => {
   const parent = await makeUser('parent', 'enumreset');

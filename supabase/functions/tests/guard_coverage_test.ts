@@ -4,6 +4,8 @@
 //   createScheduledHandler pg_cron calls: the cron secret, strict input
 //   createWebhookHandler   mux-webhook only: the signature and timestamp before anything is read
 //   createHealthHandler    health only: public for an uptime monitor, GET or HEAD, no input (W21)
+//   createPublicHandler    kid-sign-in only: no session (the code is the key), strict input, and
+//                          Turnstile and the per-address and per-device limits in its logic
 import assert from 'node:assert/strict';
 import type { z } from 'zod';
 import type { FunctionSpec } from '../_shared/handler.ts';
@@ -11,11 +13,12 @@ import type { FunctionSpec } from '../_shared/handler.ts';
 const SCHEDULED = new Set(['send-notification', 'weekly-report', 'storage-cleanup']);
 const WEBHOOKS = new Set(['mux-webhook']);
 const PUBLIC = new Set(['health']);
+const CODE_SIGN_IN = new Set(['kid-sign-in']);
 /** Functions that send a message, create an account or check a code (CLAUDE.md, rate limits). */
 const SENSITIVE = [
   'create-kid',
   'invite-teacher',
-  'register-session',
+  'kid-sign-out',
   'device-code',
   'reset-two-step',
   'update-kid',
@@ -62,7 +65,9 @@ Deno.test('every function is built by a shared frame that checks its caller', as
         ? 'createWebhookHandler('
         : PUBLIC.has(name)
           ? 'createHealthHandler('
-          : 'createHandler(';
+          : CODE_SIGN_IN.has(name)
+            ? 'createPublicHandler('
+            : 'createHandler(';
     assert.ok(index.includes(frame), `${name}/index.ts must use ${frame}`);
     assert.ok(
       !/new Response\(|req\.json\(|\.headers\.get\(/.test(index),
@@ -75,13 +80,12 @@ Deno.test(
   'every user function names its roles, has a rate limit and refuses unknown fields',
   async () => {
     for (const name of await functionNames()) {
-      if (SCHEDULED.has(name) || WEBHOOKS.has(name) || PUBLIC.has(name)) continue;
+      if (SCHEDULED.has(name) || WEBHOOKS.has(name) || PUBLIC.has(name) || CODE_SIGN_IN.has(name))
+        continue;
       const spec = await userSpec(name);
       assert.equal(spec.name, name);
       assert.ok(spec.guard.roles.length > 0, `${name}: no roles`);
       assert.ok(spec.rateLimit.length > 0, `${name}: no rate limit`);
-      if (spec.guard.allowWeakSession)
-        assert.equal(name, 'register-session', `${name}: weak sessions`);
       const extra = spec.input.safeParse({ unexpected_field: true });
       assert.equal(extra.success, false, `${name}: accepts unknown fields`);
     }
@@ -100,3 +104,13 @@ Deno.test(
     }
   },
 );
+
+Deno.test('kid-sign-in, the one function without a session, is strict and limited', async () => {
+  const mod = await import(new URL('kid-sign-in/logic.ts', root).href);
+  const extra = mod.spec.input.safeParse({ unexpected_field: true });
+  assert.equal(extra.success, false);
+  const limits = mod.KID_SIGN_IN_LIMITS as Record<string, { max: number; windowS: number }>;
+  assert.ok(limits.calls && limits.calls.max <= 60 && limits.calls.windowS >= 3600);
+  assert.ok(limits.wrongPerAddress && limits.wrongPerAddress.max <= 20);
+  assert.ok(limits.wrongPerDevice && limits.wrongPerDevice.max <= 5);
+});

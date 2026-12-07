@@ -74,15 +74,18 @@ export const strings = {
       who: 'Who is signing in',
       student: 'Student',
       adult: 'Parent or teacher',
-      username: 'Username',
-      usernameHint: 'Your parent made it for you.',
+      kidCode: 'Code from your parent',
+      kidCodeHelp:
+        'Ask your parent for a code. They find it in their IG Skool app: your name, then “Code for a new device”.',
       email: 'Email',
       password: 'Password',
       submit: 'Sign in',
       forgot: 'Forgot password',
-      kidForgot: 'Forgot your password? Ask your parent to set a new one in their app.',
+      replaced:
+        'This account was opened on another device, so this one was signed out. Ask your parent for a new code.',
       noAccount: 'New here? Create a parent account',
-      failed: 'That username or password is not right. Check both and try again.',
+      codeInvalid:
+        "That code didn't work. Codes last 10 minutes and work once. Ask your parent for a new one.",
       failedAdult: 'That email or password is not right. Check both and try again.',
     },
     signUp: {
@@ -173,18 +176,6 @@ export const strings = {
       done: 'Password changed. Other devices are signed out.',
       sentNeutral: 'If that email has an account, a code is on its way.',
     },
-    kidDevice: {
-      title: 'New device',
-      subtitle: 'Your account is open on another phone. A code from your parent moves it here.',
-      howTitle: 'How to get the code',
-      howBody: 'Your parent opens IG Skool, picks your name and taps “Code for a new device”.',
-      code: 'Code from your parent',
-      submit: 'Use this device',
-      sendWhatsapp: "Send the code to my parent's WhatsApp",
-      sentTo: (masked: string) => `Code sent to ${masked}.`,
-      sent: "Code sent to your parent's WhatsApp.",
-      signOut: 'Sign out',
-    },
     emailNotConfirmed: 'Confirm your email first. We sent you a 6-digit code.',
     captcha: {
       label: 'Robot check by Cloudflare',
@@ -197,7 +188,7 @@ export const strings = {
     },
     validation: {
       email: 'Enter an email address, like name@example.com.',
-      username: 'Enter your username.',
+      kidCode: 'Enter all 8 digits of the code.',
       passwordRequired: 'Enter your password.',
       code: 'Enter all 6 digits.',
     },
@@ -228,6 +219,8 @@ export const strings = {
     signOut: 'Sign out',
     signOutConfirm: 'Sign out of IG Skool on this device?',
     signOutCancel: 'Stay signed in',
+    kidSignOutConfirm: 'Sign out?',
+    kidSignOutBody: "You'll need a new code from your parent to sign in again.",
   },
   assessments: {
     close: 'Close',
@@ -517,7 +510,7 @@ export const strings = {
       points: [
         'We keep your child’s first name and a username you choose. No email, phone number, photo or birthday.',
         'We keep their lesson progress, answers and grades so you, and teachers of their classes, can follow them.',
-        'Your child signs in with the username and password you set. A new phone needs a code from you.',
+        'Your child has no password. They sign in with a one-time code that you show in your app, and one device at a time.',
         'There is no advertising and no tracking. You can remove your child, or the whole family, at any time.',
       ],
       accept: 'I am this child’s parent or legal guardian, and I agree to the above.',
@@ -525,31 +518,17 @@ export const strings = {
     },
     form: {
       addTitle: 'Add a child',
-      addSubtitle: 'Your child signs in with this username and password.',
+      addSubtitle:
+        'Your child signs in with a code from your app. The username is shown to teachers.',
       firstName: 'First name',
       firstNameHint: 'Shown to your child and their teachers.',
       username: 'Username',
       usernameHint: '3 to 30 lowercase letters, digits, dots or underscores.',
-      password: 'Password',
-      passwordHint: 'At least 10 characters. Share it with your child, not with anyone else.',
       add: 'Add child',
       editTitle: 'Edit name',
       save: 'Save changes',
       saved: 'Saved',
-      passwordTitle: 'Set a new password',
-      passwordSubtitle: (name: string) =>
-        `${name} signs in with it from now on. Other phones are signed out.`,
-      newPassword: 'New password',
-      setPassword: 'Set password',
-      passwordSet: 'Password changed',
       added: (name: string) => `${name} is added`,
-      passwordProblems: {
-        too_short: 'Use at least 10 characters.',
-        too_long: 'Use fewer characters: 72 at most.',
-        contains_username: 'Leave the username out of the password.',
-        contains_email_name: 'Leave the first part of the email out of the password.',
-        contains_first_name: 'Leave your child’s first name out of the password.',
-      } satisfies Record<PasswordProblem, string>,
       validation: {
         firstName: 'Enter a first name: letters only, up to 40.',
         username:
@@ -569,7 +548,6 @@ export const strings = {
       files: 'Files',
       manage: 'Manage',
       edit: 'Edit name',
-      password: 'Reset password',
       remove: (name: string) => `Remove ${name}`,
       removeTitle: (name: string) => `Remove ${name}?`,
       removeBody: 'Their sign-in, progress and grades are deleted for good. This cannot be undone.',
@@ -585,6 +563,19 @@ export const strings = {
       },
       more: 'Show more',
       section: (done: number, total: number) => `${done} of ${total}`,
+      device: {
+        title: 'Device',
+        signedIn: (since: string) => `Signed in on a device since ${since}`,
+        none: 'Not signed in on any device',
+        noneHint: 'Show a code for a new device to sign your child in.',
+        failed: 'We could not check the device.',
+        signOut: 'Sign out this device',
+        confirmTitle: (name: string) => `Sign out ${name}'s device?`,
+        confirmBody: (name: string) =>
+          `Use this for a lost or shared device. ${name} needs a new code from you to sign in again.`,
+        keep: 'Keep signed in',
+        done: 'Device signed out',
+      },
     },
     lesson: {
       completed: (day: string) => `Completed ${day}`,
@@ -598,17 +589,25 @@ export const strings = {
     },
     device: {
       title: 'Code for a new device',
-      subtitle: (name: string) =>
-        `When ${name} signs in on a new phone, the app asks for this code. The old phone is signed out.`,
-      idle: 'A fresh code for each new phone',
+      subtitle: (name: string) => `${name} types this code to sign in. No password is needed.`,
+      idle: 'A fresh code for each sign-in',
       get: 'Show a code',
       again: 'Show a new code',
       code: 'Sign-in code',
       left: (time: string) => `Expires in ${time}`,
       arc: 'Time left',
       expired: 'That code has expired. Show a new one.',
-      private:
-        'Enter it on the new phone yourself, or read it to your child. Never send it to anyone else.',
+      rules: (name: string) =>
+        `The code works once, for ${name} only, for 10 minutes. Signing in on a new device signs the old one out.`,
+      share: 'Share code',
+      shareMessage: (name: string, code: string) =>
+        `${name}, your IG Skool sign-in code is ${code}. It works once, for 10 minutes.`,
+      useHere: 'Use on this phone',
+      useHereTitle: 'Use the code on this phone?',
+      useHereBody: (name: string) =>
+        `You will be signed out of this phone, and ${name} will be signed in here. Sign in again with your own account when you need it.`,
+      useHereConfirm: (name: string) => `Sign ${name} in here`,
+      useHereCancel: 'Cancel',
     },
   },
   settings: {
@@ -655,6 +654,7 @@ export const strings = {
       lesson_published: 'New lesson',
       attachment_added: 'New file',
       exam_result: 'Exam result',
+      kid_signed_in: 'New device',
     },
     push: {
       askTitle: 'Turn on notifications',

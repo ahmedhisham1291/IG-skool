@@ -16,7 +16,6 @@ function signedIn(partial: Partial<Extract<Gate, { status: 'signedIn' }>>): Gate
     status: 'signedIn',
     role: 'parent',
     secondStep: strong,
-    device: null,
     whatsappAvailable: true,
     ...partial,
   };
@@ -28,13 +27,8 @@ describe('routeFor', () => {
     expect(routeFor({ status: 'signedOut' })).toBe(ROUTES.welcome);
   });
 
-  it('sends a kid home only from the registered device', () => {
-    expect(routeFor(signedIn({ role: 'kid', device: { status: 'registered' } }))).toBe(
-      ROUTES.kidHome,
-    );
-    const newDevice = { status: 'code_required', whatsappAvailable: true, sentTo: null } as const;
-    expect(routeFor(signedIn({ role: 'kid', device: newDevice }))).toBe(ROUTES.kidDevice);
-    expect(routeFor(signedIn({ role: 'kid', device: null }))).toBe(ROUTES.kidDevice);
+  it('sends a signed-in kid home: there is no second step and no device step', () => {
+    expect(routeFor(signedIn({ role: 'kid', secondStep: noFactor }))).toBe(ROUTES.kidHome);
   });
 
   it('enrols a parent on WhatsApp when it is offered, else with an authenticator app', () => {
@@ -77,7 +71,7 @@ describe('canEnter', () => {
     expect(canEnter('kid', signedIn({}))).toBe(false);
     expect(canEnter('teacher', signedIn({}))).toBe(false);
     expect(canEnter('kid', { status: 'signedOut' })).toBe(false);
-    expect(canEnter('kid', signedIn({ role: 'kid', device: { status: 'registered' } }))).toBe(true);
+    expect(canEnter('kid', signedIn({ role: 'kid' }))).toBe(true);
   });
 });
 
@@ -87,7 +81,6 @@ describe('isAllowedAuthRoute', () => {
     expect(isAllowedAuthRoute(ROUTES.signIn, out)).toBe(true);
     expect(isAllowedAuthRoute(ROUTES.resetPassword, out)).toBe(true);
     expect(isAllowedAuthRoute(ROUTES.twoStep, out)).toBe(false);
-    expect(isAllowedAuthRoute(ROUTES.kidDevice, out)).toBe(false);
   });
 
   it('keeps a weak session on its step, and lets enrolment switch method', () => {

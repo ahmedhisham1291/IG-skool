@@ -1,28 +1,10 @@
--- W03: device code channels and revoke_sessions().
+-- W03: revoke_sessions() and the local Send SMS hook. (W27 removed the device code channels.)
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(13);
+select plan(9);
 
 select tests.make_world();
-
--- Device code channels.
-select lives_ok(
-  $$ insert into public.device_codes (kid_id, created_by, code_hash) values (tests.uid('kid1'), tests.uid('parent1'), 'h') $$,
-  'an app code stores a hash'
-);
-select lives_ok(
-  $$ insert into public.device_codes (kid_id, created_by, channel) values (tests.uid('kid1'), tests.uid('parent1'), 'whatsapp') $$,
-  'a WhatsApp code stores no hash'
-);
-select throws_ok(
-  $$ insert into public.device_codes (kid_id, created_by, channel) values (tests.uid('kid1'), tests.uid('parent1'), 'app') $$,
-  '23514', null, 'an app code needs a hash'
-);
-select throws_ok(
-  $$ insert into public.device_codes (kid_id, created_by, channel, code_hash) values (tests.uid('kid1'), tests.uid('parent1'), 'whatsapp', 'h') $$,
-  '23514', null, 'a WhatsApp code holds no hash'
-);
 
 -- revoke_sessions keeps the given session and removes the others of that user only.
 insert into auth.sessions (id, user_id, created_at, updated_at) values

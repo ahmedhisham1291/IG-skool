@@ -7,7 +7,6 @@ import { useBack } from '../hooks/useBack';
 import { familyRoutes } from '../model/routes';
 import { DeviceCodeScreen } from './DeviceCodeScreen';
 import { EditKidScreen } from './EditKidScreen';
-import { KidPasswordScreen } from './KidPasswordScreen';
 import { KidScreen } from './KidScreen';
 import { SectionScreen } from './SectionScreen';
 
@@ -30,11 +29,6 @@ export function KidRoute() {
 export function EditKidRoute() {
   const { kidId } = useIds();
   return kidId ? <EditKidScreen key={kidId} kidId={kidId} /> : home;
-}
-
-export function KidPasswordRoute() {
-  const { kidId } = useIds();
-  return kidId ? <KidPasswordScreen key={kidId} kidId={kidId} /> : home;
 }
 
 export function DeviceCodeRoute() {

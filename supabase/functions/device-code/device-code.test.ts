@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
-import { hashCode } from '../_shared/codes.ts';
+import { kidCodeHash } from '../_shared/codes.ts';
 import { abuseTests } from '../_shared/testing/abuse.ts';
-import { advance, call, IDS, setup, T0 } from '../_shared/testing/fakes.ts';
+import { advance, call, IDS, setup, T0, type TestEnv } from '../_shared/testing/fakes.ts';
+import { callPublic } from '../_shared/testing/fake_sessions.ts';
+import { spec as kidSignIn } from '../kid-sign-in/logic.ts';
 import { spec } from './logic.ts';
 
 abuseTests({
@@ -9,51 +11,87 @@ abuseTests({
   body: { kid_id: IDS.kid1 },
   goodToken: 'parent1:aal2',
   weakToken: 'parent1:aal1',
-  wrongRoleTokens: ['admin:aal2', 'teacher:aal2', 'kid1:aal2'],
+  wrongRoleTokens: ['admin:aal2', 'teacher:aal2', 'editor:aal2', 'kid1:aal2'],
 });
 
-Deno.test('device-code: answers a 6-digit code and stores only its hash', async () => {
+const DEVICE = 'device-for-the-code-tests-01';
+
+async function newCode(env: TestEnv, kid_id: string = IDS.kid2): Promise<string> {
+  const res = await call(spec, env, 'parent1:aal2', { kid_id });
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  return res.body.data?.code as string;
+}
+
+Deno.test('device-code: answers an 8-digit code and stores only its keyed hash', async () => {
   const env = setup();
-  const res = await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid2 });
-  const code = res.body.data?.code as string;
-  assert.match(code, /^\d{6}$/);
-  assert.equal(res.body.data?.expires_at, new Date(T0.getTime() + 10 * 60_000).toISOString());
+  const code = await newCode(env);
+  assert.match(code, /^\d{8}$/);
   const row = env.world.codes[0]!;
-  assert.equal(row.channel, 'app');
+  assert.equal(row.expires_at, new Date(T0.getTime() + 10 * 60_000).toISOString());
   assert.equal(row.created_by, IDS.parent1);
-  assert.equal(row.code_hash, await hashCode(code, IDS.kid2, 'test-secret'));
-  assert.ok(!JSON.stringify(env.world.codes).includes(`"${code}"`));
+  assert.equal(row.kid_id, IDS.kid2);
+  assert.equal(row.code_hash, await kidCodeHash(code, 'test-secret'));
+  assert.ok(!JSON.stringify(env.world.codes).includes(code));
   assert.ok(!JSON.stringify(env.world.auditLog).includes(code));
+  assert.equal(env.world.auditLog[0]?.action, 'device_code.create');
+  assert.equal(env.errors.length, 0);
 });
 
-Deno.test('device-code: a new code ends the older one', async () => {
+Deno.test('device-code: a new code replaces the older one, which then fails', async () => {
   const env = setup();
-  await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid2 });
+  const first = await newCode(env);
   advance(env, 1000);
-  await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid2 });
-  assert.equal(env.world.codes[0]?.expires_at, env.world.clock.toISOString());
+  const second = await newCode(env);
+  assert.equal(env.world.codes.length, 1, 'the older unused code is gone');
+  if (first !== second) {
+    const old = await callPublic(kidSignIn, env, { code: first, device_id: DEVICE });
+    assert.equal(old.body.error?.code, 'code_invalid');
+  }
+  const ok = await callPublic(kidSignIn, env, { code: second, device_id: DEVICE });
+  assert.equal(ok.status, 200);
 });
 
-Deno.test("device-code: another family's kid answers not_found", async () => {
+Deno.test('device-code: a hash taken by another unused code is drawn again', async () => {
   const env = setup();
-  for (const kid_id of [IDS.kid3, IDS.parent1, crypto.randomUUID()]) {
-    assert.equal((await call(spec, env, 'parent1:aal2', { kid_id })).body.error?.code, 'not_found');
-  }
-  assert.equal(env.world.codes.length, 0);
+  const issue = env.world.issueCode.bind(env.world);
+  let calls = 0;
+  env.world.issueCode = (kid, parent, hash) =>
+    ++calls === 1 ? Promise.resolve(null) : issue(kid, parent, hash);
+  await newCode(env);
+  assert.equal(calls, 2);
+  env.world.issueCode = () => Promise.resolve(null);
+  const res = await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid1 });
+  assert.equal(res.body.error?.code, 'internal', 'gives up after a few draws');
 });
+
+Deno.test(
+  "device-code: another family's kid, an adult and unknown ids answer not_found",
+  async () => {
+    const env = setup();
+    for (const kid_id of [IDS.kid3, IDS.parent1, crypto.randomUUID()]) {
+      assert.equal(
+        (await call(spec, env, 'parent1:aal2', { kid_id })).body.error?.code,
+        'not_found',
+      );
+    }
+    assert.equal(env.world.codes.length, 0);
+  },
+);
 
 Deno.test('device-code: at most 3 codes in 15 minutes and 10 a day per kid', async () => {
   const env = setup();
-  for (let i = 0; i < 3; i++)
-    assert.equal((await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid2 })).status, 200);
+  for (let i = 0; i < 3; i++) await newCode(env);
   assert.equal(
     (await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid2 })).body.error?.code,
     'rate_limited',
   );
-  assert.equal(
-    (await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid1 })).status,
-    200,
-    'other kids are counted apart',
-  );
-  assert.equal(env.world.codes.length, 4);
+  await newCode(env, IDS.kid1);
+  assert.equal(env.world.rateCounts.get(`code-send:kid:${IDS.kid2}:900`), 4);
+  assert.equal(env.world.rateCounts.get(`code-send:kid:${IDS.kid2}:86400`), 3);
+});
+
+Deno.test('device-code: refuses a body with a channel or other fields', async () => {
+  const env = setup();
+  const res = await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid2, send_whatsapp: true });
+  assert.equal(res.body.error?.code, 'bad_request');
 });

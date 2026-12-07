@@ -2,7 +2,7 @@
 import type { CreateKidRequest } from '@ig-skool/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { familyKeys } from '../api/keys';
-import { createKid, deleteKid, requestDeviceCode, updateKid } from '../api/kids';
+import { createKid, deleteKid, requestDeviceCode, signOutKidDevice, updateKid } from '../api/kids';
 import type { IssuedCode } from '../model/deviceCode';
 
 function useRefreshKids() {
@@ -26,9 +26,12 @@ export function useRenameKid(kidId: string) {
   });
 }
 
-export function useResetKidPassword(kidId: string) {
+/** Signs the child's device out (a lost or shared device); the child needs a new code. */
+export function useSignOutKidDevice(kidId: string) {
+  const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (password: string) => updateKid({ kid_id: kidId, password }),
+    mutationFn: () => signOutKidDevice(kidId),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: familyKeys.device(kidId) }),
   });
 }
 

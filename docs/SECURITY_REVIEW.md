@@ -8,8 +8,8 @@ choices in `docs/adr/0023-security-pass.md`.
 
 Out of scope for now, by the owner's decision: the adults' WhatsApp second step (moving from
 Supabase phone MFA to Twilio Verify called by our own functions) and kid sign-in (moving to a
-parent's one-time code only). Both are rebuilt in W27 and get their own attack pass when it
-merges.
+parent's one-time code only). Kid sign-in was rebuilt in W27 (ADR 0025), the second step is
+rebuilt in W28; each gets its own attack pass.
 
 ## Findings and fixes
 
@@ -18,13 +18,13 @@ some conditions), Low (defence in depth, hygiene).
 
 | ID | Severity | Finding | Fix | Test |
 | --- | --- | --- | --- | --- |
-| F-01 | High | An adult's access token kept after sign-out, a password change or reset, or "sign out everywhere" still had full access until it expired (up to an hour): `strong_session()` and the functions' guard read only the token's claims. | Both now require the token's session to be live in `auth.sessions` (migration `..._session_checks.sql`, `_shared/guard.ts`). | `130_security_pass.test.sql`; `register-session/security.test.ts`; e2e `abuse: signed-out, aal1, unregistered and replaced sessions` |
-| F-02 | Medium | The kid device code lock could be passed by sending guesses in parallel: each request read the try count before any of them counted a try, so up to 30 guesses per code instead of 5. | A try is taken atomically before the check (`claim_device_code_try()`), so the sixth guess is refused even when all arrive at once. | `register-session/security.test.ts`; `130_security_pass`; e2e `abuse: device codes lock after 5 wrong tries` |
+| F-01 | High | An adult's access token kept after sign-out, a password change or reset, or "sign out everywhere" still had full access until it expired (up to an hour): `strong_session()` and the functions' guard read only the token's claims. | Both now require the token's session to be live in `auth.sessions` (migration `..._session_checks.sql`, `_shared/guard.ts`). | `130_security_pass.test.sql`; `kid-sign-in` tests; e2e `abuse: signed-out, aal1, unregistered and replaced sessions` |
+| F-02 | Medium | The kid device code lock could be passed by sending guesses in parallel: each request read the try count before any of them counted a try, so up to 30 guesses per code instead of 5. | A try is taken atomically before the check, so the sixth guess is refused even when all arrive at once. W27 replaced the per-code tries with wrong-code slots of `kid-sign-in` claimed through `check_rate_limit()` before the lookup, with the same property. | `kid-sign-in.test.ts`; `140_kid_sign_in`; e2e `abuse: kid codes sent at once` |
 | F-03 | Medium | An exam's answers could be learnt before the exam: a question could be in the lesson's quiz and its exam, and the quiz shows the worked solution after each answer with unlimited tries (the seed data did exactly this). | A question is in quizzes or in exams, never both: a trigger refuses the mix, the lesson pack schema reports it, the docs and seed follow. | `130_security_pass`; `105_question_bank`; `pack.test.ts` |
 | F-04 | Medium | Stored files were never deleted: files of a deleted attachment, lesson, class, kid or family, removed caption tracks, replaced question images, and uploads that were never attached all stayed in the buckets, including teachers' files about a deleted child. | Deletion queue filled by triggers (cascades included), `storage-cleanup` function removing files through the Storage API, and a 10-minute schedule that also sweeps unreferenced files older than a day. | `130_security_pass`; `storage-cleanup.test.ts`; e2e `abuse: delete-family leaves no row...` |
 | F-05 | Medium | After account deletion, Auth's own audit trail (`auth.audit_log_entries`) still held the parent's email and the family's ids. | `delete-kid` and `delete-family` purge the deleted users' entries; the schedule prunes entries older than 90 days. | `130_security_pass`; `delete-family`, `delete-kid` tests; e2e delete-family test |
 | F-06 | Low | Function logs carried raw error messages; database and Auth messages can contain names, emails or values (for example a duplicate key). | Logs carry the error class and the failing step only (`_shared/log_safe.ts`) in every frame and in the webhook and weekly report. | `storage-cleanup.test.ts` (failure logged without details); existing handler tests |
-| F-07 | Low | `kid_sessions.device_id` held the app's raw install id, which works as the secret for "the registered device" (a new session on that device needs no code). The kid, the parent and admins could read it. | Only its SHA-256 is stored and compared in constant time. | `register-session/security.test.ts` |
+| F-07 | Low | `kid_sessions.device_id` held the app's raw install id, which works as the secret for "the registered device" (a new session on that device needs no code). The kid, the parent and admins could read it. | Only its SHA-256 is stored (also by `kid-sign-in`, W27). | `kid-sign-in.test.ts` |
 | F-08 | Low | `rate_limits` rows were deleted only when the same key was used again, so counters named by user ids (and sign-in lock keys) stayed for ever. | Windows older than 2 days are pruned by the schedule. | `130_security_pass` |
 | F-09 | Low | Any `igskool://` link opened the screen it named, with its parameters. | `+native-intent` sends every incoming link to the home screen; the OAuth redirect is checked by the sign-in session. | `deepLinks.test.ts` |
 | F-10 | Low | No warning on rooted or jailbroken phones. | A one-time warning (expo-device heuristic); it does not block. | `deviceIntegrity.test.ts` |
@@ -41,7 +41,7 @@ some conditions), Low (defence in depth, hygiene).
 - Exam deadlines are the server's; one open attempt per exam; repeated submits answer the stored
   result; marking only in functions.
 - Mux webhooks are verified by signature and timestamp before reading; playback tokens last 2
-  hours; attachment links 10 minutes; device codes are HMACs bound to the kid; codes and
+  hours; attachment links 10 minutes; kid codes are keyed HMACs, found by the code alone and used once; codes and
   passwords are never logged or returned.
 - Web panel: nonce CSP with `strict-dynamic`, HSTS, no framing, noindex, safe `next` paths,
   server-only sessions with idle sign-out; no service key in the bundle.

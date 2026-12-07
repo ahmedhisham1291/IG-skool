@@ -6,7 +6,6 @@ import { maskPhone, toE164 } from '../model/phone';
 import {
   adultSignInSchema,
   codeSchema,
-  kidEmail,
   kidSignInSchema,
   phoneSchema,
   signUpSchema,
@@ -52,13 +51,13 @@ describe('password words', () => {
 });
 
 describe('form schemas', () => {
-  it('lower-cases the username and checks its shape', () => {
-    expect(
-      kidSignInSchema.parse({ username: ' Omar.K ', password: SAMPLE_PASSPHRASE }).username,
-    ).toBe('omar.k');
-    expect(kidSignInSchema.safeParse({ username: 'o', password: SAMPLE_PASSPHRASE }).success).toBe(
-      false,
-    );
+  it('reads a typed or pasted kid code and needs all 8 digits', () => {
+    expect(kidSignInSchema.parse({ code: '4820 7153' }).code).toBe('48207153');
+    expect(kidSignInSchema.parse({ code: ' 4820-7153 ' }).code).toBe('48207153');
+    const short = kidSignInSchema.safeParse({ code: '4820' });
+    expect(short.success).toBe(false);
+    expect(short.error?.issues[0]?.message).toBe(strings.auth.validation.kidCode);
+    expect(kidSignInSchema.safeParse({ code: '4820 715a' }).success).toBe(false);
   });
 
   it('needs an email and a password to sign in', () => {
@@ -87,10 +86,6 @@ describe('form schemas', () => {
     expect(codeSchema.safeParse('12345').success).toBe(false);
     expect(phoneSchema.parse({ phone: '+20 100 123 4567' }).phone).toBe('+201001234567');
     expect(phoneSchema.safeParse({ phone: '0100' }).success).toBe(false);
-  });
-
-  it('builds the internal kid address from the username', () => {
-    expect(kidEmail(' Omar ')).toBe('omar@kids.igskool.invalid');
   });
 });
 

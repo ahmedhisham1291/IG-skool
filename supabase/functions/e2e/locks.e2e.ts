@@ -7,17 +7,21 @@ import {
   anonClient,
   callFn,
   captchaToken,
-  kidSignIn,
+  kidCode,
+  kidCodeSignIn,
+  makeKid,
   makeUser,
   NUMBERS,
   PASSWORD,
   rawAuth,
+  sql,
   strong,
   testEmail,
   totp,
-  unique,
   wrongCode,
+  wrongKidCode,
 } from './helpers.ts';
+import { kidAuthEmail } from '@ig-skool/shared';
 
 const passwordSignIn = (email: string, password: string) =>
   rawAuth('/token?grant_type=password', { email, password });
@@ -65,44 +69,29 @@ Deno.test('WhatsApp: one code a minute per number', async () => {
   assert.equal(second.error?.status, 429);
 });
 
-Deno.test('kid device codes: 3 sends in 15 minutes, and 5 wrong tries lock the code', async () => {
-  const parent = await makeUser('parent');
-  await addTotp(parent.client);
-  const username = unique('kidlock');
-  const created = await callFn(parent.client, 'create-kid', {
-    first_name: 'Laila',
-    username,
-    password: PASSWORD,
-    consent_text_version: '2026-12',
-  });
-  const kidId = String((created.body.data?.kid as { id: string }).id);
-  const kid = await kidSignIn(username);
-  const device = 'device-lock-e2e-000000001';
-
+Deno.test('kid codes: 3 in 15 minutes per kid, 5 wrong tries per device id', async () => {
+  const { parent, kidId, username } = await makeKid('kidlock');
   const codes: string[] = [];
-  for (let i = 0; i < 3; i++) {
-    const res = await callFn(parent.client, 'device-code', { kid_id: kidId });
-    assert.equal(res.status, 200, JSON.stringify(res.body));
-    codes.push(String(res.body.data?.code));
-  }
+  for (let i = 0; i < 3; i++) codes.push(await kidCode(parent, kidId));
   const fourth = await callFn(parent.client, 'device-code', { kid_id: kidId });
   assert.equal(fourth.status, 429);
   assert.equal(fourth.body.error?.code, 'rate_limited');
 
   const newest = codes[2]!;
-  for (let i = 0; i < 4; i++) {
-    const res = await callFn(kid.client, 'register-session', {
-      device_id: device,
-      code: wrongCode(newest),
-    });
-    assert.equal(res.body.error?.code, 'code_invalid');
+  const device = 'device-lock-e2e-000000001';
+  for (let i = 0; i < 5; i++) {
+    const res = await kidCodeSignIn(wrongKidCode(newest), device);
+    assert.equal(res.answer.body.error?.code, 'code_invalid');
   }
-  const fifth = await callFn(kid.client, 'register-session', {
-    device_id: device,
-    code: wrongCode(newest),
-  });
-  assert.equal(fifth.body.error?.code, 'code_locked');
-  const right = await callFn(kid.client, 'register-session', { device_id: device, code: newest });
-  assert.equal(right.body.error?.code, 'code_locked', 'the right code no longer works');
-  assert.equal(await strong(kid.client), false);
+  const blocked = await kidCodeSignIn(newest, device);
+  assert.equal(blocked.answer.body.error?.code, 'rate_limited', 'the device must wait');
+
+  const other = await kidCodeSignIn(newest, 'device-lock-e2e-000000002');
+  assert.equal(other.answer.status, 200, JSON.stringify(other.answer.body));
+  assert.equal(await strong(other.client), true);
+
+  // A kid has no password: password sign-in fails, even with the old shared one.
+  const password = await passwordSignIn(kidAuthEmail(username), PASSWORD);
+  assert.equal(password.status, 400);
+  assert.equal(await sql(`select encrypted_password from auth.users where id = '${kidId}'`), '');
 });

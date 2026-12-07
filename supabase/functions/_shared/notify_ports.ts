@@ -30,7 +30,8 @@ export type EventContext =
       exam_title: string;
       score: number | null;
       max_score: number | null;
-    };
+    }
+  | { kind: 'kid_signed_in'; kid_id: string };
 
 export interface NewNotification {
   user_id: string;

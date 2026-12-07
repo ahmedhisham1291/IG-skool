@@ -1,11 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { strings } from '@/strings';
-import { KidDeviceView } from '../screens/KidDeviceScreen';
 import { SignInView } from '../screens/SignInScreen';
 import { SignUpView } from '../screens/SignUpScreen';
 import { TwoStepView } from '../screens/TwoStepScreen';
 import { EmailCodeView } from '../screens/EmailCodeScreen';
-import { SAMPLE_EMAIL, SAMPLE_PASSPHRASE, SAMPLE_SHORT_PASSWORD } from '../model/samples';
+import { SAMPLE_EMAIL, SAMPLE_SHORT_PASSWORD } from '../model/samples';
 
 const words = strings.auth;
 
@@ -23,21 +22,33 @@ function signInProps() {
 }
 
 describe('SignInView', () => {
-  it("checks the fields and sends a kid's username lower-cased", async () => {
+  it('asks a student for one code only, with no username or password', async () => {
     const props = signInProps();
     await render(<SignInView {...props} />);
+    expect(screen.queryByLabelText(words.signIn.password)).toBeNull();
+    expect(screen.getByText(words.signIn.kidCodeHelp)).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: words.signIn.submit }));
-    expect(await screen.findByText(words.validation.username)).toBeTruthy();
+    expect(await screen.findByText(words.validation.kidCode)).toBeTruthy();
     expect(props.onKidSubmit).not.toHaveBeenCalled();
+  });
 
-    await fireEvent.changeText(screen.getByLabelText(words.signIn.username), 'Omar.K');
-    await fireEvent.changeText(screen.getByLabelText(words.signIn.password), SAMPLE_PASSPHRASE);
+  it('takes a pasted code with a space and signs in when the last digit arrives', async () => {
+    const props = signInProps();
+    await render(<SignInView {...props} />);
+    await fireEvent.changeText(screen.getByLabelText(words.signIn.kidCode), '4820 7153');
+    expect(props.onKidSubmit).toHaveBeenCalledWith('48207153');
+  });
+
+  it('waits for the Turnstile pass before sending a code', async () => {
+    const props = signInProps();
+    await render(<SignInView {...props} captchaReady={false} initial={{ code: '48207153' }} />);
     await fireEvent.press(screen.getByRole('button', { name: words.signIn.submit }));
-    await screen.findByRole('button', { name: words.signIn.submit });
-    expect(props.onKidSubmit).toHaveBeenCalledWith(
-      { username: 'omar.k', password: SAMPLE_PASSPHRASE },
-      undefined,
-    );
+    expect(props.onKidSubmit).not.toHaveBeenCalled();
+  });
+
+  it('says why this device was signed out', async () => {
+    await render(<SignInView {...signInProps()} notice={words.signIn.replaced} />);
+    expect(screen.getByText(words.signIn.replaced)).toBeTruthy();
   });
 
   it('switches to the adult form and shows a failed sign-in', async () => {
@@ -119,28 +130,5 @@ describe('TwoStepView', () => {
     expect(screen.queryByLabelText(words.twoStep.code)).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: words.twoStep.send }));
     expect(base.onSend).toHaveBeenCalled();
-  });
-});
-
-describe('KidDeviceView', () => {
-  const base = {
-    onSubmit: jest.fn(),
-    submitting: false,
-    onSendWhatsapp: jest.fn(),
-    sending: false,
-    sentTo: null,
-    error: null,
-    onSignOut: jest.fn(),
-  };
-
-  it('offers WhatsApp only when the parent can get it', async () => {
-    await render(<KidDeviceView {...base} whatsappAvailable={false} />);
-    expect(screen.queryByRole('button', { name: words.kidDevice.sendWhatsapp })).toBeNull();
-  });
-
-  it('asks for the code to be sent to the parent', async () => {
-    await render(<KidDeviceView {...base} whatsappAvailable />);
-    await fireEvent.press(screen.getByRole('button', { name: words.kidDevice.sendWhatsapp }));
-    expect(base.onSendWhatsapp).toHaveBeenCalled();
   });
 });

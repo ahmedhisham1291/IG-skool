@@ -1,9 +1,22 @@
 import { useRouter } from 'expo-router';
-import { useState, type ReactNode } from 'react';
+import { KID_CODE_LENGTH } from '@ig-skool/shared';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Button, Input, Notice, PasswordInput, Screen, Segmented, Text, space } from '@/ui';
+import {
+  Button,
+  CodeInput,
+  HeaderButton,
+  Hero,
+  Input,
+  Notice,
+  PasswordInput,
+  Screen,
+  Segmented,
+  Text,
+  space,
+} from '@/ui';
 import { CaptchaView } from '../components/CaptchaView';
 import { useZodForm } from '../components/useZodForm';
 import { useCaptcha } from '../hooks/useCaptcha';
@@ -11,26 +24,23 @@ import { useAuthFlowStore } from '../hooks/sessionStore';
 import { useAdultSignIn, useKidSignIn } from '../hooks/useAuthActions';
 import { authMessage, authReason } from '../model/messages';
 import { ROUTES } from '../model/route';
-import {
-  adultSignInSchema,
-  kidSignInSchema,
-  type AdultSignInValues,
-  type KidSignInValues,
-} from '../model/schemas';
+import { adultSignInSchema, kidSignInSchema, type AdultSignInValues } from '../model/schemas';
 
 export type Who = 'kid' | 'adult';
 
 export interface SignInViewProps {
   who: Who;
   onWhoChange: (who: Who) => void;
-  onKidSubmit: (values: KidSignInValues) => void;
+  onKidSubmit: (code: string) => void;
   onAdultSubmit: (values: AdultSignInValues) => void;
   submitting: boolean;
   error: string | null;
+  /** Why the app signed this device out by itself, if it did. */
+  notice?: string | null;
   onForgot: () => void;
   onCreateAccount: () => void;
   onBack?: () => void;
-  initial?: { username?: string; email?: string };
+  initial?: { code?: string; email?: string };
   validateOnMount?: boolean;
   /** The Turnstile widget while Turnstile is on, and whether its pass is ready. */
   captcha?: ReactNode;
@@ -42,6 +52,7 @@ interface FormSlots {
   captchaReady?: boolean;
 }
 
+/** The student sign-in: one code from a parent, nothing else (adr 0025). */
 function KidForm({
   onSubmit,
   submitting,
@@ -56,54 +67,38 @@ function KidForm({
   validateOnMount?: boolean;
 } & FormSlots) {
   const words = strings.auth.signIn;
-  const form = useZodForm(
-    kidSignInSchema,
-    { username: initial ?? '', password: '' },
-    validateOnMount,
-  );
-  const errors = form.formState.errors;
-  const submit = () => void form.handleSubmit(onSubmit)();
+  const [code, setCode] = useState(initial ?? '');
+  const [touched, setTouched] = useState(validateOnMount ?? false);
+  const parsed = kidSignInSchema.safeParse({ code });
+  const error = touched && !parsed.success ? parsed.error.issues[0]?.message : undefined;
+  const submit = (value = code) => {
+    setTouched(true);
+    const result = kidSignInSchema.safeParse({ code: value });
+    if (result.success && captchaReady) onSubmit(result.data.code);
+  };
   return (
     <View style={styles.form}>
-      <Controller
-        control={form.control}
-        name="username"
-        render={({ field }) => (
-          <Input
-            label={words.username}
-            hint={words.usernameHint}
-            value={field.value}
-            onChangeText={field.onChange}
-            onBlur={field.onBlur}
-            error={errors.username?.message}
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoComplete="username"
-            textContentType="username"
-            returnKeyType="next"
-          />
-        )}
-      />
-      <Controller
-        control={form.control}
-        name="password"
-        render={({ field }) => (
-          <PasswordInput
-            label={words.password}
-            value={field.value}
-            onChangeText={field.onChange}
-            onBlur={field.onBlur}
-            error={errors.password?.message}
-            returnKeyType="go"
-            onSubmitEditing={submit}
-          />
-        )}
+      <CodeInput
+        label={words.kidCode}
+        value={code}
+        onChangeText={setCode}
+        onComplete={submit}
+        length={KID_CODE_LENGTH}
+        groupSize={4}
+        editable={!submitting}
+        error={error}
+        testID="kid-code"
       />
       <Text variant="body" tone="textMuted">
-        {words.kidForgot}
+        {words.kidCodeHelp}
       </Text>
       {captcha}
-      <Button label={words.submit} onPress={submit} loading={submitting} disabled={!captchaReady} />
+      <Button
+        label={words.submit}
+        onPress={() => submit()}
+        loading={submitting}
+        disabled={!captchaReady}
+      />
     </View>
   );
 }
@@ -180,8 +175,14 @@ export function SignInView(props: SignInViewProps) {
   return (
     <Screen
       testID="sign-in"
-      title={words.title}
-      onBack={props.onBack}
+      hero={
+        <Hero>
+          {props.onBack ? <HeaderButton kind="back" onInk onPress={props.onBack} /> : null}
+          <Text variant="display" tone="onInk" accessibilityRole="header">
+            {words.title}
+          </Text>
+        </Hero>
+      }
       footer={
         who === 'adult' ? (
           <Button label={words.noAccount} variant="text" onPress={props.onCreateAccount} />
@@ -197,13 +198,14 @@ export function SignInView(props: SignInViewProps) {
           { value: 'adult', label: words.adult },
         ]}
       />
+      {props.notice && !props.error ? <Notice tone="info" message={props.notice} /> : null}
       {props.error ? <Notice tone="danger" message={props.error} /> : null}
       {who === 'kid' ? (
         <KidForm
           key="kid"
           onSubmit={props.onKidSubmit}
           submitting={props.submitting}
-          initial={props.initial?.username}
+          initial={props.initial?.code}
           validateOnMount={props.validateOnMount}
           captcha={props.captcha}
           captchaReady={props.captchaReady}
@@ -230,8 +232,21 @@ export function SignInScreen() {
   const kid = useKidSignIn();
   const adult = useAdultSignIn();
   const setPendingEmail = useAuthFlowStore((s) => s.setPendingEmail);
+  const notice = useAuthFlowStore((s) => s.notice);
+  const handoverCode = useAuthFlowStore((s) => s.handoverCode);
+  const setHandoverCode = useAuthFlowStore((s) => s.setHandoverCode);
   const captcha = useCaptcha();
   const active = who === 'kid' ? kid : adult;
+  const signInKid = (code: string) =>
+    kid.mutate({ code, captchaToken: captcha.token }, { onSettled: captcha.renew });
+
+  // "Use on this phone" from the parent's app: sign the child in as soon as a pass is ready.
+  useEffect(() => {
+    if (!handoverCode || !captcha.ready || kid.isPending) return;
+    setHandoverCode(null);
+    signInKid(handoverCode);
+  });
+
   const changeWho = (next: Who) => {
     kid.reset();
     adult.reset();
@@ -241,9 +256,7 @@ export function SignInScreen() {
     <SignInView
       who={who}
       onWhoChange={changeWho}
-      onKidSubmit={(values) =>
-        kid.mutate({ ...values, captchaToken: captcha.token }, { onSettled: captcha.renew })
-      }
+      onKidSubmit={signInKid}
       onAdultSubmit={(values) =>
         adult.mutate(
           { ...values, captchaToken: captcha.token },
@@ -259,9 +272,11 @@ export function SignInScreen() {
       }
       submitting={active.isPending}
       error={active.error ? authMessage(active.error, who) : null}
+      notice={notice === 'kid_replaced' ? strings.auth.signIn.replaced : null}
       onForgot={() => router.push(ROUTES.resetPassword)}
       onCreateAccount={() => router.replace(ROUTES.signUp)}
       onBack={router.canGoBack() ? () => router.back() : undefined}
+      initial={handoverCode ? { code: handoverCode } : undefined}
       captcha={<CaptchaView captcha={captcha} />}
       captchaReady={captcha.ready}
     />

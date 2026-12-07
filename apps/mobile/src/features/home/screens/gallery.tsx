@@ -21,4 +21,19 @@ export const homeGallery: GalleryEntry[] = [
       />
     ),
   },
+  {
+    id: 'account-sign-out-kid',
+    title: 'Me, kid sign out',
+    group: g,
+    render: () => (
+      <AccountView
+        title={strings.home.tabs.me}
+        name="Omar"
+        onSignOut={noop}
+        signingOut={false}
+        kid
+        confirmOpen
+      />
+    ),
+  },
 ];

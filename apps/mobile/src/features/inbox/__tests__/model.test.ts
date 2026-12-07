@@ -116,6 +116,9 @@ describe('where a notification opens', () => {
     expect(
       notificationTarget('parent', 'attachment_added', { kid_id: KID, lesson_id: LESSON }),
     ).toBe(`/parent/kids/${KID}`);
+    expect(notificationTarget('parent', 'kid_signed_in', { kid_id: KID })).toBe(
+      `/parent/kids/${KID}`,
+    );
     expect(notificationTarget('parent', 'exam_result', { attempt_id: ATTEMPT })).toBeNull();
     expect(notificationTarget('teacher', 'exam_result', { kid_id: KID })).toBeNull();
   });

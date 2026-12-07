@@ -524,8 +524,10 @@
 
   // Per-function settings. mux-webhook is called by Mux, which signs its requests instead of
   // sending a user's JWT; the function verifies that signature itself. The scheduled functions
-  // take the cron secret instead (functions/_shared/scheduled.ts).
+  // take the cron secret instead (functions/_shared/scheduled.ts). kid-sign-in is called with
+  // the publishable key and no session (the code is the key); it checks Turnstile itself.
   "functions": {
+    "kid-sign-in": { "verify_jwt": false },
     "mux-webhook": {
       "verify_jwt": false
     },

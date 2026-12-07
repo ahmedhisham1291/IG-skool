@@ -7,7 +7,6 @@ export { KidsListScreen } from './screens/KidsListScreen';
 export {
   DeviceCodeRoute,
   EditKidRoute,
-  KidPasswordRoute,
   KidReviewRoute,
   KidRoute,
   SectionRoute,

@@ -47,7 +47,7 @@ export const privacyPolicy: LegalDocument = {
         list(
           'A username and a first name. A child has no password: they sign in with a one-time code from their parent’s account (8 digits, valid for 10 minutes, used once). We do not ask a child for an email address, a phone number, a photo or a date of birth.',
           'Learning records: how much of each lesson video was watched, quiz and exam answers, scores, grades and completed lessons. These are the service itself: they show progress to the child, the parent and the teacher.',
-          'A random identifier for the phone the child signs in on, and the one-time sign-in codes the parent creates (kept only in a scrambled form until they expire).',
+          'A random identifier for the phone the child signs in on, and the one-time sign-in codes the parent creates (kept only in a scrambled form, and deleted within a day after they expire).',
           'Notifications in the app and, if allowed, a push token.',
         ),
         p(

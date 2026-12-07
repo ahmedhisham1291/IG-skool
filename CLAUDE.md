@@ -61,7 +61,7 @@ The aim: a feature can be added, changed or removed without touching the others,
 ## Product rules
 
 - Roles: `parent`, `kid`, `teacher`, `editor`, `admin`. A parent owns the family account and creates the kid accounts. Teachers are invited by an admin and see only the kids in their classes. An editor manages content but not people.
-- Kids sign in with a username and a password. `create-kid` makes the auth user with the internal address `<username>@kids.igskool.invalid`, which is never shown and never emailed. A kid profile holds a username and a first name only.
+- Kids have no password. A kid signs in by typing a one-time code that a parent makes for that child in the parent's account. `create-kid` makes the auth user with the internal address `<username>@kids.igskool.invalid`, which is never shown and never emailed, and with no password. A kid profile holds a username and a first name only; the username is the name shown over the video and in class lists.
 - A kid account can be created only after the parent accepts the guardian consent text; the acceptance is stored in `consents`.
 - Content tree: subject, section, lesson. A lesson has one video, notes, one quiz and one exam. Maths is the first subject; adding a subject is data, not code.
 - Quiz: unlimited tries, feedback and worked solution after each answer. Exam: time limit and maximum attempts set per exam (defaults 20 minutes and 2 attempts), solutions after submission.
@@ -79,9 +79,9 @@ The aim: a feature can be added, changed or removed without touching the others,
 - One password policy, written once in `packages/shared` and used by both apps and the functions: 10 to 72 characters, no forced symbols or capitals, refused when it contains the username, the email name or the first name, and refused by the server when it is on a list of leaked passwords (Supabase leaked password protection). Every password field has a strength meter, a show and hide control, and works with password managers. Passwords and codes are never logged, stored in plain text or sent by email.
 - Parents sign up with email and password, or with Apple or Google. The email is confirmed with a 6-digit code. Then the parent verifies a WhatsApp number with a code sent on WhatsApp, which becomes their second step.
 - Two-step sign-in is required for `parent`, `teacher`, `editor` and `admin`: after the first step, a 6-digit code sent to the verified WhatsApp number (Supabase phone MFA on the `whatsapp` channel) or a code from an authenticator app (TOTP). Parents enrol right after sign-up, staff at their first sign-in, and a user may enrol both. Until the session is `aal2`, the server gives these roles nothing but their own profile row.
-- Kids have no phone number and no email. A kid's sign-in on a device that is not their registered one needs a one-time 6-digit code from the parent: sent to the parent's verified WhatsApp number, or shown in the parent's app by `device-code`. `register-session` checks the code, stores the device and the session id in `kid_sessions`, and signs the older device out. Until then the server gives the kid's session nothing but their own profile row.
+- Kids have no phone number, no email and no password. Every kid sign-in needs a one-time code from a parent: 8 random digits made for one child by `device-code` and shown in the parent's app, valid for 10 minutes and for one use; a new code replaces the child's older one. `kid-sign-in` takes only the code and the device id, finds the child, creates the session, stores the device and the session id in `kid_sessions`, signs the older device out and tells the parent. A kid session that is not the one in `kid_sessions` gets nothing but the kid's own profile row. A parent can sign a child's device out at any time.
 - `strong_session()` is the one SQL check for the two rules above. It is a restrictive policy on every table except a user's own `profiles` row and the public keys of `app_settings`, and the shared auth guard of the functions applies the same check.
-- Codes last 10 minutes, lock after 5 wrong tries, and are limited to 3 sends in 15 minutes and 10 a day per number. Sign-up, sign-in, password reset and code requests carry a Turnstile token and are rate limited. Answers never reveal whether an email, a username or a number is registered.
+- Codes last 10 minutes, lock after 5 wrong tries, and are limited to 3 sends in 15 minutes and 10 a day per number. Kid codes are limited to 3 in 15 minutes and 10 a day per child, and `kid-sign-in` allows 5 wrong codes in 15 minutes per device id, 20 wrong codes and 60 calls an hour per client address. Sign-up, sign-in, password reset and code requests carry a Turnstile token and are rate limited. Answers never reveal whether an email, a username or a number is registered.
 - A password change or reset signs out every other session. A lost second step is reset by an admin with `reset-two-step` after an identity check; the reset is written to `audit_log` and the user is told by email.
 - WhatsApp codes go through one `CodeSender` interface with a Twilio Verify implementation and a mock. While the Twilio variables are missing, WhatsApp is not offered, and the authenticator app and the code shown in the parent's app keep every flow working.
 
@@ -108,7 +108,7 @@ Table and column names are fixed so that work items fit together. Add columns wh
 profiles(id = auth.users.id, role, display_name, username unique, parent_id, deactivated_at, created_at)
 consents(id, parent_id, kid_id, text_version, accepted_at)
 kid_sessions(kid_id pk, device_id, session_id, started_at)
-device_codes(id, kid_id, created_by, code_hash, expires_at, attempts, used_at, created_at)    rate_limits(key, window_start, count)
+device_codes(id, kid_id, created_by, code_hash, expires_at, used_at, created_at)    rate_limits(key, window_start, count)
 classes(id, subject_id, name, teacher_id)            class_members(class_id, kid_id)
 subjects(id, slug, title, position, published)
 sections(id, subject_id, title, position, published)
@@ -134,7 +134,7 @@ Row-level security is on for every table and denies by default. A kid reads thei
 
 ## Edge Functions
 
-`create-kid`, `update-kid`, `delete-kid`, `delete-family`, `invite-teacher`, `set-role`, `register-session`, `device-code`, `reset-two-step`, `playback-token`, `mux-upload-url`, `mux-webhook`, `start-attempt`, `answer-question`, `submit-attempt`, `get-attempt-review`, `save-progress`, `attachment-url`, `send-notification`, `weekly-report`, `health`.
+`create-kid`, `update-kid`, `delete-kid`, `delete-family`, `invite-teacher`, `set-role`, `kid-sign-in`, `kid-sign-out`, `device-code`, `reset-two-step`, `playback-token`, `mux-upload-url`, `mux-webhook`, `start-attempt`, `answer-question`, `submit-attempt`, `get-attempt-review`, `save-progress`, `attachment-url`, `send-notification`, `weekly-report`, `health`.
 
 Every function checks the caller's role, validates input with zod, returns JSON `{ data }` or `{ error: { code, message } }`, and has Deno tests for the happy path, bad input and the wrong role.
 

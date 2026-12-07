@@ -11,9 +11,10 @@ Password: <review parent password>
 Second step: when asked for the WhatsApp code, enter <fixed review code>. This code works only for this review account.
 
 CHILD ACCOUNT (the demo child "<first name>" in the parent's family)
-1. Signed in as the parent, open the Family tab, tap the child, then "Code for a new device". Note the 8-digit code (valid 10 minutes, used once).
+1. Signed in as the parent, open the Family tab, tap the child, then "Code for a new device" and "Show a code". Note the 8-digit code (valid 10 minutes, used once).
 2. Sign out (Settings tab > Sign out).
 3. On the sign-in screen choose "Student" under "Who is signing in" and enter the code from step 1.
+Shortcut for steps 2 and 3: tap "Use on this phone" under the code; after one confirmation the parent is signed out and the child is signed in on this phone.
 To switch back, sign out and sign in as the parent again. A new code is needed for each student sign-in.
 
 WHAT TO TRY

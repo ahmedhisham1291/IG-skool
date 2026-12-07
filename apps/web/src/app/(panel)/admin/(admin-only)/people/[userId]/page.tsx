@@ -7,7 +7,6 @@ import {
   PersonScreen,
   getPerson,
   resendInvite,
-  resetKidPassword,
   resetTwoStep,
   setDeactivated,
 } from '@/features/people';
@@ -15,7 +14,7 @@ import { strings } from '@/strings';
 
 export const metadata: Metadata = { title: strings.people.title };
 
-const actions = { setDeactivated, resendInvite, resetKidPassword, resetTwoStep };
+const actions = { setDeactivated, resendInvite, resetTwoStep };
 
 export default async function PersonPage({ params }: PageProps<'/admin/people/[userId]'>) {
   const { userId } = await params;

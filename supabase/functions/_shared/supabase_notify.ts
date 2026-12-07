@@ -76,6 +76,15 @@ export class SupabaseNotifyStore implements NotifyStore {
         lesson_title: row.lessons.title,
       };
     }
+    if (event.kind === 'kid_signed_in') {
+      const res = await this.db
+        .from('device_codes')
+        .select('kid_id')
+        .eq('id', event.entity_id)
+        .maybeSingle();
+      const row = check(res, 'device_codes.select') as { kid_id: string } | null;
+      return row ? { kind: event.kind, kid_id: row.kid_id } : null;
+    }
     const res = await this.db
       .from('attempts')
       .select('id, score, max_score, assessments(title, lesson_id)')

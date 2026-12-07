@@ -8,7 +8,9 @@ import {
   anonClient,
   callFn,
   captchaToken,
-  kidSignIn,
+  kidCode,
+  kidCodeSignIn,
+  makeKid,
   makeUser,
   PASSWORD,
   type Person,
@@ -18,7 +20,9 @@ import {
   unique,
   URL,
   ANON,
+  wrongKidCode,
 } from './helpers.ts';
+import { kidAuthEmail } from '@ig-skool/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 const LESSON = '00000000-0000-4000-8300-000000000001';
@@ -35,35 +39,19 @@ interface Family {
 
 /** A parent on aal2 with one kid signed in on a registered device. */
 async function family(): Promise<Family> {
-  const parent = await makeUser('parent');
-  await addTotp(parent.client);
-  const username = unique('kid');
-  const created = await callFn(parent.client, 'create-kid', {
-    first_name: 'Sam',
-    username,
-    password: PASSWORD,
-    consent_text_version: '2026-12',
-  });
-  assert.equal(created.status, 200, JSON.stringify(created.body));
-  const kidId = String((created.body.data?.kid as { id: string }).id);
-  const kid = await registeredKid(parent, kidId, username, `device-${unique('d')}`);
+  const { parent, kidId, username } = await makeKid('abuse');
+  const kid = await registeredKid(parent, kidId, `device-${unique('d')}`);
   return { parent, kidId, username, kid };
 }
 
+/** The kid signed in with a new code from the parent: the code is the only key (W27). */
 async function registeredKid(
   parent: Person,
   kidId: string,
-  username: string,
   device: string,
 ): Promise<SupabaseClient> {
-  const signedIn = await kidSignIn(username);
-  assert.equal(signedIn.error, null);
-  const code = await callFn(parent.client, 'device-code', { kid_id: kidId });
-  const done = await callFn(signedIn.client, 'register-session', {
-    device_id: device,
-    code: code.body.data?.code,
-  });
-  assert.equal(done.body.data?.status, 'registered', JSON.stringify(done.body));
+  const signedIn = await kidCodeSignIn(await kidCode(parent, kidId), device);
+  assert.equal(signedIn.answer.status, 200, JSON.stringify(signedIn.answer.body));
   return signedIn.client;
 }
 
@@ -252,8 +240,8 @@ Deno.test('abuse: signed-out, aal1, unregistered and replaced sessions get nothi
   const code = await callFn(weak.client, 'delete-family', { confirm: 'DELETE' });
   assert.equal(code.body.error?.code, 'weak_session');
 
-  // A kid signed in on a device that is not registered.
-  const other = await kidSignIn(a.username);
+  // A kid session that is not the registered one (made here as Auth would, without a code).
+  const other = await unregisteredKidSession(a.username);
   assert.equal(await strong(other.client), false);
   const start = await callFn(other.client, 'start-attempt', { assessment_id: QUIZ });
   assert.equal(start.body.error?.code, 'weak_session');
@@ -265,7 +253,7 @@ Deno.test('abuse: signed-out, aal1, unregistered and replaced sessions get nothi
   // One device per kid: registering a second device signs the first one out.
   const firstToken = await accessToken(a.kid);
   const parentAgain = await makeUserLike(a);
-  await registeredKid(parentAgain, a.kidId, a.username, `device-${unique('d')}`);
+  await registeredKid(parentAgain, a.kidId, `device-${unique('d')}`);
   assert.equal(await strong(a.kid), false, 'the first device lost its session');
   assert.equal(
     (await fnWithToken(firstToken, 'start-attempt', { assessment_id: QUIZ })).status,
@@ -294,28 +282,46 @@ async function makeUserLike(f: Family): Promise<Person> {
   return { ...f.parent, client };
 }
 
-Deno.test('abuse: device codes lock after 5 wrong tries, also when sent at once', async () => {
-  const a = await family();
-  const second = await kidSignIn(a.username);
-  const issued = await callFn(a.parent.client, 'device-code', { kid_id: a.kidId });
-  const right = String(issued.body.data?.code);
-  const wrong = (i: number) => String((Number(right) + i) % 1_000_000).padStart(6, '0');
-  const guesses = await Promise.all(
-    Array.from({ length: 8 }, (_, i) =>
-      callFn(second.client, 'register-session', {
-        device_id: 'guessing-device-01',
-        code: wrong(i + 1),
-      }),
-    ),
-  );
-  const codes = guesses.map((g) => g.body.error?.code);
-  assert.equal(codes.filter((c) => c === 'code_invalid').length, 4, codes.join());
-  const late = await callFn(second.client, 'register-session', {
-    device_id: 'guessing-device-01',
-    code: right,
+/**
+ * A live kid session that kid-sign-in never registered: the test makes it with the service role
+ * as Auth would for any sign-in, to prove the database gives it nothing.
+ */
+async function unregisteredKidSession(username: string): Promise<{ client: SupabaseClient }> {
+  const link = await admin.auth.admin.generateLink({
+    type: 'magiclink',
+    email: kidAuthEmail(username),
   });
-  assert.equal(late.body.error?.code, 'code_locked');
-  assert.equal(await strong(second.client), false);
+  assert.equal(link.error, null);
+  const client = anonClient();
+  const verified = await client.auth.verifyOtp({
+    token_hash: String(link.data.properties?.hashed_token),
+    type: 'magiclink',
+  });
+  assert.equal(verified.error, null);
+  return { client };
+}
+
+Deno.test('abuse: kid codes sent at once cannot pass the device limit or work twice', async () => {
+  const a = await family();
+  const right = await kidCode(a.parent, a.kidId);
+  const guesses = await Promise.all(
+    Array.from({ length: 8 }, () => kidCodeSignIn(wrongKidCode(right), 'guessing-device-0001')),
+  );
+  const codes = guesses.map((g) => g.answer.body.error?.code);
+  assert.equal(codes.filter((c) => c === 'code_invalid').length, 5, codes.join());
+  const late = await kidCodeSignIn(right, 'guessing-device-0001');
+  assert.equal(late.answer.body.error?.code, 'rate_limited');
+  // The right code from two devices at once: one session, never two.
+  const both = await Promise.all([
+    kidCodeSignIn(right, 'racing-device-00000001'),
+    kidCodeSignIn(right, 'racing-device-00000002'),
+  ]);
+  assert.deepEqual(both.map((r) => r.answer.status).sort(), [200, 422]);
+  assert.equal(
+    await sql(`select count(*) from auth.sessions where user_id = '${a.kidId}'`),
+    '1',
+    'the loser was signed out and the first device too',
+  );
 });
 
 Deno.test('abuse: oversized, malformed and unknown input is refused', async () => {
@@ -431,7 +437,8 @@ Deno.test(
     assert.equal(leftover, '', `rows still name the family: ${leftover}`);
     assert.equal(
       await sql(`select count(*) from auth.audit_log_entries where payload::text like '%${f.kidId}%'
-               or payload::text like '%${f.parent.id}%' or payload::text ilike '%${f.parent.email}%'`),
+               or payload::text like '%${f.parent.id}%' or payload::text ilike '%${f.parent.email}%'
+               or payload::text ilike '%${f.username}@%'`),
       '0',
       "Auth's audit trail",
     );

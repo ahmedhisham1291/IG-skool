@@ -639,9 +639,7 @@ export type Database = {
       };
       device_codes: {
         Row: {
-          attempts: number;
-          channel: string;
-          code_hash: string | null;
+          code_hash: string;
           created_at: string;
           created_by: string;
           expires_at: string;
@@ -651,9 +649,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
-          attempts?: number;
-          channel?: string;
-          code_hash?: string | null;
+          code_hash: string;
           created_at?: string;
           created_by: string;
           expires_at?: string;
@@ -662,9 +658,7 @@ export type Database = {
           used_at?: string | null;
         };
         Update: {
-          attempts?: number;
-          channel?: string;
-          code_hash?: string | null;
+          code_hash?: string;
           created_at?: string;
           created_by?: string;
           expires_at?: string;
@@ -2074,7 +2068,6 @@ export type Database = {
       can_see_attempt: { Args: { attempt: string }; Returns: boolean };
       can_see_kid: { Args: { kid: string }; Returns: boolean };
       check_rate_limit: { Args: { key: string; max: number; window_s: number }; Returns: boolean };
-      claim_device_code_try: { Args: { p_code: string; p_max: number }; Returns: number };
       claim_notification_events: {
         Args: { p_limit?: number };
         Returns: {
@@ -2123,11 +2116,24 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      complete_kid_sign_in: {
+        Args: { p_code: string; p_device: string; p_kid: string; p_session: string };
+        Returns: boolean;
+      };
       current_app_role: {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['app_role'];
       };
       dispatch_notifications_if_due: { Args: Record<PropertyKey, never>; Returns: number };
+      find_kid_code: {
+        Args: { p_hash: string };
+        Returns: {
+          code_id: string;
+          kid_first_name: string;
+          kid_id: string;
+          parent_id: string;
+        }[];
+      };
       hook_mfa_verification_attempt: { Args: { event: Json }; Returns: Json };
       hook_password_verification_attempt: { Args: { event: Json }; Returns: Json };
       housekeeping_if_due: { Args: Record<PropertyKey, never>; Returns: number };
@@ -2137,6 +2143,10 @@ export type Database = {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_editor: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_parent_of: { Args: { kid: string }; Returns: boolean };
+      issue_device_code: {
+        Args: { p_hash: string; p_kid: string; p_parent: string };
+        Returns: string;
+      };
       kid_attempt_history: {
         Args: { p_before?: string; p_kid: string; p_lesson?: string; p_limit?: number };
         Returns: {
@@ -2283,6 +2293,7 @@ export type Database = {
       };
       purge_auth_audit: { Args: { p_users: string[] }; Returns: number };
       raise_notification_event: { Args: { p_entity: string; p_kind: string }; Returns: undefined };
+      rate_limit_count: { Args: { p_key: string; p_window_s: number }; Returns: number };
       record_lesson_progress: {
         Args: {
           p_completed_at?: string;
@@ -2312,7 +2323,9 @@ export type Database = {
         Args: { p_platform: Database['public']['Enums']['push_platform']; p_token: string };
         Returns: undefined;
       };
+      release_rate_limit: { Args: { p_key: string; p_window_s: number }; Returns: undefined };
       require_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
+      restore_kid_code: { Args: { p_code: string }; Returns: undefined };
       revoke_sessions: { Args: { p_keep?: string; p_user: string }; Returns: number };
       save_assessment: {
         Args: { p_assessment: Json; p_id?: string; p_questions: Json };
@@ -2368,6 +2381,7 @@ export type Database = {
       teaches_kid: { Args: { kid: string }; Returns: boolean };
       unread_notification_count: { Args: Record<PropertyKey, never>; Returns: number };
       unregister_push_token: { Args: { p_token: string }; Returns: boolean };
+      use_kid_code: { Args: { p_code: string; p_kid: string }; Returns: boolean };
       weekly_report_candidates: {
         Args: { p_limit?: number; p_week: string };
         Returns: {
