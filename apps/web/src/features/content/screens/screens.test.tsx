@@ -29,6 +29,7 @@ afterEach(() => {
 
 const t = strings.content;
 const id = (n: number) => `${n}0000000-0000-4000-8000-000000000000`;
+const PICTURE = '5b000000-0000-4000-8000-000000000001.png';
 const ok = <T,>(data: T): Promise<ContentResult<T>> => Promise.resolve({ ok: true, data });
 
 function actionsMock() {
@@ -39,6 +40,10 @@ function actionsMock() {
     reorder: vi.fn(() => ok(undefined)),
     remove: vi.fn(() => ok(undefined)),
     saveLesson: vi.fn(() => ok({ updatedAt: '2026-12-07T10:00:00Z' })),
+    uploadLessonImage: vi.fn(() => ok({ name: PICTURE, url: 'https://storage.test/new.png' })),
+    signLessonImages: vi.fn((input: { names: string[] }) =>
+      ok(Object.fromEntries(input.names.map((n) => [n, `https://storage.test/${n}`]))),
+    ),
   };
 }
 
@@ -260,7 +265,7 @@ describe('LessonEditorScreen', () => {
 
 describe('LessonPreviewScreen', () => {
   it('shows the lesson as a student sees it, with a note while it is a draft', () => {
-    wrap(<LessonPreviewScreen lesson={lesson} />);
+    wrap(<LessonPreviewScreen lesson={lesson} signPictures={actionsMock().signLessonImages} />);
     expect(screen.getByText(t.preview.draftBadge)).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Area of a circle' })).toBeTruthy();
     expect(

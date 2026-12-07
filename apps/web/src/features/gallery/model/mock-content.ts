@@ -1,3 +1,4 @@
+import { MOCK_PICTURE_NAME } from './mock-picture';
 // Invented content for the gallery screens of the content tools (features/content).
 
 import type { LessonDetail, SubjectSummary, SubjectTree } from '@/features/content';
@@ -117,6 +118,8 @@ export const mockLesson: LessonDetail = {
     '## Worked example',
     '',
     'Find the area of a circle of radius $5$ cm. Give your answer to 3 significant figures.',
+    '',
+    `![A circle of radius 5 cm](lesson-image:${MOCK_PICTURE_NAME})`,
     '',
     '1. Write the formula: $A = \\pi r^2$.',
     '2. Substitute: $A = \\pi \\times 5^2 = 25\\pi$.',

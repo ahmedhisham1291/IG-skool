@@ -4,19 +4,11 @@
 // admin, parses its input again, and writes through RLS with the caller's session; database
 // triggers record every change in audit_log (docs/adr/0012).
 
-import { isAppError } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
 
-import { getCurrentStaff } from '@/features/access';
-import { createSupabaseServerClient, type ServerSupabase } from '@/lib/supabase/server';
+import type { ServerSupabase } from '@/lib/supabase/server';
 import { nextPosition, positionUpdates, sameMembers } from '../model/order';
-import {
-  done,
-  failed,
-  failureFrom,
-  type ContentFailure,
-  type ContentResult,
-} from '../model/result';
+import { done, failed, failureFrom, type ContentResult } from '../model/result';
 import {
   createSchema,
   publishSchema,
@@ -32,20 +24,9 @@ import {
   type SaveLessonInput,
 } from '../model/schemas';
 
+import { editorSession } from './session';
+
 const CONTENT_PATH = '/admin/content';
-
-type Session = { ok: true; supabase: ServerSupabase } | { ok: false; failure: ContentFailure };
-
-/** An editor's or admin's Supabase client, or a refusal. */
-async function editorSession(): Promise<Session> {
-  try {
-    const staff = await getCurrentStaff();
-    if (!staff || (staff.role !== 'editor' && staff.role !== 'admin')) return failed('forbidden');
-    return { ok: true, supabase: await createSupabaseServerClient() };
-  } catch (error) {
-    return failed(isAppError(error) ? error.code : 'internal');
-  }
-}
 
 function refreshContent() {
   revalidatePath(CONTENT_PATH, 'layout');

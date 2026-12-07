@@ -12,7 +12,9 @@ import {
   mockContentChange,
   mockContentCreate,
   mockSaveLesson,
+  mockSignLessonImages,
   mockSignOut,
+  mockUploadLessonImage,
 } from '../api/mock-actions';
 import { mockLesson, mockSubjects, mockSubjectTree } from '../model/mock-content';
 import { mockUsers } from '../model/mock-data';
@@ -26,6 +28,8 @@ const actions = {
   reorder: mockContentChange,
   remove: mockContentChange,
   saveLesson: mockSaveLesson,
+  uploadLessonImage: mockUploadLessonImage,
+  signLessonImages: mockSignLessonImages,
 };
 
 function Body({ state }: { state: ContentState }) {
@@ -47,7 +51,7 @@ function Body({ state }: { state: ContentState }) {
         />
       );
     case 'preview':
-      return <LessonPreviewScreen lesson={mockLesson} />;
+      return <LessonPreviewScreen lesson={mockLesson} signPictures={mockSignLessonImages} />;
   }
 }
 

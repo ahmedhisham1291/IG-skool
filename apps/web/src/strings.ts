@@ -414,6 +414,14 @@ export const strings = {
       unsaved: 'You have unsaved changes.',
       leaveWarning: 'You have unsaved changes. Leave without saving?',
       characters: (n: number) => `${n.toLocaleString('en-GB')} characters`,
+      addPicture: 'Add picture',
+      addingPicture: 'Adding picture',
+      pictureAdded: 'Picture added at the end of the notes. Move its line where it belongs.',
+      pictureFailed: 'Add a PNG, JPEG or WebP picture of at most 2 MB.',
+      pictureHint:
+        'Pictures sit on a line of their own. Change the words in the square brackets to describe each one.',
+      pictureMissing: (description: string) =>
+        description ? `Picture not found: ${description}` : 'Picture not found',
     },
     video: {
       title: 'Video',
