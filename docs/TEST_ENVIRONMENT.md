@@ -1,0 +1,35 @@
+# Test environment
+
+One hosted Supabase project (`ig-skool-test`, free plan, Frankfurt) with the schema, the Edge Functions and the demo lessons; the web panel on Vercel; the iPhone app through TestFlight. Mux, Twilio, Resend, Sentry and Turnstile stay off: the second step is the authenticator app, lessons have no video yet.
+
+No project value lives in this repository. The project address and the publishable key are in the Supabase dashboard (Project Settings, API Keys); they are public by design and end up in the app and the panel.
+
+## What does what
+
+- `.github/workflows/test-environment.yml`, started by hand (Actions, "Test environment", Run workflow), runs `scripts/test-env/configure.sh` with the repository secret `SUPABASE_ACCESS_TOKEN`. It finds the project named `ig-skool-test` (or the repository variable `SUPABASE_TEST_PROJECT_REF`) and, each step only when needed:
+  1. applies the migrations (`supabase db push`; the CLI signs in with a temporary role, or with the optional secret `SUPABASE_DB_PASSWORD`);
+  2. copies `packages/shared` next to the functions and deploys every function (`verify_jwt` from `config.jsonc`);
+  3. makes `SECOND_STEP_KEY` and `CRON_SECRET` with `openssl` on the runner, sets them as function secrets and puts the cron secret and the project address in Vault; nobody sees the values;
+  4. sets the auth settings: site URL and redirect URLs from `panel_url`, the email templates of `supabase/templates/`, codes valid 10 minutes, passwords of 10 characters or more, Supabase MFA off;
+  5. loads the demo lessons of `supabase/seed.sql` (the content part only: the seed's demo users have a published password and are never loaded);
+  6. with `admin_email`, sends that address an invitation and gives the account the admin role. The account has no password until its owner sets one from the invitation.
+- `scripts/test-env/iphone-testflight.sh`, run on a Mac: installs the phone app's packages, signs in to Expo, creates the EAS project, sets the EAS variables of the `production` environment, then runs `eas build --platform ios --profile production --auto-submit`, which asks for the Apple sign-in, makes the certificates and the App Store Connect app, and sends the build to TestFlight. It reads the public values from `ig-skool-test.env` (`EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, optional `EXPO_PUBLIC_WEB_URL`), next to the script or in `~/Downloads/ig-skool-test/`.
+
+## The owner's steps, in order
+
+1. Phone. Supabase dashboard, your avatar, Access Tokens, "Generate new token", name `github test env`. Copy it.
+2. Phone browser (GitHub, desktop site). The repository, Settings, Secrets and variables, Actions, "New repository secret": name `SUPABASE_ACCESS_TOKEN`, paste the token.
+3. Phone. vercel.com, continue with GitHub, Add New, Project, import `ig-skool`. Root Directory `apps/web`. Environment variables: `NEXT_PUBLIC_SUPABASE_URL` (the project address) and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the publishable key, Supabase, Project Settings, API Keys). Deploy, and note the address (for example `https://ig-skool-xxxx.vercel.app`).
+4. Phone. GitHub, Actions, "Test environment", "Run workflow": `panel_url` the Vercel address, `admin_email` the email you sign in to Supabase with. Wait for the green tick (about 5 minutes).
+5. The invitation email: open the link, set your password on the panel, sign in, and add an authenticator app (scan the code). You are the admin.
+6. Mac, Terminal: `bash ~/Downloads/ig-skool-test/iphone-testflight.sh`. Sign in to Expo and to Apple when asked (the Apple code comes to your iPhone), enter the panel address, answer yes to creating certificates and the App Store Connect key. The cloud build takes 20 to 60 minutes on the free plan.
+7. Phone. When the email "is ready to test" arrives: App Store Connect, IG Skool, TestFlight, Internal Testing, add yourself to a group if you are not there. Install TestFlight from the App Store, then IG Skool from TestFlight.
+8. A parent to try the app with: Supabase, Authentication, Users, "Add user", "Create new user", another address of yours (for example `you+parent@gmail.com`), a password, "Auto Confirm User" on. Sign in with it in the app, add the authenticator app, add a child, and use "Code for a new device" for the child's sign-in.
+
+## Limits of the test environment
+
+- Supabase's built-in email sends only to the members of the Supabase organisation, about two emails an hour. That is why the admin email is your Supabase email and the parent is created in the dashboard. Sign-up from the app needs Resend (SETUP.md).
+- No video (Mux), so no lesson reaches "complete"; notes, quizzes and exams work. No WhatsApp codes, no push (needs `EXPO_ACCESS_TOKEN` and the APNs key), no Sentry, no CAPTCHA (the `/captcha` page is not used while `EXPO_PUBLIC_TURNSTILE_SITE_KEY` is empty). `/privacy` and `/terms` open the drafts on the Vercel panel; without a panel address the links are hidden.
+- Leaked password protection, session time boxes and the password hook need paid plans; they are off here.
+- A free project pauses after a week without use: Supabase dashboard, "Restore project".
+- Run the workflow again after new work lands on `main`; it is safe to repeat. Run the Mac script again for a new build (native changes) or use `eas update --channel production` for JavaScript-only changes.

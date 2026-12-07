@@ -29,6 +29,8 @@ Also choose the final app name and bundle identifier (`APP_NAME`, `APP_BUNDLE_ID
 
 The full path to the stores, in order, with the time each step takes, is in [`RELEASE.md`](RELEASE.md).
 
+A hosted test environment (one free Supabase project, the panel on Vercel, the iPhone app on TestFlight) and the owner's steps for it are in [`TEST_ENVIRONMENT.md`](TEST_ENVIRONMENT.md): it needs the repository secret `SUPABASE_ACCESS_TOKEN`.
+
 ## Sign-in settings (W03)
 
 `supabase/config.jsonc` holds the auth settings for the local stack and CI. On the hosted project, set the same in the dashboard (Authentication) or with `supabase config push`, and then:
