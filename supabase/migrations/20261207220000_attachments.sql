@@ -15,7 +15,8 @@ alter table public.attachments
   ),
   add column size_bytes integer check (size_bytes is null or size_bytes between 1 and 20971520),
   add constraint attachments_file_details check (
-    (kind = 'file') = (file_name is not null and content_type is not null and size_bytes is not null)
+    (kind = 'file' and file_name is not null and content_type is not null and size_bytes is not null)
+    or (kind = 'link' and file_name is null and content_type is null and size_bytes is null)
   ),
   add constraint attachments_path_in_lesson check (
     storage_path is null or storage_path like lesson_id::text || '/%'
