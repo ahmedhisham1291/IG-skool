@@ -13,6 +13,7 @@ import {
   useStartAttempt,
   type StartedAttempt,
 } from '../hooks/useAttempts';
+import { QuestionImagesProvider } from '../hooks/useQuestionImages';
 import { useExamPlayer, type SubmitPhase } from '../hooks/useExamPlayer';
 import type { SavedExam } from '../model/exam';
 import { leave } from '../hooks/useLeave';
@@ -74,27 +75,29 @@ function ExamSession({ data, saved }: { data: StartedAttempt; saved: SavedExam |
     );
   }
   return (
-    <ExamView
-      title={data.attempt.title}
-      questions={e.questions}
-      state={e.state}
-      draft={e.draft}
-      leftMs={e.leftMs}
-      totalMs={e.totalMs}
-      keyboard={e.keyboard}
-      sheet={e.sheet}
-      onSheet={e.setSheet}
-      onKeyboard={e.setKeyboard}
-      onSelect={e.onSelect}
-      onChangeText={e.onChangeText}
-      onKey={e.onKey}
-      onToggleFlag={e.toggleFlag}
-      onGo={e.go}
-      onNext={e.next}
-      onPrevious={e.previous}
-      onSubmit={e.send}
-      onClose={leave}
-    />
+    <QuestionImagesProvider attemptId={data.attempt.id} questions={data.questions}>
+      <ExamView
+        title={data.attempt.title}
+        questions={e.questions}
+        state={e.state}
+        draft={e.draft}
+        leftMs={e.leftMs}
+        totalMs={e.totalMs}
+        keyboard={e.keyboard}
+        sheet={e.sheet}
+        onSheet={e.setSheet}
+        onKeyboard={e.setKeyboard}
+        onSelect={e.onSelect}
+        onChangeText={e.onChangeText}
+        onKey={e.onKey}
+        onToggleFlag={e.toggleFlag}
+        onGo={e.go}
+        onNext={e.next}
+        onPrevious={e.previous}
+        onSubmit={e.send}
+        onClose={leave}
+      />
+    </QuestionImagesProvider>
   );
 }
 

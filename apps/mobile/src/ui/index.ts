@@ -23,6 +23,7 @@ export {
   type PasswordInputProps,
   type StrengthLevel,
 } from './components/PasswordInput';
+export { RemoteImage, type RemoteImageProps } from './components/RemoteImage';
 export { Row, type RowProps } from './components/Row';
 export { Screen, type ScreenProps } from './components/Screen';
 export { Segmented, type SegmentedOption, type SegmentedProps } from './components/Segmented';
@@ -34,3 +35,4 @@ export { Text, type TextProps } from './components/Text';
 export { ToastHost, toast, useToastStore, type ToastTone } from './components/Toast';
 export type { GalleryEntry } from './gallery/types';
 export { kitGallery } from './gallery/kit';
+export { samplePictureUri } from './gallery/samplePicture.generated';

@@ -2,13 +2,23 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { MathView, Text, space } from '@/ui';
+import { MathView, RemoteImage, Text, space } from '@/ui';
+import { useQuestionPicture } from '../hooks/useQuestionImages';
 import type { AttemptQuestion } from '../model/types';
 
 const words = strings.assessments;
 
 export interface QuestionBodyProps {
-  question: Pick<AttemptQuestion, 'stem_md' | 'marks' | 'calculator'>;
+  question: Pick<
+    AttemptQuestion,
+    | 'question_id'
+    | 'stem_md'
+    | 'marks'
+    | 'calculator'
+    | 'image_path'
+    | 'image_url'
+    | 'image_expires_at'
+  >;
   number: number;
   total: number;
   /** Next to the number: the flag of an exam question. */
@@ -17,6 +27,7 @@ export interface QuestionBodyProps {
 }
 
 export function QuestionBody({ question, number, total, aside, children }: QuestionBodyProps) {
+  const picture = useQuestionPicture(question);
   return (
     <View style={styles.wrap}>
       <View style={styles.meta}>
@@ -31,6 +42,15 @@ export function QuestionBody({ question, number, total, aside, children }: Quest
         {aside}
       </View>
       <MathView content={question.stem_md} testID="question-stem" />
+      {picture ? (
+        <RemoteImage
+          uri={picture.uri}
+          failed={picture.failed}
+          onRefresh={picture.onRefresh}
+          description={words.pictureOf(number)}
+          testID="question-picture"
+        />
+      ) : null}
       {children}
     </View>
   );

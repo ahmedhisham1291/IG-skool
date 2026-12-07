@@ -12,6 +12,7 @@ import { QuestionBody } from '../components/QuestionBody';
 import { SolutionCard, VerdictLine } from '../components/SolutionCard';
 import { leave } from '../hooks/useLeave';
 import { useStartAttempt } from '../hooks/useAttempts';
+import { QuestionImagesProvider } from '../hooks/useQuestionImages';
 import { useQuizPlayer } from '../hooks/useQuizPlayer';
 import { draftChoice, draftText, isAnswered, type Draft } from '../model/answers';
 import type { KeypadKey } from '../model/keypad';
@@ -145,27 +146,29 @@ function QuizSession({ data }: { data: StartAttemptResponse }) {
   const q = useQuizPlayer(data);
   if (!q.question) return <QuizEmptyView onClose={leave} />;
   return (
-    <QuizView
-      title={data.attempt.title}
-      question={q.question}
-      number={q.number}
-      total={q.total}
-      answered={q.answered}
-      draft={q.draft}
-      result={q.result}
-      keyboard={q.keyboard}
-      onSelect={q.onSelect}
-      onChangeText={q.onChangeText}
-      onKey={q.onKey}
-      onKeyboard={q.setKeyboard}
-      onCheck={q.check}
-      checking={q.checking}
-      error={q.error}
-      isLast={q.isLast}
-      onNext={q.next}
-      onFinish={q.finish}
-      onClose={leave}
-    />
+    <QuestionImagesProvider attemptId={data.attempt.id} questions={data.questions}>
+      <QuizView
+        title={data.attempt.title}
+        question={q.question}
+        number={q.number}
+        total={q.total}
+        answered={q.answered}
+        draft={q.draft}
+        result={q.result}
+        keyboard={q.keyboard}
+        onSelect={q.onSelect}
+        onChangeText={q.onChangeText}
+        onKey={q.onKey}
+        onKeyboard={q.setKeyboard}
+        onCheck={q.check}
+        checking={q.checking}
+        error={q.error}
+        isLast={q.isLast}
+        onNext={q.next}
+        onFinish={q.finish}
+        onClose={leave}
+      />
+    </QuestionImagesProvider>
   );
 }
 

@@ -48,6 +48,11 @@ export const strings = {
       body: 'Something went wrong on our side. Try again in a moment.',
       retry: 'Retry',
     },
+    picture: {
+      label: (description: string) => (description ? `Picture: ${description}` : 'Picture'),
+      failed: 'This picture did not load.',
+      retry: 'Load the picture again',
+    },
   },
   boundary: {
     title: 'Something went wrong',
@@ -228,6 +233,7 @@ export const strings = {
     kidSignOutBody: "You'll need a new code from your parent to sign in again.",
   },
   assessments: {
+    pictureOf: (n: number) => `The picture for question ${n}`,
     close: 'Close',
     questionOf: (n: number, total: number) => `Question ${n} of ${total}`,
     /** "2 marks, no calculator": plain words, not a chain of middle dots. */

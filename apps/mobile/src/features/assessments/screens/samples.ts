@@ -1,5 +1,6 @@
 // Mock content for the gallery and the tests. Made-up questions, no real people.
 import type { ExamIntro, MarkedAnswer, ReviewQuestion, AttemptQuestion } from '../model/types';
+import { samplePictureUri } from '@/ui';
 import type { ResultSummary } from '../model/results';
 
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -19,6 +20,8 @@ export const SAMPLE_QUESTIONS: AttemptQuestion[] = [
     marks: 1,
     calculator: false,
     image_path: null,
+    image_url: null,
+    image_expires_at: null,
   },
   {
     question_id: id(2),
@@ -28,7 +31,9 @@ export const SAMPLE_QUESTIONS: AttemptQuestion[] = [
     options: null,
     marks: 2,
     calculator: false,
-    image_path: null,
+    image_path: '00000000-0000-4000-8000-000000000002.png',
+    image_url: samplePictureUri,
+    image_expires_at: '2026-12-06T18:10:00.000Z',
   },
   {
     question_id: id(3),
@@ -39,6 +44,8 @@ export const SAMPLE_QUESTIONS: AttemptQuestion[] = [
     marks: 2,
     calculator: false,
     image_path: null,
+    image_url: null,
+    image_expires_at: null,
   },
   {
     question_id: id(4),
@@ -54,6 +61,8 @@ export const SAMPLE_QUESTIONS: AttemptQuestion[] = [
     marks: 1,
     calculator: true,
     image_path: null,
+    image_url: null,
+    image_expires_at: null,
   },
 ];
 
