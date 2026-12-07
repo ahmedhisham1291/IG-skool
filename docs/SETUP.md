@@ -85,7 +85,7 @@ Do these in order. Until each is done, the part it switches stays off and everyt
 
 ## Kid sign-in by code (W27)
 
-Kids have no password; they sign in with the 8-digit code from the parent's app (docs/adr/0023-kid-sign-in-by-code.md). No new secret is needed.
+Kids have no password; they sign in with the 8-digit code from the parent's app (docs/adr/0024-kid-sign-in-by-code.md). No new secret is needed.
 
 1. Auth rate limit for token verifications (Authentication, Rate Limits): every kid sign-in is one verification made by `kid-sign-in`, so they all count against the functions' address. The default (30 per 5 minutes per address) would throttle sign-ins at a busy hour: raise it to the largest value the dashboard allows. Our own limits stay in front (60 calls and 20 wrong codes an hour per client address, 5 wrong codes in 15 minutes per device).
 2. Deploy `kid-sign-in` without the gateway's JWT check: `supabase functions deploy kid-sign-in --no-verify-jwt` (config.jsonc sets `verify_jwt: false` for it). It checks Turnstile with the `TURNSTILE_SECRET_KEY` secret of W24 when that is set.

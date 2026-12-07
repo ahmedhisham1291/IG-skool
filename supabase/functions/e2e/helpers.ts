@@ -304,6 +304,17 @@ export function wrongKidCode(code: string): string {
 }
 
 /**
+ * A client address for one call. Every test call comes from the runner's one address, so the
+ * suite would share kid-sign-in's per-address limits; the local stack has no Cloudflare, so the
+ * test sets `cf-connecting-ip` itself, as Cloudflare does for every real client. The per-device
+ * limit, which these tests prove, does not depend on it.
+ */
+function testAddress(): string {
+  const n = crypto.getRandomValues(new Uint8Array(2));
+  return `198.18.${n[0]}.${n[1]}`;
+}
+
+/**
  * Signs a kid in with a code only, as the phone app does: kid-sign-in with the publishable key
  * and the Turnstile pass, then the session is set on a fresh client.
  */
@@ -313,7 +324,12 @@ export async function kidCodeSignIn(
 ): Promise<{ answer: FnAnswer; client: SupabaseClient }> {
   const res = await fetch(`${URL}/functions/v1/kid-sign-in`, {
     method: 'POST',
-    headers: { apikey: ANON, authorization: `Bearer ${ANON}`, 'content-type': 'application/json' },
+    headers: {
+      apikey: ANON,
+      authorization: `Bearer ${ANON}`,
+      'content-type': 'application/json',
+      'cf-connecting-ip': testAddress(),
+    },
     body: JSON.stringify({
       code,
       device_id: deviceId,

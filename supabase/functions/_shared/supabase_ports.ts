@@ -116,6 +116,13 @@ export class SupabaseStore implements Store {
     return Number(check(res, 'rate_limit_count') ?? 0);
   }
 
+  async releaseRateLimit(key: string, windowS: number): Promise<void> {
+    check(
+      await this.db.rpc('release_rate_limit', { p_key: key, p_window_s: windowS }),
+      'release_rate_limit',
+    );
+  }
+
   async audit(entry: AuditEntry): Promise<void> {
     check(
       await this.db.from('audit_log').insert({ ...entry, data: entry.data ?? {} }),

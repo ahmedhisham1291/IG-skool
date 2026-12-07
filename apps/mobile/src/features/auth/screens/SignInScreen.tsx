@@ -50,7 +50,7 @@ interface FormSlots {
   captchaReady?: boolean;
 }
 
-/** The student sign-in: one code from a parent, nothing else (adr 0023). */
+/** The student sign-in: one code from a parent, nothing else (adr 0024). */
 function KidForm({
   onSubmit,
   submitting,

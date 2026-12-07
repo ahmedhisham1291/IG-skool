@@ -13,7 +13,7 @@ function matches(schema: z.ZodType, message: string) {
 const firstName = z.string().trim().pipe(matches(firstNameSchema, v.firstName));
 const username = z.string().trim().toLowerCase().pipe(matches(usernameSchema, v.username));
 
-/** A child has a first name and a username, and no password (adr 0023). */
+/** A child has a first name and a username, and no password (adr 0024). */
 export const addKidSchema = z.object({ firstName, username });
 export type AddKidValues = z.infer<typeof addKidSchema>;
 

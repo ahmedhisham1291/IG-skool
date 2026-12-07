@@ -1,5 +1,5 @@
 // create-kid: a parent adds a kid account, with no password: the kid signs in with a one-time
-// code from the parent (adr 0023). The parent's acceptance of the guardian consent text is
+// code from the parent (adr 0024). The parent's acceptance of the guardian consent text is
 // stored in `consents`, linked to the new kid; without it no kid is made.
 import { AppError, MAX_KIDS_PER_FAMILY, kidAuthEmail } from '@ig-skool/shared';
 import type { z } from 'zod';

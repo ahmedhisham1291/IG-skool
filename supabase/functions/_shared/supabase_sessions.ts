@@ -1,4 +1,4 @@
-// Creates a kid's session from the server (kid-sign-in, adr 0023): the service role makes a
+// Creates a kid's session from the server (kid-sign-in, adr 0024): the service role makes a
 // magic-link token for the kid's internal address, which is never emailed, and a second client
 // with the publishable key exchanges its hash for a session at once, inside the function. The
 // service role key never leaves the function, and the token is never logged.

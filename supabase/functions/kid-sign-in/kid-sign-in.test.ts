@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { deviceKey } from '../_shared/codes.ts';
 import { advance, call, IDS, setup, type TestEnv } from '../_shared/testing/fakes.ts';
 import { callPublic } from '../_shared/testing/fake_sessions.ts';
 import { spec as deviceCode } from '../device-code/logic.ts';
@@ -44,7 +45,7 @@ Deno.test('kid-sign-in: the code alone signs the kid in and registers the device
   });
   assert.deepEqual(env.world.kidSessions.get(IDS.kid2), {
     kid_id: IDS.kid2,
-    device_id: DEVICE,
+    device_id: await deviceKey(DEVICE),
     session_id: made.session.sessionId,
     started_at: env.world.clock.toISOString(),
   });
@@ -66,7 +67,7 @@ Deno.test('kid-sign-in: a second device with a new code signs the first one out'
   const res = await signIn(env, { code: await codeFor(env), device_id: OTHER_DEVICE });
   assert.equal(res.status, 200);
   const second = env.sessions.created[1]!.session.sessionId;
-  assert.equal(env.world.kidSessions.get(IDS.kid2)?.device_id, OTHER_DEVICE);
+  assert.equal(env.world.kidSessions.get(IDS.kid2)?.device_id, await deviceKey(OTHER_DEVICE));
   assert.deepEqual(env.world.revoked.at(-1), { userId: IDS.kid2, keep: second });
 });
 
@@ -170,6 +171,30 @@ Deno.test('kid-sign-in: 5 wrong codes in 15 minutes per device id', async () => 
   assert.equal(env.sessions.created.length, 0, 'not even the right code while blocked');
   const other = await signIn(env, { code, device_id: OTHER_DEVICE }, '198.51.100.99');
   assert.equal(other.status, 200);
+});
+
+Deno.test('kid-sign-in: guesses sent at once cannot pass the device limit', async () => {
+  const env = setup();
+  const code = await codeFor(env);
+  const answers = await Promise.all(
+    Array.from({ length: 10 }, (_, i) =>
+      signIn(env, { code: wrong(code), device_id: DEVICE }, `198.51.100.${i + 1}`),
+    ),
+  );
+  const codes = answers.map((a) => a.body.error?.code);
+  assert.equal(codes.filter((c) => c === 'code_invalid').length, 5, codes.join());
+  assert.equal(codes.filter((c) => c === 'rate_limited').length, 5, codes.join());
+});
+
+Deno.test('kid-sign-in: a code that works gives its claimed slots back', async () => {
+  const env = setup();
+  const code = await codeFor(env);
+  await signIn(env, { code: wrong(code), device_id: DEVICE });
+  assert.equal((await signIn(env, { code, device_id: DEVICE })).status, 200);
+  const device = await deviceKey(DEVICE);
+  assert.equal(env.world.rateCounts.get(`kid-code-wrong:device:${device}:900`), 1);
+  assert.equal(env.world.rateCounts.get('kid-code-wrong:addr:203.0.113.7:3600'), 1);
+  assert.ok(![...env.world.rateCounts.keys()].some((k) => k.includes(DEVICE)), 'no raw device id');
 });
 
 Deno.test('kid-sign-in: 20 wrong codes an hour per client address', async () => {

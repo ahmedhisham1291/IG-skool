@@ -78,6 +78,8 @@ export interface Store {
   rateLimit(key: string, max: number, windowS: number): Promise<boolean>;
   /** rate_limit_count(): the count of a rateLimit key in its current window, not counting. */
   rateLimitCount(key: string, windowS: number): Promise<number>;
+  /** release_rate_limit(): gives back one call of a rateLimit key in its current window. */
+  releaseRateLimit(key: string, windowS: number): Promise<void>;
   audit(entry: AuditEntry): Promise<void>;
   /** True while the session is live in auth.sessions (not signed out, revoked or timed out). */
   sessionActive(userId: string, sessionId: string): Promise<boolean>;
@@ -94,7 +96,7 @@ export interface Factor {
   phone: string | null;
 }
 
-/** A confirmed user without a password: kids never have one (adr 0023). */
+/** A confirmed user without a password: kids never have one (adr 0024). */
 export interface NewAuthUser {
   email: string;
   appMetadata: Record<string, string>;

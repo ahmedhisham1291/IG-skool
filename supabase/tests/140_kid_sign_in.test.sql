@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(35);
+select plan(38);
 
 select tests.make_world();
 
@@ -34,6 +34,18 @@ select ok(
   not has_function_privilege('authenticated', 'public.guard_kid_auth_user()', 'execute'),
   'nobody calls the auth user guard directly'
 );
+select ok(
+  not has_function_privilege('authenticated', 'public.release_rate_limit(text, integer)', 'execute')
+  and not has_function_privilege('anon', 'public.release_rate_limit(text, integer)', 'execute')
+  and has_function_privilege('service_role', 'public.release_rate_limit(text, integer)', 'execute'),
+  'only the functions give a limit slot back'
+);
+select is(
+  array(select public.check_rate_limit('w27-test', 2, 900) from generate_series(1, 3)),
+  array[true, true, false], 'claims made one by one stop at the limit'
+);
+select public.release_rate_limit('w27-test', 900);
+select is(public.rate_limit_count('w27-test', 900), 2, 'a slot of a code that worked is given back');
 select hasnt_column('public', 'device_codes', 'channel', 'device codes have no channel');
 select hasnt_column('public', 'device_codes', 'attempts', 'device codes have no per-code tries');
 select throws_ok(

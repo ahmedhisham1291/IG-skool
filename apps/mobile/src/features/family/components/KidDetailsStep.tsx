@@ -1,5 +1,5 @@
 // The second step of adding a child: first name and username. Kids have no password: they
-// sign in with a code from the parent's app (adr 0023).
+// sign in with a code from the parent's app (adr 0024).
 import { useEffect } from 'react';
 import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';

@@ -1,4 +1,4 @@
--- W27 kid sign-in by code (docs/adr/0023-kid-sign-in-by-code.md).
+-- W27 kid sign-in by code (docs/adr/0024-kid-sign-in-by-code.md).
 --
 -- A kid has no password. A parent makes a one-time code of 8 random digits for one child
 -- (device-code); the kid types only that code (kid-sign-in). The code is the only key, so the
@@ -11,6 +11,9 @@
 -- Live codes of the old design (6 digits, hash bound to the kid, WhatsApp channel) cannot be
 -- found by the new lookup: they are removed. They lasted 10 minutes at most.
 delete from public.device_codes;
+-- W20's per-code try counter goes with the column: kid-sign-in claims its tries from the
+-- per-device and per-address limits before the lookup instead (check_rate_limit()).
+drop function public.claim_device_code_try(uuid, integer);
 alter table public.device_codes
   drop constraint device_codes_hash_by_channel,
   drop column channel,
@@ -103,8 +106,8 @@ begin
 end;
 $$;
 
--- The count of a check_rate_limit() key in its current window, without counting a call: the
--- wrong-code limits of kid-sign-in are read before the lookup and counted only on a miss.
+-- The count of a check_rate_limit() key in its current window, without counting a call (the
+-- global warning of kid-sign-in logs once, at the first count above its line).
 create function public.rate_limit_count(p_key text, p_window_s integer)
 returns integer
 language sql
@@ -117,6 +120,22 @@ as $$
     where r.key = p_key
       and r.window_start = to_timestamp(floor(extract(epoch from now()) / p_window_s) * p_window_s)
   ), 0);
+$$;
+
+-- Gives back one call of a check_rate_limit() key in its current window. kid-sign-in claims a
+-- wrong-code slot before it looks a code up, so parallel guesses cannot pass the limit, and gives
+-- the slot back when the code worked.
+create function public.release_rate_limit(p_key text, p_window_s integer)
+returns void
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  update public.rate_limits r
+  set count = greatest(r.count - 1, 0)
+  where r.key = p_key
+    and r.window_start = to_timestamp(floor(extract(epoch from now()) / p_window_s) * p_window_s);
 $$;
 
 -- A kid never has a password, an email they chose, or a phone. -----------------------------------
@@ -211,6 +230,7 @@ revoke all on function
   public.find_kid_code(text),
   public.complete_kid_sign_in(uuid, uuid, text, uuid),
   public.rate_limit_count(text, integer),
+  public.release_rate_limit(text, integer),
   public.guard_kid_auth_user()
 from public, anon, authenticated;
 
@@ -218,5 +238,6 @@ grant execute on function
   public.issue_device_code(uuid, uuid, text),
   public.find_kid_code(text),
   public.complete_kid_sign_in(uuid, uuid, text, uuid),
-  public.rate_limit_count(text, integer)
+  public.rate_limit_count(text, integer),
+  public.release_rate_limit(text, integer)
 to service_role;

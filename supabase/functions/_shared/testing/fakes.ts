@@ -225,6 +225,10 @@ export class FakeWorld implements Store, AuthAdmin {
   rateLimitCount(key: string) {
     return Promise.resolve(this.rateCounts.get(key) ?? 0);
   }
+  releaseRateLimit(key: string) {
+    this.rateCounts.set(key, Math.max(0, (this.rateCounts.get(key) ?? 0) - 1));
+    return Promise.resolve();
+  }
   audit(entry: AuditEntry) {
     this.auditLog.push(entry);
     return Promise.resolve();
