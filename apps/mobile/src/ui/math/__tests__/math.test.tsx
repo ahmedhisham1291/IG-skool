@@ -86,8 +86,10 @@ describe('blocksToHtml', () => {
       expect(tag).not.toMatch(/\son[a-z]*=|javascript:|\s(href|src)=/i);
     }
     expect(html).not.toContain('<!--');
-    // What the content tried to write is still there, as visible text only.
-    expect(html.replace(/<[^>]*>/g, '')).not.toMatch(/<[a-z!/]/i);
+    // Every "<" in the output opens one of the tags checked above; the content's own are text.
+    expect((html.match(/</g) ?? []).length).toBe(tags.length);
+    expect(html).not.toMatch(/<script|<img|<a\s|<!--/i);
+    if (source.includes('<script')) expect(html).toContain('&lt;script');
   });
 
   it('renders maths with KaTeX and trust off', () => {
