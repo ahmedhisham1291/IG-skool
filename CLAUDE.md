@@ -8,23 +8,27 @@ Read this file first, then your work item in `docs/WORK_ITEMS.md`.
 
 - One work item = one branch `wNN-short-name` = one pull request into `main`.
 - Start only when the items you depend on are merged. `git fetch`, then branch from the latest `origin/main`.
-- Before merging: rebase on `origin/main` and make every CI check green. Never push to `main` directly, never force-push `main`, never skip or weaken a check to get green.
+- CI runs on every push to any branch. Get it green on your own branch first (`gh run list --branch <branch>`), and open the pull request only at the end, after a rebase on `origin/main` and a green run on that head. The code scan (CodeQL) then runs on the pull request; merge when it passes. Never push to `main` directly, never force-push `main`, never skip or weaken a check to get green.
 - GitHub's GraphQL API is closed in this workspace, so `gh pr ...` commands fail. Use REST instead:
   - open the pull request: `gh api repos/ahmedhisham1291/ig-skool/pulls -f title='...' -f head='<branch>' -f base='main' -f body='...'`
   - follow the checks: `gh run list --branch <branch>`, `gh run watch <run id>`, `gh run view <run id> --log-failed`, or `gh api repos/ahmedhisham1291/ig-skool/commits/<sha>/check-runs`
+  - read a failed job or a code-scan finding: `gh api repos/ahmedhisham1291/ig-skool/actions/jobs/<job id>/logs`, `gh api repos/ahmedhisham1291/ig-skool/check-runs/<id>/annotations`
   - merge when green: `gh api -X PUT repos/ahmedhisham1291/ig-skool/pulls/<number>/merge -f merge_method=squash`
   - leave the merged branch where it is: this workspace may not delete branches, and the owner removes them later
   - if the merge call answers 405 or 409, another item merged first: rebase on `origin/main`, wait for the checks and merge again
 - The clone is shallow. Fetch with `git fetch --depth=50 origin main` and push with `git -c push.negotiate=true push -u origin <branch>`. If git answers HTTP 429, wait 5 seconds and try again; other agents share the connection.
 - Docker does not run in this workspace, so the local Supabase stack is not available here. Write database and function tests so that they run in the CI `db` and `functions` jobs, and read the CI logs to fix them.
-- In the same pull request, update your row in `docs/STATUS.md`, and add anything a human must set up (accounts, keys, store settings) to `docs/SETUP.md`.
+- Do not edit `docs/STATUS.md`: the coordinator updates it from your report. In your pull request, add anything a human must set up (accounts, keys, store settings) to `docs/SETUP.md`.
 - Nobody is available to answer questions. When something is unclear, take the option closest to this file, note the choice in the pull request description, and continue.
 - When you are blocked by something only a human can do (an account, a key, a real device), build everything up to that line behind an environment variable, test it with a mock, record it in `docs/SETUP.md`, and finish the item.
 - This repository is public. Never commit secrets, keys, tokens or real personal data. Use `.env.example` files with empty values.
 - Do not create accounts, projects or paid resources anywhere. Do not change repository settings.
 - Check the current official docs of a library before you use it; versions move. Do not add a dependency for something small.
+- WebFetch asks the owner for permission for a URL that did not come from a WebSearch result, and nobody is there to answer. Search with WebSearch first and fetch only result URLs, or read the package's own files in `node_modules`.
+- Usage is limited. Work economically: read only the files you need, keep command output short with `tail` or `grep`, run the local checks before you push, and push in batches instead of one fix at a time.
+- Invented values in tests and mock data must not look like keys or passwords (use a spaced phrase): the secrets scan reads every commit. A log line carries an event name and an error code, never a raw response or error object.
 - Keep to the stack below. No third-party analytics or advertising SDKs: the users are children.
-- Several agents work at the same time, each in its own git worktree. Change only what your item needs. In shared files (`strings.ts`, route lists, `docs/STATUS.md`, `docs/SETUP.md`) make small edits next to related lines, and never reorder or reformat them.
+- Several agents work at the same time, each in its own git worktree. Change only what your item needs. In shared files (`strings.ts`, route lists, `docs/SETUP.md`) make small edits next to related lines, and never reorder or reformat them.
 
 ## Stack
 
@@ -156,5 +160,5 @@ The full specification is `docs/DESIGN.md`. Read it before any screen or compone
 - New tables come with RLS policies and pgTAP tests that prove who can and who cannot read and write.
 - New Edge Functions come with Deno tests, including the abuse cases of the security rules. New screens come with tests of their logic, a place in the gallery and a checked screenshot.
 - The architecture rules hold: no boundary violation, no data access in components, no rule written twice.
-- `docs/STATUS.md` is updated, and `docs/SETUP.md` when a human has something to set up.
+- `docs/SETUP.md` is updated when a human has something to set up.
 - The pull request description says what was built, which choices were made, how to test it, and what a human must still do.
