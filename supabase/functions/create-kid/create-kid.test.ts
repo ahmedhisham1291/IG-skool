@@ -26,7 +26,11 @@ Deno.test('create-kid: makes the kid, links it to the parent and stores the cons
     { username: kid.username, first_name: kid.first_name },
     { username: 'sara_k', first_name: 'Sara' },
   );
-  assert.equal(env.world.emails.get(kid.id), 'sara_k@kids.igskool.invalid');
+  assert.match(
+    env.world.emails.get(kid.id) ?? '',
+    /^kid-[0-9a-f]{32}@kids\.igskool\.invalid$/,
+    'random, not the username',
+  );
   assert.deepEqual(env.world.appMetadata.get(kid.id), {
     role: 'kid',
     username: 'sara_k',
@@ -80,7 +84,7 @@ Deno.test('create-kid: makes the auth user without a password, and refuses one',
   assert.equal(created.length, 0);
   assert.equal((await call(spec, env, 'parent1:aal2', body)).status, 200);
   assert.deepEqual(Object.keys(env.world.created[0] ?? {}).sort(), ['appMetadata', 'email']);
-  assert.equal(env.world.created[0]?.email, 'sara_k@kids.igskool.invalid');
+  assert.doesNotMatch(env.world.created[0]?.email ?? '', /sara_k/);
 });
 
 Deno.test('create-kid: refuses bad usernames and names', async () => {

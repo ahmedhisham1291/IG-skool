@@ -44,9 +44,17 @@ export function formatKidCode(value: string): string {
 /** Roles set-role may give. A kid is made only by create-kid. */
 export const ASSIGNABLE_ROLES = ['parent', 'teacher', 'editor', 'admin'] as const;
 
-/** The internal address of a kid's auth user. Never shown and never emailed. */
-export function kidAuthEmail(username: string): string {
-  return `${username}@kids.igskool.invalid`;
+/** The domain of kids' internal Auth addresses (`.invalid` never resolves). */
+export const KID_AUTH_DOMAIN = 'kids.igskool.invalid';
+
+/**
+ * The internal address of a kid's auth user, from 32 random hex digits that only the functions
+ * know: never the username, which is not secret, so Auth's public endpoints cannot name a kid
+ * (W29). Never shown and never emailed.
+ */
+export function kidAuthEmail(randomHex: string): string {
+  if (!/^[0-9a-f]{32}$/.test(randomHex)) throw new Error('kidAuthEmail: 32 hex digits');
+  return `kid-${randomHex}@${KID_AUTH_DOMAIN}`;
 }
 
 const ok = z.literal(true);

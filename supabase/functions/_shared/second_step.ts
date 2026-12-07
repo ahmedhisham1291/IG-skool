@@ -1,5 +1,6 @@
 // The rules every second-step function shares (adr 0026): which methods are offered, who may set
 // one up, the store-review switch, the send limits of WhatsApp codes and the lock on wrong codes.
+import { addressNetwork } from './client_address.ts';
 import { AppError } from '@ig-skool/shared';
 import { audit } from './audit.ts';
 import { timingSafeEqual } from './codes.ts';
@@ -12,7 +13,7 @@ export const ADULT_ROLES = ['parent', 'teacher', 'editor', 'admin'] as const;
 export const PENDING_MS = 10 * 60 * 1000;
 
 /** WhatsApp sends per number (CLAUDE.md), per user and per client address. */
-export const SEND_LIMITS: Record<'number' | 'user' | 'address', readonly Limit[]> = {
+export const SEND_LIMITS: Record<'number' | 'user' | 'address' | 'network', readonly Limit[]> = {
   number: [
     { max: 1, windowS: 60 },
     { max: 3, windowS: 15 * 60 },
@@ -25,6 +26,10 @@ export const SEND_LIMITS: Record<'number' | 'user' | 'address', readonly Limit[]
   address: [
     { max: 10, windowS: 15 * 60 },
     { max: 40, windowS: 24 * 60 * 60 },
+  ],
+  network: [
+    { max: 30, windowS: 15 * 60 },
+    { max: 120, windowS: 24 * 60 * 60 },
   ],
 };
 
@@ -85,6 +90,23 @@ export async function refuseWhileLocked(ctx: Ctx, method: StepMethod): Promise<v
   if (await ctx.steps.locked(ctx.caller.id, method)) throw new AppError('code_locked');
 }
 
+/** At most this many codes are checked per method and user in one lock period. */
+export const CHECKS_PER_LOCK = { max: 5, windowS: 600 } as const;
+const checkKey = (ctx: Ctx, method: StepMethod) => `step-check:${method}:${ctx.caller.id}`;
+
+/**
+ * Takes one check slot before a code is checked (W29, F-15): the lock counts wrong codes after
+ * their check, so codes sent at once were all checked before the lock fell. A right code gives
+ * its slot back in countTry.
+ */
+export async function claimCheck(ctx: Ctx, method: StepMethod): Promise<void> {
+  await refuseWhileLocked(ctx, method);
+  const { max, windowS } = CHECKS_PER_LOCK;
+  if (!(await ctx.store.rateLimit(checkKey(ctx, method), max, windowS))) {
+    throw new AppError('code_locked');
+  }
+}
+
 /**
  * Counts a checked code. A wrong code answers code_invalid (or `failure`); the 5th wrong one
  * locks the method for 10 minutes and signs this session out.
@@ -96,7 +118,10 @@ export async function countTry(
   failure: 'code_invalid' | 'code_expired' = 'code_invalid',
 ): Promise<void> {
   const result = await ctx.steps.tryCode(ctx.caller.id, method, valid);
-  if (result === 'ok') return;
+  if (result === 'ok') {
+    await ctx.store.releaseRateLimit(checkKey(ctx, method), CHECKS_PER_LOCK.windowS);
+    return;
+  }
   if (result === 'locked') {
     await ctx.steps.endSession(ctx.caller.id, ctx.caller.sessionId);
     throw new AppError('code_locked');
@@ -106,7 +131,7 @@ export async function countTry(
 
 /** Checks a WhatsApp code for `phone` (the stored one, never one from the request). */
 export async function checkWhatsappCode(ctx: Ctx, phone: string, code: string): Promise<void> {
-  await refuseWhileLocked(ctx, 'whatsapp');
+  await claimCheck(ctx, 'whatsapp');
   if (await isReviewAccount(ctx)) {
     const valid = timingSafeEqual(code, ctx.secondStep.review?.code ?? '');
     await audit(ctx.store, ctx.caller, 'two_step.review_code', 'profiles', ctx.caller.id, {
@@ -158,6 +183,11 @@ export async function sendWhatsappCode(
   await enforceRateLimit(ctx.store, `wa-send:number:${number}`, SEND_LIMITS.number);
   await enforceRateLimit(ctx.store, `wa-send:user:${ctx.caller.id}`, SEND_LIMITS.user);
   await enforceRateLimit(ctx.store, `wa-send:address:${ctx.clientAddress}`, SEND_LIMITS.address);
+  await enforceRateLimit(
+    ctx.store,
+    `wa-send:net:${addressNetwork(ctx.clientAddress)}`,
+    SEND_LIMITS.network,
+  );
   if (await isReviewAccount(ctx)) return;
   if (!ctx.codeSender) throw new AppError('not_configured');
   try {

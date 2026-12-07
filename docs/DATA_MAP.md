@@ -13,7 +13,7 @@ a first name**; everything else about a kid is learning data tied to an id.
 | Data | Where | Why | Kept | Who reads it |
 | --- | --- | --- | --- | --- |
 | Adult email, password hash, email confirmation | `auth.users` (Supabase Auth) | Sign-in, codes, weekly report | Until the account is deleted | Auth; admins through `admin_people()` (email only); never clients |
-| Kid internal address `<username>@kids.igskool.invalid` (no password: a trigger keeps it empty) | `auth.users` | Kid sign-in (Auth needs an address to make a session) | Until the kid is deleted | Nobody sees it; `admin_people()` hides it |
+| Kid internal address `kid-<32 random hex>@kids.igskool.invalid` (random since W29; no password: a trigger keeps it empty) | `auth.users` | Kid sign-in (Auth needs an address to make a session) | Until the kid is deleted | Nobody sees it; `admin_people()` hides it |
 | Apple or Google identity (provider id, email, name the provider sends) | `auth.identities` | Sign-in with Apple or Google | Until the account is deleted | Auth only |
 | WhatsApp number of an adult (verified, and one being set up) | `public.whatsapp_steps` (W28) | Second step | Verified: until removed, changed, reset by an admin or the account is deleted (cascade, also through `delete-family`). Pending: 10 minutes, cleared by the daily `prune_second_steps()` | Functions only (service role); shown only to its owner, masked (`+20 ••• ••• 4821`); sent to Twilio Verify |
 | Authenticator secret (AES-256-GCM under `SECOND_STEP_KEY`, bound to the user id) and the last step used | `public.totp_steps` (W28) | Second step | As above | Functions only (service role); the plain key is shown once at set-up |

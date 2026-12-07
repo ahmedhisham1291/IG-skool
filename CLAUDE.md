@@ -61,7 +61,7 @@ The aim: a feature can be added, changed or removed without touching the others,
 ## Product rules
 
 - Roles: `parent`, `kid`, `teacher`, `editor`, `admin`. A parent owns the family account and creates the kid accounts. Teachers are invited by an admin and see only the kids in their classes. An editor manages content but not people.
-- Kids have no password. A kid signs in by typing a one-time code that a parent makes for that child in the parent's account. `create-kid` makes the auth user with the internal address `<username>@kids.igskool.invalid`, which is never shown and never emailed, and with no password. A kid profile holds a username and a first name only; the username is the name shown over the video and in class lists.
+- Kids have no password. A kid signs in by typing a one-time code that a parent makes for that child in the parent's account. `create-kid` makes the auth user with the internal address `kid-<32 random hex>@kids.igskool.invalid` (never derived from the username, which is not secret), which is never shown and never emailed, and with no password. A kid profile holds a username and a first name only; the username is the name shown over the video and in class lists.
 - A kid account can be created only after the parent accepts the guardian consent text; the acceptance is stored in `consents`.
 - Content tree: subject, section, lesson. A lesson has one video, notes, one quiz and one exam. Maths is the first subject; adding a subject is data, not code.
 - Quiz: unlimited tries, feedback and worked solution after each answer. Exam: time limit and maximum attempts set per exam (defaults 20 minutes and 2 attempts), solutions after submission.

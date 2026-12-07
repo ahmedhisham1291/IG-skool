@@ -9,7 +9,7 @@ select tests.make_world();
 -- As the admin API does: insert without a role, then write app_metadata.
 insert into auth.users (instance_id, id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
 values ('00000000-0000-0000-0000-000000000000', '60000000-0000-4000-8000-000000000001', 'authenticated',
-  'authenticated', 'newkid@kids.igskool.invalid', '{"provider": "email"}', '{}', now(), now());
+  'authenticated', 'kid-60000000000040008000000000000001@kids.igskool.invalid', '{"provider": "email"}', '{}', now(), now());
 select is(
   (select role::text from public.profiles where id = '60000000-0000-4000-8000-000000000001'),
   'parent', 'before its app_metadata the user is a parent'

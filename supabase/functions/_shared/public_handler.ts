@@ -1,6 +1,7 @@
 // The frame of a function called without a session (kid-sign-in): the same method, size and
 // input checks and the same `{ data }` or `{ error: { code, message } }` answer as every
 // function, with the client's address in place of a caller. Its limits live in its logic.
+import { safeFailure } from './log_safe.ts';
 import type { z } from 'zod';
 import { AppError } from '@ig-skool/shared';
 import { clientAddress } from './client_address.ts';
@@ -33,8 +34,7 @@ export function createPublicHandler<S extends z.ZodType, O>(
       return json(200, { data });
     } catch (error) {
       if (!(error instanceof AppError)) {
-        const message = error instanceof Error ? error.message : String(error);
-        (deps?.log ?? console).error(`${spec.name}.failed`, { message });
+        (deps?.log ?? console).error(`${spec.name}.failed`, { ...safeFailure(error) });
       }
       return errorResponse(error);
     }

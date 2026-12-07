@@ -10,6 +10,7 @@
 // case it was. The code and the tokens are never logged.
 import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
+import { addressNetwork } from '../_shared/client_address.ts';
 import { deviceKey, kidCodeHash } from '../_shared/codes.ts';
 import type { Limit } from '../_shared/rate_limit.ts';
 import { enforceRateLimit } from '../_shared/rate_limit.ts';
@@ -24,6 +25,9 @@ export const KID_SIGN_IN_LIMITS = {
   wrongPerDevice: { max: 5, windowS: 15 * 60 },
   /** Wrong codes per client address. */
   wrongPerAddress: { max: 20, windowS: 3600 },
+  /** Calls and wrong codes per network (IPv6 /48, IPv4 /24): rotating addresses in one network. */
+  callsPerNetwork: { max: 300, windowS: 3600 },
+  wrongPerNetwork: { max: 100, windowS: 3600 },
   /** Wrong codes of everyone: above this, one warning is logged; nobody is locked out. */
   wrongGlobalWarning: { max: 500, windowS: 3600 },
 } as const satisfies Record<string, Limit>;
@@ -40,6 +44,10 @@ function wrongClaims(ctx: PublicCtx, device: string): Claim[] {
     {
       key: key(`kid-code-wrong:addr:${ctx.clientAddress}`, L.wrongPerAddress),
       limit: L.wrongPerAddress,
+    },
+    {
+      key: key(`kid-code-wrong:net:${addressNetwork(ctx.clientAddress)}`, L.wrongPerNetwork),
+      limit: L.wrongPerNetwork,
     },
   ];
 }
@@ -86,6 +94,9 @@ export const spec: PublicSpec<typeof input, z.infer<typeof output>> = {
     const { store } = ctx;
     await requireTurnstile(ctx, body.turnstile_token);
     await enforceRateLimit(store, `kid-sign-in:addr:${ctx.clientAddress}`, [L.calls]);
+    await enforceRateLimit(store, `kid-sign-in:net:${addressNetwork(ctx.clientAddress)}`, [
+      L.callsPerNetwork,
+    ]);
     const device = await deviceKey(body.device_id);
     const claims = wrongClaims(ctx, device);
     await claimWrongSlots(ctx, claims);

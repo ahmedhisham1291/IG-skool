@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { clientAddress, normalizeAddress } from './client_address.ts';
+import { addressNetwork, clientAddress, normalizeAddress } from './client_address.ts';
 
 const req = (headers: Record<string, string>) => new Request('http://localhost/fn', { headers });
 
@@ -26,4 +26,14 @@ Deno.test('client address: IPv6 is counted by its /64 prefix', () => {
   for (const bad of ['1:2:3', '1::2::3', '256.1.1.1', '2001:db8:1:2:3:4:5:6:7', '']) {
     assert.equal(normalizeAddress(bad), null, bad);
   }
+});
+
+Deno.test('client address: the wider network is the IPv6 /48 or the IPv4 /24', () => {
+  const a = clientAddress(req({ 'cf-connecting-ip': '2001:db8:aa:1::5' }));
+  const b = clientAddress(req({ 'cf-connecting-ip': '2001:db8:aa:ffff::9' }));
+  assert.notEqual(a, b, 'two /64s are two addresses');
+  assert.equal(addressNetwork(a), '2001:db8:aa::/48');
+  assert.equal(addressNetwork(b), addressNetwork(a), 'but one network');
+  assert.equal(addressNetwork('203.0.113.7'), '203.0.113.0/24');
+  assert.equal(addressNetwork('unknown'), 'unknown');
 });
