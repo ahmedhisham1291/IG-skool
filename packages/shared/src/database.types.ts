@@ -2500,6 +2500,14 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      reorder_content: {
+        Args: {
+          p_ids: string[];
+          p_kind: string;
+          p_parent?: string;
+        };
+        Returns: number;
+      };
       register_push_token: {
         Args: { p_platform: Database['public']['Enums']['push_platform']; p_token: string };
         Returns: undefined;

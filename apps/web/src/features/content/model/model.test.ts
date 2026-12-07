@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { formatDateTime, formatDuration } from './format';
-import { moveItem, nextPosition, positionUpdates, sameMembers } from './order';
+import { moveItem, nextPosition } from './order';
 import { failureFrom, failureMessage } from './result';
 import { createSchema, reorderSchema, saveLessonSchema, NOTES_MAX } from './schemas';
 import { slugify } from './slug';
@@ -22,29 +22,9 @@ describe('ordering', () => {
     expect(moveItem(['a', 'b'], -1, 0)).toEqual(['a', 'b']);
   });
 
-  it('updates only the rows whose position changes', () => {
-    const current = new Map([
-      ['a', 0],
-      ['b', 1],
-      ['c', 2],
-    ]);
-    expect(positionUpdates(['b', 'a', 'c'], current)).toEqual([
-      { id: 'b', position: 0 },
-      { id: 'a', position: 1 },
-    ]);
-    expect(positionUpdates(['a', 'b', 'c'], current)).toEqual([]);
-  });
-
   it('puts a new item at the end', () => {
     expect(nextPosition([])).toBe(0);
     expect(nextPosition([0, 4, 2])).toBe(5);
-  });
-
-  it('accepts a reorder only with the same rows, each once', () => {
-    expect(sameMembers(['b', 'a'], ['a', 'b'])).toBe(true);
-    expect(sameMembers(['a', 'a'], ['a', 'b'])).toBe(false);
-    expect(sameMembers(['a'], ['a', 'b'])).toBe(false);
-    expect(sameMembers(['a', 'c'], ['a', 'b'])).toBe(false);
   });
 });
 
