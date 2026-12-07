@@ -1,0 +1,130 @@
+// The save-progress heartbeat: every 10 seconds while the video plays, and on pause, when the
+// app goes to the background and when the lesson screen closes. Failed saves are not retried
+// on their own: the next save carries the whole total.
+import { toAppError, type SaveProgressRequest, type SaveProgressResponse } from '@ig-skool/shared';
+import { useQueryClient } from '@tanstack/react-query';
+import { useEffect, useRef } from 'react';
+import { AppState } from 'react-native';
+import { useCurrentUserId } from '@/features/auth';
+import { logger } from '@/lib/logger';
+import { haptics } from '@/ui';
+import { learnKeys } from '../api/keys';
+import { saveProgress } from '../api/video';
+import type { LessonDetail } from '../model/lesson';
+import {
+  HEARTBEAT_MS,
+  changedSince,
+  heartbeatBody,
+  startWatch,
+  tick,
+  type WatchState,
+} from '../model/watch';
+
+interface Subscription {
+  remove: () => void;
+}
+
+/** The part of expo-video's VideoPlayer the heartbeat reads. */
+export interface HeartbeatPlayer {
+  currentTime: number;
+  playing: boolean;
+  addListener(event: 'timeUpdate', fn: (e: { currentTime: number }) => void): Subscription;
+  addListener(event: 'playingChange', fn: (e: { isPlaying: boolean }) => void): Subscription;
+}
+
+export interface HeartbeatOptions {
+  lessonId: string;
+  savedWatchedS: number;
+  durationS: number | null;
+  /** Off until the video has a source. */
+  enabled: boolean;
+  /** For tests. */
+  save?: (body: SaveProgressRequest) => Promise<SaveProgressResponse>;
+}
+
+function useApplySaved(lessonId: string) {
+  const queryClient = useQueryClient();
+  const kidId = useCurrentUserId() ?? '';
+  return (answer: SaveProgressResponse) => {
+    const key = learnKeys.lesson(kidId, lessonId);
+    const before = queryClient.getQueryData<LessonDetail>(key);
+    queryClient.setQueryData<LessonDetail>(key, (d) =>
+      d
+        ? {
+            ...d,
+            watchedS: answer.watched_s,
+            watchedPct: answer.watched_pct,
+            lastPositionS: answer.last_position_s,
+            completedAt: answer.completed_at,
+          }
+        : d,
+    );
+    if (before && !before.completedAt && answer.completed_at) haptics.success();
+    void queryClient.invalidateQueries({ queryKey: learnKeys.outline(kidId) });
+  };
+}
+
+export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions) {
+  const { lessonId, savedWatchedS, durationS, enabled, save = saveProgress } = options;
+  const apply = useApplySaved(lessonId);
+  const watch = useRef<WatchState>(startWatch(savedWatchedS));
+  const lastSent = useRef<SaveProgressRequest | null>(null);
+  const latest = useRef({ apply, save, durationS });
+  useEffect(() => {
+    latest.current = { apply, save, durationS };
+  });
+
+  useEffect(() => {
+    if (!enabled) return;
+    const flush = () => {
+      const body = heartbeatBody(
+        lessonId,
+        watch.current,
+        player.currentTime,
+        latest.current.durationS,
+      );
+      if (!changedSince(lastSent.current, body)) return;
+      lastSent.current = body;
+      latest.current
+        .save(body)
+        .then((answer) => latest.current.apply(answer))
+        .catch((error: unknown) => {
+          const reason = toAppError(error).code;
+          if (reason !== 'network') logger.error('progress save failed', { reason });
+        });
+    };
+
+    let timer: ReturnType<typeof setInterval> | null = null;
+    const stopTimer = () => {
+      if (timer) clearInterval(timer);
+      timer = null;
+    };
+    const startTimer = () => {
+      stopTimer();
+      timer = setInterval(flush, HEARTBEAT_MS);
+    };
+
+    const subs = [
+      player.addListener('timeUpdate', (e) => {
+        watch.current = tick(watch.current, e.currentTime, Date.now(), player.playing);
+      }),
+      player.addListener('playingChange', (e) => {
+        watch.current = tick(watch.current, player.currentTime, Date.now(), false);
+        if (e.isPlaying) startTimer();
+        else {
+          stopTimer();
+          flush();
+        }
+      }),
+      AppState.addEventListener('change', (state) => {
+        if (state !== 'active') flush();
+      }),
+    ];
+    if (player.playing) startTimer();
+    return () => {
+      stopTimer();
+      subs.forEach((s) => s.remove());
+      flush();
+    };
+  }, [enabled, lessonId, player]);
+}

@@ -38,3 +38,22 @@ jest.mock('react-native-webview', () => {
   const { View } = jest.requireActual<typeof import('react-native')>('react-native');
   return { WebView: (props: object) => createElement(View, { testID: 'webview', ...props }) };
 });
+
+// expo-video has no native player in Jest: a still player that records what it is asked.
+jest.mock('expo-video', () => {
+  const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+  const player = {
+    currentTime: 0,
+    playing: false,
+    playbackRate: 1,
+    subtitleTrack: null,
+    addListener: () => ({ remove: () => undefined }),
+    replaceAsync: async () => undefined,
+    play: () => undefined,
+    pause: () => undefined,
+  };
+  return {
+    useVideoPlayer: () => player,
+    VideoView: View,
+  };
+});

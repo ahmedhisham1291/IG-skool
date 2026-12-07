@@ -1,0 +1,129 @@
+// Mock data for the gallery and the tests. Invented ids and names only.
+import type { LessonProgressRow, SectionProgressRow, SubjectProgressRow } from '@ig-skool/shared';
+import type { LessonDetail } from './lesson';
+import { buildOutline, type Outline } from './outline';
+
+export const sampleId = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+
+const KID = sampleId(900);
+const SUBJECT = sampleId(1);
+const NUMBER = sampleId(10);
+const ALGEBRA = sampleId(11);
+const GEOMETRY = sampleId(12);
+
+type LessonSeed = [
+  id: number,
+  section: string,
+  sectionPos: number,
+  title: string,
+  pos: number,
+  status: LessonProgressRow['status'],
+  watched: number,
+  position: number,
+  grade: number | null,
+  activity: string | null,
+];
+
+const SEEDS: LessonSeed[] = [
+  [100, NUMBER, 1, 'Fractions and decimals', 1, 'completed', 100, 0, 92, '2026-12-01T17:10:00Z'],
+  [101, NUMBER, 1, 'Percentages', 2, 'completed', 96, 0, 78, '2026-12-02T16:40:00Z'],
+  [102, NUMBER, 1, 'Standard form', 3, 'completed', 100, 0, 85, '2026-12-03T18:05:00Z'],
+  [103, NUMBER, 1, 'Ratio and proportion', 4, 'in_progress', 40, 192, null, '2026-12-06T18:20:00Z'],
+  [104, NUMBER, 1, 'Upper and lower bounds', 5, 'not_started', 0, 0, null, null],
+  [105, NUMBER, 1, 'Surds', 6, 'not_started', 0, 0, null, null],
+  [110, ALGEBRA, 2, 'Expressions and terms', 1, 'completed', 100, 0, 88, '2026-11-28T16:00:00Z'],
+  [111, ALGEBRA, 2, 'Expanding brackets', 2, 'in_progress', 20, 75, null, '2026-11-29T16:00:00Z'],
+  [112, ALGEBRA, 2, 'Factorising', 3, 'not_started', 0, 0, null, null],
+  [120, GEOMETRY, 3, 'Angles and parallel lines', 1, 'not_started', 0, 0, null, null],
+  [121, GEOMETRY, 3, 'Area of a circle', 2, 'not_started', 0, 0, null, null],
+];
+
+export const sampleLessonRows: LessonProgressRow[] = SEEDS.map(
+  ([id, section, sectionPos, title, pos, status, watched, position, grade, activity]) => ({
+    kid_id: KID,
+    subject_id: SUBJECT,
+    subject_position: 1,
+    section_id: section,
+    section_position: sectionPos,
+    lesson_id: sampleId(id),
+    lesson_title: title,
+    lesson_position: pos,
+    watched_pct: watched,
+    last_position_s: position,
+    quiz_attempts_submitted: grade === null ? 0 : 2,
+    best_quiz_pct: grade === null ? null : Math.min(100, grade + 5),
+    exam_attempts_used: grade === null ? 0 : 1,
+    exam_max_attempts: 2,
+    best_exam_pct: grade,
+    completed_at: status === 'completed' ? activity : null,
+    last_activity_at: activity,
+    status,
+  }),
+);
+
+function section(id: string, title: string, pos: number): SectionProgressRow {
+  const lessons = sampleLessonRows.filter((l) => l.section_id === id);
+  const grades = lessons.map((l) => l.best_exam_pct).filter((g): g is number => g !== null);
+  const done = lessons.filter((l) => l.status === 'completed').length;
+  return {
+    kid_id: KID,
+    section_id: id,
+    lessons_total: lessons.length,
+    lessons_completed: done,
+    completed_pct: (100 * done) / lessons.length,
+    avg_best_exam_pct: grades.length ? grades.reduce((a, b) => a + b, 0) / grades.length : null,
+    subject_id: SUBJECT,
+    section_title: title,
+    section_position: pos,
+    last_activity_at: null,
+  };
+}
+
+export const sampleSectionRows: SectionProgressRow[] = [
+  section(NUMBER, 'Number', 1),
+  section(ALGEBRA, 'Algebra', 2),
+  section(GEOMETRY, 'Geometry', 3),
+];
+
+export const sampleSubjectRows: SubjectProgressRow[] = [
+  {
+    kid_id: KID,
+    subject_id: SUBJECT,
+    subject_slug: 'maths',
+    subject_title: 'Mathematics',
+    subject_position: 1,
+    lessons_total: 11,
+    lessons_completed: 4,
+    completed_pct: 36.36,
+    avg_best_exam_pct: 85.75,
+    last_activity_at: null,
+  },
+];
+
+export function sampleOutline(open = true): Outline {
+  return buildOutline({
+    subjects: sampleSubjectRows,
+    sections: sampleSectionRows,
+    lessons: sampleLessonRows,
+    open,
+  });
+}
+
+export const sampleLesson: LessonDetail = {
+  id: sampleId(103),
+  title: 'Ratio and proportion',
+  summary: 'Share an amount in a given ratio and solve direct proportion problems.',
+  notesMd: [
+    'A ratio compares two quantities of the same kind. The ratio $3 : 2$ means that for every 3 parts of the first there are 2 parts of the second.',
+    'To share 40 in the ratio $3 : 2$, add the parts: $3 + 2 = 5$. One part is $40 \\div 5 = 8$, so the shares are 24 and 16.',
+    'Two quantities are in direct proportion when their ratio stays the same: $y = kx$.',
+  ].join('\n\n'),
+  sectionId: NUMBER,
+  video: { status: 'ready', durationS: 520 },
+  quiz: { id: sampleId(500), title: 'Ratio quiz', timeLimitS: null, maxAttempts: null },
+  exam: { id: sampleId(501), title: 'Ratio exam', timeLimitS: 1200, maxAttempts: 2 },
+  watchedS: 208,
+  watchedPct: 40,
+  lastPositionS: 192,
+  completedAt: null,
+};

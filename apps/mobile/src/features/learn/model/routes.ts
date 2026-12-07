@@ -1,0 +1,9 @@
+// Where the learn screens live (app/(kid)/(study)/kid/...). The quiz and exam players have their
+// own routes in the assessments feature.
+import type { Href } from 'expo-router';
+
+export const learnRoutes = {
+  home: '/kid' as Href,
+  section: (sectionId: string) => `/kid/section/${encodeURIComponent(sectionId)}` as Href,
+  lesson: (lessonId: string) => `/kid/lesson/${encodeURIComponent(lessonId)}` as Href,
+};

@@ -96,3 +96,15 @@ Files whose lesson, class or kid is deleted lose their row with it (cascade) but
 
 - Branch protection on `main` that requires the CI jobs `checks`, `web-build`, `mobile-bundle`, `db`, `functions`, `secrets` and `supply-chain`, and the `CodeQL` checks. Agents do not change repository settings.
 - Security settings: turn on private vulnerability reporting (used by `SECURITY.md`), Dependabot alerts and Dependabot security updates. `.github/dependabot.yml` already limits version updates to 5 open pull requests a week.
+
+## Lesson player on a real phone (W08)
+
+The player cannot run in CI or in the gallery (it shows a still there). Before launch, on one iPhone and one Android phone with a development build or TestFlight, a kid account and a lesson with a ready Mux video (see "Video with Mux" above):
+
+1. The video plays, pauses and seeks with the native controls; Speed cycles 1×, 1.25×, 1.5×, 2×, 0.75×; the captions button appears when the lesson has a captions track and switches it on and off.
+2. The username floats over the video, moves every 20 seconds, never covers the controls along the bottom edge, and is still there in full screen.
+3. Full screen (our own, the native one is off) fills the phone in landscape with the phone held sideways, the native controls respond to touches there, and the close button returns to the lesson.
+4. Leave a lesson at about 3:00 and open it again: it resumes at about 2:57. Within a minute of playing, the Learn tab's Continue card shows the new position.
+5. Play past 90% and submit the lesson's exam: the lesson shows "Lesson complete" with the arc closing once and a success haptic.
+6. Leave the app in the background for more than 2 hours on a lesson, come back and play: the video plays (new tokens are fetched before the old ones expire).
+7. Screenshots and screen recording show a blank or blocked video on both phones, and picture-in-picture does not start when leaving the app.

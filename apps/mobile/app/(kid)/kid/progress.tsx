@@ -1,3 +1,3 @@
-import { KidProgressScreen } from '@/features/home';
+import { ProgressScreen } from '@/features/progress';
 
-export default KidProgressScreen;
+export default ProgressScreen;

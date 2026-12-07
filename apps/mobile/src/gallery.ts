@@ -3,6 +3,8 @@
 import { assessmentsGallery } from '@/features/assessments';
 import { authGallery } from '@/features/auth';
 import { homeGallery } from '@/features/home';
+import { learnGallery } from '@/features/learn';
+import { progressGallery } from '@/features/progress';
 import { kitGallery, type GalleryEntry } from '@/ui';
 
 export const gallery: GalleryEntry[] = [
@@ -10,6 +12,8 @@ export const gallery: GalleryEntry[] = [
   ...authGallery,
   ...homeGallery,
   ...assessmentsGallery,
+  ...learnGallery,
+  ...progressGallery,
 ];
 
 export function galleryEntry(id: string): GalleryEntry | undefined {

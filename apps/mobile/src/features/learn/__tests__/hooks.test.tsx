@@ -1,0 +1,194 @@
+import type { PlaybackTokenResponse, SaveProgressRequest } from '@ig-skool/shared';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { act, renderHook } from '@testing-library/react-native';
+import type { ReactNode } from 'react';
+import { useHeartbeat, type HeartbeatPlayer } from '../hooks/useHeartbeat';
+import { usePlayback } from '../hooks/usePlayback';
+import { HEARTBEAT_MS } from '../model/watch';
+import { TOKEN_REFRESH_MARGIN_MS } from '../model/playback';
+import { sampleLesson } from '../model/samples';
+
+const mockFetchPlayback = jest.fn();
+jest.mock('../api/video', () => ({
+  fetchPlayback: (id: string) => mockFetchPlayback(id),
+  saveProgress: jest.fn(),
+}));
+jest.mock('@/features/auth', () => ({ useCurrentUserId: () => 'kid-under-test' }));
+
+type Listener = (payload: never) => void;
+
+class FakePlayer implements HeartbeatPlayer {
+  currentTime = 0;
+  playing = false;
+  private listeners = new Map<string, Set<Listener>>();
+
+  addListener(event: string, fn: Listener) {
+    const set = this.listeners.get(event) ?? new Set();
+    set.add(fn);
+    this.listeners.set(event, set);
+    return { remove: () => set.delete(fn) };
+  }
+
+  emit(event: string, payload: object) {
+    this.listeners.get(event)?.forEach((fn) => fn(payload as never));
+  }
+
+  /** Plays `seconds` of video, one time update per second. */
+  play(seconds: number) {
+    if (!this.playing) {
+      this.playing = true;
+      this.emit('playingChange', { isPlaying: true });
+    }
+    for (let i = 0; i < seconds; i += 1) {
+      jest.advanceTimersByTime(1000);
+      this.currentTime += 1;
+      this.emit('timeUpdate', { currentTime: this.currentTime });
+    }
+  }
+
+  pause() {
+    this.playing = false;
+    this.emit('playingChange', { isPlaying: false });
+  }
+}
+
+function wrapper({ children }: { children: ReactNode }) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+}
+
+function answer(body: SaveProgressRequest) {
+  return Promise.resolve({
+    watched_s: body.watched_s,
+    watched_pct: 0,
+    last_position_s: body.position_s,
+    completed_at: null,
+  });
+}
+
+describe('useHeartbeat', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  async function start(player: FakePlayer, save: jest.Mock) {
+    return renderHook(
+      () =>
+        useHeartbeat(player, {
+          lessonId: sampleLesson.id,
+          savedWatchedS: 50,
+          durationS: 520,
+          enabled: true,
+          save,
+        }),
+      { wrapper },
+    );
+  }
+
+  it('saves every 10 seconds while playing, with the total from the saved time', async () => {
+    const player = new FakePlayer();
+    player.currentTime = 100;
+    const save = jest.fn(answer);
+    await start(player, save);
+    await act(async () => player.play(25));
+    expect(save).toHaveBeenCalledTimes(2);
+    expect(save.mock.calls[0]?.[0]).toEqual({
+      lesson_id: sampleLesson.id,
+      watched_s: 59,
+      position_s: 109,
+    });
+    expect(save.mock.calls[1]?.[0]).toMatchObject({ watched_s: 69, position_s: 119 });
+    expect(HEARTBEAT_MS).toBe(10_000);
+  });
+
+  it('saves on pause and on exit, and not again when nothing changed', async () => {
+    const player = new FakePlayer();
+    const save = jest.fn(answer);
+    const hook = await start(player, save);
+    await act(async () => player.play(4));
+    await act(async () => player.pause());
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(save.mock.calls[0]?.[0]).toMatchObject({ watched_s: 54, position_s: 4 });
+    await act(async () => jest.advanceTimersByTime(60_000));
+    expect(save).toHaveBeenCalledTimes(1);
+    await act(async () => player.play(3));
+    await act(async () => hook.unmount());
+    expect(save).toHaveBeenCalledTimes(2);
+    expect(save.mock.calls[1]?.[0]).toMatchObject({ watched_s: 57, position_s: 7 });
+  });
+
+  it('does not count a seek as watching', async () => {
+    const player = new FakePlayer();
+    const save = jest.fn(answer);
+    await start(player, save);
+    await act(async () => player.play(2));
+    await act(async () => {
+      player.currentTime = 400;
+      player.emit('timeUpdate', { currentTime: 400 });
+      player.pause();
+    });
+    expect(save.mock.calls[0]?.[0]).toMatchObject({ watched_s: 52, position_s: 400 });
+  });
+
+  it('stays quiet while it has no source', async () => {
+    const player = new FakePlayer();
+    const save = jest.fn(answer);
+    const hook = await renderHook(
+      () =>
+        useHeartbeat(player, {
+          lessonId: sampleLesson.id,
+          savedWatchedS: 0,
+          durationS: 520,
+          enabled: false,
+          save,
+        }),
+      { wrapper },
+    );
+    await act(async () => player.play(30));
+    hook.unmount();
+    expect(save).not.toHaveBeenCalled();
+  });
+});
+
+describe('usePlayback', () => {
+  beforeEach(() => {
+    jest.useFakeTimers({ now: Date.parse('2026-12-07T10:00:00Z') });
+    mockFetchPlayback.mockReset();
+  });
+  afterEach(() => jest.useRealTimers());
+
+  function token(n: number): PlaybackTokenResponse {
+    return {
+      lesson_id: sampleLesson.id,
+      playback_id: 'sample-playback',
+      token: `sample token ${n}`,
+      thumbnail_token: 'sample thumb',
+      stream_url: `https://stream.example/${n}.m3u8`,
+      thumbnail_url: 'https://image.example/t.jpg',
+      expires_at: new Date(Date.now() + 2 * 3600_000).toISOString(),
+      duration_s: 520,
+      captions: [],
+      watermark: 'omar.k',
+    };
+  }
+
+  it('asks for new tokens ten minutes before they expire', async () => {
+    let n = 0;
+    mockFetchPlayback.mockImplementation(async () => token((n += 1)));
+    const hook = await renderHook(() => usePlayback(sampleLesson.id, true), { wrapper });
+    await act(async () => jest.advanceTimersByTime(10));
+    expect(hook.result.current.data?.stream_url).toBe('https://stream.example/1.m3u8');
+    await act(async () => jest.advanceTimersByTime(2 * 3600_000 - TOKEN_REFRESH_MARGIN_MS - 1000));
+    expect(mockFetchPlayback).toHaveBeenCalledTimes(1);
+    await act(async () => jest.advanceTimersByTime(2000));
+    expect(mockFetchPlayback).toHaveBeenCalledTimes(2);
+    await act(async () => jest.advanceTimersByTime(10));
+    expect(hook.result.current.data?.stream_url).toBe('https://stream.example/2.m3u8');
+    hook.unmount();
+  });
+
+  it('does not ask while the video is not ready', async () => {
+    await renderHook(() => usePlayback(sampleLesson.id, false), { wrapper });
+    await act(async () => jest.advanceTimersByTime(1000));
+    expect(mockFetchPlayback).not.toHaveBeenCalled();
+  });
+});

@@ -46,6 +46,8 @@ export const colors = {
   onInkLine: 'rgba(255,255,255,0.16)',
   /** Construction lines on ink: white at 6%. */
   construction: 'rgba(255,255,255,0.06)',
+  /** The username floating over a video: readable, never in the way. */
+  watermark: 'rgba(255,255,255,0.55)',
   linkOnInk: palette.sky,
   successOnInk: palette.successOnInk,
   dangerOnInk: palette.dangerOnInk,

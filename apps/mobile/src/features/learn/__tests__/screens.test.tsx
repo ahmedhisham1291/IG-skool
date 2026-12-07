@@ -1,0 +1,157 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Text } from 'react-native';
+import { strings } from '@/strings';
+import { findSection } from '../model/outline';
+import { sampleId, sampleLesson, sampleOutline } from '../model/samples';
+import { LearnView } from '../screens/LearnScreen';
+import { LessonView, type LessonViewProps } from '../screens/LessonScreen';
+import { SectionView } from '../screens/SectionScreen';
+
+const words = strings.learn;
+
+describe('LearnView', () => {
+  it('leads with Continue and opens the lesson or a section', async () => {
+    const onOpenLesson = jest.fn();
+    const onOpenSection = jest.fn();
+    await render(
+      <LearnView
+        title="Good evening, Omar"
+        state={{ status: 'ready', data: sampleOutline() }}
+        onRetry={jest.fn()}
+        onOpenLesson={onOpenLesson}
+        onOpenSection={onOpenSection}
+      />,
+    );
+    expect(screen.getByText('Ratio and proportion')).toBeTruthy();
+    expect(screen.getByText(words.continue.resumeAt('3:12'))).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: words.continue.resume }));
+    expect(onOpenLesson).toHaveBeenCalledWith(sampleId(103));
+    await fireEvent.press(screen.getByRole('button', { name: /^Algebra/ }));
+    expect(onOpenSection).toHaveBeenCalledWith(sampleId(11));
+  });
+
+  it('says lessons are locked instead of offering Continue', async () => {
+    await render(
+      <LearnView
+        title="Hi"
+        state={{ status: 'ready', data: sampleOutline(false) }}
+        onRetry={jest.fn()}
+        onOpenLesson={jest.fn()}
+        onOpenSection={jest.fn()}
+      />,
+    );
+    expect(screen.getByText(words.lockedNotice)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: words.continue.resume })).toBeNull();
+  });
+
+  it('offers Retry when offline', async () => {
+    const onRetry = jest.fn();
+    await render(
+      <LearnView
+        title="Hi"
+        state={{ status: 'error', message: '', offline: true, retrying: false }}
+        onRetry={onRetry}
+        onOpenLesson={jest.fn()}
+        onOpenSection={jest.fn()}
+      />,
+    );
+    expect(screen.getByText(strings.kit.errorState.offlineTitle)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: strings.kit.errorState.retry }));
+    expect(onRetry).toHaveBeenCalled();
+  });
+});
+
+describe('SectionView', () => {
+  it('opens open lessons and keeps locked ones shut', async () => {
+    const onOpenLesson = jest.fn();
+    const open = findSection(sampleOutline(), sampleId(10));
+    const view = await render(
+      <SectionView
+        state={{ status: 'ready', data: open }}
+        onBack={jest.fn()}
+        onRetry={jest.fn()}
+        onOpenLesson={onOpenLesson}
+      />,
+    );
+    expect(screen.getByText(words.sectionSubtitle(3, 6))).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: /^4\. Ratio and proportion/ }));
+    expect(onOpenLesson).toHaveBeenCalledWith(sampleId(103));
+
+    const locked = findSection(sampleOutline(false), sampleId(10));
+    await view.rerender(
+      <SectionView
+        state={{ status: 'ready', data: locked }}
+        onBack={jest.fn()}
+        onRetry={jest.fn()}
+        onOpenLesson={onOpenLesson}
+      />,
+    );
+    expect(screen.queryByRole('button', { name: /^4\. Ratio/ })).toBeNull();
+  });
+});
+
+function lessonProps(overrides: Partial<LessonViewProps> = {}): LessonViewProps {
+  return {
+    state: { status: 'ready', data: sampleLesson },
+    stats: findSection(sampleOutline(), sampleId(10))?.lessons[3] ?? null,
+    context: 'Number',
+    video: <Text>video</Text>,
+    tab: 'notes',
+    onTab: jest.fn(),
+    onBack: jest.fn(),
+    onRetry: jest.fn(),
+    onStartQuiz: jest.fn(),
+    onStartExam: jest.fn(),
+    ...overrides,
+  };
+}
+
+describe('LessonView', () => {
+  it('shows the notes, the steps left and switches parts', async () => {
+    const props = lessonProps();
+    await render(<LessonView {...props} />);
+    expect(screen.getByTestId('lesson-notes')).toBeTruthy();
+    expect(screen.getByText(words.completion.video('40%', '90%'))).toBeTruthy();
+    expect(screen.getByText(words.completion.exam)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('tab', { name: words.tabs.exam }));
+    expect(props.onTab).toHaveBeenCalledWith('exam');
+  });
+
+  it('starts the quiz and the exam through their ids', async () => {
+    const props = lessonProps({ tab: 'quiz' });
+    const view = await render(<LessonView {...props} />);
+    await fireEvent.press(screen.getByRole('button', { name: words.quiz.start }));
+    expect(props.onStartQuiz).toHaveBeenCalledWith(sampleLesson.quiz?.id);
+    await view.rerender(<LessonView {...props} tab="exam" />);
+    expect(screen.getByText(words.exam.attemptsValue(2, 2))).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: words.exam.start }));
+    expect(props.onStartExam).toHaveBeenCalledWith(sampleLesson.exam?.id);
+  });
+
+  it('refuses a new exam attempt when all are used', async () => {
+    const stats = findSection(sampleOutline(), sampleId(10))?.lessons[0];
+    const used = stats ? { ...stats, examAttemptsUsed: 2 } : null;
+    await render(<LessonView {...lessonProps({ tab: 'exam', stats: used })} />);
+    expect(screen.getByText(words.exam.usedAll)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: words.exam.start })).toBeNull();
+  });
+
+  it('shows the grade once complete, and the files empty state', async () => {
+    const done = { ...sampleLesson, completedAt: '2026-12-01T17:10:00Z' };
+    const stats = findSection(sampleOutline(), sampleId(10))?.lessons[0] ?? null;
+    const view = await render(
+      <LessonView {...lessonProps({ state: { status: 'ready', data: done }, stats })} />,
+    );
+    expect(screen.getByText(words.completion.doneTitle)).toBeTruthy();
+    expect(screen.getByText(words.completion.doneBody('92%'))).toBeTruthy();
+    await view.rerender(<LessonView {...lessonProps({ tab: 'files' })} />);
+    expect(screen.getByText(words.files.title)).toBeTruthy();
+  });
+
+  it('offers a way back when the lesson does not exist', async () => {
+    const props = lessonProps({ state: { status: 'ready', data: null } });
+    await render(<LessonView {...props} />);
+    await fireEvent.press(screen.getByRole('button', { name: words.backToLearn }));
+    expect(props.onBack).toHaveBeenCalled();
+  });
+});
