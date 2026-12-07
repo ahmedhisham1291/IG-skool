@@ -7,6 +7,8 @@ import { strings } from '@/strings';
 import {
   Button,
   CodeInput,
+  HeaderButton,
+  Hero,
   Input,
   Notice,
   PasswordInput,
@@ -173,8 +175,14 @@ export function SignInView(props: SignInViewProps) {
   return (
     <Screen
       testID="sign-in"
-      title={words.title}
-      onBack={props.onBack}
+      hero={
+        <Hero>
+          {props.onBack ? <HeaderButton kind="back" onInk onPress={props.onBack} /> : null}
+          <Text variant="display" tone="onInk" accessibilityRole="header">
+            {words.title}
+          </Text>
+        </Hero>
+      }
       footer={
         who === 'adult' ? (
           <Button label={words.noAccount} variant="text" onPress={props.onCreateAccount} />

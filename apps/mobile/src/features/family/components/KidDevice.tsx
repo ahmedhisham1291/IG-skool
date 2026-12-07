@@ -50,13 +50,7 @@ export function KidDevice(props: KidDeviceProps) {
       <SectionHead title={words.title} />
       <Status state={props.state} />
       {signedIn ? (
-        <Row
-          title={words.signOut}
-          icon={LogOut}
-          destructive
-          last
-          onPress={() => setConfirm(true)}
-        />
+        <Row title={words.signOut} icon={LogOut} last onPress={() => setConfirm(true)} />
       ) : null}
       <Sheet
         visible={confirm}
@@ -66,12 +60,7 @@ export function KidDevice(props: KidDeviceProps) {
       >
         <View style={styles.actions}>
           {props.error ? <Notice tone="danger" message={props.error} /> : null}
-          <Button
-            label={words.signOut}
-            destructive
-            onPress={props.onSignOut}
-            loading={props.signingOut}
-          />
+          <Button label={words.signOut} onPress={props.onSignOut} loading={props.signingOut} />
           <Button label={words.keep} variant="secondary" onPress={() => setConfirm(false)} />
         </View>
       </Sheet>

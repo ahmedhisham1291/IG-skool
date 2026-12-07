@@ -76,7 +76,7 @@ export const strings = {
       adult: 'Parent or teacher',
       kidCode: 'Code from your parent',
       kidCodeHelp:
-        'Ask your parent for a code. They find it in their IG Skool app: your name, then "Code for a new device".',
+        'Ask your parent for a code. They find it in their IG Skool app: your name, then “Code for a new device”.',
       email: 'Email',
       password: 'Password',
       submit: 'Sign in',
