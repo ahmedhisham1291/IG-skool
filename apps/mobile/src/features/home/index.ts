@@ -1,4 +1,4 @@
-// Placeholder homes per role. W14 and W17 replace these screens with the real ones.
+// Placeholder homes per role. W17 replaces the teacher's home with the real one.
 export { AccountScreen, AccountView } from './screens/AccountScreen';
-export { InboxScreen, ParentFamilyScreen, TeacherClassesScreen } from './screens/HomeScreens';
+export { TeacherClassesScreen } from './screens/HomeScreens';
 export { homeGallery } from './screens/gallery';

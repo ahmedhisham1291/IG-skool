@@ -1,6 +1,3 @@
-import { AccountScreen } from '@/features/home';
-import { strings } from '@/strings';
+import { SettingsScreen } from '@/features/settings';
 
-export default function Account() {
-  return <AccountScreen title={strings.home.tabs.settings} />;
-}
+export default SettingsScreen;

@@ -22,3 +22,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0016](0016-lesson-player-on-the-phone.md) | Lesson player: our own full screen, progress counted on the phone, locks from the server |
 | [0017](0017-teacher-pages-and-browser-uploads.md) | Teacher pages: "not found" for anything not theirs; attachment files from the browser to a signed upload link |
 | [0018](0018-admin-people-functions-and-browser-uploads.md) | Admin people pages through SQL functions; video sent from the browser to Mux |
+| [0019](0019-push-offer-and-tokens.md) | Push permission offered at a moment of use; tokens removed before sign-out |

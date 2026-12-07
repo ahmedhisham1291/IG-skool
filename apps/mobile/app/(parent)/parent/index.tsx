@@ -1,3 +1,3 @@
-import { ParentFamilyScreen } from '@/features/home';
+import { FamilyHomeScreen } from '@/features/family';
 
-export default ParentFamilyScreen;
+export default FamilyHomeScreen;

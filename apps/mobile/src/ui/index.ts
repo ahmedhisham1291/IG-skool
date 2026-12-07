@@ -27,6 +27,7 @@ export { Screen, type ScreenProps } from './components/Screen';
 export { Segmented, type SegmentedOption, type SegmentedProps } from './components/Segmented';
 export { Sheet, type SheetProps } from './components/Sheet';
 export { Skeleton, SkeletonGroup, SkeletonRow, SkeletonText } from './components/Skeleton';
+export { Switch, type SwitchProps } from './components/Switch';
 export { TabIcon, tabBarOptions } from './components/TabIcon';
 export { Text, type TextProps } from './components/Text';
 export { ToastHost, toast, useToastStore, type ToastTone } from './components/Toast';

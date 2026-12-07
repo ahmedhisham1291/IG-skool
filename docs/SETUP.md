@@ -84,6 +84,20 @@ Inbox rows are written as soon as the schedule below runs; pushes and emails nee
 5. The migration enables `pg_cron` and `pg_net` and creates two jobs (Integrations, Cron): `send-notification` every minute (it calls the function only when there is work) and `weekly-report` every 10 minutes on Sundays from 15:00 to 18:59 UTC; the function works only from 18:00 to 20:59 Cairo time, so summer time needs no change. To test the report by hand: `select net.http_post(url := '<project url>/functions/v1/weekly-report', headers := jsonb_build_object('authorization', 'Bearer <cron secret>', 'content-type', 'application/json'), body := '{"force": true}'::jsonb);` (each parent still gets one report per week).
 6. Note that `pg_net` keeps the request, with the secret header, in `net.http_request_queue` for a short time; only database roles that can log in can read it.
 
+### Push on the phone and the parent's area (W14, W18 phone part)
+
+7. EAS project id: run `eas init` in `apps/mobile` once (with the owner's Expo account). It writes `expo.extra.eas.projectId` into the app config, which `getExpoPushTokenAsync` needs. Without it the app treats push as unavailable: no offer, no token, and the push switch reads "Not available on this device"; the inbox and every other screen still work.
+8. A development or store build is needed: push does not work in Expo Go or on a simulator without push support. The `expo-notifications` config plugin is in `app.json`.
+9. Legal pages: the parent's Settings links to `<EXPO_PUBLIC_WEB_URL>/privacy` and `<EXPO_PUBLIC_WEB_URL>/terms`. Publish those two pages on the web panel before launch; while `EXPO_PUBLIC_WEB_URL` is empty the links are hidden.
+10. The guardian consent words are in `apps/mobile/src/strings.ts` (`family.consent`) with version `2026-12-v1` in `features/family/model/consent.ts`. Have them reviewed for the countries you launch in; when the words change, change the version too.
+11. Check on a real iPhone and a real Android phone (13 or later), signed in as a parent and as a kid:
+    - The app never asks for notifications at the first launch. A parent who adds a child sees the app's own sheet ("Turn on notifications"); only "Turn on" shows the system dialog. A person who said "Not now" is asked again on a later day, after 14 days, and never after the third "Not now". Android 13 shows its system dialog only after the app has created its notification channel, which it does just before asking.
+    - After allowing, the token is registered: a row appears in `push_tokens` for that user and platform. Signing out removes it.
+    - Send a test push (finish an exam as the kid): the parent's phone shows it; tapping it with the app closed and with the app in the background opens the child's review of that exam, and the inbox row is read. The kid's phone opens the exam result. A push that arrives while the app is open shows as a banner and the Inbox tab badge goes up.
+    - Turn notifications off in the phone's settings: the Settings switch reads "Off in your phone settings" with "Open settings", which opens the app's page in the phone's settings.
+    - The push switch off stops pushes (inbox rows still arrive); the weekly email switch shows for parents only.
+    - "Code for a new device": the code shows with its countdown, and signing the kid in on a second phone with it works and signs the first phone out.
+
 ## Attachments (W16)
 
 Nothing to create: the migration makes the private `attachments` bucket (PDF, PNG and JPEG, 20 MB at most) and no key is needed.

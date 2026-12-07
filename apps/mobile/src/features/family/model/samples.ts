@@ -1,0 +1,155 @@
+// Mock data for the gallery and the tests. Made-up names and ids; nothing here is real.
+import type {
+  AttemptHistoryRow,
+  KidSummaryRow,
+  LessonProgressRow,
+  SectionProgressRow,
+} from '@ig-skool/shared';
+
+export const SAMPLE_NOW = new Date('2026-12-06T16:00:00Z');
+
+const SUBJECT = '00000000-0000-4000-8000-000000000001';
+export const SAMPLE_KID_ID = '00000000-0000-4000-8000-0000000000a1';
+const KID_2 = '00000000-0000-4000-8000-0000000000a2';
+const SECTION = (n: number) => `00000000-0000-4000-8000-0000000001${String(n).padStart(2, '0')}`;
+const LESSON = (n: number) => `00000000-0000-4000-8000-0000000002${String(n).padStart(2, '0')}`;
+const ATTEMPT = (n: number) => `00000000-0000-4000-8000-0000000003${String(n).padStart(2, '0')}`;
+const ASSESSMENT = (n: number) => `00000000-0000-4000-8000-0000000004${String(n).padStart(2, '0')}`;
+
+export const sampleKids: KidSummaryRow[] = [
+  {
+    kid_id: SAMPLE_KID_ID,
+    username: 'laila.h',
+    display_name: 'Laila',
+    lessons_total: 27,
+    lessons_completed: 9,
+    completed_pct: 33.33,
+    avg_best_exam_pct: 86.4,
+    last_activity_at: '2026-12-06T14:12:00Z',
+  },
+  {
+    kid_id: KID_2,
+    username: 'omar.h',
+    display_name: 'Omar',
+    lessons_total: 27,
+    lessons_completed: 3,
+    completed_pct: 11.11,
+    avg_best_exam_pct: 72,
+    last_activity_at: '2026-12-02T18:40:00Z',
+  },
+];
+
+export const sampleNewKid: KidSummaryRow = {
+  kid_id: '00000000-0000-4000-8000-0000000000a3',
+  username: 'nour.h',
+  display_name: 'Nour',
+  lessons_total: 27,
+  lessons_completed: 0,
+  completed_pct: 0,
+  avg_best_exam_pct: null,
+  last_activity_at: null,
+};
+
+function section(n: number, title: string, done: number, total: number, avg: number | null) {
+  return {
+    kid_id: SAMPLE_KID_ID,
+    section_id: SECTION(n),
+    lessons_total: total,
+    lessons_completed: done,
+    completed_pct: total === 0 ? 0 : (done / total) * 100,
+    avg_best_exam_pct: avg,
+    subject_id: SUBJECT,
+    section_title: title,
+    section_position: n,
+    last_activity_at: null,
+  } satisfies SectionProgressRow;
+}
+
+export const sampleSections: SectionProgressRow[] = [
+  section(1, 'Number', 7, 12, 88.5),
+  section(2, 'Algebra', 2, 9, 79),
+  section(3, 'Geometry', 0, 6, null),
+];
+
+export const SAMPLE_SECTION_ID = SECTION(1);
+
+function lesson(
+  n: number,
+  title: string,
+  status: LessonProgressRow['status'],
+  watched: number,
+  grade: number | null,
+  completedAt: string | null,
+): LessonProgressRow {
+  return {
+    kid_id: SAMPLE_KID_ID,
+    subject_id: SUBJECT,
+    subject_position: 1,
+    section_id: SECTION(1),
+    section_position: 1,
+    lesson_id: LESSON(n),
+    lesson_title: title,
+    lesson_position: n,
+    watched_pct: watched,
+    last_position_s: 0,
+    quiz_attempts_submitted: grade === null ? 0 : 2,
+    best_quiz_pct: grade,
+    exam_attempts_used: grade === null ? 0 : 1,
+    exam_max_attempts: 2,
+    best_exam_pct: grade,
+    completed_at: completedAt,
+    last_activity_at: completedAt,
+    status,
+  };
+}
+
+export const sampleLessons: LessonProgressRow[] = [
+  lesson(1, 'Types of number', 'completed', 100, 92, '2026-11-28T17:00:00Z'),
+  lesson(2, 'Fractions and decimals', 'completed', 96, 85, '2026-12-01T17:30:00Z'),
+  lesson(3, 'Percentages', 'completed', 100, 88.5, '2026-12-04T16:10:00Z'),
+  lesson(4, 'Standard form', 'in_progress', 40, null, null),
+  lesson(5, 'Bounds and accuracy', 'not_started', 0, null, null),
+];
+
+function attempt(
+  n: number,
+  title: string,
+  kind: AttemptHistoryRow['kind'],
+  status: AttemptHistoryRow['status'],
+  percent: number | null,
+  at: string,
+  attemptNumber = 1,
+): AttemptHistoryRow {
+  return {
+    attempt_id: ATTEMPT(n),
+    kid_id: SAMPLE_KID_ID,
+    assessment_id: ASSESSMENT(n),
+    kind,
+    assessment_title: title,
+    lesson_id: LESSON(n),
+    lesson_title: title,
+    section_id: SECTION(1),
+    subject_id: SUBJECT,
+    status,
+    attempt_number: attemptNumber,
+    max_attempts: kind === 'exam' ? 2 : null,
+    started_at: at,
+    deadline_at: null,
+    submitted_at: status === 'submitted' ? at : null,
+    score: percent,
+    max_score: percent === null ? null : 100,
+    percent,
+    counts_for_grade: status === 'submitted',
+  };
+}
+
+export const sampleAttempts: AttemptHistoryRow[] = [
+  attempt(1, 'Percentages', 'exam', 'submitted', 88.5, '2026-12-04T16:10:00Z'),
+  attempt(2, 'Percentages', 'quiz', 'submitted', 75, '2026-12-04T15:40:00Z'),
+  attempt(3, 'Fractions and decimals', 'exam', 'expired', null, '2026-11-30T17:00:00Z'),
+  attempt(4, 'Fractions and decimals', 'exam', 'submitted', 85, '2026-12-01T17:30:00Z', 2),
+  attempt(5, 'Standard form', 'quiz', 'in_progress', null, '2026-12-06T14:12:00Z'),
+];
+
+/** A made-up code for the gallery: not a code anyone could use. */
+export const SAMPLE_CODE = '482913';

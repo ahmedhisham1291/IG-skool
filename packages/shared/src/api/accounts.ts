@@ -64,6 +64,9 @@ export const deviceCodeResponse = z.object({ code: oneTimeCodeSchema, expires_at
 
 // Kids -----------------------------------------------------------------------------------------
 
+/** Most kids one family may have: a guard against abuse, far above a real family (adr 0005). */
+export const MAX_KIDS_PER_FAMILY = 8;
+
 export const createKidRequest = z.strictObject({
   first_name: firstNameSchema,
   username: usernameSchema,
