@@ -366,7 +366,7 @@
         "enabled": true,
         "uri": "pg-functions://postgres/local_dev/send_sms"
       },
-      // W24 locks (migration 20261208090000_sign_in_locks.sql): 10 wrong passwords lock an
+      // W24 locks (migration 20261208100000_sign_in_locks.sql): 10 wrong passwords lock an
       // account for 15 minutes, 5 wrong second-step codes lock a factor for 10 minutes.
       // On the hosted project these two hooks need the Team plan (docs/SETUP.md).
       "password_verification_attempt": {
