@@ -170,12 +170,15 @@ jobs:
           echo "NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA" >> "$GITHUB_ENV"
           echo "E2E_CAPTCHA_TOKEN=XXXX.DUMMY.TOKEN.XXXX" >> "$GITHUB_ENV"
           echo "TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA" > supabase/functions/.env
-      # The functions import packages/shared from outside supabase/, which `supabase start`
-      # does not mount; `supabase functions serve` mounts the import map's local paths.
       - name: Start the local Supabase stack
         run: supabase start -x studio,imgproxy,logflare,vector,supavisor,realtime,postgres-meta,edge-runtime
+      # The functions import packages/shared from outside supabase/, which the local edge
+      # runtime container cannot see: copy it next to the functions for this run only.
       - name: Serve the Edge Functions
         run: |
+          cp -r packages/shared/src supabase/functions/_vendor_shared
+          sed -i 's#"../../packages/shared/src/index.ts"#"./_vendor_shared/index.ts"#' supabase/functions/deno.json
+          grep -q '_vendor_shared' supabase/functions/deno.json
           touch supabase/functions/.env
           nohup supabase functions serve --env-file supabase/functions/.env > "$RUNNER_TEMP/functions.log" 2>&1 &
           for i in $(seq 1 60); do
