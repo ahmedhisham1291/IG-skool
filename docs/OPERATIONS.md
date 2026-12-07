@@ -25,7 +25,7 @@ Set the monitor to alert after two failed checks in a row, on a status other tha
 
 The users are children. A Sentry event holds the event name of the log line (such as `create-kid.failed`), the codes `reason`, `where`, `name` (an error's class) and `status`, the signed-in role, the app, the environment and the release. It never holds an id, a name, a username, an email, a phone number, an error message, a URL, a request body, a stack trace, a screenshot or a replay. `packages/shared/src/monitoring` builds every event and replaces any value that could identify someone with `[redacted]`; tests in each app prove it. See [`adr/0021-error-monitoring.md`](adr/0021-error-monitoring.md).
 
-The full log line, with its message, stays in the server log of the functions (Supabase) and of the web panel (its host).
+The server logs of the functions (Supabase) and of the web panel (its host) keep the same log lines, which are already safe by construction (`log_safe.ts` and the shared log sanitizer), plus the time and the function's request details that Supabase records.
 
 ## Backups and the restore drill
 

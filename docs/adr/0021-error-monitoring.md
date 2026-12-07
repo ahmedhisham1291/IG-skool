@@ -18,7 +18,7 @@ The Sentry SDKs (`@sentry/react-native`, `@sentry/nextjs`, `@sentry/deno`) colle
 
 ## Consequences
 
-- An event says what failed and where, not why in words: debugging uses the event name, the code, the release and the server logs (functions and web keep the full line in their own logs, which stay inside Supabase and the web host).
+- An event says what failed and where, not why in words: debugging uses the event name, the code, the release, and the Supabase and web host logs of the same request.
 - No JavaScript stack traces or source maps in Sentry at launch. If they are needed later, they can be added to the shared builder as file and function names only, still without messages.
 - The browser side of the web panel does not report to Sentry; its errors surface through the server actions it calls. Adding it would need a public DSN and a `connect-src` entry in the Content-Security-Policy.
 - No new SDK in any app; one small dependency (`expo-observe`) from Expo itself.
