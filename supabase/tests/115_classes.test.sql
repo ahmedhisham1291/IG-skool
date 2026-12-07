@@ -85,8 +85,7 @@ select set_eq(
   array[tests.uid('kid1'), tests.uid('kid2'), tests.uid('kid3')], 'username prefix, case ignored'
 );
 select set_eq(
-  $$ select kid_id from public.admin_find_kids(
-       (select upper(email) from auth.users where id = tests.uid('parent1'))) $$,
+  $$ select kid_id from public.admin_find_kids('10000000000040008000000000000005@TEST.INVALID') $$,
   array[tests.uid('kid1'), tests.uid('kid2')], 'the parent''s exact email finds their kids'
 );
 select is_empty(
