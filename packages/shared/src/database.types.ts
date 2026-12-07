@@ -601,31 +601,49 @@ export type Database = {
         Row: {
           created_at: string;
           duration_s: number | null;
+          error_message: string | null;
           lesson_id: string;
           mux_asset_id: string | null;
           mux_playback_id: string | null;
           mux_upload_id: string | null;
+          next_asset_id: string | null;
+          next_error_message: string | null;
+          next_status: Database['public']['Enums']['video_status'] | null;
+          next_upload_id: string | null;
           status: Database['public']['Enums']['video_status'];
+          text_tracks: Json;
           updated_at: string;
         };
         Insert: {
           created_at?: string;
           duration_s?: number | null;
+          error_message?: string | null;
           lesson_id: string;
           mux_asset_id?: string | null;
           mux_playback_id?: string | null;
           mux_upload_id?: string | null;
+          next_asset_id?: string | null;
+          next_error_message?: string | null;
+          next_status?: Database['public']['Enums']['video_status'] | null;
+          next_upload_id?: string | null;
           status?: Database['public']['Enums']['video_status'];
+          text_tracks?: Json;
           updated_at?: string;
         };
         Update: {
           created_at?: string;
           duration_s?: number | null;
+          error_message?: string | null;
           lesson_id?: string;
           mux_asset_id?: string | null;
           mux_playback_id?: string | null;
           mux_upload_id?: string | null;
+          next_asset_id?: string | null;
+          next_error_message?: string | null;
+          next_status?: Database['public']['Enums']['video_status'] | null;
+          next_upload_id?: string | null;
           status?: Database['public']['Enums']['video_status'];
+          text_tracks?: Json;
           updated_at?: string;
         };
         Relationships: [

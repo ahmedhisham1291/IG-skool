@@ -14,3 +14,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0008](0008-progress-read-through-invoker-views.md) | Progress and grades: invoker views and functions under the tables' RLS |
 | [0009](0009-web-panel-server-only-sessions.md) | Web panel: server-only sessions, a per-request nonce, and a guard in the proxy |
 | [0010](0010-phone-sessions-in-the-keychain.md) | Phone sessions in the keychain, split into chunks |
+| [0011](0011-video-replacement-and-captions.md) | Video: replacement beside the live video, captions through a private bucket |
