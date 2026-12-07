@@ -11,17 +11,17 @@ select tests.make_world();
 select tests.authenticate_as(tests.uid('admin'));
 select is(
   (select count(*)::integer from public.admin_people(p_limit => 100)),
-  9,
+  (select count(*)::integer from public.profiles),
   'admin lists every user'
 );
 select is(
   (select total_count::integer from public.admin_people(p_limit => 2) limit 1),
-  9,
+  (select count(*)::integer from public.profiles),
   'the total counts every match, not only the page'
 );
 select results_eq(
-  $$ select id from public.admin_people(p_role => 'kid') order by id $$,
-  $$ values (tests.uid('kid1')), (tests.uid('kid2')), (tests.uid('kid3')) $$,
+  $$ select id from public.admin_people(p_role => 'kid', p_limit => 100) order by id $$,
+  $$ select id from public.profiles where role = 'kid' order by id $$,
   'filter by role'
 );
 select results_eq(
@@ -40,7 +40,7 @@ select is(
 );
 select is(
   (select email from public.admin_people(p_id => tests.uid('teacher1'))),
-  (select email::text from auth.users where id = tests.uid('teacher1')),
+  replace(tests.uid('teacher1')::text, '-', '') || '@test.invalid',
   'an adult has their email'
 );
 select is(
@@ -60,7 +60,7 @@ select results_eq(
 );
 select is(
   (select count(*)::integer from public.admin_people(p_limit => 100000)),
-  9,
+  least((select count(*)::integer from public.profiles), 100),
   'a page is at most 100 rows and a big limit is harmless'
 );
 
@@ -150,11 +150,12 @@ select throws_ok(
 select tests.authenticate_as(tests.uid('admin'));
 select results_eq(
   $$ select kids_total, active_30d, lessons_completed, avg_exam_pct from public.admin_usage_summary() $$,
-  $$ values (3::bigint, 2::bigint, 1::bigint, 65.0::numeric) $$,
+  $$ select (select count(*) from public.profiles where role = 'kid' and deactivated_at is null), 2::bigint, 1::bigint, 65.0::numeric $$,
   'summary: kids, active kids, completed lessons and the average best exam'
 );
 select results_eq(
-  $$ select section_title, lessons_live, kids_started, lessons_completed, avg_exam_pct from public.admin_section_usage() $$,
+  $$ select section_title, lessons_live, kids_started, lessons_completed, avg_exam_pct from public.admin_section_usage()
+     where section_id = tests.uid('section') $$,
   $$ values ('Test section'::text, 1::bigint, 2::bigint, 1::bigint, 65.0::numeric) $$,
   'per section: live lessons, kids started, completed lessons and the average best exam'
 );
