@@ -1,4 +1,4 @@
-// kid-sign-out: a parent signs a child's device out, for a lost or shared device (adr 0024).
+// kid-sign-out: a parent signs a child's device out, for a lost or shared device (adr 0025).
 // The registered session is forgotten, so strong_session() refuses it at once, and every
 // session of the kid is ended. The child signs in again with a new code.
 import type { z } from 'zod';

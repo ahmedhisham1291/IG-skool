@@ -334,7 +334,7 @@ Build:
 - `device-code`: 8 random digits, a keyed hash that is looked up by the code alone, unique among unused codes; a new code replaces the older one. No WhatsApp channel for kid codes.
 - Kids have no password: `create-kid` makes none, `update-kid` sets none, every kid password reset is removed, and the database keeps a kid's password empty and address fixed. `kid-sign-out` lets a parent sign a child's device out.
 - Phone: the student sign-in is one code field; the parent's "Code for a new device" shares the code or uses it on this phone; the child's page shows the device and "Sign out this device". Web panel: no kid password reset.
-- Deno, pgTAP, end-to-end (Turnstile on and off) and Jest tests; ADR 0024.
+- Deno, pgTAP, end-to-end (Turnstile on and off) and Jest tests; ADR 0025.
 
 Done when: CI is green and the end-to-end jobs prove a kid signs in with the code only.
 

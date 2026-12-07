@@ -1,4 +1,4 @@
-// device-code: a parent gets a one-time sign-in code for one of their kids (adr 0024): 8 random
+// device-code: a parent gets a one-time sign-in code for one of their kids (adr 0025): 8 random
 // digits, valid for 10 minutes and one use, replacing the kid's older code. Only its keyed hash
 // is stored; the code itself is answered once and never logged.
 import type { z } from 'zod';

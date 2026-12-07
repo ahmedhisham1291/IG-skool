@@ -1,4 +1,4 @@
-// The one-time codes a kid signs in with (adr 0024): made for one kid by device-code, shown in
+// The one-time codes a kid signs in with (adr 0025): made for one kid by device-code, shown in
 // the parent's app, used once by kid-sign-in. A new code replaces the kid's older unused one;
 // a code lasts 10 minutes (issue_device_code() in SQL).
 import { AppError } from '@ig-skool/shared';

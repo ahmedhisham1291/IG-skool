@@ -8,7 +8,7 @@ choices in `docs/adr/0023-security-pass.md`.
 
 Out of scope for now, by the owner's decision: the adults' WhatsApp second step (moving from
 Supabase phone MFA to Twilio Verify called by our own functions) and kid sign-in (moving to a
-parent's one-time code only). Kid sign-in was rebuilt in W27 (ADR 0024), the second step is
+parent's one-time code only). Kid sign-in was rebuilt in W27 (ADR 0025), the second step is
 rebuilt in W28; each gets its own attack pass.
 
 ## Findings and fixes
@@ -57,7 +57,7 @@ some conditions), Low (defence in depth, hygiene).
 | A-03 | Low | The functions answer CORS with `*`. | They take bearer tokens, never cookies, so a foreign page gains nothing; the web panel calls them from its server. |
 | A-04 | Low | `register_push_token` moves a token to whoever registers it, so someone who knows another person's Expo push token could take their pushes. | Tokens are not exposed to other users; it is needed for shared phones. |
 | A-05 | Low | Device-code hashes are keyed with the service role key; rotating the key ends the codes in flight. | Codes last 10 minutes; acceptable. |
-| A-06 | Low | No app attestation (App Attest, Play Integrity). | Not stable enough to rely on yet and needs the owner's store set-up (ADR 0024). |
+| A-06 | Low | No app attestation (App Attest, Play Integrity). | Not stable enough to rely on yet and needs the owner's store set-up (ADR 0023). |
 | A-07 | Low | Root and jailbreak detection is a heuristic that can be hidden. | It warns; the server never trusts the phone anyway. |
 | A-08 | Low | `pnpm audit` lists moderate advisories in `glob` and `minimatch` inside Jest's tooling. | Development only, not shipped; high and critical are clean. Dependabot will update them. |
 | A-09 | Low | `audit_log` has no retention limit. | It holds ids only; the owner should pick a period (suggested 2 years). |

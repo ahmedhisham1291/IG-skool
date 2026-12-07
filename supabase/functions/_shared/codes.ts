@@ -1,4 +1,4 @@
-// One-time kid sign-in codes (adr 0024), constant-time comparison, and phone number masking.
+// One-time kid sign-in codes (adr 0025), constant-time comparison, and phone number masking.
 
 /** Codes made by device-code per kid. */
 export const CODE_SEND_LIMITS = [

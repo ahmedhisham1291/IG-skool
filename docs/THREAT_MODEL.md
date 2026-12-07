@@ -66,7 +66,7 @@ tests on the local stack in `supabase/functions/e2e/` (CI job `e2e`), Playwright
 | Password guessing and stuffing | Turnstile, Auth rate limits, lock after 10 wrong passwords (Auth hook), leaked-password check | `e2e/locks.e2e.ts`, `e2e/captcha.e2e.ts` |
 | Learning whether an email, username or number exists | Identical answers | `e2e/no_enumeration.e2e.ts` |
 | Second-step code guessing | Lock after 5 wrong codes (Auth hook) | `e2e/locks.e2e.ts` |
-| Kid code guessing, also in parallel (the code is the only key) | 8 random digits, keyed HMAC looked up by the code, 10 minutes, one use, newest only; Turnstile; wrong-code slots claimed atomically before each lookup: 5 per 15 minutes per device id, 20 an hour and 60 calls an hour per client address; a global warning above 500 an hour; one `code_invalid` for every failure (ADR 0024) | `kid-sign-in.test.ts`, `device-code.test.ts`, `140_kid_sign_in`; e2e `abuse: kid codes sent at once...` |
+| Kid code guessing, also in parallel (the code is the only key) | 8 random digits, keyed HMAC looked up by the code, 10 minutes, one use, newest only; Turnstile; wrong-code slots claimed atomically before each lookup: 5 per 15 minutes per device id, 20 an hour and 60 calls an hour per client address; a global warning above 500 an hour; one `code_invalid` for every failure (ADR 0025) | `kid-sign-in.test.ts`, `device-code.test.ts`, `140_kid_sign_in`; e2e `abuse: kid codes sent at once...` |
 | A code used twice, or by two devices at once | `complete_kid_sign_in()` uses the code and registers the session in one transaction; the losing session is signed out | `kid-sign-in.test.ts`, `140_kid_sign_in`; e2e `abuse: kid codes sent at once...` |
 | A kid session without the parent, or a password way in | Kids have no password; a trigger keeps a kid's password empty and address fixed; every kid session comes from `kid-sign-in` with a parent's code; the older device is signed out; the parent is told and can sign a device out | `kid-sign-in`, `kid-sign-out` tests, `140_kid_sign_in`; e2e `kid: signs in with a code only...`, `kid accounts: the public Auth API...` |
 | Session kept after password change or admin reset | `revoke_sessions()`; live-session check | `070_accounts_sessions`, `130_security_pass` |
@@ -113,7 +113,7 @@ W28; this table will be extended when that lands.
 | Screenshots and recordings of lessons | Screen capture blocked on every screen (`src/lib/screenProtection.ts`, root layout) | Checked by hand on a real phone (docs/SETUP.md, W08) |
 | Malicious links into the app | Every incoming path opens home; OAuth redirect checked exactly | `deepLinks.test.ts`, `features/auth/__tests__/api.test.ts` |
 | Script injection in maths WebViews | Bundled page only, navigation blocked, messages checked | `math.test.tsx` |
-| Rooted or jailbroken phone | Warning once per install (heuristic); attestation planned (ADR 0024) | `deviceIntegrity.test.ts` |
+| Rooted or jailbroken phone | Warning once per install (heuristic); attestation planned (ADR 0023) | `deviceIntegrity.test.ts` |
 | Secrets in the bundle | Only publishable keys; export scanned with canary values | CI `mobile-bundle`: `tooling/scan-secrets` |
 
 ## Supply chain

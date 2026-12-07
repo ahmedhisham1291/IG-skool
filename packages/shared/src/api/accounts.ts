@@ -23,7 +23,7 @@ export const deviceIdSchema = z.string().regex(/^[A-Za-z0-9._:-]{16,200}$/);
 
 export const oneTimeCodeSchema = z.string().regex(/^\d{6}$/);
 
-/** A kid's sign-in code: 8 random digits made by device-code (adr 0024). */
+/** A kid's sign-in code: 8 random digits made by device-code (adr 0025). */
 export const KID_CODE_LENGTH = 8;
 export const kidCodeSchema = z.string().regex(/^\d{8}$/);
 
@@ -53,7 +53,7 @@ const ok = z.literal(true);
 
 // kid-sign-in --------------------------------------------------------------------------------
 
-/** Called with the publishable key and no session: the code is the only key (adr 0024). */
+/** Called with the publishable key and no session: the code is the only key (adr 0025). */
 export const kidSignInRequest = z.strictObject({
   code: kidCodeSchema,
   device_id: deviceIdSchema,

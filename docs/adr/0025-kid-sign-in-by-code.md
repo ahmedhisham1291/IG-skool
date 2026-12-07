@@ -1,4 +1,4 @@
-# 0024 Kid sign-in by a one-time code from the parent
+# 0025 Kid sign-in by a one-time code from the parent
 
 - Status: accepted
 - Date: 2026-12-07

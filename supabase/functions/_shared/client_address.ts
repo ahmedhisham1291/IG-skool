@@ -1,4 +1,4 @@
-// The client's network address, for the per-address limits of kid-sign-in (adr 0024).
+// The client's network address, for the per-address limits of kid-sign-in (adr 0025).
 //
 // Hosted Supabase serves every request through Cloudflare, which sets `cf-connecting-ip` to the
 // address that connected to it and replaces any value the client sent. Behind it, the platform
