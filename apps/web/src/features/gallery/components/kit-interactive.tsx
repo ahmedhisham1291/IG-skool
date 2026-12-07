@@ -1,6 +1,5 @@
 'use client';
 
-import { passwordStrength } from '@ig-skool/shared';
 import * as React from 'react';
 
 import { strings } from '@/strings';
@@ -20,7 +19,7 @@ import {
 import { EmptyState, ErrorState } from '@/ui/empty-state';
 import { TextField } from '@/ui/field';
 import { PageHeader } from '@/ui/page-header';
-import { PasswordInput } from '@/ui/password-input';
+import { PasswordInput, strengthFor } from '@/ui/password-input';
 import { Skeleton } from '@/ui/skeleton';
 import { useToast } from '@/ui/toast';
 import { mockQuestions, type MockQuestion } from '../model/mock-data';
@@ -61,7 +60,7 @@ function KitInteractive() {
             label={d.password}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            strength={passwordStrength(password)}
+            strength={strengthFor(password)}
             autoComplete="new-password"
           />
           <CodeInput label={d.code} value={code} onChange={setCode} />

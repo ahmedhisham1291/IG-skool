@@ -30,9 +30,20 @@ export function authMessage(error: unknown, who: 'kid' | 'adult' = 'adult'): str
   }
 }
 
-/** The words for a failure of the second step (adr 0026): a locked or unavailable method. */
-export function stepMessage(error: unknown): string {
-  if (isAppError(error) && error.code === 'code_locked') return strings.auth.twoStep.locked;
-  if (isAppError(error) && error.code === 'not_configured') return strings.auth.twoStep.unavailable;
+/** Whether a second-step failure locked the method and signed the session out. */
+export function stepLocked(error: unknown): boolean {
+  return isAppError(error) && error.code === 'code_locked';
+}
+
+/**
+ * The words for a failure of the second step (adr 0026): a locked or unavailable method.
+ * `hasOther` says whether the user has another method to switch to.
+ */
+export function stepMessage(error: unknown, hasOther = true): string {
+  const words = strings.auth.twoStep;
+  if (stepLocked(error)) return words.locked;
+  if (isAppError(error) && error.code === 'not_configured') {
+    return hasOther ? words.unavailable : words.unavailableOnly;
+  }
   return authMessage(error);
 }

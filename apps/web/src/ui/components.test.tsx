@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { strings } from '@/strings';
 import { CodeInput } from './code-input';
 import { TextField } from './field';
-import { PasswordInput } from './password-input';
+import { PasswordInput, strengthFor } from './password-input';
 
 afterEach(cleanup);
 
@@ -42,6 +42,15 @@ describe('PasswordInput', () => {
   it('shows the strength when asked', () => {
     render(<PasswordInput label="New" strength={3} />);
     expect(screen.getByText(strings.ui.password.strengthLabel('Good'))).toBeTruthy();
+  });
+
+  it('gives no verdict before anything is typed', () => {
+    expect(strengthFor('')).toBeNull();
+    expect(strengthFor('a')).toBe(0);
+    render(<PasswordInput label="New" strength={strengthFor('')} />);
+    for (const word of strings.ui.password.strength) {
+      expect(screen.queryByText(strings.ui.password.strengthLabel(word))).toBeNull();
+    }
   });
 });
 

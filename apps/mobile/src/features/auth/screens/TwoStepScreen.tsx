@@ -9,7 +9,7 @@ import { useCaptcha } from '../hooks/useCaptcha';
 import { useCooldown } from '../hooks/useCooldown';
 import { useSendSignInCode, useSignOut, useVerifyStep } from '../hooks/useAuthActions';
 import { useSessionGate } from '../hooks/useSessionGate';
-import { stepMessage } from '../model/messages';
+import { stepLocked, stepMessage } from '../model/messages';
 
 export type TwoStepMethod = 'whatsapp' | 'app';
 
@@ -26,6 +26,8 @@ export interface TwoStepViewProps {
   onVerify: (code: string) => void;
   verifying: boolean;
   error: string | null;
+  /** Too many wrong codes: the method is locked and the session is gone, so only the way back is offered. */
+  locked?: boolean;
   onSignOut: () => void;
   /** The Turnstile widget for a WhatsApp send while Turnstile is on. */
   captcha?: ReactNode;
@@ -40,9 +42,13 @@ export function TwoStepView(props: TwoStepViewProps) {
     <Screen
       testID="two-step"
       title={words.title}
-      footer={<Button label={words.signOut} variant="text" onPress={props.onSignOut} />}
+      footer={
+        props.locked ? null : (
+          <Button label={words.signOut} variant="text" onPress={props.onSignOut} />
+        )
+      }
     >
-      {props.methods.length > 1 ? (
+      {props.methods.length > 1 && !props.locked ? (
         <Segmented
           accessibilityLabel={words.method}
           value={props.method}
@@ -61,8 +67,10 @@ export function TwoStepView(props: TwoStepViewProps) {
           : words.appBody}
       </Text>
       {props.error ? <Notice tone="danger" message={props.error} /> : null}
-      {whatsapp ? props.captcha : null}
-      {whatsapp && !props.codeSent ? (
+      {whatsapp && !props.locked ? props.captcha : null}
+      {props.locked ? (
+        <Button label={words.backToSignIn} onPress={props.onSignOut} />
+      ) : whatsapp && !props.codeSent ? (
         <Button
           label={words.send}
           onPress={props.onSend}
@@ -139,7 +147,8 @@ export function TwoStepScreen() {
       resendIn={cooldown.left}
       onVerify={(code) => verify.mutate({ method: method === 'app' ? 'totp' : 'whatsapp', code })}
       verifying={verify.isPending}
-      error={error ? stepMessage(error) : null}
+      error={error ? stepMessage(error, methods.length > 1) : null}
+      locked={stepLocked(error)}
       onSignOut={() => signOut.mutate()}
       captcha={<CaptchaView captcha={captcha} />}
       captchaReady={captcha.ready}

@@ -295,7 +295,13 @@ export const authGallery: GalleryEntry[] = [
     title: 'Second step, locked after wrong codes',
     group: g,
     render: () => (
-      <TwoStepView {...twoStep} method="app" codeSent={false} error={strings.auth.twoStep.locked} />
+      <TwoStepView
+        {...twoStep}
+        method="app"
+        codeSent={false}
+        error={strings.auth.twoStep.locked}
+        locked
+      />
     ),
   },
   {
@@ -308,7 +314,7 @@ export const authGallery: GalleryEntry[] = [
         methods={['whatsapp']}
         method="whatsapp"
         codeSent={false}
-        error={strings.auth.twoStep.unavailable}
+        error={strings.auth.twoStep.unavailableOnly}
       />
     ),
   },

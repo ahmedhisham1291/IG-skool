@@ -131,4 +131,20 @@ describe('TwoStepView', () => {
     await fireEvent.press(screen.getByRole('button', { name: words.twoStep.send }));
     expect(base.onSend).toHaveBeenCalled();
   });
+
+  it('offers only the way back once the method is locked', async () => {
+    await render(
+      <TwoStepView
+        {...base}
+        methods={['whatsapp', 'app']}
+        method="app"
+        error={words.twoStep.locked}
+        locked
+      />,
+    );
+    expect(screen.queryByLabelText(words.twoStep.code)).toBeNull();
+    expect(screen.queryByRole('tab')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: words.twoStep.backToSignIn }));
+    expect(base.onSignOut).toHaveBeenCalled();
+  });
 });
