@@ -1286,6 +1286,17 @@ export type Database = {
       };
     };
     Functions: {
+      admin_find_kids: {
+        Args: {
+          p_query: string;
+        };
+        Returns: {
+          display_name: string;
+          kid_id: string;
+          parent_name: string;
+          username: string;
+        }[];
+      };
       assert_can_see_kid: {
         Args: {
           p_kid: string;
