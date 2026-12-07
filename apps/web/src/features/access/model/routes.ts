@@ -29,6 +29,7 @@ export const ROUTES = {
 const AREA_RULES: ReadonlyArray<{ prefix: string; roles: readonly StaffRole[] }> = [
   { prefix: '/admin/people', roles: ['admin'] },
   { prefix: '/admin/classes', roles: ['admin'] },
+  { prefix: '/admin/attachments', roles: ['admin'] },
   { prefix: '/admin/reports', roles: ['admin'] },
   { prefix: '/admin/settings', roles: ['admin'] },
   { prefix: '/admin', roles: ['admin', 'editor'] },

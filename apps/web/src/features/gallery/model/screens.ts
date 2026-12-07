@@ -51,6 +51,8 @@ export const GALLERY_SCREENS = [
   'attachments',
   'attachments-empty',
   'attachment-add',
+  'attachments-admin',
+  'attachments-admin-empty',
   'people',
   'people-empty',
   'people-loading',

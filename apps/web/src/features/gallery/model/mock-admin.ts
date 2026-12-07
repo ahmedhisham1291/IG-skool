@@ -4,6 +4,7 @@
 import type { AdminSettings, LessonVideoRow } from '@ig-skool/shared';
 
 import type { PeopleState, Person, PersonDetail } from '@/features/people';
+import type { AdminAttachmentsPage } from '@/features/attachments';
 import type { AuditEntry, Usage } from '@/features/reports';
 
 const uid = (n: number) => `5${String(n).padStart(7, '0')}-0000-4000-8000-000000000000`;
@@ -224,3 +225,52 @@ export const mockVideoReady = row({
     },
   ],
 });
+
+export const mockAdminAttachments: AdminAttachmentsPage = {
+  filters: { lesson: null, class: null, kid: null },
+  more: false,
+  lessons: [
+    { id: uid(80), label: 'Number › Ratio and proportion' },
+    { id: uid(81), label: 'Mensuration › Area of a circle' },
+  ],
+  classes: [
+    { id: uid(82), label: 'Year 10 Blue' },
+    { id: uid(83), label: 'Year 11 Gold' },
+  ],
+  kids: [
+    { id: uid(84), label: 'Omar' },
+    { id: uid(85), label: 'Salma' },
+  ],
+  rows: [
+    {
+      id: uid(86),
+      kind: 'file',
+      name: 'ratio-worksheet.pdf',
+      sizeBytes: 1_240_000,
+      lesson: 'Number › Ratio and proportion',
+      forWhom: { kind: 'class', name: 'Year 10 Blue' },
+      author: 'Mona Adel',
+      createdAt: '2026-12-06T16:20:00Z',
+    },
+    {
+      id: uid(87),
+      kind: 'link',
+      name: 'https://example.org/circles-practice',
+      sizeBytes: null,
+      lesson: 'Mensuration › Area of a circle',
+      forWhom: { kind: 'kid', name: 'Omar' },
+      author: 'Mona Adel',
+      createdAt: '2026-12-05T09:05:00Z',
+    },
+    {
+      id: uid(88),
+      kind: 'file',
+      name: 'circle-diagram.png',
+      sizeBytes: 320_000,
+      lesson: 'Mensuration › Area of a circle',
+      forWhom: { kind: 'everyone' },
+      author: 'Karim Fathy',
+      createdAt: '2026-12-03T11:40:00Z',
+    },
+  ],
+};

@@ -4,6 +4,7 @@ import {
   BookOpen,
   ChartColumn,
   ListChecks,
+  Paperclip,
   School,
   Settings,
   Users,
@@ -24,6 +25,7 @@ const ICONS: Record<NavIcon, LucideIcon> = {
   reports: ChartColumn,
   settings: Settings,
   classes: School,
+  attachments: Paperclip,
 };
 
 const AREA_ORDER: NavArea[] = ['admin', 'teacher'];
