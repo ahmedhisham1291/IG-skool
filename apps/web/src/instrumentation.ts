@@ -1,6 +1,6 @@
 // Next.js instrumentation: starts error monitoring on the server, and sends every error that
 // escapes a page, a route handler, a server action or the proxy to the logger, by the kind of
-// route and the error's class only (docs/adr/0021-error-monitoring.md).
+// route and the error's class only (docs/adr/0024-error-monitoring.md).
 
 import type { Instrumentation } from 'next';
 

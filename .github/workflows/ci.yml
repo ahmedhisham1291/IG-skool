@@ -153,6 +153,13 @@ jobs:
       - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         with:
           version: 3.5.0
+      # The stack's ports (54320 to 54329, supabase/config.jsonc) lie inside Linux's ephemeral port
+      # range (32768 to 60999). An outgoing connection made while the stack starts (an image pull,
+      # the CLI's own connection to the database) can be given one of them as its source port, and
+      # the next container then fails with "address already in use". Reserving the range keeps the
+      # kernel from handing those ports out; explicit binds by the containers still work.
+      - name: Reserve the stack's ports
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       # Only the services the database tests need: Postgres, plus auth and storage because
       # their schemas (auth.users, storage.buckets) are created by those services.
       - name: Start the local Supabase stack
@@ -229,6 +236,13 @@ jobs:
           echo "NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA" >> "$GITHUB_ENV"
           echo "E2E_CAPTCHA_TOKEN=XXXX.DUMMY.TOKEN.XXXX" >> "$GITHUB_ENV"
           echo "TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA" > supabase/functions/.env
+      # The stack's ports (54320 to 54329, supabase/config.jsonc) lie inside Linux's ephemeral port
+      # range (32768 to 60999). An outgoing connection made while the stack starts (an image pull,
+      # the CLI's own connection to the database) can be given one of them as its source port, and
+      # the next container then fails with "address already in use". Reserving the range keeps the
+      # kernel from handing those ports out; explicit binds by the containers still work.
+      - name: Reserve the stack's ports
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - name: Start the local Supabase stack
         run: supabase start -x studio,imgproxy,logflare,vector,supavisor,realtime,postgres-meta,edge-runtime
       # The functions import packages/shared from outside supabase/, which the local edge

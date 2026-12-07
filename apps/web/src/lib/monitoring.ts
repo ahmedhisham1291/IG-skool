@@ -1,4 +1,4 @@
-// Error monitoring for the web panel's server (docs/adr/0021-error-monitoring.md): Sentry as a
+// Error monitoring for the web panel's server (docs/adr/0024-error-monitoring.md): Sentry as a
 // sink of the logger, on only when SENTRY_DSN is set. The event is built and scrubbed by
 // packages/shared: the log line's event name and short codes, never an id, a name, an email, a
 // phone number, a message, a URL or a request body. The browser sends nothing to Sentry.

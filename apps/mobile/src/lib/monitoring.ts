@@ -1,4 +1,4 @@
-// Error monitoring on the phone (docs/adr/0021-error-monitoring.md): Sentry as a sink of the
+// Error monitoring on the phone (docs/adr/0024-error-monitoring.md): Sentry as a sink of the
 // logger, on only when EXPO_PUBLIC_SENTRY_DSN is set. An event is built and scrubbed by
 // packages/shared: the log line's event name, its short codes and the signed-in role. Never an
 // id, a name, a username, an email, a phone number, a message, a screenshot or a replay.

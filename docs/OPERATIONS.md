@@ -23,7 +23,7 @@ Set the monitor to alert after two failed checks in a row, on a status other tha
 
 ### What monitoring never sends
 
-The users are children. A Sentry event holds the event name of the log line (such as `create-kid.failed`), the codes `reason`, `where`, `name` (an error's class) and `status`, the signed-in role, the app, the environment and the release. It never holds an id, a name, a username, an email, a phone number, an error message, a URL, a request body, a stack trace, a screenshot or a replay. `packages/shared/src/monitoring` builds every event and replaces any value that could identify someone with `[redacted]`; tests in each app prove it. See [`adr/0021-error-monitoring.md`](adr/0021-error-monitoring.md).
+The users are children. A Sentry event holds the event name of the log line (such as `create-kid.failed`), the codes `reason`, `where`, `name` (an error's class) and `status`, the signed-in role, the app, the environment and the release. It never holds an id, a name, a username, an email, a phone number, an error message, a URL, a request body, a stack trace, a screenshot or a replay. `packages/shared/src/monitoring` builds every event and replaces any value that could identify someone with `[redacted]`; tests in each app prove it. See [`adr/0024-error-monitoring.md`](adr/0024-error-monitoring.md).
 
 The server logs of the functions (Supabase) and of the web panel (its host) keep the same log lines, which are already safe by construction (`log_safe.ts` and the shared log sanitizer), plus the time and the function's request details that Supabase records.
 
@@ -118,3 +118,7 @@ CI prints a coverage table in the job summary of `checks` (shared package, web p
 ## Database types
 
 `packages/shared/src/database.types.ts` is generated from the migrated database by the Supabase CLI. The `db` job generates it again and fails when the committed file differs, printing the diff. After a migration: `supabase start`, `supabase db reset`, `pnpm --filter @ig-skool/shared gen:types`, and commit the file. Without Docker, push, then apply the diff printed in the `db` job's log (its `+` lines are the generated file).
+
+## CI and the local stack's ports
+
+The local Supabase stack uses ports 54320 to 54329, which are inside Linux's ephemeral port range. The `db` and `e2e` jobs reserve them (`net.ipv4.ip_local_reserved_ports`) before `supabase start`, so no outgoing connection can take one of them as its source port while the containers start. If a job still fails with "address already in use", look for a second `supabase start` or a stack left running in the same job, not for a rerun. On a Linux computer that shows the same error, run the same `sysctl` once.

@@ -27,3 +27,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0021](0021-sign-in-hardening.md) | Sign-in hardening: Turnstile through a panel page, locks in Auth hooks |
 | [0022](0022-release-config-and-legal-pages.md) | Release config from the environment; legal pages as content on the web panel |
 | [0023](0023-security-pass.md) | Security pass: live sessions only, files removed with their rows, quiz and exam questions apart, attestation later |
+| [0024](0024-error-monitoring.md) | Error monitoring: Sentry as a sink of the loggers without the SDKs, scrubbed in packages/shared; Expo Observe for start-up and crashes |

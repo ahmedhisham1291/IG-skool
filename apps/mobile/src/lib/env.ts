@@ -37,7 +37,7 @@ export interface Env {
   webUrl: string | null;
   /** The development gallery: on in development builds and in the screenshots export. */
   gallery: boolean;
-  /** Sentry, as a sink of the logger; null means errors stay on the device (docs/adr/0021). */
+  /** Sentry, as a sink of the logger; null means errors stay on the device (docs/adr/0024). */
   sentry: { dsn: string } | null;
 }
 

@@ -1,4 +1,4 @@
-// What may leave the device or the server for error monitoring (docs/adr/0021-error-monitoring.md).
+// What may leave the device or the server for error monitoring (docs/adr/0024-error-monitoring.md).
 // The users are children, so an event carries an event name, a few short codes and the caller's
 // role, and nothing else: no ids, names, emails, phone numbers, usernames, messages of errors,
 // request bodies, URLs or stack traces. Every value is checked here, after the logger's own

@@ -1,4 +1,4 @@
-# 0021 Error monitoring: Sentry as a sink of the loggers, without the Sentry SDKs
+# 0024 Error monitoring: Sentry as a sink of the loggers, without the Sentry SDKs
 
 Date: 2026-12-07. Work item: W21.
 

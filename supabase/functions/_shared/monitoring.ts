@@ -1,6 +1,6 @@
 // Error monitoring for the functions: Sentry, as a sink of the functions' logger. Off while
 // SENTRY_DSN is missing. An event holds the event name, a few short codes and the caller's role,
-// built and scrubbed by packages/shared (docs/adr/0021-error-monitoring.md); never a message,
+// built and scrubbed by packages/shared (docs/adr/0024-error-monitoring.md); never a message,
 // body, id or anything else a log line may carry.
 import { buildSentryRequest, parseSentryDsn, type SentryDsn, toEventId } from '@ig-skool/shared';
 import type { SentryEnv } from './env.ts';
