@@ -156,8 +156,14 @@ function ImportCard({ sections, importPack, initialFile }: PacksProps) {
   );
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 function ExportCard({ sections }: { sections: SectionOption[] }) {
   const [lessonId, setLessonId] = React.useState('');
+  // The link is built from the lesson the server listed, never from the value the page holds.
+  const lesson = sections.flatMap((s) => s.lessons).find((l) => l.id === lessonId);
+  const downloadHref =
+    lesson && UUID.test(lesson.id) ? QUESTION_ROUTES.packDownload(lesson.id) : null;
   return (
     <FormSection title={t.exportTitle} description={t.exportBody}>
       <Field label={t.lesson} hint={t.keysWarning}>
@@ -176,9 +182,9 @@ function ExportCard({ sections }: { sections: SectionOption[] }) {
           </Select>
         )}
       </Field>
-      {lessonId ? (
+      {downloadHref ? (
         <Button asChild variant="secondary" className="self-start">
-          <a href={QUESTION_ROUTES.packDownload(lessonId)} download>
+          <a href={downloadHref} download>
             {t.export}
           </a>
         </Button>
