@@ -78,7 +78,8 @@ Do these in order. Until each is done, the part it switches stays off and everyt
    4. Web hosting: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (build time).
    5. Phone app: `EXPO_PUBLIC_TURNSTILE_SITE_KEY` and `EXPO_PUBLIC_WEB_URL` (the panel address; the app shows `<panel>/captcha` in a WebView). Both are needed, or the app sends no pass.
    Turn CAPTCHA on in Supabase only after the panel and an app build with the site key are live, or sign-in fails with "could not check that you are not a robot".
-7. Locally: `SUPABASE_AUTH_CAPTCHA_ENABLED=true TURNSTILE_SECRET_KEY=<secret> supabase start`, and put `TURNSTILE_SECRET_KEY` in `supabase/functions/.env`. Cloudflare's test keys (site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`) always pass; CI uses them.
+7. Edge Functions import `packages/shared`, which lives outside `supabase/`. The local edge runtime cannot see it (the CI `e2e` job copies `packages/shared/src` to `supabase/functions/_vendor_shared` and points `deno.json` there for the run). Before the first deploy, check that `supabase functions deploy register-session` bundles it; if not, deploy the same way.
+8. Locally: `SUPABASE_AUTH_CAPTCHA_ENABLED=true TURNSTILE_SECRET_KEY=<secret> supabase start`, and put `TURNSTILE_SECRET_KEY` in `supabase/functions/.env`. Cloudflare's test keys (site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`) always pass; CI uses them.
 
 ## Phone app sign-in (W04)
 
