@@ -2032,6 +2032,16 @@ export type Database = {
         Returns: boolean;
       };
       attachment_may_remove: { Args: { p_created_by: string; p_user: string }; Returns: boolean };
+      auth_lock_check: {
+        Args: {
+          p_kind: string;
+          p_lock_s: number;
+          p_max: number;
+          p_subject: string;
+          p_valid: boolean;
+        };
+        Returns: boolean;
+      };
       can_access_lesson: { Args: { lesson: string; user: string }; Returns: boolean };
       can_add_attachment: {
         Args: { p_class: string; p_kid: string; p_lesson: string };
@@ -2098,6 +2108,8 @@ export type Database = {
         Returns: Database['public']['Enums']['app_role'];
       };
       dispatch_notifications_if_due: { Args: Record<PropertyKey, never>; Returns: number };
+      hook_mfa_verification_attempt: { Args: { event: Json }; Returns: Json };
+      hook_password_verification_attempt: { Args: { event: Json }; Returns: Json };
       import_lesson_pack: { Args: { p_pack: Json; p_section_id: string }; Returns: string };
       in_class: { Args: { class: string }; Returns: boolean };
       invoke_scheduled_function: { Args: { p_body?: Json; p_name: string }; Returns: number };

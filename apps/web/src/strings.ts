@@ -195,7 +195,7 @@ export const strings = {
       totp: 'Authenticator app',
       whatsapp: (phone: string) => `WhatsApp ${phone}`,
       change: 'Change number',
-      changeLabel: 'Change WhatsApp number',
+      changeLabel: 'Change number for WhatsApp',
       remove: 'Remove',
       addTotp: 'Add an authenticator app',
       addWhatsapp: 'Add a WhatsApp number',

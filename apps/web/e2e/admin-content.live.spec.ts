@@ -19,7 +19,7 @@ test('an admin creates a lesson, a question and a quiz', async ({ page }) => {
   await expect(page).toHaveURL(/\/admin\/content$/);
 
   // A lesson in the seeded section "Number" of "Mathematics".
-  await page.getByRole('link', { name: 'Open Mathematics' }).click();
+  await page.getByRole('link', { name: 'Mathematics', exact: true }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Number' })).toBeVisible();
   const number = page.locator('section', {
     has: page.getByRole('heading', { level: 2, name: 'Number' }),
