@@ -1,0 +1,45 @@
+# Puts main on the hosted test project: migrations, Edge Functions, function secrets, auth
+# settings, demo lessons and the admin invitation (docs/TEST_ENVIRONMENT.md). Started by hand.
+name: Test environment
+
+on:
+  workflow_dispatch:
+    inputs:
+      panel_url:
+        description: Web panel address, like https://ig-skool.vercel.app (no slash at the end)
+        required: false
+        type: string
+      admin_email:
+        description: Email that gets the admin invitation (your Supabase sign-in email)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-environment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+        with:
+          version: 3.5.0
+      - name: Deploy to the test project
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          PROJECT_REF: ${{ vars.SUPABASE_TEST_PROJECT_REF }}
+          PANEL_URL: ${{ inputs.panel_url }}
+          ADMIN_EMAIL: ${{ inputs.admin_email }}
+        run: bash scripts/test-env/configure.sh
