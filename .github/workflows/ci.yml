@@ -216,7 +216,7 @@ jobs:
           supabase status -o env | sed -nE 's/^([A-Z_]+)="?([^"]*)"?$/E2E_\1=\2/p' >> "$GITHUB_ENV"
       - name: Flow tests (Deno)
         working-directory: supabase/functions
-        run: deno test --allow-all e2e/flows.e2e.ts e2e/locks.e2e.ts e2e/no_enumeration.e2e.ts e2e/captcha.e2e.ts
+        run: deno test --allow-all e2e/flows.e2e.ts e2e/locks.e2e.ts e2e/no_enumeration.e2e.ts e2e/captcha.e2e.ts e2e/abuse.e2e.ts
       - name: Build the web panel against the stack
         run: |
           export NEXT_PUBLIC_SUPABASE_URL="$E2E_API_URL"

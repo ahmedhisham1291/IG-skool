@@ -1,0 +1,459 @@
+// W20 abuse suite on the local stack: an attacker with a valid account of each role tries to
+// read or change what is not theirs, beat the exam clock, use dead or weak sessions, send bad
+// input, forge a webhook, upload what is not allowed, and leave traces after account deletion.
+import assert from 'node:assert/strict';
+import {
+  addTotp,
+  admin,
+  anonClient,
+  callFn,
+  captchaToken,
+  kidSignIn,
+  makeUser,
+  PASSWORD,
+  type Person,
+  sql,
+  strong,
+  totp,
+  unique,
+  URL,
+  ANON,
+} from './helpers.ts';
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+const LESSON = '00000000-0000-4000-8300-000000000001';
+const QUIZ = '00000000-0000-4000-8500-000000000001';
+const EXAM = '00000000-0000-4000-8500-000000000002';
+const KEY_FIELDS = /answer_key|"solution_md"|"correct_choice"|"accepted"|"correct"\s*:/;
+
+interface Family {
+  parent: Person;
+  kidId: string;
+  username: string;
+  kid: SupabaseClient;
+}
+
+/** A parent on aal2 with one kid signed in on a registered device. */
+async function family(): Promise<Family> {
+  const parent = await makeUser('parent');
+  await addTotp(parent.client);
+  const username = unique('kid');
+  const created = await callFn(parent.client, 'create-kid', {
+    first_name: 'Sam',
+    username,
+    password: PASSWORD,
+    consent_text_version: '2026-12',
+  });
+  assert.equal(created.status, 200, JSON.stringify(created.body));
+  const kidId = String((created.body.data?.kid as { id: string }).id);
+  const kid = await registeredKid(parent, kidId, username, `device-${unique('d')}`);
+  return { parent, kidId, username, kid };
+}
+
+async function registeredKid(
+  parent: Person,
+  kidId: string,
+  username: string,
+  device: string,
+): Promise<SupabaseClient> {
+  const signedIn = await kidSignIn(username);
+  assert.equal(signedIn.error, null);
+  const code = await callFn(parent.client, 'device-code', { kid_id: kidId });
+  const done = await callFn(signedIn.client, 'register-session', {
+    device_id: device,
+    code: code.body.data?.code,
+  });
+  assert.equal(done.body.data?.status, 'registered', JSON.stringify(done.body));
+  return signedIn.client;
+}
+
+async function accessToken(client: SupabaseClient): Promise<string> {
+  const { data } = await client.auth.getSession();
+  return data.session!.access_token;
+}
+
+/** A REST read and an RPC with a raw token, as an attacker who kept it would send them. */
+async function withToken(token: string, path: string, init: RequestInit = {}): Promise<Response> {
+  return await fetch(`${URL}${path}`, {
+    ...init,
+    headers: {
+      apikey: ANON,
+      authorization: `Bearer ${token}`,
+      'content-type': 'application/json',
+    },
+  });
+}
+
+async function fnWithToken(token: string, name: string, body: unknown) {
+  const res = await withToken(token, `/functions/v1/${name}`, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+  return { status: res.status, body: await res.json() };
+}
+
+Deno.test(
+  'abuse: another family is out of reach by id, in tables, views, RPCs and functions',
+  async () => {
+    const a = await family();
+    const b = await family();
+    const started = await callFn(b.kid, 'start-attempt', { assessment_id: QUIZ });
+    const attemptId = (started.body.data?.attempt as { id: string }).id;
+    await callFn(b.kid, 'submit-attempt', { attempt_id: attemptId });
+
+    for (const [table, column] of [
+      ['profiles', 'id'],
+      ['attempts', 'kid_id'],
+      ['lesson_progress', 'kid_id'],
+      ['kid_sessions', 'kid_id'],
+      ['consents', 'kid_id'],
+      ['v_attempt_history', 'kid_id'],
+      ['v_lesson_grades', 'kid_id'],
+    ]) {
+      const { data, error } = await a.parent.client.from(table).select('*').eq(column, b.kidId);
+      assert.equal(error, null, table);
+      assert.deepEqual(data, [], `${table} of another family`);
+    }
+    const rpc = await a.parent.client.rpc('kid_attempt_history', { p_kid: b.kidId });
+    assert.equal(rpc.error?.code, '42501');
+    for (const [name, body] of [
+      ['delete-kid', { kid_id: b.kidId }],
+      ['device-code', { kid_id: b.kidId }],
+      ['update-kid', { kid_id: b.kidId, first_name: 'Hacked' }],
+      ['get-attempt-review', { attempt_id: attemptId }],
+    ] as const) {
+      const res = await callFn(a.parent.client, name, body);
+      assert.equal(res.body.error?.code, 'not_found', `${name}: ${JSON.stringify(res.body)}`);
+    }
+    // The other kid's attempt is not even visible to a sibling-less kid of another family.
+    const review = await callFn(a.kid, 'get-attempt-review', { attempt_id: attemptId });
+    assert.equal(review.body.error?.code, 'not_found');
+    const answer = await callFn(a.kid, 'submit-attempt', { attempt_id: attemptId });
+    assert.equal(answer.body.error?.code, 'not_found');
+  },
+);
+
+Deno.test('abuse: nobody raises their own role or takes a kid', async () => {
+  const a = await family();
+  const self = await a.parent.client
+    .from('profiles')
+    .update({ role: 'admin' })
+    .eq('id', a.parent.id)
+    .select();
+  assert.notEqual(self.error, null, 'role is not a column clients may write');
+  const adopt = await a.kid.from('profiles').update({ parent_id: a.kidId }).eq('id', a.kidId);
+  assert.notEqual(adopt.error, null);
+  const setRole = await callFn(a.parent.client, 'set-role', {
+    user_id: a.parent.id,
+    role: 'admin',
+  });
+  assert.equal(setRole.body.error?.code, 'forbidden');
+  const { data } = await admin.from('profiles').select('role').eq('id', a.parent.id).single();
+  assert.equal(data?.role, 'parent');
+});
+
+Deno.test(
+  'abuse: no key or solution reaches a kid, parent or teacher before submission',
+  async () => {
+    const a = await family();
+    for (const client of [a.kid, a.parent.client]) {
+      const keys = await client.from('question_keys').select('*');
+      assert.deepEqual(keys.data ?? [], [], 'question_keys');
+      const questions = await client.from('questions').select('*');
+      assert.deepEqual(questions.data ?? [], [], 'questions');
+    }
+    const exam = await callFn(a.kid, 'start-attempt', { assessment_id: EXAM });
+    assert.equal(exam.status, 200, JSON.stringify(exam.body));
+    assert.doesNotMatch(JSON.stringify(exam.body), KEY_FIELDS, 'start-attempt of an exam');
+    const attemptId = (exam.body.data?.attempt as { id: string }).id;
+    const early = await callFn(a.kid, 'get-attempt-review', { attempt_id: attemptId });
+    assert.equal(early.body.error?.code, 'conflict');
+    assert.doesNotMatch(JSON.stringify(early.body), KEY_FIELDS, 'the refusal');
+    const parentEarly = await callFn(a.parent.client, 'get-attempt-review', {
+      attempt_id: attemptId,
+    });
+    assert.equal(parentEarly.body.error?.code, 'conflict', 'a parent cannot read it for the kid');
+    // A wrong answer shape is refused without echoing the key.
+    const bad = await callFn(a.kid, 'submit-attempt', {
+      attempt_id: attemptId,
+      answers: [{ question_id: crypto.randomUUID(), answer: { text: '1' } }],
+    });
+    assert.equal(bad.body.error?.code, 'bad_request');
+    assert.doesNotMatch(JSON.stringify(bad.body), KEY_FIELDS);
+    // After submission the solutions are shown, as the product rules say.
+    await callFn(a.kid, 'submit-attempt', { attempt_id: attemptId, answers: [] });
+    const after = await callFn(a.kid, 'get-attempt-review', { attempt_id: attemptId });
+    assert.match(JSON.stringify(after.body), /solution_md/);
+  },
+);
+
+Deno.test(
+  'abuse: the exam clock and attempt limit hold against replays, races and clocks',
+  async () => {
+    const a = await family();
+    // Five starts at once: one attempt.
+    const starts = await Promise.all(
+      Array.from({ length: 5 }, () => callFn(a.kid, 'start-attempt', { assessment_id: EXAM })),
+    );
+    const ids = new Set(
+      starts.map((s) => (s.body.data?.attempt as { id: string } | undefined)?.id),
+    );
+    assert.equal(ids.size, 1, JSON.stringify(starts.map((s) => s.body)));
+    const attemptId = [...ids][0]!;
+    // The deadline is the server's: past it and its grace, a submission is stored as expired,
+    // whatever time the phone believes it is.
+    await sql(
+      `update public.attempts set deadline_at = now() - interval '1 minute' where id = '${attemptId}'`,
+    );
+    const late = await Promise.all(
+      Array.from({ length: 3 }, () =>
+        callFn(a.kid, 'submit-attempt', { attempt_id: attemptId, answers: [] }),
+      ),
+    );
+    for (const res of late)
+      assert.equal((res.body.data?.attempt as { status: string }).status, 'expired');
+    // Replays of a closed attempt change nothing.
+    const again = await callFn(a.kid, 'submit-attempt', { attempt_id: attemptId, answers: [] });
+    assert.equal((again.body.data?.attempt as { status: string }).status, 'expired');
+    // Second and last attempt, then the limit.
+    const second = await callFn(a.kid, 'start-attempt', { assessment_id: EXAM });
+    const secondId = (second.body.data?.attempt as { id: string }).id;
+    assert.notEqual(secondId, attemptId);
+    const submits = await Promise.all(
+      Array.from({ length: 4 }, () =>
+        callFn(a.kid, 'submit-attempt', { attempt_id: secondId, answers: [] }),
+      ),
+    );
+    assert.ok(
+      submits.every((s) => s.status === 200),
+      JSON.stringify(submits.map((s) => s.body)),
+    );
+    const third = await callFn(a.kid, 'start-attempt', { assessment_id: EXAM });
+    assert.equal(third.body.error?.code, 'conflict');
+    const count = await sql(
+      `select count(*) from public.attempts where kid_id = '${a.kidId}' and assessment_id = '${EXAM}'`,
+    );
+    assert.equal(count, '2');
+  },
+);
+
+Deno.test('abuse: signed-out, aal1, unregistered and replaced sessions get nothing', async () => {
+  const a = await family();
+  // A parent who signed out: the kept access token is still signed, but dead.
+  const kept = await accessToken(a.parent.client);
+  await a.parent.client.auth.signOut();
+  const rows = await withToken(kept, `/rest/v1/attempts?kid_id=eq.${a.kidId}&select=id`);
+  assert.deepEqual(await rows.json(), []);
+  assert.equal((await fnWithToken(kept, 'device-code', { kid_id: a.kidId })).status, 401);
+
+  // An adult on aal1.
+  const weak = await makeUser('parent');
+  assert.equal(await strong(weak.client), false);
+  const code = await callFn(weak.client, 'delete-family', { confirm: 'DELETE' });
+  assert.equal(code.body.error?.code, 'weak_session');
+
+  // A kid signed in on a device that is not registered.
+  const other = await kidSignIn(a.username);
+  assert.equal(await strong(other.client), false);
+  const start = await callFn(other.client, 'start-attempt', { assessment_id: QUIZ });
+  assert.equal(start.body.error?.code, 'weak_session');
+  const progress = await other.client.from('lesson_progress').select('*');
+  assert.deepEqual(progress.data ?? [], []);
+  const own = await other.client.from('profiles').select('id, role');
+  assert.deepEqual(own.data, [{ id: a.kidId, role: 'kid' }], 'only the own profile row');
+
+  // One device per kid: registering a second device signs the first one out.
+  const firstToken = await accessToken(a.kid);
+  const parentAgain = await makeUserLike(a);
+  await registeredKid(parentAgain, a.kidId, a.username, `device-${unique('d')}`);
+  assert.equal(await strong(a.kid), false, 'the first device lost its session');
+  assert.equal(
+    (await fnWithToken(firstToken, 'start-attempt', { assessment_id: QUIZ })).status,
+    401,
+  );
+});
+
+/** The family's parent signed in again (the test above signed the first client out). */
+async function makeUserLike(f: Family): Promise<Person> {
+  const client = anonClient();
+  const res = await client.auth.signInWithPassword({
+    email: f.parent.email,
+    password: PASSWORD,
+    options: { captchaToken },
+  });
+  assert.equal(res.error, null);
+  const { data } = await client.auth.mfa.listFactors();
+  const factor = data?.totp[0];
+  assert.ok(factor);
+  const secret = await sql(`select secret from auth.mfa_factors where id = '${factor.id}'`);
+  const verified = await client.auth.mfa.challengeAndVerify({
+    factorId: factor.id,
+    code: await totp(secret),
+  });
+  assert.equal(verified.error, null);
+  return { ...f.parent, client };
+}
+
+Deno.test('abuse: device codes lock after 5 wrong tries, also when sent at once', async () => {
+  const a = await family();
+  const second = await kidSignIn(a.username);
+  const issued = await callFn(a.parent.client, 'device-code', { kid_id: a.kidId });
+  const right = String(issued.body.data?.code);
+  const wrong = (i: number) => String((Number(right) + i) % 1_000_000).padStart(6, '0');
+  const guesses = await Promise.all(
+    Array.from({ length: 8 }, (_, i) =>
+      callFn(second.client, 'register-session', {
+        device_id: 'guessing-device-01',
+        code: wrong(i + 1),
+      }),
+    ),
+  );
+  const codes = guesses.map((g) => g.body.error?.code);
+  assert.equal(codes.filter((c) => c === 'code_invalid').length, 4, codes.join());
+  const late = await callFn(second.client, 'register-session', {
+    device_id: 'guessing-device-01',
+    code: right,
+  });
+  assert.equal(late.body.error?.code, 'code_locked');
+  assert.equal(await strong(second.client), false);
+});
+
+Deno.test('abuse: oversized, malformed and unknown input is refused', async () => {
+  const a = await family();
+  const huge = await callFn(a.kid, 'start-attempt', {
+    assessment_id: QUIZ,
+    padding: 'x'.repeat(20_000),
+  });
+  assert.equal(huge.body.error?.code, 'bad_request');
+  const extra = await callFn(a.kid, 'start-attempt', { assessment_id: QUIZ, kid_id: a.kidId });
+  assert.equal(extra.body.error?.code, 'bad_request');
+  const token = await accessToken(a.kid);
+  const res = await withToken(token, '/functions/v1/start-attempt', {
+    method: 'POST',
+    body: '{"assessment_id": ',
+  });
+  assert.equal(res.status, 400);
+  const body = await res.text();
+  assert.doesNotMatch(body, /stack|at file:|Error:/, 'no internal details');
+});
+
+Deno.test('abuse: a forged Mux webhook changes nothing', async () => {
+  const before = await sql(`select coalesce(max(status::text), '') from public.lesson_videos`);
+  const event = JSON.stringify({
+    type: 'video.asset.ready',
+    data: { id: 'forged-asset', upload_id: 'forged-upload', playback_ids: [] },
+  });
+  for (const signature of [null, `t=${Math.floor(Date.now() / 1000)},v1=${'0'.repeat(64)}`]) {
+    const headers: Record<string, string> = { 'content-type': 'application/json' };
+    if (signature) headers['mux-signature'] = signature;
+    const res = await fetch(`${URL}/functions/v1/mux-webhook`, {
+      method: 'POST',
+      headers,
+      body: event,
+    });
+    assert.ok(res.status >= 400, `status ${res.status}`);
+    await res.body?.cancel();
+  }
+  assert.equal(
+    await sql(`select coalesce(max(status::text), '') from public.lesson_videos`),
+    before,
+  );
+});
+
+Deno.test('abuse: storage refuses files of the wrong type, name or person', async () => {
+  const editor = await makeUser('editor');
+  await addTotp(editor.client);
+  const page = new Blob(['<script>alert(1)</script>'], { type: 'text/html' });
+  const asImage = await editor.client.storage
+    .from('question-images')
+    .upload(`${crypto.randomUUID()}.png`, page, { contentType: 'text/html' });
+  assert.notEqual(asImage.error, null, 'html is not an image');
+  const png = new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47])], { type: 'image/png' });
+  const badName = await editor.client.storage
+    .from('question-images')
+    .upload('../other/evil.png', png, { contentType: 'image/png' });
+  assert.notEqual(badName.error, null, 'names are uuids only');
+  const direct = await editor.client.storage
+    .from('attachments')
+    .upload(`${LESSON}/x.pdf`, png, { contentType: 'application/pdf' });
+  assert.notEqual(direct.error, null, 'attachments only through attachment-url');
+  const a = await family();
+  const kidUpload = await a.kid.storage
+    .from('captions')
+    .upload(`${LESSON}/x.vtt`, new Blob(['WEBVTT'], { type: 'text/vtt' }), {
+      contentType: 'text/vtt',
+    });
+  assert.notEqual(kidUpload.error, null, 'a kid uploads nothing');
+});
+
+Deno.test(
+  'abuse: delete-family leaves no row, user, session, token or file of the family',
+  async () => {
+    const f = await family();
+    const pushToken = `ExponentPushToken[${unique('t')}]`;
+    const reg = await f.kid.rpc('register_push_token', { p_token: pushToken, p_platform: 'ios' });
+    assert.equal(reg.error, null);
+    await callFn(f.kid, 'start-attempt', { assessment_id: QUIZ });
+    // A file a teacher left for this kid, stored and referenced as attachment-url would.
+    const path = `${LESSON}/${crypto.randomUUID()}/note.pdf`;
+    const up = await admin.storage
+      .from('attachments')
+      .upload(path, new Blob(['%PDF-1.4'], { type: 'application/pdf' }), {
+        contentType: 'application/pdf',
+      });
+    assert.equal(up.error, null, JSON.stringify(up.error));
+    await sql(
+      `insert into public.attachments (lesson_id, kid_id, created_by, kind, storage_path, file_name, content_type, size_bytes)
+     values ('${LESSON}', '${f.kidId}', '00000000-0000-4000-8000-000000000003', 'file', '${path}', 'note.pdf', 'application/pdf', 8)`,
+    );
+
+    const res = await callFn(f.parent.client, 'delete-family', { confirm: 'DELETE' });
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+
+    const ids = `'${f.parent.id}', '${f.kidId}'`;
+    // Every uuid column of every table in public and auth, but audit_log (ids only, kept).
+    const leftover = await sql(`
+    create function pg_temp.naming(p_ids uuid[]) returns text language plpgsql as $f$
+    declare c record; n bigint; found text := '';
+    begin
+      for c in select a.table_schema, a.table_name, a.column_name from information_schema.columns a
+        join information_schema.tables t on t.table_schema = a.table_schema and t.table_name = a.table_name
+        where a.table_schema in ('public', 'auth') and a.data_type = 'uuid'
+          and t.table_type = 'BASE TABLE' and a.table_name <> 'audit_log'
+      loop
+        execute format('select count(*) from %I.%I where %I = any ($1)', c.table_schema, c.table_name, c.column_name)
+          into n using p_ids;
+        if n > 0 then found := found || c.table_schema || '.' || c.table_name || '.' || c.column_name || ' '; end if;
+      end loop;
+      return found;
+    end $f$;
+    select pg_temp.naming(array['${f.parent.id}', '${f.kidId}']::uuid[]);`);
+    assert.equal(leftover, '', `rows still name the family: ${leftover}`);
+    assert.equal(
+      await sql(`select count(*) from auth.audit_log_entries where payload::text like '%${f.kidId}%'
+               or payload::text like '%${f.parent.id}%' or payload::text ilike '%${f.parent.email}%'`),
+      '0',
+      "Auth's audit trail",
+    );
+    assert.equal(
+      await sql(`select count(*) from public.push_tokens where token = '${pushToken}'`),
+      '0',
+    );
+    const audit = await sql(
+      `select coalesce(string_agg(data::text, ' '), '') from public.audit_log
+     where actor_id in (${ids}) or entity_id in ('${f.parent.id}', '${f.kidId}')`,
+    );
+    assert.doesNotMatch(audit, /@|Sam|kid[a-z0-9]{6,}/i, 'audit_log keeps ids only');
+    // The kid's file is queued, and storage-cleanup's batch lists it for removal at once.
+    assert.equal(
+      await sql(`select count(*) from public.storage_deletions where path = '${path}'`),
+      '1',
+    );
+    assert.equal(
+      await sql(`select count(*) from public.storage_cleanup_batch(1000) where path = '${path}'`),
+      '1',
+    );
+    const gone = await admin.auth.admin.getUserById(f.kidId);
+    assert.equal(gone.data.user, null);
+  },
+);
