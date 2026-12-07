@@ -32,7 +32,6 @@ function TeacherClassesScreen({ state }: { state: TeacherClassesState }) {
             <li key={c.id}>
               <Link
                 href={CLASS_ROUTES.teacherClass(c.id)}
-                aria-label={t.open(c.name)}
                 className="group flex min-h-22 items-center gap-6 px-6 py-4 transition-colors hover:bg-paper"
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-1">

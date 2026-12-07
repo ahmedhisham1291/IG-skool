@@ -37,19 +37,19 @@ function UsageSummaryCard({ summary }: { summary: UsageSummary }) {
           value={String(summary.lessonsCompleted)}
           note={t.completed30(summary.lessonsCompleted30d)}
         />
-        <div className="flex items-center justify-between gap-4 px-6 py-5">
-          <div className="flex flex-col gap-1">
-            <dt className="text-text-muted type-label">{t.grade}</dt>
-            <dd className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 px-6 py-5">
+          <dt className="text-text-muted type-label">{t.grade}</dt>
+          <dd className="flex items-center justify-between gap-4">
+            <span className="flex flex-col gap-1">
               <span className="text-ink type-numeral">
                 {grade === null ? '–' : `${Math.round(grade)}%`}
               </span>
               <span className="text-text-muted type-caption">
                 {grade === null ? t.noGrade : t.gradeHint}
               </span>
-            </dd>
-          </div>
-          <Arc value={(grade ?? 0) / 100} size={64} decorative />
+            </span>
+            <Arc value={(grade ?? 0) / 100} size={64} decorative />
+          </dd>
         </div>
       </dl>
     </section>

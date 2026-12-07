@@ -1,0 +1,18 @@
+# From Learn to the seeded first lesson, "Fractions, decimals and percentages".
+appId: ${APP_ID}
+---
+- tapOn: Learn
+- extendedWaitUntil:
+    visible:
+      id: learn-screen
+    timeout: 15000
+- tapOn: Number
+- extendedWaitUntil:
+    visible:
+      id: section-screen
+    timeout: 15000
+- tapOn: Fractions, decimals and percentages
+- extendedWaitUntil:
+    visible:
+      id: lesson-screen
+    timeout: 15000

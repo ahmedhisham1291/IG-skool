@@ -14,4 +14,7 @@ module.exports = {
       '<rootDir>/node_modules/lucide-react-native/dist/cjs/lucide-react-native.js',
   },
   maxWorkers: 2,
+  // A report, never a gate (docs/OPERATIONS.md, "Coverage"): no threshold.
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}', '!**/__tests__/**', '!**/*.d.ts'],
+  coverageReporters: ['text-summary', 'json-summary'],
 };

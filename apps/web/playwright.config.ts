@@ -24,6 +24,7 @@ export default defineConfig({
     { name: 'smoke', testMatch: /smoke\.spec\.ts/ },
     { name: 'screenshots', testMatch: /screenshots\.spec\.ts/ },
     { name: 'live', testMatch: /live\.spec\.ts/ },
+    { name: 'a11y', testMatch: /a11y\.spec\.ts/ },
   ],
   webServer: {
     command: `pnpm exec next start -p ${PORT} -H 127.0.0.1`,

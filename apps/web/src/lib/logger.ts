@@ -1,5 +1,5 @@
 // The web panel's logger. Unknown errors end up here (CLAUDE.md, "Architecture rules").
-// Sentry is attached in W21; until then errors go to the console (the server log).
+// Errors go to the console (the server log), and to Sentry through `setMonitor` (lib/monitoring.ts).
 // Safe by construction, like the phone app's: the context goes through the shared sanitizer
 // (packages/shared log.ts), which keeps only reason, status, where and name and redacts any
 // key that names a secret or personal data. Pass an error's code as `reason`, never the error.
@@ -17,10 +17,17 @@ const consoleSink: Sink = (message, context) => {
 };
 
 let sink: Sink = consoleSink;
+let extra: Sink | null = null;
 
 export const logger = {
   error(message: string, context?: LogContext) {
-    sink(message, sanitize(context));
+    const fields = sanitize(context);
+    sink(message, fields);
+    extra?.(message, fields);
+  },
+  /** A second destination next to the console, such as monitoring; null removes it. */
+  setMonitor(next: Sink | null) {
+    extra = next;
   },
   /** Replace the destination, for monitoring or for tests. */
   setSink(next: Sink) {

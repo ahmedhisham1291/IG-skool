@@ -1,0 +1,42 @@
+# The kid takes the seeded exam of the first lesson: starts the timer, answers, submits, and
+# sees the grade. The seed allows 2 attempts: reset the database (supabase db reset) to run the
+# flow more than twice. Answers: 0.4, 25pi cm^2, 84.
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: false
+- runFlow: subflows/open-first-lesson.yaml
+- tapOn: Exam
+- tapOn: Start exam
+- extendedWaitUntil:
+    visible:
+      id: exam-intro
+    timeout: 15000
+- tapOn: Start exam
+- extendedWaitUntil:
+    visible:
+      id: exam
+    timeout: 15000
+- assertVisible: Time left
+- tapOn: Your answer
+- inputText: '0.4'
+- hideKeyboard
+- tapOn: Next question
+- tapOn: Your answer
+- inputText: 25pi cm^2
+- hideKeyboard
+- tapOn: Next question
+- tapOn: Your answer
+- inputText: '84'
+- hideKeyboard
+- tapOn: Review and submit
+- tapOn: Submit exam
+- assertVisible: Submit your exam?
+- tapOn:
+    text: Submit exam
+    index: 1
+- extendedWaitUntil:
+    visible: Exam submitted
+    timeout: 20000
+- assertVisible: Grade
+- assertVisible: 5 of 5 marks

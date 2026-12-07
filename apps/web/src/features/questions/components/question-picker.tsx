@@ -31,14 +31,13 @@ function QuestionPicker({
   const id = React.useId();
   const results = search.result?.ok ? search.result.data : (initialResults ?? null);
 
-  const onSearch = (event: React.FormEvent) => {
-    event.preventDefault();
-    void search.run({ text });
-  };
+  // Not a <form>: the picker sits inside the builder's form, and a nested form would submit
+  // the builder (browsers drop the inner form when they parse the page).
+  const onSearch = () => void search.run({ text });
 
   return (
     <div className="flex flex-col gap-4">
-      <form role="search" onSubmit={onSearch} className="flex items-end gap-3">
+      <div role="search" className="flex items-end gap-3">
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <label htmlFor={id} className="text-ink type-label">
             {t.pickerSearch}
@@ -50,13 +49,24 @@ function QuestionPicker({
             maxLength={100}
             placeholder={t.pickerSearchPlaceholder}
             onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter') return;
+              e.preventDefault();
+              onSearch();
+            }}
           />
         </div>
-        <Button type="submit" variant="secondary" size="lg" loading={search.pending}>
+        <Button
+          type="button"
+          variant="secondary"
+          size="lg"
+          loading={search.pending}
+          onClick={onSearch}
+        >
           <Search strokeWidth={1.5} aria-hidden />
           {t.pickerFind}
         </Button>
-      </form>
+      </div>
       <div aria-live="polite">
         {search.result?.ok === false ? <Notice tone="error">{t.pickerError}</Notice> : null}
         {results && results.length === 0 ? (

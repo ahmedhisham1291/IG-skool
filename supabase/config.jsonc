@@ -532,6 +532,8 @@
     "send-notification": { "verify_jwt": false },
     "weekly-report": { "verify_jwt": false },
     "storage-cleanup": { "verify_jwt": false },
+    // health is called by an uptime monitor without a session (functions/health/logic.ts).
+    "health": { "verify_jwt": false },
   },
 
   "analytics": {

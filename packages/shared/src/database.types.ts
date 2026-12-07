@@ -1,11 +1,6 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: '13';
-  };
   public: {
     Tables: {
       app_settings: {
@@ -13,19 +8,20 @@ export type Database = {
           is_public: boolean;
           key: string;
           updated_at: string;
-          value: Json;
+          value: NonNullable<Json>;
         };
+        ComputedFields: never;
         Insert: {
           is_public?: boolean;
           key: string;
           updated_at?: string;
-          value: Json;
+          value: NonNullable<Json>;
         };
         Update: {
           is_public?: boolean;
           key?: string;
           updated_at?: string;
-          value?: Json;
+          value?: NonNullable<Json>;
         };
         Relationships: [];
       };
@@ -36,6 +32,7 @@ export type Database = {
           position: number;
           question_id: string;
         };
+        ComputedFields: never;
         Insert: {
           assessment_id: string;
           marks: number;
@@ -78,6 +75,7 @@ export type Database = {
           title: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -111,11 +109,32 @@ export type Database = {
             referencedColumns: ['id'];
           },
           {
+            foreignKeyName: 'assessments_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
+          {
             foreignKeyName: 'assessments_section_id_fkey';
             columns: ['section_id'];
             isOneToOne: false;
             referencedRelation: 'sections';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'assessments_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['section_id'];
+          },
+          {
+            foreignKeyName: 'assessments_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['section_id'];
           },
         ];
       };
@@ -135,6 +154,7 @@ export type Database = {
           storage_path: string | null;
           url: string | null;
         };
+        ComputedFields: never;
         Insert: {
           class_id?: string | null;
           content_type?: string | null;
@@ -181,11 +201,53 @@ export type Database = {
             referencedColumns: ['id'];
           },
           {
+            foreignKeyName: 'attachments_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'attachments_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'attachments_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
             foreignKeyName: 'attachments_kid_id_fkey';
             columns: ['kid_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'attachments_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'attachments_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'attachments_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
           },
           {
             foreignKeyName: 'attachments_lesson_id_fkey';
@@ -194,11 +256,18 @@ export type Database = {
             referencedRelation: 'lessons';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'attachments_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
         ];
       };
       attempt_answers: {
         Row: {
-          answer: Json;
+          answer: NonNullable<Json>;
           answered_at: string;
           attempt_id: string;
           feedback: string | null;
@@ -206,8 +275,9 @@ export type Database = {
           marks_awarded: number | null;
           question_id: string;
         };
+        ComputedFields: never;
         Insert: {
-          answer: Json;
+          answer: NonNullable<Json>;
           answered_at?: string;
           attempt_id: string;
           feedback?: string | null;
@@ -216,7 +286,7 @@ export type Database = {
           question_id: string;
         };
         Update: {
-          answer?: Json;
+          answer?: NonNullable<Json>;
           answered_at?: string;
           attempt_id?: string;
           feedback?: string | null;
@@ -231,6 +301,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'attempts';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'attempt_answers_attempt_id_fkey';
+            columns: ['attempt_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_attempt_history';
+            referencedColumns: ['attempt_id'];
           },
           {
             foreignKeyName: 'attempt_answers_question_id_fkey';
@@ -253,6 +330,7 @@ export type Database = {
           status: Database['public']['Enums']['attempt_status'];
           submitted_at: string | null;
         };
+        ComputedFields: never;
         Insert: {
           assessment_id: string;
           deadline_at?: string | null;
@@ -290,6 +368,27 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'attempts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'attempts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'attempts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       audit_log: {
@@ -297,16 +396,17 @@ export type Database = {
           action: string;
           actor_id: string | null;
           created_at: string;
-          data: Json;
+          data: NonNullable<Json>;
           entity: string;
           entity_id: string | null;
           id: string;
         };
+        ComputedFields: never;
         Insert: {
           action: string;
           actor_id?: string | null;
           created_at?: string;
-          data?: Json;
+          data?: NonNullable<Json>;
           entity: string;
           entity_id?: string | null;
           id?: string;
@@ -315,7 +415,7 @@ export type Database = {
           action?: string;
           actor_id?: string | null;
           created_at?: string;
-          data?: Json;
+          data?: NonNullable<Json>;
           entity?: string;
           entity_id?: string | null;
           id?: string;
@@ -328,6 +428,7 @@ export type Database = {
           created_at: string;
           kid_id: string;
         };
+        ComputedFields: never;
         Insert: {
           class_id: string;
           created_at?: string;
@@ -353,6 +454,27 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'class_members_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'class_members_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'class_members_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       classes: {
@@ -364,6 +486,7 @@ export type Database = {
           teacher_id: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -389,11 +512,46 @@ export type Database = {
             referencedColumns: ['id'];
           },
           {
+            foreignKeyName: 'classes_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['subject_id'];
+          },
+          {
+            foreignKeyName: 'classes_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['subject_id'];
+          },
+          {
             foreignKeyName: 'classes_teacher_id_fkey';
             columns: ['teacher_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'classes_teacher_id_fkey';
+            columns: ['teacher_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'classes_teacher_id_fkey';
+            columns: ['teacher_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'classes_teacher_id_fkey';
+            columns: ['teacher_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
           },
         ];
       };
@@ -405,6 +563,7 @@ export type Database = {
           parent_id: string;
           text_version: string;
         };
+        ComputedFields: never;
         Insert: {
           accepted_at?: string;
           id?: string;
@@ -428,11 +587,53 @@ export type Database = {
             referencedColumns: ['id'];
           },
           {
+            foreignKeyName: 'consents_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'consents_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'consents_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
             foreignKeyName: 'consents_parent_id_fkey';
             columns: ['parent_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'consents_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'consents_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'consents_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
           },
         ];
       };
@@ -448,6 +649,7 @@ export type Database = {
           kid_id: string;
           used_at: string | null;
         };
+        ComputedFields: never;
         Insert: {
           attempts?: number;
           channel?: string;
@@ -479,11 +681,53 @@ export type Database = {
             referencedColumns: ['id'];
           },
           {
+            foreignKeyName: 'device_codes_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'device_codes_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'device_codes_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
             foreignKeyName: 'device_codes_kid_id_fkey';
             columns: ['kid_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'device_codes_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'device_codes_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'device_codes_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
           },
         ];
       };
@@ -497,6 +741,7 @@ export type Database = {
           subject_id: string | null;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           ends_at?: string | null;
@@ -524,11 +769,46 @@ export type Database = {
             referencedColumns: ['id'];
           },
           {
+            foreignKeyName: 'entitlements_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['subject_id'];
+          },
+          {
+            foreignKeyName: 'entitlements_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['subject_id'];
+          },
+          {
             foreignKeyName: 'entitlements_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'entitlements_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'entitlements_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'entitlements_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
           },
         ];
       };
@@ -539,6 +819,7 @@ export type Database = {
           session_id: string;
           started_at: string;
         };
+        ComputedFields: never;
         Insert: {
           device_id: string;
           kid_id: string;
@@ -559,6 +840,27 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'kid_sessions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'kid_sessions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'kid_sessions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       lesson_progress: {
@@ -571,6 +873,7 @@ export type Database = {
           watched_pct: number;
           watched_s: number;
         };
+        ComputedFields: never;
         Insert: {
           completed_at?: string | null;
           kid_id: string;
@@ -598,11 +901,39 @@ export type Database = {
             referencedColumns: ['id'];
           },
           {
+            foreignKeyName: 'lesson_progress_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'lesson_progress_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'lesson_progress_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
             foreignKeyName: 'lesson_progress_lesson_id_fkey';
             columns: ['lesson_id'];
             isOneToOne: false;
             referencedRelation: 'lessons';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lesson_progress_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
           },
         ];
       };
@@ -620,9 +951,10 @@ export type Database = {
           next_status: Database['public']['Enums']['video_status'] | null;
           next_upload_id: string | null;
           status: Database['public']['Enums']['video_status'];
-          text_tracks: Json;
+          text_tracks: NonNullable<Json>;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           duration_s?: number | null;
@@ -636,7 +968,7 @@ export type Database = {
           next_status?: Database['public']['Enums']['video_status'] | null;
           next_upload_id?: string | null;
           status?: Database['public']['Enums']['video_status'];
-          text_tracks?: Json;
+          text_tracks?: NonNullable<Json>;
           updated_at?: string;
         };
         Update: {
@@ -652,7 +984,7 @@ export type Database = {
           next_status?: Database['public']['Enums']['video_status'] | null;
           next_upload_id?: string | null;
           status?: Database['public']['Enums']['video_status'];
-          text_tracks?: Json;
+          text_tracks?: NonNullable<Json>;
           updated_at?: string;
         };
         Relationships: [
@@ -662,6 +994,13 @@ export type Database = {
             isOneToOne: true;
             referencedRelation: 'lessons';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lesson_videos_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
           },
         ];
       };
@@ -678,6 +1017,7 @@ export type Database = {
           title: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -710,6 +1050,20 @@ export type Database = {
             referencedRelation: 'sections';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'lessons_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['section_id'];
+          },
+          {
+            foreignKeyName: 'lessons_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['section_id'];
+          },
         ];
       };
       notification_events: {
@@ -723,6 +1077,7 @@ export type Database = {
           processed_at: string | null;
           tries: number;
         };
+        ComputedFields: never;
         Insert: {
           claimed_at?: string | null;
           created_at?: string;
@@ -752,6 +1107,7 @@ export type Database = {
           user_id: string;
           weekly_email: boolean;
         };
+        ComputedFields: never;
         Insert: {
           push?: boolean;
           updated_at?: string;
@@ -772,13 +1128,34 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'notification_prefs_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'notification_prefs_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'notification_prefs_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       notifications: {
         Row: {
           body: string;
           created_at: string;
-          data: Json;
+          data: NonNullable<Json>;
           dedupe_key: string | null;
           id: string;
           kind: string;
@@ -786,10 +1163,11 @@ export type Database = {
           title: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           body?: string;
           created_at?: string;
-          data?: Json;
+          data?: NonNullable<Json>;
           dedupe_key?: string | null;
           id?: string;
           kind: string;
@@ -800,7 +1178,7 @@ export type Database = {
         Update: {
           body?: string;
           created_at?: string;
-          data?: Json;
+          data?: NonNullable<Json>;
           dedupe_key?: string | null;
           id?: string;
           kind?: string;
@@ -816,6 +1194,27 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'notifications_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'notifications_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'notifications_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       plans: {
@@ -829,6 +1228,7 @@ export type Database = {
           price_cents: number;
           title: string;
         };
+        ComputedFields: never;
         Insert: {
           active?: boolean;
           billing_interval?: string;
@@ -862,6 +1262,7 @@ export type Database = {
           updated_at: string;
           username: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           deactivated_at?: string | null;
@@ -890,6 +1291,27 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'profiles_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'profiles_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'profiles_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       push_tickets: {
@@ -899,6 +1321,7 @@ export type Database = {
           token: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           ticket_id: string;
@@ -919,6 +1342,27 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'push_tickets_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'push_tickets_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'push_tickets_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       push_tokens: {
@@ -928,6 +1372,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           platform: Database['public']['Enums']['push_platform'];
           token: string;
@@ -948,23 +1393,45 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'push_tokens_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'push_tokens_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'push_tokens_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       question_keys: {
         Row: {
-          answer_key: Json;
+          answer_key: NonNullable<Json>;
           question_id: string;
           solution_md: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
-          answer_key: Json;
+          answer_key: NonNullable<Json>;
           question_id: string;
           solution_md?: string;
           updated_at?: string;
         };
         Update: {
-          answer_key?: Json;
+          answer_key?: NonNullable<Json>;
           question_id?: string;
           solution_md?: string;
           updated_at?: string;
@@ -993,6 +1460,7 @@ export type Database = {
           type: Database['public']['Enums']['question_type'];
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           calculator?: boolean;
           created_at?: string;
@@ -1027,6 +1495,27 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'questions_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'questions_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'questions_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       rate_limits: {
@@ -1035,6 +1524,7 @@ export type Database = {
           key: string;
           window_start: string;
         };
+        ComputedFields: never;
         Insert: {
           count?: number;
           key: string;
@@ -1057,6 +1547,7 @@ export type Database = {
           title: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -1083,7 +1574,40 @@ export type Database = {
             referencedRelation: 'subjects';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'sections_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['subject_id'];
+          },
+          {
+            foreignKeyName: 'sections_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['subject_id'];
+          },
         ];
+      };
+      storage_deletions: {
+        Row: {
+          bucket: string;
+          path: string;
+          queued_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          bucket: string;
+          path: string;
+          queued_at?: string;
+        };
+        Update: {
+          bucket?: string;
+          path?: string;
+          queued_at?: string;
+        };
+        Relationships: [];
       };
       subjects: {
         Row: {
@@ -1095,6 +1619,7 @@ export type Database = {
           title: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -1127,6 +1652,7 @@ export type Database = {
           status: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           current_period_end?: string | null;
@@ -1158,6 +1684,27 @@ export type Database = {
             referencedColumns: ['id'];
           },
           {
+            foreignKeyName: 'subscriptions_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'subscriptions_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'subscriptions_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
             foreignKeyName: 'subscriptions_plan_id_fkey';
             columns: ['plan_id'];
             isOneToOne: false;
@@ -1173,6 +1720,7 @@ export type Database = {
           sent_at: string;
           week_ending: string;
         };
+        ComputedFields: never;
         Insert: {
           kids?: number;
           parent_id: string;
@@ -1193,20 +1741,41 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'weekly_reports_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'weekly_reports_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'weekly_reports_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
     };
     Views: {
       v_attempt_history: {
         Row: {
-          assessment_id: string | null;
-          assessment_title: string | null;
-          attempt_id: string | null;
+          assessment_id: string;
+          assessment_title: string;
+          attempt_id: string;
           attempt_number: number | null;
           counts_for_grade: boolean | null;
           deadline_at: string | null;
-          kid_id: string | null;
-          kind: Database['public']['Enums']['assessment_kind'] | null;
+          kid_id: string;
+          kind: Database['public']['Enums']['assessment_kind'];
           lesson_id: string | null;
           lesson_title: string | null;
           max_attempts: number | null;
@@ -1214,12 +1783,105 @@ export type Database = {
           percent: number | null;
           score: number | null;
           section_id: string | null;
-          started_at: string | null;
-          status: Database['public']['Enums']['attempt_status'] | null;
+          started_at: string;
+          status: Database['public']['Enums']['attempt_status'];
           subject_id: string | null;
           submitted_at: string | null;
         };
-        Relationships: [];
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: 'assessments_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'lessons';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'assessments_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'attempts_assessment_id_fkey';
+            columns: ['assessment_id'];
+            isOneToOne: false;
+            referencedRelation: 'assessments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'attempts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'attempts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'attempts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'attempts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'lessons_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'sections';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lessons_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['section_id'];
+          },
+          {
+            foreignKeyName: 'lessons_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['section_id'];
+          },
+          {
+            foreignKeyName: 'sections_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'subjects';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'sections_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['subject_id'];
+          },
+          {
+            foreignKeyName: 'sections_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['subject_id'];
+          },
+        ];
       };
       v_lesson_grades: {
         Row: {
@@ -1229,6 +1891,7 @@ export type Database = {
           kid_id: string | null;
           lesson_id: string | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       v_lesson_progress: {
@@ -1238,58 +1901,81 @@ export type Database = {
           completed_at: string | null;
           exam_attempts_used: number | null;
           exam_max_attempts: number | null;
-          kid_id: string | null;
+          kid_id: string;
           last_activity_at: string | null;
           last_position_s: number | null;
-          lesson_id: string | null;
-          lesson_position: number | null;
-          lesson_title: string | null;
+          lesson_id: string;
+          lesson_position: number;
+          lesson_title: string;
           quiz_attempts_submitted: number | null;
-          section_id: string | null;
-          section_position: number | null;
+          section_id: string;
+          section_position: number;
           status: string | null;
-          subject_id: string | null;
-          subject_position: number | null;
+          subject_id: string;
+          subject_position: number;
           watched_pct: number | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       v_section_progress: {
         Row: {
           avg_best_exam_pct: number | null;
           completed_pct: number | null;
-          kid_id: string | null;
+          kid_id: string;
           last_activity_at: string | null;
           lessons_completed: number | null;
           lessons_total: number | null;
-          section_id: string | null;
-          section_position: number | null;
-          section_title: string | null;
-          subject_id: string | null;
+          section_id: string;
+          section_position: number;
+          section_title: string;
+          subject_id: string;
         };
-        Relationships: [];
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: 'sections_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'subjects';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'sections_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['subject_id'];
+          },
+          {
+            foreignKeyName: 'sections_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['subject_id'];
+          },
+        ];
       };
       v_subject_progress: {
         Row: {
           avg_best_exam_pct: number | null;
           completed_pct: number | null;
-          kid_id: string | null;
+          kid_id: string;
           last_activity_at: string | null;
           lessons_completed: number | null;
           lessons_total: number | null;
-          subject_id: string | null;
-          subject_position: number | null;
-          subject_slug: string | null;
-          subject_title: string | null;
+          subject_id: string;
+          subject_position: number;
+          subject_slug: string;
+          subject_title: string;
         };
+        ComputedFields: never;
         Relationships: [];
       };
     };
     Functions: {
       admin_find_kids: {
-        Args: {
-          p_query: string;
-        };
+        Args: { p_query: string };
         Returns: {
           display_name: string;
           kid_id: string;
@@ -1308,25 +1994,25 @@ export type Database = {
         };
         Returns: {
           created_at: string;
-          deactivated_at: string | null;
-          display_name: string | null;
-          email: string | null;
+          deactivated_at: string;
+          display_name: string;
+          email: string;
           id: string;
           invite_pending: boolean;
           kid_count: number;
-          last_sign_in_at: string | null;
-          parent_id: string | null;
-          parent_name: string | null;
+          last_sign_in_at: string;
+          parent_id: string;
+          parent_name: string;
           role: Database['public']['Enums']['app_role'];
           second_steps: string[];
           total_count: number;
-          username: string | null;
+          username: string;
         }[];
       };
       admin_section_usage: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
-          avg_exam_pct: number | null;
+          avg_exam_pct: number;
           kids_started: number;
           lessons_completed: number;
           lessons_live: number;
@@ -1336,41 +2022,22 @@ export type Database = {
           subject_title: string;
         }[];
       };
-      admin_set_deactivated: {
-        Args: {
-          p_deactivated: boolean;
-          p_user: string;
-        };
-        Returns: string | null;
-      };
+      admin_set_deactivated: { Args: { p_deactivated: boolean; p_user: string }; Returns: string };
       admin_usage_summary: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           active_30d: number;
           active_7d: number;
-          avg_exam_pct: number | null;
+          avg_exam_pct: number;
           kids_total: number;
           lessons_completed: number;
           lessons_completed_30d: number;
         }[];
       };
-      assert_can_see_kid: {
-        Args: {
-          p_kid: string;
-        };
-        Returns: undefined;
-      };
-      assert_strong_user: {
-        Args: never;
-        Returns: string;
-      };
+      assert_can_see_kid: { Args: { p_kid: string }; Returns: undefined };
+      assert_strong_user: { Args: Record<PropertyKey, never>; Returns: string };
       attachment_may_add: {
-        Args: {
-          p_class: string;
-          p_kid: string;
-          p_lesson: string;
-          p_user: string;
-        };
+        Args: { p_class: string; p_kid: string; p_lesson: string; p_user: string };
         Returns: boolean;
       };
       attachment_may_read: {
@@ -1383,151 +2050,196 @@ export type Database = {
         };
         Returns: boolean;
       };
-      attachment_may_remove: {
+      attachment_may_remove: { Args: { p_created_by: string; p_user: string }; Returns: boolean };
+      auth_lock_check: {
         Args: {
-          p_created_by: string;
-          p_user: string;
+          p_kind: string;
+          p_lock_s: number;
+          p_max: number;
+          p_subject: string;
+          p_valid: boolean;
         };
         Returns: boolean;
       };
-      can_access_lesson: {
-        Args: {
-          lesson: string;
-          user: string;
-        };
-        Returns: boolean;
-      };
+      can_access_lesson: { Args: { lesson: string; user: string }; Returns: boolean };
       can_add_attachment: {
-        Args: {
-          p_class: string;
-          p_kid: string;
-          p_lesson: string;
-        };
+        Args: { p_class: string; p_kid: string; p_lesson: string };
         Returns: boolean;
       };
       can_read_attachment: {
-        Args: {
-          p_class: string;
-          p_created_by: string;
-          p_kid: string;
-          p_lesson: string;
-        };
+        Args: { p_class: string; p_created_by: string; p_kid: string; p_lesson: string };
         Returns: boolean;
       };
-      can_remove_attachment: {
-        Args: {
-          p_created_by: string;
-        };
-        Returns: boolean;
-      };
-      can_see_attempt: {
-        Args: {
-          attempt: string;
-        };
-        Returns: boolean;
-      };
-      can_see_kid: {
-        Args: {
-          kid: string;
-        };
-        Returns: boolean;
-      };
-      check_rate_limit: {
-        Args: {
-          key: string;
-          max: number;
-          window_s: number;
-        };
-        Returns: boolean;
-      };
+      can_remove_attachment: { Args: { p_created_by: string }; Returns: boolean };
+      can_see_attempt: { Args: { attempt: string }; Returns: boolean };
+      can_see_kid: { Args: { kid: string }; Returns: boolean };
+      check_rate_limit: { Args: { key: string; max: number; window_s: number }; Returns: boolean };
+      claim_device_code_try: { Args: { p_code: string; p_max: number }; Returns: number };
       claim_notification_events: {
-        Args: {
-          p_limit?: number;
+        Args: { p_limit?: number };
+        Returns: {
+          claimed_at: string | null;
+          created_at: string;
+          entity_id: string;
+          id: string;
+          kind: string;
+          last_error: string | null;
+          processed_at: string | null;
+          tries: number;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'notification_events';
+          isOneToOne: false;
+          isSetofReturn: true;
         };
-        Returns: Database['public']['Tables']['notification_events']['Row'][];
       };
       class_lesson_progress: {
-        Args: {
-          p_class: string;
+        Args: { p_class: string };
+        Returns: {
+          best_exam_pct: number | null;
+          best_quiz_pct: number | null;
+          completed_at: string | null;
+          exam_attempts_used: number | null;
+          exam_max_attempts: number | null;
+          kid_id: string;
+          last_activity_at: string | null;
+          last_position_s: number | null;
+          lesson_id: string;
+          lesson_position: number;
+          lesson_title: string;
+          quiz_attempts_submitted: number | null;
+          section_id: string;
+          section_position: number;
+          status: string | null;
+          subject_id: string;
+          subject_position: number;
+          watched_pct: number | null;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'v_lesson_progress';
+          isOneToOne: false;
+          isSetofReturn: true;
         };
-        Returns: Database['public']['Views']['v_lesson_progress']['Row'][];
       };
       current_app_role: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['app_role'];
       };
-      dispatch_notifications_if_due: {
-        Args: never;
-        Returns: number;
-      };
-      import_lesson_pack: {
-        Args: {
-          p_pack: Json;
-          p_section_id: string;
-        };
-        Returns: string;
-      };
-      in_class: {
-        Args: {
-          class: string;
-        };
-        Returns: boolean;
-      };
-      invoke_scheduled_function: {
-        Args: {
-          p_body?: Json;
-          p_name: string;
-        };
-        Returns: number;
-      };
-      is_admin: {
-        Args: never;
-        Returns: boolean;
-      };
-      is_editor: {
-        Args: never;
-        Returns: boolean;
-      };
-      is_parent_of: {
-        Args: {
-          kid: string;
-        };
-        Returns: boolean;
-      };
+      dispatch_notifications_if_due: { Args: Record<PropertyKey, never>; Returns: number };
+      hook_mfa_verification_attempt: { Args: { event: Json }; Returns: Json };
+      hook_password_verification_attempt: { Args: { event: Json }; Returns: Json };
+      housekeeping_if_due: { Args: Record<PropertyKey, never>; Returns: number };
+      import_lesson_pack: { Args: { p_pack: Json; p_section_id: string }; Returns: string };
+      in_class: { Args: { class: string }; Returns: boolean };
+      invoke_scheduled_function: { Args: { p_body?: Json; p_name: string }; Returns: number };
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_editor: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_parent_of: { Args: { kid: string }; Returns: boolean };
       kid_attempt_history: {
-        Args: {
-          p_before?: string;
-          p_kid: string;
-          p_lesson?: string;
-          p_limit?: number;
+        Args: { p_before?: string; p_kid: string; p_lesson?: string; p_limit?: number };
+        Returns: {
+          assessment_id: string;
+          assessment_title: string;
+          attempt_id: string;
+          attempt_number: number | null;
+          counts_for_grade: boolean | null;
+          deadline_at: string | null;
+          kid_id: string;
+          kind: Database['public']['Enums']['assessment_kind'];
+          lesson_id: string | null;
+          lesson_title: string | null;
+          max_attempts: number | null;
+          max_score: number | null;
+          percent: number | null;
+          score: number | null;
+          section_id: string | null;
+          started_at: string;
+          status: Database['public']['Enums']['attempt_status'];
+          subject_id: string | null;
+          submitted_at: string | null;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'v_attempt_history';
+          isOneToOne: false;
+          isSetofReturn: true;
         };
-        Returns: Database['public']['Views']['v_attempt_history']['Row'][];
       };
       kid_lesson_progress: {
-        Args: {
-          p_kid: string;
-          p_subject?: string;
+        Args: { p_kid: string; p_subject?: string };
+        Returns: {
+          best_exam_pct: number | null;
+          best_quiz_pct: number | null;
+          completed_at: string | null;
+          exam_attempts_used: number | null;
+          exam_max_attempts: number | null;
+          kid_id: string;
+          last_activity_at: string | null;
+          last_position_s: number | null;
+          lesson_id: string;
+          lesson_position: number;
+          lesson_title: string;
+          quiz_attempts_submitted: number | null;
+          section_id: string;
+          section_position: number;
+          status: string | null;
+          subject_id: string;
+          subject_position: number;
+          watched_pct: number | null;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'v_lesson_progress';
+          isOneToOne: false;
+          isSetofReturn: true;
         };
-        Returns: Database['public']['Views']['v_lesson_progress']['Row'][];
       };
       kid_section_progress: {
-        Args: {
-          p_kid: string;
-          p_subject?: string;
+        Args: { p_kid: string; p_subject?: string };
+        Returns: {
+          avg_best_exam_pct: number | null;
+          completed_pct: number | null;
+          kid_id: string;
+          last_activity_at: string | null;
+          lessons_completed: number | null;
+          lessons_total: number | null;
+          section_id: string;
+          section_position: number;
+          section_title: string;
+          subject_id: string;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'v_section_progress';
+          isOneToOne: false;
+          isSetofReturn: true;
         };
-        Returns: Database['public']['Views']['v_section_progress']['Row'][];
       };
       kid_subject_progress: {
-        Args: {
-          p_kid: string;
+        Args: { p_kid: string };
+        Returns: {
+          avg_best_exam_pct: number | null;
+          completed_pct: number | null;
+          kid_id: string;
+          last_activity_at: string | null;
+          lessons_completed: number | null;
+          lessons_total: number | null;
+          subject_id: string;
+          subject_position: number;
+          subject_slug: string;
+          subject_title: string;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'v_subject_progress';
+          isOneToOne: false;
+          isSetofReturn: true;
         };
-        Returns: Database['public']['Views']['v_subject_progress']['Row'][];
       };
       kids_progress_summary: {
-        Args: {
-          p_class?: string;
-          p_subject?: string;
-        };
+        Args: { p_class?: string; p_subject?: string };
         Returns: {
           avg_best_exam_pct: number;
           completed_pct: number;
@@ -1539,30 +2251,17 @@ export type Database = {
           username: string;
         }[];
       };
-      lesson_is_live: {
-        Args: {
-          lesson: string;
-        };
-        Returns: boolean;
-      };
-      mark_notifications_read: {
-        Args: {
-          p_ids?: string[];
-        };
-        Returns: number;
-      };
+      lesson_is_live: { Args: { lesson: string }; Returns: boolean };
+      mark_notifications_read: { Args: { p_ids?: string[] }; Returns: number };
       my_notification_prefs: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           push: boolean;
           weekly_email: boolean;
         }[];
       };
       my_notifications: {
-        Args: {
-          p_before?: string;
-          p_limit?: number;
-        };
+        Args: { p_before?: string; p_limit?: number };
         Returns: {
           body: string;
           created_at: string;
@@ -1574,10 +2273,7 @@ export type Database = {
         }[];
       };
       notification_audience: {
-        Args: {
-          p_entity: string;
-          p_kind: string;
-        };
+        Args: { p_entity: string; p_kind: string };
         Returns: {
           kid_first_name: string;
           kid_id: string;
@@ -1585,13 +2281,8 @@ export type Database = {
           user_id: string;
         }[];
       };
-      raise_notification_event: {
-        Args: {
-          p_entity: string;
-          p_kind: string;
-        };
-        Returns: undefined;
-      };
+      purge_auth_audit: { Args: { p_users: string[] }; Returns: number };
+      raise_notification_event: { Args: { p_entity: string; p_kind: string }; Returns: undefined };
       record_lesson_progress: {
         Args: {
           p_completed_at?: string;
@@ -1601,37 +2292,34 @@ export type Database = {
           p_watched_pct?: number;
           p_watched_s?: number;
         };
-        Returns: Database['public']['Tables']['lesson_progress']['Row'];
+        Returns: {
+          completed_at: string | null;
+          kid_id: string;
+          last_position_s: number;
+          lesson_id: string;
+          updated_at: string;
+          watched_pct: number;
+          watched_s: number;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'lesson_progress';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
       };
       register_push_token: {
-        Args: {
-          p_platform: Database['public']['Enums']['push_platform'];
-          p_token: string;
-        };
+        Args: { p_platform: Database['public']['Enums']['push_platform']; p_token: string };
         Returns: undefined;
       };
-      revoke_sessions: {
-        Args: {
-          p_keep?: string;
-          p_user: string;
-        };
-        Returns: number;
-      };
+      require_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
+      revoke_sessions: { Args: { p_keep?: string; p_user: string }; Returns: number };
       save_assessment: {
-        Args: {
-          p_assessment: Json;
-          p_id?: string;
-          p_questions: Json;
-        };
+        Args: { p_assessment: Json; p_id?: string; p_questions: Json };
         Returns: string;
       };
       save_question: {
-        Args: {
-          p_answer_key: Json;
-          p_id?: string;
-          p_question: Json;
-          p_solution_md: string;
-        };
+        Args: { p_answer_key: Json; p_id?: string; p_question: Json; p_solution_md: string };
         Returns: string;
       };
       score_attempt: {
@@ -1640,49 +2328,48 @@ export type Database = {
           p_attempt: string;
           p_close?: Database['public']['Enums']['attempt_status'];
         };
-        Returns: Database['public']['Tables']['attempts']['Row'];
-      };
-      set_notification_prefs: {
-        Args: {
-          p_push?: boolean;
-          p_weekly_email?: boolean;
+        Returns: {
+          assessment_id: string;
+          deadline_at: string | null;
+          id: string;
+          kid_id: string;
+          max_score: number | null;
+          score: number | null;
+          started_at: string;
+          status: Database['public']['Enums']['attempt_status'];
+          submitted_at: string | null;
         };
+        SetofOptions: {
+          from: '*';
+          to: 'attempts';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      session_is_active: { Args: { p_session: string; p_user: string }; Returns: boolean };
+      set_notification_prefs: {
+        Args: { p_push?: boolean; p_weekly_email?: boolean };
         Returns: {
           push: boolean;
           weekly_email: boolean;
         }[];
       };
-      strong_session: {
-        Args: never;
-        Returns: boolean;
+      storage_cleanup_batch: {
+        Args: { p_limit?: number };
+        Returns: {
+          bucket: string;
+          path: string;
+        }[];
       };
-      teaches_class: {
-        Args: {
-          class: string;
-        };
-        Returns: boolean;
-      };
-      teaches_kid: {
-        Args: {
-          kid: string;
-        };
-        Returns: boolean;
-      };
-      unread_notification_count: {
-        Args: never;
-        Returns: number;
-      };
-      unregister_push_token: {
-        Args: {
-          p_token: string;
-        };
-        Returns: boolean;
-      };
+      storage_cleanup_done: { Args: { p_buckets: string[]; p_paths: string[] }; Returns: number };
+      storage_path_in_use: { Args: { p_bucket: string; p_path: string }; Returns: boolean };
+      strong_session: { Args: Record<PropertyKey, never>; Returns: boolean };
+      teaches_class: { Args: { class: string }; Returns: boolean };
+      teaches_kid: { Args: { kid: string }; Returns: boolean };
+      unread_notification_count: { Args: Record<PropertyKey, never>; Returns: number };
+      unregister_push_token: { Args: { p_token: string }; Returns: boolean };
       weekly_report_candidates: {
-        Args: {
-          p_limit?: number;
-          p_week: string;
-        };
+        Args: { p_limit?: number; p_week: string };
         Returns: {
           parent_id: string;
         }[];
@@ -1718,9 +2405,7 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
       Row: infer R;
@@ -1743,9 +2428,7 @@ export type TablesInsert<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Insert: infer I;
     }
@@ -1767,9 +2450,7 @@ export type TablesUpdate<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Update: infer U;
     }
@@ -1791,9 +2472,7 @@ export type Enums<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
     ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
@@ -1807,9 +2486,7 @@ export type CompositeTypes<
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
     ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]

@@ -21,17 +21,19 @@ function UserMenu({ user, signOut }: { user: PanelUser; signOut: () => Promise<v
   const name = user.displayName || user.email;
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger
-        aria-label={`${strings.panel.accountMenu}: ${name}`}
-        className="flex h-11 items-center gap-3 rounded-control pr-2 pl-1 text-left transition-colors hover:bg-fill data-[state=open]:bg-fill"
-      >
-        <span className="flex size-9 items-center justify-center rounded-full border border-line bg-surface font-display text-sm font-medium text-ink">
+      <DropdownMenu.Trigger className="flex h-11 items-center gap-3 rounded-control pr-2 pl-1 text-left transition-colors hover:bg-fill data-[state=open]:bg-fill">
+        {/* The button is named by its text: who is signed in, then "Account" for screen readers. */}
+        <span
+          aria-hidden
+          className="flex size-9 items-center justify-center rounded-full border border-line bg-surface font-display text-sm font-medium text-ink"
+        >
           {initials(user.displayName, user.email)}
         </span>
-        <span className="hidden flex-col sm:flex">
+        <span className="sr-only sm:not-sr-only sm:flex sm:flex-col">
           <span className="font-medium text-ink type-body">{name}</span>
           <span className="text-text-muted type-caption">{user.roleLabel}</span>
         </span>
+        <span className="sr-only">{strings.panel.accountMenu}</span>
         <ChevronDown className="size-4 text-text-muted" strokeWidth={1.5} aria-hidden />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

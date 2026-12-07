@@ -1,0 +1,10 @@
+# Starts the sign-in flow from the welcome screen when a kid is still signed in.
+appId: ${APP_ID}
+---
+- tapOn: Me
+- scrollUntilVisible:
+    element: Sign out
+- tapOn: Sign out
+- tapOn:
+    text: Sign out
+    index: 1

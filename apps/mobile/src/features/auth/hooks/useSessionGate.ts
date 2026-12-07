@@ -1,5 +1,6 @@
 import { FEATURE_DEFAULTS, isFeatureOn } from '@ig-skool/shared';
 import { useQuery } from '@tanstack/react-query';
+import { setMonitoringRole } from '@/lib/monitoring';
 import { authKeys } from '../api/keys';
 import { fetchSecondStep } from '../api/mfa';
 import { fetchFeatureSwitches, fetchOwnProfile } from '../api/profile';
@@ -41,6 +42,8 @@ export function useSessionGate(): GateResult {
     staleTime: 5 * 60_000,
   });
   const role = profile.data?.role;
+  // Monitoring events carry the role and nothing else about the person.
+  setMonitoringRole(signedIn ? (role ?? null) : null);
   const adult = role !== undefined && isAdult(role);
 
   const secondStep = useQuery({

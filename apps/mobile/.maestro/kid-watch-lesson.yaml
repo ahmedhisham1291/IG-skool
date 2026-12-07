@@ -1,0 +1,21 @@
+# The kid opens the first lesson and watches its video. With Mux set up and a video uploaded,
+# the player plays and the kid's username floats over it; without Mux the player shows its
+# error state, and the flow still checks the lesson and its notes.
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: false
+- runFlow: subflows/open-first-lesson.yaml
+- runFlow:
+    when:
+      visible:
+        id: lesson-video
+    commands:
+      - assertVisible:
+          id: video-watermark
+      - waitForAnimationToEnd:
+          timeout: 10000
+- tapOn: Notes
+- assertVisible:
+    id: lesson-notes
+- assertVisible: To complete this lesson

@@ -3,12 +3,14 @@
 //   createHandler          user calls: session, role, strength, rate limit, strict input
 //   createScheduledHandler pg_cron calls: the cron secret, strict input
 //   createWebhookHandler   mux-webhook only: the signature and timestamp before anything is read
+//   createHealthHandler    health only: public for an uptime monitor, GET or HEAD, no input (W21)
 import assert from 'node:assert/strict';
 import type { z } from 'zod';
 import type { FunctionSpec } from '../_shared/handler.ts';
 
 const SCHEDULED = new Set(['send-notification', 'weekly-report', 'storage-cleanup']);
 const WEBHOOKS = new Set(['mux-webhook']);
+const PUBLIC = new Set(['health']);
 /** Functions that send a message, create an account or check a code (CLAUDE.md, rate limits). */
 const SENSITIVE = [
   'create-kid',
@@ -58,7 +60,9 @@ Deno.test('every function is built by a shared frame that checks its caller', as
       ? 'createScheduledHandler('
       : WEBHOOKS.has(name)
         ? 'createWebhookHandler('
-        : 'createHandler(';
+        : PUBLIC.has(name)
+          ? 'createHealthHandler('
+          : 'createHandler(';
     assert.ok(index.includes(frame), `${name}/index.ts must use ${frame}`);
     assert.ok(
       !/new Response\(|req\.json\(|\.headers\.get\(/.test(index),
@@ -71,7 +75,7 @@ Deno.test(
   'every user function names its roles, has a rate limit and refuses unknown fields',
   async () => {
     for (const name of await functionNames()) {
-      if (SCHEDULED.has(name) || WEBHOOKS.has(name)) continue;
+      if (SCHEDULED.has(name) || WEBHOOKS.has(name) || PUBLIC.has(name)) continue;
       const spec = await userSpec(name);
       assert.equal(spec.name, name);
       assert.ok(spec.guard.roles.length > 0, `${name}: no roles`);

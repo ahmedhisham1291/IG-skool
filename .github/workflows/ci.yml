@@ -36,7 +36,17 @@ jobs:
           restore-keys: turbo-checks-${{ runner.os }}-
       - run: pnpm lint
       - run: pnpm typecheck
-      - run: pnpm test
+      # The unit tests, with a coverage report in the job summary. A report, not a gate: there is
+      # no threshold (docs/OPERATIONS.md, "Coverage").
+      - run: pnpm turbo run test:coverage
+      - name: Coverage summary
+        if: always()
+        run: >-
+          node tooling/coverage-summary.mjs
+          "packages/shared=packages/shared/coverage/coverage-summary.json"
+          "apps/web=apps/web/coverage/coverage-summary.json"
+          "apps/mobile=apps/mobile/coverage/coverage-summary.json"
+          >> "$GITHUB_STEP_SUMMARY"
 
   web-build:
     name: web-build
@@ -78,6 +88,9 @@ jobs:
       - name: Smoke flow (sign-in page, guarded redirects, security headers)
         working-directory: apps/web
         run: pnpm e2e
+      - name: Accessibility of the main screens (axe, WCAG 2.1 AA)
+        working-directory: apps/web
+        run: pnpm a11y
       - name: Screenshots of the main pages and states
         working-directory: apps/web
         run: pnpm screenshots
@@ -140,6 +153,13 @@ jobs:
       - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         with:
           version: 3.5.0
+      # The stack's ports (54320 to 54329, supabase/config.jsonc) lie inside Linux's ephemeral port
+      # range (32768 to 60999). An outgoing connection made while the stack starts (an image pull,
+      # the CLI's own connection to the database) can be given one of them as its source port, and
+      # the next container then fails with "address already in use". Reserving the range keeps the
+      # kernel from handing those ports out; explicit binds by the containers still work.
+      - name: Reserve the stack's ports
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       # Only the services the database tests need: Postgres, plus auth and storage because
       # their schemas (auth.users, storage.buckets) are created by those services.
       - name: Start the local Supabase stack
@@ -153,6 +173,29 @@ jobs:
           else
             echo "No pgTAP tests in supabase/tests yet."
           fi
+      # The committed types must be what the Supabase CLI generates from the migrated database,
+      # formatted by the repository's Prettier. On a mismatch the job prints the diff and uploads
+      # the generated file as the database-types artifact: commit that file.
+      - name: Database types match the migrations
+        run: |
+          out="$RUNNER_TEMP/database-types"
+          mkdir -p "$out"
+          supabase gen types typescript --local --schema public > "$out/raw.ts"
+          npx --yes prettier@3.10.2 --stdin-filepath packages/shared/src/database.types.ts \
+            < "$out/raw.ts" > "$out/database.types.ts"
+          if ! diff -u packages/shared/src/database.types.ts "$out/database.types.ts" > "$out/types.diff"; then
+            cat "$out/types.diff"
+            echo "::error file=packages/shared/src/database.types.ts::The committed types differ from the generated ones. Run 'pnpm --filter @ig-skool/shared gen:types' with the local stack, or commit database.types.ts from the database-types artifact."
+            exit 1
+          fi
+      - name: Upload the generated types
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: database-types
+          path: ${{ runner.temp }}/database-types/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Stop the stack
         if: always()
         run: supabase stop --no-backup
@@ -193,6 +236,13 @@ jobs:
           echo "NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA" >> "$GITHUB_ENV"
           echo "E2E_CAPTCHA_TOKEN=XXXX.DUMMY.TOKEN.XXXX" >> "$GITHUB_ENV"
           echo "TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA" > supabase/functions/.env
+      # The stack's ports (54320 to 54329, supabase/config.jsonc) lie inside Linux's ephemeral port
+      # range (32768 to 60999). An outgoing connection made while the stack starts (an image pull,
+      # the CLI's own connection to the database) can be given one of them as its source port, and
+      # the next container then fails with "address already in use". Reserving the range keeps the
+      # kernel from handing those ports out; explicit binds by the containers still work.
+      - name: Reserve the stack's ports
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - name: Start the local Supabase stack
         run: supabase start -x studio,imgproxy,logflare,vector,supavisor,realtime,postgres-meta,edge-runtime
       # The functions import packages/shared from outside supabase/, which the local edge
@@ -232,6 +282,8 @@ jobs:
         run: |
           docker logs supabase_auth_ig-skool 2>&1 | tail -80 || true
           tail -80 "$RUNNER_TEMP/functions.log" || true
+          # What the page showed when a Playwright step failed (the accessibility snapshot).
+          find apps/web/test-results -name error-context.md -exec head -n 80 {} \; || true
       - name: Stop the stack
         if: always()
         run: supabase stop --no-backup
@@ -252,7 +304,14 @@ jobs:
           deno-version: v2.x
           cache: true
       - run: deno lint --permit-no-files
-      - run: deno test --permit-no-files --allow-all
+      - run: deno test --permit-no-files --allow-all --coverage="$RUNNER_TEMP/deno-coverage"
+      - name: Coverage summary
+        if: always()
+        run: |
+          deno coverage "$RUNNER_TEMP/deno-coverage" --lcov --output="$RUNNER_TEMP/functions.lcov" \
+            --include='supabase/functions/' --exclude='(_shared/testing/|\.test\.ts$|_test\.ts$)'
+          node ../../tooling/coverage-summary.mjs "supabase/functions=$RUNNER_TEMP/functions.lcov" \
+            >> "$GITHUB_STEP_SUMMARY"
 
   secrets:
     name: secrets

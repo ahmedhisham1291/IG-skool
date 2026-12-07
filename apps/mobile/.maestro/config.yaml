@@ -1,0 +1,15 @@
+# Maestro flows of the phone app (W21). They run against a development or preview build on a
+# simulator, emulator or device, with the local Supabase stack and its seed (supabase/seed.sql).
+# How to run them: docs/OPERATIONS.md, "End-to-end flows".
+flows:
+  - kid-sign-in.yaml
+  - kid-watch-lesson.yaml
+  - kid-quiz.yaml
+  - kid-exam.yaml
+executionOrder:
+  continueOnFailure: false
+  flowsOrder:
+    - kid-sign-in
+    - kid-watch-lesson
+    - kid-quiz
+    - kid-exam
