@@ -51,6 +51,7 @@ export const main: Shot[] = [
   { name: '34-video-ready', path: '/gallery/video-ready' },
   { name: '35-video-uploading', path: '/gallery/video-uploading' },
   { name: '36-video-not-set-up', path: '/gallery/video-not-configured' },
+  { name: '37-privacy', path: '/privacy' },
 ];
 
 export const states: Shot[] = [
@@ -91,4 +92,5 @@ export const states: Shot[] = [
   { name: 'person-teacher', path: '/gallery/person-teacher' },
   { name: 'video-none', path: '/gallery/video-none' },
   { name: 'settings-phone', path: '/gallery/settings', viewport: phone, fullPage: true },
+  { name: 'terms-phone', path: '/terms', viewport: phone },
 ];

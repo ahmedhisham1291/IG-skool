@@ -1,0 +1,116 @@
+// The app's Expo config, built from environment variables at build time (docs/RELEASE.md).
+// APP_NAME and APP_BUNDLE_ID name the store app; APP_VARIANT (set by each eas.json profile)
+// gives development and preview builds their own name and id so they sit beside the store app;
+// EAS_PROJECT_ID links the EAS project for builds, updates and push. Blank means the default.
+// Nothing here is secret: this file ends up in the app bundle.
+
+import type { ConfigContext, ExpoConfig } from 'expo/config';
+
+export const DEFAULTS = { name: 'IG Skool', bundleId: 'com.igskool.app' } as const;
+export const VARIANTS = ['development', 'preview', 'production'] as const;
+export type Variant = (typeof VARIANTS)[number];
+
+export interface BuildVars {
+  APP_NAME?: string;
+  APP_BUNDLE_ID?: string;
+  APP_VARIANT?: string;
+  EAS_PROJECT_ID?: string;
+}
+
+const INK = '#0F2542';
+const PAPER = '#F5F7FA';
+// Letters, digits and dots only: valid as an iOS bundle id and as an Android package.
+const BUNDLE_ID = /^[a-zA-Z][a-zA-Z0-9]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/;
+const PROJECT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+const blank = (value: string | undefined) => value?.trim() || undefined;
+
+function variantOf(value: string | undefined): Variant {
+  const v = blank(value) ?? 'production';
+  if (!(VARIANTS as readonly string[]).includes(v)) {
+    throw new Error(`APP_VARIANT must be one of ${VARIANTS.join(', ')}`);
+  }
+  return v as Variant;
+}
+
+/** The store name and id, with a suffix for the development and preview builds. */
+export function identity(vars: BuildVars) {
+  const variant = variantOf(vars.APP_VARIANT);
+  const name = blank(vars.APP_NAME) ?? DEFAULTS.name;
+  const bundleId = blank(vars.APP_BUNDLE_ID) ?? DEFAULTS.bundleId;
+  if (!BUNDLE_ID.test(bundleId)) throw new Error('APP_BUNDLE_ID is not a valid bundle id');
+  if (variant === 'production') return { variant, name, bundleId };
+  const suffix = variant === 'development' ? 'dev' : 'preview';
+  return { variant, name: `${name} (${suffix})`, bundleId: `${bundleId}.${suffix}` };
+}
+
+function projectIdOf(value: string | undefined): string | undefined {
+  const id = blank(value);
+  if (id && !PROJECT_ID.test(id)) throw new Error('EAS_PROJECT_ID is not an EAS project id');
+  return id;
+}
+
+export function buildConfig(vars: BuildVars): ExpoConfig {
+  const { name, bundleId } = identity(vars);
+  const projectId = projectIdOf(vars.EAS_PROJECT_ID);
+  return {
+    name,
+    slug: 'ig-skool',
+    scheme: 'igskool',
+    version: '0.1.0',
+    orientation: 'portrait',
+    userInterfaceStyle: 'light',
+    icon: './assets/images/icon.png',
+    backgroundColor: PAPER,
+    ios: {
+      supportsTablet: true,
+      bundleIdentifier: bundleId,
+      // The app uses only standard HTTPS: no export compliance documents needed.
+      config: { usesNonExemptEncryption: false },
+    },
+    android: {
+      package: bundleId,
+      allowBackup: false,
+      adaptiveIcon: {
+        foregroundImage: './assets/images/adaptive-icon.png',
+        monochromeImage: './assets/images/adaptive-monochrome.png',
+        backgroundColor: INK,
+      },
+      // Nothing in the app records sound or reads the media library.
+      blockedPermissions: [
+        'android.permission.RECORD_AUDIO',
+        'android.permission.READ_EXTERNAL_STORAGE',
+        'android.permission.WRITE_EXTERNAL_STORAGE',
+        'android.permission.SYSTEM_ALERT_WINDOW',
+      ],
+    },
+    plugins: [
+      'expo-router',
+      'expo-secure-store',
+      'expo-font',
+      'expo-web-browser',
+      ['expo-video', { supportsBackgroundPlayback: false, supportsPictureInPicture: false }],
+      'expo-notifications',
+      [
+        'expo-splash-screen',
+        { image: './assets/images/splash-icon.png', imageWidth: 160, backgroundColor: INK },
+      ],
+    ],
+    experiments: { typedRoutes: true },
+    web: { output: 'single', bundler: 'metro' },
+    // The runtime version follows the store version: an update reaches only builds of that version.
+    runtimeVersion: { policy: 'appVersion' },
+    updates: projectId
+      ? { url: `https://u.expo.dev/${projectId}`, checkAutomatically: 'ON_LOAD' }
+      : { enabled: false },
+    extra: projectId ? { eas: { projectId } } : {},
+  };
+}
+
+export default (_context: ConfigContext): ExpoConfig =>
+  buildConfig({
+    APP_NAME: process.env.APP_NAME,
+    APP_BUNDLE_ID: process.env.APP_BUNDLE_ID,
+    APP_VARIANT: process.env.APP_VARIANT,
+    EAS_PROJECT_ID: process.env.EAS_PROJECT_ID,
+  });

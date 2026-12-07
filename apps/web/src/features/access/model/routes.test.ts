@@ -31,6 +31,9 @@ describe('routes', () => {
     expect(classifyPath('/sign-in/setup')).toBe('second-step');
     expect(classifyPath('/gallery')).toBe('open');
     expect(classifyPath('/captcha')).toBe('open');
+    expect(classifyPath('/privacy')).toBe('open');
+    expect(classifyPath('/terms')).toBe('open');
+    expect(classifyPath('/privacy/extra')).toBe('panel');
     expect(classifyPath('/admin/content')).toBe('panel');
   });
 });

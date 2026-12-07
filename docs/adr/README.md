@@ -25,3 +25,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0019](0019-push-offer-and-tokens.md) | Push permission offered at a moment of use; tokens removed before sign-out |
 | [0020](0020-attachments-on-the-phone.md) | Attachments on the phone: system file picker, signed links shown in the in-app browser |
 | [0021](0021-sign-in-hardening.md) | Sign-in hardening: Turnstile through a panel page, locks in Auth hooks |
+| [0022](0022-release-config-and-legal-pages.md) | Release config from the environment; legal pages as content on the web panel |

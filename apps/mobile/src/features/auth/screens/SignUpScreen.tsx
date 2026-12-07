@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Controller, useWatch } from 'react-hook-form';
 import { Platform, StyleSheet, View } from 'react-native';
+import { legalPages, openLegalPage, type LegalPage } from '@/lib/legal';
 import { strings } from '@/strings';
 import { Button, Input, Notice, PasswordInput, Screen, Text, space } from '@/ui';
 import { CaptchaView } from '../components/CaptchaView';
@@ -32,6 +33,9 @@ export interface SignUpViewProps {
   /** The Turnstile widget while Turnstile is on (W24). */
   captcha?: ReactNode;
   captchaReady?: boolean;
+  /** The privacy policy and terms on the web panel; none while its address is not set. */
+  legalPages?: readonly LegalPage[];
+  onLegal?: (page: LegalPage) => void;
 }
 
 export function SignUpView(props: SignUpViewProps) {
@@ -122,6 +126,18 @@ export function SignUpView(props: SignUpViewProps) {
       <Text variant="caption" tone="textMuted">
         {words.terms}
       </Text>
+      {props.legalPages?.length ? (
+        <View style={styles.legal}>
+          {props.legalPages.map((page) => (
+            <Button
+              key={page}
+              label={words.legal[page]}
+              variant="text"
+              onPress={() => props.onLegal?.(page)}
+            />
+          ))}
+        </View>
+      ) : null}
     </Screen>
   );
 }
@@ -159,6 +175,8 @@ export function SignUpScreen() {
       showApple={Platform.OS !== 'android'}
       captcha={<CaptchaView captcha={captcha} />}
       captchaReady={captcha.ready}
+      legalPages={legalPages()}
+      onLegal={openLegalPage}
     />
   );
 }
@@ -166,4 +184,5 @@ export function SignUpScreen() {
 const styles = StyleSheet.create({
   form: { gap: space(5) },
   providers: { gap: space(3) },
+  legal: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space(4) },
 });

@@ -1,5 +1,7 @@
+import Link from 'next/link';
 import * as React from 'react';
 
+import { LEGAL_LINKS } from '@/features/legal';
 import { strings } from '@/strings';
 import { Arc } from '@/ui/arc';
 import { BrandMark } from '@/ui/brand-mark';
@@ -28,7 +30,20 @@ function AuthFrame({ children }: { children: React.ReactNode }) {
         id="main"
         className="flex flex-1 items-start justify-center px-6 py-12 sm:items-center sm:px-10 lg:px-16"
       >
-        <div className="w-full max-w-[400px]">{children}</div>
+        <div className="w-full max-w-[400px]">
+          {children}
+          <nav aria-label={strings.legal.otherPages} className="mt-10 flex gap-6 type-caption">
+            {LEGAL_LINKS.map((link) => (
+              <Link
+                key={link.slug}
+                href={link.href}
+                className="text-sky-deep underline-offset-4 hover:underline"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </main>
     </div>
   );

@@ -18,7 +18,7 @@ import { NotificationSettingsSection } from '@/features/inbox';
 import { strings } from '@/strings';
 import { Button, Row, Screen, Sheet, Text, space } from '@/ui';
 import { useLegalLinks } from '../hooks/useSettings';
-import type { LegalPage } from '../model/legal';
+import type { LegalPage } from '@/lib/legal';
 
 const words = strings.settings;
 

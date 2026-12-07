@@ -146,6 +146,8 @@ export const authGallery: GalleryEntry[] = [
         onBack={noop}
         showApple
         initial={{ email: SAMPLE_EMAIL, password: SAMPLE_PASSPHRASE }}
+        legalPages={['privacy', 'terms']}
+        onLegal={noop}
       />
     ),
   },

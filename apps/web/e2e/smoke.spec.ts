@@ -70,3 +70,26 @@ test.describe('route guards', () => {
     await expect(page).toHaveURL(/\/sign-in/);
   });
 });
+
+test.describe('legal pages', () => {
+  for (const [path, title] of [
+    ['/privacy', 'Privacy policy'],
+    ['/terms', 'Terms of use'],
+  ] as const) {
+    test(`${path} opens without a session and says it is a draft`, async ({ page }) => {
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(200);
+      await expect(page).toHaveURL(path);
+      await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+      await expect(page.getByText('Draft for legal review')).toBeVisible();
+    });
+  }
+
+  test('sign-in links to both pages', async ({ page }) => {
+    await page.goto('/sign-in');
+    await page.getByRole('link', { name: 'Privacy policy' }).click();
+    await expect(page).toHaveURL('/privacy');
+    await page.getByRole('link', { name: 'Terms of use' }).click();
+    await expect(page).toHaveURL('/terms');
+  });
+});

@@ -91,6 +91,7 @@ export const strings = {
       google: 'Continue with Google',
       haveAccount: 'Already have an account? Sign in',
       terms: 'By creating an account you agree to the terms and the privacy policy.',
+      legal: { privacy: 'Privacy policy', terms: 'Terms of use' },
     },
     emailCode: {
       title: 'Check your email',
