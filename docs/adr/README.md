@@ -16,7 +16,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0010](0010-phone-sessions-in-the-keychain.md) | Phone sessions in the keychain, split into chunks |
 | [0011](0011-video-replacement-and-captions.md) | Video: replacement beside the live video, captions through a private bucket |
 | [0012](0012-math-as-mathml.md) | Maths as MathML for the CSP; content changes audited by triggers |
-| [0013](0013-question-bank-writes-and-images.md) | Question bank: writes through invoker functions, images through signed links |
-| [0014](0014-attachments-two-step-upload.md) | Attachments: two-step upload, rules in SQL for any caller, links only from clients |
-| [0015](0015-maths-in-a-sandboxed-webview.md) | Maths in a sandboxed WebView; quiz and exam players in a stack above the kid tabs |
-| [0015](0015-lesson-player-on-the-phone.md) | Lesson player: our own full screen, progress counted on the phone, locks from the server |
+| [0016](0016-lesson-player-on-the-phone.md) | Lesson player: our own full screen, progress counted on the phone, locks from the server |

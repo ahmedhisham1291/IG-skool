@@ -1,4 +1,4 @@
-# 0015 Lesson player: our own full screen, progress counted on the phone, locks from the server
+# 0016 Lesson player: our own full screen, progress counted on the phone, locks from the server
 
 - Status: accepted
 - Date: 2026-12-07
