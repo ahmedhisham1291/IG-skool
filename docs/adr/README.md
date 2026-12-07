@@ -30,3 +30,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0024](0024-error-monitoring.md) | Error monitoring: Sentry as a sink of the loggers without the SDKs, scrubbed in packages/shared; Expo Observe for start-up and crashes |
 | [0025](0025-kid-sign-in-by-code.md) | Kid sign-in by a one-time code from the parent: 8 digits, no password, limits by device and address |
 | [0026](0026-own-second-step.md) | Second step on our own functions: WhatsApp through Twilio Verify and TOTP, verified sessions, Supabase MFA off |
+| [0027](0027-pictures-reorder-and-function-deploy.md) | Pictures by reference with short links, reorder in one SQL call, functions deployed from one folder |

@@ -53,6 +53,7 @@ How the code is organised, and recipes for common changes, are in [`docs/ARCHITE
    ```sh
    pnpm --filter @ig-skool/web dev       # web panel on http://localhost:3000
    pnpm --filter @ig-skool/mobile start  # Expo dev server; press i for iOS, a for Android
+   pnpm functions:sync                                          # copy packages/shared for the functions
    supabase functions serve --env-file supabase/functions/.env   # Edge Functions
    ```
 
@@ -67,8 +68,8 @@ pnpm test        # Vitest and Jest
 pnpm build       # web production build
 pnpm --filter @ig-skool/mobile bundle   # expo export for iOS and Android
 supabase test db                        # pgTAP, needs the local stack
-(cd supabase/functions && deno test --allow-all)   # Edge Function tests
+pnpm functions:sync && (cd supabase/functions && deno test --allow-all)   # Edge Function tests
 pnpm format      # fix formatting
 ```
 
-CI jobs: `checks` (install, lint, typecheck, unit tests), `web-build`, `mobile-bundle`, `db` (Supabase start, `db reset`, `test db`), `functions` (`deno lint`, `deno test`), `secrets` (gitleaks) and `supply-chain` (actions pinned to SHAs, `pnpm audit --audit-level high`). The `CodeQL` workflow scans the code on every pull request and weekly.
+CI jobs: `checks` (install, lint, typecheck, unit tests), `web-build`, `mobile-bundle`, `db` (Supabase start, `db reset`, `test db`), `functions` (`deno lint`, `deno test`, every function bundles for deployment), `secrets` (gitleaks) and `supply-chain` (actions pinned to SHAs, `pnpm audit --audit-level high`). The `CodeQL` workflow scans the code on every pull request and weekly.
