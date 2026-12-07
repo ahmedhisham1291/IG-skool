@@ -1,4 +1,4 @@
-# 0012 Maths in a sandboxed WebView; players in a stack above the kid tabs
+# 0013 Maths in a sandboxed WebView; players in a stack above the kid tabs
 
 - Status: accepted
 - Date: 2026-12-07
