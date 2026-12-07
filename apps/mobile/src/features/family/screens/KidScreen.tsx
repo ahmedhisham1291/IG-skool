@@ -2,7 +2,9 @@
 // account actions (edit, password, remove).
 import type { AttemptHistoryRow, KidSummaryRow, SectionProgressRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import { KidFiles } from '@/features/attachments';
+import { useFeature } from '@/features/auth';
 import { StyleSheet, View } from 'react-native';
 import { userMessage } from '@/lib/errors';
 import { toViewState } from '@/lib/viewState';
@@ -20,7 +22,7 @@ import { activityLabel, kidName } from '../model/summary';
 
 const words = strings.family.kid;
 
-export type KidTab = 'progress' | 'attempts';
+export type KidTab = 'progress' | 'attempts' | 'files';
 
 export interface KidViewProps {
   kid: KidSummaryRow;
@@ -28,6 +30,8 @@ export interface KidViewProps {
   tab: KidTab;
   onTab: (tab: KidTab) => void;
   body: KidTabState;
+  /** Files from teachers for this child; absent while attachments are switched off. */
+  files?: ReactNode;
   onDeviceCode: () => void;
   onEdit: () => void;
   onPassword: () => void;
@@ -55,11 +59,12 @@ export function KidView(props: KidViewProps) {
           options={[
             { value: 'progress', label: words.progress },
             { value: 'attempts', label: words.attempts },
+            ...(props.files ? [{ value: 'files' as const, label: words.files }] : []),
           ]}
           value={props.tab}
           onChange={props.onTab}
         />
-        <KidTabBody state={props.body} />
+        {props.tab === 'files' ? props.files : <KidTabBody state={props.body} />}
       </View>
       <KidManage
         name={name}
@@ -74,7 +79,7 @@ export function KidView(props: KidViewProps) {
   );
 }
 
-function useTabBody(kidId: string, tab: KidTab): KidTabState {
+function useTabBody(kidId: string, tab: Exclude<KidTab, 'files'>): KidTabState {
   const router = useRouter();
   const sections = useKidSections(kidId);
   const attempts = useKidAttempts(kidId, tab === 'attempts');
@@ -103,7 +108,8 @@ export function KidScreen({ kidId }: { kidId: string }) {
   const back = useBack(familyRoutes.home);
   const query = useKid(kidId);
   const [tab, setTab] = useState<KidTab>('progress');
-  const body = useTabBody(kidId, tab);
+  const body = useTabBody(kidId, tab === 'files' ? 'progress' : tab);
+  const filesOn = useFeature('attachments');
   const remove = useRemoveKid(kidId);
   return (
     <KidGate query={query} onBack={back}>
@@ -114,6 +120,7 @@ export function KidScreen({ kidId }: { kidId: string }) {
           tab={tab}
           onTab={setTab}
           body={body}
+          files={filesOn ? <KidFiles kidId={kidId} /> : undefined}
           onDeviceCode={() => router.push(familyRoutes.deviceCode(kidId))}
           onEdit={() => router.push(familyRoutes.edit(kidId))}
           onPassword={() => router.push(familyRoutes.password(kidId))}

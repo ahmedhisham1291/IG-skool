@@ -5,8 +5,10 @@ import { learnKeys } from '../api/keys';
 import { fetchLesson } from '../api/lesson';
 import { fetchOutline } from '../api/outline';
 
-export function useOutline() {
-  const kidId = useCurrentUserId() ?? '';
+/** The outline of the signed-in kid, or of `kid` for a parent or teacher. */
+export function useOutline(kid?: string) {
+  const me = useCurrentUserId();
+  const kidId = kid ?? me ?? '';
   return useQuery({
     queryKey: learnKeys.outline(kidId),
     queryFn: () => fetchOutline(kidId),

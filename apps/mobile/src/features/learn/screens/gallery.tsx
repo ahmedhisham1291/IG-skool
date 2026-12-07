@@ -2,6 +2,7 @@
 // still frame with the username and the toolbar, since expo-video needs a device.
 import { Clock, VideoOff } from 'lucide-react-native';
 import type { ReactNode } from 'react';
+import { AttachmentsView, attachmentSamples } from '@/features/attachments';
 import { formatClock } from '@/lib/format';
 import type { ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
@@ -59,6 +60,7 @@ function lesson(
     state?: ViewState<LessonDetail | null>;
     video?: ReactNode;
     stats?: OutlineLesson | null;
+    files?: ReactNode;
   } = {},
 ) {
   return (
@@ -73,6 +75,20 @@ function lesson(
       onRetry={noop}
       onStartQuiz={noop}
       onStartExam={noop}
+      files={options.files ?? files(attachmentSamples.sampleAttachments.slice(0, 2))}
+    />
+  );
+}
+
+function files(data: typeof attachmentSamples.sampleAttachments) {
+  return (
+    <AttachmentsView
+      state={{ status: 'ready', data }}
+      showLesson={false}
+      openingId={null}
+      onOpen={noop}
+      onRetry={noop}
+      empty={strings.learn.files}
     />
   );
 }
@@ -172,6 +188,12 @@ export const learnGallery: GalleryEntry[] = [
       lesson('exam', { state: { status: 'ready', data: completed }, stats: stats(101) }),
   },
   { id: 'lesson-files', title: 'Lesson, files', group: g, render: () => lesson('files') },
+  {
+    id: 'lesson-files-empty',
+    title: 'Lesson, no files',
+    group: g,
+    render: () => lesson('files', { files: files([]) }),
+  },
   {
     id: 'lesson-complete',
     title: 'Lesson, complete',

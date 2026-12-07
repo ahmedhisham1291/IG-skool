@@ -1,0 +1,127 @@
+// Attachments in the development gallery, with mock data only. The picker is a stand-in.
+import type { ViewState } from '@/lib/viewState';
+import { strings } from '@/strings';
+import { Screen, type GalleryEntry } from '@/ui';
+import type { ListedAttachment } from '../model/listed';
+import type { AttachValues } from '../model/form';
+import {
+  CLASS,
+  LESSON,
+  sampleAttachments,
+  sampleClasses,
+  sampleLessons,
+  samplePdf,
+} from '../model/samples';
+import { AddAttachmentView } from './AddAttachmentView';
+import { AttachmentsView } from './AttachmentsView';
+
+const noop = () => undefined;
+const g = 'Attachments';
+
+function list(state: ViewState<ListedAttachment[]>) {
+  return (
+    <Screen title={strings.teaching.kid.tabs.files} onBack={noop}>
+      <AttachmentsView
+        state={state}
+        showLesson
+        openingId={null}
+        onOpen={noop}
+        onRetry={noop}
+        empty={{
+          ...strings.attachments.empty.class,
+          actionLabel: strings.attachments.add,
+          onAction: noop,
+        }}
+      />
+    </Screen>
+  );
+}
+
+function form(
+  initial: Partial<AttachValues>,
+  extra: Partial<Parameters<typeof AddAttachmentView>[0]> = {},
+) {
+  return (
+    <AddAttachmentView
+      lessons={{ status: 'ready', data: sampleLessons }}
+      classes={{ status: 'ready', data: sampleClasses }}
+      initial={initial}
+      onPick={() => Promise.resolve(samplePdf)}
+      onSubmit={noop}
+      sending={false}
+      serverError={null}
+      onRetry={noop}
+      onBack={noop}
+      {...extra}
+    />
+  );
+}
+
+export const attachmentsGallery: GalleryEntry[] = [
+  {
+    id: 'files-list',
+    title: 'Files, list',
+    group: g,
+    render: () => list({ status: 'ready', data: sampleAttachments }),
+  },
+  {
+    id: 'files-empty',
+    title: 'Files, empty',
+    group: g,
+    render: () => list({ status: 'ready', data: [] }),
+  },
+  {
+    id: 'files-loading',
+    title: 'Files, loading',
+    group: g,
+    render: () => list({ status: 'loading' }),
+  },
+  {
+    id: 'files-error',
+    title: 'Files, failed',
+    group: g,
+    render: () =>
+      list({ status: 'error', message: strings.errors.internal, offline: false, retrying: false }),
+  },
+  { id: 'add-file', title: 'Add a file, start', group: g, render: () => form({}) },
+  {
+    id: 'add-file-ready',
+    title: 'Add a file, filled in',
+    group: g,
+    render: () =>
+      form({
+        file: samplePdf,
+        lessonId: LESSON,
+        target: { kind: 'class', id: CLASS },
+        note: 'Questions 1 to 8 before Thursday.',
+      }),
+  },
+  {
+    id: 'add-link-errors',
+    title: 'Add a link, errors',
+    group: g,
+    render: () =>
+      form(
+        { mode: 'link', url: 'http://example' },
+        { validateOnMount: true, serverError: strings.attachments.form.errors.limit },
+      ),
+  },
+  {
+    id: 'add-file-who',
+    title: 'Add a file, choose who',
+    group: g,
+    render: () => form({ file: samplePdf, lessonId: LESSON }, { initialSheet: 'target' }),
+  },
+  {
+    id: 'add-file-loading',
+    title: 'Add a file, loading',
+    group: g,
+    render: () => form({}, { lessons: { status: 'loading' } }),
+  },
+  {
+    id: 'add-file-no-classes',
+    title: 'Add a file, no classes',
+    group: g,
+    render: () => form({}, { classes: { status: 'ready', data: [] } }),
+  },
+];

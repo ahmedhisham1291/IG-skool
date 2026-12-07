@@ -1,3 +1,3 @@
-import { TeacherClassesScreen } from '@/features/home';
+import { ClassesScreen } from '@/features/teaching';
 
-export default TeacherClassesScreen;
+export default ClassesScreen;

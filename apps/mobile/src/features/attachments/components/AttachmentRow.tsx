@@ -1,0 +1,114 @@
+// One attachment: what it is, its size and day, the teacher's note, and where it opens.
+import {
+  ChevronRight,
+  ExternalLink,
+  FileText,
+  Image as ImageIcon,
+  Link2,
+} from 'lucide-react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { formatDay } from '@/lib/format';
+import { strings } from '@/strings';
+import { Icon, Text, colors, layout, radius, space } from '@/ui';
+import type { ListedAttachment } from '../model/listed';
+import { attachmentLook, attachmentTitle, formatSize, type AttachmentLook } from '../model/files';
+
+const GLYPH = { pdf: FileText, image: ImageIcon, link: Link2 } as const;
+
+export interface AttachmentRowProps {
+  attachment: ListedAttachment;
+  /** Lists that span lessons name the lesson. */
+  showLesson: boolean;
+  opening: boolean;
+  onOpen: (attachment: ListedAttachment) => void;
+  last: boolean;
+}
+
+/** "PDF · 1.2 MB · 6 Dec", with the lesson first when the list spans lessons. */
+export function attachmentMeta(a: ListedAttachment, showLesson: boolean): string {
+  const words = strings.attachments;
+  const look: AttachmentLook = attachmentLook(a);
+  return [
+    showLesson ? a.lesson?.title : null,
+    words.kind[look],
+    a.kind === 'file' && a.size_bytes !== null ? formatSize(a.size_bytes) : null,
+    formatDay(a.created_at),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+export function AttachmentRow({
+  attachment,
+  showLesson,
+  opening,
+  onOpen,
+  last,
+}: AttachmentRowProps) {
+  const words = strings.attachments;
+  const look = attachmentLook(attachment);
+  const title = attachmentTitle(attachment);
+  const meta = attachmentMeta(attachment, showLesson);
+  const note = attachment.note.trim();
+  return (
+    <Pressable
+      onPress={() => onOpen(attachment)}
+      disabled={opening}
+      accessibilityRole={look === 'link' ? 'link' : 'button'}
+      accessibilityLabel={[title, meta, note].filter(Boolean).join(', ')}
+      accessibilityHint={look === 'link' ? words.hint.link : words.hint.file}
+      accessibilityState={{ busy: opening }}
+      testID={`attachment-${attachment.id}`}
+      style={({ pressed }) => [
+        styles.row,
+        !last && styles.divider,
+        (pressed || opening) && styles.pressed,
+      ]}
+    >
+      <View style={styles.mark}>
+        <Icon icon={GLYPH[look]} />
+      </View>
+      <View style={styles.text}>
+        <Text variant="bodyLarge" numberOfLines={2}>
+          {title}
+        </Text>
+        <Text variant="body" tone="textMuted">
+          {opening ? words.opening : meta}
+        </Text>
+        {note ? (
+          <Text variant="body" style={styles.note}>
+            {note}
+          </Text>
+        ) : null}
+      </View>
+      <View style={styles.trailing}>
+        <Icon icon={look === 'link' ? ExternalLink : ChevronRight} tone="textMuted" size={20} />
+      </View>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    minHeight: 72,
+    paddingVertical: layout.rowPadding,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: space(4),
+  },
+  divider: { borderBottomWidth: layout.hairline, borderBottomColor: colors.line },
+  pressed: { opacity: 0.6 },
+  mark: {
+    width: layout.tapTarget,
+    height: layout.tapTarget,
+    borderRadius: radius.round,
+    borderWidth: layout.hairline,
+    borderColor: colors.line,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  text: { flex: 1, gap: space(1) },
+  note: { marginTop: space(1) },
+  trailing: { alignSelf: 'center' },
+});

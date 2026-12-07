@@ -14,13 +14,29 @@ export function attemptSubtitle(row: AttemptHistoryRow): string {
   ].join(' · ');
 }
 
-export function AttemptRow({ row, last }: { row: AttemptHistoryRow; last: boolean }) {
+export interface AttemptRowProps {
+  row: AttemptHistoryRow;
+  last: boolean;
+  /** Opens the review of a closed attempt; open attempts are not pressable. */
+  onOpen?: (attemptId: string) => void;
+}
+
+export function AttemptRow({ row, last, onOpen }: AttemptRowProps) {
   const words = strings.progress;
   const mark = attemptMark(row);
   const subtitle = attemptSubtitle(row);
   const title = row.lesson_title ?? row.assessment_title;
+  const onPress = onOpen && mark.kind !== 'open' ? () => onOpen(row.attempt_id) : undefined;
   if (mark.kind === 'percent') {
-    return <Row title={title} subtitle={subtitle} value={formatPercent(mark.pct)} last={last} />;
+    return (
+      <Row
+        title={title}
+        subtitle={subtitle}
+        value={formatPercent(mark.pct)}
+        onPress={onPress}
+        last={last}
+      />
+    );
   }
   if (mark.kind === 'late') {
     return (
@@ -29,6 +45,7 @@ export function AttemptRow({ row, last }: { row: AttemptHistoryRow; last: boolea
         subtitle={subtitle}
         trailing={<Badge label={words.late} tone="danger" />}
         accessibilityLabel={`${title}, ${subtitle}, ${words.late}. ${words.lateHint}`}
+        onPress={onPress}
         last={last}
       />
     );
@@ -43,5 +60,5 @@ export function AttemptRow({ row, last }: { row: AttemptHistoryRow; last: boolea
       />
     );
   }
-  return <Row title={title} subtitle={subtitle} last={last} />;
+  return <Row title={title} subtitle={subtitle} onPress={onPress} last={last} />;
 }
