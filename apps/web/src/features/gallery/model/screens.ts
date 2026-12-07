@@ -7,6 +7,7 @@ export const GALLERY_SCREENS = [
   'verify-totp',
   'verify-whatsapp',
   'verify-wrong',
+  'verify-locked',
   'setup-choose',
   'setup-totp',
   'setup-phone',

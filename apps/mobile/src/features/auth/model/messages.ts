@@ -29,3 +29,10 @@ export function authMessage(error: unknown, who: 'kid' | 'adult' = 'adult'): str
       return userMessage(error);
   }
 }
+
+/** The words for a failure of the second step (adr 0026): a locked or unavailable method. */
+export function stepMessage(error: unknown): string {
+  if (isAppError(error) && error.code === 'code_locked') return strings.auth.twoStep.locked;
+  if (isAppError(error) && error.code === 'not_configured') return strings.auth.twoStep.unavailable;
+  return authMessage(error);
+}

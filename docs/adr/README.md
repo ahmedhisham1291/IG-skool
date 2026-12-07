@@ -29,3 +29,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0023](0023-security-pass.md) | Security pass: live sessions only, files removed with their rows, quiz and exam questions apart, attestation later |
 | [0024](0024-error-monitoring.md) | Error monitoring: Sentry as a sink of the loggers without the SDKs, scrubbed in packages/shared; Expo Observe for start-up and crashes |
 | [0025](0025-kid-sign-in-by-code.md) | Kid sign-in by a one-time code from the parent: 8 digits, no password, limits by device and address |
+| [0026](0026-own-second-step.md) | Second step on our own functions: WhatsApp through Twilio Verify and TOTP, verified sessions, Supabase MFA off |

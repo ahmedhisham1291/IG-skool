@@ -70,9 +70,10 @@ export function routeFor(gate: Gate): AppRoute | null {
   if (!enrolled) {
     // Parents enrol right after sign-up, staff at their first sign-in. WhatsApp first for
     // parents when it is offered; the authenticator app keeps every flow working without it.
-    return role === 'parent' && whatsappAvailable ? ROUTES.verifyWhatsapp : ROUTES.addAuthenticator;
+    const whatsappFirst = whatsappAvailable && (role === 'parent' || !secondStep.totpAvailable);
+    return whatsappFirst ? ROUTES.verifyWhatsapp : ROUTES.addAuthenticator;
   }
-  if (secondStep.current !== 'aal2') return ROUTES.twoStep;
+  if (!secondStep.strong) return ROUTES.twoStep;
 
   const group = groupFor(role);
   return group ? HOME[group] : ROUTES.webOnly;

@@ -14,28 +14,40 @@ import {
   seenCookieValue,
   withNext,
 } from '@/features/access';
-import { env } from '@/lib/env';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { checkPassword } from '@ig-skool/shared';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-import { groupSecret, type PhoneEnrolment, type TotpEnrolment } from '../model/enrolment';
-import { maskPhone } from '../model/factors';
+import {
+  groupSecret,
+  svgDataUrl,
+  type PhoneEnrolment,
+  type TotpEnrolment,
+} from '../model/enrolment';
 import { authFailureFrom, fail, type AuthResult } from '../model/failures';
 import {
-  challengeSchema,
   passwordSchema,
   phoneSchema,
+  sendSchema,
   signInSchema,
   verifySchema,
   type PasswordInput,
   type PhoneInput,
+  type SendInput,
   type SignInInput,
   type VerifyInput,
 } from '../model/schemas';
 import { withNotice } from '../model/notices';
 import { authClient } from './server-client';
+import {
+  appStart,
+  confirmMethod,
+  myAccess,
+  verifyMethod,
+  whatsappSend,
+  whatsappStart,
+} from './steps';
 
 const client = authClient;
 
@@ -73,119 +85,74 @@ export async function signIn(input: SignInInput): Promise<AuthResult> {
     return fail('not_staff');
   }
   await touchSeen();
-  const hasSecondStep = (data.user.factors ?? []).some((f) => f.status === 'verified');
-  redirect(withNext(hasSecondStep ? ROUTES.verify : ROUTES.setup, safeNextPath(next)));
+  const access = await myAccess(supabase);
+  redirect(withNext(access?.has_second_step ? ROUTES.verify : ROUTES.setup, safeNextPath(next)));
 }
 
-/** Send a code: on WhatsApp for a phone factor, or open a challenge for the authenticator app. */
-export async function sendCode(input: {
-  factorId: string;
-}): Promise<AuthResult<{ challengeId: string }>> {
-  const parsed = challengeSchema.safeParse(input);
+/** Send a sign-in code on WhatsApp to the stored number (adr 0026). */
+export async function sendCode(input: SendInput): Promise<AuthResult<PhoneEnrolment>> {
+  const parsed = sendSchema.safeParse(input);
   if (!parsed.success) return fail('session_expired');
   const supabase = await client();
   if (!supabase) return fail('not_configured');
-
-  const { data: factors, error: listError } = await supabase.auth.mfa.listFactors();
-  if (listError) return fail(authFailureFrom(listError));
-  const factor = factors.all.find((f) => f.id === parsed.data.factorId);
-  if (!factor) return fail('session_expired');
-
-  const { data, error } =
-    factor.factor_type === 'phone'
-      ? await supabase.auth.mfa.challenge({ factorId: factor.id, channel: 'whatsapp' })
-      : await supabase.auth.mfa.challenge({ factorId: factor.id });
-  if (error || !data) return fail(error ? authFailureFrom(error) : 'internal');
-  return { ok: true, data: { challengeId: data.id } };
+  const result = await whatsappSend(supabase, parsed.data.captchaToken);
+  if (!result.ok) return result;
+  return { ok: true, data: { maskedPhone: result.data.masked ?? '' } };
 }
 
-async function verifyAndGo(input: VerifyInput, notice?: 'two_step_on'): Promise<AuthResult> {
+async function verifyAndGo(input: VerifyInput, enrolment: boolean): Promise<AuthResult> {
   const parsed = verifySchema.safeParse(input);
   if (!parsed.success) return fail('code_wrong');
   const supabase = await client();
   if (!supabase) return fail('not_configured');
 
-  const { factorId, challengeId, code, next } = parsed.data;
-  const { data, error } = await supabase.auth.mfa.verify({ factorId, challengeId, code });
-  if (error || !data) return fail(error ? authFailureFrom(error) : 'internal');
+  const { method, code, next } = parsed.data;
+  const checked = enrolment
+    ? await confirmMethod(supabase, method, code)
+    : await verifyMethod(supabase, method, code);
+  if (!checked.ok) return checked;
 
-  const role = await staffRole(supabase, data.user.id);
+  const { data: claims } = await supabase.auth.getClaims();
+  const role = claims?.claims.sub ? await staffRole(supabase, claims.claims.sub) : null;
   if (!role) {
     await supabase.auth.signOut({ scope: 'local' });
     return fail('not_staff');
   }
   await touchSeen();
   const destination = destinationAfterSignIn(role, next);
-  redirect(notice ? withNotice(destination, notice) : destination);
+  redirect(enrolment ? withNotice(destination, 'two_step_on') : destination);
 }
 
 /** Step two: check the code and open the panel. */
 export async function verifyCode(input: VerifyInput): Promise<AuthResult> {
-  return verifyAndGo(input);
+  return verifyAndGo(input, false);
 }
 
-/** Enrolment: the last code turns two-step sign-in on. */
+/** Set-up: the last code turns two-step sign-in on. */
 export async function finishEnrolment(input: VerifyInput): Promise<AuthResult> {
-  return verifyAndGo(input, 'two_step_on');
+  return verifyAndGo(input, true);
 }
 
-/** Remove half-finished factors of one kind, so abandoned attempts do not pile up. */
-async function clearUnverified(supabase: ServerSupabase, kind: 'totp' | 'phone') {
-  const { data } = await supabase.auth.mfa.listFactors();
-  const stale = (data?.all ?? []).filter((f) => f.factor_type === kind && f.status !== 'verified');
-  for (const factor of stale) await supabase.auth.mfa.unenroll({ factorId: factor.id });
-}
-
-/** Start adding an authenticator app: a new key and its QR code. */
+/** Start adding an authenticator app: a new key and its QR code, made by two-step-app. */
 export async function startTotpEnrolment(): Promise<AuthResult<TotpEnrolment>> {
   const supabase = await client();
   if (!supabase) return fail('not_configured');
-  await clearUnverified(supabase, 'totp');
-
-  const { data, error } = await supabase.auth.mfa.enroll({
-    factorType: 'totp',
-    issuer: env.appName,
-    friendlyName: `Authenticator app ${Date.now()}`,
-  });
-  if (error || !data) return fail(error ? authFailureFrom(error) : 'internal');
-  const challenge = await supabase.auth.mfa.challenge({ factorId: data.id });
-  if (challenge.error || !challenge.data) {
-    return fail(challenge.error ? authFailureFrom(challenge.error) : 'internal');
-  }
-  return {
-    ok: true,
-    data: {
-      factorId: data.id,
-      challengeId: challenge.data.id,
-      qrCode: data.totp.qr_code,
-      secret: groupSecret(data.totp.secret),
-    },
-  };
+  const result = await appStart(supabase);
+  if (!result.ok) return result;
+  const { secret, qr_svg } = result.data;
+  if (!secret || !qr_svg) return fail('internal');
+  return { ok: true, data: { qrCode: svgDataUrl(qr_svg), secret: groupSecret(secret) } };
 }
 
-/** Start adding WhatsApp: register the number and send it a code. */
+/** Start adding WhatsApp: the number is kept as pending on the server and gets a code. */
 export async function startPhoneEnrolment(input: PhoneInput): Promise<AuthResult<PhoneEnrolment>> {
   const parsed = phoneSchema.safeParse(input);
   if (!parsed.success) return fail('phone_invalid');
   const supabase = await client();
   if (!supabase) return fail('not_configured');
-  await clearUnverified(supabase, 'phone');
-
-  const { phone } = parsed.data;
-  const { data, error } = await supabase.auth.mfa.enroll({
-    factorType: 'phone',
-    phone,
-    friendlyName: `WhatsApp ${Date.now()}`,
-  });
-  if (error || !data) return fail(error ? authFailureFrom(error) : 'internal');
-  const challenge = await supabase.auth.mfa.challenge({ factorId: data.id, channel: 'whatsapp' });
-  if (challenge.error || !challenge.data) {
-    return fail(challenge.error ? authFailureFrom(challenge.error) : 'internal');
-  }
-  return {
-    ok: true,
-    data: { factorId: data.id, challengeId: challenge.data.id, maskedPhone: maskPhone(phone) },
-  };
+  const result = await whatsappStart(supabase, parsed.data.phone, parsed.data.captchaToken);
+  if (!result.ok) return result;
+  return { ok: true, data: { maskedPhone: result.data.masked ?? '' } };
 }
 
 /** Set a password (an invited teacher, or after a reset link). Signs out every other session. */
@@ -215,8 +182,8 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
   await supabase.auth.signOut({ scope: 'others' });
   await touchSeen();
 
-  const { data: claims } = await supabase.auth.getClaims();
-  if (claims?.claims.aal === 'aal2') {
+  const access = await myAccess(supabase);
+  if (access?.strong) {
     const role = await staffRole(supabase, user.id);
     redirect(
       role
@@ -224,8 +191,7 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
         : `${ROUTES.signIn}?reason=password_saved`,
     );
   }
-  const hasSecondStep = (user.factors ?? []).some((f) => f.status === 'verified');
-  redirect(hasSecondStep ? ROUTES.verify : ROUTES.setup);
+  redirect(access?.has_second_step ? ROUTES.verify : ROUTES.setup);
 }
 
 /**

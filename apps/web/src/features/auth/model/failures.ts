@@ -1,6 +1,8 @@
 // What can go wrong while signing in, in words the user can act on (strings.auth.failures).
 // Supabase errors are mapped here once; messages never reveal whether an account exists.
 
+import { isAppError, type ErrorCode } from '@ig-skool/shared';
+
 export const AUTH_FAILURES = [
   'invalid_credentials',
   'not_staff',
@@ -15,6 +17,8 @@ export const AUTH_FAILURES = [
   'weak_password',
   'same_password',
   'phone_invalid',
+  'phone_unsupported',
+  'step_unavailable',
   'session_expired',
   'not_configured',
   'network',
@@ -38,20 +42,38 @@ export interface AuthErrorLike {
   name?: string | undefined;
 }
 
+/** Our functions' error codes (the second step, adr 0026) as failures of the sign-in pages. */
+const BY_APP_CODE: Partial<Record<ErrorCode, AuthFailure>> = {
+  code_invalid: 'code_wrong',
+  code_expired: 'code_expired',
+  code_locked: 'code_locked',
+  rate_limited: 'rate_limited',
+  captcha_failed: 'captcha_failed',
+  last_step: 'last_method',
+  phone_unsupported: 'phone_unsupported',
+  bad_request: 'phone_invalid',
+  not_configured: 'step_unavailable',
+  not_found: 'step_unavailable',
+  weak_session: 'session_expired',
+  unauthenticated: 'session_expired',
+  forbidden: 'not_staff',
+  network: 'network',
+};
+
+export function failureFromAppError(error: unknown): AuthFailure {
+  return (isAppError(error) && BY_APP_CODE[error.code]) || 'internal';
+}
+
 const BY_CODE: Record<string, AuthFailure> = {
   invalid_credentials: 'invalid_credentials',
   email_not_confirmed: 'invalid_credentials',
   user_banned: 'invalid_credentials',
   user_not_found: 'invalid_credentials',
-  mfa_verification_failed: 'code_wrong',
-  mfa_verification_rejected: 'code_locked',
   captcha_failed: 'captcha_failed',
   current_password_mismatch: 'current_wrong',
   current_password_required: 'current_wrong',
   reauthentication_needed: 'reauthenticate',
-  mfa_challenge_expired: 'code_expired',
   otp_expired: 'code_expired',
-  mfa_factor_not_found: 'session_expired',
   over_request_rate_limit: 'rate_limited',
   over_sms_send_rate_limit: 'rate_limited',
   over_email_send_rate_limit: 'rate_limited',
@@ -64,11 +86,6 @@ const BY_CODE: Record<string, AuthFailure> = {
   refresh_token_not_found: 'session_expired',
   refresh_token_already_used: 'session_expired',
   bad_jwt: 'session_expired',
-  insufficient_aal: 'session_expired',
-  mfa_phone_enroll_not_enabled: 'not_configured',
-  mfa_phone_verify_not_enabled: 'not_configured',
-  mfa_totp_enroll_not_enabled: 'not_configured',
-  mfa_totp_verify_not_enabled: 'not_configured',
   request_timeout: 'network',
 };
 

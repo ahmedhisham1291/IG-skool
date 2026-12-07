@@ -9,11 +9,10 @@ import {
   mockStartTotp,
   mockVerify,
 } from '../api/mock-actions';
-import { MOCK_IDS, mockPhoneEnrolment, mockUsers } from '../model/mock-data';
+import { mockPhoneEnrolment, mockUsers } from '../model/mock-data';
 
-const totp: Method = { factorId: MOCK_IDS.totpFactor, kind: 'totp' };
+const totp: Method = { kind: 'totp' };
 const whatsapp: Method = {
-  factorId: MOCK_IDS.phoneFactor,
   kind: 'whatsapp',
   maskedPhone: mockPhoneEnrolment.maskedPhone,
 };
@@ -32,7 +31,11 @@ function GallerySecurity({ state }: { state: 'both' | 'remove' | 'one' }) {
   return (
     <PanelShell items={items} user={mockUsers.admin} signOut={mockSignOut} activeHref="">
       <SecurityScreen
-        state={{ methods: state === 'one' ? [totp] : [totp, whatsapp], whatsappOn: true }}
+        state={{
+          methods: state === 'one' ? [totp] : [totp, whatsapp],
+          whatsappOn: true,
+          totpOn: true,
+        }}
         passwordContext={{ email: mockUsers.admin.email, firstName: 'Mona' }}
         actions={actions}
         initialOpen={state === 'remove' ? { remove: whatsapp } : null}

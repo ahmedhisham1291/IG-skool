@@ -2,7 +2,7 @@ import { AppError } from '@ig-skool/shared';
 
 import { DetailedError } from '@/lib/functions';
 import { toAuthError } from '../api/client';
-import { svgFromQr } from '../api/mfa';
+import { fetchSecondStep, removeMethod, sendSignInCode, startTotp, verifyStep } from '../api/mfa';
 import { codeFromRedirect } from '../api/oauth';
 import { signInWithKidCode } from '../api/kidSignIn';
 import { signInAdult } from '../api/auth';
@@ -88,11 +88,64 @@ describe('OAuth and TOTP helpers', () => {
     expect(codeFromRedirect('igskool://auth/callback?error=denied')).toBeNull();
     expect(codeFromRedirect('igskool://auth/callback?code=<script>')).toBeNull();
   });
+});
 
-  it('draws the QR code from raw SVG or a data URL', () => {
-    const svg = '<svg viewBox="0 0 1 1"></svg>';
-    expect(svgFromQr(svg)).toBe(svg);
-    expect(svgFromQr(`data:image/svg+xml;utf-8,${svg}`)).toBe(svg);
-    expect(svgFromQr(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`)).toBe(svg);
+describe('second step (adr 0026)', () => {
+  beforeEach(() => mockCallFunction.mockReset());
+  const answer = (data: unknown) =>
+    mockCallFunction.mockImplementation(async (_n: string, _b: unknown, o: { parse: Parse }) =>
+      o.parse(data),
+    );
+
+  it('reads the state from two-step-state, never the aal level', async () => {
+    answer({
+      strong: false,
+      methods: { whatsapp: { masked: '+20 ••• ••• 4821' }, totp: false },
+      whatsapp_available: true,
+      totp_available: false,
+    });
+    await expect(fetchSecondStep()).resolves.toEqual({
+      strong: false,
+      hasPhone: true,
+      hasTotp: false,
+      maskedPhone: '+20 ••• ••• 4821',
+      whatsappAvailable: true,
+      totpAvailable: false,
+    });
+    expect(mockCallFunction).toHaveBeenCalledWith('two-step-state', {}, expect.anything());
+  });
+
+  it('sends a sign-in code without a number, with the pass while Turnstile is on', async () => {
+    answer({ ok: true, masked: '+20 ••• ••• 4821' });
+    await expect(sendSignInCode('a pass')).resolves.toBe('+20 ••• ••• 4821');
+    expect(mockCallFunction).toHaveBeenCalledWith(
+      'two-step-whatsapp',
+      { action: 'send', turnstile_token: 'a pass' },
+      expect.anything(),
+    );
+    await sendSignInCode();
+    expect(mockCallFunction).toHaveBeenLastCalledWith(
+      'two-step-whatsapp',
+      { action: 'send' },
+      expect.anything(),
+    );
+  });
+
+  it('verifies a code, removes by kind and refuses an odd set-up answer', async () => {
+    answer({ ok: true });
+    await verifyStep('totp', '123456');
+    expect(mockCallFunction).toHaveBeenCalledWith(
+      'two-step-verify',
+      { method: 'totp', code: '123456' },
+      expect.anything(),
+    );
+    await expect(verifyStep('totp', '12345')).rejects.toBeTruthy();
+    await removeMethod('whatsapp');
+    expect(mockCallFunction).toHaveBeenLastCalledWith(
+      'two-step-whatsapp',
+      { action: 'remove' },
+      expect.anything(),
+    );
+    await expect(startTotp()).rejects.toMatchObject({ code: 'internal' });
   });
 });

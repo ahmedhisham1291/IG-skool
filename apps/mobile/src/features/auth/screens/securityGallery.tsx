@@ -8,9 +8,8 @@ import { SecurityView, type SecurityViewProps } from './SecurityScreen';
 
 const noop = () => undefined;
 const g = 'Security';
-const totp: Method = { factorId: 'factor-app', kind: 'totp', maskedPhone: null };
+const totp: Method = { kind: 'totp', maskedPhone: null };
 const whatsapp: Method = {
-  factorId: 'factor-whatsapp',
   kind: 'whatsapp',
   maskedPhone: maskPhone('+201001234821'),
 };
@@ -51,6 +50,20 @@ export const securityGallery: GalleryEntry[] = [
         methods={{ status: 'ready', methods: [whatsapp] }}
         passwordError={strings.security.currentWrong}
         initial={{ current: 'not it', password: SAMPLE_PASSPHRASE }}
+      />
+    ),
+  },
+  {
+    id: 'security-last-step',
+    title: 'Security, the last second step cannot go',
+    group: g,
+    render: () => (
+      <SecurityView
+        {...base}
+        methods={{ status: 'ready', methods: [whatsapp] }}
+        totpOn={false}
+        initialConfirm={whatsapp}
+        removeError={strings.errors.last_step}
       />
     ),
   },

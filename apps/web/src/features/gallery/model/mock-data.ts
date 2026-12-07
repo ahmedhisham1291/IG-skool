@@ -3,21 +3,15 @@
 import { mockQrDataUrl } from './mock-qr';
 
 export const MOCK_IDS = {
-  totpFactor: '6f1c1f9e-3b7a-4d61-9a0e-6d1f7a8b2c01',
-  phoneFactor: '1a2b3c4d-5e6f-4a1b-8c2d-3e4f5a6b7c8d',
   challenge: 'c0ffee00-1234-4abc-9def-0123456789ab',
 } as const;
 
 export const mockTotpEnrolment = {
-  factorId: MOCK_IDS.totpFactor,
-  challengeId: MOCK_IDS.challenge,
   qrCode: mockQrDataUrl(),
   secret: 'JBSW Y3DP EHPK 3PXP JBSW Y3DP',
 };
 
 export const mockPhoneEnrolment = {
-  factorId: MOCK_IDS.phoneFactor,
-  challengeId: MOCK_IDS.challenge,
   maskedPhone: '+20 ••• ••• 4821',
 };
 

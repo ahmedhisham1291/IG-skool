@@ -1,16 +1,17 @@
 import type { Role } from '@ig-skool/shared';
 
-export type Aal = 'aal1' | 'aal2';
-
-/** What the server knows about the second step of an adult. */
+/** What the server knows about the second step of an adult (two-step-state, adr 0026). */
 export interface SecondStep {
-  current: Aal;
-  /** `aal2` when a verified factor exists and the session has not used it yet. */
-  next: Aal;
+  /** This session passed the second step. */
+  strong: boolean;
   hasPhone: boolean;
   hasTotp: boolean;
-  /** Masked WhatsApp number of the verified phone factor, for "We sent a code to ...". */
+  /** The verified WhatsApp number, masked by the server, for "We sent a code to ...". */
   maskedPhone: string | null;
+  /** WhatsApp codes are set up on the server and switched on. */
+  whatsappAvailable: boolean;
+  /** The authenticator app is set up on the server. */
+  totpAvailable: boolean;
 }
 
 /** Everything the app needs to decide where a person may be. */
@@ -21,7 +22,7 @@ export type Gate =
       status: 'signedIn';
       role: Role;
       secondStep: SecondStep;
-      /** The WhatsApp channel is configured and switched on. */
+      /** The WhatsApp channel is configured and switched on (from two-step-state). */
       whatsappAvailable: boolean;
     };
 

@@ -15,7 +15,7 @@ import {
   mockStartTotp,
   mockVerify,
 } from '../api/mock-actions';
-import { MOCK_IDS, mockPhoneEnrolment, mockTotpEnrolment, mockUsers } from '../model/mock-data';
+import { mockPhoneEnrolment, mockTotpEnrolment, mockUsers } from '../model/mock-data';
 import type { GalleryScreenId } from '../model/screens';
 import { GalleryClasses } from './gallery-classes';
 import { GalleryAdmin } from './gallery-admin';
@@ -25,9 +25,8 @@ import { GalleryQuestions } from './gallery-questions';
 import { GalleryVideo } from './gallery-video';
 import { GallerySecurity } from './gallery-security';
 
-const totp: Method = { factorId: MOCK_IDS.totpFactor, kind: 'totp' };
+const totp: Method = { kind: 'totp' };
 const whatsapp: Method = {
-  factorId: MOCK_IDS.phoneFactor,
   kind: 'whatsapp',
   maskedPhone: mockPhoneEnrolment.maskedPhone,
 };
@@ -69,6 +68,16 @@ function GalleryScreen({ id }: { id: GalleryScreenId }) {
           verifyCode={mockVerify}
           signOut={mockSignOut}
           initialFailure="code_wrong"
+        />
+      );
+    case 'verify-locked':
+      return (
+        <VerifyScreen
+          methods={[totp, whatsapp]}
+          sendCode={mockSendCode}
+          verifyCode={mockVerify}
+          signOut={mockSignOut}
+          initialFailure="code_locked"
         />
       );
     case 'setup-choose':

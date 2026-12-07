@@ -22,7 +22,7 @@ import { useZodForm } from '../components/useZodForm';
 import {
   useChangePassword,
   useMethods,
-  useRemoveFactor,
+  useRemoveMethod,
   useSignOutEverywhere,
 } from '../hooks/useAuthActions';
 import { useSessionGate } from '../hooks/useSessionGate';
@@ -47,6 +47,8 @@ type Confirm = null | 'everywhere' | Method;
 export interface SecurityViewProps {
   methods: MethodsState;
   whatsappOn: boolean;
+  /** The authenticator app is offered by the server (SECOND_STEP_KEY is set); default on. */
+  totpOn?: boolean;
   context: PasswordContext;
   onChangePassword: (values: ChangePasswordValues, done: () => void) => void;
   changing: boolean;
@@ -144,10 +146,10 @@ function MethodsSection(props: SecurityViewProps & { onAskRemove: (m: Method) =>
         <View>
           {methods.methods.map((method, index) => {
             const totp = method.kind === 'totp';
-            const removable = canRemove(methods.methods, method.factorId);
+            const removable = canRemove(methods.methods, method.kind);
             return (
               <Row
-                key={method.factorId}
+                key={method.kind}
                 icon={totp ? Smartphone : MessageCircle}
                 title={totp ? words.totp : words.whatsapp}
                 subtitle={totp ? undefined : (method.maskedPhone ?? undefined)}
@@ -158,7 +160,7 @@ function MethodsSection(props: SecurityViewProps & { onAskRemove: (m: Method) =>
               />
             );
           })}
-          {hasMethod(methods.methods, 'totp') ? null : (
+          {hasMethod(methods.methods, 'totp') || props.totpOn === false ? null : (
             <Row icon={KeyRound} title={words.addTotp} onPress={props.onAddTotp} last />
           )}
           {props.whatsappOn ? (
@@ -241,9 +243,10 @@ export function SecurityScreen() {
   const { gate, displayName } = useSessionGate();
   const methods = useMethods();
   const change = useChangePassword();
-  const remove = useRemoveFactor();
+  const remove = useRemoveMethod();
   const everywhere = useSignOutEverywhere();
   const whatsappOn = gate.status === 'signedIn' && gate.whatsappAvailable;
+  const totpOn = gate.status === 'signedIn' && gate.secondStep.totpAvailable;
   const state: MethodsState = methods.data
     ? { status: 'ready', methods: methods.data }
     : methods.error
@@ -253,6 +256,7 @@ export function SecurityScreen() {
     <SecurityView
       methods={state}
       whatsappOn={whatsappOn}
+      totpOn={totpOn}
       context={{ firstName: displayName ?? undefined }}
       onChangePassword={(values, done) => change.mutate(values, { onSuccess: done })}
       changing={change.isPending}
@@ -260,7 +264,7 @@ export function SecurityScreen() {
       passwordSaved={change.isSuccess}
       onAddTotp={() => router.push(SECURITY_ROUTES.addAuthenticator)}
       onWhatsapp={() => router.push(SECURITY_ROUTES.whatsapp)}
-      onRemove={(method, done) => remove.mutate(method.factorId, { onSuccess: done })}
+      onRemove={(method, done) => remove.mutate(method.kind, { onSuccess: done })}
       removing={remove.isPending}
       removeError={remove.error ? authMessage(remove.error) : null}
       onRetry={() => void methods.refetch()}

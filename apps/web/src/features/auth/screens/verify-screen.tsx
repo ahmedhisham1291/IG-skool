@@ -14,6 +14,7 @@ interface VerifyScreenProps {
   next?: string;
   initialFailure?: AuthFailure;
   autoSend?: boolean;
+  siteKey?: string | null;
 }
 
 function VerifyScreen({ methods, signOut, ...form }: VerifyScreenProps) {

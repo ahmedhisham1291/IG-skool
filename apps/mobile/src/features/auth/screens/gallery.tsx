@@ -38,7 +38,6 @@ function sampleQr(): string {
 }
 
 const totp = {
-  factorId: 'sample',
   qrSvg: sampleQr(),
   secret: SAMPLE_SETUP_KEY,
   uri: 'otpauth://totp/IG%20Skool:sample',
@@ -290,6 +289,28 @@ export const authGallery: GalleryEntry[] = [
     title: 'Second step, authenticator app',
     group: g,
     render: () => <TwoStepView {...twoStep} method="app" codeSent={false} />,
+  },
+  {
+    id: 'two-step-locked',
+    title: 'Second step, locked after wrong codes',
+    group: g,
+    render: () => (
+      <TwoStepView {...twoStep} method="app" codeSent={false} error={strings.auth.twoStep.locked} />
+    ),
+  },
+  {
+    id: 'two-step-unavailable',
+    title: 'Second step, method not available',
+    group: g,
+    render: () => (
+      <TwoStepView
+        {...twoStep}
+        methods={['whatsapp']}
+        method="whatsapp"
+        codeSent={false}
+        error={strings.auth.twoStep.unavailable}
+      />
+    ),
   },
   {
     id: 'reset-email',

@@ -14,18 +14,25 @@ export interface Staff {
   role: StaffRole;
 }
 
-/** The staff member with a strong (aal2) session, or null. Throws when the profile cannot be read. */
+/** The staff member with a strong session, or null. Throws when the profile cannot be read. */
 export const getCurrentStaff = cache(async (): Promise<Staff | null> => {
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
-  if (!claims?.sub || claims.aal !== 'aal2') return null;
+  if (!claims?.sub) return null;
 
-  const { data: profile, error } = await supabase
-    .from('profiles')
-    .select('role, display_name, deactivated_at')
-    .eq('id', claims.sub)
-    .maybeSingle();
+  // strong_session() decides (adr 0026); a weak session reads only its own profile anyway.
+  const [access, profileRead] = await Promise.all([
+    supabase.rpc('strong_session'),
+    supabase
+      .from('profiles')
+      .select('role, display_name, deactivated_at')
+      .eq('id', claims.sub)
+      .maybeSingle(),
+  ]);
+  if (access.error) throw access.error;
+  if (access.data !== true) return null;
+  const { data: profile, error } = profileRead;
   if (error) throw error;
   if (!profile || profile.deactivated_at || !isStaffRole(profile.role)) return null;
 

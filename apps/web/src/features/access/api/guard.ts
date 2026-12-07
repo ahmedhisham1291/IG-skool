@@ -28,22 +28,20 @@ async function readSession(
   const claims = data?.claims;
   if (!claims?.sub) return null;
 
-  const { data: levels } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  const { data: profile, error } = await supabase
-    .from('profiles')
-    .select('role, deactivated_at')
-    .eq('id', claims.sub)
-    .maybeSingle();
-  if (error) logger.error('Could not read the profile in the route guard', { reason: error.code });
+  // One database call carries the role and the session's strength (my_access(), adr 0026):
+  // strong_session() decides on the server, the aal claim is not used.
+  const { data: rows, error } = await supabase.rpc('my_access');
+  if (error) logger.error('Could not read the access in the route guard', { reason: error.code });
+  const access = rows?.[0];
 
   let role: SessionState['role'];
   if (error) role = undefined;
-  else if (!profile || profile.deactivated_at) role = null;
-  else role = isRole(profile.role) ? profile.role : null;
+  else if (!access) role = null;
+  else role = isRole(access.role) ? access.role : null;
 
   return {
-    aal: typeof claims.aal === 'string' ? claims.aal : null,
-    hasSecondStep: levels?.nextLevel === 'aal2',
+    strong: access?.strong === true,
+    hasSecondStep: access?.has_second_step === true,
     role,
     idleExpired: isIdleExpired(request.cookies.get(SEEN_COOKIE)?.value, now),
   };

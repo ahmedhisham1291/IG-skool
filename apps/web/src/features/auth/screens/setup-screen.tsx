@@ -9,6 +9,8 @@ type SetupFlowProps = React.ComponentProps<typeof SetupFlow>;
 interface SetupScreenProps {
   actions: SetupActions;
   whatsappOn: boolean;
+  totpOn?: boolean;
+  siteKey?: string | null;
   signOut: () => Promise<void>;
   next?: string;
   initial?: SetupFlowProps['initial'];

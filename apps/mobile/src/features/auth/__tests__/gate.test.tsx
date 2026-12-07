@@ -71,27 +71,29 @@ describe('useSessionGate', () => {
     useSessionStore.setState({ ready: true, session: { userId: 'u1' } });
     mockProfile.mockResolvedValue(profile('parent'));
     mockSecondStep.mockResolvedValue({
-      current: 'aal1',
-      next: 'aal2',
+      strong: false,
       hasPhone: true,
       hasTotp: false,
       maskedPhone: '+20 ••• ••• 4821',
+      whatsappAvailable: true,
+      totpAvailable: true,
     });
     const { result } = await renderHook(() => useSessionGate(), { wrapper });
     await waitFor(() => expect(routeFor(result.current.gate)).toBe(ROUTES.twoStep));
     expect(mockKidSession).not.toHaveBeenCalled();
   });
 
-  it('keeps going with default switches when they cannot be read', async () => {
+  it('follows the server on what is offered, without the feature switches', async () => {
     useSessionStore.setState({ ready: true, session: { userId: 'u1' } });
     mockSwitches.mockRejectedValue(new Error('offline'));
     mockProfile.mockResolvedValue(profile('parent'));
     mockSecondStep.mockResolvedValue({
-      current: 'aal1',
-      next: 'aal1',
+      strong: false,
       hasPhone: false,
       hasTotp: false,
       maskedPhone: null,
+      whatsappAvailable: false,
+      totpAvailable: true,
     });
     const { result } = await renderHook(() => useSessionGate(), { wrapper });
     await waitFor(() => expect(routeFor(result.current.gate)).toBe(ROUTES.addAuthenticator));

@@ -1,8 +1,8 @@
 'use server';
 
 // Server actions of the Security page: change the password, change the WhatsApp number, add
-// or remove an authenticator app, sign out everywhere. Supabase Auth refuses each of them unless
-// the session is aal2, and a new password needs the current one (require_current_password).
+// or remove an authenticator app, sign out everywhere. Our functions refuse a second-step change
+// unless the session is strong (adr 0026), and a new password needs the current one.
 
 import { ROUTES, SEEN_COOKIE } from '@/features/access';
 import { checkPassword } from '@ig-skool/shared';
@@ -10,16 +10,11 @@ import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-import { methodsFrom } from '../model/factors';
 import { authFailureFrom, fail, type AuthResult } from '../model/failures';
 import { verifySchema, type VerifyInput } from '../model/schemas';
-import {
-  canRemove,
-  changePasswordSchema,
-  factorSchema,
-  type ChangePasswordInput,
-} from '../model/security';
+import { changePasswordSchema, methodSchema, type ChangePasswordInput } from '../model/security';
 import { authClient } from './server-client';
+import { confirmMethod, removeStep } from './steps';
 
 const PAGE = '/account/security';
 
@@ -54,52 +49,35 @@ export async function changePassword(input: ChangePasswordInput): Promise<AuthRe
   return { ok: true, data: undefined };
 }
 
-/** The new number's code is right: it replaces every older WhatsApp number. */
-export async function finishNumberChange(input: VerifyInput): Promise<AuthResult> {
-  const parsed = verifySchema.safeParse(input);
+async function confirmOn(input: VerifyInput, method: 'whatsapp' | 'totp'): Promise<AuthResult> {
+  const parsed = verifySchema.safeParse({ ...input, method });
   if (!parsed.success) return fail('code_wrong');
   const supabase = await authClient();
   if (!supabase) return fail('not_configured');
+  const result = await confirmMethod(supabase, method, parsed.data.code);
+  if (result.ok) revalidatePath(PAGE);
+  return result;
+}
 
-  const { factorId, challengeId, code } = parsed.data;
-  const { error } = await supabase.auth.mfa.verify({ factorId, challengeId, code });
-  if (error) return fail(authFailureFrom(error));
-  const { data } = await supabase.auth.mfa.listFactors();
-  const older = (data?.all ?? []).filter((f) => f.factor_type === 'phone' && f.id !== factorId);
-  for (const factor of older) {
-    const removed = await supabase.auth.mfa.unenroll({ factorId: factor.id });
-    if (removed.error) return fail(authFailureFrom(removed.error));
-  }
-  revalidatePath(PAGE);
-  return { ok: true, data: undefined };
+/** The new number's code is right: it replaces the older number on the server. */
+export async function finishNumberChange(input: VerifyInput): Promise<AuthResult> {
+  return confirmOn(input, 'whatsapp');
 }
 
 /** The authenticator app's first code is right: it is now a second step. */
 export async function finishAuthenticator(input: VerifyInput): Promise<AuthResult> {
-  const parsed = verifySchema.safeParse(input);
-  if (!parsed.success) return fail('code_wrong');
-  const supabase = await authClient();
-  if (!supabase) return fail('not_configured');
-  const { factorId, challengeId, code } = parsed.data;
-  const { error } = await supabase.auth.mfa.verify({ factorId, challengeId, code });
-  if (error) return fail(authFailureFrom(error));
-  revalidatePath(PAGE);
-  return { ok: true, data: undefined };
+  return confirmOn(input, 'totp');
 }
 
-/** Removes a second step, never the last one. */
-export async function removeMethod(input: { factorId: string }): Promise<AuthResult> {
-  const parsed = factorSchema.safeParse(input);
+/** Removes a second step; the server never removes the last one. */
+export async function removeMethod(input: { kind: 'totp' | 'whatsapp' }): Promise<AuthResult> {
+  const parsed = methodSchema.safeParse(input);
   if (!parsed.success) return fail('session_expired');
   const supabase = await authClient();
   if (!supabase) return fail('not_configured');
-  const { data, error: listError } = await supabase.auth.mfa.listFactors();
-  if (listError) return fail(authFailureFrom(listError));
-  if (!canRemove(methodsFrom(data.all, true), parsed.data.factorId)) return fail('last_method');
-  const { error } = await supabase.auth.mfa.unenroll({ factorId: parsed.data.factorId });
-  if (error) return fail(authFailureFrom(error));
-  revalidatePath(PAGE);
-  return { ok: true, data: undefined };
+  const result = await removeStep(supabase, parsed.data.kind);
+  if (result.ok) revalidatePath(PAGE);
+  return result;
 }
 
 /** Ends every session of the user, this one included. */

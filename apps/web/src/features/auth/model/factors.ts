@@ -1,43 +1,37 @@
-// The second-step methods a user has, in the shape screens need.
+// The second-step methods a user has, in the shape screens need (from two-step-state, adr 0026).
+
+import type { TwoStepStateResponse } from '@ig-skool/shared';
 
 export type MethodKind = 'totp' | 'whatsapp';
 
 export interface Method {
-  factorId: string;
   kind: MethodKind;
-  /** For WhatsApp: the number masked like +20 ••• ••• 4821. */
+  /** For WhatsApp: the number masked by the server, like +20 ••• ••• 4821. */
   maskedPhone?: string;
 }
 
-/** Show a phone number with only its country code and last four digits. */
-export function maskPhone(phone: string | undefined | null): string {
-  const digits = (phone ?? '').replace(/\D/g, '');
-  if (digits.length < 7) return '••• •••';
-  const last = digits.slice(-4);
-  const country = digits.length > 10 ? digits.slice(0, digits.length - 10) : digits.slice(0, 1);
-  return `+${country} ••• ••• ${last}`;
-}
-
-/** The factor list of Supabase as plain data. */
-export interface FactorLike {
-  id: string;
-  factor_type: string;
-  status: string;
-  phone?: string;
-}
-
 /**
- * The verified methods, authenticator app first (it works without a network and costs nothing).
- * WhatsApp is left out while the switch is off, unless it is the only way the user has.
+ * The confirmed methods, authenticator app first (it works without a network and costs nothing).
+ * A method the server does not offer right now is left out, unless it is the only one.
  */
-export function methodsFrom(factors: readonly FactorLike[], whatsappOn: boolean): Method[] {
-  const verified = factors.filter((f) => f.status === 'verified');
-  const totp: Method[] = verified
-    .filter((f) => f.factor_type === 'totp')
-    .map((f) => ({ factorId: f.id, kind: 'totp' }));
-  const phone: Method[] = verified
-    .filter((f) => f.factor_type === 'phone')
-    .map((f) => ({ factorId: f.id, kind: 'whatsapp', maskedPhone: maskPhone(f.phone) }));
-  if (!whatsappOn && totp.length > 0) return totp;
-  return [...totp, ...phone];
+export function methodsFrom(state: TwoStepStateResponse): Method[] {
+  const totp: Method[] = state.methods.totp ? [{ kind: 'totp' }] : [];
+  const phone: Method[] = state.methods.whatsapp
+    ? [{ kind: 'whatsapp', maskedPhone: state.methods.whatsapp.masked }]
+    : [];
+  const offered = [
+    ...(state.totp_available ? totp : []),
+    ...(state.whatsapp_available ? phone : []),
+  ];
+  return offered.length > 0 ? offered : [...totp, ...phone];
+}
+
+/** Every confirmed method, offered or not, for the Security page. */
+export function allMethods(state: TwoStepStateResponse): Method[] {
+  return [
+    ...(state.methods.totp ? [{ kind: 'totp' as const }] : []),
+    ...(state.methods.whatsapp
+      ? [{ kind: 'whatsapp' as const, maskedPhone: state.methods.whatsapp.masked }]
+      : []),
+  ];
 }

@@ -4,6 +4,8 @@
 import { z } from 'zod';
 
 import {
+  e164Schema,
+  SECOND_STEP_METHODS,
   PASSWORD_MAX_BYTES,
   PASSWORD_MIN_LENGTH,
   utf8ByteLength,
@@ -29,31 +31,29 @@ export type SignInInput = z.input<typeof signInSchema>;
 
 export const codeField = z.string().regex(/^\d{6}$/, v.codeLength);
 
+const captchaToken = z.string().min(1).max(2048).optional();
+
+/** A code of the second step: at sign-in, or the last step of a set-up. */
 export const verifySchema = z.strictObject({
-  factorId: z.uuid(),
-  challengeId: z.uuid(),
+  method: z.enum(SECOND_STEP_METHODS),
   code: codeField,
   next: z.string().max(512).optional(),
 });
 export type VerifyInput = z.input<typeof verifySchema>;
 
-export const challengeSchema = z.strictObject({ factorId: z.uuid() });
+/** A WhatsApp sign-in code goes to the stored number: no number in the request. */
+export const sendSchema = z.strictObject({ captchaToken });
+export type SendInput = z.input<typeof sendSchema>;
 
-/** International numbers only: a plus, a country code, up to 15 digits. Spaces are ignored. */
-export function normalisePhone(raw: string): string {
-  const trimmed = raw.trim();
-  const digits = trimmed.replace(/\D/g, '');
-  return trimmed.startsWith('+') || trimmed.startsWith('00')
-    ? `+${trimmed.startsWith('00') ? digits.slice(2) : digits}`
-    : digits;
-}
-
+/** International numbers only, by the shared E.164 rule; a leading "00" reads as "+". */
 export const phoneSchema = z.strictObject({
   phone: z
     .string()
-    .max(32)
-    .transform(normalisePhone)
-    .pipe(z.string().regex(/^\+[1-9]\d{7,14}$/, v.phoneInvalid)),
+    .max(32, v.phoneInvalid)
+    .transform((raw) => raw.trim().replace(/^00/, '+'))
+    .refine((value) => e164Schema.safeParse(value).success, v.phoneInvalid)
+    .transform((value) => e164Schema.parse(value)),
+  captchaToken,
 });
 export type PhoneInput = z.input<typeof phoneSchema>;
 

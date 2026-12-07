@@ -47,12 +47,13 @@ describe('captcha', () => {
 });
 
 describe('security', () => {
-  const app: Method = { factorId: 'a', kind: 'totp', maskedPhone: null };
-  const wa: Method = { factorId: 'b', kind: 'whatsapp', maskedPhone: '+20 ••• ••• 4821' };
+  const app: Method = { kind: 'totp', maskedPhone: null };
+  const wa: Method = { kind: 'whatsapp', maskedPhone: '+20 ••• ••• 4821' };
 
   it('never removes the last second step', () => {
-    expect(canRemove([app], 'a')).toBe(false);
-    expect(canRemove([app, wa], 'b')).toBe(true);
+    expect(canRemove([app], 'totp')).toBe(false);
+    expect(canRemove([app], 'whatsapp')).toBe(false);
+    expect(canRemove([app, wa], 'whatsapp')).toBe(true);
     expect(hasMethod([wa], 'totp')).toBe(false);
   });
 
@@ -71,11 +72,12 @@ describe('security', () => {
     const strong = {
       status: 'signedIn',
       secondStep: {
-        current: 'aal2',
-        next: 'aal2',
+        strong: true,
         hasPhone: false,
         hasTotp: true,
         maskedPhone: null,
+        whatsappAvailable: false,
+        totpAvailable: true,
       },
       device: null,
       whatsappAvailable: false,
@@ -89,7 +91,7 @@ describe('security', () => {
     const weak = {
       ...strong,
       role: 'parent',
-      secondStep: { ...strong.secondStep, current: 'aal1' },
+      secondStep: { ...strong.secondStep, strong: false },
     };
     expect(canOpenSecurity(weak as Gate)).toBe(false);
     expect(canOpenSecurity({ status: 'signedOut' })).toBe(false);
@@ -98,7 +100,6 @@ describe('security', () => {
 
   it('maps the new Auth answers', () => {
     expect(sharedCodeFromSupabase('captcha_failed')).toBe('captcha_failed');
-    expect(sharedCodeFromSupabase('mfa_verification_rejected')).toBe('code_locked');
     expect(reasonFromSupabaseCode('current_password_mismatch')).toBe('current_password_wrong');
     expect(reasonFromSupabaseCode('reauthentication_needed')).toBe('reauthentication_needed');
   });

@@ -1,17 +1,17 @@
-import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { Controller } from 'react-hook-form';
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Button, Input, Notice, Screen, space, toast } from '@/ui';
-import type { PendingChallenge } from '../api/mfa';
+import { Button, Input, Notice, Screen, space } from '@/ui';
+import { CaptchaView } from '../components/CaptchaView';
 import { CodeStep } from '../components/CodeStep';
 import { ResendButton } from '../components/ResendButton';
 import { useZodForm } from '../components/useZodForm';
-import { useCooldown } from '../hooks/useCooldown';
-import { useEnrollWhatsapp, useResendWhatsapp, useVerifyChallenge } from '../hooks/useAuthActions';
-import { authMessage } from '../model/messages';
-import { maskPhone } from '../model/phone';
+import { useCaptcha } from '../hooks/useCaptcha';
+import { useConfirmWhatsapp } from '../hooks/useAuthActions';
+import { useWhatsappSetup } from '../hooks/useWhatsappSetup';
+import { stepMessage } from '../model/messages';
 import { ROUTES } from '../model/route';
 import { phoneSchema } from '../model/schemas';
 
@@ -34,6 +34,9 @@ export interface VerifyWhatsappViewProps {
   onBack?: () => void;
   /** Hides the switch to the authenticator app (the Security screen has its own). */
   hideAuthenticator?: boolean;
+  /** The Turnstile widget for a send while Turnstile is on. */
+  captcha?: ReactNode;
+  captchaReady?: boolean;
 }
 
 function NumberStep(props: VerifyWhatsappViewProps) {
@@ -65,7 +68,13 @@ function NumberStep(props: VerifyWhatsappViewProps) {
           />
         )}
       />
-      <Button label={words.send} onPress={submit} loading={props.sending} />
+      {props.captcha}
+      <Button
+        label={words.send}
+        onPress={submit}
+        loading={props.sending}
+        disabled={props.captchaReady === false}
+      />
     </View>
   );
 }
@@ -98,6 +107,7 @@ export function VerifyWhatsappView(props: VerifyWhatsappViewProps) {
             onSubmit={props.onVerify}
             submitting={props.verifying}
           />
+          {props.captcha}
           <View style={styles.links}>
             <ResendButton
               secondsLeft={props.resendIn}
@@ -116,48 +126,28 @@ export function VerifyWhatsappView(props: VerifyWhatsappViewProps) {
 
 export function VerifyWhatsappScreen() {
   const router = useRouter();
-  const [pending, setPending] = useState<PendingChallenge | null>(null);
-  const [sentTo, setSentTo] = useState<string | null>(null);
-  const enroll = useEnrollWhatsapp();
-  const resend = useResendWhatsapp();
-  const verify = useVerifyChallenge();
-  const cooldown = useCooldown();
-  const error = enroll.error ?? resend.error ?? verify.error;
+  const captcha = useCaptcha();
+  const setup = useWhatsappSetup(captcha);
+  const verify = useConfirmWhatsapp();
+  const error = setup.start.error ?? verify.error;
   return (
     <VerifyWhatsappView
-      sentTo={sentTo}
-      onSendCode={(phone) =>
-        enroll.mutate(phone, {
-          onSuccess: (challenge) => {
-            setPending(challenge);
-            setSentTo(maskPhone(phone));
-            cooldown.start();
-          },
-        })
-      }
-      sending={enroll.isPending}
-      onVerify={(code) => pending && verify.mutate({ pending, code })}
+      sentTo={setup.sentTo}
+      onSendCode={(phone) => setup.send(phone)}
+      sending={setup.start.isPending && setup.sentTo === null}
+      onVerify={(code) => verify.mutate(code)}
       verifying={verify.isPending}
-      onResend={() =>
-        pending &&
-        resend.mutate(pending.factorId, {
-          onSuccess: (challenge) => {
-            setPending(challenge);
-            cooldown.start();
-            toast.show(strings.auth.emailCode.sent, 'success');
-          },
-        })
-      }
-      resending={resend.isPending}
-      resendIn={cooldown.left}
+      onResend={setup.resend}
+      resending={setup.start.isPending && setup.sentTo !== null}
+      resendIn={setup.cooldown.left}
       onChangeNumber={() => {
-        enroll.reset();
+        setup.reset();
         verify.reset();
-        setSentTo(null);
-        setPending(null);
       }}
       onUseAuthenticator={() => router.replace(ROUTES.addAuthenticator)}
-      error={error ? authMessage(error) : null}
+      error={error ? stepMessage(error) : null}
+      captcha={<CaptchaView captcha={captcha} />}
+      captchaReady={captcha.ready}
     />
   );
 }

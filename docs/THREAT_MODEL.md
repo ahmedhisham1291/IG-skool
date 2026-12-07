@@ -43,7 +43,7 @@ tests on the local stack in `supabase/functions/e2e/` (CI job `e2e`), Playwright
 | Raise one's own role, adopt a kid, lift a deactivation | Column grants: clients may update `display_name` only; `set-role` is admin-only | `010_schema`, `130_security_pass`; e2e `abuse: nobody raises their own role` |
 | A new callable function or a definer function without a fixed search path | Allowlist of functions `authenticated` may call; none for `anon`; every definer pins `search_path` | `130_security_pass` |
 | A view that bypasses RLS | Every view is `security_invoker`; no view reads `question_keys` | `130_security_pass` |
-| Weak session (adult on aal1, a kid session that `kid-sign-in` did not register) reads data | `strong_session()` restrictive policy; only the own profile row and public settings | `060_weak_sessions`, `130_security_pass`; e2e `abuse: signed-out, aal1, unregistered...` |
+| Weak session (adult without a `verified_sessions` row, a kid session that `kid-sign-in` did not register) reads data | `strong_session()` restrictive policy (the `aal` claim is not used); only the own profile row and public settings | `060_weak_sessions`, `130_security_pass`, `150_own_second_step`; e2e `abuse: signed-out, first-step, unregistered...` |
 | A token kept after sign-out, password change or revocation | `strong_session()` requires the session in `auth.sessions` | `130_security_pass`; e2e same test |
 | Server-only rows written by clients (attempts, progress, sessions, codes, audit) | No client grants; written by functions with the service role | `010_schema`, `080_attempts_progress` |
 
@@ -65,14 +65,17 @@ tests on the local stack in `supabase/functions/e2e/` (CI job `e2e`), Playwright
 | --- | --- | --- |
 | Password guessing and stuffing | Turnstile, Auth rate limits, lock after 10 wrong passwords (Auth hook), leaked-password check | `e2e/locks.e2e.ts`, `e2e/captcha.e2e.ts` |
 | Learning whether an email, username or number exists | Identical answers | `e2e/no_enumeration.e2e.ts` |
-| Second-step code guessing | Lock after 5 wrong codes (Auth hook) | `e2e/locks.e2e.ts` |
+| Second-step code guessing | Our functions count wrong codes per user and method: the 5th locks that method for 10 minutes and signs the session out (`second_step_try()`); Twilio's cap is a second line only | `two-step-verify`, `two-step-whatsapp` tests, `110_sign_in_locks`; `e2e/locks.e2e.ts` |
+| A caller with only the password adds their own second step | A first-step session may set up a method only while the account has none (`confirm_second_step()` under a row lock); every other add, change or removal needs a strong session; Supabase MFA is off, so no Auth factor or `aal2` exists | `two-step-whatsapp`, `two-step-app` tests, `150_own_second_step`; e2e `sign-up and sign-in with the authenticator app` |
+| A second-step code replayed, or used on another session or user | A session is recorded only for the caller's own token; authenticator steps are used once (`use_totp_step()`); Twilio codes work once | `two-step-verify` tests; e2e flows |
+| WhatsApp send floods (paid per message) | Turnstile; 1 a minute, 3 in 15 minutes, 10 a day per number (keyed hash), plus per user and per client address; optional country allow-list; SMS channel off in Verify | `two-step-whatsapp` tests; e2e `captcha`, `locks` |
+| The store-review fixed code used elsewhere | Only when both secrets are set, only for that email and the `parent` role; same lock; each use audited | `two-step-whatsapp` tests |
 | Kid code guessing, also in parallel (the code is the only key) | 8 random digits, keyed HMAC looked up by the code, 10 minutes, one use, newest only; Turnstile; wrong-code slots claimed atomically before each lookup: 5 per 15 minutes per device id, 20 an hour and 60 calls an hour per client address; a global warning above 500 an hour; one `code_invalid` for every failure (ADR 0025) | `kid-sign-in.test.ts`, `device-code.test.ts`, `140_kid_sign_in`; e2e `abuse: kid codes sent at once...` |
 | A code used twice, or by two devices at once | `complete_kid_sign_in()` uses the code and registers the session in one transaction; the losing session is signed out | `kid-sign-in.test.ts`, `140_kid_sign_in`; e2e `abuse: kid codes sent at once...` |
 | A kid session without the parent, or a password way in | Kids have no password; a trigger keeps a kid's password empty and address fixed; every kid session comes from `kid-sign-in` with a parent's code; the older device is signed out; the parent is told and can sign a device out | `kid-sign-in`, `kid-sign-out` tests, `140_kid_sign_in`; e2e `kid: signs in with a code only...`, `kid accounts: the public Auth API...` |
 | Session kept after password change or admin reset | `revoke_sessions()`; live-session check | `070_accounts_sessions`, `130_security_pass` |
 
-The kids' sign-in was rebuilt in W27 (rows above). The adults' WhatsApp second step is rebuilt in
-W28; this table will be extended when that lands.
+The kids' sign-in was rebuilt in W27, the adults' second step in W28 (ADR 0026); both are in the rows above.
 
 ## Exams and answer keys
 

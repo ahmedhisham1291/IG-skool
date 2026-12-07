@@ -1,136 +1,117 @@
-// Second step for adults: Supabase Auth MFA with a phone factor on the WhatsApp channel and
-// TOTP for authenticator apps.
-import { AppError } from '@ig-skool/shared';
-import { maskPhone } from '../model/phone';
+// Second step for adults (adr 0026): our own functions, not Supabase MFA. two-step-state says
+// where a session stands; two-step-whatsapp and two-step-app set up, change and remove a method;
+// two-step-verify checks a code at sign-in and records the session as strong.
+import {
+  AppError,
+  twoStepAppRequest,
+  twoStepAppResponse,
+  twoStepStateResponse,
+  twoStepVerifyRequest,
+  twoStepVerifyResponse,
+  twoStepWhatsappRequest,
+  twoStepWhatsappResponse,
+  type SecondStepMethod,
+  type TwoStepAppRequest,
+  type TwoStepWhatsappRequest,
+} from '@ig-skool/shared';
+import type { z } from 'zod';
+import { callFunction } from '@/lib/functions';
 import type { Method } from '../model/security';
-import type { Aal, SecondStep } from '../model/types';
-import { client, unwrap } from './client';
+import type { SecondStep } from '../model/types';
 
-function toAal(level: string | null | undefined): Aal {
-  return level === 'aal2' ? 'aal2' : 'aal1';
-}
-
-export async function fetchSecondStep(): Promise<SecondStep> {
-  const auth = client().auth;
-  const levels = unwrap(await auth.mfa.getAuthenticatorAssuranceLevel());
-  const factors = unwrap(await auth.mfa.listFactors());
-  const phone = factors.phone[0];
-  const phoneNumber = (phone as { phone?: string } | undefined)?.phone;
-  return {
-    current: toAal(levels.currentLevel),
-    next: toAal(levels.nextLevel),
-    hasPhone: factors.phone.length > 0,
-    hasTotp: factors.totp.length > 0,
-    maskedPhone: phoneNumber ? maskPhone(phoneNumber) : null,
+function parser<S extends z.ZodType>(schema: S, name: string) {
+  return (data: unknown): z.infer<S> => {
+    const parsed = schema.safeParse(data);
+    if (!parsed.success) throw new AppError('internal', `unexpected ${name} answer`);
+    return parsed.data;
   };
 }
 
-/** Unverified factors left by an abandoned setup would block a new one with the same number. */
-async function removeUnverified(type: 'phone' | 'totp'): Promise<void> {
-  const auth = client().auth;
-  const factors = unwrap(await auth.mfa.listFactors());
-  const stale = factors.all.filter((f) => f.factor_type === type && f.status === 'unverified');
-  for (const factor of stale) unwrap(await auth.mfa.unenroll({ factorId: factor.id }));
+export async function fetchSecondStep(): Promise<SecondStep> {
+  const state = await callFunction(
+    'two-step-state',
+    {},
+    { parse: parser(twoStepStateResponse, 'two-step-state') },
+  );
+  return {
+    strong: state.strong,
+    hasPhone: state.methods.whatsapp !== null,
+    hasTotp: state.methods.totp,
+    maskedPhone: state.methods.whatsapp?.masked ?? null,
+    whatsappAvailable: state.whatsapp_available,
+    totpAvailable: state.totp_available,
+  };
 }
 
-export interface PendingChallenge {
-  factorId: string;
-  challengeId: string;
+function whatsapp(body: TwoStepWhatsappRequest) {
+  return callFunction('two-step-whatsapp', twoStepWhatsappRequest.parse(body), {
+    parse: parser(twoStepWhatsappResponse, 'two-step-whatsapp'),
+  });
 }
 
-/** Adds the WhatsApp number as an unverified factor and sends the first code. */
-export async function enrollWhatsapp(phone: string): Promise<PendingChallenge> {
-  await removeUnverified('phone');
-  const factor = unwrap(await client().auth.mfa.enroll({ factorType: 'phone', phone }));
-  return challengeWhatsapp(factor.id);
+function app(body: TwoStepAppRequest) {
+  return callFunction('two-step-app', twoStepAppRequest.parse(body), {
+    parse: parser(twoStepAppResponse, 'two-step-app'),
+  });
 }
 
-export async function challengeWhatsapp(factorId: string): Promise<PendingChallenge> {
-  const challenge = unwrap(await client().auth.mfa.challenge({ factorId, channel: 'whatsapp' }));
-  return { factorId, challengeId: challenge.id };
+const pass = (captchaToken?: string) => (captchaToken ? { turnstile_token: captchaToken } : {});
+
+/** Keeps the number as pending on the server and sends a code to it. Answers it masked. */
+export async function startWhatsapp(phone: string, captchaToken?: string): Promise<string> {
+  const answer = await whatsapp({ action: 'start', phone, ...pass(captchaToken) });
+  return answer.masked ?? '';
 }
 
-/** Sends a sign-in code to the verified WhatsApp factor. */
-export async function sendSignInCode(): Promise<PendingChallenge> {
-  const factors = unwrap(await client().auth.mfa.listFactors());
-  const phone = factors.phone[0];
-  if (!phone) throw new AppError('not_found', 'no phone factor');
-  return challengeWhatsapp(phone.id);
+/** Proves the pending number; at first set-up the session becomes strong. */
+export async function confirmWhatsapp(code: string): Promise<void> {
+  await whatsapp({ action: 'confirm', code });
 }
 
-export async function verifyChallenge(pending: PendingChallenge, code: string): Promise<void> {
-  unwrap(await client().auth.mfa.verify({ ...pending, code }));
+/** Sends a sign-in code to the verified number. Answers it masked. */
+export async function sendSignInCode(captchaToken?: string): Promise<string> {
+  const answer = await whatsapp({ action: 'send', ...pass(captchaToken) });
+  return answer.masked ?? '';
 }
 
-/** The verified second steps, authenticator app first. */
-export async function listMethods(): Promise<Method[]> {
-  const factors = unwrap(await client().auth.mfa.listFactors());
-  const verified = factors.all.filter((f) => f.status === 'verified');
-  const totp = verified.filter((f) => f.factor_type === 'totp');
-  const phone = verified.filter((f) => f.factor_type === 'phone');
-  return [
-    ...totp.map((f) => ({ factorId: f.id, kind: 'totp' as const, maskedPhone: null })),
-    ...phone.map((f) => {
-      const number = (f as { phone?: string }).phone;
-      return {
-        factorId: f.id,
-        kind: 'whatsapp' as const,
-        maskedPhone: number ? maskPhone(number) : null,
-      };
-    }),
-  ];
-}
-
-export async function removeFactor(factorId: string): Promise<void> {
-  unwrap(await client().auth.mfa.unenroll({ factorId }));
-}
-
-/** The new number's code is right: it replaces every older WhatsApp number. */
-export async function replaceWhatsapp(pending: PendingChallenge, code: string): Promise<void> {
-  await verifyChallenge(pending, code);
-  const factors = unwrap(await client().auth.mfa.listFactors());
-  for (const factor of factors.phone) {
-    if (factor.id !== pending.factorId) await removeFactor(factor.id);
-  }
+/** The second step at sign-in. */
+export async function verifyStep(method: SecondStepMethod, code: string): Promise<void> {
+  await callFunction('two-step-verify', twoStepVerifyRequest.parse({ method, code }), {
+    parse: parser(twoStepVerifyResponse, 'two-step-verify'),
+  });
 }
 
 export interface TotpSetup {
-  factorId: string;
-  /** SVG markup of the QR code. Never logged. */
+  /** SVG markup of the QR code, made by the function. Never logged. */
   qrSvg: string;
   secret: string;
   uri: string;
 }
 
-/** The QR code may come as raw SVG or as a data URL; the app draws raw SVG. */
-export function svgFromQr(qr: string): string {
-  const match = /^data:image\/svg\+xml;[^,]*,(.*)$/s.exec(qr);
-  if (!match) return qr;
-  const body = match[1] ?? '';
-  return body.startsWith('<') ? body : decodeURIComponent(body);
+export async function startTotp(): Promise<TotpSetup> {
+  const answer = await app({ action: 'start' });
+  if (!answer.secret || !answer.uri || !answer.qr_svg) {
+    throw new AppError('internal', 'unexpected two-step-app answer');
+  }
+  return { qrSvg: answer.qr_svg, secret: answer.secret, uri: answer.uri };
 }
 
-export async function enrollTotp(): Promise<TotpSetup> {
-  await removeUnverified('totp');
-  const data = unwrap(
-    await client().auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Authenticator app' }),
-  );
-  return {
-    factorId: data.id,
-    qrSvg: svgFromQr(data.totp.qr_code),
-    secret: data.totp.secret,
-    uri: data.totp.uri,
-  };
+/** Proves the app has the secret; at first set-up the session becomes strong. */
+export async function confirmTotp(code: string): Promise<void> {
+  await app({ action: 'confirm', code });
 }
 
-/** Verifies a code of a TOTP factor: enrolment and sign-in alike. */
-export async function verifyTotp(factorId: string, code: string): Promise<void> {
-  unwrap(await client().auth.mfa.challengeAndVerify({ factorId, code }));
+/** The verified second steps, authenticator app first. */
+export async function listMethods(): Promise<Method[]> {
+  const step = await fetchSecondStep();
+  const methods: Method[] = [];
+  if (step.hasTotp) methods.push({ kind: 'totp', maskedPhone: null });
+  if (step.hasPhone) methods.push({ kind: 'whatsapp', maskedPhone: step.maskedPhone });
+  return methods;
 }
 
-export async function verifySignInTotp(code: string): Promise<void> {
-  const factors = unwrap(await client().auth.mfa.listFactors());
-  const totp = factors.totp[0];
-  if (!totp) throw new AppError('not_found', 'no totp factor');
-  await verifyTotp(totp.id, code);
+/** The server refuses the last one (`last_step`) and any change from a weak session. */
+export async function removeMethod(kind: Method['kind']): Promise<void> {
+  if (kind === 'totp') await app({ action: 'remove' });
+  else await whatsapp({ action: 'remove' });
 }

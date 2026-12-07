@@ -5,16 +5,17 @@ import * as React from 'react';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { useCooldown } from '../hooks/use-cooldown';
+import { useStepCaptcha } from '../hooks/use-step-captcha';
+import type { PhoneEnrolment } from '../model/enrolment';
 import type { Method } from '../model/factors';
 import type { AuthFailure, AuthResult } from '../model/failures';
 import { formatCountdown } from '../model/idle-timer';
-import type { VerifyInput } from '../model/schemas';
+import type { SendInput, VerifyInput } from '../model/schemas';
 import { AuthHeading } from './auth-frame';
 import { CodeForm } from './code-form';
+import { StepCaptcha } from './step-captcha';
 
-export type SendCodeAction = (input: {
-  factorId: string;
-}) => Promise<AuthResult<{ challengeId: string }>>;
+export type SendCodeAction = (input: SendInput) => Promise<AuthResult<PhoneEnrolment>>;
 export type VerifyCodeAction = (input: VerifyInput) => Promise<AuthResult>;
 
 const RESEND_SECONDS = 60;
@@ -28,6 +29,8 @@ interface VerifyFormProps {
   initialFailure?: AuthFailure;
   /** For the gallery: do not send a WhatsApp code on arrival. */
   autoSend?: boolean;
+  /** Turnstile site key; null while Turnstile is off. */
+  siteKey?: string | null;
 }
 
 function VerifyForm({
@@ -37,10 +40,11 @@ function VerifyForm({
   next,
   initialFailure,
   autoSend = true,
+  siteKey = null,
 }: VerifyFormProps) {
   const t = strings.auth.verify;
   const [index, setIndex] = React.useState(0);
-  const [challengeId, setChallengeId] = React.useState<string | null>(null);
+  const captcha = useStepCaptcha(siteKey);
   const [failure, setFailure] = React.useState<AuthFailure | null>(initialFailure ?? null);
   const [pending, startTransition] = React.useTransition();
   const [sending, setSending] = React.useState(false);
@@ -50,58 +54,47 @@ function VerifyForm({
   const isWhatsapp = method?.kind === 'whatsapp';
   const other = methods.find((m) => m.kind !== method?.kind);
 
-  const send = React.useCallback(
-    async (factorId: string) => {
-      setSending(true);
-      try {
-        const result = await sendCode({ factorId });
-        if (result.ok) {
-          setChallengeId(result.data.challengeId);
-          setSentCount((n) => n + 1);
-          setFailure(null);
-        } else {
-          setFailure(result.failure);
-        }
-        return result.ok ? result.data.challengeId : null;
-      } catch {
-        setFailure('network');
-        return null;
-      } finally {
-        setSending(false);
+  const { token, ready, renew } = captcha;
+  const send = React.useCallback(async () => {
+    setSending(true);
+    try {
+      const result = await sendCode({ captchaToken: token });
+      if (result.ok) {
+        setSentCount((n) => n + 1);
+        setFailure(null);
+      } else {
+        setFailure(result.failure);
       }
-    },
-    [sendCode],
-  );
+    } catch {
+      setFailure('network');
+    } finally {
+      setSending(false);
+      renew();
+    }
+  }, [sendCode, token, renew]);
 
-  const autoSent = React.useRef<string | null>(null);
+  // WhatsApp sends a code on arrival, once a Turnstile pass is ready.
+  const autoSent = React.useRef(false);
   React.useEffect(() => {
-    if (!autoSend || !method || method.kind !== 'whatsapp' || autoSent.current === method.factorId)
-      return;
-    autoSent.current = method.factorId;
+    if (!autoSend || !ready || method?.kind !== 'whatsapp' || autoSent.current) return;
+    autoSent.current = true;
     startCooldown();
-    void send(method.factorId);
-  }, [autoSend, method, send, startCooldown]);
+    void send();
+  }, [autoSend, ready, method, send, startCooldown]);
 
   if (!method) return null;
 
   function submit(code: string) {
     if (!method) return;
     startTransition(async () => {
-      const id = challengeId ?? (await send(method.factorId));
-      if (!id) return;
-      const result = await verifyCode({ factorId: method.factorId, challengeId: id, code, next });
-      if (!result.ok) {
-        setFailure(result.failure);
-        // An authenticator code needs a fresh challenge after a failure.
-        if (!isWhatsapp || result.failure === 'code_expired') setChallengeId(null);
-      }
+      const result = await verifyCode({ method: method.kind, code, next });
+      if (!result.ok) setFailure(result.failure);
     });
   }
 
   function switchMethod() {
     if (!other) return;
     setIndex(methods.indexOf(other));
-    setChallengeId(null);
     setFailure(null);
   }
 
@@ -120,17 +113,18 @@ function VerifyForm({
         pending={pending}
         failure={failure}
         submitLabel={t.submit}
-        resetKey={`${method.factorId}-${sentCount}`}
+        resetKey={`${method.kind}-${sentCount}`}
       />
+      {isWhatsapp ? <StepCaptcha captcha={captcha} /> : null}
       <div className="mt-4 flex flex-col items-start">
         {isWhatsapp ? (
           <Button
             type="button"
             variant="tertiary"
-            disabled={resendMs > 0 || sending}
+            disabled={resendMs > 0 || sending || !ready}
             onClick={() => {
               startCooldown();
-              void send(method.factorId);
+              void send();
             }}
           >
             {resendMs > 0 ? t.resendIn(formatCountdown(resendMs)) : t.resend}

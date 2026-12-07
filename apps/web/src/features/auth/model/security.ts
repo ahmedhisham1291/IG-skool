@@ -1,21 +1,24 @@
 // The Security page: which second steps a user has and what they may do with them.
-// The server enforces the rest (aal2 for every change, the current password for a new one).
+// The server enforces the rest (a strong session for every change, the current password for a
+// new one).
 
 import { z } from 'zod';
 
 import { strings } from '@/strings';
-import type { Method } from './factors';
+import type { Method, MethodKind } from './factors';
 import { passwordSchema } from './schemas';
 
 export interface SecurityState {
   methods: Method[];
-  /** WhatsApp can be added or changed only while its switch is on. */
+  /** WhatsApp can be added or changed only while the server offers it. */
   whatsappOn: boolean;
+  /** The authenticator app can be added only while the server offers it. */
+  totpOn: boolean;
 }
 
 /** A second step may go only while another one stays: nobody removes their last. */
-export function canRemove(methods: readonly Method[], factorId: string): boolean {
-  return methods.length > 1 && methods.some((m) => m.factorId === factorId);
+export function canRemove(methods: readonly Method[], kind: MethodKind): boolean {
+  return methods.length > 1 && methods.some((m) => m.kind === kind);
 }
 
 export function hasMethod(methods: readonly Method[], kind: Method['kind']): boolean {
@@ -27,4 +30,4 @@ export const changePasswordSchema = passwordSchema.extend({
 });
 export type ChangePasswordInput = z.input<typeof changePasswordSchema>;
 
-export const factorSchema = z.strictObject({ factorId: z.uuid() });
+export const methodSchema = z.strictObject({ kind: z.enum(['totp', 'whatsapp']) });
