@@ -42,10 +42,43 @@ Also choose the final app name and bundle identifier (`APP_NAME`, `APP_BUNDLE_ID
 ## Web panel (W05)
 
 1. Hosting: set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` at build time (they are inlined). Leave `WEB_GALLERY` empty in production; `WEB_GALLERY=on` serves the development gallery at `/gallery`. Serve the panel over HTTPS only (cookies are `secure`, HSTS is sent).
-2. Invite email: the panel reads invite and reset links at `/auth/confirm` with a token hash. In the dashboard (Authentication, Email templates, Invite user), make the link `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite`. Add `<panel address>/auth/confirm` to the redirect URLs. The local stack still uses the default invite template; add the same template to `supabase/config.jsonc` when the invite flow is tested locally.
+2. Invite email: the panel reads invite and reset links at `/auth/confirm` with a token hash. In the dashboard (Authentication, Email templates, Invite user), make the link `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite`. Add `<panel address>/auth/confirm` to the redirect URLs. The local stack uses the same link (`supabase/templates/invite.html`, set in `supabase/config.jsonc` by W24); paste that file's content into the dashboard template.
 3. Staff second step: TOTP must be on (step 2 above). WhatsApp appears on the panel only when the `feature.whatsapp_codes` switch in `app_settings` is `true` and public (`is_public`); turn it on once Twilio Verify and the WhatsApp sender work.
-4. CAPTCHA: the panel's sign-in sends no Turnstile token yet (W24 adds the widget). Keep `SUPABASE_AUTH_CAPTCHA_ENABLED` off on a project the panel signs in to until W24 is merged.
+4. CAPTCHA: the panel's sign-in sends a Turnstile pass since W24; see "Sign-in hardening (W24)" below.
 5. The first admin: invite or create the account, set `profiles.role` to `admin`, then sign in at `/sign-in`; the panel asks the admin to add an authenticator app before anything else.
+
+## Sign-in hardening (W24)
+
+Do these in order. Until each is done, the part it switches stays off and everything else works: no WhatsApp codes (authenticator app and the device code in the parent's app instead), no Turnstile.
+
+### 1. Twilio Verify service
+
+1. Create a Twilio account (a paid account: trial accounts only send to verified numbers). Note the Account SID and Auth Token (Console, Account info).
+2. Verify, Services, Create: name it "IG Skool", code length 6. Under the service settings, set the code expiry to 10 minutes and keep Fraud Guard on. Note the Service SID (`VA...`).
+3. In the service's Rate limits, the default per-number send limit of Twilio applies; our own limit of one code a minute per number is set in Supabase (step 3 below).
+
+### 2. The WhatsApp sender and its approval by Meta
+
+1. You need a Meta Business account (business.facebook.com) with the business verified: legal name, address and a document. Meta's review takes from a day to a few weeks: start first.
+2. Twilio Console, Messaging, Senders, WhatsApp senders: connect the Meta Business account with Twilio's embedded sign-up and register a phone number that is not already on WhatsApp. Pick the display name "IG Skool" (Meta reviews it too).
+3. When the sender is approved, open the Verify service, WhatsApp channel, and select this sender. Verify uses its own pre-approved authentication template; no template of ours is needed.
+4. Test: Verify, Services, the service, "Try it": send to your own WhatsApp.
+
+### 3. Supabase settings (hosted project, Authentication)
+
+1. Phone MFA: Multi-Factor, phone "Enroll" and "Verify" on (a paid add-on), code length 6, message "Your IG Skool code is {{ .Code }}. It works for 10 minutes.", minimum time between codes 60 seconds. SMS provider: Twilio Verify with `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and the Service SID. Do not enable the Send SMS hook there (it is local only).
+2. Then set the Edge Function secrets `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID` (the kid's code to the parent's WhatsApp), and turn the switch on: `update app_settings set value = 'true', is_public = true where key = 'feature.whatsapp_codes';`
+3. Passwords: minimum length 10, no character rules, "Prevent use of leaked passwords" on (Pro plan), "Require current password when updating" on, "Secure password change" on.
+4. Email: one email per minute per address (rate limits, and Email "Minimum interval" 60 seconds); OTP expiry 600 seconds (codes last 10 minutes). Templates as in `supabase/templates/` (confirmation, recovery, invite).
+5. Locks (Team plan or above): Auth Hooks, add a Postgres "Password verification attempt" hook on `public.hook_password_verification_attempt` and an "MFA verification attempt" hook on `public.hook_mfa_verification_attempt` (both made by the migration). They lock a password after 10 wrong tries for 15 minutes and a second step after 5 wrong codes for 10 minutes. On the Pro plan these hooks are not offered; Supabase's own per-IP limits and Turnstile then carry the load.
+6. CAPTCHA (Cloudflare Turnstile):
+   1. Cloudflare dashboard, Turnstile, Add widget: name "IG Skool", hostname the web panel's domain (the phone app's widget is served from the panel too), mode "Managed". Note the site key and the secret key.
+   2. Supabase, Authentication, Attack protection: CAPTCHA on, provider Turnstile, the secret key.
+   3. Edge Function secret `TURNSTILE_SECRET_KEY` (the kid's WhatsApp code request).
+   4. Web hosting: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (build time).
+   5. Phone app: `EXPO_PUBLIC_TURNSTILE_SITE_KEY` and `EXPO_PUBLIC_WEB_URL` (the panel address; the app shows `<panel>/captcha` in a WebView). Both are needed, or the app sends no pass.
+   Turn CAPTCHA on in Supabase only after the panel and an app build with the site key are live, or sign-in fails with "could not check that you are not a robot".
+7. Locally: `SUPABASE_AUTH_CAPTCHA_ENABLED=true TURNSTILE_SECRET_KEY=<secret> supabase start`, and put `TURNSTILE_SECRET_KEY` in `supabase/functions/.env`. Cloudflare's test keys (site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`) always pass; CI uses them.
 
 ## Phone app sign-in (W04)
 

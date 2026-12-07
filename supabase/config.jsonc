@@ -318,7 +318,9 @@
       // To block new signups only, set enable_signup = false under [auth] instead.
       "enabled": false,
       // If enabled, users need to confirm their phone number before signing in.
-      "enable_confirmations": false,
+      // W24: on. Off makes Auth treat phone sign-ups as auto-confirmed, and then a sign-up with
+      // a registered email answers "User already registered", which tells that it exists.
+      "enable_confirmations": true,
       // Template for sending OTP to users
       "template": "Your code is {{ .Code }}",
       // Controls the minimum amount of time that must pass before sending another sms otp.

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {
   addTotp,
+  ageFactor,
   addWhatsapp,
   anonClient,
   callFn,
@@ -57,6 +58,7 @@ Deno.test('second step: 5 wrong codes lock the factor and sign the user out', as
 Deno.test('WhatsApp: one code a minute per number', async () => {
   const parent = await makeUser('parent');
   const factorId = await addWhatsapp(parent.client, NUMBERS.locks);
+  await ageFactor(factorId);
   const first = await parent.client.auth.mfa.challenge({ factorId, channel: 'whatsapp' });
   assert.equal(first.error, null);
   const second = await parent.client.auth.mfa.challenge({ factorId, channel: 'whatsapp' });

@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import {
   aal,
+  ageFactor,
   addTotp,
   addWhatsapp,
   admin,
@@ -73,6 +74,7 @@ Deno.test('sign-in: WhatsApp as second step', async () => {
   const parent = await makeUser('parent');
   const factorId = await addWhatsapp(parent.client, NUMBERS.signIn);
   await parent.client.auth.signOut({ scope: 'local' });
+  await ageFactor(factorId);
 
   const again = await makeUserSession(parent.email);
   const challenge = await again.auth.mfa.challenge({ factorId, channel: 'whatsapp' });
@@ -96,7 +98,7 @@ Deno.test('kid: a new device needs the parent code, and the old device is signed
     password: PASSWORD,
     consent_text_version: '2026-12',
   });
-  assert.equal(created.status, 200, JSON.stringify(created.body.error));
+  assert.equal(created.status, 200, JSON.stringify(created.body));
   const kidId = String((created.body.data?.kid as { id: string }).id);
 
   // First device.
@@ -145,7 +147,7 @@ Deno.test('admin reset: a lost second step is removed, audited and enrolled agai
   assert.equal(refused.body.error?.code, 'weak_session', 'an admin needs a strong session');
 
   const reset = await callFn(adminUser.client, 'reset-two-step', { user_id: parent.id });
-  assert.equal(reset.status, 200, JSON.stringify(reset.body.error));
+  assert.equal(reset.status, 200, JSON.stringify(reset.body));
   const factors = await admin.auth.admin.mfa.listFactors({ userId: parent.id });
   assert.equal(factors.data?.factors.length, 0);
   const audit = await sql(
@@ -167,7 +169,7 @@ Deno.test('invite: the email links to the panel set-password page with a token h
     email,
     display_name: 'Mona',
   });
-  assert.equal(invited.status, 200, JSON.stringify(invited.body.error));
+  assert.equal(invited.status, 200, JSON.stringify(invited.body));
   const body = await latestMail(email, /invited/i);
   const link = /href="([^"]+)"/.exec(body)?.[1]?.replaceAll('&amp;', '&');
   assert.ok(link, 'the invite has a link');

@@ -91,12 +91,17 @@ interface MailSummary {
   Subject: string;
 }
 
-/** The newest email to `to` whose subject matches, waiting up to 10 s for it to arrive. */
+/** The newest email to `to` whose subject matches, waiting up to 15 s for it to arrive. */
 export async function latestMail(to: string, subject: RegExp): Promise<string> {
-  for (let i = 0; i < 40; i++) {
-    const res = await fetch(`${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:"${to}"`)}`);
+  let seen = '';
+  for (let i = 0; i < 60; i++) {
+    const res = await fetch(`${MAILPIT}/api/v1/messages?limit=200`);
     const list = (await res.json()) as { messages?: MailSummary[] };
-    const hit = (list.messages ?? []).find((m) => subject.test(m.Subject));
+    const mine = (list.messages ?? []).filter((m) =>
+      m.To.some((r) => r.Address.toLowerCase() === to.toLowerCase()),
+    );
+    seen = mine.map((m) => m.Subject).join(' | ');
+    const hit = mine.find((m) => subject.test(m.Subject));
     if (hit) {
       const msg = await fetch(`${MAILPIT}/api/v1/message/${hit.ID}`);
       const body = (await msg.json()) as { HTML?: string; Text?: string };
@@ -104,7 +109,7 @@ export async function latestMail(to: string, subject: RegExp): Promise<string> {
     }
     await new Promise((r) => setTimeout(r, 250));
   }
-  throw new Error(`no email "${subject}" for ${to}`);
+  throw new Error(`no email "${subject}" for ${to}; subjects seen: ${seen || 'none'}`);
 }
 
 export async function emailCode(to: string, subject: RegExp): Promise<string> {
@@ -217,6 +222,16 @@ export async function addWhatsapp(client: SupabaseClient, phone: string): Promis
   return enrolled.data.id;
 }
 
+/**
+ * Moves a factor's last code request a few minutes back, as if time had passed. Auth sends one
+ * WhatsApp code a minute per number; tests that enrol and then sign in at once need this.
+ */
+export async function ageFactor(factorId: string): Promise<void> {
+  await psql(
+    `update auth.mfa_factors set last_challenged_at = now() - interval '5 minutes' where id = '${factorId}'`,
+  );
+}
+
 export async function aal(client: SupabaseClient): Promise<string | null> {
   const { data } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
   return data?.currentLevel ?? null;
@@ -250,7 +265,15 @@ export async function callFn(
     },
     body: JSON.stringify(body),
   });
-  return { status: res.status, body: await res.json() };
+  const text = await res.text();
+  try {
+    return { status: res.status, body: JSON.parse(text) };
+  } catch {
+    return {
+      status: res.status,
+      body: { error: { code: 'not_json', message: text.slice(0, 200) } },
+    };
+  }
 }
 
 /** Signs a kid in with username and password, as the phone app does. */
