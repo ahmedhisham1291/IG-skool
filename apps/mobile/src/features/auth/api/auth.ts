@@ -1,6 +1,7 @@
 // First step: passwords, email codes, Apple and Google, sign-out.
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import type { SessionInfo } from '../model/types';
+import { runBeforeSignOut } from '@/lib/signOutTasks';
 import { kidEmail } from '../model/schemas';
 import { check, client, unwrap } from './client';
 
@@ -59,5 +60,6 @@ export async function resetPassword(email: string, code: string, password: strin
 }
 
 export async function signOut(): Promise<void> {
+  await runBeforeSignOut();
   check(await client().auth.signOut({ scope: 'local' }));
 }

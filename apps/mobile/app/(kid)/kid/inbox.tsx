@@ -1,3 +1,5 @@
-import { InboxScreen } from '@/features/home';
+import { InboxScreen } from '@/features/inbox';
 
-export default InboxScreen;
+export default function Inbox() {
+  return <InboxScreen role="kid" />;
+}

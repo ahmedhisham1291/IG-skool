@@ -83,12 +83,19 @@ export function ReviewLoading({ onBack }: { onBack: () => void }) {
   );
 }
 
-export function ReviewScreen({ attemptId }: { attemptId: string }) {
+/** `onBack` leaves to Learn by default; the parent's copy goes back to the child's page. */
+export function ReviewScreen({
+  attemptId,
+  onBack = leave,
+}: {
+  attemptId: string;
+  onBack?: () => void;
+}) {
   const review = useAttemptReview(attemptId);
   const [filter, setFilter] = useState<ReviewFilter>('all');
   if (review.error) {
     return (
-      <Screen title={words.title} onBack={leave}>
+      <Screen title={words.title} onBack={onBack}>
         <ErrorState
           message={userMessage(review.error)}
           offline={isAppError(review.error) && review.error.code === 'network'}
@@ -98,14 +105,14 @@ export function ReviewScreen({ attemptId }: { attemptId: string }) {
       </Screen>
     );
   }
-  if (!review.data) return <ReviewLoading onBack={leave} />;
+  if (!review.data) return <ReviewLoading onBack={onBack} />;
   return (
     <ReviewView
       title={review.data.attempt.title}
       questions={review.data.questions}
       filter={filter}
       onFilter={setFilter}
-      onBack={leave}
+      onBack={onBack}
     />
   );
 }

@@ -1,5 +1,5 @@
 import { LogOut, UserRound } from 'lucide-react-native';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useCurrentName, useSignOut } from '@/features/auth';
 import { strings } from '@/strings';
@@ -12,14 +12,24 @@ export interface AccountViewProps {
   signingOut: boolean;
   /** Open the confirmation at once (gallery). */
   confirmOpen?: boolean;
+  /** Sections above the account, such as the notification preferences. */
+  children?: ReactNode;
 }
 
 /** The Me and Settings tabs for now: who is signed in, and sign-out with one confirmation. */
-export function AccountView({ title, name, onSignOut, signingOut, confirmOpen }: AccountViewProps) {
+export function AccountView({
+  title,
+  name,
+  onSignOut,
+  signingOut,
+  confirmOpen,
+  children,
+}: AccountViewProps) {
   const words = strings.home;
   const [confirm, setConfirm] = useState(confirmOpen ?? false);
   return (
     <Screen title={title}>
+      {children}
       <View>
         <Text variant="label" tone="textMuted" style={styles.section}>
           {words.account}
@@ -47,7 +57,7 @@ export function AccountView({ title, name, onSignOut, signingOut, confirmOpen }:
   );
 }
 
-export function AccountScreen({ title }: { title: string }) {
+export function AccountScreen({ title, children }: { title: string; children?: ReactNode }) {
   const name = useCurrentName();
   const signOut = useSignOut();
   return (
@@ -56,7 +66,9 @@ export function AccountScreen({ title }: { title: string }) {
       name={name}
       onSignOut={() => signOut.mutate()}
       signingOut={signOut.isPending}
-    />
+    >
+      {children}
+    </AccountView>
   );
 }
 

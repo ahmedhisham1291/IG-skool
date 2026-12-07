@@ -1,14 +1,14 @@
 // create-kid: a parent adds a kid account. The parent's acceptance of the guardian consent text
 // is stored in `consents`, linked to the new kid; without it no kid is made.
-import { AppError, kidAuthEmail } from '@ig-skool/shared';
+import { AppError, MAX_KIDS_PER_FAMILY, kidAuthEmail } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import { assertPassword } from '../_shared/password.ts';
 import { input, type output } from './schema.ts';
 
-/** Most kids one family may have: a guard against abuse, far above a real family. */
-export const MAX_KIDS = 8;
+/** Most kids one family may have; the rule lives in packages/shared so the app shows it too. */
+export const MAX_KIDS = MAX_KIDS_PER_FAMILY;
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   name: 'create-kid',

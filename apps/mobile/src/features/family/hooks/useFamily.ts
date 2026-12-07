@@ -1,0 +1,35 @@
+// Reads of the family feature as TanStack queries.
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { familyKeys } from '../api/keys';
+import { fetchKids } from '../api/kids';
+import { ATTEMPTS_PAGE, fetchAttempts, fetchLessons, fetchSections } from '../api/progress';
+
+export function useKids() {
+  return useQuery({ queryKey: familyKeys.kids(), queryFn: fetchKids });
+}
+
+/** One kid's summary row from the list; `missing` once the list has loaded without them. */
+export function useKid(kidId: string) {
+  const kids = useKids();
+  const kid = kids.data?.find((row) => row.kid_id === kidId);
+  return { ...kids, kid, missing: kids.data !== undefined && kid === undefined };
+}
+
+export function useKidSections(kidId: string) {
+  return useQuery({ queryKey: familyKeys.sections(kidId), queryFn: () => fetchSections(kidId) });
+}
+
+export function useKidLessons(kidId: string) {
+  return useQuery({ queryKey: familyKeys.lessons(kidId), queryFn: () => fetchLessons(kidId) });
+}
+
+export function useKidAttempts(kidId: string, enabled = true) {
+  return useInfiniteQuery({
+    queryKey: familyKeys.attempts(kidId),
+    queryFn: ({ pageParam }) => fetchAttempts(kidId, pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (last) =>
+      last.length < ATTEMPTS_PAGE ? undefined : last[last.length - 1]?.started_at,
+    enabled,
+  });
+}

@@ -1,0 +1,49 @@
+// The push token's life on this phone: registered once permission is granted, again when the
+// system changes it, and removed before sign-out so the next person on the phone does not get
+// these pushes. I/O comes in as functions, so the rules are tested without a phone.
+
+export interface TokenDeps {
+  platform: 'ios' | 'android' | null;
+  getToken: () => Promise<string>;
+  register: (token: string, platform: 'ios' | 'android') => Promise<void>;
+  unregister: (token: string) => Promise<void>;
+}
+
+export interface TokenKeeper {
+  /** Registers this phone's token unless it is already registered in this run. */
+  sync: (options?: { force?: boolean }) => Promise<void>;
+  /** Removes the registered token (before sign-out). */
+  release: () => Promise<void>;
+  current: () => string | null;
+}
+
+export function createTokenKeeper(deps: TokenDeps): TokenKeeper {
+  let current: string | null = null;
+  let running: Promise<void> | null = null;
+
+  async function register(force: boolean): Promise<void> {
+    const platform = deps.platform;
+    if (!platform) return;
+    const token = await deps.getToken();
+    if (token === current && !force) return;
+    await deps.register(token, platform);
+    current = token;
+  }
+
+  return {
+    sync(options) {
+      // One registration at a time: a token change during a sync waits for it.
+      const next = (running ?? Promise.resolve())
+        .catch(() => undefined)
+        .then(() => register(options?.force ?? false));
+      running = next;
+      return next;
+    },
+    async release() {
+      const token = current;
+      current = null;
+      if (token) await deps.unregister(token);
+    },
+    current: () => current,
+  };
+}

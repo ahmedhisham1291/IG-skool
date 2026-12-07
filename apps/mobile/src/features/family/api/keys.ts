@@ -1,0 +1,9 @@
+// Query keys of the family feature. A sign-out clears the whole cache, so no user id is needed.
+export const familyKeys = {
+  all: ['family'] as const,
+  kids: () => ['family', 'kids'] as const,
+  kid: (kidId: string) => ['family', 'kid', kidId] as const,
+  sections: (kidId: string) => ['family', 'kid', kidId, 'sections'] as const,
+  lessons: (kidId: string) => ['family', 'kid', kidId, 'lessons'] as const,
+  attempts: (kidId: string) => ['family', 'kid', kidId, 'attempts'] as const,
+};

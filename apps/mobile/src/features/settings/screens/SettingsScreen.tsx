@@ -1,0 +1,136 @@
+// The parent's Settings tab: profile and security, children, notifications, legal pages,
+// sign-out, and deleting the family.
+import { useRouter, type Href } from 'expo-router';
+import {
+  FileText,
+  LogOut,
+  ShieldCheck,
+  Trash2,
+  UserRound,
+  Users,
+  type LucideIcon,
+} from 'lucide-react-native';
+import { useState, type ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { useCurrentName, useSignOut } from '@/features/auth';
+import { familyRoutes } from '@/features/family';
+import { NotificationSettingsSection } from '@/features/inbox';
+import { strings } from '@/strings';
+import { Button, Row, Screen, Sheet, Text, space } from '@/ui';
+import { useLegalLinks } from '../hooks/useSettings';
+import type { LegalPage } from '../model/legal';
+
+const words = strings.settings;
+
+export const settingsRoutes = {
+  security: '/parent/security' as Href,
+  deleteFamily: '/parent/delete-family' as Href,
+};
+
+export interface SettingsViewProps {
+  name: string | null;
+  notifications: ReactNode;
+  legalPages: readonly LegalPage[];
+  onLegal: (page: LegalPage) => void;
+  onSecurity: () => void;
+  onChildren: () => void;
+  onSignOut: () => void;
+  signingOut: boolean;
+  onDeleteFamily: () => void;
+  /** Open the sign-out confirmation at once (gallery). */
+  confirmOpen?: boolean;
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <View style={styles.section}>
+      <Text variant="label" tone="textMuted">
+        {title}
+      </Text>
+      <View>{children}</View>
+    </View>
+  );
+}
+
+const LEGAL: Record<LegalPage, { label: string; icon: LucideIcon }> = {
+  privacy: { label: words.privacy, icon: FileText },
+  terms: { label: words.terms, icon: FileText },
+};
+
+export function SettingsView(props: SettingsViewProps) {
+  const [confirm, setConfirm] = useState(props.confirmOpen ?? false);
+  const home = strings.home;
+  return (
+    <Screen testID="settings" title={words.title}>
+      <Section title={words.profile}>
+        <Row title={props.name ?? strings.appName} icon={UserRound} />
+        <Row
+          title={words.security}
+          subtitle={words.securityHint}
+          icon={ShieldCheck}
+          onPress={props.onSecurity}
+        />
+        <Row title={words.children} icon={Users} onPress={props.onChildren} last />
+      </Section>
+      {props.notifications}
+      {props.legalPages.length > 0 ? (
+        <Section title={words.legal}>
+          {props.legalPages.map((page, i) => (
+            <Row
+              key={page}
+              title={LEGAL[page].label}
+              icon={LEGAL[page].icon}
+              onPress={() => props.onLegal(page)}
+              last={i === props.legalPages.length - 1}
+            />
+          ))}
+        </Section>
+      ) : null}
+      <Section title={words.account}>
+        <Row title={home.signOut} icon={LogOut} onPress={() => setConfirm(true)} />
+        <Row
+          title={words.deleteFamily}
+          icon={Trash2}
+          destructive
+          last
+          onPress={props.onDeleteFamily}
+        />
+      </Section>
+      <Sheet visible={confirm} onClose={() => setConfirm(false)} title={home.signOutConfirm}>
+        <View style={styles.actions}>
+          <Button label={home.signOut} onPress={props.onSignOut} loading={props.signingOut} />
+          <Button
+            label={home.signOutCancel}
+            variant="secondary"
+            onPress={() => setConfirm(false)}
+          />
+        </View>
+      </Sheet>
+    </Screen>
+  );
+}
+
+export function SettingsScreen() {
+  const router = useRouter();
+  const name = useCurrentName();
+  const signOut = useSignOut();
+  const legal = useLegalLinks();
+  return (
+    <SettingsView
+      name={name}
+      notifications={<NotificationSettingsSection role="parent" />}
+      legalPages={legal.pages}
+      onLegal={legal.open}
+      onSecurity={() => router.push(settingsRoutes.security)}
+      onChildren={() => router.push(familyRoutes.kids)}
+      onSignOut={() => signOut.mutate()}
+      signingOut={signOut.isPending}
+      onDeleteFamily={() => router.push(settingsRoutes.deleteFamily)}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  section: { gap: space(1) },
+  actions: { gap: space(3) },
+});
