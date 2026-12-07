@@ -98,6 +98,16 @@ Deno.test('kid-sign-in: wrong, expired, used and replaced codes all answer the s
 Deno.test('kid-sign-in: two calls with one code leave exactly one registered session', async () => {
   const env = setup();
   const code = await codeFor(env);
+  // Hold both calls after their lookup until both have found the code: the worst interleaving.
+  const create = env.sessions.create.bind(env.sessions);
+  let arrived = 0;
+  let release: () => void = () => undefined;
+  const bothIn = new Promise<void>((resolve) => (release = resolve));
+  env.sessions.create = async (email) => {
+    if (++arrived === 2) release();
+    await bothIn;
+    return await create(email);
+  };
   const [a, b] = await Promise.all([
     signIn(env, { code, device_id: DEVICE }),
     signIn(env, { code, device_id: OTHER_DEVICE }, '198.51.100.9'),
