@@ -186,14 +186,12 @@ export const mockExamValues: AssessmentFormValues = {
   timeLimitMin: '20',
   maxAttempts: '2',
   published: true,
-  items: mockBankRows
-    .slice(0, 3)
-    .map((row) => ({
-      questionId: row.id,
-      stem: row.stem,
-      type: row.type,
-      marks: String(row.marks),
-    })),
+  items: mockBankRows.slice(0, 3).map((row) => ({
+    questionId: row.id,
+    stem: row.stem,
+    type: row.type,
+    marks: String(row.marks),
+  })),
 };
 
 export const mockPackWithProblems = JSON.stringify({

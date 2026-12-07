@@ -53,14 +53,17 @@ select is_empty($$ select 1 from storage.objects where bucket_id = 'question-ima
 
 select tests.authenticate_kid(tests.uid('kid1'));
 select is_empty($$ select 1 from storage.objects where bucket_id = 'question-images' $$, 'a kid reads no images');
-select lives_ok(
-  $$ delete from storage.objects where bucket_id = 'question-images' $$,
-  'a kid may run a delete'
-);
+-- Storage refuses direct deletes in SQL (only its API deletes), so the delete rule is checked
+-- on the policies themselves.
 select tests.clear_authentication();
-select isnt_empty(
-  $$ select 1 from storage.objects where bucket_id = 'question-images' $$,
-  'but deletes no images'
+select is(
+  (select count(*) from pg_policies where schemaname = 'storage' and tablename = 'objects' and policyname like 'question images:%'),
+  3::bigint, 'the bucket has a read, an insert and a delete policy'
+);
+select is(
+  (select bool_and(coalesce(qual, with_check) like '%is_editor()%' and coalesce(qual, with_check) like '%strong_session()%')
+   from pg_policies where schemaname = 'storage' and tablename = 'objects' and policyname like 'question images:%'),
+  true, 'every image policy needs an editor with a strong session'
 );
 
 select tests.authenticate_anon();

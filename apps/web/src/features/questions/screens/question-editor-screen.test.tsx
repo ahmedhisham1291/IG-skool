@@ -71,7 +71,9 @@ describe('QuestionEditorScreen', () => {
     setup();
     fireEvent.change(screen.getByLabelText(t.stem), { target: { value: 'Half of 9?' } });
     fireEvent.change(screen.getByLabelText(t.value), { target: { value: '4.5' } });
-    fireEvent.change(screen.getByLabelText(strings.questions.tryIt.answer), { target: { value: '4.5' } });
+    fireEvent.change(screen.getByLabelText(strings.questions.tryIt.answer), {
+      target: { value: '4.5' },
+    });
     fireEvent.click(screen.getByRole('button', { name: strings.questions.tryIt.check }));
     expect(await screen.findByText(strings.questions.tryIt.result.correct)).toBeTruthy();
   });

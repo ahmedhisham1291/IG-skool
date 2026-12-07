@@ -16,3 +16,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0010](0010-phone-sessions-in-the-keychain.md) | Phone sessions in the keychain, split into chunks |
 | [0011](0011-video-replacement-and-captions.md) | Video: replacement beside the live video, captions through a private bucket |
 | [0012](0012-math-as-mathml.md) | Maths as MathML for the CSP; content changes audited by triggers |
+| [0013](0013-question-bank-writes-and-images.md) | Question bank: writes through invoker functions, images through signed links |
