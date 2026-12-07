@@ -738,6 +738,14 @@ export const strings = {
     hint: { file: 'Opens in the viewer', link: 'Opens in your browser' },
     opening: 'Opening…',
     openFailed: 'This file did not open. Try again.',
+    remove: {
+      label: (name: string) => `Remove ${name}`,
+      title: (name: string) => `Remove ${name}?`,
+      body: 'Students no longer see it. A file is deleted for good.',
+      confirm: 'Remove',
+      keep: 'Keep it',
+      done: 'Removed',
+    },
     add: 'Add a file',
     empty: {
       kid: {
