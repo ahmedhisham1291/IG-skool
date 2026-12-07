@@ -269,7 +269,7 @@ jobs:
           docker logs supabase_auth_ig-skool 2>&1 | tail -80 || true
           tail -80 "$RUNNER_TEMP/functions.log" || true
           # What the page showed when a Playwright step failed (the accessibility snapshot).
-          find apps/web/test-results -name error-context.md -exec tail -n 60 {} \; || true
+          find apps/web/test-results -name error-context.md -exec head -n 80 {} \; || true
       - name: Stop the stack
         if: always()
         run: supabase stop --no-backup
