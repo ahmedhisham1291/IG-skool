@@ -6,6 +6,7 @@ import type { UseFormReturn } from 'react-hook-form';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { Input } from '@/ui/field';
+import { MathMarkdown } from '@/ui/math-markdown';
 import { moveItem, type AssessmentFormValues } from '../model/assessment-form';
 
 const t = strings.questions.builder;
@@ -26,7 +27,11 @@ function BuilderItems({ form }: { form: UseFormReturn<AssessmentFormValues> }) {
           <li key={item.questionId} className="flex items-center gap-3 py-2 pr-2 pl-4">
             <span className="w-6 shrink-0 text-text-muted tabular-nums type-label">{position}</span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-ink type-table">{item.stem}</span>
+              <MathMarkdown
+                source={item.stem}
+                inline
+                className="block truncate text-ink type-table"
+              />
               <span className="text-text-muted type-caption">
                 {strings.questions.types[item.type]}
               </span>

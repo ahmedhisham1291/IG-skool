@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { strings } from '@/strings';
 import { DataTable, dataTableColumns } from '@/ui/data-table';
+import { MathMarkdown } from '@/ui/math-markdown';
 import { QUESTION_ROUTES } from '../model/routes';
 import type { QuestionListRow } from '../model/types';
 
@@ -19,7 +20,7 @@ const columns = column.columns([
         aria-label={t.edit(info.getValue())}
         className="-my-2 block py-2 text-ink underline-offset-4 hover:underline"
       >
-        {info.getValue()}
+        <MathMarkdown source={info.getValue()} inline />
       </Link>
     ),
   }),

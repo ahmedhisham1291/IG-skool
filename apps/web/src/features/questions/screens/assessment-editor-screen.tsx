@@ -21,6 +21,7 @@ import {
   totalMarks,
   type AssessmentFormValues,
   type AssessmentKind,
+  type BuilderField,
   type Placement,
 } from '../model/assessment-form';
 import { QUESTION_ROUTES } from '../model/routes';
@@ -34,7 +35,7 @@ function resolverFor(id: string | null): Resolver<AssessmentFormValues> {
     const check = checkAssessment(values, id);
     if (check.ok) return { values, errors: {} };
     const errors = Object.fromEntries(
-      Object.keys(check.errors).map((field) => [
+      (Object.keys(check.errors) as BuilderField[]).map((field) => [
         field,
         { type: 'custom', message: t.errors[field] },
       ]),
@@ -80,7 +81,8 @@ function AssessmentEditorScreen(props: AssessmentEditorProps) {
     [values.items],
   );
   const itemsError = (errors.items as { message?: string } | undefined)?.message;
-  const err = (name: keyof typeof errors) => (errors[name] ? t.errors[name] : undefined);
+  const err = (name: Exclude<BuilderField, 'items' | 'marks'>) =>
+    errors[name] ? t.errors[name] : undefined;
 
   const onSubmit = form.handleSubmit(async (submitted) => {
     const check = checkAssessment(submitted, id);
@@ -136,7 +138,7 @@ function AssessmentEditorScreen(props: AssessmentEditorProps) {
         className="flex max-w-[880px] flex-col gap-6"
         aria-label={id ? t.editTitle : t.newTitle}
       >
-        <FormSection title={t.kind}>
+        <FormSection title={t.details}>
           <ChoiceCards
             legend={t.kind}
             name="kind"
@@ -182,6 +184,7 @@ function AssessmentEditorScreen(props: AssessmentEditorProps) {
         <FormSection title={t.place}>
           <ChoiceCards
             legend={t.place}
+            hideLegend
             name="placement"
             value={values.placement}
             options={[
@@ -227,6 +230,7 @@ function AssessmentEditorScreen(props: AssessmentEditorProps) {
         </FormSection>
 
         <FormSection
+          id="questions"
           title={t.questions}
           description={t.questionsCount(values.items.length, totalMarks(values.items))}
         >

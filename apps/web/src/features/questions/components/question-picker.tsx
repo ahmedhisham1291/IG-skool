@@ -7,6 +7,7 @@ import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { Input } from '@/ui/field';
+import { MathMarkdown } from '@/ui/math-markdown';
 import { Notice } from '@/ui/notice';
 import type { ActionResult, QuestionListRow } from '../model/types';
 
@@ -67,7 +68,11 @@ function QuestionPicker({
               const added = chosen.has(row.id);
               return (
                 <li key={row.id} className="flex min-h-11 items-center gap-4 px-4 py-2">
-                  <span className="min-w-0 flex-1 truncate text-ink type-table">{row.stem}</span>
+                  <MathMarkdown
+                    source={row.stem}
+                    inline
+                    className="min-w-0 flex-1 truncate text-ink type-table"
+                  />
                   <span className="shrink-0 text-text-muted type-caption">
                     {strings.questions.types[row.type]}
                   </span>

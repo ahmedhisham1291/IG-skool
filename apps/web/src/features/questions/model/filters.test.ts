@@ -53,5 +53,6 @@ describe('filters', () => {
   it('shortens a stem for a table', () => {
     expect(stemPreview('## Find  **x**\n when')).toBe('Find x when');
     expect(stemPreview('abcdef', 4)).toBe('abc…');
+    expect(stemPreview('Simplify $\\sqrt{12}$ now', 14)).toBe('Simplify…');
   });
 });

@@ -66,5 +66,10 @@ export function stemPreview(stem: string, max = 120): string {
     .replace(/[#*_>`]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
-  return line.length > max ? `${line.slice(0, max - 1)}…` : line;
+  if (line.length <= max) return line;
+  let cut = line.slice(0, max - 1);
+  // Never end inside a formula: an odd number of unescaped dollars means one is open.
+  const dollars = [...cut.matchAll(/(?<!\\)\$/g)];
+  if (dollars.length % 2 === 1) cut = cut.slice(0, dollars[dollars.length - 1]?.index ?? 0);
+  return `${cut.trimEnd()}…`;
 }

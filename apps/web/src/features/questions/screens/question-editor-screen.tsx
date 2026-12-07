@@ -19,7 +19,7 @@ import { ImageField, useObjectUrl, type ImageChoice } from '../components/image-
 import { KeyFields } from '../components/key-fields';
 import { QuestionPreview } from '../components/question-preview';
 import { TryItPanel } from '../components/try-it-panel';
-import { checkQuestion, type QuestionFormValues } from '../model/question-form';
+import { checkQuestion, type QuestionField, type QuestionFormValues } from '../model/question-form';
 import { QUESTION_ROUTES } from '../model/routes';
 import type { ActionResult } from '../model/types';
 
@@ -29,7 +29,10 @@ const resolver: Resolver<QuestionFormValues> = (values) => {
   const check = checkQuestion(values);
   if (check.ok) return { values, errors: {} };
   const errors = Object.fromEntries(
-    Object.keys(check.errors).map((field) => [field, { type: 'custom', message: t.errors[field] }]),
+    (Object.keys(check.errors) as QuestionField[]).map((field) => [
+      field,
+      { type: 'custom', message: t.errors[field] },
+    ]),
   );
   return { values: {}, errors };
 };

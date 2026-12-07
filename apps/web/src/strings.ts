@@ -516,7 +516,7 @@ export const strings = {
         units: 'Enter the units, separated by commas.',
         solution_md: 'Keep the solution under 10 000 characters.',
         image: 'Choose a PNG, JPEG or WebP image of 2 MB or less.',
-      } as Record<string, string>,
+      },
     },
     tryIt: {
       title: 'Try it',
@@ -536,7 +536,8 @@ export const strings = {
         wrong_unit: 'Wrong unit',
         too_long: 'The answer is too long',
       },
-      marks: (awarded: number, max: number) => `${awarded} of ${max} marks`,
+      marks: (awarded: number, max: number) =>
+        `${awarded} of ${max} ${max === 1 ? 'mark' : 'marks'}`,
       readAs: (text: string) => `Read as ${text}`,
     },
     assessments: {
@@ -566,6 +567,7 @@ export const strings = {
       back: 'Quizzes and exams',
       description:
         'Pick and order questions, then attach the quiz or exam to a lesson or a section.',
+      details: 'Details',
       kind: 'Kind',
       quizHint: 'Unlimited tries, with feedback and the solution after each answer.',
       examHint: 'Timed, with a set number of attempts. Solutions after submission.',
@@ -615,7 +617,7 @@ export const strings = {
         marks: 'Marks are whole numbers from 1 to 100.',
         lessonTaken:
           'This lesson already has one of these. Edit that one, or choose another lesson.',
-      } as Record<string, string>,
+      },
     },
     packs: {
       description:
@@ -627,7 +629,7 @@ export const strings = {
       sectionPlaceholder: 'Choose a section',
       file: 'Pack file',
       fileHint: 'A .json file of up to 1 MB. The format is in docs/LESSON_PACK.md.',
-      check: 'Check file',
+      check: 'Choose file',
       import: 'Import lesson',
       imported: (title: string) => `Imported "${title}" as a draft lesson`,
       openLesson: 'Open content',

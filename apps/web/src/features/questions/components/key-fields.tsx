@@ -7,13 +7,13 @@ import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { Field, FieldMessage, Input, TextField } from '@/ui/field';
-import { nextOptionId, type QuestionFormValues } from '../model/question-form';
+import { nextOptionId, type QuestionField, type QuestionFormValues } from '../model/question-form';
 import { CheckRow, Select, TextArea } from './controls';
 
 type Form = UseFormReturn<QuestionFormValues>;
 const t = strings.questions.form;
 
-function message(form: Form, name: keyof QuestionFormValues): string | undefined {
+function message(form: Form, name: QuestionField): string | undefined {
   return form.formState.errors[name] ? t.errors[name] : undefined;
 }
 

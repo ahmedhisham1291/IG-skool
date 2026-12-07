@@ -47,8 +47,11 @@ function ChoiceCards<T extends string>({
   value,
   options,
   onChange,
+  hideLegend = false,
 }: {
   legend: string;
+  /** When the section heading above already says it. */
+  hideLegend?: boolean;
   name: string;
   value: T;
   options: ReadonlyArray<{ value: T; label: string; hint: string }>;
@@ -56,7 +59,7 @@ function ChoiceCards<T extends string>({
 }) {
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-2 text-ink type-label">{legend}</legend>
+      <legend className={hideLegend ? 'sr-only' : 'mb-2 text-ink type-label'}>{legend}</legend>
       <div className={cn('grid gap-3', options.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3')}>
         {options.map((option) => (
           <label
@@ -94,14 +97,17 @@ function FormSection({
   description,
   children,
   className,
+  id,
 }: {
   title: string;
+  id?: string;
   description?: string;
   children: React.ReactNode;
   className?: string;
 }) {
   return (
     <section
+      id={id}
       className={cn(
         'flex flex-col gap-6 rounded-card border border-line bg-surface p-6 sm:p-8',
         className,

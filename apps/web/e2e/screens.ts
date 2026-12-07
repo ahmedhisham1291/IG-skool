@@ -29,10 +29,10 @@ export const main: Shot[] = [
   { name: '13-lesson-editor', path: '/gallery/content-lesson' },
   { name: '14-lesson-preview', path: '/gallery/content-preview' },
   { name: '11-question-bank', path: '/gallery/questions-bank' },
-  { name: '12-question-editor', path: '/gallery/question-editor', fullPage: true },
-  { name: '13-question-numeric', path: '/gallery/question-editor-numeric', fullPage: true },
+  { name: '12-question-editor', path: '/gallery/question-editor' },
+  { name: '13-question-numeric', path: '/gallery/question-editor-numeric' },
   { name: '14-quizzes-and-exams', path: '/gallery/assessments' },
-  { name: '15-exam-builder', path: '/gallery/assessment-builder', fullPage: true },
+  { name: '15-exam-builder', path: '/gallery/assessment-builder#questions' },
   { name: '16-lesson-packs', path: '/gallery/packs' },
 ];
 
