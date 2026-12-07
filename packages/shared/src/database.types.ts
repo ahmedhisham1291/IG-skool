@@ -1590,6 +1590,25 @@ export type Database = {
           },
         ];
       };
+      storage_deletions: {
+        Row: {
+          bucket: string;
+          path: string;
+          queued_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          bucket: string;
+          path: string;
+          queued_at?: string;
+        };
+        Update: {
+          bucket?: string;
+          path?: string;
+          queued_at?: string;
+        };
+        Relationships: [];
+      };
       subjects: {
         Row: {
           created_at: string;
@@ -2055,6 +2074,7 @@ export type Database = {
       can_see_attempt: { Args: { attempt: string }; Returns: boolean };
       can_see_kid: { Args: { kid: string }; Returns: boolean };
       check_rate_limit: { Args: { key: string; max: number; window_s: number }; Returns: boolean };
+      claim_device_code_try: { Args: { p_code: string; p_max: number }; Returns: number };
       claim_notification_events: {
         Args: { p_limit?: number };
         Returns: {
@@ -2110,6 +2130,7 @@ export type Database = {
       dispatch_notifications_if_due: { Args: Record<PropertyKey, never>; Returns: number };
       hook_mfa_verification_attempt: { Args: { event: Json }; Returns: Json };
       hook_password_verification_attempt: { Args: { event: Json }; Returns: Json };
+      housekeeping_if_due: { Args: Record<PropertyKey, never>; Returns: number };
       import_lesson_pack: { Args: { p_pack: Json; p_section_id: string }; Returns: string };
       in_class: { Args: { class: string }; Returns: boolean };
       invoke_scheduled_function: { Args: { p_body?: Json; p_name: string }; Returns: number };
@@ -2260,6 +2281,7 @@ export type Database = {
           user_id: string;
         }[];
       };
+      purge_auth_audit: { Args: { p_users: string[] }; Returns: number };
       raise_notification_event: { Args: { p_entity: string; p_kind: string }; Returns: undefined };
       record_lesson_progress: {
         Args: {
@@ -2324,6 +2346,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      session_is_active: { Args: { p_session: string; p_user: string }; Returns: boolean };
       set_notification_prefs: {
         Args: { p_push?: boolean; p_weekly_email?: boolean };
         Returns: {
@@ -2331,6 +2354,15 @@ export type Database = {
           weekly_email: boolean;
         }[];
       };
+      storage_cleanup_batch: {
+        Args: { p_limit?: number };
+        Returns: {
+          bucket: string;
+          path: string;
+        }[];
+      };
+      storage_cleanup_done: { Args: { p_buckets: string[]; p_paths: string[] }; Returns: number };
+      storage_path_in_use: { Args: { p_bucket: string; p_path: string }; Returns: boolean };
       strong_session: { Args: Record<PropertyKey, never>; Returns: boolean };
       teaches_class: { Args: { class: string }; Returns: boolean };
       teaches_kid: { Args: { kid: string }; Returns: boolean };
