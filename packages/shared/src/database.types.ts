@@ -2171,6 +2171,20 @@ export type Database = {
           username: string;
         }[];
       };
+      admin_question_misses: {
+        Args: {
+          p_limit?: number;
+        };
+        Returns: {
+          answers: number;
+          question_id: string;
+          stem_md: string;
+          type: string;
+          where_used: string;
+          wrong: number;
+          wrong_pct: number;
+        }[];
+      };
       admin_section_usage: {
         Args: Record<PropertyKey, never>;
         Returns: {

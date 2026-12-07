@@ -128,6 +128,19 @@ export const mockUsage: Usage = {
     lessonsCompleted: Number(completed),
     avgExamPct: grade === null ? null : Number(grade),
   })),
+  misses: [
+    ['Work out $\\dfrac{3}{4} + \\dfrac{2}{3}$.', 'numeric', 'Fractions (quiz)', 212, 85],
+    ['Write $\\sqrt{48}$ in the form $a\\sqrt{b}$.', 'exact', 'Surds (exam)', 140, 77],
+    ['Which of these is a prime number?', 'mcq', 'Primes and factors (quiz)', 190, 52],
+  ].map(([stem, type, used, answers, wrong], i) => ({
+    questionId: uid(50 + i),
+    stemMd: String(stem),
+    type: String(type),
+    whereUsed: String(used),
+    answers: Number(answers),
+    wrong: Number(wrong),
+    wrongPct: Math.round((1000 * Number(wrong)) / Number(answers)) / 10,
+  })),
 };
 
 const entry = (

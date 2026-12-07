@@ -14,12 +14,14 @@ const num = (value: number | string | null): number | null =>
 
 export async function getUsage(): Promise<Usage> {
   const { supabase } = await staffClient(['admin']);
-  const [summary, sections] = await Promise.all([
+  const [summary, sections, misses] = await Promise.all([
     supabase.rpc('admin_usage_summary'),
     supabase.rpc('admin_section_usage'),
+    supabase.rpc('admin_question_misses', { p_limit: 20 }),
   ]);
   if (summary.error) throw fromDbError('reports: admin_usage_summary', summary.error);
   if (sections.error) throw fromDbError('reports: admin_section_usage', sections.error);
+  if (misses.error) throw fromDbError('reports: admin_question_misses', misses.error);
   const s = summary.data?.[0];
   return {
     summary: {
@@ -38,6 +40,15 @@ export async function getUsage(): Promise<Usage> {
       kidsStarted: Number(row.kids_started),
       lessonsCompleted: Number(row.lessons_completed),
       avgExamPct: num(row.avg_exam_pct),
+    })),
+    misses: (misses.data ?? []).map((row) => ({
+      questionId: row.question_id,
+      stemMd: row.stem_md,
+      type: row.type,
+      whereUsed: row.where_used,
+      answers: Number(row.answers),
+      wrong: Number(row.wrong),
+      wrongPct: Number(row.wrong_pct),
     })),
   };
 }
