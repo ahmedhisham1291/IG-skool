@@ -14,6 +14,7 @@ export { ErrorState, type ErrorStateProps } from './components/ErrorState';
 export { Hero } from './components/Hero';
 export { Icon } from './components/Icon';
 export { Input, type InputProps } from './components/Input';
+export { MathView, type MathViewProps } from './components/MathView';
 export { Notice, type NoticeTone } from './components/Notice';
 export {
   PasswordInput,

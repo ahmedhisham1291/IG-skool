@@ -22,6 +22,7 @@ import { Text } from '../components/Text';
 import { useToastStore } from '../components/Toast';
 import { radius } from '../theme';
 import { KitRow, KitSection } from './KitSection';
+import { MathPage } from './mathPage';
 import type { GalleryEntry } from './types';
 
 const noop = () => undefined;
@@ -270,6 +271,7 @@ export const kitGallery: GalleryEntry[] = [
   { id: 'kit-fields', title: 'Fields', group: 'Kit', render: () => <FieldsPage /> },
   { id: 'kit-surfaces', title: 'Surfaces and rows', group: 'Kit', render: () => <SurfacesPage /> },
   { id: 'kit-arc', title: 'Arc', group: 'Kit', render: () => <ArcPage /> },
+  { id: 'kit-math', title: 'Maths', group: 'Kit', render: () => <MathPage /> },
   { id: 'kit-states', title: 'Loading, empty, error', group: 'Kit', render: () => <StatesPage /> },
   { id: 'kit-sheet', title: 'Sheet', group: 'Kit', render: () => <SheetPage /> },
   { id: 'kit-toast', title: 'Toast', group: 'Kit', render: () => <ToastPage /> },
