@@ -199,11 +199,9 @@ export function SecurityView(props: SecurityViewProps) {
         visible={confirm === 'everywhere'}
         onClose={() => setConfirm(null)}
         title={words.sessions.confirmTitle}
+        description={words.sessions.confirmBody}
       >
         <View style={styles.actions}>
-          <Text variant="body" tone="textMuted">
-            {words.sessions.confirmBody}
-          </Text>
           <Button
             label={words.sessions.everywhere}
             destructive
@@ -221,12 +219,10 @@ export function SecurityView(props: SecurityViewProps) {
             ? words.methods.removeTotpTitle
             : words.methods.removeWhatsappTitle
         }
+        description={words.methods.removeBody}
       >
         <View style={styles.actions}>
           {props.removeError ? <Notice tone="danger" message={props.removeError} /> : null}
-          <Text variant="body" tone="textMuted">
-            {words.methods.removeBody}
-          </Text>
           <Button
             label={words.methods.remove}
             destructive
