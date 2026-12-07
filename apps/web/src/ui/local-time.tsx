@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 
-import { formatDateTime } from '../model/format';
+import { formatDateTime } from '@/lib/dates';
 
 const noopSubscribe = () => () => {};
 

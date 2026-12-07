@@ -1,20 +1,6 @@
 // Dates and durations as docs/DESIGN.md writes them: "6 Dec, 14:20" and "12:34".
 
-/** "6 Dec, 14:20" in the given time zone (the device's when left out). */
-export function formatDateTime(iso: string, timeZone?: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone }).format(
-    date,
-  );
-  const time = new Intl.DateTimeFormat('en-GB', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-    timeZone,
-  }).format(date);
-  return `${day}, ${time}`;
-}
+export { formatDateTime } from '@/lib/dates';
 
 /** 754 -> "12:34", 3725 -> "1:02:05". */
 export function formatDuration(seconds: number): string {

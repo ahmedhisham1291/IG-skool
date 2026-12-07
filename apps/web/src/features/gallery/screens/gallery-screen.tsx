@@ -17,6 +17,7 @@ import {
 } from '../api/mock-actions';
 import { MOCK_IDS, mockPhoneEnrolment, mockTotpEnrolment, mockUsers } from '../model/mock-data';
 import type { GalleryScreenId } from '../model/screens';
+import { GalleryClasses } from './gallery-classes';
 import { GalleryContent } from './gallery-content';
 import { GalleryPanel } from './gallery-panel';
 import { GalleryQuestions } from './gallery-questions';
@@ -133,6 +134,20 @@ function GalleryScreen({ id }: { id: GalleryScreenId }) {
           <IdleWarning open remainingMs={84_000} warningMs={120_000} />
         </>
       );
+    case 'classes-admin':
+    case 'class-admin':
+    case 'classes-teacher':
+    case 'classes-teacher-empty':
+    case 'class-progress':
+    case 'class-progress-empty':
+    case 'class-loading':
+    case 'class-not-found':
+    case 'kid-detail':
+    case 'attempt-review':
+    case 'attachments':
+    case 'attachments-empty':
+    case 'attachment-add':
+      return <GalleryClasses id={id} />;
     case 'content-subjects':
       return <GalleryContent state="subjects" />;
     case 'content-empty':

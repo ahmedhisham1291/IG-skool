@@ -34,6 +34,19 @@ export const GALLERY_SCREENS = [
   'assessment-builder',
   'packs',
   'packs-problems',
+  'classes-admin',
+  'class-admin',
+  'classes-teacher',
+  'classes-teacher-empty',
+  'class-progress',
+  'class-progress-empty',
+  'class-loading',
+  'class-not-found',
+  'kid-detail',
+  'attempt-review',
+  'attachments',
+  'attachments-empty',
+  'attachment-add',
 ] as const;
 
 export type GalleryScreenId = (typeof GALLERY_SCREENS)[number];

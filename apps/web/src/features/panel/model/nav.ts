@@ -25,6 +25,7 @@ export function allNavItems(labels: NavLabels): NavItem[] {
     { href: '/admin/content', label: labels.content, icon: 'content', area: 'admin' },
     { href: '/admin/questions', label: labels.questions, icon: 'questions', area: 'admin' },
     { href: '/admin/people', label: labels.people, icon: 'people', area: 'admin' },
+    { href: '/admin/classes', label: labels.classes, icon: 'classes', area: 'admin' },
     { href: '/admin/reports', label: labels.reports, icon: 'reports', area: 'admin' },
     { href: '/teacher/classes', label: labels.classes, icon: 'classes', area: 'teacher' },
   ];

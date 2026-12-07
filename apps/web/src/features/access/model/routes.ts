@@ -25,6 +25,7 @@ export const ROUTES = {
 /** Areas of the panel and who may enter them. The first matching prefix wins. */
 const AREA_RULES: ReadonlyArray<{ prefix: string; roles: readonly StaffRole[] }> = [
   { prefix: '/admin/people', roles: ['admin'] },
+  { prefix: '/admin/classes', roles: ['admin'] },
   { prefix: '/admin/reports', roles: ['admin'] },
   { prefix: '/admin', roles: ['admin', 'editor'] },
   { prefix: '/teacher', roles: ['teacher'] },

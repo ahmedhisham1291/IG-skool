@@ -34,6 +34,14 @@ export const main: Shot[] = [
   { name: '18-quizzes-and-exams', path: '/gallery/assessments' },
   { name: '19-exam-builder', path: '/gallery/assessment-builder#questions' },
   { name: '20-lesson-packs', path: '/gallery/packs' },
+  { name: '21-admin-classes', path: '/gallery/classes-admin' },
+  { name: '22-admin-class', path: '/gallery/class-admin' },
+  { name: '23-teacher-classes', path: '/gallery/classes-teacher' },
+  { name: '24-class-progress', path: '/gallery/class-progress' },
+  { name: '25-student-detail', path: '/gallery/kid-detail' },
+  { name: '26-attempt-review', path: '/gallery/attempt-review' },
+  { name: '27-attachments', path: '/gallery/attachments' },
+  { name: '28-add-attachment', path: '/gallery/attachment-add' },
 ];
 
 export const states: Shot[] = [
@@ -54,6 +62,12 @@ export const states: Shot[] = [
   { name: 'gallery-full', path: '/gallery', fullPage: true },
   { name: 'content-empty', path: '/gallery/content-empty' },
   { name: 'content-loading', path: '/gallery/content-loading' },
+  { name: 'classes-teacher-empty', path: '/gallery/classes-teacher-empty' },
+  { name: 'class-progress-empty', path: '/gallery/class-progress-empty' },
+  { name: 'class-loading', path: '/gallery/class-loading' },
+  { name: 'class-not-found', path: '/gallery/class-not-found' },
+  { name: 'attachments-empty', path: '/gallery/attachments-empty' },
+  { name: 'class-progress-phone', path: '/gallery/class-progress', viewport: phone },
   {
     name: 'content-lesson-phone',
     path: '/gallery/content-lesson',

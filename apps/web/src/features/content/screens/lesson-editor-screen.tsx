@@ -15,7 +15,7 @@ import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
 import { useToast } from '@/ui/toast';
 import { DeleteDialog } from '../components/delete-dialog';
-import { LocalTime } from '../components/local-time';
+import { LocalTime } from '@/ui/local-time';
 import { NotesEditor } from '../components/notes-editor';
 import { StatusBadge } from '../components/status-badge';
 import { useContentAction } from '../hooks/use-content-action';

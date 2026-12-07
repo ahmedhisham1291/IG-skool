@@ -1,10 +1,18 @@
 import type { Metadata } from 'next';
 
-import { PlaceholderScreen } from '@/features/panel';
+import {
+  TeacherClassesScreen,
+  listTeacherClasses,
+  type TeacherClassesState,
+} from '@/features/classes';
 import { strings } from '@/strings';
 
-export const metadata: Metadata = { title: strings.panel.placeholders.classes.title };
+export const metadata: Metadata = { title: strings.classes.title };
 
-export default function ClassesPage() {
-  return <PlaceholderScreen page="classes" />;
+export default async function ClassesPage() {
+  const state = await listTeacherClasses().then(
+    (classes): TeacherClassesState => ({ kind: 'ready', classes }),
+    (): TeacherClassesState => ({ kind: 'error' }),
+  );
+  return <TeacherClassesScreen state={state} />;
 }

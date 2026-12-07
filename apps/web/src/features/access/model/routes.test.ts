@@ -14,6 +14,12 @@ describe('routes', () => {
     expect(canReach('teacher', '/teachers-room')).toBe(true);
   });
 
+  it('keeps classes and people to admins', () => {
+    expect(canReach('admin', '/admin/classes/42')).toBe(true);
+    expect(canReach('editor', '/admin/classes')).toBe(false);
+    expect(canReach('teacher', '/admin/classes')).toBe(false);
+  });
+
   it('sends each role home', () => {
     expect(homeFor('admin')).toBe('/admin/content');
     expect(homeFor('editor')).toBe('/admin/content');

@@ -90,6 +90,8 @@ Nothing to create: the migration makes the private `attachments` bucket (PDF, PN
 2. In the Supabase dashboard, Storage > Settings: keep the global upload limit at 20 MB or more, or the bucket's limit cannot be reached.
 3. Check: add a PDF to a lesson for a class from the web panel, open it as a kid of that class in the phone app, then remove it and see the file gone from the bucket.
 
+The web panel sends a file from the browser straight to its signed upload link on the Supabase origin, which the panel's Content-Security-Policy already allows: nothing to set up.
+
 Files whose lesson, class or kid is deleted lose their row with it (cascade) but stay in the bucket, unreachable; a clean-up of such files is left to W20.
 
 ## Repository settings (optional)
