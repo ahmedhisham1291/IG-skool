@@ -55,10 +55,25 @@ jobs:
           restore-keys: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       # Placeholder values for a local Supabase that is not running: enough for the smoke flow
       # (pages render, guards redirect) without any real project or key.
+      # The server-only variables carry canary values: the scan below fails if any reaches the
+      # build output (W20, tooling/scan-secrets).
       - run: pnpm turbo run build --filter=@ig-skool/web
         env:
           NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-publishable-key
+          SUPABASE_SERVICE_ROLE_KEY: canary-service-role-not-a-secret
+          MUX_TOKEN_SECRET: canary-mux-token-not-a-secret
+          TURNSTILE_SECRET_KEY: canary-turnstile-not-a-secret
+          RESEND_API_KEY: canary-resend-not-a-secret
+      - name: Scan the web build for secrets
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: canary-service-role-not-a-secret
+          MUX_TOKEN_SECRET: canary-mux-token-not-a-secret
+          TURNSTILE_SECRET_KEY: canary-turnstile-not-a-secret
+          RESEND_API_KEY: canary-resend-not-a-secret
+        run: |
+          node --test tooling/scan-secrets/scan.test.mjs
+          node tooling/scan-secrets/scan.mjs apps/web/.next
       # Playwright drives the Google Chrome that the runner already has.
       - name: Smoke flow (sign-in page, guarded redirects, security headers)
         working-directory: apps/web
@@ -89,6 +104,14 @@ jobs:
       - name: Export iOS and Android bundles
         working-directory: apps/mobile
         run: pnpm bundle
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: canary-service-role-not-a-secret
+          TWILIO_AUTH_TOKEN: canary-twilio-not-a-secret
+      - name: Scan the phone bundles for secrets
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: canary-service-role-not-a-secret
+          TWILIO_AUTH_TOKEN: canary-twilio-not-a-secret
+        run: node tooling/scan-secrets/scan.mjs apps/mobile/dist
       # The gallery exported for the web and captured at 390 by 844 (docs/DESIGN.md, "Gallery
       # and screenshots"). The runner's Google Chrome is used, so no browser is downloaded.
       - name: Capture the gallery screenshots

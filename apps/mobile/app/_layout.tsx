@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from '@/features/auth';
+import { useDeviceIntegrityWarning } from '@/lib/deviceIntegrity';
 import { logger } from '@/lib/logger';
 import { queryClient } from '@/lib/queryClient';
 import { useScreenProtection } from '@/lib/screenProtection';
@@ -14,6 +15,7 @@ import { EmptyState, Screen, ToastHost, colors, fontAssets } from '@/ui';
 
 export default function RootLayout() {
   useScreenProtection();
+  useDeviceIntegrityWarning();
   const [fontsLoaded, fontError] = useFonts(fontAssets);
   if (!fontsLoaded && !fontError) return <View style={{ flex: 1, backgroundColor: colors.ink }} />;
   return (
