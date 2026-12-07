@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { activeItem, allNavItems, initials, navFor } from './nav';
 
-const labels = { content: 'C', questions: 'Q', people: 'P', reports: 'R', classes: 'K' };
+const labels = {
+  content: 'C',
+  questions: 'Q',
+  people: 'P',
+  reports: 'R',
+  settings: 'S',
+  classes: 'K',
+};
 
 describe('nav', () => {
   it('keeps only what the role may reach', () => {

@@ -1,7 +1,7 @@
 // The panel's navigation. Each item belongs to an area; the route layout keeps only the items
 // the signed-in role may reach (the rules live in features/access).
 
-export type NavIcon = 'content' | 'questions' | 'people' | 'reports' | 'classes';
+export type NavIcon = 'content' | 'questions' | 'people' | 'reports' | 'settings' | 'classes';
 export type NavArea = 'admin' | 'teacher';
 
 export interface NavItem {
@@ -16,6 +16,7 @@ export interface NavLabels {
   questions: string;
   people: string;
   reports: string;
+  settings: string;
   classes: string;
 }
 
@@ -27,6 +28,7 @@ export function allNavItems(labels: NavLabels): NavItem[] {
     { href: '/admin/people', label: labels.people, icon: 'people', area: 'admin' },
     { href: '/admin/classes', label: labels.classes, icon: 'classes', area: 'admin' },
     { href: '/admin/reports', label: labels.reports, icon: 'reports', area: 'admin' },
+    { href: '/admin/settings', label: labels.settings, icon: 'settings', area: 'admin' },
     { href: '/teacher/classes', label: labels.classes, icon: 'classes', area: 'teacher' },
   ];
 }

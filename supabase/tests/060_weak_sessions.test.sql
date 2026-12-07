@@ -14,7 +14,7 @@ select results_eq('select id from public.profiles', array[tests.uid('parent1')],
 select is_empty('select 1 from public.attempts', 'aal1 parent reads no attempts');
 select is_empty('select 1 from public.subjects', 'aal1 parent reads no content');
 select is_empty('select 1 from public.notifications', 'aal1 parent reads no notifications');
-select results_eq('select key from public.app_settings order by key', array['free_period', 'test.public'], 'aal1 parent reads public settings only');
+select results_eq('select key from public.app_settings order by key', array['consent.guardian', 'free_period', 'test.public'], 'aal1 parent reads public settings only');
 select is_empty(
   $$ update public.profiles set display_name = 'X' where id = tests.uid('parent1') returning id $$,
   'aal1 parent cannot update their profile'

@@ -1297,6 +1297,63 @@ export type Database = {
           username: string;
         }[];
       };
+      admin_people: {
+        Args: {
+          p_id?: string;
+          p_limit?: number;
+          p_offset?: number;
+          p_parent?: string;
+          p_role?: Database['public']['Enums']['app_role'];
+          p_search?: string;
+        };
+        Returns: {
+          created_at: string;
+          deactivated_at: string | null;
+          display_name: string | null;
+          email: string | null;
+          id: string;
+          invite_pending: boolean;
+          kid_count: number;
+          last_sign_in_at: string | null;
+          parent_id: string | null;
+          parent_name: string | null;
+          role: Database['public']['Enums']['app_role'];
+          second_steps: string[];
+          total_count: number;
+          username: string | null;
+        }[];
+      };
+      admin_section_usage: {
+        Args: never;
+        Returns: {
+          avg_exam_pct: number | null;
+          kids_started: number;
+          lessons_completed: number;
+          lessons_live: number;
+          section_id: string;
+          section_title: string;
+          subject_id: string;
+          subject_title: string;
+        }[];
+      };
+      admin_set_deactivated: {
+        Args: {
+          p_deactivated: boolean;
+          p_user: string;
+        };
+        Returns: string | null;
+      };
+      admin_usage_summary: {
+        Args: never;
+        Returns: {
+          active_30d: number;
+          active_7d: number;
+          avg_exam_pct: number | null;
+          kids_total: number;
+          lessons_completed: number;
+          lessons_completed_30d: number;
+        }[];
+      };
       assert_can_see_kid: {
         Args: {
           p_kid: string;

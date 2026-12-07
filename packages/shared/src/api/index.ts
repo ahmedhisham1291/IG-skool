@@ -4,3 +4,4 @@ export * from './progress.ts';
 export * from './video.ts';
 export * from './notifications.ts';
 export * from './attachments.ts';
+export * from './settings.ts';

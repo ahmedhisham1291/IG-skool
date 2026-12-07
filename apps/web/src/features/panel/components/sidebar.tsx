@@ -1,6 +1,14 @@
 'use client';
 
-import { BookOpen, ChartColumn, ListChecks, School, Users, type LucideIcon } from 'lucide-react';
+import {
+  BookOpen,
+  ChartColumn,
+  ListChecks,
+  School,
+  Settings,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -14,6 +22,7 @@ const ICONS: Record<NavIcon, LucideIcon> = {
   questions: ListChecks,
   people: Users,
   reports: ChartColumn,
+  settings: Settings,
   classes: School,
 };
 

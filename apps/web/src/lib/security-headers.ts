@@ -13,6 +13,9 @@ interface CspOptions {
   upgradeInsecure: boolean;
 }
 
+const MUX_HOSTS = 'https://*.mux.com';
+const MUX_IMAGES = 'https://image.mux.com';
+
 /** A fresh, unguessable nonce for one response. */
 export function createNonce(): string {
   const bytes = new Uint8Array(16);
@@ -22,9 +25,12 @@ export function createNonce(): string {
 
 export function buildCsp({ nonce, dev, supabaseUrl, upgradeInsecure }: CspOptions): string {
   const supabaseOrigin = supabaseUrl ? new URL(supabaseUrl).origin : null;
-  const connect = ["'self'", supabaseOrigin].filter(Boolean).join(' ');
+  // Mux (docs/adr/0011): the lesson editor PUTs a video to its direct upload URL on a subdomain
+  // of mux.com, and the preview plays the signed HLS stream of stream.mux.com, whose segments
+  // may come from other mux.com hosts. Thumbnails come from image.mux.com.
+  const connect = ["'self'", supabaseOrigin, MUX_HOSTS].filter(Boolean).join(' ');
   // Question images are shown through signed Storage links on the Supabase origin.
-  const img = ["'self'", 'data:', 'blob:', supabaseOrigin].filter(Boolean).join(' ');
+  const img = ["'self'", 'data:', 'blob:', supabaseOrigin, MUX_IMAGES].filter(Boolean).join(' ');
   const directives = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
@@ -32,7 +38,7 @@ export function buildCsp({ nonce, dev, supabaseUrl, upgradeInsecure }: CspOption
     `img-src ${img}`,
     "font-src 'self'",
     `connect-src ${connect}${dev ? ' ws: wss:' : ''}`,
-    "media-src 'self' blob:",
+    `media-src 'self' blob: ${MUX_HOSTS}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

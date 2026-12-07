@@ -47,6 +47,18 @@ export const GALLERY_SCREENS = [
   'attachments',
   'attachments-empty',
   'attachment-add',
+  'people',
+  'people-empty',
+  'people-loading',
+  'person-kid',
+  'person-teacher',
+  'reports-usage',
+  'reports-audit',
+  'settings',
+  'video-none',
+  'video-uploading',
+  'video-ready',
+  'video-not-configured',
 ] as const;
 
 export type GalleryScreenId = (typeof GALLERY_SCREENS)[number];

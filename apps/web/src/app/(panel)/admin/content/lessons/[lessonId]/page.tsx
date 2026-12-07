@@ -4,16 +4,31 @@ import { z } from 'zod';
 import {
   ContentNotFound,
   LessonEditorScreen,
-  VideoStatus,
   getLesson,
   removeContent,
   saveLesson,
 } from '@/features/content';
+import {
+  VideoPanel,
+  addCaptions,
+  getLessonVideo,
+  getPlayback,
+  refreshVideo,
+  removeCaptions,
+  startUpload,
+} from '@/features/video';
 import { strings } from '@/strings';
 
 export const metadata: Metadata = { title: strings.content.editor.eyebrow };
 
 const actions = { saveLesson, remove: removeContent };
+const videoActions = {
+  refresh: refreshVideo,
+  startUpload,
+  addCaptions,
+  removeCaptions,
+  playback: getPlayback,
+};
 
 export default async function LessonPage({
   params,
@@ -22,12 +37,12 @@ export default async function LessonPage({
   const id = z.uuid().safeParse(lessonId);
   const lesson = id.success ? await getLesson(id.data) : null;
   if (!lesson) return <ContentNotFound />;
+  const video = await getLessonVideo(lesson.id);
   return (
     <LessonEditorScreen
       lesson={lesson}
       actions={actions}
-      // W07 replaces this read-only status with its video upload panel.
-      videoPanel={<VideoStatus video={lesson.video} />}
+      videoPanel={<VideoPanel lessonId={lesson.id} initial={video} actions={videoActions} />}
     />
   );
 }

@@ -42,6 +42,14 @@ export const main: Shot[] = [
   { name: '26-attempt-review', path: '/gallery/attempt-review' },
   { name: '27-attachments', path: '/gallery/attachments' },
   { name: '28-add-attachment', path: '/gallery/attachment-add' },
+  { name: '29-people', path: '/gallery/people' },
+  { name: '30-person-family', path: '/gallery/person-kid' },
+  { name: '31-reports-usage', path: '/gallery/reports-usage' },
+  { name: '32-audit-log', path: '/gallery/reports-audit' },
+  { name: '33-settings', path: '/gallery/settings' },
+  { name: '34-video-ready', path: '/gallery/video-ready' },
+  { name: '35-video-uploading', path: '/gallery/video-uploading' },
+  { name: '36-video-not-set-up', path: '/gallery/video-not-configured' },
 ];
 
 export const states: Shot[] = [
@@ -74,4 +82,9 @@ export const states: Shot[] = [
     viewport: phone,
     fullPage: true,
   },
+  { name: 'people-empty', path: '/gallery/people-empty' },
+  { name: 'people-loading', path: '/gallery/people-loading' },
+  { name: 'person-teacher', path: '/gallery/person-teacher' },
+  { name: 'video-none', path: '/gallery/video-none' },
+  { name: 'settings-phone', path: '/gallery/settings', viewport: phone, fullPage: true },
 ];

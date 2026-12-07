@@ -22,3 +22,5 @@ export {
 } from './model/idle';
 export { guardRequest } from './api/guard';
 export { getCurrentStaff, type Staff } from './api/staff';
+export { staffClient } from './api/staff-client';
+export { requireRole } from './api/require-role';
