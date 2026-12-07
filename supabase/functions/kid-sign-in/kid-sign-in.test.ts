@@ -230,7 +230,8 @@ Deno.test('kid-sign-in: many wrong codes overall log one warning and lock nobody
   const code = await codeFor(env);
   const line = KID_SIGN_IN_LIMITS.wrongGlobalWarning.max;
   for (let i = 0; i < line + 3; i++) {
-    const address = `198.18.${Math.floor(i / 250)}.${(i % 250) + 1}`;
+    // A botnet: every address in a network of its own (the per-network limit is apart).
+    const address = `198.${18 + Math.floor(i / 250)}.${i % 250}.1`;
     const device = `device-global-count-${String(i).padStart(5, '0')}`;
     await signIn(env, { code: wrong(code), device_id: device }, address);
   }
@@ -295,3 +296,27 @@ Deno.test('kid-sign-in: an Auth failure answers internal and logs no code or tok
   assert.equal(env.world.codes[0]?.used_at, null, 'the code still works');
   assertNothingSecretLogged(env, [code]);
 });
+
+Deno.test(
+  'kid-sign-in: rotating through the /64s of one IPv6 /48 meets the network limit',
+  async () => {
+    const env = setup();
+    const code = await codeFor(env);
+    const { wrongPerAddress, wrongPerNetwork } = KID_SIGN_IN_LIMITS;
+    const answers: (string | undefined)[] = [];
+    // Each /64 stays under its own limit; the /48 they share does not.
+    for (let i = 0; i < wrongPerNetwork.max + 5; i++) {
+      const address = `2001:db8:77:${(i % 0xffff).toString(16)}::1`;
+      const device = `device-v6-rotation-${String(i).padStart(5, '0')}`;
+      answers.push(
+        (await signIn(env, { code: wrong(code), device_id: device }, address)).body.error?.code,
+      );
+    }
+    assert.ok(wrongPerAddress.max > 1);
+    assert.equal(answers.filter((a) => a === 'code_invalid').length, wrongPerNetwork.max);
+    assert.equal(answers.at(-1), 'rate_limited');
+    const right = await signIn(env, { code, device_id: DEVICE }, '2001:db8:77:9999::1');
+    assert.equal(right.body.error?.code, 'rate_limited', 'the network waits');
+    assert.equal((await signIn(env, { code, device_id: DEVICE }, '2001:db8:78::1')).status, 200);
+  },
+);

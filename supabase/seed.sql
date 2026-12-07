@@ -31,7 +31,7 @@ from (values
     '{"role": "teacher", "display_name": "Demo Teacher"}'::jsonb),
   ('00000000-0000-4000-8000-000000000004'::uuid, 'parent@example.com',
     '{"role": "parent", "display_name": "Demo Parent"}'::jsonb),
-  ('00000000-0000-4000-8000-000000000005'::uuid, 'demo_kid@kids.igskool.invalid',
+  ('00000000-0000-4000-8000-000000000005'::uuid, 'kid-00000000000040008000000000000005@kids.igskool.invalid',
     '{"role": "kid", "display_name": "Sam", "username": "demo_kid", "parent_id": "00000000-0000-4000-8000-000000000004"}'::jsonb)
 ) as u (id, email, app_meta)
 order by u.id;

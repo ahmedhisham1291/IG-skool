@@ -10,6 +10,13 @@ import { input, type output } from './schema.ts';
 /** Most kids one family may have; the rule lives in packages/shared so the app shows it too. */
 export const MAX_KIDS = MAX_KIDS_PER_FAMILY;
 
+/** n random bytes as hex, from the platform's secure source. */
+function randomHex(n: number): string {
+  return Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) =>
+    b.toString(16).padStart(2, '0'),
+  ).join('');
+}
+
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   name: 'create-kid',
   guard: { roles: ['parent'] },
@@ -25,7 +32,7 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     if (await store.usernameExists(body.username)) throw new AppError('username_taken');
 
     const created = await auth.createUser({
-      email: kidAuthEmail(body.username),
+      email: kidAuthEmail(randomHex(16)),
       appMetadata: {
         role: 'kid',
         username: body.username,

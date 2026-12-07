@@ -368,3 +368,10 @@ export async function rawAuth(
   const text = await res.text();
   return { status: res.status, body: text ? JSON.parse(text) : null };
 }
+
+/** A kid's internal Auth address: random (W29), so only the service role can read it. */
+export async function kidEmail(kidId: string): Promise<string> {
+  const { data, error } = await admin.auth.admin.getUserById(kidId);
+  if (error || !data.user?.email) throw new Error(`kid email: ${error?.code}`);
+  return data.user.email;
+}

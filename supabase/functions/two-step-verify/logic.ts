@@ -8,7 +8,7 @@ import {
   ADULT_ROLES,
   checkWhatsappCode,
   countTry,
-  refuseWhileLocked,
+  claimCheck,
   requireAvailable,
   verifiedNumber,
 } from '../_shared/second_step.ts';
@@ -27,7 +27,7 @@ async function checkTotp(ctx: Ctx, code: string): Promise<void> {
   if (!row?.secret_enc || !row.confirmed_at) throw new AppError('not_found');
   const key = ctx.secondStep.key;
   if (!key) throw new AppError('not_configured');
-  await refuseWhileLocked(ctx, 'totp');
+  await claimCheck(ctx, 'totp');
   const step = await matchTotp(
     await openSecret(await key, ctx.caller.id, row.secret_enc),
     code,

@@ -22,8 +22,8 @@ import {
   verifyStep,
   ANON,
   wrongKidCode,
+  kidEmail,
 } from './helpers.ts';
-import { kidAuthEmail } from '@ig-skool/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 const LESSON = '00000000-0000-4000-8300-000000000001';
@@ -246,7 +246,7 @@ Deno.test(
     assert.equal(code.body.error?.code, 'weak_session');
 
     // A kid session that is not the registered one (made here as Auth would, without a code).
-    const other = await unregisteredKidSession(a.username);
+    const other = await unregisteredKidSession(a.kidId);
     assert.equal(await strong(other.client), false);
     const start = await callFn(other.client, 'start-attempt', { assessment_id: QUIZ });
     assert.equal(start.body.error?.code, 'weak_session');
@@ -286,10 +286,10 @@ async function makeUserLike(f: Family): Promise<Person> {
  * A live kid session that kid-sign-in never registered: the test makes it with the service role
  * as Auth would for any sign-in, to prove the database gives it nothing.
  */
-async function unregisteredKidSession(username: string): Promise<{ client: SupabaseClient }> {
+async function unregisteredKidSession(kidId: string): Promise<{ client: SupabaseClient }> {
   const link = await admin.auth.admin.generateLink({
     type: 'magiclink',
-    email: kidAuthEmail(username),
+    email: await kidEmail(kidId),
   });
   assert.equal(link.error, null);
   const client = anonClient();
@@ -462,5 +462,21 @@ Deno.test(
     );
     const gone = await admin.auth.admin.getUserById(f.kidId);
     assert.equal(gone.data.user, null);
+  },
+);
+
+Deno.test(
+  'abuse: Supabase MFA is off, so no factor or aal2 is reachable through Auth',
+  async () => {
+    const user = await makeUser('parent');
+    const enrolled = await user.client.auth.mfa.enroll({ factorType: 'totp' });
+    assert.notEqual(enrolled.error, null, 'no TOTP factor can be enrolled');
+    const phone = await user.client.auth.mfa.enroll({ factorType: 'phone', phone: '+15555550199' });
+    assert.notEqual(phone.error, null, 'no phone factor either');
+    assert.equal(
+      await sql(`select count(*) from auth.mfa_factors where user_id = '${user.id}'`),
+      '0',
+    );
+    assert.equal(await strong(user.client), false, 'the password alone stays weak');
   },
 );

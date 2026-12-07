@@ -147,7 +147,10 @@ describe('the other requests', () => {
     expect(kidSignOutRequest.safeParse({ kid_id: KID }).success).toBe(true);
   });
 
-  it('builds the internal kid address', () => {
-    expect(kidAuthEmail('laila_k')).toBe('laila_k@kids.igskool.invalid');
+  it('builds the internal kid address from random digits, never a username', () => {
+    expect(kidAuthEmail('0123456789abcdef0123456789abcdef')).toBe(
+      'kid-0123456789abcdef0123456789abcdef@kids.igskool.invalid',
+    );
+    expect(() => kidAuthEmail('laila_k')).toThrow();
   });
 });

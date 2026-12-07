@@ -23,8 +23,8 @@ import {
   WHATSAPP_CODE,
   wrongCode,
   wrongKidCode,
+  kidEmail,
 } from './helpers.ts';
-import { kidAuthEmail } from '@ig-skool/shared';
 
 const passwordSignIn = (email: string, password: string) =>
   rawAuth('/token?grant_type=password', { email, password });
@@ -90,7 +90,7 @@ Deno.test('WhatsApp: one code a minute per number, and its own lock', async () =
 });
 
 Deno.test('kid codes: 3 in 15 minutes per kid, 5 wrong tries per device id', async () => {
-  const { parent, kidId, username } = await makeKid('kidlock');
+  const { parent, kidId } = await makeKid('kidlock');
   const codes: string[] = [];
   for (let i = 0; i < 3; i++) codes.push(await kidCode(parent, kidId));
   const fourth = await callFn(parent.client, 'device-code', { kid_id: kidId });
@@ -111,7 +111,7 @@ Deno.test('kid codes: 3 in 15 minutes per kid, 5 wrong tries per device id', asy
   assert.equal(await strong(other.client), true);
 
   // A kid has no password: password sign-in fails, even with the old shared one.
-  const password = await passwordSignIn(kidAuthEmail(username), PASSWORD);
+  const password = await passwordSignIn(await kidEmail(kidId), PASSWORD);
   assert.equal(password.status, 400);
   assert.equal(await sql(`select encrypted_password from auth.users where id = '${kidId}'`), '');
 });

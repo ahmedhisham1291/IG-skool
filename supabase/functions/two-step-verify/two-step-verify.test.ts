@@ -92,6 +92,7 @@ Deno.test(
   'two-step-verify: the 5th wrong code locks the method and signs the session out',
   async () => {
     const env = setup();
+    env.world.windowedRateLimits = true;
     const wrong = () => call(spec, env, 'parent1:aal1', { method: 'totp', code: '000000' });
     for (let i = 0; i < 4; i++) assert.equal((await wrong()).body.error?.code, 'code_invalid');
     const fifth = await wrong();
@@ -142,3 +143,21 @@ Deno.test('two-step-verify: bad input', async () => {
     assert.equal((await call(spec, env, 'parent1:aal1', body)).body.error?.code, 'bad_request');
   }
 });
+
+Deno.test(
+  'two-step-verify: codes sent at once are checked 5 at most, the right one too late',
+  async () => {
+    const env = setup();
+    const right = await appCode(env);
+    const wrongs = Array.from({ length: 9 }, (_, i) =>
+      String((Number(right) + i + 1) % 1_000_000).padStart(6, '0'),
+    );
+    const answers = await Promise.all(
+      [...wrongs, right].map((code) => call(spec, env, 'parent1:aal1', { method: 'totp', code })),
+    );
+    const codes = answers.map((a) => a.body.error?.code ?? 'ok');
+    assert.ok(codes.filter((c) => c === 'code_invalid').length <= 4, codes.join());
+    assert.equal(codes.at(-1), 'code_locked', 'the right code was not checked');
+    assert.notEqual(await env.world.sessionStrength(IDS.parent1, WEAK_SESSION), 'strong');
+  },
+);

@@ -38,6 +38,19 @@ export function normalizeAddress(raw: string): string | null {
   return ipv6Prefix(value);
 }
 
+/**
+ * The wider network of a counted address, for a second, looser limit: an IPv6 /48 (what a
+ * tunnel broker or a cloud host hands one customer, 65,536 /64s) or an IPv4 /24. Per-address
+ * limits alone let one customer of such a network rotate through every /64 (W29, F-13).
+ */
+export function addressNetwork(address: string): string {
+  const v6 = /^([0-9a-f]{1,4}):([0-9a-f]{1,4}):([0-9a-f]{1,4}):[0-9a-f]{1,4}::\/64$/.exec(address);
+  if (v6) return `${v6[1]}:${v6[2]}:${v6[3]}::/48`;
+  const v4 = /^(\d+\.\d+\.\d+)\.\d+$/.exec(address);
+  if (v4) return `${v4[1]}.0/24`;
+  return address;
+}
+
 /** The address to count a request against; `unknown` when no header holds one. */
 export function clientAddress(req: Request): string {
   const cf = req.headers.get('cf-connecting-ip');

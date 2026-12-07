@@ -12,7 +12,7 @@ import {
   ADULT_ROLES,
   countTry,
   PENDING_MS,
-  refuseWhileLocked,
+  claimCheck,
   requireAvailable,
   setupMode,
 } from '../_shared/second_step.ts';
@@ -54,7 +54,7 @@ async function confirm(ctx: Ctx, code: string): Promise<Output> {
   ) {
     throw new AppError('code_expired');
   }
-  await refuseWhileLocked(ctx, 'totp');
+  await claimCheck(ctx, 'totp');
   const step = await matchTotp(await openSecret(key, ctx.caller.id, pending), code, ctx.now());
   await countTry(ctx, 'totp', step !== null);
   if (!(await ctx.steps.confirm(ctx.caller.id, 'totp', firstOnly, step))) {

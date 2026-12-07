@@ -20,8 +20,8 @@ import {
   testEmail,
   unique,
   wrongKidCode,
+  kidEmail,
 } from './helpers.ts';
-import { kidAuthEmail } from '@ig-skool/shared';
 
 Deno.test(
   'sign-in: a registered email with a wrong password answers like an unknown email',
@@ -60,21 +60,39 @@ Deno.test('kid codes: a used, replaced or unknown code answers the same', async 
 
 Deno.test('kid accounts: the public Auth API gives an attacker no kid session', async () => {
   const { kidId, username } = await makeKid('enumapi');
-  const email = kidAuthEmail(username);
+  const email = await kidEmail(kidId);
+  // W29: the address is random, so a username names no Auth account.
+  assert.match(email, /^kid-[0-9a-f]{32}@kids\.igskool\.invalid$/);
+  assert.ok(!email.includes(username));
+  const guessed = `${username}@kids.igskool.invalid`;
   const known = await rawAuth('/token?grant_type=password', {
     email,
     password: 'not the password at all',
   });
   const unknown = await rawAuth('/token?grant_type=password', {
-    email: kidAuthEmail(unique('nokid')),
+    email: `kid-${'0'.repeat(32)}@kids.igskool.invalid`,
     password: 'not the password at all',
   });
   assert.deepEqual(known, unknown, 'password sign-in: like an unknown account');
-  // A magic link, an email code or a recovery code would go to the internal address, which no
-  // one can receive (.invalid never resolves); none of them makes a session.
-  await rawAuth('/otp', { email, create_user: false });
-  await rawAuth('/recover', { email });
+  // An email code or a recovery code for the username's address reaches no account, so there
+  // is no code to guess on /verify; both answer like any unknown address.
+  const otpGuessed = await rawAuth('/otp', { email: guessed, create_user: false });
+  const otpNobody = await rawAuth('/otp', {
+    email: `${unique('nokid')}@kids.igskool.invalid`,
+    create_user: false,
+  });
+  assert.deepEqual(otpGuessed, otpNobody, '/otp does not tell a username exists');
+  await rawAuth('/recover', { email: guessed });
+  assert.equal(
+    await sql(`select count(*) from auth.users where email = '${guessed}'`),
+    '0',
+    'and creates no account',
+  );
   assert.equal(await sql(`select count(*) from auth.sessions where user_id = '${kidId}'`), '0');
+  // Nobody takes a kid-style address by signing up.
+  const squat = await rawAuth('/signup', { email: guessed, password: PASSWORD });
+  assert.ok(squat.status >= 400, `sign-up with a kid address: ${squat.status}`);
+  assert.equal(await sql(`select count(*) from auth.users where email = '${guessed}'`), '0');
   // A kid's address or password cannot be changed to open another way in.
   const { parent, kidId: otherKid } = await makeKid('enumown');
   const signedIn = await kidCodeSignIn(await kidCode(parent, otherKid), 'device-enum-e2e-00000005');
