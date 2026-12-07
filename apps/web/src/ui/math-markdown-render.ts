@@ -1,7 +1,7 @@
 // Markdown with LaTeX, rendered as untrusted input (CLAUDE.md, "Security rules"): HTML in the
 // source is shown as text, links are limited to safe protocols, images are off, and KaTeX runs
 // with `trust` off. Maths is written as MathML only: KaTeX's HTML output sets `style="..."`
-// attributes, which the panel's Content-Security-Policy refuses (docs/adr/0011).
+// attributes, which the panel's Content-Security-Policy refuses (docs/adr/0012).
 //
 // Syntax: `$x^2$` inline, `$$...$$` for a display line. A `$` opens maths only when the next
 // character is not a space, and closes it only when the one before is not a space and the one
