@@ -29,6 +29,9 @@ export function RemoteImage({ uri, description, failed, onRefresh, testID }: Rem
   const [ratio, setRatio] = useState<number | null>(null);
   const [brokenUri, setBrokenUri] = useState<string | null>(null);
   const broken = failed || (uri !== null && brokenUri === uri);
+  const fitTo = (width: number, height: number) => {
+    if (width > 0 && height > 0) setRatio(width / height);
+  };
 
   if (broken) {
     return (
@@ -63,8 +66,10 @@ export function RemoteImage({ uri, description, failed, onRefresh, testID }: Rem
         resizeMode="contain"
         style={[styles.image, ratio ? { aspectRatio: ratio } : { height: PLACEHOLDER_HEIGHT }]}
         onLoad={(e) => {
-          const { width, height } = e.nativeEvent.source;
-          if (width > 0 && height > 0) setRatio(width / height);
+          // The web build has no source size on the event: ask for it instead.
+          const size = e.nativeEvent?.source;
+          if (size) fitTo(size.width, size.height);
+          else Image.getSize(uri, fitTo, () => undefined);
         }}
         onError={() => {
           setBrokenUri(uri);
