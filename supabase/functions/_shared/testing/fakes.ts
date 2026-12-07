@@ -4,6 +4,7 @@ import type { Role } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { MockCaptchaVerifier } from '../captcha.ts';
 import { MockCodeSender } from '../code_sender.ts';
+import { deviceKey } from '../codes.ts';
 import { MockEmailSender } from '../email.ts';
 import { createHandler, type Deps, type FunctionSpec } from '../handler.ts';
 import { FakeLearning } from './fake_learning.ts';
@@ -35,6 +36,8 @@ export type Person = keyof typeof IDS;
 export const PARENT1_PHONE = '201001234821';
 export const KID1_SESSION = '30000000-0000-4000-8000-000000000001';
 export const KID1_DEVICE = 'device-kid1-registered-0001';
+/** What kid_sessions holds for KID1_DEVICE. */
+export const KID1_DEVICE_KEY = await deviceKey(KID1_DEVICE);
 export const T0 = new Date('2026-12-06T12:00:00Z');
 
 let nextId = 0;
@@ -54,6 +57,9 @@ export class FakeWorld implements Store, AuthAdmin {
   codes: DeviceCode[] = [];
   auditLog: AuditEntry[] = [];
   revoked: { userId: string; keep: string | null }[] = [];
+  /** Sessions signed out or revoked: their tokens still verify, but the guard refuses them. */
+  endedSessions = new Set<string>();
+  purgedAuthAudit: string[] = [];
   invited: string[] = [];
   rateCounts = new Map<string, number>();
   /** Set to make check_rate_limit refuse every call. */
@@ -87,7 +93,7 @@ export class FakeWorld implements Store, AuthAdmin {
     ]);
     this.kidSessions.set(IDS.kid1, {
       kid_id: IDS.kid1,
-      device_id: KID1_DEVICE,
+      device_id: KID1_DEVICE_KEY,
       session_id: KID1_SESSION,
       started_at: T0.toISOString(),
     });
@@ -159,8 +165,10 @@ export class FakeWorld implements Store, AuthAdmin {
     this.codes.push(row);
     return Promise.resolve({ ...row });
   }
-  addCodeTry(id: string) {
-    const row = this.codes.find((c) => c.id === id)!;
+  claimCodeTry(id: string, max: number) {
+    const row = this.codes.find((c) => c.id === id);
+    if (!row || row.used_at || new Date(row.expires_at) <= this.clock || row.attempts >= max)
+      return Promise.resolve(null);
     row.attempts++;
     return Promise.resolve(row.attempts);
   }
@@ -177,6 +185,13 @@ export class FakeWorld implements Store, AuthAdmin {
   }
   audit(entry: AuditEntry) {
     this.auditLog.push(entry);
+    return Promise.resolve();
+  }
+  sessionActive(_userId: string, sessionId: string) {
+    return Promise.resolve(!this.endedSessions.has(sessionId));
+  }
+  purgeAuthAudit(userIds: string[]) {
+    this.purgedAuthAudit.push(...userIds);
     return Promise.resolve();
   }
   revokeSessions(userId: string, keep: string | null) {

@@ -12,6 +12,7 @@ import { bearerToken } from './guard.ts';
 import type { NotifyStore } from './notify_ports.ts';
 import type { PushSender } from './push.ts';
 import { parseInput } from './validate.ts';
+import { safeFailure } from './log_safe.ts';
 
 export interface ScheduledDeps {
   notify: NotifyStore;
@@ -27,10 +28,16 @@ export interface ScheduledDeps {
   log: Logger;
 }
 
-export interface ScheduledSpec<S extends z.ZodType, O> {
+/** What the frame itself needs from any scheduled function's dependencies. */
+export interface SchedulerFrame {
+  cronSecret: string | null;
+  log: Logger;
+}
+
+export interface ScheduledSpec<S extends z.ZodType, O, D extends SchedulerFrame = ScheduledDeps> {
   name: string;
   input: S;
-  run(deps: ScheduledDeps, input: z.infer<S>): Promise<O>;
+  run(deps: D, input: z.infer<S>): Promise<O>;
 }
 
 /** True when the request carries the cron secret as its bearer token. */
@@ -39,12 +46,13 @@ export function isScheduler(req: Request, secret: string | null): boolean {
   return secret !== null && token !== null && timingSafeEqual(token, secret);
 }
 
-export function createScheduledHandler<S extends z.ZodType, O>(
-  spec: ScheduledSpec<S, O>,
-  getDeps: () => ScheduledDeps,
-): (req: Request) => Promise<Response> {
+export function createScheduledHandler<
+  S extends z.ZodType,
+  O,
+  D extends SchedulerFrame = ScheduledDeps,
+>(spec: ScheduledSpec<S, O, D>, getDeps: () => D): (req: Request) => Promise<Response> {
   return async (req) => {
-    let deps: ScheduledDeps | null = null;
+    let deps: D | null = null;
     try {
       if (req.method !== 'POST') throw new AppError('bad_request', 'Use POST.');
       deps = getDeps();
@@ -53,8 +61,9 @@ export function createScheduledHandler<S extends z.ZodType, O>(
       return json(200, { data: await spec.run(deps, input) });
     } catch (error) {
       if (!(error instanceof AppError)) {
-        const message = error instanceof Error ? error.message : String(error);
-        (deps?.log ?? console).error(`${spec.name}.failed`, { message });
+        (deps?.log ?? console).error(`${spec.name}.failed`, {
+          ...safeFailure(error),
+        });
       }
       return errorResponse(error);
     }

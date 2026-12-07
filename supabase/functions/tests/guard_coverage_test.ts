@@ -1,0 +1,98 @@
+// W20: fails when a function skips the shared guard, the rate limit or strict input. Every
+// folder with an index.ts is a deployed function; each must be built by one of the shared frames:
+//   createHandler          user calls: session, role, strength, rate limit, strict input
+//   createScheduledHandler pg_cron calls: the cron secret, strict input
+//   createWebhookHandler   mux-webhook only: the signature and timestamp before anything is read
+import assert from 'node:assert/strict';
+import type { z } from 'zod';
+import type { FunctionSpec } from '../_shared/handler.ts';
+
+const SCHEDULED = new Set(['send-notification', 'weekly-report', 'storage-cleanup']);
+const WEBHOOKS = new Set(['mux-webhook']);
+/** Functions that send a message, create an account or check a code (CLAUDE.md, rate limits). */
+const SENSITIVE = [
+  'create-kid',
+  'invite-teacher',
+  'register-session',
+  'device-code',
+  'reset-two-step',
+  'update-kid',
+  'set-role',
+  'delete-kid',
+  'delete-family',
+];
+
+const root = new URL('../', import.meta.url);
+
+async function functionNames(): Promise<string[]> {
+  const names: string[] = [];
+  for await (const entry of Deno.readDir(root)) {
+    if (!entry.isDirectory || entry.name.startsWith('_') || entry.name === 'tests') continue;
+    try {
+      await Deno.stat(new URL(`${entry.name}/index.ts`, root));
+      names.push(entry.name);
+    } catch {
+      // A folder without index.ts (such as e2e) is not a function.
+    }
+  }
+  return names.sort();
+}
+
+type AnySpec = FunctionSpec<z.ZodType, unknown>;
+
+async function userSpec(name: string): Promise<AnySpec> {
+  const mod = await import(new URL(`${name}/logic.ts`, root).href);
+  if (mod.spec) return mod.spec as AnySpec;
+  // makeSpec(getDeps) builds the spec without touching its dependencies.
+  return mod.makeSpec(() => {
+    throw new Error('not used');
+  }) as AnySpec;
+}
+
+Deno.test('every function is built by a shared frame that checks its caller', async () => {
+  const names = await functionNames();
+  assert.ok(names.length >= 20, names.join());
+  for (const name of names) {
+    const index = await Deno.readTextFile(new URL(`${name}/index.ts`, root));
+    const frame = SCHEDULED.has(name)
+      ? 'createScheduledHandler('
+      : WEBHOOKS.has(name)
+        ? 'createWebhookHandler('
+        : 'createHandler(';
+    assert.ok(index.includes(frame), `${name}/index.ts must use ${frame}`);
+    assert.ok(
+      !/new Response\(|req\.json\(|\.headers\.get\(/.test(index),
+      `${name}/index.ts must stay thin`,
+    );
+  }
+});
+
+Deno.test(
+  'every user function names its roles, has a rate limit and refuses unknown fields',
+  async () => {
+    for (const name of await functionNames()) {
+      if (SCHEDULED.has(name) || WEBHOOKS.has(name)) continue;
+      const spec = await userSpec(name);
+      assert.equal(spec.name, name);
+      assert.ok(spec.guard.roles.length > 0, `${name}: no roles`);
+      assert.ok(spec.rateLimit.length > 0, `${name}: no rate limit`);
+      if (spec.guard.allowWeakSession)
+        assert.equal(name, 'register-session', `${name}: weak sessions`);
+      const extra = spec.input.safeParse({ unexpected_field: true });
+      assert.equal(extra.success, false, `${name}: accepts unknown fields`);
+    }
+  },
+);
+
+Deno.test(
+  'functions that send messages, create accounts or check codes have an hourly limit',
+  async () => {
+    for (const name of SENSITIVE) {
+      const spec = await userSpec(name);
+      const longest = Math.max(...spec.rateLimit.map((l) => l.windowS));
+      assert.ok(longest >= 900, `${name}: needs a limit over at least 15 minutes`);
+      const perHour = spec.rateLimit.find((l) => l.windowS >= 900);
+      assert.ok(perHour && perHour.max <= 60, `${name}: too many calls allowed`);
+    }
+  },
+);

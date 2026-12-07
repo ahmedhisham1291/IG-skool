@@ -10,6 +10,7 @@ import type { LearningStore } from './learning_ports.ts';
 import type { AuthAdmin, Store, VerifyToken } from './ports.ts';
 import { enforceRateLimit, type Limit } from './rate_limit.ts';
 import { parseInput } from './validate.ts';
+import { safeFailure } from './log_safe.ts';
 
 export const MAX_BODY_BYTES = 16 * 1024;
 
@@ -103,8 +104,9 @@ export function createHandler<S extends z.ZodType, O>(
       return json(200, { data });
     } catch (error) {
       if (!(error instanceof AppError)) {
-        const message = error instanceof Error ? error.message : String(error);
-        (deps?.log ?? console).error(`${spec.name}.failed`, { message });
+        (deps?.log ?? console).error(`${spec.name}.failed`, {
+          ...safeFailure(error),
+        });
       }
       return errorResponse(error);
     }

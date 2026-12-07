@@ -109,23 +109,13 @@ export class SupabaseStore implements Store {
     return check(res, 'device_codes.insert') as DeviceCode;
   }
 
-  async addCodeTry(id: string): Promise<number> {
-    // Compare-and-set, so two wrong tries at once are both counted.
-    for (let i = 0; i < 5; i++) {
-      const cur = check(
-        await this.db.from('device_codes').select('attempts').eq('id', id).single(),
-        'device_codes.try',
-      );
-      const next = (cur as { attempts: number }).attempts + 1;
-      const res = await this.db
-        .from('device_codes')
-        .update({ attempts: next })
-        .eq('id', id)
-        .eq('attempts', next - 1)
-        .select('id');
-      if ((check(res, 'device_codes.try') ?? []).length === 1) return next;
-    }
-    throw new Error('device_codes.try: too much contention');
+  async claimCodeTry(id: string, max: number): Promise<number | null> {
+    const res = await this.db.rpc('claim_device_code_try', {
+      p_code: id,
+      p_max: max,
+    });
+    const tries = check(res, 'claim_device_code_try') as number | null;
+    return typeof tries === 'number' ? tries : null;
   }
 
   async useCode(id: string, now: Date): Promise<boolean> {
@@ -148,6 +138,18 @@ export class SupabaseStore implements Store {
       await this.db.from('audit_log').insert({ ...entry, data: entry.data ?? {} }),
       'audit_log.insert',
     );
+  }
+
+  async sessionActive(userId: string, sessionId: string): Promise<boolean> {
+    const res = await this.db.rpc('session_is_active', {
+      p_user: userId,
+      p_session: sessionId,
+    });
+    return check(res, 'session_is_active') === true;
+  }
+
+  async purgeAuthAudit(userIds: string[]): Promise<void> {
+    check(await this.db.rpc('purge_auth_audit', { p_users: userIds }), 'purge_auth_audit');
   }
 
   async revokeSessions(userId: string, keep: string | null): Promise<void> {

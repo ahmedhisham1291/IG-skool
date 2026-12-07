@@ -8,6 +8,8 @@
 --   select tests.authenticate_as(tests.uid('parent1'), 'aal1');    -- weak adult session
 --   select tests.authenticate_kid(tests.uid('kid1'));              -- registered kid session
 --   select tests.authenticate_as(tests.uid('kid1'), 'aal1', gen_random_uuid()); -- unregistered
+--   select tests.authenticate_as(tests.uid('parent1'), 'aal2', null, false); -- signed-out token
+--   select tests.sign_out();                         -- ends the current session
 --   select tests.authenticate_anon();
 --   select tests.clear_authentication();             -- back to postgres
 
@@ -18,15 +20,48 @@ select plan(1);
 create schema if not exists tests;
 grant usage on schema tests to anon, authenticated;
 
+-- Makes the auth session live (a row in auth.sessions), as Supabase Auth does at sign-in.
+-- strong_session() refuses a session without one (W20). Security definer: it may run while the
+-- role is already `authenticated`.
+create or replace function tests.ensure_session(p_user uuid, p_session uuid)
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  insert into auth.sessions (id, user_id, created_at, updated_at)
+  select p_session, p_user, now(), now()
+  where exists (select 1 from auth.users u where u.id = p_user)
+  on conflict (id) do nothing
+$$;
+
+-- Signs the current session out: its auth.sessions row goes, as at sign-out; the token stays.
+create or replace function tests.sign_out()
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  delete from auth.sessions s
+  where s.id = (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'session_id')::uuid
+$$;
+
 -- Sets the user, aal and session_id claims of the request and switches to `authenticated`.
-create or replace function tests.authenticate_as(p_user uuid, p_aal text default 'aal2', p_session_id uuid default null)
+-- The session is live unless p_live is false.
+create or replace function tests.authenticate_as(
+  p_user uuid, p_aal text default 'aal2', p_session_id uuid default null, p_live boolean default true
+)
 returns void
 language plpgsql
 as $$
+declare
+  v_session uuid := coalesce(p_session_id, gen_random_uuid());
 begin
+  if p_live then
+    perform tests.ensure_session(p_user, v_session);
+  end if;
   perform set_config('request.jwt.claims', jsonb_build_object(
-    'sub', p_user, 'role', 'authenticated', 'aal', p_aal,
-    'session_id', coalesce(p_session_id, gen_random_uuid())
+    'sub', p_user, 'role', 'authenticated', 'aal', p_aal, 'session_id', v_session
   )::text, true);
   perform set_config('role', 'authenticated', true);
 end;

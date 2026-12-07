@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spec as deviceCode } from '../device-code/logic.ts';
 import { abuseTests } from '../_shared/testing/abuse.ts';
+import { deviceKey } from '../_shared/codes.ts';
 import {
   advance,
   call,
@@ -95,7 +96,7 @@ Deno.test(
     assert.deepEqual(res.body, { data: { status: 'registered' } });
     assert.deepEqual(env.world.kidSessions.get(IDS.kid2), {
       kid_id: IDS.kid2,
-      device_id: NEW_DEVICE,
+      device_id: await deviceKey(NEW_DEVICE),
       session_id: NEW_SESSION,
       started_at: env.world.clock.toISOString(),
     });
@@ -203,7 +204,7 @@ Deno.test('register-session: a used code cannot be used again', async () => {
     code,
   });
   assert.equal(thief.body.error?.code, 'code_expired');
-  assert.equal(env.world.kidSessions.get(IDS.kid2)?.device_id, NEW_DEVICE);
+  assert.equal(env.world.kidSessions.get(IDS.kid2)?.device_id, await deviceKey(NEW_DEVICE));
 });
 
 Deno.test('register-session: only the newest code works', async () => {
