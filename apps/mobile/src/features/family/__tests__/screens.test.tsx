@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { MAX_KIDS_PER_FAMILY } from '@ig-skool/shared';
+import { Text } from 'react-native';
 import { strings } from '@/strings';
 import { ConsentStep } from '../components/ConsentStep';
 import { KidDetailsStep } from '../components/KidDetailsStep';
@@ -170,6 +171,22 @@ function kidProps(body: KidTabState) {
 }
 
 describe('KidView', () => {
+  it('shows the Files tab only with files, and the files on it', async () => {
+    const body: KidTabState = {
+      tab: 'progress',
+      state: { status: 'ready', data: sampleSections },
+      onRetry: jest.fn(),
+      onOpen: jest.fn(),
+    };
+    const view = await render(<KidView {...kidProps(body)} />);
+    expect(screen.queryByRole('tab', { name: words.kid.files })).toBeNull();
+    await view.rerender(
+      <KidView {...kidProps(body)} tab="files" files={<Text>files from a teacher</Text>} />,
+    );
+    expect(screen.getByRole('tab', { name: words.kid.files })).toBeTruthy();
+    expect(screen.getByText('files from a teacher')).toBeTruthy();
+  });
+
   it('shows sections, switches views and opens the device code', async () => {
     const open = jest.fn();
     const props = kidProps({

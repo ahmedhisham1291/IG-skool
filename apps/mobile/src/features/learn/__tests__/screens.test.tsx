@@ -136,7 +136,7 @@ describe('LessonView', () => {
     expect(screen.queryByRole('button', { name: words.exam.start })).toBeNull();
   });
 
-  it('shows the grade once complete, and the files empty state', async () => {
+  it('shows the grade once complete, and the Files tab only with its content', async () => {
     const done = { ...sampleLesson, completedAt: '2026-12-01T17:10:00Z' };
     const stats = findSection(sampleOutline(), sampleId(10))?.lessons[0] ?? null;
     const view = await render(
@@ -144,7 +144,11 @@ describe('LessonView', () => {
     );
     expect(screen.getByText(words.completion.doneTitle)).toBeTruthy();
     expect(screen.getByText(words.completion.doneBody('92%'))).toBeTruthy();
-    await view.rerender(<LessonView {...lessonProps({ tab: 'files' })} />);
+    expect(screen.queryByText(words.tabs.files)).toBeNull();
+    await view.rerender(
+      <LessonView {...lessonProps({ tab: 'files', files: <Text>{words.files.title}</Text> })} />,
+    );
+    expect(screen.getByText(words.tabs.files)).toBeTruthy();
     expect(screen.getByText(words.files.title)).toBeTruthy();
   });
 

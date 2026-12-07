@@ -1,6 +1,7 @@
 // The development gallery: every kit component and every screen state, with mock data.
 // A feature adds its screens by exporting a `<feature>Gallery` list and adding it here.
 import { assessmentsGallery } from '@/features/assessments';
+import { attachmentsGallery } from '@/features/attachments';
 import { authGallery } from '@/features/auth';
 import { familyGallery } from '@/features/family';
 import { homeGallery } from '@/features/home';
@@ -8,6 +9,7 @@ import { inboxGallery } from '@/features/inbox';
 import { learnGallery } from '@/features/learn';
 import { progressGallery } from '@/features/progress';
 import { settingsGallery } from '@/features/settings';
+import { teachingGallery } from '@/features/teaching';
 import { kitGallery, type GalleryEntry } from '@/ui';
 
 export const gallery: GalleryEntry[] = [
@@ -20,6 +22,8 @@ export const gallery: GalleryEntry[] = [
   ...familyGallery,
   ...inboxGallery,
   ...settingsGallery,
+  ...teachingGallery,
+  ...attachmentsGallery,
 ];
 
 export function galleryEntry(id: string): GalleryEntry | undefined {

@@ -132,3 +132,14 @@ The player cannot run in CI or in the gallery (it shows a still there). Before l
 5. Play past 90% and submit the lesson's exam: the lesson shows "Lesson complete" with the arc closing once and a success haptic.
 6. Leave the app in the background for more than 2 hours on a lesson, come back and play: the video plays (new tokens are fetched before the old ones expire).
 7. Screenshots and screen recording show a blank or blocked video on both phones, and picture-in-picture does not start when leaving the app.
+
+## Teacher mode and files on a real phone (W17, W16 on the phone)
+
+Nothing to create: it uses the `attachment-url` function and the progress functions that are already merged. The file picker and the in-app viewer cannot run in CI or in the gallery (the gallery uses a stand-in), so before launch, on one iPhone and one Android phone with a development build (the new `expo-document-picker` module needs one; Expo Go is not enough), a teacher account in a class with a kid, and that kid's account:
+
+1. Teacher, Classes tab: the summary and every class appear; a class opens with its kids, its lessons and its files; a kid opens with lessons, attempts and files; a submitted attempt opens its review with the worked solutions.
+2. "Add a file for this class": Choose file opens the system picker showing PDFs and images only (Files, iCloud Drive or Google Drive, Photos on Android through the picker). Pick a PDF of a few MB, choose a lesson, add a note, and Add file: a toast says "File added" and the class's Files tab lists it. Repeat with a JPEG from the camera roll and with a PNG.
+3. Pick a file over 20 MB, and a PDF renamed to `.png`: each is refused with its message and nothing is uploaded. Add a link typed as `desmos.com/calculator`: it is saved as `https://desmos.com/calculator`.
+4. Kid, in the lesson's Files tab: the class file and a file sent to that kid appear, a file sent to another kid does not. A PDF and an image open in the in-app viewer (Safari View Controller on iPhone, Custom Tabs on Android) and show the file itself, not a download prompt; Close returns to the lesson. A link opens in the browser.
+5. Open a file, wait more than 5 minutes, reload it in the viewer: it is refused (the signed link expired). Tap the row again: it opens (a new link is asked for every time).
+6. Android: check that Chrome shows PDFs in Custom Tabs on the test phone. If it downloads them instead, note the Chrome version: the fallback is a PDF viewer in the app (not built).

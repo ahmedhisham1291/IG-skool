@@ -1,5 +1,5 @@
 // The four parts under the lesson video: notes, quiz, exam and files.
-import { FileText, ListChecks, Paperclip, Timer } from 'lucide-react-native';
+import { FileText, ListChecks, Timer } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { formatMinutes, formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
@@ -108,16 +108,6 @@ export function ExamPanel({
         <Notice message={words.usedAll} />
       )}
     </View>
-  );
-}
-
-export function FilesPanel() {
-  return (
-    <EmptyState
-      icon={Paperclip}
-      title={strings.learn.files.title}
-      body={strings.learn.files.body}
-    />
   );
 }
 

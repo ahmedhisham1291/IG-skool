@@ -2,7 +2,7 @@
 export { AuthProvider } from './components/AuthProvider';
 export { AuthGroupLayout, RoleGroupGuard, SessionRedirect } from './components/Guards';
 export { useSignOut } from './hooks/useAuthActions';
-export { useCurrentName, useCurrentUserId } from './hooks/useCurrentPerson';
+export { useCurrentName, useCurrentUserId, useFeature } from './hooks/useCurrentPerson';
 // Form plumbing other features reuse, so the password policy has one set of words.
 export { useZodForm } from './components/useZodForm';
 export { meterLevel } from './model/password';

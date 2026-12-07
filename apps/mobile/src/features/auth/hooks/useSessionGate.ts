@@ -16,6 +16,17 @@ export interface GateResult {
   displayName: string | null;
 }
 
+/** The feature switches of app_settings, shared by the gate and useFeature. */
+export function switchesQuery(userId: string, enabled: boolean) {
+  return {
+    queryKey: authKeys.switches(userId),
+    queryFn: fetchFeatureSwitches,
+    enabled,
+    staleTime: 10 * 60_000,
+    retry: false,
+  } as const;
+}
+
 /** Combines the session, the profile, the second step and the device into one Gate. */
 export function useSessionGate(): GateResult {
   const ready = useSessionStore((s) => s.ready);
@@ -37,13 +48,7 @@ export function useSessionGate(): GateResult {
     queryFn: fetchSecondStep,
     enabled: signedIn && adult,
   });
-  const switches = useQuery({
-    queryKey: authKeys.switches(userId),
-    queryFn: fetchFeatureSwitches,
-    enabled: signedIn,
-    staleTime: 10 * 60_000,
-    retry: false,
-  });
+  const switches = useQuery(switchesQuery(userId, signedIn));
   const device = useQuery({
     queryKey: authKeys.device(userId),
     queryFn: () => registerSession(),

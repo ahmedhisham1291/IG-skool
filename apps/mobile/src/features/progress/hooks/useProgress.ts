@@ -4,9 +4,10 @@ import { fetchAttemptHistory, HISTORY_PAGE } from '../api/history';
 import { progressKeys } from '../api/keys';
 import { nextCursor } from '../model/summary';
 
-/** The attempt history, a page at a time. */
-export function useAttemptHistory() {
-  const kidId = useCurrentUserId() ?? '';
+/** The attempt history of the signed-in kid, or of `kid` for a parent or teacher. */
+export function useAttemptHistory(kid?: string) {
+  const me = useCurrentUserId();
+  const kidId = kid ?? me ?? '';
   return useInfiniteQuery({
     queryKey: progressKeys.history(kidId),
     queryFn: ({ pageParam }) => fetchAttemptHistory(kidId, pageParam),

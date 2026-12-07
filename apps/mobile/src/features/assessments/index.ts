@@ -4,5 +4,5 @@
 export { assessmentRoutes } from './model/routes';
 export { ExamRoute, QuizRoute, ResultsRoute, ReviewRoute } from './screens/routes';
 export { assessmentsGallery } from './screens/gallery';
-// The parent's area shows a child's closed attempt with the same review.
+// The parent's and teacher's areas show a child's closed attempt with the same review.
 export { ReviewScreen } from './screens/ReviewScreen';

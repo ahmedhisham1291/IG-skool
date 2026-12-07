@@ -6,6 +6,8 @@ import { SearchX } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { assessmentRoutes } from '@/features/assessments';
+import { LessonFiles } from '@/features/attachments';
+import { useFeature } from '@/features/auth';
 import { strings } from '@/strings';
 import {
   EmptyState,
@@ -18,7 +20,7 @@ import {
   space,
 } from '@/ui';
 import { CompletionCard } from '../components/CompletionCard';
-import { ExamPanel, FilesPanel, NotesPanel, QuizPanel } from '../components/LessonPanels';
+import { ExamPanel, NotesPanel, QuizPanel } from '../components/LessonPanels';
 import { LessonLayout } from '../components/LessonLayout';
 import { LessonVideo } from '../components/LessonVideo';
 import { VideoFrame, VideoLoading } from '../components/VideoFrame';
@@ -45,12 +47,15 @@ export interface LessonViewProps {
   onRetry: () => void;
   onStartQuiz: (assessmentId: string) => void;
   onStartExam: (assessmentId: string) => void;
+  /** The Files tab: the lesson's attachments. Without it (switched off) the tab is not shown. */
+  files?: ReactNode;
 }
 
 const TAB_OPTIONS = LESSON_TABS.map((value) => ({ value, label: strings.learn.tabs[value] }));
+const TABS_WITHOUT_FILES = TAB_OPTIONS.filter((option) => option.value !== 'files');
 
 function LessonBody(props: LessonViewProps & { lesson: LessonDetail }) {
-  const { lesson, stats, tab, onTab, celebrate } = props;
+  const { lesson, stats, tab, onTab, celebrate, files } = props;
   return (
     <>
       <View style={styles.head}>
@@ -67,7 +72,7 @@ function LessonBody(props: LessonViewProps & { lesson: LessonDetail }) {
         celebrate={celebrate}
       />
       <Segmented
-        options={TAB_OPTIONS}
+        options={files ? TAB_OPTIONS : TABS_WITHOUT_FILES}
         value={tab}
         onChange={onTab}
         accessibilityLabel={strings.learn.tabsLabel}
@@ -79,7 +84,7 @@ function LessonBody(props: LessonViewProps & { lesson: LessonDetail }) {
       {tab === 'exam' ? (
         <ExamPanel exam={lesson.exam} stats={stats} onStart={props.onStartExam} />
       ) : null}
-      {tab === 'files' ? <FilesPanel /> : null}
+      {tab === 'files' ? files : null}
     </>
   );
 }
@@ -136,6 +141,7 @@ export function LessonScreen() {
   const outline = useOutline();
   const [tab, setTab] = useState<LessonTab>('notes');
   const celebrate = useCelebrate(lesson.data);
+  const filesOn = useFeature('attachments');
 
   const found = outline.data ? findLesson(outline.data, lessonId) : null;
   const base = lessonId ? toViewState(lesson) : null;
@@ -174,6 +180,7 @@ export function LessonScreen() {
       onRetry={() => void lesson.refetch()}
       onStartQuiz={(id) => router.push(assessmentRoutes.quiz(id))}
       onStartExam={(id) => router.push(assessmentRoutes.exam(id))}
+      files={filesOn && lessonId ? <LessonFiles lessonId={lessonId} /> : undefined}
     />
   );
 }
