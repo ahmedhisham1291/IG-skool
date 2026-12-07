@@ -9,7 +9,7 @@ import {
 } from '../document';
 import { blocksToHtml, escapeHtml } from '../html';
 import { KATEX_VERSION } from '../katexCss.generated';
-import { hasMath, parseInline, parseMarkdown, stripHtml } from '../markdown';
+import { hasMath, parseInline, parseMarkdown } from '../markdown';
 
 const style = { fontSize: 17, lineHeight: 26, color: '#0F2542', fontFamily: 'Inter' };
 
@@ -44,23 +44,50 @@ describe('parseMarkdown', () => {
     expect(hasMath(parseMarkdown('Pay \\$3 now'))).toBe(false);
     expect(parseInline('Pay \\$3 now')).toEqual([{ t: 'text', v: 'Pay $3 now' }]);
   });
-
-  it('drops HTML tags and comments from text', () => {
-    expect(stripHtml('a<script>alert(1)</script>b<!-- c -->d<img src=x onerror=y>')).toBe(
-      'aalert(1)bd',
-    );
-    expect(parseInline('$a<b$ and <b>c</b>')).toEqual([
-      { t: 'math', v: 'a<b', display: false },
-      { t: 'text', v: ' and c' },
-    ]);
-  });
 });
 
 describe('blocksToHtml', () => {
   it('escapes text', () => {
     expect(escapeHtml(`<a href="x">'&`)).toBe('&lt;a href=&quot;x&quot;&gt;&#39;&amp;');
     const html = blocksToHtml(parseMarkdown('5 &lt; 6 & "q" <i onclick=1>x</i>'));
-    expect(html).toBe('<p>5 &amp;lt; 6 &amp; &quot;q&quot; x</p>');
+    expect(html).toBe('<p>5 &amp;lt; 6 &amp; &quot;q&quot; &lt;i onclick=1&gt;x&lt;/i&gt;</p>');
+  });
+
+  const HOSTILE = [
+    '<script>alert(1)</script>',
+    '<img src=x onerror=alert(1)>',
+    '<!-- <script>alert(1)</script> -->',
+    '<scr<script>ipt>alert(1)</scr</script>ipt>',
+    '<<script>script>alert(1)<</script>/script>',
+    '<!--<!-- x --><script>alert(1)</script>',
+    '<a href="javascript:alert(1)">x</a>',
+    '[x](javascript:alert(1))',
+    '**<b>bold</b>** *<i>em</i>* `<code>`',
+    '- <li>item</li>\n1. <ol>x</ol>',
+    '# <h1 onclick=1>x</h1>',
+    '$x$<svg onload=alert(1)>$y$',
+    '$\\href{javascript:alert(1)}{x}$ $\\url{javascript:alert(1)}$',
+    '$$\\htmlData{x=1}{y}$$',
+  ];
+
+  /** Tag names our Markdown renderer and KaTeX write; nothing else may appear as a tag. */
+  const OWN_TAGS = new Set(
+    'p h3 h4 h5 ul ol li strong em code div span math semantics mrow mi mn mo msup msub msubsup mfrac msqrt mroot mtext mspace mstyle mpadded mover munder annotation svg path line'.split(
+      ' ',
+    ),
+  );
+
+  it.each(HOSTILE)('writes no markup from content: %s', (source) => {
+    const html = blocksToHtml(parseMarkdown(source));
+    const tags = html.match(/<[^>]*>/g) ?? [];
+    for (const tag of tags) {
+      const name = /^<\/?([a-z0-9]+)/.exec(tag)?.[1] ?? tag;
+      expect(OWN_TAGS.has(name)).toBe(true);
+      expect(tag).not.toMatch(/\son[a-z]*=|javascript:|\s(href|src)=/i);
+    }
+    expect(html).not.toContain('<!--');
+    // What the content tried to write is still there, as visible text only.
+    expect(html.replace(/<[^>]*>/g, '')).not.toMatch(/<[a-z!/]/i);
   });
 
   it('renders maths with KaTeX and trust off', () => {

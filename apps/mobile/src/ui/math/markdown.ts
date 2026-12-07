@@ -1,6 +1,7 @@
 // A small Markdown reader for lesson content: paragraphs, headings, lists, bold, italic, code,
-// and LaTeX between $...$ (inline) or $$...$$ (display). Content is untrusted: raw HTML is
-// dropped here, and every renderer escapes the text it is given. Pure, so it is tested alone.
+// and LaTeX between $...$ (inline) or $$...$$ (display). Content is untrusted and nothing in it
+// is ever read as markup: text nodes hold the source characters as they are, the HTML renderer
+// escapes every one of them, and the native renderer draws them as text. Pure, tested alone.
 
 export type Inline =
   | { t: 'text'; v: string }
@@ -19,19 +20,11 @@ export type Block =
 export const MAX_CONTENT_LENGTH = 20_000;
 const MAX_DEPTH = 4;
 
-const TAG = /<!--[\s\S]*?-->|<\/?[A-Za-z][^<>]*>/g;
-
-/** Drops HTML tags and comments from a text run. Maths is never passed here. */
-export function stripHtml(text: string): string {
-  return text.replace(TAG, '');
-}
-
 function pushText(out: Inline[], v: string) {
-  const clean = stripHtml(v);
-  if (!clean) return;
+  if (!v) return;
   const last = out[out.length - 1];
-  if (last?.t === 'text') last.v += clean;
-  else out.push({ t: 'text', v: clean });
+  if (last?.t === 'text') last.v += v;
+  else out.push({ t: 'text', v });
 }
 
 /** Where an inline `$...$` closes: a `$` after a non-space, not escaped, not before a digit. */
