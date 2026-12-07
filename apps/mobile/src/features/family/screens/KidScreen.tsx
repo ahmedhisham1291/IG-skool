@@ -1,13 +1,18 @@
-// One child's page: the summary, progress by section, the attempts with their review, the
-// signed-in device, and the account actions (edit, remove).
-import type { AttemptHistoryRow, KidSummaryRow, SectionProgressRow } from '@ig-skool/shared';
+// One child's page: the summary, time spent, progress by section, the attempts with their
+// review, the signed-in device, and the account actions (edit, remove).
+import type {
+  AttemptHistoryRow,
+  KidSummaryRow,
+  KidTimeSpentRow,
+  SectionProgressRow,
+} from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { KidFiles } from '@/features/attachments';
 import { useFeature } from '@/features/auth';
 import { StyleSheet, View } from 'react-native';
 import { userMessage } from '@/lib/errors';
-import { toViewState } from '@/lib/viewState';
+import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { Screen, Segmented, space, toast } from '@/ui';
 import { KidGate } from '../components/KidGate';
@@ -15,8 +20,15 @@ import { KidDevice, type KidDeviceState } from '../components/KidDevice';
 import { KidManage } from '../components/KidManage';
 import { KidSummaryCard } from '../components/KidSummaryCard';
 import { KidTabBody, type KidTabState } from '../components/KidTabBody';
+import { TimeSpent } from '../components/TimeSpent';
 import { useBack } from '../hooks/useBack';
-import { useKid, useKidAttempts, useKidDevice, useKidSections } from '../hooks/useFamily';
+import {
+  useKid,
+  useKidAttempts,
+  useKidDevice,
+  useKidSections,
+  useKidTimeSpent,
+} from '../hooks/useFamily';
 import { useRemoveKid, useSignOutKidDevice } from '../hooks/useKidActions';
 import { familyRoutes } from '../model/routes';
 import { activityLabel, kidName } from '../model/summary';
@@ -31,6 +43,8 @@ export interface KidViewProps {
   tab: KidTab;
   onTab: (tab: KidTab) => void;
   body: KidTabState;
+  /** Video watched and exam time; absent where it is not shown. */
+  timeSpent?: ViewState<KidTimeSpentRow>;
   /** Files from teachers for this child; absent while attachments are switched off. */
   files?: ReactNode;
   onDeviceCode: () => void;
@@ -55,6 +69,7 @@ export function KidView(props: KidViewProps) {
       onBack={props.onBack}
     >
       <KidSummaryCard kid={props.kid} onDeviceCode={props.onDeviceCode} />
+      {props.timeSpent ? <TimeSpent state={props.timeSpent} /> : null}
       <View style={styles.group}>
         <Segmented
           accessibilityLabel={words.views}
@@ -137,6 +152,7 @@ export function KidScreen({ kidId }: { kidId: string }) {
   const body = useTabBody(kidId, tab === 'files' ? 'progress' : tab);
   const filesOn = useFeature('attachments');
   const remove = useRemoveKid(kidId);
+  const timeSpent = useKidTimeSpent(kidId);
   return (
     <KidGate query={query} onBack={back}>
       {(kid) => (
@@ -146,6 +162,7 @@ export function KidScreen({ kidId }: { kidId: string }) {
           tab={tab}
           onTab={setTab}
           body={body}
+          timeSpent={toViewState(timeSpent)}
           files={filesOn ? <KidFiles kidId={kidId} /> : undefined}
           onDeviceCode={() => router.push(familyRoutes.deviceCode(kidId))}
           onEdit={() => router.push(familyRoutes.edit(kidId))}

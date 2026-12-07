@@ -82,6 +82,7 @@ function kidPage(overrides: Partial<KidViewProps>) {
       tab="progress"
       onTab={noop}
       body={progressBody}
+      timeSpent={{ status: 'ready', data: { video_s: 4_260, exam_s: 1_470, exams: 2 } }}
       onDeviceCode={noop}
       onEdit={noop}
       device={deviceSection({ status: 'ready', startedAt: '2026-12-06T14:05:00Z' })}
@@ -226,6 +227,7 @@ export const familyGallery: GalleryEntry[] = [
     render: () =>
       kidPage({
         kid: sampleNewKid,
+        timeSpent: { status: 'ready', data: { video_s: 0, exam_s: 0, exams: 0 } },
         tab: 'attempts',
         body: { ...attemptsBody, state: { status: 'ready', data: [] }, hasMore: false },
       }),

@@ -2,7 +2,13 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { familyKeys } from '../api/keys';
 import { fetchKidDevice, fetchKids } from '../api/kids';
-import { ATTEMPTS_PAGE, fetchAttempts, fetchLessons, fetchSections } from '../api/progress';
+import {
+  ATTEMPTS_PAGE,
+  fetchAttempts,
+  fetchLessons,
+  fetchSections,
+  fetchTimeSpent,
+} from '../api/progress';
 
 export function useKids() {
   return useQuery({ queryKey: familyKeys.kids(), queryFn: fetchKids });
@@ -17,6 +23,10 @@ export function useKid(kidId: string) {
 
 export function useKidSections(kidId: string) {
   return useQuery({ queryKey: familyKeys.sections(kidId), queryFn: () => fetchSections(kidId) });
+}
+
+export function useKidTimeSpent(kidId: string) {
+  return useQuery({ queryKey: familyKeys.timeSpent(kidId), queryFn: () => fetchTimeSpent(kidId) });
 }
 
 export function useKidLessons(kidId: string) {

@@ -486,7 +486,7 @@ export const strings = {
       add: 'Add a child',
       stats: {
         children: 'Children',
-        lessons: 'Lessons done',
+        lessons: 'Completed',
         average: 'Average',
       },
       empty: {
@@ -509,6 +509,19 @@ export const strings = {
       today: 'Active today',
       yesterday: 'Active yesterday',
       on: (day: string) => `Last active ${day}`,
+    },
+    timeSpent: {
+      label: 'Time spent',
+      none: 'No time yet',
+      failed: 'Time spent did not load.',
+      lessThanMinute: 'Under a minute',
+      minutes: (m: number) => `${m} min`,
+      hours: (h: number, m: number) => (m === 0 ? `${h} h` : `${h} h ${m} min`),
+      /** "Video 1 h 10 min, 2 exams 25 min." */
+      detail: (video: string, exams: number, examTime: string) =>
+        exams === 0
+          ? `Video ${video}. Quizzes are not timed.`
+          : `Video ${video}, ${exams === 1 ? '1 exam' : `${exams} exams`} ${examTime}. Quizzes are not timed.`,
     },
     list: {
       title: 'Children',

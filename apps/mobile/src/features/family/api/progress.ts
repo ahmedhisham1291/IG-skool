@@ -2,9 +2,11 @@
 import {
   PROGRESS_RPC,
   attemptHistoryRow,
+  kidTimeSpentRow,
   lessonProgressRow,
   sectionProgressRow,
   type AttemptHistoryRow,
+  type KidTimeSpentRow,
   type LessonProgressRow,
   type SectionProgressRow,
 } from '@ig-skool/shared';
@@ -16,6 +18,13 @@ export const ATTEMPTS_PAGE = 20;
 export async function fetchSections(kidId: string): Promise<SectionProgressRow[]> {
   const result = await db().rpc(PROGRESS_RPC.kidSections, { p_kid: kidId });
   return parseResult(z.array(sectionProgressRow), result, 'kid sections');
+}
+
+/** Video watched and closed exam time (kid_time_spent); one row. */
+export async function fetchTimeSpent(kidId: string): Promise<KidTimeSpentRow> {
+  const result = await db().rpc(PROGRESS_RPC.kidTimeSpent, { p_kid: kidId });
+  const rows = parseResult(z.array(kidTimeSpentRow), result, 'kid time spent');
+  return rows[0] ?? { video_s: 0, exam_s: 0, exams: 0 };
 }
 
 export async function fetchLessons(kidId: string): Promise<LessonProgressRow[]> {

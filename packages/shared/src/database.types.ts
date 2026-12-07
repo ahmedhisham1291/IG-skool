@@ -2434,6 +2434,14 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      kid_time_spent: {
+        Args: { p_kid: string };
+        Returns: {
+          exam_s: number;
+          exams: number;
+          video_s: number;
+        }[];
+      };
       kids_progress_summary: {
         Args: { p_class?: string; p_subject?: string };
         Returns: {
