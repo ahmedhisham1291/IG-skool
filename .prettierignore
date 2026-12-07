@@ -14,3 +14,5 @@ apps/mobile/android/
 apps/mobile/.screenshots/
 # Markdown is not formatted: Prettier re-aligns tables, and docs/STATUS.md is edited by many branches at once.
 *.md
+# Generated from the katex package by apps/mobile/scripts/katex-css.mjs.
+apps/mobile/src/ui/math/katexCss.generated.ts

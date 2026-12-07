@@ -31,3 +31,10 @@ jest.mock('expo-haptics', () => ({
 jest.mock('expo-crypto', () => ({
   randomUUID: () => globalThis.crypto.randomUUID(),
 }));
+
+// The WebView has no JavaScript side in Jest: a View that keeps its props for assertions.
+jest.mock('react-native-webview', () => {
+  const { createElement } = jest.requireActual<typeof import('react')>('react');
+  const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+  return { WebView: (props: object) => createElement(View, { testID: 'webview', ...props }) };
+});

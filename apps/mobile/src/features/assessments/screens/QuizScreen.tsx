@@ -1,0 +1,191 @@
+import { isAppError } from '@ig-skool/shared';
+import { BookOpenCheck } from 'lucide-react-native';
+import { userMessage } from '@/lib/errors';
+import { strings } from '@/strings';
+import { Arc, Button, EmptyState, Notice, Screen } from '@/ui';
+import { AnswerBox } from '../components/AnswerBox';
+import { ChoiceList } from '../components/ChoiceList';
+import { MathKeypad } from '../components/MathKeypad';
+import { PlayerHeader } from '../components/PlayerHeader';
+import { PlayerError, PlayerLoading } from '../components/PlayerStates';
+import { QuestionBody } from '../components/QuestionBody';
+import { SolutionCard, VerdictLine } from '../components/SolutionCard';
+import { leave } from '../hooks/useLeave';
+import { useStartAttempt } from '../hooks/useAttempts';
+import { useQuizPlayer } from '../hooks/useQuizPlayer';
+import { draftChoice, draftText, isAnswered, type Draft } from '../model/answers';
+import type { KeypadKey } from '../model/keypad';
+import type { AttemptQuestion, MarkedAnswer, StartAttemptResponse } from '../model/types';
+
+const words = strings.assessments.quiz;
+
+export interface QuizViewProps {
+  title: string;
+  question: AttemptQuestion;
+  number: number;
+  total: number;
+  answered: number;
+  draft: Draft | undefined;
+  result: MarkedAnswer | undefined;
+  keyboard: boolean;
+  onSelect: (choice: string) => void;
+  onChangeText: (text: string) => void;
+  onKey: (key: KeypadKey) => void;
+  onKeyboard: (on: boolean) => void;
+  onCheck: () => void;
+  checking: boolean;
+  error: string | null;
+  isLast: boolean;
+  onNext: () => void;
+  onFinish: () => void;
+  onClose: () => void;
+}
+
+export function QuizView(p: QuizViewProps) {
+  const { question, result } = p;
+  const keypad = question.type !== 'mcq';
+  const primary = result ? (
+    <Button
+      label={p.isLast ? words.finish : words.next}
+      onPress={p.isLast ? p.onFinish : p.onNext}
+    />
+  ) : (
+    <Button
+      label={words.check}
+      onPress={p.onCheck}
+      loading={p.checking}
+      disabled={!isAnswered(p.draft)}
+    />
+  );
+  return (
+    <Screen
+      testID="quiz"
+      footer={
+        <>
+          {keypad && !result && !p.keyboard ? (
+            <MathKeypad
+              onKey={p.onKey}
+              onKeyboard={() => p.onKeyboard(true)}
+              disabled={p.checking}
+            />
+          ) : null}
+          {primary}
+        </>
+      }
+    >
+      <PlayerHeader
+        title={p.title}
+        onClose={p.onClose}
+        trailing={
+          <Arc
+            size={36}
+            progress={p.answered / Math.max(1, p.total)}
+            accessibilityLabel={words.title}
+            accessibilityValueText={words.answered(p.answered, p.total)}
+          />
+        }
+      />
+      <QuestionBody question={question} number={p.number} total={p.total}>
+        {keypad ? (
+          <AnswerBox
+            text={
+              result?.answer && 'text' in result.answer ? result.answer.text : draftText(p.draft)
+            }
+            keyboard={p.keyboard}
+            onChangeText={p.onChangeText}
+            onUseKeypad={() => p.onKeyboard(false)}
+            verdict={result ? (result.is_correct ? 'right' : 'wrong') : undefined}
+          />
+        ) : (
+          <ChoiceList
+            options={question.options ?? []}
+            selected={
+              result?.answer && 'choice' in result.answer
+                ? result.answer.choice
+                : draftChoice(p.draft)
+            }
+            onSelect={p.onSelect}
+            correct={result ? result.correct_choice : undefined}
+            disabled={p.checking}
+          />
+        )}
+      </QuestionBody>
+      {p.error ? <Notice tone="danger" message={p.error} /> : null}
+      {result ? (
+        <>
+          <VerdictLine
+            isCorrect={result.is_correct}
+            feedback={result.feedback}
+            marksAwarded={result.marks_awarded}
+            maxMarks={result.max_marks}
+          />
+          {result.solution_md ? <SolutionCard solution={result.solution_md} /> : null}
+        </>
+      ) : null}
+    </Screen>
+  );
+}
+
+export function QuizEmptyView({ onClose }: { onClose: () => void }) {
+  return (
+    <Screen testID="quiz-empty">
+      <PlayerHeader title={words.title} onClose={onClose} />
+      <EmptyState
+        icon={BookOpenCheck}
+        title={words.empty.title}
+        body={words.empty.body}
+        actionLabel={strings.assessments.results.done}
+        onAction={onClose}
+      />
+    </Screen>
+  );
+}
+
+function QuizSession({ data }: { data: StartAttemptResponse }) {
+  const q = useQuizPlayer(data);
+  if (!q.question) return <QuizEmptyView onClose={leave} />;
+  return (
+    <QuizView
+      title={data.attempt.title}
+      question={q.question}
+      number={q.number}
+      total={q.total}
+      answered={q.answered}
+      draft={q.draft}
+      result={q.result}
+      keyboard={q.keyboard}
+      onSelect={q.onSelect}
+      onChangeText={q.onChangeText}
+      onKey={q.onKey}
+      onKeyboard={q.setKeyboard}
+      onCheck={q.check}
+      checking={q.checking}
+      error={q.error}
+      isLast={q.isLast}
+      onNext={q.next}
+      onFinish={q.finish}
+      onClose={leave}
+    />
+  );
+}
+
+export function QuizScreen({ assessmentId }: { assessmentId: string }) {
+  const start = useStartAttempt(assessmentId);
+  if (start.error) {
+    if (isAppError(start.error) && start.error.code === 'not_found') {
+      return <QuizEmptyView onClose={leave} />;
+    }
+    return (
+      <PlayerError
+        title={words.title}
+        onClose={leave}
+        message={userMessage(start.error)}
+        offline={isAppError(start.error) && start.error.code === 'network'}
+        onRetry={() => void start.refetch()}
+        retrying={start.isFetching}
+      />
+    );
+  }
+  if (!start.data) return <PlayerLoading title={words.title} onClose={leave} />;
+  return <QuizSession key={start.data.attempt.id} data={start.data} />;
+}

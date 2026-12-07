@@ -1,0 +1,75 @@
+// The attempts Edge Functions of W11 (docs/adr/0007), with their shared schemas.
+import {
+  AppError,
+  answerQuestionRequest,
+  answerQuestionResponse,
+  attemptReviewRequest,
+  attemptReviewResponse,
+  startAttemptRequest,
+  startAttemptResponse,
+  submitAttemptRequest,
+  submitAttemptResponse,
+  type AnswerInput,
+  type AnswerQuestionResponse,
+  type AttemptReviewResponse,
+  type AttemptSummary,
+  type StartAttemptResponse,
+} from '@ig-skool/shared';
+import type { z } from 'zod';
+import { callFunction } from '@/lib/functions';
+import type { SubmittedAnswerInput } from '../model/types';
+
+function parser<S extends z.ZodType>(schema: S, name: string) {
+  return (data: unknown): z.infer<S> => {
+    const parsed = schema.safeParse(data);
+    if (!parsed.success) throw new AppError('internal', `unexpected ${name} answer`);
+    return parsed.data;
+  };
+}
+
+/** Starts an attempt, or returns the open one (safe to repeat). */
+export function startAttempt(assessmentId: string): Promise<StartAttemptResponse> {
+  const body = startAttemptRequest.parse({ assessment_id: assessmentId });
+  return callFunction('start-attempt', body, {
+    parse: parser(startAttemptResponse, 'start-attempt'),
+  });
+}
+
+/** Marks one quiz answer. Sending the same answer again returns the same result. */
+export function answerQuestion(
+  attemptId: string,
+  questionId: string,
+  answer: AnswerInput,
+): Promise<AnswerQuestionResponse> {
+  const body = answerQuestionRequest.parse({
+    attempt_id: attemptId,
+    question_id: questionId,
+    answer,
+  });
+  return callFunction('answer-question', body, {
+    parse: parser(answerQuestionResponse, 'answer-question'),
+  });
+}
+
+/** Sends every exam answer at once (or closes a quiz early when `answers` is left out). */
+export async function submitAttempt(
+  attemptId: string,
+  answers?: SubmittedAnswerInput[],
+): Promise<AttemptSummary> {
+  const body = submitAttemptRequest.parse({
+    attempt_id: attemptId,
+    ...(answers ? { answers } : {}),
+  });
+  const result = await callFunction('submit-attempt', body, {
+    parse: parser(submitAttemptResponse, 'submit-attempt'),
+  });
+  return result.attempt;
+}
+
+/** A closed attempt with its answers and worked solutions. */
+export function getAttemptReview(attemptId: string): Promise<AttemptReviewResponse> {
+  const body = attemptReviewRequest.parse({ attempt_id: attemptId });
+  return callFunction('get-attempt-review', body, {
+    parse: parser(attemptReviewResponse, 'get-attempt-review'),
+  });
+}

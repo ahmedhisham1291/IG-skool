@@ -1,0 +1,159 @@
+// After a quiz or an exam: the grade in the arc, the numbers, and the way to the solutions.
+import { isAppError } from '@ig-skool/shared';
+import { router } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
+import { userMessage } from '@/lib/errors';
+import { strings } from '@/strings';
+import {
+  Arc,
+  Button,
+  ErrorState,
+  Hero,
+  Notice,
+  Row,
+  Screen,
+  Skeleton,
+  SkeletonGroup,
+  SkeletonRow,
+  Text,
+  space,
+} from '@/ui';
+import { useAttemptReview } from '../hooks/useAttempts';
+import { leave } from '../hooks/useLeave';
+import { gradeShare, percentLabel, summarise, type ResultSummary } from '../model/results';
+import { assessmentRoutes } from '../model/routes';
+
+const words = strings.assessments.results;
+
+export interface ResultsViewProps {
+  title: string;
+  summary: ResultSummary;
+  onReview: () => void;
+  onTryAgain?: () => void;
+  onDone: () => void;
+  /** Draw the grade arc once (off in the gallery, for a still picture). */
+  animate?: boolean;
+}
+
+export function ResultsView({
+  title,
+  summary,
+  onReview,
+  onTryAgain,
+  onDone,
+  animate = true,
+}: ResultsViewProps) {
+  const percent = percentLabel(summary.percent);
+  return (
+    <Screen
+      testID="results"
+      hero={
+        <Hero>
+          <Text variant="label" tone="onInkMuted">
+            {summary.kind === 'quiz' ? words.quizTitle : words.examTitle}
+          </Text>
+          <Text variant="title" tone="onInk">
+            {title}
+          </Text>
+          <View style={styles.arc}>
+            <Arc
+              size={168}
+              onInk
+              animate={animate}
+              progress={gradeShare(summary)}
+              accessibilityLabel={words.grade}
+              accessibilityValueText={percent}
+            >
+              <Text variant="numeral" tone="onInk" tabular>
+                {percent}
+              </Text>
+            </Arc>
+          </View>
+        </Hero>
+      }
+      footer={
+        <>
+          <Button label={words.review} onPress={onReview} />
+          {onTryAgain ? (
+            <Button label={words.tryAgain} variant="secondary" onPress={onTryAgain} />
+          ) : null}
+          <Button label={words.done} variant="text" onPress={onDone} style={styles.centerText} />
+        </>
+      }
+    >
+      {summary.late ? <Notice tone="danger" message={words.late} /> : null}
+      <View>
+        <Row title={words.marks} value={words.score(summary.score, summary.maxScore)} />
+        <Row
+          title={words.questions}
+          value={words.correct(summary.correct, summary.total)}
+          last={summary.durationS === null}
+        />
+        {summary.durationS !== null ? (
+          <Row title={words.time} value={words.duration(summary.durationS)} last />
+        ) : null}
+      </View>
+    </Screen>
+  );
+}
+
+export function ResultsLoading() {
+  return (
+    <Screen
+      testID="results-loading"
+      hero={
+        <Hero>
+          <SkeletonGroup>
+            <Skeleton width="30%" height={14} />
+            <Skeleton width="70%" height={28} />
+            <View style={styles.arc}>
+              <Skeleton width={168} height={168} round />
+            </View>
+          </SkeletonGroup>
+        </Hero>
+      }
+    >
+      <SkeletonGroup>
+        <SkeletonRow />
+        <SkeletonRow />
+        <SkeletonRow last />
+      </SkeletonGroup>
+    </Screen>
+  );
+}
+
+export function ResultsScreen({ attemptId }: { attemptId: string }) {
+  const review = useAttemptReview(attemptId);
+  if (review.error) {
+    return (
+      <Screen onBack={leave}>
+        <ErrorState
+          message={userMessage(review.error)}
+          offline={isAppError(review.error) && review.error.code === 'network'}
+          onRetry={() => void review.refetch()}
+          retrying={review.isFetching}
+        />
+      </Screen>
+    );
+  }
+  if (!review.data) return <ResultsLoading />;
+  const { attempt } = review.data;
+  return (
+    <ResultsView
+      title={attempt.title}
+      summary={summarise(review.data)}
+      onReview={() => router.push(assessmentRoutes.review(attemptId))}
+      onTryAgain={
+        attempt.kind === 'quiz'
+          ? () => router.replace(assessmentRoutes.quiz(attempt.assessment_id))
+          : undefined
+      }
+      onDone={leave}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  arc: { alignItems: 'center', paddingTop: space(4) },
+  centerText: { alignSelf: 'center' },
+});
