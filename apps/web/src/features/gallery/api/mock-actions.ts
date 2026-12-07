@@ -60,3 +60,24 @@ export async function mockSignOut(): Promise<void> {
 export async function mockKeepAlive(): Promise<void> {
   guard();
 }
+
+// Content tools: every action succeeds after a pause, and changes nothing.
+const ok = { ok: true as const, data: undefined };
+
+export async function mockContentCreate() {
+  guard();
+  await pause();
+  return { ok: true as const, data: { id: MOCK_IDS.challenge } };
+}
+
+export async function mockContentChange() {
+  guard();
+  await pause();
+  return ok;
+}
+
+export async function mockSaveLesson() {
+  guard();
+  await pause();
+  return { ok: true as const, data: { updatedAt: new Date().toISOString() } };
+}

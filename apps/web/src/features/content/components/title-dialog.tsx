@@ -1,0 +1,131 @@
+'use client';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+
+import { strings } from '@/strings';
+import { Button } from '@/ui/button';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/ui/dialog';
+import { TextField } from '@/ui/field';
+import { slugField, titleField, type ContentKind } from '../model/schemas';
+import { slugify } from '../model/slug';
+
+// One dialog for naming things: add or rename a subject (with its web address), a section or
+// a lesson. The dialog stays open, with what was typed, until the action succeeds.
+
+export interface TitleValues {
+  title: string;
+  slug?: string;
+}
+
+interface TitleDialogProps {
+  kind: ContentKind;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  heading: string;
+  description?: string;
+  submitLabel: string;
+  initial?: TitleValues;
+  /** Resolve true when saved: the dialog then closes. */
+  onSubmit: (values: TitleValues) => Promise<boolean>;
+  pending?: boolean;
+}
+
+function schemaFor(kind: ContentKind) {
+  return kind === 'subject'
+    ? z.object({ title: titleField(kind), slug: slugField })
+    : z.object({ title: titleField(kind), slug: z.string().optional() });
+}
+
+function TitleDialog(props: TitleDialogProps) {
+  return (
+    <Dialog open={props.open} onOpenChange={props.onOpenChange}>
+      <DialogContent>{props.open ? <TitleForm {...props} /> : null}</DialogContent>
+    </Dialog>
+  );
+}
+
+function TitleForm({
+  kind,
+  heading,
+  description,
+  submitLabel,
+  initial,
+  onSubmit,
+  pending,
+  onOpenChange,
+}: TitleDialogProps) {
+  const f = strings.content.forms;
+  const withSlug = kind === 'subject';
+  // The web address follows the title until the editor types one.
+  const [slugTouched, setSlugTouched] = React.useState(Boolean(initial?.slug));
+  const form = useForm<TitleValues>({
+    resolver: zodResolver(schemaFor(kind)),
+    mode: 'onTouched',
+    defaultValues: { title: initial?.title ?? '', slug: initial?.slug ?? '' },
+  });
+  const titleField_ = form.register('title', {
+    onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
+      if (withSlug && !slugTouched) form.setValue('slug', slugify(event.target.value));
+    },
+  });
+  const slugField_ = form.register('slug', { onChange: () => setSlugTouched(true) });
+  const errors = form.formState.errors;
+
+  return (
+    <form
+      noValidate
+      onSubmit={form.handleSubmit(async (values) => {
+        const saved = await onSubmit(withSlug ? values : { title: values.title });
+        if (saved) onOpenChange(false);
+      })}
+    >
+      <DialogHeader>
+        <DialogTitle>{heading}</DialogTitle>
+        {description ? <DialogDescription>{description}</DialogDescription> : null}
+      </DialogHeader>
+      <div className="mt-6 flex flex-col gap-5">
+        <TextField
+          label={f.title}
+          autoComplete="off"
+          autoFocus
+          error={errors.title?.message}
+          {...titleField_}
+        />
+        {withSlug ? (
+          <TextField
+            label={f.slug}
+            hint={f.slugHint}
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            error={errors.slug?.message}
+            {...slugField_}
+          />
+        ) : null}
+      </div>
+      <DialogFooter>
+        <DialogClose asChild>
+          <Button type="button" variant="secondary">
+            {f.cancel}
+          </Button>
+        </DialogClose>
+        <Button type="submit" loading={pending}>
+          {submitLabel}
+        </Button>
+      </DialogFooter>
+    </form>
+  );
+}
+
+export { TitleDialog };

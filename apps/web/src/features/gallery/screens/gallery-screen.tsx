@@ -17,6 +17,7 @@ import {
 } from '../api/mock-actions';
 import { MOCK_IDS, mockPhoneEnrolment, mockTotpEnrolment, mockUsers } from '../model/mock-data';
 import type { GalleryScreenId } from '../model/screens';
+import { GalleryContent } from './gallery-content';
 import { GalleryPanel } from './gallery-panel';
 
 const totp: Method = { factorId: MOCK_IDS.totpFactor, kind: 'totp' };
@@ -120,6 +121,18 @@ function GalleryScreen({ id }: { id: GalleryScreenId }) {
           <IdleWarning open remainingMs={84_000} warningMs={120_000} />
         </>
       );
+    case 'content-subjects':
+      return <GalleryContent state="subjects" />;
+    case 'content-empty':
+      return <GalleryContent state="empty" />;
+    case 'content-loading':
+      return <GalleryContent state="loading" />;
+    case 'content-subject':
+      return <GalleryContent state="subject" />;
+    case 'content-lesson':
+      return <GalleryContent state="lesson" />;
+    case 'content-preview':
+      return <GalleryContent state="preview" />;
   }
 }
 
