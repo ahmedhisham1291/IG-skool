@@ -63,7 +63,7 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
         title={subject.title}
         description={`/${subject.slug} · ${t.counts.sections(subject.sections.length)} · ${t.counts.lessons(lessonCount)}`}
         actions={
-          <>
+          <div className="flex flex-wrap items-center gap-3">
             <Button variant="secondary" onClick={() => setDialog({ type: 'edit-subject' })}>
               {t.subject.edit}
             </Button>
@@ -77,7 +77,7 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
               {subject.published ? t.subject.hide : t.subject.publish}
             </Button>
             <Button onClick={openAddSection}>{t.subject.addSection}</Button>
-          </>
+          </div>
         }
       />
       {subject.published ? null : <Notice className="mb-6">{t.subject.hiddenNote}</Notice>}

@@ -106,7 +106,7 @@ function LessonEditorScreen({ lesson, actions, videoPanel }: LessonEditorScreenP
           </span>
         }
         actions={
-          <>
+          <div className="flex flex-wrap items-center gap-3">
             <Button asChild variant="tertiary">
               <Link href={contentPaths.preview(lesson.id)}>{t.editor.preview_}</Link>
             </Button>
@@ -127,7 +127,7 @@ function LessonEditorScreen({ lesson, actions, videoPanel }: LessonEditorScreenP
             >
               {published ? t.editor.save : t.editor.publish}
             </Button>
-          </>
+          </div>
         }
       />
 

@@ -25,9 +25,9 @@ export const main: Shot[] = [
   { name: '09-idle-warning', path: '/gallery/idle-warning' },
   { name: '10-components', path: '/gallery#fields', fullPage: false },
   { name: '11-content-subjects', path: '/gallery/content-subjects' },
-  { name: '12-content-subject', path: '/gallery/content-subject', fullPage: true },
-  { name: '13-lesson-editor', path: '/gallery/content-lesson', fullPage: true },
-  { name: '14-lesson-preview', path: '/gallery/content-preview', fullPage: true },
+  { name: '12-content-subject', path: '/gallery/content-subject' },
+  { name: '13-lesson-editor', path: '/gallery/content-lesson' },
+  { name: '14-lesson-preview', path: '/gallery/content-preview' },
 ];
 
 export const states: Shot[] = [
