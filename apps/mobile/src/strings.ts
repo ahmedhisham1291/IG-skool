@@ -51,6 +51,11 @@ export const strings = {
     body: 'The app hit a problem it could not handle. Try again; your work is saved.',
     retry: 'Try again',
   },
+  integrity: {
+    title: 'This phone may not be safe',
+    body: 'It looks rooted or jailbroken, so other apps could read what IG Skool keeps on it. Your account still works, but use a phone without these changes if you can.',
+    ok: 'I understand',
+  },
   auth: {
     welcome: {
       tagline: 'IGCSE Mathematics, one lesson at a time.',

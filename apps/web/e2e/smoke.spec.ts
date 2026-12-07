@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { expect, test } from '@playwright/test';
 
 test.describe('sign-in page', () => {
@@ -91,5 +94,60 @@ test.describe('legal pages', () => {
     await expect(page).toHaveURL('/privacy');
     await page.getByRole('link', { name: 'Terms of use' }).click();
     await expect(page).toHaveURL('/terms');
+  });
+});
+
+// W20: the headers hold on every kind of response, not only the sign-in page.
+test.describe('security headers everywhere', () => {
+  const pages = [
+    '/',
+    '/sign-in',
+    '/set-password',
+    '/sign-in/verify',
+    '/privacy',
+    '/terms',
+    '/no-such-page',
+    '/admin',
+  ];
+  for (const path of pages) {
+    test(`${path} carries the CSP and the fixed headers`, async ({ request }) => {
+      const res = await request.get(path, { maxRedirects: 0 });
+      const headers = res.headers();
+      expect(headers['content-security-policy']).toMatch(/script-src 'self' 'nonce-/);
+      expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+      expect(headers['x-frame-options']).toBe('DENY');
+      expect(headers['x-content-type-options']).toBe('nosniff');
+      expect(headers['strict-transport-security']).toContain('max-age=');
+      expect(headers['x-robots-tag']).toContain('noindex');
+      expect(headers['x-powered-by']).toBeUndefined();
+    });
+  }
+
+  test('static files carry the fixed headers too', async ({ request }) => {
+    const res = await request.get('/favicon.ico');
+    expect(res.headers()['x-content-type-options']).toBe('nosniff');
+    expect(res.headers()['x-frame-options']).toBe('DENY');
+  });
+
+  test('a server action posted from another site is refused (CSRF)', async ({
+    request,
+    baseURL,
+  }) => {
+    // The id of a harmless action of the sign-in page, from the build's manifest.
+    const manifest = JSON.parse(
+      readFileSync(join(process.cwd(), '.next/server/server-reference-manifest.json'), 'utf8'),
+    ) as { node: Record<string, { exportedName?: string; workers: Record<string, unknown> }> };
+    const id = Object.entries(manifest.node).find(
+      ([, v]) => v.exportedName === 'keepAlive' && 'app/(auth)/sign-in/page' in v.workers,
+    )?.[0];
+    expect(id, 'the sign-in page has the keepAlive action').toBeTruthy();
+    const post = (origin: string) =>
+      request.post('/sign-in', {
+        headers: { origin, 'next-action': id!, 'content-type': 'text/plain;charset=UTF-8' },
+        data: '[]',
+        maxRedirects: 0,
+      });
+    expect((await post('https://evil.example')).status()).toBe(500);
+    expect((await post(new URL(baseURL!).origin)).status()).toBe(200);
   });
 });

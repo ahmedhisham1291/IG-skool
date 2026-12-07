@@ -5,7 +5,7 @@
 import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
-import { maskPhone } from '../_shared/codes.ts';
+import { deviceKey, maskPhone, timingSafeEqual } from '../_shared/codes.ts';
 import { consumeCode, parentWhatsApp, sendWhatsAppCode } from '../_shared/device_codes.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
@@ -47,11 +47,12 @@ export const spec: FunctionSpec<typeof input, Output> = {
     const sessionId = caller.sessionId;
     if (!sessionId) throw new AppError('unauthenticated');
 
+    const device = await deviceKey(body.device_id);
     const current = await store.getKidSession(caller.id);
-    if (current && current.device_id === body.device_id) {
+    if (current && timingSafeEqual(current.device_id, device)) {
       return current.session_id === sessionId
         ? { status: 'registered' }
-        : register(ctx, sessionId, body.device_id, 'same_device');
+        : register(ctx, sessionId, device, 'same_device');
     }
 
     const kid = await store.getProfile(caller.id);
@@ -60,7 +61,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
 
     if (body.code !== undefined) {
       await consumeCode(ctx, caller.id, parentId, body.code);
-      return register(ctx, sessionId, body.device_id, 'code');
+      return register(ctx, sessionId, device, 'code');
     }
 
     const phone = await parentWhatsApp(ctx, parentId);

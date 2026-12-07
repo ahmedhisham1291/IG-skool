@@ -63,3 +63,12 @@ export function maskPhone(phone: string): string {
 export function toE164(phone: string): string {
   return `+${phone.replace(/\D/g, '')}`;
 }
+
+/**
+ * What kid_sessions stores for a device: the SHA-256 of the app's random install id. The id works
+ * like a password for "the registered device", so nobody who reads the row (the kid, the parent,
+ * an admin) learns a value that would let another phone pass as the registered one.
+ */
+export async function deviceKey(deviceId: string): Promise<string> {
+  return toHex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(deviceId)));
+}

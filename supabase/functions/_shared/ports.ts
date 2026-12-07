@@ -65,14 +65,21 @@ export interface Store {
   insertCode(
     code: Omit<DeviceCode, 'id' | 'attempts' | 'used_at' | 'created_at'>,
   ): Promise<DeviceCode>;
-  /** Counts a wrong try and returns the new count. */
-  addCodeTry(id: string): Promise<number>;
+  /**
+   * Takes one try of the code before it is checked, atomically, so parallel guesses each use one.
+   * Returns the tries used so far, or null when the code is used, expired or out of tries.
+   */
+  claimCodeTry(id: string, max: number): Promise<number | null>;
   /** Marks the code used. False when it was used meanwhile. */
   useCode(id: string, now: Date): Promise<boolean>;
 
   /** check_rate_limit(): counts this call and returns true while within the limit. */
   rateLimit(key: string, max: number, windowS: number): Promise<boolean>;
   audit(entry: AuditEntry): Promise<void>;
+  /** True while the session is live in auth.sessions (not signed out, revoked or timed out). */
+  sessionActive(userId: string, sessionId: string): Promise<boolean>;
+  /** Removes Auth's own audit entries of deleted users (they hold emails). */
+  purgeAuthAudit(userIds: string[]): Promise<void>;
   /** Signs the user out of every session but `keep`. */
   revokeSessions(userId: string, keep: string | null): Promise<void>;
 }

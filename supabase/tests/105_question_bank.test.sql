@@ -185,7 +185,7 @@ insert into pack values ($json$
       "answer_key": {"value": 2}, "solution_md": "", "marks": 2, "calculator": false, "tags": [] }
   ],
   "quiz": { "title": "Quiz", "questions": [{ "ref": "a" }] },
-  "exam": { "title": "Exam", "time_limit_s": 900, "max_attempts": 1, "questions": [{ "ref": "b", "marks": 4 }, { "ref": "a" }] }
+  "exam": { "title": "Exam", "time_limit_s": 900, "max_attempts": 1, "questions": [{ "ref": "b", "marks": 4 }] }
 }
 $json$);
 
@@ -201,7 +201,7 @@ select results_eq(
      from public.assessments a join public.assessment_questions aq on aq.assessment_id = a.id
      where a.lesson_id = (select id from saved where name = 'lesson')
      group by a.id order by a.kind $$,
-  $$ values ('quiz', false, null::integer, null::integer, 1::bigint, 1), ('exam', false, 900, 1, 2::bigint, 5) $$,
+  $$ values ('quiz', false, null::integer, null::integer, 1::bigint, 1), ('exam', false, 900, 1, 1::bigint, 4) $$,
   'import creates an unpublished quiz and exam with their marks'
 );
 select is(

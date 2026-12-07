@@ -112,6 +112,17 @@ export const lessonPackSchema = z
         seen.add(item.ref);
       });
     }
+    // The quiz shows each solution after a try: a question in both would give the exam away.
+    const inQuiz = new Set(pack.quiz?.questions.map((item) => item.ref) ?? []);
+    pack.exam?.questions.forEach((item, index) => {
+      if (inQuiz.has(item.ref)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['exam', 'questions', index, 'ref'],
+          message: `The ref "${item.ref}" is in the quiz too; a question is in the quiz or the exam`,
+        });
+      }
+    });
   });
 
 export type PackQuestion = { ref: string } & z.output<typeof authoredQuestionSchema>;

@@ -80,7 +80,9 @@ export async function consumeCode(
   if (!row || row.used_at || new Date(row.expires_at).getTime() <= now.getTime()) {
     throw new AppError('code_expired');
   }
-  if (row.attempts >= CODE_MAX_TRIES) throw new AppError('code_locked');
+  // The try is taken before the check, so guesses sent in parallel cannot pass the lock.
+  const tries = await ctx.store.claimCodeTry(row.id, CODE_MAX_TRIES);
+  if (tries === null) throw new AppError('code_locked');
 
   let right: boolean;
   if (row.channel === 'app') {
@@ -90,7 +92,6 @@ export async function consumeCode(
     right = phone !== null && (await ctx.codeSender!.check(phone, code));
   }
   if (!right) {
-    const tries = await ctx.store.addCodeTry(row.id);
     throw new AppError(tries >= CODE_MAX_TRIES ? 'code_locked' : 'code_invalid');
   }
   if (!(await ctx.store.useCode(row.id, now))) throw new AppError('code_expired');

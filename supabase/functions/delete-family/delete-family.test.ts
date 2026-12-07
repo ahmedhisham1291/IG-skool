@@ -38,3 +38,9 @@ Deno.test('delete-family: a repeated call finds no account', async () => {
   assert.equal((await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' })).status, 200);
   assert.equal((await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' })).status, 401);
 });
+
+Deno.test("delete-family: removes the family's entries from Auth's audit trail", async () => {
+  const env = setup();
+  await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' });
+  assert.deepEqual(env.world.purgedAuthAudit.sort(), [IDS.parent1, IDS.kid1, IDS.kid2].sort());
+});

@@ -1,0 +1,86 @@
+# Data map
+
+What personal data IG Skool stores, where, why, for how long, and who can read it. Written for the
+W20 security pass; keep it current when a table, a bucket or an outside service changes. The
+access rules themselves are in the migrations (RLS) and the functions; this page says what they
+protect. "Admin" always means an admin on a strong (two-step) session.
+
+The users are children aged 13 to 16 and their parents. A kid's personal data is a **username and
+a first name**; everything else about a kid is learning data tied to an id.
+
+## People and accounts
+
+| Data | Where | Why | Kept | Who reads it |
+| --- | --- | --- | --- | --- |
+| Adult email, password hash, email confirmation | `auth.users` (Supabase Auth) | Sign-in, codes, weekly report | Until the account is deleted | Auth; admins through `admin_people()` (email only); never clients |
+| Kid internal address `<username>@kids.igskool.invalid`, password hash | `auth.users` | Kid sign-in (Auth needs an address) | Until the kid is deleted | Nobody sees it; `admin_people()` hides it |
+| Apple or Google identity (provider id, email, name the provider sends) | `auth.identities` | Sign-in with Apple or Google | Until the account is deleted | Auth only |
+| WhatsApp number of an adult | `auth.mfa_factors.phone` | Second step; kid device codes by WhatsApp | Until removed or the account is deleted | Auth; the functions read it to send a code; shown masked (`+20 ••• ••• 4821`) |
+| Authenticator secret | `auth.mfa_factors.secret` | Second step | Until removed | Auth only |
+| Sessions: IP address, user agent, times | `auth.sessions`, `auth.refresh_tokens` | Staying signed in, signing out other devices | Until sign-out, revocation or deletion | Auth; `revoke_sessions()` deletes them |
+| Auth's own audit trail: email, IP, action | `auth.audit_log_entries` | Supabase Auth security log | 90 days (`housekeeping_if_due()`); removed at once for a deleted kid or family (`purge_auth_audit()`) | Database owner only |
+| Role, display name (adults: full name; kids: first name), username, parent link, deactivation | `public.profiles` | Who is who, family links | Until deleted | Self; parent of a kid; teacher of a kid in a class; admin |
+| Guardian consent: parent, kid, text version, time | `public.consents` | Proof that a parent accepted before a kid account existed | Deleted with the parent; with the kid the link is cleared and the record kept for the parent | The parent; admin |
+| Kid's registered device: SHA-256 of the app's random install id, session id | `public.kid_sessions` | One signed-in device per kid | Until the kid is deleted | The kid, the parent, admin (the hash is useless to them) |
+| Device codes: HMAC of the code, tries, times | `public.device_codes` | A kid's new device | Until the kid or family is deleted | Functions only (service role) |
+| Rate-limit and lock counters, keyed by user id or factor id | `public.rate_limits` | Rate limits, sign-in locks | Pruned after 2 days | Functions and Auth hooks only |
+
+## Learning
+
+| Data | Where | Why | Kept | Who reads it |
+| --- | --- | --- | --- | --- |
+| Attempts, answers, marks, feedback | `attempts`, `attempt_answers` | Grades, reviews | Until the kid is deleted | The kid, the parent, the kid's teachers, admin; written by functions only |
+| Video progress, completion | `lesson_progress` | Completion rule, "continue" | Until the kid is deleted | Same as above |
+| Class membership | `class_members` | Teachers see their own classes' kids | Until the kid or class is deleted | The kid, the parent, the class teacher, admin |
+| Files and links a teacher adds for one kid or a class | `attachments`, bucket `attachments` | Material for a kid | File removed within about 10 minutes of its row (storage-cleanup); with the kid, class, lesson or family | Per the attachment scope rules (`attachment_may_read()`); files only through 10-minute signed links |
+
+Content (lessons, questions, keys, videos, captions, question images) holds no personal data.
+Answer keys and solutions are in `question_keys`, readable by editors and admins only.
+
+## Notifications
+
+| Data | Where | Why | Kept | Who reads it |
+| --- | --- | --- | --- | --- |
+| Inbox rows: title and body (a parent's can name the kid's first name), ids | `notifications` | In-app inbox | Until the user is deleted | The user |
+| Expo push tokens, platform | `push_tokens` | Push messages | Until sign-out on that phone, a dead token, or deletion | The user; send-notification |
+| Push tickets (user id, ticket id) | `push_tickets` | Receipts and dead-token clean-up | A day | Functions only |
+| Notification events (kind, entity id) | `notification_events` | Fan-out of events | 30 days | Functions only |
+| Weekly report record (parent, week, kid count) | `weekly_reports` | One report a week | Until the parent is deleted | Functions only |
+| Preferences | `notification_prefs` | Push and email choices | Until deleted | The user |
+
+## Audit log
+
+`public.audit_log` keeps privileged actions (who, what, which id, when) for accountability. Its
+`data` holds ids, counts, versions and field names only: never names, emails, numbers, codes or
+passwords (tests: `supabase/tests/130_security_pass.test.sql`, `e2e/abuse.e2e.ts`). It has no
+foreign keys, so the history survives account deletion: after a family is deleted, its entries
+name ids that no longer lead to any person. Readable by admins only. Nothing prunes it yet; the
+owner should decide a retention period (suggested: 2 years).
+
+## Account deletion
+
+`delete-kid` and `delete-family` (in the app) delete the auth users. Every row that names the kid
+or the parent cascades away: profile, consents, sessions, device codes, attempts, answers,
+progress, class membership, attachments, notifications, push tokens and tickets, preferences,
+weekly reports, Auth identities, factors and sessions. The functions then remove the users'
+entries from Auth's audit trail, and the files of the kid's attachments are removed by
+storage-cleanup within about 10 minutes. What is kept: `audit_log` entries with ids only (above),
+and rate-limit windows for at most 2 days. The CI test `abuse: delete-family leaves no row...`
+checks every uuid column of every table in `public` and `auth` after a deletion.
+
+Backups of the hosted database keep deleted data until they expire (Supabase: 7 days on Pro,
+longer with point-in-time recovery). The privacy policy must say so.
+
+## Outside services (processors)
+
+| Service | What it receives | Why | Owner to check |
+| --- | --- | --- | --- |
+| Supabase (database, Auth, Storage, functions) | Everything above | Hosting | Region, DPA |
+| Twilio Verify | Adult WhatsApp numbers, the codes | Sending second-step and device codes | Data retention settings, DPA |
+| Resend | Adult emails, weekly report text (kids' first names and grades) | Email | Retention of sent messages, DPA |
+| Expo push service, Apple, Google | Push tokens, notification titles and bodies | Push | Keep bodies free of anything more than a first name |
+| Mux | Videos (no personal data); viewers' IP addresses through playback | Video | Mux Data is not used; no viewer ids are sent |
+| Cloudflare Turnstile | Browser and device signals of people signing in | Bot protection | DPA |
+| Sentry (W21, when `SENTRY_DSN` is set) | Error events | Monitoring | Scrub user data; no replays |
+
+No analytics or advertising SDKs are used, in line with the rules for children's apps.

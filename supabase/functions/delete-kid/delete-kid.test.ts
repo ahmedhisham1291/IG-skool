@@ -32,3 +32,9 @@ Deno.test(
     assert.equal((await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid1 })).status, 404);
   },
 );
+
+Deno.test("delete-kid: removes the kid's entries from Auth's audit trail", async () => {
+  const env = setup();
+  await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid2 });
+  assert.deepEqual(env.world.purgedAuthAudit, [IDS.kid2]);
+});

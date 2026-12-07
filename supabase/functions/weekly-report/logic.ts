@@ -3,6 +3,7 @@
 // the last 7 days, from the W13 progress views. Each parent gets one report per week: the report
 // is recorded before it is sent, and the record is removed if sending fails, so a later run
 // retries. A run stops after max_parents and the next run continues.
+import { safeFailure } from '../_shared/log_safe.ts';
 import type { z } from 'zod';
 import type { ScheduledSpec } from '../_shared/scheduled.ts';
 import { input, type output } from './schema.ts';
@@ -52,8 +53,10 @@ export const spec: ScheduledSpec<typeof input, Result> = {
       } catch (error) {
         result.failed++;
         await deps.notify.releaseWeekly(parentId, week);
-        const message = error instanceof Error ? error.message : String(error);
-        deps.log.error('weekly-report.send_failed', { parent: parentId, message });
+        deps.log.error('weekly-report.send_failed', {
+          parent: parentId,
+          ...safeFailure(error),
+        });
       }
       await deps.sleep(EMAIL_PAUSE_MS);
     }

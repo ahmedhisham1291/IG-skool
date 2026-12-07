@@ -16,6 +16,7 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     const kid = await requireOwnKid(store, caller.id, body.kid_id);
     await audit(store, caller, 'kid.delete', 'profiles', kid.id);
     await auth.deleteUser(kid.id);
+    await store.purgeAuthAudit([kid.id]);
     return { ok: true };
   },
 };

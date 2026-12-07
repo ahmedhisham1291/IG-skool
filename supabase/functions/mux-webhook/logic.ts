@@ -2,6 +2,7 @@
 // from a request before its `Mux-Signature` (HMAC-SHA-256 of `<t>.<raw body>`) and timestamp
 // (within WEBHOOK_TOLERANCE_S) are verified. Answers `{ data: { handled, action } }`; a failure
 // other than a bad request answers 5xx so Mux retries.
+import { safeFailure } from '../_shared/log_safe.ts';
 import { AppError } from '@ig-skool/shared';
 import { errorResponse, json } from '../_shared/handler.ts';
 import { verifyMuxSignature } from '../_shared/mux_crypto.ts';
@@ -51,8 +52,9 @@ export function createWebhookHandler(
       return json(200, { data: result });
     } catch (error) {
       if (!(error instanceof AppError)) {
-        const message = error instanceof Error ? error.message : String(error);
-        (deps?.log ?? console).error('mux-webhook.failed', { message });
+        (deps?.log ?? console).error('mux-webhook.failed', {
+          ...safeFailure(error),
+        });
       }
       return errorResponse(error);
     }

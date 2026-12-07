@@ -1,9 +1,11 @@
 // The shared auth guard: who is calling, with which role, and how strong the session is.
-// The session check is the same rule as strong_session() in SQL: adults need aal2, a kid needs
-// the session registered in kid_sessions.
+// The session check is the same rule as strong_session() in SQL: the session is live, adults
+// need aal2, a kid needs the session registered in kid_sessions.
 import type { Role } from '@ig-skool/shared';
 import { AppError } from '@ig-skool/shared';
 import type { Store, VerifyToken } from './ports.ts';
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export interface Caller {
   id: string;
@@ -37,6 +39,14 @@ export async function resolveCaller(
   if (!claims || claims.isAnonymous) throw new AppError('unauthenticated');
   const profile = await store.getProfile(claims.sub);
   if (!profile || profile.deactivated_at) throw new AppError('unauthenticated');
+  // A token outlives its session: refuse it once the session is signed out or revoked.
+  if (
+    !claims.sessionId ||
+    !UUID.test(claims.sessionId) ||
+    !(await store.sessionActive(profile.id, claims.sessionId))
+  ) {
+    throw new AppError('unauthenticated');
+  }
 
   let strong: boolean;
   if (profile.role === 'kid') {
