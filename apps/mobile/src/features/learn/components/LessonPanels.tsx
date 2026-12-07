@@ -3,10 +3,9 @@ import { FileText, ListChecks, Paperclip, Timer } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { formatMinutes, formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
-import { Arc, Button, EmptyState, Notice, Row, Text, space } from '@/ui';
+import { Arc, Button, EmptyState, MathView, Notice, Row, Text, space } from '@/ui';
 import { examStanding, type AssessmentInfo } from '../model/lesson';
 import type { OutlineLesson } from '../model/outline';
-import { NotesBody } from './NotesBody';
 
 type Stats = Pick<
   OutlineLesson,
@@ -23,7 +22,7 @@ export function NotesPanel({ notes }: { notes: string }) {
       />
     );
   }
-  return <NotesBody content={notes} />;
+  return <MathView content={notes} testID="lesson-notes" />;
 }
 
 export function QuizPanel({

@@ -14,9 +14,10 @@ import {
 } from '@/ui';
 import { LessonRow } from '../components/OutlineRows';
 import { useOutline } from '../hooks/useLearn';
+import { idParam } from '@/lib/routeParams';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { findSection, type OutlineSection } from '../model/outline';
-import { learnRoutes, routeId } from '../model/routes';
+import { learnRoutes } from '../model/routes';
 
 export interface SectionViewProps {
   /** Ready with null: no such section for this kid. */
@@ -94,7 +95,7 @@ export function SectionView({ state, onBack, onRetry, onOpenLesson }: SectionVie
 export function SectionScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ id: string }>();
-  const sectionId = routeId(params.id);
+  const sectionId = idParam(params.id);
   const outline = useOutline();
   const base = toViewState(outline);
   const state: ViewState<OutlineSection | null> =

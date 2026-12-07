@@ -5,6 +5,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SearchX } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { assessmentRoutes } from '@/features/assessments';
 import { strings } from '@/strings';
 import {
   EmptyState,
@@ -22,10 +23,11 @@ import { LessonLayout } from '../components/LessonLayout';
 import { LessonVideo } from '../components/LessonVideo';
 import { VideoFrame, VideoLoading } from '../components/VideoFrame';
 import { useLesson, useOutline } from '../hooks/useLearn';
+import { idParam } from '@/lib/routeParams';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { LESSON_TABS, completionSteps, type LessonDetail, type LessonTab } from '../model/lesson';
 import { findLesson, type OutlineLesson } from '../model/outline';
-import { learnRoutes, routeId } from '../model/routes';
+import { learnRoutes } from '../model/routes';
 
 export interface LessonViewProps {
   /** Ready with null: no such lesson for this kid. */
@@ -129,7 +131,7 @@ function useCelebrate(detail: LessonDetail | undefined): boolean {
 export function LessonScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ id: string }>();
-  const lessonId = routeId(params.id) ?? '';
+  const lessonId = idParam(params.id) ?? '';
   const lesson = useLesson(lessonId);
   const outline = useOutline();
   const [tab, setTab] = useState<LessonTab>('notes');
@@ -170,8 +172,8 @@ export function LessonScreen() {
       celebrate={celebrate}
       onBack={() => (router.canGoBack() ? router.back() : router.replace(learnRoutes.home))}
       onRetry={() => void lesson.refetch()}
-      onStartQuiz={(id) => router.push(learnRoutes.quiz(id))}
-      onStartExam={(id) => router.push(learnRoutes.exam(id))}
+      onStartQuiz={(id) => router.push(assessmentRoutes.quiz(id))}
+      onStartExam={(id) => router.push(assessmentRoutes.exam(id))}
     />
   );
 }

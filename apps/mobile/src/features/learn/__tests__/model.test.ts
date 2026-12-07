@@ -15,7 +15,7 @@ import {
   stageFor,
   watermarkSpot,
 } from '../model/playback';
-import { routeId } from '../model/routes';
+import { idParam as routeId } from '@/lib/routeParams';
 import {
   sampleId,
   sampleLesson,
