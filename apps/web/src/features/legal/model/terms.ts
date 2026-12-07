@@ -36,7 +36,7 @@ export const termsOfUse: LegalDocument = {
           'A family account is made by a parent or legal guardian who is an adult under the law of their country.',
           'The parent creates the accounts of their children, aged 13 to 16, after accepting the guardian consent, and is responsible for how those accounts are used.',
           'Teachers get an account by invitation only.',
-          'Keep your password and sign-in codes to yourself. Adults sign in with two steps; a child account works on one phone at a time, and a new phone needs a code from the parent.',
+          'Keep your password and sign-in codes to yourself. Adults sign in with two steps. A child signs in only with a one-time code from the parent’s account; give it only to your own child.',
           'Tell us at [Contact email] if you think someone else has used your account.',
         ),
       ],

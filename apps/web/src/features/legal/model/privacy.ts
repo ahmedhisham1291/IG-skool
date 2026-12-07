@@ -38,16 +38,16 @@ export const privacyPolicy: LegalDocument = {
         list(
           'Email address and password, to create the account and sign in. The password is stored only in a scrambled form (a hash) that cannot be read back.',
           'Name, to address you in the app and in emails.',
-          'WhatsApp number, if you choose it for the second sign-in step. We use it only to send sign-in codes.',
+          'WhatsApp number, if you choose it for the second sign-in step. We use it only to send sign-in codes, through Twilio on WhatsApp.',
           'If you sign in with Apple or Google: the account identifier and email address they share with us.',
           'Your acceptance of the guardian consent, with its version and time, as a record that you agreed before a child account was made.',
           'Notification settings and, if you allow notifications, a push token for your phone.',
         ),
         p('From children, through the account the parent creates:'),
         list(
-          'A username, a first name and a password (stored only as a hash). We do not ask a child for an email address, a phone number, a photo or a date of birth.',
+          'A username and a first name. A child has no password: they sign in with a one-time code from their parent’s account (8 digits, valid for 10 minutes, used once). We do not ask a child for an email address, a phone number, a photo or a date of birth.',
           'Learning records: how much of each lesson video was watched, quiz and exam answers, scores, grades and completed lessons. These are the service itself: they show progress to the child, the parent and the teacher.',
-          'A random identifier for the phone the child signs in on, so that a child account is signed in on one phone at a time.',
+          'A random identifier for the phone the child signs in on, and the one-time sign-in codes the parent creates (kept only in a scrambled form until they expire).',
           'Notifications in the app and, if allowed, a push token.',
         ),
         p(
@@ -105,7 +105,7 @@ export const privacyPolicy: LegalDocument = {
         list(
           'Supabase: database, sign-in, file storage and server functions.',
           'Mux: lesson video streaming. It receives the IP address and playback requests; we do not use its viewer analytics.',
-          'Twilio, with WhatsApp (Meta): sign-in codes sent to a WhatsApp number, if that option is used.',
+          'Twilio, with WhatsApp (Meta): the second-step sign-in codes for adults, sent to and checked for a WhatsApp number, if that option is used. Twilio receives the phone number.',
           'Cloudflare Turnstile: the bot check on sign-up, sign-in and code requests.',
           'Resend: emails such as the weekly progress report and teacher invitations.',
           'Expo: push notifications and app updates. Apple and Google deliver the notifications to phones.',

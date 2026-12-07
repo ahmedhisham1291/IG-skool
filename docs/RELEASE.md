@@ -23,7 +23,7 @@ Start the slow steps first; they run in parallel with the rest.
 | 2 | D-U-N-S number for the company | Up to about 30 days |
 | 3 | Apple Developer Program as an organisation | Days to weeks after D-U-N-S |
 | 4 | Google Play developer account | Identity check: days |
-| 5 | Backend accounts and keys (SETUP.md) | Meta approval of the WhatsApp sender: days |
+| 5 | Backend accounts and keys (SETUP.md) | Meta approval of the WhatsApp sender in Twilio: days |
 | 6 | Expo account, EAS project and credentials | Minutes |
 | 7 | Production content and the review family | Recording lessons |
 | 8 | Builds and internal testing | Hours |
@@ -60,7 +60,7 @@ Apple lists the app under the name of the enrolled entity, so enrol the company,
 
 ## 5. Backend accounts and keys
 
-Follow [`SETUP.md`](SETUP.md) from "Needed before launch" down: hosted Supabase (production project, sign-in settings, functions and secrets), Mux, Resend with the domain, Sentry, Twilio Verify and the WhatsApp sender (start early: Meta approves the business and the sender), Cloudflare Turnstile, and hosting for the web panel on the domain. Publish the web panel before submitting: both stores check the privacy policy link.
+Follow [`SETUP.md`](SETUP.md) from "Needed before launch" down: hosted Supabase (production project, sign-in settings, functions and secrets), Mux, Resend with the domain, Sentry, Twilio Verify and the WhatsApp sender (start early: Meta approves the business and the sender; the codes go through Twilio Verify and are checked by our own functions, so no Supabase phone-MFA add-on is needed), Cloudflare Turnstile, and hosting for the web panel on the domain. Publish the web panel before submitting: both stores check the privacy policy link.
 
 For the stores, Apple and Google sign-in need their keys (SETUP.md, "Sign-in settings", step 4):
 
@@ -81,10 +81,12 @@ For the stores, Apple and Google sign-in need their keys (SETUP.md, "Sign-in set
 The seed file is for local and CI databases only and never runs in production. Reviewers sign in to the production app, so they need real accounts there:
 
 1. Publish at least one section with a few lessons, each with a ready video (Mux), notes, a quiz and an exam, from the web panel.
-2. Create the review family through the app itself, as a parent would: sign up with an email the owner reads (for example `review@<domain>`), confirm it, and add an authenticator app as the second step. Keep the authenticator's setup key (the text shown under the QR code) for the review notes.
-3. Add one child (for example username `review_student`, first name "Sam") with a password used only for review.
-4. Sign in as the child once on a test phone with a code from the parent's app, then watch part of a lesson and sit a quiz, so that the parent's screens show progress.
-5. Check every screen the reviewer will see: sign-up (privacy and terms links open), the parent's Family, Inbox and Settings tabs, the child's Learn, Progress, Inbox and Me tabs, a lesson video, a quiz and an exam with their results, "Code for a new device", and the delete family screen (do not finish it).
+2. Create the review family through the app itself, as a parent would: sign up with an email the owner reads (for example `review@<domain>`), confirm it, and verify a WhatsApp number the owner holds as the second step.
+3. Add one child (for example username `review_student`, first name "Sam"). Children have no password: they sign in with a one-time code from the parent's app (8 digits, 10 minutes, used once).
+4. Sign in as the child once on a test phone with such a code, then watch part of a lesson and sit a quiz, so that the parent's screens show progress.
+5. A reviewer cannot receive a WhatsApp code. Turn on the review account switch (built by W27; its function secrets and their names are in SETUP.md once it is merged): one secret names the review parent's account, the other a fixed second-step code that only that account accepts. With either secret unset the switch is off. Choose a fixed code that is not easy to guess and use it nowhere else.
+6. Walk the reviewer's path yourself on a phone that has never signed in: sign in as the review parent with the fixed code, open the child in the Family tab, tap "Code for a new device", sign out, choose "Student" on the sign-in screen and enter that code. Then check every screen the reviewer will see: sign-up (privacy and terms links open), the parent's Family, Inbox and Settings tabs, the child's Learn, Progress, Inbox and Me tabs, a lesson video, a quiz and an exam with their results, and the delete family screen (do not finish it).
+7. **After both stores approve the release, unset the review switch's secrets** (`supabase secrets unset ...`), so the fixed code stops working. Turn it on again, with a new fixed code, only while a new version is in review.
 
 ## 8. Builds and internal testing
 
@@ -123,7 +125,7 @@ Data used to track you: none. No data is used for tracking or advertising, and n
 | Contact info, Name | Parent's display name, child's first name | App functionality |
 | Contact info, Phone number | Parent's WhatsApp number for sign-in codes (optional) | App functionality |
 | Identifiers, User ID | The account id | App functionality |
-| Identifiers, Device ID | The random installation id that keeps a child on one phone | App functionality |
+| Identifiers, Device ID | The random installation id of the phone a child signs in on | App functionality |
 | User content, Other user content | Quiz and exam answers | App functionality |
 | Usage data, Product interaction | Lesson video progress, completed lessons | App functionality |
 | Diagnostics, Crash data and Performance data | Error reports (Sentry), once monitoring is on | App functionality |
@@ -133,13 +135,13 @@ Not collected: location, contacts, photos or videos, audio, browsing or search h
 
 ### Age rating
 
-Answer the questionnaire as the app is: no violence, no sexual content or nudity, no profanity, no horror, no drugs, alcohol or tobacco, no gambling or contests, no medical or wellness content, no unrestricted web access (the in-app browser opens only the app's own legal pages), no user-generated content shared with others and no messaging between users. In-app controls: yes, parental controls (the parent creates and manages each child's account and gets a code for each new phone). Age assurance: no.
+Answer the questionnaire as the app is: no violence, no sexual content or nudity, no profanity, no horror, no drugs, alcohol or tobacco, no gambling or contests, no medical or wellness content, no unrestricted web access (the in-app browser opens only the app's own legal pages), no user-generated content shared with others and no messaging between users. In-app controls: yes, parental controls (the parent creates and manages each child's account, and a child signs in only with a one-time code from the parent). Age assurance: no.
 
 The calculated rating will likely be the lowest. Because the terms set the children's age at 13 to 16, choose "Override to higher age rating" and select 13+, unless the lawyer advises otherwise. "Made for Kids": no.
 
 ### Review notes and demo account
 
-App Review Information: sign-in required, with the review parent's email and password, and in Notes the text of [`store/review-notes.md`](store/review-notes.md) filled in. Contact: a person and phone number reachable during review.
+App Review Information: sign-in required, with the review parent's email and password, and in Notes the text of [`store/review-notes.md`](store/review-notes.md) filled in: the fixed second-step code of the review switch (step 7) and the path to the student sign-in (parent, Family, the child, "Code for a new device", sign out, "Student", enter the code). Contact: a person and phone number reachable during review.
 
 ### Build and submit
 
@@ -150,7 +152,7 @@ Pick the TestFlight build, answer export compliance (already set: standard encry
 Play Console, Create app: name, default language, App (not game), Free, accept the declarations. Then the Dashboard's "Set up your app" list:
 
 - **Privacy policy**: `https://<web panel>/privacy`.
-- **App access**: "All or some functionality is restricted". Add the review parent's email and password, and the notes from `store/review-notes.md` (Google also needs the authenticator setup key).
+- **App access**: "All or some functionality is restricted". Add the review parent's email and password, and the notes from `store/review-notes.md` with the fixed second-step code of the review switch (step 7).
 - **Ads**: no ads.
 - **Content rating** (IARC questionnaire): category "Reference, news or educational"; violence, fear, sexuality, language, controlled substances, gambling: none; users interact or exchange content: no; shares the user's location: no; digital purchases: no. Expected result: the lowest rating in each region (for example PEGI 3, ESRB Everyone).
 - **Target audience and content**: ages 13 to 15 and 16 to 17, plus 18 and over (parents and teachers). Do not select any group under 13; the listing and pictures must not be aimed at younger children. The app is not in the Designed for Families programme.
@@ -174,7 +176,7 @@ Play Console, Create app: name, default language, App (not game), Free, accept t
 | App activity, App interactions | Lesson video progress, completed lessons | Required |
 | App activity, Other user-generated content | Quiz and exam answers | Required |
 | App info and performance, Crash logs and Diagnostics | Error reports, once monitoring is on | Required |
-| Device or other IDs | Random installation id (one phone per child) | Required for children |
+| Device or other IDs | Random installation id of a child's phone | Required for children |
 
 Not collected: location, financial info, health, messages, photos and videos, audio, files, calendar, contacts, web browsing, installed apps.
 
@@ -186,5 +188,5 @@ Release the production build on the closed testing track (step 9) and, once prod
 
 1. `version` in `apps/mobile/app.config.ts` raised for any native change; the build number is raised by EAS.
 2. CI green on `main`; preview build checked on one iPhone and one Android phone.
-3. The review family still signs in, and its lessons still play.
+3. The review family still signs in, and its lessons still play; turn the review switch on for the review and off after approval (step 7).
 4. "What's new" written; privacy answers still true (a new data type or provider means new answers and a new privacy policy version).

@@ -42,7 +42,7 @@ Progress you can see
 Every lesson and section shows how far you have come. A lesson is complete when you have watched its video and sat its exam. Your best exam result is your grade for the lesson.
 
 For parents
-A parent creates the family account and adds each child with a username and a first name; children need no email or phone number. In the parent's area you see each child's progress, grades and exam answers, can turn on a weekly email report, and can reset a child's password. Adults sign in with two steps (a WhatsApp code or an authenticator app), and a child's account works on one phone at a time: a new phone needs a code from the parent.
+A parent creates the family account and adds each child with a username and a first name; children need no email, phone number or password. A child signs in with a one-time code from the parent's app. In the parent's area you see each child's progress, grades and exam answers, and can turn on a weekly email report. Adults sign in with two steps: a WhatsApp code or an authenticator app.
 
 For teachers
 Teachers invited to IG Skool see the children in their classes, their progress and their exam results.
