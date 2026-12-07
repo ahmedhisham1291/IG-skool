@@ -52,6 +52,7 @@ export const main: Shot[] = [
   { name: '35-video-uploading', path: '/gallery/video-uploading' },
   { name: '36-video-not-set-up', path: '/gallery/video-not-configured' },
   { name: '37-privacy', path: '/privacy' },
+  { name: '38-admin-attachments', path: '/gallery/attachments-admin' },
 ];
 
 export const states: Shot[] = [
@@ -79,6 +80,7 @@ export const states: Shot[] = [
   { name: 'classes-teacher-empty', path: '/gallery/classes-teacher-empty' },
   { name: 'class-progress-empty', path: '/gallery/class-progress-empty' },
   { name: 'class-loading', path: '/gallery/class-loading' },
+  { name: 'attachments-admin-empty', path: '/gallery/attachments-admin-empty' },
   { name: 'class-not-found', path: '/gallery/class-not-found' },
   { name: 'attachments-empty', path: '/gallery/attachments-empty' },
   { name: 'class-progress-phone', path: '/gallery/class-progress', viewport: phone },

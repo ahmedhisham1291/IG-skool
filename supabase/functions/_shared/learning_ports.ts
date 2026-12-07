@@ -111,4 +111,15 @@ export interface LearningStore {
   getProgress(kidId: string, lessonId: string): Promise<Progress | null>;
   /** record_lesson_progress() in SQL: never lowers progress, sets completion once. */
   recordProgress(write: ProgressWrite): Promise<Progress>;
+
+  /** A lesson's notes; null when there is no such lesson. */
+  getLessonNotes(lessonId: string): Promise<string | null>;
+  /** Signed read links by path, for the files that exist; missing files are left out. */
+  signImages(
+    bucket: ImageBucket,
+    paths: string[],
+    expiresInS: number,
+  ): Promise<Map<string, string>>;
 }
+
+export type ImageBucket = 'question-images' | 'lesson-images';

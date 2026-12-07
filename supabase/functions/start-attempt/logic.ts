@@ -3,7 +3,13 @@
 // closed as expired first. Exams get a server deadline and count against max_attempts.
 import type { z } from 'zod';
 import { AppError } from '@ig-skool/shared';
-import { settleOverdue, toMarkedAnswer, toPublicQuestion, toSummary } from '../_shared/attempts.ts';
+import {
+  settleOverdue,
+  toMarkedAnswer,
+  toPublicQuestion,
+  toSummary,
+  withImageLinks,
+} from '../_shared/attempts.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import type {
   Assessment,
@@ -87,7 +93,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
       server_now: now.toISOString(),
       attempt_number: await learning.countAttempts(assessment.id, caller.id),
       max_attempts: assessment.kind === 'exam' ? assessment.max_attempts : null,
-      questions: questions.map(toPublicQuestion),
+      questions: await withImageLinks(learning, questions.map(toPublicQuestion), now),
       answered,
     };
   },

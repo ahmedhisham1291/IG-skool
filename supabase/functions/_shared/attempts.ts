@@ -7,10 +7,13 @@ import {
   type AttemptSummary,
   COMPLETION_WATCHED_PCT,
   EXAM_GRACE_S,
+  IMAGE_LINK_SECONDS,
+  QUESTION_IMAGES_BUCKET,
   type MarkedAnswer,
   type MarkFeedback,
   mark,
 } from '@ig-skool/shared';
+import type { Ctx } from './handler.ts';
 import type {
   Assessment,
   AssessmentQuestion,
@@ -61,7 +64,60 @@ export function toPublicQuestion(q: AssessmentQuestion): AttemptQuestion {
     marks: q.marks,
     calculator: q.calculator,
     image_path: q.image_path,
+    image_url: null,
+    image_expires_at: null,
   };
+}
+
+/**
+ * Signed links of IMAGE_LINK_SECONDS to the pictures of these questions (the caller has checked
+ * that they belong to an attempt it may see), keyed by question id.
+ */
+export async function questionImageLinks(
+  learning: LearningStore,
+  questions: Pick<AssessmentQuestion, 'question_id' | 'image_path'>[],
+): Promise<Map<string, string>> {
+  const paths = [...new Set(questions.flatMap((q) => (q.image_path ? [q.image_path] : [])))];
+  const signed = await learning.signImages(QUESTION_IMAGES_BUCKET, paths, IMAGE_LINK_SECONDS);
+  return new Map(
+    questions.flatMap((q) => {
+      const url = q.image_path ? signed.get(q.image_path) : undefined;
+      return url ? [[q.question_id, url] as const] : [];
+    }),
+  );
+}
+
+/** The questions with their picture links filled in. */
+export async function withImageLinks<Q extends AttemptQuestion>(
+  learning: LearningStore,
+  questions: Q[],
+  now: Date,
+): Promise<Q[]> {
+  const links = await questionImageLinks(learning, questions);
+  const expires = new Date(now.getTime() + IMAGE_LINK_SECONDS * 1000).toISOString();
+  return questions.map((q) => {
+    const url = links.get(q.question_id) ?? null;
+    return { ...q, image_url: url, image_expires_at: url ? expires : null };
+  });
+}
+
+/** Who may see an attempt: the kid, their parent, a teacher of the kid, and admins. */
+export async function maySeeAttempt(ctx: Ctx, attempt: Attempt): Promise<boolean> {
+  const { caller } = ctx;
+  switch (caller.role) {
+    case 'kid':
+      return attempt.kid_id === caller.id;
+    case 'parent': {
+      const kid = await ctx.store.getProfile(attempt.kid_id);
+      return kid?.role === 'kid' && kid.parent_id === caller.id;
+    }
+    case 'teacher':
+      return await ctx.learning.teachesKid(caller.id, attempt.kid_id);
+    case 'admin':
+      return true;
+    default:
+      return false;
+  }
 }
 
 export interface Marked {

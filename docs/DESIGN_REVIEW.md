@@ -70,9 +70,9 @@ The updated pictures of the changed screens are in `docs/screenshots/mobile/` an
 
 - Adding a child plays a success haptic, which `docs/DESIGN.md` keeps for correct answers and completed lessons. Left alone because W27 is rewriting that screen now; W27 should drop it.
 - The sign-in screens on the phone have no ink header with construction lines (the welcome screen has one). Left for W27, which redraws the sign-in.
-- Breadcrumb-style paths still use a middle dot on the web ("Mathematics · Mensuration" in back links, lesson pickers and the usage table); there it separates a path, not a list of facts. The audit log's data column also keeps dots: it is a raw summary for admins.
-- The web gallery's panel picture (`06-panel-admin.png`) still shows the old "Coming soon" placeholder page that no real route uses now.
-- The web Security page has no breadcrumb in the header, unlike the other pages, and its strength meter reads "too weak" before anything is typed.
+- Done in W23: paths on the web read "Mathematics › Mensuration" (`pathText`), and the audit log's data column joins its parts with commas.
+- Done in W23: the dead placeholder page is gone; `06-panel-admin.png` shows the content list.
+- Done in W23: the web Security page has a breadcrumb. Its strength meter still reads "too weak" before anything is typed (left for W28, which changes the Security screens).
 - On the phone, the grade arcs on the summary cards show "86" without a percent sign while the result screen shows "83%". Both read well; one form would be tidier.
 - The focus ring of a text field in the web export of the phone gallery is the browser's black outline; on a phone there is none. It shows only in the pictures.
 - Large text at 200% and VoiceOver or TalkBack were checked in code and tests, not on a real device. A human should walk the kid flow once with the largest text and a screen reader before launch (added to `docs/SETUP.md`).

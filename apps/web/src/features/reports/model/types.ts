@@ -20,10 +20,26 @@ export interface SectionUsage {
   avgExamPct: number | null;
 }
 
+export interface QuestionMiss {
+  questionId: string;
+  stemMd: string;
+  type: string;
+  /** "Area of a circle (exam), ..." */
+  whereUsed: string;
+  answers: number;
+  wrong: number;
+  wrongPct: number;
+}
+
 export interface Usage {
   summary: UsageSummary;
   sections: SectionUsage[];
+  misses: QuestionMiss[];
 }
+
+/** The reports that download as CSV. */
+export const CSV_REPORTS = ['usage', 'questions'] as const;
+export type CsvReport = (typeof CSV_REPORTS)[number];
 
 export type UsageState = { kind: 'ready'; usage: Usage } | { kind: 'loading' } | { kind: 'error' };
 

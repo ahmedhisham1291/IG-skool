@@ -13,6 +13,7 @@ export const PROGRESS_RPC = {
   kidAttempts: 'kid_attempt_history',
   kidsSummary: 'kids_progress_summary',
   classLessons: 'class_lesson_progress',
+  kidTimeSpent: 'kid_time_spent',
 } as const;
 
 /** Most rows one kid_attempt_history call returns; the function refuses more. */
@@ -141,6 +142,14 @@ export const kidSummaryRow = z.object({
   last_activity_at: timestamp.nullable(),
 });
 
+/** kid_time_spent: video watched and closed exam time, in seconds (W23). Quizzes are not timed. */
+export const kidTimeSpentRow = z.object({
+  video_s: count,
+  exam_s: count,
+  exams: count,
+});
+
+export type KidTimeSpentRow = z.infer<typeof kidTimeSpentRow>;
 export type KidProgressArgs = z.infer<typeof kidProgressArgs>;
 export type KidAttemptsArgs = z.infer<typeof kidAttemptsArgs>;
 export type KidsSummaryArgs = z.infer<typeof kidsSummaryArgs>;

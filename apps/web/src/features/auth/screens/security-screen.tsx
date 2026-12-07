@@ -133,7 +133,7 @@ function SecurityScreen({
 
   return (
     <>
-      <PageHeader title={t.title} description={t.description} />
+      <PageHeader eyebrow={t.crumb} title={t.title} description={t.description} />
       <Section title={t.password.title} body={t.password.body}>
         <ChangePasswordForm action={actions.changePassword} context={passwordContext} />
       </Section>

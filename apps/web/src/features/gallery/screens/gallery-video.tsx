@@ -3,7 +3,13 @@ import { PanelShell, allNavItems, navFor } from '@/features/panel';
 import { VideoPanel, type UploadState } from '@/features/video';
 import type { LessonVideoRow } from '@ig-skool/shared';
 import { strings } from '@/strings';
-import { mockContentChange, mockSaveLesson, mockSignOut } from '../api/mock-actions';
+import {
+  mockContentChange,
+  mockSaveLesson,
+  mockSignLessonImages,
+  mockSignOut,
+  mockUploadLessonImage,
+} from '../api/mock-actions';
 import { mockPlayback, mockStartUpload, mockVideoRow } from '../api/mock-admin-actions';
 import { MOCK_LESSON_ID, mockVideoReady } from '../model/mock-admin';
 import { mockLesson } from '../model/mock-content';
@@ -11,7 +17,12 @@ import { mockUsers } from '../model/mock-data';
 
 export type VideoState = 'none' | 'uploading' | 'ready' | 'not-configured';
 
-const lessonActions = { saveLesson: mockSaveLesson, remove: mockContentChange };
+const lessonActions = {
+  saveLesson: mockSaveLesson,
+  remove: mockContentChange,
+  uploadLessonImage: mockUploadLessonImage,
+  signLessonImages: mockSignLessonImages,
+};
 const videoActions = {
   refresh: mockVideoRow,
   startUpload: mockStartUpload,

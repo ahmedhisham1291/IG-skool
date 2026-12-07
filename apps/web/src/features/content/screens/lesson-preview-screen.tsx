@@ -4,11 +4,12 @@ import { ChevronLeft, Play, VideoOff } from 'lucide-react';
 import Link from 'next/link';
 import * as React from 'react';
 
-import { cn } from '@/lib/utils';
+import { cn, pathText } from '@/lib/utils';
 import { strings } from '@/strings';
-import { MathMarkdown } from '@/ui/math-markdown';
 import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
+import { NotesPreview } from '../components/notes-preview';
+import { useLessonPictures, type SignPictures } from '../hooks/use-lesson-pictures';
 import { contentPaths } from '../model/paths';
 import type { LessonDetail } from '../model/types';
 
@@ -20,8 +21,15 @@ type Tab = (typeof TABS)[number];
  * The lesson as a student sees it in the phone app (docs/DESIGN.md, "Layout": the video edge to
  * edge at the top, the title, then one segmented control). Read only.
  */
-function LessonPreviewScreen({ lesson }: { lesson: LessonDetail }) {
+function LessonPreviewScreen({
+  lesson,
+  signPictures,
+}: {
+  lesson: LessonDetail;
+  signPictures: SignPictures;
+}) {
   const [tab, setTab] = React.useState<Tab>('notes');
+  const pictures = useLessonPictures(lesson.id, lesson.notesMd, signPictures);
   const videoReady = lesson.video?.status === 'ready';
   const live = lesson.status === 'published' && lesson.parentsPublished;
 
@@ -66,7 +74,7 @@ function LessonPreviewScreen({ lesson }: { lesson: LessonDetail }) {
         <div className="flex flex-col gap-5 px-6 pt-6 pb-8">
           <div className="flex flex-col gap-2">
             <p className="text-text-muted type-caption">
-              {lesson.subject.title} · {lesson.section.title}
+              {pathText(lesson.subject.title, lesson.section.title)}
             </p>
             <h2 className="text-ink type-title">{lesson.title}</h2>
             {lesson.summary ? (
@@ -104,7 +112,12 @@ function LessonPreviewScreen({ lesson }: { lesson: LessonDetail }) {
             {tab !== 'notes' ? (
               <p className="text-text-muted type-body">{t.elsewhere}</p>
             ) : lesson.notesMd.trim() ? (
-              <MathMarkdown source={lesson.notesMd} className="type-body-lg" />
+              <NotesPreview
+                source={lesson.notesMd}
+                links={pictures.links}
+                missing={pictures.missing}
+                onBroken={pictures.refresh}
+              />
             ) : (
               <p className="text-text-muted type-body">{t.notesEmpty}</p>
             )}

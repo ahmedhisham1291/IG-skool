@@ -186,6 +186,8 @@ function GalleryScreen({ id }: { id: GalleryScreenId }) {
     case 'reports-usage':
     case 'reports-audit':
     case 'settings':
+    case 'attachments-admin':
+    case 'attachments-admin-empty':
       return <GalleryAdmin state={id} />;
     case 'video-none':
       return <GalleryVideo state="none" />;

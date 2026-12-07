@@ -1,4 +1,5 @@
 // The four parts under the lesson video: notes, quiz, exam and files.
+import { splitNotes, type ImageUrlResponse } from '@ig-skool/shared';
 import { FileText, ListChecks, Timer } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { formatMinutes, formatPercent } from '@/lib/format';
@@ -6,13 +7,23 @@ import { strings } from '@/strings';
 import { Arc, Button, EmptyState, MathView, Notice, Row, Text, space } from '@/ui';
 import { examStanding, type AssessmentInfo } from '../model/lesson';
 import type { OutlineLesson } from '../model/outline';
+import { LiveNotesPictures, NotesPictures, fixedLinks } from './NotesPictures';
 
 type Stats = Pick<
   OutlineLesson,
   'bestQuizPct' | 'quizAttemptsSubmitted' | 'bestExamPct' | 'examAttemptsUsed'
 > | null;
 
-export function NotesPanel({ notes }: { notes: string }) {
+export function NotesPanel({
+  lessonId,
+  notes,
+  pictures,
+}: {
+  lessonId: string;
+  notes: string;
+  /** Picture links already at hand (the gallery); otherwise image-url is asked. */
+  pictures?: ImageUrlResponse;
+}) {
   if (notes.trim() === '') {
     return (
       <EmptyState
@@ -20,6 +31,14 @@ export function NotesPanel({ notes }: { notes: string }) {
         title={strings.learn.noNotes.title}
         body={strings.learn.noNotes.body}
       />
+    );
+  }
+  const segments = splitNotes(notes);
+  if (segments.some((s) => s.t === 'image')) {
+    return pictures ? (
+      <NotesPictures segments={segments} links={fixedLinks(pictures)} />
+    ) : (
+      <LiveNotesPictures lessonId={lessonId} segments={segments} />
     );
   }
   return <MathView content={notes} testID="lesson-notes" />;

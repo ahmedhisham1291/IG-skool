@@ -5,6 +5,8 @@
 
 import { notFound, redirect } from 'next/navigation';
 
+import { MOCK_PICTURE_NAME, MOCK_PICTURE_URI } from '../model/mock-picture';
+
 import { env } from '@/lib/env';
 import { MOCK_IDS, mockPhoneEnrolment, mockTotpEnrolment } from '../model/mock-data';
 
@@ -92,4 +94,18 @@ export async function mockRemoveMethod(): Promise<{ ok: true; data: undefined }>
   guard();
   await pause();
   return { ok: true, data: undefined };
+}
+
+export async function mockUploadLessonImage() {
+  guard();
+  await pause();
+  return { ok: true as const, data: { name: MOCK_PICTURE_NAME, url: MOCK_PICTURE_URI } };
+}
+
+export async function mockSignLessonImages(input: { names: string[] }) {
+  guard();
+  return {
+    ok: true as const,
+    data: input.names.map((name) => ({ name, url: MOCK_PICTURE_URI })),
+  };
 }

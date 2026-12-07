@@ -6,6 +6,7 @@ import {
   AppError,
   attachmentAddResponse,
   attachmentOpenResponse,
+  attachmentRemoveResponse,
   attachmentUploadResponse,
   type Attachment,
   type AttachmentContentType,
@@ -74,6 +75,15 @@ export async function fetchOpenLink(attachmentId: string): Promise<string> {
     { parse: functionParser(attachmentOpenResponse, FUNCTION) },
   );
   return answer.url;
+}
+
+/** Removes an attachment: its author or an admin only (attachment-url checks again). */
+export async function removeAttachment(attachmentId: string): Promise<void> {
+  await callFunction(
+    FUNCTION,
+    { action: 'remove', attachment_id: attachmentId },
+    { parse: functionParser(attachmentRemoveResponse, FUNCTION) },
+  );
 }
 
 export async function addLink(scope: AttachScope, url: string, note: string): Promise<Attachment> {

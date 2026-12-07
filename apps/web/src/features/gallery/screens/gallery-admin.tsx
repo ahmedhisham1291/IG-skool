@@ -1,3 +1,4 @@
+import { AdminAttachmentsScreen, parseAdminFilters } from '@/features/attachments';
 import { PanelShell, allNavItems, navFor } from '@/features/panel';
 import { PeopleScreen, PersonScreen, parsePeopleFilters } from '@/features/people';
 import { AuditScreen, UsageScreen, parseAuditFilters } from '@/features/reports';
@@ -7,6 +8,7 @@ import { mockSignOut } from '../api/mock-actions';
 import { mockAdminAction, mockSaveSettings } from '../api/mock-admin-actions';
 import {
   MOCK_ADMIN_ID,
+  mockAdminAttachments,
   mockAudit,
   mockKidDetail,
   mockPeopleState,
@@ -24,7 +26,9 @@ export type AdminState =
   | 'person-teacher'
   | 'reports-usage'
   | 'reports-audit'
-  | 'settings';
+  | 'settings'
+  | 'attachments-admin'
+  | 'attachments-admin-empty';
 
 const peopleActions = {
   setDeactivated: mockAdminAction,
@@ -41,6 +45,8 @@ const ACTIVE: Record<AdminState, string> = {
   'reports-usage': '/admin/reports',
   'reports-audit': '/admin/reports',
   settings: '/admin/settings',
+  'attachments-admin': '/admin/attachments',
+  'attachments-admin-empty': '/admin/attachments',
 };
 
 function Body({ state }: { state: AdminState }) {
@@ -76,10 +82,26 @@ function Body({ state }: { state: AdminState }) {
       );
     case 'settings':
       return <SettingsScreen settings={mockSettings} save={mockSaveSettings} />;
+    case 'attachments-admin':
+      return (
+        <AdminAttachmentsScreen
+          state={{ kind: 'ready', page: mockAdminAttachments }}
+          remove={mockAdminAction}
+        />
+      );
+    case 'attachments-admin-empty': {
+      const filters = parseAdminFilters({ kid: mockAdminAttachments.kids[0]?.id });
+      return (
+        <AdminAttachmentsScreen
+          state={{ kind: 'ready', page: { ...mockAdminAttachments, filters, rows: [] } }}
+          remove={mockAdminAction}
+        />
+      );
+    }
   }
 }
 
-/** The admin's people, reports and settings pages inside the panel shell, with mock data. */
+/** The admin's people, reports, settings and attachments pages inside the panel shell, with mock data. */
 function GalleryAdmin({ state }: { state: AdminState }) {
   const items = navFor(allNavItems(strings.panel.nav), (href) => href.startsWith('/admin/'));
   return (

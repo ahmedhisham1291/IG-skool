@@ -13,12 +13,26 @@ import {
   samplePdf,
 } from '../model/samples';
 import { AddAttachmentView } from './AddAttachmentView';
-import { AttachmentsView } from './AttachmentsView';
+import { AttachmentsView, type RemoveProps } from './AttachmentsView';
 
 const noop = () => undefined;
 const g = 'Attachments';
 
-function list(state: ViewState<ListedAttachment[]>) {
+/** The teacher's own rows (the first two samples) can be removed. */
+function removal(asking: ListedAttachment | null): RemoveProps {
+  const own = new Set(sampleAttachments.slice(0, 2).map((a) => a.id));
+  return {
+    canRemove: (a) => own.has(a.id),
+    onAsk: noop,
+    asking,
+    onCancel: noop,
+    onConfirm: noop,
+    pending: false,
+    error: null,
+  };
+}
+
+function list(state: ViewState<ListedAttachment[]>, remove?: RemoveProps) {
   return (
     <Screen title={strings.teaching.kid.tabs.files} onBack={noop}>
       <AttachmentsView
@@ -27,6 +41,7 @@ function list(state: ViewState<ListedAttachment[]>) {
         openingId={null}
         onOpen={noop}
         onRetry={noop}
+        remove={remove}
         empty={{
           ...strings.attachments.empty.class,
           actionLabel: strings.attachments.add,
@@ -63,6 +78,19 @@ export const attachmentsGallery: GalleryEntry[] = [
     title: 'Files, list',
     group: g,
     render: () => list({ status: 'ready', data: sampleAttachments }),
+  },
+  {
+    id: 'files-teacher',
+    title: 'Files, the teacher can remove their own',
+    group: g,
+    render: () => list({ status: 'ready', data: sampleAttachments }, removal(null)),
+  },
+  {
+    id: 'files-remove',
+    title: 'Files, remove one',
+    group: g,
+    render: () =>
+      list({ status: 'ready', data: sampleAttachments }, removal(sampleAttachments[0] ?? null)),
   },
   {
     id: 'files-empty',

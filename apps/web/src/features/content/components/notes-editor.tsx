@@ -1,9 +1,12 @@
 'use client';
 
+import { IMAGE_ACCEPT } from '@ig-skool/shared';
+import { ImagePlus } from 'lucide-react';
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
+import { Button } from '@/ui/button';
 import { controlClass, FieldMessage, Label } from '@/ui/field';
 import { MathMarkdown } from '@/ui/math-markdown';
 
@@ -12,13 +15,30 @@ const t = strings.content;
 interface NotesEditorProps extends Omit<React.ComponentProps<'textarea'>, 'value'> {
   value: string;
   error?: string;
+  /** Draws the preview; plain Markdown with LaTeX when left out. */
+  renderPreview?: (source: string) => React.ReactNode;
+  /** Adds a picture to the notes. Without it there is no picture button. */
+  onAddPicture?: (file: File) => void;
+  addingPicture?: boolean;
+  /** A message about the last picture added, under the field. */
+  pictureMessage?: { text: string; error: boolean } | null;
 }
 
 /**
  * Notes in Markdown with LaTeX, and a live preview: side by side on wide screens, as Write and
  * Preview tabs on narrow ones.
  */
-function NotesEditor({ value, error, className, ...textarea }: NotesEditorProps) {
+function NotesEditor({
+  value,
+  error,
+  className,
+  renderPreview,
+  onAddPicture,
+  addingPicture = false,
+  pictureMessage,
+  ...textarea
+}: NotesEditorProps) {
+  const fileRef = React.useRef<HTMLInputElement>(null);
   const [tab, setTab] = React.useState<'write' | 'preview'>('write');
   // Typing stays fast on long notes: the preview may lag a frame behind.
   const preview = React.useDeferredValue(value);
@@ -37,9 +57,38 @@ function NotesEditor({ value, error, className, ...textarea }: NotesEditorProps)
     <div className={cn('flex flex-col gap-2', className)}>
       <div className="flex items-end justify-between gap-4">
         <Label htmlFor={id}>{t.forms.notes}</Label>
-        <span className="text-text-muted tabular-nums type-caption">
-          {t.editor.characters(value.length)}
-        </span>
+        <div className="flex items-center gap-4">
+          <span className="text-text-muted tabular-nums type-caption">
+            {t.editor.characters(value.length)}
+          </span>
+          {onAddPicture ? (
+            <>
+              <input
+                ref={fileRef}
+                type="file"
+                accept={IMAGE_ACCEPT}
+                className="sr-only"
+                tabIndex={-1}
+                aria-hidden
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  event.target.value = '';
+                  if (file) onAddPicture(file);
+                }}
+              />
+              <Button
+                type="button"
+                variant="secondary"
+                loading={addingPicture}
+                onClick={() => fileRef.current?.click()}
+                title={t.editor.pictureHint}
+              >
+                <ImagePlus strokeWidth={1.5} aria-hidden />
+                {addingPicture ? t.editor.addingPicture : t.editor.addPicture}
+              </Button>
+            </>
+          ) : null}
+        </div>
       </div>
       <div
         role="tablist"
@@ -88,14 +137,14 @@ function NotesEditor({ value, error, className, ...textarea }: NotesEditorProps)
           )}
         >
           {preview.trim() ? (
-            <MathMarkdown source={preview} />
+            (renderPreview?.(preview) ?? <MathMarkdown source={preview} />)
           ) : (
             <p className="text-text-muted type-body">{t.editor.previewEmpty}</p>
           )}
         </section>
       </div>
-      <FieldMessage id={messageId} error={Boolean(error)}>
-        {error ?? t.forms.notesHint}
+      <FieldMessage id={messageId} error={Boolean(error) || Boolean(pictureMessage?.error)}>
+        {error ?? pictureMessage?.text ?? t.forms.notesHint}
       </FieldMessage>
     </div>
   );

@@ -88,7 +88,7 @@ Since W28 the adults' second step runs in our own Edge Functions (docs/adr/0026-
    4. Web hosting: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (build time).
    5. Phone app: `EXPO_PUBLIC_TURNSTILE_SITE_KEY` and `EXPO_PUBLIC_WEB_URL` (the panel address; the app shows `<panel>/captcha` in a WebView). Both are needed, or the app sends no pass.
    Turn CAPTCHA on in Supabase only after the panel and an app build with the site key are live, or sign-in fails with "could not check that you are not a robot".
-7. Edge Functions import `packages/shared`, which lives outside `supabase/`. The local edge runtime cannot see it (the CI `e2e` job copies `packages/shared/src` to `supabase/functions/_vendor_shared` and points `deno.json` there for the run). Before the first deploy, check that `supabase functions deploy kid-sign-in` bundles it; if not, deploy the same way.
+7. Edge Functions import `packages/shared` through a copy under `supabase/functions/_vendor` that `pnpm functions:sync` makes (W23). Run it before `supabase functions serve` or `deploy`; see "Deploying the Edge Functions" below.
 8. Locally: `SUPABASE_AUTH_CAPTCHA_ENABLED=true TURNSTILE_SECRET_KEY=<secret> supabase start`, and put `TURNSTILE_SECRET_KEY` in `supabase/functions/.env`. Cloudflare's test keys (site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`) always pass; CI uses them.
 
 ## Kid sign-in by code (W27)
@@ -179,6 +179,20 @@ See `docs/SECURITY_REVIEW.md` for the full list before launch. The steps that ne
 3. Authentication, JWT Keys: use asymmetric signing keys (the default for new projects) and never publish the legacy JWT secret or the service role key.
 4. App integrity (later): to turn on App Attest and Play Integrity, enable App Attest for the bundle id in the Apple developer account and link a Google Cloud project to the app in the Play Console (App integrity). Then a work item adds `@expo/app-integrity` and server-side verification (docs/adr/0023).
 5. Run `pnpm audit` and read `docs/DATA_MAP.md` with whoever answers the store privacy questions.
+
+## Deploying the Edge Functions (W23)
+
+The functions import `packages/shared`. So that everything a function needs lies under `supabase/functions` (the folder the Supabase CLI mounts and uploads), `pnpm functions:sync` copies `packages/shared/src` to `supabase/functions/_vendor/shared` (git ignores the copy), and `supabase/functions/deno.json` maps `@ig-skool/shared` there; `supabase/config.jsonc` names that file as every function's import map. CI proves on every push that each function resolves inside the folder and bundles into one file (`pnpm functions:check`, the `functions` job).
+
+1. From the repository root: `pnpm install`, then `pnpm functions:sync`.
+2. `supabase link --project-ref <ref>` once, then `supabase functions deploy` (every function; the JWT settings come from `config.jsonc`), or one at a time: `supabase functions deploy <name>`.
+3. Run `pnpm functions:sync` again before every deploy, so the copy matches the package.
+4. The new `image-url` function (signed links to question pictures and pictures in lesson notes) needs no secret of its own.
+
+## Pictures, reorder, reports and attachments (W23)
+
+1. Apply the migrations: they add the private `lesson-images` bucket (PNG, JPEG or WebP up to 2 MB), `reorder_content()` and `admin_question_misses()`. Nothing to set by hand.
+2. The panel shows pictures through signed Supabase Storage links, which the panel's Content-Security-Policy already allows (`img-src` names the Supabase origin).
 
 ## Repository settings (optional)
 

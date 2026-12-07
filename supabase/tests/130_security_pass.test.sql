@@ -28,7 +28,7 @@ select set_eq(
     'in_class(class uuid)', 'can_see_kid(kid uuid)', 'can_see_attempt(attempt uuid)',
     'lesson_is_live(lesson uuid)', 'assert_can_see_kid(p_kid uuid)',
     'kid_lesson_progress(p_kid uuid, p_subject uuid)', 'kid_section_progress(p_kid uuid, p_subject uuid)',
-    'kid_subject_progress(p_kid uuid)',
+    'kid_subject_progress(p_kid uuid)', 'kid_time_spent(p_kid uuid)',
     'kid_attempt_history(p_kid uuid, p_lesson uuid, p_limit integer, p_before timestamp with time zone)',
     'class_lesson_progress(p_class uuid)', 'kids_progress_summary(p_class uuid, p_subject uuid)',
     'assert_strong_user()', 'unread_notification_count()', 'unregister_push_token(p_token text)',
@@ -41,7 +41,8 @@ select set_eq(
     'can_add_attachment(p_lesson uuid, p_class uuid, p_kid uuid)',
     'can_read_attachment(p_lesson uuid, p_class uuid, p_kid uuid, p_created_by uuid)',
     'can_remove_attachment(p_created_by uuid)', 'admin_find_kids(p_query text)', 'require_admin()',
-    'admin_section_usage()', 'admin_usage_summary()',
+    'admin_section_usage()', 'admin_usage_summary()', 'admin_question_misses(p_limit integer)',
+    'reorder_content(p_kind text, p_ids uuid[], p_parent uuid)',
     'admin_people(p_search text, p_role app_role, p_id uuid, p_parent uuid, p_limit integer, p_offset integer)',
     'admin_set_deactivated(p_user uuid, p_deactivated boolean)'
   ],

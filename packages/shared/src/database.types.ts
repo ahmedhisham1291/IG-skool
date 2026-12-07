@@ -2171,6 +2171,18 @@ export type Database = {
           username: string;
         }[];
       };
+      admin_question_misses: {
+        Args: { p_limit?: number };
+        Returns: {
+          answers: number;
+          question_id: string;
+          stem_md: string;
+          type: string;
+          where_used: string;
+          wrong: number;
+          wrong_pct: number;
+        }[];
+      };
       admin_section_usage: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -2420,6 +2432,14 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      kid_time_spent: {
+        Args: { p_kid: string };
+        Returns: {
+          exam_s: number;
+          exams: number;
+          video_s: number;
+        }[];
+      };
       kids_progress_summary: {
         Args: { p_class?: string; p_subject?: string };
         Returns: {
@@ -2506,6 +2526,10 @@ export type Database = {
       };
       release_rate_limit: { Args: { p_key: string; p_window_s: number }; Returns: undefined };
       remove_second_step: { Args: { p_method: string; p_user: string }; Returns: boolean };
+      reorder_content: {
+        Args: { p_ids: string[]; p_kind: string; p_parent?: string };
+        Returns: number;
+      };
       require_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
       restore_kid_code: { Args: { p_code: string }; Returns: undefined };
       revoke_sessions: { Args: { p_keep?: string; p_user: string }; Returns: number };

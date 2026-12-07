@@ -48,6 +48,11 @@ export const strings = {
       body: 'Something went wrong on our side. Try again in a moment.',
       retry: 'Retry',
     },
+    picture: {
+      label: (description: string) => (description ? `Picture: ${description}` : 'Picture'),
+      failed: 'This picture did not load.',
+      retry: 'Load the picture again',
+    },
   },
   boundary: {
     title: 'Something went wrong',
@@ -228,6 +233,7 @@ export const strings = {
     kidSignOutBody: "You'll need a new code from your parent to sign in again.",
   },
   assessments: {
+    pictureOf: (n: number) => `The picture for question ${n}`,
     close: 'Close',
     questionOf: (n: number, total: number) => `Question ${n} of ${total}`,
     /** "2 marks, no calculator": plain words, not a chain of middle dots. */
@@ -480,7 +486,7 @@ export const strings = {
       add: 'Add a child',
       stats: {
         children: 'Children',
-        lessons: 'Lessons done',
+        lessons: 'Completed',
         average: 'Average',
       },
       empty: {
@@ -503,6 +509,19 @@ export const strings = {
       today: 'Active today',
       yesterday: 'Active yesterday',
       on: (day: string) => `Last active ${day}`,
+    },
+    timeSpent: {
+      label: 'Time spent',
+      none: 'No time yet',
+      failed: 'Time spent did not load.',
+      lessThanMinute: 'Under a minute',
+      minutes: (m: number) => `${m} min`,
+      hours: (h: number, m: number) => (m === 0 ? `${h} h` : `${h} h ${m} min`),
+      /** "Video 1 h 10 min, 2 exams 25 min." */
+      detail: (video: string, exams: number, examTime: string) =>
+        exams === 0
+          ? `Video ${video}. Quizzes are not timed.`
+          : `Video ${video}, ${exams === 1 ? '1 exam' : `${exams} exams`} ${examTime}. Quizzes are not timed.`,
     },
     list: {
       title: 'Children',
@@ -732,6 +751,14 @@ export const strings = {
     hint: { file: 'Opens in the viewer', link: 'Opens in your browser' },
     opening: 'Opening…',
     openFailed: 'This file did not open. Try again.',
+    remove: {
+      label: (name: string) => `Remove ${name}`,
+      title: (name: string) => `Remove ${name}?`,
+      body: 'Students no longer see it. A file is deleted for good.',
+      confirm: 'Remove',
+      keep: 'Keep it',
+      done: 'Removed',
+    },
     add: 'Add a file',
     empty: {
       kid: {

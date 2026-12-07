@@ -1,6 +1,6 @@
 // One lesson: the video edge to edge at the top, the title, where the lesson stands, then one
 // segmented control for Notes, Quiz, Exam and Files.
-import { isAppError } from '@ig-skool/shared';
+import { isAppError, type ImageUrlResponse } from '@ig-skool/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SearchX } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
@@ -47,6 +47,8 @@ export interface LessonViewProps {
   onRetry: () => void;
   onStartQuiz: (assessmentId: string) => void;
   onStartExam: (assessmentId: string) => void;
+  /** Links to the pictures in the notes, when already at hand (the gallery). */
+  notePictures?: ImageUrlResponse;
   /** The Files tab: the lesson's attachments. Without it (switched off) the tab is not shown. */
   files?: ReactNode;
 }
@@ -77,7 +79,9 @@ function LessonBody(props: LessonViewProps & { lesson: LessonDetail }) {
         onChange={onTab}
         accessibilityLabel={strings.learn.tabsLabel}
       />
-      {tab === 'notes' ? <NotesPanel notes={lesson.notesMd} /> : null}
+      {tab === 'notes' ? (
+        <NotesPanel lessonId={lesson.id} notes={lesson.notesMd} pictures={props.notePictures} />
+      ) : null}
       {tab === 'quiz' ? (
         <QuizPanel quiz={lesson.quiz} stats={stats} onStart={props.onStartQuiz} />
       ) : null}

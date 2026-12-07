@@ -25,6 +25,8 @@ const BY_CODE: Record<string, ContentFailure> = {
   '23514': 'bad_request',
   '23503': 'not_found',
   '22P02': 'bad_request',
+  '22023': 'bad_request',
+  PT409: 'conflict',
   '42501': 'forbidden',
   PGRST116: 'not_found',
   PGRST301: 'unauthenticated',

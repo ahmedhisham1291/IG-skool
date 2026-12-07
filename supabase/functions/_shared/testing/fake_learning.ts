@@ -1,6 +1,7 @@
 // In-memory LearningStore for the Deno tests: a live lesson with a 600-second video, a quiz of
 // two questions and an exam of three; a draft lesson with its own quiz; teacher teaches kid1.
 import type {
+  ImageBucket,
   Assessment,
   AssessmentQuestion,
   Attempt,
@@ -24,6 +25,11 @@ export const LEARN = {
   qMcq: '50000000-0000-4000-8000-000000000021',
   qNum: '50000000-0000-4000-8000-000000000022',
   qExact: '50000000-0000-4000-8000-000000000023',
+  /** The pictures of qNum (in the quiz and the exam) and qExact (in the exam only). */
+  imgNum: '5a000000-0000-4000-8000-000000000022.png',
+  imgExact: '5a000000-0000-4000-8000-000000000023.jpg',
+  /** A picture in lesson1's notes. */
+  imgNote: '5b000000-0000-4000-8000-000000000001.webp',
 } as const;
 
 const OPTIONS = [
@@ -46,7 +52,7 @@ const QUESTIONS: Record<string, Omit<AssessmentQuestion, 'position' | 'marks'>> 
     stem_md: 'Write $2/5$ as a decimal.',
     options: null,
     calculator: true,
-    image_path: null,
+    image_path: '5a000000-0000-4000-8000-000000000022.png',
   },
   [LEARN.qExact]: {
     question_id: LEARN.qExact,
@@ -54,7 +60,7 @@ const QUESTIONS: Record<string, Omit<AssessmentQuestion, 'position' | 'marks'>> 
     stem_md: 'Area of a circle of radius 5, in terms of $\\pi$.',
     options: null,
     calculator: false,
-    image_path: null,
+    image_path: '5a000000-0000-4000-8000-000000000023.jpg',
   },
 };
 
@@ -127,6 +133,18 @@ export class FakeLearning implements LearningStore {
   attempts: Attempt[] = [];
   answers: StoredAnswer[] = [];
   progress = new Map<string, Progress>();
+  notes = new Map<string, string>([
+    [LEARN.lesson1, `Look:\n![A triangle](lesson-image:${LEARN.imgNote})\nDone.`],
+    [LEARN.lesson2, 'Draft notes.'],
+  ]);
+  /** Files in storage, as `<bucket>/<path>`. */
+  files = new Set<string>([
+    `question-images/${LEARN.imgNum}`,
+    `question-images/${LEARN.imgExact}`,
+    `lesson-images/${LEARN.lesson1}/${LEARN.imgNote}`,
+  ]);
+  /** Every signing asked for, to check the expiry asked. */
+  signed: { bucket: ImageBucket; paths: string[]; expiresInS: number }[] = [];
 
   constructor(private readonly now: () => Date) {}
 
@@ -251,5 +269,19 @@ export class FakeLearning implements LearningStore {
     };
     this.progress.set(key, row);
     return Promise.resolve({ ...row });
+  }
+
+  getLessonNotes(lessonId: string) {
+    return Promise.resolve(this.notes.get(lessonId) ?? null);
+  }
+  signImages(bucket: ImageBucket, paths: string[], expiresInS: number) {
+    this.signed.push({ bucket, paths, expiresInS });
+    return Promise.resolve(
+      new Map(
+        paths
+          .filter((p) => this.files.has(`${bucket}/${p}`))
+          .map((p) => [p, `https://storage.test/${bucket}/${p}?expires=${expiresInS}`]),
+      ),
+    );
   }
 }

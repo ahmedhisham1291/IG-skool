@@ -6,8 +6,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
+import { IMAGE_MAX_BYTES } from '@ig-skool/shared';
 
-import { cn } from '@/lib/utils';
+import { cn, pathText } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { controlClass, Field, TextField } from '@/ui/field';
@@ -17,6 +18,9 @@ import { useToast } from '@/ui/toast';
 import { DeleteDialog } from '../components/delete-dialog';
 import { LocalTime } from '@/ui/local-time';
 import { NotesEditor } from '../components/notes-editor';
+import { NotesPreview } from '../components/notes-preview';
+import { useLessonPictures } from '../hooks/use-lesson-pictures';
+import { appendPicture } from '../model/pictures';
 import { StatusBadge } from '../components/status-badge';
 import { useContentAction } from '../hooks/use-content-action';
 import { contentPaths } from '../model/paths';
@@ -34,7 +38,7 @@ function savedToast(from: LessonStatus, to: LessonStatus): string {
 
 interface LessonEditorScreenProps {
   lesson: LessonDetail;
-  actions: Pick<ContentActions, 'saveLesson' | 'remove'>;
+  actions: Pick<ContentActions, 'saveLesson' | 'remove' | 'uploadLessonImage' | 'signLessonImages'>;
   /**
    * The video panel. W07 passes its upload panel here; until then the route passes the
    * read-only VideoStatus.
@@ -62,6 +66,34 @@ function LessonEditorScreen({ lesson, actions, videoPanel }: LessonEditorScreenP
   const remove = useContentAction(actions.remove, { success: t.toasts.deleted });
   const [target, setTarget] = React.useState<LessonStatus>(status);
   const toast = useToast();
+  const pictures = useLessonPictures(lesson.id, notes, actions.signLessonImages);
+  const [addingPicture, setAddingPicture] = React.useState(false);
+  const [pictureMessage, setPictureMessage] = React.useState<{
+    text: string;
+    error: boolean;
+  } | null>(null);
+
+  const addPicture = async (file: File) => {
+    if (file.size > IMAGE_MAX_BYTES) {
+      setPictureMessage({ text: t.editor.pictureFailed, error: true });
+      return;
+    }
+    setAddingPicture(true);
+    const body = new FormData();
+    body.set('lessonId', lesson.id);
+    body.set('file', file);
+    const result = await actions.uploadLessonImage(body).catch(() => null);
+    setAddingPicture(false);
+    if (!result?.ok) {
+      setPictureMessage({ text: t.editor.pictureFailed, error: true });
+      return;
+    }
+    pictures.add(result.data.name, result.data.url);
+    form.setValue('notesMd', appendPicture(form.getValues('notesMd'), result.data.name), {
+      shouldDirty: true,
+    });
+    setPictureMessage({ text: t.editor.pictureAdded, error: false });
+  };
 
   // Typed notes are not lost by closing the tab.
   React.useEffect(() => {
@@ -93,7 +125,7 @@ function LessonEditorScreen({ lesson, actions, videoPanel }: LessonEditorScreenP
             className="inline-flex min-h-11 items-center gap-1 text-sky-deep hover:underline hover:underline-offset-4"
           >
             <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
-            {lesson.subject.title} · {lesson.section.title}
+            {pathText(lesson.subject.title, lesson.section.title)}
           </Link>
         }
         title={lesson.title}
@@ -169,6 +201,17 @@ function LessonEditorScreen({ lesson, actions, videoPanel }: LessonEditorScreenP
           <NotesEditor
             value={notes}
             error={errors.notesMd?.message}
+            onAddPicture={(file) => void addPicture(file)}
+            addingPicture={addingPicture}
+            pictureMessage={pictureMessage}
+            renderPreview={(source) => (
+              <NotesPreview
+                source={source}
+                links={pictures.links}
+                missing={pictures.missing}
+                onBroken={pictures.refresh}
+              />
+            )}
             form={FORM_ID}
             {...form.register('notesMd')}
           />

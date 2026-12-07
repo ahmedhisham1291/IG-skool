@@ -4,30 +4,18 @@
 // closed; an exam past its deadline and grace is closed as expired first.
 import type { z } from 'zod';
 import { AppError } from '@ig-skool/shared';
-import { correctChoice, settleOverdue, toPublicQuestion, toSummary } from '../_shared/attempts.ts';
-import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
-import type { Attempt } from '../_shared/learning_ports.ts';
+import {
+  correctChoice,
+  maySeeAttempt,
+  settleOverdue,
+  toPublicQuestion,
+  toSummary,
+  withImageLinks,
+} from '../_shared/attempts.ts';
+import type { FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
 
 type Output = z.infer<typeof output>;
-
-async function maySee(ctx: Ctx, attempt: Attempt): Promise<boolean> {
-  const { caller } = ctx;
-  switch (caller.role) {
-    case 'kid':
-      return attempt.kid_id === caller.id;
-    case 'parent': {
-      const kid = await ctx.store.getProfile(attempt.kid_id);
-      return kid?.role === 'kid' && kid.parent_id === caller.id;
-    }
-    case 'teacher':
-      return await ctx.learning.teachesKid(caller.id, attempt.kid_id);
-    case 'admin':
-      return true;
-    default:
-      return false;
-  }
-}
 
 export const spec: FunctionSpec<typeof input, Output> = {
   name: 'get-attempt-review',
@@ -40,7 +28,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
   async run(ctx, body) {
     const { learning } = ctx;
     const found = await learning.getAttempt(body.attempt_id);
-    if (!found || !(await maySee(ctx, found))) throw new AppError('not_found');
+    if (!found || !(await maySeeAttempt(ctx, found))) throw new AppError('not_found');
     const assessment = await learning.getAssessment(found.assessment_id);
     if (!assessment) throw new AppError('not_found');
     const attempt = await settleOverdue(learning, found, ctx.now());
@@ -66,6 +54,10 @@ export const spec: FunctionSpec<typeof input, Output> = {
         solution_md: key.solution_md,
       };
     });
-    return { attempt: toSummary(attempt, assessment), kid_id: attempt.kid_id, questions: reviewed };
+    return {
+      attempt: toSummary(attempt, assessment),
+      kid_id: attempt.kid_id,
+      questions: await withImageLinks(learning, reviewed, ctx.now()),
+    };
   },
 };

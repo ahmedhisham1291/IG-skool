@@ -75,4 +75,10 @@ export interface ContentActions {
   reorder: (input: ReorderInput) => Promise<ContentResult>;
   saveLesson: (input: SaveLessonInput) => Promise<ContentResult<{ updatedAt: string }>>;
   remove: (input: RemoveInput) => Promise<ContentResult>;
+  /** A picture for a lesson's notes: FormData with `lessonId` and `file`. */
+  uploadLessonImage: (form: FormData) => Promise<ContentResult<{ name: string; url: string }>>;
+  signLessonImages: (input: {
+    lessonId: string;
+    names: string[];
+  }) => Promise<ContentResult<Array<{ name: string; url: string }>>>;
 }

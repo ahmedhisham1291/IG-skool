@@ -4,19 +4,11 @@
 // admin, parses its input again, and writes through RLS with the caller's session; database
 // triggers record every change in audit_log (docs/adr/0012).
 
-import { isAppError } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
 
-import { getCurrentStaff } from '@/features/access';
-import { createSupabaseServerClient, type ServerSupabase } from '@/lib/supabase/server';
-import { nextPosition, positionUpdates, sameMembers } from '../model/order';
-import {
-  done,
-  failed,
-  failureFrom,
-  type ContentFailure,
-  type ContentResult,
-} from '../model/result';
+import type { ServerSupabase } from '@/lib/supabase/server';
+import { nextPosition } from '../model/order';
+import { done, failed, failureFrom, type ContentResult } from '../model/result';
 import {
   createSchema,
   publishSchema,
@@ -32,20 +24,9 @@ import {
   type SaveLessonInput,
 } from '../model/schemas';
 
+import { editorSession } from './session';
+
 const CONTENT_PATH = '/admin/content';
-
-type Session = { ok: true; supabase: ServerSupabase } | { ok: false; failure: ContentFailure };
-
-/** An editor's or admin's Supabase client, or a refusal. */
-async function editorSession(): Promise<Session> {
-  try {
-    const staff = await getCurrentStaff();
-    if (!staff || (staff.role !== 'editor' && staff.role !== 'admin')) return failed('forbidden');
-    return { ok: true, supabase: await createSupabaseServerClient() };
-  } catch (error) {
-    return failed(isAppError(error) ? error.code : 'internal');
-  }
-}
 
 function refreshContent() {
   revalidatePath(CONTENT_PATH, 'layout');
@@ -148,38 +129,23 @@ export async function setPublished(input: PublishInput): Promise<ContentResult> 
   return done(undefined);
 }
 
-/** Store a new order. The ids must be exactly the rows of that list, each once. */
+/**
+ * Store a new order in one transaction (reorder_content in SQL): every position or none. The ids
+ * must be exactly the rows of that list, each once; a list that changed meanwhile is a conflict.
+ */
 export async function reorderContent(input: ReorderInput): Promise<ContentResult> {
   const parsed = reorderSchema.safeParse(input);
   if (!parsed.success) return failed('bad_request');
   const session = await editorSession();
   if (!session.ok) return session;
-  const { supabase } = session;
   const value = parsed.data;
 
-  const table =
-    value.kind === 'subject' ? 'subjects' : value.kind === 'section' ? 'sections' : 'lessons';
-  const current =
-    value.kind === 'subject'
-      ? await supabase.from('subjects').select('id, position')
-      : value.kind === 'section'
-        ? await supabase.from('sections').select('id, position').eq('subject_id', value.parentId)
-        : await supabase.from('lessons').select('id, position').eq('section_id', value.parentId);
-  if (current.error) return failed(failureFrom(current.error));
-  const rows = current.data;
-  if (
-    !sameMembers(
-      value.ids,
-      rows.map((row) => row.id),
-    )
-  )
-    return failed('conflict');
-
-  const updates = positionUpdates(value.ids, new Map(rows.map((row) => [row.id, row.position])));
-  for (const { id, position } of updates) {
-    const { error } = await supabase.from(table).update({ position }).eq('id', id);
-    if (error) return failed(failureFrom(error));
-  }
+  const { error } = await session.supabase.rpc('reorder_content', {
+    p_kind: value.kind,
+    p_ids: value.ids,
+    ...(value.kind === 'subject' ? {} : { p_parent: value.parentId }),
+  });
+  if (error) return failed(failureFrom(error));
   refreshContent();
   return done(undefined);
 }

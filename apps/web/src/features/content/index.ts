@@ -10,6 +10,7 @@ export {
   saveLesson,
   setPublished,
 } from './api/actions';
+export { signLessonImages, uploadLessonImage } from './api/images';
 export { getLesson, getSubjectTree, listSubjects } from './api/queries';
 export { VideoStatus } from './components/video-status';
 export { contentPaths } from './model/paths';

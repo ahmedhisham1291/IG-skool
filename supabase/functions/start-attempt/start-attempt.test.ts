@@ -156,3 +156,13 @@ Deno.test('start-attempt: refuses a bad assessment id', async () => {
   const res = await call(spec, env, KID1, { assessment_id: 'quiz1' });
   assert.equal(res.body.error?.code, 'bad_request');
 });
+
+Deno.test('start-attempt: pictures come as signed links of 10 minutes', async () => {
+  const env = setup();
+  const data = startAttemptResponse.parse(await start(env, LEARN.quiz1));
+  const [mcq, num] = data.questions;
+  assert.deepEqual([mcq?.image_url, mcq?.image_expires_at], [null, null]);
+  assert.ok(num?.image_url?.includes(LEARN.imgNum));
+  assert.equal(new Date(num?.image_expires_at ?? 0).getTime() - env.world.clock.getTime(), 600_000);
+  assert.deepEqual(env.learning.signed[0]?.bucket, 'question-images');
+});

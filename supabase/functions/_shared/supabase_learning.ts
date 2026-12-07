@@ -1,6 +1,7 @@
 // The real LearningStore on supabase-js with the service role.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type {
+  ImageBucket,
   Assessment,
   AssessmentQuestion,
   Attempt,
@@ -236,5 +237,26 @@ export class SupabaseLearningStore implements LearningStore {
       p_completed_at: write.completed_at ?? null,
     });
     return toProgress(check(res, 'record_lesson_progress') as Record<string, unknown>);
+  }
+
+  async getLessonNotes(lessonId: string): Promise<string | null> {
+    const res = await this.db.from('lessons').select('notes_md').eq('id', lessonId).maybeSingle();
+    const row = check(res, 'lessons.notes') as { notes_md: string | null } | null;
+    return row ? (row.notes_md ?? '') : null;
+  }
+
+  async signImages(
+    bucket: ImageBucket,
+    paths: string[],
+    expiresInS: number,
+  ): Promise<Map<string, string>> {
+    if (paths.length === 0) return new Map();
+    const res = await this.db.storage.from(bucket).createSignedUrls(paths, expiresInS);
+    if (res.error) throw new Error(`${bucket}.sign: failed`);
+    return new Map(
+      (res.data ?? []).flatMap((r) =>
+        r.path && r.signedUrl && !r.error ? [[r.path, r.signedUrl] as const] : [],
+      ),
+    );
   }
 }

@@ -17,6 +17,7 @@ import {
 } from '@/ui';
 import { ReviewItem } from '../components/ReviewItem';
 import { useAttemptReview } from '../hooks/useAttempts';
+import { QuestionImagesProvider } from '../hooks/useQuestionImages';
 import { leave } from '../hooks/useLeave';
 import { filterReview, type ReviewFilter } from '../model/results';
 import type { ReviewQuestion } from '../model/types';
@@ -107,13 +108,15 @@ export function ReviewScreen({
   }
   if (!review.data) return <ReviewLoading onBack={onBack} />;
   return (
-    <ReviewView
-      title={review.data.attempt.title}
-      questions={review.data.questions}
-      filter={filter}
-      onFilter={setFilter}
-      onBack={onBack}
-    />
+    <QuestionImagesProvider attemptId={attemptId} questions={review.data.questions}>
+      <ReviewView
+        title={review.data.attempt.title}
+        questions={review.data.questions}
+        filter={filter}
+        onFilter={setFilter}
+        onBack={onBack}
+      />
+    </QuestionImagesProvider>
   );
 }
 

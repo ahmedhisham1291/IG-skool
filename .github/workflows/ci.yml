@@ -252,13 +252,11 @@ jobs:
         run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - name: Start the local Supabase stack
         run: supabase start -x studio,imgproxy,logflare,vector,supavisor,realtime,postgres-meta,edge-runtime
-      # The functions import packages/shared from outside supabase/, which the local edge
-      # runtime container cannot see: copy it next to the functions for this run only.
+      # The functions import packages/shared through the copy under supabase/functions/_vendor
+      # (W23), so the local edge runtime sees all their code, as a deploy does.
       - name: Serve the Edge Functions
         run: |
-          cp -r packages/shared/src supabase/functions/_vendor_shared
-          sed -i 's#"../../packages/shared/src/index.ts"#"./_vendor_shared/index.ts"#' supabase/functions/deno.json
-          grep -q '_vendor_shared' supabase/functions/deno.json
+          node tooling/functions-deploy/sync.mjs
           touch supabase/functions/.env
           nohup supabase functions serve --env-file supabase/functions/.env > "$RUNNER_TEMP/functions.log" 2>&1 &
           for i in $(seq 1 60); do
@@ -313,15 +311,21 @@ jobs:
         with:
           deno-version: v2.x
           cache: true
+      - name: Copy packages/shared next to the functions
+        run: node ../../tooling/functions-deploy/sync.mjs
       - run: deno lint --permit-no-files
       - run: deno test --permit-no-files --allow-all --coverage="$RUNNER_TEMP/deno-coverage"
       - name: Coverage summary
         if: always()
         run: |
           deno coverage "$RUNNER_TEMP/deno-coverage" --lcov --output="$RUNNER_TEMP/functions.lcov" \
-            --include='supabase/functions/' --exclude='(_shared/testing/|\.test\.ts$|_test\.ts$)'
+            --include='supabase/functions/' --exclude='(_vendor/|_shared/testing/|\.test\.ts$|_test\.ts$)'
           node ../../tooling/coverage-summary.mjs "supabase/functions=$RUNNER_TEMP/functions.lcov" \
             >> "$GITHUB_STEP_SUMMARY"
+      # Every function resolves inside supabase/functions and bundles into one file, as
+      # `supabase functions deploy` needs (docs/SETUP.md, "Deploying the Edge Functions").
+      - name: Every function bundles for deployment
+        run: node ../../tooling/functions-deploy/check.mjs
 
   secrets:
     name: secrets

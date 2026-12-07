@@ -495,20 +495,44 @@
     // },
   },
 
-  // Per-function settings. mux-webhook is called by Mux, which signs its requests instead of
-  // sending a user's JWT; the function verifies that signature itself. The scheduled functions
-  // take the cron secret instead (functions/_shared/scheduled.ts). kid-sign-in is called with
-  // the publishable key and no session (the code is the key); it checks Turnstile itself.
+  // Per-function settings. Every function reads functions/deno.json, which maps @ig-skool/shared
+  // to the copy that `pnpm functions:sync` makes under functions/_vendor, so serve and deploy see
+  // all the code under supabase/functions (docs/SETUP.md, "Deploying the Edge Functions").
+  // mux-webhook is called by Mux, which signs its requests instead of sending a user's JWT; the
+  // function verifies that signature itself. The scheduled functions take the cron secret
+  // instead (functions/_shared/scheduled.ts).
   "functions": {
-    "kid-sign-in": { "verify_jwt": false },
-    "mux-webhook": {
-      "verify_jwt": false
-    },
-    "send-notification": { "verify_jwt": false },
-    "weekly-report": { "verify_jwt": false },
-    "storage-cleanup": { "verify_jwt": false },
+    "answer-question": { "import_map": "./functions/deno.json" },
+    "attachment-url": { "import_map": "./functions/deno.json" },
+    "create-kid": { "import_map": "./functions/deno.json" },
+    "delete-family": { "import_map": "./functions/deno.json" },
+    "delete-kid": { "import_map": "./functions/deno.json" },
+    "device-code": { "import_map": "./functions/deno.json" },
+    "get-attempt-review": { "import_map": "./functions/deno.json" },
     // health is called by an uptime monitor without a session (functions/health/logic.ts).
-    "health": { "verify_jwt": false },
+    "health": { "import_map": "./functions/deno.json", "verify_jwt": false },
+    "image-url": { "import_map": "./functions/deno.json" },
+    "invite-teacher": { "import_map": "./functions/deno.json" },
+    // kid-sign-in is called with the publishable key and no session (the code is the key);
+    // it checks Turnstile itself.
+    "kid-sign-in": { "import_map": "./functions/deno.json", "verify_jwt": false },
+    "kid-sign-out": { "import_map": "./functions/deno.json" },
+    "mux-upload-url": { "import_map": "./functions/deno.json" },
+    "mux-webhook": { "import_map": "./functions/deno.json", "verify_jwt": false },
+    "playback-token": { "import_map": "./functions/deno.json" },
+    "reset-two-step": { "import_map": "./functions/deno.json" },
+    "save-progress": { "import_map": "./functions/deno.json" },
+    "send-notification": { "import_map": "./functions/deno.json", "verify_jwt": false },
+    "set-role": { "import_map": "./functions/deno.json" },
+    "start-attempt": { "import_map": "./functions/deno.json" },
+    "storage-cleanup": { "import_map": "./functions/deno.json", "verify_jwt": false },
+    "submit-attempt": { "import_map": "./functions/deno.json" },
+    "two-step-app": { "import_map": "./functions/deno.json" },
+    "two-step-state": { "import_map": "./functions/deno.json" },
+    "two-step-verify": { "import_map": "./functions/deno.json" },
+    "two-step-whatsapp": { "import_map": "./functions/deno.json" },
+    "update-kid": { "import_map": "./functions/deno.json" },
+    "weekly-report": { "import_map": "./functions/deno.json", "verify_jwt": false },
   },
 
   "analytics": {

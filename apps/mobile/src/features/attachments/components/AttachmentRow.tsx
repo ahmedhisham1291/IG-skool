@@ -5,6 +5,7 @@ import {
   FileText,
   Image as ImageIcon,
   Link2,
+  Trash2,
 } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { formatDay } from '@/lib/format';
@@ -21,6 +22,8 @@ export interface AttachmentRowProps {
   showLesson: boolean;
   opening: boolean;
   onOpen: (attachment: ListedAttachment) => void;
+  /** Given for rows the caller may remove (their own): a remove button beside the row. */
+  onRemove?: (attachment: ListedAttachment) => void;
   last: boolean;
 }
 
@@ -39,6 +42,7 @@ export function AttachmentRow({
   showLesson,
   opening,
   onOpen,
+  onRemove,
   last,
 }: AttachmentRowProps) {
   const words = strings.attachments;
@@ -47,47 +51,65 @@ export function AttachmentRow({
   const meta = attachmentMeta(attachment, showLesson);
   const note = attachment.note.trim();
   return (
-    <Pressable
-      onPress={() => onOpen(attachment)}
-      disabled={opening}
-      accessibilityRole={look === 'link' ? 'link' : 'button'}
-      accessibilityLabel={[title, ...meta, note].filter(Boolean).join(', ')}
-      accessibilityHint={look === 'link' ? words.hint.link : words.hint.file}
-      accessibilityState={{ busy: opening }}
-      testID={`attachment-${attachment.id}`}
-      style={({ pressed }) => [
-        styles.row,
-        !last && styles.divider,
-        (pressed || opening) && styles.pressed,
-      ]}
-    >
-      <View style={styles.mark}>
-        <Icon icon={GLYPH[look]} />
-      </View>
-      <View style={styles.text}>
-        <Text variant="bodyLarge" numberOfLines={2}>
-          {title}
-        </Text>
-        {(opening ? [words.opening] : meta).map((line) => (
-          <Text key={line} variant="body" tone="textMuted">
-            {line}
+    <View style={[styles.outer, !last && styles.divider]}>
+      <Pressable
+        onPress={() => onOpen(attachment)}
+        disabled={opening}
+        accessibilityRole={look === 'link' ? 'link' : 'button'}
+        accessibilityLabel={[title, ...meta, note].filter(Boolean).join(', ')}
+        accessibilityHint={look === 'link' ? words.hint.link : words.hint.file}
+        accessibilityState={{ busy: opening }}
+        testID={`attachment-${attachment.id}`}
+        style={({ pressed }) => [styles.row, (pressed || opening) && styles.pressed]}
+      >
+        <View style={styles.mark}>
+          <Icon icon={GLYPH[look]} />
+        </View>
+        <View style={styles.text}>
+          <Text variant="bodyLarge" numberOfLines={2}>
+            {title}
           </Text>
-        ))}
-        {note ? (
-          <Text variant="body" style={styles.note}>
-            {note}
-          </Text>
-        ) : null}
-      </View>
-      <View style={styles.trailing}>
-        <Icon icon={look === 'link' ? ExternalLink : ChevronRight} tone="textMuted" size={20} />
-      </View>
-    </Pressable>
+          {(opening ? [words.opening] : meta).map((line) => (
+            <Text key={line} variant="body" tone="textMuted">
+              {line}
+            </Text>
+          ))}
+          {note ? (
+            <Text variant="body" style={styles.note}>
+              {note}
+            </Text>
+          ) : null}
+        </View>
+        <View style={styles.trailing}>
+          <Icon icon={look === 'link' ? ExternalLink : ChevronRight} tone="textMuted" size={20} />
+        </View>
+      </Pressable>
+      {onRemove ? (
+        <Pressable
+          onPress={() => onRemove(attachment)}
+          accessibilityRole="button"
+          accessibilityLabel={words.remove.label(title)}
+          testID={`remove-${attachment.id}`}
+          hitSlop={space(1)}
+          style={({ pressed }) => [styles.remove, pressed && styles.pressed]}
+        >
+          <Icon icon={Trash2} tone="textMuted" size={20} />
+        </Pressable>
+      ) : null}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  outer: { flexDirection: 'row', alignItems: 'center', gap: space(2) },
+  remove: {
+    width: layout.tapTarget,
+    height: layout.tapTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   row: {
+    flex: 1,
     minHeight: 72,
     paddingVertical: layout.rowPadding,
     flexDirection: 'row',

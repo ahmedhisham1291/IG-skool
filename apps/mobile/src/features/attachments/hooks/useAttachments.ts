@@ -11,6 +11,7 @@ import {
   fetchAttachments,
   fetchOpenLink,
   readPickedFile,
+  removeAttachment,
   type AttachmentFilter,
 } from '../api/attachments';
 import { openInBrowser, showInViewer } from '../api/device';
@@ -59,6 +60,19 @@ export function useOpenAttachment() {
     open: (a: Attachment) => mutation.mutate(a),
     openingId: mutation.isPending ? (mutation.variables?.id ?? null) : null,
   };
+}
+
+/** Removes an attachment; every list is read again afterwards. */
+export function useRemoveAttachment(onDone: () => void) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (a: Pick<Attachment, 'id'>) => removeAttachment(a.id),
+    onSuccess: () => {
+      toast.show(strings.attachments.remove.done, 'success');
+      onDone();
+      return client.invalidateQueries({ queryKey: attachmentKeys.all });
+    },
+  });
 }
 
 /** Checks a picked file again on its bytes, then adds it; or adds a link. */

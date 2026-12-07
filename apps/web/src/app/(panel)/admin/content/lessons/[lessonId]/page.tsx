@@ -7,6 +7,8 @@ import {
   getLesson,
   removeContent,
   saveLesson,
+  signLessonImages,
+  uploadLessonImage,
 } from '@/features/content';
 import {
   VideoPanel,
@@ -21,7 +23,7 @@ import { strings } from '@/strings';
 
 export const metadata: Metadata = { title: strings.content.editor.eyebrow };
 
-const actions = { saveLesson, remove: removeContent };
+const actions = { saveLesson, remove: removeContent, uploadLessonImage, signLessonImages };
 const videoActions = {
   refresh: refreshVideo,
   startUpload,

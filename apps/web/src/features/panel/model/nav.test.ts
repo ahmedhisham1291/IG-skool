@@ -8,6 +8,7 @@ const labels = {
   reports: 'R',
   settings: 'S',
   classes: 'K',
+  attachments: 'A',
 };
 
 describe('nav', () => {

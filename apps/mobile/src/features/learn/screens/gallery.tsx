@@ -1,12 +1,13 @@
 // The learn screens in the development gallery, with mock data only. The player is mocked: a
 // still frame with the username and the toolbar, since expo-video needs a device.
+import type { ImageUrlResponse } from '@ig-skool/shared';
 import { Clock } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { AttachmentsView, attachmentSamples } from '@/features/attachments';
 import { formatClock } from '@/lib/format';
 import type { ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
-import type { GalleryEntry } from '@/ui';
+import { samplePictureUri, type GalleryEntry } from '@/ui';
 import { PlayerToolbar } from '../components/PlayerToolbar';
 import { VideoFrame, VideoLoading, VideoMessage, VideoStill } from '../components/VideoFrame';
 import type { LessonDetail, LessonTab } from '../model/lesson';
@@ -18,6 +19,15 @@ import { SectionView } from './SectionScreen';
 
 const noop = () => undefined;
 const g = 'Learn';
+const SAMPLE_PICTURE = '5b000000-0000-4000-8000-000000000001.png';
+const picturedLesson: LessonDetail = {
+  ...sampleLesson,
+  notesMd: [
+    'In a right triangle the side opposite the right angle is the hypotenuse.',
+    `![A right triangle with its right angle at the bottom left](lesson-image:${SAMPLE_PICTURE})`,
+    'By Pythagoras, $a^2 + b^2 = c^2$, where $c$ is the hypotenuse.',
+  ].join('\n\n'),
+};
 const title = strings.home.greeting('Omar', 19);
 const offline = { status: 'error', message: '', offline: true, retrying: false } as const;
 const failed = {
@@ -61,6 +71,7 @@ function lesson(
     video?: ReactNode;
     stats?: OutlineLesson | null;
     files?: ReactNode;
+    notePictures?: ImageUrlResponse;
   } = {},
 ) {
   return (
@@ -76,6 +87,7 @@ function lesson(
       onStartQuiz={noop}
       onStartExam={noop}
       files={options.files ?? files(attachmentSamples.sampleAttachments.slice(0, 2))}
+      notePictures={options.notePictures}
     />
   );
 }
@@ -179,6 +191,19 @@ export const learnGallery: GalleryEntry[] = [
     ),
   },
   { id: 'lesson-notes', title: 'Lesson, notes', group: g, render: () => lesson('notes') },
+  {
+    id: 'lesson-notes-picture',
+    title: 'Lesson, notes with a picture',
+    group: g,
+    render: () =>
+      lesson('notes', {
+        state: { status: 'ready', data: picturedLesson },
+        notePictures: {
+          images: [{ ref: SAMPLE_PICTURE, url: samplePictureUri }],
+          expires_at: '2099-01-01T00:00:00.000Z',
+        },
+      }),
+  },
   { id: 'lesson-quiz', title: 'Lesson, quiz', group: g, render: () => lesson('quiz') },
   {
     id: 'lesson-exam',

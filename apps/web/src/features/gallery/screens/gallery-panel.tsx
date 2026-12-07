@@ -1,10 +1,22 @@
-import { PanelShell, PlaceholderScreen, allNavItems, navFor } from '@/features/panel';
+import { TeacherClassesScreen } from '@/features/classes';
+import { SubjectsScreen } from '@/features/content';
+import { PanelShell, allNavItems, navFor } from '@/features/panel';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { PageHeader } from '@/ui/page-header';
-import { mockSignOut } from '../api/mock-actions';
+import { mockContentChange, mockContentCreate, mockSignOut } from '../api/mock-actions';
 import { QuestionsError, QuestionsTable } from '../components/questions-table';
+import { mockTeacherClasses } from '../model/mock-classes';
+import { mockSubjects } from '../model/mock-content';
 import { mockUsers } from '../model/mock-data';
+
+const contentActions = {
+  create: mockContentCreate,
+  rename: mockContentChange,
+  setPublished: mockContentChange,
+  reorder: mockContentChange,
+  remove: mockContentChange,
+};
 
 type PanelState = 'admin' | 'teacher' | 'table' | 'loading' | 'error';
 
@@ -32,8 +44,12 @@ function GalleryPanel({ state }: { state: PanelState }) {
       signOut={mockSignOut}
       activeHref={activeHref}
     >
-      {state === 'admin' ? <PlaceholderScreen page="content" /> : null}
-      {state === 'teacher' ? <PlaceholderScreen page="classes" /> : null}
+      {state === 'admin' ? (
+        <SubjectsScreen subjects={mockSubjects} actions={contentActions} />
+      ) : null}
+      {state === 'teacher' ? (
+        <TeacherClassesScreen state={{ kind: 'ready', classes: mockTeacherClasses }} />
+      ) : null}
       {state === 'table' || state === 'loading' || state === 'error' ? (
         <PageHeader
           title={d.pageTitle}
