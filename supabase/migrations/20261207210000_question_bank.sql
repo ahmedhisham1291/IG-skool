@@ -225,3 +225,60 @@ revoke all on function public.import_lesson_pack(uuid, jsonb) from public, anon;
 grant execute on function public.save_question(jsonb, jsonb, text, uuid) to authenticated;
 grant execute on function public.save_assessment(jsonb, jsonb, uuid) to authenticated;
 grant execute on function public.import_lesson_pack(uuid, jsonb) to authenticated;
+
+-- Audit ----------------------------------------------------------------------------------------
+
+-- Quizzes and exams use the content audit trigger of W06 (short values only). Questions, keys
+-- and the lists of questions use this one, which records which columns changed but never their
+-- values, so no stem, answer key or worked solution is copied into audit_log.
+create function public.audit_question_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_new jsonb := case when tg_op = 'DELETE' then null else to_jsonb(new) end;
+  v_old jsonb := case when tg_op = 'INSERT' then null else to_jsonb(old) end;
+  v_row jsonb := coalesce(v_new, v_old);
+  v_changed text[];
+begin
+  if tg_op = 'UPDATE' then
+    select array_agg(key order by key) into v_changed
+    from jsonb_object_keys(v_new) as key
+    where key not in ('updated_at', 'created_at')
+      and (v_new -> key) is distinct from (v_old -> key);
+    if v_changed is null then
+      return null;
+    end if;
+  end if;
+
+  insert into public.audit_log (actor_id, action, entity, entity_id, data)
+  values (
+    auth.uid(),
+    'content.' || lower(tg_op),
+    tg_table_name,
+    coalesce(v_row ->> 'id', v_row ->> 'question_id'),
+    jsonb_strip_nulls(jsonb_build_object(
+      'type', v_row ->> 'type',
+      'assessment_id', v_row ->> 'assessment_id',
+      'question_id', case when tg_table_name = 'assessment_questions' then v_row ->> 'question_id' end,
+      'changed', to_jsonb(v_changed)
+    ))
+  );
+  return null;
+end;
+$$;
+
+comment on function public.audit_question_change() is
+  'Writes each change of questions, question_keys and assessment_questions to audit_log, without values (W10).';
+revoke execute on function public.audit_question_change() from public, anon, authenticated;
+
+create trigger questions_audit after insert or update or delete on public.questions
+  for each row execute function public.audit_question_change();
+create trigger question_keys_audit after insert or update or delete on public.question_keys
+  for each row execute function public.audit_question_change();
+create trigger assessment_questions_audit after insert or update or delete on public.assessment_questions
+  for each row execute function public.audit_question_change();
+create trigger assessments_audit after insert or update or delete on public.assessments
+  for each row execute function public.audit_content_change();

@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(37);
+select plan(41);
 
 select tests.make_world();
 create temporary table saved (name text primary key, id uuid) on commit drop;
@@ -213,6 +213,28 @@ select tests.authenticate_as(tests.uid('teacher1'));
 select throws_ok(
   $$ select public.import_lesson_pack(tests.uid('section'), (select body from pack)) $$,
   '42501', null, 'a teacher cannot import a pack'
+);
+
+-- Audit ----------------------------------------------------------------------------------------
+select tests.clear_authentication();
+select isnt_empty(
+  $$ select 1 from public.audit_log where entity = 'question_keys' and action = 'content.update'
+     and entity_id = (select id::text from saved where name = 'q') and data -> 'changed' ? 'answer_key' $$,
+  'a key change is audited by column name'
+);
+select is_empty(
+  $$ select 1 from public.audit_log
+     where entity in ('questions', 'question_keys', 'assessment_questions')
+       and (data::text like '%2sqrt(3)%' or data::text like '%Updated%' or data::text like '%Simplify%' or data::text like '%It is b%') $$,
+  'no stem, key or solution is copied into the audit log'
+);
+select is(
+  (select actor_id from public.audit_log where entity = 'questions' and entity_id = (select id::text from saved where name = 'q') and action = 'content.insert'),
+  tests.uid('editor'), 'the audit names the editor'
+);
+select isnt_empty(
+  $$ select 1 from public.audit_log where entity = 'assessments' and entity_id = (select id::text from saved where name = 'exam') $$,
+  'quizzes and exams are audited'
 );
 
 select * from finish();
