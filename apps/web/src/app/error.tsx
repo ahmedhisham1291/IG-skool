@@ -14,7 +14,7 @@ export default function RouteError({
   reset: () => void;
 }) {
   useEffect(() => {
-    logger.error('Page failed to render', { digest: error.digest });
+    logger.error('Page failed to render', { reason: error.digest, name: error.name });
   }, [error]);
   const t = strings.pages.error;
   const offline = typeof navigator !== 'undefined' && !navigator.onLine;

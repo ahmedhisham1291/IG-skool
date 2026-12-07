@@ -40,6 +40,13 @@ describe('buildCsp', () => {
     expect(csp).not.toMatch(/script-src[^;]*mux/);
   });
 
+  it('allows only the Turnstile frame, and only when Turnstile is configured', () => {
+    expect(buildCsp(base)).toContain("frame-src 'none'");
+    const csp = buildCsp({ ...base, turnstile: true });
+    expect(csp).toContain('frame-src https://challenges.cloudflare.com;');
+    expect(csp).not.toContain('unsafe-inline');
+  });
+
   it('upgrades insecure requests only when asked', () => {
     expect(buildCsp(base)).toContain('upgrade-insecure-requests');
     expect(buildCsp({ ...base, upgradeInsecure: false })).not.toContain(

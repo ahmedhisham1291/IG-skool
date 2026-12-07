@@ -17,6 +17,7 @@ export const ROUTES = {
   setup: '/sign-in/setup',
   setPassword: '/set-password',
   confirm: '/auth/confirm',
+  captcha: '/captcha',
   gallery: '/gallery',
   admin: '/admin',
   teacher: '/teacher',
@@ -50,7 +51,12 @@ export function homeFor(role: StaffRole): string {
 export type PathKind = 'open' | 'sign-in' | 'second-step' | 'set-password' | 'root' | 'panel';
 
 export function classifyPath(path: string): PathKind {
-  if (underPrefix(path, ROUTES.confirm) || underPrefix(path, ROUTES.gallery)) return 'open';
+  if (
+    underPrefix(path, ROUTES.confirm) ||
+    underPrefix(path, ROUTES.gallery) ||
+    path === ROUTES.captcha
+  )
+    return 'open';
   if (path === ROUTES.verify || path === ROUTES.setup) return 'second-step';
   if (path === ROUTES.signIn) return 'sign-in';
   if (path === ROUTES.setPassword) return 'set-password';

@@ -22,6 +22,8 @@ export const signInSchema = z.strictObject({
     .transform((e) => e.toLowerCase()),
   password: z.string().min(1, v.passwordRequired).max(200, v.passwordLong),
   next: z.string().max(512).optional(),
+  /** The Turnstile pass, while Turnstile is configured. Supabase Auth checks it. */
+  captchaToken: z.string().min(1).max(2048).optional(),
 });
 export type SignInInput = z.input<typeof signInSchema>;
 

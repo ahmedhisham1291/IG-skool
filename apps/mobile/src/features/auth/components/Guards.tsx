@@ -6,7 +6,7 @@ import { Button, ErrorState, Screen } from '@/ui';
 import { isAppError } from '@ig-skool/shared';
 import { useSignOut } from '../hooks/useAuthActions';
 import { useSessionGate } from '../hooks/useSessionGate';
-import { canEnter, isAllowedAuthRoute, routeFor } from '../model/route';
+import { canEnter, canOpenSecurity, isAllowedAuthRoute, routeFor } from '../model/route';
 import type { RoleGroup } from '../model/types';
 import { Splash } from './Splash';
 
@@ -46,6 +46,16 @@ export function AuthGroupLayout() {
   const target = routeFor(gate);
   if (target && !isAllowedAuthRoute(pathname, gate)) return <Redirect href={target} />;
   return <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />;
+}
+
+/** `app/security/_layout.tsx`: only a strong parent or teacher opens the Security screens. */
+export function SecurityGuard({ children }: { children: ReactNode }) {
+  const { gate, error, retry } = useSessionGate();
+  if (error && gate.status === 'loading') return <GateError error={error} retry={retry} />;
+  const target = routeFor(gate);
+  if (!target) return <Splash />;
+  if (!canOpenSecurity(gate)) return <Redirect href={target} />;
+  return <>{children}</>;
 }
 
 /** `(kid)`, `(parent)` and `(teacher)` layouts: only a strong session of that role enters. */

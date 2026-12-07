@@ -2,6 +2,7 @@
 // TOTP for authenticator apps.
 import { AppError } from '@ig-skool/shared';
 import { maskPhone } from '../model/phone';
+import type { Method } from '../model/security';
 import type { Aal, SecondStep } from '../model/types';
 import { client, unwrap } from './client';
 
@@ -59,6 +60,38 @@ export async function sendSignInCode(): Promise<PendingChallenge> {
 
 export async function verifyChallenge(pending: PendingChallenge, code: string): Promise<void> {
   unwrap(await client().auth.mfa.verify({ ...pending, code }));
+}
+
+/** The verified second steps, authenticator app first. */
+export async function listMethods(): Promise<Method[]> {
+  const factors = unwrap(await client().auth.mfa.listFactors());
+  const verified = factors.all.filter((f) => f.status === 'verified');
+  const totp = verified.filter((f) => f.factor_type === 'totp');
+  const phone = verified.filter((f) => f.factor_type === 'phone');
+  return [
+    ...totp.map((f) => ({ factorId: f.id, kind: 'totp' as const, maskedPhone: null })),
+    ...phone.map((f) => {
+      const number = (f as { phone?: string }).phone;
+      return {
+        factorId: f.id,
+        kind: 'whatsapp' as const,
+        maskedPhone: number ? maskPhone(number) : null,
+      };
+    }),
+  ];
+}
+
+export async function removeFactor(factorId: string): Promise<void> {
+  unwrap(await client().auth.mfa.unenroll({ factorId }));
+}
+
+/** The new number's code is right: it replaces every older WhatsApp number. */
+export async function replaceWhatsapp(pending: PendingChallenge, code: string): Promise<void> {
+  await verifyChallenge(pending, code);
+  const factors = unwrap(await client().auth.mfa.listFactors());
+  for (const factor of factors.phone) {
+    if (factor.id !== pending.factorId) await removeFactor(factor.id);
+  }
 }
 
 export interface TotpSetup {

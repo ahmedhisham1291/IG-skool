@@ -25,30 +25,51 @@ export function onSessionChange(
   return () => data.subscription.unsubscribe();
 }
 
-export async function signInAdult(email: string, password: string): Promise<void> {
-  unwrap(await client().auth.signInWithPassword({ email, password }));
+// `captchaToken` is the Turnstile pass while Turnstile is on (Supabase Auth CAPTCHA checks it);
+// undefined while it is off.
+
+export async function signInAdult(
+  email: string,
+  password: string,
+  captchaToken?: string,
+): Promise<void> {
+  unwrap(await client().auth.signInWithPassword({ email, password, options: { captchaToken } }));
 }
 
-export async function signInKid(username: string, password: string): Promise<void> {
-  unwrap(await client().auth.signInWithPassword({ email: kidEmail(username), password }));
+export async function signInKid(
+  username: string,
+  password: string,
+  captchaToken?: string,
+): Promise<void> {
+  unwrap(
+    await client().auth.signInWithPassword({
+      email: kidEmail(username),
+      password,
+      options: { captchaToken },
+    }),
+  );
 }
 
 /** Creates the parent account; Supabase then emails a 6-digit code. */
-export async function signUpParent(email: string, password: string): Promise<void> {
-  unwrap(await client().auth.signUp({ email, password }));
+export async function signUpParent(
+  email: string,
+  password: string,
+  captchaToken?: string,
+): Promise<void> {
+  unwrap(await client().auth.signUp({ email, password, options: { captchaToken } }));
 }
 
 export async function verifyEmailCode(email: string, code: string): Promise<void> {
   unwrap(await client().auth.verifyOtp({ email, token: code, type: 'email' }));
 }
 
-export async function resendEmailCode(email: string): Promise<void> {
-  check(await client().auth.resend({ type: 'signup', email }));
+export async function resendEmailCode(email: string, captchaToken?: string): Promise<void> {
+  check(await client().auth.resend({ type: 'signup', email, options: { captchaToken } }));
 }
 
 /** Sends the reset code. The answer is the same whether or not the email has an account. */
-export async function sendResetCode(email: string): Promise<void> {
-  check(await client().auth.resetPasswordForEmail(email));
+export async function sendResetCode(email: string, captchaToken?: string): Promise<void> {
+  check(await client().auth.resetPasswordForEmail(email, { captchaToken }));
 }
 
 /** Checks the reset code, sets the new password and signs out every other session. */
@@ -57,6 +78,19 @@ export async function resetPassword(email: string, code: string, password: strin
   unwrap(await auth.verifyOtp({ email, token: code, type: 'recovery' }));
   unwrap(await auth.updateUser({ password }));
   check(await auth.signOut({ scope: 'others' }));
+}
+
+/** A new password: Auth checks the current one; every other session then ends. */
+export async function changePassword(current: string, password: string): Promise<void> {
+  const auth = client().auth;
+  unwrap(await auth.updateUser({ password, current_password: current }));
+  check(await auth.signOut({ scope: 'others' }));
+}
+
+/** Ends every session of this person, this device's included. */
+export async function signOutEverywhere(): Promise<void> {
+  await runBeforeSignOut();
+  check(await client().auth.signOut({ scope: 'global' }));
 }
 
 export async function signOut(): Promise<void> {

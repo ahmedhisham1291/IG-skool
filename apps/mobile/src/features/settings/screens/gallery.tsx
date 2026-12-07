@@ -3,7 +3,6 @@ import { NotificationSettingsView, type PushPermission } from '@/features/inbox'
 import type { GalleryEntry } from '@/ui';
 import { DELETE_WORD } from '../model/legal';
 import { DeleteFamilyView } from './DeleteFamilyScreen';
-import { SecurityPlaceholderView } from './SecurityScreen';
 import { SettingsView } from './SettingsScreen';
 
 const noop = () => undefined;
@@ -70,11 +69,5 @@ export const settingsGallery: GalleryEntry[] = [
         initialTyped={DELETE_WORD}
       />
     ),
-  },
-  {
-    id: 'security-soon',
-    title: 'Security, coming',
-    group: g,
-    render: () => <SecurityPlaceholderView onBack={noop} />,
   },
 ];

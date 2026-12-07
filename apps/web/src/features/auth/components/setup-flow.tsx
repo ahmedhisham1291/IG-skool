@@ -29,6 +29,10 @@ interface SetupFlowProps {
   actions: SetupActions;
   whatsappOn: boolean;
   next?: string;
+  /** The final button; "Turn on two-step sign-in" by default. */
+  submitLabel?: string;
+  /** Called when the finish action succeeds without leaving the page (the Security page). */
+  onDone?: () => void;
   /** For the gallery: open on a given step with its data. */
   initial?: {
     step: SetupStep;
@@ -38,8 +42,9 @@ interface SetupFlowProps {
   };
 }
 
-function SetupFlow({ actions, whatsappOn, next, initial }: SetupFlowProps) {
+function SetupFlow({ actions, whatsappOn, next, submitLabel, onDone, initial }: SetupFlowProps) {
   const t = strings.auth.setup;
+  const turnOn = submitLabel ?? t.turnOn;
   const firstStep: SetupStep = initial?.step ?? (whatsappOn ? 'choose' : 'totp');
   const [step, setStep] = React.useState<SetupStep>(firstStep);
   const [choice, setChoice] = React.useState<MethodKind>('totp');
@@ -71,6 +76,7 @@ function SetupFlow({ actions, whatsappOn, next, initial }: SetupFlowProps) {
       try {
         const result = await actions.finish({ ...enrolment, code, next });
         if (!result.ok) setFailure(result.failure);
+        else onDone?.();
       } catch {
         setFailure('network');
       }
@@ -111,7 +117,7 @@ function SetupFlow({ actions, whatsappOn, next, initial }: SetupFlowProps) {
             onSubmit={(code) => totp && finish(totp, code)}
             pending={pending}
             failure={failure}
-            submitLabel={t.turnOn}
+            submitLabel={turnOn}
             disabled={!totp}
           />
         </div>
@@ -128,7 +134,7 @@ function SetupFlow({ actions, whatsappOn, next, initial }: SetupFlowProps) {
           onSubmit={(code) => finish(phone, code)}
           pending={pending}
           failure={failure}
-          submitLabel={t.turnOn}
+          submitLabel={turnOn}
           resetKey={phone.challengeId}
         />
         <Button type="button" variant="tertiary" className="mt-4" onClick={() => go('phone')}>

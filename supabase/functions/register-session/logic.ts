@@ -30,6 +30,12 @@ async function register(
   return { status: 'registered' };
 }
 
+/** A code request carries a Turnstile pass while Turnstile is set up (CLAUDE.md). */
+async function requireCaptcha(ctx: Ctx, token: string | undefined): Promise<void> {
+  if (!ctx.captcha) return;
+  if (!token || !(await ctx.captcha.verify(token))) throw new AppError('captcha_failed');
+}
+
 export const spec: FunctionSpec<typeof input, Output> = {
   name: 'register-session',
   // A kid's session is weak until this function registers it.
@@ -59,6 +65,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
 
     const phone = await parentWhatsApp(ctx, parentId);
     if (body.send_whatsapp === true && phone) {
+      await requireCaptcha(ctx, body.captcha_token);
       await sendWhatsAppCode(ctx, caller.id, parentId, phone);
       await audit(store, caller, 'device_code.create', 'profiles', caller.id, {
         channel: 'whatsapp',

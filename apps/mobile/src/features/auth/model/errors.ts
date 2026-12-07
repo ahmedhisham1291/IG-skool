@@ -3,7 +3,12 @@
 
 import type { ErrorCode } from '@ig-skool/shared';
 
-export const AUTH_REASONS = ['invalid_credentials', 'email_not_confirmed'] as const;
+export const AUTH_REASONS = [
+  'invalid_credentials',
+  'email_not_confirmed',
+  'current_password_wrong',
+  'reauthentication_needed',
+] as const;
 
 export type AuthReason = (typeof AUTH_REASONS)[number];
 
@@ -13,7 +18,17 @@ export function isAuthReason(value: unknown): value is AuthReason {
 
 /** Supabase Auth error codes that become one of our sign-in reasons. */
 export function reasonFromSupabaseCode(code: string | undefined): AuthReason | null {
-  return code === 'invalid_credentials' || code === 'email_not_confirmed' ? code : null;
+  switch (code) {
+    case 'invalid_credentials':
+    case 'email_not_confirmed':
+    case 'reauthentication_needed':
+      return code;
+    case 'current_password_mismatch':
+    case 'current_password_required':
+      return 'current_password_wrong';
+    default:
+      return null;
+  }
 }
 
 /** Supabase Auth error codes that map to a shared error code. */
@@ -28,6 +43,10 @@ export function sharedCodeFromSupabase(code: string | undefined): ErrorCode | nu
       return 'code_invalid';
     case 'weak_password':
       return 'password_weak';
+    case 'captcha_failed':
+      return 'captcha_failed';
+    case 'mfa_verification_rejected':
+      return 'code_locked';
   }
   if (code.startsWith('over_') && code.endsWith('_rate_limit')) return 'rate_limited';
   if (code.endsWith('_not_enabled') || code.endsWith('_disabled')) return 'not_configured';

@@ -22,6 +22,23 @@ type Parse = (data: unknown) => unknown;
 describe('registerSession', () => {
   beforeEach(() => mockCallFunction.mockReset());
 
+  it('sends the Turnstile pass with a WhatsApp request only', async () => {
+    mockCallFunction.mockImplementation(async (_n: string, _b: unknown, o: { parse: Parse }) =>
+      o.parse({ status: 'code_required', whatsapp_available: true, sent_to: null }),
+    );
+    await registerSession({ sendWhatsapp: true, captchaToken: 'a pass' });
+    await registerSession({ code: '123456', captchaToken: 'a pass' });
+    expect(mockCallFunction.mock.calls[0][1]).toEqual({
+      device_id: 'device-1234567890abcdef',
+      send_whatsapp: true,
+      captcha_token: 'a pass',
+    });
+    expect(mockCallFunction.mock.calls[1][1]).toEqual({
+      device_id: 'device-1234567890abcdef',
+      code: '123456',
+    });
+  });
+
   it('sends the device id and reads "registered"', async () => {
     mockCallFunction.mockImplementation(async (_n: string, _b: unknown, o: { parse: Parse }) =>
       o.parse({ status: 'registered' }),

@@ -23,6 +23,7 @@ import { GalleryContent } from './gallery-content';
 import { GalleryPanel } from './gallery-panel';
 import { GalleryQuestions } from './gallery-questions';
 import { GalleryVideo } from './gallery-video';
+import { GallerySecurity } from './gallery-security';
 
 const totp: Method = { factorId: MOCK_IDS.totpFactor, kind: 'totp' };
 const whatsapp: Method = {
@@ -150,6 +151,12 @@ function GalleryScreen({ id }: { id: GalleryScreenId }) {
     case 'attachments-empty':
     case 'attachment-add':
       return <GalleryClasses id={id} />;
+    case 'security':
+      return <GallerySecurity state="both" />;
+    case 'security-one':
+      return <GallerySecurity state="one" />;
+    case 'security-remove':
+      return <GallerySecurity state="remove" />;
     case 'content-subjects':
       return <GalleryContent state="subjects" />;
     case 'content-empty':

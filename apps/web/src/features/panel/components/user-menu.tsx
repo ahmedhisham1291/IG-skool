@@ -1,6 +1,7 @@
 'use client';
 
-import { ChevronDown, LogOut } from 'lucide-react';
+import { ChevronDown, LogOut, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
 import { DropdownMenu } from 'radix-ui';
 import * as React from 'react';
 
@@ -47,6 +48,15 @@ function UserMenu({ user, signOut }: { user: PanelUser; signOut: () => Promise<v
             <p className="truncate text-text-muted type-caption">{user.email}</p>
           </div>
           <DropdownMenu.Separator className="my-1 h-px bg-line" />
+          <DropdownMenu.Item
+            asChild
+            className="flex h-11 cursor-pointer items-center gap-3 rounded-[10px] px-3 text-ink outline-none type-body data-[highlighted]:bg-fill"
+          >
+            <Link href="/account/security">
+              <ShieldCheck className="size-5 text-text-muted" strokeWidth={1.5} aria-hidden />
+              {strings.panel.security}
+            </Link>
+          </DropdownMenu.Item>
           <DropdownMenu.Item
             disabled={pending}
             onSelect={(event) => {

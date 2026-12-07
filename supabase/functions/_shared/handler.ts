@@ -1,6 +1,7 @@
 // The frame of every function: method and size checks, the auth guard, the rate limit, input
 // validation, then the function's own logic, answering `{ data }` or `{ error: { code, message } }`.
 import type { z } from 'zod';
+import type { CaptchaVerifier } from './captcha.ts';
 import type { CodeSender } from './code_sender.ts';
 import type { EmailSender } from './email.ts';
 import { AppError, toErrorBody } from '@ig-skool/shared';
@@ -24,6 +25,8 @@ export interface Deps {
   verifyToken: VerifyToken;
   /** Null while Twilio is not set up: WhatsApp codes are then not offered. */
   codeSender: CodeSender | null;
+  /** Null while Turnstile is not set up: code requests are then not bot-checked. */
+  captcha: CaptchaVerifier | null;
   /** Null while Resend is not set up: emails are then skipped. */
   email: EmailSender | null;
   /** Server secret that keys the hashes of device codes. */

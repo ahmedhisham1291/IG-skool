@@ -13,7 +13,7 @@ export async function getFeatureSwitches(supabase: ServerSupabase): Promise<Feat
     .select('key, value')
     .like('key', 'feature.%');
   if (error) {
-    logger.error('Could not read the feature switches', { code: error.code });
+    logger.error('Could not read the feature switches', { reason: error.code });
     return { ...FEATURE_DEFAULTS };
   }
   return readFeatureSwitches(data ?? []);

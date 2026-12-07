@@ -2,6 +2,7 @@
 // access tokens for strong and weak sessions of each person.
 import type { Role } from '@ig-skool/shared';
 import type { z } from 'zod';
+import { MockCaptchaVerifier } from '../captcha.ts';
 import { MockCodeSender } from '../code_sender.ts';
 import { MockEmailSender } from '../email.ts';
 import { createHandler, type Deps, type FunctionSpec } from '../handler.ts';
@@ -251,14 +252,18 @@ export interface TestEnv {
   deps: Deps;
   whatsapp: MockCodeSender;
   email: MockEmailSender;
+  captcha: MockCaptchaVerifier;
   errors: { event: string; data?: Record<string, unknown> }[];
 }
 
-export function setup(options: { whatsapp?: boolean; email?: boolean } = {}): TestEnv {
+export function setup(
+  options: { whatsapp?: boolean; email?: boolean; captcha?: boolean } = {},
+): TestEnv {
   const world = new FakeWorld();
   const learning = new FakeLearning(() => new Date(world.clock));
   const whatsapp = new MockCodeSender('246810');
   const email = new MockEmailSender();
+  const captcha = new MockCaptchaVerifier();
   const errors: TestEnv['errors'] = [];
   const deps: Deps = {
     store: world,
@@ -266,13 +271,14 @@ export function setup(options: { whatsapp?: boolean; email?: boolean } = {}): Te
     auth: world,
     verifyToken: world.verifyToken,
     codeSender: options.whatsapp === false ? null : whatsapp,
+    captcha: options.captcha === true ? captcha : null,
     email: options.email === false ? null : email,
     codeSecret: 'test-secret',
     appName: 'IG Skool',
     now: () => new Date(world.clock),
     log: { error: (event, data) => errors.push({ event, data }) },
   };
-  return { world, learning, deps, whatsapp, email, errors };
+  return { world, learning, deps, whatsapp, email, captcha, errors };
 }
 
 export interface Answer {

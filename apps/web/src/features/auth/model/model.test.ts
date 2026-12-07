@@ -5,6 +5,7 @@ import { authFailureFrom } from './failures';
 import { formatCountdown, idlePhase } from './idle-timer';
 import { readNotice, readSignInReason, withNotice } from './notices';
 import { normalisePhone, phoneSchema, signInSchema, verifySchema } from './schemas';
+import { canRemove, changePasswordSchema, hasMethod } from './security';
 
 describe('authFailureFrom', () => {
   it('maps Supabase codes to messages that do not reveal accounts', () => {
@@ -118,5 +119,48 @@ describe('notices', () => {
 
   it('groups a key in fours', () => {
     expect(groupSecret('JBSWY3DPEHPK3PXP')).toBe('JBSW Y3DP EHPK 3PXP');
+  });
+});
+
+describe('security', () => {
+  const totp = { factorId: '00000000-0000-4000-8000-000000000001', kind: 'totp' as const };
+  const phone = {
+    factorId: '00000000-0000-4000-8000-000000000002',
+    kind: 'whatsapp' as const,
+    maskedPhone: '+20 ••• ••• 4821',
+  };
+
+  it('never lets the last second step go', () => {
+    expect(canRemove([totp], totp.factorId)).toBe(false);
+    expect(canRemove([totp, phone], totp.factorId)).toBe(true);
+    expect(canRemove([totp, phone], '00000000-0000-4000-8000-000000000009')).toBe(false);
+    expect(hasMethod([phone], 'totp')).toBe(false);
+  });
+
+  it('maps the new Auth answers to words the user can act on', () => {
+    expect(authFailureFrom({ code: 'captcha_failed', status: 400 })).toBe('captcha_failed');
+    expect(authFailureFrom({ code: 'mfa_verification_rejected', status: 403 })).toBe('code_locked');
+    expect(authFailureFrom({ code: 'current_password_mismatch', status: 400 })).toBe(
+      'current_wrong',
+    );
+    expect(authFailureFrom({ code: 'reauthentication_needed', status: 400 })).toBe(
+      'reauthenticate',
+    );
+  });
+
+  it('asks for the current password and a policy-length new one', () => {
+    expect(changePasswordSchema.safeParse({ current: '', password: 'x'.repeat(12) }).success).toBe(
+      false,
+    );
+    expect(
+      changePasswordSchema.safeParse({ current: 'old', password: 'a long new phrase' }).success,
+    ).toBe(true);
+  });
+
+  it('carries an optional Turnstile pass on sign-in', () => {
+    const base = { email: 'a@b.co', password: 'pw' };
+    expect(signInSchema.safeParse(base).success).toBe(true);
+    expect(signInSchema.safeParse({ ...base, captchaToken: 'pass' }).success).toBe(true);
+    expect(signInSchema.safeParse({ ...base, captchaToken: 'x'.repeat(3000) }).success).toBe(false);
   });
 });

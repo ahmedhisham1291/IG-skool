@@ -1,3 +1,3 @@
-import { SecurityPlaceholderScreen } from '@/features/settings';
+import { SecurityScreen } from '@/features/auth';
 
-export default SecurityPlaceholderScreen;
+export default SecurityScreen;

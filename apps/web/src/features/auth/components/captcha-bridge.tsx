@@ -1,0 +1,38 @@
+'use client';
+
+// The Turnstile page the phone app shows in a WebView (W24). It passes each new pass, expiry or
+// failure to the app as one of the shared captcha messages, and nothing else.
+
+import { CAPTCHA_MESSAGE_SOURCE, type CaptchaMessage } from '@ig-skool/shared';
+
+import { strings } from '@/strings';
+import { Turnstile } from '@/ui/turnstile';
+
+declare global {
+  interface Window {
+    ReactNativeWebView?: { postMessage(message: string): void };
+  }
+}
+
+function post(message: CaptchaMessage) {
+  window.ReactNativeWebView?.postMessage(JSON.stringify(message));
+}
+
+function CaptchaBridge({ siteKey }: { siteKey: string }) {
+  return (
+    <Turnstile
+      siteKey={siteKey}
+      action="app"
+      label={strings.auth.signIn.captcha}
+      onToken={(token) =>
+        post(
+          token
+            ? { source: CAPTCHA_MESSAGE_SOURCE, type: 'token', token }
+            : { source: CAPTCHA_MESSAGE_SOURCE, type: 'expired' },
+        )
+      }
+    />
+  );
+}
+
+export { CaptchaBridge };

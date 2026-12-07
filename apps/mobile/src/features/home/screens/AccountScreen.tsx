@@ -1,7 +1,8 @@
-import { LogOut, UserRound } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
+import { LogOut, ShieldCheck, UserRound } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useCurrentName, useSignOut } from '@/features/auth';
+import { SECURITY_ROUTES, useCurrentName, useSignOut } from '@/features/auth';
 import { strings } from '@/strings';
 import { Button, Row, Screen, Sheet, Text, space } from '@/ui';
 
@@ -10,6 +11,8 @@ export interface AccountViewProps {
   name: string | null;
   onSignOut: () => void;
   signingOut: boolean;
+  /** Parents and teachers: password, second step and sessions (W24). */
+  onSecurity?: () => void;
   /** Open the confirmation at once (gallery). */
   confirmOpen?: boolean;
   /** Sections above the account, such as the notification preferences. */
@@ -22,6 +25,7 @@ export function AccountView({
   name,
   onSignOut,
   signingOut,
+  onSecurity,
   confirmOpen,
   children,
 }: AccountViewProps) {
@@ -35,6 +39,7 @@ export function AccountView({
           {words.account}
         </Text>
         <Row title={name ?? strings.appName} icon={UserRound} />
+        {onSecurity ? <Row title={words.security} icon={ShieldCheck} onPress={onSecurity} /> : null}
         <Row
           title={words.signOut}
           icon={LogOut}
@@ -57,7 +62,16 @@ export function AccountView({
   );
 }
 
-export function AccountScreen({ title, children }: { title: string; children?: ReactNode }) {
+export function AccountScreen({
+  title,
+  security = false,
+  children,
+}: {
+  title: string;
+  security?: boolean;
+  children?: ReactNode;
+}) {
+  const router = useRouter();
   const name = useCurrentName();
   const signOut = useSignOut();
   return (
@@ -66,6 +80,7 @@ export function AccountScreen({ title, children }: { title: string; children?: R
       name={name}
       onSignOut={() => signOut.mutate()}
       signingOut={signOut.isPending}
+      onSecurity={security ? () => router.push(SECURITY_ROUTES.security) : undefined}
     >
       {children}
     </AccountView>

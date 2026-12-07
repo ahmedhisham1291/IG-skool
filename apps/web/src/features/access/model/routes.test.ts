@@ -30,6 +30,7 @@ describe('routes', () => {
     expect(classifyPath('/sign-in')).toBe('sign-in');
     expect(classifyPath('/sign-in/setup')).toBe('second-step');
     expect(classifyPath('/gallery')).toBe('open');
+    expect(classifyPath('/captcha')).toBe('open');
     expect(classifyPath('/admin/content')).toBe('panel');
   });
 });

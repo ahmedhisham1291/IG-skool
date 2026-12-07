@@ -16,7 +16,9 @@ export {
 export { confirmEmailLink } from './api/confirm';
 export {
   getPasswordContext,
+  getSecurityContext,
   getSetupContext,
+  getTurnstileSiteKey,
   getVerifyContext,
   isSignInConfigured,
 } from './api/queries';
@@ -27,6 +29,15 @@ export { readSignInReason, type SignInReason } from './model/notices';
 export type { Method } from './model/factors';
 export type { PhoneEnrolment, TotpEnrolment } from './model/enrolment';
 export { SignInScreen } from './screens/sign-in-screen';
+export { CaptchaScreen } from './screens/captcha-screen';
 export { VerifyScreen } from './screens/verify-screen';
 export { SetupScreen } from './screens/setup-screen';
 export { SetPasswordScreen } from './screens/set-password-screen';
+export { SecurityScreen, type SecurityActions } from './screens/security-screen';
+export {
+  changePassword,
+  finishAuthenticator,
+  finishNumberChange,
+  removeMethod,
+  signOutEverywhere,
+} from './api/security';

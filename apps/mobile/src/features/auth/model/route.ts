@@ -22,6 +22,21 @@ export const ROUTES = {
 
 export type AppRoute = (typeof ROUTES)[keyof typeof ROUTES];
 
+/** The Security screens of a signed-in parent or teacher (W24), outside the tab groups. */
+export const SECURITY_ROUTES = {
+  security: '/security',
+  addAuthenticator: '/security/add-authenticator',
+  whatsapp: '/security/whatsapp',
+} as const;
+
+/** Whether a session may open the Security screens: a strong parent or teacher. */
+export function canOpenSecurity(gate: Gate): boolean {
+  if (gate.status !== 'signedIn' || (gate.role !== 'parent' && gate.role !== 'teacher')) {
+    return false;
+  }
+  return routeFor(gate) === HOME[gate.role];
+}
+
 const ADULT_ROLES: readonly Role[] = ['parent', 'teacher', 'editor', 'admin'];
 
 export function isAdult(role: Role): boolean {

@@ -29,3 +29,4 @@ export * from './features.ts';
 export * from './env.ts';
 export * from './marking/index.ts';
 export * from './lesson-pack/index.ts';
+export * from './log.ts';

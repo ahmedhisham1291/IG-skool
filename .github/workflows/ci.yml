@@ -134,6 +134,85 @@ jobs:
         if: always()
         run: supabase stop --no-backup
 
+  # The sign-in flows end to end (W24): the whole local stack (Auth with its hooks, the Edge
+  # Functions, Mailpit), the Deno flow tests in supabase/functions/e2e, then the web panel built
+  # against that stack and driven by Playwright. Runs with Turnstile off, and on with
+  # Cloudflare's published always-pass test keys (no account or secret involved).
+  e2e:
+    name: e2e (turnstile ${{ matrix.captcha }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        captcha: ['off', 'on']
+    env:
+      E2E_CAPTCHA: ${{ matrix.captcha }}
+      E2E_WEB_PORT: '3000'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+        with:
+          version: 3.5.0
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+          cache: true
+      - name: Turnstile test keys
+        if: matrix.captcha == 'on'
+        run: |
+          # Cloudflare's documented dummy keys: the secret accepts the dummy pass every time.
+          echo "SUPABASE_AUTH_CAPTCHA_ENABLED=true" >> "$GITHUB_ENV"
+          echo "TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA" >> "$GITHUB_ENV"
+          echo "E2E_CAPTCHA_TOKEN=XXXX.DUMMY.TOKEN.XXXX" >> "$GITHUB_ENV"
+          echo "TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA" > supabase/functions/.env
+      - name: Start the local Supabase stack
+        run: supabase start -x studio,imgproxy,logflare,vector,supavisor,realtime,postgres-meta,edge-runtime
+      # The functions import packages/shared from outside supabase/, which the local edge
+      # runtime container cannot see: copy it next to the functions for this run only.
+      - name: Serve the Edge Functions
+        run: |
+          cp -r packages/shared/src supabase/functions/_vendor_shared
+          sed -i 's#"../../packages/shared/src/index.ts"#"./_vendor_shared/index.ts"#' supabase/functions/deno.json
+          grep -q '_vendor_shared' supabase/functions/deno.json
+          touch supabase/functions/.env
+          nohup supabase functions serve --env-file supabase/functions/.env > "$RUNNER_TEMP/functions.log" 2>&1 &
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS http://127.0.0.1:54321/functions/v1/register-session || true)
+            [ "$code" = "204" ] && exit 0
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/functions.log"
+          exit 1
+      - name: Read the stack's local addresses and keys
+        run: |
+          supabase status -o env | sed -nE 's/^([A-Z_]+)="?([^"]*)"?$/E2E_\1=\2/p' >> "$GITHUB_ENV"
+      - name: Flow tests (Deno)
+        working-directory: supabase/functions
+        run: deno test --allow-all e2e/flows.e2e.ts e2e/locks.e2e.ts e2e/no_enumeration.e2e.ts e2e/captcha.e2e.ts
+      - name: Build the web panel against the stack
+        run: |
+          export NEXT_PUBLIC_SUPABASE_URL="$E2E_API_URL"
+          export NEXT_PUBLIC_SUPABASE_ANON_KEY="$E2E_ANON_KEY"
+          echo "NEXT_PUBLIC_SUPABASE_URL=$E2E_API_URL" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$E2E_ANON_KEY" >> "$GITHUB_ENV"
+          pnpm turbo run build --filter=@ig-skool/web
+      - name: Web panel flows (Playwright)
+        working-directory: apps/web
+        run: pnpm e2e:live
+      - name: Auth and function logs on failure
+        if: failure()
+        run: |
+          docker logs supabase_auth_ig-skool 2>&1 | tail -80 || true
+          tail -80 "$RUNNER_TEMP/functions.log" || true
+      - name: Stop the stack
+        if: always()
+        run: supabase stop --no-backup
+
   functions:
     name: functions
     runs-on: ubuntu-latest

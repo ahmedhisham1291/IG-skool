@@ -33,6 +33,8 @@ const BY_SQLSTATE: Record<string, ErrorCode> = {
 /** A Supabase error as an AppError. Only the event name and the code are logged. */
 export function fromDbError(where: string, error: { code?: string | undefined }): AppError {
   const code = (error.code && BY_SQLSTATE[error.code]) || 'internal';
-  if (code === 'internal') logger.error(`${where} failed`, { code: error.code ?? null });
+  if (code === 'internal') {
+    logger.error('A database call failed', { where, reason: error.code ?? 'unknown' });
+  }
   return new AppError(code, `${where}: ${error.code ?? 'unknown'}`);
 }

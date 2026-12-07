@@ -265,13 +265,15 @@
       "secure_password_change": true,
       // If enabled, users will need to provide their current password to change their password, unless
       // they signed in with a one-time password, magic link, or recovery link.
-      // "require_current_password": true,
+      // On: a password change in the Security screen asks for the current password (W24).
+      "require_current_password": true,
       // Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
-      "max_frequency": "1s",
+      // W24: one email code a minute per address, and codes last 10 minutes (CLAUDE.md).
+      "max_frequency": "60s",
       // Number of characters used in the email OTP.
       "otp_length": 6,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
-      "otp_expiry": 3600,
+      "otp_expiry": 600,
 
       // Use a production-ready SMTP server
       // "smtp": {
@@ -293,6 +295,11 @@
         "recovery": {
           "subject": "Your password reset code",
           "content_path": "./supabase/templates/recovery.html"
+        },
+        // Teacher invites open the web panel's /auth/confirm, which leads to the set-password page.
+        "invite": {
+          "subject": "You are invited to IG Skool",
+          "content_path": "./supabase/templates/invite.html"
         }
       },
 
@@ -311,7 +318,9 @@
       // To block new signups only, set enable_signup = false under [auth] instead.
       "enabled": false,
       // If enabled, users need to confirm their phone number before signing in.
-      "enable_confirmations": false,
+      // W24: on. Off makes Auth treat phone sign-ups as auto-confirmed, and then a sign-up with
+      // a registered email answers "User already registered", which tells that it exists.
+      "enable_confirmations": true,
       // Template for sending OTP to users
       "template": "Your code is {{ .Code }}",
       // Controls the minimum amount of time that must pass before sending another sms otp.
@@ -356,6 +365,17 @@
       "send_sms": {
         "enabled": true,
         "uri": "pg-functions://postgres/local_dev/send_sms"
+      },
+      // W24 locks (migration 20261208100000_sign_in_locks.sql): 10 wrong passwords lock an
+      // account for 15 minutes, 5 wrong second-step codes lock a factor for 10 minutes.
+      // On the hosted project these two hooks need the Team plan (docs/SETUP.md).
+      "password_verification_attempt": {
+        "enabled": true,
+        "uri": "pg-functions://postgres/public/hook_password_verification_attempt"
+      },
+      "mfa_verification_attempt": {
+        "enabled": true,
+        "uri": "pg-functions://postgres/public/hook_mfa_verification_attempt"
       }
     },
 
@@ -390,7 +410,8 @@
         "verify_enabled": true,
         "otp_length": 6,
         "template": "Your IG Skool code is {{ .Code }}. It works for 10 minutes.",
-        "max_frequency": "5s"
+        // W24: one WhatsApp code a minute per number (the apps' resend wait matches).
+        "max_frequency": "60s"
       },
 
       // Configure MFA via WebAuthn
