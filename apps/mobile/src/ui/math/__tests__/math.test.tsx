@@ -22,6 +22,11 @@ describe('parseMarkdown', () => {
     expect(blocks[3]).toEqual({ t: 'math', v: 'A = \\pi r^2' });
   });
 
+  it('keeps a list with blank lines between its items', () => {
+    const blocks = parseMarkdown('1. one\n\n2. two\n\nAfter');
+    expect(blocks.map((b) => b.t)).toEqual(['list', 'p']);
+  });
+
   it('reads inline maths, bold, italic and code', () => {
     expect(parseInline('**Find** *x* in `y` and $x^2$')).toEqual([
       { t: 'strong', c: [{ t: 'text', v: 'Find' }] },

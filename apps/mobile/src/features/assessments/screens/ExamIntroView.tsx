@@ -54,18 +54,26 @@ export function ExamIntroView({
             <Text variant="heading" tone="onInk" tabular>
               {minutes}
             </Text>
+            <Text variant="caption" tone="onInkMuted">
+              {words.minutesShort}
+            </Text>
           </Arc>
           <View style={styles.leadText}>
             <Text variant="heading" tone="onInk">
               {words.timeLimit(minutes)}
             </Text>
             <Text variant="body" tone="onInkMuted">
-              {action === 'none_left'
-                ? words.attemptsLeft(0)
-                : action === 'resume'
-                  ? words.attempts(intro.attemptsUsed - 1, intro.maxAttempts)
-                  : `${words.attempts(intro.attemptsUsed, intro.maxAttempts)} · ${words.attemptsLeft(attemptsLeft(intro))}`}
+              {action === 'resume'
+                ? words.attempts(intro.attemptsUsed - 1, intro.maxAttempts)
+                : action === 'start'
+                  ? words.attempts(intro.attemptsUsed, intro.maxAttempts)
+                  : words.attemptsLeft(0)}
             </Text>
+            {action === 'start' ? (
+              <Text variant="body" tone="onInkMuted">
+                {words.attemptsLeft(attemptsLeft(intro))}
+              </Text>
+            ) : null}
           </View>
         </View>
       </Card>

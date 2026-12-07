@@ -183,8 +183,8 @@ export function parseMarkdown(source: string): Block[] {
       }
     }
     if (trimmed === '') {
+      // A blank line ends a paragraph; a list goes on if its next item follows.
       endPara();
-      endList();
       continue;
     }
     const heading = HEADING.exec(trimmed);

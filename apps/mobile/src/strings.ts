@@ -280,6 +280,7 @@ export const strings = {
     exam: {
       title: 'Exam',
       timeLimit: (minutes: number) => `${minutes} minutes`,
+      minutesShort: 'min',
       attempts: (used: number, max: number) => `Attempt ${Math.min(used + 1, max)} of ${max}`,
       attemptsLeft: (n: number) => (n === 1 ? '1 attempt left' : `${n} attempts left`),
       rules: [
