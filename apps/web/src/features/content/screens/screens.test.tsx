@@ -229,8 +229,8 @@ describe('LessonEditorScreen', () => {
     // The badge and the toast both say Published.
     await waitFor(() => expect(screen.getAllByText(t.toasts.published)).toHaveLength(2));
     // Published: the primary action becomes Save changes, and it can go back to draft.
-    expect(screen.getByRole('button', { name: t.editor.save })).toBeTruthy();
-    expect(screen.getByRole('button', { name: t.editor.unpublish })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: t.editor.save })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: t.editor.unpublish })).toBeTruthy();
   });
 
   it('moves a published lesson back to draft', async () => {
