@@ -91,9 +91,21 @@ export function auditPageCount(total: number): number {
   return Math.max(1, Math.ceil(total / AUDIT_PAGE_SIZE));
 }
 
-/** A short line of the entry's data for the table; the full value is in its title. */
+function flatten(value: unknown, path: string, out: string[]): void {
+  if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+    for (const [key, inner] of Object.entries(value)) {
+      flatten(inner, path ? `${path}.${key}` : key, out);
+    }
+    return;
+  }
+  out.push(`${path}: ${typeof value === 'string' ? value : JSON.stringify(value)}`);
+}
+
+/** A short line of the entry's data for the table: `role: parent · new.version: v2`. */
 export function summarizeData(data: unknown, max = 120): string {
-  if (data === null || typeof data !== 'object' || Object.keys(data).length === 0) return '';
-  const text = JSON.stringify(data);
+  if (data === null || typeof data !== 'object') return '';
+  const parts: string[] = [];
+  flatten(data, '', parts);
+  const text = parts.join(' · ');
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }

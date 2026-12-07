@@ -9,6 +9,9 @@ import { auditHref, summarizeData } from '../model/audit-filters';
 import type { AuditEntry } from '../model/types';
 
 const t = strings.reports.audit;
+const UUID = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i;
+/** A record id as the table shows it: the start of a uuid, or a settings key in full. */
+const shortId = (id: string) => (UUID.test(id) ? id.slice(0, 8) : id);
 const col = dataTableColumns<AuditEntry>();
 
 function actorLabel(entry: AuditEntry): string {
@@ -67,7 +70,7 @@ const columns = col.columns([
               title={row.original.entityId}
               className="text-sky-deep hover:underline hover:underline-offset-4"
             >
-              {row.original.entityId.slice(0, 8)}
+              {shortId(row.original.entityId)}
             </Link>
           </>
         ) : null}

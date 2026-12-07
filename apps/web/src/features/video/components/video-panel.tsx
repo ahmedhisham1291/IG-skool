@@ -75,7 +75,10 @@ function StatusLine({ view, upload }: { view: VideoView; upload: UploadState }) 
   if (upload.kind === 'cancelled')
     return <p className="text-text-muted type-body">{t.cancelled}</p>;
   if (view.replacement === 'errored') return <Notice tone="error">{t.replacementFailed}</Notice>;
-  if (view.replacement === 'processing' || (upload.kind === 'sent' && upload.replacing)) {
+  if (
+    view.replacement === 'processing' ||
+    ((upload.kind === 'sent' || upload.kind === 'sending') && upload.replacing)
+  ) {
     return <Notice tone="info">{t.replacing}</Notice>;
   }
   const line =

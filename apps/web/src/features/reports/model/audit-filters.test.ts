@@ -53,7 +53,10 @@ describe('audit filters', () => {
       '/admin/reports/audit?entity=free_period&page=2',
     );
     expect(summarizeData({})).toBe('');
-    expect(summarizeData({ role: 'parent' })).toBe('{"role":"parent"}');
+    expect(summarizeData({ role: 'parent' })).toBe('role: parent');
+    expect(summarizeData({ new: { version: 'v2', length: 9 }, emailed: false })).toBe(
+      'new.version: v2 · new.length: 9 · emailed: false',
+    );
     expect(summarizeData({ text: 'x'.repeat(500) }, 20)).toHaveLength(20);
   });
 });
