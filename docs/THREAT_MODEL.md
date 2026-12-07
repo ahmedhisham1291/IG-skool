@@ -1,0 +1,126 @@
+# Threat model
+
+What is worth stealing or breaking in IG Skool, who would try, and for each part of the system the
+threats, the control that stops each one and the test that proves it. Written in the W20 security
+pass; findings and accepted risks are in `docs/SECURITY_REVIEW.md`, personal data in
+`docs/DATA_MAP.md`. Update a row when its control or test moves.
+
+Test locations: pgTAP in `supabase/tests/`, Deno unit tests next to each function, end-to-end
+tests on the local stack in `supabase/functions/e2e/` (CI job `e2e`), Playwright in
+`apps/web/e2e/`, Jest in `apps/mobile`.
+
+## What is worth stealing or breaking
+
+1. **Children's data**: who a kid is (username, first name), their parent, their grades and
+   their teachers' notes and files. A leak harms children and the owner's trust and licence.
+2. **Accounts**: a parent's account controls the kids' accounts and can delete them; an admin
+   or editor account controls people or content.
+3. **Exam integrity**: answer keys and solutions before an exam, more attempts or time than
+   allowed, someone else sitting the exam.
+4. **Paid content**: lesson videos and question banks (downloads, sharing a kid's login).
+5. **Availability and cost**: floods that send WhatsApp codes or emails (paid per message),
+   storage filled with junk, or a function made to run for ever.
+
+## Who would try
+
+- **A kid** with their own account: wants answers before the exam, more attempts, a second
+  phone without asking the parent, or to see classmates' grades.
+- **A classmate or sibling** who learned a kid's password: wants to sign in as them.
+- **A parent** with a valid account: curious about another family, or wants to change their
+  own role.
+- **A teacher** with a valid account: reads kids outside their classes.
+- **A stranger on the internet**: credential stuffing, enumeration of emails and usernames,
+  bots creating accounts, code guessing, forged webhooks, phishing links into the app.
+- **Someone with a device or a token**: a lost or shared phone, a copied access token, a
+  rooted phone.
+
+## Database (Postgres with RLS)
+
+| Threat | Control | Test |
+| --- | --- | --- |
+| Read or write another family's or class's rows by id | RLS on every table, deny by default; `can_see_kid()`, `teaches_kid()`, `is_parent_of()` | `020_kid`, `030_parent`, `040_teacher`, `130_security_pass`; e2e `abuse: another family is out of reach` |
+| A new table without RLS or without the session check | Schema tests fail the build | `010_schema` (RLS on, restrictive `strong_session()` on every table and write) |
+| Raise one's own role, adopt a kid, lift a deactivation | Column grants: clients may update `display_name` only; `set-role` is admin-only | `010_schema`, `130_security_pass`; e2e `abuse: nobody raises their own role` |
+| A new callable function or a definer function without a fixed search path | Allowlist of functions `authenticated` may call; none for `anon`; every definer pins `search_path` | `130_security_pass` |
+| A view that bypasses RLS | Every view is `security_invoker`; no view reads `question_keys` | `130_security_pass` |
+| Weak session (adult on aal1, kid on an unregistered device) reads data | `strong_session()` restrictive policy; only the own profile row and public settings | `060_weak_sessions`, `130_security_pass`; e2e `abuse: signed-out, aal1, unregistered...` |
+| A token kept after sign-out, password change or revocation | `strong_session()` requires the session in `auth.sessions` | `130_security_pass`; e2e same test |
+| Server-only rows written by clients (attempts, progress, sessions, codes, audit) | No client grants; written by functions with the service role | `010_schema`, `080_attempts_progress` |
+
+## Edge Functions
+
+| Threat | Control | Test |
+| --- | --- | --- |
+| A function that skips the guard, the rate limit or strict input | Shared frames (`createHandler`, `createScheduledHandler`, `createWebhookHandler`); coverage test reads every function | `functions/tests/guard_coverage_test.ts` |
+| Wrong role, weak session, no or unknown token | Shared guard; same rule as `strong_session()`, plus a live session | `_shared/testing/abuse.ts` in every function's tests; `register-session/security.test.ts` |
+| Caller id from the body; ids of other families | Caller from the token only; `requireOwnKid()` and per-function ownership checks answer `not_found` | Each function's tests; e2e `abuse: another family...` |
+| Oversized, malformed or extra input | 16 KiB body limit, zod strict objects | `abuse.ts`; e2e `abuse: oversized, malformed...` |
+| Floods of messages, accounts or code checks | `check_rate_limit()` per caller; code sends limited per kid and per number; Turnstile on code requests | `guard_coverage_test.ts` (hourly limits), `device-code`, `register-session` tests |
+| Internal details in answers or logs | One error shape; unknown errors become `internal`; logs carry the error class and step only | `storage-cleanup.test.ts`, handler tests |
+| Scheduled functions called by users | Cron secret compared in constant time; users' tokens refused | `send-notification`, `weekly-report`, `storage-cleanup` tests |
+
+## Sign-in and sessions
+
+| Threat | Control | Test |
+| --- | --- | --- |
+| Password guessing and stuffing | Turnstile, Auth rate limits, lock after 10 wrong passwords (Auth hook), leaked-password check | `e2e/locks.e2e.ts`, `e2e/captcha.e2e.ts` |
+| Learning whether an email, username or number exists | Identical answers | `e2e/no_enumeration.e2e.ts` |
+| Second-step code guessing | Lock after 5 wrong codes (Auth hook) | `e2e/locks.e2e.ts` |
+| Kid device code guessing, also in parallel | 6 random digits, HMAC bound to the kid, 10 minutes, newest only, 5 tries taken atomically before each check, sends limited | `register-session/security.test.ts`, `device-code.test.ts`; e2e `abuse: device codes lock...` |
+| A code for one child used by another | The hash includes the kid's id; codes are looked up by kid | `register-session/security.test.ts` |
+| A second phone for a kid without the parent | `register-session` needs the parent's code; the older device is signed out; the stored device id is a hash | `register-session` tests; e2e `kid: a new device...`, `abuse: signed-out...` |
+| Session kept after password change or admin reset | `revoke_sessions()`; live-session check | `070_accounts_sessions`, `130_security_pass` |
+
+The adults' WhatsApp second step and the kids' sign-in are being rebuilt (W27); this table will be
+extended when that lands.
+
+## Exams and answer keys
+
+| Threat | Control | Test |
+| --- | --- | --- |
+| Read keys or solutions before submitting | `question_keys` for editors only; start-attempt sends questions without keys; reviews only of closed attempts | `130_security_pass`; e2e `abuse: no key or solution...` |
+| Learn an exam's answers from the quiz | A question is in quizzes or in exams, never both (trigger, pack schema) | `130_security_pass`, `pack.test.ts` |
+| More time: changed phone clock, late submission | Deadline set and checked on the server, 15 s grace; late answers stored as expired | `submit-attempt` tests; e2e `abuse: the exam clock...` |
+| More attempts: parallel starts, replays | One open attempt per kid and exam (unique index); count checked on start; closed attempts answer their stored result | `start-attempt`, `submit-attempt` tests; e2e same test |
+| Marks forged by the client | Marking only in functions with the shared engine | `answer-question`, `submit-attempt` tests |
+
+## Video and files
+
+| Threat | Control | Test |
+| --- | --- | --- |
+| Video without access, or shared links | `playback-token` checks `can_access_lesson()`; signed Mux tokens for 2 hours; username drawn over the video | `playback-token` tests |
+| Forged Mux webhook | HMAC signature and 5-minute timestamp check before reading | `_shared/mux.test.ts`, `mux-webhook` tests; e2e `abuse: a forged Mux webhook` |
+| Files read outside their scope | Private buckets; `attachment-url` with the scope rules and 10-minute signed links | `110_attachments`, `attachment-url` tests |
+| Upload of a wrong type, name or size | Bucket type and size limits, name rule for question images, first bytes checked by `attachment-url`; no direct uploads to attachments | `attachment-url` tests; e2e `abuse: storage refuses...` |
+| Files left behind after their row, kid or family is deleted | Deletion queue, `storage-cleanup`, daily sweep of never-attached uploads | `130_security_pass`, `storage-cleanup.test.ts`; e2e `abuse: delete-family...` |
+
+## Web panel
+
+| Threat | Control | Test |
+| --- | --- | --- |
+| Script injection | Nonce CSP with `strict-dynamic`, no inline scripts; Markdown and KaTeX as untrusted input | `apps/web/e2e/smoke.spec.ts` (headers on every route) |
+| Framing, sniffing, indexing | `frame-ancestors 'none'`, X-Frame-Options, nosniff, noindex, HSTS | `smoke.spec.ts` |
+| Open redirect after sign-in | `safeNextPath()` accepts same-site paths only | `next-path.test.ts` |
+| CSRF on server actions | Next.js checks Origin against Host; cookies `sameSite=lax` | `smoke.spec.ts` (CSRF test) |
+| Forged session cookie, idle session | Server-side session check; sign-out after 30 idle minutes | `smoke.spec.ts`, `idle.test.ts` |
+| Service role key in the browser | Never read by the web app; build output scanned with canary values | CI `web-build`: `tooling/scan-secrets` |
+
+## Phone app
+
+| Threat | Control | Test |
+| --- | --- | --- |
+| Session stolen from storage | Keychain and keystore; Android backup off | `secureStorage.test.ts`; `app.json` |
+| Screenshots and recordings of lessons | Screen capture blocked on every screen (`src/lib/screenProtection.ts`, root layout) | Checked by hand on a real phone (docs/SETUP.md, W08) |
+| Malicious links into the app | Every incoming path opens home; OAuth redirect checked exactly | `deepLinks.test.ts`, `features/auth/__tests__/api.test.ts` |
+| Script injection in maths WebViews | Bundled page only, navigation blocked, messages checked | `math.test.tsx` |
+| Rooted or jailbroken phone | Warning once per install (heuristic); attestation planned (ADR 0023) | `deviceIntegrity.test.ts` |
+| Secrets in the bundle | Only publishable keys; export scanned with canary values | CI `mobile-bundle`: `tooling/scan-secrets` |
+
+## Supply chain
+
+| Threat | Control | Test |
+| --- | --- | --- |
+| A compromised or vulnerable dependency | Frozen lockfile, one-day release age, reviewed build scripts, `pnpm audit` high | CI `supply-chain` |
+| A changed GitHub Action | Actions pinned to commit SHAs, least permissions | CI `supply-chain` |
+| A committed secret | gitleaks on every commit | CI `secrets` |
+| Vulnerable code patterns | CodeQL on every pull request | CodeQL check |

@@ -28,7 +28,8 @@ export const PATTERNS = [
   // "role":"service_role" inside a base64url JWT payload, at each of the three alignments.
   {
     name: 'service-role JWT',
-    re: /eyJ[\w-]*(?:InJvbGUiOiJzZXJ2aWNlX3JvbGU|yb2xlIjoic2VydmljZV9yb2x|cm9sZSI6InNlcnZpY2Vfcm9)/ },
+    re: /eyJ[\w-]*(?:InJvbGUiOiJzZXJ2aWNlX3JvbGU|yb2xlIjoic2VydmljZV9yb2x|cm9sZSI6InNlcnZpY2Vfcm9)/,
+  },
   { name: 'private key', re: /-----BEGIN (?:RSA |EC |ENCRYPTED )?PRIVATE KEY-----/ },
   { name: 'Resend API key', re: /\bre_[A-Za-z0-9]{8,}_[A-Za-z0-9]{16,}/ },
   { name: 'Twilio API key', re: /\bSK[0-9a-f]{32}\b/ },
