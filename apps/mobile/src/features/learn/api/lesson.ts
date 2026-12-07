@@ -1,0 +1,88 @@
+// One lesson: its content (live lessons only, by RLS), video status, quiz and exam, and the
+// kid's saved progress. Answer keys and questions never come this way (start-attempt does that).
+
+import { AppError } from '@ig-skool/shared';
+import { z } from 'zod';
+import { db, parseResult } from '@/lib/db';
+import type { AssessmentInfo, LessonDetail } from '../model/lesson';
+
+const lessonRow = z.object({
+  id: z.string(),
+  title: z.string(),
+  summary: z.string(),
+  notes_md: z.string(),
+  section_id: z.string(),
+});
+const videoRow = z.object({
+  status: z.enum(['uploading', 'ready', 'errored']),
+  duration_s: z.coerce.number().nullable(),
+});
+const assessmentRow = z.object({
+  id: z.string(),
+  kind: z.enum(['quiz', 'exam']),
+  title: z.string(),
+  time_limit_s: z.number().nullable(),
+  max_attempts: z.number().nullable(),
+});
+const progressRow = z.object({
+  watched_s: z.coerce.number(),
+  watched_pct: z.coerce.number(),
+  last_position_s: z.coerce.number(),
+  completed_at: z.string().nullable(),
+});
+
+function toAssessment(row: z.infer<typeof assessmentRow> | undefined): AssessmentInfo | null {
+  if (!row) return null;
+  return {
+    id: row.id,
+    title: row.title,
+    timeLimitS: row.time_limit_s,
+    maxAttempts: row.max_attempts,
+  };
+}
+
+export async function fetchLesson(kidId: string, lessonId: string): Promise<LessonDetail> {
+  const client = db();
+  const [lesson, video, assessments, progress] = await Promise.all([
+    client
+      .from('lessons')
+      .select('id, title, summary, notes_md, section_id')
+      .eq('id', lessonId)
+      .maybeSingle(),
+    client
+      .from('lesson_videos')
+      .select('status, duration_s')
+      .eq('lesson_id', lessonId)
+      .maybeSingle(),
+    client
+      .from('assessments')
+      .select('id, kind, title, time_limit_s, max_attempts')
+      .eq('lesson_id', lessonId)
+      .eq('published', true),
+    client
+      .from('lesson_progress')
+      .select('watched_s, watched_pct, last_position_s, completed_at')
+      .eq('kid_id', kidId)
+      .eq('lesson_id', lessonId)
+      .maybeSingle(),
+  ]);
+  const row = parseResult(lessonRow.nullable(), lesson, 'lesson');
+  if (!row) throw new AppError('not_found', 'lesson not found');
+  const v = parseResult(videoRow.nullable(), video, 'lesson video');
+  const list = parseResult(z.array(assessmentRow), assessments, 'lesson assessments');
+  const p = parseResult(progressRow.nullable(), progress, 'lesson progress');
+  return {
+    id: row.id,
+    title: row.title,
+    summary: row.summary,
+    notesMd: row.notes_md,
+    sectionId: row.section_id,
+    video: v ? { status: v.status, durationS: v.duration_s } : null,
+    quiz: toAssessment(list.find((a) => a.kind === 'quiz')),
+    exam: toAssessment(list.find((a) => a.kind === 'exam')),
+    watchedS: p?.watched_s ?? 0,
+    watchedPct: p?.watched_pct ?? 0,
+    lastPositionS: p?.last_position_s ?? 0,
+    completedAt: p?.completed_at ?? null,
+  };
+}

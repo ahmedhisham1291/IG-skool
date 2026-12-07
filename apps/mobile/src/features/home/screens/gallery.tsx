@@ -1,5 +1,5 @@
 // Placeholder homes in the development gallery, with mock data only.
-import { BookOpen, Users } from 'lucide-react-native';
+import { Users } from 'lucide-react-native';
 import { strings } from '@/strings';
 import type { GalleryEntry } from '@/ui';
 import { AccountView } from './AccountScreen';
@@ -10,19 +10,6 @@ const soon = strings.home.soon;
 const g = 'Homes';
 
 export const homeGallery: GalleryEntry[] = [
-  {
-    id: 'kid-home',
-    title: 'Kid, Learn',
-    group: g,
-    render: () => (
-      <PlaceholderView
-        title={strings.home.greeting('Omar', 19)}
-        icon={BookOpen}
-        emptyTitle={soon.learn.title}
-        emptyBody={soon.learn.body}
-      />
-    ),
-  },
   {
     id: 'parent-home',
     title: 'Parent, Family',

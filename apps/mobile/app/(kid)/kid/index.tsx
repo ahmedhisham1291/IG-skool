@@ -1,3 +1,3 @@
-import { KidLearnScreen } from '@/features/home';
+import { LearnScreen } from '@/features/learn';
 
-export default KidLearnScreen;
+export default LearnScreen;

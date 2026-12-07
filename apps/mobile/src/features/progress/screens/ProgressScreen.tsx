@@ -1,0 +1,185 @@
+// "My progress": the average grade and lessons done, each section with its share and grade,
+// then every quiz and exam attempt, newest first.
+import type { AttemptHistoryRow } from '@ig-skool/shared';
+import { useRouter } from 'expo-router';
+import { ChartLine, ListChecks } from 'lucide-react-native';
+import { StyleSheet, View } from 'react-native';
+import { learnRoutes, useOutline, type Outline, type OutlineSection } from '@/features/learn';
+import { formatPercent } from '@/lib/format';
+import { toViewState, type ViewState } from '@/lib/viewState';
+import { strings } from '@/strings';
+import {
+  Arc,
+  Button,
+  EmptyState,
+  ErrorState,
+  Row,
+  Screen,
+  Skeleton,
+  SkeletonGroup,
+  SkeletonRow,
+  Text,
+  radius,
+  space,
+} from '@/ui';
+import { AttemptRow } from '../components/AttemptRow';
+import { SummaryCard } from '../components/SummaryCard';
+import { useAttemptHistory } from '../hooks/useProgress';
+import { summarize } from '../model/summary';
+
+export interface ProgressViewProps {
+  state: ViewState<Outline>;
+  history: ViewState<AttemptHistoryRow[]>;
+  hasMore: boolean;
+  loadingMore: boolean;
+  onMore: () => void;
+  onRetry: () => void;
+  onRetryHistory: () => void;
+  onOpenSection: (sectionId: string) => void;
+  onGoLearn: () => void;
+}
+
+function Failed({ state, onRetry }: { state: ViewState<unknown>; onRetry: () => void }) {
+  if (state.status !== 'error') return null;
+  return (
+    <ErrorState
+      message={state.offline ? undefined : state.message}
+      offline={state.offline}
+      onRetry={onRetry}
+      retrying={state.retrying}
+    />
+  );
+}
+
+function SectionGrades({
+  sections,
+  onOpen,
+}: {
+  sections: OutlineSection[];
+  onOpen: (id: string) => void;
+}) {
+  const words = strings.progress;
+  return (
+    <View>
+      <Text variant="heading">{words.sections}</Text>
+      {sections.map((s, i) => (
+        <Row
+          key={s.id}
+          title={s.title}
+          subtitle={words.sectionSubtitle(
+            s.lessonsCompleted,
+            s.lessonsTotal,
+            s.avgGradePct === null ? null : formatPercent(s.avgGradePct),
+          )}
+          trailing={
+            <Arc
+              progress={s.lessonsCompleted / Math.max(1, s.lessonsTotal)}
+              size={32}
+              accessibilityLabel={words.sectionArc(s.title)}
+            />
+          }
+          onPress={() => onOpen(s.id)}
+          last={i === sections.length - 1}
+        />
+      ))}
+    </View>
+  );
+}
+
+function History(props: ProgressViewProps) {
+  const { history, hasMore, loadingMore, onMore, onRetryHistory, onGoLearn } = props;
+  const words = strings.progress;
+  return (
+    <View>
+      <Text variant="heading">{words.attempts}</Text>
+      {history.status === 'loading' ? (
+        <SkeletonGroup>
+          <SkeletonRow />
+          <SkeletonRow last />
+        </SkeletonGroup>
+      ) : null}
+      <Failed state={history} onRetry={onRetryHistory} />
+      {history.status === 'ready' && history.data.length === 0 ? (
+        <EmptyState
+          icon={ListChecks}
+          title={words.noAttempts.title}
+          body={words.noAttempts.body}
+          actionLabel={words.noAttempts.action}
+          onAction={onGoLearn}
+        />
+      ) : null}
+      {history.status === 'ready'
+        ? history.data.map((row, i) => (
+            <AttemptRow key={row.attempt_id} row={row} last={i === history.data.length - 1} />
+          ))
+        : null}
+      {hasMore ? (
+        <Button
+          label={words.showOlder}
+          variant="text"
+          onPress={onMore}
+          loading={loadingMore}
+          style={styles.more}
+        />
+      ) : null}
+    </View>
+  );
+}
+
+export function ProgressView(props: ProgressViewProps) {
+  const { state, onRetry, onOpenSection, onGoLearn } = props;
+  const words = strings.progress;
+  const sections = state.status === 'ready' ? state.data.subjects.flatMap((s) => s.sections) : [];
+  return (
+    <Screen title={words.title} testID="progress-screen">
+      {state.status === 'loading' ? (
+        <SkeletonGroup>
+          <Skeleton height={168} radius={radius.card} />
+          <View>
+            <SkeletonRow />
+            <SkeletonRow last />
+          </View>
+        </SkeletonGroup>
+      ) : null}
+      <Failed state={state} onRetry={onRetry} />
+      {state.status === 'ready' && state.data.lessonCount === 0 ? (
+        <EmptyState
+          icon={ChartLine}
+          title={words.empty.title}
+          body={words.empty.body}
+          actionLabel={words.noAttempts.action}
+          onAction={onGoLearn}
+        />
+      ) : null}
+      {state.status === 'ready' && state.data.lessonCount > 0 ? (
+        <>
+          <SummaryCard summary={summarize(state.data.subjects)} />
+          <SectionGrades sections={sections} onOpen={onOpenSection} />
+          <History {...props} />
+        </>
+      ) : null}
+    </Screen>
+  );
+}
+
+export function ProgressScreen() {
+  const router = useRouter();
+  const outline = useOutline();
+  const history = useAttemptHistory();
+  const rows = history.data ? history.data.pages.flat() : undefined;
+  return (
+    <ProgressView
+      state={toViewState(outline)}
+      history={toViewState({ data: rows, error: history.error, isFetching: history.isFetching })}
+      hasMore={history.hasNextPage}
+      loadingMore={history.isFetchingNextPage}
+      onMore={() => void history.fetchNextPage()}
+      onRetry={() => void outline.refetch()}
+      onRetryHistory={() => void history.refetch()}
+      onOpenSection={(id) => router.push(learnRoutes.section(id))}
+      onGoLearn={() => router.navigate(learnRoutes.home)}
+    />
+  );
+}
+
+const styles = StyleSheet.create({ more: { alignSelf: 'flex-start', marginTop: space(3) } });

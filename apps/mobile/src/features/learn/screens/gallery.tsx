@@ -1,0 +1,232 @@
+// The learn screens in the development gallery, with mock data only. The player is mocked: a
+// still frame with the username and the toolbar, since expo-video needs a device.
+import { Clock, VideoOff } from 'lucide-react-native';
+import type { ReactNode } from 'react';
+import { formatClock } from '@/lib/format';
+import type { ViewState } from '@/lib/viewState';
+import { strings } from '@/strings';
+import type { GalleryEntry } from '@/ui';
+import { PlayerToolbar } from '../components/PlayerToolbar';
+import { VideoFrame, VideoLoading, VideoMessage, VideoStill } from '../components/VideoFrame';
+import type { LessonDetail, LessonTab } from '../model/lesson';
+import { findLesson, findSection, type OutlineLesson } from '../model/outline';
+import { sampleId, sampleLesson, sampleOutline } from '../model/samples';
+import { LearnView } from './LearnScreen';
+import { LessonView } from './LessonScreen';
+import { SectionView } from './SectionScreen';
+
+const noop = () => undefined;
+const g = 'Learn';
+const title = strings.home.greeting('Omar', 19);
+const offline = { status: 'error', message: '', offline: true, retrying: false } as const;
+const failed = {
+  status: 'error',
+  message: strings.errors.internal,
+  offline: false,
+  retrying: false,
+} as const;
+
+function MockPlayer({ played = 0.37 }: { played?: number }) {
+  return (
+    <>
+      <VideoFrame>
+        <VideoStill
+          watermark="omar.k"
+          time={`${formatClock(192)} / ${formatClock(520)}`}
+          played={played}
+        />
+      </VideoFrame>
+      <PlayerToolbar
+        speed="1×"
+        onSpeed={noop}
+        captions={strings.learn.video.captionsOff}
+        captionsOn={false}
+        onCaptions={noop}
+        onFullScreen={noop}
+        length={strings.learn.video.duration(formatClock(520))}
+      />
+    </>
+  );
+}
+
+function stats(lessonId: number): OutlineLesson | null {
+  return findLesson(sampleOutline(), sampleId(lessonId))?.lesson ?? null;
+}
+
+function lesson(
+  tab: LessonTab,
+  options: {
+    state?: ViewState<LessonDetail | null>;
+    video?: ReactNode;
+    stats?: OutlineLesson | null;
+  } = {},
+) {
+  return (
+    <LessonView
+      state={options.state ?? { status: 'ready', data: sampleLesson }}
+      stats={options.stats === undefined ? stats(103) : options.stats}
+      context="Number"
+      video={options.video ?? <MockPlayer />}
+      tab={tab}
+      onTab={noop}
+      onBack={noop}
+      onRetry={noop}
+      onStartQuiz={noop}
+      onStartExam={noop}
+    />
+  );
+}
+
+const completed: LessonDetail = {
+  ...sampleLesson,
+  id: sampleId(100),
+  title: 'Fractions and decimals',
+  summary: 'Convert between fractions, decimals and percentages.',
+  watchedPct: 100,
+  completedAt: '2026-12-01T17:10:00Z',
+};
+
+const learn = (state: Parameters<typeof LearnView>[0]['state']) => (
+  <LearnView title={title} state={state} onRetry={noop} onOpenLesson={noop} onOpenSection={noop} />
+);
+
+const doneOutline = (() => {
+  const o = sampleOutline();
+  return { ...o, next: null };
+})();
+
+export const learnGallery: GalleryEntry[] = [
+  {
+    id: 'learn-home',
+    title: 'Learn, continue',
+    group: g,
+    render: () => learn({ status: 'ready', data: sampleOutline() }),
+  },
+  {
+    id: 'learn-home-loading',
+    title: 'Learn, loading',
+    group: g,
+    render: () => learn({ status: 'loading' }),
+  },
+  { id: 'learn-home-offline', title: 'Learn, offline', group: g, render: () => learn(offline) },
+  {
+    id: 'learn-home-locked',
+    title: 'Learn, lessons locked',
+    group: g,
+    render: () => learn({ status: 'ready', data: sampleOutline(false) }),
+  },
+  {
+    id: 'learn-home-all-done',
+    title: 'Learn, every lesson done',
+    group: g,
+    render: () => learn({ status: 'ready', data: doneOutline }),
+  },
+  {
+    id: 'learn-home-empty',
+    title: 'Learn, no lessons yet',
+    group: g,
+    render: () =>
+      learn({ status: 'ready', data: { subjects: [], next: null, open: true, lessonCount: 0 } }),
+  },
+  {
+    id: 'learn-section',
+    title: 'Section, lessons',
+    group: g,
+    render: () => (
+      <SectionView
+        state={{ status: 'ready', data: findSection(sampleOutline(), sampleId(10)) }}
+        onBack={noop}
+        onRetry={noop}
+        onOpenLesson={noop}
+      />
+    ),
+  },
+  {
+    id: 'learn-section-loading',
+    title: 'Section, loading',
+    group: g,
+    render: () => (
+      <SectionView state={{ status: 'loading' }} onBack={noop} onRetry={noop} onOpenLesson={noop} />
+    ),
+  },
+  {
+    id: 'learn-section-missing',
+    title: 'Section, not found',
+    group: g,
+    render: () => (
+      <SectionView
+        state={{ status: 'ready', data: null }}
+        onBack={noop}
+        onRetry={noop}
+        onOpenLesson={noop}
+      />
+    ),
+  },
+  { id: 'lesson-notes', title: 'Lesson, notes', group: g, render: () => lesson('notes') },
+  { id: 'lesson-quiz', title: 'Lesson, quiz', group: g, render: () => lesson('quiz') },
+  {
+    id: 'lesson-exam',
+    title: 'Lesson, exam with a grade',
+    group: g,
+    render: () =>
+      lesson('exam', { state: { status: 'ready', data: completed }, stats: stats(101) }),
+  },
+  { id: 'lesson-files', title: 'Lesson, files', group: g, render: () => lesson('files') },
+  {
+    id: 'lesson-complete',
+    title: 'Lesson, complete',
+    group: g,
+    render: () =>
+      lesson('notes', {
+        state: { status: 'ready', data: completed },
+        stats: stats(100),
+        video: <MockPlayer played={1} />,
+      }),
+  },
+  {
+    id: 'lesson-loading',
+    title: 'Lesson, loading',
+    group: g,
+    render: () =>
+      lesson('notes', {
+        state: { status: 'loading' },
+        video: (
+          <VideoFrame>
+            <VideoLoading />
+          </VideoFrame>
+        ),
+      }),
+  },
+  {
+    id: 'lesson-error',
+    title: 'Lesson, failed',
+    group: g,
+    render: () =>
+      lesson('notes', {
+        state: failed,
+        video: (
+          <VideoFrame>
+            <VideoMessage icon={VideoOff} message={strings.learn.video.failed} onRetry={noop} />
+          </VideoFrame>
+        ),
+      }),
+  },
+  {
+    id: 'lesson-no-video',
+    title: 'Lesson, video on its way',
+    group: g,
+    render: () =>
+      lesson('quiz', {
+        state: {
+          status: 'ready',
+          data: { ...sampleLesson, video: null, exam: null, notesMd: '' },
+        },
+        stats: stats(104),
+        video: (
+          <VideoFrame>
+            <VideoMessage icon={Clock} message={strings.learn.video.noVideo} />
+          </VideoFrame>
+        ),
+      }),
+  },
+];

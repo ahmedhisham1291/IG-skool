@@ -2,7 +2,7 @@
 export { AuthProvider } from './components/AuthProvider';
 export { AuthGroupLayout, RoleGroupGuard, SessionRedirect } from './components/Guards';
 export { useSignOut } from './hooks/useAuthActions';
-export { useCurrentName } from './hooks/useCurrentPerson';
+export { useCurrentName, useCurrentUserId } from './hooks/useCurrentPerson';
 export { AddAuthenticatorScreen } from './screens/AddAuthenticatorScreen';
 export { EmailCodeScreen } from './screens/EmailCodeScreen';
 export { KidDeviceScreen } from './screens/KidDeviceScreen';
