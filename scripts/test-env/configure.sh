@@ -36,12 +36,7 @@ supabase link --project-ref "$REF"
 supabase db push --linked --yes
 
 echo "test-env.functions"
-if [ -f tooling/functions-deploy/sync.mjs ]; then
-  node tooling/functions-deploy/sync.mjs
-else
-  cp -r packages/shared/src supabase/functions/_vendor_shared
-  sed -i 's#"../../packages/shared/src/index.ts"#"./_vendor_shared/index.ts"#' supabase/functions/deno.json
-fi
+node tooling/functions-deploy/sync.mjs # pnpm functions:sync (docs/SETUP.md)
 names=()
 for dir in supabase/functions/*/; do
   name=$(basename "$dir")
