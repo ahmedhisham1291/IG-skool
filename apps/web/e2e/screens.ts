@@ -40,6 +40,8 @@ export const main: Shot[] = [
   { name: '24-class-progress', path: '/gallery/class-progress' },
   { name: '25-student-detail', path: '/gallery/kid-detail' },
   { name: '26-attempt-review', path: '/gallery/attempt-review' },
+  { name: '27-attachments', path: '/gallery/attachments' },
+  { name: '28-add-attachment', path: '/gallery/attachment-add' },
 ];
 
 export const states: Shot[] = [
@@ -64,6 +66,7 @@ export const states: Shot[] = [
   { name: 'class-progress-empty', path: '/gallery/class-progress-empty' },
   { name: 'class-loading', path: '/gallery/class-loading' },
   { name: 'class-not-found', path: '/gallery/class-not-found' },
+  { name: 'attachments-empty', path: '/gallery/attachments-empty' },
   { name: 'class-progress-phone', path: '/gallery/class-progress', viewport: phone },
   {
     name: 'content-lesson-phone',

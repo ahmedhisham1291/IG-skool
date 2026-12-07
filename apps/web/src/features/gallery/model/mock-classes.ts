@@ -7,6 +7,7 @@ import type {
   LessonProgressRow,
 } from '@ig-skool/shared';
 
+import type { AttachmentsPage } from '@/features/attachments';
 import type {
   AdminClassDetail,
   ClassListItem,
@@ -303,6 +304,54 @@ export const mockAttemptReview: AttemptReviewResponse = {
       correct_choice: 'b',
       solution_md:
         'Take out $3$, then use the difference of two squares: $x^2 - 4 = (x - 2)(x + 2)$.',
+    },
+  ],
+};
+
+const lessonOptions = LESSONS.map(([title, section], l) => ({
+  id: id(200 + l),
+  title,
+  sectionTitle: SECTIONS[section]!.title,
+}));
+
+export const mockAttachmentsPage: AttachmentsPage = {
+  info,
+  kids: KIDS.map(([, name], i) => ({ id: id(100 + i), name })),
+  lessons: lessonOptions,
+  lessonId: id(205),
+  items: [
+    {
+      id: id(601),
+      kind: 'file',
+      name: 'Factorising practice sheet.pdf',
+      note: 'Questions 1 to 12 before Thursday. Show your working.',
+      sizeBytes: 482_000,
+      scope: { kind: 'class' },
+      createdAt: '2026-12-06T08:15:00Z',
+      mine: true,
+      removable: true,
+    },
+    {
+      id: id(602),
+      kind: 'file',
+      name: 'Laila - corrections.jpg',
+      note: 'Look at question 3 again: take out the common factor first.',
+      sizeBytes: 1_350_000,
+      scope: { kind: 'kid', kidId: id(101), name: 'Laila' },
+      createdAt: '2026-12-06T17:40:00Z',
+      mine: true,
+      removable: true,
+    },
+    {
+      id: id(603),
+      kind: 'link',
+      name: 'https://www.example.org/factorising-quadratics',
+      note: '',
+      sizeBytes: null,
+      scope: { kind: 'everyone' },
+      createdAt: '2026-12-02T10:00:00Z',
+      mine: false,
+      removable: false,
     },
   ],
 };

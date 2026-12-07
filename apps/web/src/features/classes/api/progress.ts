@@ -200,3 +200,32 @@ export async function getAttemptReview(
     throw error;
   }
 }
+
+/** The class and its kids, for pages that act on a class (attachments). Null when not the caller's. */
+export async function getClassRoster(
+  classId: string,
+): Promise<{ client: StaffClient; info: ClassInfo; members: Member[] } | null> {
+  if (!uuid.safeParse(classId).success) return null;
+  const client = await staffClient(TEACHING_ROLES);
+  const info = await classInfo(client, classId);
+  if (!info) return null;
+  const { data, error } = await client.supabase
+    .from('class_members')
+    .select('kid_id, profiles(username, display_name)')
+    .eq('class_id', classId);
+  if (error) throw fromDbError('classes.roster', error);
+  const members = data
+    .flatMap((m) =>
+      m.profiles
+        ? [
+            {
+              kidId: m.kid_id,
+              username: m.profiles.username ?? '',
+              displayName: m.profiles.display_name,
+            },
+          ]
+        : [],
+    )
+    .sort((a, b) => a.username.localeCompare(b.username));
+  return { client, info, members };
+}

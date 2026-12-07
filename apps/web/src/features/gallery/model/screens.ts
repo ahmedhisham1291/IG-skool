@@ -44,6 +44,9 @@ export const GALLERY_SCREENS = [
   'class-not-found',
   'kid-detail',
   'attempt-review',
+  'attachments',
+  'attachments-empty',
+  'attachment-add',
 ] as const;
 
 export type GalleryScreenId = (typeof GALLERY_SCREENS)[number];

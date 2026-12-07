@@ -31,3 +31,12 @@ export async function mockFindKids() {
   await pause();
   return { ok: true as const, data: mockKidMatches };
 }
+
+export async function mockRequestUpload() {
+  guard();
+  await pause();
+  return {
+    ok: true as const,
+    data: { uploadUrl: 'https://storage.example.invalid/upload', storagePath: 'mock' },
+  };
+}

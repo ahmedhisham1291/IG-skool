@@ -11,7 +11,6 @@ export {
   setPublished,
 } from './api/actions';
 export { getLesson, getSubjectTree, listSubjects } from './api/queries';
-export { LocalTime } from './components/local-time';
 export { VideoStatus } from './components/video-status';
 export { contentPaths } from './model/paths';
 export type { ContentResult } from './model/result';

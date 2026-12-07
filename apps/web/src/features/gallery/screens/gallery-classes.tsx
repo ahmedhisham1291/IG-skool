@@ -1,3 +1,4 @@
+import { AttachmentsScreen } from '@/features/attachments';
 import {
   AdminClassScreen,
   AdminClassesScreen,
@@ -10,10 +11,16 @@ import {
 } from '@/features/classes';
 import { PanelShell, allNavItems, navFor } from '@/features/panel';
 import { strings } from '@/strings';
-import { mockClassChange, mockClassCreate, mockFindKids } from '../api/mock-class-actions';
+import {
+  mockClassChange,
+  mockClassCreate,
+  mockFindKids,
+  mockRequestUpload,
+} from '../api/mock-class-actions';
 import { mockSignOut } from '../api/mock-actions';
 import {
   mockAdminClass,
+  mockAttachmentsPage,
   mockAttemptReview,
   mockClassList,
   mockClassProgress,
@@ -36,7 +43,17 @@ export type ClassesGalleryId =
   | 'class-loading'
   | 'class-not-found'
   | 'kid-detail'
-  | 'attempt-review';
+  | 'attempt-review'
+  | 'attachments'
+  | 'attachments-empty'
+  | 'attachment-add';
+
+const attachmentActions = {
+  requestUpload: mockRequestUpload,
+  addFile: mockClassChange,
+  addLink: mockClassChange,
+  remove: mockClassChange,
+};
 
 const adminActions = {
   create: mockClassCreate,
@@ -88,6 +105,30 @@ function Body({ id }: { id: ClassesGalleryId }) {
       return (
         <AttemptReviewScreen
           data={{ info: mockKidDetail.info, kid: mockKidDetail.kid, review: mockAttemptReview }}
+        />
+      );
+    case 'attachments':
+    case 'attachments-empty':
+      return (
+        <AttachmentsScreen
+          page={id === 'attachments' ? mockAttachmentsPage : { ...mockAttachmentsPage, items: [] }}
+          classHref="/teacher/classes"
+          actions={attachmentActions}
+        />
+      );
+    case 'attachment-add':
+      return (
+        <AttachmentsScreen
+          page={mockAttachmentsPage}
+          classHref="/teacher/classes"
+          actions={attachmentActions}
+          initialDialog={{
+            kind: 'link',
+            target: mockAttachmentsPage.kids[1]?.id ?? 'class',
+            url: 'http://example.org/quadratics',
+            note: 'Watch this before the exam.',
+            errors: { url: strings.attachments.form.urlInvalid },
+          }}
         />
       );
   }

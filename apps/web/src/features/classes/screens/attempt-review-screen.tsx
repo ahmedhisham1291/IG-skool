@@ -2,12 +2,12 @@ import type { ReviewQuestion } from '@ig-skool/shared';
 import { Check, ChevronLeft, X } from 'lucide-react';
 import Link from 'next/link';
 
-import { LocalTime } from '@/features/content';
 import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Arc } from '@/ui/arc';
 import { MathMarkdown } from '@/ui/math-markdown';
 import { Notice } from '@/ui/notice';
+import { LocalTime } from '@/ui/local-time';
 import { PageHeader } from '@/ui/page-header';
 import { formatPct, formatScore, toFraction } from '../model/format';
 import { kidLabel } from '../model/names';
@@ -40,8 +40,8 @@ function AttemptReviewScreen({ data }: { data: AttemptReview }) {
             {name}
             {attempt.submitted_at ? (
               <>
-                {' · '}
-                <LocalTime iso={attempt.submitted_at} format={r.submittedAt} />
+                {` · ${r.submitted} `}
+                <LocalTime iso={attempt.submitted_at} />
               </>
             ) : null}
           </>

@@ -144,6 +144,9 @@ function GalleryScreen({ id }: { id: GalleryScreenId }) {
     case 'class-not-found':
     case 'kid-detail':
     case 'attempt-review':
+    case 'attachments':
+    case 'attachments-empty':
+    case 'attachment-add':
       return <GalleryClasses id={id} />;
     case 'content-subjects':
       return <GalleryContent state="subjects" />;

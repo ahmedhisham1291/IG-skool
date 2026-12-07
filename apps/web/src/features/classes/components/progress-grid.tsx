@@ -118,7 +118,11 @@ function ProgressGrid({ grid, classId, sort, onSort }: ProgressGridProps) {
                     )}
                   >
                     <span className="flex items-center gap-2.5">
-                      <Arc value={cell ? cellProgress(cell) : 0} size={20} decorative />
+                      {cell && cell.status !== 'not_started' ? (
+                        <Arc value={cellProgress(cell)} size={20} decorative />
+                      ) : (
+                        <span className="size-5" aria-hidden />
+                      )}
                       <span
                         className={cn(
                           'tabular-nums',

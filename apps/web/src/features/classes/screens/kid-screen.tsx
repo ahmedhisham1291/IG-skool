@@ -5,12 +5,12 @@ import { ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 import * as React from 'react';
 
-import { LocalTime } from '@/features/content';
 import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Arc } from '@/ui/arc';
 import { DataTable, dataTableColumns } from '@/ui/data-table';
 import { EmptyState } from '@/ui/empty-state';
+import { LocalTime } from '@/ui/local-time';
 import { PageHeader } from '@/ui/page-header';
 import { Stat, StatRow } from '../components/stat';
 import { formatPct, formatScore } from '../model/format';

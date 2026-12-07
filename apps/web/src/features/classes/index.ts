@@ -16,6 +16,7 @@ export { exportClassCsv } from './api/export';
 export {
   getAttemptReview,
   getClassProgress,
+  getClassRoster,
   getKidDetail,
   listTeacherClasses,
 } from './api/progress';
