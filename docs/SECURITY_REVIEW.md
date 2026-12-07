@@ -31,6 +31,10 @@ some conditions), Low (defence in depth, hygiene).
 | F-10 | Low | No warning on rooted or jailbroken phones. | A one-time warning (expo-device heuristic); it does not block. | `deviceIntegrity.test.ts` |
 | F-11 | Low | Nothing checked that build output is free of secrets. | `tooling/scan-secrets` scans the web build and the phone export in CI, with canary values in the server-only variables and patterns for service-role JWTs, private keys and service tokens. | `scan.test.mjs`; CI `web-build`, `mobile-bundle` |
 | F-12 | Low | Missing proofs: headers on every route, CSRF on server actions, the exam clock under races, cross-family access through functions, forged webhooks, disallowed uploads. | Tests added; no code change needed. | `apps/web/e2e/smoke.spec.ts`; `functions/e2e/abuse.e2e.ts`; `functions/tests/guard_coverage_test.ts` |
+| F-13 | High | The per-address limits of `kid-sign-in` (and of WhatsApp sends) counted an IPv6 /64. A free tunnel broker or a cheap server hands one person a /48, that is 65,536 /64s: 20 wrong kid codes an hour each, about 1.3 million guesses an hour from one network. At 1,000 live codes in the 10^8 space that is about 13 child accounts an hour (Turnstile then costs a solver service only a few dollars per thousand). | A second, looser limit per network (IPv6 /48, IPv4 /24): 100 wrong codes and 300 calls an hour for `kid-sign-in`, 30 WhatsApp sends in 15 minutes and 120 a day. The client address itself is sound: `cf-connecting-ip` is written by Cloudflare in front of the hosted project, and Cloudflare sets it to its own Workers address for requests from Workers on other zones, so a caller cannot choose it; `x-forwarded-for` is read only as its last entry, and only where Cloudflare is absent (the local stack). | `client_address.test.ts`, `kid-sign-in.test.ts` (IPv6 rotation) |
+| F-14 | Medium | A kid's Auth address was `<username>@kids.igskool.invalid` and usernames are not secret. Auth's public `/otp` and `/recover` then stored a 6-digit email code for the kid (Auth keeps the code once its mailer accepts the message, `.invalid` or not), and `/verify` with a guessed code gave a session for the kid; the Auth verification limit per address is raised for `kid-sign-in` (ADR 0025), which made guessing cheaper. `/otp` also told which usernames exist (200 against 422), and a self sign-up could squat a kid's future address so `create-kid` failed. The session was weak (only the kid's own profile row), so the harm was the kid's name and an Auth sign-in in their history. | `create-kid` gives every kid `kid-<32 random hex>@kids.igskool.invalid`, read only by the functions; existing kids are moved by migration; `guard_kid_auth_user()` refuses any other address in the kid domain and any move into or out of it. | `150_security_follow_up`; `create-kid` tests; e2e `kid accounts: the public Auth API...` |
+| F-15 | Medium | The second-step lock counted a wrong code after checking it, so codes sent at once were all checked before the 5th locked the method: 10 checks per lock period (the function's 10-a-minute limit) instead of 5. | A check slot is taken before every code check (`claimCheck()`, 5 per 10 minutes per user and method); a right code gives it back. | `two-step-verify.test.ts` (codes sent at once) |
+| F-16 | Low | The frame of `kid-sign-in` (W27) logged raw error messages again. | It logs the error class and step only, like the other frames. | `kid-sign-in.test.ts` (Auth failure) |
 
 ## Checked and found sound
 
@@ -62,6 +66,12 @@ some conditions), Low (defence in depth, hygiene).
 | A-07 | Low | Root and jailbreak detection is a heuristic that can be hidden. | It warns; the server never trusts the phone anyway. |
 | A-08 | Low | `pnpm audit` lists moderate advisories in `glob` and `minimatch` inside Jest's tooling. | Development only, not shipped; high and critical are clean. Dependabot will update them. |
 | A-09 | Low | `audit_log` has no retention limit. | It holds ids only; the owner should pick a period (suggested 2 years). |
+| A-10 | Low | Auth's direct `/signup` answer for a registered email differs from a new one (an empty `identities` list, no `role`), so a direct API caller can tell an email is registered. | No setting changes it (GoTrue's `obfuscatedSignupUser`; with auto-confirm it is an explicit error). Closing it means switching public sign-up off and signing up through our own function and mailer, which also stops Apple and Google sign-up for new users. The apps show the same words either way; Turnstile and Auth's limits slow a sweep. Revisit if Supabase adds an option. |
+| A-11 | Low | Kid sign-in guessing by a botnet: each address and network adds its own budget. | ADR 0025's arithmetic with F-13's network limits: about 0.5% a day of finding some child per address at 1,000 live codes. A global lock would lock every family out; the global warning stays. |
+| A-12 | Low | Whoever has an adult's password before the first second step is set up can set up their own. | First enrolment is trust on first use; parents enrol right after sign-up, invited staff at their first sign-in. |
+| A-13 | Low | The store-review code is fixed and does not expire. | Needs the review account's password first; the same lock (5 tries, 10 minutes) applies; unset both variables after review. |
+| A-14 | Low | `health` has one global limit (300 a minute); anyone can use it up and make the uptime monitor see 429. | It stores no address; a false alarm only. |
+| A-15 | Low | No Send Email hook for kid addresses. | Available on our plan, but a hook that drops the mail answers success, and Auth then keeps the code (the guessable case of F-14); a hook that refuses takes over every Auth email (we would render and send them ourselves). With F-14 no one can name a kid's address, so Auth never tries. |
 
 ## Dependencies added since the start
 
@@ -88,8 +98,7 @@ analytics, advertising or tracking package is present. `pnpm audit --audit-level
 5. Privacy policy: say what is kept after deletion (id-only audit entries, backups for their
    retention period).
 6. When the store accounts exist: App Attest and Play Integrity (ADR 0023).
-7. Now that W27 and W28 have merged: the attack pass on the new WhatsApp second step and kid sign-in (session
-   binding, code replay on another session, number change without the current second step,
-   guessing across families, limits and locks, what a minted session can do before its device is
-   registered).
+7. Set `WHATSAPP_COUNTRY_CODES` to the countries of the families (for example `20` for Egypt), and
+   in Twilio Verify keep only the WhatsApp channel with Geo permissions limited to the same
+   countries: it caps what a flood of accounts can cost. Unset the review variables after review.
 8. Before each release: CI green including the `e2e` abuse suite, CodeQL clean, `pnpm audit`.

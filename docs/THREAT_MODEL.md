@@ -75,7 +75,13 @@ tests on the local stack in `supabase/functions/e2e/` (CI job `e2e`), Playwright
 | A kid session without the parent, or a password way in | Kids have no password; a trigger keeps a kid's password empty and address fixed; every kid session comes from `kid-sign-in` with a parent's code; the older device is signed out; the parent is told and can sign a device out | `kid-sign-in`, `kid-sign-out` tests, `140_kid_sign_in`; e2e `kid: signs in with a code only...`, `kid accounts: the public Auth API...` |
 | Session kept after password change or admin reset | `revoke_sessions()`; live-session check | `070_accounts_sessions`, `130_security_pass` |
 
-The kids' sign-in was rebuilt in W27, the adults' second step in W28 (ADR 0026); both are in the rows above.
+| Rotating through the /64s of an IPv6 /48 (or the addresses of an IPv4 /24) to multiply per-address budgets | A second limit per network: IPv6 /48, IPv4 /24 (W29) | `client_address.test.ts`, `kid-sign-in.test.ts` |
+| A forged client address | `cf-connecting-ip`, written by Cloudflare; `x-forwarded-for` only by its last entry, only without Cloudflare | `client_address.test.ts`, `kid-sign-in.test.ts` |
+| Auth's `/otp`, `/recover`, `/verify` aimed at a kid by username; squatting a kid's address | Kid addresses are random and read only by the functions; the kid domain is closed to other addresses (W29) | `150_security_follow_up`; e2e `kid accounts: the public Auth API...` |
+| Second-step codes sent at once to beat the lock | A check slot is claimed before each check, 5 per 10 minutes (W29) | `two-step-verify.test.ts` |
+| Supabase MFA used to reach `aal2` | MFA is off in Auth, and `aal` is never read | e2e `abuse: Supabase MFA is off...` |
+
+The kids' sign-in was rebuilt in W27, the adults' second step in W28 (ADR 0026), and attacked in W29; all are in the rows above.
 
 ## Exams and answer keys
 
