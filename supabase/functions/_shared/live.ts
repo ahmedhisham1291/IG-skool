@@ -3,7 +3,8 @@ import { captchaFromEnv } from './captcha.ts';
 import { codeSenderFromEnv } from './code_sender.ts';
 import { emailSenderFromEnv } from './email.ts';
 import { loadEnv } from './env.ts';
-import type { Deps } from './handler.ts';
+import { createLogger, reporterFromEnv } from './monitoring.ts';
+import type { Deps, Logger } from './handler.ts';
 import { SupabaseLearningStore } from './supabase_learning.ts';
 import {
   serviceClient,
@@ -13,6 +14,13 @@ import {
 } from './supabase_ports.ts';
 
 let cached: Deps | null = null;
+let logger: Logger | null = null;
+
+/** The server log, plus Sentry when SENTRY_DSN is set. */
+export function liveLogger(): Logger {
+  logger ??= createLogger(reporterFromEnv(loadEnv().sentry));
+  return logger;
+}
 
 export function liveDeps(): Deps {
   if (cached) return cached;
@@ -29,7 +37,7 @@ export function liveDeps(): Deps {
     codeSecret: env.serviceRoleKey,
     appName: env.appName,
     now: () => new Date(),
-    log: console,
+    log: liveLogger(),
   };
   return cached;
 }

@@ -230,3 +230,13 @@ Large text and the screen reader were checked in code and tests only (see `docs/
 1. Set the largest text size (iOS: Display & Brightness, Text Size, with Larger Accessibility Sizes; Android: Font size at its maximum) and walk the kid flow: Learn, a lesson, its quiz, an exam, Progress. Nothing should clip or overlap; maths should grow with the text.
 2. Turn on VoiceOver or TalkBack and do the same flow. Every control should say what it is and what it does.
 3. Turn on Reduce Motion (iOS) or Remove animations (Android): the arc and the sheets should fade instead of drawing and sliding.
+
+## Monitoring, uptime and operations (W21)
+
+Everything runs without these; each step turns one part on. Day-to-day operation is in [`OPERATIONS.md`](OPERATIONS.md).
+
+1. **Sentry.** Create one Sentry project (platform "Other"). In its settings: Security & Privacy, turn on "Prevent storing of IP addresses" and keep "Data scrubber" and "Use default scrubbers" on; do not enable Session Replay or User Feedback. Copy its DSN to `SENTRY_DSN` for the functions (`supabase secrets set SENTRY_DSN=...`, optional `SENTRY_ENVIRONMENT`), to `SENTRY_DSN` on the web host, and to `EXPO_PUBLIC_SENTRY_DSN` in the EAS environment of the phone app (the same value; a DSN is public).
+2. **Expo Observe.** Comes with the EAS project (`eas init` writes `extra.eas.projectId`, see W22). Release builds then send start-up metrics and native crash reports; nothing else to set.
+3. **Uptime monitor.** In any uptime service (for example Better Stack or UptimeRobot, free tier), add two checks every minute: `https://<web panel>/api/health` and `https://<project ref>.supabase.co/functions/v1/health` (deploy the `health` function with the others; it needs no JWT, `config.jsonc` says so). Alert by email after two failures.
+4. **Backups.** Before launch, choose the Supabase plan and decide on point-in-time recovery, then run the first restore drill in `OPERATIONS.md` and fill in its log.
+5. **Maestro.** To run the phone flows, install Maestro and follow "End-to-end flows" in `OPERATIONS.md`.

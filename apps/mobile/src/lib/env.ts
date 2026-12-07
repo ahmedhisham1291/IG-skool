@@ -4,11 +4,18 @@
 // A missing service turns its feature off (its group is null); a malformed value is a build
 // mistake and stops the app at start.
 
-import { presentValue, serviceConfig } from '@ig-skool/shared';
+import { parseSentryDsn, presentValue, serviceConfig } from '@ig-skool/shared';
 import { z } from 'zod';
 
 const optionalUrl = z.preprocess(presentValue, z.url({ protocol: /^https?$/ }).optional());
 const optionalText = z.preprocess(presentValue, z.string().optional());
+const optionalDsn = z.preprocess(
+  presentValue,
+  z
+    .string()
+    .refine((value) => parseSentryDsn(value) !== null)
+    .optional(),
+);
 
 const schema = z.object({
   EXPO_PUBLIC_SUPABASE_URL: optionalUrl,
@@ -16,6 +23,7 @@ const schema = z.object({
   EXPO_PUBLIC_TURNSTILE_SITE_KEY: optionalText,
   EXPO_PUBLIC_WEB_URL: optionalUrl,
   EXPO_PUBLIC_GALLERY: optionalText,
+  EXPO_PUBLIC_SENTRY_DSN: optionalDsn,
 });
 
 export type RawEnv = z.input<typeof schema>;
@@ -29,6 +37,8 @@ export interface Env {
   webUrl: string | null;
   /** The development gallery: on in development builds and in the screenshots export. */
   gallery: boolean;
+  /** Sentry, as a sink of the logger; null means errors stay on the device (docs/adr/0021). */
+  sentry: { dsn: string } | null;
 }
 
 export function parseEnv(raw: RawEnv, isDev = false): Env {
@@ -44,7 +54,13 @@ export function parseEnv(raw: RawEnv, isDev = false): Env {
   });
   const turnstile = serviceConfig({ siteKey: vars.EXPO_PUBLIC_TURNSTILE_SITE_KEY });
   const gallery = isDev || vars.EXPO_PUBLIC_GALLERY === '1';
-  return { supabase, turnstile, webUrl: vars.EXPO_PUBLIC_WEB_URL ?? null, gallery };
+  return {
+    supabase,
+    turnstile,
+    webUrl: vars.EXPO_PUBLIC_WEB_URL ?? null,
+    gallery,
+    sentry: serviceConfig({ dsn: vars.EXPO_PUBLIC_SENTRY_DSN }),
+  };
 }
 
 export const env: Env = parseEnv(
@@ -54,6 +70,7 @@ export const env: Env = parseEnv(
     EXPO_PUBLIC_TURNSTILE_SITE_KEY: process.env.EXPO_PUBLIC_TURNSTILE_SITE_KEY,
     EXPO_PUBLIC_WEB_URL: process.env.EXPO_PUBLIC_WEB_URL,
     EXPO_PUBLIC_GALLERY: process.env.EXPO_PUBLIC_GALLERY,
+    EXPO_PUBLIC_SENTRY_DSN: process.env.EXPO_PUBLIC_SENTRY_DSN,
   },
   __DEV__,
 );

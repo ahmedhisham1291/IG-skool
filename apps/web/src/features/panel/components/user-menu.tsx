@@ -22,12 +22,15 @@ function UserMenu({ user, signOut }: { user: PanelUser; signOut: () => Promise<v
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
-        aria-label={`${strings.panel.accountMenu}: ${name}`}
+        aria-label={`${name} ${user.roleLabel}, ${strings.panel.accountMenu}`}
         className="flex h-11 items-center gap-3 rounded-control pr-2 pl-1 text-left transition-colors hover:bg-fill data-[state=open]:bg-fill"
       >
-        <span className="flex size-9 items-center justify-center rounded-full border border-line bg-surface font-display text-sm font-medium text-ink">
-          {initials(user.displayName, user.email)}
-        </span>
+        {/* The initials are drawn by CSS, so they are not text that the account name must contain. */}
+        <span
+          aria-hidden
+          data-initials={initials(user.displayName, user.email)}
+          className="flex size-9 items-center justify-center rounded-full border border-line bg-surface font-display text-sm font-medium text-ink before:content-[attr(data-initials)]"
+        />
         <span className="hidden flex-col sm:flex">
           <span className="font-medium text-ink type-body">{name}</span>
           <span className="text-text-muted type-caption">{user.roleLabel}</span>

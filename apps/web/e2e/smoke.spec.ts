@@ -151,3 +151,14 @@ test.describe('security headers everywhere', () => {
     expect((await post(new URL(baseURL!).origin)).status()).toBe(200);
   });
 });
+
+test.describe('uptime', () => {
+  test('/api/health answers without a session and shows no internals', async ({ request }) => {
+    const response = await request.get('/api/health', { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    expect(response.headers()['cache-control']).toContain('no-store');
+    expect(response.headers()['x-frame-options']).toBe('DENY');
+    const body = await response.json();
+    expect(Object.keys(body.data).sort()).toEqual(['status', 'time']);
+  });
+});

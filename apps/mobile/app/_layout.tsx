@@ -7,13 +7,18 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from '@/features/auth';
 import { useDeviceIntegrityWarning } from '@/lib/deviceIntegrity';
 import { logger } from '@/lib/logger';
+import { startMonitoring } from '@/lib/monitoring';
+import { ObserveInteractiveMarker, ObserveRoot, startObserve } from '@/lib/observe';
 import { queryClient } from '@/lib/queryClient';
 import { useScreenProtection } from '@/lib/screenProtection';
 import { strings } from '@/strings';
 import { CircleAlert } from 'lucide-react-native';
 import { EmptyState, Screen, ToastHost, colors, fontAssets } from '@/ui';
 
-export default function RootLayout() {
+startMonitoring();
+startObserve();
+
+function RootLayout() {
   useScreenProtection();
   useDeviceIntegrityWarning();
   const [fontsLoaded, fontError] = useFonts(fontAssets);
@@ -24,11 +29,14 @@ export default function RootLayout() {
         <AuthProvider>
           <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
           <ToastHost />
+          <ObserveInteractiveMarker />
         </AuthProvider>
       </QueryClientProvider>
     </SafeAreaProvider>
   );
 }
+
+export default ObserveRoot.wrap(RootLayout);
 
 /** The global error boundary: what happened and Try again. Never a stack trace. */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {

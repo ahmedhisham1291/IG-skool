@@ -1,0 +1,41 @@
+# The kid signs in with the seeded username and password. On a device that is not the kid's
+# registered one, the app asks for a code from the parent: pass it as DEVICE_CODE (the parent's
+# app shows it under the kid's name, "Show device code"). A registered device skips that step.
+appId: ${APP_ID}
+env:
+  KID_USERNAME: demo_kid
+  KID_PASSWORD: demo-demo-demo
+---
+- launchApp:
+    clearState: false
+- runFlow:
+    when:
+      visible:
+        id: learn-screen
+    file: subflows/sign-out.yaml
+- extendedWaitUntil:
+    visible:
+      id: welcome
+    timeout: 15000
+- tapOn: Sign in
+- assertVisible:
+    id: sign-in
+- tapOn: Student
+- tapOn: Username
+- inputText: ${KID_USERNAME}
+- tapOn: Password
+- inputText: ${KID_PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: Sign in
+    index: 1
+- runFlow:
+    when:
+      visible:
+        id: kid-device
+    file: subflows/device-code.yaml
+- extendedWaitUntil:
+    visible:
+      id: learn-screen
+    timeout: 20000
+- assertVisible: Sections

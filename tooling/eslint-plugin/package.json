@@ -9,7 +9,8 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:coverage": "node --test \"test/*.test.mjs\""
   },
   "peerDependencies": {
     "eslint": ">=9"

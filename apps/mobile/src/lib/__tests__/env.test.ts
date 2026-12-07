@@ -2,7 +2,13 @@ import { parseEnv } from '../env';
 
 describe('parseEnv', () => {
   it('turns every service off when nothing is set', () => {
-    expect(parseEnv({})).toEqual({ supabase: null, turnstile: null, webUrl: null, gallery: false });
+    expect(parseEnv({})).toEqual({
+      supabase: null,
+      turnstile: null,
+      webUrl: null,
+      gallery: false,
+      sentry: null,
+    });
   });
 
   it('treats empty values from .env.example as missing', () => {
@@ -33,6 +39,14 @@ describe('parseEnv', () => {
   it('refuses a malformed value and names the variable only', () => {
     expect(() => parseEnv({ EXPO_PUBLIC_SUPABASE_URL: 'not a url' })).toThrow(
       'Invalid environment variables: EXPO_PUBLIC_SUPABASE_URL',
+    );
+  });
+
+  it('turns Sentry on with a DSN and refuses one that is not a DSN', () => {
+    const dsn = 'https://publicpart@o1.ingest.example.io/42';
+    expect(parseEnv({ EXPO_PUBLIC_SENTRY_DSN: dsn }).sentry).toEqual({ dsn });
+    expect(() => parseEnv({ EXPO_PUBLIC_SENTRY_DSN: 'not a dsn' })).toThrow(
+      'EXPO_PUBLIC_SENTRY_DSN',
     );
   });
 });

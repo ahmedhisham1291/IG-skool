@@ -1,0 +1,120 @@
+# Operations
+
+How to keep IG Skool running: what is watched, how data is backed up and restored, what to do when something breaks, how to change keys, and how to turn a feature off. Accounts and first set-up are in [`SETUP.md`](SETUP.md).
+
+## What is watched
+
+| What | How | Where to look |
+| --- | --- | --- |
+| The web panel is up | An uptime monitor calls `GET https://<web panel>/api/health` every minute. | The monitor's dashboard |
+| The functions and the database answer | The same monitor calls `GET https://<project>.supabase.co/functions/v1/health` every minute. | The monitor's dashboard |
+| Errors in the phone app, the web server and the functions | Sentry, as a sink of each logger, when `SENTRY_DSN` (and `EXPO_PUBLIC_SENTRY_DSN` for the phone) is set. | Sentry, by event name, app and role |
+| Crashes and start-up time of the phone app | Expo Observe, from release builds linked to EAS. | expo.dev, project, Observe |
+| Database load, auth and function logs | Supabase. | Supabase dashboard: Reports, Logs, Edge Functions |
+
+### Health endpoints
+
+Both answer `200` with `{ "data": { "status": "ok", "time": "..." } }` and `cache-control: no-store`. Neither shows a version, a configuration value or an error detail.
+
+- `/api/health` on the web panel says the panel serves requests. It reads no session and does not call Supabase.
+- The `health` Edge Function says the functions run and the database answers: its rate limit is a database call. It answers `503` with `{ "error": { "code": "network" } }` when the database or the function's environment fails, and `429` after 300 calls in a minute from everyone together (one global key, so no caller address is stored). It takes `GET` or `HEAD` only and refuses any query or body.
+
+Set the monitor to alert after two failed checks in a row, on a status other than `200` or a time-out of 10 seconds. A `429` means someone is calling the endpoint too often; check the function logs.
+
+### What monitoring never sends
+
+The users are children. A Sentry event holds the event name of the log line (such as `create-kid.failed`), the codes `reason`, `where`, `name` (an error's class) and `status`, the signed-in role, the app, the environment and the release. It never holds an id, a name, a username, an email, a phone number, an error message, a URL, a request body, a stack trace, a screenshot or a replay. `packages/shared/src/monitoring` builds every event and replaces any value that could identify someone with `[redacted]`; tests in each app prove it. See [`adr/0021-error-monitoring.md`](adr/0021-error-monitoring.md).
+
+The full log line, with its message, stays in the server log of the functions (Supabase) and of the web panel (its host).
+
+## Backups and the restore drill
+
+### What is backed up
+
+- **Database**: Supabase takes a daily backup of the database on paid plans and keeps it for 7 days (Pro). Point-in-time recovery is an add-on: turn it on before launch if losing up to a day of answers and grades is not acceptable. Check the current retention in the dashboard under Database, Backups.
+- **Storage** (the `attachments`, `question-images` and `captions` buckets): not in the database backups. The weekly export below copies them.
+- **Videos**: kept by Mux. The database keeps the Mux ids; the source files stay with whoever uploaded them.
+- **Code and migrations**: this repository. The database can always be rebuilt empty from `supabase/migrations`.
+
+### Weekly export (owner, about 10 minutes)
+
+1. `supabase link --project-ref <ref>` once, then `supabase db dump --linked -f backup/schema.sql` and `supabase db dump --linked --data-only -f backup/data.sql`. Use the database password from the dashboard, never commit it, and never commit the files: they hold personal data.
+2. Copy the storage buckets with the Supabase S3 protocol or the dashboard to the same private place.
+3. Keep the files encrypted (an encrypted disk or a password manager vault), for no longer than 30 days.
+
+### Restore drill (every 3 months, and before launch)
+
+The aim is to prove a backup can be read back, without touching production.
+
+1. Start the local stack: `supabase start`, then `supabase db reset` (migrations only, no seed: set `"seed": { "enabled": false }` for this run, or delete the seeded rows).
+2. Load the data: `psql "$(supabase status -o env | sed -n 's/^DB_URL="\(.*\)"/\1/p')" -f backup/data.sql`.
+3. Check the numbers against production (Reports page of the web panel): counts of parents, kids, lessons, attempts, and the latest attempt's time.
+4. Sign in to the local web panel as an admin and open a kid's report; sign in to a development build of the phone app as that kid's parent.
+5. Write the date, the backup's date, how long the restore took and any problem in the drill log below. Then `supabase stop --no-backup` and delete the local copy.
+
+To restore production itself from a daily backup or a point in time, use the dashboard (Database, Backups). The project is read-only while it restores; tell users first (see "Incidents").
+
+| Date | Backup from | Time to restore | Result |
+| --- | --- | --- | --- |
+| | | | |
+
+## Incidents
+
+An incident is anything that stops kids from learning or exposes data: the panel or the app down, sign-in failing, wrong grades, or a key or personal data seen where it should not be.
+
+1. **Confirm.** Check the health endpoints, Sentry (sorted by count, last hour), and the Supabase status page. Note the time it started.
+2. **Contain.** Turn the broken feature off (see "Turn a feature off") instead of hot-fixing in production. If a key may have leaked, rotate it now (see "Rotate a key"). If personal data may have leaked, also go to step 5.
+3. **Fix.** A change goes through a branch, CI and a pull request as always. A broken release of the phone app can be rolled back with an EAS Update to the previous update on the same channel; a broken web deploy with the host's "redeploy previous". Migrations are forward-only: fix a bad one with a new migration.
+4. **Tell.** For an outage longer than an hour, tell parents and teachers by email (Resend) in plain words: what does not work, since when, and when to try again.
+5. **Personal data.** If children's data may have been seen by someone who should not see it: write down what, whose and when; the person responsible for privacy decides within 72 hours whether the authority and the families must be told (GDPR article 33 and the Egyptian Personal Data Protection Law). Do not delete logs that show what happened.
+6. **Learn.** Within a week, write a short note in `docs/incidents/` (date, impact, cause, fix, what changes so it does not happen again) and add a test that would have caught it.
+
+## Rotate a key
+
+Rotate on a schedule (every 12 months), when someone with access leaves, and at once when a key may have leaked. Each key is set in one place and read through one `env.ts`, so a rotation is: make the new key, set it, redeploy, remove the old one.
+
+| Key | Make the new one | Set it in | Then |
+| --- | --- | --- | --- |
+| Supabase JWT secret, anon and service role keys | Dashboard, Settings, API: roll the keys (or move to the new publishable and secret keys). | Functions secrets (`supabase secrets set`), web host (`NEXT_PUBLIC_SUPABASE_ANON_KEY`), EAS environment (`EXPO_PUBLIC_SUPABASE_ANON_KEY`). | Redeploy the functions and the web panel; publish an EAS Update for the app. Every session is signed out. Device codes are keyed by the service role key: codes in flight stop working (they last 10 minutes). |
+| Mux token, signing key and webhook secret | Mux dashboard: new access token, new signing key, new webhook secret. | `supabase secrets set MUX_...` | Redeploy the functions, then delete the old Mux key. Playback tokens already given last up to 2 hours. |
+| Resend API key | Resend dashboard. | `supabase secrets set RESEND_API_KEY=...` | Delete the old key. |
+| Twilio auth token | Twilio console: secondary token, promote it. | `supabase secrets set TWILIO_AUTH_TOKEN=...` and the Supabase Auth phone settings. | Check a WhatsApp code arrives, then delete the old token. |
+| Turnstile secret | Cloudflare: rotate the widget's secret. | Supabase Auth, Attack Protection, and `supabase secrets set TURNSTILE_SECRET_KEY=...` | The site keys stay. |
+| Expo access token | expo.dev, account settings. | `supabase secrets set EXPO_ACCESS_TOKEN=...` | Revoke the old token. |
+| Cron secret | Make a long random value. | `supabase secrets set CRON_SECRET=...` and the scheduled jobs that send it. | Run `weekly-report` once by hand to check. |
+| Sentry DSN | Sentry, project settings, Client Keys: new key, then disable the old one. | `SENTRY_DSN` on the functions and the web host, `EXPO_PUBLIC_SENTRY_DSN` in EAS. | A DSN is not secret, but rotating it stops events from an old build. |
+
+After a rotation, check the health endpoints and sign in once as an admin and as a parent.
+
+## Turn a feature off
+
+- **A switch.** Features that can be turned off are `app_settings` rows named `feature.<name>` (the list and defaults are `FEATURE_DEFAULTS` in `packages/shared/src/features.ts`: `whatsapp_codes`, `attachments`, `notifications`, `weekly_email`, `teacher_mode`). An admin turns one off in the web panel, Settings; the change is written to the audit log. Without the panel, in the SQL editor: `update public.app_settings set value = 'false' where key = 'feature.attachments';` The apps hide the feature's entry points at their next load, and the server refuses its calls.
+- **A missing service.** Removing a service's variables (for example the Mux or Resend ones) turns its feature off where the variables are read, and everything else keeps running.
+- **Free period.** `free_period` controls `can_access_lesson()`: turning it off closes every lesson until plans start. Do not use it to stop an incident.
+- **Monitoring.** Remove `SENTRY_DSN` (or `EXPO_PUBLIC_SENTRY_DSN` with an EAS Update) to stop sending events. Expo Observe stops when the build has no EAS project id; it can also be turned off for a build with `dispatchingEnabled: false` in `apps/mobile/src/lib/observe.ts`.
+
+## End-to-end flows
+
+### Web panel (Playwright, in CI)
+
+The `e2e` CI job starts the local Supabase stack, builds the web panel against it and runs the `live` Playwright project, which includes the admin content flow (`apps/web/e2e/admin-content.live.spec.ts`): sign in with the second step, create a lesson, a question and a quiz with that question. The `web-build` job runs the smoke flow, the accessibility check (`pnpm a11y`: axe, WCAG 2.1 AA, on every main screen) and the screenshots.
+
+To run the live flows on a computer with Docker: `supabase start`, then build the panel with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from `supabase status`, and run `pnpm --filter @ig-skool/web e2e:live` with the `E2E_*` variables the CI job sets.
+
+### Phone app (Maestro, by the owner)
+
+Maestro needs a simulator or a device, so it does not run in CI. The flows are in `apps/mobile/.maestro/`: the kid signs in, watches the first lesson, takes its quiz, then its exam.
+
+1. Install Maestro (`curl -fsSL "https://get.maestro.mobile.dev" | bash`) and Java 17.
+2. Start the local stack with the seed and the functions: `supabase start`, `supabase db reset`, `supabase functions serve`.
+3. Build and start a development build pointed at it (`EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` from `supabase status`; on Android use `http://10.0.2.2:54321`).
+4. Run `maestro test apps/mobile/.maestro -e APP_ID=<bundle id>`. The first run on a device asks for a device code: run once, read the code in the parent's app (sign in as `parent@example.com`, open Sam, "Show device code") and run again with `-e DEVICE_CODE=<code>`.
+5. The exam allows 2 attempts: `supabase db reset` before running the exam flow a third time. Without Mux the video flow checks the lesson and its notes only.
+
+## Coverage
+
+CI prints a coverage table in the job summary of `checks` (shared package, web panel, phone app) and `functions` (Edge Functions). It is a report, not a gate: there is no threshold, so nobody is pushed to write tests that touch lines without checking behaviour. Read it to find logic with no test, such as a branch of a marking rule or an error path of a function, and test that behaviour.
+
+## Database types
+
+`packages/shared/src/database.types.ts` is generated from the migrated database by the Supabase CLI. The `db` job generates it again and fails when the committed file differs, printing the diff. After a migration: `supabase start`, `supabase db reset`, `pnpm --filter @ig-skool/shared gen:types`, and commit the file. Without Docker, push, then apply the diff printed in the `db` job's log (its `+` lines are the generated file).

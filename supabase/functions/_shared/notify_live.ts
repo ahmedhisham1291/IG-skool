@@ -1,6 +1,7 @@
 // Builds the real dependencies of the scheduled functions from the validated environment.
 import { emailSenderFromEnv } from './email.ts';
 import { loadEnv } from './env.ts';
+import { liveLogger } from './live.ts';
 import { pushSenderFromEnv } from './push.ts';
 import type { ScheduledDeps } from './scheduled.ts';
 import { SupabaseNotifyStore } from './supabase_notify.ts';
@@ -19,7 +20,7 @@ export function liveScheduledDeps(): ScheduledDeps {
     appName: env.appName,
     now: () => new Date(),
     sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
-    log: console,
+    log: liveLogger(),
   };
   return cached;
 }

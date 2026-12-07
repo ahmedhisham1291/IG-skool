@@ -93,10 +93,11 @@ export function createHandler<S extends z.ZodType, O>(
   return async (req) => {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
     let deps: Deps | null = null;
+    let caller: Caller | null = null;
     try {
       if (req.method !== 'POST') throw new AppError('bad_request', 'Use POST.');
       deps = getDeps();
-      const caller = await resolveCaller(bearerToken(req), deps.verifyToken, deps.store);
+      caller = await resolveCaller(bearerToken(req), deps.verifyToken, deps.store);
       authorize(caller, spec.guard);
       await enforceRateLimit(deps.store, `fn:${spec.name}:${caller.id}`, spec.rateLimit);
       const input = parseInput(spec.input, await readJson(req));
@@ -106,6 +107,7 @@ export function createHandler<S extends z.ZodType, O>(
       if (!(error instanceof AppError)) {
         (deps?.log ?? console).error(`${spec.name}.failed`, {
           ...safeFailure(error),
+          role: caller?.role,
         });
       }
       return errorResponse(error);

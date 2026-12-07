@@ -469,7 +469,6 @@ export const strings = {
       used: (count: number) =>
         count === 0 ? 'Not used' : count === 1 ? '1 quiz or exam' : `${count} quizzes and exams`,
       noTags: 'No tags',
-      edit: (stem: string) => `Edit question: ${stem}`,
       count: (shown: number, total: number) =>
         total === 0 ? 'No questions' : `${shown} of ${total} questions`,
       emptyTitle: 'No questions yet',

@@ -36,7 +36,17 @@ jobs:
           restore-keys: turbo-checks-${{ runner.os }}-
       - run: pnpm lint
       - run: pnpm typecheck
-      - run: pnpm test
+      # The unit tests, with a coverage report in the job summary. A report, not a gate: there is
+      # no threshold (docs/OPERATIONS.md, "Coverage").
+      - run: pnpm turbo run test:coverage
+      - name: Coverage summary
+        if: always()
+        run: >-
+          node tooling/coverage-summary.mjs
+          "packages/shared=packages/shared/coverage/coverage-summary.json"
+          "apps/web=apps/web/coverage/coverage-summary.json"
+          "apps/mobile=apps/mobile/coverage/coverage-summary.json"
+          >> "$GITHUB_STEP_SUMMARY"
 
   web-build:
     name: web-build
@@ -78,6 +88,9 @@ jobs:
       - name: Smoke flow (sign-in page, guarded redirects, security headers)
         working-directory: apps/web
         run: pnpm e2e
+      - name: Accessibility of the main screens (axe, WCAG 2.1 AA)
+        working-directory: apps/web
+        run: pnpm a11y
       - name: Screenshots of the main pages and states
         working-directory: apps/web
         run: pnpm screenshots
@@ -153,6 +166,29 @@ jobs:
           else
             echo "No pgTAP tests in supabase/tests yet."
           fi
+      # The committed types must be what the Supabase CLI generates from the migrated database,
+      # formatted by the repository's Prettier. On a mismatch the job prints the diff and uploads
+      # the generated file as the database-types artifact: commit that file.
+      - name: Database types match the migrations
+        run: |
+          out="$RUNNER_TEMP/database-types"
+          mkdir -p "$out"
+          supabase gen types typescript --local --schema public > "$out/raw.ts"
+          npx --yes prettier@3.10.2 --stdin-filepath packages/shared/src/database.types.ts \
+            < "$out/raw.ts" > "$out/database.types.ts"
+          if ! diff -u packages/shared/src/database.types.ts "$out/database.types.ts" > "$out/types.diff"; then
+            cat "$out/types.diff"
+            echo "::error file=packages/shared/src/database.types.ts::The committed types differ from the generated ones. Run 'pnpm --filter @ig-skool/shared gen:types' with the local stack, or commit database.types.ts from the database-types artifact."
+            exit 1
+          fi
+      - name: Upload the generated types
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: database-types
+          path: ${{ runner.temp }}/database-types/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Stop the stack
         if: always()
         run: supabase stop --no-backup
@@ -252,7 +288,14 @@ jobs:
           deno-version: v2.x
           cache: true
       - run: deno lint --permit-no-files
-      - run: deno test --permit-no-files --allow-all
+      - run: deno test --permit-no-files --allow-all --coverage="$RUNNER_TEMP/deno-coverage"
+      - name: Coverage summary
+        if: always()
+        run: |
+          deno coverage "$RUNNER_TEMP/deno-coverage" --lcov --output="$RUNNER_TEMP/functions.lcov" \
+            --include='supabase/functions/' --exclude='(_shared/testing/|\.test\.ts$|_test\.ts$)'
+          node ../../tooling/coverage-summary.mjs "supabase/functions=$RUNNER_TEMP/functions.lcov" \
+            >> "$GITHUB_STEP_SUMMARY"
 
   secrets:
     name: secrets

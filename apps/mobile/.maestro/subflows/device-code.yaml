@@ -1,0 +1,8 @@
+# The new-device step of a kid's sign-in: the parent's 6-digit code moves the session here.
+appId: ${APP_ID}
+---
+- assertVisible: New device
+- tapOn: Code from your parent
+- inputText: ${DEVICE_CODE}
+- hideKeyboard
+- tapOn: Use this device

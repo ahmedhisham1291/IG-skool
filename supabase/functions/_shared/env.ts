@@ -38,6 +38,12 @@ export interface ExpoPushEnv {
   accessToken: string;
 }
 
+export interface SentryEnv {
+  dsn: string;
+  /** SENTRY_ENVIRONMENT, default `production`. */
+  environment: string;
+}
+
 export interface FunctionsEnv {
   supabaseUrl: string;
   anonKey: string;
@@ -55,6 +61,8 @@ export interface FunctionsEnv {
   appName: string;
   /** Null while any Mux variable is missing: uploads and playback then answer not_configured. */
   mux: MuxEnv | null;
+  /** Null while SENTRY_DSN is missing: errors then go to the server log only. */
+  sentry: SentryEnv | null;
   /** Origin allowed to PUT to Mux direct uploads: the web panel. Default `*`. */
   muxUploadCorsOrigin: string;
 }
@@ -94,6 +102,10 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
       webhookSecret: raw.MUX_WEBHOOK_SECRET,
     }),
     muxUploadCorsOrigin: presentValue(raw.MUX_UPLOAD_CORS_ORIGIN) ?? '*',
+    sentry: serviceConfig({
+      dsn: raw.SENTRY_DSN,
+      environment: presentValue(raw.SENTRY_ENVIRONMENT) ?? 'production',
+    }),
   };
 }
 

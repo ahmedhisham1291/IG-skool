@@ -17,7 +17,6 @@ const columns = column.columns([
     cell: (info) => (
       <Link
         href={QUESTION_ROUTES.question(info.row.original.id)}
-        aria-label={t.edit(info.getValue())}
         className="-my-2 block py-2 text-ink underline-offset-4 hover:underline"
       >
         <MathMarkdown source={info.getValue()} inline />

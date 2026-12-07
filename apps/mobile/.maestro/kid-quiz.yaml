@@ -1,0 +1,30 @@
+# The kid takes the seeded quiz of the first lesson: answers, sees feedback and the worked
+# solution after each answer, then the results. Answers: b, then 0.4.
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: false
+- runFlow: subflows/open-first-lesson.yaml
+- tapOn: Quiz
+- tapOn: Start quiz
+- extendedWaitUntil:
+    visible:
+      id: quiz
+    timeout: 15000
+- assertVisible: Question 1 of 2
+- tapOn: Choice b
+- tapOn: Check answer
+- assertVisible: Correct
+- assertVisible: Worked solution
+- tapOn: Next question
+- assertVisible: Question 2 of 2
+- tapOn: Your answer
+- inputText: '0.4'
+- hideKeyboard
+- tapOn: Check answer
+- assertVisible: Correct
+- tapOn: See results
+- extendedWaitUntil:
+    visible: Quiz complete
+    timeout: 15000
+- assertVisible: 2 of 2 correct

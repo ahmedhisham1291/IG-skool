@@ -30,7 +30,7 @@ function PageLink({
   );
   if (href === null) {
     return (
-      <span className={className} aria-disabled="true" aria-label={label}>
+      <span className={className} role="link" aria-disabled="true" aria-label={label}>
         {children}
       </span>
     );

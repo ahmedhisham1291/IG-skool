@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "gen:types": "supabase gen types typescript --local --schema public --workdir ../.. > src/database.types.ts && pnpm -w exec prettier --write packages/shared/src/database.types.ts"
   },
   "dependencies": {
@@ -18,6 +19,7 @@
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@ig-skool/eslint-plugin": "workspace:*",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.9",
     "fast-check": "^4.11.0",
