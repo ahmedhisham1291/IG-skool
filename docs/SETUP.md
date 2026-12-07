@@ -82,6 +82,16 @@ Inbox rows are written as soon as the schedule below runs; pushes and emails nee
 5. The migration enables `pg_cron` and `pg_net` and creates two jobs (Integrations, Cron): `send-notification` every minute (it calls the function only when there is work) and `weekly-report` every 10 minutes on Sundays from 15:00 to 18:59 UTC; the function works only from 18:00 to 20:59 Cairo time, so summer time needs no change. To test the report by hand: `select net.http_post(url := '<project url>/functions/v1/weekly-report', headers := jsonb_build_object('authorization', 'Bearer <cron secret>', 'content-type', 'application/json'), body := '{"force": true}'::jsonb);` (each parent still gets one report per week).
 6. Note that `pg_net` keeps the request, with the secret header, in `net.http_request_queue` for a short time; only database roles that can log in can read it.
 
+## Attachments (W16)
+
+Nothing to create: the migration makes the private `attachments` bucket (PDF, PNG and JPEG, 20 MB at most) and no key is needed.
+
+1. Deploy the `attachment-url` function with the others.
+2. In the Supabase dashboard, Storage > Settings: keep the global upload limit at 20 MB or more, or the bucket's limit cannot be reached.
+3. Check: add a PDF to a lesson for a class from the web panel, open it as a kid of that class in the phone app, then remove it and see the file gone from the bucket.
+
+Files whose lesson, class or kid is deleted lose their row with it (cascade) but stay in the bucket, unreachable; a clean-up of such files is left to W20.
+
 ## Repository settings (optional)
 
 - Branch protection on `main` that requires the CI jobs `checks`, `web-build`, `mobile-bundle`, `db`, `functions`, `secrets` and `supply-chain`, and the `CodeQL` checks. Agents do not change repository settings.

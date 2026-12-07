@@ -3,3 +3,4 @@ export * from './attempts.ts';
 export * from './progress.ts';
 export * from './video.ts';
 export * from './notifications.ts';
+export * from './attachments.ts';

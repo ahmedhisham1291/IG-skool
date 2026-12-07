@@ -122,37 +122,46 @@ export type Database = {
       attachments: {
         Row: {
           class_id: string | null;
+          content_type: string | null;
           created_at: string;
           created_by: string | null;
+          file_name: string | null;
           id: string;
           kid_id: string | null;
           kind: Database['public']['Enums']['attachment_kind'];
           lesson_id: string;
           note: string;
+          size_bytes: number | null;
           storage_path: string | null;
           url: string | null;
         };
         Insert: {
           class_id?: string | null;
+          content_type?: string | null;
           created_at?: string;
           created_by?: string | null;
+          file_name?: string | null;
           id?: string;
           kid_id?: string | null;
           kind: Database['public']['Enums']['attachment_kind'];
           lesson_id: string;
           note?: string;
+          size_bytes?: number | null;
           storage_path?: string | null;
           url?: string | null;
         };
         Update: {
           class_id?: string | null;
+          content_type?: string | null;
           created_at?: string;
           created_by?: string | null;
+          file_name?: string | null;
           id?: string;
           kid_id?: string | null;
           kind?: Database['public']['Enums']['attachment_kind'];
           lesson_id?: string;
           note?: string;
+          size_bytes?: number | null;
           storage_path?: string | null;
           url?: string | null;
         };
@@ -1287,10 +1296,59 @@ export type Database = {
         Args: never;
         Returns: string;
       };
+      attachment_may_add: {
+        Args: {
+          p_class: string;
+          p_kid: string;
+          p_lesson: string;
+          p_user: string;
+        };
+        Returns: boolean;
+      };
+      attachment_may_read: {
+        Args: {
+          p_class: string;
+          p_created_by: string;
+          p_kid: string;
+          p_lesson: string;
+          p_user: string;
+        };
+        Returns: boolean;
+      };
+      attachment_may_remove: {
+        Args: {
+          p_created_by: string;
+          p_user: string;
+        };
+        Returns: boolean;
+      };
       can_access_lesson: {
         Args: {
           lesson: string;
           user: string;
+        };
+        Returns: boolean;
+      };
+      can_add_attachment: {
+        Args: {
+          p_class: string;
+          p_kid: string;
+          p_lesson: string;
+        };
+        Returns: boolean;
+      };
+      can_read_attachment: {
+        Args: {
+          p_class: string;
+          p_created_by: string;
+          p_kid: string;
+          p_lesson: string;
+        };
+        Returns: boolean;
+      };
+      can_remove_attachment: {
+        Args: {
+          p_created_by: string;
         };
         Returns: boolean;
       };
