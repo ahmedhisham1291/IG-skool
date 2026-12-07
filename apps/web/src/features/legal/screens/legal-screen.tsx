@@ -18,7 +18,7 @@ const LINKS = [
 function Text({ text }: { text: string }) {
   return splitPlaceholders(text).map((part, i) =>
     part.placeholder ? (
-      <mark key={i} className="rounded-sm bg-brass/15 px-0.5 font-medium text-brass-deep">
+      <mark key={i} className="rounded-sm bg-brass/15 px-0.5 font-medium text-ink">
         {part.text}
       </mark>
     ) : (
