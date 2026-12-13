@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Factors, multiples and primes lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --brass-soft: #f7efdf;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font);
+        font-size: 15px;
+        line-height: 22px;
+        -webkit-text-size-adjust: 100%;
+      }
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        color: var(--muted);
+        max-width: 640px;
+      }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 4px 0 12px;
+        margin: 8px 0 4px;
+      }
+      @media (min-width: 600px) {
+        .tabs {
+          display: flex;
+        }
+      }
+      .tab {
+        flex: 0 0 auto;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font: 500 15px/1 var(--font);
+        cursor: pointer;
+      }
+      .tab[aria-selected='true'] {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+        box-shadow: inset 0 -3px 0 var(--brass);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      @media (min-width: 900px) {
+        .grid {
+          grid-template-columns: 7fr 5fr;
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+      .stage-title {
+        font-weight: 500;
+        font-size: 17px;
+      }
+      .small {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: manipulation;
+      }
+      .node {
+        cursor: pointer;
+      }
+      .node:focus {
+        outline: none;
+      }
+      .node:focus-visible .hit {
+        stroke: var(--sky-deep);
+        stroke-width: 2;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      button.btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font: 500 16px/1 var(--font);
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button.btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      button.link {
+        border-color: transparent;
+        color: var(--sky-deep);
+        background: transparent;
+      }
+      button.chip {
+        border-radius: 22px;
+      }
+      button.chip[aria-pressed='true'] {
+        border-color: var(--ink);
+        box-shadow: inset 0 0 0 1px var(--ink);
+      }
+      .pairs {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .label {
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 16px;
+      }
+      @media (min-width: 600px) {
+        .metrics {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .metric {
+        background: var(--surface);
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .metric .v {
+        font-size: 22px;
+        line-height: 28px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      .big {
+        font-size: 28px;
+        line-height: 36px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      sup {
+        font-size: 0.62em;
+        line-height: 0;
+      }
+      .numin {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .numin input {
+        width: 76px;
+        min-height: 44px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        font: 500 18px/1 var(--font);
+        text-align: center;
+        color: var(--ink);
+        background: var(--surface);
+      }
+      .feedback {
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin-top: 12px;
+      }
+      .feedback.ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.no {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .hint {
+        border-left: 3px solid var(--brass);
+        padding: 4px 0 4px 12px;
+        margin-top: 12px;
+        color: var(--muted);
+      }
+      .pills {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .pill {
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font: 500 16px/1 var(--font);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .pill.current {
+        border-color: var(--ink);
+        box-shadow: inset 0 0 0 1px var(--ink);
+      }
+      .pill.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .counter {
+        font-variant-numeric: tabular-nums;
+        color: var(--brass-deep);
+        font-weight: 500;
+      }
+      .options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .ctrls {
+        margin-top: 16px;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 16px 0;
+      }
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Factors, multiples and primes lab</h1>
+      <p class="intro">
+        Every whole number above 1 is built from primes. Split numbers into factor pairs until only
+        primes are left, write the result in index form, then compare two numbers in a Venn diagram
+        to find their HCF and LCM.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps" id="tabs"></div>
+
+      <div class="grid">
+        <section class="card" aria-live="polite">
+          <div class="stage-head">
+            <span class="stage-title" id="stageTitle"></span>
+            <span class="small" id="stageNote"></span>
+          </div>
+
+          <div id="treeTool">
+            <div class="label">Start number</div>
+            <div class="row" id="startChips"></div>
+            <div class="row" style="margin-top: 8px">
+              <div class="numin">
+                <input
+                  id="ownNumber"
+                  type="number"
+                  inputmode="numeric"
+                  min="4"
+                  max="999"
+                  value="84"
+                  aria-label="Your own start number, 4 to 999"
+                />
+                <button class="btn" id="ownGo" type="button">Use</button>
+              </div>
+              <button class="btn" id="undo" type="button">Undo</button>
+              <button class="btn" id="resetTree" type="button">Reset tree</button>
+            </div>
+            <div id="treeWrap" style="margin-top: 12px"></div>
+            <div class="pairs" id="pairsBox">
+              <div class="label" id="pairsLabel"></div>
+              <div class="row" id="pairs"></div>
+            </div>
+          </div>
+
+          <div id="vennTool" class="hidden">
+            <div class="row" style="justify-content: space-between">
+              <div>
+                <div class="label">Number A</div>
+                <div class="numin" id="stepA"></div>
+              </div>
+              <div>
+                <div class="label">Number B</div>
+                <div class="numin" id="stepB"></div>
+              </div>
+            </div>
+            <div id="vennWrap" style="margin-top: 12px"></div>
+          </div>
+
+          <p class="small" id="instruction" style="margin-top: 12px"></p>
+        </section>
+
+        <section class="card" id="deck"></section>
+      </div>
+
+      <div class="metrics" id="metrics"></div>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var TABS = [
+          { id: 'split', label: '1 Split' },
+          { id: 'index', label: '2 Index form' },
+          { id: 'venn', label: '3 HCF and LCM' },
+          { id: 'practice', label: '4 Practice' },
+        ];
+        var STARTS = [72, 90, 126, 360, 540];
+        var SVGNS = 'http://www.w3.org/2000/svg';
+
+        // ---------- maths ----------
+        function isPrime(n) {
+          if (n < 2) return false;
+          for (var d = 2; d * d <= n; d++) if (n % d === 0) return false;
+          return true;
+        }
+        function primeFactors(n) {
+          var out = [];
+          for (var d = 2; n > 1; d++) {
+            while (n % d === 0) {
+              out.push(d);
+              n = n / d;
+            }
+          }
+          return out;
+        }
+        function gcd(a, b) {
+          while (b) {
+            var t = a % b;
+            a = b;
+            b = t;
+          }
+          return a;
+        }
+        function lcm(a, b) {
+          return (a / gcd(a, b)) * b;
+        }
+        function pairsOf(n) {
+          var out = [];
+          for (var a = 2; a * a <= n; a++) if (n % a === 0) out.push([a, n / a]);
+          return out;
+        }
+        function groupCounts(list) {
+          var sorted = list.slice().sort(function (x, y) {
+            return x - y;
+          });
+          var groups = [];
+          sorted.forEach(function (p) {
+            var g = groups[groups.length - 1];
+            if (g && g.p === p) g.k++;
+            else groups.push({ p: p, k: 1 });
+          });
+          return groups;
+        }
+        function product(list) {
+          return list.reduce(function (s, x) {
+            return s * x;
+          }, 1);
+        }
+
+        // ---------- DOM helpers (textContent only) ----------
+        function el(tag, attrs, text) {
+          var e = document.createElement(tag);
+          if (attrs)
+            Object.keys(attrs).forEach(function (k) {
+              if (k === 'class') e.className = attrs[k];
+              else e.setAttribute(k, attrs[k]);
+            });
+          if (text !== undefined && text !== null) e.textContent = String(text);
+          return e;
+        }
+        function sv(tag, attrs, text) {
+          var e = document.createElementNS(SVGNS, tag);
+          Object.keys(attrs || {}).forEach(function (k) {
+            e.setAttribute(k, attrs[k]);
+          });
+          if (text !== undefined) e.textContent = String(text);
+          return e;
+        }
+        function clear(node) {
+          while (node.firstChild) node.removeChild(node.firstChild);
+        }
+        function btn(label, cls, onClick, aria) {
+          var b = el('button', { class: 'btn ' + (cls || ''), type: 'button' }, label);
+          if (aria) b.setAttribute('aria-label', aria);
+          b.addEventListener('click', onClick);
+          return b;
+        }
+        // index form as DOM: 2³ × 3² × 5
+        function indexForm(groups, into) {
+          groups.forEach(function (g, i) {
+            if (i > 0) into.appendChild(document.createTextNode(' × '));
+            into.appendChild(document.createTextNode(String(g.p)));
+            if (g.k > 1) into.appendChild(el('sup', null, g.k));
+          });
+          return into;
+        }
+        function indexText(groups) {
+          var sups = { 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+          return groups
+            .map(function (g) {
+              return g.p + (g.k > 1 ? sups[g.k] || '^' + g.k : '');
+            })
+            .join(' × ');
+        }
+
+        // ---------- state ----------
+        var nextId = 1;
+        function makeNode(n) {
+          return { id: nextId++, n: n, kids: null };
+        }
+        var state = {
+          tab: 'split',
+          root: makeNode(72),
+          selected: null,
+          history: [],
+          a: 60,
+          b: 84,
+          ch: 0,
+          done: {},
+          hint: false,
+          feedback: null,
+          choice: null,
+        };
+
+        function leaves(node, out) {
+          out = out || [];
+          if (node.kids) {
+            leaves(node.kids[0], out);
+            leaves(node.kids[1], out);
+          } else out.push(node);
+          return out;
+        }
+        function depth(node) {
+          return node.kids ? 1 + Math.max(depth(node.kids[0]), depth(node.kids[1])) : 0;
+        }
+        function find(node, id) {
+          if (node.id === id) return node;
+          if (!node.kids) return null;
+          return find(node.kids[0], id) || find(node.kids[1], id);
+        }
+        function treeComplete() {
+          return leaves(state.root).every(function (l) {
+            return isPrime(l.n);
+          });
+        }
+        function firstComposite() {
+          var c = leaves(state.root).filter(function (l) {
+            return !isPrime(l.n);
+          });
+          return c.length ? c[0].id : null;
+        }
+        function setRoot(n) {
+          state.root = makeNode(n);
+          state.history = [];
+          state.selected = isPrime(n) ? null : state.root.id;
+          state.feedback = null;
+        }
+        function split(id, a, b) {
+          var node = find(state.root, id);
+          if (!node || node.kids) return;
+          state.history.push(id);
+          node.kids = [makeNode(a), makeNode(b)];
+          state.selected = firstComposite();
+          render();
+        }
+        function undo() {
+          var id = state.history.pop();
+          if (id === undefined) return;
+          var node = find(state.root, id);
+          if (node) node.kids = null;
+          state.selected = id;
+          render();
+        }
+
+        // ---------- practice ----------
+        var CHALLENGES = [
+          {
+            tool: 'tree',
+            title: 'Finish a factor tree',
+            task: 'Build a complete factor tree for 90, so that every branch ends in a prime.',
+            hint: '90 = 9 × 10 is a good start. Then split 9 and 10 again.',
+            setup: function () {
+              setRoot(90);
+            },
+            check: function () {
+              if (state.root.n !== 90) return [false, 'Start the tree from 90.'];
+              if (!treeComplete())
+                return [
+                  false,
+                  'Some branches still end in a composite number. Tap them and split.',
+                ];
+              return [true, 'Complete: 90 = 2 × 3² × 5.'];
+            },
+          },
+          {
+            tool: 'tree',
+            title: 'A different start',
+            task: 'Build a complete tree for 126, but do not start with 2 × 63. Do you get the same primes?',
+            hint: 'Try 6 × 21 or 9 × 14 for the first split.',
+            setup: function () {
+              setRoot(126);
+            },
+            check: function () {
+              var r = state.root;
+              if (r.n !== 126) return [false, 'Start the tree from 126.'];
+              if (!r.kids) return [false, 'Split 126 first.'];
+              if (r.kids[0].n === 2 && r.kids[1].n === 63)
+                return [false, 'That is the 2 × 63 start. Undo and pick another pair.'];
+              if (!treeComplete())
+                return [false, 'Keep splitting until every branch ends in a prime.'];
+              return [
+                true,
+                'Same primes as from 2 × 63: 126 = 2 × 3² × 7. A prime factorisation is unique.',
+              ];
+            },
+          },
+          {
+            tool: 'venn',
+            title: 'Read the HCF',
+            task: 'Set the Venn diagram to 36 and 60. What is their HCF?',
+            options: [6, 12, 180, 2160],
+            hint: 'The HCF is the product of the primes in the overlap.',
+            setup: function () {
+              state.a = 36;
+              state.b = 61;
+            },
+            check: function () {
+              if (!samePair(36, 60)) return [false, 'First set the numbers to 36 and 60.'];
+              if (state.choice === null) return [false, 'Choose an answer.'];
+              if (state.choice !== 12)
+                return [false, 'Look at the overlap only: 2 × 2 × 3. Try again.'];
+              return [true, 'Yes: the overlap holds 2, 2 and 3, so the HCF is 12.'];
+            },
+          },
+          {
+            tool: 'venn',
+            title: 'An empty overlap',
+            task: 'Find two numbers, both bigger than 1, whose Venn diagram has nothing in the overlap.',
+            hint: 'Pick numbers that share no prime, such as one made of 2s and one made of 3s and 5s.',
+            setup: function () {
+              state.a = 12;
+              state.b = 18;
+            },
+            check: function () {
+              if (gcd(state.a, state.b) !== 1)
+                return [false, 'They still share a prime. Change one of the numbers.'];
+              return [
+                true,
+                'HCF = 1 and LCM = ' +
+                  state.a * state.b +
+                  ', which is the product ' +
+                  state.a +
+                  ' × ' +
+                  state.b +
+                  '.',
+              ];
+            },
+          },
+          {
+            tool: 'venn',
+            title: 'Work backwards',
+            task: 'Find two numbers with HCF 6 and LCM 72.',
+            hint: 'The overlap must be 2 × 3. Everything together must be 2³ × 3². Share out the extra 2, 2 and 3.',
+            setup: function () {
+              state.a = 6;
+              state.b = 6;
+            },
+            check: function () {
+              var h = gcd(state.a, state.b);
+              var l = lcm(state.a, state.b);
+              if (h === 6 && l === 72)
+                return [
+                  true,
+                  'Yes: HCF 6, LCM 72, and 6 × 72 = ' + state.a + ' × ' + state.b + ' = 432.',
+                ];
+              return [false, 'Now HCF = ' + h + ' and LCM = ' + l + '. Keep the overlap as 2 × 3.'];
+            },
+          },
+          {
+            tool: 'venn',
+            title: 'Microbuses',
+            task: 'One microbus leaves every 12 minutes, another every 18 minutes. Both leave at 07:00. Set the diagram to 12 and 18. After how many minutes do they next leave together?',
+            options: [6, 30, 36, 216],
+            hint: 'Repeating events meet again at a common multiple: use the LCM.',
+            setup: function () {
+              state.a = 10;
+              state.b = 18;
+            },
+            check: function () {
+              if (!samePair(12, 18)) return [false, 'First set the numbers to 12 and 18.'];
+              if (state.choice === null) return [false, 'Choose an answer.'];
+              if (state.choice !== 36)
+                return [false, 'That is not the LCM. Multiply every prime in the diagram.'];
+              return [true, 'Yes: LCM = 2² × 3² = 36, so they meet again at 07:36.'];
+            },
+          },
+        ];
+        function samePair(x, y) {
+          return (state.a === x && state.b === y) || (state.a === y && state.b === x);
+        }
+        function doneCount() {
+          return Object.keys(state.done).length;
+        }
+        function currentTool() {
+          if (state.tab === 'venn') return 'venn';
+          if (state.tab === 'practice') return CHALLENGES[state.ch].tool;
+          return 'tree';
+        }
+
+        // ---------- tree drawing ----------
+        var LEAF_W = 56;
+        var ROW_H = 66;
+        function layout(node, d, x0, out) {
+          var w = leafCount(node) * LEAF_W;
+          var cx = x0 + w / 2;
+          out.push({ node: node, x: cx, y: 30 + d * ROW_H });
+          if (node.kids) {
+            var lw = leafCount(node.kids[0]) * LEAF_W;
+            layout(node.kids[0], d + 1, x0, out);
+            layout(node.kids[1], d + 1, x0 + lw, out);
+          }
+          return out;
+        }
+        function leafCount(node) {
+          return node.kids ? leafCount(node.kids[0]) + leafCount(node.kids[1]) : 1;
+        }
+        function drawTree() {
+          var wrap = document.getElementById('treeWrap');
+          clear(wrap);
+          var pos = layout(state.root, 0, 0, []);
+          var w = Math.max(leafCount(state.root) * LEAF_W, 280);
+          var shift = (w - leafCount(state.root) * LEAF_W) / 2;
+          var h = 30 + depth(state.root) * ROW_H + 34;
+          var svg = sv('svg', {
+            viewBox: '0 0 ' + w + ' ' + h,
+            role: 'group',
+            'aria-label': 'Factor tree for ' + state.root.n,
+          });
+          svg.style.maxWidth = Math.max(w, 300) * 1.15 + 'px';
+          svg.style.margin = '0 auto';
+          var byId = {};
+          pos.forEach(function (p) {
+            p.x += shift;
+            byId[p.node.id] = p;
+          });
+          pos.forEach(function (p) {
+            if (!p.node.kids) return;
+            p.node.kids.forEach(function (k) {
+              var q = byId[k.id];
+              svg.appendChild(
+                sv('line', {
+                  x1: p.x,
+                  y1: p.y + 18,
+                  x2: q.x,
+                  y2: q.y - 20,
+                  stroke: '#0F2542',
+                  'stroke-width': 1.5,
+                  'stroke-linecap': 'round',
+                }),
+              );
+            });
+          });
+          pos.forEach(function (p) {
+            var n = p.node;
+            var prime = isPrime(n.n);
+            var open = !n.kids && !prime;
+            var sel = state.selected === n.id;
+            var g = sv('g', { class: 'node', tabindex: open ? '0' : '-1', role: 'button' });
+            g.setAttribute(
+              'aria-label',
+              prime ? n.n + ', prime' : n.kids ? n.n + ', already split' : 'Split ' + n.n,
+            );
+            g.appendChild(
+              sv('circle', {
+                class: 'hit',
+                cx: p.x,
+                cy: p.y,
+                r: 24,
+                fill: sel ? '#F7EFDF' : '#FFFFFF',
+                stroke: prime ? '#1C6FB7' : sel ? '#C9A35B' : open ? '#DCE2EA' : 'none',
+                'stroke-width': prime || sel ? 2 : 1,
+              }),
+            );
+            var fs = String(n.n).length > 2 ? 16 : 19;
+            g.appendChild(
+              sv(
+                'text',
+                {
+                  x: p.x,
+                  y: p.y + fs * 0.35,
+                  'text-anchor': 'middle',
+                  'font-size': fs,
+                  'font-weight': 500,
+                  'font-family': 'Jost, Inter, -apple-system, Segoe UI, Roboto, sans-serif',
+                  fill: prime ? '#1C6FB7' : '#0F2542',
+                },
+                n.n,
+              ),
+            );
+            function act() {
+              if (prime) {
+                state.feedback = null;
+                flash(
+                  n.n + ' is prime: its only factors are 1 and ' + n.n + ', so it cannot be split.',
+                );
+              } else if (!n.kids) {
+                state.selected = n.id;
+                render();
+              }
+            }
+            g.addEventListener('click', act);
+            g.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                act();
+              }
+            });
+            svg.appendChild(g);
+          });
+          wrap.appendChild(svg);
+        }
+        var flashMsg = '';
+        function flash(msg) {
+          flashMsg = msg;
+          render();
+        }
+        function drawPairs() {
+          var box = document.getElementById('pairs');
+          var label = document.getElementById('pairsLabel');
+          clear(box);
+          var node = state.selected ? find(state.root, state.selected) : null;
+          if (flashMsg) {
+            label.textContent = flashMsg;
+            flashMsg = '';
+            if (!node) return;
+          } else if (!node) {
+            label.textContent = treeComplete()
+              ? 'Every branch ends in a prime. The tree is complete.'
+              : 'Tap a number that is not ringed to split it.';
+            return;
+          } else {
+            label.textContent = 'Choose a factor pair for ' + node.n;
+          }
+          pairsOf(node.n).forEach(function (pr) {
+            box.appendChild(
+              btn(
+                pr[0] + ' × ' + pr[1],
+                'chip',
+                function () {
+                  split(node.id, pr[0], pr[1]);
+                },
+                'Split ' + node.n + ' into ' + pr[0] + ' times ' + pr[1],
+              ),
+            );
+          });
+        }
+
+        // ---------- venn drawing ----------
+        function vennParts(a, b) {
+          var pa = primeFactors(a);
+          var pb = primeFactors(b).slice();
+          var both = [];
+          var onlyA = [];
+          pa.forEach(function (p) {
+            var i = pb.indexOf(p);
+            if (i >= 0) {
+              both.push(p);
+              pb.splice(i, 1);
+            } else onlyA.push(p);
+          });
+          return { onlyA: onlyA, both: both, onlyB: pb };
+        }
+        function drawVenn() {
+          var wrap = document.getElementById('vennWrap');
+          clear(wrap);
+          var v = vennParts(state.a, state.b);
+          var svg = sv('svg', {
+            viewBox: '0 0 340 250',
+            role: 'img',
+            'aria-label':
+              'Venn diagram. Only in ' +
+              state.a +
+              ': ' +
+              (v.onlyA.join(', ') || 'nothing') +
+              '. In both: ' +
+              (v.both.join(', ') || 'nothing') +
+              '. Only in ' +
+              state.b +
+              ': ' +
+              (v.onlyB.join(', ') || 'nothing') +
+              '.',
+          });
+          svg.style.maxWidth = '460px';
+          svg.style.margin = '0 auto';
+          var defs = sv('defs', {});
+          var cp = sv('clipPath', { id: 'clipA' });
+          cp.appendChild(sv('circle', { cx: 125, cy: 135, r: 100 }));
+          defs.appendChild(cp);
+          svg.appendChild(defs);
+          svg.appendChild(
+            sv('circle', { cx: 215, cy: 135, r: 100, fill: '#F7EFDF', 'clip-path': 'url(#clipA)' }),
+          );
+          svg.appendChild(
+            sv('circle', {
+              cx: 125,
+              cy: 135,
+              r: 100,
+              fill: 'none',
+              stroke: '#0F2542',
+              'stroke-width': 1.5,
+            }),
+          );
+          svg.appendChild(
+            sv('circle', {
+              cx: 215,
+              cy: 135,
+              r: 100,
+              fill: 'none',
+              stroke: '#1C6FB7',
+              'stroke-width': 1.5,
+            }),
+          );
+          var font = 'Jost, Inter, -apple-system, Segoe UI, Roboto, sans-serif';
+          svg.appendChild(
+            sv(
+              'text',
+              {
+                x: 70,
+                y: 24,
+                'font-size': 18,
+                'font-weight': 500,
+                fill: '#0F2542',
+                'font-family': font,
+                'text-anchor': 'middle',
+              },
+              'A = ' + state.a,
+            ),
+          );
+          svg.appendChild(
+            sv(
+              'text',
+              {
+                x: 270,
+                y: 24,
+                'font-size': 18,
+                'font-weight': 500,
+                fill: '#1C6FB7',
+                'font-family': font,
+                'text-anchor': 'middle',
+              },
+              'B = ' + state.b,
+            ),
+          );
+          function chips(list, cx, cols) {
+            var rows = Math.ceil(list.length / cols) || 1;
+            list.forEach(function (p, i) {
+              var c = i % cols;
+              var r = Math.floor(i / cols);
+              var inRow = Math.min(cols, list.length - r * cols);
+              var x = cx + (c - (inRow - 1) / 2) * 34;
+              var y = 135 + (r - (rows - 1) / 2) * 30;
+              svg.appendChild(
+                sv(
+                  'text',
+                  {
+                    x: x,
+                    y: y + 7,
+                    'font-size': String(p).length > 2 ? 15 : 19,
+                    'font-weight': 500,
+                    fill: '#0F2542',
+                    'font-family': font,
+                    'text-anchor': 'middle',
+                  },
+                  p,
+                ),
+              );
+            });
+          }
+          chips(v.onlyA, 72, 2);
+          chips(v.both, 170, 2);
+          chips(v.onlyB, 268, 2);
+          svg.appendChild(
+            sv(
+              'text',
+              {
+                x: 170,
+                y: 246,
+                'font-size': 13,
+                fill: '#8A6A24',
+                'font-family': font,
+                'text-anchor': 'middle',
+              },
+              'shared primes',
+            ),
+          );
+          wrap.appendChild(svg);
+        }
+        var stepInputs = {};
+        function stepper(boxId, key) {
+          var box = document.getElementById(boxId);
+          var name = 'number ' + key.toUpperCase();
+          var input = el('input', {
+            type: 'number',
+            inputmode: 'numeric',
+            min: '2',
+            max: '999',
+            'aria-label': name + ', 2 to 999',
+          });
+          stepInputs[key] = input;
+          function set(v) {
+            if (!isFinite(v)) {
+              input.value = String(state[key]);
+              return;
+            }
+            var next = Math.min(999, Math.max(2, Math.round(v)));
+            input.value = String(next);
+            if (next === state[key]) return;
+            state[key] = next;
+            state.feedback = null;
+            render();
+          }
+          box.appendChild(
+            btn(
+              '−',
+              '',
+              function () {
+                set(state[key] - 1);
+              },
+              'Decrease ' + name,
+            ),
+          );
+          box.appendChild(input);
+          box.appendChild(
+            btn(
+              '+',
+              '',
+              function () {
+                set(state[key] + 1);
+              },
+              'Increase ' + name,
+            ),
+          );
+          input.addEventListener('change', function () {
+            set(parseInt(input.value, 10));
+          });
+        }
+        function syncSteppers() {
+          ['a', 'b'].forEach(function (k) {
+            if (stepInputs[k].value !== String(state[k])) stepInputs[k].value = String(state[k]);
+          });
+        }
+
+        // ---------- panels ----------
+        function metric(label, valueNode) {
+          var m = el('div', { class: 'metric' });
+          m.appendChild(el('div', { class: 'small' }, label));
+          var v = el('div', { class: 'v' });
+          if (typeof valueNode === 'object') v.appendChild(valueNode);
+          else v.textContent = String(valueNode);
+          m.appendChild(v);
+          return m;
+        }
+        function drawMetrics() {
+          var box = document.getElementById('metrics');
+          clear(box);
+          if (currentTool() === 'tree') {
+            var ls = leaves(state.root).map(function (l) {
+              return l.n;
+            });
+            var primes = ls.filter(isPrime);
+            box.appendChild(metric('Start number', state.root.n));
+            box.appendChild(metric('Primes found', primes.length));
+            box.appendChild(metric('Still to split', ls.length - primes.length));
+            box.appendChild(metric('Ends multiplied', product(ls)));
+          } else {
+            var h = gcd(state.a, state.b);
+            var l = lcm(state.a, state.b);
+            box.appendChild(metric('HCF', h));
+            box.appendChild(metric('LCM', l));
+            box.appendChild(metric('HCF × LCM', h * l));
+            box.appendChild(metric('A × B', state.a * state.b));
+          }
+        }
+        function treeSummary(deck) {
+          var ls = leaves(state.root).map(function (l) {
+            return l.n;
+          });
+          var complete = treeComplete();
+          deck.appendChild(
+            el('div', { class: 'label' }, complete ? 'Product of prime factors' : 'Product so far'),
+          );
+          var big = el('div', { class: 'big' });
+          big.appendChild(document.createTextNode(state.root.n + ' = '));
+          if (complete) indexForm(groupCounts(ls), big);
+          else
+            big.appendChild(
+              document.createTextNode(
+                ls
+                  .slice()
+                  .sort(function (x, y) {
+                    return x - y;
+                  })
+                  .join(' × '),
+              ),
+            );
+          deck.appendChild(big);
+          return complete;
+        }
+        function drawDeck() {
+          var deck = document.getElementById('deck');
+          clear(deck);
+          if (state.tab === 'split') {
+            deck.appendChild(el('h2', null, 'Split into factor pairs'));
+            deck.appendChild(
+              el(
+                'p',
+                null,
+                'A composite number has a factor pair other than 1 and itself. Split it, then split again, until every branch ends in a prime.',
+              ),
+            );
+            treeSummary(deck);
+            deck.appendChild(
+              el(
+                'p',
+                { class: 'small', style: 'margin-top:12px' },
+                'Try two different first pairs for the same number. Look at the primes you end with.',
+              ),
+            );
+          } else if (state.tab === 'index') {
+            deck.appendChild(el('h2', null, 'Write it in index form'));
+            deck.appendChild(
+              el(
+                'p',
+                null,
+                'Group the equal primes and write how many there are as a power: 2 × 2 × 2 = 2³.',
+              ),
+            );
+            var complete = treeSummary(deck);
+            if (complete) {
+              var groups = groupCounts(
+                leaves(state.root).map(function (l) {
+                  return l.n;
+                }),
+              );
+              var check = groups.map(function (g) {
+                return Math.pow(g.p, g.k);
+              });
+              deck.appendChild(
+                el(
+                  'p',
+                  { class: 'small', style: 'margin-top:12px' },
+                  'Check: ' + check.join(' × ') + ' = ' + product(check),
+                ),
+              );
+            } else {
+              deck.appendChild(
+                el(
+                  'p',
+                  { class: 'small', style: 'margin-top:12px' },
+                  'Finish the tree to see the index form.',
+                ),
+              );
+            }
+          } else if (state.tab === 'venn') {
+            var v = vennParts(state.a, state.b);
+            deck.appendChild(el('h2', null, 'HCF and LCM in a Venn diagram'));
+            deck.appendChild(
+              el(
+                'p',
+                null,
+                'Shared primes go in the overlap. The HCF multiplies the overlap; the LCM multiplies everything in the diagram.',
+              ),
+            );
+            deck.appendChild(el('div', { class: 'label' }, 'HCF: the overlap'));
+            deck.appendChild(
+              el(
+                'div',
+                { class: 'big' },
+                (v.both.length ? v.both.join(' × ') + ' = ' : 'nothing shared, so ') +
+                  gcd(state.a, state.b),
+              ),
+            );
+            deck.appendChild(
+              el('div', { class: 'label', style: 'margin-top:12px' }, 'LCM: everything'),
+            );
+            var all = v.onlyA.concat(v.both, v.onlyB);
+            deck.appendChild(
+              el(
+                'div',
+                { class: 'big' },
+                indexText(groupCounts(all)) + ' = ' + lcm(state.a, state.b),
+              ),
+            );
+          } else {
+            drawPractice(deck);
+          }
+        }
+        function drawPractice(deck) {
+          var ch = CHALLENGES[state.ch];
+          var head = el('div', { class: 'stage-head' });
+          head.appendChild(el('h2', { style: 'margin:0' }, 'Guided practice'));
+          head.appendChild(
+            el(
+              'span',
+              { class: 'counter', id: 'counter' },
+              doneCount() + ' of ' + CHALLENGES.length + ' done',
+            ),
+          );
+          deck.appendChild(head);
+          var pills = el('div', { class: 'pills', role: 'group', 'aria-label': 'Challenges' });
+          CHALLENGES.forEach(function (c, i) {
+            var cls = 'pill' + (i === state.ch ? ' current' : '') + (state.done[i] ? ' done' : '');
+            var b = el(
+              'button',
+              {
+                class: cls,
+                type: 'button',
+                'aria-label': 'Challenge ' + (i + 1) + (state.done[i] ? ', done' : ''),
+              },
+              i + 1,
+            );
+            b.addEventListener('click', function () {
+              goChallenge(i);
+            });
+            pills.appendChild(b);
+          });
+          deck.appendChild(pills);
+          deck.appendChild(el('div', { class: 'stage-title' }, ch.title));
+          deck.appendChild(el('p', { style: 'margin-top:4px' }, ch.task));
+          if (ch.options) {
+            var opts = el('div', {
+              class: 'options',
+              role: 'group',
+              'aria-label': 'Answer choices',
+            });
+            ch.options.forEach(function (o) {
+              var b = btn(String(o), 'chip', function () {
+                state.choice = o;
+                state.feedback = null;
+                render();
+              });
+              b.setAttribute('aria-pressed', state.choice === o ? 'true' : 'false');
+              opts.appendChild(b);
+            });
+            deck.appendChild(opts);
+          }
+          var ctrls = el('div', { class: 'row ctrls' });
+          ctrls.appendChild(btn('Check', 'primary', checkChallenge));
+          ctrls.appendChild(
+            btn(state.hint ? 'Hide hint' : 'Hint', '', function () {
+              state.hint = !state.hint;
+              render();
+            }),
+          );
+          ctrls.appendChild(
+            btn(
+              'Next',
+              'link',
+              function () {
+                goChallenge((state.ch + 1) % CHALLENGES.length);
+              },
+              'Next challenge',
+            ),
+          );
+          deck.appendChild(ctrls);
+          if (state.hint) deck.appendChild(el('div', { class: 'hint' }, ch.hint));
+          if (state.feedback) {
+            deck.appendChild(
+              el(
+                'div',
+                { class: 'feedback ' + (state.feedback.ok ? 'ok' : 'no'), role: 'status' },
+                state.feedback.msg,
+              ),
+            );
+          }
+          if (doneCount() === CHALLENGES.length) {
+            deck.appendChild(
+              el(
+                'p',
+                { class: 'small', style: 'margin-top:12px' },
+                'All challenges done. You are ready for the quiz.',
+              ),
+            );
+          }
+        }
+        function goChallenge(i) {
+          state.ch = i;
+          state.hint = false;
+          state.feedback = null;
+          state.choice = null;
+          CHALLENGES[i].setup();
+          render();
+        }
+        function checkChallenge() {
+          var r = CHALLENGES[state.ch].check();
+          state.feedback = { ok: r[0], msg: r[1] };
+          if (r[0] && !state.done[state.ch]) {
+            state.done[state.ch] = true;
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({
+                  type: 'lab-progress',
+                  done: doneCount(),
+                  total: CHALLENGES.length,
+                }),
+              );
+            }
+          }
+          render();
+        }
+
+        // ---------- main render ----------
+        var STAGE = {
+          split: [
+            'Factor tree builder',
+            'Tap, then choose a pair',
+            'Tap a number that is not ringed, then pick a factor pair. Keep going until every branch ends in a ringed prime.',
+          ],
+          index: [
+            'Factor tree builder',
+            'Ringed numbers are prime',
+            'The ends of the branches are the prime factors. Their product is always the start number.',
+          ],
+          venn: [
+            'Venn diagram of prime factors',
+            'Change A and B',
+            'Change the numbers. Shared primes move into the overlap, and the HCF and LCM update.',
+          ],
+        };
+        function render() {
+          var tool = currentTool();
+          var key = state.tab === 'practice' ? (tool === 'tree' ? 'split' : 'venn') : state.tab;
+          document.getElementById('stageTitle').textContent = STAGE[key][0];
+          document.getElementById('stageNote').textContent = STAGE[key][1];
+          document.getElementById('instruction').textContent = STAGE[key][2];
+          document.getElementById('treeTool').classList.toggle('hidden', tool !== 'tree');
+          document.getElementById('vennTool').classList.toggle('hidden', tool !== 'venn');
+          Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+            t.setAttribute('aria-selected', t.dataset.tab === state.tab ? 'true' : 'false');
+          });
+          if (tool === 'tree') {
+            Array.prototype.forEach.call(
+              document.querySelectorAll('#startChips button'),
+              function (b) {
+                b.setAttribute(
+                  'aria-pressed',
+                  Number(b.dataset.n) === state.root.n ? 'true' : 'false',
+                );
+              },
+            );
+            document.getElementById('undo').disabled = state.history.length === 0;
+            drawTree();
+            drawPairs();
+          } else {
+            syncSteppers();
+            drawVenn();
+          }
+          drawDeck();
+          drawMetrics();
+        }
+
+        // ---------- wiring ----------
+        var tabs = document.getElementById('tabs');
+        TABS.forEach(function (t) {
+          var b = el('button', { class: 'tab', type: 'button', role: 'tab' }, t.label);
+          b.dataset.tab = t.id;
+          b.addEventListener('click', function () {
+            state.tab = t.id;
+            state.feedback = null;
+            if (t.id === 'practice') goChallenge(state.ch);
+            else render();
+          });
+          tabs.appendChild(b);
+        });
+        var chipsBox = document.getElementById('startChips');
+        STARTS.forEach(function (n) {
+          var b = btn(
+            String(n),
+            'chip',
+            function () {
+              setRoot(n);
+              render();
+            },
+            'Start a tree from ' + n,
+          );
+          b.dataset.n = String(n);
+          chipsBox.appendChild(b);
+        });
+        document.getElementById('ownGo').addEventListener('click', function () {
+          var v = parseInt(document.getElementById('ownNumber').value, 10);
+          if (!isFinite(v) || v < 4 || v > 999) {
+            flash('Choose a whole number from 4 to 999.');
+            return;
+          }
+          setRoot(v);
+          if (isPrime(v))
+            flashMsg = v + ' is prime, so the tree is just ' + v + '. Try a composite number.';
+          render();
+        });
+        document.getElementById('undo').addEventListener('click', undo);
+        document.getElementById('resetTree').addEventListener('click', function () {
+          setRoot(state.root.n);
+          render();
+        });
+
+        stepper('stepA', 'a');
+        stepper('stepB', 'b');
+        setRoot(72);
+        render();
+      })();
+    </script>
+  </body>
+</html>
