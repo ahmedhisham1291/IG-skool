@@ -57,7 +57,7 @@ async function confirm(ctx: Ctx, code: string): Promise<Output> {
   await claimCheck(ctx, 'totp');
   const step = await matchTotp(await openSecret(key, ctx.caller.id, pending), code, ctx.now());
   await countTry(ctx, 'totp', step !== null);
-  if (!(await ctx.steps.confirm(ctx.caller.id, 'totp', firstOnly, step))) {
+  if (!(await ctx.steps.confirm(ctx.caller.id, 'totp', firstOnly, step, pending))) {
     throw new AppError(firstOnly ? 'weak_session' : 'code_expired');
   }
   if (firstOnly) await ctx.steps.markVerified(ctx.caller.sessionId, ctx.caller.id, 'totp');

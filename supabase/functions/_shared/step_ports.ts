@@ -30,15 +30,16 @@ export interface StepStore {
   getTotp(userId: string): Promise<TotpStep | null>;
   setTotpPending(userId: string, secretEnc: string, expiresAt: string): Promise<void>;
   /**
-   * confirm_second_step(): the pending number or secret becomes the confirmed one. With
-   * `firstOnly`, only while the user has no confirmed method. False when nothing valid is pending
-   * or the rule refuses.
+   * confirm_second_step(): the pending number or secret becomes the confirmed one, only while it
+   * is still `pending` (the value whose code was checked, F-17). With `firstOnly`, only while the
+   * user has no confirmed method. False when nothing matching is pending or the rule refuses.
    */
   confirm(
     userId: string,
     method: StepMethod,
     firstOnly: boolean,
     lastStep: number | null,
+    pending: string,
   ): Promise<boolean>;
   /** remove_second_step(): false when it is the user's last method or not there. */
   remove(userId: string, method: StepMethod): Promise<boolean>;

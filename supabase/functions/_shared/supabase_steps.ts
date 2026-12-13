@@ -61,12 +61,14 @@ export class SupabaseStepStore implements StepStore {
     method: StepMethod,
     firstOnly: boolean,
     lastStep: number | null,
+    pending: string,
   ): Promise<boolean> {
     const res = await this.db.rpc('confirm_second_step', {
       p_user: userId,
       p_method: method,
       p_first_only: firstOnly,
       p_last_step: lastStep,
+      p_pending: pending,
     });
     return check(res, 'confirm_second_step') === true;
   }

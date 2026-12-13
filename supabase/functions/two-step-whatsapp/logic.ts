@@ -52,7 +52,7 @@ async function confirm(ctx: Ctx, code: string): Promise<Output> {
     throw new AppError('code_expired');
   }
   await checkWhatsappCode(ctx, pending, code);
-  if (!(await ctx.steps.confirm(ctx.caller.id, 'whatsapp', firstOnly, null))) {
+  if (!(await ctx.steps.confirm(ctx.caller.id, 'whatsapp', firstOnly, null, pending))) {
     throw new AppError(firstOnly ? 'weak_session' : 'code_expired');
   }
   if (firstOnly) await ctx.steps.markVerified(ctx.caller.sessionId, ctx.caller.id, 'whatsapp');

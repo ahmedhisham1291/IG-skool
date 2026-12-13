@@ -69,28 +69,40 @@ export class FakeSteps implements StepStore {
     };
   }
 
-  confirm(userId: string, method: StepMethod, firstOnly: boolean, lastStep: number | null) {
+  confirm(
+    userId: string,
+    method: StepMethod,
+    firstOnly: boolean,
+    lastStep: number | null,
+    pending: string,
+  ) {
     const has = this.has(userId);
     if (firstOnly && (has.whatsapp || has.totp)) return Promise.resolve(false);
     const at = this.world.clock.toISOString();
     if (method === 'whatsapp') {
       const row = this.whatsapp.get(userId);
-      if (!row?.pending_phone_e164 || Date.parse(row.pending_expires_at ?? '') <= this.now()) {
+      if (
+        row?.pending_phone_e164 !== pending ||
+        Date.parse(row.pending_expires_at ?? '') <= this.now()
+      ) {
         return Promise.resolve(false);
       }
       this.whatsapp.set(userId, {
-        phone_e164: row.pending_phone_e164,
+        phone_e164: pending,
         verified_at: at,
         pending_phone_e164: null,
         pending_expires_at: null,
       });
     } else {
       const row = this.totp.get(userId);
-      if (!row?.pending_secret_enc || Date.parse(row.pending_expires_at ?? '') <= this.now()) {
+      if (
+        row?.pending_secret_enc !== pending ||
+        Date.parse(row.pending_expires_at ?? '') <= this.now()
+      ) {
         return Promise.resolve(false);
       }
       this.totp.set(userId, {
-        secret_enc: row.pending_secret_enc,
+        secret_enc: pending,
         confirmed_at: at,
         last_step: lastStep,
         pending_secret_enc: null,

@@ -272,3 +272,23 @@ Deno.test(
     assert.ok(!staff.world.auditLog.some((a) => a.action === 'two_step.review_code'));
   },
 );
+
+Deno.test(
+  'two-step-whatsapp: a number started while the code is checked is not confirmed (F-17)',
+  async () => {
+    const env = setup();
+    const other = '+201005550999';
+    await call(spec, env, 'parent1:aal2', { action: 'start', phone: NEW_PHONE });
+    // A second start lands while Twilio checks the code of the first number.
+    const check = env.whatsapp.check.bind(env.whatsapp);
+    env.whatsapp.check = async (to, code) => {
+      const result = await check(to, code);
+      await env.steps.setWhatsappPending(IDS.parent1, other, '2099-01-01T00:00:00Z');
+      return result;
+    };
+    const confirm = await call(spec, env, 'parent1:aal2', { action: 'confirm', code: '246810' });
+    assert.equal(confirm.body.error?.code, 'code_expired');
+    assert.equal(env.steps.whatsapp.get(IDS.parent1)?.phone_e164, PARENT1_PHONE);
+    assert.notEqual(env.world.auditLog.at(-1)?.action, 'two_step.whatsapp_changed');
+  },
+);

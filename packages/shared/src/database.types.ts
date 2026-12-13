@@ -2301,7 +2301,13 @@ export type Database = {
         Returns: boolean;
       };
       confirm_second_step: {
-        Args: { p_first_only: boolean; p_last_step?: number; p_method: string; p_user: string };
+        Args: {
+          p_first_only: boolean;
+          p_last_step: number;
+          p_method: string;
+          p_pending: string;
+          p_user: string;
+        };
         Returns: boolean;
       };
       current_app_role: {
