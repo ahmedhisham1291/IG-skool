@@ -1,11 +1,21 @@
 // ADR 0043: the attachments feature is shown in other features' screens only through the slots,
 // so removing it means deleting its folder, its route and its line in src/slots.ts.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import path from 'node:path';
 import '@/slots';
 import { hasSlot } from '@/ui';
 
-const features = path.join(__dirname, '..', 'features');
+// The app has no Node types; these are the few calls the scan needs.
+const { readdirSync, readFileSync, statSync } = jest.requireActual<{
+  readdirSync(dir: string): string[];
+  readFileSync(file: string, encoding: 'utf8'): string;
+  statSync(file: string): { isDirectory(): boolean };
+}>('fs');
+const path = jest.requireActual<{
+  join(...parts: string[]): string;
+  dirname(file: string): string;
+  relative(from: string, to: string): string;
+}>('path');
+
+const features = path.join(path.dirname(expect.getState().testPath ?? ''), '..', 'features');
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
