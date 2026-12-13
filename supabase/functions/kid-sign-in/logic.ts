@@ -1,7 +1,8 @@
 // kid-sign-in: a kid signs in with the one-time code a parent made for them (adr 0025). The
 // code is the only key: it names the kid. Order: Turnstile, limits, find the code, use it (one
 // caller wins), create the session, register it (one transaction, which also raises the
-// parent's notification), sign the kid's other sessions out, audit, answer the tokens.
+// parent's notification), sign the kid's other sessions out, audit, answer the tokens. Once the
+// session is registered, the kid gets the tokens even when a later step fails (afterSignIn).
 //
 // The wrong-code limits are claimed before the lookup (check_rate_limit() counts atomically), so
 // guesses sent in parallel cannot pass them; a code that works gives its claims back.
@@ -12,6 +13,8 @@ import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { addressNetwork } from '../_shared/client_address.ts';
 import { deviceKey, kidCodeHash } from '../_shared/codes.ts';
+import { safeFailure } from '../_shared/log_safe.ts';
+import type { KidCodeMatch } from '../_shared/ports.ts';
 import type { Limit } from '../_shared/rate_limit.ts';
 import { enforceRateLimit } from '../_shared/rate_limit.ts';
 import type { PublicCtx, PublicSpec } from '../_shared/public_handler.ts';
@@ -83,6 +86,42 @@ async function countGlobalWrong(ctx: PublicCtx): Promise<void> {
   }
 }
 
+/** Runs one step after the session is registered: a failure is logged, never answered. */
+async function bestEffort(ctx: PublicCtx, step: string, run: () => Promise<void>): Promise<void> {
+  try {
+    await run();
+  } catch (error) {
+    ctx.log.error('kid-sign-in.after_step_failed', { step, ...safeFailure(error) });
+  }
+}
+
+/**
+ * The steps after kid_sessions names the new session. The code is used by then, so failing the
+ * call here would leave the kid signed out on both devices until the parent makes a new code;
+ * each step is logged when it fails and the kid still gets the tokens. That is safe for
+ * revokeSessions too: from the moment kid_sessions names the new session, every other session
+ * of the kid is weak (strong_session() and the shared guard), so it reaches nothing but the
+ * kid's own profile row, and its tokens run out on their own.
+ */
+async function afterSignIn(
+  ctx: PublicCtx,
+  claims: Claim[],
+  match: KidCodeMatch,
+  sessionId: string,
+): Promise<void> {
+  await bestEffort(ctx, 'release_limits', () => releaseWrongSlots(ctx, claims));
+  await bestEffort(ctx, 'revoke_sessions', () => ctx.store.revokeSessions(match.kid_id, sessionId));
+  await bestEffort(ctx, 'audit', () =>
+    ctx.store.audit({
+      actor_id: match.kid_id,
+      action: 'kid_session.sign_in',
+      entity: 'kid_sessions',
+      entity_id: match.kid_id,
+      data: { parent_id: match.parent_id },
+    }),
+  );
+}
+
 function invalid(): AppError {
   return new AppError('code_invalid');
 }
@@ -128,15 +167,7 @@ export const spec: PublicSpec<typeof input, z.infer<typeof output>> = {
       await ctx.sessions.end(session.accessToken);
       throw invalid();
     }
-    await releaseWrongSlots(ctx, claims);
-    await store.revokeSessions(match.kid_id, session.sessionId);
-    await store.audit({
-      actor_id: match.kid_id,
-      action: 'kid_session.sign_in',
-      entity: 'kid_sessions',
-      entity_id: match.kid_id,
-      data: { parent_id: match.parent_id },
-    });
+    await afterSignIn(ctx, claims, match, session.sessionId);
     return { access_token: session.accessToken, refresh_token: session.refreshToken };
   },
 };

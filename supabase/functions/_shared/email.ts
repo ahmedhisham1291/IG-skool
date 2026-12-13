@@ -1,5 +1,6 @@
 // Email goes through this one interface: Resend in production, a mock in tests.
 import type { ResendEnv } from './env.ts';
+import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export interface EmailMessage {
   to: string;
@@ -11,15 +12,13 @@ export interface EmailSender {
   send(message: EmailMessage): Promise<void>;
 }
 
-type FetchFn = typeof fetch;
-
 export class ResendSender implements EmailSender {
   readonly #env: ResendEnv;
   readonly #fetch: FetchFn;
 
-  constructor(env: ResendEnv, fetchFn: FetchFn = fetch) {
+  constructor(env: ResendEnv, fetchFn: FetchFn = fetch, timeLimitMs: number = TIME_LIMIT_MS.email) {
     this.#env = env;
-    this.#fetch = fetchFn;
+    this.#fetch = withTimeLimit(fetchFn, timeLimitMs);
   }
 
   async send(message: EmailMessage): Promise<void> {

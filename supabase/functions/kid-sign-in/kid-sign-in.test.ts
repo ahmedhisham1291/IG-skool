@@ -321,3 +321,29 @@ Deno.test(
     assert.equal((await signIn(env, { code, device_id: DEVICE }, '2001:db8:78::1')).status, 200);
   },
 );
+
+for (const step of ['revoke_sessions', 'audit'] as const) {
+  Deno.test(
+    `kid-sign-in: a failing ${step} after the session is registered still signs in`,
+    async () => {
+      const env = setup();
+      const code = await codeFor(env);
+      const fail = () => Promise.reject(new Error('a recognisable failure phrase'));
+      if (step === 'revoke_sessions') env.world.revokeSessions = fail;
+      else env.world.audit = fail;
+      const res = await signIn(env, { code, device_id: DEVICE });
+      assert.equal(res.status, 200, JSON.stringify(res.body));
+      const made = env.sessions.created[0]!.session;
+      assert.deepEqual(res.body.data, {
+        access_token: made.accessToken,
+        refresh_token: made.refreshToken,
+      });
+      assert.equal(env.world.kidSessions.get(IDS.kid2)?.session_id, made.sessionId);
+      assert.deepEqual(env.errors, [
+        { event: 'kid-sign-in.after_step_failed', data: { step, name: 'Error', where: 'unknown' } },
+      ]);
+      assert.ok(!JSON.stringify(env.errors).includes('recognisable'), 'no message is logged');
+      assertNothingSecretLogged(env, [code, made.accessToken, made.refreshToken]);
+    },
+  );
+}

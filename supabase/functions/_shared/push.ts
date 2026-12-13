@@ -2,6 +2,7 @@
 // Expo takes at most 100 messages per send and 1000 ids per receipt lookup
 // (docs.expo.dev/push-notifications/sending-notifications).
 import type { ExpoPushEnv } from './env.ts';
+import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export const PUSH_SEND_BATCH = 100;
 export const PUSH_RECEIPT_BATCH = 1000;
@@ -28,8 +29,6 @@ export interface PushSender {
 /** Expo's error for a token that no longer reaches a device: stop sending to it. */
 export const DEAD_TOKEN_ERROR = 'DeviceNotRegistered';
 
-type FetchFn = typeof fetch;
-
 const EXPO_API = 'https://exp.host/--/api/v2/push';
 
 interface ExpoTicket {
@@ -52,9 +51,10 @@ export class ExpoPushSender implements PushSender {
     env: ExpoPushEnv,
     fetchFn: FetchFn = fetch,
     sleep: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms)),
+    timeLimitMs: number = TIME_LIMIT_MS.push,
   ) {
     this.#env = env;
-    this.#fetch = fetchFn;
+    this.#fetch = withTimeLimit(fetchFn, timeLimitMs);
     this.#sleep = sleep;
   }
 

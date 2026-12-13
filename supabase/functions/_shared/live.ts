@@ -43,7 +43,12 @@ export function liveDeps(): Deps {
     learning: new SupabaseLearningStore(db),
     auth: new SupabaseAuthAdmin(db),
     verifyToken: tokenVerifier(db),
-    sessions: new SupabaseSessionMinter(db, env.supabaseUrl, env.anonKey, env.authForwardingKey),
+    sessions: new SupabaseSessionMinter(
+      env.supabaseUrl,
+      env.serviceRoleKey,
+      env.anonKey,
+      env.authForwardingKey,
+    ),
     codeSender: codeSenderFromEnv(env.twilio, env.secondStep.mockCode),
     captcha: captchaFromEnv(env.turnstile),
     email: emailSenderFromEnv(env.resend),

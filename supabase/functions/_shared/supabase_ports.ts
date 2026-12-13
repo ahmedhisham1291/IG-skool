@@ -19,12 +19,19 @@ import type {
   TokenClaims,
   VerifyToken,
 } from './ports.ts';
+import type { FetchFn } from './time_limit.ts';
 
 const PROFILE_COLUMNS = 'id, role, display_name, username, parent_id, deactivated_at, school_year';
 
-export function serviceClient(url: string, serviceRoleKey: string): SupabaseClient {
+/** `fetchFn`: a fetch with a time limit (time_limit.ts) for a client that calls Auth only. */
+export function serviceClient(
+  url: string,
+  serviceRoleKey: string,
+  fetchFn?: FetchFn,
+): SupabaseClient {
   return createClient(url, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    ...(fetchFn ? { global: { fetch: fetchFn } } : {}),
   });
 }
 
@@ -130,6 +137,13 @@ export class SupabaseStore implements Store {
     });
     const expires = check(res, 'issue_device_code') as string | null;
     return expires ? new Date(expires).toISOString() : null;
+  }
+
+  async cancelKidCodes(kidId: string): Promise<void> {
+    check(
+      await this.db.from('device_codes').delete().eq('kid_id', kidId).is('used_at', null),
+      'device_codes.cancel',
+    );
   }
 
   async findKidCode(codeHash: string): Promise<KidCodeMatch | null> {

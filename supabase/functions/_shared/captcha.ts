@@ -2,13 +2,12 @@
 // code). Cloudflare Turnstile in production, a mock in tests; null while the secret is missing,
 // which turns the check off, as Supabase Auth's CAPTCHA is off without it.
 import type { TurnstileEnv } from './env.ts';
+import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export interface CaptchaVerifier {
   /** True when the token is a fresh, unused Turnstile pass. */
   verify(token: string): Promise<boolean>;
 }
-
-type FetchFn = typeof fetch;
 
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
@@ -16,9 +15,13 @@ export class TurnstileVerifier implements CaptchaVerifier {
   readonly #env: TurnstileEnv;
   readonly #fetch: FetchFn;
 
-  constructor(env: TurnstileEnv, fetchFn: FetchFn = fetch) {
+  constructor(
+    env: TurnstileEnv,
+    fetchFn: FetchFn = fetch,
+    timeLimitMs: number = TIME_LIMIT_MS.captcha,
+  ) {
     this.#env = env;
-    this.#fetch = fetchFn;
+    this.#fetch = withTimeLimit(fetchFn, timeLimitMs);
   }
 
   async verify(token: string): Promise<boolean> {

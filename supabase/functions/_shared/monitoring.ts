@@ -5,12 +5,11 @@
 import { buildSentryRequest, parseSentryDsn, type SentryDsn, toEventId } from '@ig-skool/shared';
 import type { SentryEnv } from './env.ts';
 import type { Logger } from './handler.ts';
+import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export interface ErrorReporter {
   report(event: string, data?: Record<string, unknown>): void;
 }
-
-type FetchFn = typeof fetch;
 
 /** Keeps the function alive until a background promise settles, where the runtime allows it. */
 function inBackground(task: Promise<unknown>): void {
@@ -30,10 +29,11 @@ export class SentryReporter implements ErrorReporter {
     environment: string,
     fetchFn: FetchFn = fetch,
     now = () => new Date(),
+    timeLimitMs: number = TIME_LIMIT_MS.monitoring,
   ) {
     this.#dsn = dsn;
     this.#environment = environment;
-    this.#fetch = fetchFn;
+    this.#fetch = withTimeLimit(fetchFn, timeLimitMs);
     this.#now = now;
   }
 
