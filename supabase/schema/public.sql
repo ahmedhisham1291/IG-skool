@@ -1308,6 +1308,25 @@ $$;
 ALTER FUNCTION "public"."class_lesson_progress"("p_class" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."clear_password_lock"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  delete from public.rate_limits r
+  where r.key in ('auth-lock:password:' || new.id::text, 'auth-fail:password:' || new.id::text);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."clear_password_lock"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."clear_password_lock"() IS 'A new password (a completed reset or a change by the signed-in owner) lifts the password lock (adr 0050).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."complete_kid_sign_in"("p_code" "uuid", "p_kid" "uuid", "p_device" "text", "p_session" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -2510,6 +2529,38 @@ $$;
 
 
 ALTER FUNCTION "public"."rate_limit_count"("p_key" "text", "p_window_s" integer) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."record_answers"("p_attempt" "uuid", "p_answers" "jsonb", "p_close" "public"."attempt_status" DEFAULT NULL::"public"."attempt_status", "p_at" timestamp with time zone DEFAULT NULL::timestamp with time zone, "p_void" "uuid"[] DEFAULT NULL::"uuid"[]) RETURNS "public"."attempts"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_status public.attempt_status;
+begin
+  select a.status into v_status from public.attempts a where a.id = p_attempt for update;
+  if v_status = 'in_progress' then
+    insert into public.attempt_answers (
+      attempt_id, question_id, answer, is_correct, marks_awarded, feedback, answered_at
+    )
+    select p_attempt, x.question_id, x.answer, x.is_correct, x.marks_awarded, x.feedback,
+      coalesce(x.answered_at, now())
+    from jsonb_to_recordset(coalesce(p_answers, '[]'::jsonb)) as x(
+      question_id uuid, answer jsonb, is_correct boolean, marks_awarded numeric, feedback text,
+      answered_at timestamptz
+    )
+    on conflict (attempt_id, question_id) do nothing;
+  end if;
+  return public.score_attempt(p_attempt, p_close, p_at, p_void);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."record_answers"("p_attempt" "uuid", "p_answers" "jsonb", "p_close" "public"."attempt_status", "p_at" timestamp with time zone, "p_void" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."record_answers"("p_attempt" "uuid", "p_answers" "jsonb", "p_close" "public"."attempt_status", "p_at" timestamp with time zone, "p_void" "uuid"[]) IS 'Stores marked answers while the attempt is open, under its row lock, then score_attempt() (adr 0050).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."record_consent_text"() RETURNS "trigger"
@@ -5603,6 +5654,11 @@ GRANT ALL ON FUNCTION "public"."class_lesson_progress"("p_class" "uuid") TO "aut
 
 
 
+REVOKE ALL ON FUNCTION "public"."clear_password_lock"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."clear_password_lock"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."complete_kid_sign_in"("p_code" "uuid", "p_kid" "uuid", "p_device" "text", "p_session" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."complete_kid_sign_in"("p_code" "uuid", "p_kid" "uuid", "p_device" "text", "p_session" "uuid") TO "service_role";
 
@@ -5860,6 +5916,11 @@ GRANT ALL ON FUNCTION "public"."raise_notification_event"("p_kind" "text", "p_en
 
 REVOKE ALL ON FUNCTION "public"."rate_limit_count"("p_key" "text", "p_window_s" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."rate_limit_count"("p_key" "text", "p_window_s" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."record_answers"("p_attempt" "uuid", "p_answers" "jsonb", "p_close" "public"."attempt_status", "p_at" timestamp with time zone, "p_void" "uuid"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."record_answers"("p_attempt" "uuid", "p_answers" "jsonb", "p_close" "public"."attempt_status", "p_at" timestamp with time zone, "p_void" "uuid"[]) TO "service_role";
 
 
 
