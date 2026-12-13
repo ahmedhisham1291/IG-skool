@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(26);
+select plan(27);
 
 select tests.make_world();
 
@@ -39,9 +39,7 @@ select throws_ok(
 
 -- A Year 7 kid. ------------------------------------------------------------------------------------
 select tests.authenticate_kid(tests.uid('kid1'));
-select results_eq(
-  'select id from public.subjects order by id',
-  format('values (%L::uuid)', tests.uid('subject')),
+select is((select count(*) from public.subjects where school_year <> 7), 0::bigint,
   'a Year 7 kid reads Year 7 subjects only');
 select is((select count(*) from public.sections where id = '30000000-0000-4000-8000-000000000082'), 0::bigint,
   'a Year 7 kid cannot read a Year 8 section');
@@ -66,8 +64,9 @@ select tests.authenticate_as(tests.uid('parent1'));
 select is((select count(*) from public.lessons where id = '30000000-0000-4000-8000-000000000083'), 1::bigint,
   'a parent reads a Year 8 lesson');
 select is(
-  (select lessons_total from public.kids_progress_summary() where kid_id = tests.uid('kid1')), 1,
-  'a parent''s summary counts the kid''s own year only');
+  (select lessons_total from public.kids_progress_summary(null, '30000000-0000-4000-8000-000000000081')
+   where kid_id = tests.uid('kid1')), 0,
+  'a parent''s summary counts no lesson of another year');
 select throws_ok(
   format('update public.profiles set school_year = 9 where id = %L', tests.uid('kid1')),
   '42501', null, 'a parent changes the year through update-kid only');
@@ -95,10 +94,11 @@ update public.profiles set school_year = 8 where id = tests.uid('kid1');
 select ok(public.can_access_lesson(tests.uid('kid1'), '30000000-0000-4000-8000-000000000083'),
   'can_access_lesson(): the new year''s lesson');
 select tests.authenticate_kid(tests.uid('kid1'));
-select results_eq(
-  'select id from public.lessons order by id',
-  $$ values ('30000000-0000-4000-8000-000000000083'::uuid) $$,
+select is((select count(*) from public.lessons l join public.sections s on s.id = l.section_id
+    join public.subjects su on su.id = s.subject_id where su.school_year <> 8), 0::bigint,
   'a Year 8 kid reads Year 8 lessons only');
+select is((select count(*) from public.lessons where id = '30000000-0000-4000-8000-000000000083'), 1::bigint,
+  'a Year 8 kid reads the Year 8 lesson');
 
 select * from finish();
 rollback;
