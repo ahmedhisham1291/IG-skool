@@ -94,6 +94,23 @@ export async function loudness(file) {
   return { lufs, truePeak: peak };
 }
 
+/** The silence log of a recording (ffmpeg silencedetect at -40 dB, 0.3 s or longer). */
+export async function silences(file) {
+  const { parseSilences } = await import('./scene-split.mjs');
+  const { err } = await run('ffmpeg', [
+    '-hide_banner',
+    '-nostats',
+    '-i',
+    file,
+    '-af',
+    'silencedetect=noise=-40dB:d=0.3',
+    '-f',
+    'null',
+    '-',
+  ]);
+  return parseSilences(err);
+}
+
 /** Width, height and the duration of each stream of a video file. */
 export async function probe(file) {
   const { out } = await run('ffprobe', [
