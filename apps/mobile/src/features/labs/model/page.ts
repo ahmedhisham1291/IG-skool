@@ -2,14 +2,15 @@
 // The page is the lab file as written, from pages.generated.ts; nothing is fetched or read from
 // files, so the WebView needs no file access and no network.
 
-import { isBundledLab } from '@ig-skool/shared';
+import { isBundledLab, withLabFonts } from '@ig-skool/shared';
 
-import { LAB_PAGES } from './pages.generated';
+import { LAB_FONT_CSS, LAB_PAGES } from './pages.generated';
 
-/** The page of a bundled lab, or null for any other slug. */
+/** The page of a bundled lab with the bundled fonts, or null for any other slug. */
 export function labPage(slug: string | null | undefined): string | null {
   if (!isBundledLab(slug) || !Object.hasOwn(LAB_PAGES, slug)) return null;
-  return LAB_PAGES[slug] ?? null;
+  const page = LAB_PAGES[slug];
+  return page === undefined ? null : withLabFonts(page, LAB_FONT_CSS);
 }
 
 /** True when the app carries this lab: the lesson screen shows its Lab tab only then. */

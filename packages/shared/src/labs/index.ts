@@ -20,6 +20,19 @@ export function isBundledLab(slug: string | null | undefined): slug is string {
   return typeof slug === 'string' && LAB_SLUGS.includes(slug);
 }
 
+/**
+ * The page with a style element of the given CSS (the bundled fonts) as the first thing in its
+ * <head>. Call it before the app adds its policy, which must come first of all.
+ */
+export function withLabFonts(html: string, css: string): string {
+  if (css === '' || /<\/style/i.test(css)) return html;
+  const style = `<style>${css}</style>`;
+  const head = /<head(\s[^>]*)?>/i.exec(html);
+  if (!head) return `${style}${html}`;
+  const at = head.index + head[0].length;
+  return `${html.slice(0, at)}${style}${html.slice(at)}`;
+}
+
 /** Most steps a lab may report; a larger number is not a lab's progress. */
 export const LAB_STEPS_MAX = 500;
 

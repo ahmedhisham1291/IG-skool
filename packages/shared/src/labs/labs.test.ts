@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isBundledLab, LAB_SLUGS, labSlugSchema, parseLabMessage } from './index.ts';
+import { isBundledLab, LAB_SLUGS, labSlugSchema, parseLabMessage, withLabFonts } from './index.ts';
 
 describe('lab slugs', () => {
   it('accepts y<year>-<lesson folder>', () => {
@@ -40,4 +40,20 @@ describe('parseLabMessage', () => {
   ])('refuses %s', (data) => expect(parseLabMessage(data)).toBeNull());
   it('refuses what is not text', () =>
     expect(parseLabMessage({ type: 'lab-progress' })).toBeNull());
+});
+
+describe('withLabFonts', () => {
+  const css = "@font-face{font-family:'Jost'}";
+  it('puts the fonts first in the head', () => {
+    expect(withLabFonts('<html><head lang="en"><title>x</title></head></html>', css)).toBe(
+      `<html><head lang="en"><style>${css}</style><title>x</title></head></html>`,
+    );
+  });
+  it('adds them in front of a page with no head', () => {
+    expect(withLabFonts('<p>x</p>', css)).toBe(`<style>${css}</style><p>x</p>`);
+  });
+  it('leaves the page alone with no fonts or with CSS that would close the style', () => {
+    expect(withLabFonts('<head></head>', '')).toBe('<head></head>');
+    expect(withLabFonts('<head></head>', 'a{}</style><script>1</script>')).toBe('<head></head>');
+  });
 });

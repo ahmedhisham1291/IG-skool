@@ -1,0 +1,276 @@
+// Lesson text check (W47): every text a student sees in content/**/pack.json goes through the
+// apps' own renderers, and the run fails on anything that would show broken.
+//
+//   node tooling/content-check/check.mjs            check every pack and caption file (CI)
+//   node tooling/content-check/check.mjs --dump     also print every maths fragment, for review
+//
+// - Notes, stems, options and solutions are rendered by the web panel's renderer
+//   (apps/web/src/ui/math-markdown-render.ts: markdown-it and KaTeX) and by the phone's reader
+//   (apps/mobile/src/ui/math/markdown.ts) with KaTeX in strict mode: an error or a strict warning
+//   fails, and so does any markup that would be shown literally (a `$`, `**`, a table pipe, a
+//   heading mark), or a formula that the two apps cut differently.
+// - Titles and the summary are shown as plain text by both apps, so they may hold no markup.
+// - A few style rules catch maths that renders but reads wrong (see `mathStyle` and `textStyle`).
+// - Every video/captions.vtt is WebVTT with cues in order, not overlapping, and slow enough to read.
+// Node strips the types of the .ts files it imports (Node 22.18 or later).
+
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join, relative, resolve } from 'node:path';
+
+import { parseMarkdown } from '../../apps/mobile/src/ui/math/markdown.ts';
+import { renderMathMarkdown } from '../../apps/web/src/ui/math-markdown-render.ts';
+import { splitNotes } from '../../packages/shared/src/images.ts';
+import {
+  rewritePackPictures,
+  packPictureLinks,
+} from '../../packages/shared/src/lesson-pack/pictures.ts';
+
+const ROOT = resolve(import.meta.dirname, '../..');
+const katex = createRequire(join(ROOT, 'apps/mobile/package.json'))('katex');
+
+/** The phone's KaTeX options (apps/mobile/src/ui/math/html.ts), made strict for the check. */
+function katexProblems(tex, display) {
+  const warnings = [];
+  try {
+    katex.renderToString(tex, {
+      displayMode: display,
+      throwOnError: true,
+      trust: false,
+      maxSize: 20,
+      maxExpand: 200,
+      output: 'htmlAndMathml',
+      strict: (code, message) => {
+        warnings.push(`KaTeX warning ${code}: ${message}`);
+        return 'ignore';
+      },
+    });
+  } catch (error) {
+    return [`KaTeX error: ${error instanceof Error ? error.message : 'unknown'}`];
+  }
+  return warnings;
+}
+
+/** Maths that renders but reads wrong. */
+export function mathStyle(tex) {
+  const out = [];
+  if (/(?<![\^_])\*/.test(tex)) out.push('`*` for multiplication: use \\times');
+  if (/\d\s*x\s*\d/.test(tex)) out.push('`x` between numbers: use \\times');
+  if (/\^(?:\d{2}|[A-Za-z]{2})/.test(tex))
+    out.push('an exponent of more than one character needs braces: 2^{10}');
+  if (/\^-/.test(tex)) out.push('a negative exponent needs braces: 2^{-3}');
+  if (/(?<!\\)\b(sqrt|frac|times|div|pm|cdot)\b/.test(tex))
+    out.push('a command without its backslash');
+  if (/[−–—×÷]/.test(tex)) out.push('a Unicode sign inside maths: use -, \\times or \\div');
+  if (/\\left(?![.([|{\\])/.test(tex)) out.push('a \\left without a delimiter');
+  return out;
+}
+
+/** Text outside maths that should be maths. */
+export function textStyle(text) {
+  const out = [];
+  if (/(^|[\s(=])[-−–]\d/.test(text)) out.push('a negative number outside maths: write $-3$');
+  if (/\d\s*[x×*]\s*\d/.test(text)) out.push('multiplication outside maths: write $3 \\times 4$');
+  if (/\d\^/.test(text) || /\bsqrt\b/.test(text)) out.push('a power or root outside maths');
+  return out;
+}
+
+/** What is left of markup in the phone's text runs: it would be shown as typed. */
+function leftovers(text) {
+  const out = [];
+  if (text.includes('$'))
+    out.push('a `$` shown as text (unbalanced maths or a currency sign: write \\$)');
+  if (/\*\*|__/.test(text)) out.push('`**` or `__` shown as text');
+  if (/^\s*\|.*\|\s*$/m.test(text) || /\|\s*-{3,}/.test(text))
+    out.push('a table (the phone has none)');
+  if (/^#{1,6}\s/m.test(text) || /^#{4,}/.test(text)) out.push('a heading mark shown as text');
+  if (/!?\[[^\]]*\]\([^)]*\)/.test(text)) out.push('a link or picture shown as text');
+  if (/^>\s/.test(text)) out.push('a quote mark shown as text');
+  if (/\\[a-zA-Z]/.test(text)) out.push('a LaTeX command outside maths');
+  if (/<[a-zA-Z/!]/.test(text)) out.push('something that looks like HTML');
+  return out;
+}
+
+function inlineWalk(nodes, visit) {
+  for (const n of nodes) {
+    if (n.t === 'strong' || n.t === 'em') inlineWalk(n.c, visit);
+    else visit(n);
+  }
+}
+
+/** Every inline and display node the phone reads from one Markdown text. */
+function phoneNodes(md) {
+  const nodes = [];
+  for (const b of parseMarkdown(md)) {
+    if (b.t === 'math') nodes.push({ t: 'math', v: b.v, display: true });
+    else if (b.t === 'list') for (const item of b.items) inlineWalk(item, (n) => nodes.push(n));
+    else inlineWalk(b.c, (n) => nodes.push(n));
+  }
+  return nodes;
+}
+
+/** The maths sources the web panel cut, in order, from its MathML annotations or error elements. */
+function webMaths(html) {
+  const found = [];
+  const re =
+    /<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>|class="math-error"[^>]*>([\s\S]*?)<\/(?:code|pre)>/g;
+  for (const m of html.matchAll(re)) {
+    const raw = m[1] ?? m[2] ?? '';
+    found.push(
+      raw
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&amp;/g, '&')
+        .trim(),
+    );
+  }
+  return found;
+}
+
+/** The problems of one Markdown text, and the maths fragments in it. */
+export function markdownProblems(md) {
+  const problems = [];
+  const fragments = [];
+  const html = renderMathMarkdown(md);
+  if (html.includes('math-error')) problems.push('the web panel cannot render a formula');
+  const webText = html
+    .replace(/<math[\s\S]*?<\/math>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&');
+  if (webText.includes('$')) problems.push('the web panel shows a `$` as text');
+  if (/\*\*/.test(webText)) problems.push('the web panel shows `**` as text');
+
+  const nodes = phoneNodes(md);
+  for (const n of nodes) {
+    if (n.t === 'math') {
+      fragments.push(n.v);
+      for (const p of [...katexProblems(n.v, n.display), ...mathStyle(n.v)])
+        problems.push(`$${n.v}$: ${p}`);
+    } else if (n.t === 'text') {
+      for (const p of [...leftovers(n.v), ...textStyle(n.v)])
+        problems.push(`"${n.v.trim().slice(0, 60)}": ${p}`);
+    }
+  }
+  const phone = fragments.map((f) => f.trim()).join('\u0000');
+  const web = webMaths(html).join('\u0000');
+  if (phone !== web) problems.push('the phone and the web panel cut the maths differently');
+  return { problems, fragments };
+}
+
+/** Plain text fields (titles, summary): both apps show them as typed. */
+export function plainProblems(text) {
+  return [...leftovers(text), ...textStyle(text)];
+}
+
+/** Every text of a pack a student sees, with its place in the file. */
+export function packTexts(pack) {
+  const plain = [['lesson.title', pack.lesson?.title]];
+  if (pack.lesson?.summary !== undefined) plain.push(['lesson.summary', pack.lesson.summary]);
+  if (pack.quiz) plain.push(['quiz.title', pack.quiz.title]);
+  if (pack.exam) plain.push(['exam.title', pack.exam.title]);
+  const md = [];
+  const notes = pack.lesson?.notes_md;
+  if (notes) {
+    const { files } = packPictureLinks(notes);
+    // Import names each picture by a new id; any id in the stored form will do here.
+    const id = (i) => `00000000-0000-4000-8000-${String(i).padStart(12, '0')}.png`;
+    const names = Object.fromEntries(files.map((f, i) => [f, id(i)]));
+    splitNotes(rewritePackPictures(notes, names)).forEach((s, i) => {
+      if (s.t === 'text') md.push([`lesson.notes_md (part ${i + 1})`, s.v]);
+    });
+  }
+  for (const q of pack.questions ?? []) {
+    md.push([`${q.ref}.stem_md`, q.stem_md]);
+    for (const o of q.options ?? []) md.push([`${q.ref}.options.${o.id}`, o.text_md]);
+    if (q.solution_md) md.push([`${q.ref}.solution_md`, q.solution_md]);
+  }
+  return { plain, md };
+}
+
+/** Most characters a second a caption may ask a student to read. */
+export const MAX_CAPTION_CPS = 20;
+
+const seconds = (t) => {
+  const m = /^(?:(\d+):)?(\d{2}):(\d{2})\.(\d{3})$/.exec(t);
+  return m
+    ? Number(m[1] ?? 0) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4]) / 1000
+    : NaN;
+};
+
+/** The problems of one WebVTT file. */
+export function captionProblems(vtt) {
+  const problems = [];
+  const text = vtt.replace(/\r\n?/g, '\n');
+  if (!/^(?:\uFEFF)?WEBVTT(?:[ \t].*)?\n/.test(text)) problems.push('does not start with WEBVTT');
+  let previousEnd = 0;
+  for (const block of text.split(/\n{2,}/).slice(1)) {
+    if (block.trim() === '' || /^NOTE\b/.test(block)) continue;
+    const lines = block.split('\n');
+    const at = lines.findIndex((l) => l.includes('-->'));
+    if (at < 0) {
+      problems.push(`a cue without a time: "${block.slice(0, 40)}"`);
+      continue;
+    }
+    const [from, to] = lines[at].split(/\s+-->\s+/).map((t) => seconds((t ?? '').split(/\s/)[0]));
+    const words = lines
+      .slice(at + 1)
+      .join(' ')
+      .trim();
+    if (!(from < to)) problems.push(`a cue that ends before it starts: ${lines[at]}`);
+    if (from < previousEnd - 0.0005)
+      problems.push(`a cue that starts before the last one ends: ${lines[at]}`);
+    if (words === '') problems.push(`an empty cue: ${lines[at]}`);
+    if (/[<>]/.test(words)) problems.push(`markup in a cue: ${words.slice(0, 40)}`);
+    if (to > from && words.length / (to - from) > MAX_CAPTION_CPS)
+      problems.push(`a cue too fast to read: "${words.slice(0, 40)}"`);
+    previousEnd = Math.max(previousEnd, to);
+  }
+  return problems;
+}
+
+function contentFiles(dir, name) {
+  const found = [];
+  for (const entry of readdirSync(dir).sort()) {
+    const path = join(dir, entry);
+    if (statSync(path).isDirectory()) found.push(...contentFiles(path, name));
+    else if (entry === name) found.push(path);
+  }
+  return found;
+}
+
+function main() {
+  const dump = process.argv.includes('--dump');
+  let fragments = 0;
+  let texts = 0;
+  const failures = [];
+  for (const file of contentFiles(join(ROOT, 'content'), 'captions.vtt')) {
+    texts += 1;
+    for (const p of captionProblems(readFileSync(file, 'utf8')))
+      failures.push(`${relative(ROOT, file)}: ${p}`);
+  }
+  for (const file of contentFiles(join(ROOT, 'content'), 'pack.json')) {
+    const where = relative(ROOT, file);
+    const pack = JSON.parse(readFileSync(file, 'utf8'));
+    const { plain, md } = packTexts(pack);
+    for (const [field, text] of plain) {
+      texts += 1;
+      for (const p of plainProblems(text ?? '')) failures.push(`${where} ${field}: ${p}`);
+    }
+    for (const [field, text] of md) {
+      texts += 1;
+      const result = markdownProblems(text);
+      fragments += result.fragments.length;
+      if (dump) for (const f of result.fragments) console.log(`${where} ${field}\t${f}`);
+      for (const p of result.problems) failures.push(`${where} ${field}: ${p}`);
+    }
+  }
+  for (const f of failures) console.error(f);
+  console.log(
+    `content-check: ${texts} texts and ${fragments} maths fragments, ${failures.length} problem(s)`,
+  );
+  if (failures.length > 0) process.exit(1);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) main();
