@@ -131,21 +131,22 @@ audit_log(id, actor_id, action, entity, entity_id, data jsonb, created_at)
 whatsapp_steps(user_id pk, phone_e164, verified_at, pending_phone_e164, pending_expires_at, updated_at)
 totp_steps(user_id pk, secret_enc, confirmed_at, last_step, pending_secret_enc, pending_expires_at, updated_at)
 verified_sessions(session_id pk, user_id, method whatsapp|totp, verified_at)
+content_sources(source_key pk, lesson_id, pack_hash, question_refs, video_hash, captions_hash)    content_publish_tokens(token_hash pk, expires_at)
 views: v_lesson_grades(kid_id, lesson_id, best_quiz_pct, best_exam_pct, completed_at), v_section_progress
 sql helpers: is_admin(), is_editor(), is_parent_of(kid), teaches_kid(kid), can_access_lesson(user, lesson), year_allows_subject|section|lesson(user, id), strong_session(), check_rate_limit(key, max, window_s)
 ```
 
-Row-level security is on for every table and denies by default. A kid reads their own rows, a parent the rows of their kids, a teacher the rows of kids in their classes, an editor the content tables, an admin everything. `question_keys` is readable by editors and admins only. `device_codes`, `rate_limits`, `whatsapp_steps`, `totp_steps` and `verified_sessions` are reached only by functions with the service role.
+Row-level security is on for every table and denies by default. A kid reads their own rows, a parent the rows of their kids, a teacher the rows of kids in their classes, an editor the content tables, an admin everything. `question_keys` is readable by editors and admins only. `device_codes`, `rate_limits`, `whatsapp_steps`, `totp_steps`, `verified_sessions`, `content_sources` and `content_publish_tokens` are reached only by functions with the service role.
 
 ## Edge Functions
 
-`create-kid`, `update-kid`, `delete-kid`, `delete-family`, `invite-teacher`, `set-role`, `kid-sign-in`, `kid-sign-out`, `device-code`, `two-step-state`, `two-step-whatsapp`, `two-step-app`, `two-step-verify`, `reset-two-step`, `playback-token`, `mux-upload-url`, `mux-webhook`, `start-attempt`, `answer-question`, `submit-attempt`, `get-attempt-review`, `save-progress`, `attachment-url`, `send-notification`, `weekly-report`, `health`.
+`create-kid`, `update-kid`, `delete-kid`, `delete-family`, `invite-teacher`, `set-role`, `kid-sign-in`, `kid-sign-out`, `device-code`, `two-step-state`, `two-step-whatsapp`, `two-step-app`, `two-step-verify`, `reset-two-step`, `playback-token`, `mux-upload-url`, `mux-webhook`, `start-attempt`, `answer-question`, `submit-attempt`, `get-attempt-review`, `save-progress`, `attachment-url`, `send-notification`, `weekly-report`, `health`, `content-publish` (the publishing workflow only, docs/CONTENT_PIPELINE.md).
 
 Every function checks the caller's role, validates input with zod, returns JSON `{ data }` or `{ error: { code, message } }`, and has Deno tests for the happy path, bad input and the wrong role.
 
 ## Environment variables
 
-`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `SENTRY_DSN`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `APP_NAME`, `APP_BUNDLE_ID`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`, `SECOND_STEP_KEY`, `WHATSAPP_COUNTRY_CODES`, `REVIEW_ACCOUNT_EMAIL`, `REVIEW_ACCOUNT_CODE`, `TURNSTILE_SECRET_KEY`, `AUTH_FORWARDING_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_WEB_URL`, `EAS_PROJECT_ID`, `APP_VARIANT`.
+`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `SENTRY_DSN`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `APP_NAME`, `APP_BUNDLE_ID`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`, `SECOND_STEP_KEY`, `WHATSAPP_COUNTRY_CODES`, `REVIEW_ACCOUNT_EMAIL`, `REVIEW_ACCOUNT_CODE`, `TURNSTILE_SECRET_KEY`, `AUTH_FORWARDING_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_WEB_URL`, `EAS_PROJECT_ID`, `APP_VARIANT`, `ELEVENLABS_API_KEY`, `CONTENT_PUBLISH_URL`, `CONTENT_PUBLISH_KEY` (the last three in the publishing workflow only).
 
 ## Design standard
 

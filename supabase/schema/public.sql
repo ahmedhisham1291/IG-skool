@@ -1720,17 +1720,23 @@ ALTER FUNCTION "public"."housekeeping_if_due"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."import_lesson_pack"("p_section_id" "uuid", "p_pack" "jsonb") RETURNS "uuid"
+    LANGUAGE "sql"
+    SET "search_path" TO ''
+    AS $$
+  select (public.import_lesson_pack_with_refs(p_section_id, p_pack) ->> 'lesson_id')::uuid;
+$$;
+
+
+ALTER FUNCTION "public"."import_lesson_pack"("p_section_id" "uuid", "p_pack" "jsonb") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."import_lesson_pack_with_refs"("p_section_id" "uuid", "p_pack" "jsonb") RETURNS "jsonb"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
     AS $$
 declare
   v_lesson uuid;
-  v_refs jsonb := '{}'::jsonb;
-  v_question jsonb;
-  v_qid uuid;
-  v_kind text;
-  v_assessment jsonb;
-  v_items jsonb;
+  v_refs jsonb;
 begin
   insert into public.lessons (section_id, title, summary, notes_md, lab_slug, position, status)
   values (
@@ -1744,48 +1750,14 @@ begin
   )
   returning id into v_lesson;
 
-  for v_question in select value from jsonb_array_elements(p_pack -> 'questions') loop
-    v_qid := public.save_question(
-      v_question - 'answer_key' - 'solution_md' - 'ref' - 'image_path',
-      v_question -> 'answer_key',
-      v_question ->> 'solution_md'
-    );
-    v_refs := v_refs || jsonb_build_object(v_question ->> 'ref', v_qid);
-  end loop;
-
-  foreach v_kind in array array['quiz', 'exam'] loop
-    v_assessment := p_pack -> v_kind;
-    continue when v_assessment is null or jsonb_typeof(v_assessment) = 'null';
-    select coalesce(jsonb_agg(jsonb_build_object(
-      'question_id', v_refs ->> (item ->> 'ref'),
-      'marks', coalesce(
-        (item ->> 'marks')::integer,
-        (select (q ->> 'marks')::integer from jsonb_array_elements(p_pack -> 'questions') q
-         where q ->> 'ref' = item ->> 'ref' limit 1)
-      )
-    ) order by ord), '[]'::jsonb)
-    into v_items
-    from jsonb_array_elements(v_assessment -> 'questions') with ordinality as t(item, ord);
-
-    perform public.save_assessment(
-      jsonb_build_object(
-        'kind', v_kind,
-        'title', v_assessment ->> 'title',
-        'lesson_id', v_lesson,
-        'time_limit_s', case when v_kind = 'exam' then v_assessment -> 'time_limit_s' end,
-        'max_attempts', case when v_kind = 'exam' then v_assessment -> 'max_attempts' end,
-        'published', false
-      ),
-      v_items
-    );
-  end loop;
-
-  return v_lesson;
+  v_refs := public.save_pack_questions(p_pack, '{}'::jsonb);
+  perform public.save_pack_assessments(v_lesson, p_pack, v_refs);
+  return jsonb_build_object('lesson_id', v_lesson, 'refs', v_refs);
 end;
 $$;
 
 
-ALTER FUNCTION "public"."import_lesson_pack"("p_section_id" "uuid", "p_pack" "jsonb") OWNER TO "postgres";
+ALTER FUNCTION "public"."import_lesson_pack_with_refs"("p_section_id" "uuid", "p_pack" "jsonb") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."in_class"("class" "uuid") RETURNS boolean
@@ -2369,6 +2341,26 @@ $$;
 ALTER FUNCTION "public"."notify_lesson_published"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."pack_assessment_items"("p_pack" "jsonb", "p_kind" "text", "p_refs" "jsonb") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'question_id', p_refs ->> (item ->> 'ref'),
+    'marks', coalesce(
+      (item ->> 'marks')::integer,
+      (select (q ->> 'marks')::integer from jsonb_array_elements(p_pack -> 'questions') q
+       where q ->> 'ref' = item ->> 'ref' limit 1)
+    )
+  ) order by ord), '[]'::jsonb)
+  from jsonb_array_elements(coalesce(p_pack -> p_kind -> 'questions', '[]'::jsonb))
+    with ordinality as t(item, ord);
+$$;
+
+
+ALTER FUNCTION "public"."pack_assessment_items"("p_pack" "jsonb", "p_kind" "text", "p_refs" "jsonb") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."panel_access"("p_touch" boolean DEFAULT true) RETURNS TABLE("role" "public"."app_role", "strong" boolean, "has_second_step" boolean, "idle_expired" boolean, "idle_limit_s" integer)
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -2917,6 +2909,91 @@ $$;
 ALTER FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_questions" "jsonb", "p_id" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."save_pack_assessments"("p_lesson" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") RETURNS "void"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_kind text;
+  v_assessment jsonb;
+  v_existing public.assessments;
+  v_items jsonb;
+begin
+  foreach v_kind in array array['quiz', 'exam'] loop
+    v_items := public.pack_assessment_items(p_pack, v_kind, p_refs);
+    delete from public.assessment_questions aq
+    using public.assessments a
+    where aq.assessment_id = a.id and a.lesson_id = p_lesson and a.kind = v_kind::public.assessment_kind
+      and aq.question_id not in (
+        select (i ->> 'question_id')::uuid from jsonb_array_elements(v_items) i
+        where i ->> 'question_id' is not null
+      );
+  end loop;
+
+  foreach v_kind in array array['quiz', 'exam'] loop
+    v_assessment := p_pack -> v_kind;
+    select a.* into v_existing from public.assessments a
+    where a.lesson_id = p_lesson and a.kind = v_kind::public.assessment_kind
+    order by a.created_at limit 1;
+    if v_assessment is null or jsonb_typeof(v_assessment) = 'null' then
+      if v_existing.id is not null then
+        update public.assessments set published = false where id = v_existing.id;
+      end if;
+      continue;
+    end if;
+    perform public.save_assessment(
+      jsonb_build_object(
+        'kind', v_kind,
+        'title', v_assessment ->> 'title',
+        'lesson_id', p_lesson,
+        'time_limit_s', case when v_kind = 'exam'
+          then coalesce(v_assessment -> 'time_limit_s', to_jsonb(v_existing.time_limit_s)) end,
+        'max_attempts', case when v_kind = 'exam'
+          then coalesce(v_assessment -> 'max_attempts', to_jsonb(v_existing.max_attempts)) end,
+        'published', coalesce(v_existing.published, false)
+      ),
+      public.pack_assessment_items(p_pack, v_kind, p_refs),
+      v_existing.id
+    );
+  end loop;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_pack_assessments"("p_lesson" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."save_pack_questions"("p_pack" "jsonb", "p_refs" "jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_refs jsonb := '{}'::jsonb;
+  v_question jsonb;
+  v_known uuid;
+  v_qid uuid;
+begin
+  for v_question in select value from jsonb_array_elements(p_pack -> 'questions') loop
+    v_known := (coalesce(p_refs, '{}'::jsonb) ->> (v_question ->> 'ref'))::uuid;
+    if v_known is not null and not exists (select 1 from public.questions q where q.id = v_known) then
+      v_known := null;
+    end if;
+    v_qid := public.save_question(
+      v_question - 'answer_key' - 'solution_md' - 'ref' - 'image_path',
+      v_question -> 'answer_key',
+      v_question ->> 'solution_md',
+      v_known
+    );
+    v_refs := v_refs || jsonb_build_object(v_question ->> 'ref', v_qid);
+  end loop;
+  return v_refs;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_pack_questions"("p_pack" "jsonb", "p_refs" "jsonb") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid" DEFAULT NULL::"uuid") RETURNS "uuid"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -3380,6 +3457,32 @@ COMMENT ON FUNCTION "public"."strong_session"() IS 'True for a live session that
 
 
 
+CREATE OR REPLACE FUNCTION "public"."sync_lesson_pack"("p_lesson_id" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_refs jsonb;
+begin
+  update public.lessons set
+    title = p_pack -> 'lesson' ->> 'title',
+    summary = coalesce(p_pack -> 'lesson' ->> 'summary', ''),
+    notes_md = coalesce(p_pack -> 'lesson' ->> 'notes_md', ''),
+    lab_slug = p_pack -> 'lesson' ->> 'lab_slug'
+  where id = p_lesson_id;
+  if not found then
+    raise exception 'lesson not found' using errcode = 'P0002';
+  end if;
+  v_refs := public.save_pack_questions(p_pack, p_refs);
+  perform public.save_pack_assessments(p_lesson_id, p_pack, v_refs);
+  return v_refs;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."sync_lesson_pack"("p_lesson_id" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."teaches_class"("class" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -3769,6 +3872,47 @@ ALTER TABLE "public"."consents" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."consents" IS 'Guardian consent acceptances. create-kid requires one.';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."content_publish_tokens" (
+    "token_hash" "text" NOT NULL,
+    "expires_at" timestamp with time zone NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "content_publish_tokens_short" CHECK (("expires_at" <= ("created_at" + '03:00:00'::interval))),
+    CONSTRAINT "content_publish_tokens_token_hash_check" CHECK (("token_hash" ~ '^[0-9a-f]{64}$'::"text"))
+);
+
+
+ALTER TABLE "public"."content_publish_tokens" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."content_publish_tokens" IS 'SHA-256 of the key of one publishing run, written by the Publish lessons workflow and removed at its end (W48).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."content_sources" (
+    "source_key" "text" NOT NULL,
+    "lesson_id" "uuid" NOT NULL,
+    "pack_hash" "text",
+    "question_refs" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "video_hash" "text",
+    "video_upload_id" "text",
+    "captions_hash" "text",
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "content_sources_captions_hash_check" CHECK (("captions_hash" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "content_sources_key_format" CHECK ((("char_length"("source_key") <= 200) AND ("source_key" ~ '^year-(7|8|9|10|11|12)/[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$'::"text"))),
+    CONSTRAINT "content_sources_pack_hash_check" CHECK (("pack_hash" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "content_sources_question_refs_check" CHECK (("jsonb_typeof"("question_refs") = 'object'::"text")),
+    CONSTRAINT "content_sources_video_hash_check" CHECK (("video_hash" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "content_sources_video_upload_id_check" CHECK (("char_length"("video_upload_id") <= 128))
+);
+
+
+ALTER TABLE "public"."content_sources" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."content_sources" IS 'Which content/ folder made which lesson, with the hashes of what was last imported, uploaded (and the Mux upload that carried it) and captioned (W48). A lesson video whose upload is not video_upload_id was made by hand and is kept. Written only by content-publish.';
 
 
 
@@ -4177,6 +4321,21 @@ ALTER TABLE ONLY "public"."consent_texts"
 
 ALTER TABLE ONLY "public"."consents"
     ADD CONSTRAINT "consents_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."content_publish_tokens"
+    ADD CONSTRAINT "content_publish_tokens_pkey" PRIMARY KEY ("token_hash");
+
+
+
+ALTER TABLE ONLY "public"."content_sources"
+    ADD CONSTRAINT "content_sources_lesson_id_key" UNIQUE ("lesson_id");
+
+
+
+ALTER TABLE ONLY "public"."content_sources"
+    ADD CONSTRAINT "content_sources_pkey" PRIMARY KEY ("source_key");
 
 
 
@@ -4637,6 +4796,10 @@ CREATE OR REPLACE TRIGGER "consents_hash" BEFORE INSERT OR UPDATE ON "public"."c
 
 
 
+CREATE OR REPLACE TRIGGER "content_sources_updated_at" BEFORE UPDATE ON "public"."content_sources" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
 CREATE OR REPLACE TRIGGER "lesson_progress_updated_at" BEFORE UPDATE ON "public"."lesson_progress" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -4821,6 +4984,11 @@ ALTER TABLE ONLY "public"."consents"
 
 ALTER TABLE ONLY "public"."consents"
     ADD CONSTRAINT "consents_text_version_fkey" FOREIGN KEY ("text_version") REFERENCES "public"."consent_texts"("version");
+
+
+
+ALTER TABLE ONLY "public"."content_sources"
+    ADD CONSTRAINT "content_sources_lesson_id_fkey" FOREIGN KEY ("lesson_id") REFERENCES "public"."lessons"("id") ON DELETE CASCADE;
 
 
 
@@ -5099,6 +5267,12 @@ CREATE POLICY "consents: parent and admin read" ON "public"."consents" FOR SELEC
 
 
 
+ALTER TABLE "public"."content_publish_tokens" ENABLE ROW LEVEL SECURITY;
+
+
+ALTER TABLE "public"."content_sources" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."device_codes" ENABLE ROW LEVEL SECURITY;
 
 
@@ -5362,6 +5536,14 @@ CREATE POLICY "strong_session" ON "public"."consent_texts" AS RESTRICTIVE TO "au
 
 
 CREATE POLICY "strong_session" ON "public"."consents" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."content_publish_tokens" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."content_sources" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -5844,6 +6026,12 @@ GRANT ALL ON FUNCTION "public"."import_lesson_pack"("p_section_id" "uuid", "p_pa
 
 
 
+REVOKE ALL ON FUNCTION "public"."import_lesson_pack_with_refs"("p_section_id" "uuid", "p_pack" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."import_lesson_pack_with_refs"("p_section_id" "uuid", "p_pack" "jsonb") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."import_lesson_pack_with_refs"("p_section_id" "uuid", "p_pack" "jsonb") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."in_class"("class" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."in_class"("class" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."in_class"("class" "uuid") TO "authenticated";
@@ -5985,6 +6173,12 @@ GRANT ALL ON FUNCTION "public"."notify_lesson_published"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."pack_assessment_items"("p_pack" "jsonb", "p_kind" "text", "p_refs" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."pack_assessment_items"("p_pack" "jsonb", "p_kind" "text", "p_refs" "jsonb") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."pack_assessment_items"("p_pack" "jsonb", "p_kind" "text", "p_refs" "jsonb") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."panel_access"("p_touch" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."panel_access"("p_touch" boolean) TO "service_role";
 GRANT ALL ON FUNCTION "public"."panel_access"("p_touch" boolean) TO "authenticated";
@@ -6095,6 +6289,18 @@ GRANT ALL ON FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_ques
 
 
 
+REVOKE ALL ON FUNCTION "public"."save_pack_assessments"("p_lesson" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_pack_assessments"("p_lesson" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."save_pack_assessments"("p_lesson" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."save_pack_questions"("p_pack" "jsonb", "p_refs" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_pack_questions"("p_pack" "jsonb", "p_refs" "jsonb") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."save_pack_questions"("p_pack" "jsonb", "p_refs" "jsonb") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid") TO "service_role";
@@ -6182,6 +6388,11 @@ GRANT ALL ON FUNCTION "public"."storage_path_in_use"("p_bucket" "text", "p_path"
 REVOKE ALL ON FUNCTION "public"."strong_session"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."strong_session"() TO "service_role";
 GRANT ALL ON FUNCTION "public"."strong_session"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."sync_lesson_pack"("p_lesson_id" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."sync_lesson_pack"("p_lesson_id" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") TO "service_role";
 
 
 
@@ -6336,6 +6547,14 @@ GRANT SELECT ON TABLE "public"."consent_texts" TO "authenticated";
 
 GRANT ALL ON TABLE "public"."consents" TO "service_role";
 GRANT SELECT ON TABLE "public"."consents" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."content_publish_tokens" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."content_sources" TO "service_role";
 
 
 

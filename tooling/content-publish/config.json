@@ -1,0 +1,33 @@
+{
+  "narration": {
+    "voice_name": "Sattar",
+    "voice_id": "Y65Dz2XsznJl6gZHkXPi",
+    "model_id": "eleven_multilingual_v2",
+    "output_format": "mp3_44100_128",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 1
+    },
+    "lead_in_s": 0.6,
+    "pause_s": 0.9,
+    "tail_s": 1.5,
+    "loudness_lufs": -16,
+    "true_peak_db": -1.5
+  },
+  "subjects": {
+    "7": { "slug": "mathematics", "title": "Mathematics" },
+    "8": { "slug": "mathematics-year-8", "title": "Mathematics" },
+    "9": { "slug": "mathematics-year-9", "title": "Mathematics" },
+    "10": { "slug": "mathematics-year-10", "title": "Mathematics" },
+    "11": { "slug": "mathematics-year-11", "title": "Mathematics" },
+    "12": { "slug": "mathematics-year-12", "title": "Mathematics" }
+  },
+  "checks": [
+    ["tooling/labs/labs.mjs", "--check"],
+    ["tooling/diagrams/diagrams.mjs", "--check"],
+    ["tooling/content-check/check.mjs"]
+  ]
+}

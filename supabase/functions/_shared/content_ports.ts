@@ -1,0 +1,61 @@
+// The data content-publish needs (W48), as one small interface. `supabase_content.ts` implements it
+// with the service role; `testing/fake_content.ts` in memory.
+import type { ImageKind, Json } from '@ig-skool/shared';
+
+/** A content_sources row: which folder made which lesson, and what was last put on it. */
+export interface SourceRow {
+  source_key: string;
+  lesson_id: string;
+  /** Null while an import has not finished: the next run updates the lesson again. */
+  pack_hash: string | null;
+  question_refs: Record<string, string>;
+  video_hash: string | null;
+  /** The Mux upload that carried the pipeline's video. */
+  video_upload_id: string | null;
+  captions_hash: string | null;
+}
+
+export type LessonStatus = 'draft' | 'published';
+
+export interface ContentStore {
+  /** True when the SHA-256 of a run's key is in content_publish_tokens and not expired. */
+  publishTokenLive(tokenHash: string): Promise<boolean>;
+  sources(keys: string[]): Promise<SourceRow[]>;
+  /** Inserts or replaces the row of the folder. */
+  saveSource(row: SourceRow): Promise<void>;
+  /** The lessons' status by id; a missing id was deleted. */
+  lessonStatus(lessonIds: string[]): Promise<Map<string, LessonStatus>>;
+  /** The subject of the year with this slug, made unpublished when missing; null when the slug belongs to another year. */
+  ensureSubject(year: number, slug: string, title: string): Promise<string | null>;
+  /** The section of the subject with this title, made unpublished when missing. */
+  ensureSection(subjectId: string, title: string, position: number): Promise<string>;
+  /** import_lesson_pack_with_refs: the panel's import. */
+  importPack(
+    sectionId: string,
+    pack: Json,
+  ): Promise<{ lessonId: string; refs: Record<string, string> }>;
+  /** sync_lesson_pack: a newer pack into the same lesson, questions and assessments. */
+  syncPack(
+    lessonId: string,
+    pack: Json,
+    refs: Record<string, string>,
+  ): Promise<Record<string, string>>;
+  /** Places the lesson and, when given, replaces its notes. */
+  placeLesson(
+    lessonId: string,
+    place: { sectionId: string; position: number; notesMd?: string },
+  ): Promise<void>;
+  /** Stores a checked picture under the lesson; its object name, or null when refused. */
+  storePicture(
+    lessonId: string,
+    picture: { bytes: Uint8Array; kind: ImageKind },
+  ): Promise<string | null>;
+  /** The picture names stored under the lesson. */
+  listPictures(lessonId: string): Promise<string[]>;
+  /** Removes pictures of the lesson; failures are the caller's to log. */
+  removePictures(lessonId: string, names: string[]): Promise<void>;
+  /** Writes a caption file to the captions bucket; false when refused. */
+  storeCaptions(path: string, vtt: string): Promise<boolean>;
+  /** Publishes the lesson with its quiz, exam, section and subject, or takes the lesson back to draft. */
+  setPublished(lessonId: string, published: boolean): Promise<void>;
+}

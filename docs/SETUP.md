@@ -286,3 +286,18 @@ The videos render from `video/scenes.js` without any account; see [`tooling/less
 
 1. Record the narration of `video/script.md` as one `audio.mp3` per lesson (kept out of git) and note where each scene's narration starts and ends in `video/timings.json`.
 2. Render with `node render.mjs <lesson-dir> --audio audio.mp3 --timings timings.json` (needs `ffmpeg` and a Chromium for Playwright) and upload the MP4 and `video/captions.vtt` in the admin video page.
+
+The "Publish lessons" workflow (W48) now does all of this by itself; the steps above are only for
+a video made by hand. See docs/CONTENT_PIPELINE.md.
+
+## Publishing lessons automatically (W48)
+
+1. Mux on the Supabase project: "Video with Mux" above, steps 1 to 6 (the five `MUX_*` secrets go in
+   the Supabase dashboard, the project, Edge Functions, Secrets; not in GitHub).
+2. ElevenLabs: create an API key (Text to Speech and Voices read; set a monthly credit limit), add
+   the library voice "Sattar - Warm Egyptian explainer" to My voices, and add the key as the GitHub
+   repository secret `ELEVENLABS_API_KEY`. Without it the videos have captions but no voice.
+3. Optional: the repository variable `PUBLISH_WITHOUT_VIDEO` = `true` publishes lessons while Mux is
+   not set up (default: they wait as drafts).
+4. Actions, "Publish lessons", Run workflow on `main`. After that every merge that changes
+   `content/**` publishes by itself.

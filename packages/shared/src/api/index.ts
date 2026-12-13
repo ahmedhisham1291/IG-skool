@@ -12,3 +12,4 @@ export * from './images.ts';
 export * from './solutions.ts';
 export * from './exam-attempts.ts';
 export * from './access.ts';
+export * from './content-publish.ts';

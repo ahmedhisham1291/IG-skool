@@ -1,0 +1,140 @@
+// In-memory ContentStore for the content-publish tests. It models the parts of the SQL that the
+// function relies on: refs map to stable question ids, a sync keeps the lesson id, a deleted
+// lesson takes its source row with it. The SQL itself is tested in supabase/tests (pgTAP).
+import type { ImageKind, Json } from '@ig-skool/shared';
+import type { ContentStore, LessonStatus, SourceRow } from '../content_ports.ts';
+
+export interface FakeLesson {
+  id: string;
+  sectionId: string;
+  position: number;
+  status: LessonStatus;
+  notes: string;
+  title: string;
+  published: { lesson: boolean; parents: boolean };
+}
+
+type PackLike = { lesson: { title: string; notes_md?: string }; questions: { ref: string }[] };
+
+export class FakeContentStore implements ContentStore {
+  tokens = new Map<string, Date>();
+  rows = new Map<string, SourceRow>();
+  lessons = new Map<string, FakeLesson>();
+  subjects = new Map<string, { id: string; year: number }>();
+  sections = new Map<string, string>();
+  pictures = new Map<string, Set<string>>();
+  captions = new Map<string, string>();
+  questionIds = new Set<string>();
+  /** Set to refuse the n-th picture upload (1-based). */
+  refusePicture = 0;
+  failSync = false;
+  #n = 0;
+  #pictureCalls = 0;
+  now = () => new Date('2026-12-14T10:00:00Z');
+
+  #id(prefix: string): string {
+    return `${prefix}0000-0000-4000-8000-${String(++this.#n).padStart(12, '0')}`;
+  }
+
+  publishTokenLive(hash: string) {
+    const expires = this.tokens.get(hash);
+    return Promise.resolve(expires !== undefined && expires > this.now());
+  }
+  sources(keys: string[]) {
+    return Promise.resolve(
+      keys.flatMap((k) => (this.rows.has(k) ? [structuredClone(this.rows.get(k)!)] : [])),
+    );
+  }
+  saveSource(row: SourceRow) {
+    this.rows.set(row.source_key, structuredClone(row));
+    return Promise.resolve();
+  }
+  lessonStatus(ids: string[]) {
+    return Promise.resolve(
+      new Map(
+        ids.flatMap((id) => (this.lessons.has(id) ? [[id, this.lessons.get(id)!.status]] : [])),
+      ),
+    );
+  }
+  ensureSubject(year: number, slug: string) {
+    const found = this.subjects.get(slug);
+    if (found) return Promise.resolve(found.year === year ? found.id : null);
+    const id = this.#id('a000');
+    this.subjects.set(slug, { id, year });
+    return Promise.resolve(id);
+  }
+  ensureSection(subjectId: string, title: string) {
+    const key = `${subjectId}/${title}`;
+    if (!this.sections.has(key)) this.sections.set(key, this.#id('b000'));
+    return Promise.resolve(this.sections.get(key)!);
+  }
+  #saveQuestions(pack: PackLike, refs: Record<string, string>) {
+    const out: Record<string, string> = {};
+    for (const q of pack.questions) {
+      const known = refs[q.ref];
+      out[q.ref] = known && this.questionIds.has(known) ? known : this.#id('c000');
+      this.questionIds.add(out[q.ref]);
+    }
+    return out;
+  }
+  importPack(sectionId: string, pack: Json) {
+    const p = pack as unknown as PackLike;
+    const id = this.#id('d000');
+    this.lessons.set(id, {
+      id,
+      sectionId,
+      position: 99,
+      status: 'draft',
+      notes: p.lesson.notes_md ?? '',
+      title: p.lesson.title,
+      published: { lesson: false, parents: false },
+    });
+    return Promise.resolve({ lessonId: id, refs: this.#saveQuestions(p, {}) });
+  }
+  syncPack(lessonId: string, pack: Json, refs: Record<string, string>) {
+    if (this.failSync) return Promise.reject(new Error('sync_lesson_pack: refused'));
+    const p = pack as unknown as PackLike;
+    const lesson = this.lessons.get(lessonId);
+    if (!lesson) return Promise.reject(new Error('lesson not found'));
+    lesson.title = p.lesson.title;
+    lesson.notes = p.lesson.notes_md ?? '';
+    return Promise.resolve(this.#saveQuestions(p, refs));
+  }
+  placeLesson(lessonId: string, place: { sectionId: string; position: number; notesMd?: string }) {
+    const lesson = this.lessons.get(lessonId)!;
+    lesson.sectionId = place.sectionId;
+    lesson.position = place.position;
+    if (place.notesMd !== undefined) lesson.notes = place.notesMd;
+    return Promise.resolve();
+  }
+  storePicture(lessonId: string, picture: { kind: ImageKind }) {
+    if (++this.#pictureCalls === this.refusePicture) return Promise.resolve(null);
+    const name = `${this.#id('e000')}.${picture.kind.ext}`;
+    const set = this.pictures.get(lessonId) ?? new Set<string>();
+    set.add(name);
+    this.pictures.set(lessonId, set);
+    return Promise.resolve(name);
+  }
+  listPictures(lessonId: string) {
+    return Promise.resolve([...(this.pictures.get(lessonId) ?? [])]);
+  }
+  removePictures(lessonId: string, names: string[]) {
+    for (const name of names) this.pictures.get(lessonId)?.delete(name);
+    return Promise.resolve();
+  }
+  storeCaptions(path: string, vtt: string) {
+    this.captions.set(path, vtt);
+    return Promise.resolve(true);
+  }
+  setPublished(lessonId: string, published: boolean) {
+    const lesson = this.lessons.get(lessonId)!;
+    lesson.status = published ? 'published' : 'draft';
+    lesson.published = { lesson: published, parents: published || lesson.published.parents };
+    return Promise.resolve();
+  }
+  /** Deletes a lesson as an admin would in the panel: its source row goes with it. */
+  deleteLesson(lessonId: string) {
+    this.lessons.delete(lessonId);
+    for (const [key, row] of this.rows) if (row.lesson_id === lessonId) this.rows.delete(key);
+  }
+}

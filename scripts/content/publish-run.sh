@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# Opens and closes one run of the "Publish lessons" workflow (docs/CONTENT_PIPELINE.md, adr 0052).
+#
+#   publish-run.sh open    applies the migrations, deploys content-publish and mux-upload-url,
+#                          makes a random run key, stores only its SHA-256 in
+#                          content_publish_tokens (valid 150 minutes), and hands the key and the
+#                          project address to the next steps through $GITHUB_ENV, masked.
+#   publish-run.sh close   removes this run's key (and any expired one).
+#
+# Needs SUPABASE_ACCESS_TOKEN (only this script sees it), the supabase CLI, curl, jq, openssl.
+# Optional PROJECT_REF (default: the project named ig-skool-test), SUPABASE_DB_PASSWORD.
+# DRY_RUN=1 prints every call instead of making it and needs no token (CI runs it).
+set -Eeuo pipefail
+cd "$(dirname "$0")/../.."
+
+API=https://api.supabase.com/v1
+PROJECT_NAME=ig-skool-test
+DRY_RUN="${DRY_RUN:+1}"
+MODE="${1:-}"
+export SUPABASE_TELEMETRY_DISABLED=1
+[ -n "${SUPABASE_DB_PASSWORD:-}" ] || unset SUPABASE_DB_PASSWORD
+
+fail() {
+  if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::error title=Publish lessons ($MODE)::$1"; else echo "publish-run.error $MODE: $1"; fi
+  exit 1
+}
+trap 'fail "this step stopped; read the lines above."' ERR
+
+api() { # method path [json body]: the Management API; prints the body
+  if [ -n "$DRY_RUN" ]; then
+    echo "dry-run: $1 $API${2%%\?*}" >&2
+    case "$1 $2" in
+      'GET /projects') echo "[{\"name\": \"$PROJECT_NAME\", \"ref\": \"dryrunprojectrefabcd\"}]" ;;
+      *) echo '[]' ;;
+    esac
+    return 0
+  fi
+  local data=() out code
+  [ -n "${3:-}" ] && data=(--data "$3")
+  out=$(mktemp)
+  code=$(curl -sS -o "$out" -w '%{http_code}' -X "$1" "$API$2" \
+    -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H 'Content-Type: application/json' \
+    "${data[@]}") || code=000
+  if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+    echo "publish-run.api ${2%%\?*} http_$code: $(jq -r '.message // .error // empty' "$out" 2>/dev/null | head -c 300)" >&2
+    rm -f "$out"
+    case "$code" in
+      401 | 403) fail 'Supabase refused the access token. Replace the repository secret SUPABASE_ACCESS_TOKEN (Supabase dashboard, your avatar, Access Tokens).' ;;
+    esac
+    return 1
+  fi
+  cat "$out"
+  rm -f "$out"
+}
+sql() { api POST "/projects/$REF/database/query" "$(jq -n --arg q "$1" '{query: $q}')"; }
+run() { if [ -n "$DRY_RUN" ]; then echo "dry-run: $*"; else "$@"; fi; }
+to_env() { if [ -n "${GITHUB_ENV:-}" ]; then echo "$1=$2" >>"$GITHUB_ENV"; else echo "publish-run.env $1 (not shown)"; fi; }
+
+[ "$MODE" = open ] || [ "$MODE" = close ] || fail 'Use: publish-run.sh open|close'
+if [ -z "$DRY_RUN" ] && [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
+  fail 'The repository secret SUPABASE_ACCESS_TOKEN is missing (docs/TEST_ENVIRONMENT.md, step 2).'
+fi
+
+REF="${PROJECT_REF:-}"
+if [ -z "$REF" ]; then
+  REF=$(api GET /projects | jq -r --arg n "$PROJECT_NAME" '[.[] | select(.name == $n)][0] | (.ref // .id // empty)')
+fi
+[[ "$REF" =~ ^[a-z]{20}$ ]] || fail "No project named $PROJECT_NAME, and no valid repository variable SUPABASE_TEST_PROJECT_REF."
+
+if [ "$MODE" = close ]; then
+  hash="${CONTENT_PUBLISH_KEY_HASH:-}"
+  [[ "$hash" =~ ^[0-9a-f]{64}$ ]] || hash=none
+  sql "delete from public.content_publish_tokens where token_hash = '$hash' or expires_at < now()" >/dev/null
+  echo "publish-run.closed"
+  exit 0
+fi
+
+echo "publish-run.migrations"
+run supabase db push --remote="$REF" --yes
+echo "publish-run.functions"
+DRY_RUN="$DRY_RUN" node tooling/functions-deploy/deploy.mjs content-publish mux-upload-url --remote="$REF" --use-api --yes
+
+key=$(openssl rand -hex 32)
+[ -n "${GITHUB_ACTIONS:-}" ] && echo "::add-mask::$key"
+hash=$(printf '%s' "$key" | sha256sum | cut -d' ' -f1)
+sql "delete from public.content_publish_tokens where expires_at < now();
+     insert into public.content_publish_tokens (token_hash, expires_at) values ('$hash', now() + interval '150 minutes')" >/dev/null
+to_env CONTENT_PUBLISH_KEY "$key"
+to_env CONTENT_PUBLISH_KEY_HASH "$hash"
+to_env CONTENT_PUBLISH_URL "https://$REF.supabase.co"
+echo "publish-run.opened"

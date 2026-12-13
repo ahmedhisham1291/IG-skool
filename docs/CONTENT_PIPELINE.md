@@ -1,0 +1,126 @@
+# Content pipeline: from a lesson folder to a published lesson
+
+A lesson lives in the repository as a folder `content/year-<n>/<unit>/<lesson>/` with `pack.json`
+(notes, questions, quiz, exam), `diagrams/`, `lab.html` and `video/` (`script.md`, `scenes.js`).
+The **Publish lessons** workflow puts it on the test project with no hand step (W48,
+docs/adr/0052-publishing-lessons-from-the-repository.md).
+
+## What happens when a lesson is merged
+
+A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the publishing tool starts
+"Publish lessons" (`.github/workflows/publish-lessons.yml`). It runs on `main` only.
+
+1. **Open.** `scripts/content/publish-run.sh open` applies any new migration, deploys the
+   `content-publish` and `mux-upload-url` functions, makes a random key for this run and stores only
+   its SHA-256 in `content_publish_tokens` (valid 150 minutes). Only this step sees
+   `SUPABASE_ACCESS_TOKEN`.
+2. **Check.** The repository's own checks run first (`tooling/labs/labs.mjs --check`,
+   `tooling/diagrams/diagrams.mjs --check`; more can be listed in
+   `tooling/content-publish/config.json`), then every pack is read by the same schema as the panel.
+3. **State.** The tool asks the project what it holds of each folder (`content_sources`: the lesson,
+   the hash of the last imported pack, video and captions). Anything unchanged is skipped.
+4. **Pack.** A new folder is imported exactly like the panel's Lesson packs page (a draft lesson
+   with its questions, quiz and exam, and its pictures). The subject is the year's
+   ("Mathematics", slug `mathematics-year-8` for Year 8), the section is the unit folder
+   (`01-integers` becomes "Integers", position 1), the lesson's place follows the folder order, and
+   `lab_slug` is `y<year>-<lesson folder>` when the folder has `lab.html`. A changed pack updates
+   the **same** lesson (see "Kids' attempts" below).
+5. **Narration.** With `ELEVENLABS_API_KEY`, each scene's narration from `video/script.md` is
+   spoken by the voice "Sattar" (`config.json`: voice id, model, settings), one take per scene,
+   with the timing of every character. A scene whose text and voice settings did not change comes
+   from the cache and costs nothing. The scenes are joined with pauses and brought to -16 LUFS.
+   Without the key the video is rendered without a voice (captions on) and the run says so.
+6. **Video.** `tooling/lesson-video` renders 1920 × 1080 with the real timings, so the animation
+   follows the voice. The tool then checks the file and prints the numbers: 1080p, audio length
+   against video length (within 0.5 s), captions saying every narrated word inside the video,
+   loudness (within 1.5 LU of -16 LUFS, true peak at most -0.5 dBTP). A video that fails is not
+   uploaded.
+7. **Upload.** The function asks Mux for a direct upload (signed playback, the lesson in the
+   passthrough), the runner sends the file, and `mux-webhook` marks the video ready. A lesson that
+   already had a video keeps playing it until the new one is ready; then the old asset is removed.
+8. **Captions.** When Mux has the video ready, the captions (`English`) are stored and attached.
+9. **Publish.** A lesson is published (with its quiz, exam, section and subject) only when its
+   pack, video and captions are all in place. A lesson already published stays published while it
+   is updated.
+10. **Close.** The run key is deleted, whatever happened.
+
+The run summary (Actions, the run, Summary) has one line per lesson and says whether a voice was
+used. A failed lesson does not stop the others; the run then ends red.
+
+## Secrets and settings
+
+| Name | Where | What it is for |
+| --- | --- | --- |
+| `SUPABASE_ACCESS_TOKEN` | GitHub repository secret (exists) | Opening and closing a run: migrations, function deploy, the run key. |
+| `ELEVENLABS_API_KEY` | GitHub repository secret | The narration. Missing: videos without a voice. |
+| `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET` | Supabase project, Edge Functions, Secrets (not GitHub) | Upload, webhook and playback. Missing: no video step; lessons wait as drafts. |
+| `PUBLISH_WITHOUT_VIDEO` | GitHub repository **variable** (optional) | `true` publishes lessons while Mux is not set up. Default: they wait. |
+| `SUPABASE_TEST_PROJECT_REF` | GitHub repository variable (optional) | The project, when it is not named `ig-skool-test`. |
+
+The Mux keys never go to GitHub: the server already holds them, and the runner only gets a
+one-time upload address for each video.
+
+### Where the owner creates them
+
+- **Mux**: follow docs/SETUP.md, "Video with Mux", steps 1 to 6 (account, one environment for the
+  test project, an access token with Mux Video read and write, a video signing key, the webhook to
+  `https://<project ref>.supabase.co/functions/v1/mux-webhook` and its secret, then the five
+  secrets in the Supabase dashboard: the project, Edge Functions, Secrets).
+- **ElevenLabs**: elevenlabs.io, sign in, Developers (or your profile), API Keys, Create API key.
+  Limit it to Text to Speech and Voices (read), and give it a monthly credit limit. In Voices,
+  Voice library, find "Sattar - Warm Egyptian explainer" and add it to My voices. Then GitHub, the
+  repository, Settings, Secrets and variables, Actions, New repository secret,
+  `ELEVENLABS_API_KEY`. Which ElevenLabs plan allows commercial use of the audio is for the owner
+  to check in ElevenLabs' terms; the free plan's 10 000 characters a month do not cover one unit.
+
+## What it costs
+
+Narration is charged by characters of text sent: **characters = the narration of every scene that
+changed**. Prices read on 14 Dec 2026 on elevenlabs.io/pricing/api: Multilingual v2 at $0.08 per
+1 000 characters (Flash/Turbo $0.04); plans include 75 000 (Starter, $6 a month) or 275 000
+(Creator, $22) characters of these models a month.
+
+| Lesson | Scenes | Characters | Planned length |
+| --- | --- | --- | --- |
+| 1.1 Factors, multiples and primes | 8 | 3 730 | 4 min 45 s |
+| 1.2 Multiplying and dividing integers | 8 | 3 509 | 4 min 10 s |
+| 1.3 Square and cube roots | 8 | 3 793 | 4 min 58 s |
+| 1.4 Indices | 8 | 3 623 | 4 min 54 s |
+| All four | 32 | 14 655 | about 19 min |
+
+So about $0.30 a lesson and $1.20 for the four at the list price; changing one scene costs only that
+scene. Mux (mux.com/pricing, read 14 Dec 2026): encoding at basic quality is free, storage
+$0.003 per minute per month (19 minutes: about $0.06 a month), and the first 100 000 minutes
+watched each month are free, then $0.001 a minute. Rendering runs on the GitHub runner (about half
+a minute per minute of video, so about 10 minutes for the four) and costs nothing on a public
+repository.
+
+## Kids' attempts when a lesson is published again
+
+A changed pack updates the same lesson, the same questions (matched by their `ref` in the pack)
+and the same quiz and exam (`sync_lesson_pack`). Attempts, answers, scores, grades and progress
+are never deleted. Past attempts keep their score. A question taken out of the pack stays in the
+question bank (old answers point at it) and leaves the quiz or exam. An edited question changes in
+place, so an old answer to it is not marked again. Status, published flags and an exam's time limit
+and attempts (when the pack leaves them out) are kept. A changed video replaces the old one only
+when the new one is ready.
+
+## Run it again or for one lesson
+
+- Again for everything: Actions, "Publish lessons", Run workflow (branch `main`). Unchanged parts
+  are skipped, so it is safe and cheap.
+- One lesson: the same, with "Lesson folders" set to, for example,
+  `year-8/01-integers/1-4-indices`.
+- See first: tick "Only say what a run would do".
+- On a computer: `pnpm content:publish content/year-8/01-integers/1-4-indices --dry-run` (no
+  account: a project in memory, a silent voice, a real render; needs ffmpeg and Chrome, set
+  `CHROMIUM_PATH`).
+
+## Roll back a bad lesson
+
+- **Hide it now**: the panel, the lesson, set it to draft (kids stop seeing it at once). The next
+  run publishes it again only if its content changes, so fix it first.
+- **Go back to the earlier version**: revert the commit on `main` (a pull request that reverts it).
+  The merge starts a run that imports the earlier pack and renders the earlier video, and replaces
+  them in place.
+- Never delete the lesson to roll back: that removes kids' attempts with it.

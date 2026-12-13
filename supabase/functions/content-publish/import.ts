@@ -1,0 +1,166 @@
+// content-publish, kind "import": a lesson folder's pack onto the project (W48).
+// The pack is read by parseLessonPack and its pictures by matchPackPictures, the same checks as the
+// panel's Lesson packs page, before anything is written. A folder seen for the first time goes
+// through import_lesson_pack_with_refs (the panel's import); a known folder through
+// sync_lesson_pack, which keeps the lesson, its questions (by ref), its quiz and exam and so every
+// attempt. Pictures are stored under the lesson as by the panel and the notes point at them.
+import {
+  AppError,
+  type Json,
+  type LessonPack,
+  matchPackPictures,
+  type PackPicture,
+  parseLessonPack,
+  rewritePackPictures,
+} from '@ig-skool/shared';
+import type { z } from 'zod';
+import type { SourceRow } from '../_shared/content_ports.ts';
+import { safeFailure } from '../_shared/log_safe.ts';
+import type { PublishDeps } from './deps.ts';
+import type { input } from './schema.ts';
+
+type ImportInput = Extract<z.infer<typeof input>, { kind: 'import' }>;
+
+function decodePictures(pictures: ImportInput['pictures']) {
+  try {
+    return pictures.map((p) => ({
+      name: p.file,
+      bytes: Uint8Array.from(atob(p.data_base64), (c) => c.charCodeAt(0)),
+    }));
+  } catch {
+    throw new AppError('bad_request', 'A picture is not valid base64.');
+  }
+}
+
+function checkedPack(body: ImportInput): { pack: LessonPack; pictures: PackPicture[] } {
+  const parsed = parseLessonPack(body.pack_text);
+  if (!parsed.ok) throw new AppError('bad_request', 'The pack does not pass the schema.');
+  const match = matchPackPictures(parsed.pack.lesson.notes_md ?? '', decodePictures(body.pictures));
+  if (!match.ok) throw new AppError('bad_request', 'A picture of the notes is missing or wrong.');
+  return { pack: parsed.pack, pictures: match.pictures };
+}
+
+/** Stores every picture; the file -> name map. On a refusal the stored ones are removed. */
+async function storePictures(
+  deps: PublishDeps,
+  lessonId: string,
+  pictures: PackPicture[],
+): Promise<Record<string, string>> {
+  const names: Record<string, string> = {};
+  for (const picture of pictures) {
+    const name = await deps.content.storePicture(lessonId, picture);
+    if (!name) {
+      await removeQuietly(deps, lessonId, Object.values(names));
+      throw new AppError('internal', 'A picture could not be stored.');
+    }
+    names[picture.file] = name;
+  }
+  return names;
+}
+
+async function removeQuietly(deps: PublishDeps, lessonId: string, names: string[]) {
+  if (names.length === 0) return;
+  try {
+    await deps.content.removePictures(lessonId, names);
+  } catch (error) {
+    deps.log.error('content-publish.pictures_not_removed', { ...safeFailure(error) });
+  }
+}
+
+async function placement(deps: PublishDeps, body: ImportInput) {
+  const subjectId = await deps.content.ensureSubject(
+    body.school_year,
+    body.subject.slug,
+    body.subject.title,
+  );
+  if (!subjectId) throw new AppError('conflict', 'The subject slug belongs to another year.');
+  const sectionId = await deps.content.ensureSection(
+    subjectId,
+    body.section.title,
+    body.section.position,
+  );
+  return { sectionId, position: body.position };
+}
+
+async function firstImport(
+  deps: PublishDeps,
+  body: ImportInput,
+  pack: LessonPack,
+  pictures: PackPicture[],
+): Promise<string> {
+  const place = await placement(deps, body);
+  const { lessonId, refs } = await deps.content.importPack(
+    place.sectionId,
+    pack as unknown as Json,
+  );
+  // Recorded before the pictures: if they fail, the next run updates this lesson (a draft).
+  const row: SourceRow = {
+    source_key: body.source_key,
+    lesson_id: lessonId,
+    pack_hash: null,
+    question_refs: refs,
+    video_hash: null,
+    video_upload_id: null,
+    captions_hash: null,
+  };
+  await deps.content.saveSource(row);
+  const names = await storePictures(deps, lessonId, pictures);
+  const notes = rewritePackPictures(pack.lesson.notes_md ?? '', names);
+  await deps.content.placeLesson(lessonId, { ...place, notesMd: notes });
+  await deps.content.saveSource({ ...row, pack_hash: body.pack_hash });
+  return lessonId;
+}
+
+async function update(
+  deps: PublishDeps,
+  body: ImportInput,
+  known: SourceRow,
+  pack: LessonPack,
+  pictures: PackPicture[],
+): Promise<void> {
+  const lessonId = known.lesson_id;
+  const before = await deps.content.listPictures(lessonId);
+  const names = await storePictures(deps, lessonId, pictures);
+  const notes = rewritePackPictures(pack.lesson.notes_md ?? '', names);
+  let refs: Record<string, string>;
+  try {
+    const place = await placement(deps, body);
+    const rewritten = { ...pack, lesson: { ...pack.lesson, notes_md: notes } };
+    refs = await deps.content.syncPack(lessonId, rewritten as unknown as Json, known.question_refs);
+    await deps.content.placeLesson(lessonId, place);
+  } catch (error) {
+    await removeQuietly(deps, lessonId, Object.values(names));
+    throw error;
+  }
+  await deps.content.saveSource({ ...known, question_refs: refs, pack_hash: body.pack_hash });
+  const kept = new Set(Object.values(names));
+  await removeQuietly(
+    deps,
+    lessonId,
+    before.filter((name) => !kept.has(name)),
+  );
+}
+
+export async function importLesson(
+  deps: PublishDeps,
+  body: ImportInput,
+): Promise<{ kind: 'import'; lesson_id: string; created: boolean }> {
+  const { pack, pictures } = checkedPack(body);
+  // A deleted lesson takes its content_sources row with it (on delete cascade): imported anew.
+  const [known] = await deps.content.sources([body.source_key]);
+  let lessonId: string;
+  if (known) {
+    await update(deps, body, known, pack, pictures);
+    lessonId = known.lesson_id;
+  } else {
+    lessonId = await firstImport(deps, body, pack, pictures);
+  }
+  await deps.store.audit({
+    actor_id: null,
+    action: 'content.pack_published',
+    entity: 'lesson',
+    entity_id: lessonId,
+    data: { source: body.source_key, created: !known },
+  });
+  return { kind: 'import', lesson_id: lessonId, created: !known };
+}

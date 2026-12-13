@@ -1,0 +1,158 @@
+import assert from 'node:assert/strict';
+import { cp, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { discover } from '../src/lessons.mjs';
+import { MockProject } from '../src/project.mjs';
+import { run } from '../src/publish.mjs';
+import { judge } from '../src/video.mjs';
+
+const repo = path.resolve(import.meta.dirname, '..', '..', '..');
+const config = JSON.parse(
+  await readFile(path.join(repo, 'tooling/content-publish/config.json'), 'utf8'),
+);
+
+async function setup() {
+  const dir = await mkdtemp(path.join(tmpdir(), 'content-publish-'));
+  await cp(
+    path.join(repo, 'content/year-8/01-integers/1-3-square-cube-roots'),
+    path.join(dir, 'content/year-8/01-integers/1-3-square-cube-roots'),
+    { recursive: true },
+  );
+  const lessons = discover(path.join(dir, 'content'));
+  const renders = [];
+  const deps = {
+    project: new MockProject(),
+    narrator: null,
+    narratorKind: 'none',
+    narration: config.narration,
+    audio: {
+      probe: async () => ({ width: 1920, height: 1080, videoSeconds: 400, audioSeconds: null }),
+      loudness: async () => null,
+    },
+    render: async ({ outDir }) => {
+      const file = path.join(outDir, 'out.mp4');
+      await writeFile(file, 'video bytes');
+      renders.push(file);
+      return file;
+    },
+    judge,
+    rendererHash: 'r1',
+    paths: { cache: path.join(dir, 'cache'), work: path.join(dir, 'work'), renderer: '' },
+    config,
+    log: () => {},
+    sleep: async () => {},
+  };
+  return { dir, lessons, deps, renders };
+}
+
+const steps = (report) => report[0].steps.filter((s) => !s.startsWith('quality='));
+
+test('a first run imports, uploads, captions and publishes; a second run changes nothing', async () => {
+  const { lessons, deps, renders } = await setup();
+  const first = await run(lessons, deps, { publish: true });
+  assert.equal(first[0].failed, null);
+  assert.deepEqual(steps(first), [
+    'pack=imported',
+    'video=uploaded',
+    'captions=added',
+    'lesson=published_now',
+  ]);
+  const imported = deps.project.calls.filter((k) => k === 'import').length;
+  const second = await run(lessons, deps, { publish: true });
+  assert.deepEqual(steps(second), ['pack=unchanged', 'video=unchanged', 'lesson=published']);
+  assert.equal(renders.length, 1, 'rendered once');
+  assert.equal(deps.project.calls.filter((k) => k === 'import').length, imported, 'imported once');
+});
+
+test('a changed pack is updated in place; a changed script is rendered and replaced', async () => {
+  const { lessons, deps, renders } = await setup();
+  await run(lessons, deps, { publish: true });
+  const lessonId = [...deps.project.rows.values()][0].lesson_id;
+  const packFile = path.join(lessons[0].dir, 'pack.json');
+  const pack = JSON.parse(await readFile(packFile, 'utf8'));
+  pack.lesson.summary = 'A new summary.';
+  await writeFile(packFile, JSON.stringify(pack));
+  const scriptFile = path.join(lessons[0].dir, 'video/script.md');
+  await writeFile(scriptFile, `${await readFile(scriptFile, 'utf8')}\n`);
+  const again = await run(lessons, deps, { publish: true });
+  assert.deepEqual(steps(again), [
+    'pack=updated',
+    'video=replaced',
+    'captions=added',
+    'lesson=published',
+  ]);
+  assert.equal([...deps.project.rows.values()][0].lesson_id, lessonId);
+  assert.equal(renders.length, 2);
+});
+
+test('the pack gets the lab of its folder', async () => {
+  const { lessons, deps } = await setup();
+  const seen = [];
+  const call = deps.project.call.bind(deps.project);
+  deps.project.call = (body) => (
+    body.kind === 'import' && seen.push(JSON.parse(body.pack_text)),
+    call(body)
+  );
+  await run(lessons, deps, {});
+  assert.equal(seen[0].lesson.lab_slug, 'y8-1-3-square-cube-roots');
+});
+
+test('without Mux nothing is rendered and the lesson waits unless allowed', async () => {
+  const { lessons, deps, renders } = await setup();
+  deps.project.videoEnabled = false;
+  const held = await run(lessons, deps, { publish: true });
+  assert.deepEqual(steps(held), [
+    'pack=imported',
+    'video=skipped',
+    'lesson=draft(video_not_ready)',
+  ]);
+  const allowed = await run(lessons, deps, { publish: true, allowNoVideo: true });
+  assert.deepEqual(steps(allowed), ['pack=unchanged', 'video=skipped', 'lesson=published_now']);
+  assert.equal(renders.length, 0);
+});
+
+test('a plan changes nothing', async () => {
+  const { lessons, deps, renders } = await setup();
+  const plan = await run(lessons, deps, { publish: true, plan: true });
+  assert.deepEqual(steps(plan), [
+    'pack=would_import',
+    'video=would_render',
+    'lesson=draft(video_not_ready)',
+  ]);
+  assert.deepEqual(deps.project.calls, ['state']);
+  assert.equal(renders.length, 0);
+});
+
+test('a video that fails the quality bar is not uploaded and the lesson stays a draft', async () => {
+  const { lessons, deps } = await setup();
+  deps.audio.probe = async () => ({
+    width: 1280,
+    height: 720,
+    videoSeconds: 400,
+    audioSeconds: null,
+  });
+  const report = await run(lessons, deps, { publish: true });
+  assert.match(report[0].failed, /quality_check_failed not_1080p/);
+  assert.equal(deps.project.uploads.length, 0);
+  assert.equal([...deps.project.rows.values()][0].lesson_status, 'draft');
+});
+
+test('a video uploaded in the panel is kept, needs no captions and lets the lesson publish', async () => {
+  const { lessons, deps, renders } = await setup();
+  await run(lessons, deps, {});
+  const row = [...deps.project.rows.values()][0];
+  row.video = { status: 'ready', replacing: false, tracks: 0, source: 'manual' };
+  const before = renders.length;
+  const report = await run(lessons, deps, { publish: true });
+  assert.deepEqual(steps(report), ['pack=unchanged', 'video=manual(kept)', 'lesson=published_now']);
+  assert.equal(renders.length, before, 'not rendered again');
+  const replaced = await run(lessons, deps, { publish: true, replaceManual: true });
+  assert.deepEqual(steps(replaced), [
+    'pack=unchanged',
+    'video=replaced',
+    'captions=added',
+    'lesson=published',
+  ]);
+});

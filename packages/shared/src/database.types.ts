@@ -672,6 +672,74 @@ export type Database = {
           },
         ];
       };
+      content_publish_tokens: {
+        Row: {
+          created_at: string;
+          expires_at: string;
+          token_hash: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          expires_at: string;
+          token_hash: string;
+        };
+        Update: {
+          created_at?: string;
+          expires_at?: string;
+          token_hash?: string;
+        };
+        Relationships: [];
+      };
+      content_sources: {
+        Row: {
+          captions_hash: string | null;
+          lesson_id: string;
+          pack_hash: string | null;
+          question_refs: NonNullable<Json>;
+          source_key: string;
+          updated_at: string;
+          video_hash: string | null;
+          video_upload_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          captions_hash?: string | null;
+          lesson_id: string;
+          pack_hash?: string | null;
+          question_refs?: NonNullable<Json>;
+          source_key: string;
+          updated_at?: string;
+          video_hash?: string | null;
+          video_upload_id?: string | null;
+        };
+        Update: {
+          captions_hash?: string | null;
+          lesson_id?: string;
+          pack_hash?: string | null;
+          question_refs?: NonNullable<Json>;
+          source_key?: string;
+          updated_at?: string;
+          video_hash?: string | null;
+          video_upload_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'content_sources_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: true;
+            referencedRelation: 'lessons';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'content_sources_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
+        ];
+      };
       device_codes: {
         Row: {
           code_hash: string;
@@ -2440,6 +2508,7 @@ export type Database = {
       hook_password_verification_attempt: { Args: { event: Json }; Returns: Json };
       housekeeping_if_due: { Args: Record<PropertyKey, never>; Returns: number };
       import_lesson_pack: { Args: { p_pack: Json; p_section_id: string }; Returns: string };
+      import_lesson_pack_with_refs: { Args: { p_pack: Json; p_section_id: string }; Returns: Json };
       in_class: { Args: { class: string }; Returns: boolean };
       invoke_scheduled_function: { Args: { p_body?: Json; p_name: string }; Returns: number };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -2610,6 +2679,10 @@ export type Database = {
           user_id: string;
         }[];
       };
+      pack_assessment_items: {
+        Args: { p_kind: string; p_pack: Json; p_refs: Json };
+        Returns: Json;
+      };
       panel_access: {
         Args: { p_touch?: boolean };
         Returns: {
@@ -2696,6 +2769,11 @@ export type Database = {
         Args: { p_assessment: Json; p_id?: string; p_questions: Json };
         Returns: string;
       };
+      save_pack_assessments: {
+        Args: { p_lesson: string; p_pack: Json; p_refs: Json };
+        Returns: undefined;
+      };
+      save_pack_questions: { Args: { p_pack: Json; p_refs: Json }; Returns: Json };
       save_question: {
         Args: { p_answer_key: Json; p_id?: string; p_question: Json; p_solution_md: string };
         Returns: string;
@@ -2765,6 +2843,10 @@ export type Database = {
       storage_cleanup_done: { Args: { p_buckets: string[]; p_paths: string[] }; Returns: number };
       storage_path_in_use: { Args: { p_bucket: string; p_path: string }; Returns: boolean };
       strong_session: { Args: Record<PropertyKey, never>; Returns: boolean };
+      sync_lesson_pack: {
+        Args: { p_lesson_id: string; p_pack: Json; p_refs: Json };
+        Returns: Json;
+      };
       teaches_class: { Args: { class: string }; Returns: boolean };
       teaches_kid: { Args: { kid: string }; Returns: boolean };
       unread_notification_count: { Args: Record<PropertyKey, never>; Returns: number };
