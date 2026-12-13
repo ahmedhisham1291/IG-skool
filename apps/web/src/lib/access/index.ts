@@ -7,14 +7,7 @@
 export { ROUTES, STAFF_ROLES, canReach, homeFor, isStaffRole, type StaffRole } from './routes';
 export { decideAccess, destinationAfterSignIn, type SessionState } from './decide';
 export { safeNextPath, withNext } from './next-path';
-export {
-  IDLE_PING_MS,
-  IDLE_TIMEOUT_MS,
-  IDLE_WARNING_MS,
-  SEEN_COOKIE,
-  seenCookieOptions,
-  seenCookieValue,
-} from './idle';
+export { IDLE_PING_MS, IDLE_TIMEOUT_MS, IDLE_WARNING_MS } from './idle';
 export { guardRequest } from './guard';
 export { getCurrentStaff, type Staff } from './staff';
 export { requireRole } from './require-role';

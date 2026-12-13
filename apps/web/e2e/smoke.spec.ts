@@ -67,7 +67,6 @@ test.describe('route guards', () => {
   test('a forged session cookie does not open the panel', async ({ page, context, baseURL }) => {
     await context.addCookies([
       { name: 'sb-127-auth-token', value: 'base64-eyJmb3JnZWQiOnRydWV9', url: baseURL },
-      { name: 'igs_seen', value: String(Date.now()), url: baseURL },
     ]);
     await page.goto('/admin/content');
     await expect(page).toHaveURL(/\/sign-in/);

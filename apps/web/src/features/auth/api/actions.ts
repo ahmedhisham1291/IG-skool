@@ -4,19 +4,9 @@
 // httpOnly and no token ever reaches the browser. Every input is parsed again here; the
 // browser's checks are only for comfort.
 
-import {
-  ROUTES,
-  SEEN_COOKIE,
-  destinationAfterSignIn,
-  isStaffRole,
-  safeNextPath,
-  seenCookieOptions,
-  seenCookieValue,
-  withNext,
-} from '@/lib/access';
+import { ROUTES, destinationAfterSignIn, isStaffRole, safeNextPath, withNext } from '@/lib/access';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { checkPassword } from '@ig-skool/shared';
-import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import {
@@ -43,17 +33,13 @@ import { authClient } from './server-client';
 import {
   appStart,
   confirmMethod,
-  myAccess,
+  panelAccess,
   verifyMethod,
   whatsappSend,
   whatsappStart,
 } from './steps';
 
 const client = authClient;
-
-async function touchSeen() {
-  (await cookies()).set(SEEN_COOKIE, seenCookieValue(Date.now()), seenCookieOptions);
-}
 
 async function staffRole(supabase: ServerSupabase, userId: string) {
   const { data } = await supabase
@@ -84,8 +70,7 @@ export async function signIn(input: SignInInput): Promise<AuthResult> {
     await supabase.auth.signOut({ scope: 'local' });
     return fail('not_staff');
   }
-  await touchSeen();
-  const access = await myAccess(supabase);
+  const access = await panelAccess(supabase);
   redirect(withNext(access?.has_second_step ? ROUTES.verify : ROUTES.setup, safeNextPath(next)));
 }
 
@@ -118,7 +103,6 @@ async function verifyAndGo(input: VerifyInput, enrolment: boolean): Promise<Auth
     await supabase.auth.signOut({ scope: 'local' });
     return fail('not_staff');
   }
-  await touchSeen();
   const destination = destinationAfterSignIn(role, next);
   redirect(enrolment ? withNotice(destination, 'two_step_on') : destination);
 }
@@ -180,9 +164,8 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) return fail(authFailureFrom(error));
   await supabase.auth.signOut({ scope: 'others' });
-  await touchSeen();
 
-  const access = await myAccess(supabase);
+  const access = await panelAccess(supabase);
   if (access?.strong) {
     const role = await staffRole(supabase, user.id);
     redirect(
@@ -201,14 +184,13 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
 export async function signOut(reason?: unknown): Promise<void> {
   const supabase = await client();
   if (supabase) await supabase.auth.signOut({ scope: 'local' });
-  (await cookies()).delete(SEEN_COOKIE);
   redirect(`${ROUTES.signIn}?reason=${reason === 'idle' ? 'idle' : 'signed_out'}`);
 }
 
-/** The page is in use: keep the session from timing out. */
+/** The page is in use: keep the session from timing out (never revives an idle one). */
 export async function keepAlive(): Promise<void> {
   const supabase = await client();
   if (!supabase) return;
   const { data } = await supabase.auth.getClaims();
-  if (data?.claims.sub) await touchSeen();
+  if (data?.claims.sub) await panelAccess(supabase);
 }

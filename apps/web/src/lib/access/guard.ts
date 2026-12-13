@@ -1,5 +1,5 @@
 // The route guard for src/proxy.ts: read the session, decide, and build the response with the
-// refreshed session cookies and the idle timer.
+// refreshed session cookies. The idle timer is kept on the server (panel_access(), adr 0049).
 
 import 'server-only';
 import { isRole } from '@ig-skool/shared';
@@ -8,7 +8,6 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { logger } from '@/lib/logger';
 import { createSupabaseProxyClient, type ProxySupabase } from '@/lib/supabase/proxy';
 import { decideAccess, type SessionState } from './decide';
-import { SEEN_COOKIE, isIdleExpired, seenCookieOptions, seenCookieValue } from './idle';
 
 function isPrefetch(request: NextRequest): boolean {
   const h = request.headers;
@@ -22,15 +21,16 @@ function isPrefetch(request: NextRequest): boolean {
 async function readSession(
   supabase: ProxySupabase,
   request: NextRequest,
-  now: number,
 ): Promise<SessionState | null> {
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
   if (!claims?.sub) return null;
 
-  // One database call carries the role and the session's strength (my_access(), adr 0026):
-  // strong_session() decides on the server, the aal claim is not used.
-  const { data: rows, error } = await supabase.rpc('my_access');
+  // One database call carries the role, the session's strength (adr 0026) and whether it has been
+  // idle past the limit (adr 0049). A request is activity and refreshes it; a prefetch is not.
+  const { data: rows, error } = await supabase.rpc('panel_access', {
+    p_touch: !isPrefetch(request),
+  });
   if (error) logger.error('Could not read the access in the route guard', { reason: error.code });
   const access = rows?.[0];
 
@@ -43,7 +43,7 @@ async function readSession(
     strong: access?.strong === true,
     hasSecondStep: access?.has_second_step === true,
     role,
-    idleExpired: isIdleExpired(request.cookies.get(SEEN_COOKIE)?.value, now),
+    idleExpired: access?.idle_expired === true,
   };
 }
 
@@ -54,9 +54,8 @@ export async function guardRequest(
   request: NextRequest,
   forwardHeaders: Record<string, string>,
 ): Promise<NextResponse> {
-  const now = Date.now();
   const client = createSupabaseProxyClient(request);
-  const session = client ? await readSession(client.supabase, request, now) : null;
+  const session = client ? await readSession(client.supabase, request) : null;
   const { pathname, search } = request.nextUrl;
   const decision = decideAccess(pathname, search, session);
 
@@ -73,11 +72,5 @@ export async function guardRequest(
     response = NextResponse.next({ request: { headers } });
   }
   if (client) client.applyTo(response);
-
-  if (decision.kind === 'redirect' && decision.signOut) {
-    response.cookies.delete(SEEN_COOKIE);
-  } else if (decision.kind === 'allow' && decision.touch && !isPrefetch(request)) {
-    response.cookies.set(SEEN_COOKIE, seenCookieValue(now), seenCookieOptions);
-  }
   return response;
 }

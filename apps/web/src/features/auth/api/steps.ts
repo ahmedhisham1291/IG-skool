@@ -95,9 +95,12 @@ export async function verifyMethod(
   return result.ok ? { ok: true, data: undefined } : result;
 }
 
-/** my_access(): the caller's role, whether this session is strong and has a second step. */
-export async function myAccess(supabase: ServerSupabase) {
-  const { data, error } = await supabase.rpc('my_access');
+/**
+ * panel_access(): the caller's role, whether this session is strong and has a second step. It is
+ * activity: it starts or refreshes the session's idle timer on the server (adr 0049).
+ */
+export async function panelAccess(supabase: ServerSupabase) {
+  const { data, error } = await supabase.rpc('panel_access', { p_touch: true });
   if (error) return null;
   return data?.[0] ?? null;
 }

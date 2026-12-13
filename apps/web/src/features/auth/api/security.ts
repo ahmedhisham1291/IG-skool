@@ -4,10 +4,9 @@
 // or remove an authenticator app, sign out everywhere. Our functions refuse a second-step change
 // unless the session is strong (adr 0026), and a new password needs the current one.
 
-import { ROUTES, SEEN_COOKIE } from '@/lib/access';
+import { ROUTES } from '@/lib/access';
 import { checkPassword } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
-import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { authFailureFrom, fail, type AuthResult } from '../model/failures';
@@ -84,6 +83,5 @@ export async function removeMethod(input: { kind: 'totp' | 'whatsapp' }): Promis
 export async function signOutEverywhere(): Promise<void> {
   const supabase = await authClient();
   if (supabase) await supabase.auth.signOut({ scope: 'global' });
-  (await cookies()).delete(SEEN_COOKIE);
   redirect(`${ROUTES.signIn}?reason=signed_out`);
 }

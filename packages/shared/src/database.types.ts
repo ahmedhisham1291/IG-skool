@@ -1255,6 +1255,54 @@ export type Database = {
           },
         ];
       };
+      panel_sessions: {
+        Row: {
+          seen_at: string;
+          session_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          seen_at?: string;
+          session_id: string;
+          user_id: string;
+        };
+        Update: {
+          seen_at?: string;
+          session_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'panel_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'panel_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'panel_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'panel_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
+      };
       plans: {
         Row: {
           active: boolean;
@@ -2562,6 +2610,17 @@ export type Database = {
           user_id: string;
         }[];
       };
+      panel_access: {
+        Args: { p_touch?: boolean };
+        Returns: {
+          has_second_step: boolean;
+          idle_expired: boolean;
+          idle_limit_s: number;
+          role: Database['public']['Enums']['app_role'];
+          strong: boolean;
+        }[];
+      };
+      panel_idle_limit: { Args: Record<PropertyKey, never>; Returns: string };
       prune_old_rows: { Args: Record<PropertyKey, never>; Returns: Json };
       prune_second_steps: { Args: Record<PropertyKey, never>; Returns: undefined };
       purge_auth_audit: { Args: { p_users: string[] }; Returns: number };

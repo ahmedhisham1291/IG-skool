@@ -13,15 +13,15 @@ export interface SessionState {
   hasSecondStep: boolean;
   /** The profile's role; null when there is no active profile. Undefined when it could not be read. */
   role: Role | null | undefined;
+  /** The server found the session quiet past the limit (panel_access(), adr 0049). */
   idleExpired: boolean;
 }
 
 export type SignInReason = 'idle' | 'refused';
 
-export type Decision =
-  { kind: 'allow'; touch: boolean } | { kind: 'redirect'; to: string; signOut: boolean };
+export type Decision = { kind: 'allow' } | { kind: 'redirect'; to: string; signOut: boolean };
 
-const allow = (touch: boolean): Decision => ({ kind: 'allow', touch });
+const allow = (): Decision => ({ kind: 'allow' });
 const go = (to: string, signOut = false): Decision => ({ kind: 'redirect', to, signOut });
 const signInWith = (reason: SignInReason) => `${ROUTES.signIn}?reason=${reason}`;
 
@@ -30,38 +30,38 @@ export function decideAccess(path: string, search: string, session: SessionState
   const here = `${path}${search}`;
   const nextParam = new URLSearchParams(search).get('next');
 
-  if (kind === 'open') return allow(false);
+  if (kind === 'open') return allow();
 
   if (!session) {
-    if (kind === 'sign-in') return allow(false);
+    if (kind === 'sign-in') return allow();
     if (kind === 'panel') return go(withNext(ROUTES.signIn, here));
     return go(ROUTES.signIn);
   }
 
   if (session.idleExpired) return go(signInWith('idle'), true);
   // The role could not be read (a network fault): let the page load and show its error state.
-  if (session.role === undefined) return allow(false);
+  if (session.role === undefined) return allow();
   if (!isStaffRole(session.role)) return go(signInWith('refused'), true);
 
   const role = session.role;
 
   if (!session.strong) {
     if (session.hasSecondStep) {
-      if (path === ROUTES.verify) return allow(true);
+      if (path === ROUTES.verify) return allow();
       return go(
         withNext(ROUTES.verify, kind === 'panel' || kind === 'set-password' ? here : nextParam),
       );
     }
     // No second step yet: a newly invited teacher sets a password first, then everyone enrols.
-    if (path === ROUTES.setup || kind === 'set-password') return allow(true);
+    if (path === ROUTES.setup || kind === 'set-password') return allow();
     return go(withNext(ROUTES.setup, kind === 'panel' ? here : nextParam));
   }
 
   if (kind === 'sign-in' || kind === 'second-step' || kind === 'root') {
     return go(destinationAfterSignIn(role, nextParam));
   }
-  if (kind === 'set-password') return allow(true);
-  return canReach(role, path) ? allow(true) : go(homeFor(role));
+  if (kind === 'set-password') return allow();
+  return canReach(role, path) ? allow() : go(homeFor(role));
 }
 
 /** Where a fully signed-in user goes: the page they asked for if they may see it, else home. */
