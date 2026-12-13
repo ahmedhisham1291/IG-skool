@@ -1,0 +1,17 @@
+{
+  "name": "@ig-skool/lesson-video",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Renders the animated lesson videos from each lesson's scenes.js. A tool only: no app imports it.",
+  "scripts": {
+    "render": "node render.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.0",
+    "katex": "^0.19.1",
+    "playwright": "^1.65.2"
+  }
+}
