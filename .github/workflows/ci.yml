@@ -59,6 +59,12 @@ jobs:
         run: |
           node --test tooling/labs/labs.test.mjs
           node tooling/labs/labs.mjs --check
+      # Lesson texts (W47): every formula and Markdown text of every pack goes through the apps'
+      # own renderers (KaTeX strict, markdown-it, the phone's reader) with no error or leftover.
+      - name: Lesson texts render on the web and the phone
+        run: |
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tooling/content-check/check.test.mjs
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tooling/content-check/check.mjs
       # Lesson diagrams (W45): every diagrams/*.png is drawn from its current SVG, and every picture
       # link in a pack's notes points at an existing PNG with an alt text within the limit.
       - name: Lesson diagrams are up to date and linked
@@ -121,6 +127,10 @@ jobs:
       - name: Accessibility of the main screens (axe, WCAG 2.1 AA)
         working-directory: apps/web
         run: pnpm a11y
+      # The lesson labs (W47): offline, fonts, tap targets, large text and the main paths of each.
+      - name: Lesson labs at phone and tablet size
+        working-directory: apps/web
+        run: pnpm labs
       - name: Screenshots of the main pages and states
         working-directory: apps/web
         run: pnpm screenshots

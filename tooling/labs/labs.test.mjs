@@ -57,3 +57,14 @@ test('the generated files list every lab', () => {
     files['apps/mobile/src/features/labs/model/pages.generated.ts'],
   );
 });
+
+test('the generated pages carry the fonts once', () => {
+  const css = "@font-face{font-family:'Jost'}";
+  const files = renderFiles(
+    [{ slug: 'y8-a', where: 'content/year-8/u/a/lab.html', html: ok }],
+    css,
+  );
+  const pages = files['apps/web/src/features/labs/model/pages.generated.ts'];
+  assert.match(pages, /export const LAB_FONT_CSS = "@font-face\{font-family:'Jost'\}";/);
+  assert.equal(pages.split('@font-face').length, 2);
+});

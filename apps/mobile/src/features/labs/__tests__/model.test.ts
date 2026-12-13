@@ -34,6 +34,14 @@ describe('withLabPolicy', () => {
     expect(meta).toBeLessThan(page.indexOf('<style'));
   });
 
+  it('carries the bundled fonts as data, after the policy', () => {
+    const page = withLabPolicy(labPage(SLUG) ?? '');
+    const fonts = page.indexOf("@font-face{font-family:'Jost'");
+    expect(fonts).toBeGreaterThan(page.indexOf('http-equiv="Content-Security-Policy"'));
+    expect(page).toContain("font-family:'Inter'");
+    expect(page).toContain('src:url(data:font/woff2;base64,');
+  });
+
   it('adds a head when the page has none', () => {
     expect(withLabPolicy('<p>x</p><script>1</script>')).toMatch(
       /^<!doctype html><head><meta http-equiv="Content-Security-Policy"/,

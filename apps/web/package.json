@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "e2e": "playwright test --project=smoke",
+    "labs": "playwright test -c playwright.labs.config.ts",
     "screenshots": "playwright test --project=screenshots",
     "e2e:live": "playwright test --project=live",
     "a11y": "playwright test --project=a11y"

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
     />
     <title>Indices lab</title>
     <style>
@@ -24,23 +24,25 @@
         --danger: #c23b3b;
         --danger-soft: #fbeaea;
         --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
       }
       * {
         box-sizing: border-box;
-      }
-      html {
-        -webkit-text-size-adjust: 100%;
       }
       body {
         margin: 0;
         background: var(--paper);
         color: var(--ink);
-        font-family: var(--font);
+        font-family: var(--read);
         font-size: 15px;
         line-height: 22px;
       }
+      h1,
+      h2 {
+        font-family: var(--font);
+      }
       button {
-        font-family: inherit;
+        font-family: var(--font);
         font-size: 16px;
         color: inherit;
         cursor: pointer;
@@ -130,20 +132,21 @@
         color: var(--sky-deep);
       }
       .tabs {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        display: flex;
+        flex-wrap: wrap;
         gap: 4px;
         border-bottom: 1px solid var(--line);
         margin-bottom: 16px;
       }
       .tab {
+        flex: 1 1 auto;
         min-height: 48px;
         padding: 6px 4px;
         border: 0;
         background: transparent;
         color: var(--muted);
         font-size: 15px;
-        line-height: 18px;
+        line-height: 1.2;
         border-bottom: 3px solid transparent;
         margin-bottom: -1px;
       }
@@ -702,7 +705,7 @@
               <input type="range" id="divN" min="1" max="8" value="2" aria-label="Bottom index n" />
             </div>
             <p class="note">
-              n cannot be more than m here. Negative indices come in a later stage.
+              n cannot be more than m here. Negative indices come in a later lesson.
             </p>
             <div class="actions">
               <button type="button" class="btn primary" id="cancel">Cancel the pairs</button>

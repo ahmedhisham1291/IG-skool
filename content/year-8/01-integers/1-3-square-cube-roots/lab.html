@@ -20,6 +20,7 @@
         --danger: #c23b3b;
         --danger-soft: #fbeaea;
         --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
       }
       * {
         box-sizing: border-box;
@@ -29,10 +30,13 @@
         margin: 0;
         background: var(--paper);
         color: var(--ink);
-        font-family: var(--font);
+        font-family: var(--read);
         font-size: 15px;
         line-height: 22px;
-        -webkit-text-size-adjust: 100%;
+      }
+      h1,
+      h2 {
+        font-family: var(--font);
       }
       main {
         max-width: 1040px;
@@ -58,8 +62,8 @@
         color: var(--muted);
       }
       .tabs {
-        display: grid;
-        grid-template-columns: repeat(4, auto);
+        display: flex;
+        flex-wrap: wrap;
         gap: 4px;
         border-bottom: 1px solid var(--line);
         margin: 16px 0;
@@ -70,11 +74,12 @@
         }
       }
       .tab {
+        flex: 1 1 auto;
         min-height: 48px;
         background: none;
         border: 0;
         border-bottom: 3px solid transparent;
-        font: 500 14px/18px var(--font);
+        font: 500 14px/1.3 var(--font);
         color: var(--muted);
         padding: 4px 2px;
         white-space: nowrap;
@@ -258,7 +263,7 @@
             id="stage"
             viewBox="0 0 360 300"
             role="img"
-            aria-label="Lab drawing"
+            aria-label="Lab picture"
           ></svg>
           <p class="muted" id="instruction" style="margin-top: 8px"></p>
         </section>
@@ -454,14 +459,96 @@
         }
 
         // ---------- views ----------
+        // The controls are drawn again on every change. The control in use is kept: a slider
+        // that is being dragged stays in place (removing it would end the drag), and a button
+        // that was pressed gets the focus back.
         function render() {
+          var live = document.getElementById('controls');
+          var active = sliding || document.activeElement;
+          sliding = null;
+          var keep = active && active.parentNode === live ? active : null;
+          var keepLabel =
+            active && live.contains(active) ? active.getAttribute('aria-label') : null;
           clear(stage);
-          clear(controls);
+          controls = document.createElement('div');
           if (S.tab === 'square') renderSquare();
           else if (S.tab === 'roots') renderRoots();
           else if (S.tab === 'cube') renderCube();
           else renderEstimate();
+          var built = controls;
+          controls = live;
+          var fresh = null;
+          if (keepLabel) {
+            Array.prototype.forEach.call(built.querySelectorAll('[aria-label]'), function (e) {
+              if (!fresh && e.getAttribute('aria-label') === keepLabel) fresh = e;
+            });
+          }
+          if (
+            keep &&
+            keep.type === 'range' &&
+            fresh &&
+            fresh.type === 'range' &&
+            fresh.parentNode === built
+          ) {
+            keep.min = fresh.min;
+            keep.max = fresh.max;
+            keep.value = fresh.value;
+            Array.prototype.slice.call(live.childNodes).forEach(function (n) {
+              if (n !== keep) live.removeChild(n);
+            });
+            var after = false;
+            Array.prototype.slice.call(built.childNodes).forEach(function (n) {
+              if (n === fresh) after = true;
+              else if (after) live.appendChild(n);
+              else live.insertBefore(n, keep);
+            });
+          } else {
+            clear(live);
+            while (built.firstChild) live.appendChild(built.firstChild);
+            if (fresh && !fresh.disabled) fresh.focus();
+          }
+          stage.setAttribute('aria-label', STAGE_LABEL[S.tab]());
         }
+        // The slider that sent the last input event: it may be dragged without having the focus.
+        var sliding = null;
+        var STAGE_LABEL = {
+          square: function () {
+            return (
+              'A square of ' + S.side + ' by ' + S.side + ' tiles: ' + S.side * S.side + ' tiles.'
+            );
+          },
+          roots: function () {
+            return (
+              'Number line from ' +
+              MINUS +
+              '10 to 10. The point is at ' +
+              fmt(S.rootX) +
+              '. Target ' +
+              fmt(S.target) +
+              '.'
+            );
+          },
+          cube: function () {
+            return (
+              'A cube of side ' +
+              Math.abs(S.cubeN) +
+              '. ' +
+              fmt(S.cubeN) +
+              ' cubed is ' +
+              fmt(S.cubeN * S.cubeN * S.cubeN) +
+              '.'
+            );
+          },
+          estimate: function () {
+            return (
+              'Two number lines: squares above, roots below. The guess ' +
+              S.estG.toFixed(1) +
+              ' squares to ' +
+              (S.estG * S.estG).toFixed(2) +
+              '.'
+            );
+          },
+        };
 
         function stepper(label, value, onMinus, onPlus, minusOff, plusOff) {
           return el('div', { class: 'row' }, [
@@ -578,9 +665,11 @@
             el('p', {
               class: 'explain',
               text: S.negSide
-                ? fmt(side) +
-                  ' × ' +
+                ? '(' +
                   fmt(side) +
+                  ') × (' +
+                  fmt(side) +
+                  ')' +
                   ' = ' +
                   n * n +
                   '. Negative times negative is positive, so the square is the same as for ' +
@@ -899,6 +988,7 @@
             'aria-label': 'Number to cube',
             on: {
               input: function (ev) {
+                sliding = ev.target;
                 S.cubeN = Number(ev.target.value);
                 render();
               },
@@ -931,11 +1021,13 @@
               class: 'explain',
               text:
                 n < 0
-                  ? fmt(n) +
-                    ' × ' +
+                  ? '(' +
                     fmt(n) +
-                    ' × ' +
+                    ') × (' +
                     fmt(n) +
+                    ') × (' +
+                    fmt(n) +
+                    ')' +
                     ' = ' +
                     fmt(cube) +
                     '. Two negatives make a positive, the third makes it negative again. So ∛(' +
@@ -1053,6 +1145,7 @@
               'aria-label': 'Guess for the square root of ' + N,
               on: {
                 input: function (ev) {
+                  sliding = ev.target;
                   S.estG = Number(ev.target.value);
                   render();
                 },
@@ -1086,7 +1179,7 @@
             off < Math.abs((g - 0.1) * (g - 0.1) - N) &&
             off < Math.abs((g + 0.1) * (g + 0.1) - N)
           )
-            msg += ' It is still the closest guess to one decimal place.';
+            msg += ' This is the closest guess to one decimal place.';
           controls.appendChild(el('p', { class: 'explain', text: msg }));
         }
         function isSquare(n) {
@@ -1111,7 +1204,7 @@
         var inputs = [];
         var CH = [
           {
-            prompt: 'Build a square of 64 tiles. Then say what √64 is.',
+            prompt: 'Build a square of 64 tiles. How many tiles are along one side? That is √64.',
             hint: 'Which number times itself makes 64? Count the tiles along one side.',
             setup: function () {
               setTab('square');
@@ -1150,7 +1243,7 @@
             },
           },
           {
-            prompt: 'Set the target to −16. What can you say about √(−16)?',
+            prompt: 'The target is now −16. What can you say about √(−16)?',
             hint: 'Try squaring 4 and −4. Is either answer negative?',
             choices: ['It is 4', 'It is −4', 'No real number works'],
             setup: function () {

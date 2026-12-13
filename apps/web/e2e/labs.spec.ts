@@ -1,0 +1,253 @@
+// The lesson labs at phone and tablet size (W47): each page runs under the lab policy with the
+// bundled fonts, loads nothing from the network, logs no error, keeps tap targets at 44 points,
+// fits the screen at twice the text size, and its main paths give the right answers.
+import { expect, test, type Page } from '@playwright/test';
+import { LAB_SLUGS, withLabFonts } from '@ig-skool/shared';
+
+import { LAB_FONT_CSS, LAB_PAGES } from '../src/features/labs/model/pages.generated';
+import { LAB_CSP } from '../src/lib/security-headers';
+
+const URL = 'https://lab.test/';
+
+interface Lab {
+  problems: string[];
+  messages: () => Promise<string[]>;
+}
+
+async function openLab(page: Page, slug: string): Promise<Lab> {
+  const problems: string[] = [];
+  page.on('console', (m) => {
+    if (m.type() === 'error' || m.type() === 'warning') problems.push(`console: ${m.text()}`);
+  });
+  page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+  await page.route('**/*', async (route) => {
+    if (route.request().url() !== URL) {
+      problems.push(`request: ${route.request().url()}`);
+      return route.abort();
+    }
+    return route.fulfill({
+      contentType: 'text/html; charset=utf-8',
+      headers: { 'Content-Security-Policy': LAB_CSP },
+      body: withLabFonts(LAB_PAGES[slug] ?? '', LAB_FONT_CSS),
+    });
+  });
+  // The phone app's bridge: the lab reports its progress through it.
+  await page.addInitScript(() => {
+    const sent: string[] = [];
+    Object.assign(window, {
+      __sent: sent,
+      ReactNativeWebView: { postMessage: (m: string) => sent.push(m) },
+    });
+  });
+  await page.goto(URL);
+  return {
+    problems,
+    messages: () => page.evaluate(() => (window as unknown as { __sent: string[] }).__sent),
+  };
+}
+
+/** Visible controls smaller than 44 by 44 CSS pixels. */
+function smallTargets(page: Page) {
+  return page.evaluate(() =>
+    [...document.querySelectorAll('button, input, select, [role="button"], [tabindex="0"]')]
+      .map((e) => ({ e, r: e.getBoundingClientRect() }))
+      .filter(({ r }) => r.width > 0 && (r.width < 43.5 || r.height < 43.5))
+      .map(({ e }) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim().slice(0, 40)),
+  );
+}
+
+/** Drags a slider with one finger, from one fraction of its width to another. */
+async function touchDrag(page: Page, selector: string, from: number, to: number) {
+  const target = page.locator(selector);
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
+  if (!box) throw new Error(`no ${selector}`);
+  const cdp = await page.context().newCDPSession(page);
+  const at = (f: number) => [{ x: box.x + box.width * f, y: box.y + box.height / 2 }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(from) });
+  for (let i = 1; i <= 10; i += 1) {
+    const f = from + ((to - from) * i) / 10;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(f) });
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+}
+
+test('every bundled lab is tested here', () => {
+  expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
+  expect(LAB_SLUGS).toHaveLength(4);
+});
+
+for (const slug of LAB_SLUGS) {
+  test(`${slug}: opens offline, in Jost and Inter, with targets of 44 points`, async ({ page }) => {
+    const lab = await openLab(page, slug);
+    await expect(page.locator('h1')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const loaded = await page.evaluate(() =>
+      [...document.fonts]
+        .filter((f) => f.status === 'loaded')
+        .map((f) => f.family.replace(/["']/g, '')),
+    );
+    expect(loaded).toEqual(expect.arrayContaining(['Jost', 'Inter']));
+    expect(await smallTargets(page)).toEqual([]);
+    const width = page.viewportSize()?.width ?? 0;
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    // Twice the text size (the phone keeps the system text size): still no sideways scrolling.
+    await page.addStyleTag({
+      content: 'html{-webkit-text-size-adjust:200%;text-size-adjust:200%}',
+    });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    expect(lab.problems).toEqual([]);
+  });
+}
+
+test('factors lab: trees, Venn diagram and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-1-1-factors-multiples-primes');
+  for (const bad of ['12.7', '3', '1000', '']) {
+    await page.fill('#ownNumber', bad);
+    await page.click('#ownGo');
+    await expect(page.locator('#pairsLabel')).toHaveText('Choose a whole number from 4 to 999.');
+  }
+  await page.fill('#ownNumber', '512');
+  await page.click('#ownGo');
+  while ((await page.locator('#pairs button').count()) > 0)
+    await page.locator('#pairs button').first().click();
+  await expect(page.locator('#deck .big')).toHaveText('512 = 29');
+  expect(await smallTargets(page)).toEqual([]);
+
+  await page.getByRole('tab', { name: '3 HCF and LCM' }).click();
+  await page.locator('#stepA input').fill('90');
+  await page.locator('#stepA input').dispatchEvent('change');
+  await page.locator('#stepB input').fill('150');
+  await page.locator('#stepB input').dispatchEvent('change');
+  await expect(page.locator('#deck .big').nth(0)).toHaveText('2 × 3 × 5 = 30');
+  await expect(page.locator('#deck .big').nth(1)).toHaveText('2 × 3² × 5² = 450');
+
+  await page.getByRole('tab', { name: '4 Practice' }).click();
+  await page.getByRole('button', { name: 'Challenge 3' }).click();
+  await page.locator('#stepB input').fill('60');
+  await page.locator('#stepB input').dispatchEvent('change');
+  await expect(page.locator('#metrics')).toContainText('HCF?');
+  await page.locator('.options').getByRole('button', { name: '6', exact: true }).click();
+  await page.getByRole('button', { name: 'Check' }).click();
+  await expect(page.locator('#deck .feedback')).toHaveText(/Try again/);
+  await page.locator('.options').getByRole('button', { name: '12', exact: true }).click();
+  await page.getByRole('button', { name: 'Check' }).click();
+  await expect(page.locator('#deck .feedback')).toHaveText(/^Yes/);
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('integers lab: jumps, pattern, factors and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-1-2-multiplying-dividing-integers');
+  const click = (label: string, times = 1) =>
+    (async () => {
+      for (let i = 0; i < times; i += 1) await page.getByRole('button', { name: label }).click();
+    })();
+  await click('Decrease Multiplier (number of jumps)', 6);
+  await click('Increase Jump size', 8);
+  await expect(page.locator('.equation')).toHaveText('(−3) × 4 = −12');
+  await expect(page.locator('.explain')).toContainText('You land on −12.');
+
+  await page.getByRole('tab', { name: /Patterns/ }).click();
+  const answers = page.locator('.ans-input');
+  await answers.nth(0).fill('3');
+  await expect(answers.nth(0)).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('.mark').nth(0)).toHaveText('✗');
+  for (const [i, v] of [
+    ['0', '−3'],
+    ['1', '-6'],
+    ['2', '−9'],
+  ] as const)
+    await answers.nth(Number(i)).fill(v);
+  await expect(page.locator('#panel p.explain').first()).toContainText(
+    'a negative times a positive is negative',
+  );
+
+  await page.getByRole('tab', { name: /Factors/ }).click();
+  await click('Add factor −2', 5);
+  await expect(page.getByRole('button', { name: 'Add factor 1' })).toBeDisabled();
+  await expect(page.locator('#panel .equation')).toHaveText(/= −192$/);
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await click('Challenge 3');
+  for (const [answer, reply] of [
+    ['8', 'Check the sign.'],
+    ['x', 'Type a whole number, for example −5.'],
+    ['−8', 'Correct. 48 ÷ (−6) = −8. Check: (−8) × (−6) = 48.'],
+  ] as const) {
+    await page.locator('.card .ans-input').fill(answer);
+    await click('Check');
+    await expect(page.locator('.feedback')).toHaveText(reply);
+  }
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('roots lab: squares, roots, sliders by touch and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-1-3-square-cube-roots');
+  await page.getByRole('button', { name: 'Decrease side' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Decrease side' })).toBeFocused();
+
+  await page.getByRole('tab', { name: '2. Two roots' }).click();
+  await page.getByRole('button', { name: 'Increase target' }).click();
+  for (let i = 0; i < 20; i += 1)
+    await page.getByRole('button', { name: 'Move point right' }).click();
+  for (let i = 0; i < 20; i += 1)
+    await page.getByRole('button', { name: 'Move point left' }).click();
+  await expect(page.locator('#controls .explain')).toContainText('the square roots of');
+
+  await page.getByRole('tab', { name: '3. Cubes' }).click();
+  await touchDrag(page, '#controls input[type=range]', 0.7, 0.02);
+  await expect(page.locator('#controls .metrics')).toContainText('n³−125');
+
+  await page.getByRole('tab', { name: '4. Estimate' }).click();
+  await touchDrag(page, '#controls input[type=range]', 0.01, 0.31);
+  await expect(page.locator('#controls .explain')).toContainText(
+    'This is the closest guess to one decimal place.',
+  );
+  await expect(page.locator('#controls .metrics')).toContainText('guess6.3');
+
+  for (let i = 0; i < 5; i += 1) await page.click('#next');
+  await page.fill('#f0', '10');
+  await page.fill('#f1', '70');
+  await page.click('#check');
+  await expect(page.locator('#pfb')).toHaveText('Yes: √100 = 10, and 6 + 64 = 70.');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('indices lab: powers, laws, zero index and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-1-4-indices');
+  await page.getByRole('button', { name: 'Base minus 2' }).click();
+  await expect(page.locator('#stage .result')).toHaveText('= −32');
+  await touchDrag(page, '#powM', 0.57, 0.98);
+  await expect(page.locator('#powM-out')).toHaveText('8');
+  await expect(page.locator('#stage .result')).toHaveText('= 256');
+
+  await page.getByRole('tab', { name: /Multiply/ }).click();
+  await page.click('#join');
+  await expect(page.locator('#stage .label')).toHaveText('3 + 2 = 5 factors of a');
+
+  await page.getByRole('tab', { name: /Zero/ }).click();
+  for (let i = 0; i < 4; i += 1) await page.click('#zdiv');
+  await expect(page.locator('#zdiv')).toBeDisabled();
+  await expect(page.locator('#metrics')).toContainText('Zero index1');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  for (let i = 0; i < 11; i += 1)
+    await page.getByRole('button', { name: 'Increase Index' }).click();
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'That multiplies the indices. When you multiply powers, add the indices.',
+  );
+  for (let i = 0; i < 5; i += 1) await page.getByRole('button', { name: 'Decrease Index' }).click();
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText('Correct: 4 + 3 = 7.');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});

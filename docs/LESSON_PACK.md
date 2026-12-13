@@ -19,7 +19,7 @@ only with editors.
 | `format`          | `"ig-skool/lesson-pack"`    | Required, exactly this text.                                                                                         |
 | `version`         | `1`                         | Required. A later format gets a new number.                                                                          |
 | `lesson.title`    | text                        | 1 to 160 characters.                                                                                                 |
-| `lesson.summary`  | text                        | Up to 500 characters. Optional.                                                                                      |
+| `lesson.summary`  | text                        | Up to 500 characters. Optional. Plain text: the apps show it as typed, so no Markdown and no `$...$`.                |
 | `lesson.notes_md` | Markdown with `$...$` LaTeX | Up to 100 000 characters. Optional.                                                                                  |
 | `lesson.lab_slug` | text                        | Optional. The interactive lab bundled with the apps: `y<year>-<lesson folder>`, such as `y8-1-3-square-cube-roots` (docs/adr/0034). |
 | `questions`       | list                        | 1 to 200 questions (below).                                                                                          |
@@ -27,6 +27,26 @@ only with editors.
 | `exam`            | object                      | Optional: `title`, `time_limit_s` (60 to 14 400) and `max_attempts` (1 to 10), each left out to use the admin's default from the settings (20 minutes and 2 attempts until changed), and `questions`. |
 
 Unknown fields are refused everywhere, so a typing mistake is reported instead of ignored.
+
+### Writing the texts
+
+The phone reads a small part of Markdown: paragraphs, headings, lists (a list item may go on over
+an indented line), `**bold**`, `*italic*`, `` `code` `` and maths between `$...$` (inline) or
+`$$...$$` (a line of its own). It has no tables, links, quotes or nested lists: write a table as a
+list, one line per row. Titles and the summary are plain text.
+
+- A `$` closes maths only after a character that is not a space: write `$23 + 29 =$ **$52$**`,
+  not `$23 + 29 = $ **$52$**`. A dollar meant as money is `\$`.
+- Use `\times` and `\div`, never `*` or `x`; braces round an index of more than one character
+  (`2^{10}`, `2^{-3}`); a negative number after a sign goes in brackets, `5 \times (-2)`; a number
+  of five digits or more takes a thin space, `10\,000`.
+- Key words read `**Word** — meaning`, and a worked example reads `**Question:**`, `**Method:**`,
+  `**Answer:**`. What a person says goes in quotation marks.
+
+`node tooling/content-check/check.mjs` (CI) renders every text of every pack with the web panel's
+renderer and the phone's reader and KaTeX in strict mode, and fails on an error, on markup that
+would show as typed and on the rules above that a script can see. It also checks each
+`video/captions.vtt`.
 
 ### A question
 
@@ -141,7 +161,7 @@ reused its numbers; follow this rule so that no later lesson needs the same revi
   "version": 1,
   "lesson": {
     "title": "Area of a circle",
-    "summary": "Use $A = \\pi r^2$ and give answers in terms of $\\pi$ or to 3 significant figures.",
+    "summary": "Use the area formula and give answers in terms of π or to 3 significant figures.",
     "notes_md": "## The formula\n\nThe area of a circle of radius $r$ is $A = \\pi r^2$.\n\nKeep $\\pi$ in the answer when the question says *in terms of* $\\pi$."
   },
   "questions": [

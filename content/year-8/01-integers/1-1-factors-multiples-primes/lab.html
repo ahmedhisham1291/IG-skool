@@ -21,6 +21,7 @@
         --danger: #c23b3b;
         --danger-soft: #fbeaea;
         --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
       }
       * {
         box-sizing: border-box;
@@ -30,10 +31,13 @@
         margin: 0;
         background: var(--paper);
         color: var(--ink);
-        font-family: var(--font);
+        font-family: var(--read);
         font-size: 15px;
         line-height: 22px;
-        -webkit-text-size-adjust: 100%;
+      }
+      h1,
+      h2 {
+        font-family: var(--font);
       }
       main {
         max-width: 1100px;
@@ -348,7 +352,7 @@
               <button class="btn" id="undo" type="button">Undo</button>
               <button class="btn" id="resetTree" type="button">Reset tree</button>
             </div>
-            <div id="treeWrap" style="margin-top: 12px"></div>
+            <div id="treeWrap" style="margin-top: 12px; overflow-x: auto"></div>
             <div class="pairs" id="pairsBox">
               <div class="label" id="pairsLabel"></div>
               <div class="row" id="pairs"></div>
@@ -721,6 +725,8 @@
             'aria-label': 'Factor tree for ' + state.root.n,
           });
           svg.style.maxWidth = Math.max(w, 300) * 1.15 + 'px';
+          // Never smaller than 0.92 px per unit: a 48-unit node stays a 44 px tap target.
+          svg.style.minWidth = Math.ceil(w * 0.92) + 'px';
           svg.style.margin = '0 auto';
           var byId = {};
           pos.forEach(function (p) {
@@ -1059,9 +1065,12 @@
           } else {
             var h = gcd(state.a, state.b);
             var l = lcm(state.a, state.b);
-            box.appendChild(metric('HCF', h));
-            box.appendChild(metric('LCM', l));
-            box.appendChild(metric('HCF × LCM', h * l));
+            // A challenge that asks for the HCF or the LCM keeps them hidden until it is solved.
+            var ask =
+              state.tab === 'practice' && CHALLENGES[state.ch].options && !state.done[state.ch];
+            box.appendChild(metric('HCF', ask ? '?' : h));
+            box.appendChild(metric('LCM', ask ? '?' : l));
+            box.appendChild(metric('HCF × LCM', ask ? '?' : h * l));
             box.appendChild(metric('A × B', state.a * state.b));
           }
         }
@@ -1371,7 +1380,8 @@
           chipsBox.appendChild(b);
         });
         document.getElementById('ownGo').addEventListener('click', function () {
-          var v = parseInt(document.getElementById('ownNumber').value, 10);
+          var raw = document.getElementById('ownNumber').value.trim();
+          var v = /^\d{1,3}$/.test(raw) ? Number(raw) : NaN;
           if (!isFinite(v) || v < 4 || v > 999) {
             flash('Choose a whole number from 4 to 999.');
             return;
