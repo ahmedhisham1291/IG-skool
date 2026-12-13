@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(32);
+select plan(34);
 
 select tests.make_world();
 
@@ -95,16 +95,24 @@ select is(public.session_strength(tests.uid('teacher1'), '60000000-0000-4000-800
 
 insert into public.totp_steps (user_id, pending_secret_enc, pending_expires_at)
 values (tests.uid('parent2'), 'v1.sealed words', now() + interval '10 minutes');
-select ok(public.confirm_second_step(tests.uid('parent2'), 'totp', true, 100), 'the first method is confirmed');
+select ok(
+  not public.confirm_second_step(tests.uid('parent2'), 'totp', true, 100, 'v1.another secret'),
+  'a secret other than the checked one is not confirmed (F-17)'
+);
+select ok(public.confirm_second_step(tests.uid('parent2'), 'totp', true, 100, 'v1.sealed words'), 'the first method is confirmed');
 select is((select last_step from public.totp_steps where user_id = tests.uid('parent2')), 100::bigint, 'with its step used');
 insert into public.whatsapp_steps (user_id, pending_phone_e164, pending_expires_at)
 values (tests.uid('parent2'), '+201001234821', now() + interval '10 minutes');
 select ok(
-  not public.confirm_second_step(tests.uid('parent2'), 'whatsapp', true),
+  not public.confirm_second_step(tests.uid('parent2'), 'whatsapp', true, null, '+201001234821'),
   'a first-step session cannot confirm a second method'
 );
 select ok(not public.remove_second_step(tests.uid('parent2'), 'totp'), 'the last method cannot be removed');
-select ok(public.confirm_second_step(tests.uid('parent2'), 'whatsapp', false), 'a strong session adds a method');
+select ok(
+  not public.confirm_second_step(tests.uid('parent2'), 'whatsapp', false, null, '+201005550123'),
+  'a number replaced after its code was checked is not confirmed (F-17)'
+);
+select ok(public.confirm_second_step(tests.uid('parent2'), 'whatsapp', false, null, '+201001234821'), 'a strong session adds a method');
 select ok(not public.use_totp_step(tests.uid('parent2'), 100), 'a used step is refused');
 select ok(public.use_totp_step(tests.uid('parent2'), 101), 'a later step is accepted once');
 select ok(public.remove_second_step(tests.uid('parent2'), 'totp'), 'one of two methods can go');
@@ -137,7 +145,7 @@ select ok(
 -- Only the functions call the helpers.
 select ok(
   not has_function_privilege('authenticated', 'public.session_strength(uuid, uuid)', 'execute')
-  and not has_function_privilege('authenticated', 'public.confirm_second_step(uuid, text, boolean, bigint)', 'execute')
+  and not has_function_privilege('authenticated', 'public.confirm_second_step(uuid, text, boolean, bigint, text)', 'execute')
   and not has_function_privilege('authenticated', 'public.remove_second_step(uuid, text)', 'execute')
   and not has_function_privilege('authenticated', 'public.end_session(uuid, uuid)', 'execute')
   and not has_function_privilege('authenticated', 'public.prune_second_steps()', 'execute'),

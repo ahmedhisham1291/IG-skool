@@ -79,6 +79,7 @@ tests on the local stack in `supabase/functions/e2e/` (CI job `e2e`), Playwright
 | A forged client address | `cf-connecting-ip`, written by Cloudflare; `x-forwarded-for` only by its last entry, only without Cloudflare | `client_address.test.ts`, `kid-sign-in.test.ts` |
 | Auth's `/otp`, `/recover`, `/verify` aimed at a kid by username; squatting a kid's address | Kid addresses are random and read only by the functions; the kid domain is closed to other addresses (W29) | `150_security_follow_up`; e2e `kid accounts: the public Auth API...` |
 | Second-step codes sent at once to beat the lock | A check slot is claimed before each check, 5 per 10 minutes (W29) | `two-step-verify.test.ts` |
+| A pending number or secret swapped while its code is checked | `confirm_second_step()` confirms only the value whose code was checked (W33, F-17) | `two-step-whatsapp.test.ts`, `150_own_second_step` |
 | Supabase MFA used to reach `aal2` | MFA is off in Auth, and `aal` is never read | e2e `abuse: Supabase MFA is off...` |
 
 The kids' sign-in was rebuilt in W27, the adults' second step in W28 (ADR 0026), and attacked in W29; all are in the rows above.
