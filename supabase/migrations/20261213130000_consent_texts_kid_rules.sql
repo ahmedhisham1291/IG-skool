@@ -130,6 +130,7 @@ drop policy "consents: parent accepts" on public.consents;
 revoke insert on public.consents from authenticated;
 
 revoke execute on function
+  public.consent_sha256(text),
   public.refuse_consent_text_change(),
   public.record_consent_text(),
   public.set_consent_hash()
