@@ -11,7 +11,7 @@
 //                                               of its own, to an existing PNG, with a short alt text
 
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,6 +26,16 @@ export const IMAGE_MAX_BYTES = 2 * 1024 * 1024;
 export const MAX_IMAGE_ALT = 200;
 export const SCALE = 2;
 const KEYWORD = 'ig-skool-source';
+
+/** A file's bytes, or null when there is no such file: one read, no separate existence check. */
+function readIfAny(path) {
+  try {
+    return readFileSync(path);
+  } catch (error) {
+    if (error?.code === 'ENOENT') return null;
+    throw error;
+  }
+}
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
@@ -132,10 +142,11 @@ export function notesProblems(notes, exists) {
 }
 
 function walk(dir, found = []) {
-  for (const name of readdirSync(dir).sort()) {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) walk(path, found);
-    else found.push(path);
+  const entries = readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) walk(path, found);
+    else if (entry.isFile()) found.push(path);
   }
   return found;
 }
@@ -151,7 +162,7 @@ function check() {
   const files = walk(CONTENT);
   for (const svgPath of diagramFiles()) {
     const pngPath = svgPath.replace(/\.svg$/, '.png');
-    const png = existsSync(pngPath) ? readFileSync(pngPath) : null;
+    const png = readIfAny(pngPath);
     for (const p of diagramProblems(readFileSync(svgPath), png))
       problems.push(`${show(svgPath)}: ${p}`);
   }
@@ -195,7 +206,7 @@ async function render(all) {
     for (const svgPath of diagramFiles()) {
       const pngPath = svgPath.replace(/\.svg$/, '.png');
       const svg = readFileSync(svgPath);
-      const old = existsSync(pngPath) ? readFileSync(pngPath) : null;
+      const old = readIfAny(pngPath);
       if (!all && diagramProblems(svg, old).length === 0) continue;
       const size = svgSize(svg.toString('utf8'));
       if (!size) throw new Error(`${show(svgPath)}: the SVG has no width and height`);
