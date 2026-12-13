@@ -100,6 +100,7 @@ async function firstImport(
     pack_hash: null,
     question_refs: refs,
     video_hash: null,
+    video_upload_id: null,
     captions_hash: null,
   };
   await deps.content.saveSource(row);

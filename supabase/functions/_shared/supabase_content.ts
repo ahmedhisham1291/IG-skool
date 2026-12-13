@@ -17,7 +17,8 @@ function check<T>(result: Result<T>, what: string): T {
   return result.data;
 }
 
-const SOURCE_COLUMNS = 'source_key, lesson_id, pack_hash, question_refs, video_hash, captions_hash';
+const SOURCE_COLUMNS =
+  'source_key, lesson_id, pack_hash, question_refs, video_hash, video_upload_id, captions_hash';
 
 export class SupabaseContentStore implements ContentStore {
   constructor(private readonly db: SupabaseClient) {}

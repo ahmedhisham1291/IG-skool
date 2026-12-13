@@ -138,3 +138,21 @@ test('a video that fails the quality bar is not uploaded and the lesson stays a 
   assert.equal(deps.project.uploads.length, 0);
   assert.equal([...deps.project.rows.values()][0].lesson_status, 'draft');
 });
+
+test('a video uploaded in the panel is kept, needs no captions and lets the lesson publish', async () => {
+  const { lessons, deps, renders } = await setup();
+  await run(lessons, deps, {});
+  const row = [...deps.project.rows.values()][0];
+  row.video = { status: 'ready', replacing: false, tracks: 0, source: 'manual' };
+  const before = renders.length;
+  const report = await run(lessons, deps, { publish: true });
+  assert.deepEqual(steps(report), ['pack=unchanged', 'video=manual(kept)', 'lesson=published_now']);
+  assert.equal(renders.length, before, 'not rendered again');
+  const replaced = await run(lessons, deps, { publish: true, replaceManual: true });
+  assert.deepEqual(steps(replaced), [
+    'pack=unchanged',
+    'video=replaced',
+    'captions=added',
+    'lesson=published',
+  ]);
+});

@@ -10,6 +10,8 @@ export interface SourceRow {
   pack_hash: string | null;
   question_refs: Record<string, string>;
   video_hash: string | null;
+  /** The Mux upload that carried the pipeline's video. */
+  video_upload_id: string | null;
   captions_hash: string | null;
 }
 

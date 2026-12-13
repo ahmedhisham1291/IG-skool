@@ -105,7 +105,7 @@ export class MockProject {
         Object.assign(r, {
           video_hash: body.video_hash,
           captions_hash: null,
-          video: { status: 'ready', replacing: false, tracks: 0 },
+          video: { status: 'ready', replacing: false, tracks: 0, source: 'pipeline' },
         });
         return { kind: 'video_done', lesson_id: r.lesson_id };
       }

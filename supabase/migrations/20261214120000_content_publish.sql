@@ -211,11 +211,12 @@ create table public.content_sources (
   pack_hash text check (pack_hash ~ '^[0-9a-f]{64}$'),
   question_refs jsonb not null default '{}'::jsonb check (jsonb_typeof(question_refs) = 'object'),
   video_hash text check (video_hash ~ '^[0-9a-f]{64}$'),
+  video_upload_id text check (char_length(video_upload_id) <= 128),
   captions_hash text check (captions_hash ~ '^[0-9a-f]{64}$'),
   updated_at timestamptz not null default now()
 );
 comment on table public.content_sources is
-  'Which content/ folder made which lesson, with the hashes of what was last imported, uploaded and captioned (W48). Written only by content-publish.';
+  'Which content/ folder made which lesson, with the hashes of what was last imported, uploaded (and the Mux upload that carried it) and captioned (W48). A lesson video whose upload is not video_upload_id was made by hand and is kept. Written only by content-publish.';
 
 create table public.content_publish_tokens (
   token_hash text primary key check (token_hash ~ '^[0-9a-f]{64}$'),

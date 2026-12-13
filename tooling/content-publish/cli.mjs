@@ -4,8 +4,11 @@
 //   pnpm content:publish <lesson-dir ...> | --all | --year 8   [--publish] [--allow-no-video]
 //                        [--plan] [--dry-run] [--no-render] [--wait-minutes 15]
 //
+//                        [--voice-api] [--replace-manual-videos]
+//
 // Environment: CONTENT_PUBLISH_URL (the project address) and CONTENT_PUBLISH_KEY (the key of this
-// run, made by the workflow), ELEVENLABS_API_KEY (optional: without it the videos have no voice).
+// run, made by the workflow), ELEVENLABS_API_KEY (used only with --voice-api, which
+// is off by default: the narration then comes from provided recordings or the video has no voice).
 // --dry-run needs none of them: a project in memory, a silent narrator, a real render.
 // --plan reads the project's state and says what a run would do, changing nothing.
 import { mkdir } from 'node:fs/promises';
@@ -41,6 +44,8 @@ const { values: opt, positionals } = parseArgs({
     'dry-run': { type: 'boolean', default: false },
     'no-render': { type: 'boolean', default: false },
     'wait-minutes': { type: 'string', default: '15' },
+    'voice-api': { type: 'boolean', default: false },
+    'replace-manual-videos': { type: 'boolean', default: false },
   },
 });
 
@@ -86,7 +91,11 @@ if (opt['dry-run']) {
     );
   project = new FunctionProject({ url, key });
   const apiKey = process.env.ELEVENLABS_API_KEY ?? '';
-  if (apiKey) {
+  if (apiKey && !opt['voice-api']) {
+    log(
+      'publish.voice api_off: narration through the ElevenLabs API is switched off (--voice-api turns it on).',
+    );
+  } else if (apiKey) {
     narrator = new ElevenLabsNarrator({ apiKey, voice: config.narration });
     narratorKind = 'elevenlabs';
     if (!opt.plan) {
@@ -125,6 +134,7 @@ const report = await run(
     plan: opt.plan,
     render: !opt['no-render'],
     waitMinutes: Number(opt['wait-minutes']),
+    replaceManual: opt['replace-manual-videos'],
   },
 );
 

@@ -102,7 +102,7 @@ insert into saved values ('pack2', jsonb_build_object(
 set local role service_role;
 insert into saved select 'sync', public.sync_lesson_pack(pg_temp.lesson(),
   (select j from saved where name = 'pack2'), (select j -> 'refs' from saved where name = 'import'));
-select throws_ok(format($$ select public.sync_lesson_pack(%L, %L, '{}') $$, tests.uid('quiz1'),
+select throws_ok(format($$ select public.sync_lesson_pack(%L, %L, '{}') $$, '20000000-0000-4000-8000-000000000005',
   (select j from saved where name = 'pack2')), 'P0002', null, 'a lesson that does not exist is refused');
 insert into public.content_sources (source_key, lesson_id, pack_hash, question_refs)
 values ('year-8/01-integers/1-1-test', pg_temp.lesson(), repeat('b', 64), (select j from saved where name = 'sync'));

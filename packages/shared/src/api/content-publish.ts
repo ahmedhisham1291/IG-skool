@@ -57,7 +57,12 @@ export const contentPublishRequest = z.discriminatedUnion('kind', [
       )
       .max(PACK_FILES_MAX),
   }),
-  z.strictObject({ kind: z.literal('video'), source_key: sourceKey }),
+  z.strictObject({
+    kind: z.literal('video'),
+    source_key: sourceKey,
+    /** A ready video uploaded in the panel is kept unless this is true. */
+    replace_manual: z.boolean().default(false),
+  }),
   z.strictObject({
     kind: z.literal('video_done'),
     source_key: sourceKey,
@@ -84,9 +89,18 @@ export const contentSourceState = z.object({
   video_hash: sha256Hex.nullable(),
   captions_hash: sha256Hex.nullable(),
   lesson_status: z.enum(['draft', 'published']),
-  /** The lesson's video: null without one. `replacing` while a newer upload is processed. */
+  /**
+   * The lesson's video: null without one. `replacing` while a newer upload is processed. `source`:
+   * `pipeline` when its upload is the one this pipeline made, `manual` when someone uploaded it in
+   * the panel (the pipeline then keeps it).
+   */
   video: z
-    .object({ status: videoStatusSchema, replacing: z.boolean(), tracks: z.number().int() })
+    .object({
+      status: videoStatusSchema,
+      replacing: z.boolean(),
+      tracks: z.number().int(),
+      source: z.enum(['pipeline', 'manual']),
+    })
     .nullable(),
 });
 export type ContentSourceState = z.infer<typeof contentSourceState>;

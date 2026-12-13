@@ -60,6 +60,12 @@ async function state(deps: PublishDeps, body: Of<'state'>): Promise<Output> {
             status: video.status,
             replacing: video.next_status !== null,
             tracks: video.text_tracks.length,
+            source:
+              row.video_upload_id !== null &&
+              (video.mux_upload_id === row.video_upload_id ||
+                video.next_upload_id === row.video_upload_id)
+                ? ('pipeline' as const)
+                : ('manual' as const),
           }
         : null,
     });
@@ -69,6 +75,13 @@ async function state(deps: PublishDeps, body: Of<'state'>): Promise<Output> {
 
 async function video(deps: PublishDeps, body: Of<'video'>): Promise<Output> {
   const row = await known(deps, body.source_key);
+  const current = await deps.video.videos.getVideo(row.lesson_id);
+  const ours =
+    row.video_upload_id !== null &&
+    (current?.mux_upload_id === row.video_upload_id ||
+      current?.next_upload_id === row.video_upload_id);
+  if (current?.status === 'ready' && !ours && !body.replace_manual)
+    throw new AppError('conflict', 'The lesson has a video uploaded in the panel; it is kept.');
   const started = await startUpload(uploadCtx(deps), deps.video, row.lesson_id);
   return {
     kind: 'video',
@@ -85,7 +98,12 @@ async function videoDone(deps: PublishDeps, body: Of<'video_done'>): Promise<Out
   if (current?.mux_upload_id !== body.upload_id && current?.next_upload_id !== body.upload_id)
     throw new AppError('conflict', "That upload is no longer the lesson's video.");
   // A new video loses its captions (mux-webhook): they are added again after it is ready.
-  await deps.content.saveSource({ ...row, video_hash: body.video_hash, captions_hash: null });
+  await deps.content.saveSource({
+    ...row,
+    video_hash: body.video_hash,
+    video_upload_id: body.upload_id,
+    captions_hash: null,
+  });
   return { kind: 'video_done', lesson_id: row.lesson_id };
 }
 

@@ -97,7 +97,8 @@ async function states(project, keys) {
 /**
  * Runs the phases. `deps`: project, narrator (null: no voice), narration (settings and kind for
  * the hash), audio (ffmpeg tools), render, judge, rendererHash, paths { cache, work, renderer },
- * log, sleep. `options`: publish, allowNoVideo, plan, waitMinutes, render (false: skip videos).
+ * log, sleep. `options`: publish, allowNoVideo, plan, waitMinutes, render (false: skip videos),
+ * replaceManual (replace a video uploaded in the panel; default: keep it).
  */
 export async function run(lessons, deps, options) {
   const { project, log } = deps;
@@ -163,10 +164,16 @@ export async function run(lessons, deps, options) {
       note(l, 'video=skipped');
       continue;
     }
+    const current = state.get(l.key)?.video;
+    if (current?.source === 'manual' && current.status === 'ready' && !options.replaceManual) {
+      wanted.set(l.key, { manual: true });
+      note(l, 'video=manual(kept)');
+      continue;
+    }
     try {
       const hash = await videoHashOf(l, deps.rendererHash, narrationKey);
       wanted.set(l.key, { hash });
-      if (state.get(l.key)?.video_hash === hash) {
+      if (state.get(l.key)?.video_hash === hash && current?.source === 'pipeline') {
         note(l, 'video=unchanged');
         continue;
       }
@@ -174,7 +181,7 @@ export async function run(lessons, deps, options) {
         note(l, 'video=would_render');
         continue;
       }
-      await produceAndUpload(l, hash, deps, note);
+      await produceAndUpload(l, hash, deps, note, options);
     } catch (e) {
       fail(l, 'video', e);
     }
@@ -191,7 +198,7 @@ export async function run(lessons, deps, options) {
     for (const l of ok()) {
       const want = wanted.get(l.key);
       const s = state.get(l.key);
-      if (!want || s?.video_hash !== want.hash) continue;
+      if (!want || want.manual || s?.video_hash !== want.hash) continue;
       if (s.video?.status !== 'ready' || s.video.replacing) {
         note(l, `captions=waiting_for_mux(${s.video?.status ?? 'none'})`);
         continue;
@@ -226,8 +233,10 @@ export async function run(lessons, deps, options) {
   for (const l of ok()) {
     const s = state.get(l.key);
     const want = wanted.get(l.key);
+    const manualDone = want?.manual && s?.video?.status === 'ready';
     const videoDone =
       !l.hasVideo ||
+      manualDone ||
       (want &&
         s?.video?.status === 'ready' &&
         !s.video.replacing &&
@@ -250,7 +259,7 @@ export async function run(lessons, deps, options) {
   return [...report.values()];
 }
 
-async function produceAndUpload(l, hash, deps, note) {
+async function produceAndUpload(l, hash, deps, note, options) {
   const { project, paths } = deps;
   const work = path.join(paths.work, l.folder);
   await mkdir(work, { recursive: true });
@@ -300,7 +309,11 @@ async function produceAndUpload(l, hash, deps, note) {
     await copyFile(file, cached);
   }
   await writeFile(path.join(paths.cache, 'renders', `${hash}.vtt`), vtt);
-  const upload = await project.call({ kind: 'video', source_key: l.key });
+  const upload = await project.call({
+    kind: 'video',
+    source_key: l.key,
+    replace_manual: Boolean(options.replaceManual),
+  });
   await project.upload(upload.upload_url, cached);
   await project.call({
     kind: 'video_done',
@@ -319,6 +332,7 @@ async function renderedCaptions(l, hash, deps) {
 }
 
 async function waitForVideos(lessons, deps, options, state) {
+  if (lessons.length === 0) return state;
   const deadline = Date.now() + (options.waitMinutes ?? 15) * 60_000;
   let current = state;
   for (;;) {

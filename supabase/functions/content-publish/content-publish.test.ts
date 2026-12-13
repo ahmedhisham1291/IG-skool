@@ -258,8 +258,21 @@ Deno.test('content-publish: the video upload, its hash and its captions', async 
   const data = contentPublishResponse.parse(state.body.data);
   assert.ok(data.kind === 'state' && data.video_enabled);
   assert.deepEqual(data.kind === 'state' && data.sources.map((s) => s.video), [
-    { status: 'ready', replacing: false, tracks: 1 },
+    { status: 'ready', replacing: false, tracks: 1, source: 'pipeline' },
   ]);
+});
+
+Deno.test('content-publish: a video uploaded in the panel is kept unless asked', async () => {
+  const w = await world();
+  const { lesson_id: lessonId } = await imported(w);
+  w.video.store.lessons.add(lessonId);
+  w.video.store.rows.set(lessonId, ready(lessonId, 'manual1', 'asset7', 'play7', 240));
+  const state = await send(w, { kind: 'state', sources: [SOURCE] });
+  assert.equal(state.body.data.sources[0].video.source, 'manual');
+  assert.equal((await send(w, { kind: 'video', source_key: SOURCE })).code, 'conflict');
+  assert.equal(w.video.mux.uploads.length, 0);
+  const forced = await send(w, { kind: 'video', source_key: SOURCE, replace_manual: true });
+  assert.equal(forced.status, 200);
 });
 
 Deno.test('content-publish: without Mux the video steps answer not_configured', async () => {

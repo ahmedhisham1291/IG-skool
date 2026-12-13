@@ -23,6 +23,11 @@ on:
         required: false
         type: boolean
         default: false
+      voice_api:
+        description: Narrate through the ElevenLabs API (spends ElevenLabs credits; off by default)
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -69,11 +74,13 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           LESSONS: ${{ inputs.lessons }}
           DRY_RUN: ${{ inputs.dry_run }}
+          VOICE_API: ${{ inputs.voice_api }}
           PUBLISH_WITHOUT_VIDEO: ${{ vars.PUBLISH_WITHOUT_VIDEO }}
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: |
           args=(--publish)
           [ "$DRY_RUN" = true ] && args+=(--plan)
+          [ "$VOICE_API" = true ] && args+=(--voice-api)
           [ "$PUBLISH_WITHOUT_VIDEO" = true ] && args+=(--allow-no-video)
           if [ -n "$LESSONS" ]; then
             read -ra chosen <<<"$LESSONS"
