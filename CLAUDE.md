@@ -1,6 +1,6 @@
 # IG Skool: rules for coding agents
 
-IG Skool (working name) is a learning app for IGCSE Mathematics: lesson videos, notes, quizzes and exams, with progress and grades for every kid. One phone app (iPhone and Android) and one web panel share a Supabase backend. Everything is in English. The app is free at launch; payment is added later.
+IG Skool (working name) is a learning app for Cambridge mathematics in Egyptian IG schools, from Year 7 to Year 12: Years 7 to 9 follow Cambridge Lower Secondary Mathematics (0862, Stages 7 to 9), Years 10 and 11 Cambridge IGCSE Mathematics (0580), and Year 12 AS and A Level. Launch starts with Years 7 to 9; the other years are added later as data. It offers lesson videos, notes, quizzes and exams, with progress and grades for every kid. One phone app (iPhone and Android) and one web panel share a Supabase backend. Everything is in English. The app is free at launch; payment is added later.
 
 Read this file first, then your work item in `docs/WORK_ITEMS.md`.
 
@@ -61,9 +61,9 @@ The aim: a feature can be added, changed or removed without touching the others,
 ## Product rules
 
 - Roles: `parent`, `kid`, `teacher`, `editor`, `admin`. A parent owns the family account and creates the kid accounts. Teachers are invited by an admin and see only the kids in their classes. An editor manages content but not people.
-- Kids have no password. A kid signs in by typing a one-time code that a parent makes for that child in the parent's account. `create-kid` makes the auth user with the internal address `kid-<32 random hex>@kids.igskool.invalid` (never derived from the username, which is not secret), which is never shown and never emailed, and with no password. A kid profile holds a username and a first name only; the username is the name shown over the video and in class lists.
+- Kids have no password. A kid signs in by typing a one-time code that a parent makes for that child in the parent's account. `create-kid` makes the auth user with the internal address `kid-<32 random hex>@kids.igskool.invalid` (never derived from the username, which is not secret), which is never shown and never emailed, and with no password. A kid profile holds a username, a first name and a school year only; the username is the name shown over the video and in class lists.
 - A kid account can be created only after the parent accepts the guardian consent text; the acceptance is stored in `consents`.
-- Content tree: subject, section, lesson. A lesson has one video, notes, one quiz and one exam. Maths is the first subject; adding a subject is data, not code.
+- Content tree: school year, subject, section, lesson. Every subject belongs to one school year (7 to 12), and a year's course is one or more subjects of that year, so what a year holds (for Year 9: Stage 9, a pre-IGCSE course, or both) is data, not code. A kid has one school year, chosen by the parent when adding the child and changeable later; the kid sees the subjects of their own year only, enforced by RLS and `can_access_lesson()`. Parents, teachers, editors and admins are not limited by year. A lesson has one video, notes, one quiz and one exam. Maths is the first subject; adding a subject or a year's course is data, not code.
 - Quiz: unlimited tries, feedback and worked solution after each answer. Exam: time limit and maximum attempts set per exam (defaults 20 minutes and 2 attempts), solutions after the last attempt or a full-marks attempt; before that the kid sees the score and which answers were wrong.
 - A lesson is completed when at least 90% of its video has been watched and its exam has been submitted once. The lesson grade is the best exam percentage.
 - Answer keys live in `question_keys` and never reach a client before the answer is submitted. Marking happens only in Edge Functions, with the engine in `packages/shared`.
@@ -97,7 +97,7 @@ The aim: a feature can be added, changed or removed without touching the others,
 - Phone app: sessions in the keychain and keystore, only publishable keys in the bundle, Android backup off, deep links validated, WebViews load bundled content only with JavaScript messages checked.
 - Markdown and LaTeX are rendered as untrusted input: HTML is stripped and KaTeX runs with `trust` off.
 - Supply chain: frozen lockfile in CI, GitHub Actions pinned to commit SHAs with least permissions, `pnpm audit` clean of high findings, no new dependency without need.
-- Personal data is kept to the minimum a feature needs, and a kid's data is a username and a first name. No third-party trackers.
+- Personal data is kept to the minimum a feature needs, and a kid's data is a username, a first name and a school year. No third-party trackers.
 - A new endpoint or table ships with abuse tests: the wrong role, another family's ids, a weak session, a repeated call and oversized input.
 
 ## Data model
@@ -105,12 +105,12 @@ The aim: a feature can be added, changed or removed without touching the others,
 Table and column names are fixed so that work items fit together. Add columns when needed; do not rename.
 
 ```
-profiles(id = auth.users.id, role, display_name, username unique, parent_id, deactivated_at, created_at)
+profiles(id = auth.users.id, role, display_name, username unique, parent_id, deactivated_at, school_year 7-12 kids only, created_at)
 consents(id, parent_id, kid_id, text_version, accepted_at)
 kid_sessions(kid_id pk, device_id, session_id, started_at)
 device_codes(id, kid_id, created_by, code_hash, expires_at, used_at, created_at)    rate_limits(key, window_start, count)
 classes(id, subject_id, name, teacher_id)            class_members(class_id, kid_id)
-subjects(id, slug, title, position, published)
+subjects(id, slug, title, position, published, school_year 7-12)
 sections(id, subject_id, title, position, published)
 lessons(id, section_id, title, summary, notes_md, position, status draft|published, published_at)
 lesson_videos(lesson_id pk, mux_upload_id, mux_asset_id, mux_playback_id, duration_s, status uploading|ready|errored)
@@ -130,7 +130,7 @@ whatsapp_steps(user_id pk, phone_e164, verified_at, pending_phone_e164, pending_
 totp_steps(user_id pk, secret_enc, confirmed_at, last_step, pending_secret_enc, pending_expires_at, updated_at)
 verified_sessions(session_id pk, user_id, method whatsapp|totp, verified_at)
 views: v_lesson_grades(kid_id, lesson_id, best_quiz_pct, best_exam_pct, completed_at), v_section_progress
-sql helpers: is_admin(), is_editor(), is_parent_of(kid), teaches_kid(kid), can_access_lesson(user, lesson), strong_session(), check_rate_limit(key, max, window_s)
+sql helpers: is_admin(), is_editor(), is_parent_of(kid), teaches_kid(kid), can_access_lesson(user, lesson), year_allows_subject|section|lesson(user, id), strong_session(), check_rate_limit(key, max, window_s)
 ```
 
 Row-level security is on for every table and denies by default. A kid reads their own rows, a parent the rows of their kids, a teacher the rows of kids in their classes, an editor the content tables, an admin everything. `question_keys` is readable by editors and admins only. `device_codes`, `rate_limits`, `whatsapp_steps`, `totp_steps` and `verified_sessions` are reached only by functions with the service role.
@@ -149,7 +149,7 @@ Every function checks the caller's role, validates input with zod, returns JSON 
 
 The full specification is `docs/DESIGN.md`. Read it before any screen or component. In short:
 
-- The look is a precise drawing instrument: navy ink on cool paper, fine lines, one brass accent, a lot of space. Elegant because nothing is extra; easy because each screen has one clear next step. Friendly without being childish: the kids are 13 to 16.
+- The look is a precise drawing instrument: navy ink on cool paper, fine lines, one brass accent, a lot of space. Elegant because nothing is extra; easy because each screen has one clear next step. Friendly without being childish: the kids are about 11 to 18.
 - Colours: ink `#0F2542`, paper `#F5F7FA`, surface `#FFFFFF`, line `#DCE2EA`, brass `#C9A35B`, sky `#3498DB`, with the deeper shades for text on light surfaces in `docs/DESIGN.md`. Components use semantic tokens, never raw hex, so that a dark theme can follow.
 - Type: Jost for titles, numbers and buttons; Inter for reading and data. Sentence case everywhere, no all-caps labels.
 - Shape: a 4-point grid, hairlines in place of shadows, radius by size (inputs and buttons 14, cards 20, sheets 28), tap targets at least 44 points.

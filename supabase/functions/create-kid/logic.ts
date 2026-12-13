@@ -43,18 +43,20 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     if (!created) throw new AppError('username_taken');
 
     try {
+      await store.updateProfile(created.id, { school_year: body.school_year });
       await store.insertConsent({
         parent_id: caller.id,
         kid_id: created.id,
         text_version: body.consent_text_version,
       });
     } catch (error) {
-      // No consent stored, so no kid either.
+      // No year or no consent stored, so no kid either.
       await auth.deleteUser(created.id);
       throw error;
     }
     await audit(store, caller, 'kid.create', 'profiles', created.id, {
       consent_text_version: body.consent_text_version,
+      school_year: body.school_year,
     });
     return { kid: { id: created.id, username: body.username, first_name: body.first_name } };
   },

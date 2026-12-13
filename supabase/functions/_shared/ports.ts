@@ -9,6 +9,15 @@ export interface Profile {
   username: string | null;
   parent_id: string | null;
   deactivated_at: string | null;
+  /** A kid's school year (adr 0030); null for everyone else. */
+  school_year?: number | null;
+}
+
+/** What a function may change in a profile. */
+export interface ProfilePatch {
+  display_name?: string;
+  role?: Role;
+  school_year?: number;
 }
 
 export interface Consent {
@@ -53,7 +62,7 @@ export interface Store {
   getProfile(id: string): Promise<Profile | null>;
   usernameExists(username: string): Promise<boolean>;
   listKids(parentId: string): Promise<Profile[]>;
-  updateProfile(id: string, patch: { display_name?: string; role?: Role }): Promise<void>;
+  updateProfile(id: string, patch: ProfilePatch): Promise<void>;
 
   insertConsent(consent: Omit<Consent, 'id' | 'accepted_at'>): Promise<void>;
 

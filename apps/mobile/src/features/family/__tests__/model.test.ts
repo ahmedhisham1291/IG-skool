@@ -98,14 +98,21 @@ describe('progress words', () => {
 
 describe('forms', () => {
   it('checks a new child against the shared rules, with no password at all', () => {
-    const ok = addKidSchema.safeParse({ firstName: ' Nour ', username: 'Nour.H' });
-    expect(ok.success && ok.data).toEqual({ firstName: 'Nour', username: 'nour.h' });
-    expect(addKidSchema.safeParse({ firstName: '1', username: 'n' }).success).toBe(false);
+    const ok = addKidSchema.safeParse({ firstName: ' Nour ', username: 'Nour.H', schoolYear: 8 });
+    expect(ok.success && ok.data).toEqual({ firstName: 'Nour', username: 'nour.h', schoolYear: 8 });
+    expect(addKidSchema.safeParse({ firstName: '1', username: 'n', schoolYear: 8 }).success).toBe(
+      false,
+    );
+    expect(addKidSchema.safeParse({ firstName: 'Nour', username: 'nour' }).success).toBe(false);
+    expect(
+      addKidSchema.safeParse({ firstName: 'Nour', username: 'nour', schoolYear: 13 }).success,
+    ).toBe(false);
   });
 
-  it('checks a renamed child', () => {
-    expect(editKidSchema.safeParse({ firstName: 'Laila' }).success).toBe(true);
-    expect(editKidSchema.safeParse({ firstName: '' }).success).toBe(false);
+  it('checks a changed child', () => {
+    expect(editKidSchema.safeParse({ firstName: 'Laila', schoolYear: 12 }).success).toBe(true);
+    expect(editKidSchema.safeParse({ firstName: '', schoolYear: 7 }).success).toBe(false);
+    expect(editKidSchema.safeParse({ firstName: 'Laila', schoolYear: 6 }).success).toBe(false);
   });
 
   it('puts a server refusal under its field', () => {

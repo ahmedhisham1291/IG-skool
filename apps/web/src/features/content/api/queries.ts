@@ -26,7 +26,7 @@ export async function listSubjects(): Promise<SubjectSummary[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from('subjects')
-    .select('id, slug, title, position, published, sections(id, lessons(id))')
+    .select('id, slug, title, school_year, position, published, sections(id, lessons(id))')
     .order('position')
     .order('created_at');
   if (error) fail(error);
@@ -34,6 +34,7 @@ export async function listSubjects(): Promise<SubjectSummary[]> {
     id: s.id,
     slug: s.slug,
     title: s.title,
+    schoolYear: s.school_year,
     published: s.published,
     sectionCount: s.sections.length,
     lessonCount: s.sections.reduce((sum, section) => sum + section.lessons.length, 0),
@@ -46,7 +47,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
   const { data, error } = await supabase
     .from('subjects')
     .select(
-      'id, slug, title, published, sections(id, title, position, published, lessons(id, title, position, status, updated_at, lesson_videos(status)))',
+      'id, slug, title, school_year, published, sections(id, title, position, published, lessons(id, title, position, status, updated_at, lesson_videos(status)))',
     )
     .eq('id', id)
     .maybeSingle();
@@ -69,6 +70,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
     id: data.id,
     slug: data.slug,
     title: data.title,
+    schoolYear: data.school_year,
     published: data.published,
     sections,
   };

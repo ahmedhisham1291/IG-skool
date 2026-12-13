@@ -1,4 +1,4 @@
-// The second step of adding a child: first name and username. Kids have no password: they
+// The second step of adding a child: first name, username and school year. Kids have no password: they
 // sign in with a code from the parent's app (adr 0025).
 import { useEffect } from 'react';
 import { Controller } from 'react-hook-form';
@@ -8,6 +8,7 @@ import { strings } from '@/strings';
 import { Button, Input, Notice, Screen, space } from '@/ui';
 import { addKidSchema, type AddKidValues } from '../model/schemas';
 import type { KidField } from '../model/errors';
+import { SchoolYearPicker } from './SchoolYearPicker';
 
 const words = strings.family.form;
 
@@ -29,6 +30,7 @@ export function KidDetailsStep(props: KidDetailsStepProps) {
     {
       firstName: props.initial?.firstName ?? '',
       username: props.initial?.username ?? '',
+      schoolYear: props.initial?.schoolYear,
     },
     props.validateOnMount,
   );
@@ -83,8 +85,18 @@ export function KidDetailsStep(props: KidDetailsStepProps) {
               autoCorrect={false}
               autoComplete="off"
               textContentType="none"
-              returnKeyType="go"
-              onSubmitEditing={submit}
+              returnKeyType="done"
+            />
+          )}
+        />
+        <Controller
+          control={form.control}
+          name="schoolYear"
+          render={({ field }) => (
+            <SchoolYearPicker
+              value={field.value}
+              onChange={field.onChange}
+              error={errors.schoolYear?.message}
             />
           )}
         />

@@ -6,7 +6,7 @@ Read this before building any screen or component. It applies to the phone app a
 
 A precise drawing instrument. Mathematics is done with ink, paper, a ruler and a compass, and the app looks like those tools: navy ink on cool paper, fine lines, one brass accent, a lot of space. It is elegant because nothing is extra, and easy because every screen has one clear next step.
 
-The users are students of 13 to 16 and the parents who choose a premium service for them. Friendly, never childish. Confident, never loud.
+The users are students of about 11 to 18 (Year 7 to Year 12) and the parents who choose a premium service for them. Friendly, never childish. Confident, never loud.
 
 ## Colour
 

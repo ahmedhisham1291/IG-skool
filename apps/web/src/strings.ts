@@ -5,7 +5,7 @@ export const strings = {
   appName: 'IG Skool',
   meta: {
     title: 'IG Skool',
-    description: 'IGCSE Mathematics lessons, quizzes and exams.',
+    description: 'Cambridge maths from Year 7 to Year 12: lessons, quizzes and exams.',
   },
   errors: {
     bad_request: 'Something in the form is not right. Check it and try again.',
@@ -279,8 +279,8 @@ export const strings = {
       sections: (n: number) => `${n} ${n === 1 ? 'section' : 'sections'}`,
       lessons: (n: number) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`,
       /** "3 sections and 6 lessons, at /mathematics". */
-      subjectLine: (sections: string, lessons: string, slug: string) =>
-        `${sections} and ${lessons}, at /${slug}`,
+      subjectLine: (year: string, sections: string, lessons: string, slug: string) =>
+        `${year}: ${sections} and ${lessons}, at /${slug}`,
     },
     subjects: {
       add: 'Add subject',
@@ -328,6 +328,12 @@ export const strings = {
       slug: 'Web address',
       slugHint: 'Lowercase letters, numbers and hyphens, such as mathematics.',
       slugInvalid: 'Use lowercase letters, numbers and single hyphens only.',
+      schoolYear: 'School year',
+      schoolYearHint:
+        'Only kids in this year see the subject. Teachers and parents see every year.',
+      schoolYearInvalid: 'Choose a school year from Year 7 to Year 12.',
+      chooseYear: 'Choose a year',
+      year: (year: number) => `Year ${year}`,
       summary: 'Summary',
       summaryHint: 'One or two sentences students see under the title.',
       summaryLong: 'Keep the summary under 500 characters.',

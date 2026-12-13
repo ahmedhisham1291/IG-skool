@@ -50,8 +50,24 @@ function actionsMock() {
 const wrap = (node: React.ReactNode) => render(<ToastProvider>{node}</ToastProvider>);
 
 const subjects: SubjectSummary[] = [
-  { id: id(1), slug: 'maths', title: 'Maths', published: true, sectionCount: 1, lessonCount: 2 },
-  { id: id(2), slug: 'stats', title: 'Stats', published: false, sectionCount: 0, lessonCount: 0 },
+  {
+    id: id(1),
+    slug: 'maths',
+    title: 'Maths',
+    schoolYear: 7,
+    published: true,
+    sectionCount: 1,
+    lessonCount: 2,
+  },
+  {
+    id: id(2),
+    slug: 'stats',
+    title: 'Stats',
+    schoolYear: 8,
+    published: false,
+    sectionCount: 0,
+    lessonCount: 0,
+  },
 ];
 
 const titlesIn = (list: HTMLElement) =>
@@ -69,11 +85,18 @@ describe('SubjectsScreen', () => {
       target: { value: 'Further Mathematics' },
     });
     fireEvent.click(within(dialog).getByRole('button', { name: t.subjects.add }));
+    expect(await within(dialog).findByText(t.forms.schoolYearInvalid)).toBeTruthy();
+    expect(actions.create).not.toHaveBeenCalled();
+    fireEvent.change(within(dialog).getByLabelText(t.forms.schoolYear), {
+      target: { value: '12' },
+    });
+    fireEvent.click(within(dialog).getByRole('button', { name: t.subjects.add }));
     await waitFor(() =>
       expect(actions.create).toHaveBeenCalledWith({
         kind: 'subject',
         title: 'Further Mathematics',
         slug: 'further-mathematics',
+        schoolYear: 12,
       }),
     );
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
@@ -121,6 +144,7 @@ describe('SubjectsScreen', () => {
 const tree: SubjectTree = {
   id: id(1),
   slug: 'maths',
+  schoolYear: 7,
   title: 'Maths',
   published: true,
   sections: [

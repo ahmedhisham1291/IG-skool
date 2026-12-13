@@ -66,7 +66,7 @@ export const strings = {
   },
   auth: {
     welcome: {
-      tagline: 'IGCSE Mathematics, one lesson at a time.',
+      tagline: 'Cambridge maths from Year 7 to Year 12, one lesson at a time.',
       points: [
         'Short lessons with worked examples',
         'Quizzes with a solution after every answer',
@@ -540,7 +540,7 @@ export const strings = {
       title: 'Before you add a child',
       subtitle: 'Please read this once. It explains what we keep and why.',
       points: [
-        'We keep your child’s first name and a username you choose. No email, phone number, photo or birthday.',
+        'We keep your child’s first name, a username you choose and their school year. No email, phone number, photo or birthday.',
         'We keep their lesson progress, answers and grades so you, and teachers of their classes, can follow them.',
         'Your child has no password. They sign in with a one-time code that you show in your app, and one device at a time.',
         'There is no advertising and no tracking. You can remove your child, or the whole family, at any time.',
@@ -556,13 +556,18 @@ export const strings = {
       firstNameHint: 'Shown to your child and their teachers.',
       username: 'Username',
       usernameHint: '3 to 30 lowercase letters, digits, dots or underscores.',
+      schoolYear: 'School year',
+      schoolYearHint:
+        'Your child sees the lessons of this year. Years 7 to 9: Cambridge Lower Secondary. Years 10 and 11: IGCSE. Year 12: AS and A Level.',
+      year: (year: number) => `Year ${year}`,
       add: 'Add child',
-      editTitle: 'Edit name',
+      editTitle: 'Edit details',
       save: 'Save changes',
       saved: 'Saved',
       added: (name: string) => `${name} is added`,
       validation: {
         firstName: 'Enter a first name: letters only, up to 40.',
+        schoolYear: 'Choose your child’s school year.',
         username:
           'Use 3 to 30 lowercase letters, digits, dots or underscores, starting with a letter or digit.',
       },
@@ -579,7 +584,7 @@ export const strings = {
       attempts: 'Attempts',
       files: 'Files',
       manage: 'Manage',
-      edit: 'Edit name',
+      edit: 'Edit details',
       remove: (name: string) => `Remove ${name}`,
       removeTitle: (name: string) => `Remove ${name}?`,
       removeBody: 'Their sign-in, progress and grades are deleted for good. This cannot be undone.',

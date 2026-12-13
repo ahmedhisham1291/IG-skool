@@ -1256,6 +1256,7 @@ export type Database = {
           id: string;
           parent_id: string | null;
           role: Database['public']['Enums']['app_role'];
+          school_year: number | null;
           updated_at: string;
           username: string | null;
         };
@@ -1267,6 +1268,7 @@ export type Database = {
           id: string;
           parent_id?: string | null;
           role?: Database['public']['Enums']['app_role'];
+          school_year?: number | null;
           updated_at?: string;
           username?: string | null;
         };
@@ -1277,6 +1279,7 @@ export type Database = {
           id?: string;
           parent_id?: string | null;
           role?: Database['public']['Enums']['app_role'];
+          school_year?: number | null;
           updated_at?: string;
           username?: string | null;
         };
@@ -1612,6 +1615,7 @@ export type Database = {
           id: string;
           position: number;
           published: boolean;
+          school_year: number;
           slug: string;
           title: string;
           updated_at: string;
@@ -1622,6 +1626,7 @@ export type Database = {
           id?: string;
           position?: number;
           published?: boolean;
+          school_year?: number;
           slug: string;
           title: string;
           updated_at?: string;
@@ -1631,6 +1636,7 @@ export type Database = {
           id?: string;
           position?: number;
           published?: boolean;
+          school_year?: number;
           slug?: string;
           title?: string;
           updated_at?: string;
@@ -2623,6 +2629,9 @@ export type Database = {
           parent_id: string;
         }[];
       };
+      year_allows_lesson: { Args: { lesson: string; user: string }; Returns: boolean };
+      year_allows_section: { Args: { section: string; user: string }; Returns: boolean };
+      year_allows_subject: { Args: { subject: string; user: string }; Returns: boolean };
     };
     Enums: {
       app_role: 'parent' | 'kid' | 'teacher' | 'editor' | 'admin';

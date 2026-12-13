@@ -6,6 +6,7 @@ import { MAX_KIDS, spec } from './logic.ts';
 const body = {
   first_name: 'Sara',
   username: 'Sara_K',
+  school_year: 8,
   consent_text_version: 'v1',
 };
 
@@ -40,6 +41,7 @@ Deno.test('create-kid: makes the kid, links it to the parent and stores the cons
   const profile = env.world.profiles.get(kid.id);
   assert.equal(profile?.role, 'kid');
   assert.equal(profile?.parent_id, IDS.parent1);
+  assert.equal(profile?.school_year, 8);
   assert.deepEqual(
     env.world.consents.map((c) => [c.parent_id, c.kid_id, c.text_version]),
     [[IDS.parent1, kid.id, 'v1']],
@@ -57,6 +59,15 @@ Deno.test('create-kid: needs the consent', async () => {
     consent_text_version: undefined,
   });
   assert.equal(missing.body.error?.code, 'bad_request');
+  assert.equal(env.world.profiles.size, 8);
+});
+
+Deno.test('create-kid: needs a school year from 7 to 12', async () => {
+  const env = setup();
+  for (const school_year of [undefined, 6, 13, 9.5, '9']) {
+    const res = await call(spec, env, 'parent1:aal2', { ...body, school_year });
+    assert.equal(res.body.error?.code, 'bad_request');
+  }
   assert.equal(env.world.profiles.size, 8);
 });
 

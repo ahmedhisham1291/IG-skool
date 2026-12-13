@@ -20,6 +20,7 @@ import type {
   KidSignInRecord,
   NewAuthUser,
   Profile,
+  ProfilePatch,
   SessionStrength,
   Store,
   TokenClaims,
@@ -158,7 +159,7 @@ export class FakeWorld implements Store, AuthAdmin {
       [...this.profiles.values()].filter((p) => p.role === 'kid' && p.parent_id === parentId),
     );
   }
-  updateProfile(id: string, patch: { display_name?: string; role?: Role }) {
+  updateProfile(id: string, patch: ProfilePatch) {
     const p = this.profiles.get(id);
     if (p) this.profiles.set(id, { ...p, ...patch });
     return Promise.resolve();

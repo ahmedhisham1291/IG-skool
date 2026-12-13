@@ -77,7 +77,9 @@ function SubjectsScreen({ subjects, actions }: SubjectsScreenProps) {
                   >
                     {subject.title}
                   </Link>
-                  <span className="truncate text-text-muted type-caption">/{subject.slug}</span>
+                  <span className="truncate text-text-muted type-caption">
+                    {t.forms.year(subject.schoolYear)}, /{subject.slug}
+                  </span>
                 </div>
                 <span className="hidden text-text-muted tabular-nums type-table sm:block">
                   {t.counts.sections(subject.sectionCount)}, {t.counts.lessons(subject.lessonCount)}
@@ -117,8 +119,8 @@ function SubjectsScreen({ subjects, actions }: SubjectsScreenProps) {
         description={t.dialogs.createSubjectBody}
         submitLabel={t.subjects.add}
         pending={create.pending}
-        onSubmit={async ({ title, slug }: TitleValues) =>
-          (await create.run({ kind: 'subject', title, slug: slug ?? '' }))?.ok ?? false
+        onSubmit={async ({ title, slug, schoolYear }: TitleValues) =>
+          (await create.run({ kind: 'subject', title, slug: slug ?? '', schoolYear }))?.ok ?? false
         }
       />
       <TitleDialog
@@ -130,10 +132,14 @@ function SubjectsScreen({ subjects, actions }: SubjectsScreenProps) {
         pending={rename.pending}
         initial={
           dialog?.type === 'edit'
-            ? { title: dialog.subject.title, slug: dialog.subject.slug }
+            ? {
+                title: dialog.subject.title,
+                slug: dialog.subject.slug,
+                schoolYear: dialog.subject.schoolYear,
+              }
             : undefined
         }
-        onSubmit={async ({ title, slug }) =>
+        onSubmit={async ({ title, slug, schoolYear }) =>
           dialog?.type === 'edit'
             ? ((
                 await rename.run({
@@ -141,6 +147,7 @@ function SubjectsScreen({ subjects, actions }: SubjectsScreenProps) {
                   id: dialog.subject.id,
                   title,
                   slug: slug ?? '',
+                  schoolYear,
                 })
               )?.ok ?? false)
             : false

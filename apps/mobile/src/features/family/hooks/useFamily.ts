@@ -1,7 +1,7 @@
 // Reads of the family feature as TanStack queries.
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { familyKeys } from '../api/keys';
-import { fetchKidDevice, fetchKids } from '../api/kids';
+import { fetchKidDevice, fetchKidSchoolYear, fetchKids } from '../api/kids';
 import {
   ATTEMPTS_PAGE,
   fetchAttempts,
@@ -19,6 +19,13 @@ export function useKid(kidId: string) {
   const kids = useKids();
   const kid = kids.data?.find((row) => row.kid_id === kidId);
   return { ...kids, kid, missing: kids.data !== undefined && kid === undefined };
+}
+
+export function useKidSchoolYear(kidId: string) {
+  return useQuery({
+    queryKey: familyKeys.schoolYear(kidId),
+    queryFn: () => fetchKidSchoolYear(kidId),
+  });
 }
 
 export function useKidSections(kidId: string) {

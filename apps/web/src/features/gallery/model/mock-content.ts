@@ -10,6 +10,7 @@ export const mockSubjects: SubjectSummary[] = [
   {
     id: id(1),
     slug: 'mathematics',
+    schoolYear: 7,
     title: 'Mathematics',
     published: true,
     sectionCount: 6,
@@ -18,6 +19,7 @@ export const mockSubjects: SubjectSummary[] = [
   {
     id: id(2),
     slug: 'additional-mathematics',
+    schoolYear: 10,
     title: 'Additional Mathematics',
     published: false,
     sectionCount: 2,
@@ -26,6 +28,7 @@ export const mockSubjects: SubjectSummary[] = [
   {
     id: id(3),
     slug: 'statistics',
+    schoolYear: 12,
     title: 'Statistics',
     published: false,
     sectionCount: 0,
@@ -36,6 +39,7 @@ export const mockSubjects: SubjectSummary[] = [
 export const mockSubjectTree: SubjectTree = {
   id: id(1),
   slug: 'mathematics',
+  schoolYear: 7,
   title: 'Mathematics',
   published: true,
   sections: [

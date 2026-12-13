@@ -58,7 +58,7 @@ export async function createContent(input: CreateInput): Promise<ContentResult<{
     const position = nextPosition((data ?? []).map((row) => row.position));
     result = await supabase
       .from('subjects')
-      .insert({ title: value.title, slug: value.slug, position })
+      .insert({ title: value.title, slug: value.slug, school_year: value.schoolYear, position })
       .select('id')
       .single();
   } else {
@@ -83,7 +83,7 @@ export async function createContent(input: CreateInput): Promise<ContentResult<{
   return done({ id: result.data.id });
 }
 
-/** Rename a section, or change a subject's title and web address. */
+/** Rename a section, or change a subject's title, web address and school year. */
 export async function renameContent(input: RenameInput): Promise<ContentResult> {
   const parsed = renameSchema.safeParse(input);
   if (!parsed.success) return failed('bad_request');
@@ -95,7 +95,7 @@ export async function renameContent(input: RenameInput): Promise<ContentResult> 
     value.kind === 'subject'
       ? await session.supabase
           .from('subjects')
-          .update({ title: value.title, slug: value.slug })
+          .update({ title: value.title, slug: value.slug, school_year: value.schoolYear })
           .eq('id', value.id)
           .select('id')
       : await session.supabase
