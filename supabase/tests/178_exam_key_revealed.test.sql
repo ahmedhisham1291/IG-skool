@@ -45,10 +45,13 @@ select throws_ok(
      where assessment_id = '40000000-0000-4000-8000-0000000000c1' $$,
   'IG001', null, 'swapping a question in for one never seen is refused too');
 
--- Questions shared before any attempt stay live; later edits of either exam still save.
+-- Questions that two live exams shared before W40 stay live, and later edits of either exam
+-- still save. Such rows predate the check, so they are written here with it switched off.
+alter table public.assessment_questions disable trigger assessment_questions_key_revealed;
 insert into public.assessment_questions (assessment_id, question_id, position, marks) values
   ('40000000-0000-4000-8000-0000000000c1', '40000000-0000-4000-8000-000000000004', 2, 5),
   (tests.uid('exam1'), '40000000-0000-4000-8000-000000000004', 2, 5);
+alter table public.assessment_questions enable trigger assessment_questions_key_revealed;
 insert into public.attempts (assessment_id, kid_id, status, submitted_at, score, max_score)
 values ('40000000-0000-4000-8000-0000000000c1', tests.uid('kid1'), 'submitted', now(), 5, 10);
 select tests.authenticate_as(tests.uid('editor'));
