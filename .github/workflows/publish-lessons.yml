@@ -42,11 +42,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
         with:
           version: 3.5.0
       # The renderer drives the runner's own Google Chrome; ffmpeg comes from Ubuntu 24.04.
@@ -57,7 +57,7 @@ jobs:
       # Narration clips and renders, by content hash: an unchanged scene is never synthesised (or
       # charged) twice, an unchanged video never rendered twice.
       - name: Restore the narration and render cache
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/content-publish
           key: content-publish-${{ github.run_id }}
@@ -100,7 +100,7 @@ jobs:
         run: bash scripts/content/publish-run.sh close
       - name: Save the narration and render cache
         if: always()
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/content-publish
           key: content-publish-${{ github.run_id }}
