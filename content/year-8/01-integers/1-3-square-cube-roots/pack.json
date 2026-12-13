@@ -1,0 +1,596 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Square roots and cube roots",
+    "summary": "Square and cube positive and negative numbers, find square roots ($\\pm$ and $\\sqrt{\\ }$) and cube roots, estimate roots, and use roots in the order of operations.",
+    "notes_md": "## Getting started\n\nTry these before you read on.\n\n1. Work out $7^2$ and $3^3$.\n2. Work out $-4 \\times -4$ and $-2 \\times -2 \\times -2$.\n3. Which of these are square numbers: $18$, $36$, $50$, $81$?\n4. Work out $2 + 3 \\times 4$.\n\n**Answers**\n\n1. $7^2 = 49$ and $3^3 = 27$.\n2. $-4 \\times -4 = 16$ and $-2 \\times -2 \\times -2 = -8$.\n3. $36$ ($6^2$) and $81$ ($9^2$).\n4. $2 + 12 = 14$ (multiply before you add).\n\n## Key words\n\n- **Square** — a number times itself, written $n^2$.\n- **Square number** — the square of a whole number,\n  such as $1, 4, 9, 16, 25$.\n- **Square root** — a number that squares to give the number\n  you started with.\n- **Principal square root** — the positive square root,\n  written $\\sqrt{\\ }$.\n- **Cube** — a number used three times in a product, $n^3$.\n- **Cube root** — the number that cubes to give the number,\n  written $\\sqrt[3]{\\ }$.\n- **Real number** — any number on the number line.\n- **Consecutive integers** — whole numbers next to each other,\n  such as $6$ and $7$.\n\n## The idea\n\n### Squares of positive and negative numbers\n\nA square of tiles with $5$ tiles on each side has $5^2 = 25$ tiles.\n\n![A 5 by 5 square of tiles. Each side is labelled 5, the total is labelled 5 squared equals 25, and the side is labelled as the square root of 25 equals 5.](diagrams/square-tiles.svg)\n\nSquaring a negative number also gives a positive answer,\nbecause negative times negative is positive:\n\n$$(-5)^2 = -5 \\times -5 = 25$$\n\nSo $5$ and $-5$ both square to $25$.\n\n### Two square roots, one symbol\n\nEvery positive number has **two** square roots:\none positive and one negative.\n\nThe square roots of $25$ are $5$ and $-5$.\nWe can write them together as $\\pm 5$ (\"plus or minus five\").\n\nThe symbol $\\sqrt{\\ }$ always means the **positive** root only:\n\n$$\\sqrt{25} = 5 \\qquad -\\sqrt{25} = -5$$\n\nSo when you solve $x^2 = 25$, write $x = \\pm 5$.\nWhen you work out $\\sqrt{25}$, write $5$.\n\n![A number line from minus 6 to 6. Arrows from minus 5 and from 5 both point up to a box labelled 25, showing that both numbers square to 25.](diagrams/two-square-roots.svg)\n\nZero has just one square root: $\\sqrt{0} = 0$.\n\n### Why a negative number has no real square root\n\nTry to find $\\sqrt{-25}$.\n\n- A positive number squared is positive: $5^2 = 25$.\n- A negative number squared is positive: $(-5)^2 = 25$.\n- Zero squared is $0$.\n\nNo number on the number line squares to give $-25$.\nSo $-25$ has **no real square root**.\n\n### Cubes and cube roots\n\nCubing keeps the sign:\n\n$$2^3 = 8 \\qquad (-2)^3 = -2 \\times -2 \\times -2 = -8$$\n\nTwo negatives make a positive, and the third makes it negative again.\n\nThat means every number has exactly **one** cube root,\nand it has the same sign as the number:\n\n$$\\sqrt[3]{8} = 2 \\qquad \\sqrt[3]{-8} = -2$$\n\n![Two matching number lines. The top line shows the numbers minus 3 to 3. The bottom line shows their cubes minus 27, minus 8, minus 1, 0, 1, 8 and 27, with arrows joining each number to its cube.](diagrams/cubes-number-line.svg)\n\nLearn the first few cubes: $1, 8, 27, 64, 125$, and $1000$.\n\n### Estimating a root\n\n$40$ is not a square number, so $\\sqrt{40}$ is not a whole number.\nFind the square numbers either side of it:\n\n$$36 < 40 < 49 \\quad\\text{so}\\quad 6 < \\sqrt{40} < 7$$\n\n$40$ is much nearer $36$ than $49$, so $\\sqrt{40}$ is a little\nmore than $6$ (it is about $6.3$).\n\n![A number line of squares from 36 to 49 above a number line of roots from 6 to 7. The value 40 is marked on the top line and its square root, about 6.3, on the bottom line.](diagrams/estimate-root.svg)\n\nCube roots work the same way: $27 < 50 < 64$,\nso $3 < \\sqrt[3]{50} < 4$.\n\n### Roots in the order of operations\n\nA root sign works like a bracket: everything under the bar\nis worked out **first**.\n\n$$\\sqrt{16 + 9} = \\sqrt{25} = 5$$\n$$\\sqrt{16} + 9 = 4 + 9 = 13$$\n\nRoots and powers come before multiplying, dividing,\nadding and subtracting.\n\nWatch the minus sign: $-3^2$ means $-(3^2) = -9$,\nbut $(-3)^2 = 9$.\n\n## Worked examples\n\n### Example 1\n\n**Question:** Work out $(-8)^2$ and $-8^2$.\n\n**Method:** In $(-8)^2$ the bracket says square $-8$:\n$-8 \\times -8 = 64$.\nIn $-8^2$ only the $8$ is squared, then the minus is applied:\n$-(8 \\times 8) = -64$.\n\n**Answer:** $(-8)^2 = 64$ and $-8^2 = -64$.\n\n### Example 2\n\n**Question:** Find $\\sqrt[3]{-64}$ and solve $x^2 = 64$.\n\n**Method:** $4^3 = 64$, so $(-4)^3 = -64$. The cube root of\na negative number is negative: $\\sqrt[3]{-64} = -4$.\nFor $x^2 = 64$, both $8^2$ and $(-8)^2$ equal $64$.\n\n**Answer:** $\\sqrt[3]{-64} = -4$, and $x = \\pm 8$.\n\n### Example 3\n\n**Question:** Between which two consecutive whole numbers\ndoes $\\sqrt{75}$ lie? Which one is it nearer?\n\n**Method:** The square numbers either side of $75$ are\n$64 = 8^2$ and $81 = 9^2$. So $8 < \\sqrt{75} < 9$.\n$75$ is $6$ away from $81$ and $11$ away from $64$.\n\n**Answer:** Between $8$ and $9$, nearer to $9$\n(it is about $8.7$).\n\n### Example 4\n\n**Question:** Work out $\\sqrt{100 - 36} + 2 \\times \\sqrt[3]{-27}$.\n\n**Method:**\nUnder the root first: $100 - 36 = 64$, and $\\sqrt{64} = 8$.\nNext the cube root: $\\sqrt[3]{-27} = -3$.\nMultiply: $2 \\times -3 = -6$.\nAdd: $8 + (-6) = 2$.\n\n**Answer:** $2$\n\n### Example 5\n\n**Question:** A square garden in New Cairo has an area of\n$196$ m$^2$. Fencing costs $85$ pounds a metre.\nHow much does it cost to fence all four sides?\n\n**Method:**\nSide length $= \\sqrt{196} = 14$ m (a length is positive,\nso we use the positive root).\nPerimeter $= 4 \\times 14 = 56$ m.\nCost $= 56 \\times 85 = 4760$ pounds.\n\n**Answer:** $4760$ pounds.\n\n## Common mistakes\n\n1. **Writing $\\sqrt{49} = \\pm 7$.**\n   The sign $\\sqrt{\\ }$ means the positive root only, so $\\sqrt{49} = 7$.\n   Use $\\pm$ when you solve $x^2 = 49$.\n2. **Writing $-6^2 = 36$.**\n   Without a bracket only the $6$ is squared: $-6^2 = -36$.\n   Only $(-6)^2 = 36$.\n3. **Saying $\\sqrt{-16} = -4$.**\n   $(-4)^2 = 16$, not $-16$. No real number squares to a negative,\n   so $\\sqrt{-16}$ has no real value.\n4. **Saying a negative number has no cube root.**\n   $(-3)^3 = -27$, so $\\sqrt[3]{-27} = -3$. Cube roots of\n   negative numbers exist and are negative.\n5. **Splitting a root over a sum:** $\\sqrt{9 + 16} = 3 + 4 = 7$.\n   Work under the root first: $\\sqrt{25} = 5$.\n\n## Check yourself\n\n1. Work out $\\sqrt[3]{-125}$.\n2. Solve $x^2 = 121$.\n3. Between which two consecutive whole numbers is $\\sqrt{30}$?\n\n**Answers**\n\n1. $-5$, because $(-5)^3 = -125$.\n2. $x = \\pm 11$.\n3. Between $5$ and $6$, because $25 < 30 < 36$.\n\n## Summary\n\n- Squaring a positive or a negative number gives a positive answer.\n- A positive number has two square roots, written $\\pm$;\n  zero has one, $0$.\n- $\\sqrt{\\ }$ means the positive (principal) root: $\\sqrt{36} = 6$.\n- A negative number has no real square root.\n- Cubing keeps the sign, so $\\sqrt[3]{-8} = -2$.\n- Every number has exactly one cube root.\n- To estimate a root, find the square (or cube) numbers either side.\n- Work out what is under a root first; roots and powers\n  come before $\\times$, $\\div$, $+$ and $-$.\n"
+  },
+  "questions": [
+    {
+      "ref": "sq-neg-6",
+      "type": "numeric",
+      "stem_md": "Work out $(-6)^2$.",
+      "answer_key": {
+        "value": 36
+      },
+      "solution_md": "$(-6)^2 = -6 \\times -6 = 36$. Negative times negative is positive.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["squares", "level-1"]
+    },
+    {
+      "ref": "sqrt-144",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt{144}$.",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "$12 \\times 12 = 144$, and $\\sqrt{\\ }$ means the positive root, so $\\sqrt{144} = 12$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "squares", "level-1"]
+    },
+    {
+      "ref": "roots-of-64",
+      "type": "exact",
+      "stem_md": "Write down both square roots of $64$.",
+      "answer_key": {
+        "accepted": ["±8", "8, -8", "-8, 8", "8 and -8", "-8 and 8", "8 or -8", "-8 or 8", "x = ±8"]
+      },
+      "solution_md": "$8^2 = 64$ and $(-8)^2 = 64$, so the square roots are $8$ and $-8$, written $\\pm 8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "squares", "level-1"]
+    },
+    {
+      "ref": "cube-neg-4",
+      "type": "numeric",
+      "stem_md": "Work out $(-4)^3$.",
+      "answer_key": {
+        "value": -64
+      },
+      "solution_md": "$(-4)^3 = -4 \\times -4 \\times -4$. First $-4 \\times -4 = 16$, then $16 \\times -4 = -64$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["cubes", "level-1"]
+    },
+    {
+      "ref": "cbrt-neg-125",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt[3]{-125}$.",
+      "answer_key": {
+        "value": -5
+      },
+      "solution_md": "$5^3 = 125$, so $(-5)^3 = -125$. The cube root of a negative number is negative: $\\sqrt[3]{-125} = -5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "cubes", "level-1"]
+    },
+    {
+      "ref": "cbrt-1000",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt[3]{1000}$.",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "$10 \\times 10 \\times 10 = 1000$, so $\\sqrt[3]{1000} = 10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "cubes", "level-1"]
+    },
+    {
+      "ref": "no-real-root",
+      "type": "mcq",
+      "stem_md": "Which of these numbers has **no** real square root?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-36$"
+        },
+        {
+          "id": "d",
+          "text_md": "$36$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Any real number squared is $0$ or positive, so no real number squares to $-36$. $\\sqrt{0} = 0$, $\\sqrt{1} = 1$ and $\\sqrt{36} = 6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "squares", "level-1"]
+    },
+    {
+      "ref": "sqrt-196",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt{196}$.",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "$14^2 = 196$ (because $14 \\times 14 = 140 + 56 = 196$), so $\\sqrt{196} = 14$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "squares", "level-1"]
+    },
+    {
+      "ref": "between-50",
+      "type": "mcq",
+      "stem_md": "Between which two consecutive whole numbers does $\\sqrt{50}$ lie?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$ and $6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$ and $7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7$ and $8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$24$ and $26$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$49 = 7^2$ and $64 = 8^2$. Since $49 < 50 < 64$, $7 < \\sqrt{50} < 8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "estimation", "level-1"]
+    },
+    {
+      "ref": "cube-neg-1",
+      "type": "numeric",
+      "stem_md": "Work out $(-1)^3 + 1^3$.",
+      "answer_key": {
+        "value": 0
+      },
+      "solution_md": "$(-1)^3 = -1 \\times -1 \\times -1 = -1$ and $1^3 = 1$. So $-1 + 1 = 0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["cubes", "level-1"]
+    },
+    {
+      "ref": "sq-plus-cube",
+      "type": "numeric",
+      "stem_md": "Work out $(-3)^2 + (-2)^3$.",
+      "answer_key": {
+        "value": 1
+      },
+      "solution_md": "$(-3)^2 = 9$ and $(-2)^3 = -8$. So $9 + (-8) = 1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["squares", "cubes", "level-1"]
+    },
+    {
+      "ref": "cbrt-27",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt[3]{27} - \\sqrt{25}$.",
+      "answer_key": {
+        "value": -2
+      },
+      "solution_md": "$\\sqrt[3]{27} = 3$ and $\\sqrt{25} = 5$. So $3 - 5 = -2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "level-1"]
+    },
+    {
+      "ref": "minus-7-sq",
+      "type": "numeric",
+      "stem_md": "Work out $-7^2$.",
+      "answer_key": {
+        "value": -49
+      },
+      "solution_md": "There is no bracket, so only the $7$ is squared: $-7^2 = -(7 \\times 7) = -49$. Compare $(-7)^2 = 49$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["squares", "order of operations", "level-2"]
+    },
+    {
+      "ref": "root-of-sum",
+      "type": "mcq",
+      "stem_md": "Which is the value of $\\sqrt{16 + 9}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$13$"
+        },
+        {
+          "id": "d",
+          "text_md": "$25$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Work out under the root first: $16 + 9 = 25$, then $\\sqrt{25} = 5$. $7$ comes from $\\sqrt{16} + \\sqrt{9}$, which is a different calculation.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "order of operations", "level-2"]
+    },
+    {
+      "ref": "root-then-add",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt{16} + 9$.",
+      "answer_key": {
+        "value": 13
+      },
+      "solution_md": "The root covers only the $16$: $\\sqrt{16} = 4$, then $4 + 9 = 13$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "order of operations", "level-2"]
+    },
+    {
+      "ref": "root-of-diff",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt{100 - 36}$.",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "Under the root first: $100 - 36 = 64$. Then $\\sqrt{64} = 8$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "order of operations", "level-2"]
+    },
+    {
+      "ref": "two-cbrt-plus",
+      "type": "numeric",
+      "stem_md": "Work out $2 \\times \\sqrt[3]{-8} + 5$.",
+      "answer_key": {
+        "value": 1
+      },
+      "solution_md": "$\\sqrt[3]{-8} = -2$. Then $2 \\times -2 = -4$, and $-4 + 5 = 1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "cubes", "order of operations", "level-2"]
+    },
+    {
+      "ref": "cbrt-then-square",
+      "type": "numeric",
+      "stem_md": "Work out $\\left(\\sqrt[3]{-64}\\right)^2$.",
+      "answer_key": {
+        "value": 16
+      },
+      "solution_md": "Inside the bracket first: $\\sqrt[3]{-64} = -4$. Then $(-4)^2 = 16$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "cubes", "order of operations", "level-2"]
+    },
+    {
+      "ref": "between-90",
+      "type": "exact",
+      "stem_md": "Between which two consecutive whole numbers does $\\sqrt{90}$ lie? Write the smaller number first, like *3 and 4*.",
+      "answer_key": {
+        "accepted": ["9 and 10", "9, 10", "9,10"]
+      },
+      "solution_md": "$81 = 9^2$ and $100 = 10^2$. Since $81 < 90 < 100$, $9 < \\sqrt{90} < 10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "estimation", "level-2"]
+    },
+    {
+      "ref": "solve-cube",
+      "type": "numeric",
+      "stem_md": "Find $x$ when $x^3 = -216$.",
+      "answer_key": {
+        "value": -6
+      },
+      "solution_md": "$6^3 = 216$, so $(-6)^3 = -216$. Cubing keeps the sign, so there is only one answer: $x = -6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["cubes", "roots", "level-2"]
+    },
+    {
+      "ref": "solve-square",
+      "type": "exact",
+      "stem_md": "Solve $x^2 = 81$. Give every solution.",
+      "answer_key": {
+        "accepted": ["±9", "9, -9", "-9, 9", "9 and -9", "-9 and 9", "9 or -9", "-9 or 9", "x = ±9"]
+      },
+      "solution_md": "$9^2 = 81$ and $(-9)^2 = 81$, so $x = 9$ or $x = -9$, written $x = \\pm 9$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["squares", "roots", "level-2"]
+    },
+    {
+      "ref": "sqrt-of-square",
+      "type": "mcq",
+      "stem_md": "What is the value of $\\sqrt{(-5)^2}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\pm 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "It has no real value"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Work inside first: $(-5)^2 = 25$. Then $\\sqrt{25} = 5$, the positive root.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "squares", "order of operations", "level-2"]
+    },
+    {
+      "ref": "nearer-40",
+      "type": "mcq",
+      "stem_md": "$\\sqrt{40}$ lies between $6$ and $7$. Which is the best estimate?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6.0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6.3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6.5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6.9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$36 < 40 < 49$. $40$ is $4$ above $36$ and $9$ below $49$, so $\\sqrt{40}$ is nearer $6$ than $7$. Check: $6.3^2 = 39.69$ and $6.5^2 = 42.25$, so $6.3$ is the best estimate.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "estimation", "level-2"]
+    },
+    {
+      "ref": "plot-fence",
+      "type": "numeric",
+      "stem_md": "A square plot of land near Alexandria has an area of $225$ m$^2$. Fencing costs $120$ pounds a metre. How many pounds does it cost to fence all four sides?",
+      "answer_key": {
+        "value": 7200,
+        "units": ["pounds", "EGP", "LE", "£"]
+      },
+      "solution_md": "Side $= \\sqrt{225} = 15$ m. Perimeter $= 4 \\times 15 = 60$ m. Cost $= 60 \\times 120 = 7200$ pounds.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["roots", "real life", "level-3"]
+    },
+    {
+      "ref": "mistake-sqrt-neg",
+      "type": "mcq",
+      "stem_md": "Omar writes $\\sqrt{-49} = -7$. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing: $\\sqrt{-49} = -7$."
+        },
+        {
+          "id": "b",
+          "text_md": "It should be $\\sqrt{-49} = 7$."
+        },
+        {
+          "id": "c",
+          "text_md": "$(-7)^2 = 49$, not $-49$, so $-49$ has no real square root."
+        },
+        {
+          "id": "d",
+          "text_md": "It should be $\\sqrt{-49} = \\pm 7$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Check by squaring: $(-7)^2 = 49$ and $7^2 = 49$. No real number squares to a negative, so $\\sqrt{-49}$ has no real value.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "squares", "level-3", "find the mistake"]
+    },
+    {
+      "ref": "claim-cbrt-neg",
+      "type": "mcq",
+      "stem_md": "Nour says: *A negative number has no cube root, just as it has no square root.* Is she right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes: $\\sqrt[3]{-27}$ does not exist."
+        },
+        {
+          "id": "b",
+          "text_md": "No: $(-3)^3 = -27$, so $\\sqrt[3]{-27} = -3$."
+        },
+        {
+          "id": "c",
+          "text_md": "No: $\\sqrt[3]{-27} = 3$."
+        },
+        {
+          "id": "d",
+          "text_md": "No: $\\sqrt[3]{-27} = \\pm 3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Three negatives multiply to a negative: $-3 \\times -3 \\times -3 = -27$. So every negative number has one cube root, and it is negative.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "cubes", "level-3", "explain"]
+    },
+    {
+      "ref": "courtyard-tiles",
+      "type": "numeric",
+      "stem_md": "A square courtyard is covered with $400$ square tiles, with no gaps. Each tile is $50$ cm by $50$ cm. How long is one side of the courtyard, in metres?",
+      "answer_key": {
+        "value": 10,
+        "units": ["m"]
+      },
+      "solution_md": "The courtyard is a square of tiles, so each side has $\\sqrt{400} = 20$ tiles. $20 \\times 50 = 1000$ cm, which is $10$ m.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["roots", "squares", "real life", "level-3"]
+    },
+    {
+      "ref": "cube-box-face",
+      "type": "numeric",
+      "stem_md": "A cube-shaped box has a volume of $1331$ cm$^3$. What is the area of one of its faces, in cm$^2$?",
+      "answer_key": {
+        "value": 121,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Edge $= \\sqrt[3]{1331} = 11$ cm, because $11 \\times 11 = 121$ and $121 \\times 11 = 1331$. One face is a square: $11^2 = 121$ cm$^2$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["roots", "cubes", "real life", "level-3"]
+    },
+    {
+      "ref": "always-bigger",
+      "type": "mcq",
+      "stem_md": "Is this always true? *The square of a whole number is bigger than the number.*",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, for every whole number."
+        },
+        {
+          "id": "b",
+          "text_md": "No: $1^2 = 1$, which is not bigger than $1$."
+        },
+        {
+          "id": "c",
+          "text_md": "No, it is only false for negative numbers."
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because squaring always makes a number bigger."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "One counterexample is enough: $1^2 = 1$ and $0^2 = 0$ are not bigger than the number. (For negative integers it is true, because the square is positive.)",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["squares", "level-3", "always true"]
+    },
+    {
+      "ref": "multi-step-roots",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt{6^2 + 8^2} - \\sqrt[3]{-27}$.",
+      "answer_key": {
+        "value": 13
+      },
+      "solution_md": "Under the square root: $36 + 64 = 100$, so $\\sqrt{100} = 10$. $\\sqrt[3]{-27} = -3$. Then $10 - (-3) = 10 + 3 = 13$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["roots", "order of operations", "level-3"]
+    }
+  ],
+  "quiz": {
+    "title": "Square roots and cube roots: practice",
+    "questions": [
+      {
+        "ref": "sq-neg-6"
+      },
+      {
+        "ref": "sqrt-144"
+      },
+      {
+        "ref": "roots-of-64"
+      },
+      {
+        "ref": "cube-neg-4"
+      },
+      {
+        "ref": "no-real-root"
+      },
+      {
+        "ref": "between-50"
+      },
+      {
+        "ref": "minus-7-sq"
+      },
+      {
+        "ref": "root-of-sum"
+      },
+      {
+        "ref": "two-cbrt-plus"
+      },
+      {
+        "ref": "solve-square"
+      },
+      {
+        "ref": "mistake-sqrt-neg"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Square roots and cube roots: exam",
+    "time_limit_s": 1200,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "cbrt-neg-125"
+      },
+      {
+        "ref": "sqrt-196"
+      },
+      {
+        "ref": "sq-plus-cube"
+      },
+      {
+        "ref": "root-then-add"
+      },
+      {
+        "ref": "root-of-diff"
+      },
+      {
+        "ref": "cbrt-then-square"
+      },
+      {
+        "ref": "between-90"
+      },
+      {
+        "ref": "solve-cube"
+      },
+      {
+        "ref": "plot-fence"
+      },
+      {
+        "ref": "claim-cbrt-neg"
+      },
+      {
+        "ref": "multi-step-roots"
+      }
+    ]
+  }
+}
