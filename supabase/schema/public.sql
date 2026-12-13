@@ -461,12 +461,14 @@ CREATE OR REPLACE FUNCTION "public"."attachment_may_read"("p_user" "uuid", "p_le
             where cm.kid_id = p_kid and c.teacher_id = p_user)
           else public.lesson_is_live(p_lesson)
         end
-      when u.role = 'kid' then public.lesson_is_live(p_lesson) and (
-        (p_class is null and p_kid is null)
-        or p_kid = p_user
-        or (p_class is not null and exists (
-          select 1 from public.class_members cm where cm.class_id = p_class and cm.kid_id = p_user))
-      )
+      when u.role = 'kid' then public.lesson_is_live(p_lesson)
+        and public.year_allows_lesson(p_user, p_lesson)
+        and (
+          (p_class is null and p_kid is null)
+          or p_kid = p_user
+          or (p_class is not null and exists (
+            select 1 from public.class_members cm where cm.class_id = p_class and cm.kid_id = p_user))
+        )
       when u.role = 'parent' then public.lesson_is_live(p_lesson) and (
         (p_class is null and p_kid is null)
         or (p_kid is not null and exists (
@@ -1284,9 +1286,15 @@ begin
     raise exception 'not allowed to read this class' using errcode = '42501';
   end if;
   return query
-    select v.* from public.v_lesson_progress v
-    join public.classes c on c.id = p_class and v.subject_id = c.subject_id
-    join public.class_members cm on cm.class_id = c.id and cm.kid_id = v.kid_id
+    select v.*
+    from public.classes c
+    join public.class_members cm on cm.class_id = c.id
+    cross join lateral (
+      select lp.* from public.v_lesson_progress lp
+      where lp.kid_id = cm.kid_id and lp.subject_id = c.subject_id
+      offset 0
+    ) v
+    where c.id = p_class
     order by v.kid_id, v.section_position, v.lesson_position, v.lesson_title, v.lesson_id;
 end;
 $$;
@@ -2036,6 +2044,8 @@ CREATE OR REPLACE FUNCTION "public"."kids_progress_summary"("p_class" "uuid" DEF
 #variable_conflict use_column
 declare
   v_subject uuid := p_subject;
+  v_user uuid := (select auth.uid());
+  v_role public.app_role := public.current_app_role();
 begin
   if not public.strong_session() then
     raise exception 'a strong session is needed' using errcode = '42501';
@@ -2047,27 +2057,49 @@ begin
     select coalesce(v_subject, c.subject_id) into v_subject from public.classes c where c.id = p_class;
   end if;
   return query
+    with candidates as (
+      select cm.kid_id as id from public.class_members cm
+      where p_class is not null and cm.class_id = p_class
+      union
+      select k.id from public.profiles k
+      where p_class is null and v_role = 'kid' and k.id = v_user
+      union
+      select k.id from public.profiles k
+      where p_class is null and v_role = 'parent' and k.parent_id = v_user
+      union
+      select cm.kid_id from public.class_members cm
+      join public.classes c on c.id = cm.class_id
+      where p_class is null and v_role = 'teacher' and c.teacher_id = v_user
+      union
+      select k.id from public.profiles k
+      where p_class is null and v_role = 'admin' and k.role = 'kid'
+    )
     select
       k.id,
       k.username,
       k.display_name,
-      count(lp.lesson_id)::integer,
-      count(lp.completed_at)::integer,
-      case when count(lp.lesson_id) = 0 then 0::numeric
-           else round(100.0 * count(lp.completed_at) / count(lp.lesson_id), 2) end,
-      round(avg(lp.best_exam_pct), 2),
-      max(lp.last_activity_at)
-    from public.profiles k
-    left join public.v_lesson_progress lp
-      on lp.kid_id = k.id and (v_subject is null or lp.subject_id = v_subject)
-      and public.lesson_completable(lp.lesson_id)
+      s.n_total::integer,
+      s.n_completed::integer,
+      case when s.n_total = 0 then 0::numeric
+           else round(100.0 * s.n_completed / s.n_total, 2) end,
+      round(s.avg_exam, 2),
+      s.last_at
+    from candidates cd
+    join public.profiles k on k.id = cd.id
+    cross join lateral (
+      select
+        count(lp.lesson_id) as n_total,
+        count(lp.completed_at) as n_completed,
+        avg(lp.best_exam_pct) as avg_exam,
+        max(lp.last_activity_at) as last_at
+      from public.v_lesson_progress lp
+      where lp.kid_id = k.id
+        and (v_subject is null or lp.subject_id = v_subject)
+        and public.lesson_completable(lp.lesson_id)
+    ) s
     where k.role = 'kid'
       and k.deactivated_at is null
       and public.can_see_kid(k.id)
-      and (p_class is null or exists (
-        select 1 from public.class_members cm where cm.class_id = p_class and cm.kid_id = k.id
-      ))
-    group by k.id, k.username, k.display_name
     order by k.display_name, k.username, k.id;
 end;
 $$;
@@ -2831,7 +2863,7 @@ begin
 
   r.watched_ranges := r.watched_ranges + v_kept;
   select coalesce(sum(upper(x) - lower(x)), 0)::integer into v_covered
-  from unnest(r.watched_ranges) as x;
+  from unnest(r.watched_ranges * int4multirange(int4range(0, v_duration))) as x;
 
   update public.lesson_progress lp set
     watched_ranges = r.watched_ranges,
@@ -3360,19 +3392,26 @@ CREATE OR REPLACE FUNCTION "public"."year_allows_subject"("user" "uuid", "subjec
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select not exists (
-    select 1 from public.profiles p where p.id = year_allows_subject."user" and p.role = 'kid'
-  )
-  or exists (
-    select 1
-    from public.profiles p
-    join public.subjects su on su.school_year = p.school_year
-    where p.id = year_allows_subject."user" and p.role = 'kid' and su.id = year_allows_subject.subject
+  select ((select auth.uid()) is null or (select auth.uid()) = year_allows_subject."user")
+  and (
+    not exists (
+      select 1 from public.profiles p where p.id = year_allows_subject."user" and p.role = 'kid'
+    )
+    or exists (
+      select 1
+      from public.profiles p
+      join public.subjects su on su.school_year = p.school_year
+      where p.id = year_allows_subject."user" and p.role = 'kid' and su.id = year_allows_subject.subject
+    )
   )
 $$;
 
 
 ALTER FUNCTION "public"."year_allows_subject"("user" "uuid", "subject" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."year_allows_subject"("user" "uuid", "subject" "uuid") IS 'True when the user may see the subject by school year (only kids are limited). A signed-in caller gets an answer about themselves only; false for another user.';
+
 
 
 CREATE TABLE IF NOT EXISTS "public"."app_settings" (
