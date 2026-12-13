@@ -2620,7 +2620,7 @@ export type Database = {
           strong: boolean;
         }[];
       };
-      panel_idle_limit: { Args: Record<PropertyKey, never>; Returns: unknown };
+      panel_idle_limit: { Args: Record<PropertyKey, never>; Returns: string };
       prune_old_rows: { Args: Record<PropertyKey, never>; Returns: Json };
       prune_second_steps: { Args: Record<PropertyKey, never>; Returns: undefined };
       purge_auth_audit: { Args: { p_users: string[] }; Returns: number };
