@@ -2459,6 +2459,7 @@ export type Database = {
           username: string;
         }[];
       };
+      lesson_completable: { Args: { p_lesson: string }; Returns: boolean };
       lesson_is_live: { Args: { lesson: string }; Returns: boolean };
       mark_notifications_read: { Args: { p_ids?: string[] }; Returns: number };
       my_access: {
