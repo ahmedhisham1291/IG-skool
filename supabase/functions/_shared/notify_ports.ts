@@ -108,4 +108,6 @@ export interface NotifyStore {
   parentEmail(parentId: string): Promise<string | null>;
   activeKids(parentId: string): Promise<KidRef[]>;
   kidWeek(kidIds: string[], since: Date, until: Date): Promise<KidWeekData[]>;
+  /** app_settings `weekly_report.batch_size`: parents per run; null when unset. */
+  weeklyBatchSize(): Promise<number | null>;
 }

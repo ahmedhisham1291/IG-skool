@@ -15,6 +15,8 @@ import type {
   AuditEntry,
   AuthAdmin,
   Consent,
+  GuardOutcome,
+  GuardRequest,
   KidCodeMatch,
   KidSession,
   KidSignInRecord,
@@ -146,6 +148,25 @@ export class FakeWorld implements Store, AuthAdmin {
   };
 
   // Store
+  /** guard_call(): the same checks in the same order, on the fakes below. */
+  async guard(r: GuardRequest): Promise<GuardOutcome> {
+    const p = this.profiles.get(r.userId);
+    if (!p || p.deactivated_at) return { outcome: 'unauthenticated' };
+    const strength = await this.sessionStrength(r.userId, r.sessionId);
+    if (strength === null) return { outcome: 'unauthenticated' };
+    if (!r.roles.includes(p.role)) return { outcome: 'forbidden' };
+    if (strength !== 'strong' && !r.allowWeak) return { outcome: 'weak_session' };
+    for (const limit of r.limits)
+      if (!(await this.rateLimit(`${r.key}:${limit.windowS}`, limit.max, limit.windowS)))
+        return { outcome: 'rate_limited' };
+    return {
+      outcome: 'ok',
+      strong: strength === 'strong',
+      role: p.role,
+      display_name: p.display_name,
+      username: p.username,
+    };
+  }
   getProfile(id: string) {
     const p = this.profiles.get(id);
     return Promise.resolve(p ? { ...p } : null);

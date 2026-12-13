@@ -49,7 +49,34 @@ export interface AuditEntry {
   data?: Record<string, unknown>;
 }
 
+/** One guard check of a function call (guard_call() in SQL). */
+export interface GuardRequest {
+  userId: string;
+  sessionId: string;
+  roles: readonly Role[];
+  allowWeak: boolean;
+  /** Each window counts under `<key>:<windowS>`. */
+  key: string;
+  limits: readonly { max: number; windowS: number }[];
+}
+
+export type GuardOutcome =
+  | {
+      outcome: 'ok';
+      strong: boolean;
+      role: Role;
+      display_name: string | null;
+      username: string | null;
+    }
+  | { outcome: 'unauthenticated' | 'forbidden' | 'weak_session' | 'rate_limited' };
+
 export interface Store {
+  /**
+   * guard_call() in SQL, one round trip: an active profile, a live session and its strength, the
+   * role, a strong session unless allowed weak, then the rate-limit windows. Stops at the first
+   * failed check, so a refused call is not counted.
+   */
+  guard(request: GuardRequest): Promise<GuardOutcome>;
   getProfile(id: string): Promise<Profile | null>;
   usernameExists(username: string): Promise<boolean>;
   listKids(parentId: string): Promise<Profile[]>;
@@ -123,8 +150,11 @@ export interface NewSession {
 
 /** Creates a session for an existing user from the server, and ends one (kid-sign-in). */
 export interface SessionMinter {
-  /** A new session of the user with this email. Throws when Auth refuses. */
-  create(email: string): Promise<NewSession>;
+  /**
+   * A new session of the user with this email. Throws when Auth refuses. `clientIp` is passed on
+   * to Auth so that its per-address limit counts the kid's address, not the function's.
+   */
+  create(email: string, clientIp: string | null): Promise<NewSession>;
   /** Signs this one session out. */
   end(accessToken: string): Promise<void>;
 }

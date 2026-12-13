@@ -27,6 +27,23 @@ The users are children. A Sentry event holds the event name of the log line (suc
 
 The server logs of the functions (Supabase) and of the web panel (its host) keep the same log lines, which are already safe by construction (`log_safe.ts` and the shared log sanitizer), plus the time and the function's request details that Supabase records.
 
+## Retention
+
+A daily job (`prune-old-rows`, 02:41 UTC, W36) deletes rows past the period in app_settings:
+
+| Table | Key | Default | Floor |
+| --- | --- | --- | --- |
+| `notifications` | `retention.notifications_days` | 180 | 30 |
+| `notification_events` (processed only) | `retention.notification_events_days` | 90 | 7 |
+| `push_tickets` | `retention.push_tickets_days` | 2 | 1 |
+| `audit_log` | `retention.audit_log_days` | 730 | 365 |
+
+`rate_limits` windows older than two days go every 10 minutes with housekeeping. `audit_log` keeps at least a year so that second-step resets, deletions and role changes stay traceable; nothing in the functions reads it back. A value that is not a whole number falls back to the default.
+
+## Load testing
+
+`tooling/load-test` holds a k6 script for a staging project, with what to watch (README there).
+
 ## Backups and the restore drill
 
 ### What is backed up

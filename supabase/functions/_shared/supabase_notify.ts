@@ -1,8 +1,7 @@
 // The real NotifyStore on supabase-js with the service role. The weekly numbers come from the
-// W13 views (v_lesson_progress, v_attempt_history; docs/adr/0008), read for the given kids only
-// and parsed with the shared row schemas.
+// W13 views (v_lesson_progress, v_attempt_history; docs/adr/0008), aggregated per kid in SQL by
+// weekly_kid_summary().
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { attemptHistoryRow, lessonProgressRow } from '@ig-skool/shared';
 import type {
   EventContext,
   KidRef,
@@ -35,9 +34,6 @@ function chunks<T>(items: T[], size = IN_CHUNK): T[][] {
 function num(value: unknown): number | null {
   return value === null || value === undefined ? null : Number(value);
 }
-
-const lessonRow = lessonProgressRow.pick({ kid_id: true, best_exam_pct: true, completed_at: true });
-const examRow = attemptHistoryRow.pick({ kid_id: true, percent: true });
 
 export class SupabaseNotifyStore implements NotifyStore {
   constructor(private readonly db: SupabaseClient) {}
@@ -250,59 +246,30 @@ export class SupabaseNotifyStore implements NotifyStore {
   }
 
   async kidWeek(kidIds: string[], since: Date, until: Date): Promise<KidWeekData[]> {
-    const lessons =
-      check(
-        await this.db
-          .from('v_lesson_progress')
-          .select('kid_id, best_exam_pct, completed_at')
-          .in('kid_id', kidIds),
-        'v_lesson_progress.select',
-      ) ?? [];
-    const exams =
-      check(
-        await this.db
-          .from('v_attempt_history')
-          .select('kid_id, percent')
-          .in('kid_id', kidIds)
-          .eq('kind', 'exam')
-          .eq('counts_for_grade', true)
-          .gte('submitted_at', since.toISOString())
-          .lt('submitted_at', until.toISOString()),
-        'v_attempt_history.select',
-      ) ?? [];
-    const out = new Map<string, KidWeekData & { grades: number[] }>(
-      kidIds.map((id) => [
-        id,
-        {
-          kid_id: id,
-          lessons_total: 0,
-          lessons_completed: 0,
-          avg_grade_pct: null,
-          lessons_completed_week: 0,
-          exam_pcts_week: [],
-          grades: [],
-        },
-      ]),
-    );
-    for (const raw of lessons as Record<string, unknown>[]) {
-      const row = lessonRow.parse({ ...raw, best_exam_pct: num(raw.best_exam_pct) });
-      const kid = out.get(row.kid_id);
-      if (!kid) continue;
-      kid.lessons_total++;
-      if (row.best_exam_pct !== null) kid.grades.push(row.best_exam_pct);
-      if (row.completed_at) {
-        kid.lessons_completed++;
-        const at = Date.parse(row.completed_at);
-        if (at >= since.getTime() && at < until.getTime()) kid.lessons_completed_week++;
-      }
-    }
-    for (const raw of exams as Record<string, unknown>[]) {
-      const row = examRow.parse({ ...raw, percent: num(raw.percent) });
-      if (row.percent !== null) out.get(row.kid_id)?.exam_pcts_week.push(row.percent);
-    }
-    return [...out.values()].map(({ grades, ...kid }) => ({
-      ...kid,
-      avg_grade_pct: grades.length ? grades.reduce((a, b) => a + b, 0) / grades.length : null,
+    // One row per kid, aggregated in SQL: no page of view rows can cut the totals short.
+    const res = await this.db.rpc('weekly_kid_summary', {
+      p_kids: kidIds,
+      p_since: since.toISOString(),
+      p_until: until.toISOString(),
+    });
+    const rows = (check(res, 'weekly_kid_summary') ?? []) as Record<string, unknown>[];
+    return rows.map((r) => ({
+      kid_id: String(r.kid_id),
+      lessons_total: Number(r.lessons_total),
+      lessons_completed: Number(r.lessons_completed),
+      avg_grade_pct: num(r.avg_grade_pct),
+      lessons_completed_week: Number(r.lessons_completed_week),
+      exam_pcts_week: Array.isArray(r.exam_pcts_week) ? r.exam_pcts_week.map(Number) : [],
     }));
+  }
+
+  async weeklyBatchSize(): Promise<number | null> {
+    const res = await this.db
+      .from('app_settings')
+      .select('value')
+      .eq('key', 'weekly_report.batch_size')
+      .maybeSingle();
+    const row = check(res, 'app_settings.weekly') as { value: unknown } | null;
+    return typeof row?.value === 'number' ? row.value : null;
   }
 }

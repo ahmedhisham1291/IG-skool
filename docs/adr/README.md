@@ -34,3 +34,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0028](0028-exam-solutions-after-the-last-attempt.md) | Exam keys and solutions reach a kid or parent only after the last attempt or a full-marks attempt |
 | [0029](0029-logic-fixes-w35.md) | Results refresh by a shared event, removed exam questions left out, only completable lessons in totals, shared exam questions keep their keys |
 | [0031](0031-submissions-under-load-and-video-coverage.md) | Exam submissions queued on the phone with a 75-second grace; video progress counted as coverage |
+| [0032](0032-one-guard-call-retention-and-auth-forwarding.md) | One database call for the function guard, retention periods, and the kid's address passed to Auth |

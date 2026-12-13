@@ -39,6 +39,7 @@ Deno.test('kid-sign-in: the code alone signs the kid in and registers the device
   assert.equal(res.status, 200);
   const made = env.sessions.created[0]!;
   assert.equal(made.email, 'kid2@example.com');
+  assert.equal(made.clientIp, '203.0.113.7', "Auth counts the kid's address, not the function's");
   assert.deepEqual(res.body.data, {
     access_token: made.session.accessToken,
     refresh_token: made.session.refreshToken,
@@ -136,9 +137,9 @@ Deno.test('kid-sign-in: a family change between the lookup and the use fails saf
   const env = setup();
   const code = await codeFor(env);
   const create = env.sessions.create.bind(env.sessions);
-  env.sessions.create = async (email) => {
+  env.sessions.create = async (email, clientIp) => {
     env.world.profiles.get(IDS.kid2)!.deactivated_at = '2026-12-01T00:00:00Z';
-    return await create(email);
+    return await create(email, clientIp);
   };
   const res = await signIn(env, { code, device_id: DEVICE });
   assert.equal(res.body.error?.code, 'code_invalid');

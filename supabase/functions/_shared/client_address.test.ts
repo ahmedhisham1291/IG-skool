@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { addressNetwork, clientAddress, normalizeAddress } from './client_address.ts';
+import { addressNetwork, clientAddress, clientIp, normalizeAddress } from './client_address.ts';
+import { parseEnv } from './env.ts';
 
 const req = (headers: Record<string, string>) => new Request('http://localhost/fn', { headers });
 
@@ -37,3 +38,27 @@ Deno.test('client address: the wider network is the IPv6 /48 or the IPv4 /24', (
   assert.equal(addressNetwork('203.0.113.7'), '203.0.113.0/24');
   assert.equal(addressNetwork('unknown'), 'unknown');
 });
+
+Deno.test('clientIp: the raw address for Auth, from the same headers', () => {
+  assert.equal(clientIp(req({ 'cf-connecting-ip': '2001:db8:aa:1::5' })), '2001:db8:aa:1::5');
+  assert.equal(clientIp(req({ 'x-forwarded-for': '10.9.8.7, 198.51.100.20' })), '198.51.100.20');
+  assert.equal(clientIp(req({ 'cf-connecting-ip': 'not an ip' })), null);
+  assert.equal(clientIp(req({})), null);
+});
+
+Deno.test(
+  'env: SUPABASE_SECRET_KEY turns on address forwarding only when it is a secret key',
+  () => {
+    const base = {
+      SUPABASE_URL: 'http://kong:8000',
+      SUPABASE_ANON_KEY: 'anon words',
+      SUPABASE_SERVICE_ROLE_KEY: 'service words',
+    };
+    assert.equal(parseEnv(base).authForwardingKey, null);
+    const good = parseEnv({ ...base, SUPABASE_SECRET_KEY: 'sb_secret_ some test words' });
+    assert.equal(good.authForwardingKey, 'sb_secret_ some test words');
+    const legacy = parseEnv({ ...base, SUPABASE_SECRET_KEY: 'a legacy key phrase' });
+    assert.equal(legacy.authForwardingKey, null);
+    assert.ok(legacy.warnings.includes('env.secret_key_not_a_secret_key'));
+  },
+);

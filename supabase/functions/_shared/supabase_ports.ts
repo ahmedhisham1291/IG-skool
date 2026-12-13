@@ -6,6 +6,8 @@ import type {
   AuditEntry,
   AuthAdmin,
   Consent,
+  GuardOutcome,
+  GuardRequest,
   KidCodeMatch,
   KidSession,
   KidSignInRecord,
@@ -32,6 +34,35 @@ function check<T>(result: { data: T; error: { message: string } | null }, what: 
 
 export class SupabaseStore implements Store {
   constructor(private readonly db: SupabaseClient) {}
+
+  async guard(r: GuardRequest): Promise<GuardOutcome> {
+    const res = await this.db.rpc('guard_call', {
+      p_user: r.userId,
+      p_session: r.sessionId,
+      p_roles: [...r.roles],
+      p_allow_weak: r.allowWeak,
+      p_key: r.key,
+      p_limits: r.limits.map((l) => ({ max: l.max, window_s: l.windowS })),
+    });
+    const answer = check(res, 'guard_call') as Record<string, unknown> | null;
+    const outcome = answer?.outcome;
+    if (outcome === 'ok')
+      return {
+        outcome,
+        strong: answer?.strong === true,
+        role: answer?.role as Role,
+        display_name: (answer?.display_name as string | null) ?? null,
+        username: (answer?.username as string | null) ?? null,
+      };
+    if (
+      outcome === 'unauthenticated' ||
+      outcome === 'forbidden' ||
+      outcome === 'weak_session' ||
+      outcome === 'rate_limited'
+    )
+      return { outcome };
+    throw new Error('guard_call: no answer');
+  }
 
   async getProfile(id: string): Promise<Profile | null> {
     const res = await this.db.from('profiles').select(PROFILE_COLUMNS).eq('id', id).maybeSingle();
