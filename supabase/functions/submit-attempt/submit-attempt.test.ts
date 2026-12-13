@@ -200,6 +200,9 @@ Deno.test(
     const s = summary(res);
     assert.equal(s.status, 'submitted');
     assert.equal(s.score, 3);
+    // The removed question counts in neither score nor max_score: everything left is right.
+    assert.equal(s.max_score, 3);
+    assert.equal(s.percent, 100);
     const stored = env.learning.answers.filter((a) => a.attempt_id === attempt.id);
     assert.deepEqual(stored.map((a) => a.question_id).sort(), [LEARN.qMcq, LEARN.qNum].sort());
   },
