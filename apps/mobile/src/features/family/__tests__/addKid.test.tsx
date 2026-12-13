@@ -19,10 +19,9 @@ const fetchConsent = jest.mocked(fetchGuardianConsent);
 const create = jest.mocked(createKid);
 const words = strings.family;
 
+let client: QueryClient;
+
 function wrapper({ children }: { children: ReactNode }) {
-  const client = new QueryClient({
-    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
-  });
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
 }
 
@@ -31,12 +30,20 @@ async function acceptAndSubmit() {
   await fireEvent.press(screen.getByRole('button', { name: words.consent.continue }));
   await fireEvent.changeText(screen.getByLabelText(words.form.firstName), 'Nour');
   await fireEvent.changeText(screen.getByLabelText(words.form.username), 'nour');
+  await fireEvent.press(screen.getByRole('radio', { name: words.form.year(9) }));
   await fireEvent.press(screen.getByRole('button', { name: words.form.add }));
 }
 
 beforeEach(() => {
   fetchConsent.mockReset();
   create.mockReset();
+  client = new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  });
+});
+
+afterEach(() => {
+  client.clear();
 });
 
 describe('AddKidScreen', () => {
@@ -48,6 +55,7 @@ describe('AddKidScreen', () => {
     expect(create).toHaveBeenCalledWith({
       first_name: 'Nour',
       username: 'nour',
+      school_year: 9,
       consent_text_version: sampleConsent.version,
     });
   });

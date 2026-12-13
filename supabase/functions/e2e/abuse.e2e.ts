@@ -343,6 +343,7 @@ Deno.test('abuse: two create-kid calls at once at the family limit make one kid'
     callFn(parent.client, 'create-kid', {
       first_name: 'Omar',
       username: unique(name),
+      school_year: 7,
       consent_text_version: version,
     });
   for (let i = 0; i < 6; i++) assert.equal((await add(`fill${i}`)).status, 200);
