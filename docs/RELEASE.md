@@ -40,7 +40,7 @@ Start the slow steps first; they run in parallel with the rest.
    - The laws of the other countries where the app will be offered (choose the countries in the stores to match).
    - The age from which a child may agree alone, and whether the guardian consent and the way a parent is identified are enough.
    - Transfers of data to the providers' countries (Supabase region, Mux, Twilio, Cloudflare, Resend, Expo, Sentry).
-   - Retention periods, the limits of liability, the governing law, and the use of "IGCSE" in the name and listing.
+   - Retention periods, the limits of liability, the governing law, and the use of "Cambridge" and "IGCSE" in the name and listing, and the rules for children under 13 (Years 7 and 8 start at about 11).
 4. Fill in the placeholders in both documents with the lawyer's answers (SETUP.md, "Legal pages"), remove the `review` notes, change `version` in each file, and remove the draft notice (`strings.legal.draftTitle` and its `Notice` in `features/legal/screens/legal-screen.tsx`). If the consent text changes, change its version too.
 
 ## 2 and 3. Apple Developer Program as an organisation
@@ -137,7 +137,7 @@ Not collected: location, contacts, photos or videos, audio, browsing or search h
 
 Answer the questionnaire as the app is: no violence, no sexual content or nudity, no profanity, no horror, no drugs, alcohol or tobacco, no gambling or contests, no medical or wellness content, no unrestricted web access (the in-app browser opens only the app's own legal pages), no user-generated content shared with others and no messaging between users. In-app controls: yes, parental controls (the parent creates and manages each child's account, and a child signs in only with a one-time code from the parent). Age assurance: no.
 
-The calculated rating will likely be the lowest. Because the terms set the children's age at 13 to 16, choose "Override to higher age rating" and select 13+, unless the lawyer advises otherwise. "Made for Kids": no.
+The calculated rating will likely be the lowest. The terms set the children's age at about 11 to 18 (Year 7 to Year 12, W34), so do not override to 13+: keep the calculated rating, or the one the lawyer advises. "Made for Kids": no.
 
 ### Review notes and demo account
 
@@ -155,7 +155,7 @@ Play Console, Create app: name, default language, App (not game), Free, accept t
 - **App access**: "All or some functionality is restricted". Add the review parent's email and password, and the notes from `store/review-notes.md` with the fixed second-step code of the review switch (step 7).
 - **Ads**: no ads.
 - **Content rating** (IARC questionnaire): category "Reference, news or educational"; violence, fear, sexuality, language, controlled substances, gambling: none; users interact or exchange content: no; shares the user's location: no; digital purchases: no. Expected result: the lowest rating in each region (for example PEGI 3, ESRB Everyone).
-- **Target audience and content**: ages 13 to 15 and 16 to 17, plus 18 and over (parents and teachers). Do not select any group under 13; the listing and pictures must not be aimed at younger children. The app is not in the Designed for Families programme.
+- **Target audience and content**: ages 9 to 12, 13 to 15 and 16 to 17, plus 18 and over (parents and teachers): Year 7 starts at about 11 (W34). A group under 13 brings the app under Google Play's Families policy (no ads, no unapproved SDKs, a privacy policy for children, a teacher-approved or family-friendly listing); the app has no ads or trackers, but the lawyer must confirm the policy is met before this is selected.
 - **News app**: no. **Government app**: no. **Financial features**: none. **Health**: none.
 - **Data safety** (below).
 - **Account deletion**: deletion is in the app; the web link Google asks for is `https://<web panel>/privacy#choices`, which explains the steps in the app and the email for a deletion request.

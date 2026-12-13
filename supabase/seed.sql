@@ -47,8 +47,9 @@ values ('00000000-0000-4000-8000-000000000004', '00000000-0000-4000-8000-0000000
 
 -- Content ---------------------------------------------------------------------
 
-insert into public.subjects (id, slug, title, position, published)
-values ('00000000-0000-4000-8100-000000000001', 'mathematics', 'Mathematics', 1, true);
+-- The demo lessons are Year 7 (Cambridge Lower Secondary, Stage 7), the demo kid's year (adr 0030).
+insert into public.subjects (id, slug, title, position, published, school_year)
+values ('00000000-0000-4000-8100-000000000001', 'mathematics', 'Mathematics', 1, true, 7);
 
 insert into public.sections (id, subject_id, title, position, published)
 values ('00000000-0000-4000-8200-000000000001', '00000000-0000-4000-8100-000000000001', 'Number', 1, true);
@@ -97,7 +98,7 @@ insert into public.assessment_questions (assessment_id, question_id, position, m
 
 -- A class with the demo teacher and the demo kid.
 insert into public.classes (id, subject_id, name, teacher_id)
-values ('00000000-0000-4000-8600-000000000001', '00000000-0000-4000-8100-000000000001', 'Year 10 Maths',
+values ('00000000-0000-4000-8600-000000000001', '00000000-0000-4000-8100-000000000001', 'Year 7 Maths',
   '00000000-0000-4000-8000-000000000003');
 insert into public.class_members (class_id, kid_id)
 values ('00000000-0000-4000-8600-000000000001', '00000000-0000-4000-8000-000000000005');

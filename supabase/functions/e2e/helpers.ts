@@ -279,6 +279,7 @@ export async function makeKid(
   const created = await callFn(parent.client, 'create-kid', {
     first_name: 'Omar',
     username,
+    school_year: 7,
     consent_text_version: '2026-12',
   });
   if (created.status !== 200) throw new Error(`create-kid: ${JSON.stringify(created.body)}`);

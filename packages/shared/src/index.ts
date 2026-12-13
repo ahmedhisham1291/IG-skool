@@ -32,3 +32,4 @@ export * from './lesson-pack/index.ts';
 export * from './log.ts';
 export * from './monitoring/index.ts';
 export * from './images.ts';
+export * from './school-year.ts';

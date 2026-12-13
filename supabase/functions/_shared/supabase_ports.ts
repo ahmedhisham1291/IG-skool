@@ -1,7 +1,6 @@
 // The real Store, AuthAdmin and token check, on supabase-js with the service role.
 // The service role key exists only here, inside the functions.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type { Role } from '@ig-skool/shared';
 import type {
   AuditEntry,
   AuthAdmin,
@@ -11,13 +10,14 @@ import type {
   KidSignInRecord,
   NewAuthUser,
   Profile,
+  ProfilePatch,
   SessionStrength,
   Store,
   TokenClaims,
   VerifyToken,
 } from './ports.ts';
 
-const PROFILE_COLUMNS = 'id, role, display_name, username, parent_id, deactivated_at';
+const PROFILE_COLUMNS = 'id, role, display_name, username, parent_id, deactivated_at, school_year';
 
 export function serviceClient(url: string, serviceRoleKey: string): SupabaseClient {
   return createClient(url, serviceRoleKey, {
@@ -52,7 +52,7 @@ export class SupabaseStore implements Store {
     return (check(res, 'profiles.kids') ?? []) as Profile[];
   }
 
-  async updateProfile(id: string, patch: { display_name?: string; role?: Role }): Promise<void> {
+  async updateProfile(id: string, patch: ProfilePatch): Promise<void> {
     check(await this.db.from('profiles').update(patch).eq('id', id), 'profiles.update');
   }
 

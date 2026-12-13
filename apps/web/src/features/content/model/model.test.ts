@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { formatDateTime, formatDuration } from './format';
 import { moveItem, nextPosition } from './order';
 import { failureFrom, failureMessage } from './result';
-import { createSchema, reorderSchema, saveLessonSchema, NOTES_MAX } from './schemas';
+import { createSchema, renameSchema, reorderSchema, saveLessonSchema, NOTES_MAX } from './schemas';
 import { slugify } from './slug';
 
 const A = '11111111-1111-4111-8111-111111111111';
@@ -40,12 +40,18 @@ describe('slugify', () => {
 
 describe('schemas', () => {
   it('creates a subject with a valid web address', () => {
-    expect(createSchema.safeParse({ kind: 'subject', title: 'Maths', slug: 'maths' }).success).toBe(
-      true,
-    );
-    expect(
-      createSchema.safeParse({ kind: 'subject', title: 'Maths', slug: 'Maths!' }).success,
-    ).toBe(false);
+    const subject = { kind: 'subject', title: 'Maths', slug: 'maths', schoolYear: 8 } as const;
+    expect(createSchema.safeParse(subject).success).toBe(true);
+    expect(createSchema.safeParse({ ...subject, slug: 'Maths!' }).success).toBe(false);
+  });
+
+  it('puts a subject in one school year from 7 to 12', () => {
+    const subject = { kind: 'subject', title: 'Maths', slug: 'maths' } as const;
+    expect(createSchema.safeParse(subject).success).toBe(false);
+    for (const schoolYear of [6, 13, '8', 8.5])
+      expect(createSchema.safeParse({ ...subject, schoolYear }).success).toBe(false);
+    expect(renameSchema.safeParse({ ...subject, id: A, schoolYear: 12 }).success).toBe(true);
+    expect(renameSchema.safeParse({ ...subject, id: A }).success).toBe(false);
   });
 
   it('creates a section or lesson under a parent id, and refuses unknown fields', () => {

@@ -2,6 +2,7 @@
 // these schemas, and the apps use them to build requests and read answers. Request objects are
 // strict: unknown fields are refused.
 import { z } from 'zod';
+import { schoolYearSchema } from '../school-year.ts';
 
 // Fields ---------------------------------------------------------------------------------------
 
@@ -91,13 +92,24 @@ export const MAX_KIDS_PER_FAMILY = 8;
 export const createKidRequest = z.strictObject({
   first_name: firstNameSchema,
   username: usernameSchema,
+  /** The kid's school year (adr 0030): they see the subjects of this year only. */
+  school_year: schoolYearSchema,
   /** The version of the guardian consent text the parent accepted. Blank means not accepted. */
   consent_text_version: z.string().trim().max(40),
 });
 export const kidSummary = z.object({ id: z.uuid(), username: z.string(), first_name: z.string() });
 export const createKidResponse = z.object({ kid: kidSummary });
 
-export const updateKidRequest = z.strictObject({ kid_id: z.uuid(), first_name: firstNameSchema });
+/** A new first name, a new school year, or both. */
+export const updateKidRequest = z
+  .strictObject({
+    kid_id: z.uuid(),
+    first_name: firstNameSchema.optional(),
+    school_year: schoolYearSchema.optional(),
+  })
+  .refine((body) => body.first_name !== undefined || body.school_year !== undefined, {
+    message: 'Nothing to change.',
+  });
 export const updateKidResponse = z.object({ ok });
 
 export const deleteKidRequest = z.strictObject({ kid_id: z.uuid() });

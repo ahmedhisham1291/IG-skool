@@ -73,6 +73,7 @@ describe('create-kid', () => {
     const parsed = createKidRequest.parse({
       first_name: ' Laila ',
       username: ' Laila_K ',
+      school_year: 7,
       consent_text_version: 'v1',
     });
     expect(parsed.username).toBe('laila_k');
@@ -85,6 +86,7 @@ describe('create-kid', () => {
         createKidRequest.safeParse({
           first_name: 'Laila',
           username,
+          school_year: 7,
           consent_text_version: 'v1',
         }).success,
       ).toBe(false);
@@ -92,7 +94,7 @@ describe('create-kid', () => {
   });
 
   it('accepts names in any script and refuses digits', () => {
-    const base = { username: 'laila', consent_text_version: 'v1' };
+    const base = { username: 'laila', school_year: 7, consent_text_version: 'v1' };
     expect(createKidRequest.safeParse({ ...base, first_name: 'ليلى' }).success).toBe(true);
     expect(createKidRequest.safeParse({ ...base, first_name: "Anne-Marie O'Neil" }).success).toBe(
       true,
@@ -102,13 +104,23 @@ describe('create-kid', () => {
 });
 
 describe('the other requests', () => {
-  it('changes only the first name in update-kid: no kid password exists', () => {
+  it('changes the first name or the school year in update-kid: no kid password exists', () => {
     expect(updateKidRequest.safeParse({ kid_id: KID }).success).toBe(false);
     expect(updateKidRequest.safeParse({ kid_id: KID, first_name: 'Omar' }).success).toBe(true);
+    expect(updateKidRequest.safeParse({ kid_id: KID, school_year: 9 }).success).toBe(true);
+    expect(updateKidRequest.safeParse({ kid_id: KID, school_year: 13 }).success).toBe(false);
+    expect(updateKidRequest.safeParse({ kid_id: KID, school_year: '8' }).success).toBe(false);
     expect(
       updateKidRequest.safeParse({ kid_id: KID, first_name: 'Omar', password: 'a b c d e f' })
         .success,
     ).toBe(false);
+  });
+
+  it('needs a school year from 7 to 12 in create-kid', () => {
+    const base = { first_name: 'Laila', username: 'laila', consent_text_version: 'v1' };
+    expect(createKidRequest.safeParse(base).success).toBe(false);
+    expect(createKidRequest.safeParse({ ...base, school_year: 6 }).success).toBe(false);
+    expect(createKidRequest.safeParse({ ...base, school_year: 12 }).success).toBe(true);
   });
 
   it('refuses a password in create-kid', () => {
@@ -116,6 +128,7 @@ describe('the other requests', () => {
       createKidRequest.safeParse({
         first_name: 'Laila',
         username: 'laila',
+        school_year: 7,
         consent_text_version: 'v1',
         password: 'a b c d e f',
       }).success,

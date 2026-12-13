@@ -8,4 +8,5 @@ export const familyKeys = {
   attempts: (kidId: string) => ['family', 'kid', kidId, 'attempts'] as const,
   device: (kidId: string) => ['family', 'kid', kidId, 'device'] as const,
   timeSpent: (kidId: string) => ['family', 'kid', kidId, 'time-spent'] as const,
+  schoolYear: (kidId: string) => ['family', 'kid', kidId, 'school-year'] as const,
 };

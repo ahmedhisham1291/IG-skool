@@ -3,7 +3,7 @@
 Paste into App Store Connect (App Review Information, Notes) and Google Play (App access, instructions), after filling in the values in angle brackets. The account is the review parent on the production backend, with the review account switch on (docs/RELEASE.md, step 7). Never put these values in the repository.
 
 ```
-IG Skool is an IGCSE Mathematics learning app. A parent creates the family account and the accounts of their children (ages 13 to 16). Adults sign in with two steps. Children have no password: they sign in with a one-time code from their parent's app.
+IG Skool is a Cambridge mathematics learning app for Year 7 to Year 12. A parent creates the family account and the accounts of their children (ages about 11 to 18), each with a school year that decides the lessons they see. Adults sign in with two steps. Children have no password: they sign in with a one-time code from their parent's app.
 
 PARENT ACCOUNT
 Email: <review parent email>

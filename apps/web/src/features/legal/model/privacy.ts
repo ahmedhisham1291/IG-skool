@@ -13,7 +13,7 @@ export const privacyPolicy: LegalDocument = {
       heading: 'About this policy',
       blocks: [
         p(
-          'IG Skool is an app for learning IGCSE Mathematics, with lesson videos, notes, quizzes and exams. It is run by [Company name], [Company address] ("we"). This policy applies to the IG Skool phone app and web panel from [Effective date].',
+          'IG Skool is an app for learning Cambridge mathematics from Year 7 to Year 12 (Lower Secondary, IGCSE, and AS and A Level), with lesson videos, notes, quizzes and exams. It is run by [Company name], [Company address] ("we"). This policy applies to the IG Skool phone app and web panel from [Effective date].',
         ),
         p('Questions about privacy go to [Contact email].'),
       ],
@@ -24,7 +24,7 @@ export const privacyPolicy: LegalDocument = {
       blocks: [
         list(
           'Parents and guardians, who create a family account and the accounts of their children.',
-          'Children aged 13 to 16, who learn with the account their parent made for them. Children cannot create an account themselves.',
+          'Children aged about 11 to 18 (Year 7 to Year 12), who learn with the account their parent made for them. Children cannot create an account themselves.',
           'Teachers, who are invited by us and see only the children in their classes.',
           'Our own staff, who prepare the lessons and look after accounts.',
         ),
@@ -46,7 +46,7 @@ export const privacyPolicy: LegalDocument = {
         ),
         p('From children, through the account the parent creates:'),
         list(
-          'A username and a first name. A child has no password: they sign in with a one-time code from their parent’s account (8 digits, valid for 10 minutes, used once). We do not ask a child for an email address, a phone number, a photo or a date of birth.',
+          'A username, a first name and the school year the parent chooses, which decides the lessons the child sees. A child has no password: they sign in with a one-time code from their parent’s account (8 digits, valid for 10 minutes, used once). We do not ask a child for an email address, a phone number, a photo or a date of birth.',
           'Learning records: how much of each lesson video was watched, quiz and exam answers, scores, grades and completed lessons. These are the service itself: they show progress to the child, the parent and the teacher.',
           'A random identifier for the phone the child signs in on, and the one-time sign-in codes the parent creates (kept only in a scrambled form, and deleted within a day after they expire).',
           'Notifications in the app and, if allowed, a push token.',

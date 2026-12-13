@@ -44,7 +44,9 @@ select set_eq(
     'admin_section_usage()', 'admin_usage_summary()', 'admin_question_misses(p_limit integer)',
     'reorder_content(p_kind text, p_ids uuid[], p_parent uuid)',
     'admin_people(p_search text, p_role app_role, p_id uuid, p_parent uuid, p_limit integer, p_offset integer)',
-    'admin_set_deactivated(p_user uuid, p_deactivated boolean)'
+    'admin_set_deactivated(p_user uuid, p_deactivated boolean)',
+    'year_allows_subject("user" uuid, subject uuid)', 'year_allows_section("user" uuid, section uuid)',
+    'year_allows_lesson("user" uuid, lesson uuid)'
   ],
   'signed-in users can call exactly the reviewed functions'
 );

@@ -21,7 +21,7 @@ export const termsOfUse: LegalDocument = {
       heading: 'The service',
       blocks: [
         p(
-          'IG Skool offers IGCSE Mathematics lesson videos, notes, quizzes and exams, with progress and grades for each child. It is free during the launch period. If paid plans are added later, we will tell parents in advance, and nothing will be charged without the parent choosing a plan.',
+          'IG Skool offers Cambridge mathematics lesson videos, from Year 7 to Year 12, notes, quizzes and exams, with progress and grades for each child. It is free during the launch period. If paid plans are added later, we will tell parents in advance, and nothing will be charged without the parent choosing a plan.',
         ),
         p(
           'IG Skool is an independent study aid. It is not made, approved or endorsed by Cambridge University Press & Assessment, Pearson Edexcel or any exam board. Grades in the app are for practice and are not exam results; we cannot promise any result in a real exam.',
@@ -34,7 +34,7 @@ export const termsOfUse: LegalDocument = {
       blocks: [
         list(
           'A family account is made by a parent or legal guardian who is an adult under the law of their country.',
-          'The parent creates the accounts of their children, aged 13 to 16, after accepting the guardian consent, and is responsible for how those accounts are used.',
+          'The parent creates the accounts of their children, aged about 11 to 18 (Year 7 to Year 12), after accepting the guardian consent, and is responsible for how those accounts are used.',
           'Teachers get an account by invitation only.',
           'Keep your password and sign-in codes to yourself. Adults sign in with two steps. A child signs in only with a one-time code from the parent’s account; give it only to your own child.',
           'Tell us at [Contact email] if you think someone else has used your account.',
@@ -62,7 +62,7 @@ export const termsOfUse: LegalDocument = {
           'The lessons, videos, notes and questions belong to [Company name] or to those who licensed them to us. You may use them for the personal study of the children in your family, or, for teachers, with the classes you teach in IG Skool.',
         ),
         review(
-          "For the lawyer: check the use of the IGCSE name in the app's name and listing, and that every lesson, video and question is owned or licensed.",
+          "For the lawyer: check the use of the Cambridge and IGCSE names in the app's name and listing, the rules for children under 13 (Years 7 and 8), and that every lesson, video and question is owned or licensed.",
         ),
       ],
     },

@@ -1,6 +1,7 @@
 // Inputs of the content actions. The same schema checks the form in the browser and the input
 // of the server action; the database checks the same limits again.
 
+import { isSchoolYear, type SchoolYear } from '@ig-skool/shared';
 import { z } from 'zod';
 
 import { strings } from '@/strings';
@@ -26,9 +27,15 @@ export const slugField = z
   .max(SLUG_MAX, f.slugInvalid)
   .regex(SLUG_PATTERN, f.slugInvalid);
 
+/** The school year of a subject (adr 0030); the database checks the same range. */
+export const schoolYearField = z
+  .unknown()
+  .pipe(z.custom<SchoolYear>(isSchoolYear, { message: f.schoolYearInvalid }));
+
 export const subjectFormSchema = z.strictObject({
   title: titleField('subject'),
   slug: slugField,
+  schoolYear: schoolYearField,
 });
 export type SubjectForm = z.input<typeof subjectFormSchema>;
 
@@ -36,7 +43,12 @@ export const titleFormSchema = (kind: ContentKind) => z.strictObject({ title: ti
 export type TitleForm = { title: string };
 
 export const createSchema = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('subject'), title: titleField('subject'), slug: slugField }),
+  z.strictObject({
+    kind: z.literal('subject'),
+    title: titleField('subject'),
+    slug: slugField,
+    schoolYear: schoolYearField,
+  }),
   z.strictObject({ kind: z.literal('section'), parentId: z.uuid(), title: titleField('section') }),
   z.strictObject({ kind: z.literal('lesson'), parentId: z.uuid(), title: titleField('lesson') }),
 ]);
@@ -48,6 +60,7 @@ export const renameSchema = z.discriminatedUnion('kind', [
     id: z.uuid(),
     title: titleField('subject'),
     slug: slugField,
+    schoolYear: schoolYearField,
   }),
   z.strictObject({ kind: z.literal('section'), id: z.uuid(), title: titleField('section') }),
 ]);

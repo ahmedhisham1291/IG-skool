@@ -16,16 +16,20 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/ui/dialog';
-import { TextField } from '@/ui/field';
-import { slugField, titleField, type ContentKind } from '../model/schemas';
+import { SCHOOL_YEARS, isSchoolYear } from '@ig-skool/shared';
+import { Select } from '@/ui/controls';
+import { Field, TextField } from '@/ui/field';
+import { schoolYearField, slugField, titleField, type ContentKind } from '../model/schemas';
 import { slugify } from '../model/slug';
 
-// One dialog for naming things: add or rename a subject (with its web address), a section or
-// a lesson. The dialog stays open, with what was typed, until the action succeeds.
+// One dialog for naming things: add or rename a subject (with its web address and school
+// year), a section or a lesson. The dialog stays open, with what was typed, until the action succeeds.
 
 export interface TitleValues {
   title: string;
   slug?: string;
+  /** A subject's school year; the schema checks it is 7 to 12. */
+  schoolYear?: unknown;
 }
 
 interface TitleDialogProps {
@@ -43,7 +47,7 @@ interface TitleDialogProps {
 
 function schemaFor(kind: ContentKind) {
   return kind === 'subject'
-    ? z.object({ title: titleField(kind), slug: slugField })
+    ? z.object({ title: titleField(kind), slug: slugField, schoolYear: schoolYearField })
     : z.object({ title: titleField(kind), slug: z.string().optional() });
 }
 
@@ -72,7 +76,11 @@ function TitleForm({
   const form = useForm<TitleValues>({
     resolver: zodResolver(schemaFor(kind)),
     mode: 'onTouched',
-    defaultValues: { title: initial?.title ?? '', slug: initial?.slug ?? '' },
+    defaultValues: {
+      title: initial?.title ?? '',
+      slug: initial?.slug ?? '',
+      schoolYear: initial?.schoolYear,
+    },
   });
   const titleField_ = form.register('title', {
     onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -80,6 +88,7 @@ function TitleForm({
     },
   });
   const slugField_ = form.register('slug', { onChange: () => setSlugTouched(true) });
+  const yearField_ = form.register('schoolYear', { valueAsNumber: true });
   const errors = form.formState.errors;
 
   return (
@@ -112,6 +121,26 @@ function TitleForm({
             error={errors.slug?.message}
             {...slugField_}
           />
+        ) : null}
+        {withSlug ? (
+          <Field label={f.schoolYear} hint={f.schoolYearHint} error={errors.schoolYear?.message}>
+            {(control) => (
+              <Select
+                {...control}
+                {...yearField_}
+                defaultValue={isSchoolYear(initial?.schoolYear) ? initial.schoolYear : ''}
+              >
+                <option value="" disabled>
+                  {f.chooseYear}
+                </option>
+                {SCHOOL_YEARS.map((year) => (
+                  <option key={year} value={year}>
+                    {f.year(year)}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </Field>
         ) : null}
       </div>
       <DialogFooter>

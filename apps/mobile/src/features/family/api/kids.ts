@@ -8,11 +8,13 @@ import {
   deviceCodeResponse,
   kidSignOutResponse,
   kidSummaryRow,
+  schoolYearSchema,
   updateKidResponse,
   type CreateKidRequest,
   type CreateKidResponse,
   type DeviceCodeResponse,
   type KidSummaryRow,
+  type SchoolYear,
   type UpdateKidRequest,
 } from '@ig-skool/shared';
 import { z } from 'zod';
@@ -22,6 +24,16 @@ import { callFunction } from '@/lib/functions';
 export async function fetchKids(): Promise<KidSummaryRow[]> {
   const result = await db().rpc(PROGRESS_RPC.kidsSummary, {});
   return parseResult(z.array(kidSummaryRow), result, 'kids summary');
+}
+
+/** The child's school year (adr 0030), from their profile row, which the parent may read. */
+export async function fetchKidSchoolYear(kidId: string): Promise<SchoolYear> {
+  const result = await db().from('profiles').select('school_year').eq('id', kidId).single();
+  return parseResult(
+    z.object({ school_year: schoolYearSchema }).transform((row) => row.school_year),
+    result,
+    'kid school year',
+  );
 }
 
 export function createKid(body: CreateKidRequest): Promise<CreateKidResponse> {

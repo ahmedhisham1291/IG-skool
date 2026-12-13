@@ -14,6 +14,7 @@ import {
   sampleSections,
 } from '../model/samples';
 import { DeviceCodeView } from '../screens/DeviceCodeScreen';
+import { EditKidView } from '../screens/EditKidScreen';
 import { FamilyHomeView } from '../screens/FamilyHomeScreen';
 import { KidView } from '../screens/KidScreen';
 import { KidsListView } from '../screens/KidsListScreen';
@@ -129,8 +130,45 @@ describe('adding a child', () => {
     await fireEvent.changeText(screen.getByLabelText(words.form.username), 'Nour.H');
     expect(screen.queryByText(/password/i)).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: words.form.add }));
+    expect(await screen.findByText(words.form.validation.schoolYear)).toBeTruthy();
+    expect(onSubmit).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByRole('radio', { name: words.form.year(9) }));
+    await fireEvent.press(screen.getByRole('button', { name: words.form.add }));
     await screen.findByRole('button', { name: words.form.add });
-    expect(onSubmit).toHaveBeenCalledWith({ firstName: 'Nour', username: 'nour.h' }, undefined);
+    expect(onSubmit).toHaveBeenCalledWith(
+      { firstName: 'Nour', username: 'nour.h', schoolYear: 9 },
+      undefined,
+    );
+  });
+
+  it('shows the school year with the name, and its loading and error states', async () => {
+    const onSubmit = jest.fn();
+    const onRetry = jest.fn();
+    const props = {
+      firstName: 'Laila',
+      onRetry,
+      onSubmit,
+      submitting: false,
+      error: null,
+      onBack: jest.fn(),
+    };
+    const view = await render(<EditKidView {...props} schoolYear={{ status: 'loading' }} />);
+    expect(screen.queryByRole('button', { name: words.form.save })).toBeNull();
+    await view.rerender(
+      <EditKidView
+        {...props}
+        schoolYear={{ status: 'error', message: 'failed', offline: false, retrying: false }}
+      />,
+    );
+    expect(screen.getByText('failed')).toBeTruthy();
+    await view.rerender(<EditKidView {...props} schoolYear={{ status: 'ready', data: 7 }} />);
+    expect(
+      screen.getByRole('radio', { name: words.form.year(7) }).props.accessibilityState,
+    ).toMatchObject({ checked: true });
+    await fireEvent.press(screen.getByRole('radio', { name: words.form.year(8) }));
+    await fireEvent.press(screen.getByRole('button', { name: words.form.save }));
+    await screen.findByRole('button', { name: words.form.save });
+    expect(onSubmit).toHaveBeenCalledWith({ firstName: 'Laila', schoolYear: 8 }, undefined);
   });
 
   it('puts a taken username under its field', async () => {

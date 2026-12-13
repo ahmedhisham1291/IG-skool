@@ -1,5 +1,5 @@
 // Changes to the family as TanStack mutations. Screens call these; none touches Supabase.
-import type { CreateKidRequest } from '@ig-skool/shared';
+import type { CreateKidRequest, SchoolYear } from '@ig-skool/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { familyKeys } from '../api/keys';
 import { createKid, deleteKid, requestDeviceCode, signOutKidDevice, updateKid } from '../api/kids';
@@ -18,11 +18,16 @@ export function useCreateKid() {
   });
 }
 
-export function useRenameKid(kidId: string) {
-  const refresh = useRefreshKids();
+/** A new first name and school year; a new year changes which lessons count (adr 0030). */
+export function useUpdateKid(kidId: string) {
+  const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (firstName: string) => updateKid({ kid_id: kidId, first_name: firstName }),
-    onSuccess: refresh,
+    mutationFn: (values: { firstName: string; schoolYear: SchoolYear }) =>
+      updateKid({ kid_id: kidId, first_name: values.firstName, school_year: values.schoolYear }),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: familyKeys.kid(kidId) });
+      await queryClient.invalidateQueries({ queryKey: familyKeys.kids() });
+    },
   });
 }
 

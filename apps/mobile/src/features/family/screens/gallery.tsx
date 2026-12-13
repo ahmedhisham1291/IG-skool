@@ -17,7 +17,7 @@ import {
   sampleSections,
 } from '../model/samples';
 import { DeviceCodeView } from './DeviceCodeScreen';
-import { EditKidView } from './EditKidScreen';
+import { EditKidView, type EditKidViewProps } from './EditKidScreen';
 import { FamilyHomeView } from './FamilyHomeScreen';
 import { KidView, type KidViewProps } from './KidScreen';
 import { KidsListView } from './KidsListScreen';
@@ -70,6 +70,20 @@ function deviceSection(state: KidDeviceState, confirmOpen = false) {
       signingOut={false}
       error={null}
       confirmOpen={confirmOpen}
+    />
+  );
+}
+
+function editKid(schoolYear: EditKidViewProps['schoolYear']) {
+  return (
+    <EditKidView
+      firstName="Laila"
+      schoolYear={schoolYear}
+      onRetry={noop}
+      onSubmit={noop}
+      submitting={false}
+      error={null}
+      onBack={noop}
     />
   );
 }
@@ -174,7 +188,7 @@ export const familyGallery: GalleryEntry[] = [
         error={null}
         fieldError={{ field: 'username', message: strings.errors.username_taken }}
         onBack={noop}
-        initial={{ firstName: 'Nour', username: 'nour' }}
+        initial={{ firstName: 'Nour', username: 'nour', schoolYear: 8 }}
       />
     ),
   },
@@ -254,17 +268,21 @@ export const familyGallery: GalleryEntry[] = [
   },
   {
     id: 'kid-edit',
-    title: 'Child, edit name',
+    title: 'Child, edit details',
     group: g,
-    render: () => (
-      <EditKidView
-        firstName="Laila"
-        onSubmit={noop}
-        submitting={false}
-        error={null}
-        onBack={noop}
-      />
-    ),
+    render: () => editKid({ status: 'ready', data: 7 }),
+  },
+  {
+    id: 'kid-edit-loading',
+    title: 'Child, edit details loading',
+    group: g,
+    render: () => editKid({ status: 'loading' }),
+  },
+  {
+    id: 'kid-edit-error',
+    title: 'Child, edit details failed',
+    group: g,
+    render: () => editKid(offline),
   },
   {
     id: 'kid-device-none',

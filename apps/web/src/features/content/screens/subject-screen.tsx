@@ -62,6 +62,7 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
         }
         title={subject.title}
         description={t.counts.subjectLine(
+          t.forms.year(subject.schoolYear),
           t.counts.sections(subject.sections.length),
           t.counts.lessons(lessonCount),
           subject.slug,
@@ -131,10 +132,17 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
         heading={t.dialogs.editSubject}
         submitLabel={t.dialogs.save}
         pending={rename.pending}
-        initial={{ title: subject.title, slug: subject.slug }}
-        onSubmit={async ({ title, slug }) =>
-          (await rename.run({ kind: 'subject', id: subject.id, title, slug: slug ?? '' }))?.ok ??
-          false
+        initial={{ title: subject.title, slug: subject.slug, schoolYear: subject.schoolYear }}
+        onSubmit={async ({ title, slug, schoolYear }) =>
+          (
+            await rename.run({
+              kind: 'subject',
+              id: subject.id,
+              title,
+              slug: slug ?? '',
+              schoolYear,
+            })
+          )?.ok ?? false
         }
       />
       <TitleDialog

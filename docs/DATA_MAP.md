@@ -5,8 +5,8 @@ W20 security pass; keep it current when a table, a bucket or an outside service 
 access rules themselves are in the migrations (RLS) and the functions; this page says what they
 protect. "Admin" always means an admin on a strong (two-step) session.
 
-The users are children aged 13 to 16 and their parents. A kid's personal data is a **username and
-a first name**; everything else about a kid is learning data tied to an id.
+The users are children aged about 11 to 18 (Year 7 to Year 12) and their parents. A kid's personal data is a **username,
+a first name and a school year**; everything else about a kid is learning data tied to an id.
 
 ## People and accounts
 

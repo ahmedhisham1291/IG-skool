@@ -33,4 +33,5 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0027](0027-pictures-reorder-and-function-deploy.md) | Pictures by reference with short links, reorder in one SQL call, functions deployed from one folder |
 | [0028](0028-exam-solutions-after-the-last-attempt.md) | Exam keys and solutions reach a kid or parent only after the last attempt or a full-marks attempt |
 | [0029](0029-logic-fixes-w35.md) | Results refresh by a shared event, removed exam questions left out, only completable lessons in totals, shared exam questions keep their keys |
+| [0030](0030-school-years.md) | School years as data: one year per kid and per subject, enforced by RLS and can_access_lesson() |
 | [0031](0031-submissions-under-load-and-video-coverage.md) | Exam submissions queued on the phone with a 75-second grace; video progress counted as coverage |

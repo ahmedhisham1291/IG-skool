@@ -372,6 +372,17 @@ Build:
 
 Done when: CI is green and the Deno tests prove the JSON of each case (first of two, last, full marks, expired, in progress, parent, teacher, another family, weak session).
 
+## W34 School years
+
+Wave 10. Depends on: W32. Owner decision (13 Dec): the app covers Cambridge mathematics from Year 7 to Year 12 in Egyptian IG schools: Years 7 to 9 (Cambridge Lower Secondary Mathematics 0862, Stages 7 to 9), Years 10 and 11 (IGCSE Mathematics 0580), Year 12 (AS and A Level). Launch starts with Years 7 to 9; the rest is added as data. What Year 9 holds is not decided. Kids are about 11 to 18.
+
+Build:
+- CLAUDE.md and the docs that state the old scope (store listing, release, design, privacy and terms drafts, guardian consent with a new text version).
+- School year as data: `profiles.school_year` and `subjects.school_year`; a kid sees the subjects of their own year only, enforced by RLS and `can_access_lesson()`; parents, teachers, editors and admins are not limited. `create-kid` takes the year, `update-kid` changes it; the parent's add and edit screens, the web subject form and the demo seed (Year 7). pgTAP, Deno and screen tests; ADR 0030.
+- Wording in both `strings.ts` and the store listing for Cambridge mathematics from Year 7 to Year 12.
+
+Done when: CI is green and pgTAP proves a Year 7 kid cannot read Year 8 content.
+
 ## Held until after launch
 
 Payment through RevenueCat, video DRM, written answers marked by teachers, and more subjects.
