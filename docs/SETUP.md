@@ -33,7 +33,7 @@ A hosted test environment (one free Supabase project, the panel on Vercel, the i
 
 ## Sign-in settings (W03)
 
-`supabase/config.jsonc` holds the auth settings for the local stack and CI. On the hosted project, set the same in the dashboard (Authentication) or with `supabase config push`, and then:
+`supabase/config.jsonc` holds the auth settings for the local stack and CI. On the hosted project, set the same in the dashboard (Authentication) or with `supabase config push`, and then: (the `SUPABASE_AUTH_*` names below are environment variables read by `config.jsonc` on the machine that runs the Supabase CLI, never Edge Function secrets, which may not start with `SUPABASE_`)
 
 1. Email: confirmations on, with the 6-digit code templates in `supabase/templates/` (`confirmation.html`, `recovery.html`); minimum password length 10; refresh token rotation on; turn on leaked password protection (Pro plan).
 2. Phone MFA and TOTP MFA: enroll and verify on (phone MFA is a paid add-on on the hosted plan). SMS provider: Twilio Verify with the `TWILIO_*` values, and a WhatsApp sender connected to the Verify service. In `config.jsonc` this is `SUPABASE_AUTH_SMS_TWILIO_VERIFY_ENABLED=true`.
@@ -41,7 +41,7 @@ A hosted test environment (one free Supabase project, the panel on Vercel, the i
 4. Apple and Google sign-in: create the keys, then set `SUPABASE_AUTH_EXTERNAL_APPLE_CLIENT_ID`, `SUPABASE_AUTH_EXTERNAL_APPLE_SECRET`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` and `SUPABASE_AUTH_EXTERNAL_APPLE_ENABLED=true`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_ENABLED=true`.
 5. CAPTCHA: with the Turnstile key, set `TURNSTILE_SECRET_KEY` and `SUPABASE_AUTH_CAPTCHA_ENABLED=true`.
 6. Site URL: the web panel address. Teacher invites from `invite-teacher` link there, so the web panel's set-password page must live under it.
-7. Edge Function secrets: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID` (WhatsApp codes for adults; kid codes are shown in the parent's app only), `RESEND_API_KEY`, `EMAIL_FROM` (the email after `reset-two-step`). `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are set by Supabase.
+7. Edge Function secrets: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID` (WhatsApp codes for adults; kid codes are shown in the parent's app only), `RESEND_API_KEY`, `EMAIL_FROM` (the email after `reset-two-step`). `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are provided by Supabase: do not create them as secrets (the dashboard refuses any secret name that starts with `SUPABASE_`).
 
 ## Web panel (W05)
 
@@ -102,7 +102,7 @@ Kids have no password; they sign in with the 8-digit code from the parent's app 
 3. The key of the code hashes is derived from `SUPABASE_SERVICE_ROLE_KEY`. Rotating that key ends the codes that are live at that moment (10 minutes at most); parents make new ones.
 4. Alerting: the function logs `kid-sign-in.wrong_codes_high` once an hour when more than 500 wrong codes arrive in total. Send that event to whoever watches the logs (Sentry or a log drain).
 5. Optional, recommended: Auth's own `/otp` and `/recover` endpoints still send an email to a kid's internal address when asked (it never arrives: `.invalid` does not resolve, and it gives no session). A Send Email hook that drops addresses ending in `@kids.igskool.invalid` stops these sends and keeps them out of the email quota.
-6. Kid sign-in at scale (W36): Auth counts `/verify` per client address, and every kid sign-in reaches Auth from the function. Supabase's supported fix is IP forwarding ([docs](https://supabase.com/docs/guides/auth/rate-limits/ip-forwarding)): in Authentication, Rate Limits, turn on **Enable IP address forwarding**; in Project Settings, API Keys, create a secret key (`sb_secret_...`) for the functions and set it as the Edge Function secret `SUPABASE_SECRET_KEY`. `kid-sign-in` then sends the kid's address in `sb-forwarded-for`, so the limit counts each kid's address. Legacy `service_role` and publishable keys are refused for forwarding. Until both are done, keep the raised limit of step 1.
+6. Kid sign-in at scale (W36): Auth counts `/verify` per client address, and every kid sign-in reaches Auth from the function. Supabase's supported fix is IP forwarding ([docs](https://supabase.com/docs/guides/auth/rate-limits/ip-forwarding)): in Authentication, Rate Limits, turn on **Enable IP address forwarding**; in Project Settings, API Keys, create a secret key (`sb_secret_...`) for the functions and set it as the Edge Function secret `AUTH_FORWARDING_KEY` (Supabase refuses secret names that start with `SUPABASE_`). Without `AUTH_FORWARDING_KEY` the functions use the `default` key of `SUPABASE_SECRET_KEYS`, which Supabase provides to Edge Functions on projects that have the new API keys ([docs](https://supabase.com/docs/guides/functions/secrets)); check it is listed in Edge Functions, Secrets. `kid-sign-in` then sends the kid's address in `sb-forwarded-for`, so the limit counts each kid's address. Legacy `service_role` and publishable keys are refused for forwarding. Until both are done, keep the raised limit of step 1.
 
 ## Phone app sign-in (W04)
 

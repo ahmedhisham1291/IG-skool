@@ -66,8 +66,9 @@ export interface FunctionsEnv {
   anonKey: string;
   serviceRoleKey: string;
   /**
-   * SUPABASE_SECRET_KEY, a secret API key (sb_secret_...): kid sign-ins then pass the kid's
-   * address to Auth. Null while missing or not a secret key.
+   * AUTH_FORWARDING_KEY, or else the `default` key of the platform's SUPABASE_SECRET_KEYS: a
+   * secret API key (sb_secret_...) with which kid sign-ins pass the kid's address to Auth.
+   * Null while missing or not a secret key.
    */
   authForwardingKey: string | null;
   /** Null while any Twilio variable is missing: WhatsApp codes are then not offered. */
@@ -146,9 +147,27 @@ function parseSecondStep(
   return { key, countryCodes, review, mockCode };
 }
 
-/** SUPABASE_SECRET_KEY when it is a secret API key; Auth refuses forwarding with any other key. */
-function forwardingKey(value: string | undefined, warnings: string[]): string | null {
-  const key = presentValue(value);
+/** The `default` key of SUPABASE_SECRET_KEYS, the JSON object of secret keys Supabase provides. */
+function platformSecretKey(value: string | undefined): string | undefined {
+  const raw = presentValue(value);
+  if (!raw) return undefined;
+  try {
+    const keys: unknown = JSON.parse(raw);
+    if (typeof keys !== 'object' || keys === null) return undefined;
+    const key: unknown = (keys as Record<string, unknown>)['default'];
+    return typeof key === 'string' ? presentValue(key) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * AUTH_FORWARDING_KEY (a name the owner can set: Supabase refuses secrets named SUPABASE_*), or
+ * else the platform's default secret key, when it is a secret API key; Auth refuses forwarding
+ * with any other key.
+ */
+function forwardingKey(raw: Record<string, string | undefined>, warnings: string[]): string | null {
+  const key = presentValue(raw.AUTH_FORWARDING_KEY) ?? platformSecretKey(raw.SUPABASE_SECRET_KEYS);
   if (!key) return null;
   if (key.startsWith('sb_secret_')) return key;
   warnings.push('env.secret_key_not_a_secret_key');
@@ -180,7 +199,7 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
     supabaseUrl: result.data.SUPABASE_URL,
     anonKey: result.data.SUPABASE_ANON_KEY,
     serviceRoleKey: result.data.SUPABASE_SERVICE_ROLE_KEY,
-    authForwardingKey: forwardingKey(raw.SUPABASE_SECRET_KEY, warnings),
+    authForwardingKey: forwardingKey(raw, warnings),
     twilio,
     resend,
     turnstile: serviceConfig({ secretKey: raw.TURNSTILE_SECRET_KEY }),
