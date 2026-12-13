@@ -2369,6 +2369,63 @@ $$;
 ALTER FUNCTION "public"."notify_lesson_published"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."panel_access"("p_touch" boolean DEFAULT true) RETURNS TABLE("role" "public"."app_role", "strong" boolean, "has_second_step" boolean, "idle_expired" boolean, "idle_limit_s" integer)
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  v_user uuid := (select auth.uid());
+  v_claim text := coalesce(auth.jwt() ->> 'session_id', '');
+  v_session uuid;
+  v_seen timestamptz;
+begin
+  if v_user is null then
+    return;
+  end if;
+  if v_claim ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
+    v_session := v_claim::uuid;
+    -- One statement, so two requests at once cannot both write or revive: the conflict path
+    -- locks the row, and the condition never touches a row past the limit.
+    insert into public.panel_sessions as ps (session_id, user_id, seen_at)
+    select v_session, v_user, now()
+    where exists (select 1 from auth.sessions s where s.id = v_session and s.user_id = v_user)
+      and exists (select 1 from public.profiles pr where pr.id = v_user)
+    on conflict (session_id) do update set seen_at = excluded.seen_at
+      where p_touch
+        and ps.user_id = excluded.user_id
+        and ps.seen_at > now() - public.panel_idle_limit()
+        and ps.seen_at <= now() - interval '1 minute';
+    select ps.seen_at into v_seen
+    from public.panel_sessions ps
+    where ps.session_id = v_session and ps.user_id = v_user;
+  end if;
+  return query
+  select a.role, a.strong, a.has_second_step,
+    coalesce(v_seen <= now() - public.panel_idle_limit(), false),
+    extract(epoch from public.panel_idle_limit())::integer
+  from public.my_access() a;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."panel_access"("p_touch" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."panel_access"("p_touch" boolean) IS 'The web panel guard: role, strength, second step, and idle_expired for this session (refreshes it at most once a minute, never past panel_idle_limit()).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."panel_idle_limit"() RETURNS interval
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select interval '30 minutes'
+$$;
+
+
+ALTER FUNCTION "public"."panel_idle_limit"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."profiles_school_year"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -3100,6 +3157,10 @@ CREATE OR REPLACE FUNCTION "public"."session_strength"("p_user" "uuid", "p_sessi
       where s.id = p_session and s.user_id = p_user
         and (s.not_after is null or s.not_after > now())
     ) then null
+    when exists (
+      select 1 from public.panel_sessions ps
+      where ps.session_id = p_session and ps.seen_at <= now() - public.panel_idle_limit()
+    ) then null
     when p.role = 'kid' then
       case when exists (
         select 1 from public.kid_sessions ks where ks.kid_id = p_user and ks.session_id = p_session
@@ -3118,7 +3179,7 @@ $$;
 ALTER FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "uuid") IS 'null: no live session of an active user; strong: registered kid session or verified adult session; else weak.';
+COMMENT ON FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "uuid") IS 'null: no live session of an active user (signed out, revoked, past its time box, or a panel session idle past panel_idle_limit()); strong: registered kid session or verified adult session; else weak.';
 
 
 
@@ -3830,6 +3891,20 @@ CREATE TABLE IF NOT EXISTS "public"."notifications" (
 ALTER TABLE "public"."notifications" OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."panel_sessions" (
+    "session_id" "uuid" NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "seen_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."panel_sessions" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."panel_sessions" IS 'Web panel sessions and their last activity. Written only by panel_access(); past panel_idle_limit() a session is dead.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."plans" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "code" "text" NOT NULL,
@@ -4175,6 +4250,11 @@ ALTER TABLE ONLY "public"."notifications"
 
 
 
+ALTER TABLE ONLY "public"."panel_sessions"
+    ADD CONSTRAINT "panel_sessions_pkey" PRIMARY KEY ("session_id");
+
+
+
 ALTER TABLE ONLY "public"."plans"
     ADD CONSTRAINT "plans_code_key" UNIQUE ("code");
 
@@ -4406,6 +4486,10 @@ CREATE UNIQUE INDEX "notifications_user_dedupe_key" ON "public"."notifications" 
 
 
 CREATE INDEX "notifications_user_idx" ON "public"."notifications" USING "btree" ("user_id", "created_at" DESC);
+
+
+
+CREATE INDEX "panel_sessions_user_id_idx" ON "public"."panel_sessions" USING "btree" ("user_id");
 
 
 
@@ -4795,6 +4879,16 @@ ALTER TABLE ONLY "public"."notifications"
 
 
 
+ALTER TABLE ONLY "public"."panel_sessions"
+    ADD CONSTRAINT "panel_sessions_session_id_fkey" FOREIGN KEY ("session_id") REFERENCES "auth"."sessions"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."panel_sessions"
+    ADD CONSTRAINT "panel_sessions_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."profiles"
     ADD CONSTRAINT "profiles_id_fkey" FOREIGN KEY ("id") REFERENCES "auth"."users"("id") ON DELETE CASCADE;
 
@@ -5084,6 +5178,9 @@ CREATE POLICY "notifications: own read" ON "public"."notifications" FOR SELECT T
 
 
 
+ALTER TABLE "public"."panel_sessions" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."plans" ENABLE ROW LEVEL SECURITY;
 
 
@@ -5301,6 +5398,10 @@ CREATE POLICY "strong_session" ON "public"."notification_prefs" AS RESTRICTIVE T
 
 
 CREATE POLICY "strong_session" ON "public"."notifications" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."panel_sessions" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -5884,6 +5985,17 @@ GRANT ALL ON FUNCTION "public"."notify_lesson_published"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."panel_access"("p_touch" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."panel_access"("p_touch" boolean) TO "service_role";
+GRANT ALL ON FUNCTION "public"."panel_access"("p_touch" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."panel_idle_limit"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."panel_idle_limit"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."profiles_school_year"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."profiles_school_year"() TO "service_role";
 
@@ -6257,6 +6369,10 @@ GRANT SELECT ON TABLE "public"."notifications" TO "authenticated";
 
 
 GRANT UPDATE("read_at") ON TABLE "public"."notifications" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."panel_sessions" TO "service_role";
 
 
 
