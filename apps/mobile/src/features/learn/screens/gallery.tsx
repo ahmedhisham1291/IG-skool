@@ -3,11 +3,10 @@
 import type { ImageUrlResponse } from '@ig-skool/shared';
 import { Clock } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { AttachmentsView, attachmentSamples } from '@/features/attachments';
 import { formatClock } from '@/lib/format';
 import type { ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
-import { samplePictureUri, type GalleryEntry } from '@/ui';
+import { Slot, samplePictureUri, type GalleryEntry, type SlotSample } from '@/ui';
 import { PlayerToolbar } from '../components/PlayerToolbar';
 import { VideoFrame, VideoLoading, VideoMessage, VideoStill } from '../components/VideoFrame';
 import type { LessonDetail, LessonTab } from '../model/lesson';
@@ -86,23 +85,14 @@ function lesson(
       onRetry={noop}
       onStartQuiz={noop}
       onStartExam={noop}
-      files={options.files ?? files(attachmentSamples.sampleAttachments.slice(0, 2))}
+      files={options.files ?? files('ready')}
       notePictures={options.notePictures}
     />
   );
 }
 
-function files(data: typeof attachmentSamples.sampleAttachments) {
-  return (
-    <AttachmentsView
-      state={{ status: 'ready', data }}
-      showLesson={false}
-      openingId={null}
-      onOpen={noop}
-      onRetry={noop}
-      empty={strings.learn.files}
-    />
-  );
+function files(state: SlotSample) {
+  return <Slot name="lessonFiles" lessonId={sampleId(101)} sample={state} />;
 }
 
 const completed: LessonDetail = {
@@ -217,7 +207,7 @@ export const learnGallery: GalleryEntry[] = [
     id: 'lesson-files-empty',
     title: 'Lesson, no files',
     group: g,
-    render: () => lesson('files', { files: files([]) }),
+    render: () => lesson('files', { files: files('empty') }),
   },
   {
     id: 'lesson-complete',

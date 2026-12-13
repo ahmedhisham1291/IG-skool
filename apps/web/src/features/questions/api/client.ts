@@ -1,22 +1,19 @@
-// The Supabase client for the question bank, for editors and admins only. RLS refuses everyone
-// else too; this check gives them a clear answer and keeps the calls from being made at all.
+// The question bank's client and error mapping. The client is staffClient (the one copy, in
+// src/lib/data) for editors and admins; RLS refuses everyone else too.
 
 import 'server-only';
 import { AppError, type ErrorCode } from '@ig-skool/shared';
 
-import { getCurrentStaff } from '@/lib/access';
-import { env } from '@/lib/env';
+import { staffClient } from '@/lib/data/staff-client';
 import { logger } from '@/lib/logger';
-import { createSupabaseServerClient, type ServerSupabase } from '@/lib/supabase/server';
+import type { ServerSupabase } from '@/lib/supabase/server';
 
 export const IMAGE_BUCKET = 'question-images';
 
+const EDITOR_ROLES = ['editor', 'admin'] as const;
+
 export async function editorClient(): Promise<ServerSupabase> {
-  if (!env.supabase) throw new AppError('not_configured');
-  const staff = await getCurrentStaff();
-  if (!staff) throw new AppError('unauthenticated');
-  if (staff.role !== 'editor' && staff.role !== 'admin') throw new AppError('forbidden');
-  return createSupabaseServerClient();
+  return (await staffClient(EDITOR_ROLES)).supabase;
 }
 
 const BY_SQLSTATE: Record<string, ErrorCode> = {

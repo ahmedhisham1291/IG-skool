@@ -36,3 +36,15 @@ export { ToastHost, toast, useToastStore, type ToastTone } from './components/To
 export type { GalleryEntry } from './gallery/types';
 export { kitGallery } from './gallery/kit';
 export { samplePictureUri } from './gallery/samplePicture.generated';
+export {
+  Slot,
+  clearSlots,
+  hasSlot,
+  registerSlots,
+  slotAction,
+  type SlotFill,
+  type SlotFills,
+  type SlotName,
+  type SlotProps,
+  type SlotSample,
+} from './slots';
