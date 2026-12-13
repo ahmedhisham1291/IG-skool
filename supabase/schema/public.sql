@@ -899,6 +899,34 @@ $$;
 ALTER FUNCTION "public"."check_class_roles"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."check_family_kid_limit"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  -- MAX_KIDS_PER_FAMILY in packages/shared; create-kid's tests check that both agree.
+  v_max constant integer := 8;
+begin
+  if new.role <> 'kid' or new.parent_id is null then
+    return new;
+  end if;
+  if tg_op = 'UPDATE' and new.parent_id is not distinct from old.parent_id
+     and new.role = old.role then
+    return new;
+  end if;
+  perform 1 from public.profiles p where p.id = new.parent_id for update;
+  if (select count(*) from public.profiles k
+      where k.parent_id = new.parent_id and k.role = 'kid' and k.id <> new.id) >= v_max then
+    raise exception 'a family can have at most % kids', v_max using errcode = '23514';
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."check_family_kid_limit"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."check_question_kind"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -1286,6 +1314,17 @@ $$;
 
 
 ALTER FUNCTION "public"."confirm_second_step"("p_user" "uuid", "p_method" "text", "p_first_only" boolean, "p_last_step" bigint, "p_pending" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."consent_sha256"("p_text" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select encode(sha256(convert_to(p_text, 'UTF8')), 'hex')
+$$;
+
+
+ALTER FUNCTION "public"."consent_sha256"("p_text" "text") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."current_app_role"() RETURNS "public"."app_role"
@@ -2328,6 +2367,31 @@ $$;
 ALTER FUNCTION "public"."rate_limit_count"("p_key" "text", "p_window_s" integer) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."record_consent_text"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_version text := btrim(new.value ->> 'version');
+  v_text text := btrim(new.value ->> 'text');
+  v_known text;
+begin
+  select c.text into v_known from public.consent_texts c where c.version = v_version;
+  if not found then
+    insert into public.consent_texts (version, text, text_sha256)
+    values (v_version, v_text, public.consent_sha256(v_text));
+  elsif v_known is distinct from v_text then
+    raise exception 'consent version % was published with other words', v_version
+      using errcode = '23505';
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."record_consent_text"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."record_lesson_progress"("p_kid" "uuid", "p_lesson" "uuid", "p_watched_s" integer DEFAULT NULL::integer, "p_watched_pct" numeric DEFAULT NULL::numeric, "p_position_s" integer DEFAULT NULL::integer, "p_completed_at" timestamp with time zone DEFAULT NULL::timestamp with time zone) RETURNS "public"."lesson_progress"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -2346,6 +2410,19 @@ $$;
 
 
 ALTER FUNCTION "public"."record_lesson_progress"("p_kid" "uuid", "p_lesson" "uuid", "p_watched_s" integer, "p_watched_pct" numeric, "p_position_s" integer, "p_completed_at" timestamp with time zone) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."refuse_consent_text_change"() RETURNS "trigger"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  raise exception 'published consent texts are never changed or removed' using errcode = '42501';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."refuse_consent_text_change"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."register_push_token"("p_token" "text", "p_platform" "public"."push_platform") RETURNS "void"
@@ -2824,6 +2901,24 @@ ALTER FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "uuid") 
 
 COMMENT ON FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "uuid") IS 'null: no live session of an active user; strong: registered kid session or verified adult session; else weak.';
 
+
+
+CREATE OR REPLACE FUNCTION "public"."set_consent_hash"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  select t.text_sha256 into new.text_sha256 from public.consent_texts t
+  where t.version = new.text_version;
+  if not found then
+    raise exception 'unknown consent version' using errcode = '23503';
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_consent_hash"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."set_exam_defaults"() RETURNS "trigger"
@@ -3354,12 +3449,31 @@ CREATE TABLE IF NOT EXISTS "public"."classes" (
 ALTER TABLE "public"."classes" OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."consent_texts" (
+    "version" "text" NOT NULL,
+    "text" "text" NOT NULL,
+    "text_sha256" "text",
+    "published_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "consent_texts_text_check" CHECK ((("char_length"("text") >= 1) AND ("char_length"("text") <= 20000))),
+    CONSTRAINT "consent_texts_text_sha256_check" CHECK (("text_sha256" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "consent_texts_version_check" CHECK ((("char_length"("version") >= 1) AND ("char_length"("version") <= 40)))
+);
+
+
+ALTER TABLE "public"."consent_texts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."consent_texts" IS 'Every published guardian consent text. Append-only: written by a trigger on app_settings.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."consents" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "parent_id" "uuid" DEFAULT "auth"."uid"() NOT NULL,
     "kid_id" "uuid",
     "text_version" "text" NOT NULL,
     "accepted_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "text_sha256" "text",
     CONSTRAINT "consents_text_version_check" CHECK ((("char_length"("text_version") >= 1) AND ("char_length"("text_version") <= 40)))
 );
 
@@ -3749,6 +3863,11 @@ ALTER TABLE ONLY "public"."classes"
 
 
 
+ALTER TABLE ONLY "public"."consent_texts"
+    ADD CONSTRAINT "consent_texts_pkey" PRIMARY KEY ("version");
+
+
+
 ALTER TABLE ONLY "public"."consents"
     ADD CONSTRAINT "consents_pkey" PRIMARY KEY ("id");
 
@@ -4118,6 +4237,10 @@ CREATE OR REPLACE TRIGGER "app_settings_check" BEFORE INSERT OR UPDATE ON "publi
 
 
 
+CREATE OR REPLACE TRIGGER "app_settings_consent_text" AFTER INSERT OR UPDATE ON "public"."app_settings" FOR EACH ROW WHEN (("new"."key" = 'consent.guardian'::"text")) EXECUTE FUNCTION "public"."record_consent_text"();
+
+
+
 CREATE OR REPLACE TRIGGER "app_settings_updated_at" BEFORE UPDATE ON "public"."app_settings" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -4182,6 +4305,14 @@ CREATE OR REPLACE TRIGGER "classes_updated_at" BEFORE UPDATE ON "public"."classe
 
 
 
+CREATE OR REPLACE TRIGGER "consent_texts_append_only" BEFORE DELETE OR UPDATE ON "public"."consent_texts" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_consent_text_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "consents_hash" BEFORE INSERT OR UPDATE ON "public"."consents" FOR EACH ROW EXECUTE FUNCTION "public"."set_consent_hash"();
+
+
+
 CREATE OR REPLACE TRIGGER "lesson_progress_updated_at" BEFORE UPDATE ON "public"."lesson_progress" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -4215,6 +4346,10 @@ CREATE OR REPLACE TRIGGER "lessons_updated_at" BEFORE UPDATE ON "public"."lesson
 
 
 CREATE OR REPLACE TRIGGER "notification_prefs_updated_at" BEFORE UPDATE ON "public"."notification_prefs" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "profiles_family_kid_limit" BEFORE INSERT OR UPDATE OF "parent_id", "role" ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."check_family_kid_limit"();
 
 
 
@@ -4357,6 +4492,11 @@ ALTER TABLE ONLY "public"."consents"
 
 ALTER TABLE ONLY "public"."consents"
     ADD CONSTRAINT "consents_parent_id_fkey" FOREIGN KEY ("parent_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."consents"
+    ADD CONSTRAINT "consents_text_version_fkey" FOREIGN KEY ("text_version") REFERENCES "public"."consent_texts"("version");
 
 
 
@@ -4611,11 +4751,14 @@ CREATE POLICY "classes: teacher, members, admin read" ON "public"."classes" FOR 
 
 
 
+ALTER TABLE "public"."consent_texts" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "consent_texts: admin read" ON "public"."consent_texts" FOR SELECT TO "authenticated" USING (( SELECT "public"."is_admin"() AS "is_admin"));
+
+
+
 ALTER TABLE "public"."consents" ENABLE ROW LEVEL SECURITY;
-
-
-CREATE POLICY "consents: parent accepts" ON "public"."consents" FOR INSERT TO "authenticated" WITH CHECK ((("parent_id" = ( SELECT "auth"."uid"() AS "uid")) AND (( SELECT "public"."current_app_role"() AS "current_app_role") = 'parent'::"public"."app_role") AND (("kid_id" IS NULL) OR ( SELECT "public"."is_parent_of"("consents"."kid_id") AS "is_parent_of"))));
-
 
 
 CREATE POLICY "consents: parent and admin read" ON "public"."consents" FOR SELECT TO "authenticated" USING ((("parent_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "public"."is_admin"() AS "is_admin")));
@@ -4723,7 +4866,7 @@ CREATE POLICY "plans: admin update" ON "public"."plans" FOR UPDATE TO "authentic
 ALTER TABLE "public"."profiles" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "profiles: own display name" ON "public"."profiles" FOR UPDATE TO "authenticated" USING (("id" = ( SELECT "auth"."uid"() AS "uid"))) WITH CHECK (("id" = ( SELECT "auth"."uid"() AS "uid")));
+CREATE POLICY "profiles: own display name, adults" ON "public"."profiles" FOR UPDATE TO "authenticated" USING ((("id" = ( SELECT "auth"."uid"() AS "uid")) AND ("role" <> 'kid'::"public"."app_role"))) WITH CHECK ((("id" = ( SELECT "auth"."uid"() AS "uid")) AND ("role" <> 'kid'::"public"."app_role")));
 
 
 
@@ -4874,6 +5017,10 @@ CREATE POLICY "strong_session" ON "public"."class_members" AS RESTRICTIVE TO "au
 
 
 CREATE POLICY "strong_session" ON "public"."classes" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."consent_texts" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -5188,6 +5335,11 @@ GRANT ALL ON FUNCTION "public"."check_class_roles"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."check_family_kid_limit"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."check_family_kid_limit"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."check_question_kind"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."check_question_kind"() TO "service_role";
 
@@ -5264,6 +5416,11 @@ GRANT ALL ON FUNCTION "public"."complete_kid_sign_in"("p_code" "uuid", "p_kid" "
 
 REVOKE ALL ON FUNCTION "public"."confirm_second_step"("p_user" "uuid", "p_method" "text", "p_first_only" boolean, "p_last_step" bigint, "p_pending" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."confirm_second_step"("p_user" "uuid", "p_method" "text", "p_first_only" boolean, "p_last_step" bigint, "p_pending" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."consent_sha256"("p_text" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."consent_sha256"("p_text" "text") TO "service_role";
 
 
 
@@ -5502,8 +5659,18 @@ GRANT ALL ON FUNCTION "public"."rate_limit_count"("p_key" "text", "p_window_s" i
 
 
 
+REVOKE ALL ON FUNCTION "public"."record_consent_text"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."record_consent_text"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."record_lesson_progress"("p_kid" "uuid", "p_lesson" "uuid", "p_watched_s" integer, "p_watched_pct" numeric, "p_position_s" integer, "p_completed_at" timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."record_lesson_progress"("p_kid" "uuid", "p_lesson" "uuid", "p_watched_s" integer, "p_watched_pct" numeric, "p_position_s" integer, "p_completed_at" timestamp with time zone) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."refuse_consent_text_change"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."refuse_consent_text_change"() TO "service_role";
 
 
 
@@ -5584,6 +5751,11 @@ GRANT ALL ON FUNCTION "public"."session_is_active"("p_user" "uuid", "p_session" 
 
 REVOKE ALL ON FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_consent_hash"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_consent_hash"() TO "service_role";
 
 
 
@@ -5780,20 +5952,13 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."classes" TO "authenticated"
 
 
 
+GRANT ALL ON TABLE "public"."consent_texts" TO "service_role";
+GRANT SELECT ON TABLE "public"."consent_texts" TO "authenticated";
+
+
+
 GRANT ALL ON TABLE "public"."consents" TO "service_role";
 GRANT SELECT ON TABLE "public"."consents" TO "authenticated";
-
-
-
-GRANT INSERT("parent_id") ON TABLE "public"."consents" TO "authenticated";
-
-
-
-GRANT INSERT("kid_id") ON TABLE "public"."consents" TO "authenticated";
-
-
-
-GRANT INSERT("text_version") ON TABLE "public"."consents" TO "authenticated";
 
 
 
