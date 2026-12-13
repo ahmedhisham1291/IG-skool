@@ -411,7 +411,7 @@ Wave 10. Depends on: W36. Build: the functions read the key for IP forwarding fr
 
 Wave 10. Depends on: W33 to W39. Build: no curriculum names in anything users or stores see, with a CI guard (owner's decision, 13 Dec); the phone's attachments slot (ADR 0043); a version on the caption list so caption edits and Mux events cannot overwrite each other; an exam cannot go live with a question whose key a review may have shown; a kid moved between years gets their work back (ADR 0045); one staff client on the web; this status page and the test-environment guide brought up to date.
 
-Content work for Year 8 ran in its own numbering (lessons 1.1 to 1.4 and the lesson videos, pull requests #45 to #48 and #52); it is listed in docs/STATUS.md.
+Content work for Year 8 ran in its own numbering (lessons 1.1 to 1.4 and the lesson videos, pull requests #45 to #48, #52 and #55); it is listed in docs/STATUS.md.
 
 ## Held until after launch
 
