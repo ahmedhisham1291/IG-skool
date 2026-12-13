@@ -1241,7 +1241,7 @@ $$;
 ALTER FUNCTION "public"."complete_kid_sign_in"("p_code" "uuid", "p_kid" "uuid", "p_device" "text", "p_session" "uuid") OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."confirm_second_step"("p_user" "uuid", "p_method" "text", "p_first_only" boolean, "p_last_step" bigint DEFAULT NULL::bigint) RETURNS boolean
+CREATE OR REPLACE FUNCTION "public"."confirm_second_step"("p_user" "uuid", "p_method" "text", "p_first_only" boolean, "p_last_step" bigint, "p_pending" "text") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -1249,6 +1249,9 @@ declare
   v_count integer;
 begin
   perform 1 from public.profiles p where p.id = p_user for update;
+  if p_pending is null then
+    return false;
+  end if;
   if p_first_only and (
     exists (select 1 from public.whatsapp_steps w where w.user_id = p_user and w.verified_at is not null)
     or exists (select 1 from public.totp_steps t where t.user_id = p_user and t.confirmed_at is not null)
@@ -1259,12 +1262,12 @@ begin
     update public.whatsapp_steps w
     set phone_e164 = w.pending_phone_e164, verified_at = now(),
         pending_phone_e164 = null, pending_expires_at = null, updated_at = now()
-    where w.user_id = p_user and w.pending_phone_e164 is not null and w.pending_expires_at > now();
+    where w.user_id = p_user and w.pending_phone_e164 = p_pending and w.pending_expires_at > now();
   elsif p_method = 'totp' then
     update public.totp_steps t
     set secret_enc = t.pending_secret_enc, confirmed_at = now(), last_step = p_last_step,
         pending_secret_enc = null, pending_expires_at = null, updated_at = now()
-    where t.user_id = p_user and t.pending_secret_enc is not null and t.pending_expires_at > now();
+    where t.user_id = p_user and t.pending_secret_enc = p_pending and t.pending_expires_at > now();
   else
     raise exception 'unknown method' using errcode = '22023';
   end if;
@@ -1274,7 +1277,7 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."confirm_second_step"("p_user" "uuid", "p_method" "text", "p_first_only" boolean, "p_last_step" bigint) OWNER TO "postgres";
+ALTER FUNCTION "public"."confirm_second_step"("p_user" "uuid", "p_method" "text", "p_first_only" boolean, "p_last_step" bigint, "p_pending" "text") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."current_app_role"() RETURNS "public"."app_role"
@@ -4908,8 +4911,8 @@ GRANT ALL ON FUNCTION "public"."complete_kid_sign_in"("p_code" "uuid", "p_kid" "
 
 
 
-REVOKE ALL ON FUNCTION "public"."confirm_second_step"("p_user" "uuid", "p_method" "text", "p_first_only" boolean, "p_last_step" bigint) FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."confirm_second_step"("p_user" "uuid", "p_method" "text", "p_first_only" boolean, "p_last_step" bigint) TO "service_role";
+REVOKE ALL ON FUNCTION "public"."confirm_second_step"("p_user" "uuid", "p_method" "text", "p_first_only" boolean, "p_last_step" bigint, "p_pending" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."confirm_second_step"("p_user" "uuid", "p_method" "text", "p_first_only" boolean, "p_last_step" bigint, "p_pending" "text") TO "service_role";
 
 
 
