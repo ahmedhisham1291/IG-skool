@@ -1,5 +1,5 @@
 // Change a child's first name and school year (update-kid). The year decides which lessons the
-// child sees (adr 0030).
+// child sees (adr 0033).
 import type { SchoolYear } from '@ig-skool/shared';
 import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';

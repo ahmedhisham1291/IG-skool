@@ -1,6 +1,7 @@
 // The real Store, AuthAdmin and token check, on supabase-js with the service role.
 // The service role key exists only here, inside the functions.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { SETTING_KEYS, guardianConsentSchema } from '@ig-skool/shared';
 import type {
   AuditEntry,
   AuthAdmin,
@@ -85,6 +86,16 @@ export class SupabaseStore implements Store {
 
   async updateProfile(id: string, patch: ProfilePatch): Promise<void> {
     check(await this.db.from('profiles').update(patch).eq('id', id), 'profiles.update');
+  }
+
+  async currentConsentVersion(): Promise<string | null> {
+    const res = await this.db
+      .from('app_settings')
+      .select('value')
+      .eq('key', SETTING_KEYS.guardianConsent)
+      .maybeSingle();
+    const parsed = guardianConsentSchema.safeParse(check(res, 'app_settings.select')?.value);
+    return parsed.success ? parsed.data.version : null;
   }
 
   async insertConsent(consent: Omit<Consent, 'id' | 'accepted_at'>): Promise<void> {

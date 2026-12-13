@@ -19,7 +19,7 @@ export interface SubjectSummary {
   id: string;
   slug: string;
   title: string;
-  /** 7 to 12 (adr 0030). */
+  /** 7 to 12 (adr 0033). */
   schoolYear: number;
   published: boolean;
   sectionCount: number;
@@ -45,7 +45,7 @@ export interface SubjectTree {
   id: string;
   slug: string;
   title: string;
-  /** 7 to 12 (adr 0030). */
+  /** 7 to 12 (adr 0033). */
   schoolYear: number;
   published: boolean;
   sections: SectionWithLessons[];

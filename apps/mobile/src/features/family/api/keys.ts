@@ -2,6 +2,7 @@
 export const familyKeys = {
   all: ['family'] as const,
   kids: () => ['family', 'kids'] as const,
+  consent: () => ['family', 'consent'] as const,
   kid: (kidId: string) => ['family', 'kid', kidId] as const,
   sections: (kidId: string) => ['family', 'kid', kidId, 'sections'] as const,
   lessons: (kidId: string) => ['family', 'kid', kidId, 'lessons'] as const,

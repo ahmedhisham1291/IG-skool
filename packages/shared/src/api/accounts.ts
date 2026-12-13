@@ -92,7 +92,7 @@ export const MAX_KIDS_PER_FAMILY = 8;
 export const createKidRequest = z.strictObject({
   first_name: firstNameSchema,
   username: usernameSchema,
-  /** The kid's school year (adr 0030): they see the subjects of this year only. */
+  /** The kid's school year (adr 0033): they see the subjects of this year only. */
   school_year: schoolYearSchema,
   /** The version of the guardian consent text the parent accepted. Blank means not accepted. */
   consent_text_version: z.string().trim().max(40),

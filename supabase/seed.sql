@@ -43,11 +43,11 @@ from auth.users u
 where u.id between '00000000-0000-4000-8000-000000000001' and '00000000-0000-4000-8000-000000000005';
 
 insert into public.consents (parent_id, kid_id, text_version)
-values ('00000000-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000005', '2026-12');
+values ('00000000-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000005', '2026-12-08');
 
 -- Content ---------------------------------------------------------------------
 
--- The demo lessons are Year 7 (Cambridge Lower Secondary, Stage 7), the demo kid's year (adr 0030).
+-- The demo lessons are Year 7 (Cambridge Lower Secondary, Stage 7), the demo kid's year (adr 0033).
 insert into public.subjects (id, slug, title, position, published, school_year)
 values ('00000000-0000-4000-8100-000000000001', 'mathematics', 'Mathematics', 1, true, 7);
 

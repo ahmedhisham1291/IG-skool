@@ -27,7 +27,7 @@ export const slugField = z
   .max(SLUG_MAX, f.slugInvalid)
   .regex(SLUG_PATTERN, f.slugInvalid);
 
-/** The school year of a subject (adr 0030); the database checks the same range. */
+/** The school year of a subject (adr 0033); the database checks the same range. */
 export const schoolYearField = z
   .unknown()
   .pipe(z.custom<SchoolYear>(isSchoolYear, { message: f.schoolYearInvalid }));

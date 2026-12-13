@@ -1,5 +1,6 @@
 import { strings } from '@/strings';
 import { secondsLeft, shareLeft, spokenCode } from '../model/deviceCode';
+import { consentParagraphs, isConsentOutdated } from '../model/consent';
 import { fieldOfError } from '../model/errors';
 import { lessonGrade, lessonStatus, lessonsOf, sortSections } from '../model/progress';
 import { familyRoutes } from '../model/routes';
@@ -129,5 +130,20 @@ describe('routes', () => {
     expect(familyRoutes.kid(kid)).toBe(`/parent/kids/${kid}`);
     expect(familyRoutes.review(kid, 'abc')).toBe(`/parent/kids/${kid}/review/abc`);
     expect(familyRoutes.section(kid, 's')).toBe(`/parent/kids/${kid}/section/s`);
+  });
+});
+
+describe('guardian consent', () => {
+  it('splits the server text into paragraphs on blank lines', () => {
+    expect(consentParagraphs('  One\nstill one.\n\n \n Two. \n\n')).toEqual([
+      'One\nstill one.',
+      'Two.',
+    ]);
+  });
+
+  it('knows the refusal of a replaced version', () => {
+    expect(isConsentOutdated(new AppError('consent_outdated'))).toBe(true);
+    expect(isConsentOutdated(new AppError('consent_required'))).toBe(false);
+    expect(isConsentOutdated(null)).toBe(false);
   });
 });

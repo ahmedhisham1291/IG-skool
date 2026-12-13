@@ -378,7 +378,7 @@ Wave 10. Depends on: W32. Owner decision (13 Dec): the app covers Cambridge math
 
 Build:
 - CLAUDE.md and the docs that state the old scope (store listing, release, design, privacy and terms drafts, guardian consent with a new text version).
-- School year as data: `profiles.school_year` and `subjects.school_year`; a kid sees the subjects of their own year only, enforced by RLS and `can_access_lesson()`; parents, teachers, editors and admins are not limited. `create-kid` takes the year, `update-kid` changes it; the parent's add and edit screens, the web subject form and the demo seed (Year 7). pgTAP, Deno and screen tests; ADR 0030.
+- School year as data: `profiles.school_year` and `subjects.school_year`; a kid sees the subjects of their own year only, enforced by RLS and `can_access_lesson()`; parents, teachers, editors and admins are not limited. `create-kid` takes the year, `update-kid` changes it; the parent's add and edit screens, the web subject form and the demo seed (Year 7). pgTAP, Deno and screen tests; ADR 0033.
 - Wording in both `strings.ts` and the store listing for Cambridge mathematics from Year 7 to Year 12.
 
 Done when: CI is green and pgTAP proves a Year 7 kid cannot read Year 8 content.

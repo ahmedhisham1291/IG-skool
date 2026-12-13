@@ -134,3 +134,68 @@ Deno.test('create-kid: removes the kid when the consent cannot be stored', async
   );
   assert.equal(env.errors[0]?.event, 'create-kid.failed');
 });
+
+Deno.test('create-kid: accepts only the current consent version', async () => {
+  const env = setup();
+  for (const version of ['2026-12-v1', 'v0', 'v1 ', 'V1', 'forged version']) {
+    const res = await call(spec, env, 'parent1:aal2', { ...body, consent_text_version: version });
+    if (version === 'v1 ') {
+      // zod trims: the same version
+      assert.equal(res.status, 200);
+      continue;
+    }
+    assert.equal(res.status, 409, version);
+    assert.equal(res.body.error?.code, 'consent_outdated', version);
+  }
+  assert.equal(env.world.consents.length, 1);
+  assert.equal(env.world.created.length, 1);
+});
+
+Deno.test('create-kid: a replaced consent text refuses the old version', async () => {
+  const env = setup();
+  env.world.settings.set('consent.guardian', { version: 'v2', text: 'New words to agree to.' });
+  const stale = await call(spec, env, 'parent1:aal2', body);
+  assert.equal(stale.body.error?.code, 'consent_outdated');
+  assert.equal(env.world.created.length, 0);
+  const fresh = await call(spec, env, 'parent1:aal2', { ...body, consent_text_version: 'v2' });
+  assert.equal(fresh.status, 200);
+  assert.deepEqual(
+    env.world.consents.map((c) => c.text_version),
+    ['v2'],
+  );
+});
+
+Deno.test('create-kid: no consent text set means no kid', async () => {
+  const env = setup();
+  env.world.settings.delete('consent.guardian');
+  const res = await call(spec, env, 'parent1:aal2', body);
+  assert.equal(res.body.error?.code, 'not_configured');
+  assert.equal(env.world.created.length, 0);
+});
+
+Deno.test('create-kid: two calls at once at the limit make one kid', async () => {
+  const env = setup();
+  for (let i = 0; i < MAX_KIDS - 3; i++) {
+    assert.equal(
+      (await call(spec, env, 'parent1:aal2', { ...body, username: `sara_${i}` })).status,
+      200,
+    );
+  }
+  const [a, b] = await Promise.all([
+    call(spec, env, 'parent1:aal2', { ...body, username: 'sara_a' }),
+    call(spec, env, 'parent1:aal2', { ...body, username: 'sara_b' }),
+  ]);
+  assert.deepEqual([a.status, b.status].sort(), [200, 409]);
+  assert.equal([a, b].find((r) => r.status === 409)?.body.error?.code, 'conflict');
+  const kids = [...env.world.profiles.values()].filter((p) => p.parent_id === IDS.parent1);
+  assert.equal(kids.length, MAX_KIDS);
+  assert.equal(env.world.consents.length, MAX_KIDS - 2);
+});
+
+Deno.test('create-kid: the SQL kid limit is MAX_KIDS_PER_FAMILY', async () => {
+  const sql = await Deno.readTextFile(
+    new URL('../../migrations/20261213130000_consent_texts_kid_rules.sql', import.meta.url),
+  );
+  const limit = /v_max constant integer := (\d+);/.exec(sql)?.[1];
+  assert.equal(Number(limit), MAX_KIDS);
+});

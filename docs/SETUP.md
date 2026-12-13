@@ -147,7 +147,7 @@ Inbox rows are written as soon as the schedule below runs; pushes and emails nee
 7. EAS project id: run `eas init` in `apps/mobile` once (with the owner's Expo account) and set the id it prints as `EAS_PROJECT_ID` (see "Release" below); `app.config.ts` puts it in `expo.extra.eas.projectId`, which `getExpoPushTokenAsync` needs. Without it the app treats push as unavailable: no offer, no token, and the push switch reads "Not available on this device"; the inbox and every other screen still work.
 8. A development or store build is needed: push does not work in Expo Go or on a simulator without push support. The `expo-notifications` config plugin is in `app.config.ts`.
 9. Legal pages: the parent's Settings links to `<EXPO_PUBLIC_WEB_URL>/privacy` and `<EXPO_PUBLIC_WEB_URL>/terms`. Publish those two pages on the web panel before launch; while `EXPO_PUBLIC_WEB_URL` is empty the links are hidden.
-10. The guardian consent words are in `apps/mobile/src/strings.ts` (`family.consent`) with version `2026-12-v1` in `features/family/model/consent.ts`. Have them reviewed for the countries you launch in; when the words change, change the version too.
+10. The guardian consent words are not in the app: it shows the text published in the panel (Settings, Guardian consent; see W19 item 1 below). Without that text, or offline, the app offers no way to add a child.
 11. Check on a real iPhone and a real Android phone (13 or later), signed in as a parent and as a kid:
     - The app never asks for notifications at the first launch. A parent who adds a child sees the app's own sheet ("Turn on notifications"); only "Turn on" shows the system dialog. A person who said "Not now" is asked again on a later day, after 14 days, and never after the third "Not now". Android 13 shows its system dialog only after the app has created its notification channel, which it does just before asking.
     - After allowing, the token is registered: a row appears in `push_tokens` for that user and platform. Signing out removes it.
@@ -171,7 +171,7 @@ Files whose lesson, class or kid is deleted lose their row with it (cascade) but
 ## People, reports and settings (W19)
 
 1. Read the default guardian consent text in the panel (Settings, Guardian consent) and have it checked by whoever is responsible for privacy. Replace it with the approved words and a new version before launch; each kid's consent stores the version the parent accepted.
-   Note (W33, F-18 in docs/SECURITY_REVIEW.md): today the phone app shows its own words (item 10 of W18 above) and not this text, and `create-kid` stores whatever version the app sends. Decide which text is the record before launch; the suggested fix is that the app shows this text and `create-kid` accepts only its current version.
+   Since W38 this text is the only one: the phone app shows it, `create-kid` accepts only its current version, and every version you publish is kept with its words (`consent_texts`, ADR 0033). Changed words need a version never used before; a parent who is adding a child while you publish reads the new words again.
 2. Check the exam defaults (20 minutes, 2 attempts) and the free period switch in Settings.
 3. Resending a teacher invite uses the Supabase invite email: keep the invite template and its redirect to `/set-password` as set for W05.
 

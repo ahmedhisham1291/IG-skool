@@ -1,4 +1,4 @@
--- W34 School years (adr 0030): a kid reads the content of their own school year only; parents,
+-- W34 School years (adr 0033): a kid reads the content of their own school year only; parents,
 -- teachers, editors and admins are not limited by year. can_access_lesson() and progress follow.
 begin;
 create extension if not exists pgtap with schema extensions;

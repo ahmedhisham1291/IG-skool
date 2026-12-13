@@ -28,9 +28,9 @@ select is_empty(
   $$ update public.profiles set display_name = 'X' where id = tests.uid('kid3') returning id $$,
   'parent cannot rename another family''s kid'
 );
-select lives_ok(
-  $$ insert into public.consents (kid_id, text_version) values (tests.uid('kid2'), 'v2') $$,
-  'parent can record consent for their own kid'
+select throws_ok(
+  $$ insert into public.consents (kid_id, text_version) values (tests.uid('kid2'), '2026-12-08') $$,
+  '42501', null, 'parent cannot record a consent directly, only create-kid does'
 );
 select throws_ok(
   $$ insert into public.consents (kid_id, text_version) values (tests.uid('kid3'), 'v2') $$,

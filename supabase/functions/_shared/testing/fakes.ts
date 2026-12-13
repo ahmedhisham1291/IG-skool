@@ -1,6 +1,6 @@
 // In-memory Store, AuthAdmin and token check for the Deno tests: two families, staff, and
 // access tokens for strong and weak sessions of each person.
-import type { Role } from '@ig-skool/shared';
+import { MAX_KIDS_PER_FAMILY, type Role } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { MockCaptchaVerifier } from '../captcha.ts';
 import { MockCodeSender } from '../code_sender.ts';
@@ -87,7 +87,10 @@ export class FakeWorld implements Store, AuthAdmin {
   /** Adults whose `aal2` test session was signed out or reset; every other one is verified. */
   forgotten = new Set<string>();
   /** app_settings by key. */
-  settings = new Map<string, unknown>([['feature.whatsapp_codes', true]]);
+  settings = new Map<string, unknown>([
+    ['feature.whatsapp_codes', true],
+    ['consent.guardian', { version: 'v1', text: 'I am the guardian and I agree.' }],
+  ]);
   consents: Consent[] = [];
   kidSessions = new Map<string, KidSession>();
   codes: FakeCode[] = [];
@@ -184,6 +187,10 @@ export class FakeWorld implements Store, AuthAdmin {
     const p = this.profiles.get(id);
     if (p) this.profiles.set(id, { ...p, ...patch });
     return Promise.resolve();
+  }
+  currentConsentVersion() {
+    const value = this.settings.get('consent.guardian') as { version?: string } | undefined;
+    return Promise.resolve(value?.version ?? null);
   }
   insertConsent(consent: Omit<Consent, 'id' | 'accepted_at'>) {
     this.consents.push({ id: newId(), accepted_at: this.clock.toISOString(), ...consent });
@@ -313,9 +320,16 @@ export class FakeWorld implements Store, AuthAdmin {
   // AuthAdmin
   createUser(user: NewAuthUser) {
     if ([...this.emails.values()].includes(user.email)) return Promise.resolve(null);
+    const m = user.appMetadata;
+    // The family kid limit of check_family_kid_limit(): Auth answers a database error.
+    const siblings = [...this.profiles.values()].filter(
+      (p) => p.role === 'kid' && m.role === 'kid' && p.parent_id === m.parent_id,
+    );
+    if (siblings.length >= MAX_KIDS_PER_FAMILY) {
+      return Promise.reject(new Error('Database error creating new user'));
+    }
     this.created.push({ ...user });
     const id = newId();
-    const m = user.appMetadata;
     this.emails.set(id, user.email);
     this.appMetadata.set(id, { ...m });
     this.profiles.set(id, {

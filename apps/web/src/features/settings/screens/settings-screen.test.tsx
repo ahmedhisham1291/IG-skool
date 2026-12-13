@@ -63,6 +63,20 @@ describe('SettingsScreen', () => {
     );
   });
 
+  it('says when a version was already published with other words', async () => {
+    const save = vi.fn(async () => ({ ok: false as const, code: 'conflict' as const }));
+    render(
+      <ToastProvider>
+        <SettingsScreen settings={settings} save={save} />
+      </ToastProvider>,
+    );
+    fireEvent.change(screen.getByLabelText(t.consent.text), { target: { value: 'New words.' } });
+    fireEvent.change(screen.getByLabelText(t.consent.version), { target: { value: 'v0' } });
+    fireEvent.click(screen.getByRole('button', { name: t.save }));
+    expect(await screen.findByText(t.consent.versionUsed)).toBeTruthy();
+    expect(save).toHaveBeenCalled();
+  });
+
   it('refuses an exam limit outside the rules', async () => {
     const save = setup();
     fireEvent.change(screen.getByLabelText(t.exams.attempts), { target: { value: '12' } });

@@ -1,10 +1,17 @@
 // Mock data for the gallery and the tests. Made-up names and ids; nothing here is real.
 import type {
   AttemptHistoryRow,
+  GuardianConsent,
   KidSummaryRow,
   LessonProgressRow,
   SectionProgressRow,
 } from '@ig-skool/shared';
+
+/** A made-up consent text; the real words are the `consent.guardian` setting. */
+export const sampleConsent: GuardianConsent = {
+  version: '2026-12-13',
+  text: 'Sample words: we keep your child’s first name and a username you choose.\n\nSample words: we keep their progress so you and their teachers can follow them.\n\nI am this child’s parent or legal guardian, and I agree to the above.',
+};
 
 export const SAMPLE_NOW = new Date('2026-12-06T16:00:00Z');
 

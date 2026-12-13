@@ -11,6 +11,7 @@ import {
   SAMPLE_CODE,
   SAMPLE_NOW,
   sampleAttempts,
+  sampleConsent,
   sampleKids,
   sampleLessons,
   sampleNewKid,
@@ -33,6 +34,15 @@ const offline = {
   offline: true,
   retrying: false,
 } as const;
+
+const consentStep = {
+  accepted: false,
+  onToggle: noop,
+  onContinue: noop,
+  onRetry: noop,
+  onBack: noop,
+};
+const consentReady = { status: 'ready', data: sampleConsent } as const;
 
 const home = {
   title: greeting,
@@ -175,7 +185,36 @@ export const familyGallery: GalleryEntry[] = [
     id: 'add-kid-consent',
     title: 'Add a child, consent',
     group: g,
-    render: () => <ConsentStep accepted onToggle={noop} onContinue={noop} onBack={noop} />,
+    render: () => <ConsentStep {...consentStep} accepted state={consentReady} />,
+  },
+  {
+    id: 'add-kid-consent-changed',
+    title: 'Add a child, consent changed',
+    group: g,
+    render: () => <ConsentStep {...consentStep} changed state={consentReady} />,
+  },
+  {
+    id: 'add-kid-consent-loading',
+    title: 'Add a child, consent loading',
+    group: g,
+    render: () => <ConsentStep {...consentStep} state={{ status: 'loading' }} />,
+  },
+  {
+    id: 'add-kid-consent-error',
+    title: 'Add a child, consent did not load',
+    group: g,
+    render: () => (
+      <ConsentStep
+        {...consentStep}
+        state={{ status: 'error', message: '', offline: false, retrying: false }}
+      />
+    ),
+  },
+  {
+    id: 'add-kid-consent-offline',
+    title: 'Add a child, consent offline',
+    group: g,
+    render: () => <ConsentStep {...consentStep} state={offline} />,
   },
   {
     id: 'add-kid-details',

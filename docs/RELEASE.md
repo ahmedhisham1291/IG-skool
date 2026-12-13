@@ -35,13 +35,13 @@ Start the slow steps first; they run in parallel with the rest.
 
 1. Final app name and bundle id. The bundle id cannot change after the first upload to either store. Letters, digits and dots only, for example `com.<company>.igskool`. Set them as `APP_NAME` and `APP_BUNDLE_ID` (step 6).
 2. The company that publishes the app, its address, a domain for the web panel and email, and a contact email that is read (for example `privacy@<domain>`).
-3. Give the lawyer: [`/privacy`](../apps/web/src/features/legal/model/privacy.ts) and [`/terms`](../apps/web/src/features/legal/model/terms.ts) (the words live in those two files), the guardian consent text (`apps/mobile/src/strings.ts`, `family.consent`, and Settings in the web panel), the privacy answers below, and this list of questions:
+3. Give the lawyer: [`/privacy`](../apps/web/src/features/legal/model/privacy.ts) and [`/terms`](../apps/web/src/features/legal/model/terms.ts) (the words live in those two files), the guardian consent text (Settings in the web panel; the phone app shows that text), the privacy answers below, and this list of questions:
    - Egypt's Personal Data Protection Law (Law No. 151 of 2020) and its executive regulations (2025): whether they apply, any registration or licence with the Personal Data Protection Center, a data protection officer, the legal basis for each use of data, and the handling of children's data.
    - The laws of the other countries where the app will be offered (choose the countries in the stores to match).
    - The age from which a child may agree alone, and whether the guardian consent and the way a parent is identified are enough.
    - Transfers of data to the providers' countries (Supabase region, Mux, Twilio, Cloudflare, Resend, Expo, Sentry).
    - Retention periods, the limits of liability, the governing law, and the use of "Cambridge" and "IGCSE" in the name and listing, and the rules for children under 13 (Years 7 and 8 start at about 11).
-4. Fill in the placeholders in both documents with the lawyer's answers (SETUP.md, "Legal pages"), remove the `review` notes, change `version` in each file, and remove the draft notice (`strings.legal.draftTitle` and its `Notice` in `features/legal/screens/legal-screen.tsx`). If the consent text changes, change its version too.
+4. Fill in the placeholders in both documents with the lawyer's answers (SETUP.md, "Legal pages"), remove the `review` notes, change `version` in each file, and remove the draft notice (`strings.legal.draftTitle` and its `Notice` in `features/legal/screens/legal-screen.tsx`). If the consent text changes, publish it in Settings under a new version.
 
 ## 2 and 3. Apple Developer Program as an organisation
 

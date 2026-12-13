@@ -12,11 +12,21 @@ export function db(): AppSupabaseClient {
 
 interface DbError {
   code?: string;
+  message?: string;
 }
 
-/** Turns a PostgREST error into an AppError: 42501 is "not allowed", anything else internal. */
+/** A request that never reached the server: PostgREST answers it with no code. */
+const UNREACHABLE = /network request failed|failed to fetch|fetch failed/i;
+
+/**
+ * Turns a PostgREST error into an AppError: 42501 is "not allowed", no connection is
+ * "network", anything else internal.
+ */
 export function dbError(error: DbError, where: string): AppError {
   if (error.code === '42501') return new AppError('forbidden', `${where} refused`);
+  if (!error.code && UNREACHABLE.test(error.message ?? '')) {
+    return new AppError('network', `${where} unreachable`);
+  }
   return new AppError('internal', `${where} failed`);
 }
 

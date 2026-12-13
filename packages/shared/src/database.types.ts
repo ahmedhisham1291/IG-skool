@@ -555,12 +555,35 @@ export type Database = {
           },
         ];
       };
+      consent_texts: {
+        Row: {
+          published_at: string;
+          text: string;
+          text_sha256: string | null;
+          version: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          published_at?: string;
+          text: string;
+          text_sha256?: string | null;
+          version: string;
+        };
+        Update: {
+          published_at?: string;
+          text?: string;
+          text_sha256?: string | null;
+          version?: string;
+        };
+        Relationships: [];
+      };
       consents: {
         Row: {
           accepted_at: string;
           id: string;
           kid_id: string | null;
           parent_id: string;
+          text_sha256: string | null;
           text_version: string;
         };
         ComputedFields: never;
@@ -569,6 +592,7 @@ export type Database = {
           id?: string;
           kid_id?: string | null;
           parent_id?: string;
+          text_sha256?: string | null;
           text_version: string;
         };
         Update: {
@@ -576,6 +600,7 @@ export type Database = {
           id?: string;
           kid_id?: string | null;
           parent_id?: string;
+          text_sha256?: string | null;
           text_version?: string;
         };
         Relationships: [
@@ -634,6 +659,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
             referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'consents_text_version_fkey';
+            columns: ['text_version'];
+            isOneToOne: false;
+            referencedRelation: 'consent_texts';
+            referencedColumns: ['version'];
           },
         ];
       };
@@ -2319,6 +2351,7 @@ export type Database = {
         };
         Returns: boolean;
       };
+      consent_sha256: { Args: { p_text: string }; Returns: string };
       current_app_role: {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['app_role'];

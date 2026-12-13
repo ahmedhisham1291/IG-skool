@@ -269,6 +269,17 @@ export async function callFn(
   }
 }
 
+/** The current guardian consent version, as the parent's app reads it (a public setting). */
+export async function consentVersion(parent: Person): Promise<string> {
+  const { data, error } = await parent.client
+    .from('app_settings')
+    .select('value')
+    .eq('key', 'consent.guardian')
+    .single();
+  if (error) throw new Error(`consent: ${error.code}`);
+  return String((data.value as { version: string }).version);
+}
+
 /** A kid of a fresh parent with an authenticator app (a strong session). */
 export async function makeKid(
   prefix: string,
@@ -280,7 +291,7 @@ export async function makeKid(
     first_name: 'Omar',
     username,
     school_year: 7,
-    consent_text_version: '2026-12',
+    consent_text_version: await consentVersion(parent),
   });
   if (created.status !== 200) throw new Error(`create-kid: ${JSON.stringify(created.body)}`);
   const kidId = String((created.body.data?.kid as { id: string }).id);

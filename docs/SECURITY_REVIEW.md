@@ -12,7 +12,8 @@ parent's one-time code only). Kid sign-in was rebuilt in W27 (ADR 0025), the sec
 W28 (ADR 0026: our own functions, `verified_sessions`, Supabase MFA off); each gets its own
 attack pass.
 
-W33 was an independent pass over the whole repository after W32 (F-17, F-18).
+W33 was an independent pass over the whole repository after W32 (F-17, F-18). W38 fixed F-18 and
+two low findings of that pass (F-19, F-20).
 
 ## Findings and fixes
 
@@ -38,7 +39,9 @@ some conditions), Low (defence in depth, hygiene).
 | F-15 | Medium | The second-step lock counted a wrong code after checking it, so codes sent at once were all checked before the 5th locked the method: 10 checks per lock period (the function's 10-a-minute limit) instead of 5. | A check slot is taken before every code check (`claimCheck()`, 5 per 10 minutes per user and method); a right code gives it back. | `two-step-verify.test.ts` (codes sent at once) |
 | F-16 | Low | The frame of `kid-sign-in` (W27) logged raw error messages again. | It logs the error class and step only, like the other frames. | `kid-sign-in.test.ts` (Auth failure) |
 | F-17 | Low | Confirming a second step (W33) moved whatever number or authenticator secret was pending when the row was written, not the one whose code had just been checked. A `start` sent while Twilio checked the code (a slow call) replaced the pending number, so an unproven number, for example a stranger's, became the account's WhatsApp step and received its sign-in codes. | `two-step-whatsapp` and `two-step-app` pass the pending value they checked; `confirm_second_step()` confirms only that value (migration `..._second_step_confirm_pending.sql`). | `two-step-whatsapp.test.ts` (start during the check); `150_own_second_step` |
-| F-18 | Medium | The guardian consent a parent accepts is not the one the server knows (W33, needs the owner). The phone app shows its own consent words and sends the fixed version `2026-12-v1`; the admin settings keep another text (`consent.guardian`, version `2026-12-08`) that no parent ever sees; and `create-kid` stores any version string a client sends, so a stored acceptance does not prove which words were accepted. | Not changed: making `create-kid` refuse anything but the current `consent.guardian` version would refuse every kid the phone app adds today. The owner picks one source (suggested: the app shows `consent.guardian` from public settings and `create-kid` stores only its current version). | Traced: `AddKidScreen.tsx`, `features/family/model/consent.ts`, `create-kid/logic.ts`, `..._people_settings.sql` |
+| F-18 | Medium | The guardian consent a parent accepts was not the one the server knows (W33). The phone app showed its own consent words and sent the fixed version `2026-12-v1`; the admin settings kept another text (`consent.guardian`, version `2026-12-08`) that no parent saw; and `create-kid` stored any version string a client sent, so a stored acceptance did not prove which words were accepted. | Fixed in W38 (ADR 0033): the app shows `consent.guardian` (a public setting) with loading, error and offline states and no built-in words; `create-kid` accepts only the current version read on the server and refuses any other with `consent_outdated`, after which the app reloads the words. Every published version is kept with its words and their SHA-256 in `consent_texts` (append-only, written by a trigger when the setting is saved; a version cannot come back with other words); `consents.text_version` is a foreign key to it and each consent keeps the hash; clients can no longer insert into `consents`. | `create-kid.test.ts` (forged, stale and replaced versions); `170_consent_texts_kid_rules`; `030_parent`; phone `addKid.test.tsx`, `screens.test.tsx`; web `settings-screen.test.tsx` |
+| F-19 | Low | A kid with a registered session could change their own `display_name` through the REST API, though the first name is the parent's to set (`update-kid`). `display_name` is the only profile column clients may update. | Fixed in W38: the update policy on `profiles` is for adults only (`role <> 'kid'`), so a kid can change nothing on their row. Other client writes a kid has (`notifications.read_at`, `push_tokens`, `notification_prefs`) are their own and harmless. | `020_kid`, `170_consent_texts_kid_rules` |
+| F-20 | Low | Two `create-kid` calls at the same moment could both pass the family's kid limit (the count was read before either kid existed). | Fixed in W38: a trigger on `profiles` locks the parent's row and counts the kids in the same transaction, so the second insert waits and is refused (`23514`); `create-kid` answers `conflict`. A `create-kid` test checks that the SQL limit equals `MAX_KIDS_PER_FAMILY`. | `create-kid.test.ts` (two calls at once); `170_consent_texts_kid_rules`; e2e `abuse: two create-kid calls at once at the family limit make one kid` |
 
 ## Checked and found sound
 
@@ -106,4 +109,5 @@ analytics, advertising or tracking package is present. `pnpm audit --audit-level
    in Twilio Verify keep only the WhatsApp channel with Geo permissions limited to the same
    countries: it caps what a flood of accounts can cost. Unset the review variables after review.
 8. Before each release: CI green including the `e2e` abuse suite, CodeQL clean, `pnpm audit`.
-9. Decide the one guardian consent text and version (F-18) before the first family signs up.
+9. Have the guardian consent text (Settings, Guardian consent in the panel) approved and published
+   under a new version before the first family signs up (F-18 is fixed; the words are the owner's).

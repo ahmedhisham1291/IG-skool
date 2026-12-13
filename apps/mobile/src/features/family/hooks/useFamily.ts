@@ -1,5 +1,6 @@
 // Reads of the family feature as TanStack queries.
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { fetchGuardianConsent } from '../api/consent';
 import { familyKeys } from '../api/keys';
 import { fetchKidDevice, fetchKidSchoolYear, fetchKids } from '../api/kids';
 import {
@@ -12,6 +13,16 @@ import {
 
 export function useKids() {
   return useQuery({ queryKey: familyKeys.kids(), queryFn: fetchKids });
+}
+
+/** The current guardian consent, read fresh each time a parent starts adding a child. */
+export function useGuardianConsent() {
+  return useQuery({
+    queryKey: familyKeys.consent(),
+    queryFn: fetchGuardianConsent,
+    staleTime: 0,
+    gcTime: 0,
+  });
 }
 
 /** One kid's summary row from the list; `missing` once the list has loaded without them. */
