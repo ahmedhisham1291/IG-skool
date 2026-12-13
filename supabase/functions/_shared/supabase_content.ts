@@ -8,7 +8,9 @@ import {
   LESSON_IMAGES_BUCKET,
   lessonImagePath,
 } from '@ig-skool/shared';
-import type { ContentStore, LessonStatus, SourceRow } from './content_ports.ts';
+import type { ContentStore, LessonStatus, NarrationRow, SourceRow } from './content_ports.ts';
+
+const NARRATION_BUCKET = 'narration';
 
 type Result<T> = { data: T; error: { message: string; code?: string } | null };
 
@@ -90,6 +92,16 @@ export class SupabaseContentStore implements ContentStore {
     return (check(made, 'sections.insert') as { id: string }).id;
   }
 
+  async sectionHasTitle(sectionId: string, title: string): Promise<boolean> {
+    const res = await this.db
+      .from('lessons')
+      .select('id')
+      .eq('section_id', sectionId)
+      .eq('title', title)
+      .limit(1);
+    return (check(res, 'lessons.select') ?? []).length > 0;
+  }
+
   async importPack(sectionId: string, pack: Json) {
     const res = await this.db.rpc('import_lesson_pack_with_refs', {
       p_section_id: sectionId,
@@ -158,6 +170,49 @@ export class SupabaseContentStore implements ContentStore {
         upsert: false,
       });
     return !res.error;
+  }
+
+  async narrationRows(keys: string[]): Promise<NarrationRow[]> {
+    const res = await this.db
+      .from('content_narration_sources')
+      .select('lesson_key, url, narration_hash, edits')
+      .in('lesson_key', keys);
+    return (check(res, 'content_narration_sources.select') ?? []) as NarrationRow[];
+  }
+
+  async deleteNarrationRow(key: string, narrationHash: string): Promise<void> {
+    check(
+      await this.db
+        .from('content_narration_sources')
+        .delete()
+        .eq('lesson_key', key)
+        .eq('narration_hash', narrationHash),
+      'content_narration_sources.delete',
+    );
+  }
+
+  async narrationUrl(path: string, expiresInS: number): Promise<string | null> {
+    const res = await this.db.storage.from(NARRATION_BUCKET).createSignedUrl(path, expiresInS);
+    if (res.error) {
+      const status = (res.error as { statusCode?: string | number }).statusCode;
+      if (String(status) === '404' || /not found/i.test(res.error.message)) return null;
+      throw new Error(`narration.sign: ${res.error.message}`);
+    }
+    return res.data?.signedUrl ?? null;
+  }
+
+  async narrationKeptAny(key: string): Promise<boolean> {
+    const res = await this.db.storage.from(NARRATION_BUCKET).list(key, { limit: 1 });
+    if (res.error) throw new Error(`narration.list: ${res.error.message}`);
+    return (res.data ?? []).length > 0;
+  }
+
+  async narrationUploadUrl(path: string): Promise<string> {
+    const res = await this.db.storage
+      .from(NARRATION_BUCKET)
+      .createSignedUploadUrl(path, { upsert: true });
+    if (res.error || !res.data) throw new Error(`narration.upload_sign: ${res.error?.message}`);
+    return res.data.signedUrl;
   }
 
   async setPublished(lessonId: string, published: boolean): Promise<void> {

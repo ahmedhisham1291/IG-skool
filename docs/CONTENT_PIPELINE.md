@@ -47,6 +47,51 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the pub
 The run summary (Actions, the run, Summary) has one line per lesson and says whether a voice was
 used. A failed lesson does not stop the others; the run then ends red.
 
+## Narration
+
+The narration is recorded outside the run, one recording per lesson, and handed over; the run
+never synthesises speech unless the `voice_api` input is ticked (it then spends ElevenLabs
+credits through `ELEVENLABS_API_KEY`).
+
+1. Print the text to record: `pnpm content:narration --v4 content/year-8/01-integers/1-4-indices`.
+   One paragraph per scene with a `[long pause]` line between scenes (eleven_v4 takes no break
+   tags; without `--v4` the text has `<break time="2.0s" />` for models that take them). The last
+   line on the screen gives the characters and the `narration_hash`: the SHA-256 of that exact
+   text. Record it as printed, in one take.
+2. Hand the recording over by SQL on the project (service role or the database owner):
+
+   ```sql
+   insert into public.content_narration_sources (lesson_key, url, narration_hash, edits)
+   values ('year-8/01-integers/1-4-indices', '<the https address on elevenlabsusercontent.com>',
+           '<narration_hash>', '[]');
+   ```
+
+   `edits` lists silences to put into the recording before its scenes are found, such as
+   `[{"insert_silence_at_s": 163.533, "duration_s": 1.0}]` when the model made one scene break too
+   short.
+3. Start "Publish lessons". The run fetches the address (https on elevenlabsusercontent.com only,
+   MP3, at most 30 MB), applies the edits, keeps the result in the private `narration` bucket
+   under the lesson and the hash, and deletes the row: later runs never need the address again.
+   It finds each scene by the pauses (the 7 longest in an 8-scene lesson, each clearly longer than
+   any pause inside a scene) and checks that every scene is spoken at about the same speed, which
+   catches a break found in the wrong place. Then it renders with those timings and replaces the
+   placeholder video.
+
+When a script's narration changes, its hash changes: the run says
+`narration=out_of_date(record_again)` and keeps the lesson's voiced video until the new recording
+is handed over. A lesson with no recording yet gets a video without a voice, with captions.
+
+`node tooling/content-publish/render-provided.mjs <lesson-dir> <recording.mp3>` does the same render
+on a computer, with nothing uploaded.
+
+## Lessons the pipeline did not make
+
+The pipeline only changes lessons it made (`content_sources`). When a section already holds a lesson
+with the same title that was made by hand (in the panel or by SQL), it does not take it over, change
+it or make a copy beside it: the run reports a conflict for that folder. To remove a hand-made
+duplicate: the panel, Content, the subject and section, the lesson in draft, Delete (only when no
+kid has attempts on it; a draft lesson has none). Then run "Publish lessons" again.
+
 ## Secrets and settings
 
 | Name | Where | What it is for |

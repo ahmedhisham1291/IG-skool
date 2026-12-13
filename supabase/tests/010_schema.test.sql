@@ -12,7 +12,7 @@ select tables_are('public', array[
   'lesson_progress', 'notifications', 'push_tokens', 'notification_prefs',
   'notification_events', 'push_tickets', 'weekly_reports', 'storage_deletions',
   'whatsapp_steps', 'totp_steps', 'verified_sessions', 'panel_sessions',
-  'content_sources', 'content_publish_tokens',
+  'content_sources', 'content_publish_tokens', 'content_narration_sources',
   'plans', 'subscriptions', 'entitlements', 'app_settings', 'audit_log'
 ], 'public has exactly the tables of the data model');
 

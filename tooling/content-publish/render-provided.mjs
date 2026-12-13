@@ -6,12 +6,12 @@
 //
 //   node tooling/content-publish/render-provided.mjs <lesson-dir> <recording.mp3> [--out dir]
 //
-// Writes <out>/<lesson>.mp4, <lesson>.vtt and <lesson>.timings.json (default out: a temp folder).
+// Writes <out>/<lesson>.mp4, <lesson>.vtt and timings.json (default out: .cache/content-publish-provided).
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { ffmpegTools, silences } from './src/audio.mjs';
-import { checkRates, splitScenes } from './src/scene-split.mjs';
+import { ffmpegTools } from './src/audio.mjs';
+import { prepareProvided } from './src/provided.mjs';
 import { captionsFor, judge, readScenes, render } from './src/video.mjs';
 
 const here = import.meta.dirname;
@@ -38,27 +38,14 @@ const voice = config.narration;
 
 try {
   const scenes = await readScenes(lessonDir);
-  const wav = path.join(out, `${slug}.narration.wav`);
-  const seconds = await ffmpegTools.duration(recording);
-  // The renderer needs a moment before the first word and after the last (config: lead-in, tail).
-  await ffmpegTools.join(
-    [{ silence: voice.lead_in_s }, { file: recording, seconds }, { silence: voice.tail_s }],
-    wav,
-    {
-      lufs: voice.loudness_lufs,
-      truePeak: voice.true_peak_db,
-    },
-  );
-  const audioLength = await ffmpegTools.duration(wav);
-  const timings = splitScenes(await silences(wav), audioLength, scenes.length);
-  const rates = checkRates(
-    timings,
-    scenes.map((s) => s.narration.length),
-  );
-  console.log(`provided.${slug} rates=${JSON.stringify(rates)}`);
-  const timingsFile = path.join(out, `${slug}.timings.json`);
-  await writeFile(timingsFile, JSON.stringify({ scenes: timings }, null, 2));
-  const narration = { file: wav, timingsFile, timings, audioLength };
+  const narration = await prepareProvided({
+    scenes,
+    recording,
+    voice,
+    audio: ffmpegTools,
+    workDir: out,
+  });
+  console.log(`provided.${slug} rates=${JSON.stringify(narration.rates)}`);
   const vtt = captionsFor(scenes, narration);
   await writeFile(path.join(out, `${slug}.vtt`), vtt);
   const file = await render({
@@ -76,7 +63,9 @@ try {
     voice,
   });
   console.log(`provided.${slug} quality=${JSON.stringify(verdict.numbers)}`);
-  console.log(`provided.${slug} scenes=${JSON.stringify(timings.map((t) => [t.start, t.end]))}`);
+  console.log(
+    `provided.${slug} scenes=${JSON.stringify(narration.timings.map((t) => [t.start, t.end]))}`,
+  );
   if (verdict.failures.length > 0) {
     console.log(`provided.${slug} FAILED ${verdict.failures.join(',')}`);
     process.exit(1);

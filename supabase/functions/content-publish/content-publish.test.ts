@@ -221,6 +221,15 @@ Deno.test('content-publish: a subject slug of another year is refused', async ()
   assert.equal(w.content.lessons.size, 0);
 });
 
+Deno.test('content-publish: a lesson of the same title made by hand is left alone', async () => {
+  const w = await world();
+  const first = await imported(w);
+  w.content.rows.clear();
+  assert.equal((await send(w, importBody())).code, 'conflict');
+  assert.equal(w.content.lessons.size, 1, 'no second copy');
+  assert.equal(w.content.lessons.get(first.lesson_id)!.title, 'Factors', 'not changed');
+});
+
 Deno.test('content-publish: a lesson deleted in the panel is imported anew', async () => {
   const w = await world();
   const first = await imported(w);
@@ -296,3 +305,65 @@ Deno.test('content-publish: publish and unpublish a known lesson only', async ()
   assert.equal(w.content.lessons.get(lessonId)!.status, 'draft');
   assert.equal(w.audits.at(-1)?.action, 'content.lesson_unpublished');
 });
+
+// Narration handed over ------------------------------------------------------------------------
+
+const N_HASH = 'c'.repeat(64);
+const URL_OK = 'https://storage.elevenlabsusercontent.com/a/b.mp3?sig=x';
+
+Deno.test('content-publish: a handed-over recording is offered once, then kept', async () => {
+  const w = await world();
+  await imported(w);
+  w.content.narrationRowsList = [
+    {
+      lesson_key: SOURCE,
+      url: URL_OK,
+      narration_hash: N_HASH,
+      edits: [{ insert_silence_at_s: 163.5, duration_s: 1 }],
+    },
+  ];
+  const ask = { kind: 'narration', items: [{ source_key: SOURCE, narration_hash: N_HASH }] };
+  const first = await send(w, ask);
+  assert.equal(first.status, 200, JSON.stringify(first.body));
+  assert.deepEqual(first.body.data.items[0].handover, {
+    url: URL_OK,
+    edits: [{ insert_silence_at_s: 163.5, duration_s: 1 }],
+  });
+  assert.equal(first.body.data.items[0].cached_url, null);
+  const up = await send(w, {
+    kind: 'narration_upload',
+    source_key: SOURCE,
+    narration_hash: N_HASH,
+  });
+  assert.match(up.body.data.upload_url, /\/upload\/year-8\/.+\/c{64}\.mp3$/);
+  const early = { kind: 'narration_cached', source_key: SOURCE, narration_hash: N_HASH };
+  assert.equal((await send(w, early)).code, 'conflict', 'not kept yet');
+  w.content.kept.add(`${SOURCE}/${N_HASH}.mp3`);
+  assert.equal((await send(w, early)).status, 200);
+  assert.equal(w.content.narrationRowsList.length, 0, 'the row with its address is gone');
+  const later = await send(w, ask);
+  assert.equal(later.body.data.items[0].handover, null);
+  assert.match(later.body.data.items[0].cached_url, /sign/);
+  assert.equal(later.body.data.items[0].kept_any, true);
+});
+
+Deno.test(
+  'content-publish: a recording for older text or another host is not offered',
+  async () => {
+    const w = await world();
+    await imported(w);
+    w.content.narrationRowsList = [
+      { lesson_key: SOURCE, url: URL_OK, narration_hash: 'd'.repeat(64), edits: [] },
+    ];
+    const ask = { kind: 'narration', items: [{ source_key: SOURCE, narration_hash: N_HASH }] };
+    const stale = await send(w, ask);
+    assert.equal(stale.body.data.items[0].handover, null);
+    assert.equal(stale.body.data.items[0].handover_out_of_date, true);
+    w.content.narrationRowsList = [
+      { lesson_key: SOURCE, url: 'https://evil.example/x.mp3', narration_hash: N_HASH, edits: [] },
+    ];
+    assert.equal((await send(w, ask)).body.data.items[0].handover, null);
+    const unknown = { kind: 'narration_upload', source_key: 'year-8/a/b', narration_hash: N_HASH };
+    assert.equal((await send(w, unknown)).code, 'not_found');
+  },
+);

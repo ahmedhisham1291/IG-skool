@@ -56,6 +56,9 @@ export class MockProject {
     this.rows = new Map();
     this.calls = [];
     this.uploads = [];
+    /** Recordings kept, by `<key>/<hash>`, and handed over, by key: { hash, url }. */
+    this.kept = new Set();
+    this.handovers = new Map();
     this.n = 0;
   }
 
@@ -114,6 +117,31 @@ export class MockProject {
         Object.assign(r, { captions_hash: body.captions_hash, video: { ...r.video, tracks: 1 } });
         return { kind: 'captions', lesson_id: r.lesson_id, track_id: 'track1' };
       }
+      case 'narration':
+        return {
+          kind: 'narration',
+          items: body.items.map((i) => ({
+            ...i,
+            cached_url: this.kept.has(`${i.source_key}/${i.narration_hash}`)
+              ? 'https://kept.example.com/a.mp3'
+              : null,
+            handover:
+              this.handovers.get(i.source_key)?.hash === i.narration_hash
+                ? { url: this.handovers.get(i.source_key).url, edits: [] }
+                : null,
+            kept_any: [...this.kept].some((k) => k.startsWith(`${i.source_key}/`)),
+            handover_out_of_date: Boolean(
+              this.handovers.get(i.source_key) &&
+              this.handovers.get(i.source_key).hash !== i.narration_hash,
+            ),
+          })),
+        };
+      case 'narration_upload':
+        return { kind: 'narration_upload', upload_url: 'https://kept.example.com/upload' };
+      case 'narration_cached':
+        this.kept.add(`${body.source_key}/${body.narration_hash}`);
+        this.handovers.delete(body.source_key);
+        return { kind: 'narration_cached', source_key: body.source_key };
       default: {
         const r = need();
         r.lesson_status = body.kind === 'publish' ? 'published' : 'draft';
