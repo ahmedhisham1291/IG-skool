@@ -88,7 +88,11 @@ function render(t: Tree, pick: (n: number) => number): string {
         return f.k === 'sum' || f.k === 'neg' || f.k === 'frac' ? group(text) : text;
       });
       return parts.reduce((acc, part) => {
-        const digitClash = /[\d.]$/.test(acc) && /^[\d.]/.test(part);
+        // Side by side, digits would merge, and an x between numbers reads as a times sign.
+        const digitClash =
+          (/[\d.]$/.test(acc) && /^[\d.]/.test(part)) ||
+          (/[\d.)]$/.test(acc) && /^[xX]/.test(part)) ||
+          (/[xX]$/.test(acc) && /^[\d.(]/.test(part));
         const sep = digitClash ? choose(['*', ' × ']) : choose(['*', ' × ', '·', '', ' ']);
         return acc + (digitClash && sep === '' ? '*' : sep) + part;
       });

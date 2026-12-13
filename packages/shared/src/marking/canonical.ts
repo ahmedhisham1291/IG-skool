@@ -21,6 +21,8 @@ export function canonical(e: Expr): string {
       return e.index
         ? `\\sqrt[${canonical(e.index)}](${canonical(e.arg)})`
         : `sqrt(${canonical(e.arg)})`;
+    case 'pm':
+      return `±${wrap(e.arg, true)}`;
     case 'sum':
       return canonicalSum(e.terms);
     case 'prod':
@@ -38,7 +40,9 @@ function canonicalSum(terms: Expr[]): string {
   };
   terms.forEach((t) => collect(t, false));
   flat.sort((a, b) => compareKeys(stripSign(a), stripSign(b)) || compareKeys(a, b));
-  return flat.map((s, i) => (i === 0 || s.startsWith('-') ? s : `+${s}`)).join('');
+  return flat
+    .map((s, i) => (i === 0 || s.startsWith('-') || s.startsWith('±') ? s : `+${s}`))
+    .join('');
 }
 
 function canonicalProd(p: Prod): string {

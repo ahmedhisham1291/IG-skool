@@ -86,6 +86,12 @@ What counts as the same:
 
 - spaces, `$` delimiters, `\left`, `\right`;
 - `×`, `*`, `·`, `\times`, `\cdot` and writing factors side by side (`25π`);
+- a letter `x` or `X` between two numeric factors, as pupils type it on a phone: `2^2x3x5` is
+  `2^2*3*5`. On the left a number (or a power such as `2^2`) or a bracket group with no letter
+  inside; on the right a number or a bracket group with no letter inside. Everywhere else `x` is a
+  variable: `2x`, `x^2`, `3x+1`, `2x(x+1)`. So `2^2*3*5*x*x` is not `2^2*3*5` (docs/adr/0046);
+- `±`, `\pm`, `+/-` and `+-` at the start of an expression (`+-8`, `x = +-8`): never a plain
+  negative. Between two terms `3+-2` is still `3 + (-2)`;
 - `π`, `pi`, `\pi`;
 - `a/b`, `÷`, `\div`, `\frac{a}{b}`, `\dfrac{a}{b}` and `½`;
 - `x^2`, `x²`, `x**2`, `x^{2}`;

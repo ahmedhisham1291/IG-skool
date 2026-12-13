@@ -34,7 +34,9 @@ const VULGAR_FRACTIONS: Record<string, string> = {
 };
 
 /**
- * Common clean-up: strips `$` delimiters and LaTeX spacing, turns dashes into `-`,
+ * Common clean-up: strips `$` delimiters and LaTeX spacing, turns `\pm` and `+/-` into `±`,
+ * and `+-` into `±` where it opens an expression (`+-8`, `x = +-8`; `3+-2` stays `3 + (-2)`),
+ * so `+-8` is never read as `-8`; turns dashes into `-`,
  * multiplication signs into `*`, division signs into `/`, `**` into `^`, superscripts
  * into `^(...)` and vulgar fractions into `(a/b)`.
  */
@@ -43,11 +45,14 @@ export function cleanMathText(input: string): string {
   s = s.replace(/\$/g, '');
   s = s.replace(/\\[,;:! ]/g, ' ');
   s = s.replace(/\\(?:left|right)(?![a-zA-Z])/g, '');
+  s = s.replace(/\\pm(?![a-zA-Z])/g, '±');
   s = s.replace(/\\(?:times|cdot|ast)(?![a-zA-Z])/g, '*');
   s = s.replace(/[×·⋅∙✕]/g, '*');
   s = s.replace(/\\div(?![a-zA-Z])/g, '/');
   s = s.replace(/[÷∕]/g, '/');
   s = s.replace(/[−–—‐‑]/g, '-');
+  s = s.replace(/\+\s*\/\s*-/g, '±');
+  s = s.replace(/(^|[=,:;([{])\s*\+\s*-/g, '$1±');
   s = s.replace(/\*\*/g, '^');
   s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, (m) => {
     const digits = [...m].map((c) => SUPERSCRIPTS[c] ?? '').join('');
