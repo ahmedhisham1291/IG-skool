@@ -152,6 +152,16 @@ describe('LessonView', () => {
     expect(screen.getByText(words.files.title)).toBeTruthy();
   });
 
+  it('shows the Lab tab only when the lesson has a lab in this app', async () => {
+    const view = await render(<LessonView {...lessonProps()} />);
+    expect(screen.queryByRole('tab', { name: words.tabs.lab })).toBeNull();
+    await view.rerender(
+      <LessonView {...lessonProps({ tab: 'lab', lab: <Text>{strings.labs.panelTitle}</Text> })} />,
+    );
+    expect(screen.getByRole('tab', { name: words.tabs.lab })).toBeTruthy();
+    expect(screen.getByText(strings.labs.panelTitle)).toBeTruthy();
+  });
+
   it('offers a way back when the lesson does not exist', async () => {
     const props = lessonProps({ state: { status: 'ready', data: null } });
     await render(<LessonView {...props} />);

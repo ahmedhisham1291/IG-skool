@@ -1139,11 +1139,17 @@ CREATE TABLE IF NOT EXISTS "public"."lessons" (
     "published_at" timestamp with time zone,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "lab_slug" "text",
+    CONSTRAINT "lessons_lab_slug_format" CHECK ((("char_length"("lab_slug") <= 80) AND ("lab_slug" ~ '^y(7|8|9|10|11|12)-[a-z0-9]+(-[a-z0-9]+)*$'::"text"))),
     CONSTRAINT "lessons_title_check" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 160)))
 );
 
 
 ALTER TABLE "public"."lessons" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."lessons"."lab_slug" IS 'The lab bundled with the apps for this lesson, such as y8-1-3-square-cube-roots (W41).';
+
 
 
 CREATE TABLE IF NOT EXISTS "public"."profiles" (
@@ -1652,12 +1658,13 @@ declare
   v_assessment jsonb;
   v_items jsonb;
 begin
-  insert into public.lessons (section_id, title, summary, notes_md, position, status)
+  insert into public.lessons (section_id, title, summary, notes_md, lab_slug, position, status)
   values (
     p_section_id,
     p_pack -> 'lesson' ->> 'title',
     coalesce(p_pack -> 'lesson' ->> 'summary', ''),
     coalesce(p_pack -> 'lesson' ->> 'notes_md', ''),
+    p_pack -> 'lesson' ->> 'lab_slug',
     coalesce((select max(l.position) + 1 from public.lessons l where l.section_id = p_section_id), 0),
     'draft'
   )

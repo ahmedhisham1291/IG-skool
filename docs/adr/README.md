@@ -37,6 +37,7 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0031](0031-submissions-under-load-and-video-coverage.md) | Exam submissions queued on the phone with a 75-second grace; video progress counted as coverage |
 | [0032](0032-one-guard-call-retention-and-auth-forwarding.md) | One database call for the function guard, retention periods, and the kid's address passed to Auth |
 | [0033](0033-consent-texts.md) | Guardian consent: `consent.guardian` is the one source, every version is kept with its words, `create-kid` accepts only the current one |
+| [0034](0034-lesson-labs.md) | Lesson labs: pages generated into each app, a locked WebView with a strict page policy, a sandboxed frame on its own route in the web panel |
 | [0040](0040-one-place-per-rule.md) | One place per rule: the exam attempts rule, exam defaults from the settings, one deploy script, a checked schema snapshot |
 | [0041](0041-web-panel-data-pattern.md) | The web panel reads in server components and writes in server actions, without TanStack Query |
 | [0042](0042-extension-points.md) | What a new question type, a new role, payment, a dark theme and a second language would touch |

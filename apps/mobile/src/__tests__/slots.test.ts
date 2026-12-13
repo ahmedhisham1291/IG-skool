@@ -1,7 +1,7 @@
-// ADR 0043: the attachments feature is shown in other features' screens only through the slots,
-// so removing it means deleting its folder, its route and its line in src/slots.ts.
+// ADR 0043: attachments and labs are shown in other features' screens only through the slots,
+// so removing one means deleting its folder, its route and its line in src/slots.ts.
 import '@/slots';
-import { hasSlot } from '@/ui';
+import { hasSlot, slotShows } from '@/ui';
 
 // The app has no Node types; these are the few calls the scan needs.
 const { readdirSync, readFileSync, statSync } = jest.requireActual<{
@@ -30,13 +30,15 @@ describe('slots', () => {
     expect(hasSlot('lessonFiles')).toBe(true);
     expect(hasSlot('kidFiles')).toBe(true);
     expect(hasSlot('classFiles')).toBe(true);
+    expect(slotShows('lessonLab', { slug: 'y8-1-3-square-cube-roots' })).toBe(true);
+    expect(slotShows('lessonLab', { slug: 'y8-not-bundled' })).toBe(false);
   });
 
-  it('keep the other features free of imports of attachments', () => {
+  it.each(['attachments', 'labs'])('keep the other features free of imports of %s', (feature) => {
     const importers = readdirSync(features)
-      .filter((name) => name !== 'attachments')
+      .filter((name) => name !== feature)
       .flatMap((name) => sourceFiles(path.join(features, name)))
-      .filter((file) => readFileSync(file, 'utf8').includes("from '@/features/attachments'"))
+      .filter((file) => readFileSync(file, 'utf8').includes(`from '@/features/${feature}'`))
       .map((file) => path.relative(features, file));
     expect(importers).toEqual([]);
   });

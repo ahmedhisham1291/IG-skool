@@ -4,6 +4,7 @@
 
 import { z } from 'zod';
 
+import { labSlugSchema } from '../labs/index.ts';
 import { authoredQuestionSchema } from './question.ts';
 
 export const LESSON_PACK_FORMAT = 'ig-skool/lesson-pack';
@@ -84,6 +85,8 @@ export const lessonPackSchema = z
       title,
       summary: z.string().trim().max(500).default(''),
       notes_md: z.string().max(100_000).default(''),
+      /** The lab bundled with the apps for this lesson (docs/adr/0034). */
+      lab_slug: labSlugSchema.optional(),
     }),
     questions: packQuestionsSchema,
     quiz: packQuizSchema.optional(),

@@ -20,6 +20,8 @@ export interface LessonDetail {
   summary: string;
   notesMd: string;
   sectionId: string;
+  /** The lab named by the lesson; shown only when the app carries it. */
+  labSlug: string | null;
   video: { status: VideoStatus; durationS: number | null } | null;
   quiz: AssessmentInfo | null;
   exam: AssessmentInfo | null;
@@ -68,5 +70,5 @@ export function examStanding(
   return { left, max: exam.maxAttempts, canStart: canStartAttempt(used, exam.maxAttempts) };
 }
 
-export type LessonTab = 'notes' | 'quiz' | 'exam' | 'files';
-export const LESSON_TABS: readonly LessonTab[] = ['notes', 'quiz', 'exam', 'files'];
+export type LessonTab = 'notes' | 'quiz' | 'exam' | 'files' | 'lab';
+export const LESSON_TABS: readonly LessonTab[] = ['notes', 'quiz', 'exam', 'files', 'lab'];

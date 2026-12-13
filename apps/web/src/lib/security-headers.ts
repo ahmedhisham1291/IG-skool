@@ -13,6 +13,8 @@ interface CspOptions {
   turnstile?: boolean;
   /** Ask the browser to upgrade http subresources: only when the page itself came over https. */
   upgradeInsecure: boolean;
+  /** The panel's own origin: its pages may frame the bundled labs there, and nothing else. */
+  labOrigin?: string;
 }
 
 const MUX_HOSTS = 'https://*.mux.com';
@@ -25,6 +27,33 @@ export function createNonce(): string {
   return btoa(String.fromCharCode(...bytes));
 }
 
+/** Where the web panel serves the bundled lesson labs (features/content `contentPaths.lab`). */
+export const LAB_PATH_PREFIX = '/admin/content/labs/';
+
+/**
+ * The policy of a lab page (docs/adr/0034). A lab is one self-contained file with inline script
+ * and style, written by us and checked in CI, so it cannot carry our nonce: inline code is
+ * allowed on this route only, and nothing else is. No request leaves the page (default-src
+ * 'none' covers fetch, frames, fonts and media), it opens nothing, and `sandbox allow-scripts`
+ * gives it an opaque origin even when opened outside the preview's sandboxed frame, so it never
+ * reads the panel's cookies, storage or pages. Only the panel itself may frame it.
+ */
+export const LAB_CSP = [
+  "default-src 'none'",
+  "script-src 'unsafe-inline'",
+  "style-src 'unsafe-inline'",
+  'img-src data:',
+  'font-src data:',
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-ancestors 'self'",
+  'sandbox allow-scripts',
+].join('; ');
+
+export function isLabPath(pathname: string): boolean {
+  return pathname.startsWith(LAB_PATH_PREFIX);
+}
+
 export const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
 
 export function buildCsp({
@@ -33,6 +62,7 @@ export function buildCsp({
   supabaseUrl,
   turnstile = false,
   upgradeInsecure,
+  labOrigin,
 }: CspOptions): string {
   const supabaseOrigin = supabaseUrl ? new URL(supabaseUrl).origin : null;
   // Mux (docs/adr/0011): the lesson editor PUTs a video to its direct upload URL on a subdomain
@@ -41,6 +71,12 @@ export function buildCsp({
   const connect = ["'self'", supabaseOrigin, MUX_HOSTS].filter(Boolean).join(' ');
   // Question images are shown through signed Storage links on the Supabase origin.
   const img = ["'self'", 'data:', 'blob:', supabaseOrigin, MUX_IMAGES].filter(Boolean).join(' ');
+  // Frames: the lesson preview shows a bundled lab (only that path of our own origin), and the
+  // Turnstile challenge when it is configured.
+  const frames = [
+    labOrigin ? `${new URL(labOrigin).origin}${LAB_PATH_PREFIX}` : null,
+    turnstile ? TURNSTILE_ORIGIN : null,
+  ].filter(Boolean);
   const directives = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
@@ -53,7 +89,7 @@ export function buildCsp({
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    turnstile ? `frame-src ${TURNSTILE_ORIGIN}` : "frame-src 'none'",
+    frames.length > 0 ? `frame-src ${frames.join(' ')}` : "frame-src 'none'",
     "worker-src 'self' blob:",
     "manifest-src 'self'",
   ];

@@ -82,7 +82,7 @@ export async function getLesson(id: string): Promise<LessonDetail | null> {
   const { data, error } = await supabase
     .from('lessons')
     .select(
-      'id, title, summary, notes_md, status, published_at, updated_at, sections(id, title, published, subjects(id, title, published)), lesson_videos(status, duration_s)',
+      'id, title, summary, notes_md, lab_slug, status, published_at, updated_at, sections(id, title, published, subjects(id, title, published)), lesson_videos(status, duration_s)',
     )
     .eq('id', id)
     .maybeSingle();
@@ -97,6 +97,7 @@ export async function getLesson(id: string): Promise<LessonDetail | null> {
     title: data.title,
     summary: data.summary,
     notesMd: data.notes_md,
+    labSlug: data.lab_slug,
     status: data.status,
     publishedAt: data.published_at,
     updatedAt: data.updated_at,

@@ -15,7 +15,7 @@ export async function exportLessonPack(
   const { data, error } = await supabase
     .from('lessons')
     .select(
-      `title, summary, notes_md,
+      `title, summary, notes_md, lab_slug,
        assessments(kind, title, time_limit_s, max_attempts,
          assessment_questions(position, marks,
            questions(id, type, stem_md, options, marks, calculator, tags,

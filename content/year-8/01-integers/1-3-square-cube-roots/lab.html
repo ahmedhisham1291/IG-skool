@@ -59,10 +59,15 @@
       }
       .tabs {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, auto);
         gap: 4px;
         border-bottom: 1px solid var(--line);
         margin: 16px 0;
+      }
+      @media (max-width: 359px) {
+        .tabs {
+          grid-template-columns: repeat(2, 1fr);
+        }
       }
       .tab {
         min-height: 48px;
@@ -72,6 +77,7 @@
         font: 500 14px/18px var(--font);
         color: var(--muted);
         padding: 4px 2px;
+        white-space: nowrap;
         cursor: pointer;
       }
       .tab[aria-selected='true'] {
@@ -1074,6 +1080,13 @@
             (a + 1) +
             '. ';
           msg += g2 < N ? 'Your guess is too small.' : g2 > N ? 'Your guess is too big.' : 'Exact.';
+          var off = Math.abs(g2 - N);
+          if (
+            g2 !== N &&
+            off < Math.abs((g - 0.1) * (g - 0.1) - N) &&
+            off < Math.abs((g + 0.1) * (g + 0.1) - N)
+          )
+            msg += ' It is still the closest guess to one decimal place.';
           controls.appendChild(el('p', { class: 'explain', text: msg }));
         }
         function isSquare(n) {

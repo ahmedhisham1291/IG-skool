@@ -85,13 +85,23 @@ describe('schemas', () => {
   });
 
   it('saves a lesson as draft or published, with notes up to the limit', () => {
-    const base = { id: A, title: 'Area', summary: '', notesMd: '$x$' };
+    const base = { id: A, title: 'Area', summary: '', notesMd: '$x$', labSlug: '' };
     expect(saveLessonSchema.safeParse({ ...base, status: 'published' }).success).toBe(true);
     expect(saveLessonSchema.safeParse({ ...base, status: 'live' }).success).toBe(false);
     expect(
       saveLessonSchema.safeParse({ ...base, status: 'draft', notesMd: 'x'.repeat(NOTES_MAX + 1) })
         .success,
     ).toBe(false);
+  });
+
+  it('takes a lab by slug, or none', () => {
+    const base = { id: A, title: 'Area', summary: '', notesMd: '', status: 'draft' };
+    const lab = 'y8-1-3-square-cube-roots';
+    expect(saveLessonSchema.safeParse({ ...base, labSlug: lab }).success).toBe(true);
+    expect(saveLessonSchema.safeParse({ ...base, labSlug: '' }).success).toBe(true);
+    for (const bad of ['https://example.com/lab', '../lab', 'Y8-a', null]) {
+      expect(saveLessonSchema.safeParse({ ...base, labSlug: bad }).success).toBe(false);
+    }
   });
 });
 

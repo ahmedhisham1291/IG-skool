@@ -221,6 +221,7 @@ const lesson: LessonDetail = {
   title: 'Area of a circle',
   summary: 'Radius and area.',
   notesMd: 'Area is $\\pi r^2$.',
+  labSlug: null,
   status: 'draft',
   publishedAt: null,
   updatedAt: '2026-12-06T12:20:00Z',
@@ -253,6 +254,7 @@ describe('LessonEditorScreen', () => {
         title: 'Area of a circle',
         summary: 'Radius and area.',
         notesMd: 'New notes',
+        labSlug: '',
       }),
     );
     // The badge and the toast both say Published.
@@ -298,5 +300,30 @@ describe('LessonPreviewScreen', () => {
     expect(screen.getByRole('tabpanel').querySelector('math')).toBeTruthy();
     fireEvent.click(screen.getByRole('tab', { name: t.preview.tabs.quiz }));
     expect(screen.getByText(t.preview.elsewhere)).toBeTruthy();
+    expect(screen.queryByRole('tab', { name: t.preview.tabs.lab })).toBeNull();
+  });
+
+  it('shows a bundled lab in a sandboxed frame', () => {
+    const slug = 'y8-1-3-square-cube-roots';
+    wrap(
+      <LessonPreviewScreen
+        lesson={{ ...lesson, labSlug: slug }}
+        signPictures={actionsMock().signLessonImages}
+      />,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: t.preview.tabs.lab }));
+    const frame = screen.getByTitle(t.preview.labFrame(slug));
+    expect(frame.getAttribute('sandbox')).toBe('allow-scripts');
+    expect(frame.getAttribute('src')).toBe(`/admin/content/labs/${slug}`);
+  });
+
+  it('hides a lab that this build does not carry', () => {
+    wrap(
+      <LessonPreviewScreen
+        lesson={{ ...lesson, labSlug: 'y8-not-bundled' }}
+        signPictures={actionsMock().signLessonImages}
+      />,
+    );
+    expect(screen.queryByRole('tab', { name: t.preview.tabs.lab })).toBeNull();
   });
 });

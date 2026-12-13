@@ -70,6 +70,7 @@ function lesson(
     video?: ReactNode;
     stats?: OutlineLesson | null;
     files?: ReactNode;
+    lab?: ReactNode;
     notePictures?: ImageUrlResponse;
   } = {},
 ) {
@@ -87,6 +88,7 @@ function lesson(
       onStartExam={noop}
       files={options.files ?? files('ready')}
       notePictures={options.notePictures}
+      lab={options.lab}
     />
   );
 }
@@ -203,6 +205,15 @@ export const learnGallery: GalleryEntry[] = [
       lesson('exam', { state: { status: 'ready', data: completed }, stats: stats(101) }),
   },
   { id: 'lesson-files', title: 'Lesson, files', group: g, render: () => lesson('files') },
+  {
+    id: 'lesson-lab',
+    title: 'Lesson, lab',
+    group: g,
+    render: () =>
+      lesson('lab', {
+        lab: <Slot name="lessonLab" slug="y8-1-3-square-cube-roots" sample="ready" />,
+      }),
+  },
   {
     id: 'lesson-files-empty',
     title: 'Lesson, no files',

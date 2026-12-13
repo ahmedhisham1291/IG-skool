@@ -33,6 +33,8 @@ export interface ExportLesson {
   title: string;
   summary: string;
   notes_md: string;
+  /** The bundled lab the lesson names (docs/adr/0034), or null. */
+  lab_slug: string | null;
   assessments: ExportAssessment[];
 }
 
@@ -78,7 +80,12 @@ export function buildLessonPack(lesson: ExportLesson): LessonPackInput {
   return {
     format: LESSON_PACK_FORMAT,
     version: LESSON_PACK_VERSION,
-    lesson: { title: lesson.title, summary: lesson.summary, notes_md: lesson.notes_md },
+    lesson: {
+      title: lesson.title,
+      summary: lesson.summary,
+      notes_md: lesson.notes_md,
+      ...(lesson.lab_slug ? { lab_slug: lesson.lab_slug } : {}),
+    },
     questions,
     ...(quiz && quiz.items.length > 0
       ? { quiz: { title: quiz.title, questions: items(quiz) } }

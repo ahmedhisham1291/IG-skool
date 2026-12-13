@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronLeft, Play, VideoOff } from 'lucide-react';
+import { isBundledLab } from '@ig-skool/shared';
 import Link from 'next/link';
 import * as React from 'react';
 
@@ -14,8 +15,27 @@ import { contentPaths } from '../model/paths';
 import type { LessonDetail } from '../model/types';
 
 const t = strings.content.preview;
-const TABS = ['notes', 'quiz', 'exam', 'files'] as const;
+const TABS = ['notes', 'quiz', 'exam', 'files', 'lab'] as const;
 type Tab = (typeof TABS)[number];
+
+/**
+ * A bundled lab in a sandboxed frame: scripts run, but with an opaque origin (no
+ * allow-same-origin), so the lab cannot read the panel; its route adds a strict policy of its own.
+ */
+function LabFrame({ slug }: { slug: string }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <iframe
+        src={contentPaths.lab(slug)}
+        sandbox="allow-scripts"
+        referrerPolicy="no-referrer"
+        title={t.labFrame(slug)}
+        className="h-[640px] w-full rounded-card border border-line bg-surface"
+      />
+      <p className="text-text-muted type-caption">{t.labNote}</p>
+    </div>
+  );
+}
 
 /**
  * The lesson as a student sees it in the phone app (docs/DESIGN.md, "Layout": the video edge to
@@ -32,6 +52,8 @@ function LessonPreviewScreen({
   const pictures = useLessonPictures(lesson.id, lesson.notesMd, signPictures);
   const videoReady = lesson.video?.status === 'ready';
   const live = lesson.status === 'published' && lesson.parentsPublished;
+  const lab = isBundledLab(lesson.labSlug) ? lesson.labSlug : null;
+  const tabs = TABS.filter((key) => key !== 'lab' || lab !== null);
 
   return (
     <>
@@ -85,9 +107,12 @@ function LessonPreviewScreen({
           <div
             role="tablist"
             aria-label={t.tabsLabel}
-            className="grid grid-cols-4 gap-1 rounded-control bg-fill p-1"
+            className={cn(
+              'grid gap-1 rounded-control bg-fill p-1',
+              tabs.length === 5 ? 'grid-cols-5' : 'grid-cols-4',
+            )}
           >
-            {TABS.map((key) => (
+            {tabs.map((key) => (
               <button
                 key={key}
                 type="button"
@@ -109,7 +134,9 @@ function LessonPreviewScreen({
           </div>
 
           <div id="preview-panel" role="tabpanel" aria-labelledby={`preview-tab-${tab}`}>
-            {tab !== 'notes' ? (
+            {tab === 'lab' && lab !== null ? (
+              <LabFrame slug={lab} />
+            ) : tab !== 'notes' ? (
               <p className="text-text-muted type-body">{t.elsewhere}</p>
             ) : lesson.notesMd.trim() ? (
               <NotesPreview

@@ -1289,7 +1289,8 @@
           svg.appendChild(track);
           var f = doneCount() / TOTAL;
           if (f <= 0) return;
-          var ang = f * 2 * Math.PI - 1e-4;
+          // A full circle needs its end point a little short of the start, or the arc vanishes.
+          var ang = Math.min(f * 2 * Math.PI, 2 * Math.PI - 0.01);
           var x = 22 + 18 * Math.sin(ang),
             y = 22 - 18 * Math.cos(ang);
           var p = document.createElementNS(NS, 'path');
@@ -1434,12 +1435,8 @@
           if (ps.done[ps.i])
             stage.appendChild(el('div', 'label', ['Done. Tap Next for another challenge.']));
           setMetrics([
-            ['Done', doneCount() + ' of ' + TOTAL, 'challenges'],
-            [
-              'Challenge',
-              String(ps.i + 1),
-              ch.kind === 'choice' ? 'pick an answer' : 'set the answer',
-            ],
+            ['Index', 'counts', 'the factors'],
+            ['Zero index', '1', 'for any base but 0'],
             ['Multiply', 'add', 'the indices'],
             ['Divide', 'subtract', 'the indices'],
           ]);
@@ -1539,8 +1536,8 @@
           else if (state.tab === 'divide') viewDivide(stage);
           else if (state.tab === 'zero') viewZero(stage);
           else {
-            $('stage-title').textContent = 'Guided practice';
-            $('stage-side').textContent = doneCount() + ' of ' + TOTAL + ' done';
+            $('stage-title').textContent = 'Your answer';
+            $('stage-side').textContent = '';
             $('instruction').textContent = 'Set your answer with the controls, then tap Check.';
             renderPicker();
             renderPracticeStage();

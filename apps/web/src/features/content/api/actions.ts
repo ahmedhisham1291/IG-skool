@@ -150,7 +150,7 @@ export async function reorderContent(input: ReorderInput): Promise<ContentResult
   return done(undefined);
 }
 
-/** Save a lesson's title, summary and notes, and set it to draft or published. */
+/** Save a lesson's title, summary, notes and lab, and set it to draft or published. */
 export async function saveLesson(
   input: SaveLessonInput,
 ): Promise<ContentResult<{ updatedAt: string }>> {
@@ -158,11 +158,11 @@ export async function saveLesson(
   if (!parsed.success) return failed('bad_request');
   const session = await editorSession();
   if (!session.ok) return session;
-  const { id, title, summary, notesMd, status } = parsed.data;
+  const { id, title, summary, notesMd, labSlug, status } = parsed.data;
 
   const { data, error } = await session.supabase
     .from('lessons')
-    .update({ title, summary, notes_md: notesMd, status })
+    .update({ title, summary, notes_md: notesMd, lab_slug: labSlug || null, status })
     .eq('id', id)
     .select('updated_at');
   if (error) return failed(failureFrom(error));

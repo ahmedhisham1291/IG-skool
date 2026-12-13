@@ -6,13 +6,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { IMAGE_MAX_BYTES } from '@ig-skool/shared';
+import { IMAGE_MAX_BYTES, LAB_SLUGS } from '@ig-skool/shared';
 
 import { cn, pathText } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { controlClass, Field, TextField } from '@/ui/field';
 import { Notice } from '@/ui/notice';
+import { Select } from '@/ui/controls';
 import { PageHeader } from '@/ui/page-header';
 import { useToast } from '@/ui/toast';
 import { DeleteDialog } from '../components/delete-dialog';
@@ -56,7 +57,12 @@ function LessonEditorScreen({ lesson, actions, videoPanel }: LessonEditorScreenP
   const form = useForm<LessonForm>({
     resolver: zodResolver(lessonFormSchema),
     mode: 'onTouched',
-    defaultValues: { title: lesson.title, summary: lesson.summary, notesMd: lesson.notesMd },
+    defaultValues: {
+      title: lesson.title,
+      summary: lesson.summary,
+      notesMd: lesson.notesMd,
+      labSlug: lesson.labSlug ?? '',
+    },
   });
   const notes = useWatch({ control: form.control, name: 'notesMd' }) ?? '';
   const dirty = form.formState.isDirty;
@@ -191,6 +197,21 @@ function LessonEditorScreen({ lesson, actions, videoPanel }: LessonEditorScreenP
                 {...control}
                 {...form.register('summary')}
               />
+            )}
+          </Field>
+          <Field label={t.forms.lab} hint={t.forms.labHint} error={errors.labSlug?.message}>
+            {(control) => (
+              <Select {...control} {...form.register('labSlug')}>
+                <option value="">{t.forms.labNone}</option>
+                {lesson.labSlug && !LAB_SLUGS.includes(lesson.labSlug) ? (
+                  <option value={lesson.labSlug}>{t.forms.labMissing(lesson.labSlug)}</option>
+                ) : null}
+                {LAB_SLUGS.map((slug) => (
+                  <option key={slug} value={slug}>
+                    {slug}
+                  </option>
+                ))}
+              </Select>
             )}
           </Field>
           {dirty ? <p className="text-text-muted type-caption">{t.editor.unsaved}</p> : null}

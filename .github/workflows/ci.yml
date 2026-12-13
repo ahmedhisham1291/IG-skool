@@ -35,6 +35,12 @@ jobs:
           key: turbo-checks-${{ runner.os }}-${{ github.sha }}
           restore-keys: turbo-checks-${{ runner.os }}-
       - run: pnpm lint
+      # Lesson labs (docs/adr/0034): every content/**/lab.html follows the rules, and the
+      # generated registries match content/.
+      - name: Lesson labs are self-contained and bundled
+        run: |
+          node --test tooling/labs/labs.test.mjs
+          node tooling/labs/labs.mjs --check
       - run: pnpm typecheck
       # The unit tests, with a coverage report in the job summary. A report, not a gate: there is
       # no threshold (docs/OPERATIONS.md, "Coverage").

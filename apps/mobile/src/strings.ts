@@ -402,7 +402,7 @@ export const strings = {
       title: 'This lesson is not available',
       body: 'It may have been moved or unpublished.',
     },
-    tabs: { notes: 'Notes', quiz: 'Quiz', exam: 'Exam', files: 'Files' },
+    tabs: { notes: 'Notes', quiz: 'Quiz', exam: 'Exam', files: 'Files', lab: 'Lab' },
     tabsLabel: 'Lesson parts',
     noNotes: { title: 'No notes yet', body: 'The notes for this lesson are on their way.' },
     files: {
@@ -457,6 +457,25 @@ export const strings = {
       failed: 'The video did not load.',
       retry: 'Retry',
       duration: (time: string) => `${time} video`,
+    },
+  },
+  // Lesson labs (W41): an interactive page bundled with the app, opened from a lesson.
+  labs: {
+    title: 'Lab',
+    panelTitle: 'Interactive lab',
+    panelBody: 'Try the ideas of this lesson step by step. Nothing here counts towards your grade.',
+    open: 'Open the lab',
+    openAgain: 'Continue the lab',
+    progressLabel: 'Lab progress',
+    progress: (done: number, total: number) => `${done} of ${total} done`,
+    notStarted: 'Not started',
+    sessionNote: 'Your lab progress is kept until you close the app.',
+    close: 'Close the lab',
+    loading: 'Loading the lab',
+    failed: 'The lab stopped. Try again to start it fresh.',
+    missing: {
+      title: 'This lab is not in your app yet',
+      body: 'Update the app to get the newest labs.',
     },
   },
   progress: {

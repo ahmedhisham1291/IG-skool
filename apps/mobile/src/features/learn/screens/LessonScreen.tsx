@@ -1,5 +1,5 @@
 // One lesson: the video edge to edge at the top, the title, where the lesson stands, then one
-// segmented control for Notes, Quiz, Exam and Files.
+// segmented control for Notes, Quiz, Exam, Files and, when the app carries one, Lab.
 import { isAppError, type ImageUrlResponse } from '@ig-skool/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SearchX } from 'lucide-react-native';
@@ -19,6 +19,7 @@ import {
   space,
   Slot,
   hasSlot,
+  slotShows,
 } from '@/ui';
 import { CompletionCard } from '../components/CompletionCard';
 import { ExamPanel, NotesPanel, QuizPanel } from '../components/LessonPanels';
@@ -52,13 +53,21 @@ export interface LessonViewProps {
   notePictures?: ImageUrlResponse;
   /** The Files tab: the lesson's attachments. Without it (switched off) the tab is not shown. */
   files?: ReactNode;
+  /** The Lab tab: the lesson's bundled lab. Without it (no lab in this app) the tab is not shown. */
+  lab?: ReactNode;
 }
 
 const TAB_OPTIONS = LESSON_TABS.map((value) => ({ value, label: strings.learn.tabs[value] }));
-const TABS_WITHOUT_FILES = TAB_OPTIONS.filter((option) => option.value !== 'files');
+
+/** The tabs this lesson shows: Files and Lab only when they have something to show. */
+function tabOptions(files: boolean, lab: boolean) {
+  return TAB_OPTIONS.filter(
+    (option) => (option.value !== 'files' || files) && (option.value !== 'lab' || lab),
+  );
+}
 
 function LessonBody(props: LessonViewProps & { lesson: LessonDetail }) {
-  const { lesson, stats, tab, onTab, celebrate, files } = props;
+  const { lesson, stats, tab, onTab, celebrate, files, lab } = props;
   return (
     <>
       <View style={styles.head}>
@@ -75,7 +84,7 @@ function LessonBody(props: LessonViewProps & { lesson: LessonDetail }) {
         celebrate={celebrate}
       />
       <Segmented
-        options={files ? TAB_OPTIONS : TABS_WITHOUT_FILES}
+        options={tabOptions(Boolean(files), Boolean(lab))}
         value={tab}
         onChange={onTab}
         accessibilityLabel={strings.learn.tabsLabel}
@@ -90,6 +99,7 @@ function LessonBody(props: LessonViewProps & { lesson: LessonDetail }) {
         <ExamPanel exam={lesson.exam} stats={stats} onStart={props.onStartExam} />
       ) : null}
       {tab === 'files' ? files : null}
+      {tab === 'lab' ? lab : null}
     </>
   );
 }
@@ -157,6 +167,7 @@ export function LessonScreen() {
     ? { status: 'ready', data: null }
     : (base ?? { status: 'loading' });
   const detail = lesson.data;
+  const labSlug = detail?.labSlug ?? null;
   const video = detail ? (
     <LessonVideo
       lessonId={detail.id}
@@ -186,6 +197,11 @@ export function LessonScreen() {
       files={
         filesOn && lessonId && hasSlot('lessonFiles') ? (
           <Slot name="lessonFiles" lessonId={lessonId} />
+        ) : undefined
+      }
+      lab={
+        labSlug && slotShows('lessonLab', { slug: labSlug }) ? (
+          <Slot name="lessonLab" slug={labSlug} />
         ) : undefined
       }
     />
