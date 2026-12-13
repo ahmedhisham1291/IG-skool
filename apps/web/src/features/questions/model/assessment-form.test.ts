@@ -29,8 +29,8 @@ function exam(change: Partial<AssessmentFormValues> = {}): AssessmentFormValues 
 }
 
 describe('checkAssessment', () => {
-  it('builds the payload of an exam with its defaults', () => {
-    expect(checkAssessment(exam(), null)).toEqual({
+  it('builds the payload of an exam with its limits', () => {
+    expect(checkAssessment(exam({ timeLimitMin: '20', maxAttempts: '2' }), null)).toEqual({
       ok: true,
       input: {
         id: null,
@@ -47,6 +47,14 @@ describe('checkAssessment', () => {
         ],
       },
     });
+  });
+
+  it("leaves a new exam's empty limits to the admin's settings", () => {
+    expect(emptyAssessmentValues()).toMatchObject({ timeLimitMin: '', maxAttempts: '' });
+    const check = checkAssessment(exam(), null);
+    expect(check).toMatchObject({ ok: true, input: { time_limit_s: null, max_attempts: null } });
+    const typed = checkAssessment(exam({ timeLimitMin: '30' }), null);
+    expect(typed).toMatchObject({ ok: true, input: { time_limit_s: 1800, max_attempts: null } });
   });
 
   it('sends no limits for a quiz', () => {
@@ -77,7 +85,7 @@ describe('checkAssessment', () => {
   });
 
   it('refuses a payload a form could not make', () => {
-    const base = checkAssessment(exam(), null);
+    const base = checkAssessment(exam({ timeLimitMin: '20', maxAttempts: '2' }), null);
     if (!base.ok) throw new Error('fixture');
     const twice = { ...base.input, items: [base.input.items[0], base.input.items[0]] };
     expect(assessmentInputSchema.safeParse(twice).success).toBe(false);

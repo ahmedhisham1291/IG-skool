@@ -3,13 +3,16 @@
 import {
   ATTACHMENT_CONTENT_TYPES,
   MAX_ATTACHMENT_BYTES,
-  MAX_ATTACHMENT_FILE_NAME,
   attachmentFileNameSchema,
+  cleanFileName,
   attachmentUrlSchema,
   sniffAttachmentType,
   type Attachment,
   type AttachmentContentType,
 } from '@ig-skool/shared';
+
+/** The one name rule, from @ig-skool/shared. */
+export { cleanFileName };
 
 export type AttachmentLook = 'pdf' | 'image' | 'link';
 
@@ -47,20 +50,6 @@ export function pickedType(
   if (mime === 'image/jpg') return 'image/jpeg';
   const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
   return EXTENSIONS[ext] ?? null;
-}
-
-/**
- * A name the server accepts: no folders or control characters, at most the shared length, with
- * the extension kept when it has to be shortened.
- */
-export function cleanFileName(name: string, type: AttachmentContentType): string {
-  const flat = name.replace(/[/\\\u0000-\u001f\u007f]+/g, ' ').trim();
-  const fallback = `file.${type === 'application/pdf' ? 'pdf' : type === 'image/png' ? 'png' : 'jpg'}`;
-  const base = flat === '' ? fallback : flat;
-  if (base.length <= MAX_ATTACHMENT_FILE_NAME) return base;
-  const dot = base.lastIndexOf('.');
-  const ext = dot > 0 ? base.slice(dot) : '';
-  return base.slice(0, MAX_ATTACHMENT_FILE_NAME - ext.length).trimEnd() + ext;
 }
 
 /** The checks the phone can make before asking for an upload link. */

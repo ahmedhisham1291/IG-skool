@@ -188,6 +188,35 @@ jobs:
             echo "::error file=packages/shared/src/database.types.ts::The committed types differ from the generated ones. Run 'pnpm --filter @ig-skool/shared gen:types' with the local stack, or commit database.types.ts from the database-types artifact."
             exit 1
           fi
+      # The current database in one file (W37, adr 0032): migrations are forward-only, so a function
+      # such as strong_session() is defined in several of them. supabase/schema/public.sql is the
+      # dump of the public schema after every migration; it must match. pg_dump's per-run
+      # \restrict lines are dropped so the dump is stable. On a mismatch the job prints the diff
+      # and uploads the dump as the schema-snapshot artifact: commit that file.
+      - name: Schema snapshot matches the migrations
+        run: |
+          out="$RUNNER_TEMP/schema-snapshot"
+          mkdir -p "$out"
+          supabase db dump --local --schema public -f "$out/raw.sql"
+          sed -E '/^\\(un)?restrict /d' "$out/raw.sql" > "$out/public.sql"
+          if ! diff -u supabase/schema/public.sql "$out/public.sql" > "$out/schema.diff"; then
+            head -n 400 "$out/schema.diff"
+            # The new file, also for workspaces that cannot download artifacts:
+            # gh api repos/<owner>/<repo>/actions/jobs/<job id>/logs | node tooling/schema-snapshot/from-log.mjs
+            echo "SCHEMA-SNAPSHOT-BEGIN"
+            gzip -9nc "$out/public.sql" | base64 -w 100
+            echo "SCHEMA-SNAPSHOT-END"
+            echo "::error file=supabase/schema/public.sql::The schema snapshot differs from the migrated database. Commit supabase/schema/public.sql from the schema-snapshot artifact of this run, or run tooling/schema-snapshot/from-log.mjs on this job's log."
+            exit 1
+          fi
+      - name: Upload the schema snapshot
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: schema-snapshot
+          path: ${{ runner.temp }}/schema-snapshot/public.sql
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Upload the generated types
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -326,6 +355,9 @@ jobs:
       # `supabase functions deploy` needs (docs/SETUP.md, "Deploying the Edge Functions").
       - name: Every function bundles for deployment
         run: node ../../tooling/functions-deploy/check.mjs
+      # The deploy script syncs first and refuses a vendor copy that differs from packages/shared.
+      - name: Deploy tooling tests
+        run: node --test ../../tooling/functions-deploy/deploy.test.mjs
 
   secrets:
     name: secrets

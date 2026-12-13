@@ -2,7 +2,7 @@
 // decides completion (save-progress and submit-attempt); the steps only explain it, with the
 // threshold from packages/shared.
 
-import { COMPLETION_WATCHED_PCT, examAttemptsLeft } from '@ig-skool/shared';
+import { COMPLETION_WATCHED_PCT, canStartAttempt, examAttemptsLeft } from '@ig-skool/shared';
 import type { OutlineLesson } from './outline';
 
 export type VideoStatus = 'uploading' | 'ready' | 'errored';
@@ -63,11 +63,9 @@ export function examStanding(
   exam: AssessmentInfo,
   stats: Pick<OutlineLesson, 'examAttemptsUsed'> | null,
 ): ExamStanding {
-  const left = examAttemptsLeft({
-    exam_attempts_used: stats?.examAttemptsUsed ?? 0,
-    exam_max_attempts: exam.maxAttempts,
-  });
-  return { left, max: exam.maxAttempts, canStart: left === null || left > 0 };
+  const used = stats?.examAttemptsUsed ?? 0;
+  const left = examAttemptsLeft({ exam_attempts_used: used, exam_max_attempts: exam.maxAttempts });
+  return { left, max: exam.maxAttempts, canStart: canStartAttempt(used, exam.maxAttempts) };
 }
 
 export type LessonTab = 'notes' | 'quiz' | 'exam' | 'files';

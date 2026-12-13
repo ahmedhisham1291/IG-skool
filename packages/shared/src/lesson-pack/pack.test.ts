@@ -125,7 +125,7 @@ describe('parseLessonPack', () => {
     expect(issuePaths(withChange([['exam', 'max_attempts'], 0]))).toEqual(['exam.max_attempts']);
   });
 
-  it('applies exam defaults and allows a pack without quiz or exam', () => {
+  it("leaves exam limits to the admin's settings and allows a pack without quiz or exam", () => {
     const parsed = lessonPackSchema.parse(
       JSON.parse(
         withChange(
@@ -135,7 +135,9 @@ describe('parseLessonPack', () => {
         ),
       ),
     );
-    expect(parsed.exam).toMatchObject({ time_limit_s: 1200, max_attempts: 2 });
+    expect(parsed.exam?.time_limit_s).toBeUndefined();
+    expect(parsed.exam?.max_attempts).toBeUndefined();
+    expect(JSON.parse(JSON.stringify(parsed)).exam).not.toHaveProperty('time_limit_s');
     expect(parsed.quiz).toBeUndefined();
   });
 

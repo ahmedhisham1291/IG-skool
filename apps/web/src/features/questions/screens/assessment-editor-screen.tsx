@@ -168,12 +168,14 @@ function AssessmentEditorScreen(props: AssessmentEditorProps) {
               <TextField
                 label={t.timeLimit}
                 inputMode="numeric"
+                hint={t.limitDefault}
                 error={err('timeLimitMin')}
                 {...form.register('timeLimitMin')}
               />
               <TextField
                 label={t.maxAttempts}
                 inputMode="numeric"
+                hint={t.limitDefault}
                 error={err('maxAttempts')}
                 {...form.register('maxAttempts')}
               />

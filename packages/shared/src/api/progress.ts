@@ -4,6 +4,7 @@
 // written twice. Percentages have 2 decimals; times are ISO 8601 strings in UTC.
 import { z } from 'zod';
 import { assessmentKindSchema, attemptStatusSchema } from './attempts.ts';
+import { attemptsLeft } from './exam-attempts.ts';
 
 /** Names of the functions, for `supabase.rpc(PROGRESS_RPC.kidLessons, args)`. */
 export const PROGRESS_RPC = {
@@ -163,6 +164,5 @@ export type KidSummaryRow = z.infer<typeof kidSummaryRow>;
 export function examAttemptsLeft(
   row: Pick<LessonProgressRow, 'exam_attempts_used' | 'exam_max_attempts'>,
 ): number | null {
-  if (row.exam_max_attempts === null) return null;
-  return Math.max(0, row.exam_max_attempts - row.exam_attempts_used);
+  return attemptsLeft(row.exam_attempts_used, row.exam_max_attempts);
 }

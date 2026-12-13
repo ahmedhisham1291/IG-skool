@@ -2,7 +2,6 @@
 
 import {
   ASSESSMENT_QUESTIONS_MAX,
-  EXAM_DEFAULTS,
   MAX_ATTEMPTS_MAX,
   QUESTION_MARKS_MAX,
   TIME_LIMIT_MAX_S,
@@ -34,6 +33,10 @@ export interface AssessmentFormValues {
   items: BuilderItem[];
 }
 
+/**
+ * A new quiz or exam. The exam limits start empty: an empty limit is sent as null and the
+ * database fills it from the admin's settings (set_exam_defaults), the one source of defaults.
+ */
 export function emptyAssessmentValues(): AssessmentFormValues {
   return {
     kind: 'quiz',
@@ -41,8 +44,8 @@ export function emptyAssessmentValues(): AssessmentFormValues {
     placement: 'none',
     lessonId: '',
     sectionId: '',
-    timeLimitMin: String(EXAM_DEFAULTS.time_limit_s / 60),
-    maxAttempts: String(EXAM_DEFAULTS.max_attempts),
+    timeLimitMin: '',
+    maxAttempts: '',
     published: false,
     items: [],
   };
@@ -74,10 +77,10 @@ export const assessmentInputSchema = z
   .superRefine((a, ctx) => {
     if (a.lesson_id && a.section_id)
       ctx.addIssue({ code: 'custom', path: ['lesson_id'], message: 'one' });
-    const exam = a.kind === 'exam';
-    if (exam !== (a.time_limit_s !== null))
+    // A quiz has no limits; an exam's null limit takes the admin's default in the database.
+    if (a.kind === 'quiz' && a.time_limit_s !== null)
       ctx.addIssue({ code: 'custom', path: ['time_limit_s'], message: 'kind' });
-    if (exam !== (a.max_attempts !== null))
+    if (a.kind === 'quiz' && a.max_attempts !== null)
       ctx.addIssue({ code: 'custom', path: ['max_attempts'], message: 'kind' });
     if (a.published && a.items.length === 0)
       ctx.addIssue({ code: 'custom', path: ['items'], message: 'empty' });
@@ -96,6 +99,11 @@ function whole(text: string): number {
   return /^\d+$/.test(t) ? Number(t) : Number.NaN;
 }
 
+/** An exam limit as typed: empty means the admin's default (null), else a whole number. */
+function limit(text: string, scale = 1): number | null {
+  return text.trim() === '' ? null : whole(text) * scale;
+}
+
 export function toAssessmentInput(
   values: AssessmentFormValues,
   id: string | null,
@@ -107,8 +115,8 @@ export function toAssessmentInput(
     title: values.title,
     lesson_id: values.placement === 'lesson' ? values.lessonId || 'missing' : null,
     section_id: values.placement === 'section' ? values.sectionId || 'missing' : null,
-    time_limit_s: exam ? whole(values.timeLimitMin) * 60 : null,
-    max_attempts: exam ? whole(values.maxAttempts) : null,
+    time_limit_s: exam ? limit(values.timeLimitMin, 60) : null,
+    max_attempts: exam ? limit(values.maxAttempts) : null,
     published: values.published,
     items: values.items.map((item) => ({ question_id: item.questionId, marks: whole(item.marks) })),
   };

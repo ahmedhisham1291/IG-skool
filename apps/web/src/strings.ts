@@ -632,6 +632,7 @@ export const strings = {
       choose: 'Choose',
       timeLimit: 'Time limit in minutes',
       maxAttempts: 'Attempts allowed',
+      limitDefault: 'Leave empty to use the default from the settings.',
       published: 'Published: students can take it',
       questions: 'Questions',
       questionsCount: (count: number, marks: number) =>

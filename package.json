@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "functions:sync": "node tooling/functions-deploy/sync.mjs",
-    "functions:check": "node tooling/functions-deploy/check.mjs"
+    "functions:check": "node tooling/functions-deploy/check.mjs",
+    "functions:deploy": "node tooling/functions-deploy/deploy.mjs"
   },
   "devDependencies": {
     "prettier": "3.10.2",

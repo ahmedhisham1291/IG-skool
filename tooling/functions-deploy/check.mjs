@@ -1,22 +1,27 @@
 // Proves that every Edge Function deploys as it is: its module graph resolves with
 // supabase/functions/deno.json (which supabase/config.jsonc names for it), every local file it imports lies under supabase/functions (the
 // folder the Supabase CLI mounts and uploads), and Deno bundles it into one file.
+// It also proves the vendor copy of packages/shared is current (the hash check of W37).
 // Run `pnpm functions:sync` first. Usage: node tooling/functions-deploy/check.mjs
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve, sep } from 'node:path';
+import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = resolve(import.meta.dirname, '..', '..');
+import { functionNames, root, vendorIsCurrent } from './vendor.mjs';
+
 const functionsDir = join(root, 'supabase', 'functions');
 const config = join(functionsDir, 'deno.json');
 
-const names = readdirSync(functionsDir, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && !d.name.startsWith('_') && d.name !== 'tests')
-  .map((d) => d.name)
-  .filter((name) => existsSync(join(functionsDir, name, 'index.ts')))
-  .sort();
+if (!vendorIsCurrent()) {
+  console.error(
+    'supabase/functions/_vendor/shared differs from packages/shared/src: run `pnpm functions:sync`.',
+  );
+  process.exit(1);
+}
+
+const names = functionNames(functionsDir);
 
 if (names.length === 0) {
   console.error('No functions found.');

@@ -23,7 +23,7 @@ only with editors.
 | `lesson.notes_md` | Markdown with `$...$` LaTeX | Up to 100 000 characters. Optional.                                                                                  |
 | `questions`       | list                        | 1 to 200 questions (below).                                                                                          |
 | `quiz`            | object                      | Optional: `title` and `questions`, a list of `{ "ref", "marks"? }`.                                                  |
-| `exam`            | object                      | Optional: `title`, `time_limit_s` (60 to 14 400, default 1200), `max_attempts` (1 to 10, default 2) and `questions`. |
+| `exam`            | object                      | Optional: `title`, `time_limit_s` (60 to 14 400) and `max_attempts` (1 to 10), each left out to use the admin's default from the settings (20 minutes and 2 attempts until changed), and `questions`. |
 
 Unknown fields are refused everywhere, so a typing mistake is reported instead of ignored.
 

@@ -15,7 +15,11 @@ export const ASSESSMENT_QUESTIONS_MAX = 100;
 export const TIME_LIMIT_MIN_S = 60;
 export const TIME_LIMIT_MAX_S = 4 * 60 * 60;
 export const MAX_ATTEMPTS_MAX = 10;
-/** Exam defaults (CLAUDE.md, "Product rules"); the database applies the same ones. */
+/**
+ * The product's exam defaults (CLAUDE.md, "Product rules"): what the database falls back to when
+ * the admin has not set `exam.default_*`. Packs and the builder send no limits of their own when
+ * left empty, so the database trigger set_exam_defaults applies the admin's settings (W37).
+ */
 export const EXAM_DEFAULTS = { time_limit_s: 1200, max_attempts: 2 } as const;
 
 const refSchema = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,39}$/, {
@@ -36,13 +40,10 @@ export const packQuizSchema = z.strictObject({ title, questions: itemsSchema });
 
 export const packExamSchema = z.strictObject({
   title,
-  time_limit_s: z
-    .number()
-    .int()
-    .min(TIME_LIMIT_MIN_S)
-    .max(TIME_LIMIT_MAX_S)
-    .default(EXAM_DEFAULTS.time_limit_s),
-  max_attempts: z.number().int().min(1).max(MAX_ATTEMPTS_MAX).default(EXAM_DEFAULTS.max_attempts),
+  /** Left out: the admin's default from the settings, applied by the database. */
+  time_limit_s: z.number().int().min(TIME_LIMIT_MIN_S).max(TIME_LIMIT_MAX_S).optional(),
+  /** Left out: the admin's default from the settings, applied by the database. */
+  max_attempts: z.number().int().min(1).max(MAX_ATTEMPTS_MAX).optional(),
   questions: itemsSchema,
 });
 

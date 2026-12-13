@@ -87,3 +87,19 @@ export type TwoStepAppRequest = z.infer<typeof twoStepAppRequest>;
 export type TwoStepAppResponse = z.infer<typeof twoStepAppResponse>;
 export type TwoStepVerifyRequest = z.infer<typeof twoStepVerifyRequest>;
 export type TwoStepVerifyResponse = z.infer<typeof twoStepVerifyResponse>;
+
+/** True when the person has this second step. */
+export function hasSecondStep(
+  methods: readonly { kind: SecondStepMethod }[],
+  kind: SecondStepMethod,
+): boolean {
+  return methods.some((m) => m.kind === kind);
+}
+
+/** A second step may go only while another one stays: nobody removes their last. */
+export function canRemoveSecondStep(
+  methods: readonly { kind: SecondStepMethod }[],
+  kind: SecondStepMethod,
+): boolean {
+  return methods.length > 1 && hasSecondStep(methods, kind);
+}

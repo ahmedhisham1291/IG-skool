@@ -10,3 +10,5 @@ export * from './captcha.ts';
 export * from './second-step.ts';
 export * from './images.ts';
 export * from './solutions.ts';
+export * from './exam-attempts.ts';
+export * from './access.ts';

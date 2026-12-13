@@ -1,5 +1,5 @@
 // The exam start screen: whether to resume, start, or show that no attempts are left.
-import { EXAM_GRACE_S } from '@ig-skool/shared';
+import { AppError, EXAM_GRACE_S, attemptsLeft as left, canStartAttempt } from '@ig-skool/shared';
 import type { ExamIntro } from './types';
 
 export interface AssessmentRow {
@@ -17,19 +17,22 @@ export interface AttemptRow {
   deadline_at: string | null;
 }
 
-/** Defaults of CLAUDE.md, used only when an exam row leaves them empty. */
-export const DEFAULT_TIME_LIMIT_S = 20 * 60;
-export const DEFAULT_MAX_ATTEMPTS = 2;
-
-/** `attempts` must be this kid's attempts at this exam, newest first. */
+/**
+ * `attempts` must be this kid's attempts at this exam, newest first. The limits come from the
+ * exam row only: the database fills them from the admin's settings and its exam_limits
+ * constraint keeps them set, so a row without them is an error, not a case for local defaults.
+ */
 export function toExamIntro(assessment: AssessmentRow, attempts: AttemptRow[]): ExamIntro {
+  const { time_limit_s: timeLimitS, max_attempts: maxAttempts } = assessment;
+  if (timeLimitS === null || maxAttempts === null)
+    throw new AppError('internal', 'exam row without limits');
   const open = attempts.find((a) => a.status === 'in_progress') ?? null;
   const closed = attempts.find((a) => a.status !== 'in_progress') ?? null;
   return {
     assessmentId: assessment.id,
     title: assessment.title,
-    timeLimitS: assessment.time_limit_s ?? DEFAULT_TIME_LIMIT_S,
-    maxAttempts: assessment.max_attempts ?? DEFAULT_MAX_ATTEMPTS,
+    timeLimitS,
+    maxAttempts,
     attemptsUsed: attempts.length,
     openAttempt: open ? { id: open.id, deadlineAt: open.deadline_at } : null,
     lastClosedAttemptId: closed?.id ?? null,
@@ -49,9 +52,9 @@ export function introAction(intro: ExamIntro, deviceNowMs: number): IntroAction 
     const end = open.deadlineAt ? Date.parse(open.deadlineAt) + EXAM_GRACE_S * 1000 : Infinity;
     if (deviceNowMs < end) return 'resume';
   }
-  return intro.attemptsUsed < intro.maxAttempts ? 'start' : 'none_left';
+  return canStartAttempt(intro.attemptsUsed, intro.maxAttempts) ? 'start' : 'none_left';
 }
 
 export function attemptsLeft(intro: ExamIntro): number {
-  return Math.max(0, intro.maxAttempts - intro.attemptsUsed);
+  return left(intro.attemptsUsed, intro.maxAttempts) ?? 0;
 }

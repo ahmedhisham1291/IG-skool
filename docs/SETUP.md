@@ -90,7 +90,7 @@ Since W28 the adults' second step runs in our own Edge Functions (docs/adr/0026-
    4. Web hosting: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (build time).
    5. Phone app: `EXPO_PUBLIC_TURNSTILE_SITE_KEY` and `EXPO_PUBLIC_WEB_URL` (the panel address; the app shows `<panel>/captcha` in a WebView). Both are needed, or the app sends no pass.
    Turn CAPTCHA on in Supabase only after the panel and an app build with the site key are live, or sign-in fails with "could not check that you are not a robot".
-7. Edge Functions import `packages/shared` through a copy under `supabase/functions/_vendor` that `pnpm functions:sync` makes (W23). Run it before `supabase functions serve` or `deploy`; see "Deploying the Edge Functions" below.
+7. Edge Functions import `packages/shared` through a copy under `supabase/functions/_vendor` that `pnpm functions:sync` makes (W23). Run it before `supabase functions serve`, and deploy with `pnpm functions:deploy` (W37), which runs it and checks the copy; wherever this file says `supabase functions deploy`, use `pnpm functions:deploy` with the same arguments. See "Deploying the Edge Functions" below.
 8. Locally: `SUPABASE_AUTH_CAPTCHA_ENABLED=true TURNSTILE_SECRET_KEY=<secret> supabase start`, and put `TURNSTILE_SECRET_KEY` in `supabase/functions/.env`. Cloudflare's test keys (site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`) always pass; CI uses them.
 
 ## Kid sign-in by code (W27)
@@ -189,9 +189,9 @@ See `docs/SECURITY_REVIEW.md` for the full list before launch. The steps that ne
 
 The functions import `packages/shared`. So that everything a function needs lies under `supabase/functions` (the folder the Supabase CLI mounts and uploads), `pnpm functions:sync` copies `packages/shared/src` to `supabase/functions/_vendor/shared` (git ignores the copy), and `supabase/functions/deno.json` maps `@ig-skool/shared` there; `supabase/config.jsonc` names that file as every function's import map. CI proves on every push that each function resolves inside the folder and bundles into one file (`pnpm functions:check`, the `functions` job).
 
-1. From the repository root: `pnpm install`, then `pnpm functions:sync`.
-2. `supabase link --project-ref <ref>` once, then `supabase functions deploy` (every function; the JWT settings come from `config.jsonc`), or one at a time: `supabase functions deploy <name>`.
-3. Run `pnpm functions:sync` again before every deploy, so the copy matches the package.
+1. From the repository root: `pnpm install`.
+2. `supabase link --project-ref <ref>` once, then `pnpm functions:deploy` (every function; the JWT settings come from `config.jsonc`), or some of them: `pnpm functions:deploy <name> <name>`. Other arguments go to the CLI as they are, for example `pnpm functions:deploy --project-ref <ref> --use-api`.
+3. Deploy only this way (W37): the script runs `pnpm functions:sync` itself and refuses to deploy when the copy under `_vendor` differs from `packages/shared/src` (a hash of every file). A plain `supabase functions deploy` can upload a stale copy. The Test environment workflow (`scripts/test-env/configure.sh`) uses the same script.
 4. The new `image-url` function (signed links to question pictures and pictures in lesson notes) needs no secret of its own.
 
 ## Pictures, reorder, reports and attachments (W23)

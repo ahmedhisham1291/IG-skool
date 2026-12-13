@@ -36,14 +36,8 @@ supabase link --project-ref "$REF"
 supabase db push --linked --yes
 
 echo "test-env.functions"
-node tooling/functions-deploy/sync.mjs # pnpm functions:sync (docs/SETUP.md)
-names=()
-for dir in supabase/functions/*/; do
-  name=$(basename "$dir")
-  [[ "$name" == _* ]] && continue
-  [ -f "$dir/index.ts" ] && names+=("$name")
-done
-supabase functions deploy "${names[@]}" --project-ref "$REF" --use-api
+# pnpm functions:deploy: syncs packages/shared, refuses a stale copy, deploys every function.
+node tooling/functions-deploy/deploy.mjs --project-ref "$REF" --use-api
 
 echo "test-env.secrets"
 have=$(supabase secrets list --project-ref "$REF" -o json | jq -r '.[].name')
