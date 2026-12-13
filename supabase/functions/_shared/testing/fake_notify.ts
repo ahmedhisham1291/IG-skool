@@ -122,7 +122,7 @@ export class FakeNotify implements NotifyStore {
   }
 
   eventContext(event: NotificationEvent): Promise<EventContext | null> {
-    if (this.brokenContext) return Promise.reject(new Error('database is down'));
+    if (this.brokenContext) return Promise.reject(new Error('a recognisable database phrase'));
     const id = event.entity_id;
     if (event.kind === 'lesson_published') {
       const l = this.lessons.get(id);

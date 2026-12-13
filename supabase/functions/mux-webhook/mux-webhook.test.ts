@@ -16,6 +16,7 @@ const T = Math.floor(T0.getTime() / 1000);
 interface Sent {
   status: number;
   body: { data?: { handled: boolean; action: string }; error?: { code: string } };
+  errors: unknown[];
 }
 
 async function deliver(
@@ -51,7 +52,7 @@ async function deliver(
       body: method === 'GET' ? undefined : raw,
     }),
   );
-  return { status: res.status, body: await res.json() };
+  return { status: res.status, body: await res.json(), errors };
 }
 
 /** A lesson waiting for its first upload, `upA`. */
@@ -307,4 +308,17 @@ Deno.test('mux-webhook: a store failure answers 500 so Mux retries, without deta
   assert.equal(res.status, 500);
   assert.equal(res.body.error?.code, 'internal');
   assert.ok(!JSON.stringify(res.body).includes('secret detail'));
+});
+
+Deno.test('mux-webhook: a failed delete of an orphan is logged without its message', async () => {
+  const video = setupVideo();
+  video.mux.deleteAsset = () => Promise.reject(new Error('a recognisable mux phrase'));
+  const sent = await deliver(
+    video,
+    assetReady('assetOld', 'upOld', { passthrough: `igskool:lesson:${LEARN.lesson1}` }),
+  );
+  assert.deepEqual(sent.body.data, { handled: true, action: 'orphan_deleted' });
+  assert.deepEqual(sent.errors, [
+    { e: 'mux-webhook.delete_failed', d: { name: 'Error', where: 'unknown' } },
+  ]);
 });

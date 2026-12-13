@@ -7,7 +7,7 @@ import {
   notifySetup,
   scheduledAbuseTests,
 } from '../_shared/testing/fake_notify.ts';
-import { DEFAULT_MAX_PARENTS, EMAIL_PAUSE_MS, MAX_BATCH, spec } from './logic.ts';
+import { DEFAULT_MAX_PARENTS, EMAIL_PAUSE_MS, MAX_BATCH, RUN_BUDGET_MS, spec } from './logic.ts';
 import { cairoClock, inReportWindow, weekEnding } from './week.ts';
 
 // Sunday 6 December 2026, 18:05 in Cairo (UTC+2 in winter).
@@ -157,7 +157,7 @@ Deno.test(
 Deno.test('weekly-report: a cron run every 5 minutes covers thousands of families', () => {
   const runs = 3 * (60 / 5);
   assert.ok(runs * DEFAULT_MAX_PARENTS >= 3_000);
-  assert.ok(MAX_BATCH * EMAIL_PAUSE_MS <= 100_000, 'a full batch fits the wall-clock limit');
+  assert.ok(MAX_BATCH * EMAIL_PAUSE_MS < RUN_BUDGET_MS, 'the pauses alone fit the run budget');
 });
 
 Deno.test(
@@ -170,5 +170,25 @@ Deno.test(
     assert.equal(result.sent, 0);
     assert.equal(result.failed, 1);
     assert.equal((await run(env)).failed, 0, 'not picked again this week');
+  },
+);
+
+Deno.test(
+  'weekly-report: a run out of time stops taking parents and says there is more',
+  async () => {
+    const env = notifySetup({ now: SUNDAY_EVENING });
+    const send = env.email.send.bind(env.email);
+    // A slow first email: the clock jumps past the run's budget while it is sent.
+    env.email.send = async (m) => {
+      await send(m);
+      env.clock.now = new Date(env.clock.now.getTime() + RUN_BUDGET_MS);
+    };
+    const first = await run(env);
+    assert.deepEqual([first.sent, first.failed, first.more], [1, 0, true]);
+    assert.equal(env.notify.weekly.size, 1, 'the parent not reached is not claimed');
+    assert.equal(env.errors.length, 0);
+    const second = await run(env);
+    assert.deepEqual([second.sent, second.failed], [1, 0]);
+    assert.equal(env.email.sent.length, 2);
   },
 );

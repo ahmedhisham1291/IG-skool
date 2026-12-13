@@ -1,6 +1,7 @@
 // kid-sign-out: a parent signs a child's device out, for a lost or shared device (adr 0025).
 // The registered session is forgotten, so strong_session() refuses it at once, and every
-// session of the kid is ended. The child signs in again with a new code.
+// session of the kid is ended. The child's unused code is cancelled first; the child signs in
+// again with a code made after this.
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
 import { requireOwnKid } from '../_shared/family.ts';
@@ -15,6 +16,8 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   async run(ctx, body) {
     const { store, caller } = ctx;
     const kid = await requireOwnKid(store, caller.id, body.kid_id);
+    // The child's unused code goes first, so nobody holding it can sign straight back in.
+    await store.cancelKidCodes(kid.id);
     await store.deleteKidSession(kid.id);
     await store.revokeSessions(kid.id, null);
     await audit(store, caller, 'kid_session.sign_out', 'kid_sessions', kid.id);

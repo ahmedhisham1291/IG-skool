@@ -208,14 +208,15 @@ export class FakeWorld implements Store, AuthAdmin {
     this.kidSessions.delete(kidId);
     return Promise.resolve();
   }
-  issueCode(kidId: string, parentId: string, codeHash: string) {
+  cancelKidCodes(kidId: string) {
+    this.codes = this.codes.filter((c) => !(c.kid_id === kidId && !c.used_at));
+    return Promise.resolve();
+  }
+  async issueCode(kidId: string, parentId: string, codeHash: string) {
     const now = this.clock.getTime();
-    this.codes = this.codes.filter(
-      (c) => !(c.kid_id === kidId && !c.used_at) && Date.parse(c.expires_at) >= now - 86_400_000,
-    );
-    if (this.codes.some((c) => !c.used_at && c.code_hash === codeHash)) {
-      return Promise.resolve(null);
-    }
+    await this.cancelKidCodes(kidId);
+    this.codes = this.codes.filter((c) => Date.parse(c.expires_at) >= now - 86_400_000);
+    if (this.codes.some((c) => !c.used_at && c.code_hash === codeHash)) return null;
     const expires_at = new Date(now + CODE_TTL_MS).toISOString();
     this.codes.push({
       id: newId(),
@@ -225,7 +226,7 @@ export class FakeWorld implements Store, AuthAdmin {
       expires_at,
       used_at: null,
     });
-    return Promise.resolve(expires_at);
+    return expires_at;
   }
   /** The kid and the parent are active, as find_kid_code() and complete_kid_sign_in() check. */
   private familyActive(kidId: string): Profile | null {

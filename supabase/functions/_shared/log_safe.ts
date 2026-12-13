@@ -15,3 +15,9 @@ export function safeFailure(error: unknown): SafeFailure {
   const step = /^([a-z][a-z0-9_.]{0,59}):/i.exec(message)?.[1];
   return { name, where: step ?? 'unknown' };
 }
+
+/** The same safe form as one short text, for a column that keeps the last failure. */
+export function safeFailureText(error: unknown): string {
+  const { name, where } = safeFailure(error);
+  return `${name} at ${where}`;
+}

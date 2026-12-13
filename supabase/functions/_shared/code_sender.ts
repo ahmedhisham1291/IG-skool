@@ -3,6 +3,7 @@
 // never passes through us. Our own functions keep the locks and the send limits; Twilio's own
 // caps are a second line only.
 import type { TwilioEnv } from './env.ts';
+import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export type CheckResult = 'approved' | 'wrong' | 'expired';
 
@@ -12,8 +13,6 @@ export interface CodeSender {
   /** Checks a code against the pending verification of the number. Each code works once. */
   check(to: string, code: string): Promise<CheckResult>;
 }
-
-type FetchFn = typeof fetch;
 
 /** Twilio's error codes we act on (Verify v2 error codes). */
 const MAX_SEND_ATTEMPTS = 60203;
@@ -33,9 +32,13 @@ export class TwilioVerifySender implements CodeSender {
   readonly #env: TwilioEnv;
   readonly #fetch: FetchFn;
 
-  constructor(env: TwilioEnv, fetchFn: FetchFn = fetch) {
+  constructor(
+    env: TwilioEnv,
+    fetchFn: FetchFn = fetch,
+    timeLimitMs: number = TIME_LIMIT_MS.codeSender,
+  ) {
     this.#env = env;
-    this.#fetch = fetchFn;
+    this.#fetch = withTimeLimit(fetchFn, timeLimitMs);
   }
 
   async start(to: string): Promise<void> {

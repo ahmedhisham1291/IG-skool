@@ -44,3 +44,52 @@ Deno.test("delete-family: removes the family's entries from Auth's audit trail",
   await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' });
   assert.deepEqual(env.world.purgedAuthAudit.sort(), [IDS.parent1, IDS.kid1, IDS.kid2].sort());
 });
+
+Deno.test('delete-family: a kid created while the family is deleted is deleted too', async () => {
+  const env = setup();
+  const late = crypto.randomUUID();
+  const template = env.world.profiles.get(IDS.kid1)!;
+  const list = env.world.listKids.bind(env.world);
+  let listed = 0;
+  // A create-kid from a second device lands right after the first listing.
+  env.world.listKids = async (parentId) => {
+    const kids = await list(parentId);
+    if (++listed === 1) {
+      env.world.profiles.set(late, { ...template, id: late, username: 'kid_late' });
+    }
+    return kids;
+  };
+  const deleted: string[] = [];
+  const remove = env.world.deleteUser.bind(env.world);
+  env.world.deleteUser = (id) => {
+    deleted.push(id);
+    return remove(id);
+  };
+  assert.deepEqual((await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' })).body, {
+    data: { ok: true },
+  });
+  assert.deepEqual(deleted, [IDS.kid1, IDS.kid2, late, IDS.parent1], 'the parent goes last');
+  assert.deepEqual(
+    env.world.purgedAuthAudit.sort(),
+    [IDS.parent1, IDS.kid1, IDS.kid2, late].sort(),
+  );
+});
+
+Deno.test(
+  'delete-family: kids that keep appearing stop the deletion before the parent',
+  async () => {
+    const env = setup();
+    const list = env.world.listKids.bind(env.world);
+    const template = env.world.profiles.get(IDS.kid1)!;
+    env.world.listKids = async (parentId) => {
+      const id = crypto.randomUUID();
+      env.world.profiles.set(id, { ...template, id, username: id });
+      return await list(parentId);
+    };
+    const res = await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' });
+    assert.equal(res.body.error?.code, 'internal');
+    assert.equal(env.world.profiles.has(IDS.parent1), true, 'the parent can try again');
+    assert.equal(env.errors[0]?.event, 'delete-family.failed');
+    assert.ok(env.world.purgedAuthAudit.length > 0, 'the kids deleted so far are purged');
+  },
+);

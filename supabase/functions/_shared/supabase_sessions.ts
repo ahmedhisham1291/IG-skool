@@ -10,6 +10,8 @@
 // scale"). Without the key the shared limit applies and must be raised in the dashboard.
 import { createClient, type EmailOtpType, type SupabaseClient } from '@supabase/supabase-js';
 import type { NewSession, SessionMinter } from './ports.ts';
+import { serviceClient } from './supabase_ports.ts';
+import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 /** The session id inside an access token, which Auth has just issued to us. */
 export function sessionIdOf(accessToken: string): string {
@@ -26,23 +28,31 @@ export function sessionIdOf(accessToken: string): string {
   return id;
 }
 
+/** Both clients call Auth with a time limit, so a slow Auth cannot hold a kid's sign-in. */
 export class SupabaseSessionMinter implements SessionMinter {
+  private readonly admin: SupabaseClient;
+  private readonly fetchFn: FetchFn;
+
   constructor(
-    private readonly admin: SupabaseClient,
     private readonly url: string,
+    serviceRoleKey: string,
     private readonly anonKey: string,
     /** A secret API key (sb_secret_...); null: the exchange uses the publishable key. */
     private readonly forwardingKey: string | null = null,
-  ) {}
+    timeLimitMs: number = TIME_LIMIT_MS.auth,
+  ) {
+    this.fetchFn = withTimeLimit(fetch, timeLimitMs);
+    this.admin = serviceClient(url, serviceRoleKey, this.fetchFn);
+  }
 
   private exchangeClient(clientIp: string | null): SupabaseClient {
     const auth = { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false };
     if (this.forwardingKey && clientIp)
       return createClient(this.url, this.forwardingKey, {
         auth,
-        global: { headers: { 'sb-forwarded-for': clientIp } },
+        global: { fetch: this.fetchFn, headers: { 'sb-forwarded-for': clientIp } },
       });
-    return createClient(this.url, this.anonKey, { auth });
+    return createClient(this.url, this.anonKey, { auth, global: { fetch: this.fetchFn } });
   }
 
   async create(email: string, clientIp: string | null): Promise<NewSession> {

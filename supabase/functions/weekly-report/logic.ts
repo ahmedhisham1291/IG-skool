@@ -3,7 +3,7 @@
 // the last 7 days, from the W13 progress views. Each parent gets one report per week: the report
 // is recorded before it is sent, and the record is removed if sending fails, so a later run
 // retries. A run stops after max_parents (else the app_settings key weekly_report.batch_size,
-// else DEFAULT_MAX_PARENTS) and the next run continues. pg_cron calls it every 5 minutes, so the
+// else DEFAULT_MAX_PARENTS), or when its time budget is used up, and the next run continues. pg_cron calls it every 5 minutes, so the
 // three hours of the window hold 36 runs: 3,600 families at the default batch.
 import { safeFailure } from '../_shared/log_safe.ts';
 import type { z } from 'zod';
@@ -15,10 +15,18 @@ type Result = z.infer<typeof output>;
 
 export const DEFAULT_MAX_PARENTS = 100;
 /**
- * The largest batch a run takes: with EMAIL_PAUSE_MS between emails, 400 parents is 100 seconds
- * of pauses, inside the Edge Function wall-clock limit (150 s on the free plan).
+ * The largest batch a run takes. 400 pauses of EMAIL_PAUSE_MS alone are 100 seconds, and each
+ * parent also costs an email call and about four database round trips, so a full batch need not
+ * fit the Edge Function wall-clock limit (150 s on the free plan): RUN_BUDGET_MS ends the run in
+ * time and the next run continues.
  */
 export const MAX_BATCH = 400;
+/**
+ * A run takes no new parent after this long. The rest of the 150 s is left for the parent in hand:
+ * its database calls, its email (time limit 10 s, time_limit.ts) and the answer. A run killed
+ * halfway would leave that parent claimed for the week but not emailed.
+ */
+export const RUN_BUDGET_MS = 110_000;
 /** Pause between emails: Resend allows 10 requests a second for the whole team. */
 export const EMAIL_PAUSE_MS = 250;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
@@ -40,7 +48,13 @@ export const spec: ScheduledSpec<typeof input, Result> = {
     );
     const since = new Date(now.getTime() - WEEK_MS);
     const parents = await deps.notify.weeklyCandidates(week, max);
+    let outOfTime = false;
     for (const parentId of parents) {
+      // Checked before the parent is claimed: a parent is taken only with time left to send.
+      if (deps.now().getTime() - now.getTime() >= RUN_BUDGET_MS) {
+        outOfTime = true;
+        break;
+      }
       const kids = await deps.notify.activeKids(parentId);
       if (kids.length === 0) continue;
       if (!(await deps.notify.claimWeekly(parentId, week, kids.length))) continue;
@@ -71,7 +85,7 @@ export const spec: ScheduledSpec<typeof input, Result> = {
       }
       await deps.sleep(EMAIL_PAUSE_MS);
     }
-    result.more = parents.length === max;
+    result.more = outOfTime || parents.length === max;
     return result;
   },
 };

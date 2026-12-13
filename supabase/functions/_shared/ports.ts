@@ -105,6 +105,11 @@ export interface Store {
    * null when another unused code has the same hash (make a new code and try again).
    */
   issueCode(kidId: string, parentId: string, codeHash: string): Promise<string | null>;
+  /**
+   * Deletes the kid's unused codes, as issue_device_code() does before it makes a new one. A
+   * code already used (a sign-in in flight) is left to use_kid_code() and complete_kid_sign_in().
+   */
+  cancelKidCodes(kidId: string): Promise<void>;
   findKidCode(codeHash: string): Promise<KidCodeMatch | null>;
   /**
    * use_kid_code(): marks the code used before a session is made; of parallel calls one wins.

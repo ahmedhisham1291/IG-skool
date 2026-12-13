@@ -18,6 +18,7 @@ import {
 import type { ScheduledDeps, ScheduledSpec } from '../_shared/scheduled.ts';
 import { input, type output } from './schema.ts';
 import { buildNotifications } from './text.ts';
+import { safeFailure, safeFailureText } from '../_shared/log_safe.ts';
 
 type Stats = z.infer<typeof output>;
 
@@ -32,10 +33,6 @@ function chunks<T>(items: T[], size: number): T[][] {
   const out: T[][] = [];
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
   return out;
-}
-
-function reason(error: unknown): string {
-  return (error instanceof Error ? error.message : String(error)).slice(0, 300);
 }
 
 /** Pushes new inbox rows to every token of users whose push preference is on. */
@@ -72,7 +69,10 @@ async function deliver(
       tickets = await push.send(batch.map((m) => m.message));
     } catch (error) {
       stats.push_errors += batch.length;
-      log.error('send-notification.push_failed', { message: reason(error), count: batch.length });
+      log.error('send-notification.push_failed', {
+        ...safeFailure(error),
+        count: batch.length,
+      });
       continue;
     }
     const saved: { ticket_id: string; user_id: string; token: string }[] = [];
@@ -106,8 +106,9 @@ async function processEvent(
     await notify.finishEvent(event.id, null, true);
   } catch (error) {
     stats.failed_events++;
-    deps.log.error('send-notification.event_failed', { event: event.id, message: reason(error) });
-    await notify.finishEvent(event.id, reason(error), event.tries >= MAX_EVENT_TRIES);
+    deps.log.error('send-notification.event_failed', { event: event.id, ...safeFailure(error) });
+    // last_error keeps the safe form too: messages can hold names, emails or rows.
+    await notify.finishEvent(event.id, safeFailureText(error), event.tries >= MAX_EVENT_TRIES);
     return;
   }
   // The inbox rows are written; a push that fails now is not retried (the inbox still has it).
@@ -115,7 +116,7 @@ async function processEvent(
   try {
     await deliver(notify, deps.push, stored, stats, deps.log);
   } catch (error) {
-    deps.log.error('send-notification.deliver_failed', { event: event.id, message: reason(error) });
+    deps.log.error('send-notification.deliver_failed', { event: event.id, ...safeFailure(error) });
   }
 }
 

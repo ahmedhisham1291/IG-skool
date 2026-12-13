@@ -1,6 +1,7 @@
 // The Mux Video API behind one small interface: the REST API with basic auth in production, a
 // mock in tests. Only the calls the video functions make.
 import type { MuxEnv } from './env.ts';
+import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export interface NewUpload {
   /** Ties the asset back to the lesson: `igskool:lesson:<lesson id>`. */
@@ -26,8 +27,6 @@ export interface MuxClient {
   deleteTrack(assetId: string, trackId: string): Promise<void>;
 }
 
-type FetchFn = typeof fetch;
-
 const API = 'https://api.mux.com/video/v1';
 
 export class MuxApiError extends Error {
@@ -43,9 +42,13 @@ export class MuxRestClient implements MuxClient {
   readonly #auth: string;
   readonly #fetch: FetchFn;
 
-  constructor(env: Pick<MuxEnv, 'tokenId' | 'tokenSecret'>, fetchFn: FetchFn = fetch) {
+  constructor(
+    env: Pick<MuxEnv, 'tokenId' | 'tokenSecret'>,
+    fetchFn: FetchFn = fetch,
+    timeLimitMs: number = TIME_LIMIT_MS.mux,
+  ) {
     this.#auth = `Basic ${btoa(`${env.tokenId}:${env.tokenSecret}`)}`;
-    this.#fetch = fetchFn;
+    this.#fetch = withTimeLimit(fetchFn, timeLimitMs);
   }
 
   async #call(

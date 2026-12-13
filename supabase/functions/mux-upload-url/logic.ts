@@ -14,6 +14,7 @@ import {
   UPLOAD_URL_TTL_S,
 } from '@ig-skool/shared';
 import { audit } from '../_shared/audit.ts';
+import { safeFailure } from '../_shared/log_safe.ts';
 import { changeTracks } from '../_shared/video_tracks.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import type { MuxClient } from '../_shared/mux.ts';
@@ -49,9 +50,7 @@ async function cleanUp(
       if (asset) await mux.deleteAsset(asset);
       else if (upload) await mux.cancelUpload(upload);
     } catch (error) {
-      ctx.log.error('mux-upload-url.cleanup_failed', {
-        message: error instanceof Error ? error.message : String(error),
-      });
+      ctx.log.error('mux-upload-url.cleanup_failed', { ...safeFailure(error) });
     }
   }
 }
