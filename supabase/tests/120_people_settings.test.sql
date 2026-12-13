@@ -169,7 +169,7 @@ select throws_ok($$ select * from public.admin_usage_summary() $$, '42501', null
 select tests.authenticate_as(tests.uid('parent1'));
 select is(
   (select value ->> 'version' from public.app_settings where key = 'consent.guardian'),
-  '2026-12-08',
+  '2026-12-13',
   'parents read the guardian consent text and version'
 );
 select is_empty(

@@ -247,3 +247,12 @@ left join public.v_lesson_progress lp
   on lp.kid_id = k.id and lp.subject_id = su.id and public.lesson_completable(lp.lesson_id)
 where k.role = 'kid' and su.published
 group by k.id, su.id, su.slug, su.title, su.position;
+
+-- The default guardian consent in the admin settings names the school year too (a new version).
+-- An admin's own text is left as it is.
+update public.app_settings
+set value = jsonb_build_object(
+  'version', '2026-12-13',
+  'text', 'I am the parent or legal guardian of this child. I agree that IG Skool may keep a username, a first name, the school year and the learning progress of my child, only to provide the lessons, quizzes and exams of that year, and to show my child''s progress to me and to their teachers. I can delete my child''s account and data at any time in the app.'
+)
+where key = 'consent.guardian' and value ->> 'version' = '2026-12-08';
