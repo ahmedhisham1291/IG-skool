@@ -981,6 +981,7 @@ export type Database = {
           next_upload_id: string | null;
           status: Database['public']['Enums']['video_status'];
           text_tracks: NonNullable<Json>;
+          tracks_version: number;
           updated_at: string;
         };
         ComputedFields: never;
@@ -998,6 +999,7 @@ export type Database = {
           next_upload_id?: string | null;
           status?: Database['public']['Enums']['video_status'];
           text_tracks?: NonNullable<Json>;
+          tracks_version?: number;
           updated_at?: string;
         };
         Update: {
@@ -1014,6 +1016,7 @@ export type Database = {
           next_upload_id?: string | null;
           status?: Database['public']['Enums']['video_status'];
           text_tracks?: NonNullable<Json>;
+          tracks_version?: number;
           updated_at?: string;
         };
         Relationships: [

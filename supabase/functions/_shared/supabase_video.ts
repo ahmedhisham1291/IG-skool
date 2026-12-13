@@ -11,7 +11,7 @@ import type {
 
 const COLUMNS =
   'lesson_id, mux_upload_id, mux_asset_id, mux_playback_id, duration_s, status, error_message, ' +
-  'next_upload_id, next_asset_id, next_status, next_error_message, text_tracks';
+  'next_upload_id, next_asset_id, next_status, next_error_message, text_tracks, tracks_version';
 
 type Result<T> = { data: T; error: { message: string; code?: string } | null };
 
@@ -26,6 +26,7 @@ function toRecord(row: Record<string, unknown> | null): VideoRecord | null {
     ...(row as unknown as VideoRecord),
     duration_s: row.duration_s === null ? null : Number(row.duration_s),
     text_tracks: Array.isArray(row.text_tracks) ? (row.text_tracks as TextTrack[]) : [],
+    tracks_version: Number(row.tracks_version ?? 0),
   };
 }
 

@@ -67,7 +67,7 @@ export const strings = {
   },
   auth: {
     welcome: {
-      tagline: 'Cambridge maths from Year 7 to Year 12, one lesson at a time.',
+      tagline: 'Maths for Year 7 to Year 12, one lesson at a time.',
       points: [
         'Short lessons with worked examples',
         'Quizzes with a solution after every answer',
@@ -555,8 +555,7 @@ export const strings = {
       username: 'Username',
       usernameHint: '3 to 30 lowercase letters, digits, dots or underscores.',
       schoolYear: 'School year',
-      schoolYearHint:
-        'Your child sees the lessons of this year. Years 7 to 9: Cambridge Lower Secondary. Years 10 and 11: IGCSE. Year 12: AS and A Level.',
+      schoolYearHint: 'Your child sees the lessons of this year. You can change it later.',
       year: (year: number) => `Year ${year}`,
       add: 'Add child',
       editTitle: 'Edit details',

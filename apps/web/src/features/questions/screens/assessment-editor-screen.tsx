@@ -115,11 +115,13 @@ function AssessmentEditorScreen(props: AssessmentEditorProps) {
   const failure =
     failed?.field === 'lessonTaken'
       ? t.errors.lessonTaken
-      : failed?.code === 'conflict' && deleting.result?.ok === false
-        ? t.deleteHasAttempts
-        : failed
-          ? strings.errors[failed.code]
-          : null;
+      : failed?.field === 'keyRevealed'
+        ? t.errors.keyRevealed
+        : failed?.code === 'conflict' && deleting.result?.ok === false
+          ? t.deleteHasAttempts
+          : failed
+            ? strings.errors[failed.code]
+            : null;
 
   return (
     <>

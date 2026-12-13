@@ -40,7 +40,7 @@ Start the slow steps first; they run in parallel with the rest.
    - The laws of the other countries where the app will be offered (choose the countries in the stores to match).
    - The age from which a child may agree alone, and whether the guardian consent and the way a parent is identified are enough.
    - Transfers of data to the providers' countries (Supabase region, Mux, Twilio, Cloudflare, Resend, Expo, Sentry).
-   - Retention periods, the limits of liability, the governing law, and the use of "Cambridge" and "IGCSE" in the name and listing, and the rules for children under 13 (Years 7 and 8 start at about 11).
+   - Retention periods, the limits of liability, the governing law, the app's name and listing (no exam board or syllabus is named in anything users or stores see; the final name is the owner's call), and the rules for children under 13 (Years 7 and 8 start at about 11).
 4. Fill in the placeholders in both documents with the lawyer's answers (SETUP.md, "Legal pages"), remove the `review` notes, change `version` in each file, and remove the draft notice (`strings.legal.draftTitle` and its `Notice` in `features/legal/screens/legal-screen.tsx`). If the consent text changes, publish it in Settings under a new version.
 
 ## 2 and 3. Apple Developer Program as an organisation

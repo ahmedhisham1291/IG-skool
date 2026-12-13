@@ -2,19 +2,19 @@
 
 Texts for the App Store and Google Play. Plain and honest: every line describes something the app does today. Before pasting, replace the working name if the owner picks another, and check the lesson count line against the published content. Character counts are given where a store sets a limit.
 
-The app covers Cambridge mathematics from Year 7 to Year 12 (W34): Cambridge Lower Secondary Mathematics for Years 7 to 9, IGCSE Mathematics for Years 10 and 11, and AS and A Level for Year 12. At launch only Years 7 to 9 have lessons: until the other years are published, say "from Year 7" and do not promise IGCSE or A Level lessons.
+The app covers maths from Year 7 to Year 12. At launch only Years 7 to 9 have lessons: until the other years are published, say "from Year 7" and do not promise lessons for later years.
 
-"Cambridge" and "IGCSE" are trademarks of Cambridge University Press & Assessment. Use them only to describe the syllabus, keep the "not affiliated" line in the description, and have the lawyer confirm both (docs/RELEASE.md, step 1).
+No exam board, curriculum body or syllabus is named anywhere in the listing, the keywords, the screenshots or the review notes (owner's decision, W40): the text describes what the app does, and the "independent study aid" line says it is not affiliated with anyone. Do not add words such as "official" or "approved".
 
 ## Name options
 
 | Name | Characters | Note |
 | --- | --- | --- |
-| IG Skool: Cambridge Maths | 25 | Working name plus what it is; recommended |
+| IG Skool: Maths Years 7 to 12 | 29 | Working name plus what it is; recommended |
 | IG Skool Maths | 14 | Short; the subtitle carries the years |
 | IG Skool | 8 | Leaves room to add subjects later |
 
-App Store name: 30 characters at most. Google Play title: 30 characters at most.
+App Store name: 30 characters at most. Google Play title: 30 characters at most. The owner approved "IG Skool" and the letters "IG" (W40).
 
 ## App Store subtitle (30 at most)
 
@@ -23,7 +23,7 @@ App Store name: 30 characters at most. Google Play title: 30 characters at most.
 
 ## Google Play short description (80 at most)
 
-`Cambridge maths lessons, quizzes and timed exams, with progress for parents.` (76)
+`Maths lessons, quizzes and timed exams, with progress for parents.` (66)
 
 ## App Store promotional text (170 at most)
 
@@ -32,7 +32,7 @@ App Store name: 30 characters at most. Google Play title: 30 characters at most.
 ## Full description (App Store and Google Play, 4000 at most)
 
 ```
-IG Skool helps students learn Cambridge mathematics, one lesson at a time, from Year 7 to Year 12: Lower Secondary, then IGCSE, then AS and A Level. Each child sees the lessons of their own school year.
+IG Skool helps students learn maths, one lesson at a time, from Year 7 to Year 12. Each child sees the lessons of their own school year.
 
 Each lesson has:
 - a short video
@@ -54,16 +54,16 @@ No advertising and no tracking. A child's account holds only a username, a first
 
 Free during the launch period. If paid plans are added later, parents are told in advance and nothing is charged unless they choose a plan.
 
-IG Skool is an independent study aid. It is not made, approved or endorsed by Cambridge University Press & Assessment, Pearson Edexcel or any exam board.
+IG Skool is an independent study aid. It is not made, approved or endorsed by any exam board, school or curriculum body.
 ```
 
 About 1,600 characters.
 
 ## App Store keywords (100 at most, commas without spaces)
 
-`cambridge,igcse,maths,math,algebra,geometry,revision,exam,quiz,lessons,grades,study,homework,parents` (100)
+`school,secondary,maths,math,algebra,geometry,revision,exam,quiz,lessons,grades,study,homework,parent` (100)
 
-Do not add other companies' or apps' names (App Review Guideline 2.3.7).
+Do not add other companies', exam boards' or apps' names (App Review Guideline 2.3.7).
 
 ## Category
 

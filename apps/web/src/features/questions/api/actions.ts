@@ -136,6 +136,7 @@ export async function saveAssessment(input: unknown): Promise<ActionResult<{ id:
       ...(id ? { p_id: id } : {}),
     });
     if (error?.code === '23505') return fail('conflict', 'lessonTaken');
+    if (error?.code === 'IG001') return fail('conflict', 'keyRevealed');
     if (error) throw fromDbError('saveAssessment', error);
     return { ok: true, data: { id: data } };
   } catch (error) {

@@ -82,7 +82,7 @@ jobs:
           TURNSTILE_SECRET_KEY: canary-turnstile-not-a-secret
           RESEND_API_KEY: canary-resend-not-a-secret
         run: |
-          node --test tooling/scan-secrets/scan.test.mjs
+          node --test tooling/scan-secrets/scan.test.mjs tooling/brand-guard/check.test.mjs
           node tooling/scan-secrets/scan.mjs apps/web/.next
       # Playwright drives the Google Chrome that the runner already has.
       - name: Smoke flow (sign-in page, guarded redirects, security headers)

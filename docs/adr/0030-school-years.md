@@ -40,4 +40,4 @@ the server. The data model is fixed: columns may be added, nothing renamed.
 
 Adding a year's course is adding a subject with that year. A kid moved to a new year sees the new
 year's content at once; their old attempts and progress stay stored but drop out of the progress
-views. If a kid ever needs two years at once (catch-up work), this becomes a list of years per kid.
+views, and come back when the kid is moved back (W40, adr 0045, which also says what a parent sees). If a kid ever needs two years at once (catch-up work), this becomes a list of years per kid.

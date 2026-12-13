@@ -14,6 +14,7 @@ import {
   UPLOAD_URL_TTL_S,
 } from '@ig-skool/shared';
 import { audit } from '../_shared/audit.ts';
+import { changeTracks } from '../_shared/video_tracks.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import type { MuxClient } from '../_shared/mux.ts';
 import {
@@ -158,13 +159,11 @@ async function addCaptions(
     status: status.success ? status.data : 'preparing',
     storage_path: body.storage_path,
   };
-  const tracks = [...row.text_tracks.filter((t) => t.id !== sameName?.id), track];
-  const ok = await video.videos.updateVideo(
-    body.lesson_id,
-    { mux_upload_id: row.mux_upload_id },
-    { text_tracks: tracks },
-  );
-  if (!ok) {
+  const stored = await changeTracks(video.videos, row, (tracks) => [
+    ...tracks.filter((t) => t.id !== sameName?.id && t.id !== track.id),
+    track,
+  ]);
+  if (!stored) {
     await mux.deleteTrack(row.mux_asset_id, track.id);
     throw new AppError('conflict', CHANGED);
   }
@@ -186,12 +185,10 @@ async function removeCaptions(
   const track = row?.text_tracks.find((t) => t.id === body.track_id);
   if (!row || !track) throw new AppError('not_found', 'No such caption track.');
   if (row.mux_asset_id) await mux.deleteTrack(row.mux_asset_id, track.id);
-  const ok = await video.videos.updateVideo(
-    body.lesson_id,
-    { mux_upload_id: row.mux_upload_id },
-    { text_tracks: row.text_tracks.filter((t) => t.id !== track.id) },
+  const stored = await changeTracks(video.videos, row, (tracks) =>
+    tracks.filter((t) => t.id !== track.id),
   );
-  if (!ok) throw new AppError('conflict', CHANGED);
+  if (!stored) throw new AppError('conflict', CHANGED);
   await audit(ctx.store, ctx.caller, 'video.captions_removed', 'lesson', body.lesson_id, {
     track_id: track.id,
   });

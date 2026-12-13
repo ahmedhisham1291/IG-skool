@@ -47,7 +47,7 @@ values ('00000000-0000-4000-8000-000000000004', '00000000-0000-4000-8000-0000000
 
 -- Content ---------------------------------------------------------------------
 
--- The demo lessons are Year 7 (Cambridge Lower Secondary, Stage 7), the demo kid's year (adr 0033).
+-- The demo lessons are Year 7, the demo kid's year (adr 0030).
 insert into public.subjects (id, slug, title, position, published, school_year)
 values ('00000000-0000-4000-8100-000000000001', 'mathematics', 'Mathematics', 1, true, 7);
 

@@ -20,12 +20,16 @@ export interface VideoRecord {
   next_status: VideoStatus | null;
   next_error_message: string | null;
   text_tracks: TextTrack[];
+  /** Bumped on every write of text_tracks; a writer only applies its list to the version it read. */
+  tracks_version: number;
 }
 
 export type VideoPatch = Partial<Omit<VideoRecord, 'lesson_id'>>;
 
 /** Columns that must still hold these values for a conditional update to apply. */
-export type VideoMatch = Partial<Pick<VideoRecord, 'mux_upload_id' | 'next_upload_id'>>;
+export type VideoMatch = Partial<
+  Pick<VideoRecord, 'mux_upload_id' | 'next_upload_id' | 'tracks_version'>
+>;
 
 export interface VideoStore {
   lessonExists(lessonId: string): Promise<boolean>;
@@ -69,6 +73,7 @@ export const EMPTY_VIDEO: Omit<VideoRecord, 'lesson_id'> = {
   next_status: null,
   next_error_message: null,
   text_tracks: [],
+  tracks_version: 0,
 };
 
 export const PASSTHROUGH_PREFIX = 'igskool:lesson:';
