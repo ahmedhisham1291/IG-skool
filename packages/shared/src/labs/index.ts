@@ -27,10 +27,29 @@ export function isBundledLab(slug: string | null | undefined): slug is string {
 export function withLabFonts(html: string, css: string): string {
   if (css === '' || /<\/style/i.test(css)) return html;
   const style = `<style>${css}</style>`;
-  const head = /<head(\s[^>]*)?>/i.exec(html);
-  if (!head) return `${style}${html}`;
-  const at = head.index + head[0].length;
+  const at = headEnd(html);
+  if (at < 0) return `${style}${html}`;
   return `${html.slice(0, at)}${style}${html.slice(at)}`;
+}
+
+/**
+ * Where the first `<head>` or `<head ...>` tag ends, or -1. A plain scan, linear in the length
+ * of the page, so a hostile page cannot make it slow.
+ */
+export function headEnd(html: string): number {
+  const lower = html.toLowerCase();
+  let from = 0;
+  for (;;) {
+    const open = lower.indexOf('<head', from);
+    if (open < 0) return -1;
+    const next = lower.charAt(open + 5);
+    if (next === '>') return open + 6;
+    if (/\s/.test(next)) {
+      const close = lower.indexOf('>', open + 6);
+      return close < 0 ? -1 : close + 1;
+    }
+    from = open + 5;
+  }
 }
 
 /** Most steps a lab may report; a larger number is not a lab's progress. */
