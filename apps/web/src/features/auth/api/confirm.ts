@@ -2,10 +2,9 @@
 // starts a first-step session and sends the user to set a password.
 
 import 'server-only';
-import { ROUTES, SEEN_COOKIE, seenCookieOptions, seenCookieValue } from '@/lib/access';
+import { ROUTES } from '@/lib/access';
 import { env } from '@/lib/env';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { cookies } from 'next/headers';
 
 const LINK_TYPES = ['invite', 'recovery'] as const;
 type LinkType = (typeof LINK_TYPES)[number];
@@ -24,6 +23,5 @@ export async function confirmEmailLink(params: URLSearchParams): Promise<string>
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
   if (error) return invalid;
-  (await cookies()).set(SEEN_COOKIE, seenCookieValue(Date.now()), seenCookieOptions);
   return ROUTES.setPassword;
 }

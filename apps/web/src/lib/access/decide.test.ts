@@ -11,7 +11,7 @@ const staff = (over: Partial<SessionState> = {}): SessionState => ({
 
 describe('decideAccess without a session', () => {
   it('shows the sign-in page', () => {
-    expect(decideAccess('/sign-in', '', null)).toEqual({ kind: 'allow', touch: false });
+    expect(decideAccess('/sign-in', '', null)).toEqual({ kind: 'allow' });
   });
 
   it('sends a panel page to sign-in and remembers where the user was going', () => {
@@ -46,7 +46,6 @@ describe('decideAccess with a weak session', () => {
   it('allows the code page and keeps the session alive', () => {
     expect(decideAccess('/sign-in/verify', '', staff({ strong: false }))).toEqual({
       kind: 'allow',
-      touch: true,
     });
   });
 
@@ -134,8 +133,8 @@ describe('decideAccess with a strong session', () => {
     ).toMatchObject({ to: '/admin/content' });
   });
 
-  it('touches the idle timer on allowed pages', () => {
-    expect(decideAccess('/admin/content', '', staff())).toEqual({ kind: 'allow', touch: true });
+  it('allows the pages the role may reach', () => {
+    expect(decideAccess('/admin/content', '', staff())).toEqual({ kind: 'allow' });
   });
 });
 
@@ -161,7 +160,6 @@ describe('decideAccess refusals', () => {
   it('lets the page handle a role that could not be read', () => {
     expect(decideAccess('/admin/content', '', staff({ role: undefined }))).toEqual({
       kind: 'allow',
-      touch: false,
     });
   });
 });

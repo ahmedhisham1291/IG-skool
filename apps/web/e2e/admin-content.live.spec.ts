@@ -5,6 +5,11 @@ import { email, signInWithApp, staffWithApp } from './live-helpers';
 // The admin's content flow against the real local stack (W21): sign in with the second step,
 // add a lesson to the seeded section, a question to the bank, and a quiz with that question
 // attached to the new lesson.
+//
+// With cacheComponents, Next.js keeps up to three earlier states of each route level mounted in a
+// hidden <Activity> (display: none) for back and forward navigation, so a page can briefly hold a
+// hidden copy of its form. Role locators skip hidden elements; label and text locators do not, so
+// they are kept to the visible element (`filter({ visible: true })`).
 
 test('an admin creates a lesson, a question and a quiz', async ({ page }) => {
   test.setTimeout(120_000);
@@ -34,22 +39,25 @@ test('an admin creates a lesson, a question and a quiz', async ({ page }) => {
   // A numeric question in the bank.
   await page.goto('/admin/questions/new');
   await page.getByRole('radio', { name: /^Numeric/ }).check();
-  await page.getByLabel('Question', { exact: true }).fill(stem);
-  await page.getByLabel('Correct value').fill('4');
+  await page.getByLabel('Question', { exact: true }).filter({ visible: true }).fill(stem);
+  await page.getByLabel('Correct value').filter({ visible: true }).fill('4');
   await page.getByRole('button', { name: 'Save question' }).click();
   await expect(page).toHaveURL(/\/admin\/questions\/[0-9a-f-]{36}$/);
 
   // A published quiz with that question, attached to the new lesson.
   await page.goto('/admin/questions/assessments/new');
   await page.getByRole('radio', { name: /^Quiz/ }).check();
-  await page.getByLabel('Title').fill(quiz);
+  await page.getByLabel('Title').filter({ visible: true }).fill(quiz);
   await page.getByRole('radio', { name: /^A lesson/ }).check();
-  await page.getByLabel('Lesson', { exact: true }).selectOption({ label: lesson });
-  await page.getByLabel('Search the bank').fill(stamp);
+  await page
+    .getByLabel('Lesson', { exact: true })
+    .filter({ visible: true })
+    .selectOption({ label: lesson });
+  await page.getByLabel('Search the bank').filter({ visible: true }).fill(stamp);
   await page.getByRole('button', { name: 'Find' }).click();
   await page.getByRole('button', { name: /^Add: Share 20/ }).click();
-  await expect(page.getByText('1 question, 1 mark')).toBeVisible();
-  await page.getByLabel('Published: students can take it').check();
+  await expect(page.getByText('1 question, 1 mark').filter({ visible: true })).toBeVisible();
+  await page.getByLabel('Published: students can take it').filter({ visible: true }).check();
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page).toHaveURL(/\/admin\/questions\/assessments\/[0-9a-f-]{36}$/);
 

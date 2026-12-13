@@ -79,13 +79,16 @@ export async function staffWithApp(
 /** Signs in through the panel's pages: password, then the authenticator app's code. */
 export async function signInWithApp(page: Page, address: string, secret: string): Promise<void> {
   await page.goto('/sign-in');
-  await page.getByLabel('Email').fill(address);
-  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+  await page.getByLabel('Email').filter({ visible: true }).fill(address);
+  await page.getByLabel('Password', { exact: true }).filter({ visible: true }).fill(PASSWORD);
   // With Turnstile on, the form waits for the widget's pass (Cloudflare's test key gives one
   // within a second or two) and says so; try again until it goes through.
   await expect(async () => {
     await page.getByRole('button', { name: 'Sign in' }).click();
     await expect(page).toHaveURL(/\/sign-in\/verify/, { timeout: 3000 });
   }).toPass({ timeout: 30_000 });
-  await page.getByLabel('6-digit code').fill(totp(secret, Date.now() + 30_000));
+  await page
+    .getByLabel('6-digit code')
+    .filter({ visible: true })
+    .fill(totp(secret, Date.now() + 30_000));
 }
