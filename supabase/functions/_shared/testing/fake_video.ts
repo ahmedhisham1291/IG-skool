@@ -54,13 +54,23 @@ export class FakeVideoStore implements VideoStore, CaptionFiles {
     this.rows.set(row.lesson_id, structuredClone(row));
     return Promise.resolve(true);
   }
-  updateVideo(lessonId: string, match: VideoMatch, patch: VideoPatch) {
+  /** Runs once, just before the next update: another writer that gets in between (W40 tests). */
+  beforeUpdate: (() => Promise<void>) | null = null;
+
+  async updateVideo(lessonId: string, match: VideoMatch, patch: VideoPatch): Promise<boolean> {
+    const between = this.beforeUpdate;
+    this.beforeUpdate = null;
+    if (between) await between();
+    return this.applyUpdate(lessonId, match, patch);
+  }
+
+  private applyUpdate(lessonId: string, match: VideoMatch, patch: VideoPatch) {
     const row = this.rows.get(lessonId);
-    if (!row) return Promise.resolve(false);
+    if (!row) return false;
     for (const [key, value] of Object.entries(match))
-      if (row[key as keyof VideoMatch] !== value) return Promise.resolve(false);
+      if (row[key as keyof VideoMatch] !== value) return false;
     this.rows.set(lessonId, { ...row, ...structuredClone(patch) });
-    return Promise.resolve(true);
+    return true;
   }
   signedUrl(path: string, expiresInS: number) {
     this.signed.push({ path, expiresInS });

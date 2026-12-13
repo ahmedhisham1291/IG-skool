@@ -5,7 +5,7 @@ export const strings = {
   appName: 'IG Skool',
   meta: {
     title: 'IG Skool',
-    description: 'Cambridge maths from Year 7 to Year 12: lessons, quizzes and exams.',
+    description: 'Maths for Year 7 to Year 12: lessons, quizzes and exams.',
   },
   errors: {
     bad_request: 'Something in the form is not right. Check it and try again.',
@@ -669,6 +669,8 @@ export const strings = {
         marks: 'Marks are whole numbers from 1 to 100.',
         lessonTaken:
           'This lesson already has one of these. Edit that one, or choose another lesson.',
+        keyRevealed:
+          'A question here is also in another exam that students have finished, so its answer may have been shown. Use a new question, or keep this exam as a draft.',
       },
     },
     packs: {

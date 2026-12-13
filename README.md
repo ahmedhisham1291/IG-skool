@@ -1,6 +1,6 @@
 # IG Skool
 
-A learning app for Cambridge mathematics from Year 7 to Year 12 (Lower Secondary, IGCSE, AS and A Level): lesson videos, notes, quizzes and exams, with progress and grades for every kid. One phone app (iPhone and Android) and one web panel share a Supabase backend.
+A learning app for maths from Year 7 to Year 12: lesson videos, notes, quizzes and exams, with progress and grades for every kid. One phone app (iPhone and Android) and one web panel share a Supabase backend.
 
 Rules for contributors and coding agents are in [`CLAUDE.md`](CLAUDE.md). Work is planned in [`docs/WORK_ITEMS.md`](docs/WORK_ITEMS.md) and tracked in [`docs/STATUS.md`](docs/STATUS.md). Accounts and keys a human must set up are listed in [`docs/SETUP.md`](docs/SETUP.md).
 

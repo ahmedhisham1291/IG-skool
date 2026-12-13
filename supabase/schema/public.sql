@@ -899,6 +899,45 @@ $$;
 ALTER FUNCTION "public"."check_class_roles"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."check_exam_key_revealed"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_exam uuid;
+begin
+  -- Each branch names only the fields of its own table: plpgsql resolves them at run time.
+  if tg_table_name = 'assessments' then
+    v_exam := new.id;
+  else
+    v_exam := new.assessment_id;
+  end if;
+  if not exists (
+    select 1 from public.assessments a where a.id = v_exam and a.kind = 'exam' and a.published
+  ) then
+    return null;
+  end if;
+  if tg_table_name = 'assessments' then
+    if (tg_op = 'INSERT' or not old.published or old.kind <> 'exam')
+       and public.exam_key_revealed(v_exam) then
+      raise exception 'a question of this exam may already have been shown with its answer'
+        using errcode = 'IG001';
+    end if;
+  elsif exists (
+    select 1 from public.assessment_questions aq
+    where aq.assessment_id = v_exam and aq.question_id = new.question_id
+  ) and public.exam_key_revealed(v_exam, new.question_id) then
+    raise exception 'this question may already have been shown with its answer'
+      using errcode = 'IG001';
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."check_exam_key_revealed"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."check_family_kid_limit"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -1371,6 +1410,26 @@ $$;
 
 
 ALTER FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."exam_key_revealed"("p_exam" "uuid", "p_question" "uuid" DEFAULT NULL::"uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1
+    from public.assessment_questions mine
+    join public.assessment_questions other
+      on other.question_id = mine.question_id and other.assessment_id <> mine.assessment_id
+    join public.assessments a on a.id = other.assessment_id and a.kind = 'exam'
+    join public.attempts t on t.assessment_id = a.id and t.status in ('submitted', 'expired')
+    where mine.assessment_id = p_exam
+      and (p_question is null or mine.question_id = p_question)
+  );
+$$;
+
+
+ALTER FUNCTION "public"."exam_key_revealed"("p_exam" "uuid", "p_question" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."find_kid_code"("p_hash" "text") RETURNS TABLE("code_id" "uuid", "kid_id" "uuid", "kid_first_name" "text", "parent_id" "uuid")
@@ -3549,12 +3608,14 @@ CREATE TABLE IF NOT EXISTS "public"."lesson_videos" (
     "next_status" "public"."video_status",
     "next_error_message" "text",
     "text_tracks" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
+    "tracks_version" integer DEFAULT 0 NOT NULL,
     CONSTRAINT "lesson_videos_duration_s_check" CHECK (("duration_s" >= (0)::numeric)),
     CONSTRAINT "lesson_videos_error_message_check" CHECK (("char_length"("error_message") <= 500)),
     CONSTRAINT "lesson_videos_next_consistent" CHECK ((("next_upload_id" IS NULL) = ("next_status" IS NULL))),
     CONSTRAINT "lesson_videos_next_error_message_check" CHECK (("char_length"("next_error_message") <= 500)),
     CONSTRAINT "lesson_videos_next_status_check" CHECK (("next_status" IS DISTINCT FROM 'ready'::"public"."video_status")),
-    CONSTRAINT "lesson_videos_text_tracks_check" CHECK (("jsonb_typeof"("text_tracks") = 'array'::"text"))
+    CONSTRAINT "lesson_videos_text_tracks_check" CHECK (("jsonb_typeof"("text_tracks") = 'array'::"text")),
+    CONSTRAINT "lesson_videos_tracks_version_check" CHECK (("tracks_version" >= 0))
 );
 
 
@@ -3566,6 +3627,10 @@ COMMENT ON COLUMN "public"."lesson_videos"."next_upload_id" IS 'Mux upload that 
 
 
 COMMENT ON COLUMN "public"."lesson_videos"."text_tracks" IS 'Caption tracks of the current Mux asset, kept in step by mux-upload-url and mux-webhook.';
+
+
+
+COMMENT ON COLUMN "public"."lesson_videos"."tracks_version" IS 'Bumped on every write of text_tracks; writers compare and set on it (adr 0045).';
 
 
 
@@ -4249,6 +4314,10 @@ CREATE OR REPLACE TRIGGER "assessment_questions_audit" AFTER INSERT OR DELETE OR
 
 
 
+CREATE CONSTRAINT TRIGGER "assessment_questions_key_revealed" AFTER INSERT OR UPDATE OF "question_id", "assessment_id" ON "public"."assessment_questions" DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION "public"."check_exam_key_revealed"();
+
+
+
 CREATE OR REPLACE TRIGGER "assessment_questions_kind_apart" BEFORE INSERT OR UPDATE ON "public"."assessment_questions" FOR EACH ROW EXECUTE FUNCTION "public"."check_question_kind"();
 
 
@@ -4258,6 +4327,10 @@ CREATE OR REPLACE TRIGGER "assessments_audit" AFTER INSERT OR DELETE OR UPDATE O
 
 
 CREATE OR REPLACE TRIGGER "assessments_exam_defaults" BEFORE INSERT OR UPDATE ON "public"."assessments" FOR EACH ROW EXECUTE FUNCTION "public"."set_exam_defaults"();
+
+
+
+CREATE CONSTRAINT TRIGGER "assessments_key_revealed" AFTER INSERT OR UPDATE OF "published", "kind" ON "public"."assessments" DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION "public"."check_exam_key_revealed"();
 
 
 
@@ -5335,6 +5408,11 @@ GRANT ALL ON FUNCTION "public"."check_class_roles"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."check_exam_key_revealed"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."check_exam_key_revealed"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."check_family_kid_limit"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."check_family_kid_limit"() TO "service_role";
 
@@ -5437,6 +5515,11 @@ GRANT ALL ON FUNCTION "public"."dispatch_notifications_if_due"() TO "service_rol
 
 REVOKE ALL ON FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."exam_key_revealed"("p_exam" "uuid", "p_question" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."exam_key_revealed"("p_exam" "uuid", "p_question" "uuid") TO "service_role";
 
 
 

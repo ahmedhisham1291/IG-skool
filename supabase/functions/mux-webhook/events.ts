@@ -12,6 +12,7 @@ import {
   type VideoPatch,
   type VideoRecord,
 } from '../_shared/video_ports.ts';
+import { changeTracks } from '../_shared/video_tracks.ts';
 import { type AssetData, assetData, trackData, type TrackData, uploadData } from './schema.ts';
 
 export interface WebhookDeps {
@@ -221,11 +222,12 @@ async function trackEvent(deps: WebhookDeps, type: string, raw: unknown): Promis
   const row = await deps.video.videos.findByTrack(data.id);
   if (!row) return { handled: false, action: 'unknown_track' };
   const status = trackStatus(type, data);
-  const tracks =
+  const stored = await changeTracks(deps.video.videos, row, (tracks) =>
     status === 'deleted'
-      ? row.text_tracks.filter((t) => t.id !== data.id)
-      : row.text_tracks.map((t) => (t.id === data.id ? { ...t, status } : t));
-  await update(deps, row, { mux_upload_id: row.mux_upload_id }, { text_tracks: tracks });
+      ? tracks.filter((t) => t.id !== data.id)
+      : tracks.map((t) => (t.id === data.id ? { ...t, status } : t)),
+  );
+  if (!stored) throw new ChangedMeanwhile();
   return { handled: true, action: `track_${status}` };
 }
 

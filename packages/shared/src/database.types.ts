@@ -981,6 +981,7 @@ export type Database = {
           next_upload_id: string | null;
           status: Database['public']['Enums']['video_status'];
           text_tracks: NonNullable<Json>;
+          tracks_version: number;
           updated_at: string;
         };
         ComputedFields: never;
@@ -998,6 +999,7 @@ export type Database = {
           next_upload_id?: string | null;
           status?: Database['public']['Enums']['video_status'];
           text_tracks?: NonNullable<Json>;
+          tracks_version?: number;
           updated_at?: string;
         };
         Update: {
@@ -1014,6 +1016,7 @@ export type Database = {
           next_upload_id?: string | null;
           status?: Database['public']['Enums']['video_status'];
           text_tracks?: NonNullable<Json>;
+          tracks_version?: number;
           updated_at?: string;
         };
         Relationships: [
@@ -2358,6 +2361,7 @@ export type Database = {
       };
       dispatch_notifications_if_due: { Args: Record<PropertyKey, never>; Returns: number };
       end_session: { Args: { p_session: string; p_user: string }; Returns: undefined };
+      exam_key_revealed: { Args: { p_exam: string; p_question?: string }; Returns: boolean };
       find_kid_code: {
         Args: { p_hash: string };
         Returns: {

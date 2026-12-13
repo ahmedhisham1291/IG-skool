@@ -13,7 +13,7 @@ export const privacyPolicy: LegalDocument = {
       heading: 'About this policy',
       blocks: [
         p(
-          'IG Skool is an app for learning Cambridge mathematics from Year 7 to Year 12 (Lower Secondary, IGCSE, and AS and A Level), with lesson videos, notes, quizzes and exams. It is run by [Company name], [Company address] ("we"). This policy applies to the IG Skool phone app and web panel from [Effective date].',
+          'IG Skool is an app for learning maths from Year 7 to Year 12, with lesson videos, notes, quizzes and exams. It is run by [Company name], [Company address] ("we"). This policy applies to the IG Skool phone app and web panel from [Effective date].',
         ),
         p('Questions about privacy go to [Contact email].'),
       ],
