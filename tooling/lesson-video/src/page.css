@@ -1,0 +1,73 @@
+html,
+body {
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #f5f7fa;
+  -webkit-font-smoothing: antialiased;
+}
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+}
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: visible;
+}
+.txt {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+.txt.inter {
+  font-family: 'Inter', sans-serif;
+}
+.txt.jost,
+.box {
+  font-family: 'Jost', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.txt.math {
+  font-family: 'KaTeX_Main', serif;
+}
+.part {
+  display: inline-block;
+  transform-origin: 50% 60%;
+}
+.box {
+  position: absolute;
+  box-sizing: border-box;
+  border-style: solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.katex {
+  font-size: 1.21em;
+}
+#caption {
+  position: absolute;
+  left: 0;
+  width: 1920px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 200px;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+  font-size: 34px;
+  line-height: 44px;
+  color: #0f2542;
+  text-align: center;
+}

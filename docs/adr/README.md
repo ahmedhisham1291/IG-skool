@@ -41,3 +41,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0041](0041-web-panel-data-pattern.md) | The web panel reads in server components and writes in server actions, without TanStack Query |
 | [0042](0042-extension-points.md) | What a new question type, a new role, payment, a dark theme and a second language would touch |
 | [0043](0043-boundaries-lib-and-galleries.md) | Infrastructure in src/lib, data-access modules marked for lint, a gallery per feature on the web; the phone's attachments slot planned |
+| [0044](0044-lesson-videos-rendered-from-code.md) | Lesson videos rendered from code: a deterministic clock stepped frame by frame, KaTeX inlined, narration timings fitted later |

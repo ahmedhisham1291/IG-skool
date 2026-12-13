@@ -278,3 +278,10 @@ Everything runs without these; each step turns one part on. Day-to-day operation
 3. **Uptime monitor.** In any uptime service (for example Better Stack or UptimeRobot, free tier), add two checks every minute: `https://<web panel>/api/health` and `https://<project ref>.supabase.co/functions/v1/health` (deploy the `health` function with the others; it needs no JWT, `config.jsonc` says so). Alert by email after two failures.
 4. **Backups.** Before launch, choose the Supabase plan and decide on point-in-time recovery, then run the first restore drill in `OPERATIONS.md` and fill in its log.
 5. **Maestro.** To run the phone flows, install Maestro and follow "End-to-end flows" in `OPERATIONS.md`.
+
+## Lesson videos (W42)
+
+The videos render from `video/scenes.js` without any account; see [`tooling/lesson-video/README.md`](../tooling/lesson-video/README.md). To finish a lesson video:
+
+1. Record the narration of `video/script.md` as one `audio.mp3` per lesson (kept out of git) and note where each scene's narration starts and ends in `video/timings.json`.
+2. Render with `node render.mjs <lesson-dir> --audio audio.mp3 --timings timings.json` (needs `ffmpeg` and a Chromium for Playwright) and upload the MP4 and `video/captions.vtt` in the admin video page.
