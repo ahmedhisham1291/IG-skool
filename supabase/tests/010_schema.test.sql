@@ -6,7 +6,7 @@ create extension if not exists pgtap with schema extensions;
 select plan(27);
 
 select tables_are('public', array[
-  'profiles', 'consents', 'kid_sessions', 'device_codes', 'rate_limits',
+  'profiles', 'consents', 'consent_texts', 'kid_sessions', 'device_codes', 'rate_limits',
   'classes', 'class_members', 'subjects', 'sections', 'lessons', 'lesson_videos', 'attachments',
   'questions', 'question_keys', 'assessments', 'assessment_questions', 'attempts', 'attempt_answers',
   'lesson_progress', 'notifications', 'push_tokens', 'notification_prefs',

@@ -26,7 +26,7 @@ export async function fetchKids(): Promise<KidSummaryRow[]> {
   return parseResult(z.array(kidSummaryRow), result, 'kids summary');
 }
 
-/** The child's school year (adr 0030), from their profile row, which the parent may read. */
+/** The child's school year (adr 0033), from their profile row, which the parent may read. */
 export async function fetchKidSchoolYear(kidId: string): Promise<SchoolYear> {
   const result = await db().from('profiles').select('school_year').eq('id', kidId).single();
   return parseResult(

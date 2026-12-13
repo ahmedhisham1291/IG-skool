@@ -1,5 +1,5 @@
 // update-kid: a parent changes a kid's first name, school year, or both. The year decides which
-// subjects the kid sees (adr 0030). Kids have no password (adr 0025): a lost device is answered
+// subjects the kid sees (adr 0033). Kids have no password (adr 0025): a lost device is answered
 // by kid-sign-out and a new code.
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';

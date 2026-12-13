@@ -1,4 +1,4 @@
--- W34 School years (adr 0030). The app covers Cambridge mathematics from Year 7 to Year 12, so a
+-- W34 School years (adr 0033). The app covers Cambridge mathematics from Year 7 to Year 12, so a
 -- kid has a school year and a subject belongs to one. A kid sees the subjects of their own year
 -- only: restrictive policies on the content tables, and the same check in can_access_lesson()
 -- (playback-token, start-attempt, attachment-url, notifications). Parents, teachers, editors and

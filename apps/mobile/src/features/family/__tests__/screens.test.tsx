@@ -9,6 +9,7 @@ import type { KidTabState } from '../components/KidTabBody';
 import {
   SAMPLE_NOW,
   sampleAttempts,
+  sampleConsent,
   sampleKids,
   sampleNewKid,
   sampleSections,
@@ -90,26 +91,59 @@ describe('KidsListView', () => {
 });
 
 describe('adding a child', () => {
-  it('needs the consent before Continue', async () => {
-    const onContinue = jest.fn();
-    const onToggle = jest.fn();
-    const view = await render(
+  const ready = { status: 'ready', data: sampleConsent } as const;
+  function consentProps() {
+    return {
+      accepted: false,
+      onToggle: jest.fn(),
+      onContinue: jest.fn(),
+      onRetry: jest.fn(),
+      onBack: jest.fn(),
+    };
+  }
+
+  it('shows the server text and needs the consent before Continue', async () => {
+    const props = consentProps();
+    const view = await render(<ConsentStep {...props} state={ready} />);
+    expect(screen.getByText(/we keep their progress/)).toBeTruthy();
+    expect(screen.getByText(words.consent.version(sampleConsent.version))).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: words.consent.continue }));
+    expect(props.onContinue).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByRole('checkbox', { name: words.consent.accept }));
+    expect(props.onToggle).toHaveBeenCalled();
+    await view.rerender(<ConsentStep {...props} accepted state={ready} />);
+    await fireEvent.press(screen.getByRole('button', { name: words.consent.continue }));
+    expect(props.onContinue).toHaveBeenCalled();
+  });
+
+  it('offers no way on while the consent is loading or did not load', async () => {
+    const props = consentProps();
+    const view = await render(<ConsentStep {...props} state={{ status: 'loading' }} />);
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(screen.queryByRole('button', { name: words.consent.continue })).toBeNull();
+    await view.rerender(
       <ConsentStep
-        accepted={false}
-        onToggle={onToggle}
-        onContinue={onContinue}
-        onBack={jest.fn()}
+        {...props}
+        state={{ status: 'error', message: 'x', offline: false, retrying: false }}
       />,
     );
-    await fireEvent.press(screen.getByRole('button', { name: words.consent.continue }));
-    expect(onContinue).not.toHaveBeenCalled();
-    await fireEvent.press(screen.getByRole('checkbox', { name: words.consent.accept }));
-    expect(onToggle).toHaveBeenCalled();
+    expect(screen.getByText(words.consent.unavailable)).toBeTruthy();
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: strings.kit.errorState.retry }));
+    expect(props.onRetry).toHaveBeenCalled();
     await view.rerender(
-      <ConsentStep accepted onToggle={onToggle} onContinue={onContinue} onBack={jest.fn()} />,
+      <ConsentStep
+        {...props}
+        state={{ status: 'error', message: 'x', offline: true, retrying: false }}
+      />,
     );
-    await fireEvent.press(screen.getByRole('button', { name: words.consent.continue }));
-    expect(onContinue).toHaveBeenCalled();
+    expect(screen.getByText(strings.kit.errorState.offlineTitle)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: words.consent.continue })).toBeNull();
+  });
+
+  it('says when the words changed', async () => {
+    await render(<ConsentStep {...consentProps()} changed state={ready} />);
+    expect(screen.getByText(words.consent.changed)).toBeTruthy();
   });
 
   it('checks the details and sends the username lower-cased', async () => {

@@ -46,6 +46,12 @@ function SettingsScreen({ settings, save }: { settings: AdminSettings; save: Sav
       setSaved(result.data);
       form.reset(toForm(result.data));
       toast({ title: t.saved, tone: 'success' });
+    } else if (
+      result.code === 'conflict' &&
+      values.version.trim() !== saved.guardian_consent.version
+    ) {
+      // The database keeps every published version with its words (consent_texts).
+      form.setError('version', { message: t.consent.versionUsed });
     } else {
       toast({ title: t.failed, description: strings.errors[result.code], tone: 'error' });
     }

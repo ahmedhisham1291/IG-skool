@@ -18,6 +18,7 @@ export const strings = {
     password_weak:
       'Choose a stronger password: at least 10 characters, without your name or username.',
     consent_required: 'Accept the guardian consent before adding a kid.',
+    consent_outdated: 'The guardian consent has changed. Please read it again.',
     code_invalid: 'That code is not right. Check it and try again.',
     code_expired: 'That code has expired or was already used. Ask for a new one.',
     code_locked: 'Too many wrong tries. Ask for a new code.',
@@ -1181,13 +1182,15 @@ export const strings = {
     consent: {
       title: 'Guardian consent',
       description:
-        'Parents accept this text before they add a student. Each acceptance stores its version.',
+        'Parents accept this text before they add a student. Every published version is kept with its words, and each acceptance stores its version.',
       version: 'Version',
       versionHint: 'Give changed words a new version, such as the date.',
       text: 'Consent text',
       versionError: 'Enter a version of up to 40 characters.',
       textError: 'Enter the consent text.',
       newVersionNeeded: 'You changed the words. Give them a new version before saving.',
+      versionUsed:
+        'This version was published before with other words. Give these words a new version.',
     },
     save: 'Save settings',
     saved: 'Settings saved',

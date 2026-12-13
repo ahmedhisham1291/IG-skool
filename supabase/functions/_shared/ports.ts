@@ -9,7 +9,7 @@ export interface Profile {
   username: string | null;
   parent_id: string | null;
   deactivated_at: string | null;
-  /** A kid's school year (adr 0030); null for everyone else. */
+  /** A kid's school year (adr 0033); null for everyone else. */
   school_year?: number | null;
 }
 
@@ -91,6 +91,8 @@ export interface Store {
   listKids(parentId: string): Promise<Profile[]>;
   updateProfile(id: string, patch: ProfilePatch): Promise<void>;
 
+  /** The version of the current guardian consent text (`consent.guardian`), or null if unset. */
+  currentConsentVersion(): Promise<string | null>;
   insertConsent(consent: Omit<Consent, 'id' | 'accepted_at'>): Promise<void>;
 
   getKidSession(kidId: string): Promise<KidSession | null>;

@@ -10,6 +10,7 @@ import {
   captchaToken,
   kidCode,
   kidCodeSignIn,
+  consentVersion,
   makeKid,
   makeUser,
   PASSWORD,
@@ -332,6 +333,31 @@ Deno.test('abuse: kid codes sent at once cannot pass the device limit or work tw
     await sql(`select count(*) from auth.sessions where user_id = '${a.kidId}'`),
     '1',
     'the loser was signed out and the first device too',
+  );
+});
+
+Deno.test('abuse: two create-kid calls at once at the family limit make one kid', async () => {
+  const { parent } = await makeKid('limit');
+  const version = await consentVersion(parent);
+  const add = (name: string) =>
+    callFn(parent.client, 'create-kid', {
+      first_name: 'Omar',
+      username: unique(name),
+      consent_text_version: version,
+    });
+  for (let i = 0; i < 6; i++) assert.equal((await add(`fill${i}`)).status, 200);
+  const both = await Promise.all([add('race_a'), add('race_b')]);
+  assert.deepEqual(both.map((r) => r.status).sort(), [200, 409]);
+  assert.equal(
+    await sql(`select count(*) from public.profiles where parent_id = '${parent.id}'`),
+    '8',
+  );
+  assert.equal(
+    await sql(
+      `select count(*) from auth.users where raw_app_meta_data ->> 'parent_id' = '${parent.id}'`,
+    ),
+    '8',
+    'the refused call left no Auth user behind',
   );
 });
 

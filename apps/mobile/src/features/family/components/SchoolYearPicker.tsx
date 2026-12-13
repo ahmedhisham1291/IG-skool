@@ -1,5 +1,5 @@
 // The child's school year: one of Year 7 to Year 12, as a row of six choices. The years come
-// from packages/shared (adr 0030); the server refuses any other value.
+// from packages/shared (adr 0033); the server refuses any other value.
 import { SCHOOL_YEARS, type SchoolYear } from '@ig-skool/shared';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';

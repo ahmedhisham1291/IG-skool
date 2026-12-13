@@ -18,7 +18,7 @@ export function useCreateKid() {
   });
 }
 
-/** A new first name and school year; a new year changes which lessons count (adr 0030). */
+/** A new first name and school year; a new year changes which lessons count (adr 0033). */
 export function useUpdateKid(kidId: string) {
   const queryClient = useQueryClient();
   return useMutation({

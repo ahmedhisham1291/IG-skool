@@ -196,8 +196,8 @@ begin
   perform tests.create_user(tests.uid('kid3'), 'kid', 't_kid3', tests.uid('parent2'));
 
   insert into public.consents (parent_id, kid_id, text_version) values
-    (tests.uid('parent1'), tests.uid('kid1'), 'test'),
-    (tests.uid('parent2'), tests.uid('kid3'), 'test');
+    (tests.uid('parent1'), tests.uid('kid1'), '2026-12-08'),
+    (tests.uid('parent2'), tests.uid('kid3'), '2026-12-08');
 
   insert into public.subjects (id, slug, title, published) values (tests.uid('subject'), 'test-subject', 'Test subject', true);
   insert into public.sections (id, subject_id, title, published) values (tests.uid('section'), tests.uid('subject'), 'Test section', true);

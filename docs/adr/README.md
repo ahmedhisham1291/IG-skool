@@ -36,3 +36,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0030](0030-school-years.md) | School years as data: one year per kid and per subject, enforced by RLS and can_access_lesson() |
 | [0031](0031-submissions-under-load-and-video-coverage.md) | Exam submissions queued on the phone with a 75-second grace; video progress counted as coverage |
 | [0032](0032-one-guard-call-retention-and-auth-forwarding.md) | One database call for the function guard, retention periods, and the kid's address passed to Auth |
+| [0033](0033-consent-texts.md) | Guardian consent: `consent.guardian` is the one source, every version is kept with its words, `create-kid` accepts only the current one |

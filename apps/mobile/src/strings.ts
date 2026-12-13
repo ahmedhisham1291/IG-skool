@@ -15,6 +15,7 @@ export const strings = {
     password_weak:
       'Choose a stronger password: at least 10 characters, without your name or username.',
     consent_required: 'Accept the guardian consent before adding a kid.',
+    consent_outdated: 'The guardian consent has changed. Please read it again.',
     code_invalid: 'That code is not right. Check it and try again.',
     code_expired: 'That code has expired or was already used. Ask for a new one.',
     code_locked: 'Too many wrong tries. Ask for a new code.',
@@ -539,12 +540,9 @@ export const strings = {
     consent: {
       title: 'Before you add a child',
       subtitle: 'Please read this once. It explains what we keep and why.',
-      points: [
-        'We keep your child’s first name, a username you choose and their school year. No email, phone number, photo or birthday.',
-        'We keep their lesson progress, answers and grades so you, and teachers of their classes, can follow them.',
-        'Your child has no password. They sign in with a one-time code that you show in your app, and one device at a time.',
-        'There is no advertising and no tracking. You can remove your child, or the whole family, at any time.',
-      ],
+      version: (version: string) => `Consent version ${version}`,
+      changed: 'These words changed while you were adding your child. Please read them again.',
+      unavailable: 'The consent text did not load, so a child cannot be added yet. Try again.',
       accept: 'I am this child’s parent or legal guardian, and I agree to the above.',
       continue: 'Continue',
     },

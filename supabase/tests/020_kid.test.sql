@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(22);
+select plan(23);
 
 select tests.make_world();
 select tests.authenticate_kid(tests.uid('kid1'));
@@ -47,6 +47,10 @@ select throws_ok(
 select is_empty(
   $$ update public.profiles set display_name = 'X' where id = tests.uid('kid2') returning id $$,
   'kid cannot rename another kid'
+);
+select is_empty(
+  $$ update public.profiles set display_name = 'X' where id = tests.uid('kid1') returning id $$,
+  'kid cannot rename themselves: the parent sets the first name'
 );
 
 select * from finish();

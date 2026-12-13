@@ -1,5 +1,5 @@
 // School years. A kid has one and a subject belongs to one; a kid sees the subjects of their own
-// year only (adr 0030). Years 7 to 9 are Cambridge Lower Secondary, 10 and 11 IGCSE, 12 AS and
+// year only (adr 0033). Years 7 to 9 are Cambridge Lower Secondary, 10 and 11 IGCSE, 12 AS and
 // A Level. Which course a year holds is data (its subjects), not code.
 import { z } from 'zod';
 
