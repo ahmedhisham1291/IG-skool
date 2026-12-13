@@ -71,6 +71,7 @@ export const states: Shot[] = [
   { name: 'question-editor-errors', path: '/gallery/question-editor-errors', fullPage: true },
   { name: 'question-editor-phone', path: '/gallery/question-editor', viewport: phone },
   { name: 'packs-problems', path: '/gallery/packs-problems' },
+  { name: 'packs-pictures', path: '/gallery/packs-pictures' },
   { name: 'gallery-full', path: '/gallery', fullPage: true },
   { name: 'content-empty', path: '/gallery/content-empty' },
   { name: 'security-one', path: '/gallery/security-one' },

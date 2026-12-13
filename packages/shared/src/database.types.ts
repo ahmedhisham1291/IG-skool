@@ -2365,6 +2365,7 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['app_role'];
       };
+      discard_lesson_import: { Args: { p_lesson_id: string }; Returns: undefined };
       dispatch_notifications_if_due: { Args: Record<PropertyKey, never>; Returns: number };
       end_session: { Args: { p_session: string; p_user: string }; Returns: undefined };
       exam_key_revealed: { Args: { p_exam: string; p_question?: string }; Returns: boolean };

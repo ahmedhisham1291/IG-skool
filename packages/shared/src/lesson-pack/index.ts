@@ -34,3 +34,11 @@ export type {
   PackParseResult,
   PackQuestion,
 } from './pack.ts';
+export {
+  PACK_PICTURE_DIR,
+  PACK_PICTURES_MAX_BYTES,
+  packPictureLinks,
+  pictureKindMatches,
+  rewritePackPictures,
+} from './pictures.ts';
+export type { PackPictureIssue, PackPictureLinks } from './pictures.ts';

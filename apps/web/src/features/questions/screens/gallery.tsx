@@ -22,6 +22,9 @@ import {
   mockExamValues,
   mockMcqValues,
   mockNumericValues,
+  mockPackPictures,
+  mockPackPicturesWithProblems,
+  mockPackWithPictureProblems,
   mockPackWithProblems,
   mockSections,
   mockValidPack,
@@ -37,6 +40,7 @@ export type QuestionsGalleryId =
   | 'assessments'
   | 'assessment-builder'
   | 'packs'
+  | 'packs-pictures'
   | 'packs-problems';
 
 const noImage = { url: null, stored: false };
@@ -116,6 +120,16 @@ function Screen({ id }: { id: QuestionsGalleryId }) {
           sections={mockSections}
           importPack={mockImportPack}
           initialFile={{ name: 'area-of-a-circle.lesson-pack.json', text: mockValidPack }}
+          initialPictures={mockPackPictures}
+        />
+      );
+    case 'packs-pictures':
+      return (
+        <PacksScreen
+          sections={mockSections}
+          importPack={mockImportPack}
+          initialFile={{ name: 'pack.json', text: mockPackWithPictureProblems }}
+          initialPictures={mockPackPicturesWithProblems}
         />
       );
     case 'packs-problems':
@@ -154,5 +168,6 @@ export const questionsGallery: GalleryEntry[] = [
   galleryEntry('assessments', () => <GalleryQuestions id="assessments" />),
   galleryEntry('assessment-builder', () => <GalleryQuestions id="assessment-builder" />),
   galleryEntry('packs', () => <GalleryQuestions id="packs" />),
+  galleryEntry('packs-pictures', () => <GalleryQuestions id="packs-pictures" />),
   galleryEntry('packs-problems', () => <GalleryQuestions id="packs-problems" />),
 ];

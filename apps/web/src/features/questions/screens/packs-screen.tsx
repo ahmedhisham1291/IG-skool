@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { FileUp } from 'lucide-react';
-import { parseLessonPack, type PackParseResult } from '@ig-skool/shared';
+import { parseLessonPack, packPictureLinks, type PackParseResult } from '@ig-skool/shared';
 
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
@@ -13,6 +13,9 @@ import { Field, FieldMessage, Label } from '@/ui/field';
 import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
 import { FormSection, Select } from '../components/controls';
+import { PackPicturesField } from '../components/pack-pictures-field';
+import { linkIssueText, packForm, readPictures, type ChosenPicture } from '../model/pack-form';
+import { matchPackPictures } from '../model/pack-pictures';
 import { QuestionsTabs } from '../components/questions-tabs';
 import { QUESTION_ROUTES } from '../model/routes';
 import type { ActionResult, SectionOption } from '../model/types';
@@ -20,16 +23,15 @@ import type { ActionResult, SectionOption } from '../model/types';
 const t = strings.questions.packs;
 const networkFailure = (): ActionResult<never> => ({ ok: false, code: 'network' });
 
-type ImportAction = (input: {
-  sectionId: string;
-  text: string;
-}) => Promise<ActionResult<{ lessonId: string; title: string }>>;
+type ImportAction = (form: FormData) => Promise<ActionResult<{ lessonId: string; title: string }>>;
 
 export interface PacksProps {
   sections: SectionOption[];
   importPack: ImportAction;
   /** Gallery: a file already chosen. */
   initialFile?: { name: string; text: string };
+  /** Gallery: pictures already chosen. */
+  initialPictures?: ChosenPicture[];
 }
 
 function CheckResult({ check }: { check: PackParseResult }) {
@@ -62,11 +64,35 @@ function CheckResult({ check }: { check: PackParseResult }) {
   );
 }
 
-function ImportCard({ sections, importPack, initialFile }: PacksProps) {
+function importError(result: { code: keyof typeof strings.errors; field?: string }) {
+  if (result.field === 'pictures') return t.picturesRefused;
+  if (result.field === 'pictureStore') return t.pictureStoreFailed;
+  return strings.errors[result.code];
+}
+
+function LinkIssues({ issues }: { issues: string[] }) {
+  return (
+    <Notice tone="error">
+      <p className="font-medium">{t.problems(issues.length)}</p>
+      <ul className="mt-2 flex flex-col gap-1 type-caption">
+        {issues.map((issue, index) => (
+          <li key={index}>{issue}</li>
+        ))}
+      </ul>
+    </Notice>
+  );
+}
+
+function ImportCard({ sections, importPack, initialFile, initialPictures }: PacksProps) {
   const [sectionId, setSectionId] = React.useState('');
   const [file, setFile] = React.useState(initialFile ?? null);
-  const [missing, setMissing] = React.useState<'section' | 'file' | null>(null);
+  const [pictures, setPictures] = React.useState<ChosenPicture[]>(initialPictures ?? []);
+  const [missing, setMissing] = React.useState<'section' | 'file' | 'pictures' | null>(null);
   const check = React.useMemo(() => (file ? parseLessonPack(file.text) : null), [file]);
+  const notes = check?.ok ? (check.pack.lesson.notes_md ?? '') : '';
+  const links = React.useMemo(() => packPictureLinks(notes), [notes]);
+  const match = React.useMemo(() => matchPackPictures(notes, pictures), [notes, pictures]);
+  const problems = match.ok ? [] : match.problems;
   const importing = useServerAction(importPack, networkFailure, { exclusive: true });
   const inputRef = React.useRef<HTMLInputElement>(null);
   const fileId = React.useId();
@@ -80,11 +106,18 @@ function ImportCard({ sections, importPack, initialFile }: PacksProps) {
     setFile({ name: chosen.name, text: await chosen.text() });
   };
 
+  const choosePictures = async (chosen: File[]) => {
+    importing.reset();
+    setMissing(null);
+    setPictures(await readPictures(chosen));
+  };
+
   const onImport = (event: React.FormEvent) => {
     event.preventDefault();
     if (!sectionId) return setMissing('section');
-    if (!file || !check?.ok) return setMissing('file');
-    void importing.run({ sectionId, text: file.text });
+    if (!file || !check?.ok || links.issues.length > 0) return setMissing('file');
+    if (!match.ok) return setMissing('pictures');
+    void importing.run(packForm(sectionId, file.text, links.files, pictures));
   };
 
   const done = importing.result?.ok ? importing.result.data : null;
@@ -125,8 +158,19 @@ function ImportCard({ sections, importPack, initialFile }: PacksProps) {
             {missing === 'file' ? t.noFile : t.fileHint}
           </FieldMessage>
         </div>
+        {check?.ok && links.files.length > 0 ? (
+          <PackPicturesField
+            files={links.files}
+            problems={problems}
+            onChoose={(chosen) => void choosePictures(chosen)}
+            invalid={missing === 'pictures'}
+          />
+        ) : null}
         <div aria-live="polite" className="flex flex-col gap-3">
           {check && !done ? <CheckResult check={check} /> : null}
+          {check?.ok && !done && links.issues.length > 0 ? (
+            <LinkIssues issues={links.issues.map(linkIssueText)} />
+          ) : null}
           {done ? (
             <Notice tone="success">
               <p className="font-medium">{t.imported(done.title)}</p>
@@ -139,7 +183,7 @@ function ImportCard({ sections, importPack, initialFile }: PacksProps) {
             </Notice>
           ) : null}
           {importing.result?.ok === false ? (
-            <Notice tone="error">{strings.errors[importing.result.code]}</Notice>
+            <Notice tone="error">{importError(importing.result)}</Notice>
           ) : null}
         </div>
         <Button

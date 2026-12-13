@@ -4,13 +4,7 @@
 // schemas; the browser's checks are only for comfort. Writes go through the database functions
 // of the question_bank migration, under the editor's own RLS policies.
 
-import {
-  authoredQuestionSchema,
-  isAppError,
-  parseLessonPack,
-  type ErrorCode,
-  type Json,
-} from '@ig-skool/shared';
+import { authoredQuestionSchema, isAppError, type ErrorCode, type Json } from '@ig-skool/shared';
 import { z } from 'zod';
 
 import { assessmentInputSchema } from '../model/assessment-form';
@@ -172,29 +166,6 @@ export async function findQuestions(input: {
     const text = z.string().max(SEARCH_MAX).safeParse(input?.text);
     if (!text.success) return fail('bad_request');
     return { ok: true, data: await searchQuestions(text.data) };
-  } catch (error) {
-    return failure(error);
-  }
-}
-
-/** Imports a lesson pack into a section as a new draft lesson. */
-export async function importLessonPack(input: {
-  sectionId: string;
-  text: string;
-}): Promise<ActionResult<{ lessonId: string; title: string }>> {
-  try {
-    const sectionId = uuid.safeParse(input?.sectionId);
-    if (!sectionId.success) return fail('bad_request', 'section');
-    if (typeof input.text !== 'string') return fail('bad_request');
-    const pack = parseLessonPack(input.text);
-    if (!pack.ok) return fail('bad_request', 'file');
-    const supabase = await editorClient();
-    const { data, error } = await supabase.rpc('import_lesson_pack', {
-      p_section_id: sectionId.data,
-      p_pack: pack.pack as Json,
-    });
-    if (error) throw fromDbError('importLessonPack', error);
-    return { ok: true, data: { lessonId: data, title: pack.pack.lesson.title } };
   } catch (error) {
     return failure(error);
   }

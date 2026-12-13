@@ -41,6 +41,12 @@ jobs:
         run: |
           node --test tooling/labs/labs.test.mjs
           node tooling/labs/labs.mjs --check
+      # Lesson diagrams (W45): every diagrams/*.png is drawn from its current SVG, and every picture
+      # link in a pack's notes points at an existing PNG with an alt text within the limit.
+      - name: Lesson diagrams are up to date and linked
+        run: |
+          node --test tooling/diagrams/diagrams.test.mjs
+          node tooling/diagrams/diagrams.mjs --check
       - run: pnpm typecheck
       # The unit tests, with a coverage report in the job summary. A report, not a gate: there is
       # no threshold (docs/OPERATIONS.md, "Coverage").

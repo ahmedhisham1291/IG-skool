@@ -702,6 +702,26 @@ export const strings = {
       tooLarge: 'This file is larger than 1 MB.',
       noSection: 'Choose the section for the new lesson.',
       noFile: 'Choose a pack file.',
+      pictures: 'Pictures',
+      picturesHint: (count: number) =>
+        `The notes show ${count === 1 ? '1 picture' : `${count} pictures`}. Choose ${count === 1 ? 'its file' : 'their files'} from the pack's diagrams folder.`,
+      choosePictures: 'Choose pictures',
+      picturesListLabel: 'Pictures the notes show',
+      pictureReady: 'Ready',
+      pictureMissing: 'Not chosen',
+      pictureWrongType: 'Wrong type or over 2 MB',
+      pictureLinkName: (file: string) =>
+        `A picture link names "${file}": use diagrams/ and a file name of lower-case letters, digits and hyphens ending in .png, .jpg or .webp.`,
+      pictureLinkLine: (file: string) =>
+        `The picture link to "${file}" must sit on a line of its own.`,
+      pictureLinkAlt: (file: string) =>
+        `The picture "${file}" needs a description of 1 to 200 characters.`,
+      pictureLinkCount: 'The notes link more than 30 pictures.',
+      picturesTooLarge: 'The pictures are larger than 1.9 MB together.',
+      noPictures: 'Choose every picture the notes show, each a PNG, JPEG or WebP.',
+      picturesRefused: 'The pictures do not match the notes. Choose them again and check the list.',
+      pictureStoreFailed:
+        'The pictures could not be saved, so nothing was imported. Try again in a moment.',
       exportTitle: 'Export a lesson',
       exportBody:
         'Download a lesson with its questions, answer keys, solutions, quiz and exam. Images are not included.',
@@ -1336,6 +1356,7 @@ export const strings = {
       assessments: 'Quizzes and exams',
       'assessment-builder': 'Exam builder',
       packs: 'Lesson packs',
+      'packs-pictures': 'Lesson pack with picture problems',
       'packs-problems': 'Lesson pack with problems',
       'classes-admin': 'Classes, admin list',
       'class-admin': 'Class, admin with search results',

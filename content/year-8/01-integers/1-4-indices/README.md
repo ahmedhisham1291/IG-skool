@@ -14,9 +14,8 @@ mistake"). Negative and fractional indices are left for later stages.
 
 ## Still to do by a person
 
-- [ ] Import `pack.json` in the web panel (Questions, Lesson packs) into Year 8, Unit 1 Integers.
-- [ ] Upload the 5 files in `diagrams/` as lesson pictures and point the `diagrams/...` links in the
-      notes at them.
+- [ ] Import `pack.json` with the 5 `diagrams/*.png` in the web panel (Questions, Lesson packs) into
+      Year 8, Unit 1 Integers.
 - [ ] Record the narration of `video/script.md` with the ElevenLabs voice "Sattar".
 - [ ] Animate the video from the script, then upload it to the lesson.
 - [ ] Add `lab.html` to the lesson where labs are shown.
