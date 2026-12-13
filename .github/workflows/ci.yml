@@ -35,6 +35,24 @@ jobs:
           key: turbo-checks-${{ runner.os }}-${{ github.sha }}
           restore-keys: turbo-checks-${{ runner.os }}-
       - run: pnpm lint
+      # Scripts and workflows that only run by hand (W45): shell syntax and shellcheck, actionlint
+      # (pinned by checksum; shellcheck of run blocks for the hand-run workflow), and a dry run of
+      # the test environment script that prints every call instead of making it.
+      - name: Hand-run scripts and workflows
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          for f in scripts/test-env/*.sh; do bash -n "$f"; done
+          shellcheck -S warning -e SC1090 scripts/test-env/*.sh
+          tarball="$RUNNER_TEMP/actionlint.tar.gz"
+          curl -sSLf -o "$tarball" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "$ACTIONLINT_SHA256  $tarball" | sha256sum -c -
+          tar -xzf "$tarball" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" .github/workflows/test-environment.yml
+          "$RUNNER_TEMP/actionlint" -shellcheck=
+          DRY_RUN=1 PANEL_URL=https://panel.example.com ADMIN_EMAIL=admin@example.com \
+            bash scripts/test-env/configure.sh
       # Lesson labs (docs/adr/0034): every content/**/lab.html follows the rules, and the
       # generated registries match content/.
       - name: Lesson labs are self-contained and bundled

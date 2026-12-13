@@ -25,6 +25,8 @@ function main() {
   const known = functionNames();
   const args = deployArgs(process.argv.slice(2), known);
   console.log(`functions:deploy: vendor copy is current; supabase ${args.join(' ')}`);
+  // DRY_RUN=1 (scripts/test-env/configure.sh in CI): the command above is printed, not run.
+  if (process.env.DRY_RUN === '1') return;
   execFileSync('supabase', args, { stdio: 'inherit' });
 }
 

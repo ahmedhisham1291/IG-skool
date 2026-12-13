@@ -43,9 +43,9 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
-        with:
-          node-version: 22
+      # pnpm, Node and the installed packages, as in CI. setup-node alone fails here: it turns on
+      # pnpm caching from package.json's packageManager before pnpm exists (first run, W45).
+      - uses: ./.github/actions/setup
       - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         with:
           version: 3.5.0
