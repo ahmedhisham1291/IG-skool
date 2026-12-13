@@ -167,7 +167,7 @@ Deno.test(
     // A wrong answer shape is refused without echoing the key.
     const bad = await callFn(a.kid, 'submit-attempt', {
       attempt_id: attemptId,
-      answers: [{ question_id: crypto.randomUUID(), answer: { text: '1' } }],
+      answers: [{ question_id: crypto.randomUUID(), answer: { text: 1 } }],
     });
     assert.equal(bad.body.error?.code, 'bad_request');
     assert.doesNotMatch(JSON.stringify(bad.body), KEY_FIELDS);

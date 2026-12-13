@@ -68,7 +68,7 @@ function AssessmentEditorScreen(props: AssessmentEditorProps) {
   });
   const values = useWatch({ control: form.control }) as typeof props.initial;
   const errors = form.formState.errors;
-  const saving = useServerAction(props.save, networkFailure);
+  const saving = useServerAction(props.save, networkFailure, { exclusive: true });
   const deleting = useServerAction(props.remove, networkFailure);
   const failed =
     saving.result?.ok === false

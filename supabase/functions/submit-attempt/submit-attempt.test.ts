@@ -149,14 +149,9 @@ Deno.test('submit-attempt: closes a quiz with the answers it has', async () => {
   assert.equal(withAnswers.body.error?.code, 'bad_request');
 });
 
-Deno.test('submit-attempt: refuses answers to other questions and duplicates', async () => {
+Deno.test('submit-attempt: refuses duplicates and too many answers', async () => {
   const env = setup();
-  const quiz = await start(env, LEARN.quiz1);
   const { attempt } = await start(env, LEARN.exam1);
-  const foreign = await submit(env, attempt.id, [
-    { question_id: quiz.attempt.id, answer: { text: '1' } },
-  ]);
-  assert.equal(foreign.body.error?.code, 'bad_request');
   const twice = await submit(env, attempt.id, [ALL_RIGHT[0], ALL_RIGHT[0]]);
   assert.equal(twice.body.error?.code, 'bad_request');
   const tooMany = await submit(
@@ -167,6 +162,28 @@ Deno.test('submit-attempt: refuses answers to other questions and duplicates', a
   assert.equal(tooMany.body.error?.code, 'bad_request');
   assert.equal(env.learning.attempts.find((a) => a.id === attempt.id)?.status, 'in_progress');
 });
+
+Deno.test(
+  'submit-attempt: an answer to a question removed during the attempt is left out',
+  async () => {
+    const env = setup();
+    const { attempt } = await start(env, LEARN.exam1);
+    const links = env.learning.links.get(LEARN.exam1) ?? [];
+    env.learning.links.set(
+      LEARN.exam1,
+      links.filter((l) => l.question_id !== LEARN.qExact),
+    );
+    const res = await submit(env, attempt.id, [
+      ...ALL_RIGHT,
+      { question_id: crypto.randomUUID(), answer: { text: '1' } },
+    ]);
+    const s = summary(res);
+    assert.equal(s.status, 'submitted');
+    assert.equal(s.score, 3);
+    const stored = env.learning.answers.filter((a) => a.attempt_id === attempt.id);
+    assert.deepEqual(stored.map((a) => a.question_id).sort(), [LEARN.qMcq, LEARN.qNum].sort());
+  },
+);
 
 Deno.test("submit-attempt: another kid's attempt and unknown ids answer not_found", async () => {
   const env = setup();

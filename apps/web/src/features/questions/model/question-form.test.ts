@@ -67,6 +67,17 @@ describe('checkQuestion', () => {
     });
   });
 
+  it('asks for a tolerance when the value looks rounded and fractions are allowed', () => {
+    expect(checkQuestion(numeric({ value: '0.333333', allowFraction: true }))).toEqual({
+      ok: false,
+      errors: { tolerance: true },
+    });
+    expect(
+      checkQuestion(numeric({ value: '0.333333', allowFraction: true, tolerance: '0.000001' })),
+    ).toMatchObject({ ok: true });
+    expect(checkQuestion(numeric({ value: '0.333333' }))).toMatchObject({ ok: true });
+  });
+
   it('reports numeric problems on their fields', () => {
     expect(checkQuestion(numeric({ value: 'twelve' }))).toEqual({
       ok: false,

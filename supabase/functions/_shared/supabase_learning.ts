@@ -79,6 +79,27 @@ export class SupabaseLearningStore implements LearningStore {
     return check(res, 'assessments.exam') as Assessment | null;
   }
 
+  async listSharingExams(
+    questionIds: string[],
+    exceptId: string,
+  ): Promise<{ question_id: string; exam: Assessment }[]> {
+    if (questionIds.length === 0) return [];
+    const res = await this.db
+      .from('assessment_questions')
+      .select(`question_id, assessments!inner (${ASSESSMENT_COLUMNS})`)
+      .in('question_id', questionIds)
+      .neq('assessment_id', exceptId)
+      .eq('assessments.kind', 'exam')
+      .eq('assessments.published', true);
+    const rows = (check(res, 'assessment_questions.sharing') ?? []) as unknown as {
+      question_id: string;
+      assessments: Assessment | null;
+    }[];
+    return rows.flatMap((r) =>
+      r.assessments ? [{ question_id: r.question_id, exam: r.assessments }] : [],
+    );
+  }
+
   async listQuestions(assessmentId: string): Promise<AssessmentQuestion[]> {
     const res = await this.db
       .from('assessment_questions')

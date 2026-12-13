@@ -4,6 +4,8 @@
 // closed; an exam past its deadline and grace is closed as expired first.
 // The kid and the parent get an exam's keys and solutions only once the exam is finished for the
 // kid (examFinished, W32); before that each question carries the answer and whether it was right.
+// A question that also sits in another published exam the kid has not finished keeps its key and
+// solution hidden too (W35).
 import type { z } from 'zod';
 import { AppError, attemptsLeft, examFinished, plainFeedback } from '@ig-skool/shared';
 import {
@@ -35,6 +37,29 @@ async function solutionsFor(
   return { open: staff || examFinished(all, assessment.max_attempts), left };
 }
 
+/**
+ * Questions whose keys stay hidden from the kid and the parent although this exam is finished:
+ * those that also sit in another published exam the kid has not finished, whose answers the
+ * review would otherwise give away.
+ */
+async function sharedUnfinished(
+  ctx: Ctx,
+  attempt: Attempt,
+  assessment: Assessment,
+  questionIds: string[],
+): Promise<Set<string>> {
+  const staff = ctx.caller.role === 'teacher' || ctx.caller.role === 'admin';
+  if (staff || assessment.kind !== 'exam') return new Set();
+  const sharing = await ctx.learning.listSharingExams(questionIds, assessment.id);
+  const finished = new Map<string, boolean>();
+  for (const { exam } of sharing) {
+    if (finished.has(exam.id)) continue;
+    const tries = await ctx.learning.listAttempts(exam.id, attempt.kid_id);
+    finished.set(exam.id, exam.max_attempts !== null && examFinished(tries, exam.max_attempts));
+  }
+  return new Set(sharing.filter((s) => !finished.get(s.exam.id)).map((s) => s.question_id));
+}
+
 export const spec: FunctionSpec<typeof input, Output> = {
   name: 'get-attempt-review',
   guard: { roles: ['kid', 'parent', 'teacher', 'admin'] },
@@ -55,7 +80,11 @@ export const spec: FunctionSpec<typeof input, Output> = {
 
     const solutions = await solutionsFor(ctx, attempt, assessment);
     const questions = await learning.listQuestions(assessment.id);
-    const keys = await learning.getKeys(questions.map((q) => q.question_id));
+    const ids = questions.map((q) => q.question_id);
+    const keys = await learning.getKeys(ids);
+    const hidden = solutions.open
+      ? await sharedUnfinished(ctx, attempt, assessment, ids)
+      : new Set();
     const answers = new Map(
       (await learning.listAnswers(attempt.id)).map((a) => [a.question_id, a]),
     );
@@ -71,7 +100,8 @@ export const spec: FunctionSpec<typeof input, Output> = {
         is_correct: isCorrect,
         marks_awarded: a?.marks_awarded ?? 0,
       };
-      if (!solutions.open) return { ...marked, feedback: plainFeedback(isCorrect, feedback) };
+      if (!solutions.open || hidden.has(q.question_id))
+        return { ...marked, feedback: plainFeedback(isCorrect, feedback) };
       return {
         ...marked,
         feedback,

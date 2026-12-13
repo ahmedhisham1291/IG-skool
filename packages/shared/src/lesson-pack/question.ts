@@ -4,7 +4,12 @@
 
 import { z } from 'zod';
 
-import { exactKeySchema, mcqKeySchema, numericKeySchema } from '../marking/index.ts';
+import {
+  exactKeySchema,
+  mcqKeySchema,
+  numericKeySchema,
+  roundedKeyNeedsTolerance,
+} from '../marking/index.ts';
 
 export const STEM_MAX = 10_000;
 export const SOLUTION_MAX = 10_000;
@@ -63,12 +68,22 @@ const mcqSchema = z
     }
   });
 
-const numericSchema = z.strictObject({
-  type: z.literal('numeric'),
-  ...common,
-  options: z.null().default(null),
-  answer_key: numericKeySchema,
-});
+const numericSchema = z
+  .strictObject({
+    type: z.literal('numeric'),
+    ...common,
+    options: z.null().default(null),
+    answer_key: numericKeySchema,
+  })
+  .superRefine((q, ctx) => {
+    if (roundedKeyNeedsTolerance(q.answer_key)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['answer_key', 'tolerance'],
+        message: 'The value looks rounded and fractions are allowed: add a tolerance',
+      });
+    }
+  });
 
 const exactSchema = z.strictObject({
   type: z.literal('exact'),

@@ -86,6 +86,11 @@ export interface LearningStore {
   /** Questions in order of position. */
   listQuestions(assessmentId: string): Promise<AssessmentQuestion[]>;
   getKeys(questionIds: string[]): Promise<Map<string, QuestionKey>>;
+  /** Published exams other than `exceptId` that hold any of the questions, by question. */
+  listSharingExams(
+    questionIds: string[],
+    exceptId: string,
+  ): Promise<{ question_id: string; exam: Assessment }[]>;
   /** can_access_lesson() in SQL. */
   canAccessLesson(userId: string, lessonId: string): Promise<boolean>;
   teachesKid(teacherId: string, kidId: string): Promise<boolean>;

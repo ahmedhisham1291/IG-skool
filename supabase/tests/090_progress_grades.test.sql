@@ -10,6 +10,9 @@ select tests.make_world();
 -- kid1 already has a submitted exam at 8/10 (attempt1) and lesson1 completed at 98%.
 insert into public.lessons (id, section_id, title, status, position) values
   ('21300000-0000-4000-8000-000000000001', tests.uid('section'), 'Second live lesson', 'published', 2);
+-- It has a ready video, so it can be completed and counts in the totals (W35).
+insert into public.lesson_videos (lesson_id, mux_playback_id, duration_s, status) values
+  ('21300000-0000-4000-8000-000000000001', 'play3', 300, 'ready');
 update public.lessons set position = 1 where id = tests.uid('lesson1');
 insert into public.attempts (id, assessment_id, kid_id, status, started_at, deadline_at, submitted_at, score, max_score) values
   -- A late exam at full marks: expired, counts for nothing but uses an attempt.
