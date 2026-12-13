@@ -12,6 +12,7 @@ import {
   type VideoPatch,
   type VideoRecord,
 } from '../_shared/video_ports.ts';
+import { safeFailure } from '../_shared/log_safe.ts';
 import { changeTracks } from '../_shared/video_tracks.ts';
 import { type AssetData, assetData, trackData, type TrackData, uploadData } from './schema.ts';
 
@@ -53,9 +54,7 @@ async function bestEffortDelete(deps: WebhookDeps, assetId: string): Promise<voi
   try {
     await deps.video.mux?.deleteAsset(assetId);
   } catch (error) {
-    deps.log.error('mux-webhook.delete_failed', {
-      message: error instanceof Error ? error.message : String(error),
-    });
+    deps.log.error('mux-webhook.delete_failed', { ...safeFailure(error) });
   }
 }
 

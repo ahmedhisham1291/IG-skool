@@ -225,3 +225,16 @@ Deno.test('mux-upload-url: refuses an unknown kind and missing fields', async ()
   }
   assert.equal(video.mux.uploads.length, 0);
 });
+
+Deno.test('mux-upload-url: a failed cleanup is logged without its message', async () => {
+  const video = setupVideo();
+  const row = video.store.rows.get(LEARN.lesson2)!;
+  row.status = 'errored';
+  row.mux_playback_id = null;
+  video.mux.deleteAsset = () => Promise.reject(new Error('a recognisable mux phrase'));
+  const { env, res } = await send(video, { kind: 'video', lesson_id: LEARN.lesson2 });
+  assert.equal(res.status, 200);
+  assert.deepEqual(env.errors, [
+    { event: 'mux-upload-url.cleanup_failed', data: { name: 'Error', where: 'unknown' } },
+  ]);
+});

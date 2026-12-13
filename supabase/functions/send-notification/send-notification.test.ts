@@ -199,13 +199,16 @@ Deno.test('send-notification: tickets without a receipt are dropped after 24 hou
 Deno.test('send-notification: a failing push keeps the inbox row and ends the event', async () => {
   const env = notifySetup();
   withTokens(env);
-  env.push.failing = true;
+  env.push.send = () => Promise.reject(new Error('a recognisable push phrase'));
   env.notify.addEvent('exam_result', N.examKid1);
   const stats = await run(env);
   assert.equal(stats.notifications, 2);
   assert.equal(stats.push_errors, 2);
   assert.ok(env.notify.events[0]!.processed);
-  assert.ok(env.errors.some((e) => e.event === 'send-notification.push_failed'));
+  assert.deepEqual(env.errors, [
+    { event: 'send-notification.push_failed', data: { name: 'Error', where: 'unknown', count: 2 } },
+  ]);
+  assert.ok(!JSON.stringify(env.errors).includes('recognisable'), 'no message is logged');
 });
 
 Deno.test(
@@ -220,7 +223,10 @@ Deno.test(
     }
     await run(env);
     assert.equal(env.notify.events[0]!.processed, true);
-    assert.equal(env.notify.events[0]!.error, 'database is down');
+    assert.equal(env.notify.events[0]!.error, 'Error at unknown', 'only the safe form is stored');
+    assert.equal(env.errors.at(-1)?.event, 'send-notification.event_failed');
+    const kept = JSON.stringify([env.errors, env.notify.events]);
+    assert.ok(!kept.includes('recognisable'), 'no message is logged or stored');
     assert.equal((await run(env)).events, 0);
   },
 );
