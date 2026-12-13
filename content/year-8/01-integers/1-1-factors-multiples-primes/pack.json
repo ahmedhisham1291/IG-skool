@@ -1,0 +1,666 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Factors, multiples and primes",
+    "summary": "Write a number as a product of prime factors with a factor tree or repeated division, then use prime factors and a Venn diagram to find the HCF and LCM and solve problems with them.",
+    "notes_md": "## Getting started\n\nThese questions recap Stage 7. Try them before you read on.\n\n1. List all the factors of $18$.\n2. Write down the first five multiples of $7$.\n3. Is $51$ a prime number? Explain how you know.\n4. Find the highest common factor of $12$ and $20$.\n\n**Answers**\n\n1. $1, 2, 3, 6, 9, 18$\n2. $7, 14, 21, 28, 35$\n3. No. Its digits add up to $6$, so $3$ divides it:\n   $51 = 3 \\times 17$.\n4. $4$\n\n## Key words\n\n- **Factor** — a whole number that divides another exactly,\n  with no remainder.\n- **Multiple** — the result of multiplying a number by\n  $1, 2, 3, \\ldots$\n- **Prime number** — a whole number with exactly two\n  factors: $1$ and itself.\n- **Composite number** — a whole number greater than $1$\n  that has more than two factors.\n- **Prime factor** — a factor that is also a prime number.\n- **Product of prime factors** — a number written as primes\n  multiplied together, such as $12 = 2 \\times 2 \\times 3$.\n- **Index notation** — a short way to write repeated\n  factors: $2 \\times 2 \\times 2 = 2^3$.\n- **HCF** — highest common factor: the largest number that\n  is a factor of each number.\n- **LCM** — lowest common multiple: the smallest number\n  that is a multiple of each number.\n\n## The idea\n\n### Step 1: factors come in pairs\n\nWhen $a \\times b = n$, both $a$ and $b$ are factors of $n$.\nTo find every factor of $40$, test $1, 2, 3, \\ldots$ and\nwrite each pair:\n\n$1 \\times 40, \\quad 2 \\times 20, \\quad 4 \\times 10, \\quad 5 \\times 8$\n\nYou can stop when the pairs meet in the middle.\nSo the factors of $40$ are $1, 2, 4, 5, 8, 10, 20, 40$.\n\nMultiples go on for ever: $40, 80, 120, \\ldots$\n\n### Step 2: primes and composites\n\nA prime has exactly two factors, so $2, 3, 5, 7, 11, 13$\nare prime. A composite number has more than two factors,\nlike $9$ (factors $1, 3, 9$).\n\n- $1$ is **not** prime: it has only one factor.\n- $2$ is the only even prime. Every other even number\n  has $2$ as a factor as well.\n\n### Step 3: every number is built from primes\n\nPrimes are the building blocks of whole numbers.\nEvery composite number can be written as a product of\nprimes in exactly one way (apart from the order).\n\n**Factor tree.** Split the number into any factor pair.\nKeep splitting each composite branch. Stop when every\nbranch ends in a prime. Ring the primes.\n\n![A factor tree for 72. The top number 72 splits into 8 and 9. 8 splits into 2 and 4, and 4 splits into 2 and 2. 9 splits into 3 and 3. The primes 2, 2, 2, 3 and 3 at the ends of the branches are ringed, and the result is written underneath as 72 equals 2 cubed times 3 squared.](diagrams/factor-tree-72.svg)\n\n**Repeated division.** Divide by the smallest prime that\ngoes in. Keep going until you reach $1$.\n\n![Repeated division of 540 written as a ladder. 540 divided by 2 is 270, divided by 2 is 135, divided by 3 is 45, divided by 3 is 15, divided by 3 is 5, divided by 5 is 1. The primes 2, 2, 3, 3, 3 and 5 down the left side give 540 equals 2 squared times 3 cubed times 5.](diagrams/repeated-division-540.svg)\n\n### Step 4: index notation\n\nGroup equal primes with a power:\n$2 \\times 2 \\times 2 \\times 3 \\times 3 = 2^3 \\times 3^2$.\nWrite the primes in order, smallest first.\n\n### Step 5: HCF and LCM from prime factors\n\nWrite both numbers as products of primes.\n\n- **HCF:** take the primes they **share**, each with the\n  **lower** power.\n- **LCM:** take **every** prime that appears, each with the\n  **higher** power.\n\nA **Venn diagram** makes this easy to see. Put the shared\nprimes in the overlap and the others outside it.\n\n- HCF $=$ product of the primes in the overlap.\n- LCM $=$ product of **all** the primes in the diagram.\n\n![A Venn diagram for 90 and 150. The left circle is labelled 90 and the right circle is labelled 150. The overlap holds the shared primes 2, 3 and 5. The left part alone holds 3. The right part alone holds 5. Under the diagram: the HCF is 2 times 3 times 5, which is 30, and the LCM is 3 times 2 times 3 times 5 times 5, which is 450.](diagrams/venn-90-150.svg)\n\nA useful check for two numbers $a$ and $b$:\n$\\text{HCF} \\times \\text{LCM} = a \\times b$.\n\n### Step 6: which one do I need?\n\n- Splitting things into the **largest equal groups**, or\n  the **biggest square tile** that fits: use the **HCF**.\n- Things that **repeat** until they happen together again\n  (buses, lights, alarms), or the **smallest amount** that\n  fits several pack sizes: use the **LCM**.\n\n## Worked examples\n\n### Example 1\n\n**Question.** Write $72$ as a product of prime factors.\nUse index notation.\n\n**Method.** Use a factor tree: $72 = 8 \\times 9$.\nThen $8 = 2 \\times 4 = 2 \\times 2 \\times 2$ and\n$9 = 3 \\times 3$.\nSo $72 = 2 \\times 2 \\times 2 \\times 3 \\times 3$.\nCheck: $8 \\times 9 = 72$.\n\n**Answer.** $72 = 2^3 \\times 3^2$\n\n### Example 2\n\n**Question.** Write $540$ as a product of prime factors.\n\n**Method.** Repeated division by primes:\n$540 \\div 2 = 270$, $270 \\div 2 = 135$, $135 \\div 3 = 45$,\n$45 \\div 3 = 15$, $15 \\div 3 = 5$, $5 \\div 5 = 1$.\nThe divisors are $2, 2, 3, 3, 3, 5$.\n\n**Answer.** $540 = 2^2 \\times 3^3 \\times 5$\n\n### Example 3\n\n**Question.** Find the HCF and the LCM of $90$ and $150$.\n\n**Method.** $90 = 2 \\times 3^2 \\times 5$ and\n$150 = 2 \\times 3 \\times 5^2$.\nShared primes (overlap): $2, 3, 5$.\nLeft only: one more $3$. Right only: one more $5$.\nHCF $= 2 \\times 3 \\times 5 = 30$.\nLCM $= 2 \\times 3^2 \\times 5^2 = 450$.\nCheck: $30 \\times 450 = 13\\,500 = 90 \\times 150$.\n\n**Answer.** HCF $= 30$, LCM $= 450$\n\n### Example 4\n\n**Question.** Two microbuses leave Ramses Square at\n$07{:}00$. One leaves every $12$ minutes, the other every\n$18$ minutes. When do they next leave together?\n\n**Method.** They leave together at a common multiple of\n$12$ and $18$; the next time is the LCM.\n$12 = 2^2 \\times 3$ and $18 = 2 \\times 3^2$.\nLCM $= 2^2 \\times 3^2 = 36$ minutes.\n\n![Two number lines of minutes after 07:00. The top line marks multiples of 12: 0, 12, 24, 36, 48, 60, 72. The bottom line marks multiples of 18: 0, 18, 36, 54, 72. The first time both lines have a mark after 0 is 36, highlighted with a vertical line, and 72 is the next shared mark.](diagrams/lcm-buses-12-18.svg)\n\n**Answer.** At $07{:}36$.\n\n### Example 5\n\n**Question.** A school club has $84$ pens and $126$\nnotebooks. It makes identical gift packs with nothing left\nover. What is the greatest number of packs? What is in each?\n\n**Method.** The number of packs must divide $84$ and $126$,\nso we want the HCF.\n$84 = 2^2 \\times 3 \\times 7$ and $126 = 2 \\times 3^2 \\times 7$.\nHCF $= 2 \\times 3 \\times 7 = 42$.\n$84 \\div 42 = 2$ and $126 \\div 42 = 3$.\n\n**Answer.** $42$ packs, each with $2$ pens and $3$ notebooks.\n\n## Common mistakes\n\n1. **Calling $1$ a prime.** A prime needs exactly two\n   different factors. $1$ has only one, so it is neither\n   prime nor composite.\n2. **Stopping a factor tree too early.** Writing\n   $60 = 2 \\times 2 \\times 15$ is not finished: $15$ is\n   not prime. Every branch must end in a prime:\n   $60 = 2^2 \\times 3 \\times 5$.\n3. **Mixing up powers and products.** $2^3$ means\n   $2 \\times 2 \\times 2 = 8$, not $2 \\times 3 = 6$.\n4. **Using the higher powers for the HCF.** The HCF must\n   divide both numbers, so it can only use the lower power\n   of each shared prime. Higher powers give the LCM.\n5. **Choosing the wrong one in a problem.** Equal groups\n   or tiles need the HCF; things that line up again need\n   the LCM. Ask: is the answer smaller or bigger than my\n   numbers? The HCF is never bigger, the LCM never smaller.\n\n## Check yourself\n\n1. Write $84$ as a product of prime factors in index form.\n2. $A = 2^3 \\times 3 \\times 5$ and $B = 2^2 \\times 3^2 \\times 7$.\n   Find the HCF and the LCM of $A$ and $B$.\n3. One light flashes every $8$ seconds and another every\n   $14$ seconds. They flash together now. After how many\n   seconds do they next flash together?\n\n**Answers**\n\n1. $84 = 2^2 \\times 3 \\times 7$\n2. HCF $= 2^2 \\times 3 = 12$;\n   LCM $= 2^3 \\times 3^2 \\times 5 \\times 7 = 2520$\n3. LCM of $8$ and $14$ $= 56$ seconds\n\n## Summary\n\n- A factor divides a number exactly; a multiple is in its\n  times table.\n- A prime has exactly two factors. $1$ is not prime, and\n  $2$ is the only even prime.\n- Every composite number is one product of primes. Find it\n  with a factor tree or by repeated division.\n- Use index notation for repeated primes: $360 = 2^3 \\times 3^2 \\times 5$.\n- HCF: shared primes, lower powers. LCM: all primes,\n  higher powers.\n- In a Venn diagram, the overlap gives the HCF and the\n  whole diagram gives the LCM.\n- For two numbers, $\\text{HCF} \\times \\text{LCM}$ equals\n  their product.\n- Equal groups and tiles use the HCF; events that repeat\n  together use the LCM.\n"
+  },
+  "questions": [
+    {
+      "ref": "fmp-01-which-prime",
+      "type": "mcq",
+      "stem_md": "Which of these numbers is prime?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$21$"
+        },
+        {
+          "id": "b",
+          "text_md": "$27$"
+        },
+        {
+          "id": "c",
+          "text_md": "$29$"
+        },
+        {
+          "id": "d",
+          "text_md": "$33$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$21 = 3 \\times 7$, $27 = 3 \\times 9$ and $33 = 3 \\times 11$, so each has more than two factors.\n\n$29$ is not divisible by $2$, $3$ or $5$ (and $7^2 > 29$), so its only factors are $1$ and $29$. **$29$** is prime.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "primes", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-02-count-factors-36",
+      "type": "numeric",
+      "stem_md": "How many factors does $36$ have?",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "Write the factor pairs: $1 \\times 36$, $2 \\times 18$, $3 \\times 12$, $4 \\times 9$, $6 \\times 6$.\n\nThe factors are $1, 2, 3, 4, 6, 9, 12, 18, 36$. The pair $6 \\times 6$ gives only one factor, so there are **$9$** factors.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "factors", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-03-pf-60",
+      "type": "exact",
+      "stem_md": "Write $60$ as a product of prime factors. Use index notation.",
+      "answer_key": {
+        "accepted": ["2^2*3*5", "2^2x3x5"]
+      },
+      "solution_md": "$60 = 6 \\times 10 = (2 \\times 3) \\times (2 \\times 5) = 2 \\times 2 \\times 3 \\times 5$.\n\nIn index form: $60 = 2^2 \\times 3 \\times 5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "factors multiples primes",
+        "prime factorisation",
+        "index notation",
+        "fluency",
+        "level-1"
+      ]
+    },
+    {
+      "ref": "fmp-04-sum-primes-20-40",
+      "type": "numeric",
+      "stem_md": "Find the sum of all the prime numbers between $20$ and $40$.",
+      "answer_key": {
+        "value": 120
+      },
+      "solution_md": "Check each odd number from $21$ to $39$:\n\n$21 = 3 \\times 7$, $25 = 5^2$, $27 = 3^3$, $33 = 3 \\times 11$, $35 = 5 \\times 7$ and $39 = 3 \\times 13$ are composite.\n\nThe primes are $23, 29, 31, 37$. Sum: $23 + 29 + 31 + 37 = $ **$120$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "primes", "fluency", "level-2"]
+    },
+    {
+      "ref": "fmp-06-hcf-index",
+      "type": "numeric",
+      "stem_md": "Find the HCF of $2^3 \\times 3 \\times 5^2$ and $2^2 \\times 3^2 \\times 5$. Give your answer as an ordinary number.",
+      "answer_key": {
+        "value": 60
+      },
+      "solution_md": "Take the primes they share, each with the **lower** power: $2^2$, $3^1$ and $5^1$.\n\nHCF $= 2^2 \\times 3 \\times 5 = 4 \\times 3 \\times 5 = $ **$60$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "fluency", "level-2"]
+    },
+    {
+      "ref": "fmp-07-lcm-index",
+      "type": "numeric",
+      "stem_md": "Find the LCM of $2^3 \\times 3 \\times 5^2$ and $2^2 \\times 3^2 \\times 5$. Give your answer as an ordinary number.",
+      "answer_key": {
+        "value": 1800
+      },
+      "solution_md": "Take every prime, each with the **higher** power: $2^3$, $3^2$ and $5^2$.\n\nLCM $= 2^3 \\times 3^2 \\times 5^2 = 8 \\times 9 \\times 25 = 72 \\times 25 = $ **$1800$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "lcm", "fluency", "level-2"]
+    },
+    {
+      "ref": "fmp-08-hcf-48-180",
+      "type": "numeric",
+      "stem_md": "Find the highest common factor of $48$ and $180$.",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "$48 = 2^4 \\times 3$ and $180 = 2^2 \\times 3^2 \\times 5$.\n\nShared primes with the lower powers: $2^2$ and $3$.\n\nHCF $= 4 \\times 3 = $ **$12$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-09-lcm-15-20",
+      "type": "numeric",
+      "stem_md": "Find the lowest common multiple of $15$ and $20$.",
+      "answer_key": {
+        "value": 60
+      },
+      "solution_md": "$15 = 3 \\times 5$ and $20 = 2^2 \\times 5$.\n\nAll primes with the higher powers: $2^2 \\times 3 \\times 5 = $ **$60$**.\n\nCheck by listing: multiples of $20$ are $20, 40, 60$, and $60$ is the first one that $15$ divides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "lcm", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-10-pf-126",
+      "type": "mcq",
+      "stem_md": "Which of these is $126$ written as a product of prime factors?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2 \\times 3^2 \\times 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2 \\times 63$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2^2 \\times 3 \\times 7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2 \\times 3 \\times 21$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$126 = 2 \\times 63 = 2 \\times 9 \\times 7 = 2 \\times 3^2 \\times 7$, which is **a**.\n\n**b** and **d** include $63$ and $21$, which are not prime. **c** equals $4 \\times 3 \\times 7 = 84$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "prime factorisation", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-11-pf-495",
+      "type": "exact",
+      "stem_md": "Write $495$ as a product of prime factors. Use index notation.",
+      "answer_key": {
+        "accepted": ["3^2*5*11", "3^2x5x11"]
+      },
+      "solution_md": "$495$ ends in $5$: $495 = 5 \\times 99$.\n\n$99 = 9 \\times 11 = 3 \\times 3 \\times 11$.\n\nSo $495 = 3^2 \\times 5 \\times 11$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "factors multiples primes",
+        "prime factorisation",
+        "index notation",
+        "fluency",
+        "level-2"
+      ]
+    },
+    {
+      "ref": "fmp-13-lights-20-25",
+      "type": "numeric",
+      "stem_md": "Two lights at the end of a pier flash together. One flashes every $20$ seconds and the other every $25$ seconds. After how many seconds will they next flash together?",
+      "answer_key": {
+        "value": 100,
+        "units": ["s", "seconds"]
+      },
+      "solution_md": "They flash together at the common multiples of $20$ and $25$, so find the LCM.\n\n$20 = 2^2 \\times 5$ and $25 = 5^2$. LCM $= 2^2 \\times 5^2 = $ **$100$** seconds.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "lcm", "problem solving", "reasoning", "level-1"]
+    },
+    {
+      "ref": "fmp-14-gift-bags",
+      "type": "numeric",
+      "stem_md": "Nour has $72$ chocolates and $96$ biscuits. She puts them into identical gift bags with none left over. What is the greatest number of bags she can make?",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "The number of bags must divide both $72$ and $96$, and we want the largest, so find the HCF.\n\n$72 = 2^3 \\times 3^2$ and $96 = 2^5 \\times 3$. HCF $= 2^3 \\times 3 = $ **$24$**.\n\nEach bag has $72 \\div 24 = 3$ chocolates and $96 \\div 24 = 4$ biscuits.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "problem solving", "reasoning", "level-2"]
+    },
+    {
+      "ref": "fmp-15-tiles",
+      "type": "numeric",
+      "stem_md": "A rectangular floor is $84$ cm by $60$ cm. It is covered with identical square tiles, as large as possible, with no tiles cut. How many tiles are needed?",
+      "answer_key": {
+        "value": 35
+      },
+      "solution_md": "The side of a tile must divide both $84$ and $60$. The largest such side is the HCF.\n\n$84 = 2^2 \\times 3 \\times 7$ and $60 = 2^2 \\times 3 \\times 5$, so HCF $= 2^2 \\times 3 = 12$ cm.\n\nAlong the length: $84 \\div 12 = 7$ tiles. Along the width: $60 \\div 12 = 5$ tiles.\n\nNumber of tiles $= 7 \\times 5 = $ **$35$**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "problem solving", "multi-step", "level-3"]
+    },
+    {
+      "ref": "fmp-16-buses-day",
+      "type": "numeric",
+      "stem_md": "Bus A leaves a station every $15$ minutes and bus B every $24$ minutes. Both leave at $06{:}00$. How many times do they leave together from $06{:}00$ to $18{:}00$, counting both $06{:}00$ and $18{:}00$?",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "They leave together every LCM minutes. $15 = 3 \\times 5$ and $24 = 2^3 \\times 3$, so LCM $= 2^3 \\times 3 \\times 5 = 120$ minutes, which is $2$ hours.\n\nTimes together: $06{:}00, 08{:}00, 10{:}00, 12{:}00, 14{:}00, 16{:}00, 18{:}00$.\n\nThat is **$7$** times. (Twelve hours hold $6$ gaps of two hours, and there is one more time than gaps.)",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["factors multiples primes", "lcm", "problem solving", "multi-step", "level-3"]
+    },
+    {
+      "ref": "fmp-17-bread-falafel",
+      "type": "numeric",
+      "stem_md": "Baladi bread comes in bags of $10$ loaves. Ta'meya comes in boxes of $12$ pieces. Salma wants exactly the same number of loaves as pieces of ta'meya. What is the smallest number of **bags of bread** she can buy?",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "The number of loaves must be a multiple of $10$ and the number of pieces a multiple of $12$. The smallest equal amount is the LCM.\n\n$10 = 2 \\times 5$ and $12 = 2^2 \\times 3$. LCM $= 2^2 \\times 3 \\times 5 = 60$.\n\nBags of bread $= 60 \\div 10 = $ **$6$** (and $60 \\div 12 = 5$ boxes of ta'meya).",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "lcm", "problem solving", "reasoning", "level-2"]
+    },
+    {
+      "ref": "fmp-18-not-factor",
+      "type": "mcq",
+      "stem_md": "$n = 2^2 \\times 3 \\times 7$. Without working out $n$, which of these is **not** a factor of $n$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$14$"
+        },
+        {
+          "id": "c",
+          "text_md": "$21$"
+        },
+        {
+          "id": "d",
+          "text_md": "$18$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A factor of $n$ can only use the primes of $n$, with powers no higher than in $n$.\n\n$12 = 2^2 \\times 3$, $14 = 2 \\times 7$ and $21 = 3 \\times 7$ all fit.\n\n$18 = 2 \\times 3^2$ needs $3^2$, but $n$ has only one $3$. So **$18$** is not a factor. ($n = 84$ and $84 \\div 18$ is not whole.)",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "factors", "reasoning", "level-2"]
+    },
+    {
+      "ref": "fmp-19-missing-number",
+      "type": "numeric",
+      "stem_md": "The HCF of two numbers is $6$ and their LCM is $72$. One of the numbers is $18$. What is the other number?",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "For two numbers, HCF $\\times$ LCM $=$ the product of the numbers.\n\n$6 \\times 72 = 432$, so the other number is $432 \\div 18 = $ **$24$**.\n\nCheck: $18 = 2 \\times 3^2$ and $24 = 2^3 \\times 3$. HCF $= 2 \\times 3 = 6$ and LCM $= 2^3 \\times 3^2 = 72$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "lcm", "multi-step", "level-3"]
+    },
+    {
+      "ref": "fmp-20-lcm-product",
+      "type": "mcq",
+      "stem_md": "Amira says: \"The LCM of two numbers is always the two numbers multiplied together.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Amira is right for every pair of numbers."
+        },
+        {
+          "id": "b",
+          "text_md": "It is true only when the two numbers have no common factor except $1$."
+        },
+        {
+          "id": "c",
+          "text_md": "It is never true."
+        },
+        {
+          "id": "d",
+          "text_md": "It is true only when both numbers are prime."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Try examples. $4$ and $6$: product $24$ but LCM $12$, so it is not always true. $8$ and $9$: product $72$ and LCM $72$, so it can be true even though neither number is prime.\n\nThe LCM uses the shared primes only once. So LCM $=$ product exactly when nothing is shared, that is when the HCF is $1$: **b**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "lcm", "reasoning", "convincing", "level-2"]
+    },
+    {
+      "ref": "fmp-21-find-powers",
+      "type": "numeric",
+      "stem_md": "$72 = 2^a \\times 3^b$. Find the value of $a + b$.",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "$72 = 8 \\times 9 = 2^3 \\times 3^2$, so $a = 3$ and $b = 2$.\n\n$a + b = $ **$5$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "factors multiples primes",
+        "prime factorisation",
+        "index notation",
+        "reasoning",
+        "level-2"
+      ]
+    },
+    {
+      "ref": "fmp-22-venn-lcm",
+      "type": "numeric",
+      "stem_md": "A Venn diagram shows the prime factors of two numbers $A$ and $B$. Only in $A$: $2$ and $5$. In both $A$ and $B$: $2$ and $3$. Only in $B$: $3$ and $7$.\n\nFind the LCM of $A$ and $B$.",
+      "answer_key": {
+        "value": 1260
+      },
+      "solution_md": "The LCM is the product of **all** the primes in the diagram:\n\n$2 \\times 5 \\times 2 \\times 3 \\times 3 \\times 7 = 2^2 \\times 3^2 \\times 5 \\times 7 = 1260$.\n\nCheck: $A = 2 \\times 5 \\times 2 \\times 3 = 60$, $B = 2 \\times 3 \\times 3 \\times 7 = 126$, HCF $= 2 \\times 3 = 6$ and $60 \\times 126 \\div 6 = 1260$. The LCM is **$1260$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "lcm", "venn diagram", "reasoning", "level-2"]
+    },
+    {
+      "ref": "fmp-23-make-square",
+      "type": "numeric",
+      "stem_md": "What is the smallest whole number that $180$ must be multiplied by to give a square number?",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "$180 = 2^2 \\times 3^2 \\times 5$.\n\nIn a square number every prime has an even power. $2^2$ and $3^2$ are fine, but $5$ has power $1$.\n\nMultiply by **$5$**: $180 \\times 5 = 900 = 2^2 \\times 3^2 \\times 5^2 = 30^2$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["factors multiples primes", "prime factorisation", "multi-step", "level-3"]
+    },
+    {
+      "ref": "fmp-24-mistake-tree",
+      "type": "mcq",
+      "stem_md": "Omar writes: \"$84 = 2 \\times 42 = 2 \\times 6 \\times 7$, so $84$ as a product of prime factors is $2 \\times 6 \\times 7$.\" What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing is wrong."
+        },
+        {
+          "id": "b",
+          "text_md": "$6$ is not prime. He should split it: $84 = 2^2 \\times 3 \\times 7$."
+        },
+        {
+          "id": "c",
+          "text_md": "$7$ is not prime. He should write $84 = 2 \\times 6 \\times 7^1$."
+        },
+        {
+          "id": "d",
+          "text_md": "He should have started with $4 \\times 21$, so his answer is wrong."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$2 \\times 6 \\times 7 = 84$ is true, but $6 = 2 \\times 3$ is composite, so the factor tree is not finished.\n\nCorrect: $84 = 2 \\times 2 \\times 3 \\times 7 = 2^2 \\times 3 \\times 7$ (**b**). Any starting pair gives the same primes, so **d** is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "factors multiples primes",
+        "prime factorisation",
+        "multi-step",
+        "find the mistake",
+        "level-2"
+      ]
+    },
+    {
+      "ref": "fmp-25-mistake-hcf",
+      "type": "mcq",
+      "stem_md": "Salma finds the HCF of $2^3 \\times 3$ and $2 \\times 3^2$. She writes: \"HCF $= 2^3 \\times 3^2 = 72$.\" Which is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She is right: the HCF is $72$."
+        },
+        {
+          "id": "b",
+          "text_md": "She used the higher powers, which gives the LCM. The HCF is $2 \\times 3 = 6$."
+        },
+        {
+          "id": "c",
+          "text_md": "She should add the powers: the HCF is $2^4 \\times 3^3$."
+        },
+        {
+          "id": "d",
+          "text_md": "The HCF is $2^3 \\times 3 = 24$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The numbers are $24$ and $18$. $72$ cannot be a factor of $24$, so it cannot be the HCF.\n\nFor the HCF take the **lower** power of each shared prime: $2^1 \\times 3^1 = 6$. Salma's $72$ is the LCM. The answer is **b**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "multi-step", "find the mistake", "level-2"]
+    },
+    {
+      "ref": "fmp-26-which-method",
+      "type": "mcq",
+      "stem_md": "Which of these problems is solved by finding an LCM?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The largest number of identical teams that $36$ girls and $48$ boys can be split into."
+        },
+        {
+          "id": "b",
+          "text_md": "The largest square tile that fits a $90$ cm by $120$ cm wall exactly."
+        },
+        {
+          "id": "c",
+          "text_md": "When two alarms, ringing every $6$ and every $9$ minutes, next ring together."
+        },
+        {
+          "id": "d",
+          "text_md": "The greatest number of identical boxes that $40$ mangoes and $56$ guavas fill exactly."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "**a**, **b** and **d** split amounts into equal parts, so each needs a common **factor** (the HCF).\n\n**c** is about events repeating until they meet again, which needs a common **multiple**: LCM of $6$ and $9$ $= 18$ minutes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "lcm", "reasoning", "level-1"]
+    },
+    {
+      "ref": "fmp-27-why-one",
+      "type": "mcq",
+      "stem_md": "Why is $1$ **not** a prime number?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Because $1$ is odd."
+        },
+        {
+          "id": "b",
+          "text_md": "Because a prime has exactly two different factors, and $1$ has only one factor."
+        },
+        {
+          "id": "c",
+          "text_md": "Because $1$ is a factor of every number."
+        },
+        {
+          "id": "d",
+          "text_md": "Because $1$ is too small to be prime."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A prime has exactly two different factors: $1$ and itself. For $1$ these are the same number, so it has only **one** factor (**b**).\n\n**a** is not a reason: $3, 5, 7$ are odd and prime. **c** is true but is not the reason. **d** is not a rule.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "primes", "multi-step", "explain", "level-1"]
+    },
+    {
+      "ref": "fmp-28-odd-number-factors",
+      "type": "mcq",
+      "stem_md": "Yusuf counts the factors of $1$ to $30$. He notices that a few numbers have an **odd** number of factors. Which statement describes those numbers?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They are prime numbers."
+        },
+        {
+          "id": "b",
+          "text_md": "They are square numbers."
+        },
+        {
+          "id": "c",
+          "text_md": "They are even numbers."
+        },
+        {
+          "id": "d",
+          "text_md": "They are multiples of $3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Factors come in pairs $a \\times b = n$, which gives an even count, unless $a = b$. That happens only when $n = a^2$.\n\nFor example $16$: pairs $1 \\times 16$, $2 \\times 8$, $4 \\times 4$, giving $5$ factors. Primes have $2$ factors (even). So the numbers are the **square numbers** (**b**).",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["factors multiples primes", "factors", "multi-step", "generalising", "level-3"]
+    },
+    {
+      "ref": "fmp-29-count-factors-index",
+      "type": "numeric",
+      "stem_md": "How many factors does $2^3 \\times 3^2$ have?",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "A factor is $2^p \\times 3^q$ with $p = 0, 1, 2$ or $3$ (four choices) and $q = 0, 1$ or $2$ (three choices).\n\nNumber of factors $= 4 \\times 3 = $ **$12$**.\n\nCheck: $2^3 \\times 3^2 = 72$, with factors $1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["factors multiples primes", "factors", "index notation", "reasoning", "level-3"]
+    },
+    {
+      "ref": "fmp-30-counterexample",
+      "type": "mcq",
+      "stem_md": "Kareem says: \"Every odd number greater than $1$ is prime.\" Which number shows he is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$13$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A counterexample must be odd **and** not prime. $9 = 3 \\times 3$ is odd and composite, so **$9$** shows he is wrong.\n\n$3$ and $13$ are odd and prime, so they agree with him. $2$ is not odd.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "primes", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-31-pf-1000",
+      "type": "exact",
+      "stem_md": "Write $1000$ as a product of prime factors. Use index notation.",
+      "answer_key": {
+        "accepted": ["2^3*5^3", "2^3x5^3"]
+      },
+      "solution_md": "$1000 = 10 \\times 10 \\times 10 = (2 \\times 5)^3$.\n\nSo $1000 = 2^3 \\times 5^3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "factors multiples primes",
+        "prime factorisation",
+        "index notation",
+        "fluency",
+        "level-1"
+      ]
+    },
+    {
+      "ref": "fmp-32-distinct-primes-210",
+      "type": "exact",
+      "stem_md": "List the different prime factors of $210$, smallest first, separated by commas.",
+      "answer_key": {
+        "accepted": ["2, 3, 5, 7"]
+      },
+      "solution_md": "$210 = 2 \\times 105 = 2 \\times 3 \\times 35 = 2 \\times 3 \\times 5 \\times 7$.\n\nThe prime factors are $2, 3, 5, 7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "prime factorisation", "fluency", "level-1"]
+    }
+  ],
+  "quiz": {
+    "title": "Factors, multiples and primes: practice",
+    "questions": [
+      {
+        "ref": "fmp-01-which-prime"
+      },
+      {
+        "ref": "fmp-02-count-factors-36"
+      },
+      {
+        "ref": "fmp-03-pf-60"
+      },
+      {
+        "ref": "fmp-08-hcf-48-180"
+      },
+      {
+        "ref": "fmp-09-lcm-15-20"
+      },
+      {
+        "ref": "fmp-10-pf-126"
+      },
+      {
+        "ref": "fmp-13-lights-20-25"
+      },
+      {
+        "ref": "fmp-14-gift-bags"
+      },
+      {
+        "ref": "fmp-18-not-factor"
+      },
+      {
+        "ref": "fmp-24-mistake-tree"
+      },
+      {
+        "ref": "fmp-27-why-one"
+      },
+      {
+        "ref": "fmp-30-counterexample"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Factors, multiples and primes: exam",
+    "time_limit_s": 1200,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "fmp-04-sum-primes-20-40"
+      },
+      {
+        "ref": "fmp-06-hcf-index"
+      },
+      {
+        "ref": "fmp-07-lcm-index"
+      },
+      {
+        "ref": "fmp-11-pf-495"
+      },
+      {
+        "ref": "fmp-15-tiles"
+      },
+      {
+        "ref": "fmp-16-buses-day"
+      },
+      {
+        "ref": "fmp-17-bread-falafel"
+      },
+      {
+        "ref": "fmp-19-missing-number"
+      },
+      {
+        "ref": "fmp-20-lcm-product"
+      },
+      {
+        "ref": "fmp-22-venn-lcm"
+      },
+      {
+        "ref": "fmp-25-mistake-hcf"
+      },
+      {
+        "ref": "fmp-28-odd-number-factors"
+      }
+    ]
+  }
+}
