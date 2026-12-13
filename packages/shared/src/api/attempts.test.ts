@@ -7,6 +7,7 @@ import {
   startAttemptRequest,
   submitAttemptRequest,
 } from './attempts.ts';
+import { MAX_WATCH_RANGES } from './coverage.ts';
 
 const ID = '50000000-0000-4000-8000-000000000001';
 const Q = '50000000-0000-4000-8000-000000000021';
@@ -50,9 +51,21 @@ describe('requests', () => {
   });
 
   it('save-progress takes whole seconds within 12 hours', () => {
-    const ok = { lesson_id: ID, watched_s: 10, position_s: 12 };
+    const ok = { lesson_id: ID, position_s: 12, ranges: [[0, 12]] };
     expect(saveProgressRequest.safeParse(ok).success).toBe(true);
-    for (const watched_s of [-1, 1.5, 43_201])
-      expect(saveProgressRequest.safeParse({ ...ok, watched_s }).success).toBe(false);
+    for (const position_s of [-1, 1.5, 43_201])
+      expect(saveProgressRequest.safeParse({ ...ok, position_s }).success).toBe(false);
+    for (const range of [
+      [-1, 2],
+      [0, 1.5],
+      [0, 43_201],
+      [5, 5],
+      [6, 5],
+      [1, 2, 3],
+    ])
+      expect(saveProgressRequest.safeParse({ ...ok, ranges: [range] }).success).toBe(false);
+    expect(saveProgressRequest.safeParse({ ...ok, watched_s: 10 }).success).toBe(false);
+    const many = Array.from({ length: MAX_WATCH_RANGES + 1 }, (_, i) => [2 * i, 2 * i + 1]);
+    expect(saveProgressRequest.safeParse({ ...ok, ranges: many }).success).toBe(false);
   });
 });

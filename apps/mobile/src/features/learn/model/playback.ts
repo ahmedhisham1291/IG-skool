@@ -4,7 +4,7 @@
 /** Ask for new tokens this long before they stop working. */
 export const TOKEN_REFRESH_MARGIN_MS = 10 * 60_000;
 /** The username moves to a new spot this often. */
-export const WATERMARK_MOVE_MS = 20_000;
+export const WATERMARK_MOVE_MS = 10_000;
 /** Speeds the player offers, in the order a tap cycles through them. save-progress accepts
  * watched time up to twice real time, so 2 is the fastest. */
 export const SPEEDS = [1, 1.25, 1.5, 2, 0.75] as const;

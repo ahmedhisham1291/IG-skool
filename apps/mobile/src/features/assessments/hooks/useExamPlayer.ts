@@ -1,16 +1,24 @@
 // One exam attempt: the server-clock countdown, answers kept on the phone, and one submission,
 // by the kid or by itself at the deadline. Mount once per attempt (keyed by its id).
-import { isAppError } from '@ig-skool/shared';
+// The submission is queued on the phone before it is sent and sent with retries until the server
+// confirms it (docs/adr/0031); a queued one found on opening is sent again at once.
+import type { AppError } from '@ig-skool/shared';
 import { router } from 'expo-router';
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { logger } from '@/lib/logger';
+import { sleep } from '@/lib/retry';
 import { forgetSavedExam, saveExam } from '../api/savedExam';
+import { queuedSubmit, queueSubmit } from '../api/submitOutbox';
 import { applyKey, type KeypadKey } from '../model/keypad';
 import { EMPTY_EXAM, examReducer, submissionOf, toSaved, type SavedExam } from '../model/exam';
 import { assessmentRoutes } from '../model/routes';
+import { autoSubmitDelayMs, SUBMIT_RETRY, type QueuedSubmit } from '../model/submit';
 import type { Draft } from '../model/answers';
 import { useCountdown } from './useCountdown';
-import { useSubmitAttempt, type StartedAttempt } from './useAttempts';
+import { useDeliverSubmit, type StartedAttempt } from './useAttempts';
+
+/** How long to wait while another delivery of the same attempt runs, before trying again. */
+const BUSY_WAIT_MS = 1_000;
 
 export type SubmitPhase = 'running' | 'submitting' | 'timeUp' | 'failed';
 export type ExamSheet = 'none' | 'navigator' | 'confirm';
@@ -25,7 +33,8 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
   const [phase, setPhase] = useState<SubmitPhase>('running');
   const [sheet, setSheet] = useState<ExamSheet>('none');
   const [keyboard, setKeyboard] = useState(false);
-  const submit = useSubmitAttempt();
+  const [failure, setFailure] = useState<AppError | null>(null);
+  const deliver = useDeliverSubmit();
   const sending = useRef(false);
 
   useEffect(() => {
@@ -39,28 +48,60 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
   const leftMs = useCountdown(deadlineAt, data.clock);
   const totalMs = Math.max(0, Date.parse(deadlineAt) - Date.parse(attempt.started_at));
 
-  const send = (byTimer: boolean) => {
+  const deliverQueued = async (queued: QueuedSubmit, delayMs: number) => {
+    if (delayMs > 0) await sleep(delayMs);
+    let result = await deliver(queued, SUBMIT_RETRY);
+    while (result.status === 'busy') {
+      await sleep(BUSY_WAIT_MS);
+      result = await deliver(queued, SUBMIT_RETRY);
+    }
+    if (result.status === 'done') {
+      void forgetSavedExam(attemptId).catch(() => undefined);
+      router.replace(assessmentRoutes.results(attemptId));
+      return;
+    }
+    sending.current = false;
+    setFailure(result.error);
+    setPhase('failed');
+  };
+
+  /** Starts a send unless one is running; the screen shows the saving state at once. */
+  const begin = (byTimer: boolean, queued: () => Promise<QueuedSubmit>, delayMs: number) => {
     if (sending.current) return;
     sending.current = true;
     setSheet('none');
+    setFailure(null);
     setPhase(byTimer ? 'timeUp' : 'submitting');
-    const done = () => {
-      void forgetSavedExam(attemptId).catch(() => undefined);
-      router.replace(assessmentRoutes.results(attemptId));
-    };
-    submit.mutate(
-      { attemptId, answers: submissionOf(questions, state) },
-      {
-        onSuccess: done,
-        onError: (error) => {
-          // Already closed on the server (an earlier send, or its deadline): show the result.
-          if (isAppError(error) && error.code === 'conflict') return done();
-          sending.current = false;
-          setPhase('failed');
-        },
-      },
-    );
+    void queued().then((q) => deliverQueued(q, delayMs));
   };
+
+  const send = (byTimer: boolean) =>
+    begin(
+      byTimer,
+      async () => {
+        const queued: QueuedSubmit = {
+          v: 1,
+          attempt_id: attemptId,
+          answers: submissionOf(questions, state),
+          queued_at: new Date().toISOString(),
+        };
+        await queueSubmit(queued).catch(() =>
+          logger.error('Exam submission not queued', { where: 'queueSubmit' }),
+        );
+        return queued;
+      },
+      byTimer ? autoSubmitDelayMs() : 0,
+    );
+
+  // A submission queued before the app closed is sent again as soon as the exam opens.
+  const checkedQueue = useRef(false);
+  useEffect(() => {
+    if (checkedQueue.current) return;
+    checkedQueue.current = true;
+    void queuedSubmit(attemptId).then((queued) => {
+      if (queued) begin(false, () => Promise.resolve(queued), 0);
+    });
+  });
 
   const timeIsUp = attempt.deadline_at !== null && leftMs <= 0;
   useEffect(() => {
@@ -85,7 +126,7 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
     leftMs,
     totalMs,
     phase,
-    submitError: phase === 'failed' ? submit.error : null,
+    submitError: phase === 'failed' ? failure : null,
     sheet,
     setSheet,
     keyboard,

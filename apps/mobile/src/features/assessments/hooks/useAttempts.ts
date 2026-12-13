@@ -1,14 +1,17 @@
 // TanStack Query hooks over the attempts API.
-import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
+import { type QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { AnswerInput } from '@ig-skool/shared';
 import { resultsChanged } from '@/lib/resultsChanged';
-import { answerQuestion, getAttemptReview, startAttempt, submitAttempt } from '../api/attempts';
+import { backoffMs } from '@/lib/retry';
+import { answerQuestion, getAttemptReview, startAttempt } from '../api/attempts';
+import { deliverSubmit, type DeliverOptions, type Delivery } from '../api/deliverSubmit';
 import { fetchExamIntro } from '../api/examIntro';
 import { assessmentKeys } from '../api/keys';
 import { loadSavedExam } from '../api/savedExam';
 import { deviceTime, syncClock, type ServerClock } from '../model/clock';
 import { introAction, type IntroAction } from '../model/intro';
-import type { ExamIntro, StartAttemptResponse, SubmittedAnswerInput } from '../model/types';
+import { ANSWER_RETRY, isRetryable, type QueuedSubmit } from '../model/submit';
+import type { ExamIntro, StartAttemptResponse } from '../model/types';
 
 /** An attempt as start-attempt returned it, with the server clock synced on arrival. */
 export interface StartedAttempt extends StartAttemptResponse {
@@ -36,14 +39,21 @@ export function useStartAttempt(assessmentId: string, enabled = true) {
   });
 }
 
-/** Refreshes this feature's queries and every feature that shows the kid's results. */
-function refreshAfterSubmit(queryClient: QueryClient): Promise<unknown> {
+/**
+ * Refreshes this feature's queries and every feature that shows the kid's results. The start
+ * query is left alone: refetching it would open a new exam attempt.
+ */
+export function refreshAfterSubmit(queryClient: QueryClient): Promise<unknown> {
   return Promise.all([
-    queryClient.invalidateQueries({ queryKey: assessmentKeys.all }),
+    queryClient.invalidateQueries({
+      queryKey: assessmentKeys.all,
+      predicate: (q) => q.queryKey[1] !== 'start',
+    }),
     resultsChanged(queryClient),
   ]);
 }
 
+/** A quiz answer; sending it again returns the same result, so a lost answer is tried again. */
 export function useAnswerQuestion(attemptId: string | undefined) {
   const queryClient = useQueryClient();
   return useMutation({
@@ -51,6 +61,8 @@ export function useAnswerQuestion(attemptId: string | undefined) {
       if (!attemptId) throw new Error('no attempt');
       return answerQuestion(attemptId, v.questionId, v.answer);
     },
+    retry: (failures, error) => failures < ANSWER_RETRY.maxTries - 1 && isRetryable(error),
+    retryDelay: (failures) => backoffMs(failures + 1, ANSWER_RETRY),
     // The last quiz answer closes the attempt on the server. Not awaited: the feedback shows at once.
     onSuccess: (r) => {
       if (r.attempt.status !== 'in_progress') void refreshAfterSubmit(queryClient);
@@ -58,13 +70,17 @@ export function useAnswerQuestion(attemptId: string | undefined) {
   });
 }
 
-export function useSubmitAttempt() {
+/**
+ * Sends a queued exam submission with retries, and refreshes what the assessments show once it is
+ * in. The start query is left alone: refetching it would open a new attempt.
+ */
+export function useDeliverSubmit() {
   const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (v: { attemptId: string; answers?: SubmittedAnswerInput[] }) =>
-      submitAttempt(v.attemptId, v.answers),
-    onSuccess: () => refreshAfterSubmit(queryClient),
-  });
+  return async (queued: QueuedSubmit, options: DeliverOptions): Promise<Delivery> => {
+    const result = await deliverSubmit(queued, options);
+    if (result.status === 'done') await refreshAfterSubmit(queryClient);
+    return result;
+  };
 }
 
 export function useAttemptReview(attemptId: string) {

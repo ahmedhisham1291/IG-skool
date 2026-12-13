@@ -21,6 +21,12 @@ describe('callFunction', () => {
     expect(mockInvoke).toHaveBeenCalledWith('kid-sign-out', { body: { device_id: 'x' } });
   });
 
+  it('passes a timeout when one is given', async () => {
+    mockInvoke.mockResolvedValue({ data: { data: { status: 'ok' } }, error: null });
+    await callFunction('submit-attempt', { a: 1 }, { parse, timeoutMs: 20_000 });
+    expect(mockInvoke).toHaveBeenCalledWith('submit-attempt', { body: { a: 1 }, timeout: 20_000 });
+  });
+
   it('turns `{ error }` into an AppError with its code', async () => {
     const response = new Response(
       JSON.stringify({ error: { code: 'code_expired', message: 'x' } }),

@@ -1,4 +1,4 @@
-// The kid's username floating over the video, moving to a new spot every 20 seconds, so a
+// The kid's username floating over the video, moving to a new spot every 10 seconds, so a
 // recording made with another camera still names its source. It ignores touches.
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';

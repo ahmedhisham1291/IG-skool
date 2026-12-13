@@ -11,7 +11,10 @@ import type {
   ProgressWrite,
   QuestionKey,
   StoredAnswer,
+  WatchOutcome,
+  WatchWrite,
 } from '../learning_ports.ts';
+import { addCapped, coveredSeconds, type WatchRange } from '@ig-skool/shared';
 import { IDS } from './fakes.ts';
 
 export const LEARN = {
@@ -133,6 +136,9 @@ export class FakeLearning implements LearningStore {
   attempts: Attempt[] = [];
   answers: StoredAnswer[] = [];
   progress = new Map<string, Progress>();
+  /** save_watch(): the stored coverage per `<kid>:<lesson>`, and how often it was called. */
+  coverage = new Map<string, WatchRange[]>();
+  saveWatchCalls = 0;
   notes = new Map<string, string>([
     [LEARN.lesson1, `Look:\n![A triangle](lesson-image:${LEARN.imgNote})\nDone.`],
     [LEARN.lesson2, 'Draft notes.'],
@@ -286,6 +292,43 @@ export class FakeLearning implements LearningStore {
     };
     this.progress.set(key, row);
     return Promise.resolve({ ...row });
+  }
+
+  saveWatch(w: WatchWrite): Promise<WatchOutcome> {
+    this.saveWatchCalls++;
+    if (!this.accessible.has(w.lesson_id)) return Promise.resolve({ outcome: 'forbidden' });
+    const video = this.videos.get(w.lesson_id);
+    const duration = Math.ceil(video?.duration_s ?? 0);
+    if (video?.status !== 'ready' || duration <= 0) return Promise.resolve({ outcome: 'no_video' });
+    const key = `${w.kid_id}:${w.lesson_id}`;
+    const old = this.progress.get(key);
+    const elapsedS = old
+      ? Math.max(0, (this.now().getTime() - Date.parse(old.updated_at)) / 1000)
+      : 0;
+    const incoming = w.ranges.map(
+      ([a, b]) => [Math.min(a, duration), Math.min(b, duration)] as const,
+    );
+    const ranges = addCapped(
+      this.coverage.get(key) ?? [],
+      incoming,
+      w.slack_s + Math.ceil(elapsedS * w.rate),
+    );
+    this.coverage.set(key, ranges);
+    const covered = coveredSeconds(ranges);
+    const row: Progress = {
+      kid_id: w.kid_id,
+      lesson_id: w.lesson_id,
+      watched_s: Math.max(old?.watched_s ?? 0, covered),
+      watched_pct: Math.max(
+        old?.watched_pct ?? 0,
+        Math.min(100, Math.floor((10_000 * covered) / duration) / 100),
+      ),
+      last_position_s: Math.min(Math.max(0, w.position_s), duration),
+      completed_at: old?.completed_at ?? null,
+      updated_at: this.now().toISOString(),
+    };
+    this.progress.set(key, row);
+    return Promise.resolve({ outcome: 'ok', progress: { ...row } });
   }
 
   getLessonNotes(lessonId: string) {

@@ -1,6 +1,6 @@
 # 0016 Lesson player: our own full screen, progress counted on the phone, locks from the server
 
-- Status: accepted
+- Status: accepted; the progress counting is replaced by [0031](0031-submissions-under-load-and-video-coverage.md)
 - Date: 2026-12-07
 - Work item: W08
 

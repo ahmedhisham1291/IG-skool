@@ -205,7 +205,7 @@ Deno.test(
     // The deadline is the server's: past it and its grace, a submission is stored as expired,
     // whatever time the phone believes it is.
     await sql(
-      `update public.attempts set deadline_at = now() - interval '1 minute' where id = '${attemptId}'`,
+      `update public.attempts set deadline_at = now() - interval '5 minutes' where id = '${attemptId}'`,
     );
     const late = await Promise.all(
       Array.from({ length: 3 }, () =>

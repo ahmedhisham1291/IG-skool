@@ -89,6 +89,26 @@ Deno.test('submit-attempt: counts until the grace period ends, then expires', as
   );
 });
 
+Deno.test('submit-attempt: the grace covers a queue and retries of a minute or more', () => {
+  assert.ok(EXAM_GRACE_S >= 60 && EXAM_GRACE_S <= 90, 'docs/adr/0031');
+});
+
+Deno.test(
+  'submit-attempt: a retry after a lost answer, inside the grace, returns the first result',
+  async () => {
+    const env = setup();
+    const { attempt } = await start(env, LEARN.exam1);
+    advance(env, 1200_000 + 30_000);
+    // The first send arrived, but the phone timed out before the answer came back.
+    const first = summary(await submit(env, attempt.id, ALL_RIGHT));
+    assert.equal(first.status, 'submitted');
+    advance(env, 40_000);
+    const retry = summary(await submit(env, attempt.id, ALL_RIGHT));
+    assert.deepEqual(retry, first, 'the retry, past the grace now, keeps the submitted grade');
+    assert.equal(env.learning.answers.length, ALL_RIGHT.length);
+  },
+);
+
 Deno.test(
   'submit-attempt: a repeated call returns the stored result and changes nothing',
   async () => {

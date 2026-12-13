@@ -59,7 +59,7 @@ function wrapper({ children }: { children: ReactNode }) {
 
 function answer(body: SaveProgressRequest) {
   return Promise.resolve({
-    watched_s: body.watched_s,
+    watched_s: body.ranges.reduce((n, [a, b]) => n + b - a, 0),
     watched_pct: 0,
     last_position_s: body.position_s,
     completed_at: null,
@@ -75,7 +75,6 @@ describe('useHeartbeat', () => {
       () =>
         useHeartbeat(player, {
           lessonId: sampleLesson.id,
-          savedWatchedS: 50,
           durationS: 520,
           enabled: true,
           save,
@@ -84,20 +83,20 @@ describe('useHeartbeat', () => {
     );
   }
 
-  it('saves every 10 seconds while playing, with the total from the saved time', async () => {
+  it('saves every 30 seconds while playing, with the parts watched', async () => {
     const player = new FakePlayer();
     player.currentTime = 100;
     const save = jest.fn(answer);
     await start(player, save);
-    await act(async () => player.play(25));
+    await act(async () => player.play(65));
     expect(save).toHaveBeenCalledTimes(2);
     expect(save.mock.calls[0]?.[0]).toEqual({
       lesson_id: sampleLesson.id,
-      watched_s: 59,
-      position_s: 109,
+      ranges: [[100, 129]],
+      position_s: 129,
     });
-    expect(save.mock.calls[1]?.[0]).toMatchObject({ watched_s: 69, position_s: 119 });
-    expect(HEARTBEAT_MS).toBe(10_000);
+    expect(save.mock.calls[1]?.[0]).toMatchObject({ ranges: [[100, 159]], position_s: 159 });
+    expect(HEARTBEAT_MS).toBe(30_000);
   });
 
   it('saves on pause and on exit, and not again when nothing changed', async () => {
@@ -107,13 +106,13 @@ describe('useHeartbeat', () => {
     await act(async () => player.play(4));
     await act(async () => player.pause());
     expect(save).toHaveBeenCalledTimes(1);
-    expect(save.mock.calls[0]?.[0]).toMatchObject({ watched_s: 54, position_s: 4 });
+    expect(save.mock.calls[0]?.[0]).toMatchObject({ ranges: [[0, 4]], position_s: 4 });
     await act(async () => jest.advanceTimersByTime(60_000));
     expect(save).toHaveBeenCalledTimes(1);
     await act(async () => player.play(3));
     await act(async () => hook.unmount());
     expect(save).toHaveBeenCalledTimes(2);
-    expect(save.mock.calls[1]?.[0]).toMatchObject({ watched_s: 57, position_s: 7 });
+    expect(save.mock.calls[1]?.[0]).toMatchObject({ ranges: [[0, 7]], position_s: 7 });
   });
 
   it('does not count a seek as watching', async () => {
@@ -126,7 +125,7 @@ describe('useHeartbeat', () => {
       player.emit('timeUpdate', { currentTime: 400 });
       player.pause();
     });
-    expect(save.mock.calls[0]?.[0]).toMatchObject({ watched_s: 52, position_s: 400 });
+    expect(save.mock.calls[0]?.[0]).toMatchObject({ ranges: [[0, 2]], position_s: 400 });
   });
 
   it('stays quiet while it has no source', async () => {
@@ -136,7 +135,6 @@ describe('useHeartbeat', () => {
       () =>
         useHeartbeat(player, {
           lessonId: sampleLesson.id,
-          savedWatchedS: 0,
           durationS: 520,
           enabled: false,
           save,

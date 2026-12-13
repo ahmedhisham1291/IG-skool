@@ -24,7 +24,6 @@ export interface LessonVideoProps {
   locked: boolean;
   durationS: number | null;
   lastPositionS: number;
-  savedWatchedS: number;
 }
 
 // expo-video is driven by setting properties on the player object.
@@ -91,7 +90,7 @@ function useTracks(player: VideoPlayer) {
 }
 
 export function LessonVideo(props: LessonVideoProps) {
-  const { lessonId, ready, locked, durationS, lastPositionS, savedWatchedS } = props;
+  const { lessonId, ready, locked, durationS, lastPositionS } = props;
   const words = strings.learn.video;
   const playback = usePlayback(lessonId, ready && !locked);
   const watermark = playback.data?.watermark ?? '';
@@ -107,7 +106,7 @@ export function LessonVideo(props: LessonVideoProps) {
   const captions = useTracks(player);
   const [speed, setSpeed] = useState(1);
   const [full, setFull] = useState(false);
-  useHeartbeat(player, { lessonId, savedWatchedS, durationS, enabled: hasSource });
+  useHeartbeat(player, { lessonId, durationS, enabled: hasSource });
 
   if (locked) return <Framed message={<VideoMessage icon={Lock} message={words.locked} />} />;
   if (!ready) return <Framed message={<VideoMessage icon={Clock} message={words.noVideo} />} />;

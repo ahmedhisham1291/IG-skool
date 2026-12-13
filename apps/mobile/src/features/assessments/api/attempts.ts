@@ -17,6 +17,7 @@ import {
 } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { callFunction } from '@/lib/functions';
+import { ANSWER_TIMEOUT_MS, SUBMIT_TIMEOUT_MS } from '../model/submit';
 import type { SubmittedAnswerInput } from '../model/types';
 
 function parser<S extends z.ZodType>(schema: S, name: string) {
@@ -48,10 +49,14 @@ export function answerQuestion(
   });
   return callFunction('answer-question', body, {
     parse: parser(answerQuestionResponse, 'answer-question'),
+    timeoutMs: ANSWER_TIMEOUT_MS,
   });
 }
 
-/** Sends every exam answer at once (or closes a quiz early when `answers` is left out). */
+/**
+ * Sends every exam answer at once (or closes a quiz early when `answers` is left out). Safe to
+ * repeat: a closed attempt answers with its stored result.
+ */
 export async function submitAttempt(
   attemptId: string,
   answers?: SubmittedAnswerInput[],
@@ -62,6 +67,7 @@ export async function submitAttempt(
   });
   const result = await callFunction('submit-attempt', body, {
     parse: parser(submitAttemptResponse, 'submit-attempt'),
+    timeoutMs: SUBMIT_TIMEOUT_MS,
   });
   return result.attempt;
 }
