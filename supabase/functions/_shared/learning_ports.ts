@@ -124,8 +124,17 @@ export interface LearningStore {
   /** Null when another open attempt exists (the one-open-attempt index refused it). */
   insertAttempt(row: NewAttempt): Promise<Attempt | null>;
   listAnswers(attemptId: string): Promise<StoredAnswer[]>;
-  /** Inserts answers; an answer already stored for the question is kept as it is. */
-  insertAnswers(rows: StoredAnswer[]): Promise<void>;
+  /**
+   * record_answers() in SQL, one round trip under the attempt's row lock: stores the answers only
+   * while the attempt is open (an answer already stored for the question is kept), then runs
+   * scoreAttempt() with `close` and `unmarkable`. A closed attempt is returned unchanged.
+   */
+  recordAnswers(
+    id: string,
+    rows: StoredAnswer[],
+    close: { status: 'submitted' | 'expired'; at: string | null } | null,
+    unmarkable?: string[],
+  ): Promise<Attempt>;
   /**
    * score_attempt() in SQL: rescores an open attempt and, with `close`, closes it. With the start
    * set recorded, only questions the kid could answer count; `unmarkable` ones count in neither.

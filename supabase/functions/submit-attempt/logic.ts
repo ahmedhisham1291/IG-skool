@@ -93,9 +93,11 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
 
     const status = withinTime(attempt, now) ? 'submitted' : 'expired';
     const { rows, unmarkable } = await markAll(ctx, attempt.id, byId, kept, now);
-    await learning.insertAnswers(rows);
-    const closed = await learning.scoreAttempt(
+    // One call under the attempt's lock: if another submission closed it since it was read,
+    // these answers are not stored and the closed result comes back unchanged (adr 0050).
+    const closed = await learning.recordAnswers(
       attempt.id,
+      rows,
       { status, at: now.toISOString() },
       unmarkable,
     );

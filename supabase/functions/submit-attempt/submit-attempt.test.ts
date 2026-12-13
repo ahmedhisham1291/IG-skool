@@ -218,3 +218,22 @@ Deno.test("submit-attempt: another kid's attempt and unknown ids answer not_foun
   }
   assert.equal(env.learning.attempts[0]?.status, 'in_progress');
 });
+
+Deno.test(
+  'submit-attempt: a second submission at the same moment stores nothing after the close',
+  async () => {
+    const env = setup();
+    const { attempt } = await start(env, LEARN.exam1);
+    // The second call reads the attempt as open, then the first one closes it before the second
+    // stores its answers.
+    env.learning.beforeStore = () => submit(env, attempt.id, [ALL_RIGHT[0]!]);
+    const late = summary(await submit(env, attempt.id, ALL_RIGHT.slice(1)));
+    assert.equal(late.status, 'submitted');
+    assert.equal(late.score, 1, 'the result of the first call, unchanged');
+    assert.deepEqual(
+      env.learning.answers.map((a) => a.question_id),
+      [LEARN.qMcq],
+      'no answer is stored after the attempt was closed',
+    );
+  },
+);

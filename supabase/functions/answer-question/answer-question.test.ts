@@ -148,3 +148,17 @@ Deno.test('answer-question: a broken quiz key fails the answer and is logged saf
     },
   ]);
 });
+
+Deno.test(
+  'answer-question: an answer that arrives as the quiz closes is refused, not stored',
+  async () => {
+    const env = setup();
+    const { attempt } = await start(env, LEARN.quiz1);
+    // The answer is read against the open quiz; the quiz is handed in before it is stored.
+    env.learning.beforeStore = () => submit(env, attempt.id);
+    const res = await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
+    assert.equal(res.status, 409);
+    assert.equal(env.learning.answers.length, 0, 'no answer is stored after the quiz was closed');
+    assert.equal(env.learning.attempts[0]?.status, 'submitted');
+  },
+);

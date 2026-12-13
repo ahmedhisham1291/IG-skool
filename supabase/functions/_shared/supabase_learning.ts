@@ -211,14 +211,22 @@ export class SupabaseLearningStore implements LearningStore {
     }));
   }
 
-  async insertAnswers(rows: StoredAnswer[]): Promise<void> {
-    if (rows.length === 0) return;
-    check(
-      await this.db
-        .from('attempt_answers')
-        .upsert(rows, { onConflict: 'attempt_id,question_id', ignoreDuplicates: true }),
-      'attempt_answers.insert',
-    );
+  async recordAnswers(
+    id: string,
+    rows: StoredAnswer[],
+    close: { status: 'submitted' | 'expired'; at: string | null } | null,
+    unmarkable: string[] = [],
+  ): Promise<Attempt> {
+    const res = await this.db.rpc('record_answers', {
+      p_attempt: id,
+      p_answers: rows,
+      p_close: close?.status ?? null,
+      p_at: close?.at ?? null,
+      p_void: unmarkable,
+    });
+    const row = check(res, 'record_answers') as Record<string, unknown> | null;
+    if (!row?.id) throw new Error('record_answers: no such attempt');
+    return toAttempt(row);
   }
 
   async scoreAttempt(
