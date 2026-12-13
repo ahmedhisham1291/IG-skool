@@ -185,3 +185,19 @@ Deno.test(
     assert.match(after.raw, /\$2\+2=4\$/);
   },
 );
+
+Deno.test('exam solutions: full marks after a question was removed opens them', async () => {
+  const env = setup();
+  const { attempt } = await start(env, LEARN.exam1);
+  const links = env.learning.links.get(LEARN.exam1) ?? [];
+  env.learning.links.set(
+    LEARN.exam1,
+    links.filter((l) => l.question_id !== LEARN.qExact),
+  );
+  await submit(env, attempt.id, FULL);
+  const { data } = await review(env, KID1, attempt.id);
+  assert.equal(data.attempt.score, 3);
+  assert.equal(data.attempt.max_score, 3);
+  assert.equal(data.solutions_open, true);
+  assert.equal(data.attempts_left, 1);
+});

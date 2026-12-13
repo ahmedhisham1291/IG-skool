@@ -129,3 +129,22 @@ Deno.test("answer-question: another kid's attempt and unknown ids answer not_fou
   }
   assert.equal(env.learning.answers.length, 0);
 });
+
+Deno.test('answer-question: a broken quiz key fails the answer and is logged safely', async () => {
+  const env = setup();
+  const { attempt } = await start(env, LEARN.quiz1);
+  env.learning.keys.set(LEARN.qMcq, {
+    question_id: LEARN.qMcq,
+    answer_key: { broken: true },
+    solution_md: '',
+  });
+  const res = await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
+  assert.equal(res.status, 500);
+  assert.equal(res.body.error?.code, 'internal');
+  assert.deepEqual(env.errors, [
+    {
+      event: 'answer-question.failed',
+      data: { name: 'MarkingError', where: 'unknown', role: 'kid' },
+    },
+  ]);
+});

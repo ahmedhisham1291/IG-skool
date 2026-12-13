@@ -49,6 +49,7 @@ async function openOrNew(
     started_at: now.toISOString(),
     deadline_at: deadline,
     max_score: questions.reduce((sum, q) => sum + q.marks, 0),
+    question_ids: questions.map((q) => q.question_id),
   });
   if (created) return { attempt: created, resumed: false };
   // A call at the same moment opened one first: return that one.

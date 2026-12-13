@@ -1103,6 +1103,7 @@ CREATE TABLE IF NOT EXISTS "public"."attempts" (
     "submitted_at" timestamp with time zone,
     "score" numeric(8,2),
     "max_score" numeric(8,2),
+    "question_ids" "uuid"[],
     CONSTRAINT "attempts_max_score_check" CHECK (("max_score" >= (0)::numeric)),
     CONSTRAINT "attempts_score_check" CHECK (("score" >= (0)::numeric)),
     CONSTRAINT "attempts_score_le_max" CHECK ((("score" IS NULL) OR ("max_score" IS NULL) OR ("score" <= "max_score")))
@@ -1110,6 +1111,10 @@ CREATE TABLE IF NOT EXISTS "public"."attempts" (
 
 
 ALTER TABLE "public"."attempts" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."attempts"."question_ids" IS 'The questions of the assessment when the attempt started (start-attempt); null for attempts started before adr 0047.';
+
 
 
 CREATE TABLE IF NOT EXISTS "public"."lesson_progress" (
@@ -1433,12 +1438,25 @@ CREATE OR REPLACE FUNCTION "public"."exam_key_revealed"("p_exam" "uuid", "p_ques
   select exists (
     select 1
     from public.assessment_questions mine
-    join public.assessment_questions other
-      on other.question_id = mine.question_id and other.assessment_id <> mine.assessment_id
-    join public.assessments a on a.id = other.assessment_id and a.kind = 'exam'
-    join public.attempts t on t.assessment_id = a.id and t.status in ('submitted', 'expired')
     where mine.assessment_id = p_exam
       and (p_question is null or mine.question_id = p_question)
+      and (
+        exists (
+          select 1
+          from public.assessment_questions other
+          join public.assessments a on a.id = other.assessment_id and a.kind = 'exam'
+          join public.attempts t on t.assessment_id = a.id and t.status in ('submitted', 'expired')
+          where other.question_id = mine.question_id and other.assessment_id <> p_exam
+        )
+        or exists (
+          select 1
+          from public.attempt_answers aa
+          join public.attempts t on t.id = aa.attempt_id and t.assessment_id <> p_exam
+          join public.assessments a on a.id = t.assessment_id
+          where aa.question_id = mine.question_id
+            and (a.kind = 'quiz' or t.status in ('submitted', 'expired'))
+        )
+      )
   );
 $$;
 
@@ -2881,12 +2899,15 @@ $$;
 ALTER FUNCTION "public"."save_watch"("p_kid" "uuid", "p_lesson" "uuid", "p_ranges" "jsonb", "p_position_s" integer, "p_rate" numeric, "p_slack_s" integer) OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."score_attempt"("p_attempt" "uuid", "p_close" "public"."attempt_status" DEFAULT NULL::"public"."attempt_status", "p_at" timestamp with time zone DEFAULT NULL::timestamp with time zone) RETURNS "public"."attempts"
+CREATE OR REPLACE FUNCTION "public"."score_attempt"("p_attempt" "uuid", "p_close" "public"."attempt_status" DEFAULT NULL::"public"."attempt_status", "p_at" timestamp with time zone DEFAULT NULL::timestamp with time zone, "p_void" "uuid"[] DEFAULT NULL::"uuid"[]) RETURNS "public"."attempts"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   r public.attempts;
+  v_void uuid[] := coalesce(p_void, '{}');
+  v_max numeric;
+  v_score numeric;
 begin
   if p_close = 'in_progress' then
     raise exception 'p_close must be submitted or expired' using errcode = '22023';
@@ -2895,12 +2916,32 @@ begin
   if not found or r.status <> 'in_progress' then
     return r;
   end if;
+  if r.question_ids is null then
+    v_max := r.max_score;
+    select coalesce(sum(aa.marks_awarded), 0) into v_score
+    from public.attempt_answers aa where aa.attempt_id = p_attempt;
+  else
+    select coalesce(sum(aq.marks), 0) into v_max
+    from public.assessment_questions aq
+    where aq.assessment_id = r.assessment_id
+      and not (aq.question_id = any(v_void))
+      and (
+        aq.question_id = any(r.question_ids)
+        or exists (
+          select 1 from public.attempt_answers aa
+          where aa.attempt_id = p_attempt and aa.question_id = aq.question_id
+        )
+      );
+    select coalesce(sum(aa.marks_awarded), 0) into v_score
+    from public.attempt_answers aa
+    join public.assessment_questions aq
+      on aq.assessment_id = r.assessment_id and aq.question_id = aa.question_id
+    where aa.attempt_id = p_attempt and not (aa.question_id = any(v_void));
+  end if;
   update public.attempts a
   set
-    score = least(
-      (select coalesce(sum(aa.marks_awarded), 0) from public.attempt_answers aa where aa.attempt_id = p_attempt),
-      coalesce(a.max_score, 'infinity'::numeric)
-    ),
+    max_score = v_max,
+    score = least(v_score, coalesce(v_max, 'infinity'::numeric)),
     status = coalesce(p_close, a.status),
     submitted_at = case when p_close is null then a.submitted_at else p_at end
   where a.id = p_attempt
@@ -2910,7 +2951,7 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."score_attempt"("p_attempt" "uuid", "p_close" "public"."attempt_status", "p_at" timestamp with time zone) OWNER TO "postgres";
+ALTER FUNCTION "public"."score_attempt"("p_attempt" "uuid", "p_close" "public"."attempt_status", "p_at" timestamp with time zone, "p_void" "uuid"[]) OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."second_step_locked"("p_user" "uuid", "p_method" "text") RETURNS boolean
@@ -5858,8 +5899,8 @@ GRANT ALL ON FUNCTION "public"."save_watch"("p_kid" "uuid", "p_lesson" "uuid", "
 
 
 
-REVOKE ALL ON FUNCTION "public"."score_attempt"("p_attempt" "uuid", "p_close" "public"."attempt_status", "p_at" timestamp with time zone) FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."score_attempt"("p_attempt" "uuid", "p_close" "public"."attempt_status", "p_at" timestamp with time zone) TO "service_role";
+REVOKE ALL ON FUNCTION "public"."score_attempt"("p_attempt" "uuid", "p_close" "public"."attempt_status", "p_at" timestamp with time zone, "p_void" "uuid"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."score_attempt"("p_attempt" "uuid", "p_close" "public"."attempt_status", "p_at" timestamp with time zone, "p_void" "uuid"[]) TO "service_role";
 
 
 

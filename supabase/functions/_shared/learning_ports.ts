@@ -45,6 +45,12 @@ export interface Attempt {
   max_score: number | null;
 }
 
+/** A new attempt, with the questions it starts with (attempts.question_ids, adr 0047). */
+export type NewAttempt = Pick<
+  Attempt,
+  'assessment_id' | 'kid_id' | 'started_at' | 'deadline_at' | 'max_score'
+> & { question_ids: string[] };
+
 export interface StoredAnswer {
   attempt_id: string;
   question_id: string;
@@ -116,16 +122,18 @@ export interface LearningStore {
   listAttempts(assessmentId: string, kidId: string): Promise<Attempt[]>;
   hasSubmittedAttempt(assessmentId: string, kidId: string): Promise<boolean>;
   /** Null when another open attempt exists (the one-open-attempt index refused it). */
-  insertAttempt(
-    row: Pick<Attempt, 'assessment_id' | 'kid_id' | 'started_at' | 'deadline_at' | 'max_score'>,
-  ): Promise<Attempt | null>;
+  insertAttempt(row: NewAttempt): Promise<Attempt | null>;
   listAnswers(attemptId: string): Promise<StoredAnswer[]>;
   /** Inserts answers; an answer already stored for the question is kept as it is. */
   insertAnswers(rows: StoredAnswer[]): Promise<void>;
-  /** score_attempt() in SQL: rescores an open attempt and, with `close`, closes it. */
+  /**
+   * score_attempt() in SQL: rescores an open attempt and, with `close`, closes it. With the start
+   * set recorded, only questions the kid could answer count; `unmarkable` ones count in neither.
+   */
   scoreAttempt(
     id: string,
     close: { status: 'submitted' | 'expired'; at: string | null } | null,
+    unmarkable?: string[],
   ): Promise<Attempt>;
 
   getVideo(lessonId: string): Promise<LessonVideo | null>;

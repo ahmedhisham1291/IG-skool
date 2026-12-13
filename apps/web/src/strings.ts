@@ -676,7 +676,7 @@ export const strings = {
         lessonTaken:
           'This lesson already has one of these. Edit that one, or choose another lesson.',
         keyRevealed:
-          'A question here is also in another exam that students have finished, so its answer may have been shown. Use a new question, or keep this exam as a draft.',
+          'Students may already have seen the answer to a question here: it was answered in a quiz, or it is or was in another exam they have finished. Use a new question, or keep this exam as a draft.',
       },
     },
     packs: {

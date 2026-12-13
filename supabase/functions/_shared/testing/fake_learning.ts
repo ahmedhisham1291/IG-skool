@@ -7,6 +7,7 @@ import type {
   Attempt,
   LearningStore,
   LessonVideo,
+  NewAttempt,
   Progress,
   ProgressWrite,
   QuestionKey,
@@ -134,6 +135,8 @@ export class FakeLearning implements LearningStore {
   ]);
   teaching = new Set<string>([`${IDS.teacher}:${IDS.kid1}`]);
   attempts: Attempt[] = [];
+  /** attempts.question_ids by attempt id; attempts pushed by a test have none (the old rule). */
+  startSets = new Map<string, string[]>();
   answers: StoredAnswer[] = [];
   progress = new Map<string, Progress>();
   /** save_watch(): the stored coverage per `<kid>:<lesson>`, and how often it was called. */
@@ -219,9 +222,7 @@ export class FakeLearning implements LearningStore {
       ),
     );
   }
-  insertAttempt(
-    row: Pick<Attempt, 'assessment_id' | 'kid_id' | 'started_at' | 'deadline_at' | 'max_score'>,
-  ) {
+  insertAttempt({ question_ids, ...row }: NewAttempt) {
     // Like the one-open-attempt index: checked and inserted in one step.
     const open = this.attempts.some(
       (x) =>
@@ -238,6 +239,7 @@ export class FakeLearning implements LearningStore {
       score: null,
     };
     this.attempts.push(a);
+    this.startSets.set(a.id, question_ids);
     return Promise.resolve({ ...a });
   }
   listAnswers(attemptId: string) {
@@ -254,13 +256,30 @@ export class FakeLearning implements LearningStore {
     }
     return Promise.resolve();
   }
-  scoreAttempt(id: string, close: { status: 'submitted' | 'expired'; at: string | null } | null) {
+  /** Mirrors score_attempt() in SQL (adr 0047). */
+  scoreAttempt(
+    id: string,
+    close: { status: 'submitted' | 'expired'; at: string | null } | null,
+    unmarkable: string[] = [],
+  ) {
     const a = this.attempts.find((x) => x.id === id);
     if (!a) return Promise.reject(new Error('score_attempt: no such attempt'));
     if (a.status === 'in_progress') {
-      const sum = this.answers
-        .filter((x) => x.attempt_id === id)
-        .reduce((s, x) => s + (x.marks_awarded ?? 0), 0);
+      const mine = this.answers.filter((x) => x.attempt_id === id);
+      const startSet = this.startSets.get(id);
+      let counted = mine;
+      if (startSet) {
+        const voided = new Set(unmarkable);
+        const answered = new Set(mine.map((x) => x.question_id));
+        const current = (this.links.get(a.assessment_id) ?? []).filter(
+          (l) =>
+            !voided.has(l.question_id) &&
+            (startSet.includes(l.question_id) || answered.has(l.question_id)),
+        );
+        a.max_score = current.reduce((s, l) => s + l.marks, 0);
+        counted = mine.filter((x) => current.some((l) => l.question_id === x.question_id));
+      }
+      const sum = counted.reduce((s, x) => s + (x.marks_awarded ?? 0), 0);
       a.score = Math.min(sum, a.max_score ?? Infinity);
       if (close) {
         a.status = close.status;

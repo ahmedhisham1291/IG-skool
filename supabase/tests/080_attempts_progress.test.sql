@@ -85,8 +85,8 @@ select is(
 
 -- Only the service role may call them.
 select ok(
-  not has_function_privilege('authenticated', 'public.score_attempt(uuid, public.attempt_status, timestamptz)', 'execute')
-  and not has_function_privilege('anon', 'public.score_attempt(uuid, public.attempt_status, timestamptz)', 'execute'),
+  not has_function_privilege('authenticated', 'public.score_attempt(uuid, public.attempt_status, timestamptz, uuid[])', 'execute')
+  and not has_function_privilege('anon', 'public.score_attempt(uuid, public.attempt_status, timestamptz, uuid[])', 'execute'),
   'signed-in and anonymous users cannot call score_attempt'
 );
 select ok(
@@ -95,7 +95,7 @@ select ok(
   'signed-in and anonymous users cannot call record_lesson_progress'
 );
 select ok(
-  has_function_privilege('service_role', 'public.score_attempt(uuid, public.attempt_status, timestamptz)', 'execute')
+  has_function_privilege('service_role', 'public.score_attempt(uuid, public.attempt_status, timestamptz, uuid[])', 'execute')
   and has_function_privilege('service_role', 'public.record_lesson_progress(uuid, uuid, integer, numeric, integer, timestamptz)', 'execute'),
   'the service role can call both'
 );

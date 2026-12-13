@@ -3,9 +3,10 @@
 // stored as expired (marked, but it counts for neither grade nor completion). A quiz is closed
 // with the answers it already has. A closed attempt answers with its stored result, so a
 // repeated call changes nothing. An answer to a question that is no longer in the exam is left
-// out.
+// out, and so is one whose key cannot be marked: score_attempt() counts neither in the score or
+// in max_score (adr 0047), and the unmarkable question is logged for staff to repair.
 import type { z } from 'zod';
-import { AppError } from '@ig-skool/shared';
+import { type AnswerInput, AppError, MarkingError } from '@ig-skool/shared';
 import {
   completeIfDone,
   markOne,
@@ -14,9 +15,11 @@ import {
   toSummary,
   withinTime,
 } from '../_shared/attempts.ts';
-import type { FunctionSpec } from '../_shared/handler.ts';
+import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
+import { safeFailure } from '../_shared/log_safe.ts';
 import type {
   Assessment,
+  AssessmentQuestion,
   Attempt,
   LearningStore,
   StoredAnswer,
@@ -32,6 +35,34 @@ async function completeLesson(
 ): Promise<void> {
   if (attempt.status === 'submitted' && assessment.kind === 'exam' && assessment.lesson_id)
     await completeIfDone(learning, attempt.kid_id, assessment.lesson_id, now);
+}
+
+/** Marks the answers; a question whose key the engine refuses is returned in `unmarkable`. */
+async function markAll(
+  ctx: Ctx,
+  attemptId: string,
+  byId: Map<string, AssessmentQuestion>,
+  answers: { question_id: string; answer: AnswerInput }[],
+  now: Date,
+): Promise<{ rows: StoredAnswer[]; unmarkable: string[] }> {
+  if (answers.length === 0) return { rows: [], unmarkable: [] };
+  const keys = await ctx.learning.getKeys(answers.map((a) => a.question_id));
+  const rows: StoredAnswer[] = [];
+  const unmarkable: string[] = [];
+  for (const a of answers) {
+    try {
+      const marked = markOne(byId.get(a.question_id)!, keys, a.answer);
+      rows.push(newAnswer(attemptId, a.question_id, a.answer, marked, now));
+    } catch (error) {
+      if (!(error instanceof MarkingError)) throw error;
+      unmarkable.push(a.question_id);
+      ctx.log.error('submit-attempt.unmarkable_question', {
+        question_id: a.question_id,
+        ...safeFailure(error),
+      });
+    }
+  }
+  return { rows, unmarkable };
 }
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
@@ -61,20 +92,13 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     const kept = answers.filter((a) => byId.has(a.question_id));
 
     const status = withinTime(attempt, now) ? 'submitted' : 'expired';
-    if (kept.length > 0) {
-      const keys = await learning.getKeys(kept.map((a) => a.question_id));
-      const rows: StoredAnswer[] = kept.map((a) =>
-        newAnswer(
-          attempt.id,
-          a.question_id,
-          a.answer,
-          markOne(byId.get(a.question_id)!, keys, a.answer),
-          now,
-        ),
-      );
-      await learning.insertAnswers(rows);
-    }
-    const closed = await learning.scoreAttempt(attempt.id, { status, at: now.toISOString() });
+    const { rows, unmarkable } = await markAll(ctx, attempt.id, byId, kept, now);
+    await learning.insertAnswers(rows);
+    const closed = await learning.scoreAttempt(
+      attempt.id,
+      { status, at: now.toISOString() },
+      unmarkable,
+    );
     await completeLesson(learning, closed, assessment, now);
     return { attempt: toSummary(closed, assessment) };
   },

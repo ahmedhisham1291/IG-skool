@@ -12,7 +12,7 @@ import { bearerToken } from './guard.ts';
 import type { NotifyStore } from './notify_ports.ts';
 import type { PushSender } from './push.ts';
 import { parseInput } from './validate.ts';
-import { safeFailure } from './log_safe.ts';
+import { isUnexpected, safeFailure } from './log_safe.ts';
 
 export interface ScheduledDeps {
   notify: NotifyStore;
@@ -60,7 +60,7 @@ export function createScheduledHandler<
       const input = parseInput(spec.input, await readJson(req));
       return json(200, { data: await spec.run(deps, input) });
     } catch (error) {
-      if (!(error instanceof AppError)) {
+      if (isUnexpected(error)) {
         (deps?.log ?? console).error(`${spec.name}.failed`, {
           ...safeFailure(error),
         });
