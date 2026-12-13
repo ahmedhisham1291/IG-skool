@@ -112,7 +112,7 @@ export const spec: PublicSpec<typeof input, z.infer<typeof output>> = {
     if (!(await store.useKidCode(match.code_id, match.kid_id))) throw invalid();
     let session;
     try {
-      session = await ctx.sessions.create(email);
+      session = await ctx.sessions.create(email, ctx.clientIp);
     } catch (error) {
       await store.restoreKidCode(match.code_id);
       throw error;

@@ -7,7 +7,7 @@ import {
   notifySetup,
   scheduledAbuseTests,
 } from '../_shared/testing/fake_notify.ts';
-import { spec } from './logic.ts';
+import { DEFAULT_MAX_PARENTS, EMAIL_PAUSE_MS, MAX_BATCH, spec } from './logic.ts';
 import { cairoClock, inReportWindow, weekEnding } from './week.ts';
 
 // Sunday 6 December 2026, 18:05 in Cairo (UTC+2 in winter).
@@ -139,6 +139,25 @@ Deno.test('weekly-report: max_parents limits a run and says there is more', asyn
   const second = await run(env, { max_parents: 1 });
   assert.equal(second.sent, 1);
   assert.equal((await run(env, { max_parents: 1 })).more, false);
+});
+
+Deno.test(
+  'weekly-report: the batch size comes from app_settings when the call names none',
+  async () => {
+    const env = notifySetup({ now: SUNDAY_EVENING });
+    env.notify.batchSize = 1;
+    const first = await run(env);
+    assert.equal(first.sent, 1);
+    assert.equal(first.more, true);
+    env.notify.batchSize = 0;
+    assert.equal((await run(env)).sent, 1, 'a batch is at least one parent');
+  },
+);
+
+Deno.test('weekly-report: a cron run every 5 minutes covers thousands of families', () => {
+  const runs = 3 * (60 / 5);
+  assert.ok(runs * DEFAULT_MAX_PARENTS >= 3_000);
+  assert.ok(MAX_BATCH * EMAIL_PAUSE_MS <= 100_000, 'a full batch fits the wall-clock limit');
 });
 
 Deno.test(

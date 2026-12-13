@@ -51,6 +51,19 @@ export function addressNetwork(address: string): string {
   return address;
 }
 
+/**
+ * The client's own address as the platform saw it, unchanged, for Auth's per-address limits
+ * (`sb-forwarded-for`, docs/SETUP.md); null when no header holds a valid one.
+ */
+export function clientIp(req: Request): string | null {
+  const raw =
+    req.headers.get('cf-connecting-ip') ??
+    (req.headers.get('x-forwarded-for') ?? '').split(',').pop() ??
+    '';
+  const value = raw.trim();
+  return normalizeAddress(value) ? value : null;
+}
+
 /** The address to count a request against; `unknown` when no header holds one. */
 export function clientAddress(req: Request): string {
   const cf = req.headers.get('cf-connecting-ip');

@@ -2334,6 +2334,17 @@ export type Database = {
           parent_id: string;
         }[];
       };
+      guard_call: {
+        Args: {
+          p_allow_weak: boolean;
+          p_key: string;
+          p_limits: Json;
+          p_roles: Database['public']['Enums']['app_role'][];
+          p_session: string;
+          p_user: string;
+        };
+        Returns: Json;
+      };
       hook_password_verification_attempt: { Args: { event: Json }; Returns: Json };
       housekeeping_if_due: { Args: Record<PropertyKey, never>; Returns: number };
       import_lesson_pack: { Args: { p_pack: Json; p_section_id: string }; Returns: string };
@@ -2507,6 +2518,7 @@ export type Database = {
           user_id: string;
         }[];
       };
+      prune_old_rows: { Args: Record<PropertyKey, never>; Returns: Json };
       prune_second_steps: { Args: Record<PropertyKey, never>; Returns: undefined };
       purge_auth_audit: { Args: { p_users: string[] }; Returns: number };
       raise_notification_event: { Args: { p_entity: string; p_kind: string }; Returns: undefined };
@@ -2607,6 +2619,10 @@ export type Database = {
           weekly_email: boolean;
         }[];
       };
+      setting_int: {
+        Args: { p_default: number; p_key: string; p_max: number; p_min: number };
+        Returns: number;
+      };
       storage_cleanup_batch: {
         Args: { p_limit?: number };
         Returns: {
@@ -2623,6 +2639,17 @@ export type Database = {
       unregister_push_token: { Args: { p_token: string }; Returns: boolean };
       use_kid_code: { Args: { p_code: string; p_kid: string }; Returns: boolean };
       use_totp_step: { Args: { p_step: number; p_user: string }; Returns: boolean };
+      weekly_kid_summary: {
+        Args: { p_kids: string[]; p_since: string; p_until: string };
+        Returns: {
+          avg_grade_pct: number;
+          exam_pcts_week: number[];
+          kid_id: string;
+          lessons_completed: number;
+          lessons_completed_week: number;
+          lessons_total: number;
+        }[];
+      };
       weekly_report_candidates: {
         Args: { p_limit?: number; p_week: string };
         Returns: {

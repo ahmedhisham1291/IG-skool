@@ -4,13 +4,15 @@
 import { safeFailure } from './log_safe.ts';
 import type { z } from 'zod';
 import { AppError } from '@ig-skool/shared';
-import { clientAddress } from './client_address.ts';
+import { clientAddress, clientIp } from './client_address.ts';
 import { CORS_HEADERS, type Deps, errorResponse, json, readJson } from './handler.ts';
 import { parseInput } from './validate.ts';
 
 export interface PublicCtx extends Deps {
   /** See client_address.ts. */
   clientAddress: string;
+  /** The raw client address, for Auth's per-address limits; null when unknown. */
+  clientIp: string | null;
 }
 
 export interface PublicSpec<S extends z.ZodType, O> {
@@ -30,7 +32,10 @@ export function createPublicHandler<S extends z.ZodType, O>(
       if (req.method !== 'POST') throw new AppError('bad_request', 'Use POST.');
       deps = getDeps();
       const input = parseInput(spec.input, await readJson(req));
-      const data = await spec.run({ ...deps, clientAddress: clientAddress(req) }, input);
+      const data = await spec.run(
+        { ...deps, clientAddress: clientAddress(req), clientIp: clientIp(req) },
+        input,
+      );
       return json(200, { data });
     } catch (error) {
       if (!(error instanceof AppError)) {

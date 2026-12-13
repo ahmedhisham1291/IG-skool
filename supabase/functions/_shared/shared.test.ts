@@ -3,7 +3,7 @@ import { FixedCodeSender, MockCodeSender, TwilioVerifySender } from './code_send
 import { generateKidCode, kidCodeHash, maskPhone, timingSafeEqual, toE164 } from './codes.ts';
 import { ResendSender } from './email.ts';
 import { parseEnv } from './env.ts';
-import { authorize, resolveCaller } from './guard.ts';
+import { type GuardRule, guardCall } from './guard.ts';
 import { IDS, KID1_SESSION, setup } from './testing/fakes.ts';
 
 const BASE_ENV = {
@@ -150,31 +150,71 @@ Deno.test('Resend: posts the message and fails on an error status', async () => 
   );
 });
 
+const anyRole = {
+  roles: ['admin', 'editor', 'teacher', 'parent', 'kid'] as const,
+  allowWeak: true,
+};
+function who(
+  world: ReturnType<typeof setup>['world'],
+  token: string | null,
+  rule: GuardRule = anyRole,
+) {
+  return guardCall(token, world.verifyToken, world, rule, 'fn:test', []);
+}
+
 Deno.test('guard: session strength follows strong_session()', async () => {
   const { world } = setup();
-  const strongAdult = await resolveCaller('parent1:aal2', world.verifyToken, world);
-  assert.equal(strongAdult.strong, true);
-  assert.equal((await resolveCaller('parent1:aal1', world.verifyToken, world)).strong, false);
-  assert.equal(
-    (await resolveCaller(`kid1:session:${KID1_SESSION}`, world.verifyToken, world)).strong,
-    true,
-  );
-  assert.equal((await resolveCaller('kid1:aal2', world.verifyToken, world)).strong, false);
-  assert.throws(() => authorize(strongAdult, { roles: ['admin'] }), { code: 'forbidden' });
-  const weak = await resolveCaller('parent1:aal1', world.verifyToken, world);
-  assert.throws(() => authorize(weak, { roles: ['parent'] }), { code: 'weak_session' });
+  assert.equal((await who(world, 'parent1:aal2')).strong, true);
+  assert.equal((await who(world, 'parent1:aal1')).strong, false);
+  assert.equal((await who(world, `kid1:session:${KID1_SESSION}`)).strong, true);
+  assert.equal((await who(world, 'kid1:aal2')).strong, false);
+  await assert.rejects(() => who(world, 'parent1:aal2', { roles: ['admin'] }), {
+    code: 'forbidden',
+  });
+  await assert.rejects(() => who(world, 'parent1:aal1', { roles: ['parent'] }), {
+    code: 'weak_session',
+  });
 });
+
+Deno.test(
+  'guard: one database call checks everything, and refused calls are not counted',
+  async () => {
+    const { world } = setup();
+    let calls = 0;
+    const counted = new Proxy(world, {
+      get(target, name, receiver) {
+        const value = Reflect.get(target, name, receiver);
+        if (typeof value !== 'function' || name === 'verifyToken') return value;
+        return (...args: unknown[]) => {
+          calls++;
+          return value.apply(target, args);
+        };
+      },
+    });
+    const limits = [
+      { max: 1, windowS: 60 },
+      { max: 5, windowS: 3600 },
+    ];
+    const run = (token: string, rule: GuardRule) =>
+      guardCall(token, world.verifyToken, counted, rule, 'fn:test', limits);
+    await run('parent1:aal2', { roles: ['parent'] });
+    assert.equal(calls, 1, 'profile, session, role and both windows in one call');
+    await assert.rejects(() => run('parent1:aal2', { roles: ['admin'] }), { code: 'forbidden' });
+    await assert.rejects(() => run('parent1:aal2', { roles: ['parent'] }), {
+      code: 'rate_limited',
+    });
+    assert.equal(
+      world.rateCounts.get(`fn:test:${IDS.parent1}:60`),
+      2,
+      'the forbidden call was not counted',
+    );
+  },
+);
 
 Deno.test('guard: no token, an unknown token and a deactivated user are refused', async () => {
   const { world } = setup();
-  await assert.rejects(() => resolveCaller(null, world.verifyToken, world), {
-    code: 'unauthenticated',
-  });
-  await assert.rejects(() => resolveCaller('nobody:aal2', world.verifyToken, world), {
-    code: 'unauthenticated',
-  });
+  await assert.rejects(() => who(world, null), { code: 'unauthenticated' });
+  await assert.rejects(() => who(world, 'nobody:aal2'), { code: 'unauthenticated' });
   world.profiles.get(IDS.parent1)!.deactivated_at = '2026-01-01T00:00:00Z';
-  await assert.rejects(() => resolveCaller('parent1:aal2', world.verifyToken, world), {
-    code: 'unauthenticated',
-  });
+  await assert.rejects(() => who(world, 'parent1:aal2'), { code: 'unauthenticated' });
 });

@@ -39,10 +39,26 @@ Deno.test('save-progress: stores the watched coverage, percentage and position',
   });
 });
 
-Deno.test('save-progress: one database call per save', async () => {
+Deno.test('save-progress: two database calls per save, the guard included', async () => {
   const env = setup();
+  const calls: string[] = [];
+  const count = <T extends object>(target: T, label: string): T =>
+    new Proxy(target, {
+      get(t, name, receiver) {
+        const value = Reflect.get(t, name, receiver);
+        if (typeof value !== 'function' || name === 'verifyToken') return value;
+        return (...args: unknown[]) => {
+          calls.push(`${label}.${String(name)}`);
+          return value.apply(t, args);
+        };
+      },
+    });
+  env.deps.store = count(env.world, 'store');
+  env.deps.learning = count(env.learning, 'learning');
   await save(env, 10);
-  assert.equal(env.learning.saveWatchCalls, 1);
+  // Before W36: getProfile, session_strength, check_rate_limit twice, can_access_lesson,
+  // lesson_videos, lesson_progress and record_lesson_progress: 8 round trips.
+  assert.deepEqual(calls, ['store.guard', 'learning.saveWatch']);
 });
 
 Deno.test('save-progress: never lowers progress, but the position may move back', async () => {

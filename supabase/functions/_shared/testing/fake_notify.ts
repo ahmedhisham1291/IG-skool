@@ -273,6 +273,11 @@ export class FakeNotify implements NotifyStore {
   kidWeek(kidIds: string[]) {
     return Promise.resolve(kidIds.flatMap((id) => (this.week.has(id) ? [this.week.get(id)!] : [])));
   }
+  /** app_settings `weekly_report.batch_size`; null: unset. */
+  batchSize: number | null = null;
+  weeklyBatchSize() {
+    return Promise.resolve(this.batchSize);
+  }
 }
 
 export interface NotifyEnv {

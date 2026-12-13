@@ -8,10 +8,10 @@ import type { ReviewAccountEnv } from './env.ts';
 import { clientAddress } from './client_address.ts';
 import type { StepStore } from './step_ports.ts';
 import { AppError, toErrorBody } from '@ig-skool/shared';
-import { authorize, bearerToken, type Caller, type GuardRule, resolveCaller } from './guard.ts';
+import { bearerToken, type Caller, type GuardRule, guardCall } from './guard.ts';
 import type { LearningStore } from './learning_ports.ts';
 import type { AuthAdmin, SessionMinter, Store, VerifyToken } from './ports.ts';
-import { enforceRateLimit, type Limit } from './rate_limit.ts';
+import type { Limit } from './rate_limit.ts';
 import { parseInput } from './validate.ts';
 import { safeFailure } from './log_safe.ts';
 
@@ -117,9 +117,14 @@ export function createHandler<S extends z.ZodType, O>(
     try {
       if (req.method !== 'POST') throw new AppError('bad_request', 'Use POST.');
       deps = getDeps();
-      caller = await resolveCaller(bearerToken(req), deps.verifyToken, deps.store);
-      authorize(caller, spec.guard);
-      await enforceRateLimit(deps.store, `fn:${spec.name}:${caller.id}`, spec.rateLimit);
+      caller = await guardCall(
+        bearerToken(req),
+        deps.verifyToken,
+        deps.store,
+        spec.guard,
+        `fn:${spec.name}`,
+        spec.rateLimit,
+      );
       const input = parseInput(spec.input, await readJson(req));
       const data = await spec.run({ ...deps, caller, clientAddress: clientAddress(req) }, input);
       return json(200, { data });

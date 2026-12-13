@@ -65,6 +65,11 @@ export interface FunctionsEnv {
   supabaseUrl: string;
   anonKey: string;
   serviceRoleKey: string;
+  /**
+   * SUPABASE_SECRET_KEY, a secret API key (sb_secret_...): kid sign-ins then pass the kid's
+   * address to Auth. Null while missing or not a secret key.
+   */
+  authForwardingKey: string | null;
   /** Null while any Twilio variable is missing: WhatsApp codes are then not offered. */
   twilio: TwilioEnv | null;
   /** Null while the Resend key or sender is missing: emails are then not sent. */
@@ -141,6 +146,15 @@ function parseSecondStep(
   return { key, countryCodes, review, mockCode };
 }
 
+/** SUPABASE_SECRET_KEY when it is a secret API key; Auth refuses forwarding with any other key. */
+function forwardingKey(value: string | undefined, warnings: string[]): string | null {
+  const key = presentValue(value);
+  if (!key) return null;
+  if (key.startsWith('sb_secret_')) return key;
+  warnings.push('env.secret_key_not_a_secret_key');
+  return null;
+}
+
 /** Validates the variables. Throws with the names (never the values) of bad required ones. */
 export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv {
   const result = required.safeParse({
@@ -166,6 +180,7 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
     supabaseUrl: result.data.SUPABASE_URL,
     anonKey: result.data.SUPABASE_ANON_KEY,
     serviceRoleKey: result.data.SUPABASE_SERVICE_ROLE_KEY,
+    authForwardingKey: forwardingKey(raw.SUPABASE_SECRET_KEY, warnings),
     twilio,
     resend,
     turnstile: serviceConfig({ secretKey: raw.TURNSTILE_SECRET_KEY }),
