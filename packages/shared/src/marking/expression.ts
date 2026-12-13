@@ -4,6 +4,7 @@
 import { trimTrailingZeros } from './numbers.ts';
 import { MAX_ANSWER_LENGTH } from './schemas.ts';
 import { cleanMathText } from './text.ts';
+import { readTimesLetters } from './times-letter.ts';
 
 export type Expr =
   | { k: 'num'; v: string }
@@ -11,7 +12,8 @@ export type Expr =
   | { k: 'sum'; terms: Expr[] }
   | { k: 'prod'; neg: boolean; num: Expr[]; den: Expr[] }
   | { k: 'pow'; base: Expr; exp: Expr }
-  | { k: 'root'; index: Expr | null; arg: Expr };
+  | { k: 'root'; index: Expr | null; arg: Expr }
+  | { k: 'pm'; arg: Expr };
 
 /** A list of expressions joined by `=`, `,`, `:` or `;` (equations, coordinates, ratios). */
 export interface Statement {
@@ -31,6 +33,7 @@ const NUMBER_RE = /\d+(?:\.\d+)?|\.\d+/y;
 const COMMAND_RE = /\\([a-zA-Z]+)/y;
 const WORDS = ['sqrt', 'cbrt', 'pi'] as const;
 const SEPARATORS = new Set(['=', ',', ':', ';']);
+const TIMES: Token = { t: 'op', v: '*' };
 const COMMANDS: Record<string, Token> = {
   pi: { t: 'sym', v: 'π' },
   sqrt: { t: 'fn', v: 'sqrt' },
@@ -41,8 +44,15 @@ const COMMANDS: Record<string, Token> = {
 
 export class ExpressionError extends Error {}
 
-/** Splits cleaned text into tokens. `pi`, `sqrt` and `cbrt` are words; other letters are single symbols. */
+/**
+ * Splits cleaned text into tokens. `pi`, `sqrt` and `cbrt` are words; other letters are single
+ * symbols, except an `x` between two numeric factors, which is a times sign (times-letter.ts).
+ */
 export function tokenize(input: string): Token[] {
+  return readTimesLetters(scan(input), TIMES);
+}
+
+function scan(input: string): Token[] {
   const s = cleanMathText(input);
   const lower = s.toLowerCase();
   const out: Token[] = [];
@@ -76,7 +86,7 @@ export function tokenize(input: string): Token[] {
       else if (word === 'sqrt' || word === 'cbrt') out.push({ t: 'fn', v: word });
       else out.push({ t: 'sym', v: c });
       i += word ? word.length : 1;
-    } else if ('+-*/^()[]{}=,:;'.includes(c)) {
+    } else if ('+-±*/^()[]{}=,:;'.includes(c)) {
       const v = c === '{' ? '(' : c === '}' ? ')' : c;
       out.push({ t: 'op', v });
       i++;
@@ -126,10 +136,10 @@ class Parser {
   private expr(): Expr {
     this.enter();
     const terms = [this.term()];
-    for (let op = this.peekOp(); op === '+' || op === '-'; op = this.peekOp()) {
+    for (let op = this.peekOp(); op === '+' || op === '-' || op === '±'; op = this.peekOp()) {
       this.pos++;
       const term = this.term();
-      terms.push(op === '-' ? negate(term) : term);
+      terms.push(op === '-' ? negate(term) : op === '±' ? { k: 'pm', arg: term } : term);
     }
     this.depth--;
     return terms.length === 1 ? (terms[0] as Expr) : { k: 'sum', terms };
@@ -160,11 +170,12 @@ class Parser {
 
   private unary(): Expr {
     const op = this.peekOp();
-    if (op === '-' || op === '+') {
+    if (op === '-' || op === '+' || op === '±') {
       this.pos++;
       this.enter();
       const inner = this.unary();
       this.depth--;
+      if (op === '±') return { k: 'pm', arg: inner };
       return op === '-' ? negate(inner) : inner;
     }
     return this.power();

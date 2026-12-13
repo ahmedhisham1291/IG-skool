@@ -128,3 +128,18 @@ export const sampleLesson: LessonDetail = {
   lastPositionS: 192,
   completedAt: null,
 };
+
+/** The lesson behind the gallery's lab tab: its title and summary match the bundled lab. */
+export const sampleLabLesson: LessonDetail = {
+  ...sampleLesson,
+  title: 'Square roots and cube roots',
+  summary:
+    'Square and cube negative numbers, find square roots and cube roots, and estimate roots.',
+  notesMd: [
+    'A positive number has two square roots: $6^2 = 36$ and $(-6)^2 = 36$, so the square roots of 36 are $\\pm 6$.',
+    'Cubing keeps the sign, so every number has one cube root: $\\sqrt[3]{-8} = -2$.',
+  ].join('\n\n'),
+  labSlug: 'y8-1-3-square-cube-roots',
+  quiz: { id: sampleId(500), title: 'Roots quiz', timeLimitS: null, maxAttempts: null },
+  exam: { id: sampleId(501), title: 'Roots exam', timeLimitS: 1200, maxAttempts: 2 },
+};

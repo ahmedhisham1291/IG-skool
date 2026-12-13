@@ -11,7 +11,7 @@ import { PlayerToolbar } from '../components/PlayerToolbar';
 import { VideoFrame, VideoLoading, VideoMessage, VideoStill } from '../components/VideoFrame';
 import type { LessonDetail, LessonTab } from '../model/lesson';
 import { findLesson, findSection, type OutlineLesson } from '../model/outline';
-import { sampleId, sampleLesson, sampleOutline } from '../model/samples';
+import { sampleId, sampleLabLesson, sampleLesson, sampleOutline } from '../model/samples';
 import { LearnView } from './LearnScreen';
 import { LessonView } from './LessonScreen';
 import { SectionView } from './SectionScreen';
@@ -72,13 +72,14 @@ function lesson(
     files?: ReactNode;
     lab?: ReactNode;
     notePictures?: ImageUrlResponse;
+    context?: string;
   } = {},
 ) {
   return (
     <LessonView
       state={options.state ?? { status: 'ready', data: sampleLesson }}
       stats={options.stats === undefined ? stats(103) : options.stats}
-      context="Number"
+      context={options.context ?? 'Number'}
       video={options.video ?? <MockPlayer />}
       tab={tab}
       onTab={noop}
@@ -211,6 +212,8 @@ export const learnGallery: GalleryEntry[] = [
     group: g,
     render: () =>
       lesson('lab', {
+        state: { status: 'ready', data: sampleLabLesson },
+        context: 'Integers',
         lab: <Slot name="lessonLab" slug="y8-1-3-square-cube-roots" sample="ready" />,
       }),
   },
