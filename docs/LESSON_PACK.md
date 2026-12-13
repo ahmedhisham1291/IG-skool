@@ -47,15 +47,44 @@ question's own `marks` is used. A question may be in the quiz or in the exam, no
 quiz shows its solution after each try, which would give the exam's answer away (the database
 refuses it). A question in neither is only added to the bank.
 
+## Pictures
+
+A pack folder holds `pack.json` and, next to it, a `diagrams/` folder. The pictures in
+`diagrams/*.png` travel with `pack.json`: the notes link each one as
+`![description](diagrams/<file>.png)`, on a line of its own.
+
+| Rule        | Detail                                                                                                         |
+| ----------- | -------------------------------------------------------------------------------------------------------------- |
+| File name   | Lower-case letters, digits and hyphens, ending in `.png` (`.jpg` and `.webp` are taken too). No sub-folders.   |
+| File        | A real PNG, JPEG or WebP of up to 2 MB, of the type its name says; all the pictures of a pack up to 1.9 MB.    |
+| Description | 1 to 200 characters that describe the whole picture for someone who cannot see it.                            |
+| Count       | Up to 30 pictures in the notes.                                                                                |
+
+Diagrams are drawn as SVG and kept as the source. The bucket takes PNG, JPEG and WebP only, so
+each `diagrams/<name>.svg` has a `diagrams/<name>.png` drawn from it at twice the size on white:
+run `node tooling/diagrams/diagrams.mjs` after changing an SVG (it needs Playwright's Chromium; set
+`CHROMIUM_PATH` to use another one) and commit the PNG. CI (`--check`) fails when a PNG is older
+than its SVG or a notes link breaks a rule above.
+
 ## Importing
 
+In the web panel, Questions, Lesson packs: choose the section and the pack file. When the notes
+link pictures, the page lists them; choose the files from the pack's `diagrams/` folder (several at
+once) and each one shows as ready, not chosen, or not a picture the panel can store.
+
 Import creates a new draft lesson at the end of the chosen section, every question of the pack as
-a new question in the bank, and the quiz and the exam unpublished. Nothing is changed if any part
-fails. Publish the lesson and its quiz and exam when they have been checked.
+a new question in the bank, and the quiz and the exam unpublished. Each linked picture is stored
+as a picture of the new lesson, and its link in the notes becomes `![description](lesson-image:<name>)`.
+Files the notes do not link are not stored. Everything is checked before anything is written; a
+missing or wrong picture refuses the whole import, and if a picture cannot be stored the import is
+taken back, so nothing is half-imported (docs/adr/0048). Publish the lesson and its quiz and exam
+when they have been checked.
 
 ## What a pack leaves out
 
 - Question images. Add them in the question editor after the import.
+- Pictures on export: an exported pack's notes keep their `lesson-image:` links, which only work
+  in the lesson they came from.
 - The lab page itself. A pack only names a lab by `lab_slug`; the page ships with the apps from
   `content/<year>/<unit>/<lesson>/lab.html`.
 - The video, captions and attachments of a lesson.

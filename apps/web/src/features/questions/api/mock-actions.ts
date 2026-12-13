@@ -32,8 +32,9 @@ export async function mockFindQuestions() {
   return { ok: true as const, data: mockBankRows };
 }
 
-export async function mockImportPack(input: { sectionId: string; text: string }) {
+export async function mockImportPack(form: FormData) {
   guardGallery();
   await pause();
-  return { ok: true as const, data: { lessonId: input.sectionId, title: 'Imported lesson' } };
+  const sectionId = String(form.get('sectionId') ?? '');
+  return { ok: true as const, data: { lessonId: sectionId, title: 'Imported lesson' } };
 }

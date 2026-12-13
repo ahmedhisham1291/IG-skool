@@ -13,7 +13,6 @@ export {
   deleteAssessment,
   deleteQuestion,
   findQuestions,
-  importLessonPack,
   saveAssessment,
   saveQuestion,
 } from './api/actions';
@@ -25,6 +24,7 @@ export {
   listQuestions,
 } from './api/queries';
 export { exportLessonPack } from './api/export';
+export { importLessonPack } from './api/pack-import';
 export { parseFilters } from './model/filters';
 export { emptyQuestionValues, toFormValues, type QuestionFormValues } from './model/question-form';
 export { emptyAssessmentValues, type AssessmentFormValues } from './model/assessment-form';

@@ -1398,6 +1398,35 @@ $$;
 ALTER FUNCTION "public"."current_app_role"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."discard_lesson_import"("p_lesson_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_created timestamptz;
+begin
+  select l.created_at into v_created
+  from public.lessons l
+  where l.id = p_lesson_id
+    and l.status = 'draft'
+    and l.created_at > now() - interval '10 minutes';
+  if not found or auth.uid() is null then
+    raise exception 'no fresh import to discard' using errcode = 'P0002';
+  end if;
+
+  delete from public.assessments a where a.lesson_id = p_lesson_id;
+  delete from public.questions q
+  where q.created_at = v_created
+    and q.created_by = auth.uid()
+    and not exists (select 1 from public.assessment_questions aq where aq.question_id = q.id);
+  delete from public.lessons l where l.id = p_lesson_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."discard_lesson_import"("p_lesson_id" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."dispatch_notifications_if_due"() RETURNS bigint
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -5595,6 +5624,12 @@ GRANT ALL ON FUNCTION "public"."current_app_role"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."discard_lesson_import"("p_lesson_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."discard_lesson_import"("p_lesson_id" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."discard_lesson_import"("p_lesson_id" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."dispatch_notifications_if_due"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."dispatch_notifications_if_due"() TO "service_role";
 
@@ -5625,8 +5660,7 @@ GRANT ALL ON FUNCTION "public"."guard_kid_auth_user"() TO "service_role";
 
 
 
-GRANT ALL ON FUNCTION "public"."handle_new_user"() TO "anon";
-GRANT ALL ON FUNCTION "public"."handle_new_user"() TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."handle_new_user"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."handle_new_user"() TO "service_role";
 
 

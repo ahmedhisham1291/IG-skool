@@ -213,7 +213,11 @@ export const mockPackWithProblems = JSON.stringify({
 export const mockValidPack = JSON.stringify({
   format: 'ig-skool/lesson-pack',
   version: 1,
-  lesson: { title: 'Area of a circle', notes_md: 'The area of a circle is $\\pi r^2$.' },
+  lesson: {
+    title: 'Area of a circle',
+    notes_md:
+      'The area of a circle is $\\pi r^2$.\n\n![A circle of radius r with its radius drawn from the centre](diagrams/circle-radius.png)\n\n![A circle cut into sectors and laid out as a near rectangle of width pi r and height r](diagrams/sectors-rectangle.png)',
+  },
   questions: [
     {
       ref: 'q1',
@@ -229,5 +233,28 @@ export const mockValidPack = JSON.stringify({
     },
   ],
   quiz: { title: 'Practice', questions: [{ ref: 'q1' }] },
-  exam: { title: 'Exam', questions: [{ ref: 'q1' }, { ref: 'q2' }] },
+  exam: { title: 'Exam', questions: [{ ref: 'q2' }] },
 });
+
+/** The gallery's chosen pack pictures: a PNG's first bytes are enough for the checks. */
+const pngBytes = () => new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+const picture = (name: string, bytes: Uint8Array<ArrayBuffer>) => ({
+  name,
+  bytes,
+  file: new Blob([bytes]),
+});
+
+export const mockPackPictures = [
+  picture('circle-radius.png', pngBytes()),
+  picture('sectors-rectangle.png', pngBytes()),
+];
+
+/** One picture chosen, one in another format than its name says, one not chosen. */
+export const mockPackWithPictureProblems = mockValidPack.replace(
+  'diagrams/sectors-rectangle.png)',
+  'diagrams/sectors-rectangle.png)\\n\\n![The area formula A equals pi r squared written under the rectangle](diagrams/area-formula.png)',
+);
+export const mockPackPicturesWithProblems = [
+  picture('circle-radius.png', pngBytes()),
+  picture('sectors-rectangle.png', new Uint8Array([0x47, 0x49, 0x46, 0x38, 0x39, 0x61])),
+];

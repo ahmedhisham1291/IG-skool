@@ -46,3 +46,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0045](0045-captions-versions-exam-reuse-and-year-moves.md) | Caption list versions, no reuse of shown exam questions, and moving a kid between years |
 | [0046](0046-times-letter-and-plus-minus.md) | Marking: a letter x between numbers is a times sign; `+-` and `+/-` are ± |
 | [0047](0047-exam-marks-keys.md) | Marks after a changed exam, unmarkable keys, and shown keys from the answer history |
+| [0048](0048-lesson-pack-pictures.md) | Lesson packs carry their pictures: PNGs drawn from the SVGs with a source hash, imported with the pack, a failed import taken back |

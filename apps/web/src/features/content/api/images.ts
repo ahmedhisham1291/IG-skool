@@ -6,9 +6,7 @@
 // signed links of IMAGE_LINK_SECONDS; kids get theirs from the image-url function.
 
 import {
-  checkImage,
   IMAGE_LINK_SECONDS,
-  imageObjectName,
   isImageObjectName,
   LESSON_IMAGES_BUCKET,
   lessonImagePath,
@@ -16,6 +14,7 @@ import {
 } from '@ig-skool/shared';
 import { z } from 'zod';
 
+import { readLessonImage, storeLessonImage } from '@/lib/data/lesson-images';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { pictureLinks, type PictureLink } from '../model/pictures';
 import { done, failed, type ContentResult } from '../model/result';
@@ -34,17 +33,10 @@ export async function uploadLessonImage(form: FormData): Promise<ContentResult<L
   const session = await editorSession();
   if (!session.ok) return session;
   const { supabase } = session;
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const check = checkImage(bytes);
-  if (!check.ok) return failed('bad_request');
-  const name = imageObjectName(crypto.randomUUID(), check.kind);
-  const upload = await supabase.storage
-    .from(LESSON_IMAGES_BUCKET)
-    .upload(lessonImagePath(lessonId.data, name), bytes, {
-      contentType: check.kind.contentType,
-      upsert: false,
-    });
-  if (upload.error) return failed('bad_request');
+  const image = await readLessonImage(file);
+  if (!image) return failed('bad_request');
+  const name = await storeLessonImage(supabase, lessonId.data, image);
+  if (!name) return failed('bad_request');
   const [link] = await signed(supabase, lessonId.data, [name]);
   return link ? done(link) : failed('internal');
 }

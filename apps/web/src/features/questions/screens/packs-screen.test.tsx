@@ -1,12 +1,20 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { strings } from '@/strings';
+import {
+  mockPackPictures,
+  mockPackPicturesWithProblems,
+  mockPackWithPictureProblems,
+  mockValidPack,
+} from '../model/gallery-mocks';
 import type { SectionOption } from '../model/types';
 import { PacksScreen } from './packs-screen';
 
 afterEach(cleanup);
+
+const t = strings.questions.packs;
 
 const LESSON = '40000000-0000-4000-8000-000000000021';
 const sections: SectionOption[] = [
@@ -16,10 +24,9 @@ const sections: SectionOption[] = [
     lessons: [{ id: LESSON, title: 'Fractions' }],
   },
 ];
-const importPack = vi.fn(async () => ({
-  ok: true as const,
-  data: { lessonId: LESSON, title: 'x' },
-}));
+const importPack = vi.fn<
+  (form: FormData) => Promise<{ ok: true; data: { lessonId: string; title: string } }>
+>(async () => ({ ok: true, data: { lessonId: LESSON, title: 'x' } }));
 
 const hostile = JSON.stringify({
   format: 'ig-skool/lesson-pack',
@@ -81,5 +88,59 @@ describe('PacksScreen', () => {
     expect(container.querySelector('a[download]')?.getAttribute('href')).toBe(
       `/admin/questions/packs/${LESSON}`,
     );
+  });
+
+  it('lists the pictures the notes show, with what is missing or wrong', () => {
+    render(
+      <PacksScreen
+        sections={sections}
+        importPack={importPack}
+        initialFile={{ name: 'pack.json', text: mockPackWithPictureProblems }}
+        initialPictures={mockPackPicturesWithProblems}
+      />,
+    );
+    const list = screen.getByRole('list', { name: t.picturesListLabel });
+    expect(list.textContent).toContain('circle-radius.png');
+    expect(list.textContent).toContain(t.pictureReady);
+    expect(list.textContent).toContain(t.pictureWrongType);
+    expect(list.textContent).toContain(t.pictureMissing);
+  });
+
+  it('does not import while a picture is missing', async () => {
+    importPack.mockClear();
+    render(
+      <PacksScreen
+        sections={sections}
+        importPack={importPack}
+        initialFile={{ name: 'pack.json', text: mockValidPack }}
+        initialPictures={mockPackPictures.slice(0, 1)}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText(t.section), { target: { value: sections[0]?.id } });
+    fireEvent.click(screen.getByRole('button', { name: t.import }));
+    expect(await screen.findByText(t.noPictures)).toBeTruthy();
+    expect(importPack).not.toHaveBeenCalled();
+  });
+
+  it('sends the pack with the pictures its notes link', async () => {
+    importPack.mockClear();
+    render(
+      <PacksScreen
+        sections={sections}
+        importPack={importPack}
+        initialFile={{ name: 'pack.json', text: mockValidPack }}
+        initialPictures={mockPackPictures}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText(t.section), { target: { value: sections[0]?.id } });
+    fireEvent.click(screen.getByRole('button', { name: t.import }));
+    await waitFor(() => expect(importPack).toHaveBeenCalledTimes(1));
+    const form = importPack.mock.calls[0]?.[0] as FormData;
+    expect(form.get('sectionId')).toBe(sections[0]?.id);
+    expect(form.get('pack')).toBe(mockValidPack);
+    expect(form.getAll('pictures').map((f) => (f as File).name)).toEqual([
+      'circle-radius.png',
+      'sectors-rectangle.png',
+    ]);
   });
 });
