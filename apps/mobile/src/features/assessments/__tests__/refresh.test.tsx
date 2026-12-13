@@ -1,7 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
-import { useAnswerQuestion, useSubmitAttempt } from '../hooks/useAttempts';
+import { assessmentKeys } from '../api/keys';
+import { useAnswerQuestion, useDeliverSubmit } from '../hooks/useAttempts';
 
 const mockResultsChanged = jest.fn(() => Promise.resolve());
 jest.mock('@/lib/resultsChanged', () => ({
@@ -34,10 +35,16 @@ beforeEach(() => {
 });
 
 describe('results refresh after an attempt', () => {
-  it('tells the result screens when an exam is submitted', async () => {
-    const { result } = await renderHook(() => useSubmitAttempt(), { wrapper });
-    await act(() => result.current.mutateAsync({ attemptId: ATTEMPT, answers: [] }));
+  it('tells the result screens when an exam is submitted, and leaves the start query alone', async () => {
+    const start = assessmentKeys.start('exam one');
+    client.setQueryData(start, { started: true });
+    const { result } = await renderHook(() => useDeliverSubmit(), { wrapper });
+    const queued = { v: 1 as const, attempt_id: ATTEMPT, answers: [], queued_at: 'now' };
+    await act(async () => {
+      await result.current(queued, { baseMs: 1, capMs: 1, maxTries: 1 });
+    });
     expect(mockResultsChanged).toHaveBeenCalledTimes(1);
+    expect(client.getQueryState(start)?.isInvalidated).toBe(false);
   });
 
   it('tells them when the last quiz answer closes the attempt, and not before', async () => {
