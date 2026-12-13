@@ -169,6 +169,7 @@ Files whose lesson, class or kid is deleted lose their row with it (cascade) but
 ## People, reports and settings (W19)
 
 1. Read the default guardian consent text in the panel (Settings, Guardian consent) and have it checked by whoever is responsible for privacy. Replace it with the approved words and a new version before launch; each kid's consent stores the version the parent accepted.
+   Note (W33, F-18 in docs/SECURITY_REVIEW.md): today the phone app shows its own words (item 10 of W18 above) and not this text, and `create-kid` stores whatever version the app sends. Decide which text is the record before launch; the suggested fix is that the app shows this text and `create-kid` accepts only its current version.
 2. Check the exam defaults (20 minutes, 2 attempts) and the free period switch in Settings.
 3. Resending a teacher invite uses the Supabase invite email: keep the invite template and its redirect to `/set-password` as set for W05.
 

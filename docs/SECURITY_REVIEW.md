@@ -12,6 +12,8 @@ parent's one-time code only). Kid sign-in was rebuilt in W27 (ADR 0025), the sec
 W28 (ADR 0026: our own functions, `verified_sessions`, Supabase MFA off); each gets its own
 attack pass.
 
+W33 was an independent pass over the whole repository after W32 (F-17, F-18).
+
 ## Findings and fixes
 
 Severity: High (a real attacker gains access or data), Medium (integrity or privacy harm under
@@ -35,6 +37,8 @@ some conditions), Low (defence in depth, hygiene).
 | F-14 | Medium | A kid's Auth address was `<username>@kids.igskool.invalid` and usernames are not secret. Auth's public `/otp` and `/recover` then stored a 6-digit email code for the kid (Auth keeps the code once its mailer accepts the message, `.invalid` or not), and `/verify` with a guessed code gave a session for the kid; the Auth verification limit per address is raised for `kid-sign-in` (ADR 0025), which made guessing cheaper. `/otp` also told which usernames exist (200 against 422), and a self sign-up could squat a kid's future address so `create-kid` failed. The session was weak (only the kid's own profile row), so the harm was the kid's name and an Auth sign-in in their history. | `create-kid` gives every kid `kid-<32 random hex>@kids.igskool.invalid`, read only by the functions; existing kids are moved by migration; `guard_kid_auth_user()` refuses any other address in the kid domain and any move into or out of it. | `150_security_follow_up`; `create-kid` tests; e2e `kid accounts: the public Auth API...` |
 | F-15 | Medium | The second-step lock counted a wrong code after checking it, so codes sent at once were all checked before the 5th locked the method: 10 checks per lock period (the function's 10-a-minute limit) instead of 5. | A check slot is taken before every code check (`claimCheck()`, 5 per 10 minutes per user and method); a right code gives it back. | `two-step-verify.test.ts` (codes sent at once) |
 | F-16 | Low | The frame of `kid-sign-in` (W27) logged raw error messages again. | It logs the error class and step only, like the other frames. | `kid-sign-in.test.ts` (Auth failure) |
+| F-17 | Low | Confirming a second step (W33) moved whatever number or authenticator secret was pending when the row was written, not the one whose code had just been checked. A `start` sent while Twilio checked the code (a slow call) replaced the pending number, so an unproven number, for example a stranger's, became the account's WhatsApp step and received its sign-in codes. | `two-step-whatsapp` and `two-step-app` pass the pending value they checked; `confirm_second_step()` confirms only that value (migration `..._second_step_confirm_pending.sql`). | `two-step-whatsapp.test.ts` (start during the check); `150_own_second_step` |
+| F-18 | Medium | The guardian consent a parent accepts is not the one the server knows (W33, needs the owner). The phone app shows its own consent words and sends the fixed version `2026-12-v1`; the admin settings keep another text (`consent.guardian`, version `2026-12-08`) that no parent ever sees; and `create-kid` stores any version string a client sends, so a stored acceptance does not prove which words were accepted. | Not changed: making `create-kid` refuse anything but the current `consent.guardian` version would refuse every kid the phone app adds today. The owner picks one source (suggested: the app shows `consent.guardian` from public settings and `create-kid` stores only its current version). | Traced: `AddKidScreen.tsx`, `features/family/model/consent.ts`, `create-kid/logic.ts`, `..._people_settings.sql` |
 
 ## Checked and found sound
 
@@ -102,3 +106,4 @@ analytics, advertising or tracking package is present. `pnpm audit --audit-level
    in Twilio Verify keep only the WhatsApp channel with Geo permissions limited to the same
    countries: it caps what a flood of accounts can cost. Unset the review variables after review.
 8. Before each release: CI green including the `e2e` abuse suite, CodeQL clean, `pnpm audit`.
+9. Decide the one guardian consent text and version (F-18) before the first family signs up.
