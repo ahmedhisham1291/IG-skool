@@ -1,0 +1,196 @@
+// The real ContentStore on supabase-js with the service role (content-publish, W48).
+import type { SupabaseClient } from '@supabase/supabase-js';
+import {
+  CAPTIONS_BUCKET,
+  type ImageKind,
+  imageObjectName,
+  type Json,
+  LESSON_IMAGES_BUCKET,
+  lessonImagePath,
+} from '@ig-skool/shared';
+import type { ContentStore, LessonStatus, SourceRow } from './content_ports.ts';
+
+type Result<T> = { data: T; error: { message: string; code?: string } | null };
+
+function check<T>(result: Result<T>, what: string): T {
+  if (result.error) throw new Error(`${what}: ${result.error.message}`);
+  return result.data;
+}
+
+const SOURCE_COLUMNS = 'source_key, lesson_id, pack_hash, question_refs, video_hash, captions_hash';
+
+export class SupabaseContentStore implements ContentStore {
+  constructor(private readonly db: SupabaseClient) {}
+
+  async publishTokenLive(tokenHash: string): Promise<boolean> {
+    const res = await this.db
+      .from('content_publish_tokens')
+      .select('token_hash')
+      .eq('token_hash', tokenHash)
+      .gt('expires_at', new Date().toISOString())
+      .maybeSingle();
+    return check(res, 'content_publish_tokens.select') !== null;
+  }
+
+  async sources(keys: string[]): Promise<SourceRow[]> {
+    const res = await this.db.from('content_sources').select(SOURCE_COLUMNS).in('source_key', keys);
+    return (check(res, 'content_sources.select') ?? []) as SourceRow[];
+  }
+
+  async saveSource(row: SourceRow): Promise<void> {
+    check(await this.db.from('content_sources').upsert(row), 'content_sources.upsert');
+  }
+
+  async lessonStatus(lessonIds: string[]): Promise<Map<string, LessonStatus>> {
+    if (lessonIds.length === 0) return new Map();
+    const res = await this.db.from('lessons').select('id, status').in('id', lessonIds);
+    const rows = (check(res, 'lessons.select') ?? []) as { id: string; status: LessonStatus }[];
+    return new Map(rows.map((r) => [r.id, r.status]));
+  }
+
+  async ensureSubject(year: number, slug: string, title: string): Promise<string | null> {
+    const found = await this.db
+      .from('subjects')
+      .select('id, school_year')
+      .eq('slug', slug)
+      .maybeSingle();
+    const row = check(found, 'subjects.select') as { id: string; school_year: number } | null;
+    if (row) return row.school_year === year ? row.id : null;
+    const last = await this.db
+      .from('subjects')
+      .select('position')
+      .order('position', { ascending: false })
+      .limit(1);
+    const position =
+      Number((check(last, 'subjects.select')?.[0] as { position?: number })?.position ?? 0) + 1;
+    const made = await this.db
+      .from('subjects')
+      .insert({ slug, title, school_year: year, position, published: false })
+      .select('id')
+      .single();
+    return (check(made, 'subjects.insert') as { id: string }).id;
+  }
+
+  async ensureSection(subjectId: string, title: string, position: number): Promise<string> {
+    const found = await this.db
+      .from('sections')
+      .select('id')
+      .eq('subject_id', subjectId)
+      .eq('title', title)
+      .order('created_at')
+      .limit(1);
+    const row = check(found, 'sections.select')?.[0] as { id: string } | undefined;
+    if (row) return row.id;
+    const made = await this.db
+      .from('sections')
+      .insert({ subject_id: subjectId, title, position, published: false })
+      .select('id')
+      .single();
+    return (check(made, 'sections.insert') as { id: string }).id;
+  }
+
+  async importPack(sectionId: string, pack: Json) {
+    const res = await this.db.rpc('import_lesson_pack_with_refs', {
+      p_section_id: sectionId,
+      p_pack: pack,
+    });
+    const data = check(res, 'import_lesson_pack_with_refs') as {
+      lesson_id: string;
+      refs: Record<string, string>;
+    };
+    return { lessonId: data.lesson_id, refs: data.refs };
+  }
+
+  async syncPack(lessonId: string, pack: Json, refs: Record<string, string>) {
+    const res = await this.db.rpc('sync_lesson_pack', {
+      p_lesson_id: lessonId,
+      p_pack: pack,
+      p_refs: refs,
+    });
+    return check(res, 'sync_lesson_pack') as Record<string, string>;
+  }
+
+  async placeLesson(
+    lessonId: string,
+    place: { sectionId: string; position: number; notesMd?: string },
+  ): Promise<void> {
+    const patch: Record<string, unknown> = {
+      section_id: place.sectionId,
+      position: place.position,
+    };
+    if (place.notesMd !== undefined) patch.notes_md = place.notesMd;
+    check(await this.db.from('lessons').update(patch).eq('id', lessonId), 'lessons.update');
+  }
+
+  async storePicture(
+    lessonId: string,
+    picture: { bytes: Uint8Array; kind: ImageKind },
+  ): Promise<string | null> {
+    const name = imageObjectName(crypto.randomUUID(), picture.kind);
+    const res = await this.db.storage
+      .from(LESSON_IMAGES_BUCKET)
+      .upload(lessonImagePath(lessonId, name), picture.bytes, {
+        contentType: picture.kind.contentType,
+        upsert: false,
+      });
+    return res.error ? null : name;
+  }
+
+  async listPictures(lessonId: string): Promise<string[]> {
+    const res = await this.db.storage.from(LESSON_IMAGES_BUCKET).list(lessonId, { limit: 1000 });
+    if (res.error) throw new Error(`lesson-images.list: ${res.error.message}`);
+    return (res.data ?? []).map((f) => f.name);
+  }
+
+  async removePictures(lessonId: string, names: string[]): Promise<void> {
+    const res = await this.db.storage
+      .from(LESSON_IMAGES_BUCKET)
+      .remove(names.map((name) => lessonImagePath(lessonId, name)));
+    if (res.error) throw new Error(`lesson-images.remove: ${res.error.message}`);
+  }
+
+  async storeCaptions(path: string, vtt: string): Promise<boolean> {
+    const res = await this.db.storage
+      .from(CAPTIONS_BUCKET)
+      .upload(path, new Blob([vtt], { type: 'text/vtt' }), {
+        contentType: 'text/vtt',
+        upsert: false,
+      });
+    return !res.error;
+  }
+
+  async setPublished(lessonId: string, published: boolean): Promise<void> {
+    const status = published ? 'published' : 'draft';
+    const lesson = await this.db
+      .from('lessons')
+      .update({ status })
+      .eq('id', lessonId)
+      .select('section_id')
+      .single();
+    const { section_id: sectionId } = check(lesson, 'lessons.update') as { section_id: string };
+    if (!published) return;
+    const withQuestions = await this.db
+      .from('assessments')
+      .select('id, assessment_questions!inner(question_id)')
+      .eq('lesson_id', lessonId);
+    const ids = ((check(withQuestions, 'assessments.select') ?? []) as { id: string }[]).map(
+      (a) => a.id,
+    );
+    if (ids.length > 0)
+      check(
+        await this.db.from('assessments').update({ published: true }).in('id', ids),
+        'assessments.update',
+      );
+    const section = await this.db
+      .from('sections')
+      .update({ published: true })
+      .eq('id', sectionId)
+      .select('subject_id')
+      .single();
+    const { subject_id: subjectId } = check(section, 'sections.update') as { subject_id: string };
+    check(
+      await this.db.from('subjects').update({ published: true }).eq('id', subjectId),
+      'subjects.update',
+    );
+  }
+}

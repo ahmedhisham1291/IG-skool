@@ -1,0 +1,285 @@
+import assert from 'node:assert/strict';
+import { contentPublishResponse } from '@ig-skool/shared';
+import { createPipelineHandler, tokenHash } from '../_shared/pipeline.ts';
+import { FakeContentStore } from '../_shared/testing/fake_content.ts';
+import { ready, setupVideo, type VideoEnv } from '../_shared/testing/fake_video.ts';
+import type { AuditEntry } from '../_shared/ports.ts';
+import type { PublishDeps } from './deps.ts';
+import { spec } from './logic.ts';
+
+const KEY = 'a1'.repeat(32);
+const SOURCE = 'year-8/01-integers/1-1-factors-multiples-primes';
+const HASH = 'f'.repeat(64);
+const PNG = btoa(String.fromCharCode(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3));
+
+function pack(title = 'Factors', stem = 'What is 2 + 2?', picture = 'tree.png') {
+  return JSON.stringify({
+    format: 'ig-skool/lesson-pack',
+    version: 1,
+    lesson: { title, notes_md: `Notes\n\n![A factor tree](diagrams/${picture})` },
+    questions: [
+      { ref: 'q1', type: 'numeric', stem_md: stem, answer_key: { value: 4 } },
+      { ref: 'q2', type: 'numeric', stem_md: 'What is 3 + 3?', answer_key: { value: 6 } },
+    ],
+    exam: { title: 'Exam', questions: [{ ref: 'q1' }] },
+  });
+}
+
+function importBody(overrides: Record<string, unknown> = {}) {
+  return {
+    kind: 'import',
+    source_key: SOURCE,
+    school_year: 8,
+    subject: { slug: 'mathematics-year-8', title: 'Mathematics' },
+    section: { title: 'Integers', position: 1 },
+    position: 0,
+    pack_hash: HASH,
+    pack_text: pack(),
+    pictures: [{ file: 'tree.png', data_base64: PNG }],
+    ...overrides,
+  };
+}
+
+interface World {
+  content: FakeContentStore;
+  video: VideoEnv;
+  audits: AuditEntry[];
+  limited: boolean;
+  handler: (req: Request) => Promise<Response>;
+}
+
+async function world(options: { mux?: boolean } = {}): Promise<World> {
+  const content = new FakeContentStore();
+  content.tokens.set(await tokenHash(KEY), new Date('2026-12-14T11:00:00Z'));
+  const video = setupVideo(options);
+  // The captions bucket is one: what the function stores, the video store can sign.
+  const store = content.storeCaptions.bind(content);
+  content.storeCaptions = (path, vtt) => (video.store.files.add(path), store(path, vtt));
+  const w = { content, video, audits: [] as AuditEntry[], limited: false } as World;
+  const deps: PublishDeps = {
+    content,
+    video: video.deps,
+    store: { audit: (e) => (w.audits.push(e), Promise.resolve()) },
+    publishTokenLive: (h) => content.publishTokenLive(h),
+    rateLimit: () => Promise.resolve(!w.limited),
+    now: content.now,
+    log: { error: () => {} },
+  };
+  w.handler = createPipelineHandler(spec, () => deps);
+  return w;
+}
+
+async function send(w: World, body: unknown, token: string | null = KEY, method = 'POST') {
+  const headers: Record<string, string> = { 'content-type': 'application/json' };
+  if (token) headers.authorization = `Bearer ${token}`;
+  const res = await w.handler(
+    new Request('http://localhost/content-publish', {
+      method,
+      headers,
+      body: method === 'POST' ? JSON.stringify(body) : undefined,
+    }),
+  );
+  const json = await res.json();
+  return { status: res.status, body: json, code: json.error?.code as string | undefined };
+}
+
+async function imported(w: World, body = importBody()) {
+  const res = await send(w, body);
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  const data = contentPublishResponse.parse(res.body.data);
+  assert.equal(data.kind, 'import');
+  return data.kind === 'import' ? data : assert.fail();
+}
+
+// The caller --------------------------------------------------------------------------------------
+
+Deno.test('content-publish: only the live key of a run gets in', async () => {
+  const w = await world();
+  const state = { kind: 'state', sources: [SOURCE] };
+  assert.equal((await send(w, state, null)).code, 'unauthenticated');
+  assert.equal((await send(w, state, 'b2'.repeat(32))).code, 'unauthenticated');
+  assert.equal((await send(w, state, 'eyJhbGciOiJIUzI1NiJ9.e30.x')).code, 'unauthenticated');
+  w.content.now = () => new Date('2026-12-14T12:00:00Z');
+  assert.equal((await send(w, state)).code, 'unauthenticated', 'an expired key');
+  w.content.now = () => new Date('2026-12-14T10:00:00Z');
+  assert.equal((await send(w, state)).status, 200);
+  assert.equal((await send(w, state, KEY, 'GET')).code, 'bad_request');
+  w.limited = true;
+  assert.equal((await send(w, state)).code, 'rate_limited');
+});
+
+Deno.test(
+  'content-publish: unknown fields, bad keys and oversized bodies are refused',
+  async () => {
+    const w = await world();
+    for (const body of [
+      { kind: 'state', sources: [SOURCE], lesson_id: HASH },
+      { kind: 'publish', source_key: 'year-8/../../etc' },
+      importBody({ school_year: 13 }),
+      importBody({ pictures: [{ file: 'tree.png', data_base64: '%%%' }] }),
+    ]) {
+      assert.equal((await send(w, body)).code, 'bad_request', JSON.stringify(body).slice(0, 80));
+    }
+    const huge = importBody({ pack_text: 'x'.repeat(5 * 1024 * 1024) });
+    assert.equal((await send(w, huge)).code, 'bad_request');
+    assert.equal(w.content.lessons.size, 0, 'nothing was written');
+  },
+);
+
+// Import -----------------------------------------------------------------------------------------
+
+Deno.test('content-publish: a new folder is imported with its pictures and recorded', async () => {
+  const w = await world();
+  const data = await imported(w);
+  assert.equal(data.created, true);
+  const lesson = w.content.lessons.get(data.lesson_id)!;
+  assert.equal(lesson.status, 'draft');
+  assert.equal(lesson.position, 0);
+  const [picture] = [...w.content.pictures.get(data.lesson_id)!];
+  assert.match(lesson.notes, new RegExp(`lesson-image:${picture}`));
+  const row = w.content.rows.get(SOURCE)!;
+  assert.equal(row.pack_hash, HASH);
+  assert.deepEqual(Object.keys(row.question_refs), ['q1', 'q2']);
+  assert.deepEqual(w.audits.at(-1), {
+    actor_id: null,
+    action: 'content.pack_published',
+    entity: 'lesson',
+    entity_id: data.lesson_id,
+    data: { source: SOURCE, created: true },
+  });
+});
+
+Deno.test('content-publish: a changed pack updates the same lesson and questions', async () => {
+  const w = await world();
+  const first = await imported(w);
+  const refs = { ...w.content.rows.get(SOURCE)!.question_refs };
+  const [oldPicture] = [...w.content.pictures.get(first.lesson_id)!];
+  const second = await imported(
+    w,
+    importBody({
+      pack_text: pack('Factors and primes', 'What is 2 + 3?', 'venn.png'),
+      pictures: [{ file: 'venn.png', data_base64: PNG }],
+      pack_hash: 'e'.repeat(64),
+    }),
+  );
+  assert.equal(second.created, false);
+  assert.equal(second.lesson_id, first.lesson_id);
+  assert.deepEqual(w.content.rows.get(SOURCE)!.question_refs, refs, 'the same question ids');
+  assert.equal(w.content.lessons.get(first.lesson_id)!.title, 'Factors and primes');
+  const pictures = [...w.content.pictures.get(first.lesson_id)!];
+  assert.equal(pictures.length, 1);
+  assert.notEqual(pictures[0], oldPicture, 'the old picture is removed');
+  assert.match(w.content.lessons.get(first.lesson_id)!.notes, new RegExp(pictures[0]!));
+});
+
+Deno.test('content-publish: a wrong pack or a missing picture writes nothing', async () => {
+  const w = await world();
+  assert.equal((await send(w, importBody({ pack_text: '{"format":"x"}' }))).code, 'bad_request');
+  assert.equal((await send(w, importBody({ pictures: [] }))).code, 'bad_request');
+  assert.equal(
+    (await send(w, importBody({ pictures: [{ file: 'tree.png', data_base64: btoa('GIF89a') }] })))
+      .code,
+    'bad_request',
+  );
+  assert.equal(w.content.lessons.size, 0);
+  assert.equal(w.content.rows.size, 0);
+});
+
+Deno.test(
+  'content-publish: a picture that fails leaves a draft the next run finishes',
+  async () => {
+    const w = await world();
+    w.content.refusePicture = 1;
+    assert.equal((await send(w, importBody())).code, 'internal');
+    const row = w.content.rows.get(SOURCE)!;
+    assert.equal(row.pack_hash, null, 'recorded as unfinished');
+    assert.equal(w.content.lessons.get(row.lesson_id)!.status, 'draft');
+    assert.equal((await send(w, { kind: 'publish', source_key: SOURCE })).code, 'conflict');
+    const again = await imported(w);
+    assert.equal(again.lesson_id, row.lesson_id, 'the same lesson is finished');
+    assert.equal(w.content.rows.get(SOURCE)!.pack_hash, HASH);
+  },
+);
+
+Deno.test(
+  'content-publish: a failed update keeps the old pictures and removes the new',
+  async () => {
+    const w = await world();
+    const first = await imported(w);
+    const before = [...w.content.pictures.get(first.lesson_id)!];
+    w.content.failSync = true;
+    assert.equal((await send(w, importBody({ pack_hash: 'e'.repeat(64) }))).code, 'internal');
+    assert.deepEqual([...w.content.pictures.get(first.lesson_id)!], before);
+    assert.equal(w.content.rows.get(SOURCE)!.pack_hash, HASH, 'the old hash stays');
+  },
+);
+
+Deno.test('content-publish: a subject slug of another year is refused', async () => {
+  const w = await world();
+  w.content.subjects.set('mathematics-year-8', { id: 'x', year: 7 });
+  assert.equal((await send(w, importBody())).code, 'conflict');
+  assert.equal(w.content.lessons.size, 0);
+});
+
+Deno.test('content-publish: a lesson deleted in the panel is imported anew', async () => {
+  const w = await world();
+  const first = await imported(w);
+  w.content.deleteLesson(first.lesson_id);
+  const second = await imported(w);
+  assert.equal(second.created, true);
+  assert.notEqual(second.lesson_id, first.lesson_id);
+});
+
+// Video, captions and publishing -----------------------------------------------------------------
+
+Deno.test('content-publish: the video upload, its hash and its captions', async () => {
+  const w = await world();
+  const { lesson_id: lessonId } = await imported(w);
+  w.video.store.lessons.add(lessonId);
+  const up = await send(w, { kind: 'video', source_key: SOURCE });
+  assert.equal(up.status, 200, JSON.stringify(up.body));
+  assert.equal(up.body.data.upload_id, 'upload1');
+  assert.equal(w.video.mux.uploads[0]?.passthrough, `igskool:lesson:${lessonId}`);
+  const done = { kind: 'video_done', source_key: SOURCE, video_hash: HASH };
+  assert.equal((await send(w, { ...done, upload_id: 'other1' })).code, 'conflict');
+  assert.equal((await send(w, { ...done, upload_id: 'upload1' })).status, 200);
+  assert.equal(w.content.rows.get(SOURCE)!.video_hash, HASH);
+
+  const captions = { kind: 'captions', source_key: SOURCE, vtt: 'WEBVTT\n\n', captions_hash: HASH };
+  assert.equal((await send(w, captions)).code, 'conflict', 'not ready yet');
+  w.video.store.rows.set(lessonId, ready(lessonId, 'upload1', 'asset9', 'play9', 300));
+  const added = await send(w, captions);
+  assert.equal(added.status, 200, JSON.stringify(added.body));
+  assert.equal(w.content.rows.get(SOURCE)!.captions_hash, HASH);
+  assert.equal(w.content.captions.size, 1);
+  assert.equal(w.video.mux.tracks[0]?.assetId, 'asset9');
+
+  const state = await send(w, { kind: 'state', sources: [SOURCE, 'year-8/01-integers/none'] });
+  const data = contentPublishResponse.parse(state.body.data);
+  assert.ok(data.kind === 'state' && data.video_enabled);
+  assert.deepEqual(data.kind === 'state' && data.sources.map((s) => s.video), [
+    { status: 'ready', replacing: false, tracks: 1 },
+  ]);
+});
+
+Deno.test('content-publish: without Mux the video steps answer not_configured', async () => {
+  const w = await world({ mux: false });
+  await imported(w);
+  const state = await send(w, { kind: 'state', sources: [SOURCE] });
+  assert.equal(state.body.data.video_enabled, false);
+  assert.equal((await send(w, { kind: 'video', source_key: SOURCE })).code, 'not_configured');
+});
+
+Deno.test('content-publish: publish and unpublish a known lesson only', async () => {
+  const w = await world();
+  assert.equal((await send(w, { kind: 'publish', source_key: SOURCE })).code, 'not_found');
+  const { lesson_id: lessonId } = await imported(w);
+  const pub = await send(w, { kind: 'publish', source_key: SOURCE });
+  assert.equal(pub.body.data.status, 'published');
+  assert.equal(w.content.lessons.get(lessonId)!.status, 'published');
+  const repeat = await send(w, { kind: 'publish', source_key: SOURCE });
+  assert.equal(repeat.status, 200, 'publishing again is harmless');
+  await send(w, { kind: 'unpublish', source_key: SOURCE });
+  assert.equal(w.content.lessons.get(lessonId)!.status, 'draft');
+  assert.equal(w.audits.at(-1)?.action, 'content.lesson_unpublished');
+});

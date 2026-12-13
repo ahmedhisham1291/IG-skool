@@ -51,7 +51,8 @@ export interface KidSignInRecord {
 }
 
 export interface AuditEntry {
-  actor_id: string;
+  /** Null for the publishing workflow (content-publish), which acts without a user. */
+  actor_id: string | null;
   action: string;
   entity: string;
   entity_id: string | null;

@@ -44,3 +44,5 @@ export {
 export type { PackPictureIssue, PackPictureLinks } from './pictures.ts';
 export { answerChecksSchema, checkPackKeys, keyedNumberText } from './key-check.ts';
 export type { AnswerChecks } from './key-check.ts';
+export { matchPackPictures, PACK_FILES_MAX } from './pack-files.ts';
+export type { PackPicture, PictureMatch, PictureProblem, SuppliedFile } from './pack-files.ts';

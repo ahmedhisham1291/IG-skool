@@ -6,6 +6,8 @@
 //   createHealthHandler    health only: public for an uptime monitor, GET or HEAD, no input (W21)
 //   createPublicHandler    kid-sign-in only: no session (the code is the key), strict input, and
 //                          Turnstile and the per-address and per-device limits in its logic
+//   createPipelineHandler  content-publish only: the key of one publishing run, a rate limit,
+//                          strict input (W48)
 import assert from 'node:assert/strict';
 import type { z } from 'zod';
 import type { FunctionSpec } from '../_shared/handler.ts';
@@ -14,6 +16,7 @@ const SCHEDULED = new Set(['send-notification', 'weekly-report', 'storage-cleanu
 const WEBHOOKS = new Set(['mux-webhook']);
 const PUBLIC = new Set(['health']);
 const CODE_SIGN_IN = new Set(['kid-sign-in']);
+const PIPELINE = new Set(['content-publish']);
 /** Functions that send a message, create an account or check a code (CLAUDE.md, rate limits). */
 const SENSITIVE = [
   'create-kid',
@@ -70,7 +73,9 @@ Deno.test('every function is built by a shared frame that checks its caller', as
           ? 'createHealthHandler('
           : CODE_SIGN_IN.has(name)
             ? 'createPublicHandler('
-            : 'createHandler(';
+            : PIPELINE.has(name)
+              ? 'createPipelineHandler('
+              : 'createHandler(';
     assert.ok(index.includes(frame), `${name}/index.ts must use ${frame}`);
     assert.ok(
       !/new Response\(|req\.json\(|\.headers\.get\(/.test(index),
@@ -83,7 +88,13 @@ Deno.test(
   'every user function names its roles, has a rate limit and refuses unknown fields',
   async () => {
     for (const name of await functionNames()) {
-      if (SCHEDULED.has(name) || WEBHOOKS.has(name) || PUBLIC.has(name) || CODE_SIGN_IN.has(name))
+      if (
+        SCHEDULED.has(name) ||
+        WEBHOOKS.has(name) ||
+        PUBLIC.has(name) ||
+        CODE_SIGN_IN.has(name) ||
+        PIPELINE.has(name)
+      )
         continue;
       const spec = await userSpec(name);
       assert.equal(spec.name, name);
@@ -107,6 +118,15 @@ Deno.test(
     }
   },
 );
+
+Deno.test('content-publish, called with a run key, is strict and limited', async () => {
+  const mod = await import(new URL('content-publish/logic.ts', root).href);
+  assert.equal(
+    mod.spec.input.safeParse({ kind: 'state', sources: ['year-8/a/b'], x: 1 }).success,
+    false,
+  );
+  assert.ok(mod.spec.callsPerHour > 0 && mod.spec.callsPerHour <= 5000);
+});
 
 Deno.test('kid-sign-in, the one function without a session, is strict and limited', async () => {
   const mod = await import(new URL('kid-sign-in/logic.ts', root).href);
