@@ -36,7 +36,7 @@ select set_eq(
     'register_push_token(p_token text, p_platform push_platform)', 'mark_notifications_read(p_ids uuid[])',
     'my_notification_prefs()', 'set_notification_prefs(p_push boolean, p_weekly_email boolean)',
     'save_assessment(p_assessment jsonb, p_questions jsonb, p_id uuid)',
-    'import_lesson_pack(p_section_id uuid, p_pack jsonb)',
+    'import_lesson_pack(p_section_id uuid, p_pack jsonb)', 'discard_lesson_import(p_lesson_id uuid)',
     'save_question(p_question jsonb, p_answer_key jsonb, p_solution_md text, p_id uuid)',
     'can_add_attachment(p_lesson uuid, p_class uuid, p_kid uuid)',
     'can_read_attachment(p_lesson uuid, p_class uuid, p_kid uuid, p_created_by uuid)',

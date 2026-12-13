@@ -9,7 +9,7 @@ select plan(17);
 
 select tests.make_world();
 create temporary table saved (name text primary key, id uuid) on commit drop;
-grant all on saved to authenticated;
+grant all on saved to authenticated, anon;
 
 create temporary table pack (j jsonb) on commit drop;
 grant select on pack to authenticated;
