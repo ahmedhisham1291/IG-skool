@@ -47,3 +47,6 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0046](0046-times-letter-and-plus-minus.md) | Marking: a letter x between numbers is a times sign; `+-` and `+/-` are ± |
 | [0047](0047-exam-marks-keys.md) | Marks after a changed exam, unmarkable keys, and shown keys from the answer history |
 | [0048](0048-lesson-pack-pictures.md) | Lesson packs carry their pictures: PNGs drawn from the SVGs with a source hash, imported with the pack, a failed import taken back |
+| [0049](0049-panel-idle-on-the-server.md) | The panel's idle sign-out is kept on the server |
+| [0050](0050-answers-under-lock-and-reset-unlock.md) | Answers stored and scored under one lock; a new password lifts the password lock |
+| [0051](0051-staff-send-limits.md) | Staff WhatsApp codes are not limited by the panel's shared address |
