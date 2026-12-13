@@ -49,20 +49,20 @@ export async function silence(seconds, file) {
 }
 
 /**
- * Joins clips and pauses into one WAV at the target loudness. `parts`: { file } or { silence }.
- * Each clip gets a 10 ms fade in and out, so no join clicks.
+ * Joins clips and pauses into one WAV at the target loudness. `parts`: { file, seconds } or
+ * { silence }. Each clip gets a 10 ms fade in and out, so no join clicks. Loudness in two passes
+ * (measure, then a linear gain), so the voice keeps its dynamics and every lesson sounds alike.
  */
 export async function join(parts, file, { lufs, truePeak }) {
-  const args = ['-y', '-loglevel', 'error'];
-  const labels = [];
-  for (const [i, part] of parts.entries()) {
-    if (part.file) args.push('-i', part.file);
-    else args.push('-f', 'lavfi', '-t', part.silence.toFixed(3), '-i', 'anullsrc=r=44100:cl=mono');
-    labels.push(i);
+  const inputs = [];
+  for (const part of parts) {
+    if (part.file) inputs.push('-i', part.file);
+    else
+      inputs.push('-f', 'lavfi', '-t', part.silence.toFixed(3), '-i', 'anullsrc=r=44100:cl=mono');
   }
   const prep = parts
     .map((part, i) => {
-      const fmt = `aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=mono`;
+      const fmt = 'aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=mono';
       const fades =
         part.file && part.seconds > 0.05
           ? `,afade=t=in:d=0.01,afade=t=out:st=${(part.seconds - 0.01).toFixed(3)}:d=0.01`
@@ -70,9 +70,37 @@ export async function join(parts, file, { lufs, truePeak }) {
       return `[${i}:a]${fmt}${fades}[a${i}]`;
     })
     .join(';');
-  const filter = `${prep};${labels.map((i) => `[a${i}]`).join('')}concat=n=${labels.length}:v=0:a=1,loudnorm=I=${lufs}:TP=${truePeak}:LRA=11,aresample=44100[out]`;
-  args.push('-filter_complex', filter, '-map', '[out]', '-ac', '1', '-c:a', 'pcm_s16le', file);
-  await run('ffmpeg', args);
+  const joined = `${prep};${parts.map((_, i) => `[a${i}]`).join('')}concat=n=${parts.length}:v=0:a=1`;
+  const target = `I=${lufs}:TP=${truePeak}:LRA=11`;
+  const { err } = await run('ffmpeg', [
+    '-hide_banner',
+    '-nostats',
+    ...inputs,
+    '-filter_complex',
+    `${joined},loudnorm=${target}:print_format=json[out]`,
+    '-map',
+    '[out]',
+    '-f',
+    'null',
+    '-',
+  ]);
+  const m = JSON.parse(err.slice(err.lastIndexOf('{'), err.lastIndexOf('}') + 1));
+  const measured = `measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+  await run('ffmpeg', [
+    '-y',
+    '-loglevel',
+    'error',
+    ...inputs,
+    '-filter_complex',
+    `${joined},loudnorm=${target}:${measured},aresample=44100[out]`,
+    '-map',
+    '[out]',
+    '-ac',
+    '1',
+    '-c:a',
+    'pcm_s16le',
+    file,
+  ]);
 }
 
 /** Integrated loudness (LUFS) and true peak (dBTP) of a file's audio. */

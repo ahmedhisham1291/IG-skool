@@ -8,11 +8,10 @@
 //
 // Writes <out>/<lesson>.mp4, <lesson>.vtt and <lesson>.timings.json (default out: a temp folder).
 import { mkdir, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { ffmpegTools, silences } from './src/audio.mjs';
-import { splitScenes } from './src/scene-split.mjs';
+import { checkRates, splitScenes } from './src/scene-split.mjs';
 import { captionsFor, judge, readScenes, render } from './src/video.mjs';
 
 const here = import.meta.dirname;
@@ -22,7 +21,9 @@ const config = JSON.parse(
 );
 const { values: opt, positionals } = parseArgs({
   allowPositionals: true,
-  options: { out: { type: 'string', default: path.join(tmpdir(), 'content-publish-provided') } },
+  options: {
+    out: { type: 'string', default: path.join(root, '.cache', 'content-publish-provided') },
+  },
 });
 if (positionals.length !== 2) {
   console.error('usage: render-provided.mjs <lesson-dir> <recording.mp3> [--out dir]');
@@ -39,12 +40,22 @@ try {
   const scenes = await readScenes(lessonDir);
   const wav = path.join(out, `${slug}.narration.wav`);
   const seconds = await ffmpegTools.duration(recording);
-  await ffmpegTools.join([{ file: recording, seconds }], wav, {
-    lufs: voice.loudness_lufs,
-    truePeak: voice.true_peak_db,
-  });
+  // The renderer needs a moment before the first word and after the last (config: lead-in, tail).
+  await ffmpegTools.join(
+    [{ silence: voice.lead_in_s }, { file: recording, seconds }, { silence: voice.tail_s }],
+    wav,
+    {
+      lufs: voice.loudness_lufs,
+      truePeak: voice.true_peak_db,
+    },
+  );
   const audioLength = await ffmpegTools.duration(wav);
   const timings = splitScenes(await silences(wav), audioLength, scenes.length);
+  const rates = checkRates(
+    timings,
+    scenes.map((s) => s.narration.length),
+  );
+  console.log(`provided.${slug} rates=${JSON.stringify(rates)}`);
   const timingsFile = path.join(out, `${slug}.timings.json`);
   await writeFile(timingsFile, JSON.stringify({ scenes: timings }, null, 2));
   const narration = { file: wav, timingsFile, timings, audioLength };

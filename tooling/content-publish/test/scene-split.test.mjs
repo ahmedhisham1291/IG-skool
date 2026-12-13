@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseSilences, splitScenes } from '../src/scene-split.mjs';
+import { checkRates, parseSilences, splitScenes } from '../src/scene-split.mjs';
 
 const LOG = [
   '[silencedetect @ 0x1] silence_start: -0.01',
@@ -39,4 +39,14 @@ test('too few or unclear breaks fail with one plain line', () => {
     { start: 9, end: 9.9 },
   ];
   assert.throws(() => splitScenes(unclear, 15, 2), /scene_breaks_unclear/);
+});
+
+test('a scene spoken far faster or slower than the others means a wrong break', () => {
+  const spans = [
+    { start: 0, end: 10 },
+    { start: 12, end: 22 },
+    { start: 24, end: 30 },
+  ];
+  assert.deepEqual(checkRates(spans, [150, 140, 90]), [15, 14, 15]);
+  assert.throws(() => checkRates(spans, [150, 140, 200]), /scene 3 is spoken at 33.3/);
 });

@@ -53,3 +53,18 @@ export function splitScenes(silences, length, scenes, { minJoin = 0.8 } = {}) {
     end: +edges[2 * i + 1].toFixed(3),
   }));
 }
+
+/**
+ * Checks found scene spans against the text: each scene's speaking rate (characters a second)
+ * must be within `tolerance` of the median, or a boundary is in the wrong place. Answers the rates.
+ */
+export function checkRates(spans, chars, { tolerance = 0.3 } = {}) {
+  const rates = spans.map((s, i) => chars[i] / Math.max(0.1, s.end - s.start));
+  const median = [...rates].sort((a, b) => a - b)[Math.floor(rates.length / 2)];
+  const off = rates.findIndex((r) => Math.abs(r / median - 1) > tolerance);
+  if (off >= 0)
+    throw new SplitError(
+      `narration.scene_rate: scene ${off + 1} is spoken at ${rates[off].toFixed(1)} characters a second against ${median.toFixed(1)} for the lesson, so a scene break was found in the wrong place`,
+    );
+  return rates.map((r) => +r.toFixed(1));
+}

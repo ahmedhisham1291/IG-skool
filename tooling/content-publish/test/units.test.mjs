@@ -51,7 +51,7 @@ test('the timeline places each scene after the last with a pause', () => {
     { scene: 1, start: 0.7, end: 10.3 },
     { scene: 2, start: 11.6, end: 16.4 },
   ]);
-  assert.equal(total, 17.5);
+  assert.equal(total, 18);
 });
 
 test('a scene is synthesised again only when its text or the voice changes', () => {

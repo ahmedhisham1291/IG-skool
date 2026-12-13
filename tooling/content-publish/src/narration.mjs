@@ -2,10 +2,19 @@
 // voice settings, so an unchanged scene is never synthesised or charged again), then the scenes
 // joined with pauses at one loudness. The timings of each scene's speech come from the synthesis
 // itself (its character alignment), so the animation follows the real voice.
-import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { hashOf } from './hash.mjs';
+
+/** A cached clip's meta, or null when there is none (one read: no check-then-use). */
+async function readMeta(metaFile) {
+  try {
+    return JSON.parse(await readFile(metaFile, 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
 
 /** Where each scene sits in the joined audio, and the speech timings the renderer reads. */
 export function timeline(clips, { lead, pause }) {
@@ -19,7 +28,7 @@ export function timeline(clips, { lead, pause }) {
       end: +(start + clip.speechEnd).toFixed(3),
     };
   });
-  return { timings, total: +(t + 1.0).toFixed(3), tail: 1.0 };
+  return { timings, total: +(t + 1.5).toFixed(3), tail: 1.5 };
 }
 
 /** The cache key of one scene's synthesis. */
@@ -46,10 +55,8 @@ export async function narrate({ scenes, narrator, voice, audio, cacheDir, workFi
     const key = sceneKey(scene.narration, voice);
     const file = path.join(cacheDir, `${key}.mp3`);
     const metaFile = path.join(cacheDir, `${key}.json`);
-    let meta =
-      existsSync(file) && existsSync(metaFile)
-        ? JSON.parse(await readFile(metaFile, 'utf8'))
-        : null;
+    // The meta file is written last, so its presence means the clip beside it is complete.
+    let meta = await readMeta(metaFile);
     if (!meta) {
       const spoken = await narrator.speak(scene.narration);
       await writeFile(file, spoken.audio);

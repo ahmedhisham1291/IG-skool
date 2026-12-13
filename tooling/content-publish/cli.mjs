@@ -14,7 +14,6 @@
 import { mkdir } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { ffmpegTools } from './src/audio.mjs';
@@ -72,7 +71,8 @@ for (const [script, ...args] of config.checks) {
 }
 
 const cache = path.join(root, '.cache', 'content-publish');
-const work = path.join(tmpdir(), 'content-publish-work');
+// Scratch files of this run: in the workspace, beside (not inside) the cached folder.
+const work = path.join(root, '.cache', 'content-publish-work');
 await mkdir(work, { recursive: true });
 
 let project;
