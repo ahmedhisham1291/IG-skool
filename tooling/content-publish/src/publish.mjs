@@ -11,7 +11,12 @@
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { parseLessonPack, packPictureLinks } from '@ig-skool/shared';
+import {
+  answerChecksSchema,
+  checkPackKeys,
+  parseLessonPack,
+  packPictureLinks,
+} from '@ig-skool/shared';
 import { hashOf, sha256 } from './hash.mjs';
 import { narrate } from './narration.mjs';
 import { captionsFor, readScenes } from './video.mjs';
@@ -29,6 +34,13 @@ export async function readLesson(lesson, config) {
         .map((i) => i.path ?? i.message)
         .join('; ')}`,
     );
+  // The answer-key check of W46: every keyed answer and the reviewer's answer-checks.json.
+  const checksFile = path.join(lesson.dir, 'answer-checks.json');
+  const checks = existsSync(checksFile)
+    ? answerChecksSchema.parse(JSON.parse(await readFile(checksFile, 'utf8')))
+    : {};
+  const keyProblems = checkPackKeys(parsed.pack, checks);
+  if (keyProblems.length > 0) throw new Error(`answer_keys: ${keyProblems.slice(0, 3).join('; ')}`);
   const pack = JSON.parse(text);
   if (lesson.hasLab && !pack.lesson.lab_slug)
     pack.lesson.lab_slug = `y${lesson.year}-${lesson.folder}`;
