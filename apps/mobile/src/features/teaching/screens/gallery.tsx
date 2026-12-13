@@ -1,9 +1,8 @@
 // Teacher mode in the development gallery, with mock data only.
-import { AttachmentsView, attachmentSamples } from '@/features/attachments';
 import { learnSamples } from '@/features/learn';
 import type { ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
-import type { GalleryEntry } from '@/ui';
+import { Slot, type GalleryEntry } from '@/ui';
 import type { ClassDetail } from '../model/classes';
 import type { ClassTab, KidTab } from '../model/kid';
 import { sampleAttempts, sampleClassDetail, sampleClassList, sampleId } from '../model/samples';
@@ -16,17 +15,6 @@ const g = 'Teacher';
 const title = strings.home.greeting('Sara', 10);
 const offline = { status: 'error', message: '', offline: true, retrying: false } as const;
 
-const files = (
-  <AttachmentsView
-    state={{ status: 'ready', data: attachmentSamples.sampleAttachments }}
-    showLesson
-    openingId={null}
-    onOpen={noop}
-    onRetry={noop}
-    empty={strings.attachments.empty.class}
-  />
-);
-
 function classView(state: ViewState<ClassDetail | null>, tab: ClassTab = 'kids') {
   return (
     <ClassView
@@ -36,7 +24,7 @@ function classView(state: ViewState<ClassDetail | null>, tab: ClassTab = 'kids')
       onBack={noop}
       onRetry={noop}
       onOpenKid={noop}
-      files={files}
+      files={<Slot name="classFiles" classId={sampleId(300)} sample="ready" />}
       onAddFile={noop}
     />
   );
@@ -65,7 +53,7 @@ function kidView(tab: KidTab, loading = false) {
       onOpenAttempt={noop}
       onBack={noop}
       onRetry={noop}
-      files={files}
+      files={<Slot name="kidFiles" kidId={sampleId(900)} canAdd sample="ready" />}
       onAddFile={noop}
     />
   );

@@ -11,6 +11,7 @@ import { startMonitoring } from '@/lib/monitoring';
 import { ObserveInteractiveMarker, ObserveRoot, startObserve } from '@/lib/observe';
 import { queryClient } from '@/lib/queryClient';
 import { useScreenProtection } from '@/lib/screenProtection';
+import '@/slots';
 import { strings } from '@/strings';
 import { CircleAlert } from 'lucide-react-native';
 import { EmptyState, Screen, ToastHost, colors, fontAssets } from '@/ui';

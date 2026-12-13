@@ -6,7 +6,6 @@ import { SearchX } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { assessmentRoutes } from '@/features/assessments';
-import { LessonFiles } from '@/features/attachments';
 import { useFeature } from '@/lib/featureSwitches';
 import { strings } from '@/strings';
 import {
@@ -18,6 +17,8 @@ import {
   SkeletonText,
   Text,
   space,
+  Slot,
+  hasSlot,
 } from '@/ui';
 import { CompletionCard } from '../components/CompletionCard';
 import { ExamPanel, NotesPanel, QuizPanel } from '../components/LessonPanels';
@@ -182,7 +183,11 @@ export function LessonScreen() {
       onRetry={() => void lesson.refetch()}
       onStartQuiz={(id) => router.push(assessmentRoutes.quiz(id))}
       onStartExam={(id) => router.push(assessmentRoutes.exam(id))}
-      files={filesOn && lessonId ? <LessonFiles lessonId={lessonId} /> : undefined}
+      files={
+        filesOn && lessonId && hasSlot('lessonFiles') ? (
+          <Slot name="lessonFiles" lessonId={lessonId} />
+        ) : undefined
+      }
     />
   );
 }

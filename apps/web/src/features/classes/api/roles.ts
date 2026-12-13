@@ -1,5 +1,5 @@
-// Role lists of the class pages. The staff client is the one in src/lib/data (W37); RLS and the
-// progress functions refuse everyone else too.
+// Role lists of the class pages, for staffClient (src/lib/data/staff-client.ts, the one client
+// since W37). RLS and the progress functions refuse everyone else too.
 
 import type { StaffRole } from '@/lib/access';
 

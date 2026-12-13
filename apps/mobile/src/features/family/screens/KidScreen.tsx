@@ -8,13 +8,12 @@ import type {
 } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { KidFiles } from '@/features/attachments';
 import { useFeature } from '@/lib/featureSwitches';
 import { StyleSheet, View } from 'react-native';
 import { userMessage } from '@/lib/errors';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
-import { Screen, Segmented, space, toast } from '@/ui';
+import { Screen, Segmented, Slot, hasSlot, space, toast } from '@/ui';
 import { KidGate } from '../components/KidGate';
 import { KidDevice, type KidDeviceState } from '../components/KidDevice';
 import { KidManage } from '../components/KidManage';
@@ -163,7 +162,11 @@ export function KidScreen({ kidId }: { kidId: string }) {
           onTab={setTab}
           body={body}
           timeSpent={toViewState(timeSpent)}
-          files={filesOn ? <KidFiles kidId={kidId} /> : undefined}
+          files={
+            filesOn && hasSlot('kidFiles') ? (
+              <Slot name="kidFiles" kidId={kidId} canAdd={false} />
+            ) : undefined
+          }
           onDeviceCode={() => router.push(familyRoutes.deviceCode(kidId))}
           onEdit={() => router.push(familyRoutes.edit(kidId))}
           device={<KidDeviceSection kidId={kidId} name={kidName(kid)} />}

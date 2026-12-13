@@ -5,7 +5,6 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { BookOpen, ListChecks, SearchX } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { KidFiles, attachmentRoutes } from '@/features/attachments';
 import { useFeature } from '@/lib/featureSwitches';
 import { useOutline, type Outline } from '@/features/learn';
 import { AttemptRow, summarize, useAttemptHistory } from '@/features/progress';
@@ -26,6 +25,9 @@ import {
   Text,
   radius,
   space,
+  Slot,
+  hasSlot,
+  slotAction,
 } from '@/ui';
 import type { KidProfile } from '../api/teaching';
 import { SummaryPanel } from '../components/SummaryPanel';
@@ -212,7 +214,9 @@ export function KidScreen() {
   const filesOn = useFeature('attachments');
   const [tab, setTab] = useState<KidTab>('lessons');
   const rows = history.data ? history.data.pages.flat() : undefined;
-  const addFile = () => router.push(attachmentRoutes.add({ kidId }));
+  const filesShown = filesOn && known && hasSlot('kidFiles');
+  const addHref = slotAction('kidFiles', { kidId, canAdd: true });
+  const addFile = addHref ? () => router.push(addHref) : undefined;
   return (
     <KidView
       profile={kidId ? toViewState(profile) : { status: 'ready', data: null }}
@@ -230,8 +234,8 @@ export function KidScreen() {
         void outline.refetch();
         void history.refetch();
       }}
-      files={filesOn && known ? <KidFiles kidId={kidId} onAdd={addFile} /> : undefined}
-      onAddFile={filesOn && known ? addFile : undefined}
+      files={filesShown ? <Slot name="kidFiles" kidId={kidId} canAdd /> : undefined}
+      onAddFile={filesShown ? addFile : undefined}
     />
   );
 }

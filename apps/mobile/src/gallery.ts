@@ -1,5 +1,7 @@
 // The development gallery: every kit component and every screen state, with mock data.
 // A feature adds its screens by exporting a `<feature>Gallery` list and adding it here.
+// The slots are filled here too, so host screens show their files tab with samples (ADR 0043).
+import '@/slots';
 import { assessmentsGallery } from '@/features/assessments';
 import { attachmentsGallery } from '@/features/attachments';
 import { authGallery, securityGallery } from '@/features/auth';

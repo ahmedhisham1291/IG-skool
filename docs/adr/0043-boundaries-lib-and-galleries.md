@@ -1,6 +1,6 @@
 # 0043 Infrastructure in src/lib, marked data-access modules, a gallery per feature
 
-- Status: accepted (the phone's attachments slot is planned, not built)
+- Status: accepted (the phone's attachments slot was built in W40)
 - Date: 2026-12-13
 - Work item: W37
 
@@ -20,7 +20,7 @@ An architecture review found features that depend on each other for infrastructu
 - Lint: a module is data access when its path is `src/lib/supabase*`, under `src/lib/data/`, or named in the app's `dataModules` option (the phone: `src/lib/db`, `src/lib/functions`). Only `src/lib` and a feature's `api/` may import one. Matching is by file or folder, never by name prefix. Rule tests in `tooling/eslint-plugin/test`.
 - Web gallery: each feature keeps `screens/gallery.tsx` (its entries), `model/gallery-mocks.ts` and `api/mock-actions.ts`. `src/gallery.ts` only lists the features' lists; the routes render an entry by id. Kit demos and the entry type are in `src/ui/gallery/`; the panel feature exports the mock users, `mockSignOut` and `mockDone` that every gallery uses. The ids, titles and pictures are unchanged.
 
-## Planned: the phone's attachments slot
+## The phone's attachments slot (planned in W37, built in W40)
 
 Screens of family, teaching and learn import `KidFiles`, `ClassFiles`, `LessonFiles` and `attachmentRoutes` from attachments, and their galleries import `AttachmentsView` and its samples (8 files). It was not changed in W37 because those screens are being edited by other work items at the same time. The plan:
 
@@ -29,6 +29,8 @@ Screens of family, teaching and learn import `KidFiles`, `ClassFiles`, `LessonFi
 3. The host screens render `<Slot name="lessonFiles" lessonId={id} />` and show the Files tab only when `hasSlot('lessonFiles')` and the `attachments` switch is on. The "Add a file" route comes from the slot component itself, so `attachmentRoutes` leaves the hosts.
 4. The host galleries show the files tab through the same slot with the attachments samples registered by the gallery.
 5. Removing attachments then means deleting its folder, its route and its line in `src/slots.ts`.
+
+As built (W40): a fill is `{ live, sample, action? }`. `live` is the connected list; `sample` takes `state: 'ready' | 'empty'` and is what a host gallery shows with `<Slot ... sample="ready" />`, so the gallery needs no context and the screenshots are unchanged. The teacher's class and kid pages keep their own "Add a file" footer button; its route comes from `slotAction(name, props)`, the fill's `action`. `kidFiles` carries `canAdd` (the teacher's kid page, not the parent's); `classFiles` always can, as only teachers see class pages. `src/gallery.ts` imports `src/slots.ts` too, so the gallery and its tests see the same fills. `src/__tests__/slots.test.ts` fails when a feature other than attachments imports it.
 
 ## Consequences
 

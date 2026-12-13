@@ -3,7 +3,6 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { BookOpen, SearchX, Users } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
-import { ClassFiles, attachmentRoutes } from '@/features/attachments';
 import { useFeature } from '@/lib/featureSwitches';
 import { formatPercent } from '@/lib/format';
 import { idParam } from '@/lib/routeParams';
@@ -21,6 +20,9 @@ import {
   SkeletonGroup,
   SkeletonRow,
   radius,
+  Slot,
+  hasSlot,
+  slotAction,
 } from '@/ui';
 import { SummaryPanel } from '../components/SummaryPanel';
 import { useClassDetail } from '../hooks/useTeaching';
@@ -176,7 +178,9 @@ export function ClassScreen() {
   const state: ViewState<ClassDetail | null> = classId
     ? toViewState(detail)
     : { status: 'ready', data: null };
-  const addFile = () => router.push(attachmentRoutes.add({ classId }));
+  const filesShown = filesOn && classId !== '' && hasSlot('classFiles');
+  const addHref = slotAction('classFiles', { classId });
+  const addFile = addHref ? () => router.push(addHref) : undefined;
   return (
     <ClassView
       state={state}
@@ -185,8 +189,8 @@ export function ClassScreen() {
       onBack={() => (router.canGoBack() ? router.back() : router.replace(teachingRoutes.home))}
       onRetry={() => void detail.refetch()}
       onOpenKid={(id) => router.push(teachingRoutes.kid(id))}
-      files={filesOn && classId ? <ClassFiles classId={classId} onAdd={addFile} /> : undefined}
-      onAddFile={filesOn && classId ? addFile : undefined}
+      files={filesShown ? <Slot name="classFiles" classId={classId} /> : undefined}
+      onAddFile={filesShown ? addFile : undefined}
     />
   );
 }

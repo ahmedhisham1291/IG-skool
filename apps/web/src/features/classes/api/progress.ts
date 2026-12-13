@@ -30,7 +30,7 @@ import type {
   TeacherClassCard,
 } from '../model/types';
 import { staffClient, type StaffClient } from '@/lib/data/staff-client';
-import { TEACHING_ROLES } from './client';
+import { TEACHING_ROLES } from './roles';
 
 const uuid = z.uuid();
 const HISTORY_LIMIT = 100;

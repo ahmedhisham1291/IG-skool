@@ -1,8 +1,7 @@
 // Screen states of the parent's area for the development gallery, with mock data only.
 import { MAX_KIDS_PER_FAMILY } from '@ig-skool/shared';
-import { AttachmentsView, attachmentSamples } from '@/features/attachments';
 import { strings } from '@/strings';
-import type { GalleryEntry } from '@/ui';
+import { Slot, type GalleryEntry } from '@/ui';
 import { ConsentStep } from '../components/ConsentStep';
 import { KidDetailsStep } from '../components/KidDetailsStep';
 import { KidDevice, type KidDeviceState } from '../components/KidDevice';
@@ -261,16 +260,7 @@ export const familyGallery: GalleryEntry[] = [
     render: () =>
       kidPage({
         tab: 'files',
-        files: (
-          <AttachmentsView
-            state={{ status: 'ready', data: attachmentSamples.sampleAttachments }}
-            showLesson
-            openingId={null}
-            onOpen={noop}
-            onRetry={noop}
-            empty={strings.attachments.empty.kid}
-          />
-        ),
+        files: <Slot name="kidFiles" kidId={laila.kid_id} canAdd={false} sample="ready" />,
       }),
   },
   {

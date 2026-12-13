@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { fromDbError } from '@/lib/results';
 import type { AdminClassDetail, ClassListItem, Member, Option } from '../model/types';
 import { staffClient } from '@/lib/data/staff-client';
-import { ADMIN_ROLES } from './client';
+import { ADMIN_ROLES } from './roles';
 
 export async function listClassesForAdmin(): Promise<ClassListItem[]> {
   const { supabase } = await staffClient(ADMIN_ROLES);
