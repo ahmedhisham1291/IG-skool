@@ -50,6 +50,7 @@ A hosted test environment (one free Supabase project, the panel on Vercel, the i
 3. Staff second step (W28): the authenticator app needs the function secret `SECOND_STEP_KEY` ("Sign-in hardening", step 3). WhatsApp appears on the panel only when the Twilio secrets are set and the `feature.whatsapp_codes` switch in `app_settings` is `true`; turn it on once Twilio Verify and the WhatsApp sender work.
 4. CAPTCHA: the panel's sign-in sends a Turnstile pass since W24; see "Sign-in hardening (W24)" below.
 5. The first admin: invite or create the account, set `profiles.role` to `admin`, then sign in at `/sign-in`; the panel asks the admin to add an authenticator app before anything else.
+6. Auth limits and the panel (review C-1): the panel signs staff in, checks invite and reset links and refreshes sessions from its own server, so Supabase Auth counts every staff member as the panel host's one address. In the dashboard (Authentication, Rate Limits) check the limits for sign-ups and sign-ins, token verifications and token refreshes. If staff see "too many requests" in the panel, raise those three for the size of the staff (Turnstile and the password lock per account stay in front). WhatsApp codes for staff are not limited by the panel's address (ADR 0051), and staff can always enrol the authenticator app, which sends nothing.
 
 ## Sign-in hardening (W24)
 

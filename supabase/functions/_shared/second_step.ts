@@ -1,7 +1,7 @@
 // The rules every second-step function shares (adr 0026): which methods are offered, who may set
 // one up, the store-review switch, the send limits of WhatsApp codes and the lock on wrong codes.
 import { addressNetwork } from './client_address.ts';
-import { AppError } from '@ig-skool/shared';
+import { AppError, type Role } from '@ig-skool/shared';
 import { audit } from './audit.ts';
 import { timingSafeEqual } from './codes.ts';
 import type { Ctx } from './handler.ts';
@@ -12,7 +12,7 @@ export const ADULT_ROLES = ['parent', 'teacher', 'editor', 'admin'] as const;
 /** A number or an authenticator secret being set up waits this long for its code. */
 export const PENDING_MS = 10 * 60 * 1000;
 
-/** WhatsApp sends per number (CLAUDE.md), per user and per client address. */
+/** WhatsApp sends per number (CLAUDE.md), per user, per client address and per network. */
 export const SEND_LIMITS: Record<'number' | 'user' | 'address' | 'network', readonly Limit[]> = {
   number: [
     { max: 1, windowS: 60 },
@@ -32,6 +32,19 @@ export const SEND_LIMITS: Record<'number' | 'user' | 'address' | 'network', read
     { max: 120, windowS: 24 * 60 * 60 },
   ],
 };
+
+/** Roles that only an admin can give (an invite or set-role); nobody signs up into them. */
+const INVITED_ROLES: readonly Role[] = ['teacher', 'editor', 'admin'];
+
+/**
+ * Whether a caller's sends count per client address and per network (adr 0051). Those two limits
+ * cap what a flood of self-registered accounts can cost (F-13); staff cannot register themselves,
+ * and the panel calls the functions from its own server, so every staff member would share its
+ * address (C-1). Staff keep the per-number and per-user limits. `role` comes from the session.
+ */
+export function addressLimitsApply(role: Role): boolean {
+  return !INVITED_ROLES.includes(role);
+}
 
 export interface Availability {
   whatsapp: boolean;
@@ -182,12 +195,15 @@ export async function sendWhatsappCode(
   const number = await numberKey(phone, ctx.codeSecret);
   await enforceRateLimit(ctx.store, `wa-send:number:${number}`, SEND_LIMITS.number);
   await enforceRateLimit(ctx.store, `wa-send:user:${ctx.caller.id}`, SEND_LIMITS.user);
-  await enforceRateLimit(ctx.store, `wa-send:address:${ctx.clientAddress}`, SEND_LIMITS.address);
-  await enforceRateLimit(
-    ctx.store,
-    `wa-send:net:${addressNetwork(ctx.clientAddress)}`,
-    SEND_LIMITS.network,
-  );
+  if (addressLimitsApply(ctx.caller.role)) {
+    const address = ctx.clientAddress;
+    await enforceRateLimit(ctx.store, `wa-send:address:${address}`, SEND_LIMITS.address);
+    await enforceRateLimit(
+      ctx.store,
+      `wa-send:net:${addressNetwork(address)}`,
+      SEND_LIMITS.network,
+    );
+  }
   if (await isReviewAccount(ctx)) return;
   if (!ctx.codeSender) throw new AppError('not_configured');
   try {
