@@ -32,11 +32,5 @@ export function checkFile(
   return { ok: true, contentType: byName };
 }
 
-/** A name the function accepts: no folders or control characters, at most 120 characters. */
-export function cleanFileName(name: string): string {
-  const base = name.replace(/[/\\\u0000-\u001f\u007f]+/g, ' ').trim() || 'file';
-  if (base.length <= 120) return base;
-  const dot = base.lastIndexOf('.');
-  const ext = dot > 0 && base.length - dot <= 6 ? base.slice(dot) : '';
-  return `${base.slice(0, 120 - ext.length)}${ext}`;
-}
+/** The one name rule, from @ig-skool/shared. */
+export { cleanFileName } from '@ig-skool/shared';

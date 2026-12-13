@@ -3,6 +3,8 @@
 
 import {
   PROGRESS_RPC,
+  accessFactsFrom,
+  canOpenLesson,
   lessonProgressRow,
   sectionProgressRow,
   subjectProgressRow,
@@ -11,7 +13,10 @@ import { z } from 'zod';
 import { db, parseResult } from '@/lib/db';
 import { buildOutline, type Outline } from '../model/outline';
 
-/** Whether lessons are open: the `free_period` key of app_settings (plans are unused). */
+/**
+ * Whether lessons show as open, through the one access helper of @ig-skool/shared: today the
+ * public `free_period` key of app_settings (plans are unused).
+ */
 export async function fetchLessonsOpen(): Promise<boolean> {
   const result = await db()
     .from('app_settings')
@@ -19,7 +24,7 @@ export async function fetchLessonsOpen(): Promise<boolean> {
     .eq('key', 'free_period')
     .maybeSingle();
   const row = parseResult(z.object({ value: z.unknown() }).nullable(), result, 'free period');
-  return row?.value === true;
+  return canOpenLesson(accessFactsFrom(row?.value));
 }
 
 export async function fetchOutline(kidId: string): Promise<Outline> {

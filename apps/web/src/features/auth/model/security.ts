@@ -5,7 +5,7 @@
 import { z } from 'zod';
 
 import { strings } from '@/strings';
-import type { Method, MethodKind } from './factors';
+import type { Method } from './factors';
 import { passwordSchema } from './schemas';
 
 export interface SecurityState {
@@ -16,14 +16,8 @@ export interface SecurityState {
   totpOn: boolean;
 }
 
-/** A second step may go only while another one stays: nobody removes their last. */
-export function canRemove(methods: readonly Method[], kind: MethodKind): boolean {
-  return methods.length > 1 && methods.some((m) => m.kind === kind);
-}
-
-export function hasMethod(methods: readonly Method[], kind: Method['kind']): boolean {
-  return methods.some((m) => m.kind === kind);
-}
+/** The second-step rules, written once in @ig-skool/shared. */
+export { canRemoveSecondStep as canRemove, hasSecondStep as hasMethod } from '@ig-skool/shared';
 
 export const changePasswordSchema = passwordSchema.extend({
   current: z.string().min(1, strings.auth.validation.passwordRequired).max(200),

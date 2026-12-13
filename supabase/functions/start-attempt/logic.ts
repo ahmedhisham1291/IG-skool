@@ -2,7 +2,7 @@
 // returned again (resumed), so the call is safe to repeat; an exam past its deadline and grace is
 // closed as expired first. Exams get a server deadline and count against max_attempts.
 import type { z } from 'zod';
-import { AppError } from '@ig-skool/shared';
+import { AppError, canStartAttempt } from '@ig-skool/shared';
 import {
   settleOverdue,
   toMarkedAnswer,
@@ -35,7 +35,8 @@ async function openOrNew(
   }
   if (assessment.kind === 'exam') {
     const used = await learning.countAttempts(assessment.id, kidId);
-    if (used >= (assessment.max_attempts ?? 0))
+    // The exam_limits constraint keeps max_attempts set on exams; unset counts as closed.
+    if (!canStartAttempt(used, assessment.max_attempts ?? 0))
       throw new AppError('conflict', 'No attempts left at this exam.');
   }
   const deadline =
