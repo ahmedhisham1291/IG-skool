@@ -760,6 +760,7 @@ CREATE OR REPLACE FUNCTION "public"."can_access_lesson"("user" "uuid", "lesson" 
         p.role in ('editor', 'admin')
         or (
           public.lesson_is_live(can_access_lesson.lesson)
+          and public.year_allows_lesson(can_access_lesson."user", can_access_lesson.lesson)
           and coalesce((select s.value = 'true'::jsonb from public.app_settings s where s.key = 'free_period'), false)
         )
       )
@@ -1087,9 +1088,12 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "deactivated_at" timestamp with time zone,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "school_year" smallint,
     CONSTRAINT "profiles_display_name_check" CHECK (("char_length"("display_name") <= 80)),
     CONSTRAINT "profiles_kid_has_parent" CHECK ((("role" = 'kid'::"public"."app_role") = ("parent_id" IS NOT NULL))),
+    CONSTRAINT "profiles_kid_has_school_year" CHECK ((("role" = 'kid'::"public"."app_role") = ("school_year" IS NOT NULL))),
     CONSTRAINT "profiles_kid_has_username" CHECK ((("role" <> 'kid'::"public"."app_role") OR ("username" IS NOT NULL))),
+    CONSTRAINT "profiles_school_year_range" CHECK ((("school_year" >= 7) AND ("school_year" <= 12))),
     CONSTRAINT "profiles_username_check" CHECK (("username" ~ '^[a-z0-9][a-z0-9_.]{2,29}$'::"text"))
 );
 
@@ -1124,6 +1128,8 @@ CREATE TABLE IF NOT EXISTS "public"."subjects" (
     "published" boolean DEFAULT false NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "school_year" smallint DEFAULT 7 NOT NULL,
+    CONSTRAINT "subjects_school_year_range" CHECK ((("school_year" >= 7) AND ("school_year" <= 12))),
     CONSTRAINT "subjects_slug_check" CHECK (("slug" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::"text")),
     CONSTRAINT "subjects_title_check" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 120)))
 );
@@ -1140,7 +1146,8 @@ CREATE OR REPLACE VIEW "public"."v_lesson_progress" WITH ("security_invoker"='tr
             "s"."position" AS "section_position",
             "l"."id" AS "lesson_id",
             "l"."title" AS "lesson_title",
-            "l"."position" AS "lesson_position"
+            "l"."position" AS "lesson_position",
+            "su"."school_year"
            FROM (("public"."lessons" "l"
              JOIN "public"."sections" "s" ON (("s"."id" = "l"."section_id")))
              JOIN "public"."subjects" "su" ON (("su"."id" = "s"."subject_id")))
@@ -1181,7 +1188,7 @@ CREATE OR REPLACE VIEW "public"."v_lesson_progress" WITH ("security_invoker"='tr
             ELSE 'not_started'::"text"
         END AS "status"
    FROM (((("public"."profiles" "k"
-     CROSS JOIN "live")
+     JOIN "live" ON (("live"."school_year" = "k"."school_year")))
      LEFT JOIN "public"."lesson_progress" "p" ON ((("p"."kid_id" = "k"."id") AND ("p"."lesson_id" = "live"."lesson_id"))))
      LEFT JOIN "tries" "t" ON ((("t"."kid_id" = "k"."id") AND ("t"."lesson_id" = "live"."lesson_id"))))
      LEFT JOIN "public"."assessments" "e" ON ((("e"."lesson_id" = "live"."lesson_id") AND ("e"."kind" = 'exam'::"public"."assessment_kind") AND "e"."published")))
@@ -1342,6 +1349,55 @@ $$;
 
 
 ALTER FUNCTION "public"."find_kid_code"("p_hash" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."guard_call"("p_user" "uuid", "p_session" "uuid", "p_roles" "public"."app_role"[], "p_allow_weak" boolean, "p_key" "text", "p_limits" "jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_profile public.profiles;
+  v_strength text;
+  v_limit jsonb;
+begin
+  if jsonb_typeof(p_limits) is distinct from 'array' or jsonb_array_length(p_limits) > 5 then
+    raise exception 'p_limits must be an array of at most 5 windows' using errcode = '22023';
+  end if;
+  select * into v_profile from public.profiles p where p.id = p_user;
+  if not found or v_profile.deactivated_at is not null then
+    return jsonb_build_object('outcome', 'unauthenticated');
+  end if;
+  v_strength := public.session_strength(p_user, p_session);
+  if v_strength is null then
+    return jsonb_build_object('outcome', 'unauthenticated');
+  end if;
+  if not (v_profile.role = any (p_roles)) then
+    return jsonb_build_object('outcome', 'forbidden');
+  end if;
+  if v_strength <> 'strong' and not p_allow_weak then
+    return jsonb_build_object('outcome', 'weak_session');
+  end if;
+  for v_limit in select e from jsonb_array_elements(p_limits) as e loop
+    if not public.check_rate_limit(
+      p_key || ':' || (v_limit ->> 'window_s'),
+      (v_limit ->> 'max')::integer,
+      (v_limit ->> 'window_s')::integer
+    ) then
+      return jsonb_build_object('outcome', 'rate_limited');
+    end if;
+  end loop;
+  return jsonb_build_object(
+    'outcome', 'ok',
+    'strong', v_strength = 'strong',
+    'role', v_profile.role,
+    'display_name', v_profile.display_name,
+    'username', v_profile.username
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."guard_call"("p_user" "uuid", "p_session" "uuid", "p_roles" "public"."app_role"[], "p_allow_weak" boolean, "p_key" "text", "p_limits" "jsonb") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."guard_kid_auth_user"() RETURNS "trigger"
@@ -1770,7 +1826,7 @@ CREATE OR REPLACE VIEW "public"."v_section_progress" WITH ("security_invoker"='t
     "max"("lp"."last_activity_at") AS "last_activity_at"
    FROM ((("public"."profiles" "k"
      CROSS JOIN "public"."sections" "s")
-     JOIN "public"."subjects" "su" ON ((("su"."id" = "s"."subject_id") AND "su"."published")))
+     JOIN "public"."subjects" "su" ON ((("su"."id" = "s"."subject_id") AND "su"."published" AND ("su"."school_year" = "k"."school_year"))))
      LEFT JOIN "public"."v_lesson_progress" "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."section_id" = "s"."id") AND "public"."lesson_completable"("lp"."lesson_id"))))
   WHERE (("k"."role" = 'kid'::"public"."app_role") AND "s"."published")
   GROUP BY "k"."id", "s"."id", "s"."subject_id", "s"."title", "s"."position";
@@ -1811,7 +1867,7 @@ CREATE OR REPLACE VIEW "public"."v_subject_progress" WITH ("security_invoker"='t
     "round"("avg"("lp"."best_exam_pct"), 2) AS "avg_best_exam_pct",
     "max"("lp"."last_activity_at") AS "last_activity_at"
    FROM (("public"."profiles" "k"
-     CROSS JOIN "public"."subjects" "su")
+     JOIN "public"."subjects" "su" ON (("su"."school_year" = "k"."school_year")))
      LEFT JOIN "public"."v_lesson_progress" "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."subject_id" = "su"."id") AND "public"."lesson_completable"("lp"."lesson_id"))))
   WHERE (("k"."role" = 'kid'::"public"."app_role") AND "su"."published")
   GROUP BY "k"."id", "su"."id", "su"."slug", "su"."title", "su"."position";
@@ -2108,6 +2164,64 @@ $$;
 
 
 ALTER FUNCTION "public"."notify_lesson_published"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."profiles_school_year"() RETURNS "trigger"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  if new.role = 'kid' then
+    new.school_year := coalesce(new.school_year, 7);
+  else
+    new.school_year := null;
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."profiles_school_year"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."prune_old_rows"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_notifications bigint;
+  v_events bigint;
+  v_tickets bigint;
+  v_audit bigint;
+begin
+  delete from public.notifications n
+  where n.created_at < now() - make_interval(days => public.setting_int('retention.notifications_days', 180, 30, 3650));
+  get diagnostics v_notifications = row_count;
+
+  delete from public.notification_events e
+  where e.processed_at is not null
+    and e.processed_at < now() - make_interval(days => public.setting_int('retention.notification_events_days', 90, 7, 3650));
+  get diagnostics v_events = row_count;
+
+  delete from public.push_tickets t
+  where t.created_at < now() - make_interval(days => public.setting_int('retention.push_tickets_days', 2, 1, 365));
+  get diagnostics v_tickets = row_count;
+
+  delete from public.audit_log a
+  where a.created_at < now() - make_interval(days => public.setting_int('retention.audit_log_days', 730, 365, 3650));
+  get diagnostics v_audit = row_count;
+
+  return jsonb_build_object(
+    'notifications', v_notifications,
+    'notification_events', v_events,
+    'push_tickets', v_tickets,
+    'audit_log', v_audit
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."prune_old_rows"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."prune_second_steps"() RETURNS "void"
@@ -2789,6 +2903,21 @@ $$;
 ALTER FUNCTION "public"."set_updated_at"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."setting_int"("p_key" "text", "p_default" integer, "p_min" integer, "p_max" integer) RETURNS integer
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select least(p_max, greatest(p_min, coalesce(
+    (select case when jsonb_typeof(s.value) = 'number' then floor((s.value #>> '{}')::numeric)::integer end
+     from public.app_settings s where s.key = p_key),
+    p_default
+  )))
+$$;
+
+
+ALTER FUNCTION "public"."setting_int"("p_key" "text", "p_default" integer, "p_min" integer, "p_max" integer) OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."storage_cleanup_batch"("p_limit" integer DEFAULT 100) RETURNS TABLE("bucket" "text", "path" "text")
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -2984,6 +3113,39 @@ $$;
 ALTER FUNCTION "public"."use_totp_step"("p_user" "uuid", "p_step" bigint) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_since" timestamp with time zone, "p_until" timestamp with time zone) RETURNS TABLE("kid_id" "uuid", "lessons_total" integer, "lessons_completed" integer, "avg_grade_pct" numeric, "lessons_completed_week" integer, "exam_pcts_week" numeric[])
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select
+    k.id,
+    coalesce(l.total, 0)::integer,
+    coalesce(l.completed, 0)::integer,
+    l.avg_grade,
+    coalesce(l.week, 0)::integer,
+    coalesce(e.pcts, '{}'::numeric[])
+  from unnest(p_kids) as k(id)
+  left join lateral (
+    select
+      count(*) as total,
+      count(lp.completed_at) as completed,
+      round(avg(lp.best_exam_pct), 2) as avg_grade,
+      count(*) filter (where lp.completed_at >= p_since and lp.completed_at < p_until) as week
+    from public.v_lesson_progress lp
+    where lp.kid_id = k.id and public.lesson_completable(lp.lesson_id)
+  ) l on true
+  left join lateral (
+    select array_agg(h.percent order by h.submitted_at) filter (where h.percent is not null) as pcts
+    from public.v_attempt_history h
+    where h.kid_id = k.id and h.kind = 'exam' and h.counts_for_grade
+      and h.submitted_at >= p_since and h.submitted_at < p_until
+  ) e on true
+$$;
+
+
+ALTER FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_since" timestamp with time zone, "p_until" timestamp with time zone) OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."weekly_report_candidates"("p_week" "date", "p_limit" integer DEFAULT 100) RETURNS TABLE("parent_id" "uuid")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -3003,6 +3165,53 @@ $$;
 
 
 ALTER FUNCTION "public"."weekly_report_candidates"("p_week" "date", "p_limit" integer) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."year_allows_lesson"("user" "uuid", "lesson" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.year_allows_section(
+    year_allows_lesson."user",
+    (select l.section_id from public.lessons l where l.id = year_allows_lesson.lesson)
+  )
+$$;
+
+
+ALTER FUNCTION "public"."year_allows_lesson"("user" "uuid", "lesson" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."year_allows_section"("user" "uuid", "section" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.year_allows_subject(
+    year_allows_section."user",
+    (select s.subject_id from public.sections s where s.id = year_allows_section.section)
+  )
+$$;
+
+
+ALTER FUNCTION "public"."year_allows_section"("user" "uuid", "section" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."year_allows_subject"("user" "uuid", "subject" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select not exists (
+    select 1 from public.profiles p where p.id = year_allows_subject."user" and p.role = 'kid'
+  )
+  or exists (
+    select 1
+    from public.profiles p
+    join public.subjects su on su.school_year = p.school_year
+    where p.id = year_allows_subject."user" and p.role = 'kid' and su.id = year_allows_subject.subject
+  )
+$$;
+
+
+ALTER FUNCTION "public"."year_allows_subject"("user" "uuid", "subject" "uuid") OWNER TO "postgres";
 
 
 CREATE TABLE IF NOT EXISTS "public"."app_settings" (
@@ -3829,6 +4038,14 @@ CREATE INDEX "notification_events_pending_idx" ON "public"."notification_events"
 
 
 
+CREATE INDEX "notification_events_processed_idx" ON "public"."notification_events" USING "btree" ("processed_at") WHERE ("processed_at" IS NOT NULL);
+
+
+
+CREATE INDEX "notifications_created_idx" ON "public"."notifications" USING "btree" ("created_at");
+
+
+
 CREATE INDEX "notifications_unread_idx" ON "public"."notifications" USING "btree" ("user_id") WHERE ("read_at" IS NULL);
 
 
@@ -3869,7 +4086,15 @@ CREATE INDEX "questions_tags_idx" ON "public"."questions" USING "gin" ("tags");
 
 
 
+CREATE INDEX "rate_limits_window_start_idx" ON "public"."rate_limits" USING "btree" ("window_start");
+
+
+
 CREATE INDEX "sections_subject_idx" ON "public"."sections" USING "btree" ("subject_id", "position");
+
+
+
+CREATE INDEX "subjects_school_year_idx" ON "public"."subjects" USING "btree" ("school_year", "position");
 
 
 
@@ -3990,6 +4215,10 @@ CREATE OR REPLACE TRIGGER "lessons_updated_at" BEFORE UPDATE ON "public"."lesson
 
 
 CREATE OR REPLACE TRIGGER "notification_prefs_updated_at" BEFORE UPDATE ON "public"."notification_prefs" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "profiles_school_year" BEFORE INSERT OR UPDATE OF "role", "school_year" ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."profiles_school_year"();
 
 
 
@@ -4565,6 +4794,35 @@ CREATE POLICY "questions: editor update" ON "public"."questions" FOR UPDATE TO "
 ALTER TABLE "public"."rate_limits" ENABLE ROW LEVEL SECURITY;
 
 
+CREATE POLICY "school_year" ON "public"."assessments" AS RESTRICTIVE FOR SELECT TO "authenticated" USING (
+CASE
+    WHEN ("lesson_id" IS NOT NULL) THEN ( SELECT "public"."year_allows_lesson"(( SELECT "auth"."uid"() AS "uid"), "assessments"."lesson_id") AS "year_allows_lesson")
+    WHEN ("section_id" IS NOT NULL) THEN ( SELECT "public"."year_allows_section"(( SELECT "auth"."uid"() AS "uid"), "assessments"."section_id") AS "year_allows_section")
+    ELSE true
+END);
+
+
+
+CREATE POLICY "school_year" ON "public"."attachments" AS RESTRICTIVE FOR SELECT TO "authenticated" USING (( SELECT "public"."year_allows_lesson"(( SELECT "auth"."uid"() AS "uid"), "attachments"."lesson_id") AS "year_allows_lesson"));
+
+
+
+CREATE POLICY "school_year" ON "public"."lesson_videos" AS RESTRICTIVE FOR SELECT TO "authenticated" USING (( SELECT "public"."year_allows_lesson"(( SELECT "auth"."uid"() AS "uid"), "lesson_videos"."lesson_id") AS "year_allows_lesson"));
+
+
+
+CREATE POLICY "school_year" ON "public"."lessons" AS RESTRICTIVE FOR SELECT TO "authenticated" USING (( SELECT "public"."year_allows_section"(( SELECT "auth"."uid"() AS "uid"), "lessons"."section_id") AS "year_allows_section"));
+
+
+
+CREATE POLICY "school_year" ON "public"."sections" AS RESTRICTIVE FOR SELECT TO "authenticated" USING (( SELECT "public"."year_allows_subject"(( SELECT "auth"."uid"() AS "uid"), "sections"."subject_id") AS "year_allows_subject"));
+
+
+
+CREATE POLICY "school_year" ON "public"."subjects" AS RESTRICTIVE FOR SELECT TO "authenticated" USING (( SELECT "public"."year_allows_subject"(( SELECT "auth"."uid"() AS "uid"), "subjects"."id") AS "year_allows_subject"));
+
+
+
 ALTER TABLE "public"."sections" ENABLE ROW LEVEL SECURITY;
 
 
@@ -5030,6 +5288,11 @@ GRANT ALL ON FUNCTION "public"."find_kid_code"("p_hash" "text") TO "service_role
 
 
 
+REVOKE ALL ON FUNCTION "public"."guard_call"("p_user" "uuid", "p_session" "uuid", "p_roles" "public"."app_role"[], "p_allow_weak" boolean, "p_key" "text", "p_limits" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."guard_call"("p_user" "uuid", "p_session" "uuid", "p_roles" "public"."app_role"[], "p_allow_weak" boolean, "p_key" "text", "p_limits" "jsonb") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."guard_kid_auth_user"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."guard_kid_auth_user"() TO "service_role";
 
@@ -5204,6 +5467,16 @@ GRANT ALL ON FUNCTION "public"."notify_lesson_published"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."profiles_school_year"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."profiles_school_year"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."prune_old_rows"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."prune_old_rows"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."prune_second_steps"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."prune_second_steps"() TO "service_role";
 
@@ -5337,6 +5610,11 @@ GRANT ALL ON FUNCTION "public"."set_updated_at"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."setting_int"("p_key" "text", "p_default" integer, "p_min" integer, "p_max" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."setting_int"("p_key" "text", "p_default" integer, "p_min" integer, "p_max" integer) TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."storage_cleanup_batch"("p_limit" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."storage_cleanup_batch"("p_limit" integer) TO "service_role";
 
@@ -5392,8 +5670,31 @@ GRANT ALL ON FUNCTION "public"."use_totp_step"("p_user" "uuid", "p_step" bigint)
 
 
 
+REVOKE ALL ON FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_since" timestamp with time zone, "p_until" timestamp with time zone) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_since" timestamp with time zone, "p_until" timestamp with time zone) TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."weekly_report_candidates"("p_week" "date", "p_limit" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."weekly_report_candidates"("p_week" "date", "p_limit" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."year_allows_lesson"("user" "uuid", "lesson" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."year_allows_lesson"("user" "uuid", "lesson" "uuid") TO "service_role";
+GRANT ALL ON FUNCTION "public"."year_allows_lesson"("user" "uuid", "lesson" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."year_allows_section"("user" "uuid", "section" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."year_allows_section"("user" "uuid", "section" "uuid") TO "service_role";
+GRANT ALL ON FUNCTION "public"."year_allows_section"("user" "uuid", "section" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."year_allows_subject"("user" "uuid", "subject" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."year_allows_subject"("user" "uuid", "subject" "uuid") TO "service_role";
+GRANT ALL ON FUNCTION "public"."year_allows_subject"("user" "uuid", "subject" "uuid") TO "authenticated";
 
 
 
