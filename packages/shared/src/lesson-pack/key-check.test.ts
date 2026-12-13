@@ -1,0 +1,104 @@
+import { describe, expect, it } from 'vitest';
+
+import { checkPackKeys, keyedNumberText } from './key-check.ts';
+import { lessonPackSchema, type LessonPackInput } from './pack.ts';
+
+function pack(questions: LessonPackInput['questions']) {
+  return lessonPackSchema.parse({
+    format: 'ig-skool/lesson-pack',
+    version: 1,
+    lesson: { title: 'Test lesson' },
+    questions,
+  });
+}
+
+const mcq = {
+  ref: 'pick',
+  type: 'mcq' as const,
+  stem_md: 'Pick one.',
+  options: [
+    { id: 'a', text_md: '$12$' },
+    { id: 'b', text_md: '$-12$' },
+  ],
+  answer_key: { correct: 'b' },
+};
+
+describe('keyedNumberText', () => {
+  it('writes the value at the precision of the key', () => {
+    expect(keyedNumberText({ value: 0.4, decimal_places: 2 })).toBe('0.40');
+    expect(keyedNumberText({ value: 63.6172512, sig_figs: 3 })).toBe('63.6');
+    expect(keyedNumberText({ value: 1234, sig_figs: 2 })).toBe('1200');
+    expect(keyedNumberText({ value: -8 })).toBe('-8');
+  });
+});
+
+describe('checkPackKeys', () => {
+  it('passes good keys', () => {
+    const good = pack([
+      mcq,
+      {
+        ref: 'num',
+        type: 'numeric',
+        stem_md: 'Work out.',
+        answer_key: { value: -8, units: ['cm'] },
+      },
+      { ref: 'exact', type: 'exact', stem_md: 'Divide.', answer_key: { accepted: ['-3/4'] } },
+    ]);
+    expect(checkPackKeys(good)).toEqual([]);
+  });
+
+  it('finds a tolerance so wide that a sign error is marked right', () => {
+    const wide = pack([
+      {
+        ref: 'wide',
+        type: 'numeric',
+        stem_md: 'Work out.',
+        answer_key: { value: 12, tolerance: { abs: 30 } },
+      },
+    ]);
+    expect(checkPackKeys(wide)).toContain('wide: "-12" is wrong but marked right');
+  });
+
+  it('finds a right answer that the accepted forms miss', () => {
+    const narrow = pack([
+      {
+        ref: 'pf',
+        type: 'exact',
+        stem_md: 'Write 60 in prime factors.',
+        answer_key: { accepted: ['2^2*3*5'] },
+      },
+    ]);
+    expect(
+      checkPackKeys(narrow, { pf: { right: ['60 = 2^2 × 3 × 5'], wrong: ['2×2×3×5'] } }),
+    ).toEqual(['pf: "60 = 2^2 × 3 × 5" is right but marked wrong']);
+  });
+
+  it('finds two options with the same text', () => {
+    const twice = pack([{ ...mcq, options: [...mcq.options, { id: 'c', text_md: '$-12$ ' }] }]);
+    expect(checkPackKeys(twice)).toEqual(['pick: options b and c say the same']);
+  });
+
+  it('runs the reviewer checks and refuses unknown refs', () => {
+    const product = pack([
+      {
+        ref: 'pair',
+        type: 'exact',
+        stem_md: 'Find the pair.',
+        answer_key: { accepted: ['-4 and 3'] },
+      },
+    ]);
+    // Words are read as letters, so "-3 and 4" has the same normal form as "-4 and 3".
+    expect(checkPackKeys(product, { pair: { right: [], wrong: ['-3 and 4'] } })).toEqual([
+      'pair: "-3 and 4" is wrong but marked right',
+    ]);
+    expect(checkPackKeys(product, { gone: { right: ['1'], wrong: [] } })).toEqual([
+      'gone: answer checks name a question that is not in the pack',
+    ]);
+  });
+
+  it('checks every mcq option', () => {
+    expect(checkPackKeys(pack([mcq]), { pick: { right: ['a'], wrong: [] } })).toEqual([
+      'pick: "a" is right but marked wrong',
+    ]);
+  });
+});

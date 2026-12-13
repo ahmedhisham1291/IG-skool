@@ -1,0 +1,38 @@
+{
+  "mul-neg-pos": { "right": ["-42", "−42", "–42", "- 42", "-42.0"], "wrong": ["42", "-36"] },
+  "mul-neg-neg": { "right": ["72"], "wrong": ["-72", "-17"] },
+  "div-neg-pos": { "right": ["-12", "−12"], "wrong": ["12", "-88"] },
+  "div-neg-neg": { "right": ["7", "+7"], "wrong": ["-7"] },
+  "three-negatives": { "right": ["-30"], "wrong": ["30", "-10"] },
+  "four-negatives": { "right": ["12"], "wrong": ["-12", "-8"] },
+  "missing-factor": { "right": ["-8"], "wrong": ["8", "-63"] },
+  "mixed-left-right": { "right": ["-20"], "wrong": ["20", "-5", "5"] },
+  "bodmas-basic": { "right": ["-22", "−22"], "wrong": ["22", "-14", "3"] },
+  "missing-divisor": { "right": ["-7"], "wrong": ["7", "-1008"] },
+  "missing-dividend": { "right": ["45"], "wrong": ["-45", "-14", "-4"] },
+  "siwa-temperature": {
+    "right": ["-10°C", "−10 °C", "-10 degrees", "-10 C", "-10 ºC", "-10°"],
+    "wrong": ["10", "-12", "-1", "14"]
+  },
+  "monthly-change": {
+    "right": ["-300 pounds", "-300 LE", "−300 EGP", "-300 L.E.", "-300 egyptian pounds"],
+    "wrong": ["300", "-19200", "-2400"]
+  },
+  "divide-to-fraction": {
+    "right": ["−2/3", "-\\frac{2}{3}", "(-2)/3", "-(2/3)", "2/-3"],
+    "wrong": ["2/3", "-10/15", "-0.67", "-3/2", "3/2"]
+  },
+  "bodmas-brackets": { "right": ["34"], "wrong": ["-14", "-34", "16"] },
+  "bodmas-two-parts": { "right": ["20"], "wrong": ["-4", "4", "-20"] },
+  "car-park-lift": { "right": ["-6"], "wrong": ["6", "-7", "-5"] },
+  "third-factor": { "right": ["-5"], "wrong": ["5", "-25"] },
+  "product-and-sum": {
+    "right": ["-4,3", "−4, 3", "-4 , 3", "3, -4"],
+    "wrong": ["4, -3", "-3, 4", "-6, 2", "3, 4", "-4 and 3"]
+  },
+  "bodmas-bracket-place": {
+    "right": ["-2×(5-8)÷2", "-2 x (5 - 8) ÷ 2", "−2×(5−8)÷2", "-2(5-8)÷2", "-2×(5-8)÷2=3"],
+    "wrong": ["-2×5-8÷2", "(-2×5-8)÷2", "-2×(5-8÷2)", "(-2×5)-8÷2", "-2×5-(8÷2)"]
+  },
+  "your-turn-five-factors": { "right": ["12"], "wrong": ["-12", "8"] }
+}

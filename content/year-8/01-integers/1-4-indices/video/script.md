@@ -135,7 +135,7 @@ That is two hundred and fifty-six cartons."
 
 **Narration:**
 "What about the power zero? Divide five cubed by five cubed. Any number divided by itself is one.
-But the law says three minus three, which is five to the power zero. Both are the same sum, so
+But the law says three minus three, which is five to the power zero. Both are the same calculation, so
 five to the zero must be one. A pattern agrees: two to the four is sixteen, then eight, four, two,
 and dividing by two once more gives one. Any number except zero, to the power zero, is one.
 Negative bases need care. Minus two squared, in brackets, is four. Minus two cubed is minus eight.
@@ -188,7 +188,7 @@ have an answer, open the quiz and check it."
    "Your turn: (2x⁵ × 3x²) ÷ x⁴", Jost 80 px.
 3. 21.0 s: a small pause icon in `text-muted` at the top right; a thin `brass` arc around it
    closes once over 600 ms, with a dot at its end.
-4. The answer is not shown (it is 6x³; the quiz covers the same skill).
+4. The answer is not shown (it is 6x³; the same question is in the quiz, `q31-your-turn`).
 
 **Duration:** 34 seconds
 
