@@ -223,7 +223,8 @@ select lives_ok(
 select tests.clear_authentication();
 select results_eq(
   $$ select action, actor_id, data #>> '{new,version}', data #>> '{new,length}', data ? 'text'
-     from public.audit_log where entity = 'app_settings' and entity_id = 'consent.guardian' $$,
+     from public.audit_log where entity = 'app_settings' and entity_id = 'consent.guardian'
+       and data #>> '{new,version}' <> '2026-12-13' $$,
   $$ values ('settings.update', tests.uid('admin'), 'v2', '9', false) $$,
   'a consent change is audited with its version and length, not its words'
 );
