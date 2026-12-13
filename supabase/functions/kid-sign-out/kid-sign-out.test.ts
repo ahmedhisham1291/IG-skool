@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { abuseTests } from '../_shared/testing/abuse.ts';
 import { call, IDS, KID1_SESSION, setup } from '../_shared/testing/fakes.ts';
+import { callPublic } from '../_shared/testing/fake_sessions.ts';
+import { spec as deviceCode } from '../device-code/logic.ts';
+import { spec as kidSignIn } from '../kid-sign-in/logic.ts';
 import { spec } from './logic.ts';
 
 abuseTests({
@@ -42,3 +45,19 @@ Deno.test(
     assert.equal(env.world.revoked.length, 0);
   },
 );
+
+Deno.test("kid-sign-out: cancels the child's unused code; a code made after it works", async () => {
+  const env = setup();
+  const made = await call(deviceCode, env, 'parent1:aal2', { kid_id: IDS.kid2 });
+  const before = made.body.data?.code as string;
+  assert.equal((await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid2 })).status, 200);
+
+  const device = { device_id: 'device-kid2-found-tablet-01' };
+  const stale = await callPublic(kidSignIn, env, { code: before, ...device });
+  assert.equal(stale.body.error?.code, 'code_invalid');
+  assert.equal(env.world.kidSessions.has(IDS.kid2), false);
+
+  const fresh = await call(deviceCode, env, 'parent1:aal2', { kid_id: IDS.kid2 });
+  const after = await callPublic(kidSignIn, env, { code: fresh.body.data?.code, ...device });
+  assert.equal(after.status, 200);
+});
