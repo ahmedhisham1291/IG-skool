@@ -4,9 +4,9 @@
 - **Target length:** about 5 minutes (8 scenes, 298 seconds)
 - **Voice:** Sattar, warm explainer, about 140 words a minute
 - **Learning objectives:**
-  - Square positive and negative numbers and find the two square roots of a positive number; know that $\sqrt{\ }$ means the positive root and that a negative number has no real square root (8Ni.06).
-  - Cube positive and negative numbers and find cube roots, including of negative numbers (8Ni.07).
-  - Use roots in the order of operations, and estimate roots between consecutive whole numbers (8Ni.01).
+  - Square positive and negative numbers and find the two square roots of a positive number; know that $\sqrt{\ }$ means the positive root and that a negative number has no real square root.
+  - Cube positive and negative numbers and find cube roots, including of negative numbers.
+  - Use roots in the order of operations, and estimate roots between consecutive whole numbers.
 
 Canvas: 1920 × 1080, background `paper`. Text in `ink` unless a token is named. Titles in Jost 500, maths set with KaTeX at 64 px unless stated. "Fade in" means 300 ms ease-out; "draw" means a stroke drawn along its length over the time given. Positions are in pixels from the top-left corner.
 

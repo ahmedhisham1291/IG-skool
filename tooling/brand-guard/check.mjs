@@ -1,13 +1,25 @@
 // Fails when a name or code of an exam board's curriculum appears in anything a user, a parent,
 // a teacher or a store reviewer sees (CLAUDE.md, Product rules; W40). "IG" and "IG Skool" are
 // allowed. Internal engineering documents (CLAUDE.md, docs/adr, docs/WORK_ITEMS.md,
-// docs/LESSON_PACK.md, content/**/README.md) may name the curriculum and are not checked.
+// docs/LESSON_PACK.md) may name the curriculum and are not checked. Everything under content/ is
+// checked, its READMEs included (W44): lesson packs, notes, video scripts, captions and diagrams.
 //   node tooling/brand-guard/check.mjs
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
-/** Words that must not be shown. "Checkpoint" only as the test's name, which is capitalised. */
-export const FORBIDDEN = [/cambridge/i, /igcse/i, /\bCheckpoint\b/, /\b(?:0862|0580|9709)\b/];
+/**
+ * Words that must not be shown. "Checkpoint" only as the test's name, which is capitalised. The
+ * syllabus codes: course numbers, learning objective codes such as 8Ni.03, and "Stage 8" as the
+ * curriculum's name for a school year.
+ */
+export const FORBIDDEN = [
+  /cambridge/i,
+  /igcse/i,
+  /\bCheckpoint\b/,
+  /\b(?:0862|0580|9709)\b/,
+  /\b[1-9][A-Z][a-z]{1,2}\.\d{2}\b/,
+  /\bStage [1-9]\b/,
+];
 
 /** Files and folders that hold user-facing or store-facing text (lesson packs and videos too). */
 export const CHECKED = [
@@ -23,10 +35,7 @@ export const CHECKED = [
   'README.md',
 ];
 
-/** Internal notes inside checked folders: a lesson folder's README is for content authors. */
-const INTERNAL = /^content\/.*README\.md$/;
-
-const TEXT = /\.(?:ts|tsx|mjs|js|json|md|sql|html|txt)$/;
+const TEXT = /\.(?:ts|tsx|mjs|js|json|md|sql|html|txt|vtt|svg|css)$/;
 
 /** The forbidden words found in a text, one entry per line and word. */
 export function findForbidden(text) {
@@ -41,6 +50,7 @@ export function findForbidden(text) {
 }
 
 function files(path) {
+  if (!existsSync(path)) return [];
   if (!statSync(path).isDirectory()) return [path];
   return readdirSync(path).flatMap((name) =>
     name === 'node_modules' ? [] : files(join(path, name)),
@@ -51,7 +61,7 @@ export function check(root) {
   const problems = [];
   for (const entry of CHECKED) {
     for (const file of files(join(root, entry))) {
-      if (!TEXT.test(file) || INTERNAL.test(relative(root, file))) continue;
+      if (!TEXT.test(file)) continue;
       for (const hit of findForbidden(readFileSync(file, 'utf8')))
         problems.push(`${relative(root, file)}:${hit.line}: "${hit.word}"`);
     }

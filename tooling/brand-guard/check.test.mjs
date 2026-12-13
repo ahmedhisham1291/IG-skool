@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { resolve } from 'node:path';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { check, findForbidden } from './check.mjs';
 
@@ -15,6 +17,36 @@ test('allows IG, IG Skool, IG schools and ordinary words', () => {
     findForbidden('IG Skool for IG schools\nsave a checkpoint\nrow 10580 and 05800\n'),
     [],
   );
+});
+
+test('finds learning objective codes and the curriculum name for a year', () => {
+  const words = findForbidden('covers 8Ni.03\nand 9Ae.12\nrecap of Stage 7\n').map((h) => h.word);
+  assert.deepEqual(words, ['8Ni.03', '9Ae.12', 'Stage 7']);
+  assert.deepEqual(findForbidden('a later stage\nversion 1.25\n2.50 pounds\n'), []);
+});
+
+test('checks everything under content/: packs, scripts, captions, diagrams and READMEs', () => {
+  const root = mkdtempSync(join(tmpdir(), 'brand-guard-'));
+  try {
+    const lesson = join(root, 'content', 'year-8', 'unit', 'lesson');
+    mkdirSync(join(lesson, 'video'), { recursive: true });
+    mkdirSync(join(lesson, 'diagrams'), { recursive: true });
+    writeFileSync(join(lesson, 'README.md'), 'Follows the Cambridge order\n');
+    writeFileSync(join(lesson, 'pack.json'), '{"notes_md": "recap of Stage 7"}\n');
+    writeFileSync(join(lesson, 'video', 'script.md'), 'objective (8Ni.05)\n');
+    writeFileSync(join(lesson, 'video', 'captions.vtt'), 'WEBVTT\n\nan IGCSE course\n');
+    writeFileSync(join(lesson, 'diagrams', 'a.svg'), '<svg><text>Checkpoint</text></svg>\n');
+    writeFileSync(join(lesson, 'diagrams', 'a.png'), 'Cambridge');
+    assert.deepEqual(check(root).sort(), [
+      'content/year-8/unit/lesson/README.md:1: "Cambridge"',
+      'content/year-8/unit/lesson/diagrams/a.svg:1: "Checkpoint"',
+      'content/year-8/unit/lesson/pack.json:1: "Stage 7"',
+      'content/year-8/unit/lesson/video/captions.vtt:3: "IGCSE"',
+      'content/year-8/unit/lesson/video/script.md:1: "8Ni.05"',
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('the user-facing files of the repository are clean', () => {

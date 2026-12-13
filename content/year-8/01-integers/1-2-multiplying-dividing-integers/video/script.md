@@ -4,9 +4,9 @@
 - **Target length:** about 4 minutes 10 seconds (8 scenes, 250 seconds)
 - **Voice:** "Sattar", warm explainer, about 140 words a minute
 - **Learning objectives:**
-  - 8Ni.02 Estimate, multiply and divide integers, and recognise the sign rules as generalisations.
-  - 8Ni.01 Use the order of operations, including brackets, with negative numbers.
-  - 8Ni.04 Understand that natural numbers sit inside the integers, which sit inside the rational numbers.
+  - Estimate, multiply and divide integers, and recognise the sign rules as generalisations.
+  - Use the order of operations, including brackets, with negative numbers.
+  - Understand that natural numbers sit inside the integers, which sit inside the rational numbers.
 
 **Canvas and tokens.** 1920 × 1080, background `paper`. Text in `ink`, labels in Jost (titles and numbers) and Inter (captions). Colours by token: `ink`, `line`, `text-muted`, `brass` (one highlight per scene), `sky-deep` (jumps), `success` (positive results), `danger` (negative results). The number line, when shown, runs from x = 160 to x = 1760 at y = 620, from −15 to 15 (about 53 px per unit), ticks every 1, labels every 5 in `text-muted`. Every element fades in over 260 ms unless stated. No looping motion.
 

@@ -4,9 +4,9 @@
 - **Target length:** about 4 minutes 45 seconds (8 scenes, 285 seconds)
 - **Voice:** "Sattar", warm explainer, about 140 words a minute
 - **Learning objectives:**
-  - Write a whole number as a product of prime factors, using a factor tree or repeated division, in index notation (8Ni.03).
-  - Use prime factors and a Venn diagram to find the HCF and LCM of two numbers (8Ni.03).
-  - Choose the HCF or the LCM to solve a problem, and explain the choice (Thinking and Working Mathematically: characterising, convincing).
+  - Write a whole number as a product of prime factors, using a factor tree or repeated division, in index notation.
+  - Use prime factors and a Venn diagram to find the HCF and LCM of two numbers.
+  - Choose the HCF or the LCM to solve a problem, and explain the choice (reasoning: characterising, convincing).
 
 **Canvas:** 1920 × 1080, background `paper` (#F5F7FA). Text `ink` (#0F2542), Jost 500 for numbers and titles, Inter 400 for labels. Lines 3 px `ink`; hairlines 2 px `line` (#DCE2EA). Primes are ringed with a 3 px `sky-deep` (#1C6FB7) circle, radius 44 px. The one highlight per scene is `brass` (#C9A35B). Correct is `success` (#0E7A5B), wrong is `danger` (#C23B3B). Positions are given as (x, y) from the top left. Elements fade in over 300 ms unless stated.
 
