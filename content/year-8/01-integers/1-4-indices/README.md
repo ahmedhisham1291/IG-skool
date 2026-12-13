@@ -1,16 +1,15 @@
 # Year 8, lesson 1.4: Indices
 
-This folder holds the complete lesson 1.4 "Indices" of Year 8, Unit 1 Integers (Cambridge Lower
-Secondary Mathematics Stage 8): `pack.json` is the lesson pack (notes with 6 worked examples, 30
+This folder holds the complete lesson 1.4 "Indices" of Year 8, Unit 1 Integers: `pack.json` is the lesson pack (notes with 6 worked examples, 30
 questions with worked solutions, a 12-question practice quiz and a 12-question exam of other
 questions, 20 minutes and 2 attempts); `diagrams/` holds the 5 SVG pictures the notes use (index
 notation, the multiplying law, the dividing law, the zero-index pattern and powers of −2); `lab.html`
 is a self-contained interactive lab (four steps, Powers, Multiply, Divide and Zero, then 6 guided
 practice challenges that report progress to the app); and `video/script.md` is the plan for a
-narrated animation of just under 5 minutes. It covers objective 8Ni.05 (zero and positive indices,
-the index laws for multiplying and dividing) with powers of negative numbers (linked to 8Ni.06) and
-Thinking and Working Mathematically questions ("always, sometimes or never true", "find the
-mistake"). Negative and fractional indices are left for later stages.
+narrated animation of just under 5 minutes. It covers zero and positive indices and
+the index laws for multiplying and dividing, with powers of negative numbers and
+reasoning questions ("always, sometimes or never true", "find the
+mistake"). Negative and fractional indices are left for later years.
 
 ## Still to do by a person
 

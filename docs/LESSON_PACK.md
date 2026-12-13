@@ -90,6 +90,28 @@ when they have been checked.
 - The video, captions and attachments of a lesson.
 - Ids: they are made by the database on import, so the same pack can be imported twice.
 
+## Original work
+
+Every lesson under `content/` is our own work, and the repository is public. The rule for notes,
+questions, keys, solutions, video scripts, narration, captions, diagrams and labs:
+
+- Write from the topic list only: the names of the topics and the standard facts and definitions
+  of mathematics. Never write from a textbook, a past paper or another course: not its wording, its
+  worked examples, its exercises, the order of its explanation paragraph by paragraph, or its
+  figures, and not a close paraphrase of any of them.
+- Invent every number, name and context. Do not reuse a textbook's numbers for the same task, even
+  with new wording (a worked example that cubes the same base, or solves the same equation, is a
+  copy). Very common facts, such as $5^2 = 25$ or the primes below $20$, are fine.
+- Draw every diagram from scratch in our own design; never trace or redraw a figure from a book.
+- No publisher, exam board or curriculum names in anything users see, and no syllabus codes or
+  course stage names: say "Year 8, Unit 1 Integers". `tooling/brand-guard/check.mjs` checks
+  everything under `content/` in CI, the READMEs included.
+- Fonts, pictures, sounds and voices come only from sources whose licence allows this use; name the
+  source and the licence in the lesson README.
+
+W44 compared the Year 8 Unit 1 lessons with a published textbook and rewrote the few places that
+reused its numbers; follow this rule so that no later lesson needs the same review.
+
 ## Complete example
 
 ```json

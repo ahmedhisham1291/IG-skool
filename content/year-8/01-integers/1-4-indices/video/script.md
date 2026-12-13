@@ -4,11 +4,11 @@
 - **Target length:** just under 5 minutes (8 scenes, 294 seconds, about 710 words at about 145 words a minute)
 - **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
 - **Learning objectives:**
-  - Use index notation: name the base and the index, and work out positive powers (8Ni.05).
-  - Multiply and divide powers of the same base by adding and subtracting indices (8Ni.05).
-  - Explain why any non-zero number to the power zero is one (8Ni.05).
-  - Work out powers of negative numbers and say when the answer is negative (8Ni.05, 8Ni.06).
-  - Reason about "always, sometimes or never true" and spot common mistakes (Thinking and Working Mathematically: convincing, critiquing).
+  - Use index notation: name the base and the index, and work out positive powers.
+  - Multiply and divide powers of the same base by adding and subtracting indices.
+  - Explain why any non-zero number to the power zero is one.
+  - Work out powers of negative numbers and say when the answer is negative.
+  - Reason about "always, sometimes or never true" and spot common mistakes (reasoning: convincing, critiquing).
 
 ## Style notes for the animator
 
