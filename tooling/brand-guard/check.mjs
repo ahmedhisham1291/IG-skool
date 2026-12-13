@@ -9,7 +9,8 @@ import { join, relative, resolve } from 'node:path';
 
 /**
  * Words that must not be shown. "Checkpoint" only as the test's name, which is capitalised. The
- * syllabus codes: course numbers, learning objective codes such as 8Ni.03, and "Stage 8" as the
+ * syllabus codes: course numbers, learning objective codes such as 8Ni.03 in any letter case and
+ * with a dot or a hyphen (a tag like 8ni-03 shows in the panel), and "Stage 8" as the
  * curriculum's name for a school year.
  */
 export const FORBIDDEN = [
@@ -17,7 +18,7 @@ export const FORBIDDEN = [
   /igcse/i,
   /\bCheckpoint\b/,
   /\b(?:0862|0580|9709)\b/,
-  /\b[1-9][A-Z][a-z]{1,2}\.\d{2}\b/,
+  /\b[1-9][a-z]{2,3}[.-]\d{2}\b/i,
   /\bStage [1-9]\b/,
 ];
 

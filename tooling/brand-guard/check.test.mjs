@@ -22,6 +22,9 @@ test('allows IG, IG Skool, IG schools and ordinary words', () => {
 test('finds learning objective codes and the curriculum name for a year', () => {
   const words = findForbidden('covers 8Ni.03\nand 9Ae.12\nrecap of Stage 7\n').map((h) => h.word);
   assert.deepEqual(words, ['8Ni.03', '9Ae.12', 'Stage 7']);
+  const tags = findForbidden('"tags": ["8ni-02", "integers"]\nsee 9AE.12\n').map((h) => h.word);
+  assert.deepEqual(tags, ['8ni-02', '9AE.12']);
+  assert.deepEqual(findForbidden('"tags": ["between-50", "cbrt-27", "year 8"]\n'), []);
   assert.deepEqual(findForbidden('a later stage\nversion 1.25\n2.50 pounds\n'), []);
 });
 
