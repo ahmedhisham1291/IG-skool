@@ -2361,6 +2361,7 @@ export type Database = {
       };
       dispatch_notifications_if_due: { Args: Record<PropertyKey, never>; Returns: number };
       end_session: { Args: { p_session: string; p_user: string }; Returns: undefined };
+      exam_key_revealed: { Args: { p_exam: string; p_question?: string }; Returns: boolean };
       find_kid_code: {
         Args: { p_hash: string };
         Returns: {
