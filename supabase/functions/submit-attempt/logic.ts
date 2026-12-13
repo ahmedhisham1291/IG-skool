@@ -4,7 +4,7 @@
 // with the answers it already has. A closed attempt answers with its stored result, so a
 // repeated call changes nothing. An answer to a question that is no longer in the exam is left
 // out, and so is one whose key cannot be marked: score_attempt() counts neither in the score or
-// in max_score (adr 0046), and the unmarkable question is logged for staff to repair.
+// in max_score (adr 0047), and the unmarkable question is logged for staff to repair.
 import type { z } from 'zod';
 import { type AnswerInput, AppError, MarkingError } from '@ig-skool/shared';
 import {

@@ -1,4 +1,4 @@
-// An exam that changes while a kid's attempt is open (adr 0046): the score and max_score count
+// An exam that changes while a kid's attempt is open (adr 0047): the score and max_score count
 // only the questions the kid could answer, and a question whose key cannot be marked is left out
 // of both and logged instead of failing the whole submission.
 import assert from 'node:assert/strict';

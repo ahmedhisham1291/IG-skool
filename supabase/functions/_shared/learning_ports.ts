@@ -45,7 +45,7 @@ export interface Attempt {
   max_score: number | null;
 }
 
-/** A new attempt, with the questions it starts with (attempts.question_ids, adr 0046). */
+/** A new attempt, with the questions it starts with (attempts.question_ids, adr 0047). */
 export type NewAttempt = Pick<
   Attempt,
   'assessment_id' | 'kid_id' | 'started_at' | 'deadline_at' | 'max_score'

@@ -1,4 +1,4 @@
--- Review 13 Dec (adr 0046). Two rules about questions that change under the kids' feet.
+-- Review 13 Dec (adr 0047). Two rules about questions that change under the kids' feet.
 --
 -- 1. Marks (A-1, A-4): an attempt records the questions it started with, and score_attempt()
 --    counts only the questions the kid could answer: still in the assessment, and either in that
@@ -11,7 +11,7 @@
 
 alter table public.attempts add column question_ids uuid[];
 comment on column public.attempts.question_ids is
-  'The questions of the assessment when the attempt started (start-attempt); null for attempts started before adr 0046.';
+  'The questions of the assessment when the attempt started (start-attempt); null for attempts started before adr 0047.';
 
 drop function public.score_attempt(uuid, public.attempt_status, timestamptz);
 

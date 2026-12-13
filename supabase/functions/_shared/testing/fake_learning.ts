@@ -256,7 +256,7 @@ export class FakeLearning implements LearningStore {
     }
     return Promise.resolve();
   }
-  /** Mirrors score_attempt() in SQL (adr 0046). */
+  /** Mirrors score_attempt() in SQL (adr 0047). */
   scoreAttempt(
     id: string,
     close: { status: 'submitted' | 'expired'; at: string | null } | null,

@@ -1,4 +1,4 @@
--- adr 0046: an attempt's score and max_score count only the questions the kid could answer
+-- adr 0047: an attempt's score and max_score count only the questions the kid could answer
 -- (score_attempt with attempts.question_ids and p_void), and a question whose answer was shown in
 -- a quiz or in another exam's closed attempt cannot go live in an exam (exam_key_revealed from the
 -- answer history). The key checks are deferred; this test runs them at the end of each statement.
