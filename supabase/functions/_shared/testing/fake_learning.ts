@@ -138,6 +138,8 @@ export class FakeLearning implements LearningStore {
   /** attempts.question_ids by attempt id; attempts pushed by a test have none (the old rule). */
   startSets = new Map<string, string[]>();
   answers: StoredAnswer[] = [];
+  /** Runs once, just before answers are stored: lets a test land another call in that gap. */
+  beforeStore: (() => Promise<unknown>) | null = null;
   progress = new Map<string, Progress>();
   /** save_watch(): the stored coverage per `<kid>:<lesson>`, and how often it was called. */
   coverage = new Map<string, WatchRange[]>();
@@ -247,14 +249,16 @@ export class FakeLearning implements LearningStore {
       this.answers.filter((x) => x.attempt_id === attemptId).map((x) => ({ ...x })),
     );
   }
-  insertAnswers(rows: StoredAnswer[]) {
+  async insertAnswers(rows: StoredAnswer[]) {
+    const hook = this.beforeStore;
+    this.beforeStore = null;
+    if (hook) await hook();
     for (const r of rows) {
       const exists = this.answers.some(
         (x) => x.attempt_id === r.attempt_id && x.question_id === r.question_id,
       );
       if (!exists) this.answers.push({ ...r });
     }
-    return Promise.resolve();
   }
   /** Mirrors score_attempt() in SQL (adr 0047). */
   scoreAttempt(
