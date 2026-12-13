@@ -325,6 +325,7 @@ export type Database = {
           id: string;
           kid_id: string;
           max_score: number | null;
+          question_ids: string[] | null;
           score: number | null;
           started_at: string;
           status: Database['public']['Enums']['attempt_status'];
@@ -337,6 +338,7 @@ export type Database = {
           id?: string;
           kid_id: string;
           max_score?: number | null;
+          question_ids?: string[] | null;
           score?: number | null;
           started_at?: string;
           status?: Database['public']['Enums']['attempt_status'];
@@ -348,6 +350,7 @@ export type Database = {
           id?: string;
           kid_id?: string;
           max_score?: number | null;
+          question_ids?: string[] | null;
           score?: number | null;
           started_at?: string;
           status?: Database['public']['Enums']['attempt_status'];
@@ -2626,6 +2629,7 @@ export type Database = {
           p_at?: string;
           p_attempt: string;
           p_close?: Database['public']['Enums']['attempt_status'];
+          p_void?: string[];
         };
         Returns: {
           assessment_id: string;
@@ -2633,6 +2637,7 @@ export type Database = {
           id: string;
           kid_id: string;
           max_score: number | null;
+          question_ids: string[] | null;
           score: number | null;
           started_at: string;
           status: Database['public']['Enums']['attempt_status'];

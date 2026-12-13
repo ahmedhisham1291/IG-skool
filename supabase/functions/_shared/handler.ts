@@ -13,7 +13,7 @@ import type { LearningStore } from './learning_ports.ts';
 import type { AuthAdmin, SessionMinter, Store, VerifyToken } from './ports.ts';
 import type { Limit } from './rate_limit.ts';
 import { parseInput } from './validate.ts';
-import { safeFailure } from './log_safe.ts';
+import { isUnexpected, safeFailure } from './log_safe.ts';
 
 export const MAX_BODY_BYTES = 16 * 1024;
 
@@ -129,7 +129,7 @@ export function createHandler<S extends z.ZodType, O>(
       const data = await spec.run({ ...deps, caller, clientAddress: clientAddress(req) }, input);
       return json(200, { data });
     } catch (error) {
-      if (!(error instanceof AppError)) {
+      if (isUnexpected(error)) {
         (deps?.log ?? console).error(`${spec.name}.failed`, {
           ...safeFailure(error),
           role: caller?.role,

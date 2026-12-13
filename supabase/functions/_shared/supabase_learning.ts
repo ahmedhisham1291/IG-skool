@@ -7,6 +7,7 @@ import type {
   Attempt,
   LearningStore,
   LessonVideo,
+  NewAttempt,
   Progress,
   ProgressWrite,
   WatchOutcome,
@@ -192,9 +193,7 @@ export class SupabaseLearningStore implements LearningStore {
     return (check(res, 'attempts.submitted') ?? []).length > 0;
   }
 
-  async insertAttempt(
-    row: Pick<Attempt, 'assessment_id' | 'kid_id' | 'started_at' | 'deadline_at' | 'max_score'>,
-  ): Promise<Attempt | null> {
+  async insertAttempt(row: NewAttempt): Promise<Attempt | null> {
     const res = await this.db.from('attempts').insert(row).select(ATTEMPT_COLUMNS).single();
     if (res.error?.code === '23505') return null;
     return toAttempt(check(res, 'attempts.insert') as Record<string, unknown>);
@@ -225,11 +224,13 @@ export class SupabaseLearningStore implements LearningStore {
   async scoreAttempt(
     id: string,
     close: { status: 'submitted' | 'expired'; at: string | null } | null,
+    unmarkable: string[] = [],
   ): Promise<Attempt> {
     const res = await this.db.rpc('score_attempt', {
       p_attempt: id,
       p_close: close?.status ?? null,
       p_at: close?.at ?? null,
+      p_void: unmarkable,
     });
     const row = check(res, 'score_attempt') as Record<string, unknown> | null;
     if (!row?.id) throw new Error('score_attempt: no such attempt');

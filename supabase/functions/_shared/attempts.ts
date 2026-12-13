@@ -12,6 +12,7 @@ import {
   type MarkedAnswer,
   type MarkFeedback,
   mark,
+  MarkingError,
 } from '@ig-skool/shared';
 import type { Ctx } from './handler.ts';
 import type {
@@ -128,11 +129,14 @@ export interface Marked {
 
 function requireKey(keys: Map<string, QuestionKey>, questionId: string): QuestionKey {
   const key = keys.get(questionId);
-  if (!key) throw new Error(`question ${questionId} has no answer key`);
+  if (!key) throw new MarkingError('Missing key');
   return key;
 }
 
-/** Marks one answer (null: not answered) with the engine of packages/shared. */
+/**
+ * Marks one answer (null: not answered) with the engine of packages/shared. A missing or
+ * malformed key throws a MarkingError: a content fault, not the kid's.
+ */
 export function markOne(
   q: AssessmentQuestion,
   keys: Map<string, QuestionKey>,
