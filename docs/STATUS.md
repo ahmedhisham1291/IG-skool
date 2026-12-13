@@ -36,18 +36,34 @@ One row per work item in `docs/WORK_ITEMS.md`, from the merged pull requests. St
 | W30 | Test environment | 9 | merged | [#35](https://github.com/ahmedhisham1291/ig-skool/pull/35) | A hosted test project, the web panel online and TestFlight builds, with deploy scripts and a deploy workflow |
 | W31 | Closing pass | 9 | merged | [#36](https://github.com/ahmedhisham1291/ig-skool/pull/36) | Design check of the W27 and W28 screens, the password meter before typing, this status page |
 | W32 | Exam solutions after the last attempt | 9 | merged | [#38](https://github.com/ahmedhisham1291/ig-skool/pull/38) | A kid or parent sees an exam's keys and solutions only after the last attempt or a full-marks attempt (closes A-01); the Test environment workflow masks its inputs |
+| W33 | Security review | 10 | merged | [#39](https://github.com/ahmedhisham1291/ig-skool/pull/39) | The second-step confirm race closed; the consent a parent accepted is recorded |
+| W35 | Logic fixes | 10 | merged | [#40](https://github.com/ahmedhisham1291/ig-skool/pull/40) | Results refresh, removed exam questions, completable lessons, shared exam keys withheld, fraction marking, one count for a double submit |
+| W34 | School years | 10 | merged | [#41](https://github.com/ahmedhisham1291/ig-skool/pull/41) | Year 7 to Year 12 as data: a kid sees their own year's subjects only (RLS and `can_access_lesson()`); year chosen by the parent |
+| W36 | Capacity | 10 | merged | [#42](https://github.com/ahmedhisham1291/ig-skool/pull/42), [#43](https://github.com/ahmedhisham1291/ig-skool/pull/43) | Exam submits under load, video coverage, the guard in one SQL call, retention jobs, the weekly report in batches, the kid's address forwarded to Auth, a load-test kit |
+| W38 | Consent record, kid name and family limit | 10 | merged | [#44](https://github.com/ahmedhisham1291/ig-skool/pull/44) | Every published consent text kept in `consent_texts`; kids cannot rename themselves; the family limit holds under concurrent calls |
+| W37 | Architecture | 10 | merged | [#49](https://github.com/ahmedhisham1291/ig-skool/pull/49), [#51](https://github.com/ahmedhisham1291/ig-skool/pull/51) | One place per rule, the `functions:deploy` script, the schema snapshot, infrastructure in `src/lib`, a gallery per feature |
+| W39 | Auth forwarding key | 10 | merged | [#53](https://github.com/ahmedhisham1291/ig-skool/pull/53) | The functions read `AUTH_FORWARDING_KEY`, with the platform's `SUPABASE_SECRET_KEYS` as fallback |
+| W40 | Closing pass | 10 | merged | PR1_LINK, PR2_LINK | No curriculum names in user-facing text, with a CI guard; the phone's attachments slot; caption list versions; no reuse of shown exam questions; year round trip proven; one staff client; this page and the test-environment guide |
 
-Other merged pull requests: [#2](https://github.com/ahmedhisham1291/ig-skool/pull/2) project rules, [#16](https://github.com/ahmedhisham1291/ig-skool/pull/16) CI on every branch push.
+Other merged pull requests: [#2](https://github.com/ahmedhisham1291/ig-skool/pull/2) project rules, [#16](https://github.com/ahmedhisham1291/ig-skool/pull/16) CI on every branch push, [#37](https://github.com/ahmedhisham1291/ig-skool/pull/37) status. Year 8 content, in its own numbering: [#47](https://github.com/ahmedhisham1291/ig-skool/pull/47) lesson 1.1 Factors, multiples and primes, [#48](https://github.com/ahmedhisham1291/ig-skool/pull/48) lesson 1.2 Multiplying and dividing integers, [#45](https://github.com/ahmedhisham1291/ig-skool/pull/45) lesson 1.3 Square roots and cube roots, [#46](https://github.com/ahmedhisham1291/ig-skool/pull/46) lesson 1.4 Indices, [#52](https://github.com/ahmedhisham1291/ig-skool/pull/52) the lesson video renderer and the Unit 1 videos.
 
 ## Open
 
-- [#5](https://github.com/ahmedhisham1291/ig-skool/pull/5) Dependabot update of the actions group: not merged.
+- [#50](https://github.com/ahmedhisham1291/ig-skool/pull/50) Dependabot update of the actions group: not merged ([#5](https://github.com/ahmedhisham1291/ig-skool/pull/5) was closed).
+- The owner's decisions:
+  - what Year 9 holds (the Year 9 course, a bridging course to Year 10, or both); it is data, so no code waits on it;
+  - a lawyer's review of the guardian consent text, the store settings and rules for children under 13 (Years 7 and 8), and the legal drafts. User-facing text names no exam board or syllabus since W40, and the name "IG Skool" is approved;
+  - the store name: the listing proposes "IG Skool: Maths Years 7 to 12" (docs/store/listing.md).
 
 ## Gaps and things a human must do
 
 Everything a human must set up is in `docs/SETUP.md`. In short:
 
-- Create the Supabase project, link it, apply the migrations and set the function secrets; run `pnpm functions:sync` before deploying the functions (docs/SETUP.md, "Deploying the Edge Functions").
+- Create the production Supabase project, link it, apply the migrations and set the function secrets; deploy the functions with `pnpm functions:deploy` (docs/SETUP.md, "Deploying the Edge Functions").
 - Accounts and keys for Mux, Resend, Twilio Verify with an approved WhatsApp sender, Cloudflare Turnstile, Sentry and Expo; each feature stays off until its variables are set.
+- Kid sign-in at scale: "Enable IP address forwarding" is on. `AUTH_FORWARDING_KEY` is optional: without it the functions use the platform's `SUPABASE_SECRET_KEYS` (check it is listed in Edge Functions, Secrets).
+- Publish the approved guardian consent text in the panel (Settings, Guardian consent) under a new version before the first family signs up; `consent_texts` keeps every version.
+- Run the load test against a staging project only (`tooling/load-test/README.md`), and raise `weekly_report.batch_size` as families grow.
+- The test environment: the owner's steps in `docs/TEST_ENVIRONMENT.md` (access token secret, Vercel project, the "Test environment" workflow, the invitation, the TestFlight script, a test parent with a Year 7 child).
 - Store listings, signing and the release steps in `docs/RELEASE.md`; the legal texts filled in by the owner.
 - A walk through the kid flow on a real phone with the largest text and a screen reader before launch.

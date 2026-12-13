@@ -39,8 +39,14 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_exam uuid := case when tg_table_name = 'assessments' then new.id else new.assessment_id end;
+  v_exam uuid;
 begin
+  -- Each branch names only the fields of its own table: plpgsql resolves them at run time.
+  if tg_table_name = 'assessments' then
+    v_exam := new.id;
+  else
+    v_exam := new.assessment_id;
+  end if;
   if not exists (
     select 1 from public.assessments a where a.id = v_exam and a.kind = 'exam' and a.published
   ) then

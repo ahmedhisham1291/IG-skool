@@ -372,6 +372,10 @@ Build:
 
 Done when: CI is green and the Deno tests prove the JSON of each case (first of two, last, full marks, expired, in progress, parent, teacher, another family, weak session).
 
+## W33 Security review
+
+Wave 10. Depends on: W32. Build: a review of the sign-in and consent paths; fixes the race in which two confirmations of a pending second step could both pass, and records the consent text a parent accepted. pgTAP and Deno tests. Done when: CI is green (pull request #39).
+
 ## W34 School years
 
 Wave 10. Depends on: W32. Owner decision (13 Dec): the app covers Cambridge mathematics from Year 7 to Year 12 in Egyptian IG schools: Years 7 to 9 (Cambridge Lower Secondary Mathematics 0862, Stages 7 to 9), Years 10 and 11 (IGCSE Mathematics 0580), Year 12 (AS and A Level). Launch starts with Years 7 to 9; the rest is added as data. What Year 9 holds is not decided. Kids are about 11 to 18.
@@ -379,9 +383,35 @@ Wave 10. Depends on: W32. Owner decision (13 Dec): the app covers Cambridge math
 Build:
 - CLAUDE.md and the docs that state the old scope (store listing, release, design, privacy and terms drafts, guardian consent with a new text version).
 - School year as data: `profiles.school_year` and `subjects.school_year`; a kid sees the subjects of their own year only, enforced by RLS and `can_access_lesson()`; parents, teachers, editors and admins are not limited. `create-kid` takes the year, `update-kid` changes it; the parent's add and edit screens, the web subject form and the demo seed (Year 7). pgTAP, Deno and screen tests; ADR 0033.
-- Wording in both `strings.ts` and the store listing for Cambridge mathematics from Year 7 to Year 12.
+- Wording in both `strings.ts` and the store listing for Cambridge mathematics from Year 7 to Year 12. (Replaced in W40: user-facing text names no curriculum.)
 
 Done when: CI is green and pgTAP proves a Year 7 kid cannot read Year 8 content.
+
+## W35 Logic fixes
+
+Wave 10. Depends on: W32. Build: results refresh after a submit, removed exam questions left out of marking, completable lessons in the progress views, keys of questions shared with an unfinished exam withheld in reviews, fraction marking, a double submit counted once. ADR 0029. Done when: CI is green (#40).
+
+## W36 Capacity
+
+Wave 10. Depends on: W35. Build: exam submits that survive load, video coverage and a 30-second heartbeat; the functions' guard in one SQL call (`guard_call()`), retention jobs, the weekly report in batches, the kid's address forwarded to Auth, a load-test kit. ADRs 0031 and 0032. Done when: CI is green (#42, #43).
+
+## W37 Architecture
+
+Wave 10. Depends on: W36. Build: one place per rule (exam defaults from settings), the `functions:deploy` script, the schema snapshot, infrastructure in `src/lib`, data-access modules known to lint, a gallery per feature. ADRs 0040, 0041, 0042, 0043. Done when: CI is green (#49, #51).
+
+## W38 Consent record, kid name and family limit
+
+Wave 10. Depends on: W33, W34. Build: `consent_texts` keeps every published guardian text; a kid cannot rename themselves; the family limit holds under concurrent `create-kid` calls. ADR 0033 (consent texts). Done when: CI is green (#44).
+
+## W39 Auth forwarding key
+
+Wave 10. Depends on: W36. Build: the functions read the key for IP forwarding from `AUTH_FORWARDING_KEY`, falling back to the platform's `SUPABASE_SECRET_KEYS`. Done when: CI is green (#53).
+
+## W40 Closing pass
+
+Wave 10. Depends on: W33 to W39. Build: no curriculum names in anything users or stores see, with a CI guard (owner's decision, 13 Dec); the phone's attachments slot (ADR 0043); a version on the caption list so caption edits and Mux events cannot overwrite each other; an exam cannot go live with a question whose key a review may have shown; a kid moved between years gets their work back (ADR 0045); one staff client on the web; this status page and the test-environment guide brought up to date.
+
+Content work for Year 8 ran in its own numbering (lessons 1.1 to 1.4 and the lesson videos, pull requests #45 to #48 and #52); it is listed in docs/STATUS.md.
 
 ## Held until after launch
 
