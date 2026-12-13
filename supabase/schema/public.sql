@@ -1732,6 +1732,27 @@ $$;
 ALTER FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."lesson_completable"("p_lesson" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.lesson_videos v
+    where v.lesson_id = p_lesson and v.status = 'ready' and coalesce(v.duration_s, 0) > 0
+  ) or exists (
+    select 1 from public.assessments a
+    where a.lesson_id = p_lesson and a.kind = 'exam' and a.published
+  );
+$$;
+
+
+ALTER FUNCTION "public"."lesson_completable"("p_lesson" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") IS 'True when the lesson has a ready video or a published exam, the parts completion needs (completeIfDone). Security invoker: the caller''s RLS applies.';
+
+
+
 CREATE OR REPLACE VIEW "public"."v_section_progress" WITH ("security_invoker"='true') AS
  SELECT "k"."id" AS "kid_id",
     "s"."id" AS "section_id",
@@ -1749,7 +1770,7 @@ CREATE OR REPLACE VIEW "public"."v_section_progress" WITH ("security_invoker"='t
    FROM ((("public"."profiles" "k"
      CROSS JOIN "public"."sections" "s")
      JOIN "public"."subjects" "su" ON ((("su"."id" = "s"."subject_id") AND "su"."published")))
-     LEFT JOIN "public"."v_lesson_progress" "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."section_id" = "s"."id"))))
+     LEFT JOIN "public"."v_lesson_progress" "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."section_id" = "s"."id") AND "public"."lesson_completable"("lp"."lesson_id"))))
   WHERE (("k"."role" = 'kid'::"public"."app_role") AND "s"."published")
   GROUP BY "k"."id", "s"."id", "s"."subject_id", "s"."title", "s"."position";
 
@@ -1790,7 +1811,7 @@ CREATE OR REPLACE VIEW "public"."v_subject_progress" WITH ("security_invoker"='t
     "max"("lp"."last_activity_at") AS "last_activity_at"
    FROM (("public"."profiles" "k"
      CROSS JOIN "public"."subjects" "su")
-     LEFT JOIN "public"."v_lesson_progress" "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."subject_id" = "su"."id"))))
+     LEFT JOIN "public"."v_lesson_progress" "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."subject_id" = "su"."id") AND "public"."lesson_completable"("lp"."lesson_id"))))
   WHERE (("k"."role" = 'kid'::"public"."app_role") AND "su"."published")
   GROUP BY "k"."id", "su"."id", "su"."slug", "su"."title", "su"."position";
 
@@ -1877,6 +1898,7 @@ begin
     from public.profiles k
     left join public.v_lesson_progress lp
       on lp.kid_id = k.id and (v_subject is null or lp.subject_id = v_subject)
+      and public.lesson_completable(lp.lesson_id)
     where k.role = 'kid'
       and k.deactivated_at is null
       and public.can_see_kid(k.id)
@@ -5018,6 +5040,12 @@ GRANT ALL ON FUNCTION "public"."kid_attempt_history"("p_kid" "uuid", "p_lesson" 
 REVOKE ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "service_role";
 
 
 
