@@ -36,7 +36,7 @@ Let's start with squares. Five squared means five times five, which is twenty-fi
 **On screen:**
 1. 0.0 s: clear the canvas. A 5 × 5 tile square (tiles 70 px, fill `#E8F1FA`, stroke `ink`) draws at (300, 250) over 1.5 s.
 2. 2.0 s: to its right at (1000, 330), write $5^2 = 5 \times 5 = 25$, term by term, 0.5 s apart.
-3. 8.0 s: below it at (1000, 520), write $(-5)^2 = -5 \times -5$, with both "−5" in `danger`.
+3. 8.0 s: below it at (1000, 520), write $(-5)^2 = (-5) \times (-5)$, with both "−5" in `danger`.
 4. 12.0 s: a small label "negative × negative = positive" in `sky-deep`, Inter 36, appears under the line; then "= 25" is added to the end of the line in `success`.
 5. 17.0 s: a `brass` hairline box surrounds both "25"s.
 6. 21.0 s: a strip at the bottom (y = 900) shows $3^2 = 9$, $(-3)^2 = 9$, $0^2 = 0$, $(-7)^2 = 49$ fading in one after another, 0.6 s apart.
@@ -48,7 +48,7 @@ Let's start with squares. Five squared means five times five, which is twenty-fi
 ## Scene 3 — Two square roots, and the symbol √
 
 **Narration:**
-A square root takes you backwards: which number squares to give this one? For twenty-five there are two answers, five and minus five. We write them together as plus or minus five. But the square root sign on its own means only the positive one. So the square root of twenty-five is five, not plus or minus five. When you solve x squared equals twenty-five, you give both answers. Now back to our puzzle. What squares to give minus sixteen? Four squared is sixteen. Minus four squared is also sixteen. Every square is zero or positive, so no number on the number line works. A negative number has no real square root.
+A square root takes you backwards: which number squares to give this one? For twenty-five there are two answers, five and minus five. We write them together as plus or minus five. But the square root sign on its own means only the positive one. So the square root of twenty-five is five, not plus or minus five. When you solve x squared equals twenty-five, you give both answers. Now back to our puzzle. What squares to give minus sixteen? Four squared is sixteen. Minus four, in a bracket, squared, is also sixteen. Every square is zero or positive, so no number on the number line works. A negative number has no real square root.
 
 **On screen:**
 1. 0.0 s: a number line from −6 to 6 across the canvas at y = 700, x from 260 to 1660, ticks every 1 unit in `ink`.
@@ -72,7 +72,7 @@ Cubes behave differently. Two cubed is two times two times two, which is eight. 
 **On screen:**
 1. 0.0 s: an isometric cube of 2 × 2 × 2 small cubes draws at (420, 480), front face fill `#E8F1FA`, edges `ink`.
 2. 2.0 s: at (1150, 300), write $2^3 = 2 \times 2 \times 2 = 8$.
-3. 7.0 s: below, at (1150, 450), write $(-2)^3 = -2 \times -2 \times -2$; then a `sky-deep` underbrace under the first two factors with "+4", then "= −8" in `danger`. The cube on the left re-colours to fill `danger-soft`, edges `danger`.
+3. 7.0 s: below, at (1150, 450), write $(-2)^3 = (-2) \times (-2) \times (-2)$; then a `sky-deep` underbrace under the first two factors with "+4", then "= −8" in `danger`. The cube on the left re-colours to fill `danger-soft`, edges `danger`.
 4. 17.0 s: two number lines appear across the bottom: top line $n$ from −3 to 3 (y = 760), bottom line $n^3$ from −27 to 27 (y = 940). Straight connectors draw from each $n$ to its cube, `danger` for negatives, `success` for positives, 0.3 s apart.
 5. 24.0 s: $\sqrt[3]{8} = 2$ and $\sqrt[3]{-8} = -2$ fade in side by side at (1150, 600) with a `brass` underline.
 
@@ -108,7 +108,7 @@ Now let's use roots inside a calculation. A root sign works like a bracket: you 
 3. 13.0 s: right column steps: $= 4 + 9$, $= 13$.
 4. 17.0 s: a `danger` "≠" fades in between the two answers.
 5. 20.0 s: the columns slide up and fade to 30%. Centre, at (960, 640): $2 \times \sqrt[3]{-27} + 10$.
-6. 23.0 s: the cube-root part is boxed in `sky-deep` and replaced by $-3$; then $2 \times -3$ becomes $-6$; then $-6 + 10$ becomes $4$, each step on a new line 90 px lower, 3 s apart. The final "4" is in `success`.
+6. 23.0 s: the cube-root part is boxed in `sky-deep` and replaced by $-3$; then $2 \times (-3)$ becomes $-6$; then $-6 + 10$ becomes $4$, each step on a new line 90 px lower, 3 s apart. The final "4" is in `success`.
 
 **Duration:** 42 seconds
 
@@ -143,7 +143,7 @@ Let's recap. Squaring a positive or a negative number gives a positive answer. A
    - $36 < 40 < 49 \Rightarrow 6 < \sqrt{40} < 7$
    - $\sqrt{16 + 9} = 5$
 2. 26.0 s: the bullets fade out. An `ink` card (radius 20) fills the centre, 1200 × 400 at (360, 340), with white text "Your turn" (Jost 48) and the question $\sqrt[3]{-64} + \sqrt{81}$ (white, 80 px).
-3. 30.0 s: a thin `brass` arc around a small timer circle at (1480, 420) draws once over 4 s. No answer is shown (it is $-4 + 9 = 5$ and is checked in the quiz).
+3. 30.0 s: a thin `brass` arc around a small timer circle at (1480, 420) draws once over 4 s. No answer is shown (it is $-4 + 9 = 5$; the same question is in the quiz, `cbrt-plus-sqrt`).
 
 **Duration:** 41 seconds
 

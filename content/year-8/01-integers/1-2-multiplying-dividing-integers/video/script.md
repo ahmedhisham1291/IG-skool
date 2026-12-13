@@ -143,7 +143,7 @@
 
 1. 0.0 s: Heading "Recap" top-left. Three bullet lines write in one by one at x = 200: "Negative multiplier: turn around", "Same signs +, different signs −", "Count the negatives: even +, odd −".
 2. 18.0 s: Clear. Centred, "Your turn" (Jost 48, `text-muted`) and below it "(−3) × 2 × (−1) × (−2) × (−1) = ?" (Jost 80). A thin `brass` arc around a pause icon draws once over 600 ms, its dot settling at the end.
-3. 30.0 s: Hold to the end; no answer is shown. (For the editor: the answer is 12, four negative factors.)
+3. 30.0 s: Hold to the end; no answer is shown. (For the editor: the answer is 12, four negative factors; the same question is in the quiz, `your-turn-five-factors`.)
 
 **Duration:** 34 seconds
 

@@ -35,7 +35,7 @@ lessonVideo([
     const a = s
       .math(['5^2', '=', '5 \\times 5', '=', '25'], { x: 1000, y: 330, anchor: 'left' })
       .write(2, 0.5);
-    const b = s.math(['(-5)^2', '=', '\\danger{-5} \\times \\danger{-5}', '=', '25'], {
+    const b = s.math(['(-5)^2', '=', '(\\danger{-5}) \\times (\\danger{-5})', '=', '25'], {
       x: 1000,
       y: 520,
       anchor: 'left',
@@ -177,7 +177,7 @@ lessonVideo([
       if (front) f.color(13, 'dangerSoft', 0.5, 'fill');
     });
     s.math(['2^3', '=', '2 \\times 2 \\times 2', '=', '8'], { x: 1150, y: 300 }).write(2, 0.5);
-    const b = s.math(['(-2)^3', '=', '-2 \\times -2', '\\times {-2}', '=', '-8'], {
+    const b = s.math(['(-2)^3', '=', '(-2) \\times (-2)', '\\times (-2)', '=', '-8'], {
       x: 1150,
       y: 450,
       colors: [null, null, null, null, 'danger', 'danger'],
@@ -283,7 +283,7 @@ lessonVideo([
       .math(['2 \\times', '\\sqrt[3]{-27}', '+ 10'], { x: 960, y: 640, size: 72 })
       .show(20.4);
     s.boxAround(e.part(1), { color: 'skyDeep', pad: 8, radius: 10 }).draw(23, 0.5);
-    s.math('= 2 \\times -3 + 10', { x: 960, y: 730, size: 64 }).show(23.6);
+    s.math('= 2 \\times (-3) + 10', { x: 960, y: 730, size: 64 }).show(23.6);
     s.math('= -6 + 10', { x: 960, y: 820, size: 64 }).show(26.6);
     s.math(['=', '4'], { x: 960, y: 910, size: 64, colors: [null, 'success'] }).show(29.6);
   },

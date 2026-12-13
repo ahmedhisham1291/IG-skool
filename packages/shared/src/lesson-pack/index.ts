@@ -42,3 +42,5 @@ export {
   rewritePackPictures,
 } from './pictures.ts';
 export type { PackPictureIssue, PackPictureLinks } from './pictures.ts';
+export { answerChecksSchema, checkPackKeys, keyedNumberText } from './key-check.ts';
+export type { AnswerChecks } from './key-check.ts';

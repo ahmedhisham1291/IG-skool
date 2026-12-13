@@ -54,7 +54,7 @@
       "type": "exact",
       "stem_md": "Write $60$ as a product of prime factors. Use index notation.",
       "answer_key": {
-        "accepted": ["2^2*3*5"]
+        "accepted": ["2^2*3*5", "60=2^2*3*5"]
       },
       "solution_md": "$60 = 6 \\times 10 = (2 \\times 3) \\times (2 \\times 5) = 2 \\times 2 \\times 3 \\times 5$.\n\nIn index form: $60 = 2^2 \\times 3 \\times 5$.",
       "marks": 2,
@@ -162,7 +162,7 @@
       "type": "exact",
       "stem_md": "Write $495$ as a product of prime factors. Use index notation.",
       "answer_key": {
-        "accepted": ["3^2*5*11"]
+        "accepted": ["3^2*5*11", "495=3^2*5*11"]
       },
       "solution_md": "$495$ ends in $5$: $495 = 5 \\times 99$.\n\n$99 = 9 \\times 11 = 3 \\times 3 \\times 11$.\n\nSo $495 = 3^2 \\times 5 \\times 11$.",
       "marks": 2,
@@ -181,7 +181,7 @@
       "stem_md": "Two lights at the end of a pier flash together. One flashes every $20$ seconds and the other every $25$ seconds. After how many seconds will they next flash together?",
       "answer_key": {
         "value": 100,
-        "units": ["s", "seconds"]
+        "units": ["s", "seconds", "sec", "secs", "second"]
       },
       "solution_md": "They flash together at the common multiples of $20$ and $25$, so find the LCM.\n\n$20 = 2^2 \\times 5$ and $25 = 5^2$. LCM $= 2^2 \\times 5^2 = $ **$100$** seconds.",
       "marks": 2,
@@ -389,29 +389,29 @@
     {
       "ref": "fmp-25-mistake-hcf",
       "type": "mcq",
-      "stem_md": "Salma finds the HCF of $2^3 \\times 3$ and $2 \\times 3^2$. She writes: \"HCF $= 2^3 \\times 3^2 = 72$.\" Which is correct?",
+      "stem_md": "Salma finds the HCF of $3^3 \\times 5$ and $3 \\times 5^2$. She writes: \"HCF $= 3^3 \\times 5^2 = 675$.\" Which is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "She is right: the HCF is $72$."
+          "text_md": "She is right: the HCF is $675$."
         },
         {
           "id": "b",
-          "text_md": "She used the higher powers, which gives the LCM. The HCF is $2 \\times 3 = 6$."
+          "text_md": "She used the higher powers, which gives the LCM. The HCF is $3 \\times 5 = 15$."
         },
         {
           "id": "c",
-          "text_md": "She should add the powers: the HCF is $2^4 \\times 3^3$."
+          "text_md": "She should add the powers: the HCF is $3^4 \\times 5^3$."
         },
         {
           "id": "d",
-          "text_md": "The HCF is $2^3 \\times 3 = 24$."
+          "text_md": "The HCF is $3^3 \\times 5 = 135$."
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The numbers are $24$ and $18$. $72$ cannot be a factor of $24$, so it cannot be the HCF.\n\nFor the HCF take the **lower** power of each shared prime: $2^1 \\times 3^1 = 6$. Salma's $72$ is the LCM. The answer is **b**.",
+      "solution_md": "The numbers are $3^3 \\times 5 = 135$ and $3 \\times 5^2 = 75$. $675$ is bigger than $75$, so it cannot be a factor of $75$, and it cannot be the HCF.\n\nFor the HCF take the **lower** power of each shared prime: $3^1 \\times 5^1 = 15$. Salma's $675$ is the LCM. **d** is the first number, $135$, which is not a factor of $75$. The answer is **b**.",
       "marks": 2,
       "calculator": false,
       "tags": ["factors multiples primes", "hcf", "multi-step", "find the mistake", "level-2"]
@@ -553,7 +553,7 @@
       "type": "exact",
       "stem_md": "Write $1000$ as a product of prime factors. Use index notation.",
       "answer_key": {
-        "accepted": ["2^3*5^3"]
+        "accepted": ["2^3*5^3", "1000=2^3*5^3"]
       },
       "solution_md": "$1000 = 10 \\times 10 \\times 10 = (2 \\times 5)^3$.\n\nSo $1000 = 2^3 \\times 5^3$.",
       "marks": 1,
@@ -571,7 +571,7 @@
       "type": "exact",
       "stem_md": "List the different prime factors of $210$, smallest first, separated by commas.",
       "answer_key": {
-        "accepted": ["2, 3, 5, 7"]
+        "accepted": ["2, 3, 5, 7", "2, 3, 5 and 7"]
       },
       "solution_md": "$210 = 2 \\times 105 = 2 \\times 3 \\times 35 = 2 \\times 3 \\times 5 \\times 7$.\n\nThe prime factors are $2, 3, 5, 7$.",
       "marks": 1,

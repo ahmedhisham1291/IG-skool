@@ -90,6 +90,27 @@ when they have been checked.
 - The video, captions and attachments of a lesson.
 - Ids: they are made by the database on import, so the same pack can be imported twice.
 
+## Answer checks
+
+A wrong key is the worst defect a lesson can have, so CI marks every key of every pack under
+`content/` with the marking engine, the way a pupil's answer is marked
+(`checkPackKeys` in `packages/shared/src/lesson-pack/key-check.ts`, run by `content-keys.test.ts`):
+
+- the keyed answer must be marked right: the numeric value at the key's precision, with a unicode
+  minus, with each accepted unit; each accepted exact form, with a unicode minus;
+- common mistakes must be marked wrong: the sign changed, and a numeric value ten times too big or
+  too small; for multiple choice every option except the key;
+- no two options of a multiple-choice question may have the same text.
+
+Next to `pack.json`, `answer-checks.json` lists what the reviewer typed for each question by
+`ref`: `right` answers must be marked right and `wrong` ones wrong (option ids for multiple
+choice). Add the forms a child is likely to type (`x = -8`, `2²×3×5`, `-10 °C`, `60 = 2^2 × 3 × 5`)
+and the likely mistakes (a sign error, an index added instead of multiplied, a half answer such as
+`13` for both square roots of $169$). When a right answer is marked wrong, add its form to
+`accepted`, a unit to `units`, or say in the stem how to write the answer. The engine reads words
+as letters and does not keep their order, so never accept `-4 and 3`: `-3 and 4` would be marked
+right too. Use a comma list instead.
+
 ## Original work
 
 Every lesson under `content/` is our own work, and the repository is public. The rule for notes,
