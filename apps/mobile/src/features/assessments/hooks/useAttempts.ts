@@ -1,6 +1,7 @@
 // TanStack Query hooks over the attempts API.
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import type { AnswerInput } from '@ig-skool/shared';
+import { resultsChanged } from '@/lib/resultsChanged';
 import { answerQuestion, getAttemptReview, startAttempt, submitAttempt } from '../api/attempts';
 import { fetchExamIntro } from '../api/examIntro';
 import { assessmentKeys } from '../api/keys';
@@ -35,11 +36,24 @@ export function useStartAttempt(assessmentId: string, enabled = true) {
   });
 }
 
+/** Refreshes this feature's queries and every feature that shows the kid's results. */
+function refreshAfterSubmit(queryClient: QueryClient): Promise<unknown> {
+  return Promise.all([
+    queryClient.invalidateQueries({ queryKey: assessmentKeys.all }),
+    resultsChanged(queryClient),
+  ]);
+}
+
 export function useAnswerQuestion(attemptId: string | undefined) {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (v: { questionId: string; answer: AnswerInput }) => {
       if (!attemptId) throw new Error('no attempt');
       return answerQuestion(attemptId, v.questionId, v.answer);
+    },
+    // The last quiz answer closes the attempt on the server. Not awaited: the feedback shows at once.
+    onSuccess: (r) => {
+      if (r.attempt.status !== 'in_progress') void refreshAfterSubmit(queryClient);
     },
   });
 }
@@ -49,7 +63,7 @@ export function useSubmitAttempt() {
   return useMutation({
     mutationFn: (v: { attemptId: string; answers?: SubmittedAnswerInput[] }) =>
       submitAttempt(v.attemptId, v.answers),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: assessmentKeys.all }),
+    onSuccess: () => refreshAfterSubmit(queryClient),
   });
 }
 

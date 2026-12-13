@@ -61,6 +61,19 @@ describe('authoredQuestionSchema', () => {
     ).toBe(false);
   });
 
+  it('refuses a rounded key with fractions allowed until it has a tolerance', () => {
+    const q = {
+      type: 'numeric',
+      stem_md: 'x',
+      answer_key: { value: 0.333333, allow_fraction: true },
+    };
+    const refused = authoredQuestionSchema.safeParse(q);
+    expect(refused.success).toBe(false);
+    expect(refused.error?.issues[0]?.path).toEqual(['answer_key', 'tolerance']);
+    const withTolerance = { ...q, answer_key: { ...q.answer_key, tolerance: { abs: 0.000001 } } };
+    expect(authoredQuestionSchema.safeParse(withTolerance).success).toBe(true);
+  });
+
   it('refuses an empty stem, bad marks and bad tags', () => {
     expect(authoredQuestionSchema.safeParse({ ...mcq, stem_md: '   ' }).success).toBe(false);
     expect(authoredQuestionSchema.safeParse({ ...mcq, marks: 0 }).success).toBe(false);

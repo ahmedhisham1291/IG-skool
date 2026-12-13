@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mark } from './mark.ts';
+import { looksRounded, roundedKeyNeedsTolerance } from './numeric.ts';
 import type { NumericKey } from './schemas.ts';
 
 const question = { type: 'numeric', marks: 2, options: null } as const;
@@ -177,5 +178,51 @@ describe('numeric: units', () => {
 
   it('flags a unit when the key has none', () => {
     expect(run({ value: 84 }, '84 cm').feedback).toBe('wrong_unit');
+  });
+});
+
+describe('numeric: fractions with a precision or a rounded key (W35)', () => {
+  it('answers precision, not incorrect, for the exact fraction when a precision is asked', () => {
+    const third = 1 / 3;
+    for (const key of [
+      { value: third, decimal_places: 3, allow_fraction: true },
+      { value: third, sig_figs: 3, allow_fraction: true },
+      { value: 0.333333, decimal_places: 3, allow_fraction: true },
+    ]) {
+      expect(run(key, '1/3').feedback).toBe('precision');
+      expect(run(key, '1/3').isCorrect).toBe(false);
+      expect(run(key, '0.333').isCorrect).toBe(true);
+      expect(run(key, '2/3').feedback).toBe('incorrect');
+    }
+  });
+
+  it('accepts the fraction for a rounded key once it has a tolerance', () => {
+    const key = { value: 0.333333, allow_fraction: true };
+    expect(run(key, '1/3').isCorrect).toBe(false);
+    expect(run({ ...key, tolerance: { abs: 0.000001 } }, '1/3').isCorrect).toBe(true);
+  });
+
+  it.each([
+    [0.333333, true],
+    [0.333, true],
+    [0.142857, true],
+    [2.667, true],
+    [-0.667, true],
+    [0.125, false],
+    [0.375, false],
+    [0.4, false],
+    [0.33, false],
+    [3.142, false],
+    [12, false],
+  ])('looksRounded(%s) → %s', (value, rounded) => {
+    expect(looksRounded(value)).toBe(rounded);
+  });
+
+  it('needs a tolerance only with fractions allowed and no precision or tolerance', () => {
+    const key = { value: 0.333333, allow_fraction: true };
+    expect(roundedKeyNeedsTolerance(key)).toBe(true);
+    expect(roundedKeyNeedsTolerance({ ...key, allow_fraction: false })).toBe(false);
+    expect(roundedKeyNeedsTolerance({ ...key, tolerance: { rel: 0.001 } })).toBe(false);
+    expect(roundedKeyNeedsTolerance({ ...key, decimal_places: 3 })).toBe(false);
   });
 });

@@ -157,3 +157,31 @@ Deno.test('exam solutions: quizzes are unchanged', async () => {
   assert.equal(data.attempts_left, null);
   assert.equal(data.questions[0]?.solution_md, '$2+2=4$');
 });
+
+Deno.test(
+  'exam solutions: a question shared with an unfinished exam keeps its key hidden',
+  async () => {
+    const env = setup();
+    const examB = '50000000-0000-4000-8000-0000000000e2';
+    const exam1 = env.learning.assessments.get(LEARN.exam1)!;
+    env.learning.assessments.set(examB, { ...exam1, id: examB, title: 'Exam B' });
+    env.learning.links.set(examB, [{ question_id: LEARN.qMcq, position: 1, marks: 1 }]);
+
+    const id = await sit(env, FULL);
+    const { raw, data } = await review(env, KID1, id);
+    assert.equal(data.solutions_open, true);
+    assert.doesNotMatch(raw, /\$2\+2=4\$/, 'the shared question solution stays hidden');
+    const mcq = data.questions.find((q) => q.question_id === LEARN.qMcq)!;
+    assert.equal(mcq.solution_md, undefined);
+    assert.equal(mcq.correct_choice, undefined);
+    assert.equal(mcq.feedback, 'correct');
+    const others = data.questions.filter((q) => q.question_id !== LEARN.qMcq);
+    assert.ok(others.every((q) => typeof q.solution_md === 'string'));
+
+    // Once exam B is finished too, the solution opens.
+    const { attempt } = await start(env, examB);
+    await submit(env, attempt.id, [{ question_id: LEARN.qMcq, answer: { choice: 'b' } }]);
+    const after = await review(env, KID1, id);
+    assert.match(after.raw, /\$2\+2=4\$/);
+  },
+);

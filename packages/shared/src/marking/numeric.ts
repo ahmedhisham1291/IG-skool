@@ -46,7 +46,49 @@ function checkValue(key: NumericKey, answer: ParsedNumber): Verdict['feedback'] 
   }
   if (precisionAsked && !answer.isFraction && closeToUnrounded(key.value, answer))
     return 'precision';
+  // A fraction whose value rounds to the expected answer is right but not in the asked form.
+  if (
+    precisionAsked &&
+    answer.isFraction &&
+    nearlyEqual(expectedValue({ ...key, value: answer.value }), expected)
+  )
+    return 'precision';
   return 'incorrect';
+}
+
+/** Fractions with a denominator up to this are what a rounded key may stand for. */
+const ROUNDED_KEY_MAX_DENOMINATOR = 20;
+
+/**
+ * True when the value looks like a simple fraction rounded to 3 or more decimal places, such as
+ * 0.333 or 0.142857 for 1/3 and 1/7.
+ */
+export function looksRounded(value: number): boolean {
+  const written = String(Math.abs(value));
+  if (written.includes('e')) return false;
+  const places = written.split('.')[1]?.length ?? 0;
+  if (places < 3) return false;
+  for (let q = 2; q <= ROUNDED_KEY_MAX_DENOMINATOR; q++) {
+    const fraction = Math.round(value * q) / q;
+    if (!nearlyEqual(fraction, value) && nearlyEqual(roundToDecimalPlaces(fraction, places), value))
+      return true;
+  }
+  return false;
+}
+
+/**
+ * True when a key accepts fractions, asks for no precision and has no tolerance, but its value
+ * looks rounded: the exact fraction (1/3 for 0.333333) would then be marked wrong. The question
+ * editor and the lesson pack refuse such a key until it has a tolerance.
+ */
+export function roundedKeyNeedsTolerance(key: NumericKey): boolean {
+  return (
+    key.allow_fraction === true &&
+    key.tolerance === undefined &&
+    key.sig_figs === undefined &&
+    key.decimal_places === undefined &&
+    looksRounded(key.value)
+  );
 }
 
 function expectedValue(key: NumericKey): number {

@@ -2,7 +2,8 @@
 // marked here; it counts as submitted until EXAM_GRACE_S after the deadline, and later it is
 // stored as expired (marked, but it counts for neither grade nor completion). A quiz is closed
 // with the answers it already has. A closed attempt answers with its stored result, so a
-// repeated call changes nothing.
+// repeated call changes nothing. An answer to a question that is no longer in the exam is left
+// out.
 import type { z } from 'zod';
 import { AppError } from '@ig-skool/shared';
 import {
@@ -55,13 +56,14 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
 
     const questions = await learning.listQuestions(assessment.id);
     const byId = new Map(questions.map((q) => [q.question_id, q]));
-    if (answers.some((a) => !byId.has(a.question_id)))
-      throw new AppError('bad_request', 'An answer names a question that is not in this exam.');
+    // An editor may remove a question while the exam is open: its answer is left out, so the
+    // kid's other answers still count and the attempt is never lost to a refused submission.
+    const kept = answers.filter((a) => byId.has(a.question_id));
 
     const status = withinTime(attempt, now) ? 'submitted' : 'expired';
-    if (answers.length > 0) {
-      const keys = await learning.getKeys(answers.map((a) => a.question_id));
-      const rows: StoredAnswer[] = answers.map((a) =>
+    if (kept.length > 0) {
+      const keys = await learning.getKeys(kept.map((a) => a.question_id));
+      const rows: StoredAnswer[] = kept.map((a) =>
         newAnswer(
           attempt.id,
           a.question_id,

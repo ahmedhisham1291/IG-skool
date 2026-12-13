@@ -518,7 +518,8 @@ export const strings = {
       precisionDecimals: 'Decimal places',
       precisionAmount: 'How many',
       tolerance: 'Tolerance',
-      toleranceHint: 'Optional. Accept answers this far from the value, such as 0.01.',
+      toleranceHint:
+        'Optional. Accept answers this far from the value, such as 0.01. Needed when the value is rounded and fractions are allowed.',
       allowFraction: 'Accept a fraction for this value',
       accepted: 'Accepted answers',
       acceptedHint:
@@ -553,7 +554,8 @@ export const strings = {
         correct: 'Choose the correct option.',
         value: 'Enter the correct value as a number.',
         precisionAmount: 'Enter how many: a whole number.',
-        tolerance: 'Enter the tolerance as a number of 0 or more.',
+        tolerance:
+          'Enter the tolerance as a number of 0 or more. A rounded value such as 0.333 with fractions allowed needs one, so that 1/3 is accepted.',
         accepted: 'Enter at least one accepted answer.',
         units: 'Enter the units, separated by commas.',
         solution_md: 'Keep the solution under 10 000 characters.',

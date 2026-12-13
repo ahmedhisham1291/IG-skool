@@ -162,6 +162,18 @@ export class FakeLearning implements LearningStore {
     const rows = [...(this.links.get(assessmentId) ?? [])].sort((a, b) => a.position - b.position);
     return Promise.resolve(rows.map((r) => ({ ...QUESTIONS[r.question_id]!, ...r })));
   }
+  listSharingExams(questionIds: string[], exceptId: string) {
+    const wanted = new Set(questionIds);
+    return Promise.resolve(
+      [...this.links.entries()].flatMap(([id, rows]) => {
+        const exam = this.assessments.get(id);
+        if (id === exceptId || !exam || exam.kind !== 'exam' || !exam.published) return [];
+        return rows
+          .filter((r) => wanted.has(r.question_id))
+          .map((r) => ({ question_id: r.question_id, exam: { ...exam } }));
+      }),
+    );
+  }
   getKeys(questionIds: string[]) {
     return Promise.resolve(
       new Map(questionIds.flatMap((id) => (this.keys.has(id) ? [[id, this.keys.get(id)!]] : []))),
