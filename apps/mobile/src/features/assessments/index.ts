@@ -4,5 +4,7 @@
 export { assessmentRoutes } from './model/routes';
 export { ExamRoute, QuizRoute, ResultsRoute, ReviewRoute } from './screens/routes';
 export { assessmentsGallery } from './screens/gallery';
+// The kid's layout mounts it: exam submissions queued on the phone are sent when the app opens.
+export { SubmitOutboxHost } from './screens/SubmitOutboxHost';
 // The parent's and teacher's areas show a child's closed attempt with the same review.
 export { ReviewScreen } from './screens/ReviewScreen';

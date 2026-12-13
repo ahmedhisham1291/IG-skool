@@ -79,6 +79,20 @@ export interface ProgressWrite {
   completed_at?: string;
 }
 
+/** One save-progress: the parts watched, merged [start, end) seconds, and the position. */
+export interface WatchWrite {
+  kid_id: string;
+  lesson_id: string;
+  ranges: (readonly [number, number])[];
+  position_s: number;
+  /** Fastest playback the cap allows, and the seconds it may add beyond the elapsed time. */
+  rate: number;
+  slack_s: number;
+}
+
+export type WatchOutcome =
+  { outcome: 'ok'; progress: Progress } | { outcome: 'forbidden' | 'no_video' };
+
 export interface LearningStore {
   getAssessment(id: string): Promise<Assessment | null>;
   /** The published exam of a lesson, if any. */
@@ -118,6 +132,11 @@ export interface LearningStore {
   getProgress(kidId: string, lessonId: string): Promise<Progress | null>;
   /** record_lesson_progress() in SQL: never lowers progress, sets completion once. */
   recordProgress(write: ProgressWrite): Promise<Progress>;
+  /**
+   * save_watch() in SQL, one round trip: checks access and the ready video, unions the ranges
+   * with the stored coverage (capped by the elapsed time) and stores the position.
+   */
+  saveWatch(write: WatchWrite): Promise<WatchOutcome>;
 
   /** A lesson's notes; null when there is no such lesson. */
   getLessonNotes(lessonId: string): Promise<string | null>;

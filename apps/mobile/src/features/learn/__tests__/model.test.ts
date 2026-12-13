@@ -173,43 +173,71 @@ describe('playback', () => {
   });
 });
 
-describe('watched time', () => {
-  it('counts forward playback and ignores seeks and paused jumps', () => {
-    let s = startWatch(100);
+describe('watched coverage', () => {
+  it('counts forward playback as ranges and ignores seeks and paused jumps', () => {
+    let s = startWatch();
     s = tick(s, 10, 0, true);
     s = tick(s, 11, 1000, true);
     s = tick(s, 12, 2000, true);
-    expect(s.watchedS).toBe(102);
+    expect(s.ranges).toEqual([[10, 12]]);
     s = tick(s, 80, 3000, true);
-    expect(s.watchedS).toBe(102);
     s = tick(s, 81, 4000, true);
-    expect(s.watchedS).toBe(103);
+    expect(s.ranges).toEqual([
+      [10, 12],
+      [80, 81],
+    ]);
     s = tick(s, 70, 5000, true);
-    expect(s.watchedS).toBe(103);
     s = tick(s, 90, 60_000, false);
-    expect(s.watchedS).toBe(103);
+    expect(s.ranges).toEqual([
+      [10, 12],
+      [80, 81],
+    ]);
+  });
+
+  it('adds nothing for a part watched again', () => {
+    let s = startWatch();
+    for (let round = 0; round < 3; round++) {
+      s = tick(s, 0, round * 10_000, false);
+      for (let t = 1; t <= 5; t++) s = tick(s, t, round * 10_000 + t * 1000, true);
+    }
+    expect(s.ranges).toEqual([[0, 5]]);
   });
 
   it('counts at most twice real time', () => {
-    let s = startWatch(0);
+    let s = startWatch();
     s = tick(s, 0, 0, true);
     s = tick(s, 2, 1000, true);
-    expect(s.watchedS).toBe(2);
+    expect(s.ranges).toEqual([[0, 2]]);
     s = tick(s, 6, 2000, true);
-    expect(s.watchedS).toBe(2);
+    expect(s.ranges).toEqual([[0, 2]]);
   });
 
   it('sends whole seconds within the video and only when something changed', () => {
-    const state = { watchedS: 600.7, lastPositionS: null, lastAtMs: null };
+    const state = {
+      ranges: [
+        [0.4, 10.6],
+        [500.2, 600.7],
+      ] as [number, number][],
+      lastPositionS: null,
+      lastAtMs: null,
+    };
     const body = heartbeatBody(sampleLesson.id, state, 530.4, 520);
-    expect(body).toEqual({ lesson_id: sampleLesson.id, watched_s: 520, position_s: 520 });
-    const noLength = heartbeatBody(sampleLesson.id, { ...state, watchedS: 1e9 }, 12.9, null);
-    expect(noLength.watched_s).toBe(MAX_VIDEO_SECONDS);
+    expect(body).toEqual({
+      lesson_id: sampleLesson.id,
+      ranges: [
+        [0, 11],
+        [500, 520],
+      ],
+      position_s: 520,
+    });
+    const noLength = heartbeatBody(sampleLesson.id, { ...state, ranges: [[0, 1e9]] }, 12.9, null);
+    expect(noLength.ranges).toEqual([[0, MAX_VIDEO_SECONDS]]);
     expect(noLength.position_s).toBe(12);
-    expect(changedSince(null, { ...body, watched_s: 0, position_s: 0 })).toBe(false);
+    expect(changedSince(null, { ...body, ranges: [], position_s: 0 })).toBe(false);
     expect(changedSince(null, body)).toBe(true);
     expect(changedSince(body, { ...body })).toBe(false);
     expect(changedSince(body, { ...body, position_s: 3 })).toBe(true);
+    expect(changedSince(body, { ...body, ranges: [[0, 12]] })).toBe(true);
   });
 });
 

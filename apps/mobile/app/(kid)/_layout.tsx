@@ -1,4 +1,5 @@
 import { Stack } from 'expo-router';
+import { SubmitOutboxHost } from '@/features/assessments';
 import { RoleGroupGuard } from '@/features/auth';
 import { PushHost } from '@/features/inbox';
 
@@ -7,6 +8,7 @@ export default function KidLayout() {
     <RoleGroupGuard group="kid">
       <Stack screenOptions={{ headerShown: false }} />
       <PushHost role="kid" />
+      <SubmitOutboxHost />
     </RoleGroupGuard>
   );
 }

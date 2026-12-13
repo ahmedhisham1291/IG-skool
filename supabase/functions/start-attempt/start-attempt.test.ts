@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { startAttemptResponse } from '@ig-skool/shared';
+import { EXAM_GRACE_S, startAttemptResponse } from '@ig-skool/shared';
 import { abuseTests } from '../_shared/testing/abuse.ts';
 import { advance, call, setup, T0 } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
@@ -104,7 +104,7 @@ Deno.test('start-attempt: an exam allows max_attempts attempts', async () => {
 Deno.test('start-attempt: an exam left past its deadline expires and uses an attempt', async () => {
   const env = setup();
   const one = await start(env, LEARN.exam1);
-  advance(env, 1200_000 + 15_000);
+  advance(env, 1200_000 + EXAM_GRACE_S * 1000);
   const resumed = startAttemptResponse.parse(await start(env, LEARN.exam1));
   assert.equal(resumed.attempt.id, one.attempt.id, 'still inside the grace period');
   advance(env, 1_000);

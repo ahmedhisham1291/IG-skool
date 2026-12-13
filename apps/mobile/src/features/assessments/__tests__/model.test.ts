@@ -208,8 +208,8 @@ describe('the exam start screen', () => {
     };
     const intro = toExamIntro(exam, [open]);
     expect(introAction(intro, now)).toBe('resume');
-    expect(introAction(intro, Date.parse('2026-12-07T10:10:14Z'))).toBe('resume');
-    expect(introAction(intro, Date.parse('2026-12-07T10:10:16Z'))).toBe('start');
+    expect(introAction(intro, Date.parse('2026-12-07T10:11:14Z'))).toBe('resume');
+    expect(introAction(intro, Date.parse('2026-12-07T10:11:16Z'))).toBe('start');
   });
 
   it('shows the last result once every attempt is used', () => {

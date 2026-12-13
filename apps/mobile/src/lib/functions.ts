@@ -22,6 +22,8 @@ export class DetailedError<C extends string = string> extends AppError {
 export interface CallOptions<T> {
   /** Validates `data`; throw on a shape the app does not expect. */
   parse: (data: unknown) => T;
+  /** Give up after this long; the call then fails with `network`, like a lost connection. */
+  timeoutMs?: number;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -42,10 +44,13 @@ async function readBody(response: unknown): Promise<unknown> {
 export async function callFunction<T>(
   name: string,
   body: Record<string, unknown>,
-  { parse }: CallOptions<T>,
+  { parse, timeoutMs }: CallOptions<T>,
 ): Promise<T> {
   if (!supabase) throw new AppError('not_configured', 'supabase is not configured');
-  const { data, error } = await supabase.functions.invoke(name, { body });
+  const { data, error } = await supabase.functions.invoke(name, {
+    body,
+    ...(timeoutMs ? { timeout: timeoutMs } : {}),
+  });
   if (error) {
     if (error instanceof FunctionsFetchError) throw new AppError('network', 'function unreachable');
     if (error instanceof FunctionsHttpError) {

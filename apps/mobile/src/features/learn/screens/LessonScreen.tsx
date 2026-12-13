@@ -163,7 +163,6 @@ export function LessonScreen() {
       locked={outline.data ? !outline.data.open : false}
       durationS={detail.video?.durationS ?? null}
       lastPositionS={detail.lastPositionS}
-      savedWatchedS={detail.watchedS}
     />
   ) : (
     // When the lesson fails, the page below says so once, with Retry; the frame stays quiet.

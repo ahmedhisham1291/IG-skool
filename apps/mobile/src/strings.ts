@@ -329,9 +329,10 @@ export const strings = {
       keepWorking: 'Keep working',
       timeUp: 'Time is up',
       submittingTitle: 'Sending your answers',
-      submittingBody: 'Keep the app open for a moment.',
+      submittingBody:
+        'Your answers are saved on this phone. We keep sending them until they arrive.',
       submitFailed:
-        'Your answers are saved on this phone. Send them again when you are back online.',
+        'Your answers are saved on this phone. They are sent by themselves when the app opens again, or send them now.',
       retrySubmit: 'Send answers',
     },
     results: {

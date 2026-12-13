@@ -90,7 +90,7 @@ The kids' sign-in was rebuilt in W27, the adults' second step in W28 (ADR 0026),
 | --- | --- | --- |
 | Read keys or solutions before submitting | `question_keys` for editors only; start-attempt sends questions without keys; reviews only of closed attempts | `130_security_pass`; e2e `abuse: no key or solution...` |
 | Learn an exam's answers from the quiz | A question is in quizzes or in exams, never both (trigger, pack schema) | `130_security_pass`, `pack.test.ts` |
-| More time: changed phone clock, late submission | Deadline set and checked on the server, 15 s grace; late answers stored as expired | `submit-attempt` tests; e2e `abuse: the exam clock...` |
+| More time: changed phone clock, late submission | Deadline set and checked on the server, 75 s grace (docs/adr/0031); late answers stored as expired | `submit-attempt` tests; e2e `abuse: the exam clock...` |
 | More attempts: parallel starts, replays | One open attempt per kid and exam (unique index); count checked on start; closed attempts answer their stored result | `start-attempt`, `submit-attempt` tests; e2e same test |
 | Marks forged by the client | Marking only in functions with the shared engine | `answer-question`, `submit-attempt` tests |
 

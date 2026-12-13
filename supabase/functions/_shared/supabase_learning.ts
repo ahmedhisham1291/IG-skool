@@ -9,6 +9,8 @@ import type {
   LessonVideo,
   Progress,
   ProgressWrite,
+  WatchOutcome,
+  WatchWrite,
   QuestionKey,
   StoredAnswer,
 } from './learning_ports.ts';
@@ -267,6 +269,22 @@ export class SupabaseLearningStore implements LearningStore {
       p_completed_at: write.completed_at ?? null,
     });
     return toProgress(check(res, 'record_lesson_progress') as Record<string, unknown>);
+  }
+
+  async saveWatch(w: WatchWrite): Promise<WatchOutcome> {
+    const res = await this.db.rpc('save_watch', {
+      p_kid: w.kid_id,
+      p_lesson: w.lesson_id,
+      p_ranges: w.ranges.map(([a, b]) => [a, b]),
+      p_position_s: w.position_s,
+      p_rate: w.rate,
+      p_slack_s: w.slack_s,
+    });
+    const answer = check(res, 'save_watch') as { outcome?: unknown; progress?: unknown } | null;
+    if (answer?.outcome === 'forbidden' || answer?.outcome === 'no_video')
+      return { outcome: answer.outcome };
+    if (answer?.outcome !== 'ok' || !answer.progress) throw new Error('save_watch: no answer');
+    return { outcome: 'ok', progress: toProgress(answer.progress as Record<string, unknown>) };
   }
 
   async getLessonNotes(lessonId: string): Promise<string | null> {

@@ -4,18 +4,22 @@
 import { z } from 'zod';
 import { MARK_FEEDBACK } from '../marking/verdict.ts';
 import { QUESTION_TYPES } from '../marking/schemas.ts';
+import { MAX_WATCH_RANGES } from './coverage.ts';
 
 // Rules -----------------------------------------------------------------------------------------
 
-/** Seconds after an exam's deadline in which a submission still counts (network and clock slack). */
-export const EXAM_GRACE_S = 15;
+/**
+ * Seconds after an exam's deadline in which a submission still counts: network, queueing under
+ * load, the phone's spread of auto-submits and its retries (docs/adr/0031).
+ */
+export const EXAM_GRACE_S = 75;
 /** Share of the video that counts as watched for completion. */
 export const COMPLETION_WATCHED_PCT = 90;
 /** Longest answer text a request may carry. The engine marks text over MAX_ANSWER_LENGTH `too_long`. */
 export const MAX_ANSWER_INPUT_LENGTH = 1000;
 /** Most answers one submit-attempt may carry. */
 export const MAX_ANSWERS_PER_SUBMIT = 100;
-/** Longest video position or watched time save-progress accepts, in seconds (12 hours). */
+/** Longest video position or watched range save-progress accepts, in seconds (12 hours). */
 export const MAX_VIDEO_SECONDS = 43_200;
 
 // Fields ----------------------------------------------------------------------------------------
@@ -159,10 +163,12 @@ export const attemptReviewResponse = z.object({
 const seconds = z.number().int().min(0).max(MAX_VIDEO_SECONDS);
 export const saveProgressRequest = z.strictObject({
   lesson_id: z.uuid(),
-  /** Seconds of the video watched so far, as counted by the player. */
-  watched_s: seconds,
   /** Where the player is now, to resume from. */
   position_s: seconds,
+  /** The parts watched as merged [start, end) seconds; the server unions them (docs/adr/0031). */
+  ranges: z
+    .array(z.tuple([seconds, seconds]).refine(([a, b]) => a < b, 'empty range'))
+    .max(MAX_WATCH_RANGES),
 });
 export const saveProgressResponse = z.object({
   watched_s: z.number().int(),

@@ -865,6 +865,7 @@ export type Database = {
           lesson_id: string;
           updated_at: string;
           watched_pct: number;
+          watched_ranges: unknown;
           watched_s: number;
         };
         ComputedFields: never;
@@ -875,6 +876,7 @@ export type Database = {
           lesson_id: string;
           updated_at?: string;
           watched_pct?: number;
+          watched_ranges?: unknown;
           watched_s?: number;
         };
         Update: {
@@ -884,6 +886,7 @@ export type Database = {
           lesson_id?: string;
           updated_at?: string;
           watched_pct?: number;
+          watched_ranges?: unknown;
           watched_s?: number;
         };
         Relationships: [
@@ -2518,6 +2521,7 @@ export type Database = {
           lesson_id: string;
           updated_at: string;
           watched_pct: number;
+          watched_ranges: unknown;
           watched_s: number;
         };
         SetofOptions: {
@@ -2547,6 +2551,17 @@ export type Database = {
       save_question: {
         Args: { p_answer_key: Json; p_id?: string; p_question: Json; p_solution_md: string };
         Returns: string;
+      };
+      save_watch: {
+        Args: {
+          p_kid: string;
+          p_lesson: string;
+          p_position_s: number;
+          p_ranges: Json;
+          p_rate: number;
+          p_slack_s: number;
+        };
+        Returns: Json;
       };
       score_attempt: {
         Args: {

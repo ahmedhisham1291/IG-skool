@@ -1,6 +1,6 @@
-// The save-progress heartbeat: every 10 seconds while the video plays, and on pause, when the
-// app goes to the background and when the lesson screen closes. Failed saves are not retried
-// on their own: the next save carries the whole total.
+// The save-progress heartbeat: every 30 seconds while the video plays, and on pause, at the end,
+// when the app goes to the background and when the lesson screen closes. Failed saves are not
+// retried on their own: the next save carries every part watched since the lesson opened.
 import { toAppError, type SaveProgressRequest, type SaveProgressResponse } from '@ig-skool/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
@@ -34,7 +34,6 @@ export interface HeartbeatPlayer {
 
 export interface HeartbeatOptions {
   lessonId: string;
-  savedWatchedS: number;
   durationS: number | null;
   /** Off until the video has a source. */
   enabled: boolean;
@@ -65,9 +64,9 @@ function useApplySaved(lessonId: string) {
 }
 
 export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions) {
-  const { lessonId, savedWatchedS, durationS, enabled, save = saveProgress } = options;
+  const { lessonId, durationS, enabled, save = saveProgress } = options;
   const apply = useApplySaved(lessonId);
-  const watch = useRef<WatchState>(startWatch(savedWatchedS));
+  const watch = useRef<WatchState>(startWatch());
   const lastSent = useRef<SaveProgressRequest | null>(null);
   const latest = useRef({ apply, save, durationS });
   useEffect(() => {

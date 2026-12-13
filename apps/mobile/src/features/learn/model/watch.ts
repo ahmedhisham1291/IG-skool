@@ -1,23 +1,30 @@
-// Counting watched time for the save-progress heartbeat (docs/adr/0007). Only forward playback
-// counts: a seek is a jump, not watching. The server keeps the highest total and caps how fast it
-// may grow, so the count starts from the saved total and only ever adds.
+// What the save-progress heartbeat sends (docs/adr/0031). Only forward playback counts, and it
+// counts as the parts of the video covered, not as time: a seek is a jump, not watching, and
+// watching a part again covers nothing new. The server unions the ranges with what it has.
 
-import { MAX_VIDEO_SECONDS, type SaveProgressRequest } from '@ig-skool/shared';
+import {
+  MAX_VIDEO_SECONDS,
+  MAX_WATCH_RANGES,
+  mergeRanges,
+  type SaveProgressRequest,
+  type WatchRange,
+} from '@ig-skool/shared';
 import { MAX_SPEED } from './playback';
 
-/** Save every 10 seconds while playing, and on pause and exit. */
-export const HEARTBEAT_MS = 10_000;
+/** Save every 30 seconds while playing, and on pause, on leaving and at the end. */
+export const HEARTBEAT_MS = 30_000;
 /** Time updates arrive about once a second; allow a little jitter between them. */
 const TICK_SLACK_S = 1;
 
 export interface WatchState {
-  watchedS: number;
+  /** The parts watched since the lesson opened, merged, in seconds of the video. */
+  ranges: WatchRange[];
   lastPositionS: number | null;
   lastAtMs: number | null;
 }
 
-export function startWatch(savedWatchedS: number): WatchState {
-  return { watchedS: Math.max(0, savedWatchedS), lastPositionS: null, lastAtMs: null };
+export function startWatch(): WatchState {
+  return { ranges: [], lastPositionS: null, lastAtMs: null };
 }
 
 /** One time update from the player. Adds the forward step when it is plausible playback. */
@@ -27,16 +34,17 @@ export function tick(
   atMs: number,
   playing: boolean,
 ): WatchState {
-  let watchedS = state.watchedS;
+  let ranges = state.ranges;
   if (playing && state.lastPositionS !== null && state.lastAtMs !== null) {
     const step = positionS - state.lastPositionS;
     const wallS = Math.max(0, (atMs - state.lastAtMs) / 1000);
-    if (step > 0 && step <= wallS * MAX_SPEED + TICK_SLACK_S) watchedS += step;
+    if (step > 0 && step <= wallS * MAX_SPEED + TICK_SLACK_S)
+      ranges = mergeRanges([...ranges, [state.lastPositionS, positionS]]);
   }
-  return { watchedS, lastPositionS: positionS, lastAtMs: atMs };
+  return { ranges, lastPositionS: positionS, lastAtMs: atMs };
 }
 
-const toSeconds = (n: number) => Math.min(MAX_VIDEO_SECONDS, Math.max(0, Math.floor(n)));
+const toSeconds = (n: number, cap: number) => Math.min(cap, Math.max(0, Math.round(n)));
 
 /** The save-progress body for this moment, in whole seconds within the video. */
 export function heartbeatBody(
@@ -45,16 +53,22 @@ export function heartbeatBody(
   positionS: number,
   durationS: number | null,
 ): SaveProgressRequest {
-  const cap = durationS ?? MAX_VIDEO_SECONDS;
+  const cap = Math.min(MAX_VIDEO_SECONDS, durationS ?? MAX_VIDEO_SECONDS);
+  const whole = state.ranges.map(([a, b]) => [toSeconds(a, cap), toSeconds(b, cap)] as const);
   return {
     lesson_id: lessonId,
-    watched_s: toSeconds(Math.min(state.watchedS, cap)),
-    position_s: toSeconds(Math.min(positionS, cap)),
+    position_s: toSeconds(Math.floor(positionS), cap),
+    ranges: mergeRanges(whole)
+      .slice(-MAX_WATCH_RANGES)
+      .map(([a, b]) => [a, b]),
   };
 }
 
 /** Whether a save would tell the server anything new. */
 export function changedSince(last: SaveProgressRequest | null, next: SaveProgressRequest): boolean {
-  if (!last) return next.watched_s > 0 || next.position_s > 0;
-  return last.watched_s !== next.watched_s || last.position_s !== next.position_s;
+  if (!last) return next.ranges.length > 0 || next.position_s > 0;
+  return (
+    last.position_s !== next.position_s ||
+    JSON.stringify(last.ranges) !== JSON.stringify(next.ranges)
+  );
 }

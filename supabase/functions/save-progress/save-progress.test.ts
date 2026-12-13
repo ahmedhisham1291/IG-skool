@@ -8,19 +8,27 @@ import { HEARTBEAT_SLACK_S, spec } from './logic.ts';
 
 abuseTests({
   spec,
-  body: { lesson_id: LEARN.lesson1, watched_s: 10, position_s: 10 },
+  body: { lesson_id: LEARN.lesson1, position_s: 10, ranges: [[0, 10]] },
   goodToken: KID1,
   weakToken: 'kid2:aal2',
   wrongRoleTokens: ['parent1:aal2', 'teacher:aal2', 'editor:aal2', 'admin:aal2'],
 });
 
-async function save(env: TestEnv, watched_s: number, position_s = watched_s) {
-  const res = await call(spec, env, KID1, { lesson_id: LEARN.lesson1, watched_s, position_s });
+type Ranges = [number, number][];
+
+/** Watches [0, to) and saves; the position defaults to the end of what was watched. */
+async function save(env: TestEnv, ranges: Ranges | number, position_s?: number) {
+  const r: Ranges = typeof ranges === 'number' ? [[0, ranges]] : ranges;
+  const res = await call(spec, env, KID1, {
+    lesson_id: LEARN.lesson1,
+    ranges: r,
+    position_s: position_s ?? r[r.length - 1]![1],
+  });
   assert.equal(res.status, 200, JSON.stringify(res.body));
   return saveProgressResponse.parse(res.body.data);
 }
 
-Deno.test('save-progress: stores the watched time, percentage and position', async () => {
+Deno.test('save-progress: stores the watched coverage, percentage and position', async () => {
   const env = setup();
   const p = await save(env, 10, 12);
   assert.deepEqual(p, {
@@ -31,24 +39,46 @@ Deno.test('save-progress: stores the watched time, percentage and position', asy
   });
 });
 
+Deno.test('save-progress: one database call per save', async () => {
+  const env = setup();
+  await save(env, 10);
+  assert.equal(env.learning.saveWatchCalls, 1);
+});
+
 Deno.test('save-progress: never lowers progress, but the position may move back', async () => {
   const env = setup();
   await save(env, 20);
-  advance(env, 10_000);
+  advance(env, 30_000);
   const p = await save(env, 5, 3);
   assert.equal(p.watched_s, 20);
   assert.equal(p.last_position_s, 3);
-  advance(env, 10_000);
+  advance(env, 30_000);
   assert.deepEqual(await save(env, 20, 3), p, 'a repeated heartbeat changes nothing');
 });
 
-Deno.test('save-progress: watched time grows no faster than the video can play', async () => {
+Deno.test('save-progress: watching the same part again adds nothing', async () => {
+  const env = setup();
+  await save(env, 60);
+  for (let i = 0; i < 9; i++) {
+    advance(env, 120_000);
+    assert.equal((await save(env, 120)).watched_s, 120, `rewatch ${i + 1}`);
+  }
+  advance(env, 60_000);
+  const p = await save(env, [
+    [100, 130],
+    [300, 360],
+  ]);
+  assert.equal(p.watched_s, 120 + 10 + 60, 'only the new parts count');
+  assert.equal(p.watched_pct, 31.66);
+});
+
+Deno.test('save-progress: coverage grows no faster than the video can play', async () => {
   const env = setup();
   assert.equal((await save(env, 600)).watched_s, HEARTBEAT_SLACK_S);
-  advance(env, 10_000);
-  assert.equal((await save(env, 600)).watched_s, HEARTBEAT_SLACK_S + 20 + HEARTBEAT_SLACK_S);
+  advance(env, 30_000);
+  assert.equal((await save(env, 600)).watched_s, HEARTBEAT_SLACK_S + 60 + HEARTBEAT_SLACK_S);
   advance(env, 600_000);
-  const p = await save(env, 9_000, 9_000);
+  const p = await save(env, [[0, 43_200]], 43_200);
   assert.equal(p.watched_s, 600, 'capped at the video length');
   assert.equal(p.watched_pct, 100);
   assert.equal(p.last_position_s, 600);
@@ -96,30 +126,43 @@ Deno.test('save-progress: refuses lessons without access or without a ready vide
   const env = setup();
   const draft = await call(spec, env, KID1, {
     lesson_id: LEARN.lesson2,
-    watched_s: 1,
+    ranges: [[0, 1]],
     position_s: 1,
   });
   assert.equal(draft.body.error?.code, 'forbidden');
   const unknown = await call(spec, env, KID1, {
     lesson_id: crypto.randomUUID(),
-    watched_s: 1,
+    ranges: [[0, 1]],
     position_s: 1,
   });
   assert.equal(unknown.body.error?.code, 'forbidden');
   env.learning.videos.set(LEARN.lesson1, { duration_s: 600, status: 'uploading' });
   const noVideo = await call(spec, env, KID1, {
     lesson_id: LEARN.lesson1,
-    watched_s: 1,
+    ranges: [[0, 1]],
     position_s: 1,
   });
   assert.equal(noVideo.body.error?.code, 'conflict');
   assert.equal(env.learning.progress.size, 0);
 });
 
-Deno.test('save-progress: refuses negative, fractional and huge times', async () => {
+Deno.test('save-progress: refuses bad times and ranges, and the old watched_s field', async () => {
   const env = setup();
-  for (const watched_s of [-1, 1.5, 43_201]) {
-    const res = await call(spec, env, KID1, { lesson_id: LEARN.lesson1, watched_s, position_s: 0 });
-    assert.equal(res.body.error?.code, 'bad_request', String(watched_s));
+  const bodies = [
+    ...[-1, 1.5, 43_201].map((position_s) => ({ position_s, ranges: [] })),
+    ...[
+      [-1, 2],
+      [0, 1.5],
+      [0, 43_201],
+      [5, 5],
+      [6, 5],
+    ].map((r) => ({ position_s: 0, ranges: [r] })),
+    { position_s: 0, ranges: Array.from({ length: 501 }, (_, i) => [2 * i, 2 * i + 1]) },
+    { position_s: 0, ranges: [], watched_s: 10 },
+  ];
+  for (const b of bodies) {
+    const res = await call(spec, env, KID1, { lesson_id: LEARN.lesson1, ...b });
+    assert.equal(res.body.error?.code, 'bad_request', JSON.stringify(b).slice(0, 80));
   }
+  assert.equal(env.learning.saveWatchCalls, 0);
 });
