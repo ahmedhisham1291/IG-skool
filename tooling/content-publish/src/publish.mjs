@@ -1,0 +1,324 @@
+// One publishing run, in phases over the chosen lessons, so that Mux processes every video while
+// the next one renders:
+//   1. read each folder: the pack (schema-checked), its pictures, the lab, the hashes
+//   2. ask the project what it holds (content_sources)
+//   3. import every changed pack (a known folder updates the same lesson and questions)
+//   4. narrate, render, check and upload every changed video
+//   5. wait for Mux, then add the captions to every new video
+//   6. publish the lessons whose every part is in place (only with --publish)
+// A lesson that fails is reported and left as it was; the others go on. Running again is safe:
+// unchanged parts are skipped by their hashes.
+import { existsSync } from 'node:fs';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { parseLessonPack, packPictureLinks } from '@ig-skool/shared';
+import { hashOf, sha256 } from './hash.mjs';
+import { narrate } from './narration.mjs';
+import { captionsFor, readScenes } from './video.mjs';
+
+const STATE_CHUNK = 200;
+
+/** Reads a lesson folder into the import request and the hashes (phase 1). */
+export async function readLesson(lesson, config) {
+  const text = await readFile(path.join(lesson.dir, 'pack.json'), 'utf8');
+  const parsed = parseLessonPack(text);
+  if (!parsed.ok)
+    throw new Error(
+      `pack_invalid: ${parsed.issues
+        .slice(0, 3)
+        .map((i) => i.path ?? i.message)
+        .join('; ')}`,
+    );
+  const pack = JSON.parse(text);
+  if (lesson.hasLab && !pack.lesson.lab_slug)
+    pack.lesson.lab_slug = `y${lesson.year}-${lesson.folder}`;
+  const files = packPictureLinks(pack.lesson.notes_md ?? '').files;
+  const pictures = [];
+  for (const file of files) {
+    const bytes = await readFile(path.join(lesson.dir, 'diagrams', file));
+    pictures.push({ file, data_base64: bytes.toString('base64'), sha: sha256(bytes) });
+  }
+  const subject = config.subjects[String(lesson.year)];
+  if (!subject)
+    throw new Error(`no_subject_for_year_${lesson.year} (tooling/content-publish/config.json)`);
+  const request = {
+    kind: 'import',
+    source_key: lesson.key,
+    school_year: lesson.year,
+    subject,
+    section: { title: lesson.unit.title, position: lesson.unit.position },
+    position: lesson.position,
+    pack_text: JSON.stringify(pack),
+    pictures: pictures.map(({ file, data_base64 }) => ({ file, data_base64 })),
+  };
+  request.pack_hash = hashOf({
+    v: 1,
+    ...request,
+    pack_text: sha256(request.pack_text),
+    pictures: pictures.map((p) => [p.file, p.sha]),
+  });
+  return request;
+}
+
+/** The hash of what goes into a video: the scenes, the renderer and the narration settings. */
+export async function videoHashOf(lesson, rendererHash, narration) {
+  const read = (f) => readFile(path.join(lesson.dir, 'video', f));
+  return hashOf({
+    v: 1,
+    script: sha256(await read('script.md')),
+    scenes: sha256(await read('scenes.js')),
+    renderer: rendererHash,
+    narration,
+  });
+}
+
+async function states(project, keys) {
+  const map = new Map();
+  for (let i = 0; i < keys.length; i += STATE_CHUNK) {
+    const answer = await project.call({ kind: 'state', sources: keys.slice(i, i + STATE_CHUNK) });
+    for (const s of answer.sources) map.set(s.source_key, s);
+    map.videoEnabled = answer.video_enabled;
+  }
+  return map;
+}
+
+/**
+ * Runs the phases. `deps`: project, narrator (null: no voice), narration (settings and kind for
+ * the hash), audio (ffmpeg tools), render, judge, rendererHash, paths { cache, work, renderer },
+ * log, sleep. `options`: publish, allowNoVideo, plan, waitMinutes, render (false: skip videos).
+ */
+export async function run(lessons, deps, options) {
+  const { project, log } = deps;
+  const report = new Map(lessons.map((l) => [l.key, { key: l.key, steps: [], failed: null }]));
+  const note = (l, step) => report.get(l.key).steps.push(step);
+  const fail = (l, step, error) => {
+    const r = report.get(l.key);
+    r.failed = `${step}: ${String(error?.message ?? error).slice(0, 300)}`;
+    log(`publish.failed ${l.key} ${r.failed}`);
+  };
+  const live = lessons.filter((l) => !report.get(l.key).failed);
+  const ok = () => live.filter((l) => !report.get(l.key).failed);
+
+  // 1. Read
+  const requests = new Map();
+  for (const l of lessons) {
+    try {
+      requests.set(l.key, await readLesson(l, deps.config));
+    } catch (e) {
+      fail(l, 'read', e);
+    }
+  }
+  // 2. State
+  let state = await states(
+    project,
+    lessons.map((l) => l.key),
+  );
+  const videoOn = options.render !== false && state.videoEnabled;
+  log(
+    `publish.start lessons=${lessons.length} video=${videoOn ? 'on' : state.videoEnabled ? 'off_by_option' : 'off_mux_not_set_up'} voice=${deps.narrator ? deps.narratorKind : 'none'} mode=${options.plan ? 'plan' : 'run'}`,
+  );
+
+  // 3. Import
+  for (const l of ok()) {
+    const request = requests.get(l.key);
+    if (state.get(l.key)?.pack_hash === request.pack_hash) {
+      note(l, 'pack=unchanged');
+      continue;
+    }
+    if (options.plan) {
+      note(l, 'pack=would_import');
+      continue;
+    }
+    try {
+      const done = await project.call(request);
+      note(l, done.created ? 'pack=imported' : 'pack=updated');
+    } catch (e) {
+      fail(l, 'import', e);
+    }
+  }
+  if (!options.plan)
+    state = await states(
+      project,
+      lessons.map((l) => l.key),
+    );
+
+  // 4. Video
+  const wanted = new Map();
+  const narrationKey = deps.narrator ? deps.narration : 'none';
+  for (const l of ok()) {
+    if (!l.hasVideo) continue;
+    if (!videoOn) {
+      note(l, 'video=skipped');
+      continue;
+    }
+    try {
+      const hash = await videoHashOf(l, deps.rendererHash, narrationKey);
+      wanted.set(l.key, { hash });
+      if (state.get(l.key)?.video_hash === hash) {
+        note(l, 'video=unchanged');
+        continue;
+      }
+      if (options.plan) {
+        note(l, 'video=would_render');
+        continue;
+      }
+      await produceAndUpload(l, hash, deps, note);
+    } catch (e) {
+      fail(l, 'video', e);
+    }
+  }
+
+  // 5. Captions, once each new video is ready
+  if (!options.plan && wanted.size > 0) {
+    state = await waitForVideos(
+      lessons.filter((l) => wanted.has(l.key) && !report.get(l.key).failed),
+      deps,
+      options,
+      state,
+    );
+    for (const l of ok()) {
+      const want = wanted.get(l.key);
+      const s = state.get(l.key);
+      if (!want || s?.video_hash !== want.hash) continue;
+      if (s.video?.status !== 'ready' || s.video.replacing) {
+        note(l, `captions=waiting_for_mux(${s.video?.status ?? 'none'})`);
+        continue;
+      }
+      try {
+        const vtt = await renderedCaptions(l, want.hash, deps);
+        if (vtt === null) {
+          if (s.captions_hash) want.captions = s.captions_hash;
+          else note(l, 'captions=missing_from_cache(render_again)');
+          continue;
+        }
+        want.captions = sha256(vtt);
+        if (s.captions_hash === want.captions) continue;
+        await project.call({
+          kind: 'captions',
+          source_key: l.key,
+          vtt,
+          captions_hash: want.captions,
+        });
+        note(l, 'captions=added');
+      } catch (e) {
+        fail(l, 'captions', e);
+      }
+    }
+    state = await states(
+      project,
+      lessons.map((l) => l.key),
+    );
+  }
+
+  // 6. Publish
+  for (const l of ok()) {
+    const s = state.get(l.key);
+    const want = wanted.get(l.key);
+    const videoDone =
+      !l.hasVideo ||
+      (want &&
+        s?.video?.status === 'ready' &&
+        !s.video.replacing &&
+        s.video_hash === want.hash &&
+        s.captions_hash === want.captions);
+    const canPublish = videoDone || (!videoOn && options.allowNoVideo);
+    if (s?.lesson_status === 'published') note(l, 'lesson=published');
+    else if (!options.publish) note(l, 'lesson=draft');
+    else if (!canPublish) note(l, 'lesson=draft(video_not_ready)');
+    else if (options.plan) note(l, 'lesson=would_publish');
+    else {
+      try {
+        await project.call({ kind: 'publish', source_key: l.key });
+        note(l, 'lesson=published_now');
+      } catch (e) {
+        fail(l, 'publish', e);
+      }
+    }
+  }
+  return [...report.values()];
+}
+
+async function produceAndUpload(l, hash, deps, note) {
+  const { project, paths } = deps;
+  const work = path.join(paths.work, l.folder);
+  await mkdir(work, { recursive: true });
+  await mkdir(path.join(paths.cache, 'renders'), { recursive: true });
+  const scenes = await readScenes(l.dir);
+  let narration = null;
+  if (deps.narrator) {
+    narration = await narrate({
+      scenes,
+      narrator: deps.narrator,
+      voice: deps.narration,
+      audio: deps.audio,
+      cacheDir: path.join(paths.cache, 'narration', deps.narratorKind),
+      workFile: path.join(work, 'narration.wav'),
+    });
+    narration.timingsFile = path.join(work, 'timings.json');
+    await writeFile(narration.timingsFile, JSON.stringify({ scenes: narration.timings }));
+    note(l, `voice=chars_synthesised_${narration.characters}`);
+  }
+  const vtt = captionsFor(scenes, narration);
+  const cached = path.join(paths.cache, 'renders', `${hash}.mp4`);
+  let file = cached;
+  if (!existsSync(cached)) {
+    file = await deps.render({
+      rendererDir: paths.renderer,
+      lessonDir: l.dir,
+      outDir: work,
+      narration,
+    });
+  }
+  const probe = await deps.audio.probe(file);
+  const loud = narration ? await deps.audio.loudness(file) : null;
+  const verdict = deps.judge({
+    probe,
+    loud,
+    vtt,
+    scenes,
+    narrated: Boolean(narration),
+    measureLoudness: deps.narratorKind === 'elevenlabs',
+    voice: deps.narration,
+  });
+  note(l, `quality=${JSON.stringify(verdict.numbers)}`);
+  if (verdict.failures.length > 0)
+    throw new Error(`quality_check_failed ${verdict.failures.join(',')}`);
+  if (file !== cached) {
+    const { copyFile } = await import('node:fs/promises');
+    await copyFile(file, cached);
+  }
+  await writeFile(path.join(paths.cache, 'renders', `${hash}.vtt`), vtt);
+  const upload = await project.call({ kind: 'video', source_key: l.key });
+  await project.upload(upload.upload_url, cached);
+  await project.call({
+    kind: 'video_done',
+    source_key: l.key,
+    upload_id: upload.upload_id,
+    video_hash: hash,
+  });
+  note(l, upload.replacing ? 'video=replaced' : 'video=uploaded');
+}
+
+/** The captions of the uploaded render: from the cache, or worked out again when it had no voice. */
+async function renderedCaptions(l, hash, deps) {
+  const file = path.join(deps.paths.cache, 'renders', `${hash}.vtt`);
+  if (existsSync(file)) return readFile(file, 'utf8');
+  return deps.narrator ? null : captionsFor(await readScenes(l.dir), null);
+}
+
+async function waitForVideos(lessons, deps, options, state) {
+  const deadline = Date.now() + (options.waitMinutes ?? 15) * 60_000;
+  let current = state;
+  for (;;) {
+    current = await states(
+      deps.project,
+      lessons.map((l) => l.key),
+    );
+    const pending = lessons.filter((l) => {
+      const v = current.get(l.key)?.video;
+      return !v || v.status === 'uploading' || v.replacing;
+    });
+    if (pending.length === 0 || Date.now() > deadline) return current;
+    await deps.sleep(15_000);
+  }
+}

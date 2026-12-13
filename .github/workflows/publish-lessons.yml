@@ -1,0 +1,99 @@
+# Puts the lessons of content/ on the hosted test project: pack, narration, video, captions,
+# publish (docs/CONTENT_PIPELINE.md). Runs on every push to main that changes a lesson or the
+# video tools, and by hand (Actions, "Publish lessons", Run workflow). Only main is ever
+# published: a run started on another branch stops at once, and pull requests never start it.
+name: Publish lessons
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - 'tooling/lesson-video/**'
+      - 'tooling/content-publish/**'
+      - 'supabase/functions/content-publish/**'
+  workflow_dispatch:
+    inputs:
+      lessons:
+        description: Lesson folders, like year-8/01-integers/1-4-indices, separated by spaces (empty for every lesson)
+        required: false
+        type: string
+      dry_run:
+        description: Only say what a run would do; change nothing
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-lessons
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+        with:
+          version: 3.5.0
+      # The renderer drives the runner's own Google Chrome; ffmpeg comes from Ubuntu 24.04.
+      - name: Install ffmpeg
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+          ffmpeg -version | head -n 1
+      # Narration clips and renders, by content hash: an unchanged scene is never synthesised (or
+      # charged) twice, an unchanged video never rendered twice.
+      - name: Restore the narration and render cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .cache/content-publish
+          key: content-publish-${{ github.run_id }}
+          restore-keys: content-publish-
+      - name: Open the run (migrations, functions, a run key)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          PROJECT_REF: ${{ vars.SUPABASE_TEST_PROJECT_REF }}
+        run: bash scripts/content/publish-run.sh open
+      # The inputs reach the command through the environment only, never pasted into the script.
+      - name: Publish
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          LESSONS: ${{ inputs.lessons }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          PUBLISH_WITHOUT_VIDEO: ${{ vars.PUBLISH_WITHOUT_VIDEO }}
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: |
+          args=(--publish)
+          [ "$DRY_RUN" = true ] && args+=(--plan)
+          [ "$PUBLISH_WITHOUT_VIDEO" = true ] && args+=(--allow-no-video)
+          if [ -n "$LESSONS" ]; then
+            read -ra chosen <<<"$LESSONS"
+            for folder in "${chosen[@]}"; do
+              [[ "$folder" =~ ^year-(7|8|9|10|11|12)(/[a-z0-9-]+){0,2}$ ]] || { echo "::error title=Publish lessons::Not a lesson folder: use the form year-8/01-integers/1-4-indices"; exit 1; }
+              args+=("content/$folder")
+            done
+          else
+            args+=(--all)
+          fi
+          node tooling/content-publish/cli.mjs "${args[@]}"
+      - name: Close the run
+        if: always()
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          PROJECT_REF: ${{ vars.SUPABASE_TEST_PROJECT_REF }}
+        run: bash scripts/content/publish-run.sh close
+      - name: Save the narration and render cache
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .cache/content-publish
+          key: content-publish-${{ github.run_id }}

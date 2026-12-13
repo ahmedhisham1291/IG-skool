@@ -1,0 +1,14 @@
+{
+  "name": "@ig-skool/content-publish",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Publishes the lesson folders of content/ to a Supabase project: pack, narration, video, captions. A tool only: no app imports it.",
+  "scripts": {
+    "publish-lessons": "node cli.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@ig-skool/shared": "workspace:*"
+  }
+}

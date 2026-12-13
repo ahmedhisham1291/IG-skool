@@ -97,7 +97,7 @@ insert into saved values ('pack2', jsonb_build_object(
     pg_temp.question('bank', 'Bank only', 3),
     pg_temp.question('q2', 'A new exam question', 9)),
   'quiz', jsonb_build_object('title', 'Quiz', 'questions', jsonb_build_array(jsonb_build_object('ref', 'q'))),
-  'exam', jsonb_build_object('title', 'Exam, second take', 'questions', jsonb_build_array(jsonb_build_object('ref', 'q2'))))));
+  'exam', jsonb_build_object('title', 'Exam, second take', 'questions', jsonb_build_array(jsonb_build_object('ref', 'q2')))));
 
 set local role service_role;
 insert into saved select 'sync', public.sync_lesson_pack(pg_temp.lesson(),

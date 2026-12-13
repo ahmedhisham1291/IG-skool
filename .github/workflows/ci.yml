@@ -49,7 +49,7 @@ jobs:
           curl -sSLf -o "$tarball" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
           echo "$ACTIONLINT_SHA256  $tarball" | sha256sum -c -
           tar -xzf "$tarball" -C "$RUNNER_TEMP" actionlint
-          "$RUNNER_TEMP/actionlint" .github/workflows/test-environment.yml
+          "$RUNNER_TEMP/actionlint" .github/workflows/test-environment.yml .github/workflows/publish-lessons.yml
           "$RUNNER_TEMP/actionlint" -shellcheck=
           DRY_RUN=1 PANEL_URL=https://panel.example.com ADMIN_EMAIL=admin@example.com \
             bash scripts/test-env/configure.sh
@@ -65,6 +65,14 @@ jobs:
         run: |
           node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tooling/content-check/check.test.mjs
           node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tooling/content-check/check.mjs
+      # The publishing tool (W48): its units, and a run of the open and close script that prints
+      # every call instead of making it.
+      - name: Lesson publishing tool
+        run: |
+          node --test tooling/content-publish/test/*.test.mjs
+          shellcheck -S warning scripts/content/publish-run.sh
+          DRY_RUN=1 bash scripts/content/publish-run.sh open
+          DRY_RUN=1 bash scripts/content/publish-run.sh close
       # Lesson diagrams (W45): every diagrams/*.png is drawn from its current SVG, and every picture
       # link in a pack's notes points at an existing PNG with an alt text within the limit.
       - name: Lesson diagrams are up to date and linked
@@ -416,6 +424,27 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
           GITLEAKS_ENABLE_SUMMARY: true
+
+  # The publishing run end to end without any account (W48): every lesson read and checked, the
+  # packs imported into a project in memory, and one lesson narrated by a silent narrator,
+  # rendered for real (about 2 minutes), checked against the quality bar and "uploaded".
+  content-pipeline:
+    name: content-pipeline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+      - name: Dry run over every lesson
+        run: node tooling/content-publish/cli.mjs --all --dry-run --no-render --publish --allow-no-video
+      - name: Dry run with a real render of one lesson
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node tooling/content-publish/cli.mjs content/year-8/01-integers/1-3-square-cube-roots --dry-run --publish
 
   supply-chain:
     name: supply-chain
