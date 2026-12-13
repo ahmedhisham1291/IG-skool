@@ -136,6 +136,7 @@ export const mockLesson: LessonDetail = {
     '',
     '> Keep $\\pi$ in your working until the last step, so rounding does not creep in.',
   ].join('\n'),
+  labSlug: 'y8-1-3-square-cube-roots',
   status: 'draft',
   publishedAt: null,
   updatedAt: at,

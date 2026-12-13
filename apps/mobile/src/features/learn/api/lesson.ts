@@ -12,6 +12,7 @@ const lessonRow = z.object({
   summary: z.string(),
   notes_md: z.string(),
   section_id: z.string(),
+  lab_slug: z.string().nullable(),
 });
 const videoRow = z.object({
   status: z.enum(['uploading', 'ready', 'errored']),
@@ -46,7 +47,7 @@ export async function fetchLesson(kidId: string, lessonId: string): Promise<Less
   const [lesson, video, assessments, progress] = await Promise.all([
     client
       .from('lessons')
-      .select('id, title, summary, notes_md, section_id')
+      .select('id, title, summary, notes_md, section_id, lab_slug')
       .eq('id', lessonId)
       .maybeSingle(),
     client
@@ -77,6 +78,7 @@ export async function fetchLesson(kidId: string, lessonId: string): Promise<Less
     summary: row.summary,
     notesMd: row.notes_md,
     sectionId: row.section_id,
+    labSlug: row.lab_slug,
     video: v ? { status: v.status, durationS: v.duration_s } : null,
     quiz: toAssessment(list.find((a) => a.kind === 'quiz')),
     exam: toAssessment(list.find((a) => a.kind === 'exam')),

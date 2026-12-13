@@ -21,7 +21,14 @@ const nextConfig: NextConfig = {
   // Security headers on every response, static files included. The Content-Security-Policy
   // carries a per-request nonce, so src/proxy.ts sets it.
   async headers() {
-    return [{ source: '/:path*', headers: [...STATIC_SECURITY_HEADERS] }];
+    return [
+      { source: '/:path*', headers: [...STATIC_SECURITY_HEADERS] },
+      // A bundled lab is framed by the lesson preview (docs/adr/0034); the later entry wins.
+      {
+        source: '/admin/content/labs/:slug',
+        headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
+      },
+    ];
   },
 };
 

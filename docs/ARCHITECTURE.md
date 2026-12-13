@@ -110,6 +110,12 @@ They run in `pnpm lint`, so the CI `checks` job fails on a violation. Test files
 2. The panel frame (`PanelShell`) and the mock users, `mockSignOut` and `mockDone` come from `@/features/panel`. Kit demos live in `src/ui/gallery/`.
 3. `src/gallery.test.ts` checks that every title in `strings.ts` has exactly one entry; `pnpm --filter @ig-skool/web screenshots` captures them.
 
+### Add a lesson lab
+
+1. Put the self-contained page at `content/<year>/<unit>/<lesson>/lab.html` (inline CSS and JS, no network, under 300 KB). It may send only `{"type":"lab-progress","done":n,"total":n}`.
+2. Run `node tooling/labs/labs.mjs` and commit the three generated files it writes (docs/adr/0034). CI fails while they are out of date.
+3. In the web panel, pick the lab (`y<year>-<lesson folder>`) in the lesson editor, or put `lesson.lab_slug` in the lesson pack.
+
 ### Remove a feature
 
 1. Delete `src/features/<name>/` and its route files.

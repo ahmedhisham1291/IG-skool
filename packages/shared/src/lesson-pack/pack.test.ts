@@ -141,6 +141,18 @@ describe('parseLessonPack', () => {
     expect(parsed.quiz).toBeUndefined();
   });
 
+  it('takes an optional lab slug', () => {
+    expect(lessonPackSchema.parse(example()).lesson.lab_slug).toBeUndefined();
+    const withLab = parseLessonPack(
+      withChange([['lesson', 'lab_slug'], 'y8-1-3-square-cube-roots']),
+    );
+    expect(withLab.ok && withLab.pack.lesson.lab_slug).toBe('y8-1-3-square-cube-roots');
+    expect(issuePaths(withChange([['lesson', 'lab_slug'], 'https://example.com/lab']))).toEqual([
+      'lesson.lab_slug',
+    ]);
+    expect(issuePaths(withChange([['lesson', 'lab_slug'], null]))).toEqual(['lesson.lab_slug']);
+  });
+
   it('cleans tags', () => {
     const parsed = lessonPackSchema.parse(
       JSON.parse(

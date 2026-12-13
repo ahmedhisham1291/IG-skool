@@ -1,7 +1,7 @@
 // Inputs of the content actions. The same schema checks the form in the browser and the input
 // of the server action; the database checks the same limits again.
 
-import { isSchoolYear, type SchoolYear } from '@ig-skool/shared';
+import { isSchoolYear, labSlugSchema, type SchoolYear } from '@ig-skool/shared';
 import { z } from 'zod';
 
 import { strings } from '@/strings';
@@ -95,6 +95,8 @@ export const lessonFormSchema = z.strictObject({
   title: titleField('lesson'),
   summary: z.string().trim().max(SUMMARY_MAX, f.summaryLong),
   notesMd: z.string().max(NOTES_MAX, f.notesLong),
+  /** The lab bundled with the apps, or '' for none (docs/adr/0034). */
+  labSlug: z.union([z.literal(''), labSlugSchema]),
 });
 export type LessonForm = z.input<typeof lessonFormSchema>;
 

@@ -61,6 +61,8 @@ export interface LessonDetail {
   title: string;
   summary: string;
   notesMd: string;
+  /** The lab bundled with the apps for this lesson, or null. */
+  labSlug: string | null;
   status: LessonStatus;
   publishedAt: string | null;
   updatedAt: string;

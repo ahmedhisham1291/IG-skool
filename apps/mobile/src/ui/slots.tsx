@@ -12,6 +12,8 @@ export interface SlotProps {
   kidFiles: { kidId: string; canAdd: boolean };
   /** Files for one class, on the teacher's class page. */
   classFiles: { classId: string };
+  /** The Lab tab of a lesson, for the lab the lesson names. */
+  lessonLab: { slug: string };
 }
 
 export type SlotName = keyof SlotProps;
@@ -26,6 +28,8 @@ export interface SlotFill<N extends SlotName> {
   sample: ComponentType<SlotProps[N] & { state: SlotSample }>;
   /** Where the host's own action for this slot goes (for example "Add a file"), if it has one. */
   action?: (props: SlotProps[N]) => Href;
+  /** Whether the fill has something to show for these props; without it, always. */
+  shows?: (props: SlotProps[N]) => boolean;
 }
 
 export type SlotFills = { [N in SlotName]?: SlotFill<N> };
@@ -44,6 +48,12 @@ export function clearSlots(): void {
 
 export function hasSlot(name: SlotName): boolean {
   return registry[name] !== undefined;
+}
+
+/** Whether the slot is filled and its fill has something to show for these props. */
+export function slotShows<N extends SlotName>(name: N, props: SlotProps[N]): boolean {
+  const fill = registry[name] as SlotFill<N> | undefined;
+  return fill !== undefined && (fill.shows?.(props) ?? true);
 }
 
 /** The route of the slot's action, or undefined when the slot is empty or has no action. */

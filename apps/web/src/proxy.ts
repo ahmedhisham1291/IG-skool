@@ -6,17 +6,21 @@ import type { NextRequest } from 'next/server';
 
 import { guardRequest } from '@/lib/access';
 import { env } from '@/lib/env';
-import { buildCsp, createNonce } from '@/lib/security-headers';
+import { LAB_CSP, buildCsp, createNonce, isLabPath } from '@/lib/security-headers';
 
 export async function proxy(request: NextRequest) {
   const nonce = createNonce();
-  const csp = buildCsp({
-    nonce,
-    dev: process.env.NODE_ENV === 'development',
-    supabaseUrl: env.supabase?.url,
-    turnstile: env.turnstile !== null,
-    upgradeInsecure: request.nextUrl.protocol === 'https:',
-  });
+  // A bundled lab (lesson preview) has its own strict policy with no nonce (docs/adr/0034).
+  const csp = isLabPath(request.nextUrl.pathname)
+    ? LAB_CSP
+    : buildCsp({
+        nonce,
+        dev: process.env.NODE_ENV === 'development',
+        supabaseUrl: env.supabase?.url,
+        turnstile: env.turnstile !== null,
+        upgradeInsecure: request.nextUrl.protocol === 'https:',
+        labOrigin: request.nextUrl.origin,
+      });
   // Next.js reads the nonce from the request's CSP header and puts it on its own scripts.
   const response = await guardRequest(request, {
     'x-nonce': nonce,

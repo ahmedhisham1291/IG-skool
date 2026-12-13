@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { STATIC_SECURITY_HEADERS, buildCsp, createNonce } from './security-headers';
+import {
+  LAB_CSP,
+  STATIC_SECURITY_HEADERS,
+  buildCsp,
+  createNonce,
+  isLabPath,
+} from './security-headers';
 
 describe('buildCsp', () => {
   const base = { nonce: 'abc123', dev: false, upgradeInsecure: true };
@@ -70,5 +76,28 @@ describe('STATIC_SECURITY_HEADERS', () => {
     expect(keys).toEqual(
       expect.arrayContaining(['Strict-Transport-Security', 'X-Frame-Options', 'X-Robots-Tag']),
     );
+  });
+});
+
+describe('lab pages', () => {
+  it('may be framed by the panel only at the lab path', () => {
+    const csp = buildCsp({
+      nonce: 'n',
+      dev: false,
+      upgradeInsecure: true,
+      labOrigin: 'https://panel.example.com',
+    });
+    expect(csp).toContain('frame-src https://panel.example.com/admin/content/labs/;');
+    expect(isLabPath('/admin/content/labs/y8-1-3-square-cube-roots')).toBe(true);
+    expect(isLabPath('/admin/content/lessons/x/preview')).toBe(false);
+  });
+
+  it('have a policy with no network, no nonce and a sandbox', () => {
+    expect(LAB_CSP).toContain("default-src 'none'");
+    expect(LAB_CSP).toContain("script-src 'unsafe-inline'");
+    expect(LAB_CSP).toContain('img-src data:');
+    expect(LAB_CSP).toContain("frame-ancestors 'self'");
+    expect(LAB_CSP).toContain('sandbox allow-scripts');
+    expect(LAB_CSP).not.toMatch(/connect-src|https?:|'self' 'unsafe|allow-same-origin/);
   });
 });

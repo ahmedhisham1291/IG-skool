@@ -119,6 +119,7 @@ export const sampleLesson: LessonDetail = {
     'Two quantities are in direct proportion when their ratio stays the same: $y = kx$.',
   ].join('\n\n'),
   sectionId: NUMBER,
+  labSlug: null,
   video: { status: 'ready', durationS: 520 },
   quiz: { id: sampleId(500), title: 'Ratio quiz', timeLimitS: null, maxAttempts: null },
   exam: { id: sampleId(501), title: 'Ratio exam', timeLimitS: 1200, maxAttempts: 2 },

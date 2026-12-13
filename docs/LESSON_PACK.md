@@ -21,6 +21,7 @@ only with editors.
 | `lesson.title`    | text                        | 1 to 160 characters.                                                                                                 |
 | `lesson.summary`  | text                        | Up to 500 characters. Optional.                                                                                      |
 | `lesson.notes_md` | Markdown with `$...$` LaTeX | Up to 100 000 characters. Optional.                                                                                  |
+| `lesson.lab_slug` | text                        | Optional. The interactive lab bundled with the apps: `y<year>-<lesson folder>`, such as `y8-1-3-square-cube-roots` (docs/adr/0034). |
 | `questions`       | list                        | 1 to 200 questions (below).                                                                                          |
 | `quiz`            | object                      | Optional: `title` and `questions`, a list of `{ "ref", "marks"? }`.                                                  |
 | `exam`            | object                      | Optional: `title`, `time_limit_s` (60 to 14 400) and `max_attempts` (1 to 10), each left out to use the admin's default from the settings (20 minutes and 2 attempts until changed), and `questions`. |
@@ -55,6 +56,8 @@ fails. Publish the lesson and its quiz and exam when they have been checked.
 ## What a pack leaves out
 
 - Question images. Add them in the question editor after the import.
+- The lab page itself. A pack only names a lab by `lab_slug`; the page ships with the apps from
+  `content/<year>/<unit>/<lesson>/lab.html`.
 - The video, captions and attachments of a lesson.
 - Ids: they are made by the database on import, so the same pack can be imported twice.
 

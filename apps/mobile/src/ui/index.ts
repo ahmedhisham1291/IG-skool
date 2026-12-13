@@ -42,6 +42,7 @@ export {
   hasSlot,
   registerSlots,
   slotAction,
+  slotShows,
   type SlotFill,
   type SlotFills,
   type SlotName,
