@@ -62,7 +62,7 @@ function QuestionEditorScreen(props: QuestionEditorProps) {
   const [imageChoice, setImageChoice] = React.useState<ImageChoice>({ file: null, remove: false });
   const localUrl = useObjectUrl(imageChoice.file);
   const previewUrl = localUrl ?? (imageChoice.remove ? null : image.url);
-  const saving = useServerAction(props.save, networkFailure);
+  const saving = useServerAction(props.save, networkFailure, { exclusive: true });
   const deleting = useServerAction(props.remove, networkFailure);
   const failed =
     saving.result?.ok === false

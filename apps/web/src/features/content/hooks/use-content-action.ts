@@ -15,16 +15,18 @@ interface Options<T> {
   /** The toast on success; none when left out. */
   success?: string | ((data: T) => string);
   onDone?: (data: T) => void;
+  /** Drop a call made while the last one still runs (creating actions). */
+  exclusive?: boolean;
 }
 
 const onThrow = () => failed('network');
 
 export function useContentAction<I, T>(
   action: (input: I) => Promise<ContentResult<T>>,
-  { success, onDone }: Options<T> = {},
+  { success, onDone, exclusive }: Options<T> = {},
 ) {
   const toast = useToast();
-  const { run, pending } = useServerAction(action, onThrow);
+  const { run, pending } = useServerAction(action, onThrow, { exclusive });
 
   const execute = useCallback(
     async (input: I): Promise<ContentResult<T> | null> => {

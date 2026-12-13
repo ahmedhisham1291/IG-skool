@@ -34,7 +34,10 @@ function SubjectsScreen({ subjects, actions }: SubjectsScreenProps) {
   const [dialog, setDialog] = React.useState<DialogState>(null);
   const close = () => setDialog(null);
 
-  const create = useContentAction(actions.create, { success: t.toasts.created(t.kinds.subject) });
+  const create = useContentAction(actions.create, {
+    success: t.toasts.created(t.kinds.subject),
+    exclusive: true,
+  });
   const rename = useContentAction(actions.rename, { success: t.toasts.saved });
   const publish = useContentAction(actions.setPublished, { success: t.toasts.saved });
   const reorder = useContentAction(actions.reorder);

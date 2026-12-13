@@ -26,7 +26,7 @@ select set_eq(
     'is_admin()', 'is_editor()', 'current_app_role()', 'strong_session()', 'my_access()',
     'is_parent_of(kid uuid)', 'teaches_class(class uuid)', 'teaches_kid(kid uuid)',
     'in_class(class uuid)', 'can_see_kid(kid uuid)', 'can_see_attempt(attempt uuid)',
-    'lesson_is_live(lesson uuid)', 'assert_can_see_kid(p_kid uuid)',
+    'lesson_is_live(lesson uuid)', 'lesson_completable(p_lesson uuid)', 'assert_can_see_kid(p_kid uuid)',
     'kid_lesson_progress(p_kid uuid, p_subject uuid)', 'kid_section_progress(p_kid uuid, p_subject uuid)',
     'kid_subject_progress(p_kid uuid)', 'kid_time_spent(p_kid uuid)',
     'kid_attempt_history(p_kid uuid, p_lesson uuid, p_limit integer, p_before timestamp with time zone)',

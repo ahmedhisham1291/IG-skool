@@ -67,7 +67,7 @@ function ImportCard({ sections, importPack, initialFile }: PacksProps) {
   const [file, setFile] = React.useState(initialFile ?? null);
   const [missing, setMissing] = React.useState<'section' | 'file' | null>(null);
   const check = React.useMemo(() => (file ? parseLessonPack(file.text) : null), [file]);
-  const importing = useServerAction(importPack, networkFailure);
+  const importing = useServerAction(importPack, networkFailure, { exclusive: true });
   const inputRef = React.useRef<HTMLInputElement>(null);
   const fileId = React.useId();
 

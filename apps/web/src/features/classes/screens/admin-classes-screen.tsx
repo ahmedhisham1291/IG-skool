@@ -54,7 +54,11 @@ interface AdminClassesScreenProps {
 function AdminClassesScreen({ state, actions }: AdminClassesScreenProps) {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
-  const create = useAction(actions.create, { success: t.toasts.created, failure: t.toasts.failed });
+  const create = useAction(actions.create, {
+    success: t.toasts.created,
+    failure: t.toasts.failed,
+    exclusive: true,
+  });
   const ready = state.kind === 'ready';
 
   const addButton = (
