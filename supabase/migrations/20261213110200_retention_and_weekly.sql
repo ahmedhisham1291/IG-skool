@@ -116,7 +116,7 @@ as $$
     select
       count(*) as total,
       count(lp.completed_at) as completed,
-      avg(lp.best_exam_pct) as avg_grade,
+      round(avg(lp.best_exam_pct), 2) as avg_grade,
       count(*) filter (where lp.completed_at >= p_since and lp.completed_at < p_until) as week
     from public.v_lesson_progress lp
     where lp.kid_id = k.id and public.lesson_completable(lp.lesson_id)

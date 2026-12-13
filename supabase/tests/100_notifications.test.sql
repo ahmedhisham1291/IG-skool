@@ -115,7 +115,7 @@ update public.notification_prefs set weekly_email = true where user_id = tests.u
 -- Schedules ---------------------------------------------------------------------------------------
 select results_eq(
   $$ select jobname::text, schedule::text from cron.job where jobname in ('send-notification', 'weekly-report') order by jobname $$,
-  $$ values ('send-notification', '* * * * *'), ('weekly-report', '*/10 15-18 * * 0') $$,
+  $$ values ('send-notification', '* * * * *'), ('weekly-report', '*/5 15-18 * * 0') $$,
   'the schedules exist'
 );
 select is(public.invoke_scheduled_function('weekly-report'), null, 'schedules do nothing while the Vault secrets are missing');

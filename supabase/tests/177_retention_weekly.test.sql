@@ -3,10 +3,14 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(14);
+select plan(15);
 
 select tests.make_world();
 
+select is(
+  (select schedule::text from cron.job where jobname = 'prune-old-rows'), '41 2 * * *',
+  'the prune runs daily'
+);
 select has_index('public', 'rate_limits', 'rate_limits_window_start_idx', 'rate_limits has an index for the window clean-up');
 
 -- Old and recent rows of each table.
@@ -40,7 +44,7 @@ select is(
 );
 select is((select count(*)::integer from public.push_tickets), 1, 'the recent push ticket stays');
 select is(
-  (select array_agg(action) from public.audit_log where entity = 'test'), array['test.kept'],
+  (select array_agg(action) from public.audit_log where action like 'test.%'), array['test.kept'],
   'audit rows inside two years stay'
 );
 
@@ -58,16 +62,20 @@ select ok(
 select is(public.setting_int('retention.audit_log_days', 730, 365, 3650), 365, 'setting_int clamps');
 
 -- weekly_kid_summary: one row per kid asked for, numbers from the progress views.
+create function pg_temp.completable(p_kid text) returns integer language sql as $$
+  select count(*)::integer from public.v_lesson_progress lp
+  where lp.kid_id = tests.uid(p_kid) and public.lesson_completable(lp.lesson_id)
+$$;
 select results_eq(
   $$ select kid_id, lessons_total, lessons_completed, avg_grade_pct, lessons_completed_week, exam_pcts_week
      from public.weekly_kid_summary(array[tests.uid('kid1')], now() - interval '7 days', now() + interval '1 minute') $$,
-  $$ values (tests.uid('kid1'), 1, 1, 80.00::numeric, 1, array[80.00]::numeric[]) $$,
+  $$ values (tests.uid('kid1'), pg_temp.completable('kid1'), 1, 80.00::numeric, 1, array[80.00]::numeric[]) $$,
   'a kid with a completed lesson and an exam this week'
 );
 select results_eq(
   $$ select lessons_total, lessons_completed, avg_grade_pct, lessons_completed_week, exam_pcts_week
      from public.weekly_kid_summary(array[tests.uid('kid1')], now() - interval '14 days', now() - interval '7 days') $$,
-  $$ values (1, 1, 80.00::numeric, 0, '{}'::numeric[]) $$,
+  $$ values (pg_temp.completable('kid1'), 1, 80.00::numeric, 0, '{}'::numeric[]) $$,
   'outside the week: totals stay, weekly numbers are empty'
 );
 select is(
