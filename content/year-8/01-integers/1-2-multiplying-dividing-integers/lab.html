@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"
+    />
+    <title>Multiplying and dividing integers: lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.45;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        font-weight: 500;
+        margin: 4px 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .small {
+        font-size: 14px;
+      }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin: 16px 0;
+      }
+      .tab {
+        min-height: 48px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 500;
+        border-bottom: 3px solid transparent;
+        padding: 4px 2px;
+        cursor: pointer;
+        line-height: 1.15;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+      }
+      .tab-num {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      .equation {
+        font-size: 30px;
+        line-height: 38px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+        margin: 4px 0 8px;
+        word-break: break-word;
+      }
+      .neg {
+        color: var(--danger);
+      }
+      .pos {
+        color: var(--success);
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 560px) {
+        .controls {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 6px 6px 6px 12px;
+      }
+      .stepper-label {
+        font-size: 14px;
+        color: var(--muted);
+        flex: 1;
+      }
+      .stepper-value {
+        min-width: 48px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      button {
+        font-family: var(--font);
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 8px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--ink);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 17px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .btn:focus-visible,
+      .tab:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      .btn-primary {
+        background: var(--ink);
+        color: #ffffff;
+      }
+      .btn-text {
+        border-color: transparent;
+        color: var(--sky-deep);
+        background: transparent;
+      }
+      .btn-round {
+        width: 44px;
+        padding: 0;
+        font-size: 22px;
+      }
+      .btn[aria-pressed='true'] {
+        background: var(--ink);
+        color: #ffffff;
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .lineview {
+        width: 100%;
+        height: auto;
+        display: block;
+        touch-action: none;
+      }
+      .explain {
+        font-size: 15px;
+        color: var(--ink);
+        background: var(--paper);
+        border-radius: 14px;
+        padding: 12px;
+        margin: 8px 0 0;
+      }
+      table.pattern {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      table.pattern td,
+      table.pattern th {
+        border-bottom: 1px solid var(--line);
+        padding: 6px 4px;
+        font-size: 18px;
+        text-align: left;
+      }
+      table.pattern th {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      table.pattern tr.unknown td {
+        background: #fbf7ee;
+      }
+      .ans-input {
+        width: 88px;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        font: inherit;
+        font-size: 18px;
+        padding: 6px 10px;
+        color: var(--ink);
+        background: var(--surface);
+      }
+      .ans-input.right {
+        border-color: var(--success);
+        background: var(--success-soft);
+      }
+      .ans-input.wrong {
+        border-color: var(--danger);
+        background: var(--danger-soft);
+      }
+      .signgrid {
+        display: grid;
+        grid-template-columns: auto 1fr 1fr;
+        gap: 6px;
+        align-items: center;
+        margin-top: 8px;
+        font-size: 14px;
+      }
+      .sg-cell {
+        min-height: 44px;
+        border-radius: 12px;
+        border: 1px dashed var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        text-align: center;
+        padding: 4px;
+      }
+      .sg-cell.found-pos {
+        border: 1px solid var(--success);
+        background: var(--success-soft);
+        color: var(--success);
+        font-weight: 500;
+      }
+      .sg-cell.found-neg {
+        border: 1px solid var(--danger);
+        background: var(--danger-soft);
+        color: var(--danger);
+        font-weight: 500;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      .factor {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+      .chip {
+        min-width: 56px;
+        min-height: 48px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 20px;
+        font-weight: 500;
+        color: var(--ink);
+        cursor: pointer;
+        font-variant-numeric: tabular-nums;
+      }
+      .chip.is-neg {
+        border-color: var(--ink);
+        border-width: 2px;
+      }
+      .sign-pill {
+        font-size: 12px;
+        border-radius: 999px;
+        padding: 2px 8px;
+      }
+      .sign-pill.pos {
+        background: var(--success-soft);
+      }
+      .sign-pill.neg {
+        background: var(--danger-soft);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+      }
+      .stat {
+        padding: 10px 4px 0;
+      }
+      .stat-label {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .stat-value {
+        font-size: 22px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      .progress {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .dots {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .dot {
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .dot.current {
+        border: 2px solid var(--brass);
+      }
+      .dot.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .feedback {
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin-top: 12px;
+        font-size: 15px;
+      }
+      .feedback.ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.no {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .hint {
+        border-left: 3px solid var(--brass);
+        padding: 6px 12px;
+        margin-top: 12px;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .sets {
+        display: grid;
+        gap: 8px;
+      }
+      .set-btn {
+        text-align: left;
+        min-height: 52px;
+        width: 100%;
+      }
+      .counter {
+        font-size: 15px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="muted small">Year 8 › Integers › Lab</p>
+      <h1>Multiplying and dividing integers</h1>
+      <p>
+        Why is a negative times a negative positive? Make jumps on a number line, extend a pattern,
+        and build long products to find the sign rules for yourself.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps" id="tabs"></div>
+      <section id="panel" aria-live="polite"></section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var SVGNS = 'http://www.w3.org/2000/svg';
+        var MINUS = '−';
+
+        function el(tag, props, children) {
+          var node = document.createElement(tag);
+          if (props) {
+            Object.keys(props).forEach(function (k) {
+              var v = props[k];
+              if (k === 'text') node.textContent = v;
+              else if (k === 'className') node.className = v;
+              else if (k.indexOf('on') === 0) node.addEventListener(k.slice(2), v);
+              else node.setAttribute(k, v);
+            });
+          }
+          (children || []).forEach(function (c) {
+            if (c) node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return node;
+        }
+        function sv(tag, attrs) {
+          var node = document.createElementNS(SVGNS, tag);
+          Object.keys(attrs || {}).forEach(function (k) {
+            if (k === 'text') node.textContent = attrs[k];
+            else node.setAttribute(k, attrs[k]);
+          });
+          return node;
+        }
+        function clear(node) {
+          while (node.firstChild) node.removeChild(node.firstChild);
+        }
+        function fmt(n) {
+          return n < 0 ? MINUS + Math.abs(n) : String(n);
+        }
+        function br(n) {
+          return n < 0 ? '(' + fmt(n) + ')' : fmt(n);
+        }
+        function signWord(n) {
+          return n > 0 ? 'positive' : n < 0 ? 'negative' : 'zero';
+        }
+        function signClass(n) {
+          return n > 0 ? 'pos' : n < 0 ? 'neg' : '';
+        }
+        function parseInteger(s) {
+          var t = String(s).replace(/−/g, '-').replace(/\s+/g, '');
+          if (!/^[+-]?\d{1,6}$/.test(t)) return null;
+          return parseInt(t, 10);
+        }
+        var reduceMotion =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function stepper(label, value, min, max, onChange) {
+          var out = el('span', { className: 'stepper-value', text: fmt(value) });
+          var minus = el('button', {
+            className: 'btn btn-round',
+            type: 'button',
+            'aria-label': 'Decrease ' + label,
+            text: MINUS,
+          });
+          var plus = el('button', {
+            className: 'btn btn-round',
+            type: 'button',
+            'aria-label': 'Increase ' + label,
+            text: '+',
+          });
+          var current = value;
+          function set(v) {
+            current = Math.max(min, Math.min(max, v));
+            out.textContent = fmt(current);
+            minus.disabled = current <= min;
+            plus.disabled = current >= max;
+          }
+          minus.addEventListener('click', function () {
+            set(current - 1);
+            onChange(current);
+          });
+          plus.addEventListener('click', function () {
+            set(current + 1);
+            onChange(current);
+          });
+          set(value);
+          return {
+            root: el('div', { className: 'stepper' }, [
+              el('span', { className: 'stepper-label', text: label }),
+              minus,
+              out,
+              plus,
+            ]),
+            set: set,
+          };
+        }
+
+        /* ---------- jump machine ---------- */
+        var machineCount = 0;
+        function makeJumpMachine(state, onChange) {
+          machineCount += 1;
+          var W = 360;
+          var H = 100;
+          var Y = 58;
+          var X0 = 14;
+          var SPAN = 10;
+          var scale = 1;
+          function x(v) {
+            return X0 + (v + SPAN) * scale;
+          }
+          var eq = el('div', { className: 'equation', 'aria-live': 'polite' });
+          var svg = sv('svg', {
+            viewBox: '0 0 ' + W + ' ' + H,
+            class: 'lineview',
+            role: 'img',
+            'aria-label': 'Number line showing the jumps',
+          });
+          var explain = el('p', { className: 'explain' });
+          var timer = null;
+          var shown = Math.abs(state.a);
+
+          var sA = stepper('Multiplier (number of jumps)', state.a, -5, 5, function (v) {
+            state.a = v;
+            shown = Math.abs(v);
+            draw();
+            onChange && onChange();
+          });
+          var sB = stepper('Jump size', state.b, -5, 5, function (v) {
+            state.b = v;
+            shown = Math.abs(state.a);
+            draw();
+            onChange && onChange();
+          });
+          var play = el('button', { className: 'btn', type: 'button', text: 'Play jumps' });
+          play.addEventListener('click', function () {
+            if (timer) clearInterval(timer);
+            if (reduceMotion) {
+              shown = Math.abs(state.a);
+              draw();
+              return;
+            }
+            shown = 0;
+            draw();
+            timer = setInterval(function () {
+              shown += 1;
+              draw();
+              if (shown >= Math.abs(state.a)) {
+                clearInterval(timer);
+                timer = null;
+              }
+            }, 450);
+          });
+
+          function draw() {
+            var a = state.a;
+            var b = state.b;
+            var p = a * b;
+            SPAN = Math.max(10, Math.ceil(Math.abs(p) / 5) * 5);
+            scale = (W - 2 * X0) / (2 * SPAN);
+            clear(eq);
+            eq.appendChild(document.createTextNode(br(a) + ' × ' + br(b) + ' = '));
+            eq.appendChild(el('span', { className: signClass(p), text: fmt(p) }));
+
+            clear(svg);
+            svg.appendChild(sv('rect', { width: W, height: H, fill: '#FFFFFF' }));
+            svg.appendChild(
+              sv('line', {
+                x1: X0,
+                y1: Y,
+                x2: W - X0,
+                y2: Y,
+                stroke: '#0F2542',
+                'stroke-width': 1.5,
+              }),
+            );
+            for (var v = -SPAN; v <= SPAN; v++) {
+              var big = v % 5 === 0;
+              svg.appendChild(
+                sv('line', {
+                  x1: x(v),
+                  x2: x(v),
+                  y1: Y - (big ? 6 : 3),
+                  y2: Y + (big ? 6 : 3),
+                  stroke: big ? '#0F2542' : '#51607A',
+                  'stroke-width': big ? 1.5 : 1,
+                }),
+              );
+              if (big && (SPAN <= 15 || v % 10 === 0)) {
+                svg.appendChild(
+                  sv('text', {
+                    x: x(v),
+                    y: Y + 26,
+                    'text-anchor': 'middle',
+                    'font-size': 12,
+                    fill: '#51607A',
+                    'font-family': 'Inter, Arial, sans-serif',
+                    text: fmt(v),
+                  }),
+                );
+              }
+            }
+            var n = Math.abs(a);
+            var step = a >= 0 ? b : -b;
+            if (a < 0 && b !== 0) {
+              // ghost: the jumps before turning around
+              for (var g = 0; g < n; g++) {
+                var ga = x(g * b);
+                var gc = x((g + 1) * b);
+                svg.appendChild(
+                  sv('path', {
+                    d:
+                      'M' +
+                      ga +
+                      ' ' +
+                      Y +
+                      ' Q' +
+                      (ga + gc) / 2 +
+                      ' ' +
+                      (Y - 14 - Math.abs(b) * scale * 0.35) +
+                      ' ' +
+                      gc +
+                      ' ' +
+                      Y,
+                    fill: 'none',
+                    stroke: '#DCE2EA',
+                    'stroke-width': 2,
+                    'stroke-dasharray': '4 4',
+                  }),
+                );
+              }
+            }
+            for (var i = 0; i < Math.min(shown, n); i++) {
+              var s = x(i * step);
+              var e = x((i + 1) * step);
+              var m = (s + e) / 2;
+              var peak = Y - 14 - Math.abs(step) * scale * 0.35;
+              svg.appendChild(
+                sv('path', {
+                  d: 'M' + s + ' ' + Y + ' Q' + m + ' ' + peak + ' ' + e + ' ' + Y,
+                  fill: 'none',
+                  stroke: '#1C6FB7',
+                  'stroke-width': 2.5,
+                }),
+              );
+              var dx = e - m;
+              var dy = Y - peak;
+              var len = Math.sqrt(dx * dx + dy * dy) || 1;
+              var ux = dx / len;
+              var uy = dy / len;
+              var bx = e - ux * 9;
+              var by = Y - uy * 9;
+              svg.appendChild(
+                sv('path', {
+                  d:
+                    'M' +
+                    e +
+                    ' ' +
+                    Y +
+                    ' L' +
+                    (bx - uy * 4) +
+                    ' ' +
+                    (by + ux * 4) +
+                    ' L' +
+                    (bx + uy * 4) +
+                    ' ' +
+                    (by - ux * 4) +
+                    ' Z',
+                  fill: '#1C6FB7',
+                }),
+              );
+            }
+            svg.appendChild(sv('circle', { cx: x(0), cy: Y, r: 4, fill: '#0F2542' }));
+            var land = Math.min(shown, n) * step;
+            svg.appendChild(sv('circle', { cx: x(land), cy: Y, r: 6, fill: '#C9A35B' }));
+
+            var msg;
+            if (a === 0) {
+              msg = 'A multiplier of 0 means no jumps at all, so you stay at 0.';
+            } else if (b === 0) {
+              msg = 'Jumps of size 0 go nowhere, so you stay at 0.';
+            } else if (a > 0) {
+              msg =
+                'The multiplier ' +
+                fmt(a) +
+                ' is positive: make ' +
+                n +
+                ' jump' +
+                (n === 1 ? '' : 's') +
+                ' of ' +
+                fmt(b) +
+                '. Each one goes ' +
+                (b > 0 ? 'right' : 'left') +
+                ', so you land on ' +
+                fmt(p) +
+                '.';
+            } else {
+              msg =
+                'The multiplier ' +
+                fmt(a) +
+                ' is negative: turn around. The dashed jumps of ' +
+                fmt(b) +
+                ' flip to ' +
+                n +
+                ' jump' +
+                (n === 1 ? '' : 's') +
+                ' of ' +
+                fmt(-b) +
+                ', each going ' +
+                (b > 0 ? 'left' : 'right') +
+                '. You land on ' +
+                fmt(p) +
+                '.';
+            }
+            explain.textContent = msg;
+            play.disabled = n === 0 || b === 0;
+          }
+
+          draw();
+          return {
+            root: el('div', {}, [
+              eq,
+              svg,
+              el('div', { className: 'controls' }, [sA.root, sB.root]),
+              el('div', { className: 'row', style: 'margin-top:12px' }, [play]),
+              explain,
+            ]),
+          };
+        }
+
+        /* ---------- pattern table ---------- */
+        var discovered = { pp: true, pn: false, np: false, nn: false };
+        function makePattern() {
+          var state = { b: 3 };
+          var wrap = el('div');
+          var tableHolder = el('div');
+          var note = el('p', { className: 'explain' });
+          var grid = el('div', { className: 'signgrid', 'aria-label': 'Sign rules found so far' });
+          var sB = stepper('Second number', state.b, -5, 5, function (v) {
+            if (v === 0) v = state.b > 0 ? -1 : 1;
+            sB.set(v);
+            state.b = v;
+            if (v < 0) discovered.pn = true;
+            build();
+          });
+
+          function updateGrid() {
+            clear(grid);
+            grid.appendChild(el('span', { className: 'muted', text: '' }));
+            grid.appendChild(el('span', { className: 'muted', text: 'positive' }));
+            grid.appendChild(el('span', { className: 'muted', text: 'negative' }));
+            [
+              ['positive', 'pp', 'pn', '+', '−'],
+              ['negative', 'np', 'nn', '−', '+'],
+            ].forEach(function (r) {
+              grid.appendChild(el('span', { className: 'muted', text: r[0] }));
+              [
+                [r[1], r[3]],
+                [r[2], r[4]],
+              ].forEach(function (c) {
+                var found = discovered[c[0]];
+                var pos = c[1] === '+';
+                grid.appendChild(
+                  el('div', {
+                    className: 'sg-cell' + (found ? (pos ? ' found-pos' : ' found-neg') : ''),
+                    text: found ? (pos ? 'positive' : 'negative') : 'not found yet',
+                  }),
+                );
+              });
+            });
+          }
+
+          function build() {
+            clear(tableHolder);
+            var b = state.b;
+            var table = el('table', { className: 'pattern' });
+            table.appendChild(
+              el('tr', {}, [
+                el('th', { text: 'Calculation' }),
+                el('th', { text: 'Answer' }),
+                el('th', { text: 'Change' }),
+              ]),
+            );
+            var inputs = [];
+            [3, 2, 1, 0, -1, -2, -3].forEach(function (a, idx) {
+              var tr = el('tr', { className: a < 0 ? 'unknown' : '' });
+              tr.appendChild(el('td', { text: br(a) + ' × ' + br(b) }));
+              var td = el('td');
+              if (a >= 0) {
+                td.appendChild(el('span', { className: signClass(a * b), text: fmt(a * b) }));
+              } else {
+                var input = el('input', {
+                  className: 'ans-input',
+                  inputmode: 'text',
+                  autocomplete: 'off',
+                  'aria-label': 'Answer to ' + br(a) + ' times ' + br(b),
+                  placeholder: '?',
+                });
+                input.addEventListener('input', function () {
+                  var v = parseInteger(input.value);
+                  input.classList.remove('right', 'wrong');
+                  if (input.value.trim() === '') return;
+                  if (v === a * b) input.classList.add('right');
+                  else if (v !== null) input.classList.add('wrong');
+                  checkAll();
+                });
+                inputs.push({ input: input, want: a * b });
+                td.appendChild(input);
+              }
+              tr.appendChild(td);
+              tr.appendChild(
+                el('td', {
+                  className: 'muted',
+                  text: idx === 0 ? '' : (-b > 0 ? '+' : MINUS) + Math.abs(b),
+                }),
+              );
+              table.appendChild(tr);
+            });
+            tableHolder.appendChild(table);
+            function checkAll() {
+              var all = inputs.every(function (o) {
+                return parseInteger(o.input.value) === o.want;
+              });
+              if (all) {
+                if (b > 0) discovered.np = true;
+                else discovered.nn = true;
+                note.textContent =
+                  'The pattern holds: a negative times a ' +
+                  (b > 0 ? 'positive' : 'negative') +
+                  ' is ' +
+                  (b > 0 ? 'negative.' : 'positive.') +
+                  (discovered.np && discovered.nn
+                    ? ' You have found all four rules.'
+                    : b > 0
+                      ? ' Now make the second number negative and fill the table again.'
+                      : ' Now make the second number positive and fill the table again.');
+              } else {
+                note.textContent =
+                  'Each time the first number goes down by 1, the answer changes by ' +
+                  fmt(-b) +
+                  '. Keep the pattern going to fill the empty rows.';
+              }
+              updateGrid();
+            }
+            checkAll();
+          }
+          build();
+          wrap.appendChild(sB.root);
+          wrap.appendChild(el('div', { style: 'margin-top:12px' }, [tableHolder]));
+          wrap.appendChild(note);
+          wrap.appendChild(el('h2', { text: 'Sign rules found', style: 'margin-top:16px' }));
+          wrap.appendChild(
+            el('p', {
+              className: 'muted small',
+              text: 'Rows: first number. Columns: second number.',
+            }),
+          );
+          wrap.appendChild(grid);
+          wrap.appendChild(
+            el('p', {
+              className: 'explain',
+              text: 'Division follows the same rules: (−4) × (−3) = 12, so 12 ÷ (−3) = −4 and 12 ÷ (−4) = −3.',
+            }),
+          );
+          return wrap;
+        }
+
+        /* ---------- factor builder ---------- */
+        function makeFactorBuilder(state, onChange) {
+          var chips = el('div', { className: 'chips', 'aria-label': 'Factors' });
+          var expr = el('div', { className: 'equation', style: 'font-size:24px;line-height:32px' });
+          var stats = el('div', { className: 'stats' });
+          var why = el('p', { className: 'explain' });
+          var addRow = el('div', { className: 'row', style: 'margin-top:12px' });
+          [-3, -2, -1, 1, 2, 3].forEach(function (v) {
+            addRow.appendChild(
+              el('button', {
+                className: 'btn',
+                type: 'button',
+                'aria-label': 'Add factor ' + fmt(v),
+                text: fmt(v),
+                onclick: function () {
+                  if (state.factors.length >= 8) return;
+                  state.factors.push(v);
+                  draw();
+                  onChange && onChange();
+                },
+              }),
+            );
+          });
+          var undo = el('button', {
+            className: 'btn btn-text',
+            type: 'button',
+            text: 'Remove last',
+            onclick: function () {
+              state.factors.pop();
+              draw();
+              onChange && onChange();
+            },
+          });
+          var clearBtn = el('button', {
+            className: 'btn btn-text',
+            type: 'button',
+            text: 'Clear',
+            onclick: function () {
+              state.factors = [];
+              draw();
+              onChange && onChange();
+            },
+          });
+
+          function draw() {
+            clear(chips);
+            var run = 1;
+            state.factors.forEach(function (f, i) {
+              run *= f;
+              var chip = el('button', {
+                className: 'chip' + (f < 0 ? ' is-neg' : ''),
+                type: 'button',
+                'aria-label': 'Factor ' + fmt(f) + '. Tap to change its sign',
+                text: fmt(f),
+                onclick: function () {
+                  state.factors[i] = -state.factors[i];
+                  draw();
+                  onChange && onChange();
+                },
+              });
+              chips.appendChild(
+                el('div', { className: 'factor' }, [
+                  chip,
+                  el('span', { className: 'sign-pill ' + signClass(run), text: signWord(run) }),
+                ]),
+              );
+            });
+            if (!state.factors.length) {
+              chips.appendChild(el('p', { className: 'muted', text: 'Add some factors below.' }));
+            }
+            var negs = state.factors.filter(function (f) {
+              return f < 0;
+            }).length;
+            var prod = state.factors.reduce(function (acc, f) {
+              return acc * f;
+            }, 1);
+            clear(expr);
+            if (state.factors.length) {
+              expr.appendChild(document.createTextNode(state.factors.map(br).join(' × ') + ' = '));
+              expr.appendChild(el('span', { className: signClass(prod), text: fmt(prod) }));
+            }
+            clear(stats);
+            [
+              ['Negative factors', String(negs)],
+              ['Odd or even', negs % 2 === 0 ? 'even' : 'odd'],
+              ['Sign', state.factors.length ? signWord(prod) : MINUS],
+            ].forEach(function (s) {
+              stats.appendChild(
+                el('div', { className: 'stat' }, [
+                  el('div', { className: 'stat-label', text: s[0] }),
+                  el('div', { className: 'stat-value', text: s[1] }),
+                ]),
+              );
+            });
+            why.textContent = state.factors.length
+              ? negs +
+                ' negative factor' +
+                (negs === 1 ? '' : 's') +
+                ': an ' +
+                (negs % 2 === 0 ? 'even' : 'odd') +
+                ' number' +
+                ', so the product is ' +
+                signWord(prod) +
+                '. Tap a factor to flip its sign and watch the pills change.'
+              : 'Each negative factor flips the sign of the product.';
+          }
+          draw();
+          return el('div', {}, [
+            chips,
+            expr,
+            addRow,
+            el('div', { className: 'row' }, [undo, clearBtn]),
+            stats,
+            why,
+          ]);
+        }
+
+        /* ---------- guided practice ---------- */
+        var CHALLENGES = [
+          {
+            title: 'Jumps that go left',
+            prompt: 'Use a negative multiplier and set the machine so that the jumps land on −12.',
+            hint: 'A negative multiplier turns you around. To land on a negative number after turning, the jump size must be positive. Try (−3) × 4 or (−4) × 3.',
+            build: function (ctx) {
+              var st = { a: 1, b: 1 };
+              ctx.check = function () {
+                if (st.a >= 0) return [false, 'The multiplier must be negative.'];
+                if (st.a * st.b !== -12)
+                  return [false, 'You land on ' + fmt(st.a * st.b) + ', not −12.'];
+                return [
+                  true,
+                  br(st.a) + ' × ' + br(st.b) + ' = −12. Turned around, the jumps go left.',
+                ];
+              };
+              return makeJumpMachine(st).root;
+            },
+          },
+          {
+            title: 'Two negatives',
+            prompt: 'Set both numbers to negative values so that you land on +15.',
+            hint: 'You need two numbers that multiply to 15, such as 3 and 5. Make both of them negative.',
+            build: function (ctx) {
+              var st = { a: 1, b: 1 };
+              ctx.check = function () {
+                if (st.a >= 0 || st.b >= 0) return [false, 'Both numbers must be negative.'];
+                if (st.a * st.b !== 15)
+                  return [false, 'You land on ' + fmt(st.a * st.b) + ', not 15.'];
+                return [
+                  true,
+                  br(st.a) +
+                    ' × ' +
+                    br(st.b) +
+                    ' = 15. Turn around, then jump left: you end up on the right.',
+                ];
+              };
+              return makeJumpMachine(st).root;
+            },
+          },
+          {
+            title: 'Missing number',
+            prompt: 'Find the missing number: ? × (−6) = 48',
+            hint: 'Use the inverse: ? = 48 ÷ (−6). Different signs give a negative answer.',
+            answer: -8,
+            explain: '48 ÷ (−6) = −8. Check: (−8) × (−6) = 48.',
+          },
+          {
+            title: 'Build a product',
+            prompt: 'Build a product of exactly four factors that equals −24.',
+            hint: 'Find four numbers from 1, 2 and 3 that multiply to 24, such as 2 × 2 × 2 × 3. Then make an odd number of them negative: tap a factor to flip its sign.',
+            build: function (ctx) {
+              var st = { factors: [] };
+              ctx.check = function () {
+                var p = st.factors.reduce(function (a, f) {
+                  return a * f;
+                }, 1);
+                if (st.factors.length !== 4)
+                  return [false, 'You have ' + st.factors.length + ' factors. Use exactly four.'];
+                if (p !== -24) return [false, 'Your product is ' + fmt(p) + ', not −24.'];
+                return [true, st.factors.map(br).join(' × ') + ' = −24.'];
+              };
+              return makeFactorBuilder(st);
+            },
+          },
+          {
+            title: 'Order of operations',
+            prompt: 'Work out (−36) ÷ (−4) − 2 × (−5)',
+            hint: 'Divide and multiply first: (−36) ÷ (−4) and 2 × (−5). Then subtract. Subtracting a negative is adding.',
+            answer: 19,
+            explain: '(−36) ÷ (−4) = 9 and 2 × (−5) = −10, so 9 − (−10) = 19.',
+          },
+          {
+            title: 'Where does −7 belong?',
+            prompt: 'Tap every set that −7 belongs to, then press Check.',
+            hint: '−7 is a whole number, so it is an integer. Every integer can be written as a fraction, −7/1. Natural numbers are the counting numbers 1, 2, 3, …',
+            build: function (ctx) {
+              var picked = { natural: false, integer: false, rational: false };
+              var list = el('div', { className: 'sets' });
+              [
+                ['natural', 'Natural numbers'],
+                ['integer', 'Integers'],
+                ['rational', 'Rational numbers'],
+              ].forEach(function (s) {
+                var b = el('button', {
+                  className: 'btn set-btn',
+                  type: 'button',
+                  'aria-pressed': 'false',
+                  text: s[1],
+                });
+                b.addEventListener('click', function () {
+                  picked[s[0]] = !picked[s[0]];
+                  b.setAttribute('aria-pressed', picked[s[0]] ? 'true' : 'false');
+                });
+                list.appendChild(b);
+              });
+              ctx.check = function () {
+                if (picked.natural)
+                  return [false, '−7 is negative, so it is not a natural number.'];
+                if (!picked.integer || !picked.rational)
+                  return [false, 'Not yet: −7 belongs to more than one set.'];
+                return [
+                  true,
+                  '−7 is an integer and a rational number (−7 = −7/1), but not a natural number.',
+                ];
+              };
+              return list;
+            },
+          },
+        ];
+
+        var done = CHALLENGES.map(function () {
+          return false;
+        });
+        var current = 0;
+
+        function makePractice() {
+          var wrap = el('div');
+          var head = el('div', { className: 'progress' });
+          var counter = el('span', { className: 'counter' });
+          var dots = el('div', { className: 'dots' });
+          head.appendChild(counter);
+          var body = el('div', { className: 'card' });
+          wrap.appendChild(head);
+          wrap.appendChild(dots);
+          wrap.appendChild(el('div', { style: 'height:12px' }));
+          wrap.appendChild(body);
+
+          function render() {
+            var n = done.filter(Boolean).length;
+            counter.textContent = n + ' of ' + CHALLENGES.length + ' done';
+            clear(dots);
+            CHALLENGES.forEach(function (c, i) {
+              dots.appendChild(
+                el('button', {
+                  className: 'dot' + (i === current ? ' current' : '') + (done[i] ? ' done' : ''),
+                  type: 'button',
+                  'aria-label': 'Challenge ' + (i + 1) + (done[i] ? ', done' : ''),
+                  text: String(i + 1),
+                  onclick: function () {
+                    current = i;
+                    render();
+                  },
+                }),
+              );
+            });
+            clear(body);
+            var ch = CHALLENGES[current];
+            var ctx = {};
+            body.appendChild(
+              el('p', {
+                className: 'muted small',
+                text: 'Challenge ' + (current + 1) + ' of ' + CHALLENGES.length,
+              }),
+            );
+            body.appendChild(el('h2', { text: ch.title }));
+            body.appendChild(el('p', { text: ch.prompt }));
+            if (ch.build) {
+              body.appendChild(ch.build(ctx));
+            } else {
+              var input = el('input', {
+                className: 'ans-input',
+                inputmode: 'text',
+                autocomplete: 'off',
+                'aria-label': 'Your answer',
+                placeholder: 'Answer',
+                style: 'width:140px',
+              });
+              body.appendChild(
+                el('div', { className: 'row' }, [el('span', { text: 'Answer' }), input]),
+              );
+              ctx.check = function () {
+                var v = parseInteger(input.value);
+                if (v === null) return [false, 'Type a whole number, for example −5.'];
+                if (v !== ch.answer) {
+                  return [false, v === -ch.answer ? 'Check the sign.' : 'Not yet. Try the hint.'];
+                }
+                return [true, ch.explain];
+              };
+            }
+            var fb = el('div', { className: 'feedback', hidden: '' });
+            var hint = el('div', { className: 'hint', hidden: '', text: ch.hint });
+            if (done[current]) {
+              fb.hidden = false;
+              fb.className = 'feedback ok';
+              fb.textContent = 'Done. You can try it again or go on.';
+            }
+            var checkBtn = el('button', {
+              className: 'btn btn-primary',
+              type: 'button',
+              text: 'Check',
+            });
+            var hintBtn = el('button', { className: 'btn', type: 'button', text: 'Hint' });
+            var nextBtn = el('button', { className: 'btn', type: 'button', text: 'Next' });
+            checkBtn.addEventListener('click', function () {
+              var r = ctx.check();
+              fb.hidden = false;
+              fb.className = 'feedback ' + (r[0] ? 'ok' : 'no');
+              fb.textContent = (r[0] ? 'Correct. ' : '') + r[1];
+              if (r[0] && !done[current]) {
+                done[current] = true;
+                var n2 = done.filter(Boolean).length;
+                counter.textContent = n2 + ' of ' + CHALLENGES.length + ' done';
+                var dot = dots.children[current];
+                if (dot) dot.className = 'dot current done';
+                if (window.ReactNativeWebView) {
+                  window.ReactNativeWebView.postMessage(
+                    JSON.stringify({ type: 'lab-progress', done: n2, total: CHALLENGES.length }),
+                  );
+                }
+              }
+            });
+            hintBtn.addEventListener('click', function () {
+              hint.hidden = !hint.hidden;
+            });
+            nextBtn.addEventListener('click', function () {
+              current = (current + 1) % CHALLENGES.length;
+              render();
+            });
+            body.appendChild(el('div', { className: 'actions' }, [checkBtn, hintBtn, nextBtn]));
+            body.appendChild(fb);
+            body.appendChild(hint);
+          }
+          render();
+          return wrap;
+        }
+
+        /* ---------- steps ---------- */
+        var jumpState = { a: 3, b: -4 };
+        var factorState = { factors: [-2, 3, -1] };
+        var STEPS = [
+          {
+            id: 'jumps',
+            label: 'Jumps',
+            title: 'Multiplying is repeated jumping',
+            intro:
+              'The multiplier says how many jumps to make; the jump size says how far and which way. A negative multiplier means: turn around first.',
+            build: function () {
+              return makeJumpMachine(jumpState).root;
+            },
+          },
+          {
+            id: 'patterns',
+            label: 'Patterns',
+            title: 'Let the pattern decide',
+            intro:
+              'Fill in the empty rows so the pattern keeps going. Then change the second number and do it again.',
+            build: makePattern,
+          },
+          {
+            id: 'factors',
+            label: 'Factors',
+            title: 'Products of many factors',
+            intro:
+              'Add factors and tap them to flip their signs. Watch how the number of negative factors decides the sign.',
+            build: function () {
+              return makeFactorBuilder(factorState);
+            },
+          },
+          {
+            id: 'practice',
+            label: 'Practice',
+            title: 'Guided practice',
+            intro: 'Six challenges. Press Check when you are ready; use Hint if you are stuck.',
+            build: makePractice,
+          },
+        ];
+
+        var tabs = document.getElementById('tabs');
+        var panel = document.getElementById('panel');
+        var active = 0;
+        function showStep(i) {
+          active = i;
+          Array.prototype.forEach.call(tabs.children, function (t, k) {
+            t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+            t.tabIndex = k === i ? 0 : -1;
+          });
+          clear(panel);
+          var s = STEPS[i];
+          panel.setAttribute('aria-labelledby', 'tab-' + s.id);
+          panel.appendChild(el('h2', { text: s.title }));
+          panel.appendChild(el('p', { className: 'muted', text: s.intro }));
+          var card = el('div', { className: s.id === 'practice' ? '' : 'card' });
+          card.appendChild(s.build());
+          panel.appendChild(card);
+        }
+        STEPS.forEach(function (s, i) {
+          var t = el(
+            'button',
+            {
+              className: 'tab',
+              type: 'button',
+              role: 'tab',
+              id: 'tab-' + s.id,
+              'aria-selected': 'false',
+              onclick: function () {
+                showStep(i);
+              },
+            },
+            [el('span', { className: 'tab-num', text: 'Step ' + (i + 1) }), s.label],
+          );
+          t.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              var n = (active + (e.key === 'ArrowRight' ? 1 : STEPS.length - 1)) % STEPS.length;
+              showStep(n);
+              tabs.children[n].focus();
+            }
+          });
+          tabs.appendChild(t);
+        });
+        panel.setAttribute('role', 'tabpanel');
+        showStep(0);
+      })();
+    </script>
+  </body>
+</html>

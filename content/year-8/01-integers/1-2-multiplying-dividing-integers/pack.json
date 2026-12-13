@@ -1,0 +1,777 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Multiplying and dividing integers",
+    "summary": "Multiply and divide positive and negative integers using the sign rules, find the sign of a product of several factors, use the order of operations with negative numbers, and see how natural numbers, integers and rational numbers fit inside each other.",
+    "notes_md": "## Getting started\n\nWarm up with what you met in Stage 7.\n\n1. Work out $-3 + 8$.\n2. Work out $-4 - 6$.\n3. Work out $7 \\times 8$ and then $56 \\div 8$.\n4. Put these in order, smallest first: $-5,\\ 2,\\ -9,\\ 0$.\n\n**Answers**\n\n1. $5$\n2. $-10$\n3. $56$ and $7$\n4. $-9,\\ -5,\\ 0,\\ 2$\n\n## Key words\n\n- **Integer** — a whole number: positive, negative or zero.\n- **Natural number** — a counting number: $1, 2, 3, \\ldots$\n  (some books also count $0$).\n- **Rational number** — any number you can write as a fraction\n  $\\frac{a}{b}$ of two integers, with $b \\neq 0$.\n- **Product** — the answer to a multiplication.\n- **Quotient** — the answer to a division.\n- **Inverse operation** — the operation that undoes another one,\n  like division undoing multiplication.\n- **Order of operations** — brackets first, then multiplication\n  and division, then addition and subtraction.\n\n## The idea\n\n### Step 1: multiplying is repeated jumping\n\n$3 \\times 4$ means three jumps of $4$ on a number line.\nStart at $0$ and jump right each time: you land on $12$.\n\n$3 \\times (-4)$ means three jumps of $-4$.\nEach jump goes left, so you land on $-12$.\n\n![A number line from minus 15 to 15. Above the line, three blue arcs jump right from 0 to 4, 8 and 12, labelled 3 times 4 equals 12. Below the line, three blue arcs jump left from 0 to minus 4, minus 8 and minus 12, labelled 3 times minus 4 equals minus 12. The landing points 12 and minus 12 are marked with brass dots.](diagrams/jumps-number-line.svg)\n\nA negative multiplier means: turn around first.\n$(-3) \\times 4$ is three jumps of $4$, each made in the\nopposite direction, so you land on $-12$ again.\n\n### Step 2: let a pattern decide\n\nLook at the answers as the first number goes down by $1$.\n\n| Calculation | Answer |\n| --- | --- |\n| $3 \\times (-2)$ | $-6$ |\n| $2 \\times (-2)$ | $-4$ |\n| $1 \\times (-2)$ | $-2$ |\n| $0 \\times (-2)$ | $0$ |\n| $(-1) \\times (-2)$ | ? |\n\nEach answer is $2$ more than the one above it.\nTo keep the pattern, $(-1) \\times (-2) = 2$,\nthen $(-2) \\times (-2) = 4$ and $(-3) \\times (-2) = 6$.\nSo a negative times a negative is positive.\n\n![Two pattern tables side by side. Left table: 3 times 2 is 6, 2 times 2 is 4, 1 times 2 is 2, 0 times 2 is 0, minus 1 times 2 is minus 2, minus 2 times 2 is minus 4; an arrow shows the answers go down by 2 each row. Right table: 3 times minus 2 is minus 6, 2 times minus 2 is minus 4, 1 times minus 2 is minus 2, 0 times minus 2 is 0, minus 1 times minus 2 is 2, minus 2 times minus 2 is 4; an arrow shows the answers go up by 2 each row. The rows with a negative first number are highlighted.](diagrams/multiplication-pattern.svg)\n\n### Step 3: the sign rules\n\n| $\\times$ or $\\div$ | positive | negative |\n| --- | --- | --- |\n| **positive** | positive | negative |\n| **negative** | negative | positive |\n\nSame signs give a positive answer.\nDifferent signs give a negative answer.\n\n![A two by two sign table for multiplying or dividing. Rows are the sign of the first number, columns the sign of the second. Positive with positive gives positive, positive with negative gives negative, negative with positive gives negative, negative with negative gives positive. Cells with a positive answer are green, cells with a negative answer are red. Below it: same signs give positive, different signs give negative.](diagrams/sign-table.svg)\n\nDivision follows the same rules, because division\nundoes multiplication:\n$(-4) \\times (-3) = 12$, so $12 \\div (-3) = -4$\nand $12 \\div (-4) = -3$.\n\n### Step 4: many factors\n\nEach negative factor flips the sign of the product.\n\n- An **even** number of negative factors: the product is\n  positive.\n- An **odd** number of negative factors: the product is\n  negative.\n- If any factor is $0$, the product is $0$.\n\n![A row of five factors: minus 2, 3, minus 1, minus 5 and 2. Under each factor a sign chip shows the running sign of the product: after minus 2 it is negative, after 3 still negative, after minus 1 positive, after minus 5 negative, after 2 still negative. A caption says three negative factors, an odd number, so the product minus 60 is negative.](diagrams/negative-factors.svg)\n\n### Step 5: estimate first\n\nRound each number to one significant figure, decide the\nsign, then multiply. $(-38) \\times 52$ is about\n$(-40) \\times 50 = -2000$.\n\n### Step 6: order of operations\n\nThe order does not change with negative numbers:\nbrackets, then $\\times$ and $\\div$ from left to right,\nthen $+$ and $-$ from left to right.\nPut a negative number in brackets when it follows\nan operation sign, like $5 \\times (-2)$.\n\n### Step 7: where integers fit\n\nEvery natural number is an integer, and every integer is\na rational number ($-7 = \\frac{-7}{1}$). The sets sit\ninside each other.\n\nMultiplying two integers always gives an integer.\nDividing two integers may not: $(-9) \\div 12 = -\\frac{3}{4}$,\nwhich is rational but not an integer.\n\n![Three nested rounded shapes. The innermost is labelled natural numbers and contains 1, 2, 3 and 40. Around it, integers contains minus 1, minus 5 and minus 120 as well. The outer shape, rational numbers, also contains minus three quarters, 2.5 and one third.](diagrams/number-sets.svg)\n\n## Worked examples\n\n### Example 1\n\n**Question** Work out (a) $(-8) \\times 7$ (b) $(-8) \\times (-7)$\n(c) $-54 \\div 6$ (d) $(-54) \\div (-6)$.\n\n**Method** Work out the size first, then use the signs.\n$8 \\times 7 = 56$ and $54 \\div 6 = 9$.\nDifferent signs give negative; same signs give positive.\n\n**Answer** (a) $-56$ (b) $56$ (c) $-9$ (d) $9$\n\n### Example 2\n\n**Question** Work out $(-2) \\times 5 \\times (-3) \\times (-1)$.\n\n**Method** Count the negative factors: $-2$, $-3$ and $-1$.\nThat is three, an odd number, so the product is negative.\nThe size is $2 \\times 5 \\times 3 \\times 1 = 30$.\n\n**Answer** $-30$\n\n### Example 3\n\n**Question** Find the missing numbers.\n(a) $\\square \\times (-9) = 63$ (b) $-72 \\div \\square = -8$\n\n**Method** Use inverse operations.\n(a) $\\square = 63 \\div (-9) = -7$.\nCheck: $(-7) \\times (-9) = 63$.\n(b) $-72 \\div (-8) = 9$, so $\\square = 9$.\nCheck: $-72 \\div 9 = -8$.\n\n**Answer** (a) $-7$ (b) $9$\n\n### Example 4\n\n**Question** In the Western Desert near Siwa, the temperature\nis $6\\,^\\circ$C at 20:00 on a winter night. It falls by $2\\,^\\circ$C\nevery hour. What is the temperature at 01:00?\n\n**Method** From 20:00 to 01:00 is $5$ hours.\nThe change is $5 \\times (-2) = -10\\,^\\circ$C.\nThe new temperature is $6 + (-10) = -4\\,^\\circ$C.\n\n**Answer** $-4\\,^\\circ$C\n\n### Example 5\n\n**Question** Estimate, then work out, $(-38) \\times 52$.\n\n**Method** Estimate: $(-40) \\times 50 = -2000$.\nExact: $38 \\times 52 = 1976$, and different signs give a\nnegative answer.\n\n**Answer** About $-2000$; exactly $-1976$.\n\n### Example 6\n\n**Question** Work out\n(a) $18 - 4 \\times (-3) \\div (-6)$\n(b) $(5 - 11) \\times (-2) + (-20) \\div 4$\n\n**Method**\n(a) Multiply and divide from left to right first:\n$4 \\times (-3) = -12$, then $-12 \\div (-6) = 2$.\nThen $18 - 2 = 16$.\n(b) Brackets: $5 - 11 = -6$.\nThen $(-6) \\times (-2) = 12$ and $(-20) \\div 4 = -5$.\nFinally $12 + (-5) = 7$.\n\n**Answer** (a) $16$ (b) $7$\n\n## Common mistakes\n\n1. **\"Two negatives always make a positive.\"** This is true\n   for multiplying two negatives, not for adding them:\n   $-3 + (-4) = -7$, not $7$.\n2. **Using the rule for two factors on three.**\n   $(-2) \\times (-3) \\times (-4)$ is not positive: there are\n   three negative factors, an odd number, so it is $-24$.\n3. **Multiplying before dividing every time.**\n   $\\times$ and $\\div$ have the same priority, so go left to\n   right: $-20 \\div 4 \\times (-2) = (-5) \\times (-2) = 10$,\n   not $-20 \\div (-8)$.\n4. **Thinking a product is always bigger.**\n   $4 \\times (-3) = -12$ is smaller than both $4$ and $-3$.\n5. **Thinking every division of integers gives an integer.**\n   $(-9) \\div 12 = -\\frac{3}{4}$, a rational number.\n\n## Check yourself\n\n1. Work out $(-6) \\times (-9)$.\n2. Work out $-45 \\div 5$.\n3. Is $(-1) \\times (-2) \\times (-3) \\times (-4) \\times (-5)$\n   positive or negative? Work it out.\n\n**Answers**\n\n1. $54$\n2. $-9$\n3. Negative: five negative factors is odd. It is $-120$.\n\n## Summary\n\n- Multiplying is repeated jumping; a negative multiplier\n  turns the jumps around.\n- Same signs give a positive product or quotient.\n- Different signs give a negative product or quotient.\n- An even number of negative factors gives a positive\n  product; an odd number gives a negative product.\n- Use inverse operations to find missing numbers, and check.\n- Estimate by rounding, then decide the sign.\n- Brackets first, then $\\times$ and $\\div$ left to right,\n  then $+$ and $-$ left to right.\n- Natural numbers sit inside the integers, and the integers\n  sit inside the rational numbers.\n"
+  },
+  "questions": [
+    {
+      "ref": "mul-neg-pos",
+      "type": "numeric",
+      "stem_md": "Work out $(-7) \\times 6$.",
+      "answer_key": {
+        "value": -42
+      },
+      "solution_md": "The size is $7 \\times 6 = 42$. The signs are different, so the product is negative.\n\n$(-7) \\times 6 = -42$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "8ni-02"]
+    },
+    {
+      "ref": "mul-neg-neg",
+      "type": "numeric",
+      "stem_md": "Work out $(-9) \\times (-8)$.",
+      "answer_key": {
+        "value": 72
+      },
+      "solution_md": "The size is $9 \\times 8 = 72$. The signs are the same, so the product is positive.\n\n$(-9) \\times (-8) = 72$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "8ni-02"]
+    },
+    {
+      "ref": "div-neg-pos",
+      "type": "numeric",
+      "stem_md": "Work out $-56 \\div 7$.",
+      "answer_key": {
+        "value": -8
+      },
+      "solution_md": "The size is $56 \\div 7 = 8$. The signs are different, so the quotient is negative.\n\nCheck: $(-8) \\times 7 = -56$.\n\n$-56 \\div 7 = -8$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "8ni-02"]
+    },
+    {
+      "ref": "div-neg-neg",
+      "type": "numeric",
+      "stem_md": "Work out $(-63) \\div (-9)$.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "The size is $63 \\div 9 = 7$. The signs are the same, so the quotient is positive.\n\nCheck: $7 \\times (-9) = -63$.\n\n$(-63) \\div (-9) = 7$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "8ni-02"]
+    },
+    {
+      "ref": "which-positive",
+      "type": "mcq",
+      "stem_md": "Which of these products is positive?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-4) \\times 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4 \\times (-5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-4) \\times (-5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-(4 \\times 5)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Same signs give a positive product: $(-4) \\times (-5) = 20$.\n\n$(-4) \\times 5 = -20$, $4 \\times (-5) = -20$ and $-(4 \\times 5) = -20$ are all negative.\n\nThe answer is $(-4) \\times (-5)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "8ni-02"]
+    },
+    {
+      "ref": "three-negatives",
+      "type": "numeric",
+      "stem_md": "Work out $(-2) \\times (-3) \\times (-5)$.",
+      "answer_key": {
+        "value": -30
+      },
+      "solution_md": "There are three negative factors, an odd number, so the product is negative.\n\nThe size is $2 \\times 3 \\times 5 = 30$.\n\n$(-2) \\times (-3) \\times (-5) = -30$",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-1",
+        "fluency",
+        "8ni-02",
+        "several factors"
+      ]
+    },
+    {
+      "ref": "four-negatives",
+      "type": "numeric",
+      "stem_md": "Work out $(-2) \\times (-1) \\times (-3) \\times (-2)$.",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "There are four negative factors, an even number, so the product is positive.\n\nThe size is $2 \\times 1 \\times 3 \\times 2 = 12$.\n\n$(-2) \\times (-1) \\times (-3) \\times (-2) = 12$",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-1",
+        "fluency",
+        "8ni-02",
+        "several factors"
+      ]
+    },
+    {
+      "ref": "missing-factor",
+      "type": "numeric",
+      "stem_md": "Find the missing number: $\\square \\times (-6) = 42$.",
+      "answer_key": {
+        "value": -7
+      },
+      "solution_md": "Use the inverse: $\\square = 42 \\div (-6) = -7$.\n\nCheck: $(-7) \\times (-6) = 42$.\n\nThe missing number is $-7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-1",
+        "fluency",
+        "8ni-02",
+        "missing number"
+      ]
+    },
+    {
+      "ref": "mixed-left-right",
+      "type": "numeric",
+      "stem_md": "Work out $(-15) \\times (-4) \\div (-3)$.",
+      "answer_key": {
+        "value": -20
+      },
+      "solution_md": "Multiplication and division have the same priority, so work from left to right.\n\n$(-15) \\times (-4) = 60$, then $60 \\div (-3) = -20$.\n\nThe answer is $-20$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "8ni-01", "8ni-02"]
+    },
+    {
+      "ref": "bodmas-basic",
+      "type": "numeric",
+      "stem_md": "Work out $-3 + 4 \\times (-5)$.",
+      "answer_key": {
+        "value": -23
+      },
+      "solution_md": "Multiply before you add: $4 \\times (-5) = -20$.\n\nThen $-3 + (-20) = -23$.\n\nThe answer is $-23$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "8ni-01"]
+    },
+    {
+      "ref": "sign-seven-negatives",
+      "type": "mcq",
+      "stem_md": "Ten non-zero integers are multiplied together. Seven of them are negative and three are positive. What can you say about the product?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is positive"
+        },
+        {
+          "id": "b",
+          "text_md": "It is negative"
+        },
+        {
+          "id": "c",
+          "text_md": "It is zero"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell without the numbers"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each negative factor flips the sign. Seven is an odd number, so the sign flips an odd number of times and the product is negative. The positive factors do not change the sign.\n\nThe product is negative.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "reasoning",
+        "8ni-02",
+        "several factors",
+        "generalising"
+      ]
+    },
+    {
+      "ref": "pattern-continue",
+      "type": "mcq",
+      "stem_md": "Look at this pattern.\n\n$2 \\times (-3) = -6$\n\n$1 \\times (-3) = -3$\n\n$0 \\times (-3) = 0$\n\n$(-1) \\times (-3) = \\ ?$\n\nWhich answer keeps the pattern going, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-3$, because the answer is always negative when there is a negative number"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$, because the answers go up by $3$ each line"
+        },
+        {
+          "id": "c",
+          "text_md": "$-4$, because $-1 + (-3) = -4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0$, because the pattern stops at zero"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The first number goes down by $1$ each line and the answer goes up by $3$ each line: $-6, -3, 0, \\ldots$\n\nThe next answer is $0 + 3 = 3$, so $(-1) \\times (-3) = 3$. This is why a negative times a negative is positive.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "reasoning",
+        "8ni-02",
+        "pattern",
+        "generalising"
+      ]
+    },
+    {
+      "ref": "missing-divisor",
+      "type": "numeric",
+      "stem_md": "Find the missing number: $-84 \\div \\square = 12$.",
+      "answer_key": {
+        "value": -7
+      },
+      "solution_md": "If $-84 \\div \\square = 12$, then $\\square = -84 \\div 12 = -7$.\n\nCheck: $-84 \\div (-7) = 12$.\n\nThe missing number is $-7$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "reasoning",
+        "8ni-02",
+        "missing number"
+      ]
+    },
+    {
+      "ref": "missing-dividend",
+      "type": "numeric",
+      "stem_md": "Find the missing number: $\\square \\div (-5) = -9$.",
+      "answer_key": {
+        "value": 45
+      },
+      "solution_md": "Use the inverse: $\\square = (-9) \\times (-5) = 45$.\n\nCheck: $45 \\div (-5) = -9$.\n\nThe missing number is $45$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "reasoning",
+        "8ni-02",
+        "missing number"
+      ]
+    },
+    {
+      "ref": "estimate-product",
+      "type": "mcq",
+      "stem_md": "Which is the best estimate of $(-49) \\times 21$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-1000$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1000$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-100$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-10\\,000$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Round each number to one significant figure: $-49 \\approx -50$ and $21 \\approx 20$.\n\n$(-50) \\times 20 = -1000$. The signs are different, so the answer is negative.\n\n(The exact answer is $-1029$.)",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "reasoning",
+        "8ni-02",
+        "estimation"
+      ]
+    },
+    {
+      "ref": "siwa-temperature",
+      "type": "numeric",
+      "stem_md": "At 22:00 the temperature in a desert camp near Siwa is $2\\,^\\circ$C. It falls by $3\\,^\\circ$C every hour. What is the temperature at 02:00 the next morning?",
+      "answer_key": {
+        "value": -10,
+        "units": ["°C", "degrees", "degrees c", "C"]
+      },
+      "solution_md": "From 22:00 to 02:00 is $4$ hours.\n\nThe change is $4 \\times (-3) = -12\\,^\\circ$C.\n\nThe temperature is $2 + (-12) = -10\\,^\\circ$C.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "problem solving",
+        "8ni-02",
+        "context"
+      ]
+    },
+    {
+      "ref": "monthly-change",
+      "type": "numeric",
+      "stem_md": "A small bakery in Alexandria records a loss as a negative number. Over $8$ months its total change in money is $-2400$ Egyptian pounds, the same change every month. What is the change each month, in pounds?",
+      "answer_key": {
+        "value": -300,
+        "units": ["pounds", "LE", "EGP", "E£", "£"]
+      },
+      "solution_md": "Share the total change equally over $8$ months: $-2400 \\div 8 = -300$.\n\nCheck: $8 \\times (-300) = -2400$.\n\nThe change each month is $-300$ pounds (a loss of $300$ pounds).",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "problem solving",
+        "8ni-02",
+        "context"
+      ]
+    },
+    {
+      "ref": "sets-true-statement",
+      "type": "mcq",
+      "stem_md": "Which statement is true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every integer is a natural number"
+        },
+        {
+          "id": "b",
+          "text_md": "Every natural number is an integer"
+        },
+        {
+          "id": "c",
+          "text_md": "Every rational number is an integer"
+        },
+        {
+          "id": "d",
+          "text_md": "$-\\frac{3}{4}$ is an integer"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Every natural number ($1, 2, 3, \\ldots$) is a whole number, so it is an integer.\n\nNot every integer is natural ($-4$ is not), not every rational number is an integer ($\\frac{1}{2}$ is not), and $-\\frac{3}{4}$ is not a whole number.\n\nThe true statement is *every natural number is an integer*.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "reasoning",
+        "8ni-04",
+        "number sets"
+      ]
+    },
+    {
+      "ref": "integer-not-natural",
+      "type": "mcq",
+      "stem_md": "Which number is an integer but **not** a natural number?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-0.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$7$ is natural. $\\frac{1}{2}$ and $-0.5$ are not whole numbers, so they are not integers.\n\n$-7$ is a whole number, so it is an integer, but it is negative, so it is not natural.\n\nThe answer is $-7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "reasoning",
+        "8ni-04",
+        "number sets"
+      ]
+    },
+    {
+      "ref": "divide-to-fraction",
+      "type": "exact",
+      "stem_md": "Work out $(-9) \\div 12$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["-3/4"]
+      },
+      "solution_md": "$9 \\div 12 = \\frac{9}{12} = \\frac{3}{4}$. The signs are different, so the answer is negative.\n\n$(-9) \\div 12 = -\\frac{3}{4}$\n\nThis is a rational number that is not an integer: dividing two integers does not always give an integer.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "reasoning",
+        "8ni-02",
+        "8ni-04",
+        "number sets"
+      ]
+    },
+    {
+      "ref": "bodmas-brackets",
+      "type": "numeric",
+      "stem_md": "Work out $(-2 - 6) \\times (-3) + 10$.",
+      "answer_key": {
+        "value": 34
+      },
+      "solution_md": "Brackets first: $-2 - 6 = -8$.\n\nThen multiply: $(-8) \\times (-3) = 24$.\n\nThen add: $24 + 10 = 34$.\n\nThe answer is $34$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "fluency", "8ni-01"]
+    },
+    {
+      "ref": "bodmas-two-parts",
+      "type": "numeric",
+      "stem_md": "Work out $(-48) \\div (2 - 8) - 3 \\times (-4)$.",
+      "answer_key": {
+        "value": 20
+      },
+      "solution_md": "Brackets: $2 - 8 = -6$.\n\nDivide and multiply: $(-48) \\div (-6) = 8$ and $3 \\times (-4) = -12$.\n\nSubtract: $8 - (-12) = 8 + 12 = 20$.\n\nThe answer is $20$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-3", "multi-step", "8ni-01", "8ni-02"]
+    },
+    {
+      "ref": "mistake-left-right",
+      "type": "mcq",
+      "stem_md": "Omar works out $-20 \\div 4 \\times (-2)$ like this:\n\n$-20 \\div 4 \\times (-2) = -20 \\div (-8) = 2.5$\n\nWhat is wrong, and what is the correct answer?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing is wrong: the answer is $2.5$"
+        },
+        {
+          "id": "b",
+          "text_md": "He should work from left to right: the answer is $10$"
+        },
+        {
+          "id": "c",
+          "text_md": "He should work from left to right: the answer is $-10$"
+        },
+        {
+          "id": "d",
+          "text_md": "The sign is wrong: the answer is $-2.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Division and multiplication have the same priority, so work from left to right: $-20 \\div 4 = -5$, then $(-5) \\times (-2) = 10$.\n\nOmar multiplied first, which is not the order of operations. The correct answer is $10$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-3",
+        "find the mistake",
+        "8ni-01",
+        "critiquing"
+      ]
+    },
+    {
+      "ref": "mistake-two-negatives",
+      "type": "mcq",
+      "stem_md": "Mariam says: *$(-2) \\times (-3) \\times (-4)$ is positive, because two negatives make a positive.* Which reply is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She is right: the answer is $24$"
+        },
+        {
+          "id": "b",
+          "text_md": "She is wrong: there are three negative factors, so the answer is $-24$"
+        },
+        {
+          "id": "c",
+          "text_md": "She is wrong: the answer is $-9$"
+        },
+        {
+          "id": "d",
+          "text_md": "She is right, but the answer is $9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Count the negative factors: there are three, an odd number. After the first two the product is $+6$, and the third negative factor flips it back: $6 \\times (-4) = -24$.\n\nSo Mariam is wrong; the product is $-24$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-3",
+        "find the mistake",
+        "8ni-02",
+        "several factors",
+        "critiquing"
+      ]
+    },
+    {
+      "ref": "always-bigger",
+      "type": "mcq",
+      "stem_md": "Is this statement always true, sometimes true or never true?\n\n*The product of two integers is bigger than both of the integers.*",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Always true"
+        },
+        {
+          "id": "b",
+          "text_md": "Sometimes true"
+        },
+        {
+          "id": "c",
+          "text_md": "Never true"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "It is sometimes true. $3 \\times 4 = 12$ is bigger than both, but $4 \\times (-3) = -12$ is smaller than both, and $1 \\times 5 = 5$ is not bigger than $5$.\n\nOne counterexample is enough to show it is not always true.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-3",
+        "reasoning",
+        "8ni-02",
+        "convincing"
+      ]
+    },
+    {
+      "ref": "car-park-lift",
+      "type": "numeric",
+      "stem_md": "In a building in New Cairo, floors below the ground floor are numbered $-1, -2, -3, \\ldots$ A lift starts at floor $6$. It goes down $3$ floors, stops, and does this $4$ times in total. Which floor does it end on?",
+      "answer_key": {
+        "value": -6
+      },
+      "solution_md": "Each trip changes the floor by $-3$. Four trips change it by $4 \\times (-3) = -12$.\n\n$6 + (-12) = -6$\n\nThe lift ends on floor $-6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-3", "multi-step", "8ni-02", "context"]
+    },
+    {
+      "ref": "third-factor",
+      "type": "numeric",
+      "stem_md": "Three integers multiply to make $-30$. Two of them are $-2$ and $-3$. What is the third integer?",
+      "answer_key": {
+        "value": -5
+      },
+      "solution_md": "$(-2) \\times (-3) = 6$, so $6 \\times \\square = -30$.\n\n$\\square = -30 \\div 6 = -5$.\n\nCheck: $(-2) \\times (-3) \\times (-5) = -30$.\n\nThe third integer is $-5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-3",
+        "multi-step",
+        "8ni-02",
+        "missing number"
+      ]
+    },
+    {
+      "ref": "always-positive",
+      "type": "mcq",
+      "stem_md": "$n$ is a negative integer. Which expression is **always** positive?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n \\times n$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n \\times n \\times n$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n - 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A negative times a negative is positive, so $n \\times n$ is always positive.\n\n$3n$ is negative, $n \\times n \\times n$ has three negative factors so it is negative, and $n - 5$ is negative.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-3",
+        "reasoning",
+        "8ni-02",
+        "generalising"
+      ]
+    },
+    {
+      "ref": "product-and-sum",
+      "type": "exact",
+      "stem_md": "Find two integers whose product is $-12$ and whose sum is $-1$. Write the smaller one first, with a comma between them, like this: $-2, 5$.",
+      "answer_key": {
+        "accepted": ["-4, 3"]
+      },
+      "solution_md": "The pair must have different signs, because the product is negative. Pairs with product $-12$: $(-1, 12)$, $(-2, 6)$, $(-3, 4)$, $(-4, 3)$, $(-6, 2)$, $(-12, 1)$.\n\nTheir sums are $11, 4, 1, -1, -4, -11$. Only $-4$ and $3$ add up to $-1$.\n\nThe answer is $-4, 3$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-3",
+        "multi-step",
+        "8ni-02",
+        "problem solving"
+      ]
+    },
+    {
+      "ref": "bodmas-bracket-place",
+      "type": "exact",
+      "stem_md": "Put **one** pair of brackets into $-2 \\times 5 - 8 \\div 2$ so that the answer is $3$. Write the whole calculation with your brackets.",
+      "answer_key": {
+        "accepted": ["-2*(5-8)/2", "(-2)*(5-8)/2"]
+      },
+      "solution_md": "Without brackets: $-10 - 4 = -14$.\n\nBrackets round $5 - 8$: $-2 \\times (5 - 8) \\div 2 = -2 \\times (-3) \\div 2 = 6 \\div 2 = 3$. This works.\n\nCheck the other places: $(-2 \\times 5 - 8) \\div 2 = -18 \\div 2 = -9$, and $-2 \\times (5 - 8 \\div 2) = -2 \\times 1 = -2$.\n\nThe answer is $-2 \\times (5 - 8) \\div 2$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-3",
+        "multi-step",
+        "8ni-01",
+        "reasoning"
+      ]
+    }
+  ],
+  "quiz": {
+    "title": "Multiplying and dividing integers: practice",
+    "questions": [
+      {
+        "ref": "mul-neg-pos"
+      },
+      {
+        "ref": "div-neg-pos"
+      },
+      {
+        "ref": "which-positive"
+      },
+      {
+        "ref": "three-negatives"
+      },
+      {
+        "ref": "missing-factor"
+      },
+      {
+        "ref": "bodmas-basic"
+      },
+      {
+        "ref": "pattern-continue"
+      },
+      {
+        "ref": "missing-dividend"
+      },
+      {
+        "ref": "estimate-product"
+      },
+      {
+        "ref": "siwa-temperature"
+      },
+      {
+        "ref": "sets-true-statement"
+      },
+      {
+        "ref": "mistake-two-negatives"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Multiplying and dividing integers: exam",
+    "time_limit_s": 1200,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "mul-neg-neg"
+      },
+      {
+        "ref": "div-neg-neg"
+      },
+      {
+        "ref": "four-negatives"
+      },
+      {
+        "ref": "mixed-left-right"
+      },
+      {
+        "ref": "missing-divisor"
+      },
+      {
+        "ref": "sign-seven-negatives"
+      },
+      {
+        "ref": "monthly-change"
+      },
+      {
+        "ref": "divide-to-fraction"
+      },
+      {
+        "ref": "bodmas-two-parts"
+      },
+      {
+        "ref": "mistake-left-right"
+      },
+      {
+        "ref": "car-park-lift"
+      },
+      {
+        "ref": "product-and-sum"
+      }
+    ]
+  }
+}
