@@ -47,7 +47,7 @@ Deno.test('clientIp: the raw address for Auth, from the same headers', () => {
 });
 
 Deno.test(
-  'env: SUPABASE_SECRET_KEY turns on address forwarding only when it is a secret key',
+  'env: AUTH_FORWARDING_KEY turns on address forwarding only when it is a secret key',
   () => {
     const base = {
       SUPABASE_URL: 'http://kong:8000',
@@ -55,10 +55,35 @@ Deno.test(
       SUPABASE_SERVICE_ROLE_KEY: 'service words',
     };
     assert.equal(parseEnv(base).authForwardingKey, null);
-    const good = parseEnv({ ...base, SUPABASE_SECRET_KEY: 'sb_secret_ some test words' });
+    const good = parseEnv({ ...base, AUTH_FORWARDING_KEY: 'sb_secret_ some test words' });
     assert.equal(good.authForwardingKey, 'sb_secret_ some test words');
-    const legacy = parseEnv({ ...base, SUPABASE_SECRET_KEY: 'a legacy key phrase' });
+    const legacy = parseEnv({ ...base, AUTH_FORWARDING_KEY: 'a legacy key phrase' });
     assert.equal(legacy.authForwardingKey, null);
     assert.ok(legacy.warnings.includes('env.secret_key_not_a_secret_key'));
   },
 );
+
+Deno.test('env: without AUTH_FORWARDING_KEY the platform default secret key is used', () => {
+  const base = {
+    SUPABASE_URL: 'http://kong:8000',
+    SUPABASE_ANON_KEY: 'anon words',
+    SUPABASE_SERVICE_ROLE_KEY: 'service words',
+  };
+  const keys = JSON.stringify({ default: 'sb_secret_ platform test words' });
+  assert.equal(
+    parseEnv({ ...base, SUPABASE_SECRET_KEYS: keys }).authForwardingKey,
+    'sb_secret_ platform test words',
+  );
+  const both = parseEnv({
+    ...base,
+    SUPABASE_SECRET_KEYS: keys,
+    AUTH_FORWARDING_KEY: 'sb_secret_ own test words',
+  });
+  assert.equal(both.authForwardingKey, 'sb_secret_ own test words');
+  for (const bad of ['not json', '[]', JSON.stringify({ other: 'sb_secret_ x' })]) {
+    assert.equal(parseEnv({ ...base, SUPABASE_SECRET_KEYS: bad }).authForwardingKey, null);
+  }
+  // The old name, which Supabase does not let an owner set, is no longer read.
+  const old = parseEnv({ ...base, SUPABASE_SECRET_KEY: 'sb_secret_ old name words' });
+  assert.equal(old.authForwardingKey, null);
+});

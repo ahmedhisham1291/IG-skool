@@ -92,12 +92,13 @@ Rotate on a schedule (every 12 months), when someone with access leaves, and at 
 
 | Key | Make the new one | Set it in | Then |
 | --- | --- | --- | --- |
-| Supabase JWT secret, anon and service role keys | Dashboard, Settings, API: roll the keys (or move to the new publishable and secret keys). | Functions secrets (`supabase secrets set`), web host (`NEXT_PUBLIC_SUPABASE_ANON_KEY`), EAS environment (`EXPO_PUBLIC_SUPABASE_ANON_KEY`). | Redeploy the functions and the web panel; publish an EAS Update for the app. Every session is signed out. Device codes are keyed by the service role key: codes in flight stop working (they last 10 minutes). |
+| Supabase JWT secret, anon and service role keys | Dashboard, Settings, API: roll the keys (or move to the new publishable and secret keys). | Nothing on the functions: Supabase provides `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` (never create them as secrets; names starting with `SUPABASE_` are refused). Web host (`NEXT_PUBLIC_SUPABASE_ANON_KEY`), EAS environment (`EXPO_PUBLIC_SUPABASE_ANON_KEY`). | Redeploy the functions and the web panel; publish an EAS Update for the app. Every session is signed out. Device codes are keyed by the service role key: codes in flight stop working (they last 10 minutes). |
 | Mux token, signing key and webhook secret | Mux dashboard: new access token, new signing key, new webhook secret. | `supabase secrets set MUX_...` | Redeploy the functions, then delete the old Mux key. Playback tokens already given last up to 2 hours. |
 | Resend API key | Resend dashboard. | `supabase secrets set RESEND_API_KEY=...` | Delete the old key. |
 | Twilio auth token | Twilio console: secondary token, promote it. | `supabase secrets set TWILIO_AUTH_TOKEN=...` and the Supabase Auth phone settings. | Check a WhatsApp code arrives, then delete the old token. |
 | Turnstile secret | Cloudflare: rotate the widget's secret. | Supabase Auth, Attack Protection, and `supabase secrets set TURNSTILE_SECRET_KEY=...` | The site keys stay. |
 | Expo access token | expo.dev, account settings. | `supabase secrets set EXPO_ACCESS_TOKEN=...` | Revoke the old token. |
+| Auth forwarding key | Supabase, Project Settings, API Keys: create a new secret key. | `supabase secrets set AUTH_FORWARDING_KEY=...` | Try a kid sign-in, then delete the old secret key. |
 | Cron secret | Make a long random value. | `supabase secrets set CRON_SECRET=...` and the scheduled jobs that send it. | Run `weekly-report` once by hand to check. |
 | Sentry DSN | Sentry, project settings, Client Keys: new key, then disable the old one. | `SENTRY_DSN` on the functions and the web host, `EXPO_PUBLIC_SENTRY_DSN` in EAS. | A DSN is not secret, but rotating it stops events from an old build. |
 

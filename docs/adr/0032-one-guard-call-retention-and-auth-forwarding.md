@@ -29,7 +29,9 @@ row limit could cut the totals short, and every kid sign-in reached Auth's per-a
   app_settings key `weekly_report.batch_size` (default 100, at most 400), and pg_cron calls it
   every 5 minutes in its window (36 runs).
 - Kid sign-in passes the kid's address to Auth in `sb-forwarded-for`, with a secret API key
-  (`SUPABASE_SECRET_KEY`), as Supabase documents for server-side clients. Without that key, or
+  (`AUTH_FORWARDING_KEY`, or else the `default` key of the platform's `SUPABASE_SECRET_KEYS`;
+  W39 renamed it from `SUPABASE_SECRET_KEY`, a name Supabase does not let an owner set), as
+  Supabase documents for server-side clients. Without that key, or
   with IP forwarding off in the project, it works as before and the dashboard limit must be
   raised (docs/SETUP.md).
 
