@@ -29,3 +29,4 @@ export { parseFilters } from './model/filters';
 export { emptyQuestionValues, toFormValues, type QuestionFormValues } from './model/question-form';
 export { emptyAssessmentValues, type AssessmentFormValues } from './model/assessment-form';
 export type { AssessmentListRow, QuestionListRow, SectionOption } from './model/types';
+export { questionsGallery } from './screens/gallery';

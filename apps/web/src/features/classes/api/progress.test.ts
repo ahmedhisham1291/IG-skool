@@ -112,7 +112,7 @@ const fakeClient = {
 };
 
 vi.mock('@/lib/supabase/server', () => ({ createSupabaseServerClient: async () => fakeClient }));
-vi.mock('@/features/access', () => ({ getCurrentStaff: async () => staff.current }));
+vi.mock('@/lib/access', () => ({ getCurrentStaff: async () => staff.current }));
 
 const { getAttemptReview, getClassProgress, getKidDetail } = await import('./progress');
 const { exportClassCsv } = await import('./export');

@@ -4,7 +4,7 @@
 
 import 'server-only';
 
-import { staffClient } from '@/features/access';
+import { staffClient } from '@/lib/data/staff-client';
 import { fromDbError } from '@/lib/results';
 import { AUDIT_PAGE_SIZE, areaFilter, dayRange, type AuditFilters } from '../model/audit-filters';
 import type { AuditEntry, AuditPage, Usage } from '../model/types';

@@ -10,3 +10,4 @@ export { parsePeopleFilters, type PeopleFilters } from './model/filters';
 export type { Person, PersonDetail, PeopleState } from './model/types';
 export { PeopleScreen } from './screens/people-screen';
 export { PersonNotFound, PersonScreen } from './screens/person-screen';
+export { peopleGallery } from './screens/gallery';

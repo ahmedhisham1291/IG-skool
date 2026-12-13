@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { Staff } from '@/features/access';
+import type { Staff } from '@/lib/access';
 
 // Server actions are plain functions here: the caller's role decides before anything is sent.
 vi.mock('server-only', () => ({}));
@@ -9,7 +9,7 @@ vi.mock('@/lib/env', () => ({
   env: { supabase: { url: 'https://abc.supabase.co', anonKey: 'anon value' }, gallery: false },
 }));
 const current = vi.fn<() => Promise<Staff | null>>();
-vi.mock('@/features/access/api/staff', () => ({ getCurrentStaff: () => current() }));
+vi.mock('@/lib/access/staff', () => ({ getCurrentStaff: () => current() }));
 const rpc = vi.fn(async () => ({ data: null, error: null }));
 const invoke = vi.fn(async () => ({ data: { data: { ok: true } }, error: null }));
 vi.mock('@/lib/supabase/server', () => ({

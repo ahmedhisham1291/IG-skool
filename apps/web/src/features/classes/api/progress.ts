@@ -29,7 +29,8 @@ import type {
   SectionInfo,
   TeacherClassCard,
 } from '../model/types';
-import { TEACHING_ROLES, staffClient, type StaffClient } from './client';
+import { staffClient, type StaffClient } from '@/lib/data/staff-client';
+import { TEACHING_ROLES } from './client';
 
 const uuid = z.uuid();
 const HISTORY_LIMIT = 100;

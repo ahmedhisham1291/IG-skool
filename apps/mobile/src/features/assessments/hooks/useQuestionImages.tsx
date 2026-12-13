@@ -2,7 +2,7 @@
 // 10 minutes; while a player or a review is open they are renewed through image-url. Question
 // bodies read them from this context; without a provider (the gallery) they use the link given.
 import { createContext, useContext, type ReactNode } from 'react';
-import { useImageLinks, type ImageLinks } from '@/lib/images';
+import { useImageLinks, type ImageLinks } from '@/features/images';
 import type { AttemptQuestion } from '../model/types';
 
 type Pictured = Pick<

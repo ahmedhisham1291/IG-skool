@@ -6,7 +6,7 @@
 import { adminSettingsSchema, consentNeedsNewVersion, type AdminSettings } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
 
-import { staffClient } from '@/features/access';
+import { staffClient } from '@/lib/data/staff-client';
 import { failureOf, fromDbError, ok, type ActionResult } from '@/lib/results';
 import { getSettings } from './queries';
 import { rowsFromSettings } from './rows';

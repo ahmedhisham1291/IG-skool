@@ -2,10 +2,16 @@
 // are readable before the second step, so sign-in pages can use them.
 
 import 'server-only';
-import { readFeatureSwitches, type FeatureSwitches, FEATURE_DEFAULTS } from '@ig-skool/shared';
+import {
+  FEATURE_DEFAULTS,
+  isFeatureOn,
+  readFeatureSwitches,
+  type FeatureName,
+  type FeatureSwitches,
+} from '@ig-skool/shared';
 
 import { logger } from './logger';
-import type { ServerSupabase } from './supabase/server';
+import { createSupabaseServerClient, type ServerSupabase } from './supabase/server';
 
 export async function getFeatureSwitches(supabase: ServerSupabase): Promise<FeatureSwitches> {
   const { data, error } = await supabase
@@ -17,4 +23,9 @@ export async function getFeatureSwitches(supabase: ServerSupabase): Promise<Feat
     return { ...FEATURE_DEFAULTS };
   }
   return readFeatureSwitches(data ?? []);
+}
+
+/** Whether one switch is on, for a page that hides its entry point when it is off. */
+export async function featureOn(name: FeatureName): Promise<boolean> {
+  return isFeatureOn(await getFeatureSwitches(await createSupabaseServerClient()), name);
 }

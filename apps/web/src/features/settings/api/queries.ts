@@ -3,7 +3,7 @@
 import 'server-only';
 import { SETTING_KEYS, type AdminSettings } from '@ig-skool/shared';
 
-import { staffClient } from '@/features/access';
+import { staffClient } from '@/lib/data/staff-client';
 import { fromDbError } from '@/lib/results';
 import { settingsFromRows } from './rows';
 

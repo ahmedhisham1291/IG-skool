@@ -4,7 +4,7 @@
 import 'server-only';
 import type { Database } from '@ig-skool/shared';
 
-import { staffClient } from '@/features/access';
+import { staffClient } from '@/lib/data/staff-client';
 import { fromDbError } from '@/lib/results';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { PEOPLE_PAGE_SIZE, type PeopleFilters } from '../model/filters';

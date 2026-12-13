@@ -23,7 +23,7 @@ vi.mock('next/link', () => ({
 
 const staff = vi.hoisted(() => ({ role: 'admin' }));
 const invoked = vi.hoisted(() => [] as Record<string, unknown>[]);
-vi.mock('@/features/access', () => ({
+vi.mock('@/lib/data/staff-client', () => ({
   staffClient: async (roles: string[]) => {
     if (!roles.includes(staff.role))
       throw Object.assign(new Error('forbidden'), { code: 'forbidden' });

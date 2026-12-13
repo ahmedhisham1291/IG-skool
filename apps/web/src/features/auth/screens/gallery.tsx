@@ -1,0 +1,149 @@
+// The sign-in, second-step and security screens in the gallery, with mock data and mock actions.
+import {
+  GalleryPanelTable,
+  PanelShell,
+  allNavItems,
+  mockSignOut,
+  mockUsers,
+} from '@/features/panel';
+import { strings } from '@/strings';
+import { galleryEntry, type GalleryEntry } from '@/ui/gallery/entry';
+import {
+  mockChangePassword,
+  mockRemoveMethod,
+  mockSendCode,
+  mockSetPassword,
+  mockSignIn,
+  mockStartPhone,
+  mockStartTotp,
+  mockVerify,
+} from '../api/mock-actions';
+import { IdleWarning } from '../components/idle-guard';
+import { type Method } from '../model/factors';
+import { type SecurityActions, SecurityScreen } from './security-screen';
+import { SetPasswordScreen } from './set-password-screen';
+import { SetupScreen } from './setup-screen';
+import { SignInScreen } from './sign-in-screen';
+import { VerifyScreen } from './verify-screen';
+import { mockPhoneEnrolment, mockTotpEnrolment } from '../model/gallery-mocks';
+
+const totp: Method = { kind: 'totp' };
+const whatsapp: Method = {
+  kind: 'whatsapp',
+  maskedPhone: mockPhoneEnrolment.maskedPhone,
+};
+const setupActions = { startTotp: mockStartTotp, startPhone: mockStartPhone, finish: mockVerify };
+
+const actions: SecurityActions = {
+  changePassword: mockChangePassword,
+  authenticator: setupActions,
+  number: setupActions,
+  removeMethod: mockRemoveMethod,
+  signOutEverywhere: mockSignOut,
+};
+
+/** The Security page with mock data: both second steps, or one with a dialog open. */
+function GallerySecurity({ state }: { state: 'both' | 'remove' | 'one' }) {
+  const items = allNavItems(strings.panel.nav).filter((i) => i.area === 'admin');
+  return (
+    <PanelShell items={items} user={mockUsers.admin} signOut={mockSignOut} activeHref="">
+      <SecurityScreen
+        state={{
+          methods: state === 'one' ? [totp] : [totp, whatsapp],
+          whatsappOn: true,
+          totpOn: true,
+        }}
+        passwordContext={{ email: mockUsers.admin.email, firstName: 'Mona' }}
+        actions={actions}
+        initialOpen={state === 'remove' ? { remove: whatsapp } : null}
+      />
+    </PanelShell>
+  );
+}
+
+export const authGallery: GalleryEntry[] = [
+  galleryEntry('sign-in', () => <SignInScreen action={mockSignIn} configured />),
+  galleryEntry('sign-in-failed', () => (
+    <SignInScreen action={mockSignIn} configured initialFailure="invalid_credentials" />
+  )),
+  galleryEntry('sign-in-idle', () => <SignInScreen action={mockSignIn} configured reason="idle" />),
+  galleryEntry('verify-totp', () => (
+    <VerifyScreen
+      methods={[totp, whatsapp]}
+      sendCode={mockSendCode}
+      verifyCode={mockVerify}
+      signOut={mockSignOut}
+    />
+  )),
+  galleryEntry('verify-whatsapp', () => (
+    <VerifyScreen
+      methods={[whatsapp, totp]}
+      sendCode={mockSendCode}
+      verifyCode={mockVerify}
+      signOut={mockSignOut}
+      autoSend={false}
+    />
+  )),
+  galleryEntry('verify-wrong', () => (
+    <VerifyScreen
+      methods={[totp]}
+      sendCode={mockSendCode}
+      verifyCode={mockVerify}
+      signOut={mockSignOut}
+      initialFailure="code_wrong"
+    />
+  )),
+  galleryEntry('verify-locked', () => (
+    <VerifyScreen
+      methods={[totp, whatsapp]}
+      sendCode={mockSendCode}
+      verifyCode={mockVerify}
+      signOut={mockSignOut}
+      initialFailure="code_locked"
+    />
+  )),
+  galleryEntry('setup-choose', () => (
+    <SetupScreen actions={setupActions} whatsappOn signOut={mockSignOut} />
+  )),
+  galleryEntry('setup-totp', () => (
+    <SetupScreen
+      actions={setupActions}
+      whatsappOn
+      signOut={mockSignOut}
+      initial={{ step: 'totp', totp: mockTotpEnrolment }}
+    />
+  )),
+  galleryEntry('setup-phone', () => (
+    <SetupScreen
+      actions={setupActions}
+      whatsappOn
+      signOut={mockSignOut}
+      initial={{ step: 'phone' }}
+    />
+  )),
+  galleryEntry('setup-phone-code', () => (
+    <SetupScreen
+      actions={setupActions}
+      whatsappOn
+      signOut={mockSignOut}
+      initial={{ step: 'phone-code', phone: mockPhoneEnrolment }}
+    />
+  )),
+  galleryEntry('set-password', () => (
+    <SetPasswordScreen
+      action={mockSetPassword}
+      email={mockUsers.teacher.email}
+      context={{ email: mockUsers.teacher.email, firstName: 'Karim' }}
+      initialPassword="long walk by the nile"
+    />
+  )),
+  galleryEntry('idle-warning', () => (
+    <>
+      <GalleryPanelTable state="table" />
+      <IdleWarning open remainingMs={84_000} warningMs={120_000} />
+    </>
+  )),
+  galleryEntry('security', () => <GallerySecurity state="both" />),
+  galleryEntry('security-one', () => <GallerySecurity state="one" />),
+  galleryEntry('security-remove', () => <GallerySecurity state="remove" />),
+];

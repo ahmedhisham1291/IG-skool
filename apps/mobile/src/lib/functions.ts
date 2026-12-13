@@ -3,21 +3,11 @@
 
 import { AppError, fromErrorBody } from '@ig-skool/shared';
 import { FunctionsFetchError, FunctionsHttpError } from '@supabase/supabase-js';
+import { DetailedError } from './errors';
 import { supabase } from './supabase';
 
-/**
- * A failure with a reason that belongs to one call rather than to the shared list, such as a
- * wrong password at sign-in. It is still an AppError (`bad_request`), so generic handling works.
- */
-export class DetailedError<C extends string = string> extends AppError {
-  readonly detail: C;
-
-  constructor(detail: C) {
-    super('bad_request', detail);
-    this.name = 'DetailedError';
-    this.detail = detail;
-  }
-}
+/** Kept here for the api/ callers; it lives in ./errors so models and hooks need no data access. */
+export { DetailedError };
 
 export interface CallOptions<T> {
   /** Validates `data`; throw on a shape the app does not expect. */

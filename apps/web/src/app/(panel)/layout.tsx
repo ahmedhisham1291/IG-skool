@@ -8,7 +8,7 @@ import {
   ROUTES,
   canReach,
   getCurrentStaff,
-} from '@/features/access';
+} from '@/lib/access';
 import { IdleGuard, NoticeToast, keepAlive, signOut } from '@/features/auth';
 import { PanelShell, allNavItems, navFor } from '@/features/panel';
 import { strings } from '@/strings';

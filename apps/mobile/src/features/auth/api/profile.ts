@@ -1,10 +1,4 @@
-import {
-  AppError,
-  isRole,
-  readFeatureSwitches,
-  type FeatureSwitches,
-  type Role,
-} from '@ig-skool/shared';
+import { AppError, isRole, type Role } from '@ig-skool/shared';
 import { client } from './client';
 
 export interface OwnProfile {
@@ -29,14 +23,4 @@ export async function fetchOwnProfile(userId: string): Promise<OwnProfile> {
     displayName: data.display_name,
     username: data.username,
   };
-}
-
-/** Feature switches from the public keys of app_settings. */
-export async function fetchFeatureSwitches(): Promise<FeatureSwitches> {
-  const { data, error } = await client()
-    .from('app_settings')
-    .select('key, value')
-    .like('key', 'feature.%');
-  if (error) throw new AppError('internal', 'settings read failed');
-  return readFeatureSwitches(data ?? []);
 }

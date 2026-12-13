@@ -13,7 +13,7 @@ import {
   seenCookieOptions,
   seenCookieValue,
   withNext,
-} from '@/features/access';
+} from '@/lib/access';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { checkPassword } from '@ig-skool/shared';
 import { cookies } from 'next/headers';

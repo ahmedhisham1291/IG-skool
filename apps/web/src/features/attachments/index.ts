@@ -16,3 +16,4 @@ export { ATTACHMENT_ROUTES } from './model/routes';
 export type { AttachmentActions, AttachmentItem, AttachmentsPage } from './model/types';
 export { AdminAttachmentsScreen } from './screens/admin-attachments-screen';
 export { AttachmentsScreen } from './screens/attachments-screen';
+export { attachmentsGallery } from './screens/gallery';

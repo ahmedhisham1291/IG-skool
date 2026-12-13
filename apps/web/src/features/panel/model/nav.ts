@@ -1,5 +1,5 @@
 // The panel's navigation. Each item belongs to an area; the route layout keeps only the items
-// the signed-in role may reach (the rules live in features/access).
+// the signed-in role may reach (the rules live in src/lib/access).
 
 export type NavIcon =
   'content' | 'questions' | 'people' | 'reports' | 'settings' | 'classes' | 'attachments';

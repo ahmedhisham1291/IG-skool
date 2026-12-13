@@ -41,3 +41,4 @@ export {
   removeMethod,
   signOutEverywhere,
 } from './api/security';
+export { authGallery } from './screens/gallery';

@@ -4,7 +4,7 @@
 // anything else, an outside address included, stays text.
 import type { ImageUrlResponse, NoteSegment } from '@ig-skool/shared';
 import { StyleSheet, View } from 'react-native';
-import { useImageLinks, type ImageLinks } from '@/lib/images';
+import { useImageLinks, type ImageLinks } from '@/features/images';
 import { MathView, RemoteImage, space } from '@/ui';
 
 const noop = () => undefined;

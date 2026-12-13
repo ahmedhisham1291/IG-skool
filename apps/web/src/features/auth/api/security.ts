@@ -4,7 +4,7 @@
 // or remove an authenticator app, sign out everywhere. Our functions refuse a second-step change
 // unless the session is strong (adr 0026), and a new password needs the current one.
 
-import { ROUTES, SEEN_COOKIE } from '@/features/access';
+import { ROUTES, SEEN_COOKIE } from '@/lib/access';
 import { checkPassword } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
