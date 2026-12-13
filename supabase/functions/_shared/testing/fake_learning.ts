@@ -249,16 +249,25 @@ export class FakeLearning implements LearningStore {
       this.answers.filter((x) => x.attempt_id === attemptId).map((x) => ({ ...x })),
     );
   }
-  async insertAnswers(rows: StoredAnswer[]) {
+  /** Mirrors record_answers() in SQL (adr 0050): stores only while the attempt is open. */
+  async recordAnswers(
+    id: string,
+    rows: StoredAnswer[],
+    close: { status: 'submitted' | 'expired'; at: string | null } | null,
+    unmarkable: string[] = [],
+  ) {
     const hook = this.beforeStore;
     this.beforeStore = null;
     if (hook) await hook();
-    for (const r of rows) {
-      const exists = this.answers.some(
-        (x) => x.attempt_id === r.attempt_id && x.question_id === r.question_id,
-      );
-      if (!exists) this.answers.push({ ...r });
+    if (this.attempts.find((x) => x.id === id)?.status === 'in_progress') {
+      for (const r of rows) {
+        const exists = this.answers.some(
+          (x) => x.attempt_id === id && x.question_id === r.question_id,
+        );
+        if (!exists) this.answers.push({ ...r, attempt_id: id });
+      }
     }
+    return await this.scoreAttempt(id, close, unmarkable);
   }
   /** Mirrors score_attempt() in SQL (adr 0047). */
   scoreAttempt(

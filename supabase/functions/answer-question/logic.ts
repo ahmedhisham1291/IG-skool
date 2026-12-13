@@ -1,7 +1,7 @@
 // answer-question: a kid answers one question of their open quiz attempt. The answer is marked,
 // stored and returned with the worked solution. The first answer to a question stands: sending
 // it again returns the same result, a different one is refused. The answer to the last question
-// closes the attempt as submitted.
+// closes the attempt as submitted. An answer that arrives after the attempt was closed is refused.
 import type { z } from 'zod';
 import { type AnswerInput, AppError } from '@ig-skool/shared';
 import {
@@ -43,17 +43,22 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
       if (attempt.status !== 'in_progress')
         throw new AppError('conflict', 'This attempt is closed.');
       const marked = markOne(question, keys, body.answer);
-      await learning.insertAnswers([
-        newAnswer(attempt.id, question.question_id, body.answer, marked, now),
-      ]);
+      // Stored only while the quiz is still open, under its lock (adr 0050).
+      current = await learning.recordAnswers(
+        attempt.id,
+        [newAnswer(attempt.id, question.question_id, body.answer, marked, now)],
+        null,
+      );
       stored = await learning.listAnswers(attempt.id);
       const done = questions.every((q) => stored.some((a) => a.question_id === q.question_id));
-      current = await learning.scoreAttempt(
-        attempt.id,
-        done ? { status: 'submitted', at: now.toISOString() } : null,
-      );
+      if (done)
+        current = await learning.scoreAttempt(attempt.id, {
+          status: 'submitted',
+          at: now.toISOString(),
+        });
     }
-    const mine = stored.find((a) => a.question_id === question.question_id)!;
+    const mine = stored.find((a) => a.question_id === question.question_id);
+    if (!mine) throw new AppError('conflict', 'This attempt is closed.');
     if (!sameAnswer(mine.answer, body.answer))
       throw new AppError('conflict', 'This question is already answered.');
     return {

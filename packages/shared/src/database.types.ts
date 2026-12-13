@@ -2567,6 +2567,33 @@ export type Database = {
       purge_auth_audit: { Args: { p_users: string[] }; Returns: number };
       raise_notification_event: { Args: { p_entity: string; p_kind: string }; Returns: undefined };
       rate_limit_count: { Args: { p_key: string; p_window_s: number }; Returns: number };
+      record_answers: {
+        Args: {
+          p_answers: Json;
+          p_at?: string;
+          p_attempt: string;
+          p_close?: Database['public']['Enums']['attempt_status'];
+          p_void?: string[];
+        };
+        Returns: {
+          assessment_id: string;
+          deadline_at: string | null;
+          id: string;
+          kid_id: string;
+          max_score: number | null;
+          question_ids: string[] | null;
+          score: number | null;
+          started_at: string;
+          status: Database['public']['Enums']['attempt_status'];
+          submitted_at: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'attempts';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       record_lesson_progress: {
         Args: {
           p_completed_at?: string;
