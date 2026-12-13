@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 
-import { ROUTES } from '@/features/access';
+import { ROUTES } from '@/lib/access';
 
 // The proxy sends a signed-in staff member to their home before this runs.
 export default function Root() {

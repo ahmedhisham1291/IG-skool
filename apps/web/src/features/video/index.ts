@@ -7,3 +7,4 @@ export { getLessonVideo } from './api/queries';
 export { VideoPanel } from './components/video-panel';
 export type { UploadState } from './hooks/use-upload';
 export type { Playback, StartedUpload, UploadFile, VideoActions } from './model/types';
+export { videoGallery } from './screens/gallery';

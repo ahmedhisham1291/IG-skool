@@ -6,7 +6,7 @@ import { BookOpen, ListChecks, SearchX } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { KidFiles, attachmentRoutes } from '@/features/attachments';
-import { useFeature } from '@/features/auth';
+import { useFeature } from '@/lib/featureSwitches';
 import { useOutline, type Outline } from '@/features/learn';
 import { AttemptRow, summarize, useAttemptHistory } from '@/features/progress';
 import { formatPercent } from '@/lib/format';

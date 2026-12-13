@@ -6,8 +6,13 @@ import igSkool from '@ig-skool/eslint-plugin';
 export default defineConfig([
   expoConfig,
   prettier,
-  // Layers and feature boundaries (docs/ARCHITECTURE.md). Routes live in app/.
-  igSkool.configs.app({ root: import.meta.dirname, routesDir: 'app' }),
+  // Layers and feature boundaries (docs/ARCHITECTURE.md). Routes live in app/. The database and
+  // function callers count as data access, like src/lib/supabase (W37).
+  igSkool.configs.app({
+    root: import.meta.dirname,
+    routesDir: 'app',
+    dataModules: ['src/lib/db', 'src/lib/functions'],
+  }),
   {
     ignores: [
       'dist/**',

@@ -4,7 +4,7 @@
 import 'server-only';
 import { AppError, type ErrorCode } from '@ig-skool/shared';
 
-import { getCurrentStaff } from '@/features/access';
+import { getCurrentStaff } from '@/lib/access';
 import { env } from '@/lib/env';
 import { logger } from '@/lib/logger';
 import { createSupabaseServerClient, type ServerSupabase } from '@/lib/supabase/server';

@@ -1,12 +1,7 @@
 import type { Metadata } from 'next';
 
-import {
-  CLASS_ROUTES,
-  ClassNotFound,
-  ClassScreen,
-  featureOn,
-  getClassProgress,
-} from '@/features/classes';
+import { CLASS_ROUTES, ClassNotFound, ClassScreen, getClassProgress } from '@/features/classes';
+import { featureOn } from '@/lib/feature-switches';
 import { strings } from '@/strings';
 
 export const metadata: Metadata = { title: strings.classes.title };

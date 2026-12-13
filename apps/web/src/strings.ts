@@ -1284,7 +1284,7 @@ export const strings = {
     terms: 'Terms of use',
   },
 
-  // Development gallery (features/gallery).
+  // Development gallery (src/gallery.ts lists each feature's entries).
   gallery: {
     title: 'Gallery',
     description: 'Every component of the web panel and every screen state, with mock data.',

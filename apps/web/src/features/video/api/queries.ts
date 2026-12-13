@@ -6,7 +6,7 @@ import { LESSON_VIDEO_COLUMNS, lessonVideoRow, type LessonVideoRow } from '@ig-s
 
 import { fromDbError } from '@/lib/results';
 import type { ServerSupabase } from '@/lib/supabase/server';
-import { staffClient } from '@/features/access';
+import { staffClient } from '@/lib/data/staff-client';
 
 export async function readLessonVideo(
   supabase: ServerSupabase,

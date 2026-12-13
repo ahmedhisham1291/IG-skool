@@ -3,7 +3,7 @@ import { setMonitoringRole } from '@/lib/monitoring';
 import { authKeys } from '../api/keys';
 import { isRegisteredKidSession } from '../api/kidSignIn';
 import { fetchSecondStep } from '../api/mfa';
-import { fetchFeatureSwitches, fetchOwnProfile } from '../api/profile';
+import { fetchOwnProfile } from '../api/profile';
 import { isAdult } from '../model/route';
 import type { Gate } from '../model/types';
 import { useSessionStore } from './sessionStore';
@@ -16,17 +16,6 @@ export interface GateResult {
   displayName: string | null;
   /** A kid session that another device or the parent has ended: sign it out here. */
   kidReplaced: boolean;
-}
-
-/** The feature switches of app_settings, for useFeature. */
-export function switchesQuery(userId: string, enabled: boolean) {
-  return {
-    queryKey: authKeys.switches(userId),
-    queryFn: fetchFeatureSwitches,
-    enabled,
-    staleTime: 10 * 60_000,
-    retry: false,
-  } as const;
 }
 
 /** How often a kid's session is checked while the app is open. */

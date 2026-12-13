@@ -20,7 +20,6 @@ export {
   getKidDetail,
   listTeacherClasses,
 } from './api/progress';
-export { TEACHING_ROLES, featureOn, staffClient, type StaffClient } from './api/client';
 export { CLASS_ROUTES } from './model/routes';
 export { kidLabel } from './model/names';
 export type {
@@ -42,3 +41,4 @@ export { ClassNotFound, ClassSkeleton } from './screens/class-states';
 export { ClassScreen } from './screens/class-screen';
 export { KidScreen } from './screens/kid-screen';
 export { TeacherClassesScreen, type TeacherClassesState } from './screens/teacher-classes-screen';
+export { classesGallery } from './screens/gallery';

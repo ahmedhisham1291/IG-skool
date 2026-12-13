@@ -1,11 +1,14 @@
 // Enforces the layers and feature boundaries of an app (CLAUDE.md, "Architecture rules"):
 // routes -> features -> ui -> lib -> strings -> packages/shared, never upwards;
-// another feature only through its index.ts; Supabase and fetch only in lib/ and a feature's api/.
+// another feature only through its index.ts; Supabase, fetch and the data-access modules
+// (src/lib/supabase, src/lib/data/ and the app's `dataModules`) only in lib/ and a feature's api/.
 
 import {
+  DEFAULT_DATA_MODULES,
   FEATURE_PART_RANK,
   LAYER_RANK,
   classifyAppPath,
+  isDataModulePath,
   packageName,
   resolveSource,
   toPosix,
@@ -23,8 +26,8 @@ function isDataModule(spec) {
   return packageName(spec).startsWith('@supabase/');
 }
 
-function checkInternal(from, to, toRel) {
-  if (toRel.startsWith('src/lib/supabase') && !canAccessData(from)) return 'dataAccess';
+function checkInternal(from, to, toRel, dataModules) {
+  if (isDataModulePath(toRel, dataModules) && !canAccessData(from)) return 'dataAccess';
   if (to.layer === 'outside' || to.layer === 'test') return null;
 
   if (to.layer === 'features' && from.layer === 'features' && from.feature === to.feature) {
@@ -55,6 +58,8 @@ export default {
         properties: {
           root: { type: 'string' },
           routesDir: { type: 'string' },
+          // Extra data-access modules of this app, added to DEFAULT_DATA_MODULES.
+          dataModules: { type: 'array', items: { type: 'string' } },
         },
         required: ['root', 'routesDir'],
         additionalProperties: false,
@@ -78,7 +83,8 @@ export default {
     },
   },
   create(context) {
-    const { root, routesDir } = context.options[0];
+    const { root, routesDir, dataModules: extra = [] } = context.options[0];
+    const dataModules = [...DEFAULT_DATA_MODULES, ...extra];
     const filename = context.filename;
     const rel = toPosix(path.relative(root, filename));
     if (rel.startsWith('..')) return {};
@@ -95,7 +101,7 @@ export default {
         messageId = checkModule(exempt ? { layer: 'lib' } : from, source);
       } else if (!exempt) {
         const to = classifyAppPath(target.rel, { routesDir });
-        messageId = checkInternal(from, to, target.rel);
+        messageId = checkInternal(from, to, target.rel, dataModules);
         data = { ...data, from: from.layer, to: to.layer, feature: to.feature ?? '' };
         data = { ...data, fromPart: from.part ?? '', toPart: to.part ?? '' };
       }

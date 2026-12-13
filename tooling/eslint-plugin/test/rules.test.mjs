@@ -7,7 +7,9 @@ RuleTester.it = it;
 RuleTester.itOnly = it.only;
 
 const ROOT = '/repo/apps/mobile';
-const options = [{ root: ROOT, routesDir: 'app' }];
+const options = [
+  { root: ROOT, routesDir: 'app', dataModules: ['src/lib/db', 'src/lib/functions'] },
+];
 const tester = new RuleTester({ languageOptions: { ecmaVersion: 'latest', sourceType: 'module' } });
 
 const file = (rel) => `${ROOT}/${rel}`;
@@ -39,6 +41,14 @@ tester.run('app-boundaries', plugin.rules['app-boundaries'], {
     ok('src/features/home/model/x.test.ts', "import { a } from '../screens/Home';"),
     ok('eslint.config.mjs', "import x from 'eslint-config-expo/flat.js';"),
     ok('src/features/home/screens/Home.tsx', 'const fetch = () => 1; fetch();'),
+    ok('src/features/home/api/lessons.ts', "import { db } from '@/lib/db';"),
+    ok(
+      'src/features/home/api/lessons.ts',
+      "import { staffClient } from '@/lib/data/staff-client';",
+    ),
+    ok('src/lib/images.ts', "import { callFunction } from './functions';"),
+    ok('src/features/home/screens/Home.tsx', "import { userMessage } from '@/lib/errors';"),
+    ok('src/features/home/screens/Home.tsx', "import { dbStats } from '@/lib/dbStats';"),
   ],
   invalid: [
     bad('src/ui/Card.tsx', "import { HomeScreen } from '@/features/home';", 'upward'),
@@ -66,6 +76,29 @@ tester.run('app-boundaries', plugin.rules['app-boundaries'], {
       'dataAccess',
     ),
     bad('src/features/home/components/C.tsx', 'fetch("/x");', 'dataAccess'),
+    bad('src/features/home/screens/S.tsx', "import { db } from '@/lib/db';", 'dataAccess'),
+    bad(
+      'src/features/home/hooks/h.ts',
+      "import { callFunction } from '@/lib/functions';",
+      'dataAccess',
+    ),
+    bad(
+      'src/features/home/model/m.ts',
+      "import { DetailedError } from '@/lib/functions';",
+      'dataAccess',
+    ),
+    bad(
+      'src/features/home/screens/S.tsx',
+      "import { staffClient } from '@/lib/data/staff-client';",
+      'dataAccess',
+    ),
+    bad(
+      'src/features/home/components/C.tsx',
+      "import { db } from '../../../lib/db';",
+      'dataAccess',
+    ),
+    bad('app/index.tsx', "import { staffClient } from '@/lib/data';", 'dataAccess'),
+    bad('src/ui/Card.tsx', "import { db } from '@/lib/db';", 'dataAccess'),
     bad('src/ui/Card.tsx', 'globalThis.fetch("/x");', 'dataAccess'),
     bad('app/index.tsx', "const m = await import('@supabase/supabase-js');", 'dataAccess'),
     bad('src/lib/x.ts', "import { a } from '@ig-skool/web';", 'otherApp'),

@@ -18,13 +18,13 @@ const plugin = {
  * @param {{ root: string, routesDir: string }} options `root` is the app folder
  *   (pass `import.meta.dirname`), `routesDir` the router folder relative to it.
  */
-function app({ root, routesDir }) {
+function app({ root, routesDir, dataModules = [] }) {
   return [
     {
       name: '@ig-skool/app-boundaries',
       files: SOURCE_FILES,
       plugins: { '@ig-skool': plugin },
-      rules: { '@ig-skool/app-boundaries': ['error', { root, routesDir }] },
+      rules: { '@ig-skool/app-boundaries': ['error', { root, routesDir, dataModules }] },
     },
   ];
 }

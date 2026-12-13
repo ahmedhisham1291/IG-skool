@@ -12,7 +12,8 @@ import {
 import { revalidatePath } from 'next/cache';
 import type { z } from 'zod';
 
-import { getClassRoster, type StaffClient } from '@/features/classes';
+import { getClassRoster } from '@/features/classes';
+import type { StaffClient } from '@/lib/data/staff-client';
 import { fail, failureOf, ok, type ActionResult } from '@/lib/results';
 import { callFunction } from '@/lib/supabase/functions';
 import { scopeFields } from '../model/items';

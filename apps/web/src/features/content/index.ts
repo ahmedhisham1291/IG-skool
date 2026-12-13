@@ -21,3 +21,12 @@ export { LessonEditorScreen } from './screens/lesson-editor-screen';
 export { LessonPreviewScreen } from './screens/lesson-preview-screen';
 export { SubjectScreen } from './screens/subject-screen';
 export { SubjectsScreen } from './screens/subjects-screen';
+export { contentGallery } from './screens/gallery';
+// For the video panel's gallery, which shows the lesson editor.
+export { mockLesson } from './model/gallery-mocks';
+export {
+  mockContentChange,
+  mockSaveLesson,
+  mockSignLessonImages,
+  mockUploadLessonImage,
+} from './api/mock-actions';

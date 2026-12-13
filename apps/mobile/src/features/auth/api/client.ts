@@ -2,7 +2,7 @@
 // turned into AppErrors (a DetailedError when we have our own words for it).
 
 import { AppError } from '@ig-skool/shared';
-import { DetailedError } from '@/lib/functions';
+import { DetailedError } from '@/lib/errors';
 import { supabase, type AppSupabaseClient } from '@/lib/supabase';
 import { reasonFromSupabaseCode, sharedCodeFromSupabase } from '../model/errors';
 

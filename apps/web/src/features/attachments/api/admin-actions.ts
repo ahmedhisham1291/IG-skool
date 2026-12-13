@@ -7,7 +7,7 @@ import { attachmentRemoveResponse } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 
-import { staffClient } from '@/features/access';
+import { staffClient } from '@/lib/data/staff-client';
 import { fail, failureOf, ok, type ActionResult } from '@/lib/results';
 import { callFunction } from '@/lib/supabase/functions';
 import { ADMIN_ATTACHMENTS_PATH } from '../model/admin';

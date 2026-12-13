@@ -1,7 +1,6 @@
 // The words for an auth failure: our own for the reasons we know, the shared ones otherwise.
 import { isAppError } from '@ig-skool/shared';
-import { DetailedError } from '@/lib/functions';
-import { userMessage } from '@/lib/errors';
+import { DetailedError, userMessage } from '@/lib/errors';
 import { strings } from '@/strings';
 import { isAuthReason, type AuthReason } from './errors';
 

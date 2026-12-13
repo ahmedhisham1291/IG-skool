@@ -9,7 +9,8 @@ import {
   removeAttachment,
   requestUpload,
 } from '@/features/attachments';
-import { CLASS_ROUTES, ClassNotFound, featureOn } from '@/features/classes';
+import { CLASS_ROUTES, ClassNotFound } from '@/features/classes';
+import { featureOn } from '@/lib/feature-switches';
 import { strings } from '@/strings';
 
 export const metadata: Metadata = { title: strings.attachments.title };

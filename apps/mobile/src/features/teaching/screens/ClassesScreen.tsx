@@ -2,7 +2,8 @@
 import { useRouter } from 'expo-router';
 import { Presentation } from 'lucide-react-native';
 import { View } from 'react-native';
-import { useCurrentName, useFeature } from '@/features/auth';
+import { useCurrentName } from '@/features/auth';
+import { useFeature } from '@/lib/featureSwitches';
 import { formatPercent } from '@/lib/format';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';

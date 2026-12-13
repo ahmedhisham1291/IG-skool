@@ -2,7 +2,7 @@
 // starts a first-step session and sends the user to set a password.
 
 import 'server-only';
-import { ROUTES, SEEN_COOKIE, seenCookieOptions, seenCookieValue } from '@/features/access';
+import { ROUTES, SEEN_COOKIE, seenCookieOptions, seenCookieValue } from '@/lib/access';
 import { env } from '@/lib/env';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { cookies } from 'next/headers';

@@ -6,6 +6,5 @@ export const authKeys = {
   profile: (userId: string) => ['auth', userId, 'profile'] as const,
   secondStep: (userId: string) => ['auth', userId, 'second-step'] as const,
   kidSession: (userId: string) => ['auth', userId, 'kid-session'] as const,
-  switches: (userId: string) => ['auth', userId, 'switches'] as const,
   methods: (userId: string) => ['auth', userId, 'methods'] as const,
 };

@@ -29,6 +29,4 @@ export type Gate =
 export type RoleGroup = 'kid' | 'parent' | 'teacher';
 
 /** What the app keeps of a Supabase session: tokens stay inside the client and the keychain. */
-export interface SessionInfo {
-  userId: string;
-}
+export type { SessionInfo } from '@/lib/session';

@@ -9,7 +9,7 @@ import type {
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { KidFiles } from '@/features/attachments';
-import { useFeature } from '@/features/auth';
+import { useFeature } from '@/lib/featureSwitches';
 import { StyleSheet, View } from 'react-native';
 import { userMessage } from '@/lib/errors';
 import { toViewState, type ViewState } from '@/lib/viewState';

@@ -7,7 +7,7 @@ import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { assessmentRoutes } from '@/features/assessments';
 import { LessonFiles } from '@/features/attachments';
-import { useFeature } from '@/features/auth';
+import { useFeature } from '@/lib/featureSwitches';
 import { strings } from '@/strings';
 import {
   EmptyState,

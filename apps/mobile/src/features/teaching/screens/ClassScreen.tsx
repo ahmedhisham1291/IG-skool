@@ -4,7 +4,7 @@ import { BookOpen, SearchX, Users } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import { ClassFiles, attachmentRoutes } from '@/features/attachments';
-import { useFeature } from '@/features/auth';
+import { useFeature } from '@/lib/featureSwitches';
 import { formatPercent } from '@/lib/format';
 import { idParam } from '@/lib/routeParams';
 import { toViewState, type ViewState } from '@/lib/viewState';

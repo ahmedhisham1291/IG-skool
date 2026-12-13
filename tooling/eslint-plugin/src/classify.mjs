@@ -93,3 +93,15 @@ export function packageName(spec) {
   const parts = spec.split('/');
   return spec.startsWith('@') ? parts.slice(0, 2).join('/') : parts[0];
 }
+
+/**
+ * Modules that hand out data access (a Supabase client, a function caller, a staff client), by
+ * path relative to the app root. A folder marks everything inside it; a file marks itself with or
+ * without its extension. `src/lib/supabase` and `src/lib/data/` are always data access.
+ */
+export const DEFAULT_DATA_MODULES = ['src/lib/supabase', 'src/lib/data'];
+
+export function isDataModulePath(rel, dataModules = DEFAULT_DATA_MODULES) {
+  const bare = stripExt(rel).replace(/\/index$/, '');
+  return dataModules.some((m) => bare === m || bare.startsWith(`${m}/`));
+}

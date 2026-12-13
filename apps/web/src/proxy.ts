@@ -4,7 +4,7 @@
 
 import type { NextRequest } from 'next/server';
 
-import { guardRequest } from '@/features/access';
+import { guardRequest } from '@/lib/access';
 import { env } from '@/lib/env';
 import { buildCsp, createNonce } from '@/lib/security-headers';
 

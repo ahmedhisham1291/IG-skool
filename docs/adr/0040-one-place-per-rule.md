@@ -32,3 +32,5 @@ An architecture review found rules written more than once and checks that nothin
 ## Consequences
 
 A pull request that adds a migration must also commit the new `supabase/schema/public.sql`: from the `schema-snapshot` artifact of its `db` job, or, where artifacts cannot be downloaded, with `gh api repos/<owner>/<repo>/actions/jobs/<job id>/logs | node tooling/schema-snapshot/from-log.mjs` (the job prints the dump, gzipped, in its log). A new exam in the builder shows empty limit fields with the hint that the settings fill them. Deploying with a plain `supabase functions deploy` still works but is not the documented path.
+
+Two pull requests that each add a migration can both be green and still leave `main` with a stale snapshot when the second merges without a rebase. The `db` job on `main` then fails with the same message, and the next pull request commits the new file.

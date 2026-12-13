@@ -6,7 +6,7 @@ import 'server-only';
 import { attachmentSchema, ATTACHMENT_COLUMNS } from '@ig-skool/shared';
 import { z } from 'zod';
 
-import { staffClient } from '@/features/access';
+import { staffClient } from '@/lib/data/staff-client';
 import { fromDbError } from '@/lib/results';
 import { pathText } from '@/lib/utils';
 import {

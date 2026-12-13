@@ -1,19 +1,7 @@
 import { create } from 'zustand';
-import type { SessionInfo } from '../model/types';
 
-interface SessionState {
-  /** False until the stored session has been read at start. */
-  ready: boolean;
-  session: SessionInfo | null;
-  set: (session: SessionInfo | null) => void;
-}
-
-/** The current Supabase session, kept in sync by `useSessionSync`. */
-export const useSessionStore = create<SessionState>((set) => ({
-  ready: false,
-  session: null,
-  set: (session) => set({ session, ready: true }),
-}));
+/** The current Supabase session, kept in sync by `useSessionSync`; it lives in src/lib. */
+export { useSessionStore } from '@/lib/session';
 
 /** Why the app signed a person out by itself, to say on the sign-in screen. */
 export type SignOutNotice = 'kid_replaced';

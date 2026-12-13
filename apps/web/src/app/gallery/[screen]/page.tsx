@@ -1,9 +1,10 @@
 import { notFound } from 'next/navigation';
 
-import { GalleryScreen, isGalleryScreen } from '@/features/gallery';
+import { galleryEntryById } from '@/gallery';
 
 export default async function GalleryScreenPage({ params }: PageProps<'/gallery/[screen]'>) {
   const { screen } = await params;
-  if (!isGalleryScreen(screen)) notFound();
-  return <GalleryScreen id={screen} />;
+  const entry = galleryEntryById(screen);
+  if (!entry) notFound();
+  return entry.render();
 }

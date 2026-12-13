@@ -52,7 +52,7 @@ Imports point one way. A file may import from its own layer or a lower one, neve
 
 Inside a feature the same idea holds: `model` < `api` < `hooks` < `components` < `screens` < `index.ts`. A file inside a feature never imports its own `index.ts` (that makes a cycle).
 
-Data access: `@supabase/*`, `@/lib/supabase*` and the global `fetch` are allowed only in `src/lib/` and in a feature's `api/`. Everything else gets data through hooks.
+Data access: `@supabase/*`, the data-access modules and the global `fetch` are allowed only in `src/lib/` and in a feature's `api/`. Everything else gets data through hooks (the phone) or as props (the web). The data-access modules are `src/lib/supabase*` and everything in `src/lib/data/` in both apps, plus the ones an app names in its ESLint config (`dataModules`: the phone's `src/lib/db.ts` and `src/lib/functions.ts`). A new wrapper that hands out a client goes in `src/lib/data/` (W37).
 
 Apps never import each other, never reach into `packages/shared/src/...` (import `@ig-skool/shared`), and never leave their folder with `../..`.
 
@@ -103,6 +103,12 @@ They run in `pnpm lint`, so the CI `checks` job fails on a violation. Test files
 2. List its states in the feature's `screens/gallery.tsx` as `GalleryEntry` objects (`id`, `title`, `group`, `render`) with mock data only, export the list from the feature's `index.ts`, and add it to `apps/mobile/src/gallery.ts`. Kit components go in `src/ui/gallery/kit.tsx`.
 3. `pnpm --filter @ig-skool/mobile screenshots` exports the app for the web with the gallery on and writes `apps/mobile/.screenshots/png/<id>.png` at 390 by 844 (`-- <id> ...` for some, `--no-export` to reuse the last export). CI uploads them as the `mobile-screenshots` artifact. Look at each picture next to `docs/DESIGN.md`; put the main ones in `docs/screenshots/mobile/`.
 4. `src/__tests__/gallery.test.tsx` renders every entry, so a broken state fails the tests.
+
+### Add a screen to the web gallery
+
+1. List its states in the feature's `screens/gallery.tsx` as entries made with `galleryEntry(id, render)` from `src/ui/gallery/entry.ts`, with mock data in `model/gallery-mocks.ts` and mock server actions in `api/mock-actions.ts` (they call `guardGallery()` from `src/lib/gallery.ts`). Export the list from the feature's `index.ts` and add it to `apps/web/src/gallery.ts`; add the title to `strings.gallery.screens`.
+2. The panel frame (`PanelShell`) and the mock users, `mockSignOut` and `mockDone` come from `@/features/panel`. Kit demos live in `src/ui/gallery/`.
+3. `src/gallery.test.ts` checks that every title in `strings.ts` has exactly one entry; `pnpm --filter @ig-skool/web screenshots` captures them.
 
 ### Remove a feature
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import { getCurrentStaff } from '@/features/access';
+import { getCurrentStaff } from '@/lib/access';
 import {
   PersonNotFound,
   PersonScreen,

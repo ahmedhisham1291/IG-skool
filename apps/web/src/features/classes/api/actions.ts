@@ -16,7 +16,8 @@ import {
   updateClassSchema,
 } from '../model/schemas';
 import type { CreateClassInput, KidMatch, MemberInput, UpdateClassInput } from '../model/types';
-import { ADMIN_ROLES, staffClient } from './client';
+import { staffClient } from '@/lib/data/staff-client';
+import { ADMIN_ROLES } from './client';
 
 function refresh() {
   revalidatePath(CLASS_ROUTES.admin, 'layout');

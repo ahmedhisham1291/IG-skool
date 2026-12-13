@@ -7,7 +7,7 @@
 import { inviteTeacherResponse, resetTwoStepResponse } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
 
-import { staffClient } from '@/features/access';
+import { staffClient } from '@/lib/data/staff-client';
 import { failureOf, fromDbError, ok, type ActionResult } from '@/lib/results';
 import { callFunction } from '@/lib/supabase/functions';
 import { PEOPLE_PATH } from '../model/filters';
