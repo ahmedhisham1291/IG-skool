@@ -85,6 +85,8 @@ export async function join(parts, file, { lufs, truePeak }) {
     '-',
   ]);
   const m = JSON.parse(err.slice(err.lastIndexOf('{'), err.lastIndexOf('}') + 1));
+  // Silence (the dry run's narrator) has no loudness to bring to the target: joined as it is.
+  const silent = !Number.isFinite(Number(m.input_i));
   const measured = `measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
   await run('ffmpeg', [
     '-y',
@@ -92,7 +94,7 @@ export async function join(parts, file, { lufs, truePeak }) {
     'error',
     ...inputs,
     '-filter_complex',
-    `${joined},loudnorm=${target}:${measured},aresample=44100[out]`,
+    silent ? `${joined}[out]` : `${joined},loudnorm=${target}:${measured},aresample=44100[out]`,
     '-map',
     '[out]',
     '-ac',
