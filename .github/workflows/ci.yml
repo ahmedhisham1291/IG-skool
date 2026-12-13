@@ -201,7 +201,12 @@ jobs:
           sed -E '/^\\(un)?restrict /d' "$out/raw.sql" > "$out/public.sql"
           if ! diff -u supabase/schema/public.sql "$out/public.sql" > "$out/schema.diff"; then
             head -n 400 "$out/schema.diff"
-            echo "::error file=supabase/schema/public.sql::The schema snapshot differs from the migrated database. Commit supabase/schema/public.sql from the schema-snapshot artifact of this run."
+            # The new file, also for workspaces that cannot download artifacts:
+            # gh api repos/<owner>/<repo>/actions/jobs/<job id>/logs | node tooling/schema-snapshot/from-log.mjs
+            echo "SCHEMA-SNAPSHOT-BEGIN"
+            gzip -9nc "$out/public.sql" | base64 -w 100
+            echo "SCHEMA-SNAPSHOT-END"
+            echo "::error file=supabase/schema/public.sql::The schema snapshot differs from the migrated database. Commit supabase/schema/public.sql from the schema-snapshot artifact of this run, or run tooling/schema-snapshot/from-log.mjs on this job's log."
             exit 1
           fi
       - name: Upload the schema snapshot
