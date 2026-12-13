@@ -2521,6 +2521,7 @@ export type Database = {
           lesson_id: string;
           updated_at: string;
           watched_pct: number;
+          watched_ranges: unknown;
           watched_s: number;
         };
         SetofOptions: {
