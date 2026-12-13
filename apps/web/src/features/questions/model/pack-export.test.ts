@@ -30,6 +30,7 @@ describe('buildLessonPack', () => {
     title: 'Circles',
     summary: '',
     notes_md: 'Notes',
+    lab_slug: null,
     assessments: [
       {
         kind: 'exam',
@@ -67,10 +68,28 @@ describe('buildLessonPack', () => {
     expect(pack.exam).toMatchObject({ time_limit_s: 900, max_attempts: 1 });
   });
 
-  it('leaves out empty assessments', () => {
-    const empty = buildLessonPack({ title: 'L', summary: '', notes_md: '', assessments: [] });
+  it('leaves out empty assessments and a missing lab', () => {
+    const empty = buildLessonPack({
+      title: 'L',
+      summary: '',
+      notes_md: '',
+      lab_slug: null,
+      assessments: [],
+    });
     expect(empty.quiz).toBeUndefined();
     expect(empty.exam).toBeUndefined();
+    expect(empty.lesson).not.toHaveProperty('lab_slug');
+  });
+
+  it("keeps the lesson's lab", () => {
+    const pack = buildLessonPack({
+      title: 'L',
+      summary: '',
+      notes_md: '',
+      lab_slug: 'y8-1-3-square-cube-roots',
+      assessments: [],
+    });
+    expect(pack.lesson.lab_slug).toBe('y8-1-3-square-cube-roots');
   });
 
   it('names the file after the lesson', () => {

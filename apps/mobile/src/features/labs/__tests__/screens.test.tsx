@@ -128,6 +128,7 @@ describe('LabView', () => {
     await render(<LabView {...p} />);
     expect(screen.getByText(words.missing.title)).toBeTruthy();
     expect(screen.queryByTestId('webview')).toBeNull();
+    expect(screen.queryByTestId('lab-progress')).toBeNull();
   });
 });
 

@@ -45,7 +45,8 @@ function LabHeader({
   title,
   progress,
   onClose,
-}: Pick<LabViewProps, 'progress' | 'onClose'> & { title: string }) {
+  available,
+}: Pick<LabViewProps, 'progress' | 'onClose'> & { title: string; available: boolean }) {
   const value = progress ? words.progress(progress.done, progress.total) : words.notStarted;
   return (
     <View style={styles.bar}>
@@ -54,14 +55,16 @@ function LabHeader({
         <Text variant="heading" numberOfLines={1}>
           {title}
         </Text>
-        <Text
-          variant="caption"
-          tone="textMuted"
-          accessibilityLiveRegion="polite"
-          testID="lab-progress"
-        >
-          {value}
-        </Text>
+        {available ? (
+          <Text
+            variant="caption"
+            tone="textMuted"
+            accessibilityLiveRegion="polite"
+            testID="lab-progress"
+          >
+            {value}
+          </Text>
+        ) : null}
       </View>
       {progress ? (
         <Arc
@@ -81,7 +84,12 @@ export function LabView(props: LabViewProps) {
   const title = (html && labTitle(html)) ?? words.title;
   return (
     <View style={[styles.root, { paddingTop: insets.top }]} testID="lab-screen">
-      <LabHeader title={title} progress={html ? progress : null} onClose={onClose} />
+      <LabHeader
+        title={title}
+        progress={html ? progress : null}
+        onClose={onClose}
+        available={html !== null}
+      />
       <View style={[styles.body, { paddingBottom: insets.bottom }]}>
         {html === null ? (
           <View style={styles.state}>

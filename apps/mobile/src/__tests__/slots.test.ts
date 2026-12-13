@@ -1,5 +1,5 @@
-// ADR 0043: the attachments feature is shown in other features' screens only through the slots,
-// so removing it means deleting its folder, its route and its line in src/slots.ts.
+// ADR 0043: attachments and labs are shown in other features' screens only through the slots,
+// so removing one means deleting its folder, its route and its line in src/slots.ts.
 import '@/slots';
 import { hasSlot, slotShows } from '@/ui';
 
@@ -34,20 +34,11 @@ describe('slots', () => {
     expect(slotShows('lessonLab', { slug: 'y8-not-bundled' })).toBe(false);
   });
 
-  it('keep the other features free of imports of attachments', () => {
+  it.each(['attachments', 'labs'])('keep the other features free of imports of %s', (feature) => {
     const importers = readdirSync(features)
-      .filter((name) => name !== 'attachments')
+      .filter((name) => name !== feature)
       .flatMap((name) => sourceFiles(path.join(features, name)))
-      .filter((file) => readFileSync(file, 'utf8').includes("from '@/features/attachments'"))
-      .map((file) => path.relative(features, file));
-    expect(importers).toEqual([]);
-  });
-
-  it('keep the other features free of imports of labs', () => {
-    const importers = readdirSync(features)
-      .filter((name) => name !== 'labs')
-      .flatMap((name) => sourceFiles(path.join(features, name)))
-      .filter((file) => readFileSync(file, 'utf8').includes("from '@/features/labs'"))
+      .filter((file) => readFileSync(file, 'utf8').includes(`from '@/features/${feature}'`))
       .map((file) => path.relative(features, file));
     expect(importers).toEqual([]);
   });

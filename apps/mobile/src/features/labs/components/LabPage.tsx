@@ -67,7 +67,6 @@ export function LabPage({ html, title, onProgress, onLoaded, onFailed }: LabPage
       dataDetectorTypes="none"
       cacheEnabled={false}
       incognito
-      textZoom={100}
       accessibilityLabel={title}
       style={styles.web}
       containerStyle={styles.web}

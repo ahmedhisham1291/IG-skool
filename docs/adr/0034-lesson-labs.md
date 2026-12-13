@@ -34,7 +34,11 @@ nonce-based policy with no inline script.
   `fetch(` or `import`. `packages/shared/src/labs/content.test.ts` also parses every
   `content/**/pack.json` with `parseLessonPack` and checks that every lab is in `LAB_SLUGS`.
 - **Phone.** A Lab tab on the lesson screen, only when the lesson's slug is in the app's registry,
-  opens `/kid/lab/<slug>` full screen. The WebView gets the page as an HTML string (no file, no
+  opens `/kid/lab/<slug>` full screen. The tab is filled through the `lessonLab` slot (ADR 0043):
+  the labs fill's `shows` answers whether the app carries the slug, so `learn` never imports
+  `labs`, and removing labs means deleting its folder, its route and its line in `src/slots.ts`.
+  The WebView keeps the system text size (no fixed `textZoom`), as every screen respects the
+  device font size. The WebView gets the page as an HTML string (no file, no
   URL), with a `<meta>` Content-Security-Policy inserted first in its head: `default-src 'none';
   script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri
   'none'; form-action 'none'`. File access, DOM storage, windows, link previews, cookies and the
