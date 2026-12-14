@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-labelledby="t">
+  <title id="t">A window made of a rectangle 80 cm wide and 100 cm tall, with a semicircle of diameter 80 cm, radius 40 cm, on top. The line where the two parts meet is dashed. Area: 80 times 100 plus half of pi times 40 squared.</title>
+  <rect width="480" height="300" fill="#FFFFFF"/>
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <path d="M 160 120 A 80 80 0 0 1 320 120 L 320 270 L 160 270 Z" fill="#E8F1FA" stroke="#0F2542" stroke-width="2.5"/>
+    <line x1="160" y1="120" x2="320" y2="120" stroke="#51607A" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <line x1="240" y1="120" x2="240" y2="40" stroke="#8A6A24" stroke-width="2"/>
+    <text x="256" y="86" font-size="15" fill="#8A6A24" text-anchor="start">40 cm</text>
+    <text x="240" y="290" font-size="16" fill="#0F2542">80 cm</text>
+    <text x="334" y="200" font-size="16" fill="#0F2542" text-anchor="start">100 cm</text>
+    <text x="240" y="200" font-size="15" fill="#51607A">rectangle</text>
+    <text x="150" y="76" font-size="15" fill="#51607A" text-anchor="end">semicircle</text>
+    <g text-anchor="start" font-size="15" fill="#0F2542">
+      <text x="20" y="160">80 × 100</text>
+      <text x="20" y="184">+ ½ × π × 40<tspan dy="-6" font-size="10">2</tspan></text>
+    </g>
+  </g>
+</svg>

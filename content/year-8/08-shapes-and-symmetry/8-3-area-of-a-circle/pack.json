@@ -1,0 +1,703 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "The area of a circle",
+    "summary": "Recap the circumference of a circle, see why the area of a circle is pi times the radius squared, find areas from the radius or diameter, work backwards to the radius, and find areas and perimeters of semicircles, quarter circles and shapes made of parts.",
+    "notes_md": "## Getting started\n\nSalma's family bakes a round tray of basbousa for a party.\nThe tray is $36$ cm across. How much paper does she need to cover\nthe bottom of the tray? How long is the ribbon that goes once round\nits edge? The ribbon is the circumference, which you met in lesson 8.2.\nThe paper is the area, which is new in this lesson.\n\nWarm up first.\n\n1. A circle has radius $4$ cm. What is its diameter?\n2. A circle has diameter $10$ cm. Work out its circumference\n   in terms of $\\pi$.\n3. Work out $6^2$ and $2.5^2$.\n\n**Answers**\n\n1. $8$ cm\n2. $10\\pi$ cm\n3. $36$ and $6.25$\n\n## Key words\n\n- **Radius** ($r$) — the distance from the centre to the edge of a circle.\n- **Diameter** ($d$) — a straight line across the circle through the centre.\n  It is two radii long: $d = 2r$.\n- **Circumference** ($C$) — the distance all the way round a circle.\n- **$\\pi$** (pi) — the number you get when you divide any circle's\n  circumference by its diameter. It is about $3.14159$.\n- **Area** — the amount of flat space inside a shape, measured in\n  square units such as cm$^2$ or m$^2$.\n- **Semicircle** — half of a circle, cut along a diameter.\n- **Quarter circle** — a quarter of a circle, cut along two radii\n  at right angles.\n- **Perimeter** — the total distance round the edge of a shape.\n- **In terms of $\\pi$** — an exact answer that keeps $\\pi$ as a letter,\n  such as $49\\pi$.\n\n## The idea\n\n### 1. Circumference: a quick recap\n\nThe circumference is a little more than three diameters long.\n\n$$C = \\pi d \\quad \\text{or} \\quad C = 2\\pi r$$\n\n![A circle with its centre marked. A radius r goes from the centre to the edge, and a diameter d goes across through the centre. The edge is labelled circumference, C equals pi d equals 2 pi r.](diagrams/circle-parts.png)\n\nBoth formulas give the same answer, because $d = 2r$.\nA circle of radius $5$ cm has $C = 2 \\times \\pi \\times 5 = 10\\pi$ cm,\nwhich is about $31.4$ cm.\n\n### 2. About three squares of side r\n\nDraw a square of side $r$ on the radius. Its area is $r^2$.\nThe circle covers more than $3$ of these squares,\nbut fewer than $4$. In fact it covers exactly $\\pi$ of them,\nabout $3.14$.\n\n![A circle of radius r inside a square of side 2r, which is made of four small squares of side r. The circle covers a little more than three of the four small squares.](diagrams/r-squares.png)\n\n### 3. Where the area formula comes from\n\nCut a circle into equal slices, like a cake. Lay the slices in a row,\npointing up and down in turn. The row looks like a rectangle with\nbumpy edges. The more slices you cut, the straighter the edges get.\n\n![A circle cut into 12 equal slices, and the same 12 slices laid in a row, pointing up and down in turn. The row is close to a rectangle of height r and width pi r, half the circumference.](diagrams/sectors-rectangle.png)\n\n- The **height** of the rectangle is one slice long: the radius $r$.\n- The **width** is half the curved edge of the circle:\n  half of $2\\pi r$, which is $\\pi r$.\n- Area of the rectangle $= \\pi r \\times r = \\pi r^2$.\n\nSo the area of a circle is\n\n$$A = \\pi r^2$$\n\nSquare the radius first, then multiply by $\\pi$.\n\n### 4. Using the radius or the diameter\n\nThe formula needs the **radius**. If you are given the\ndiameter, halve it first.\n\n- Diameter $14$ cm, so $r = 7$ cm and $A = \\pi \\times 7^2 = 49\\pi$ cm$^2$.\n- Double the radius and the area is $2^2 = 4$ times as big:\n  a circle of radius $14$ cm has area $196\\pi$ cm$^2$, and $196 = 4 \\times 49$.\n\n**Exact or rounded?** $49\\pi$ cm$^2$ is exact: it is called the answer\n**in terms of $\\pi$**. Use the $\\pi$ key on your calculator for a decimal:\n$49\\pi = 153.938...$, so $153.9$ cm$^2$ to $1$ decimal place.\nKeep the full number on your calculator and round only at the end.\n\n### 5. Working backwards\n\nTo find the radius from the area, undo the formula step by step.\n\n$$A = \\pi r^2 \\quad \\Rightarrow \\quad r^2 = \\frac{A}{\\pi} \\quad \\Rightarrow \\quad r = \\sqrt{\\frac{A}{\\pi}}$$\n\nTo find the radius from the circumference, divide by $2\\pi$:\n$r = \\frac{C}{2\\pi}$. To find the diameter, divide by $\\pi$: $d = \\frac{C}{\\pi}$.\n\n### 6. Semicircles and quarter circles\n\nA semicircle is half a circle, so its area is $\\frac{1}{2}\\pi r^2$.\nA quarter circle has area $\\frac{1}{4}\\pi r^2$.\n\nThe **perimeter** goes all the way round, so it has two parts:\n\n- the curved arc: half (or a quarter) of $2\\pi r$;\n- the straight edges: one diameter for a semicircle,\n  two radii for a quarter circle.\n\n![Left: a semicircle of diameter 12 cm. Its perimeter is the curved arc plus the straight diameter. Right: a quarter circle of radius 8 cm. Its perimeter is the curved arc plus two straight radii.](diagrams/semicircle-quarter.png)\n\n### 7. Shapes made of parts\n\nSplit a shape into parts you know: rectangles, triangles,\ncircles and parts of circles.\n\n- **Add** the areas of the parts that join together.\n- **Subtract** the area of a part that is cut out.\n- For a perimeter, go round the outside edge only.\n  An edge where two parts meet is inside the shape, so leave it out.\n\n![A window made of a rectangle 80 cm wide and 100 cm tall, with a semicircle of diameter 80 cm on top. The line where the two parts meet is dashed.](diagrams/compound-window.png)\n\n## Worked examples\n\n### Example 1\n\n**Question:** A round coaster has radius $7$ cm. Find its area\n(a) in terms of $\\pi$ (b) correct to $1$ decimal place.\n\n**Method:** $A = \\pi r^2 = \\pi \\times 7^2 = 49\\pi$.\nOn a calculator, $49 \\times \\pi = 153.938...$\n\n**Answer:** (a) $49\\pi$ cm$^2$ (b) $153.9$ cm$^2$\n\n### Example 2\n\n**Question:** A round mirror has diameter $18$ cm.\nFind its area correct to $1$ decimal place.\n\n**Method:** Halve the diameter: $r = 18 \\div 2 = 9$ cm.\n$A = \\pi \\times 9^2 = 81\\pi = 254.469...$\n\n**Answer:** $254.5$ cm$^2$\n\n### Example 3\n\n**Question:** A circle has area $200$ cm$^2$.\nFind its radius correct to $2$ decimal places.\n\n**Method:** $r^2 = 200 \\div \\pi = 63.661...$\nThen $r = \\sqrt{63.661...} = 7.978...$\nCheck: $\\pi \\times 7.98^2 \\approx 200$.\n\n**Answer:** $r = 7.98$ cm\n\n### Example 4\n\n**Question:** A round flower bed in a park in Mansoura has\ncircumference $40$ m. Find (a) its radius (b) its area.\nGive each answer correct to $1$ decimal place.\n\n**Method:**\n\n- (a) $C = 2\\pi r$, so $r = 40 \\div (2\\pi) = 6.366...$ m.\n- (b) Use the full value of $r$ from the calculator:\n  $A = \\pi \\times 6.366...^2 = 127.32...$ m$^2$.\n\n**Answer:** (a) $6.4$ m (b) $127.3$ m$^2$\n\n### Example 5\n\n**Question:** A semicircle has diameter $12$ cm. Find\n(a) its area in terms of $\\pi$ (b) its perimeter\ncorrect to $1$ decimal place.\n\n**Method:** $r = 6$ cm.\n\n- (a) $A = \\frac{1}{2} \\times \\pi \\times 6^2 = \\frac{1}{2} \\times 36\\pi = 18\\pi$.\n- (b) Arc $= \\frac{1}{2} \\times 2\\pi \\times 6 = 6\\pi = 18.849...$ cm.\n  Add the straight diameter: $18.849... + 12 = 30.849...$ cm.\n\n**Answer:** (a) $18\\pi$ cm$^2$ (b) $30.8$ cm\n\n### Example 6\n\n**Question:** A quarter circle has radius $8$ cm. Find its area and\nits perimeter, each correct to $1$ decimal place.\n\n**Method:**\n\n- Area $= \\frac{1}{4} \\times \\pi \\times 8^2 = 16\\pi = 50.265...$ cm$^2$.\n- Arc $= \\frac{1}{4} \\times 2\\pi \\times 8 = 4\\pi = 12.566...$ cm.\n- Perimeter $=$ arc $+$ two radii $= 12.566... + 16 = 28.566...$ cm.\n\n**Answer:** Area $50.3$ cm$^2$, perimeter $28.6$ cm\n\n### Example 7\n\n**Question:** A school window in Alexandria is a rectangle $80$ cm wide\nand $100$ cm tall, with a semicircle on top. Find the area of the glass\nto the nearest cm$^2$.\n\n**Method:** Rectangle: $80 \\times 100 = 8000$ cm$^2$.\nThe semicircle has diameter $80$ cm, so $r = 40$ cm.\nSemicircle: $\\frac{1}{2} \\times \\pi \\times 40^2 = 800\\pi = 2513.27...$ cm$^2$.\nTotal: $8000 + 2513.27... = 10\\,513.27...$ cm$^2$.\n\n**Answer:** $10\\,513$ cm$^2$\n\n## Common mistakes\n\n1. **Using the diameter in $\\pi r^2$.** For a circle of diameter $10$ cm,\n   $\\pi \\times 10^2 = 100\\pi$ is four times too big.\n   Halve first: $r = 5$, so $A = 25\\pi$ cm$^2$.\n2. **Squaring $\\pi r$ instead of $r$.** $\\pi r^2$ means $\\pi \\times r \\times r$.\n   Only the radius is squared.\n3. **Mixing up the formulas.** $2\\pi r$ is a length (the circumference),\n   in cm. $\\pi r^2$ is an area, in cm$^2$.\n4. **Leaving out the straight edges.** The perimeter of a semicircle is\n   the arc **plus** the diameter. A quarter circle adds two radii.\n5. **Rounding too early.** Keep the full calculator value until the\n   last step, or the final answer can come out wrong.\n\n## Check yourself\n\n1. Find the area of a circle of radius $3$ cm in terms of $\\pi$.\n2. Find the area of a circle of diameter $20$ m, correct to\n   $1$ decimal place.\n3. A semicircle has radius $5$ cm. Find its perimeter\n   in terms of $\\pi$.\n\n**Answers**\n\n1. $9\\pi$ cm$^2$\n2. $r = 10$, so $A = 100\\pi = 314.2$ m$^2$\n3. $5\\pi + 10$ cm (the arc $5\\pi$ plus the diameter $10$)\n\n## Summary\n\n- Circumference: $C = \\pi d = 2\\pi r$.\n- Area: $A = \\pi r^2$. Cut a circle into thin slices and they make a\n  rectangle of width $\\pi r$ and height $r$.\n- Halve the diameter to get the radius before you use $\\pi r^2$.\n- Answers can be exact, in terms of $\\pi$, or rounded. Round only at the end.\n- Work backwards: $r = \\sqrt{A \\div \\pi}$, $r = C \\div 2\\pi$.\n- Semicircle area $\\frac{1}{2}\\pi r^2$; quarter circle area $\\frac{1}{4}\\pi r^2$.\n- A perimeter includes the straight edges as well as the arc.\n- For a shape made of parts, add or subtract the areas of the parts.\n"
+  },
+  "questions": [
+    {
+      "ref": "q01-circumference-radius",
+      "type": "numeric",
+      "stem_md": "A circle has radius $6$ cm. Work out its circumference. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 37.7,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = 2\\pi r = 2 \\times \\pi \\times 6 = 12\\pi = 37.699...$ cm, so $37.7$ cm. If you got $113.1$, you worked out the area $\\pi r^2$ instead of the circumference.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "circumference"]
+    },
+    {
+      "ref": "q02-circumference-in-pi",
+      "type": "exact",
+      "stem_md": "A circle has diameter $15$ cm. Write its circumference in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["15pi"],
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d = \\pi \\times 15 = 15\\pi$ cm. Using $2\\pi d$ gives $30\\pi$, which is twice too big: $2\\pi$ goes with the radius, not the diameter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "circumference", "in terms of pi"]
+    },
+    {
+      "ref": "q03-which-formula",
+      "type": "mcq",
+      "stem_md": "Which formula gives the area $A$ of a circle with radius $r$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$A = 2\\pi r$"
+        },
+        {
+          "id": "b",
+          "text_md": "$A = \\pi r^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$A = \\pi d$"
+        },
+        {
+          "id": "d",
+          "text_md": "$A = 2\\pi r^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The slices of a circle make a rectangle $\\pi r$ wide and $r$ tall, so $A = \\pi r \\times r = \\pi r^2$. $2\\pi r$ is the circumference, a length. $\\pi d$ is also the circumference. $2\\pi r^2$ is twice the area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "formula"]
+    },
+    {
+      "ref": "q04-area-in-pi",
+      "type": "exact",
+      "stem_md": "A circle has radius $9$ cm. Write its area in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["81pi"],
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$A = \\pi r^2 = \\pi \\times 9^2 = 81\\pi$ cm$^2$. $18\\pi$ is $\\pi \\times 9 \\times 2$: the radius was doubled, not squared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "in terms of pi"]
+    },
+    {
+      "ref": "q05-area-decimal-radius",
+      "type": "numeric",
+      "stem_md": "A round rug has radius $4.5$ m. Work out its area. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 63.6,
+        "decimal_places": 1,
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "$A = \\pi \\times 4.5^2 = \\pi \\times 20.25 = 63.617...$ m$^2$, so $63.6$ m$^2$. Squaring first matters: $(\\pi \\times 4.5)^2$ gives about $199.9$, which is far too big.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "area"]
+    },
+    {
+      "ref": "q06-area-from-diameter",
+      "type": "numeric",
+      "stem_md": "A round table top has diameter $22$ cm. Work out its area. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 380.1,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Halve the diameter: $r = 11$ cm. $A = \\pi \\times 11^2 = 121\\pi = 380.132...$ cm$^2$, so $380.1$ cm$^2$. Using $22$ as the radius gives $1520.5$, four times too big.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "area", "diameter"]
+    },
+    {
+      "ref": "q07-slices-width",
+      "type": "mcq",
+      "stem_md": "A circle of radius $r$ is cut into many thin slices. The slices are laid in a row, pointing up and down in turn, to make a shape close to a rectangle of height $r$. How wide is the rectangle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$r$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2r$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\pi r$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2\\pi r$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Half the slices point up and half point down, so each long side of the rectangle uses half of the curved edge. Half of $2\\pi r$ is $\\pi r$. The whole circumference $2\\pi r$ is shared between the top and the bottom, so it is twice too wide.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "area", "derivation"]
+    },
+    {
+      "ref": "q08-semicircle-area-in-pi",
+      "type": "exact",
+      "stem_md": "A semicircle has radius $6$ cm. Write its area in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["18pi"],
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "A whole circle of radius $6$ cm has area $\\pi \\times 6^2 = 36\\pi$. Half of it is $18\\pi$ cm$^2$. $36\\pi$ is the whole circle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "semicircle", "in terms of pi"]
+    },
+    {
+      "ref": "q09-quarter-area",
+      "type": "numeric",
+      "stem_md": "A quarter circle has radius $10$ cm. Work out its area. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 78.5,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Whole circle: $\\pi \\times 10^2 = 100\\pi$. A quarter: $25\\pi = 78.539...$ cm$^2$, so $78.5$ cm$^2$. $157.1$ is half a circle, not a quarter.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "quarter circle", "area"]
+    },
+    {
+      "ref": "q10-radius-from-circumference",
+      "type": "numeric",
+      "stem_md": "A circle has circumference $45$ cm. Work out its radius. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 7.2,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = 2\\pi r$, so $r = C \\div 2\\pi = 45 \\div (2 \\times \\pi) = 7.161...$ cm, so $7.2$ cm. Dividing by $\\pi$ only gives the diameter, $14.3$ cm.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "circumference", "multi-step"]
+    },
+    {
+      "ref": "q11-area-with-units",
+      "type": "mcq",
+      "stem_md": "A circle has radius $3$ cm. Which is its area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6\\pi$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9\\pi$ cm$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9\\pi$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$36\\pi$ cm$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$A = \\pi r^2 = \\pi \\times 3^2 = 9\\pi$, and an area is in square units: $9\\pi$ cm$^2$. $6\\pi$ cm$^2$ is $2\\pi r$, the circumference with the wrong unit. $9\\pi$ cm has the wrong unit. $36\\pi$ cm$^2$ uses the diameter $6$ as the radius.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "units"]
+    },
+    {
+      "ref": "q12-semicircle-perimeter",
+      "type": "numeric",
+      "stem_md": "A semicircle has diameter $20$ cm. Work out its perimeter. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 51.4,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Arc: half of $\\pi d = \\frac{1}{2} \\times \\pi \\times 20 = 10\\pi = 31.415...$ cm. Add the straight diameter: $31.415... + 20 = 51.415...$, so $51.4$ cm. $31.4$ cm is the arc alone, without the straight edge.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "semicircle", "perimeter", "multi-step"]
+    },
+    {
+      "ref": "q13-area-diameter-in-pi",
+      "type": "exact",
+      "stem_md": "A circle has diameter $16$ m. Write its area in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["64pi"],
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "$r = 16 \\div 2 = 8$ m. $A = \\pi \\times 8^2 = 64\\pi$ m$^2$. $256\\pi$ uses the diameter as the radius.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "diameter", "in terms of pi"]
+    },
+    {
+      "ref": "e01-wheel-circumference",
+      "type": "numeric",
+      "stem_md": "A bicycle wheel has diameter $64$ cm. Work out its circumference. Give your answer correct to the nearest centimetre.",
+      "answer_key": {
+        "value": 201,
+        "decimal_places": 0,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d = \\pi \\times 64 = 201.06...$ cm, so $201$ cm. Using $2\\pi \\times 64$ gives $402$ cm: $2\\pi$ goes with the radius.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "circumference", "context"]
+    },
+    {
+      "ref": "e02-area-mm-in-pi",
+      "type": "exact",
+      "stem_md": "A circle has radius $12$ mm. Write its area in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["144pi"],
+        "units": ["mm^2", "mm2"]
+      },
+      "solution_md": "$A = \\pi \\times 12^2 = 144\\pi$ mm$^2$. $24\\pi$ is the circumference.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "in terms of pi"]
+    },
+    {
+      "ref": "e03-area-decimal",
+      "type": "numeric",
+      "stem_md": "A circle has radius $3.2$ cm. Work out its area. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 32.2,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$A = \\pi \\times 3.2^2 = \\pi \\times 10.24 = 32.169...$ cm$^2$, so $32.2$ cm$^2$. $20.1$ is $2\\pi \\times 3.2$, the circumference.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "area"]
+    },
+    {
+      "ref": "e04-plate-area",
+      "type": "numeric",
+      "stem_md": "A round plate has diameter $26$ cm. Work out its area. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 530.9,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$r = 26 \\div 2 = 13$ cm. $A = \\pi \\times 13^2 = 169\\pi = 530.929...$ cm$^2$, so $530.9$ cm$^2$. Using $26$ as the radius gives $2123.7$, four times too big.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "area", "diameter", "context"]
+    },
+    {
+      "ref": "e05-quarter-in-pi",
+      "type": "exact",
+      "stem_md": "A quarter circle has radius $12$ cm. Write its area in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["36pi"],
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Whole circle: $\\pi \\times 12^2 = 144\\pi$. A quarter of it: $144\\pi \\div 4 = 36\\pi$ cm$^2$. $72\\pi$ is a semicircle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "quarter circle", "in terms of pi"]
+    },
+    {
+      "ref": "e06-radius-from-area-pi",
+      "type": "numeric",
+      "stem_md": "A circle has area $49\\pi$ cm$^2$. What is its radius in cm?",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$\\pi r^2 = 49\\pi$, so $r^2 = 49$ and $r = \\sqrt{49} = 7$ cm. $49$ is $r^2$, not $r$; $24.5$ halves instead of taking the square root.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "inverse", "area"]
+    },
+    {
+      "ref": "e07-circumference-in-pi",
+      "type": "exact",
+      "stem_md": "A circle has radius $13$ cm. Write its circumference in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["26pi"],
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = 2\\pi r = 2 \\times \\pi \\times 13 = 26\\pi$ cm. $169\\pi$ is the area, $\\pi r^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "circumference", "in terms of pi"]
+    },
+    {
+      "ref": "e08-semicircle-perimeter-formula",
+      "type": "mcq",
+      "stem_md": "A semicircle has radius $r$. Which expression gives its perimeter?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\pi r$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\pi r + r$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\pi r + 2r$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2\\pi r + 2r$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The arc is half of $2\\pi r$, which is $\\pi r$. The straight edge is a diameter, $2r$. Perimeter $= \\pi r + 2r$. $\\pi r$ alone leaves out the straight edge, $\\pi r + r$ adds only one radius, and $2\\pi r + 2r$ uses the whole circumference.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "semicircle", "perimeter", "reasoning"]
+    },
+    {
+      "ref": "e09-rug-radius",
+      "type": "numeric",
+      "stem_md": "A round rug has area $5$ m$^2$. Work out its radius. Give your answer correct to $2$ decimal places.",
+      "answer_key": {
+        "value": 1.26,
+        "decimal_places": 2,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$r^2 = 5 \\div \\pi = 1.5915...$, so $r = \\sqrt{1.5915...} = 1.2615...$ m, which is $1.26$ m. Check: $\\pi \\times 1.26^2 \\approx 4.99$. Forgetting the square root gives $1.59$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "area", "multi-step", "context"]
+    },
+    {
+      "ref": "e10-table-area-from-circumference",
+      "type": "numeric",
+      "stem_md": "The edge of a round table top is $3.3$ m long. Work out the area of the table top. Give your answer correct to $2$ decimal places.",
+      "answer_key": {
+        "value": 0.87,
+        "decimal_places": 2,
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "The edge is the circumference. $r = 3.3 \\div (2\\pi) = 0.5252...$ m. Keep the full value: $A = \\pi \\times 0.5252...^2 = 0.8666...$ m$^2$, so $0.87$ m$^2$. Rounding $r$ to $0.53$ first gives $0.88$, which is wrong.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "area", "circumference", "multi-step", "context"]
+    },
+    {
+      "ref": "e11-semicircle-perimeter-radius",
+      "type": "numeric",
+      "stem_md": "A semicircle has radius $9$ cm. Work out its perimeter. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 46.3,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Arc: $\\frac{1}{2} \\times 2\\pi \\times 9 = 9\\pi = 28.274...$ cm. Straight edge: the diameter, $18$ cm. Perimeter $= 28.274... + 18 = 46.274...$, so $46.3$ cm. $37.3$ adds only one radius.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "semicircle", "perimeter", "multi-step"]
+    },
+    {
+      "ref": "e12-quarter-perimeter",
+      "type": "numeric",
+      "stem_md": "A quarter circle has radius $15$ cm. Work out its perimeter. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 53.6,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Arc: $\\frac{1}{4} \\times 2\\pi \\times 15 = 7.5\\pi = 23.561...$ cm. Add two radii: $23.561... + 30 = 53.561...$, so $53.6$ cm. $23.6$ is the arc alone.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "quarter circle", "perimeter", "multi-step"]
+    },
+    {
+      "ref": "e13-mistake-diameter",
+      "type": "mcq",
+      "stem_md": "Karim works out the area of a circle with diameter $10$ cm. He writes $\\pi \\times 10^2 = 100\\pi$ cm$^2$. What is the correct area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$25\\pi$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$50\\pi$ cm$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$10\\pi$ cm$^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$100\\pi$ cm$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Karim used the diameter as the radius. The radius is $10 \\div 2 = 5$ cm, so $A = \\pi \\times 5^2 = 25\\pi$ cm$^2$. His answer is four times too big. $10\\pi$ is the circumference, and $50\\pi$ halves $100\\pi$ instead of halving the diameter first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "area", "diameter"]
+    },
+    {
+      "ref": "e14-card-left-over",
+      "type": "numeric",
+      "stem_md": "A circle of radius $5$ cm is cut out of a square of card with sides $10$ cm. Work out the area of card that is left. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 21.5,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Square: $10 \\times 10 = 100$ cm$^2$. Circle: $\\pi \\times 5^2 = 25\\pi = 78.539...$ cm$^2$. Left: $100 - 78.539... = 21.460...$, so $21.5$ cm$^2$. $178.5$ adds the circle instead of taking it away.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "compound shapes", "area", "multi-step"]
+    },
+    {
+      "ref": "e15-double-radius",
+      "type": "numeric",
+      "stem_md": "Circle A has radius $3$ cm. Circle B has radius $6$ cm. How many times bigger is the area of circle B than the area of circle A?",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "Area of A: $\\pi \\times 3^2 = 9\\pi$. Area of B: $\\pi \\times 6^2 = 36\\pi$. $36\\pi \\div 9\\pi = 4$. Doubling the radius doubles the circumference, but the area is multiplied by $2^2 = 4$, so $2$ is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area"]
+    },
+    {
+      "ref": "e16-window-area",
+      "type": "numeric",
+      "stem_md": "A window is a rectangle $90$ cm wide and $120$ cm tall, with a semicircle of diameter $90$ cm on top. Work out the area of the window. Give your answer correct to the nearest cm$^2$.",
+      "answer_key": {
+        "value": 13981,
+        "decimal_places": 0,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Rectangle: $90 \\times 120 = 10\\,800$ cm$^2$. Semicircle: $r = 45$, so $\\frac{1}{2} \\times \\pi \\times 45^2 = 1012.5\\pi = 3180.86...$ cm$^2$. Total: $10\\,800 + 3180.86... = 13\\,980.86...$, so $13\\,981$ cm$^2$. Using a whole circle gives $17\\,162$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "compound shapes", "area", "problem solving", "context"]
+    },
+    {
+      "ref": "e17-pizza-compare",
+      "type": "numeric",
+      "stem_md": "A pizza shop in Giza sells one large round pizza of diameter $30$ cm, or two small round pizzas of diameter $20$ cm each. How many cm$^2$ more pizza is there in the large one than in the two small ones together? Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 78.5,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Large: $r = 15$, area $= 225\\pi$. Small: $r = 10$, area $= 100\\pi$ each, so $200\\pi$ for two. Difference: $225\\pi - 200\\pi = 25\\pi = 78.539...$, so $78.5$ cm$^2$. Comparing one small pizza gives $392.7$, which answers a different question.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "problem solving", "area", "multi-step", "context"]
+    },
+    {
+      "ref": "e18-track-perimeter",
+      "type": "numeric",
+      "stem_md": "A running track has two straight sides, each $80$ m long, and two semicircular ends, each with diameter $50$ m. Work out the distance once round the track. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 317.1,
+        "decimal_places": 1,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "The two semicircles make one whole circle of diameter $50$ m: $\\pi \\times 50 = 157.07...$ m. Add the straight sides: $157.07... + 160 = 317.07...$, so $317.1$ m. The diameters are not part of the track: they are inside the shape. Adding them gives $417.1$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "compound shapes", "perimeter", "problem solving", "context"]
+    },
+    {
+      "ref": "s01-area-quarter-units",
+      "type": "exact",
+      "stem_md": "A circle has radius $2.5$ m. Write its area in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["6.25pi", "25/4 pi", "25pi/4"],
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "$A = \\pi \\times 2.5^2 = 6.25\\pi$ m$^2$. $2.5^2 = 6.25$, not $5$: squaring is not doubling.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "in terms of pi"]
+    },
+    {
+      "ref": "s02-circumference-metres",
+      "type": "numeric",
+      "stem_md": "A round pond has radius $0.8$ m. Work out its circumference. Give your answer correct to $2$ decimal places.",
+      "answer_key": {
+        "value": 5.03,
+        "decimal_places": 2,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$C = 2\\pi r = 2 \\times \\pi \\times 0.8 = 1.6\\pi = 5.026...$ m, so $5.03$ m. $2.01$ is $\\pi r^2$, the area.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "circumference", "context"]
+    },
+    {
+      "ref": "s03-radius-from-circumference",
+      "type": "numeric",
+      "stem_md": "A circle has circumference $100$ cm. Work out its radius. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 15.9,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$r = C \\div 2\\pi = 100 \\div (2 \\times \\pi) = 15.915...$, so $15.9$ cm. $31.8$ is the diameter, $100 \\div \\pi$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "circumference"]
+    },
+    {
+      "ref": "s04-semicircle-area",
+      "type": "numeric",
+      "stem_md": "A semicircle has diameter $7$ cm. Work out its area. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 19.2,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$r = 3.5$ cm. Whole circle: $\\pi \\times 3.5^2 = 12.25\\pi$. Half: $6.125\\pi = 19.242...$, so $19.2$ cm$^2$. $77.0$ uses $7$ as the radius.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "semicircle", "area", "multi-step"]
+    },
+    {
+      "ref": "s05-diameter-from-area",
+      "type": "numeric",
+      "stem_md": "A circle has area $300$ cm$^2$. Work out its diameter. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 19.5,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$r^2 = 300 \\div \\pi = 95.49...$, so $r = 9.772...$ cm. The diameter is $2r = 19.544...$, so $19.5$ cm. $9.8$ is the radius.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "area", "multi-step"]
+    },
+    {
+      "ref": "s06-square-minus-quarter",
+      "type": "numeric",
+      "stem_md": "A square has sides $12$ cm. A quarter circle of radius $12$ cm is drawn inside it, with its centre at one corner of the square. Work out the area of the square that is outside the quarter circle. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 30.9,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Square: $12 \\times 12 = 144$ cm$^2$. Quarter circle: $\\frac{1}{4} \\times \\pi \\times 12^2 = 36\\pi = 113.097...$ cm$^2$. Outside: $144 - 113.097... = 30.902...$, so $30.9$ cm$^2$. Taking away a whole circle gives a negative answer, which cannot be an area.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "compound shapes", "area", "problem solving"]
+    }
+  ],
+  "quiz": {
+    "title": "The area of a circle: practice",
+    "questions": [
+      {
+        "ref": "q01-circumference-radius"
+      },
+      {
+        "ref": "q02-circumference-in-pi"
+      },
+      {
+        "ref": "q03-which-formula"
+      },
+      {
+        "ref": "q04-area-in-pi"
+      },
+      {
+        "ref": "q05-area-decimal-radius"
+      },
+      {
+        "ref": "q06-area-from-diameter"
+      },
+      {
+        "ref": "q07-slices-width"
+      },
+      {
+        "ref": "q08-semicircle-area-in-pi"
+      },
+      {
+        "ref": "q09-quarter-area"
+      },
+      {
+        "ref": "q10-radius-from-circumference"
+      },
+      {
+        "ref": "q11-area-with-units"
+      },
+      {
+        "ref": "q12-semicircle-perimeter"
+      },
+      {
+        "ref": "q13-area-diameter-in-pi"
+      }
+    ]
+  },
+  "exam": {
+    "title": "The area of a circle: exam",
+    "time_limit_s": 1800,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "e01-wheel-circumference"
+      },
+      {
+        "ref": "e02-area-mm-in-pi"
+      },
+      {
+        "ref": "e03-area-decimal"
+      },
+      {
+        "ref": "e04-plate-area"
+      },
+      {
+        "ref": "e05-quarter-in-pi"
+      },
+      {
+        "ref": "e06-radius-from-area-pi"
+      },
+      {
+        "ref": "e07-circumference-in-pi"
+      },
+      {
+        "ref": "e08-semicircle-perimeter-formula"
+      },
+      {
+        "ref": "e09-rug-radius"
+      },
+      {
+        "ref": "e10-table-area-from-circumference"
+      },
+      {
+        "ref": "e11-semicircle-perimeter-radius"
+      },
+      {
+        "ref": "e12-quarter-perimeter"
+      },
+      {
+        "ref": "e13-mistake-diameter"
+      },
+      {
+        "ref": "e14-card-left-over"
+      },
+      {
+        "ref": "e15-double-radius"
+      },
+      {
+        "ref": "e16-window-area"
+      },
+      {
+        "ref": "e17-pizza-compare"
+      },
+      {
+        "ref": "e18-track-perimeter"
+      }
+    ]
+  }
+}
