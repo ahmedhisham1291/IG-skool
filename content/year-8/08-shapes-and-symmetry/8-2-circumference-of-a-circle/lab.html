@@ -1,0 +1,1953 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>The circumference of a circle lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2 {
+        font-family: var(--font);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      #reset {
+        flex: none;
+      }
+      .brand small {
+        display: block;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 640px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn.text {
+        border-color: transparent;
+        background: transparent;
+        color: var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .stage-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .handle {
+        cursor: grab;
+        outline: none;
+      }
+      .handle:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .handle .hit {
+        fill: transparent;
+      }
+      .reference {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .refs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+        gap: 8px;
+      }
+      .ref {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        min-height: 44px;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .ref b {
+        display: block;
+        font-family: var(--font);
+        font-weight: 500;
+        font-size: 16px;
+      }
+      .ref span {
+        color: var(--sky-deep);
+      }
+      .work {
+        font-size: 15px;
+        line-height: 24px;
+        background: var(--paper);
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin: 12px 0 0;
+      }
+      .stepper .sbtn {
+        flex: none;
+      }
+      .stepper input[type='range'] {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .ans-input {
+        width: 100%;
+        min-height: 48px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        font-family: var(--font);
+        font-size: 20px;
+        color: var(--ink);
+        background: var(--surface);
+      }
+      .hintline {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .deck h2 {
+        margin-top: 0;
+      }
+      .field {
+        margin: 14px 0;
+      }
+      .field label,
+      .field .flabel {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .field output {
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        background: transparent;
+        -webkit-appearance: none;
+        appearance: none;
+        touch-action: pan-y;
+      }
+      input[type='range']::-webkit-slider-runnable-track {
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+      }
+      input[type='range']::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 28px;
+        height: 28px;
+        margin-top: -12px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      input[type='range']::-moz-range-track {
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+      }
+      input[type='range']::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pick {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 17px;
+      }
+      .pick[aria-pressed='true'] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .actions .btn {
+        flex: 1 1 auto;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      @media (min-width: 760px) {
+        .metrics {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .metric .k {
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .progress {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        font-size: 15px;
+      }
+      .picker {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .picker button {
+        min-height: 44px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 16px;
+        position: relative;
+      }
+      .picker button[aria-current='true'] {
+        border: 2px solid var(--ink);
+      }
+      .picker button.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .prompt {
+        font-size: 17px;
+        line-height: 26px;
+        margin-bottom: 8px;
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .stepper .flabel {
+        flex: 1 1 auto;
+        font-size: 15px;
+      }
+      .stepper .sbtn {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 22px;
+        line-height: 1;
+      }
+      .stepper output {
+        min-width: 44px;
+        text-align: center;
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+      }
+      .choices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .choices .pick {
+        border-radius: 14px;
+        font-size: 20px;
+        min-height: 52px;
+      }
+      .slot {
+        display: inline-block;
+        min-width: 1.4em;
+        padding: 0 4px;
+        line-height: 1.25;
+        border: 1.5px dashed var(--brass);
+        border-radius: 6px;
+        color: var(--brass-deep);
+      }
+      .msg {
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin-top: 12px;
+        font-size: 15px;
+      }
+      .msg.ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .msg.no {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .msg.hint {
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .note {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">The circumference of a circle<small>Year 8, lesson 8.2</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the circle and the steps">
+          Reset
+        </button>
+      </div>
+    </header>
+    <main>
+      <h1>Measure round a circle</h1>
+      <p class="intro">
+        Drag the centre to move the circle and drag the brass handle to change its size. Roll the
+        circle along a line to see how far round it is, then use the formula C = πd.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-parts" data-tab="parts" aria-selected="true">
+          <span class="n">Step 1</span>Parts
+        </button>
+        <button class="tab" role="tab" id="tab-roll" data-tab="roll" aria-selected="false">
+          <span class="n">Step 2</span>Roll
+        </button>
+        <button class="tab" role="tab" id="tab-formula" data-tab="formula" aria-selected="false">
+          <span class="n">Step 3</span>Formula
+        </button>
+        <button class="tab" role="tab" id="tab-shapes" data-tab="shapes" aria-selected="false">
+          <span class="n">Step 4</span>Shapes
+        </button>
+        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing stage">
+          <div class="stage-head">
+            <span id="stage-title">Parts of a circle</span>
+            <span id="stage-side"></span>
+          </div>
+          <svg
+            class="stage-svg"
+            id="stage"
+            viewBox="0 0 400 300"
+            role="group"
+            aria-label="Drawing of the circle on a centimetre grid"
+          ></svg>
+          <p class="hintline" id="instruction"></p>
+        </section>
+
+        <section class="card deck" aria-label="Controls">
+          <div class="field" id="size-field">
+            <label for="radius">Radius r <output id="radius-out">2.0 cm</output></label>
+            <div class="stepper">
+              <button type="button" class="sbtn" id="rdown" aria-label="Decrease radius">−</button>
+              <input
+                type="range"
+                id="radius"
+                min="1"
+                max="3"
+                step="0.1"
+                value="2"
+                aria-label="Radius in centimetres"
+              />
+              <button type="button" class="sbtn" id="rup" aria-label="Increase radius">+</button>
+            </div>
+          </div>
+
+          <!-- Step 1 -->
+          <div data-panel="parts">
+            <h2>The parts of a circle</h2>
+            <p>Choose a part to light it up on the stage.</p>
+            <div class="chips" id="part-chips" role="group" aria-label="Choose a part"></div>
+            <p class="work" id="partInfo" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 2 -->
+          <div data-panel="roll" hidden>
+            <h2>Roll the circle</h2>
+            <p>
+              Roll the circle along the line for one full turn. The line it covers is as long as the
+              circumference. The ticks are one diameter apart.
+            </p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="roll">Roll the circle</button>
+              <button type="button" class="btn" id="unroll">Back to start</button>
+            </div>
+            <p class="work" id="rollNote" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 3 -->
+          <div data-panel="formula" hidden>
+            <h2>The formula</h2>
+            <p>
+              For every circle the circumference is π times the diameter. As the diameter is two
+              radii, it is also 2π times the radius.
+            </p>
+            <p class="work" id="formulaWork" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 4 -->
+          <div data-panel="shapes" hidden>
+            <h2>Semicircles and quarter circles</h2>
+            <p>The perimeter is the curved arc plus the straight edges.</p>
+            <div class="chips" id="shape-chips" role="group" aria-label="Choose a shape"></div>
+            <p class="work" id="shapeWork" aria-live="polite"></p>
+          </div>
+
+          <!-- Practice -->
+          <div data-panel="practice" hidden>
+            <h2>Guided practice</h2>
+            <div class="progress">
+              <svg id="arc" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"></svg>
+              <span id="done-count">0 of 6 done</span>
+            </div>
+            <div class="picker" id="picker" role="group" aria-label="Choose a challenge"></div>
+            <p class="prompt" id="prompt"></p>
+            <div id="answer"></div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn text" id="next">Next</button>
+            </div>
+            <div class="msg hint" id="hint-box" hidden></div>
+            <div class="msg" id="feedback" role="status" aria-live="polite" hidden></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="metrics" id="metrics" aria-label="Live measurements">
+        <div class="metric" id="m-r">
+          <div class="k">Radius r</div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+        <div class="metric" id="m-d">
+          <div class="k">Diameter d</div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+        <div class="metric" id="m-c">
+          <div class="k">Circumference C</div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+        <div class="metric" id="m-x">
+          <div class="k"></div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+      </section>
+
+      <section class="reference" aria-label="Words and formulas">
+        <h2>Words and formulas</h2>
+        <div class="refs" id="refs"></div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var NS = 'http://www.w3.org/2000/svg';
+        var K = 34; // pixels of the stage for one centimetre
+        var OX = 200; // the origin of the grid, in stage pixels
+        var OY = 150;
+        var R_MIN = 1;
+        var R_MAX = 3;
+        var KR = 17; // pixels for one centimetre on the rolling step
+        var ROLL_X0 = 24;
+        var ROLL_Y = 262;
+        var ROLL_MS = 4000;
+        var PI_TEXT = 'π';
+        var reduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        var PARTS = {
+          centre: {
+            label: 'Centre',
+            info: 'The centre O is the fixed point in the middle. Every point on the circle is the same distance from it.',
+          },
+          radius: {
+            label: 'Radius',
+            info: 'A radius goes from the centre to the circle. Every radius of this circle is the same length, r.',
+          },
+          diameter: {
+            label: 'Diameter',
+            info: 'A diameter goes right across the circle through the centre. It is two radii: d = 2r.',
+          },
+          chord: {
+            label: 'Chord',
+            info: 'A chord is a straight line joining two points on the circle. A diameter is the longest chord.',
+          },
+          arc: {
+            label: 'Arc',
+            info: 'An arc is a curved part of the circumference, between two points on the circle.',
+          },
+          circumference: {
+            label: 'Circumference',
+            info: 'The circumference is the distance all the way round the circle: its perimeter.',
+          },
+        };
+        var PART_KEYS = ['centre', 'radius', 'diameter', 'chord', 'arc', 'circumference'];
+        var SHAPES = { full: 'Whole circle', semi: 'Semicircle', quarter: 'Quarter circle' };
+
+        var DEFAULTS = {
+          tab: 'parts',
+          r: 2,
+          cx: 0,
+          cy: 0,
+          angle: -40,
+          part: 'radius',
+          roll: 0,
+          shape: 'semi',
+        };
+        var state = copy(DEFAULTS);
+        var rolling = null;
+
+        // ---------- helpers ----------
+        function copy(o) {
+          var c = {};
+          Object.keys(o).forEach(function (k) {
+            c[k] = o[k];
+          });
+          return c;
+        }
+        function $(id) {
+          return document.getElementById(id);
+        }
+        function clear(node) {
+          while (node.firstChild) node.removeChild(node.firstChild);
+        }
+        function el(tag, cls, kids) {
+          var e = document.createElement(tag);
+          if (cls) e.className = cls;
+          (kids || []).forEach(function (k) {
+            e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k);
+          });
+          return e;
+        }
+        function svg(tag, attrs, parent) {
+          var e = document.createElementNS(NS, tag);
+          Object.keys(attrs).forEach(function (k) {
+            e.setAttribute(k, String(attrs[k]));
+          });
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+        function label(text, x, y, opts, parent) {
+          var o = opts || {};
+          var t = svg(
+            'text',
+            {
+              x: x,
+              y: y,
+              'font-family': 'Inter, sans-serif',
+              'font-size': o.size || 14,
+              fill: o.color || '#0F2542',
+              'text-anchor': o.anchor || 'middle',
+              'paint-order': 'stroke',
+              stroke: '#ffffff',
+              'stroke-width': 4,
+              'stroke-linejoin': 'round',
+            },
+            parent,
+          );
+          t.textContent = text;
+          return t;
+        }
+        function round(v, dp) {
+          var f = Math.pow(10, dp);
+          return Math.round(v * f + 1e-9) / f;
+        }
+        function fix1(v) {
+          return round(v, 1).toFixed(1);
+        }
+        // A number without a trailing zero: 4, 4.5, 1.25.
+        function plain(v) {
+          return String(round(v, 2));
+        }
+        function times(k) {
+          return (k === 1 ? '' : plain(k)) + PI_TEXT;
+        }
+        function clampR(r) {
+          return Math.min(R_MAX, Math.max(R_MIN, round(r, 1)));
+        }
+        function px(xcm) {
+          return OX + xcm * K;
+        }
+        function py(ycm) {
+          return OY - ycm * K;
+        }
+        function polar(r, deg) {
+          var a = (deg * Math.PI) / 180;
+          return { x: px(state.cx) + r * K * Math.cos(a), y: py(state.cy) + r * K * Math.sin(a) };
+        }
+        function arcD(r, a1, a2) {
+          var p1 = polar(r, a1);
+          var p2 = polar(r, a2);
+          var large = Math.abs(a2 - a1) > 180 ? 1 : 0;
+          return (
+            'M' +
+            p1.x.toFixed(2) +
+            ' ' +
+            p1.y.toFixed(2) +
+            ' A' +
+            r * K +
+            ' ' +
+            r * K +
+            ' 0 ' +
+            large +
+            ' ' +
+            (a2 > a1 ? 1 : 0) +
+            ' ' +
+            p2.x.toFixed(2) +
+            ' ' +
+            p2.y.toFixed(2)
+          );
+        }
+        function keepInside() {
+          var mx = 200 / K - state.r;
+          var my = 150 / K - state.r;
+          state.cx = Math.max(-mx, Math.min(mx, state.cx));
+          state.cy = Math.max(-my, Math.min(my, state.cy));
+        }
+        function setR(r) {
+          var next = clampR(r);
+          if (next === state.r) return;
+          state.r = next;
+          keepInside();
+          stopRoll();
+          state.roll = 0;
+          render();
+        }
+
+        // ---------- the grid ----------
+        function drawGrid(g, step, ax, ay) {
+          for (var x = ax % step; x <= 400; x += step)
+            svg(
+              'line',
+              {
+                x1: x,
+                y1: 0,
+                x2: x,
+                y2: 300,
+                stroke: '#DCE2EA',
+                'stroke-width': x === ax ? 1.5 : 0.75,
+              },
+              g,
+            );
+          for (var y = ay % step; y <= 300; y += step)
+            svg(
+              'line',
+              {
+                x1: 0,
+                y1: y,
+                x2: 400,
+                y2: y,
+                stroke: '#DCE2EA',
+                'stroke-width': y === ay ? 1.5 : 0.75,
+              },
+              g,
+            );
+        }
+
+        // ---------- handles ----------
+        function handle(g, x, y, kind, name) {
+          var h = svg(
+            'g',
+            {
+              class: 'handle',
+              tabindex: 0,
+              role: 'slider',
+              'aria-label': name,
+              'data-drag': kind,
+            },
+            g,
+          );
+          if (kind === 'radius') {
+            h.setAttribute('aria-valuemin', R_MIN);
+            h.setAttribute('aria-valuemax', R_MAX);
+            h.setAttribute('aria-valuenow', state.r);
+            h.setAttribute('aria-valuetext', 'radius ' + fix1(state.r) + ' centimetres');
+          } else {
+            h.setAttribute('aria-valuetext', 'centre at ' + state.cx + ', ' + state.cy);
+          }
+          svg('circle', { class: 'hit', cx: x, cy: y, r: 28 }, h);
+          svg(
+            'circle',
+            {
+              class: 'ring',
+              cx: x,
+              cy: y,
+              r: kind === 'radius' ? 10 : 8,
+              fill: kind === 'radius' ? '#C9A35B' : '#FFFFFF',
+              stroke: '#0F2542',
+              'stroke-width': 2,
+            },
+            h,
+          );
+          return h;
+        }
+
+        // ---------- stage views ----------
+        function drawCircleParts(g, highlight, opts) {
+          var o = opts || {};
+          var c = { x: px(state.cx), y: py(state.cy) };
+          var R = state.r * K;
+          var a = state.angle;
+          var faint = function (part) {
+            return highlight && highlight !== part;
+          };
+          var colour = function (part, base) {
+            return highlight === part ? '#C9A35B' : faint(part) ? '#B5BFCC' : base;
+          };
+          var width = function (part, base) {
+            return highlight === part ? 4 : base;
+          };
+          svg(
+            'circle',
+            {
+              cx: c.x,
+              cy: c.y,
+              r: R,
+              fill: 'none',
+              stroke: colour('circumference', '#0F2542'),
+              'stroke-width': width('circumference', 2),
+            },
+            g,
+          );
+          if (o.chord !== false) {
+            var b1 = polar(state.r, 35);
+            var b2 = polar(state.r, 145);
+            svg(
+              'line',
+              {
+                x1: b1.x,
+                y1: b1.y,
+                x2: b2.x,
+                y2: b2.y,
+                stroke: colour('chord', '#0E7A5B'),
+                'stroke-width': width('chord', 2),
+              },
+              g,
+            );
+            svg(
+              'path',
+              {
+                d: arcD(state.r, 195, 250),
+                fill: 'none',
+                stroke: colour('arc', '#8A6A24'),
+                'stroke-width': highlight === 'arc' ? 6 : 3,
+                'stroke-linecap': 'round',
+              },
+              g,
+            );
+          }
+          var end = polar(state.r, a);
+          var back = polar(state.r, a + 180);
+          svg(
+            'line',
+            {
+              x1: back.x,
+              y1: back.y,
+              x2: c.x,
+              y2: c.y,
+              stroke: colour('diameter', '#0F2542'),
+              'stroke-width': width('diameter', 2),
+              'stroke-dasharray': highlight === 'diameter' ? 'none' : '6 5',
+            },
+            g,
+          );
+          svg(
+            'line',
+            {
+              x1: c.x,
+              y1: c.y,
+              x2: end.x,
+              y2: end.y,
+              stroke:
+                highlight === 'radius' || highlight === 'diameter'
+                  ? '#C9A35B'
+                  : faint('radius')
+                    ? '#B5BFCC'
+                    : '#1C6FB7',
+              'stroke-width': highlight === 'radius' || highlight === 'diameter' ? 4 : 2.5,
+            },
+            g,
+          );
+          svg(
+            'circle',
+            {
+              cx: c.x,
+              cy: c.y,
+              r: highlight === 'centre' ? 6 : 4,
+              fill: highlight === 'centre' ? '#C9A35B' : '#0F2542',
+            },
+            g,
+          );
+          label('O', c.x - 12, c.y + 18, { color: '#0F2542' }, g);
+          if (highlight) {
+            var at = {
+              centre: { x: c.x + 14, y: c.y + 18, anchor: 'start' },
+              radius: midpointLabel(c, end),
+              diameter: midpointLabel(c, back),
+              chord: midChord(),
+              arc: outside(222),
+              circumference: outside(330),
+            }[highlight];
+            label(
+              PARTS[highlight].label.toLowerCase(),
+              at.x,
+              at.y,
+              { color: '#8A6A24', anchor: at.anchor || 'middle', size: 15 },
+              g,
+            );
+          }
+        }
+        function midpointLabel(c, p) {
+          var mx = (c.x + p.x) / 2;
+          var my = (c.y + p.y) / 2;
+          var dx = p.y - c.y;
+          var dy = c.x - p.x;
+          var len = Math.hypot(dx, dy) || 1;
+          return { x: mx + (dx / len) * 16, y: my + (dy / len) * 16 + 5 };
+        }
+        function midChord() {
+          var b1 = polar(state.r, 35);
+          var b2 = polar(state.r, 145);
+          return { x: (b1.x + b2.x) / 2, y: b1.y - 8 };
+        }
+        function outside(deg) {
+          var p = polar(state.r + 0.9, deg);
+          return { x: Math.max(40, Math.min(360, p.x)), y: Math.max(16, Math.min(292, p.y + 5)) };
+        }
+
+        function viewParts(g, highlight) {
+          drawCircleParts(g, highlight);
+          handle(g, px(state.cx), py(state.cy), 'centre', 'Centre O: drag to move the circle');
+          var end = polar(state.r, state.angle);
+          handle(g, end.x, end.y, 'radius', 'Radius handle');
+        }
+
+        function viewFormula(g) {
+          drawCircleParts(g, null, { chord: false });
+          var c = { x: px(state.cx), y: py(state.cy) };
+          svg(
+            'circle',
+            {
+              cx: c.x,
+              cy: c.y,
+              r: state.r * K,
+              fill: 'none',
+              stroke: '#C9A35B',
+              'stroke-width': 4,
+            },
+            g,
+          );
+          var end = polar(state.r, state.angle);
+          var back = polar(state.r, state.angle + 180);
+          var lr = midpointLabel(c, end);
+          var ld = midpointLabel(back, c);
+          label('r', lr.x, lr.y, { color: '#1C6FB7', size: 16 }, g);
+          label('d = ' + fix1(2 * state.r), ld.x, ld.y, { size: 14 }, g);
+          var lc = outside(300);
+          label('C = ' + fix1(2 * Math.PI * state.r) + ' cm', lc.x, lc.y, { color: '#8A6A24' }, g);
+          handle(g, c.x, c.y, 'centre', 'Centre O: drag to move the circle');
+          handle(g, end.x, end.y, 'radius', 'Radius handle');
+        }
+
+        function viewShapes(g) {
+          var c = { x: px(state.cx), y: py(state.cy) };
+          var R = state.r * K;
+          var right = { x: c.x + R, y: c.y };
+          var straight = '#1C6FB7';
+          if (state.shape === 'full') {
+            svg(
+              'circle',
+              { cx: c.x, cy: c.y, r: R, fill: 'none', stroke: '#C9A35B', 'stroke-width': 4 },
+              g,
+            );
+            svg(
+              'line',
+              {
+                x1: c.x,
+                y1: c.y,
+                x2: right.x,
+                y2: right.y,
+                stroke: '#51607A',
+                'stroke-width': 1.5,
+                'stroke-dasharray': '5 4',
+              },
+              g,
+            );
+          } else if (state.shape === 'semi') {
+            svg(
+              'path',
+              { d: arcD(state.r, 180, 360), fill: 'none', stroke: '#C9A35B', 'stroke-width': 4 },
+              g,
+            );
+            svg(
+              'line',
+              {
+                x1: c.x - R,
+                y1: c.y,
+                x2: right.x,
+                y2: right.y,
+                stroke: straight,
+                'stroke-width': 3,
+              },
+              g,
+            );
+            label('d', c.x, c.y + 20, { color: straight, size: 15 }, g);
+          } else {
+            svg(
+              'path',
+              { d: arcD(state.r, 270, 360), fill: 'none', stroke: '#C9A35B', 'stroke-width': 4 },
+              g,
+            );
+            svg(
+              'path',
+              {
+                d:
+                  'M' +
+                  c.x +
+                  ' ' +
+                  (c.y - R) +
+                  ' L' +
+                  c.x +
+                  ' ' +
+                  c.y +
+                  ' L' +
+                  right.x +
+                  ' ' +
+                  right.y,
+                fill: 'none',
+                stroke: straight,
+                'stroke-width': 3,
+              },
+              g,
+            );
+            label('r', c.x + R / 2, c.y + 20, { color: straight, size: 15 }, g);
+            label('r', c.x - 12, c.y - R / 2 + 5, { color: straight, size: 15 }, g);
+          }
+          var top = polar(state.r + 0.8, state.shape === 'quarter' ? 315 : 270);
+          label('arc', top.x, Math.max(16, top.y), { color: '#8A6A24', size: 15 }, g);
+          svg('circle', { cx: c.x, cy: c.y, r: 3.5, fill: '#0F2542' }, g);
+          handle(g, c.x, c.y, 'centre', 'Centre O: drag to move the shape');
+          handle(g, right.x, right.y, 'radius', 'Radius handle');
+        }
+
+        function viewRoll(g) {
+          var R = state.r * KR;
+          var D = 2 * R;
+          var theta = 2 * Math.PI * state.roll;
+          var cx = ROLL_X0 + R * theta;
+          var cy = ROLL_Y - R;
+          svg(
+            'line',
+            { x1: 4, y1: ROLL_Y, x2: 396, y2: ROLL_Y, stroke: '#51607A', 'stroke-width': 1.5 },
+            g,
+          );
+          for (var n = 0; n <= 3; n += 1) {
+            var tx = ROLL_X0 + n * D;
+            svg(
+              'line',
+              {
+                x1: tx,
+                y1: ROLL_Y + 4,
+                x2: tx,
+                y2: ROLL_Y + 14,
+                stroke: '#1C6FB7',
+                'stroke-width': 1.5,
+              },
+              g,
+            );
+            if (n > 0) label(n + 'd', tx, ROLL_Y + 30, { color: '#1C6FB7', size: 13 }, g);
+          }
+          // The part of the edge that has touched the line lies along it, in brass.
+          if (theta > 0)
+            svg(
+              'line',
+              {
+                x1: ROLL_X0,
+                y1: ROLL_Y,
+                x2: cx,
+                y2: ROLL_Y,
+                stroke: '#C9A35B',
+                'stroke-width': 5,
+                'stroke-linecap': 'round',
+              },
+              g,
+            );
+          svg(
+            'circle',
+            { cx: cx, cy: cy, r: R, fill: 'none', stroke: '#DCE2EA', 'stroke-width': 2 },
+            g,
+          );
+          // The edge still to roll: from the marked point round to the bottom.
+          if (state.roll < 1) {
+            var a0 = Math.PI / 2 + theta;
+            var a1 = Math.PI / 2 + 2 * Math.PI;
+            var p0 = { x: cx + R * Math.cos(a0), y: cy + R * Math.sin(a0) };
+            var p1 = { x: cx + R * Math.cos(a1 - 0.0001), y: cy + R * Math.sin(a1 - 0.0001) };
+            svg(
+              'path',
+              {
+                d:
+                  'M' +
+                  p0.x.toFixed(2) +
+                  ' ' +
+                  p0.y.toFixed(2) +
+                  ' A' +
+                  R +
+                  ' ' +
+                  R +
+                  ' 0 ' +
+                  (a1 - a0 > Math.PI ? 1 : 0) +
+                  ' 1 ' +
+                  p1.x.toFixed(2) +
+                  ' ' +
+                  p1.y.toFixed(2),
+                fill: 'none',
+                stroke: '#C9A35B',
+                'stroke-width': 4,
+              },
+              g,
+            );
+          }
+          var spoke = {
+            x: cx + R * Math.cos(Math.PI / 2 + theta),
+            y: cy + R * Math.sin(Math.PI / 2 + theta),
+          };
+          svg(
+            'line',
+            { x1: cx, y1: cy, x2: spoke.x, y2: spoke.y, stroke: '#0F2542', 'stroke-width': 1.5 },
+            g,
+          );
+          svg('circle', { cx: spoke.x, cy: spoke.y, r: 5, fill: '#0F2542' }, g);
+          svg('circle', { cx: cx, cy: cy, r: 3, fill: '#0F2542' }, g);
+          label(
+            (state.roll >= 1 ? 'C = ' : '') + fix1(state.r * theta) + ' cm',
+            Math.max(40, Math.min(360, cx)),
+            ROLL_Y - D - 12,
+            { color: '#8A6A24' },
+            g,
+          );
+          if (state.roll === 0) {
+            var h = { x: cx + R, y: cy };
+            handle(g, h.x, h.y, 'radius', 'Radius handle');
+          }
+        }
+
+        function viewPractice(g) {
+          var ch = CH[ps.i];
+          if (ch.setup) ch.setup();
+          if (ch.view === 'semi') {
+            state.shape = 'semi';
+            viewShapes(g);
+            Array.prototype.forEach.call(g.querySelectorAll('.handle'), function (h) {
+              h.parentNode.removeChild(h);
+            });
+            var c = { x: px(state.cx), y: py(state.cy) };
+            label('4 cm', c.x, c.y + 38, { size: 14 }, g);
+          } else if (ch.view === 'part') {
+            drawCircleParts(g, null, { chord: false });
+            var b1 = polar(state.r, 35);
+            var b2 = polar(state.r, 145);
+            svg(
+              'line',
+              { x1: b1.x, y1: b1.y, x2: b2.x, y2: b2.y, stroke: '#C9A35B', 'stroke-width': 5 },
+              g,
+            );
+          } else if (ch.view === 'circ') {
+            drawCircleParts(g, null, { chord: false });
+            var lc = outside(300);
+            label('C = 15.7 cm', lc.x, lc.y, { color: '#8A6A24' }, g);
+          } else if (ch.view === 'fixed') {
+            drawCircleParts(g, null, { chord: false });
+            var end = polar(state.r, state.angle);
+            var lr = midpointLabel({ x: px(state.cx), y: py(state.cy) }, end);
+            label('3 cm', lr.x, lr.y, { color: '#1C6FB7' }, g);
+          } else {
+            viewParts(g, null);
+          }
+        }
+
+        // ---------- dragging ----------
+        var drag = null;
+        function stagePoint(e) {
+          var s = $('stage');
+          var rect = s.getBoundingClientRect();
+          return {
+            x: ((e.clientX - rect.left) / rect.width) * 400,
+            y: ((e.clientY - rect.top) / rect.height) * 300,
+          };
+        }
+        $('stage').addEventListener('pointerdown', function (e) {
+          var h = e.target.closest ? e.target.closest('.handle') : null;
+          if (!h) return;
+          drag = h.getAttribute('data-drag');
+          try {
+            $('stage').setPointerCapture(e.pointerId);
+          } catch (err) {
+            drag = drag || null;
+          }
+          e.preventDefault();
+        });
+        $('stage').addEventListener('pointermove', function (e) {
+          if (!drag) return;
+          var p = stagePoint(e);
+          if (drag === 'centre') {
+            state.cx = Math.round(((p.x - OX) / K) * 2) / 2;
+            state.cy = Math.round(((OY - p.y) / K) * 2) / 2;
+            keepInside();
+            render();
+          } else {
+            var ox = px(state.cx);
+            var oy = py(state.cy);
+            var dist = Math.hypot(p.x - ox, p.y - oy) / K;
+            if (state.tab === 'parts' || state.tab === 'formula' || state.tab === 'practice')
+              state.angle = Math.round((Math.atan2(p.y - oy, p.x - ox) * 180) / Math.PI);
+            if (state.tab === 'roll') dist = Math.abs(p.x - ROLL_X0) / KR;
+            var next = clampR(dist);
+            if (next !== state.r) {
+              state.r = next;
+              keepInside();
+              state.roll = 0;
+            }
+            render();
+          }
+        });
+        function endDrag(e) {
+          if (!drag) return;
+          drag = null;
+          try {
+            $('stage').releasePointerCapture(e.pointerId);
+          } catch (err) {
+            drag = null;
+          }
+          render();
+        }
+        $('stage').addEventListener('pointerup', endDrag);
+        $('stage').addEventListener('pointercancel', endDrag);
+        $('stage').addEventListener('keydown', function (e) {
+          var h = e.target.closest ? e.target.closest('.handle') : null;
+          if (!h) return;
+          var kind = h.getAttribute('data-drag');
+          var dx = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0;
+          var dy = { ArrowDown: -1, ArrowUp: 1 }[e.key] || 0;
+          if (!dx && !dy) return;
+          e.preventDefault();
+          if (kind === 'radius') setR(state.r + 0.1 * (dx || dy));
+          else {
+            state.cx += dx * 0.5;
+            state.cy += dy * 0.5;
+            keepInside();
+            render();
+          }
+          var again = $('stage').querySelector('[data-drag="' + kind + '"]');
+          if (again) again.focus();
+        });
+
+        // ---------- rolling ----------
+        function stopRoll() {
+          if (rolling) cancelAnimationFrame(rolling.id);
+          rolling = null;
+        }
+        function startRoll() {
+          if (state.roll >= 1) state.roll = 0;
+          if (reduced) {
+            state.roll = 1;
+            render();
+            return;
+          }
+          var from = state.roll;
+          var t0 = performance.now();
+          rolling = { id: 0 };
+          var tick = function (now) {
+            state.roll = Math.min(1, from + (now - t0) / ROLL_MS);
+            if (state.roll >= 1) rolling = null;
+            else rolling.id = requestAnimationFrame(tick);
+            render();
+          };
+          rolling.id = requestAnimationFrame(tick);
+          render();
+        }
+        $('roll').addEventListener('click', function () {
+          if (rolling) {
+            stopRoll();
+            render();
+          } else startRoll();
+        });
+        $('unroll').addEventListener('click', function () {
+          stopRoll();
+          state.roll = 0;
+          render();
+        });
+
+        // ---------- controls ----------
+        $('radius').addEventListener('input', function () {
+          setR(Number($('radius').value));
+        });
+        $('rdown').addEventListener('click', function () {
+          setR(state.r - 0.1);
+        });
+        $('rup').addEventListener('click', function () {
+          setR(state.r + 0.1);
+        });
+        $('reset').addEventListener('click', function () {
+          stopRoll();
+          var tab = state.tab;
+          state = copy(DEFAULTS);
+          state.tab = tab;
+          ps.fb = null;
+          ps.hint = false;
+          if (tab === 'practice') prepare();
+          render();
+        });
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () {
+            goTab(t.dataset.tab);
+          });
+          t.addEventListener('keydown', function (e) {
+            var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            if (!step) return;
+            var next = tabs[(i + step + tabs.length) % tabs.length];
+            goTab(next.dataset.tab);
+            next.focus();
+          });
+        });
+        function goTab(tab) {
+          stopRoll();
+          if (tab === 'roll') {
+            state.roll = 0;
+          }
+          state.tab = tab;
+          if (tab === 'practice') prepare();
+          render();
+        }
+        PART_KEYS.forEach(function (key) {
+          var b = el('button', 'pick', [PARTS[key].label]);
+          b.type = 'button';
+          b.dataset.value = key;
+          b.addEventListener('click', function () {
+            state.part = key;
+            render();
+          });
+          $('part-chips').appendChild(b);
+        });
+        Object.keys(SHAPES).forEach(function (key) {
+          var b = el('button', 'pick', [SHAPES[key]]);
+          b.type = 'button';
+          b.dataset.value = key;
+          b.addEventListener('click', function () {
+            state.shape = key;
+            render();
+          });
+          $('shape-chips').appendChild(b);
+        });
+
+        // ---------- words and formulas ----------
+        var REFS = [
+          ['Centre', 'O', 'parts', 'centre'],
+          ['Radius', 'r', 'parts', 'radius'],
+          ['Diameter', 'd = 2r', 'parts', 'diameter'],
+          ['Chord', 'joins two points', 'parts', 'chord'],
+          ['Arc', 'part of the edge', 'parts', 'arc'],
+          ['Circumference', 'C = πd = 2πr', 'formula', null],
+          ['Pi', 'π = C ÷ d ≈ 3.14', 'roll', null],
+          ['Semicircle', 'perimeter ½πd + d', 'shapes', 'semi'],
+          ['Quarter circle', 'perimeter ½πr + 2r', 'shapes', 'quarter'],
+        ];
+        REFS.forEach(function (ref) {
+          var b = el('button', 'ref', [el('b', '', [ref[0]]), el('span', '', [ref[1]])]);
+          b.type = 'button';
+          b.setAttribute('aria-label', ref[0] + ': ' + ref[1] + '. Show it on the stage');
+          b.addEventListener('click', function () {
+            if (ref[2] === 'parts') state.part = ref[3];
+            if (ref[2] === 'shapes') state.shape = ref[3];
+            goTab(ref[2]);
+            $('stage').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+          });
+          $('refs').appendChild(b);
+        });
+
+        // ---------- practice ----------
+        var TOTAL = 6;
+        var ps = { i: 0, done: {}, choice: null, hint: false, fb: null };
+        function num(text) {
+          var t = String(text)
+            .replace(/−/g, '-')
+            .replace(/cm|centimetres|centimeters/gi, '')
+            .replace(/\s+/g, '');
+          if (!/^-?\d*\.?\d+$/.test(t)) return null;
+          return Number(t);
+        }
+        var CH = [
+          {
+            kind: 'drag',
+            prompt:
+              'Make a circle with diameter 5 cm. Drag the brass handle or use the radius buttons.',
+            hint: 'The diameter is two radii. Which radius doubles to 5 cm?',
+            setup: null,
+            test: function () {
+              var d = round(2 * state.r, 1);
+              if (d === 5) return { ok: true, text: 'Correct: r = 2.5 cm, so d = 2 × 2.5 = 5 cm.' };
+              return {
+                ok: false,
+                text:
+                  'Your diameter is ' +
+                  fix1(d) +
+                  ' cm. Make the circle ' +
+                  (d < 5 ? 'bigger.' : 'smaller.'),
+              };
+            },
+          },
+          {
+            kind: 'drag',
+            prompt:
+              'Make a circle whose circumference is 12.6 cm to 1 decimal place. The circumference card stays hidden until you check.',
+            hint: 'C = 2πr, so r = C ÷ 2 ÷ π. Work out 12.6 ÷ 2 ÷ 3.14.',
+            hideC: true,
+            setup: null,
+            test: function () {
+              var c = fix1(2 * Math.PI * state.r);
+              if (c === '12.6')
+                return { ok: true, text: 'Correct: r = 2 cm and C = 2 × π × 2 = 4π = 12.6 cm.' };
+              return {
+                ok: false,
+                text:
+                  'This circle has C = ' +
+                  c +
+                  ' cm. Make it ' +
+                  (Number(c) < 12.6 ? 'bigger.' : 'smaller.'),
+              };
+            },
+          },
+          {
+            kind: 'choice',
+            prompt: 'What is the name of the brass line on the stage?',
+            hint: 'It joins two points on the circle. Does it pass through the centre?',
+            view: 'part',
+            options: ['Radius', 'Diameter', 'Chord', 'Arc'],
+            ans: 'Chord',
+            wrong: {
+              Radius: 'A radius starts at the centre. This line does not touch the centre.',
+              Diameter: 'A diameter passes through the centre. This line does not.',
+              Arc: 'An arc is curved. This line is straight.',
+            },
+            done: 'Correct: a chord joins two points on the circle.',
+            setup: function () {
+              state.r = 3;
+              state.cx = 0;
+              state.cy = 0;
+            },
+          },
+          {
+            kind: 'number',
+            prompt:
+              'The circle on the stage has radius 3 cm. Work out its circumference to 1 decimal place.',
+            hint: 'Double the radius to get the diameter, then multiply by π.',
+            view: 'fixed',
+            ans: 18.8,
+            unit: 'cm',
+            wrong: {
+              9.4: 'That is π × 3. The formula C = πd needs the diameter, 6 cm.',
+              18.9: 'Check your rounding: 6π = 18.849…',
+              18.84: 'Give your answer to 1 decimal place.',
+              28.3: 'That is π × 9. Double the radius, do not square it.',
+            },
+            done: 'Correct: C = π × 6 = 6π = 18.849…, so 18.8 cm.',
+            setup: function () {
+              state.r = 3;
+              state.cx = 0;
+              state.cy = 0;
+              state.angle = -40;
+            },
+          },
+          {
+            kind: 'number',
+            prompt: 'A circle has circumference 15.7 cm. Use π = 3.14 to find its diameter.',
+            hint: 'C = πd, so d = C ÷ π. Work out 15.7 ÷ 3.14.',
+            view: 'circ',
+            ans: 5,
+            unit: 'cm',
+            wrong: {
+              2.5: 'That is the radius. The question asks for the diameter.',
+              49.3: 'That multiplies by π. Divide by π instead.',
+              49.298: 'That multiplies by π. Divide by π instead.',
+              10: 'That doubles the answer. C ÷ π is already the diameter.',
+            },
+            done: 'Correct: d = 15.7 ÷ 3.14 = 5 cm.',
+            setup: function () {
+              state.r = 2.5;
+              state.cx = 0;
+              state.cy = 0;
+            },
+            hideAll: true,
+          },
+          {
+            kind: 'number',
+            prompt:
+              'The stage shows a semicircle with diameter 4 cm. Work out its perimeter to 1 decimal place.',
+            hint: 'Arc = ½ × π × 4. Then add the straight edge.',
+            view: 'semi',
+            ans: 10.3,
+            unit: 'cm',
+            wrong: {
+              6.3: 'That is only the arc. Add the straight edge, 4 cm.',
+              16.6: 'That uses the whole circle. A semicircle has half the circumference.',
+              12.6: 'That is the circumference of the whole circle.',
+              8.3: 'The straight edge of a semicircle is the diameter, 4 cm, not the radius.',
+            },
+            done: 'Correct: 2π + 4 = 10.283…, so 10.3 cm.',
+            setup: function () {
+              state.r = 2;
+              state.cx = 0;
+              state.cy = -1;
+            },
+          },
+        ];
+        function doneCount() {
+          return Object.keys(ps.done).length;
+        }
+        function prepare() {
+          ps.choice = null;
+          ps.hint = false;
+          ps.fb = null;
+          var ch = CH[ps.i];
+          if (ch.kind === 'drag') {
+            state.r = 1.5;
+            state.cx = 0;
+            state.cy = 0;
+          }
+          buildAnswer();
+        }
+        function buildAnswer() {
+          var box = $('answer');
+          clear(box);
+          var ch = CH[ps.i];
+          if (ch.kind === 'choice') {
+            var grid = el('div', 'choices');
+            grid.setAttribute('role', 'group');
+            grid.setAttribute('aria-label', 'Answers');
+            ch.options.forEach(function (opt) {
+              var b = el('button', 'pick', [opt]);
+              b.type = 'button';
+              b.dataset.value = opt;
+              b.setAttribute('aria-pressed', 'false');
+              b.addEventListener('click', function () {
+                ps.choice = opt;
+                Array.prototype.forEach.call(grid.children, function (c) {
+                  c.setAttribute('aria-pressed', c.dataset.value === opt ? 'true' : 'false');
+                });
+              });
+              grid.appendChild(b);
+            });
+            box.appendChild(grid);
+          } else if (ch.kind === 'number') {
+            var lab = el('label', 'flabel', ['Your answer in ' + ch.unit]);
+            lab.setAttribute('for', 'answerInput');
+            var input = el('input', 'ans-input');
+            input.id = 'answerInput';
+            input.type = 'text';
+            input.setAttribute('inputmode', 'decimal');
+            input.setAttribute('autocomplete', 'off');
+            input.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') check();
+            });
+            box.appendChild(el('div', 'field', [lab, input]));
+          }
+        }
+        function check() {
+          var ch = CH[ps.i];
+          var res;
+          if (ch.kind === 'drag') res = ch.test();
+          else if (ch.kind === 'choice') {
+            if (ps.choice === null) res = { ok: false, text: 'Pick an answer first.' };
+            else if (ps.choice === ch.ans) res = { ok: true, text: ch.done };
+            else res = { ok: false, text: ch.wrong[ps.choice] || 'Not yet. Try the hint.' };
+          } else {
+            var v = num($('answerInput').value);
+            if (v === null) res = { ok: false, text: 'Type a number, for example 12.5.' };
+            else if (v === ch.ans) res = { ok: true, text: ch.done };
+            else res = { ok: false, text: ch.wrong[v] || 'Not yet. Try the hint.' };
+          }
+          ps.fb = res;
+          if (res.ok && !ps.done[ps.i]) {
+            ps.done[ps.i] = true;
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
+              );
+            }
+          }
+          render();
+        }
+        $('check').addEventListener('click', check);
+        $('hint').addEventListener('click', function () {
+          ps.hint = !ps.hint;
+          renderFeedback();
+        });
+        $('next').addEventListener('click', function () {
+          ps.i = (ps.i + 1) % TOTAL;
+          prepare();
+          render();
+        });
+        function drawArc() {
+          var a = $('arc');
+          clear(a);
+          svg(
+            'circle',
+            { cx: 22, cy: 22, r: 18, fill: 'none', stroke: '#DCE2EA', 'stroke-width': 1 },
+            a,
+          );
+          var f = doneCount() / TOTAL;
+          if (f <= 0) return;
+          var ang = Math.min(f * 2 * Math.PI, 2 * Math.PI - 0.01);
+          var x = 22 + 18 * Math.sin(ang);
+          var y = 22 - 18 * Math.cos(ang);
+          svg(
+            'path',
+            {
+              d: 'M22 4 A18 18 0 ' + (f > 0.5 ? 1 : 0) + ' 1 ' + x.toFixed(2) + ' ' + y.toFixed(2),
+              fill: 'none',
+              stroke: '#C9A35B',
+              'stroke-width': 3,
+              'stroke-linecap': 'round',
+            },
+            a,
+          );
+          svg('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: 3, fill: '#C9A35B' }, a);
+        }
+        function renderPicker() {
+          var pk = $('picker');
+          clear(pk);
+          CH.forEach(function (_, i) {
+            var b = el('button', ps.done[i] ? 'done' : '', [String(i + 1)]);
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Challenge ' + (i + 1) + (ps.done[i] ? ', done' : ''));
+            if (i === ps.i) b.setAttribute('aria-current', 'true');
+            b.addEventListener('click', function () {
+              ps.i = i;
+              prepare();
+              render();
+            });
+            pk.appendChild(b);
+          });
+          $('done-count').textContent = doneCount() + ' of ' + TOTAL + ' done';
+          drawArc();
+        }
+        function renderFeedback() {
+          var fb = $('feedback');
+          fb.hidden = !ps.fb;
+          if (ps.fb) {
+            fb.className = 'msg ' + (ps.fb.ok ? 'ok' : 'no');
+            fb.textContent = ps.fb.text;
+          }
+          var hb = $('hint-box');
+          hb.hidden = !ps.hint;
+          hb.textContent = ps.hint ? CH[ps.i].hint : '';
+        }
+
+        // ---------- render ----------
+        var TITLES = {
+          parts: 'Parts of a circle',
+          roll: 'Roll the circle along a line',
+          formula: 'C = πd = 2πr',
+          shapes: 'Perimeter of part of a circle',
+          practice: 'Your challenge',
+        };
+        var INSTRUCTIONS = {
+          parts:
+            'Drag the centre O to move the circle. Drag the brass handle to change the radius.',
+          roll: 'Tap Roll the circle. Drag the brass handle first to try another size.',
+          formula: 'Change the radius and watch the circumference card. C ÷ d never changes.',
+          shapes:
+            'Drag the brass handle to change the radius. The arc is brass; the straight edges are blue.',
+          practice: 'Use the stage and the controls, then tap Check.',
+        };
+        function metric(id, k, v, f) {
+          var m = $(id);
+          if (k !== null) m.querySelector('.k').textContent = k;
+          m.querySelector('.v').textContent = v;
+          m.querySelector('.f').textContent = f;
+        }
+        function renderMetrics() {
+          var r = state.r;
+          var d = 2 * r;
+          var C = Math.PI * d;
+          var ch = state.tab === 'practice' ? CH[ps.i] : null;
+          var hideAll = ch && ch.hideAll;
+          var hideC =
+            ch &&
+            (ch.hideC || ch.kind === 'number' || ch.kind === 'choice') &&
+            !(ps.fb && ps.fb.ok);
+          metric('m-r', null, hideAll ? '?' : fix1(r) + ' cm', 'drag the brass handle');
+          metric(
+            'm-d',
+            null,
+            hideAll ? '?' : fix1(d) + ' cm',
+            'd = 2r = 2 × ' + (hideAll ? '?' : fix1(r)),
+          );
+          metric(
+            'm-c',
+            null,
+            hideC || hideAll ? '?' : fix1(C) + ' cm',
+            hideC || hideAll ? 'C = πd' : 'C = πd = ' + times(d) + ' = ' + C.toFixed(3) + '…',
+          );
+          if (state.tab === 'shapes') {
+            var per = perimeter();
+            metric('m-x', 'Perimeter', fix1(per.value) + ' cm', per.formula);
+          } else {
+            metric('m-x', 'C ÷ d', '3.14159…', 'the same for every circle: π');
+          }
+        }
+        function perimeter() {
+          var r = state.r;
+          if (state.shape === 'full')
+            return { value: 2 * Math.PI * r, formula: 'C = 2πr = ' + times(2 * r) };
+          if (state.shape === 'semi')
+            return {
+              value: Math.PI * r + 2 * r,
+              formula: '½πd + d = ' + times(r) + ' + ' + plain(2 * r),
+            };
+          return {
+            value: (Math.PI * r) / 2 + 2 * r,
+            formula: '½πr + 2r = ' + times(r / 2) + ' + ' + plain(2 * r),
+          };
+        }
+        function renderDeck() {
+          var r = state.r;
+          $('radius').value = String(r);
+          $('radius-out').textContent = fix1(r) + ' cm';
+          $('rdown').disabled = r <= R_MIN;
+          $('rup').disabled = r >= R_MAX;
+          var ch = state.tab === 'practice' ? CH[ps.i] : null;
+          $('size-field').hidden = !!ch && ch.kind !== 'drag';
+          Array.prototype.forEach.call(
+            document.querySelectorAll('#part-chips .pick'),
+            function (b) {
+              b.setAttribute('aria-pressed', b.dataset.value === state.part ? 'true' : 'false');
+            },
+          );
+          Array.prototype.forEach.call(
+            document.querySelectorAll('#shape-chips .pick'),
+            function (b) {
+              b.setAttribute('aria-pressed', b.dataset.value === state.shape ? 'true' : 'false');
+            },
+          );
+          $('partInfo').textContent =
+            PARTS[state.part].info +
+            (state.part === 'radius' ? ' Here r = ' + fix1(r) + ' cm.' : '');
+          var d = 2 * r;
+          var C = Math.PI * d;
+          $('formulaWork').textContent =
+            'd = 2 × ' +
+            fix1(r) +
+            ' = ' +
+            fix1(d) +
+            ' cm. C = π × ' +
+            fix1(d) +
+            ' = ' +
+            times(d) +
+            ' cm exactly, which is ' +
+            C.toFixed(3) +
+            '…, so C = ' +
+            fix1(C) +
+            ' cm to 1 decimal place.';
+          var per = perimeter();
+          var arcText = {
+            full: 'The whole circle has no straight edges: its perimeter is the circumference.',
+            semi:
+              'Arc = ½ × π × ' +
+              fix1(d) +
+              ' = ' +
+              times(r) +
+              '. Add the diameter, ' +
+              fix1(d) +
+              ' cm.',
+            quarter:
+              'Arc = ¼ × 2 × π × ' +
+              fix1(r) +
+              ' = ' +
+              times(r / 2) +
+              '. Add two radii, ' +
+              fix1(r) +
+              ' + ' +
+              fix1(r) +
+              ' cm.',
+          }[state.shape];
+          $('shapeWork').textContent = arcText + ' Perimeter = ' + fix1(per.value) + ' cm.';
+          $('roll').textContent = rolling
+            ? 'Pause'
+            : state.roll >= 1
+              ? 'Roll again'
+              : 'Roll the circle';
+          var note;
+          if (state.roll >= 1)
+            note =
+              'One full turn covers ' +
+              fix1(C) +
+              ' cm. That is 3 diameters and a bit more: ' +
+              fix1(C) +
+              ' ÷ ' +
+              fix1(d) +
+              ' ≈ 3.14 for every circle.';
+          else if (state.roll > 0)
+            note = 'Rolling… ' + fix1(r * 2 * Math.PI * state.roll) + ' cm so far.';
+          else note = 'Diameter ' + fix1(d) + ' cm. How many diameters will one turn cover?';
+          $('rollNote').textContent = note;
+        }
+        function render() {
+          tabs.forEach(function (t) {
+            var on = t.dataset.tab === state.tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+          });
+          Array.prototype.forEach.call(document.querySelectorAll('[data-panel]'), function (p) {
+            p.hidden = p.dataset.panel !== state.tab;
+          });
+          var focused = document.activeElement;
+          var keep = focused && focused.getAttribute ? focused.getAttribute('data-drag') : null;
+          var stage = $('stage');
+          clear(stage);
+          var grid = svg('g', {}, stage);
+          if (state.tab === 'roll') drawGrid(grid, KR, ROLL_X0, ROLL_Y);
+          else drawGrid(grid, K, OX, OY);
+          var g = svg('g', {}, stage);
+          if (state.tab === 'parts') viewParts(g, state.part);
+          else if (state.tab === 'roll') viewRoll(g);
+          else if (state.tab === 'formula') viewFormula(g);
+          else if (state.tab === 'shapes') viewShapes(g);
+          else viewPractice(g);
+          if (keep) {
+            var again = stage.querySelector('[data-drag="' + keep + '"]');
+            if (again) again.focus();
+          }
+          $('stage-title').textContent = TITLES[state.tab];
+          $('stage-side').textContent =
+            state.tab === 'roll'
+              ? '1 square = 1 cm'
+              : 'O (' + state.cx + ', ' + state.cy + ') · 1 square = 1 cm';
+          $('instruction').textContent = INSTRUCTIONS[state.tab];
+          renderDeck();
+          renderMetrics();
+          if (state.tab === 'practice') {
+            $('prompt').textContent = 'Challenge ' + (ps.i + 1) + ': ' + CH[ps.i].prompt;
+            renderPicker();
+            renderFeedback();
+          }
+        }
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
