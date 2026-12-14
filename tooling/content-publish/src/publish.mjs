@@ -186,12 +186,7 @@ export async function run(lessons, deps, options) {
       if (entry?.item?.handover_out_of_date) note(l, 'narration=out_of_date(record_again)');
       const key = voiced ? { kind: 'provided', hash: entry.hash } : narrationKey;
       const hash = await videoHashOf(l, deps.rendererHash, key);
-      if (
-        recordings &&
-        !voiced &&
-        entry?.item?.kept_any &&
-        current?.status === 'ready'
-      ) {
+      if (recordings && !voiced && entry?.item?.kept_any && current?.status === 'ready') {
         // A voiced video whose text changed: kept until its new recording arrives.
         wanted.set(l.key, { manual: true });
         note(l, 'video=kept(narration_missing)');
