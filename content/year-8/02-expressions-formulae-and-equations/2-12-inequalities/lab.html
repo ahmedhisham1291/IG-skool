@@ -1,0 +1,1445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Inequalities lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        font-family: var(--font);
+        font-size: 18px;
+      }
+      .bar small {
+        display: block;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-family: var(--read);
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 16px;
+        line-height: 22px;
+        margin: 0 0 4px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 640px;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        min-width: 44px;
+        padding: 6px 6px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-title {
+        font-family: var(--font);
+        font-size: 24px;
+        line-height: 32px;
+        text-align: center;
+        margin: 4px 0 0;
+        overflow-wrap: anywhere;
+      }
+      .stage-sub {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        margin: 0;
+      }
+      svg.stage {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 4px 8px;
+        min-width: 0;
+      }
+      .group .glabel {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin-right: 2px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 8px 14px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+      }
+      .btn.icon {
+        padding: 0;
+        width: 44px;
+        font-size: 22px;
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.text {
+        border-color: transparent;
+        background: transparent;
+        color: var(--sky-deep);
+      }
+      .btn[aria-pressed='true'] {
+        border-color: var(--sky-deep);
+        color: var(--sky-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 12px;
+        min-width: 0;
+      }
+      .metric .k {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 30px;
+        overflow-wrap: anywhere;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .metric.good .v {
+        color: var(--success);
+      }
+      .metric.flip {
+        border-color: var(--danger);
+        background: var(--danger-soft);
+      }
+      .metric.flip .v {
+        color: var(--danger);
+      }
+      .steps {
+        list-style: none;
+        margin: 0 0 12px;
+        padding: 0;
+      }
+      .steps li {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .steps .m {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 30px;
+      }
+      .steps .why {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        align-self: center;
+      }
+      .steps li.rev .why {
+        color: var(--danger);
+        font-weight: 600;
+      }
+      .steps li.ans .m {
+        color: var(--success);
+      }
+      .explain {
+        color: var(--muted);
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .pill {
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .pill[aria-current='true'] {
+        border-color: var(--brass);
+        border-width: 2px;
+      }
+      .pill.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .prompt {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 30px;
+        margin-bottom: 8px;
+      }
+      .feedback {
+        min-height: 22px;
+        margin: 10px 0;
+        padding: 0;
+      }
+      .feedback.ok {
+        color: var(--success);
+        background: var(--success-soft);
+        padding: 8px 12px;
+        border-radius: 14px;
+      }
+      .feedback.no {
+        color: var(--danger);
+        background: var(--danger-soft);
+        padding: 8px 12px;
+        border-radius: 14px;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .ref {
+        margin-top: 20px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .ref li {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .ref .t {
+        font-family: var(--font);
+        font-size: 17px;
+      }
+      .ref .d {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .btn,
+        .pill,
+        .metric {
+          transition:
+            background 180ms ease-out,
+            border-color 180ms ease-out;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        IG Skool lab <small>Year 8, Unit 2 Expressions, formulae and equations</small>
+      </div>
+    </header>
+    <main>
+      <h1>Inequalities</h1>
+      <p class="intro">
+        Drag the circles along the number line, or use the buttons. Watch the inequality and its
+        solutions change. Then solve inequalities and try the six challenges.
+      </p>
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-signs" aria-selected="true">1 Signs</button>
+        <button class="tab" role="tab" id="tab-ints" aria-selected="false">2 Integers</button>
+        <button class="tab" role="tab" id="tab-solve" aria-selected="false">3 Solve</button>
+        <button class="tab" role="tab" id="tab-flip" aria-selected="false">4 Reverse</button>
+        <button class="tab" role="tab" id="tab-practice" aria-selected="false">5 Practice</button>
+      </div>
+      <div class="layout">
+        <section class="card" aria-label="Number line">
+          <p class="stage-title" id="stageTitle" aria-live="polite"></p>
+          <p class="stage-sub" id="stageSub"></p>
+          <svg
+            class="stage"
+            id="stage"
+            viewBox="0 0 680 210"
+            role="img"
+            aria-label="Number line"
+          ></svg>
+          <div class="controls" id="controls"></div>
+        </section>
+        <section class="card" id="deck" aria-label="Measurements and steps"></section>
+      </div>
+      <section class="card ref" aria-label="Reference">
+        <h2>Reference</h2>
+        <ul>
+          <li>
+            <div class="t">x &lt; a and x &gt; a</div>
+            <div class="d">Less than, greater than. Open circle: a is not included.</div>
+          </li>
+          <li>
+            <div class="t">x ≤ a and x ≥ a</div>
+            <div class="d">At most, at least. Closed circle: a is included.</div>
+          </li>
+          <li>
+            <div class="t">a &lt; x ≤ b</div>
+            <div class="d">
+              Two-sided: one piece of line between a and b. Do the same to all three parts.
+            </div>
+          </li>
+          <li>
+            <div class="t">2x + 1 &lt; 7 → 2x &lt; 6 → x &lt; 3</div>
+            <div class="d">Solve like an equation: do the same to both sides.</div>
+          </li>
+          <li>
+            <div class="t">−2x &gt; 6 → x &lt; −3</div>
+            <div class="d">Multiply or divide by a negative number: reverse the sign.</div>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script>
+      (function () {
+        'use strict';
+        var MIN = -8;
+        var MAX = 8;
+        var X1 = 40;
+        var X2 = 640;
+        var UNIT = (X2 - X1) / (MAX - MIN);
+        var NS = 'http://www.w3.org/2000/svg';
+        var C = {
+          ink: '#0f2542',
+          muted: '#51607a',
+          line: '#dce2ea',
+          sky: '#1c6fb7',
+          brass: '#c9a35b',
+          brassDeep: '#8a6a24',
+          danger: '#c23b3b',
+          success: '#0e7a5b',
+        };
+        var stage = document.getElementById('stage');
+        var controls = document.getElementById('controls');
+        var deck = document.getElementById('deck');
+        var title = document.getElementById('stageTitle');
+        var sub = document.getElementById('stageSub');
+
+        function n(v) {
+          return v < 0 ? '−' + -v : String(v);
+        }
+        function gcd(a, b) {
+          return b ? gcd(b, a % b) : Math.abs(a);
+        }
+        function frac(p, q) {
+          if (q < 0) {
+            p = -p;
+            q = -q;
+          }
+          var g = gcd(p, q);
+          p /= g;
+          q /= g;
+          if (q === 1) return n(p);
+          if (q === 2 || q === 4 || q === 5) return n(p / q);
+          return (p < 0 ? '−' : '') + Math.abs(p) + '/' + q;
+        }
+        function clamp(v) {
+          return Math.max(MIN, Math.min(MAX, v));
+        }
+        function xOf(v) {
+          return X1 + (v - MIN) * UNIT;
+        }
+        function el(tag, attrs, parent) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+        function txt(x, y, s, attrs, parent) {
+          var e = el('text', Object.assign({ x: x, y: y, 'text-anchor': 'middle' }, attrs), parent);
+          e.textContent = s;
+          return e;
+        }
+        function h(tag, cls, text) {
+          var e = document.createElement(tag);
+          if (cls) e.className = cls;
+          if (text !== undefined) e.textContent = text;
+          return e;
+        }
+        function button(label, aria, onClick, cls) {
+          var b = h('button', 'btn' + (cls ? ' ' + cls : ''), label);
+          b.type = 'button';
+          if (aria) b.setAttribute('aria-label', aria);
+          b.addEventListener('click', onClick);
+          return b;
+        }
+        // On a narrow screen only even numbers and the marked values get a label.
+        function axis(y, keep) {
+          keep = keep || [];
+          var narrow = stage.getBoundingClientRect().width < 520;
+          el(
+            'line',
+            { x1: X1 - 24, y1: y, x2: X2 + 24, y2: y, stroke: C.ink, 'stroke-width': 2 },
+            stage,
+          );
+          for (var v = MIN; v <= MAX; v += 1) {
+            var x = xOf(v);
+            el(
+              'line',
+              { x1: x, y1: y - 8, x2: x, y2: y + 8, stroke: C.ink, 'stroke-width': 1.5 },
+              stage,
+            );
+            var marked = keep.indexOf(v) >= 0;
+            if (
+              narrow &&
+              !marked &&
+              (v % 2 !== 0 || keep.indexOf(v - 1) >= 0 || keep.indexOf(v + 1) >= 0)
+            )
+              continue;
+            txt(
+              x,
+              y + 38,
+              n(v),
+              {
+                'font-size': 24,
+                fill: marked ? C.sky : C.ink,
+                'font-weight': marked ? 600 : 400,
+                'font-family': 'Jost, Inter, sans-serif',
+              },
+              stage,
+            );
+          }
+        }
+        function ring(x, y, closed, color) {
+          el(
+            'circle',
+            {
+              cx: x,
+              cy: y,
+              r: 13,
+              fill: closed ? color : '#ffffff',
+              stroke: color,
+              'stroke-width': 4,
+            },
+            stage,
+          );
+        }
+        function arrowLine(xa, xb, y, color, head) {
+          el(
+            'line',
+            {
+              x1: xa,
+              y1: y,
+              x2: xb,
+              y2: y,
+              stroke: color,
+              'stroke-width': 5,
+              'stroke-linecap': 'round',
+            },
+            stage,
+          );
+          if (head) {
+            var d = xb > xa ? 12 : -12;
+            el(
+              'path',
+              {
+                d:
+                  'M ' +
+                  (xb - d) +
+                  ' ' +
+                  (y - 9) +
+                  ' L ' +
+                  xb +
+                  ' ' +
+                  y +
+                  ' L ' +
+                  (xb - d) +
+                  ' ' +
+                  (y + 9),
+                fill: 'none',
+                stroke: color,
+                'stroke-width': 5,
+                'stroke-linecap': 'round',
+                'stroke-linejoin': 'round',
+              },
+              stage,
+            );
+          }
+        }
+        function guide(x, y1, y2, color) {
+          el(
+            'line',
+            {
+              x1: x,
+              y1: y1,
+              x2: x,
+              y2: y2,
+              stroke: color,
+              'stroke-width': 1.5,
+              'stroke-dasharray': '3 3',
+            },
+            stage,
+          );
+        }
+
+        // ---- the one-sided and two-sided editors ----
+        function oneText(s) {
+          var op = s.dir === 'right' ? (s.closed ? '≥' : '>') : s.closed ? '≤' : '<';
+          return 'x ' + op + ' ' + n(s.a);
+        }
+        function twoText(s) {
+          return (
+            n(s.lo) +
+            ' ' +
+            (s.loClosed ? '≤' : '<') +
+            ' x ' +
+            (s.hiClosed ? '≤' : '<') +
+            ' ' +
+            n(s.hi)
+          );
+        }
+        function oneWords(s) {
+          if (s.dir === 'right')
+            return s.closed ? 'x is at least ' + n(s.a) : 'x is greater than ' + n(s.a);
+          return s.closed ? 'x is at most ' + n(s.a) : 'x is less than ' + n(s.a);
+        }
+        function holdsOne(s, v) {
+          if (v === s.a) return s.closed;
+          return s.dir === 'right' ? v > s.a : v < s.a;
+        }
+        function intsTwo(s) {
+          var out = [];
+          for (var v = s.lo; v <= s.hi; v += 1) {
+            if ((v === s.lo && !s.loClosed) || (v === s.hi && !s.hiClosed)) continue;
+            out.push(v);
+          }
+          return out;
+        }
+        function drawOne(s, test) {
+          stage.innerHTML = '';
+          axis(130, test === undefined ? [s.a] : [s.a, test]);
+          var x = xOf(s.a);
+          arrowLine(
+            x + (s.dir === 'right' ? 13 : -13),
+            s.dir === 'right' ? X2 + 24 : X1 - 24,
+            92,
+            C.sky,
+            true,
+          );
+          guide(x, 104, 122, C.sky);
+          ring(x, 92, s.closed, C.sky);
+          if (test !== undefined) {
+            var tx = xOf(test);
+            var ok = holdsOne(s, test);
+            el(
+              'path',
+              {
+                d: 'M ' + tx + ' 128 L ' + (tx - 10) + ' 112 L ' + (tx + 10) + ' 112 Z',
+                fill: ok ? C.success : C.danger,
+              },
+              stage,
+            );
+          }
+        }
+        function drawTwo(s, showInts) {
+          stage.innerHTML = '';
+          axis(130, [s.lo, s.hi]);
+          var a = xOf(s.lo);
+          var b = xOf(s.hi);
+          if (s.hi > s.lo) arrowLine(a + 13, b - 13, 92, C.sky, false);
+          guide(a, 104, 122, C.sky);
+          guide(b, 104, 122, C.sky);
+          ring(a, 92, s.loClosed, C.sky);
+          ring(b, 92, s.hiClosed, C.sky);
+          if (showInts)
+            intsTwo(s).forEach(function (v) {
+              el('circle', { cx: xOf(v), cy: 130, r: 8, fill: C.brassDeep }, stage);
+            });
+        }
+        function oneControls(s, redraw) {
+          var g1 = h('div', 'group');
+          g1.appendChild(h('span', 'glabel', 'Boundary'));
+          g1.appendChild(
+            button(
+              '−',
+              'Move boundary left',
+              function () {
+                s.a = clamp(s.a - 1);
+                redraw();
+              },
+              'icon',
+            ),
+          );
+          g1.appendChild(
+            button(
+              '+',
+              'Move boundary right',
+              function () {
+                s.a = clamp(s.a + 1);
+                redraw();
+              },
+              'icon',
+            ),
+          );
+          var closed = button('Closed circle', 'Closed circle', function () {
+            s.closed = !s.closed;
+            redraw();
+          });
+          closed.setAttribute('aria-pressed', String(s.closed));
+          var dir = button(
+            s.dir === 'right' ? 'Arrow right' : 'Arrow left',
+            'Arrow direction',
+            function () {
+              s.dir = s.dir === 'right' ? 'left' : 'right';
+              redraw();
+            },
+          );
+          controls.append(g1, closed, dir);
+        }
+        function twoControls(s, redraw) {
+          [
+            ['lo', 'Lower end'],
+            ['hi', 'Upper end'],
+          ].forEach(function (p) {
+            var key = p[0];
+            var g = h('div', 'group');
+            g.appendChild(h('span', 'glabel', p[1]));
+            g.appendChild(
+              button(
+                '−',
+                'Move ' + p[1].toLowerCase() + ' left',
+                function () {
+                  s[key] = clamp(s[key] - 1);
+                  fixTwo(s, key);
+                  redraw();
+                },
+                'icon',
+              ),
+            );
+            g.appendChild(
+              button(
+                '+',
+                'Move ' + p[1].toLowerCase() + ' right',
+                function () {
+                  s[key] = clamp(s[key] + 1);
+                  fixTwo(s, key);
+                  redraw();
+                },
+                'icon',
+              ),
+            );
+            var c = button('Closed', 'Closed circle at ' + p[1].toLowerCase(), function () {
+              s[key + 'Closed'] = !s[key + 'Closed'];
+              redraw();
+            });
+            c.setAttribute('aria-pressed', String(s[key + 'Closed']));
+            g.appendChild(c);
+            controls.appendChild(g);
+          });
+        }
+        function fixTwo(s, moved) {
+          if (s.lo >= s.hi) {
+            if (moved === 'lo') s.hi = Math.min(MAX, s.lo + 1);
+            else s.lo = Math.max(MIN, s.hi - 1);
+            if (s.lo >= s.hi) {
+              s.lo = MAX - 1;
+              s.hi = MAX;
+            }
+          }
+        }
+
+        // ---- dragging: the nearest handle follows the finger ----
+        var drag = null;
+        var handles = [];
+        function svgX(ev) {
+          var r = stage.getBoundingClientRect();
+          return ((ev.clientX - r.left) / r.width) * 680;
+        }
+        function svgY(ev) {
+          var r = stage.getBoundingClientRect();
+          return ((ev.clientY - r.top) / r.height) * 210;
+        }
+        stage.addEventListener('pointerdown', function (ev) {
+          if (!handles.length) return;
+          var x = svgX(ev);
+          var y = svgY(ev);
+          var best = null;
+          var bd = 90;
+          handles.forEach(function (hd) {
+            var d = Math.hypot(xOf(hd.get()) - x, (hd.y - y) * 0.5);
+            if (d < bd) {
+              bd = d;
+              best = hd;
+            }
+          });
+          if (!best) return;
+          drag = best;
+          stage.setPointerCapture(ev.pointerId);
+          ev.preventDefault();
+        });
+        stage.addEventListener('pointermove', function (ev) {
+          if (!drag) return;
+          var v = clamp(Math.round((svgX(ev) - X1) / UNIT) + MIN);
+          if (v !== drag.get()) {
+            drag.set(v);
+            render();
+          }
+        });
+        function endDrag() {
+          drag = null;
+        }
+        stage.addEventListener('pointerup', endDrag);
+        stage.addEventListener('pointercancel', endDrag);
+
+        function metric(k, v, f, cls) {
+          var m = h('div', 'metric' + (cls ? ' ' + cls : ''));
+          m.append(h('div', 'k', k), h('div', 'v', v), h('div', 'f', f));
+          return m;
+        }
+
+        // ---- step 1: signs ----
+        var signs = { a: 1, closed: false, dir: 'right', test: 3 };
+        function renderSigns() {
+          var s = signs;
+          handles = [
+            {
+              y: 92,
+              get: function () {
+                return s.a;
+              },
+              set: function (v) {
+                s.a = v;
+              },
+            },
+            {
+              y: 120,
+              get: function () {
+                return s.test;
+              },
+              set: function (v) {
+                s.test = v;
+              },
+            },
+          ];
+          drawOne(s, s.test);
+          title.textContent = oneText(s);
+          sub.textContent = 'Drag the blue circle or the test marker.';
+          oneControls(s, render);
+          var g = h('div', 'group');
+          g.appendChild(h('span', 'glabel', 'Test value'));
+          g.appendChild(
+            button(
+              '−',
+              'Move test value left',
+              function () {
+                s.test = clamp(s.test - 1);
+                render();
+              },
+              'icon',
+            ),
+          );
+          g.appendChild(
+            button(
+              '+',
+              'Move test value right',
+              function () {
+                s.test = clamp(s.test + 1);
+                render();
+              },
+              'icon',
+            ),
+          );
+          controls.appendChild(g);
+          var ok = holdsOne(s, s.test);
+          var met = h('div', 'metrics');
+          met.append(
+            metric(
+              'Inequality',
+              oneText(s),
+              s.closed ? 'closed circle: ≤ or ≥' : 'open circle: < or >',
+            ),
+            metric(
+              'In words',
+              oneWords(s),
+              s.closed ? n(s.a) + ' is included' : n(s.a) + ' is not included',
+            ),
+            metric(
+              'Test x = ' + n(s.test),
+              ok ? 'true' : 'false',
+              oneText(s).replace('x', n(s.test)) + (ok ? ' is true' : ' is false'),
+              ok ? 'good' : '',
+            ),
+          );
+          var ex = h(
+            'p',
+            'explain',
+            'The arrow covers every value that works, not only whole numbers. The test marker turns green on a solution.',
+          );
+          deck.append(h('h2', '', 'Signs and circles'), met, ex);
+        }
+
+        // ---- step 2: integers ----
+        var ints = { lo: -2, loClosed: false, hi: 3, hiClosed: true };
+        function renderInts() {
+          var s = ints;
+          handles = [
+            {
+              y: 92,
+              get: function () {
+                return s.lo;
+              },
+              set: function (v) {
+                s.lo = v;
+                fixTwo(s, 'lo');
+              },
+            },
+            {
+              y: 92,
+              get: function () {
+                return s.hi;
+              },
+              set: function (v) {
+                s.hi = v;
+                fixTwo(s, 'hi');
+              },
+            },
+          ];
+          drawTwo(s, true);
+          title.textContent = twoText(s);
+          sub.textContent = 'The brass dots are the integer solutions.';
+          twoControls(s, render);
+          var list = intsTwo(s);
+          var met = h('div', 'metrics');
+          met.append(
+            metric('Inequality', twoText(s), 'two-sided: a lower and an upper end'),
+            metric(
+              'Integers',
+              list.length ? list.map(n).join(', ') : 'none',
+              'check whether each end is included',
+            ),
+            metric('How many', String(list.length), 'count the dots'),
+          );
+          deck.append(
+            h('h2', '', 'Listing integers'),
+            met,
+            h(
+              'p',
+              'explain',
+              'Make an end closed and watch it join the list. An open end is left out.',
+            ),
+          );
+        }
+
+        // ---- step 3: solve ax + b (op) c ----
+        var solve = { a: 2, b: 1, op: '<', c: 7 };
+        var OPS = ['<', '≤', '>', '≥'];
+        var REV = { '<': '>', '>': '<', '≤': '≥', '≥': '≤' };
+        function lin(a, b) {
+          var s = a === 1 ? 'x' : a === -1 ? '−x' : n(a) + 'x';
+          if (b > 0) s += ' + ' + b;
+          if (b < 0) s += ' − ' + -b;
+          return s;
+        }
+        function sub1(a, b, v) {
+          var pv = v < 0 ? '(' + n(v) + ')' : n(v);
+          var t = a === 1 ? n(v) : a === -1 ? '−' + pv : n(a) + ' × ' + pv;
+          if (b > 0) t += ' + ' + b;
+          if (b < 0) t += ' − ' + -b;
+          return t;
+        }
+        function solved(s) {
+          var op = s.a < 0 ? REV[s.op] : s.op;
+          return { op: op, p: s.c - s.b, q: s.a, v: (s.c - s.b) / s.a };
+        }
+        function renderSolve() {
+          var s = solve;
+          handles = [];
+          var r = solved(s);
+          var shown = {
+            a: Math.round(clamp(r.v)),
+            closed: r.op === '≤' || r.op === '≥',
+            dir: r.op === '>' || r.op === '≥' ? 'right' : 'left',
+          };
+          stage.innerHTML = '';
+          axis(130, Number.isInteger(r.v) ? [r.v] : []);
+          var x = xOf(clamp(r.v));
+          var right = shown.dir === 'right';
+          arrowLine(x + (right ? 13 : -13), right ? X2 + 24 : X1 - 24, 92, C.sky, true);
+          guide(x, 104, 122, C.sky);
+          ring(x, 92, shown.closed, C.sky);
+          var answer = 'x ' + r.op + ' ' + frac(r.p, r.q);
+          title.textContent = lin(s.a, s.b) + ' ' + s.op + ' ' + n(s.c);
+          sub.textContent = 'Change a, b, the sign and c. The answer is drawn on the line.';
+          [
+            ['a', 'a'],
+            ['b', 'b'],
+            ['c', 'c'],
+          ].forEach(function (p) {
+            var key = p[0];
+            var g = h('div', 'group');
+            g.appendChild(h('span', 'glabel', key + ' = ' + n(s[key])));
+            g.appendChild(
+              button(
+                '−',
+                'Decrease ' + key,
+                function () {
+                  s[key] -= 1;
+                  if (key === 'a' && s.a === 0) s.a = -1;
+                  s[key] = Math.max(key === 'a' ? -5 : -9, s[key]);
+                  render();
+                },
+                'icon',
+              ),
+            );
+            g.appendChild(
+              button(
+                '+',
+                'Increase ' + key,
+                function () {
+                  s[key] += 1;
+                  if (key === 'a' && s.a === 0) s.a = 1;
+                  s[key] = Math.min(key === 'a' ? 5 : 9, s[key]);
+                  render();
+                },
+                'icon',
+              ),
+            );
+            controls.appendChild(g);
+          });
+          controls.appendChild(
+            button('Sign ' + s.op, 'Change the sign', function () {
+              s.op = OPS[(OPS.indexOf(s.op) + 1) % 4];
+              render();
+            }),
+          );
+          var steps = h('ol', 'steps');
+          steps.setAttribute('aria-label', 'Steps');
+          function step(m, why, cls) {
+            var li = h('li', cls || '');
+            li.append(h('span', 'm', m), h('span', 'why', why));
+            steps.appendChild(li);
+          }
+          step(lin(s.a, s.b) + ' ' + s.op + ' ' + n(s.c), 'start');
+          if (s.b !== 0)
+            step(
+              lin(s.a, 0) + ' ' + s.op + ' ' + n(s.c - s.b),
+              s.b > 0 ? 'subtract ' + s.b + ' from both sides' : 'add ' + -s.b + ' to both sides',
+            );
+          if (s.a !== 1)
+            step(
+              answer,
+              s.a < 0
+                ? 'divide by ' + n(s.a) + ': reverse the sign'
+                : 'divide both sides by ' + s.a,
+              s.a < 0 ? 'rev ans' : 'ans',
+            );
+          else steps.lastChild.className = 'ans';
+          var last = steps.lastChild.querySelector('.m');
+          last.id = 'solveAnswer';
+          var tv = right ? Math.floor(r.v) + 1 : Math.ceil(r.v) - 1;
+          var lhs = s.a * tv + s.b;
+          var met = h('div', 'metrics');
+          met.append(
+            metric(
+              'Sign',
+              s.a < 0 ? 'reversed' : 'kept',
+              s.a < 0 ? 'divided by a negative number' : 'divided by a positive number',
+              s.a < 0 ? 'flip' : '',
+            ),
+            metric(
+              'Check x = ' + n(tv),
+              n(lhs) + ' ' + s.op + ' ' + n(s.c),
+              sub1(s.a, s.b, tv) + ' = ' + n(lhs) + ', true',
+              'good',
+            ),
+          );
+          if (Math.abs(r.v) > MAX)
+            sub.textContent = 'The boundary is off this number line; the arrow shows its side.';
+          deck.append(h('h2', '', 'Solving'), steps, met);
+        }
+
+        // ---- step 4: reverse ----
+        var flip = { p: 2, q: 5 };
+        function renderFlip() {
+          var s = flip;
+          handles = [
+            {
+              y: 60,
+              get: function () {
+                return s.p;
+              },
+              set: function (v) {
+                s.p = v;
+              },
+            },
+            {
+              y: 60,
+              get: function () {
+                return s.q;
+              },
+              set: function (v) {
+                s.q = v;
+              },
+            },
+          ];
+          stage.innerHTML = '';
+          axis(48, [s.p, s.q]);
+          axis(140, [-s.p, -s.q]);
+          var rel = s.p < s.q ? '<' : s.p > s.q ? '>' : '=';
+          var relN = s.p < s.q ? '>' : s.p > s.q ? '<' : '=';
+          el('circle', { cx: xOf(s.p), cy: 48, r: 10, fill: C.sky }, stage);
+          el('circle', { cx: xOf(s.q), cy: 48, r: 10, fill: C.brassDeep }, stage);
+          el('circle', { cx: xOf(-s.p), cy: 140, r: 10, fill: C.sky }, stage);
+          el('circle', { cx: xOf(-s.q), cy: 140, r: 10, fill: C.brassDeep }, stage);
+          title.textContent =
+            n(s.p) + ' ' + rel + ' ' + n(s.q) + '   →   ' + n(-s.p) + ' ' + relN + ' ' + n(-s.q);
+          sub.textContent = 'Top: p (blue) and q (brass). Bottom: both multiplied by −1.';
+          [
+            ['p', 'p'],
+            ['q', 'q'],
+          ].forEach(function (pp) {
+            var key = pp[0];
+            var g = h('div', 'group');
+            g.appendChild(h('span', 'glabel', key + ' = ' + n(s[key])));
+            g.appendChild(
+              button(
+                '−',
+                'Move ' + key + ' left',
+                function () {
+                  s[key] = clamp(s[key] - 1);
+                  render();
+                },
+                'icon',
+              ),
+            );
+            g.appendChild(
+              button(
+                '+',
+                'Move ' + key + ' right',
+                function () {
+                  s[key] = clamp(s[key] + 1);
+                  render();
+                },
+                'icon',
+              ),
+            );
+            controls.appendChild(g);
+          });
+          var met = h('div', 'metrics');
+          met.append(
+            metric('Before', n(s.p) + ' ' + rel + ' ' + n(s.q), 'p ' + rel + ' q'),
+            metric(
+              'Times −1',
+              n(-s.p) + ' ' + relN + ' ' + n(-s.q),
+              '−p ' + relN + ' −q',
+              rel === '=' ? '' : 'flip',
+            ),
+            metric('Order', rel === '=' ? 'same point' : 'swapped', 'the line is mirrored at 0'),
+          );
+          deck.append(
+            h('h2', '', 'Why the sign reverses'),
+            met,
+            h(
+              'p',
+              'explain',
+              'Multiplying by −1 mirrors every number about 0, so the smaller number becomes the bigger one. Dividing by a negative number does the same.',
+            ),
+          );
+        }
+
+        // ---- step 5: practice ----
+        var CH = [
+          {
+            kind: 'one',
+            prompt: 'Show x < 3 on the number line.',
+            t: { a: 3, closed: false, dir: 'left' },
+            hint: '< means "less than": an open circle and an arrow to the left.',
+          },
+          {
+            kind: 'one',
+            prompt: 'Show x ≥ −4 on the number line.',
+            t: { a: -4, closed: true, dir: 'right' },
+            hint: '≥ includes −4, so the circle is closed.',
+          },
+          {
+            kind: 'two',
+            prompt: 'Show −1 ≤ x < 4 on the number line.',
+            t: { lo: -1, loClosed: true, hi: 4, hiClosed: false },
+            hint: 'Closed at −1 because of ≤, open at 4 because of <.',
+          },
+          {
+            kind: 'one',
+            prompt: 'Solve 3x − 4 ≥ 8, then show the answer.',
+            t: { a: 4, closed: true, dir: 'right' },
+            hint: 'Add 4: 3x ≥ 12. Then divide by 3.',
+            rule: '',
+          },
+          {
+            kind: 'one',
+            prompt: 'Solve −2x > 6, then show the answer.',
+            t: { a: -3, closed: false, dir: 'left' },
+            hint: 'Divide both sides by −2, and remember what that does to the sign.',
+            rule: 'Dividing by −2 reverses the sign.',
+          },
+          {
+            kind: 'two',
+            prompt: 'Solve −5 ≤ 2x + 1 < 7, then show the answer.',
+            t: { lo: -3, loClosed: true, hi: 3, hiClosed: false },
+            hint: 'Subtract 1 from all three parts, then divide all three by 2.',
+          },
+        ];
+        var practice = {
+          i: 0,
+          done: [],
+          one: null,
+          two: null,
+          feedback: '',
+          ok: false,
+          hint: false,
+        };
+        function startChallenge(i) {
+          practice.i = i;
+          practice.one = { a: 0, closed: false, dir: 'right' };
+          practice.two = { lo: -1, loClosed: false, hi: 1, hiClosed: false };
+          practice.feedback = '';
+          practice.hint = false;
+        }
+        startChallenge(0);
+        function check() {
+          var ch = CH[practice.i];
+          var t = ch.t;
+          var msg;
+          var ok;
+          if (ch.kind === 'one') {
+            var s = practice.one;
+            var shown = oneText(s);
+            ok = s.a === t.a && s.closed === t.closed && s.dir === t.dir;
+            if (ok) msg = 'Correct: ' + oneText(t) + '.';
+            else if (s.a === t.a && s.closed === t.closed && ch.rule)
+              msg = 'Not yet. You showed ' + shown + '. ' + ch.rule;
+            else if (s.a !== t.a)
+              msg = 'Not yet. You showed ' + shown + '. Check the boundary value.';
+            else if (s.closed !== t.closed)
+              msg = 'Not yet. You showed ' + shown + '. Check the circle: open or closed?';
+            else msg = 'Not yet. You showed ' + shown + '. Check the direction of the arrow.';
+          } else {
+            var q = practice.two;
+            ok =
+              q.lo === t.lo &&
+              q.hi === t.hi &&
+              q.loClosed === t.loClosed &&
+              q.hiClosed === t.hiClosed;
+            if (ok) msg = 'Correct: ' + twoText(t) + '.';
+            else if (q.lo !== t.lo || q.hi !== t.hi)
+              msg = 'Not yet. You showed ' + twoText(q) + '. Check the two end values.';
+            else msg = 'Not yet. You showed ' + twoText(q) + '. Check which ends are included.';
+          }
+          practice.feedback = msg;
+          practice.ok = ok;
+          if (ok && practice.done.indexOf(practice.i) < 0) {
+            practice.done.push(practice.i);
+            if (window.ReactNativeWebView)
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({
+                  type: 'lab-progress',
+                  done: practice.done.length,
+                  total: CH.length,
+                }),
+              );
+          }
+          render();
+          var fb = document.getElementById('feedback');
+          if (fb) fb.focus();
+        }
+        function renderPractice() {
+          var ch = CH[practice.i];
+          if (ch.kind === 'one') {
+            var s = practice.one;
+            handles = [
+              {
+                y: 92,
+                get: function () {
+                  return s.a;
+                },
+                set: function (v) {
+                  s.a = v;
+                },
+              },
+            ];
+            drawOne(s);
+            title.textContent = oneText(s);
+            oneControls(s, render);
+          } else {
+            var q = practice.two;
+            handles = [
+              {
+                y: 92,
+                get: function () {
+                  return q.lo;
+                },
+                set: function (v) {
+                  q.lo = v;
+                  fixTwo(q, 'lo');
+                },
+              },
+              {
+                y: 92,
+                get: function () {
+                  return q.hi;
+                },
+                set: function (v) {
+                  q.hi = v;
+                  fixTwo(q, 'hi');
+                },
+              },
+            ];
+            drawTwo(q, false);
+            title.textContent = twoText(q);
+            twoControls(q, render);
+          }
+          sub.textContent = 'Your number line shows the inequality above.';
+          var pills = h('div', 'pills');
+          CH.forEach(function (c, i) {
+            var p = button(
+              String(i + 1),
+              'Challenge ' + (i + 1),
+              function () {
+                startChallenge(i);
+                render();
+              },
+              '',
+            );
+            p.className = 'pill' + (practice.done.indexOf(i) >= 0 ? ' done' : '');
+            if (i === practice.i) p.setAttribute('aria-current', 'true');
+            pills.appendChild(p);
+          });
+          var count = h('div', 'count', practice.done.length + ' of ' + CH.length + ' done');
+          var prompt = h('div', 'prompt', ch.prompt);
+          var fb = h(
+            'p',
+            'feedback' + (practice.feedback ? (practice.ok ? ' ok' : ' no') : ''),
+            practice.feedback,
+          );
+          fb.id = 'feedback';
+          fb.setAttribute('aria-live', 'polite');
+          fb.tabIndex = -1;
+          var row = h('div', 'row');
+          var chk = button('Check', '', check, 'primary');
+          chk.id = 'check';
+          row.append(
+            chk,
+            button('Hint', '', function () {
+              practice.hint = true;
+              render();
+            }),
+            button(
+              'Next',
+              'Next challenge',
+              function () {
+                startChallenge((practice.i + 1) % CH.length);
+                render();
+              },
+              'text',
+            ),
+          );
+          var hint = h('p', 'hint', practice.hint ? ch.hint : '');
+          hint.setAttribute('aria-live', 'polite');
+          deck.append(h('h2', '', 'Practice'), pills, count, prompt, row, fb, hint);
+        }
+
+        var STEPS = {
+          signs: renderSigns,
+          ints: renderInts,
+          solve: renderSolve,
+          flip: renderFlip,
+          practice: renderPractice,
+        };
+        var current = 'signs';
+        function render() {
+          var f = document.activeElement;
+          var key =
+            f && f.tagName === 'BUTTON' && !f.classList.contains('tab')
+              ? f.getAttribute('aria-label') || f.textContent
+              : null;
+          controls.innerHTML = '';
+          deck.innerHTML = '';
+          STEPS[current]();
+          if (key) {
+            var again = Array.prototype.find.call(
+              document.querySelectorAll('#controls button, #deck button'),
+              function (b) {
+                return (b.getAttribute('aria-label') || b.textContent) === key;
+              },
+            );
+            if (again) again.focus();
+          }
+        }
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            current = t.id.slice(4);
+            document.querySelectorAll('.tab').forEach(function (o) {
+              o.setAttribute('aria-selected', String(o === t));
+            });
+            render();
+          });
+        });
+        var wasNarrow = stage.getBoundingClientRect().width < 520;
+        window.addEventListener('resize', function () {
+          var now = stage.getBoundingClientRect().width < 520;
+          if (now !== wasNarrow) {
+            wasNarrow = now;
+            render();
+          }
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>
