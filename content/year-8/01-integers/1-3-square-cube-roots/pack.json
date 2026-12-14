@@ -525,6 +525,108 @@
       "marks": 3,
       "calculator": false,
       "tags": ["roots", "order of operations", "level-3"]
+    },
+    {
+      "ref": "sq-17",
+      "type": "numeric",
+      "stem_md": "Work out $17^2$.",
+      "answer_key": {
+        "value": 289
+      },
+      "solution_md": "$17^2 = 17 \\times 17$. Work it out as $17 \\times 10 + 17 \\times 7 = 170 + 119 =$ **$289$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["squares", "level-1"]
+    },
+    {
+      "ref": "cube-6",
+      "type": "numeric",
+      "stem_md": "Work out $6^3$.",
+      "answer_key": {
+        "value": 216
+      },
+      "solution_md": "$6^3 = 6 \\times 6 \\times 6 = 36 \\times 6 =$ **$216$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["cubes", "level-1"]
+    },
+    {
+      "ref": "cbrt-343",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt[3]{343}$.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Look for the number whose cube is $343$: $7 \\times 7 \\times 7 = 49 \\times 7 = 343$.\n\nSo $\\sqrt[3]{343} =$ **$7$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "cubes", "level-1"]
+    },
+    {
+      "ref": "cube-minus-square",
+      "type": "numeric",
+      "stem_md": "Work out $5^3 - 11^2$.",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "$5^3 = 5 \\times 5 \\times 5 = 125$ and $11^2 = 11 \\times 11 = 121$.\n\n$125 - 121 =$ **$4$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["squares", "cubes", "level-1"]
+    },
+    {
+      "ref": "between-cbrt-100",
+      "type": "exact",
+      "stem_md": "Between which two consecutive whole numbers does $\\sqrt[3]{100}$ lie? Write the smaller number first, like *3 and 4*.",
+      "answer_key": {
+        "accepted": ["4 and 5", "4, 5", "4,5"]
+      },
+      "solution_md": "$4^3 = 64$ and $5^3 = 125$. Since $64 < 100 < 125$, $4 < \\sqrt[3]{100} < 5$.\n\nSo $\\sqrt[3]{100}$ lies between **$4$ and $5$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "cubes", "estimation", "level-2"]
+    },
+    {
+      "ref": "root-times-cbrt",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt{49} \\times \\sqrt[3]{-8}$.",
+      "answer_key": {
+        "value": -14
+      },
+      "solution_md": "$\\sqrt{49} = 7$, because $7^2 = 49$.\n\n$\\sqrt[3]{-8} = -2$, because $(-2)^3 = -8$.\n\n$7 \\times (-2) =$ **$-14$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "cubes", "order of operations", "level-2"]
+    },
+    {
+      "ref": "largest-root",
+      "type": "mcq",
+      "stem_md": "Which of these has the greatest value?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt{60}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\sqrt[3]{-1000}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\sqrt{85}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\sqrt[3]{729}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Estimate each one.\n\n- $49 < 60 < 64$, so $\\sqrt{60}$ is between $7$ and $8$.\n- $\\sqrt[3]{-1000} = -10$, because $(-10)^3 = -1000$.\n- $81 < 85 < 100$, so $\\sqrt{85}$ is between $9$ and $10$.\n- $\\sqrt[3]{729} = 9$, because $9^3 = 729$.\n\n$\\sqrt{85}$ is more than $9$, so **$\\sqrt{85}$** has the greatest value.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "estimation", "level-2"]
     }
   ],
   "quiz": {
@@ -605,6 +707,27 @@
       },
       {
         "ref": "multi-step-roots"
+      },
+      {
+        "ref": "sq-17"
+      },
+      {
+        "ref": "cube-6"
+      },
+      {
+        "ref": "cbrt-343"
+      },
+      {
+        "ref": "cube-minus-square"
+      },
+      {
+        "ref": "between-cbrt-100"
+      },
+      {
+        "ref": "root-times-cbrt"
+      },
+      {
+        "ref": "largest-root"
       }
     ]
   }

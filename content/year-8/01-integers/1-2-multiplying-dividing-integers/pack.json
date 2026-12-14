@@ -551,6 +551,84 @@
       "marks": 3,
       "calculator": false,
       "tags": ["integers", "multiplying and dividing", "level-3", "multi-step", "reasoning"]
+    },
+    {
+      "ref": "div-pos-neg",
+      "type": "numeric",
+      "stem_md": "Work out $72 \\div (-6)$.",
+      "answer_key": {
+        "value": -12
+      },
+      "solution_md": "$72 \\div 6 = 12$. The signs are different, so the answer is negative: $72 \\div (-6) =$ **$-12$**.\n\nCheck: $(-12) \\times (-6) = 72$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "fluency", "level-1"]
+    },
+    {
+      "ref": "mul-neg-thirteen",
+      "type": "numeric",
+      "stem_md": "Work out $(-13) \\times 7$.",
+      "answer_key": {
+        "value": -91
+      },
+      "solution_md": "$13 \\times 7 = 91$. The signs are different, so the answer is negative: $(-13) \\times 7 =$ **$-91$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "fluency", "level-1"]
+    },
+    {
+      "ref": "which-negative",
+      "type": "mcq",
+      "stem_md": "Which of these has a **negative** answer?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-4) \\times (-6)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-24) \\div (-3)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-2) \\times 3 \\times (-5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5 \\times (-2) \\times (-3) \\times (-1)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Count the negative numbers in each.\n\n- $(-4) \\times (-6) = 24$: two negatives, positive.\n- $(-24) \\div (-3) = 8$: two negatives, positive.\n- $(-2) \\times 3 \\times (-5) = 30$: two negatives, positive.\n- $5 \\times (-2) \\times (-3) \\times (-1) = -30$: three negatives, an odd number, so negative.\n\nThe answer is **$5 \\times (-2) \\times (-3) \\times (-1)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "several factors", "fluency", "level-1"]
+    },
+    {
+      "ref": "estimate-quotient",
+      "type": "numeric",
+      "stem_md": "Estimate the value of $(-397) \\div 19$ by first rounding each number to one significant figure.",
+      "answer_key": {
+        "value": -20
+      },
+      "solution_md": "Round each number: $-397$ is about $-400$, and $19$ is about $20$.\n\n$-400 \\div 20 = -20$, because $400 \\div 20 = 20$ and the signs are different.\n\nThe estimate is **$-20$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "estimation", "level-2"]
+    },
+    {
+      "ref": "bracket-then-left-right",
+      "type": "numeric",
+      "stem_md": "Work out $-5 \\times (3 - 7) \\div 2$.",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "Brackets first: $3 - 7 = -4$.\n\nThen multiply and divide from left to right: $-5 \\times (-4) = 20$, and $20 \\div 2 = 10$.\n\nThe answer is **$10$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "multi-step", "level-2"]
     }
   ],
   "quiz": {
@@ -637,6 +715,21 @@
       },
       {
         "ref": "product-and-sum"
+      },
+      {
+        "ref": "div-pos-neg"
+      },
+      {
+        "ref": "mul-neg-thirteen"
+      },
+      {
+        "ref": "which-negative"
+      },
+      {
+        "ref": "estimate-quotient"
+      },
+      {
+        "ref": "bracket-then-left-right"
       }
     ]
   }
