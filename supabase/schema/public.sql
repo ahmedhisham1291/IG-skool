@@ -2173,17 +2173,25 @@ CREATE OR REPLACE VIEW "public"."v_unit_test_progress" WITH ("security_invoker"=
             WHEN ("tr"."best_pct" IS NOT NULL) THEN 'done'::"text"
             WHEN ("tr"."attempts_used" IS NOT NULL) THEN 'tried'::"text"
             ELSE 'not_started'::"text"
-        END AS "status"
-   FROM (("public"."profiles" "k"
+        END AS "status",
+    "lc"."lessons_done",
+    "lc"."lessons_total",
+    ("lc"."lessons_done" < "lc"."lessons_total") AS "locked"
+   FROM ((("public"."profiles" "k"
      JOIN "tests" ON (("tests"."school_year" = "k"."school_year")))
      LEFT JOIN "tries" "tr" ON ((("tr"."kid_id" = "k"."id") AND ("tr"."assessment_id" = "tests"."assessment_id"))))
+     CROSS JOIN LATERAL ( SELECT ("count"(*))::integer AS "lessons_total",
+            ("count"(*) FILTER (WHERE ("p"."completed_at" IS NOT NULL)))::integer AS "lessons_done"
+           FROM ("public"."lessons" "l"
+             LEFT JOIN "public"."lesson_progress" "p" ON ((("p"."lesson_id" = "l"."id") AND ("p"."kid_id" = "k"."id"))))
+          WHERE (("l"."section_id" = "tests"."section_id") AND ("l"."status" = 'published'::"public"."lesson_status"))) "lc")
   WHERE ("k"."role" = 'kid'::"public"."app_role");
 
 
 ALTER VIEW "public"."v_unit_test_progress" OWNER TO "postgres";
 
 
-COMMENT ON VIEW "public"."v_unit_test_progress" IS 'Each published unit test (a section exam) of a kid''s year with the kid''s attempts used, best percentage and status (W66c). RLS of the caller applies.';
+COMMENT ON VIEW "public"."v_unit_test_progress" IS 'Each published unit test (a section exam) of a kid''s year with the kid''s attempts used, best percentage, status (W66c), and the lessons of the unit done; locked until all are done (W81). RLS of the caller applies.';
 
 
 

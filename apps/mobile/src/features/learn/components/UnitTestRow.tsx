@@ -10,6 +10,7 @@ export function unitTestLine(test: OutlineUnitTest): string {
   const words = strings.learn.unitTest;
   const parts: string[] = [];
   if (test.state === 'locked') return strings.learn.lockedLesson;
+  if (test.state === 'lessons_left') return words.lessonsDone(test.lessonsDone, test.lessonsTotal);
   if (test.state === 'in_progress') return words.inProgress;
   if (test.bestPct !== null) parts.push(words.best(formatPercent(test.bestPct)));
   else if (test.state === 'not_started') parts.push(words.notStarted);
@@ -20,8 +21,21 @@ export function unitTestLine(test: OutlineUnitTest): string {
   return words.line(parts);
 }
 
+/** The test does not open: no plan, or lessons of the unit left (W81). */
+function closed(test: OutlineUnitTest): boolean {
+  return test.state === 'locked' || test.state === 'lessons_left';
+}
+
 function Mark({ test }: { test: OutlineUnitTest }) {
   if (test.state === 'locked') return <Badge label={strings.learn.locked} />;
+  if (test.state === 'lessons_left')
+    return (
+      <Arc
+        progress={test.lessonsTotal > 0 ? test.lessonsDone / test.lessonsTotal : 0}
+        size={32}
+        accessibilityLabel={strings.learn.unitTest.lessonsDone(test.lessonsDone, test.lessonsTotal)}
+      />
+    );
   if (test.bestPct !== null)
     return <Arc progress={test.bestPct / 100} size={32} accessibilityLabel={test.title} />;
   return null;
@@ -40,7 +54,7 @@ export function UnitTestRow({
       title={test.title}
       subtitle={line}
       trailing={<Mark test={test} />}
-      onPress={test.state === 'locked' ? undefined : () => onOpen(test.id)}
+      onPress={closed(test) ? undefined : () => onOpen(test.id)}
       accessibilityLabel={`${test.title}, ${line}`}
       last
       testID={`unit-test-${test.id}`}

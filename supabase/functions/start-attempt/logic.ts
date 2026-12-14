@@ -4,6 +4,8 @@
 // closed as expired first. Exams get a server deadline and count against max_attempts. With
 // `resume_only` the call never starts an attempt: the phone sends it whenever the kid did not
 // press Start, so a resume that comes too late cannot use up an attempt (docs/adr/0054).
+// A unit test stays locked until the kid has completed every published lesson of its section
+// (W81, docs/adr/0070): only a new attempt is refused, so an attempt already open may finish.
 import type { z } from 'zod';
 import { AppError, canStartAttempt } from '@ig-skool/shared';
 import {
@@ -38,6 +40,8 @@ async function openOrNew(
     if (settled.status === 'in_progress') return { attempt: settled, resumed: true };
   }
   if (resumeOnly) throw new AppError('conflict', 'No open attempt to resume.');
+  if (!assessment.lesson_id && (await learning.unitTestLocked(kidId, assessment.id)))
+    throw new AppError('unit_test_locked', 'Lessons of the unit are not completed yet.');
   if (assessment.kind === 'exam') {
     const used = await learning.countAttempts(assessment.id, kidId);
     // The exam_limits constraint keeps max_attempts set on exams; unset counts as closed.

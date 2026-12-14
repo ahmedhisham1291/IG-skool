@@ -145,6 +145,8 @@ export class FakeLearning implements LearningStore {
     [LEARN.lesson2, { duration_s: 300, status: 'ready' }],
   ]);
   teaching = new Set<string>([`${IDS.teacher}:${IDS.kid1}`]);
+  /** Unit tests still locked (W81), as `<kid>:<assessment>`: a lesson of the unit is not done. */
+  lockedUnitTests = new Set<string>();
   attempts: Attempt[] = [];
   /** attempts.question_ids by attempt id; attempts pushed by a test have none (the old rule). */
   startSets = new Map<string, string[]>();
@@ -206,6 +208,9 @@ export class FakeLearning implements LearningStore {
   }
   canAccessSection(_userId: string, sectionId: string) {
     return Promise.resolve(this.accessible.has(sectionId));
+  }
+  unitTestLocked(kidId: string, assessmentId: string) {
+    return Promise.resolve(this.lockedUnitTests.has(`${kidId}:${assessmentId}`));
   }
   teachesKid(teacherId: string, kidId: string) {
     return Promise.resolve(this.teaching.has(`${teacherId}:${kidId}`));

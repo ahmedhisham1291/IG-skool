@@ -24,6 +24,11 @@ export const unitTestProgressRow = z.object({
   last_attempt_at: z.string().nullable(),
   /** `tried`: attempts used, none submitted in time. */
   status: unitTestStatusSchema,
+  /** Published lessons of the unit the kid has completed, of all of them (W81). */
+  lessons_done: z.number().int().min(0),
+  lessons_total: z.number().int().min(0),
+  /** True until every published lesson of the unit is completed: no new attempt starts (W81). */
+  locked: z.boolean(),
 });
 export type UnitTestProgressRow = z.infer<typeof unitTestProgressRow>;
 

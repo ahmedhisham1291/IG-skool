@@ -107,7 +107,8 @@ export const sampleSubjectRows: SubjectProgressRow[] = [
 
 /** The end-of-unit test of Number (W66c), in the state asked for. */
 export function sampleUnitTestRow(
-  state: Pick<UnitTestProgressRow, 'attempts_used' | 'best_pct' | 'status'> = {
+  state: Pick<UnitTestProgressRow, 'attempts_used' | 'best_pct' | 'status'> &
+    Partial<Pick<UnitTestProgressRow, 'lessons_done' | 'lessons_total' | 'locked'>> = {
     attempts_used: 0,
     best_pct: null,
     status: 'not_started',
@@ -124,6 +125,9 @@ export function sampleUnitTestRow(
     time_limit_s: 2700,
     max_attempts: 2,
     last_attempt_at: null,
+    lessons_done: 3,
+    lessons_total: 3,
+    locked: false,
     ...state,
   };
 }

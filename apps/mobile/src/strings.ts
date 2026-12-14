@@ -20,6 +20,7 @@ export const strings = {
     code_expired: 'That code has expired or was already used. Ask for a new one.',
     code_locked: 'Too many wrong tries. Ask for a new code.',
     last_step: 'Keep at least one second step. Add another one before removing this one.',
+    unit_test_locked: 'Finish all the lessons in this unit to open the test.',
     phone_unsupported: 'We cannot send WhatsApp codes to this country yet. Try another number.',
     rate_limited: 'Too many tries. Wait a few minutes and try again.',
     captcha_failed: 'We could not check that you are not a robot. Try again.',
@@ -405,8 +406,8 @@ export const strings = {
       attemptsLeft: (left: number) => (left === 1 ? '1 attempt left' : `${left} attempts left`),
       noAttemptsLeft: 'No attempts left',
       minutes: (min: number) => `${min} min`,
-      unfinished:
-        'Finish the lessons of this unit first for your best result. You can still take the test now.',
+      lessonsFirst: 'Finish all the lessons in this unit to open the test.',
+      lessonsDone: (done: number, total: number) => `${done} of ${total} lessons done`,
       line: (parts: string[]) => parts.join(', '),
     },
     backToLearn: 'Back to Learn',
@@ -661,6 +662,7 @@ export const strings = {
             : max === null
               ? `Unit test, ${used} ${used === 1 ? 'attempt' : 'attempts'}`
               : `Unit test, ${used} of ${max} attempts used`,
+      unitTestLocked: 'Unit test locked until all lessons are done',
     },
     device: {
       title: 'Code for a new device',

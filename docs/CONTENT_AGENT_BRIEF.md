@@ -463,6 +463,9 @@ between about 715 and 805 px, and a 12-character name with its inset is about 52
 across (picture about 690 pt wide) the bottom name sits lower, about 875 to 925 px. Names can be
 up to 30 characters, so longer names reach further in.
 
+The owner checked the moving name on a phone (14 Dec 2026): the look and these corner zones are
+fine for now.
+
 ### Palette and type
 
 Colours (`tooling/lesson-video/src/runtime.js`), by name in `scenes.js` and as KaTeX macros
@@ -510,6 +513,7 @@ well. A render takes about half a minute per minute of video on 2 cores.
 | Model | `eleven_v4` |
 | How it is recorded | through the ElevenLabs connector (MCP), one take for the whole lesson, by whoever the owner names. Never through the API: API synthesis in the pipeline stays off (the `voice_api` input of Publish lessons stays unticked) |
 | Cost | about 1 900 credits per lesson. Spend credits only on the lesson's own recording |
+| Licence | the Starter plan includes a commercial licence (checked 14 Dec 2026). The owner keeps the account on a paid plan while recordings are made and checks the terms again if the plan changes (acknowledged by the owner) |
 | Credits | before a batch, check the account's remaining credits (the Starter plan allows about 30 000 a month, about 15 lessons). Report the credits each lesson used |
 | Text to record | `pnpm content:narration --v4 <lesson-dir>`: one paragraph per scene, a `[long pause]` line between scenes (`eleven_v4` takes no `<break>` tags). The last line gives the characters and the `narration_hash` (SHA-256 of that exact text). Record it exactly as printed |
 
@@ -619,6 +623,10 @@ docs/LESSON_PACK.md, "Unit tests"; decision: docs/adr/0067; publishing: docs/CON
 - One file per unit: `content/year-<n>/<unit>/unit-test.json`, in the unit folder next to the
   lesson folders. Optional: `unit-test-checks.json` beside it.
 - It becomes one exam of the unit's section, shown to kids after the unit's lessons.
+- Decided by the owner: the test stays **locked for a kid until the kid has completed every
+  published lesson of the unit** (90% of the video watched and the exam submitted once). The phone
+  shows "x of y lessons done" until then, and the server refuses to start it (`unit_test_locked`;
+  docs/adr/0070). An attempt already open may finish.
 - The **unit folder is the test's identity** (`year-8/01-integers`). Edit the file in place to
   change the test; never rename the unit folder or move the file. A changed file updates the same
   exam: a question taken out leaves it, and **kids' attempts are never touched**.
@@ -812,15 +820,3 @@ Done
 [ ] Published on the test project with notes, quiz, exam, lab and voiced video
 [ ] Report sent to the owner
 ```
-
-## Open questions for the owner
-
-1. **Voice licence.** ElevenLabs' pricing page lists a commercial licence as part of the Starter
-   plan, and your account is on Starter (checked on 14 Dec 2026 through the connector). It stays
-   your responsibility to keep the account on a paid plan while recordings are made, and to check
-   the licence terms again if the plan changes.
-2. **Watermark corners.** The corner zones in section 9 use an estimated username width, and the
-   faint grey name has been seen only in browser screenshots. Please confirm the look on a phone.
-3. **Opening a unit test.** Today a kid may take a unit test before finishing the unit's lessons
-   (a gentle note above the Start button says so). Should it instead stay locked until the kid
-   has completed every lesson of the unit?

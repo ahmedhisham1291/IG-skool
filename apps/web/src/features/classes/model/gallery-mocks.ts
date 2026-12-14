@@ -235,6 +235,9 @@ export const mockKidDetail: KidDetail = {
       best_pct: 68,
       last_attempt_at: '2026-12-10T09:00:00Z',
       status: 'done',
+      lessons_done: 3,
+      lessons_total: 3,
+      locked: false,
     },
   ],
   attempts: [

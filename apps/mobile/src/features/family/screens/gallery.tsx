@@ -298,6 +298,28 @@ export const familyGallery: GalleryEntry[] = [
     ),
   },
   {
+    id: 'kid-section-unit-test-locked',
+    title: 'Child, a section whose unit test is locked until all lessons are done',
+    group: g,
+    render: () => (
+      <SectionView
+        title="Number"
+        subtitle="Laila"
+        state={{ status: 'ready', data: sampleLessons }}
+        onRetry={noop}
+        onBack={noop}
+        unitTest={{
+          ...sampleUnitTest,
+          attempts_used: 0,
+          best_pct: null,
+          status: 'not_started',
+          lessons_done: 2,
+          locked: true,
+        }}
+      />
+    ),
+  },
+  {
     id: 'kid-edit',
     title: 'Child, edit details',
     group: g,

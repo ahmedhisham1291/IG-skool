@@ -158,7 +158,36 @@ export const learnGallery: GalleryEntry[] = [
   },
   {
     id: 'learn-section',
-    title: 'Section, lessons and the unit test (not started, lessons unfinished)',
+    title: 'Section, lessons and the unit test (locked: 1 of 3 lessons done)',
+    group: g,
+    render: () => (
+      <SectionView
+        state={{
+          status: 'ready',
+          data: findSection(
+            sampleOutline(true, [
+              sampleUnitTestRow({
+                attempts_used: 0,
+                best_pct: null,
+                status: 'not_started',
+                lessons_done: 1,
+                lessons_total: 3,
+                locked: true,
+              }),
+            ]),
+            sampleId(10),
+          ),
+        }}
+        onBack={noop}
+        onRetry={noop}
+        onOpenLesson={noop}
+        onOpenUnitTest={noop}
+      />
+    ),
+  },
+  {
+    id: 'learn-section-unit-test-open',
+    title: 'Section, unit test open (every lesson done, not started)',
     group: g,
     render: () => (
       <SectionView

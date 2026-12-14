@@ -177,4 +177,7 @@ export const sampleUnitTest: UnitTestProgressRow = {
   best_pct: 72.5,
   last_attempt_at: null,
   status: 'done',
+  lessons_done: 3,
+  lessons_total: 3,
+  locked: false,
 };

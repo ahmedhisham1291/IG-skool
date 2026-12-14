@@ -117,21 +117,39 @@ describe('SectionView unit test (W66c)', () => {
     };
   };
 
-  it('shows the test after the lessons with a gentle note while lessons are unfinished', async () => {
+  it('keeps the test shut with x of y lessons done while lessons of the unit are left', async () => {
+    const { element, onOpenUnitTest } = view([
+      {
+        attempts_used: 0,
+        best_pct: null,
+        status: 'not_started',
+        lessons_done: 1,
+        lessons_total: 3,
+        locked: true,
+      },
+    ]);
+    await render(element);
+    expect(screen.getByText(unit.heading)).toBeTruthy();
+    expect(screen.getByText(unit.lessonsFirst)).toBeTruthy();
+    expect(screen.getByText(unit.lessonsDone(1, 3))).toBeTruthy();
+    await fireEvent.press(screen.getByTestId(`unit-test-${sampleId(600)}`));
+    expect(onOpenUnitTest).not.toHaveBeenCalled();
+  });
+
+  it('opens the test once every lesson is done', async () => {
     const { element, onOpenUnitTest } = view([
       { attempts_used: 0, best_pct: null, status: 'not_started' },
     ]);
     await render(element);
-    expect(screen.getByText(unit.heading)).toBeTruthy();
-    expect(screen.getByText(unit.unfinished)).toBeTruthy();
+    expect(screen.queryByText(unit.lessonsFirst)).toBeNull();
     await fireEvent.press(screen.getByTestId(`unit-test-${sampleId(600)}`));
     expect(onOpenUnitTest).toHaveBeenCalledWith(sampleId(600));
   });
 
-  it('shows the best result and the attempts left, and no note once taken', async () => {
+  it('shows the best result and the attempts left once taken', async () => {
     const { element } = view([{ attempts_used: 1, best_pct: 72.5, status: 'done' }]);
     await render(element);
-    expect(screen.queryByText(unit.unfinished)).toBeNull();
+    expect(screen.queryByText(unit.lessonsFirst)).toBeNull();
     expect(screen.getByText(/1 attempt left/)).toBeTruthy();
   });
 

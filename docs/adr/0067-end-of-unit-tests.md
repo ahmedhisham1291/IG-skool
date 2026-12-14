@@ -1,6 +1,6 @@
 # 0067 End-of-unit tests
 
-- Status: accepted
+- Status: accepted; "When it opens" for kids replaced by 0070
 - Date: 2026-12-14
 - Work item: W66c
 

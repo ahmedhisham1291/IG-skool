@@ -66,3 +66,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0065](0065-watermark-faint-corners.md) | The username over the video is a faint grey mark: Inter Regular 11 points, grey at 70%, moving between the corners at random every 10 seconds (replaces 0062) |
 | [0068](0068-server-before-app.md) | The test server follows main by itself; an app update or build goes out only when its server already runs the server code it needs |
 | [0069](0069-full-screen-close-on-any-frame.md) | The full-screen close button is an ink disc with a white ring, visible over light and dark frames; test a fix after a second cold start |
+| [0070](0070-unit-test-locked-until-lessons-done.md) | An end-of-unit test stays locked for a kid until every published lesson of its unit is completed; start-attempt refuses with `unit_test_locked`, an open attempt may finish |
