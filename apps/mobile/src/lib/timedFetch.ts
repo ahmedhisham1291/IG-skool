@@ -11,7 +11,7 @@ export const UPLOAD_TIMEOUT_MS = 5 * 60_000;
 
 const UPLOAD_PATH = '/storage/v1/object/';
 
-function urlOf(input: RequestInfo | URL): string {
+export function urlOf(input: RequestInfo | URL): string {
   if (typeof input === 'string') return input;
   if (input instanceof URL) return input.href;
   return input.url;

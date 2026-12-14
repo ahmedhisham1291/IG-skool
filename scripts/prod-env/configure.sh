@@ -89,7 +89,9 @@ fi
 step auth 'The auth settings were refused. Report the lines above to the developers.'
 # Strict values (docs/PRODUCTION_ENVIRONMENT.md, "Test and production"): exact redirect
 # addresses, email confirmation required, no anonymous users, Supabase MFA off (our own second
-# step), IP forwarding for kid sign-in, one email a minute per address.
+# step), IP forwarding for kid sign-in, one email a minute per address. Token refreshes: 1800 per
+# 5 minutes per address (Supabase's default is 150 with bursts of 30), so a large school behind one
+# address can open the app at the start of a lesson (docs/SETUP.md, "Auth limits"; docs/adr/0077).
 settings=$(jq -n --arg site "$PANEL_URL" --arg allow "$PANEL_URL/auth/confirm,igskool://auth/callback" \
   '{site_url: $site, uri_allow_list: $allow, mailer_autoconfirm: false, mailer_otp_exp: 600,
     mailer_secure_email_change_enabled: true, smtp_max_frequency: 60,
@@ -99,7 +101,8 @@ settings=$(jq -n --arg site "$PANEL_URL" --arg allow "$PANEL_URL/auth/confirm,ig
     external_anonymous_users_enabled: false, security_manual_linking_enabled: false,
     security_sb_forwarded_for_enabled: true,
     mfa_totp_enroll_enabled: false, mfa_totp_verify_enabled: false,
-    mfa_phone_enroll_enabled: false, mfa_phone_verify_enabled: false}')
+    mfa_phone_enroll_enabled: false, mfa_phone_verify_enabled: false,
+    rate_limit_token_refresh: 1800}')
 api PATCH "/projects/$REF/config/auth" "$settings" >/dev/null
 
 # Parents confirm their email with a code: without custom SMTP, Supabase's own email reaches only

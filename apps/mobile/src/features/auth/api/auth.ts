@@ -2,14 +2,26 @@
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import type { SessionInfo } from '../model/types';
 import { runBeforeSignOut } from '@/lib/signOutTasks';
-import { check, client, unwrap } from './client';
+import { keptSessionUserId } from '@/lib/supabase';
+import { check, client, toAuthError, unwrap } from './client';
 
 function toInfo(session: Session | null): SessionInfo | null {
   return session ? { userId: session.user.id } : null;
 }
 
+/**
+ * The session at start. When an expired access token could not be renewed for a passing reason
+ * (no connection, Auth refusing for load), auth-js answers with an error but keeps the session:
+ * the person stays signed in and the app waits for a later renewal (docs/adr/0077). Auth refusing
+ * the refresh token itself removes the session, and then nothing is kept.
+ */
 export async function getSession(): Promise<SessionInfo | null> {
-  return toInfo(unwrap(await client().auth.getSession()).session);
+  const result = await client().auth.getSession();
+  if (result.error && toAuthError(result.error).code === 'network') {
+    const kept = await keptSessionUserId();
+    if (kept) return { userId: kept };
+  }
+  return toInfo(unwrap(result).session);
 }
 
 export type SessionEvent = AuthChangeEvent;

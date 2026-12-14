@@ -38,6 +38,7 @@ check 'exact redirect addresses, no wildcard' ok '"uri_allow_list":"https://ig-s
 check 'email confirmation required' ok '"mailer_autoconfirm":false' -- "${all[@]}"
 check 'Supabase MFA off' ok '"mfa_totp_enroll_enabled":false,"mfa_totp_verify_enabled":false' -- "${all[@]}"
 check 'IP forwarding on' ok '"security_sb_forwarded_for_enabled":true' -- "${all[@]}"
+check 'token refreshes sized for a school behind one address' ok '"rate_limit_token_refresh":1800' -- "${all[@]}"
 check 'leaked password protection on' ok '"password_hibp_enabled":true' -- "${all[@]}"
 check 'Resend as the auth email' ok '"smtp_host":"smtp.resend.com".*"smtp_pass":"\(hidden\)","smtp_admin_email":"no-reply@vehiclecoders.com","smtp_sender_name":"IG Skool"' -- "${all[@]}"
 check 'CAPTCHA with Turnstile' ok '"security_captcha_enabled":true,"security_captcha_provider":"turnstile","security_captcha_secret":"\(hidden\)"' -- "${all[@]}"

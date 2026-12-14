@@ -1,9 +1,10 @@
 import { AppError, type PlaybackTokenResponse, type SaveProgressRequest } from '@ig-skool/shared';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { act, renderHook } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import { AppState } from 'react-native';
 import { useSessionStore } from '@/lib/session';
+import { learnKeys } from '../api/keys';
 import { useHeartbeat, type HeartbeatPlayer } from '../hooks/useHeartbeat';
 import { usePlayback } from '../hooks/usePlayback';
 import { HEARTBEAT_MS } from '../model/watch';
@@ -178,6 +179,68 @@ describe('useHeartbeat', () => {
     await act(async () => player.play(30));
     hook.unmount();
     expect(save).not.toHaveBeenCalled();
+  });
+});
+
+describe('useHeartbeat and the outline', () => {
+  const kid = 'kid-under-test';
+  beforeEach(() => {
+    jest.useFakeTimers();
+    useSessionStore.getState().set({ userId: kid });
+  });
+  afterEach(() => jest.useRealTimers());
+
+  // The lesson screen with the outline mounted under it, as in the app: the outline stays active.
+  async function startWithOutline(player: FakePlayer, save: jest.Mock) {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const readOutline = jest.fn(() => Promise.resolve({ read: true }));
+    client.setQueryData(learnKeys.lesson(kid, sampleLesson.id), { completedAt: null });
+    const shared = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={client}>{children}</QueryClientProvider>
+    );
+    await renderHook(() => useQuery({ queryKey: learnKeys.outline(kid), queryFn: readOutline }), {
+      wrapper: shared,
+    });
+    const hook = await renderHook(
+      () =>
+        useHeartbeat(player, {
+          lessonId: sampleLesson.id,
+          durationS: 520,
+          enabled: true,
+          save,
+        }),
+      { wrapper: shared },
+    );
+    return { hook, readOutline };
+  }
+
+  it('reads no outline for saves that complete nothing, and once when the lesson closes', async () => {
+    const player = new FakePlayer();
+    const save = jest.fn(answer);
+    const { hook, readOutline } = await startWithOutline(player, save);
+    await act(async () => undefined);
+    expect(readOutline).toHaveBeenCalledTimes(1);
+    await act(async () => player.play(65));
+    expect(save).toHaveBeenCalledTimes(2);
+    expect(readOutline).toHaveBeenCalledTimes(1);
+    await act(async () => player.play(3));
+    await act(async () => hook.unmount());
+    expect(save).toHaveBeenCalledTimes(3);
+    expect(readOutline).toHaveBeenCalledTimes(2);
+  });
+
+  it('reads the outline at once when a save completes the lesson, and not again on close', async () => {
+    const player = new FakePlayer();
+    const save = jest.fn((body: SaveProgressRequest) =>
+      answer(body).then((a) => ({ ...a, completed_at: '2026-12-14T10:00:00Z' })),
+    );
+    const { hook, readOutline } = await startWithOutline(player, save);
+    await act(async () => undefined);
+    await act(async () => player.play(31));
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(readOutline).toHaveBeenCalledTimes(2);
+    await act(async () => hook.unmount());
+    expect(readOutline).toHaveBeenCalledTimes(2);
   });
 });
 
