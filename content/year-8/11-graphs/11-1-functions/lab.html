@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Functions lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      svg:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 17px;
+        line-height: 24px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 40px;
+        text-align: center;
+        margin: 0 0 4px;
+        min-height: 44px;
+      }
+      .eqline i,
+      .metric i,
+      .opt i,
+      .feedback i,
+      .ref i,
+      .prompt i {
+        font-family: var(--read);
+      }
+      #plot {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 8px;
+        margin: 16px 0 0;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        background: var(--surface);
+        min-width: 0;
+      }
+      .metric .k {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 34px;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric.left .v {
+        color: var(--sky-deep);
+      }
+      .metric.right .v {
+        color: var(--brass-deep);
+      }
+      .metric.ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        min-height: 22px;
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .prompt {
+        margin: 12px 0;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      #plot {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .pad {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .pad output {
+        font-family: var(--font);
+        font-size: 20px;
+        min-width: 96px;
+        text-align: center;
+      }
+      .pad .btn {
+        min-width: 48px;
+        text-align: center;
+      }
+      table.values {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        margin: 4px 0 8px;
+        font-family: var(--font);
+        font-size: 17px;
+      }
+      .values th,
+      .values td {
+        border: 1px solid var(--line);
+        text-align: center;
+        padding: 6px 2px;
+        height: 40px;
+      }
+      .values th {
+        font-family: var(--read);
+        font-weight: 400;
+        background: var(--paper);
+      }
+      .values td.next {
+        background: var(--success-soft);
+      }
+      .values tr + tr td {
+        color: var(--sky-deep);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Functions<small>Year 8, lesson 11.1</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Draw the line of a function</h1>
+      <p class="intro">
+        A function turns each input <i>x</i> into one output <i>y</i>. Every input and its output
+        make a point (<i>x</i>, <i>y</i>), and for a function like <i>y</i> = 2<i>x</i> + 1 all
+        those points lie on one straight line. Drag the point P on the grid, or use the arrow
+        buttons, and watch the numbers change.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-table" data-tab="table" aria-selected="true">
+          <span class="n">Step 1</span>Table
+        </button>
+        <button class="tab" role="tab" id="tab-read" data-tab="read" aria-selected="false">
+          <span class="n">Step 2</span>Read
+        </button>
+        <button class="tab" role="tab" id="tab-forms" data-tab="forms" aria-selected="false">
+          <span class="n">Step 3</span>Other forms
+        </button>
+        <button class="tab" role="tab" id="tab-solve" data-tab="solve" aria-selected="false">
+          <span class="n">Step 4</span>Solve
+        </button>
+        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            id="plot"
+            viewBox="0 0 444 528"
+            role="application"
+            tabindex="0"
+            aria-label="Coordinate grid: drag to move, or use the arrow keys"
+          ></svg>
+          <div class="pad" id="pad" role="group" aria-label="Move the point">
+            <button type="button" class="btn" id="left" aria-label="Move left">←</button>
+            <button type="button" class="btn" id="down" aria-label="Move down">↓</button>
+            <output id="pos" aria-live="polite"></output>
+            <button type="button" class="btn" id="up" aria-label="Move up">↑</button>
+            <button type="button" class="btn" id="right" aria-label="Move right">→</button>
+          </div>
+          <p class="hintline" id="hintline"></p>
+          <div class="metrics" id="metrics" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="table">
+            <h2>Table, points, line</h2>
+            <p>
+              Choose a function. Work out the output for the next input, drag P to that point and
+              press Plot. When all six points are plotted, join them.
+            </p>
+            <div class="chips" role="group" aria-label="Choose a function" id="rules"></div>
+            <table class="values" aria-label="Table of values">
+              <tbody>
+                <tr id="trow-x"></tr>
+                <tr id="trow-y"></tr>
+              </tbody>
+            </table>
+            <div class="actions">
+              <button type="button" class="btn primary" id="plotP">Plot P</button>
+              <button type="button" class="btn" id="showMe">Show me</button>
+              <button type="button" class="btn" id="join" disabled>Join with a ruler</button>
+            </div>
+          </div>
+          <div data-panel="read" hidden>
+            <h2>Read the graph</h2>
+            <p>
+              The line is <i>y</i> = 2<i>x</i> − 1. Go from an input up to the line and across, or
+              from an output across to the line and down.
+            </p>
+            <div class="chips" role="group" aria-label="Choose the direction">
+              <button type="button" class="btn chosen" id="dirIn" aria-pressed="true">
+                Input to output
+              </button>
+              <button type="button" class="btn" id="dirOut" aria-pressed="false">
+                Output to input
+              </button>
+            </div>
+          </div>
+          <div data-panel="forms" hidden>
+            <h2>Other forms, and points on the line</h2>
+            <p>
+              Rearrange to make <i>y</i> the subject. Then move P: substitute its coordinates. When
+              both sides are equal, P is on the line.
+            </p>
+            <div class="chips" role="group" aria-label="Choose an equation" id="formsPick"></div>
+          </div>
+          <div data-panel="solve" hidden>
+            <h2>Solve an equation with a graph</h2>
+            <p>
+              Draw the left side as a line. Find where it reaches the right side, then read the
+              input below that point.
+            </p>
+            <div class="chips" role="group" aria-label="Choose an equation" id="solvePick"></div>
+          </div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count">0 of 6 done</span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+            <h3 id="ptitle"></h3>
+            <p class="prompt" id="pprompt"></p>
+            <p class="hintline">Move P to your answer, then press Check.</p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+          </div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Function</b
+            ><span class="f">Turns each input into one output: <i>y</i> = 2<i>x</i> + 1</span>
+          </li>
+          <li>
+            <b>Linear function</b
+            ><span class="f"><i>y</i> = <i>mx</i> + <i>c</i>; its graph is a straight line</span>
+          </li>
+          <li>
+            <b>Table of values</b
+            ><span class="f"
+              >Inputs and their outputs; each column is a point (<i>x</i>, <i>y</i>)</span
+            >
+          </li>
+          <li>
+            <b>Coordinates</b
+            ><span class="f">(<i>x</i>, <i>y</i>): across first, then up or down</span>
+          </li>
+          <li>
+            <b>Rearrange</b
+            ><span class="f"><i>x</i> + <i>y</i> = 6 gives <i>y</i> = 6 − <i>x</i></span>
+          </li>
+          <li>
+            <b>On the line?</b
+            ><span class="f">Substitute the point: both sides equal means yes</span>
+          </li>
+          <li>
+            <b>Solve with a graph</b
+            ><span class="f"
+              >3<i>x</i> − 2 = 7: read <i>x</i> where <i>y</i> = 3<i>x</i> − 2 reaches 7</span
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var X = '<i>x</i>';
+        var Yi = '<i>y</i>';
+        var MINUS = '−';
+        var TOTAL = 6;
+        /* The grid: x from -5 to 7 and y from -5 to 10, 32 px to one unit on both axes. */
+        var G = { x0: -5, x1: 7, y0: -5, y1: 10, u: 32, l: 36, t: 16 };
+        var VW = 444;
+        var VH = 528;
+        var C = {
+          ink: '#0f2542',
+          muted: '#51607a',
+          line: '#dce2ea',
+          brass: '#c9a35b',
+          brassDeep: '#8a6a24',
+          sky: '#1c6fb7',
+          success: '#0e7a5b',
+          danger: '#c23b3b',
+        };
+
+        function num(n) {
+          var r = Math.round(n * 100) / 100;
+          return (r < 0 ? MINUS : '') + String(Math.abs(r));
+        }
+        function brk(n) {
+          return n < 0 ? '(' + num(n) + ')' : num(n);
+        }
+        function pt(x, y) {
+          return '(' + num(x) + ', ' + num(y) + ')';
+        }
+        function same(a, b) {
+          return Math.abs(a - b) < 1e-9;
+        }
+        function px(x) {
+          return G.l + (x - G.x0) * G.u;
+        }
+        function py(y) {
+          return G.t + (G.y1 - y) * G.u;
+        }
+        /* A linear function y = m x + c, with its name and its working for one input. */
+        function lin(m, c, name, work) {
+          return {
+            m: m,
+            c: c,
+            name: name,
+            f: function (x) {
+              return m * x + c;
+            },
+            work: work,
+          };
+        }
+        var RULES = [
+          lin(2, 1, Yi + ' = 2' + X + ' + 1', function (x) {
+            return '2 × ' + brk(x) + ' + 1';
+          }),
+          lin(-1, 3, Yi + ' = 3 ' + MINUS + ' ' + X, function (x) {
+            return '3 ' + MINUS + ' ' + brk(x);
+          }),
+          lin(1, -2, Yi + ' = ' + X + ' ' + MINUS + ' 2', function (x) {
+            return num(x) + ' ' + MINUS + ' 2';
+          }),
+        ];
+        var INPUTS = [-2, -1, 0, 1, 2, 3];
+        var READ = lin(2, -1, Yi + ' = 2' + X + ' ' + MINUS + ' 1', function (x) {
+          return '2 × ' + brk(x) + ' ' + MINUS + ' 1';
+        });
+        /* Equations in other forms: both sides of the equation as written, and y as the subject. */
+        var FORMS = [
+          {
+            label: X + ' + ' + Yi + ' = 6',
+            fn: lin(-1, 6, Yi + ' = 6 ' + MINUS + ' ' + X),
+            lhs: function (x, y) {
+              return [x + y, num(x) + ' + ' + brk(y)];
+            },
+            rhs: function () {
+              return [6, '6'];
+            },
+            steps: 'Subtract ' + X + ' from both sides: ' + Yi + ' = 6 ' + MINUS + ' ' + X,
+          },
+          {
+            label: '2' + Yi + ' = ' + X + ' + 4',
+            fn: lin(0.5, 2, Yi + ' = ½' + X + ' + 2'),
+            lhs: function (x, y) {
+              return [2 * y, '2 × ' + brk(y)];
+            },
+            rhs: function (x) {
+              return [x + 4, num(x) + ' + 4'];
+            },
+            steps: 'Divide every term by 2: ' + Yi + ' = ½' + X + ' + 2',
+          },
+          {
+            label: X + ' + 2' + Yi + ' = 8',
+            fn: lin(-0.5, 4, Yi + ' = 4 ' + MINUS + ' ½' + X),
+            lhs: function (x, y) {
+              return [x + 2 * y, num(x) + ' + 2 × ' + brk(y)];
+            },
+            rhs: function () {
+              return [8, '8'];
+            },
+            steps: 'Subtract ' + X + ', then divide by 2: ' + Yi + ' = 4 ' + MINUS + ' ½' + X,
+          },
+        ];
+        /* Equations to solve: the left side as a line, the right side as a level. */
+        var SOLVES = [
+          { label: '2' + X + ' + 1 = 7', fn: RULES[0], k: 7 },
+          {
+            label: '3' + X + ' ' + MINUS + ' 2 = 4',
+            fn: lin(3, -2, Yi + ' = 3' + X + ' ' + MINUS + ' 2', function (x) {
+              return '3 × ' + brk(x) + ' ' + MINUS + ' 2';
+            }),
+            k: 4,
+          },
+          {
+            label: '2' + X + ' + 1 = 6',
+            fn: RULES[0],
+            k: 6,
+          },
+        ];
+        var CH = [
+          {
+            title: 'Plot a point',
+            prompt:
+              'Plot the point of ' +
+              Yi +
+              ' = 3' +
+              X +
+              ' ' +
+              MINUS +
+              ' 1 that has the input ' +
+              X +
+              ' = 2.',
+            fn: lin(3, -1, Yi + ' = 3' + X + ' ' + MINUS + ' 1'),
+            show: false,
+            target: [2, 5],
+            hint: 'Work out 3 × 2 − 1. That is the y coordinate.',
+          },
+          {
+            title: 'A negative input',
+            prompt:
+              'Plot the point of ' +
+              Yi +
+              ' = 4 ' +
+              MINUS +
+              ' ' +
+              X +
+              ' that has the input ' +
+              X +
+              ' = ' +
+              MINUS +
+              '1.',
+            fn: lin(-1, 4, Yi + ' = 4 ' + MINUS + ' ' + X),
+            show: false,
+            target: [-1, 5],
+            hint: 'Use brackets: 4 − (−1) = 4 + 1.',
+          },
+          {
+            title: 'From output to input',
+            prompt:
+              'On ' +
+              Yi +
+              ' = 2' +
+              X +
+              ' + 3, which input gives the output 9? Put P on the line at that point.',
+            fn: lin(2, 3, Yi + ' = 2' + X + ' + 3'),
+            show: true,
+            target: [3, 9],
+            hint: 'Go across from y = 9 to the line, then read x. Or solve 2x + 3 = 9.',
+          },
+          {
+            title: 'Rearrange first',
+            prompt:
+              'Rearrange ' + X + ' + ' + Yi + ' = 5, then plot its point that has ' + X + ' = 4.',
+            fn: lin(-1, 5, Yi + ' = 5 ' + MINUS + ' ' + X),
+            show: false,
+            target: [4, 1],
+            hint: 'x + y = 5 gives y = 5 − x.',
+          },
+          {
+            title: 'Halve every term',
+            prompt: 'Plot the point of 2' + Yi + ' = ' + X + ' + 6 that has ' + X + ' = 2.',
+            fn: lin(0.5, 3, Yi + ' = ½' + X + ' + 3'),
+            show: false,
+            target: [2, 4],
+            hint: '2y = 2 + 6 = 8, so y is half of 8.',
+          },
+          {
+            title: 'Solve with the graph',
+            prompt:
+              'Solve 2' +
+              X +
+              ' ' +
+              MINUS +
+              ' 1 = 5: put P where the line ' +
+              Yi +
+              ' = 2' +
+              X +
+              ' ' +
+              MINUS +
+              ' 1 reaches the level ' +
+              Yi +
+              ' = 5.',
+            fn: READ,
+            show: true,
+            level: 5,
+            target: [3, 5],
+            hint: 'Go across from y = 5 to the line, then down to the x-axis.',
+          },
+        ];
+
+        var S;
+        function fresh() {
+          return {
+            tab: 'table',
+            table: { rule: 0, plotted: 0, joined: false, p: [1, 1] },
+            read: { dir: 'in', x: 3.5, y: 3 },
+            forms: { i: 0, p: [3, 5] },
+            solve: { i: 0, x: 0 },
+            pr: { i: 0, p: [0, 0], done: [false, false, false, false, false, false] },
+          };
+        }
+        S = fresh();
+
+        /* ---- Drawing ---- */
+        var NS = 'http://www.w3.org/2000/svg';
+        function sv(parent, tag, attrs, text) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (text !== undefined) e.textContent = text;
+          parent.appendChild(e);
+          return e;
+        }
+        function grid(svg) {
+          sv(svg, 'rect', { x: 0, y: 0, width: VW, height: VH, fill: '#ffffff' });
+          var i;
+          for (i = G.x0; i <= G.x1; i += 1)
+            sv(svg, 'line', {
+              x1: px(i),
+              y1: py(G.y0),
+              x2: px(i),
+              y2: py(G.y1),
+              stroke: C.line,
+              'stroke-width': 1,
+            });
+          for (i = G.y0; i <= G.y1; i += 1)
+            sv(svg, 'line', {
+              x1: px(G.x0),
+              y1: py(i),
+              x2: px(G.x1),
+              y2: py(i),
+              stroke: C.line,
+              'stroke-width': 1,
+            });
+          sv(svg, 'line', {
+            x1: px(G.x0),
+            y1: py(0),
+            x2: px(G.x1),
+            y2: py(0),
+            stroke: C.ink,
+            'stroke-width': 1.5,
+          });
+          sv(svg, 'line', {
+            x1: px(0),
+            y1: py(G.y0),
+            x2: px(0),
+            y2: py(G.y1),
+            stroke: C.ink,
+            'stroke-width': 1.5,
+          });
+          var lab = {
+            'font-size': 15,
+            fill: C.muted,
+            'font-family': 'Inter',
+            stroke: '#ffffff',
+            'stroke-width': 3,
+            'paint-order': 'stroke',
+          };
+          for (i = G.x0; i <= G.x1; i += 1) {
+            if (i === 0) continue;
+            sv(
+              svg,
+              'text',
+              Object.assign({ x: px(i), y: py(0) + 16, 'text-anchor': 'middle' }, lab),
+              num(i),
+            );
+          }
+          for (i = G.y0; i <= G.y1; i += 1) {
+            if (i === 0) continue;
+            sv(
+              svg,
+              'text',
+              Object.assign({ x: px(0) - 6, y: py(i) + 4, 'text-anchor': 'end' }, lab),
+              num(i),
+            );
+          }
+          sv(
+            svg,
+            'text',
+            Object.assign({ x: px(0) - 6, y: py(0) + 16, 'text-anchor': 'end' }, lab),
+            '0',
+          );
+          sv(
+            svg,
+            'text',
+            {
+              x: px(G.x1) + 6,
+              y: py(0) - 6,
+              'font-size': 16,
+              fill: C.ink,
+              'font-style': 'italic',
+              'font-family': 'Inter',
+            },
+            'x',
+          );
+          sv(
+            svg,
+            'text',
+            {
+              x: px(0) + 8,
+              y: py(G.y1) + 14,
+              'font-size': 16,
+              fill: C.ink,
+              'font-style': 'italic',
+              'font-family': 'Inter',
+            },
+            'y',
+          );
+        }
+        /* The part of y = m x + c inside the grid; its ends are worked out from the function. */
+        function fnLine(svg, fn, colour, id) {
+          var lo = G.x0;
+          var hi = G.x1;
+          if (fn.m !== 0) {
+            var a = (G.y0 - fn.c) / fn.m;
+            var b = (G.y1 - fn.c) / fn.m;
+            lo = Math.max(lo, Math.min(a, b));
+            hi = Math.min(hi, Math.max(a, b));
+          }
+          var e = sv(svg, 'line', {
+            x1: px(lo),
+            y1: py(fn.f(lo)),
+            x2: px(hi),
+            y2: py(fn.f(hi)),
+            stroke: colour,
+            'stroke-width': 3,
+            'stroke-linecap': 'round',
+            'data-m': fn.m,
+            'data-c': fn.c,
+          });
+          if (id) e.id = id;
+          return e;
+        }
+        function level(svg, k) {
+          return fnLine(svg, lin(0, k), C.brassDeep, 'level');
+        }
+        function dashed(svg, x1, y1, x2, y2, colour) {
+          sv(svg, 'line', {
+            x1: px(x1),
+            y1: py(y1),
+            x2: px(x2),
+            y2: py(y2),
+            stroke: colour,
+            'stroke-width': 2,
+            'stroke-dasharray': '6 5',
+          });
+        }
+        function dot(svg, x, y, colour, r, cls) {
+          return sv(svg, 'circle', {
+            cx: px(x),
+            cy: py(y),
+            r: r || 6,
+            fill: colour,
+            'data-x': x,
+            'data-y': y,
+            class: cls || 'dot',
+          });
+        }
+        function handle(svg, x, y, name) {
+          sv(svg, 'circle', {
+            cx: px(x),
+            cy: py(y),
+            r: 13,
+            fill: C.brass,
+            'fill-opacity': 0.25,
+            stroke: C.brassDeep,
+            'stroke-width': 2.5,
+          });
+          dot(svg, x, y, C.ink, 5, 'handle');
+          sv(
+            svg,
+            'text',
+            {
+              x: px(x) + (x >= G.x1 - 1 ? -16 : 16),
+              y: py(y) - 12,
+              'font-size': 16,
+              'font-family': 'Jost',
+              fill: C.ink,
+              'text-anchor': x >= G.x1 - 1 ? 'end' : 'start',
+              stroke: '#ffffff',
+              'stroke-width': 3,
+              'paint-order': 'stroke',
+            },
+            name || 'P',
+          );
+        }
+
+        function metric(cls, k, v, f) {
+          return (
+            '<div class="metric ' +
+            cls +
+            '"><div class="k">' +
+            k +
+            '</div><div class="v">' +
+            v +
+            '</div><div class="f">' +
+            f +
+            '</div></div>'
+          );
+        }
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          f.innerHTML = text;
+        }
+        function italic(t) {
+          return t
+            .replace(/(\d)x\b/g, '$1' + X)
+            .replace(/(\d)y\b/g, '$1' + Yi)
+            .replace(/\bx\b/g, X)
+            .replace(/\by\b/g, Yi);
+        }
+
+        /* ---- What can move: a point P, or one number on an axis ---- */
+        function mover() {
+          if (S.tab === 'table') return { p: S.table.p };
+          if (S.tab === 'forms') return { p: S.forms.p };
+          if (S.tab === 'practice') return { p: S.pr.p };
+          if (S.tab === 'read')
+            return S.read.dir === 'in' ? { ax: 'x', step: 0.5 } : { ax: 'y', step: 1 };
+          return { ax: 'x', step: 0.5 };
+        }
+        function clamp(v, lo, hi) {
+          return Math.max(lo, Math.min(hi, v));
+        }
+        function moveTo(x, y) {
+          var m = mover();
+          if (m.p) {
+            m.p[0] = clamp(Math.round(x), G.x0, G.x1);
+            m.p[1] = clamp(Math.round(y), G.y0, G.y1);
+          } else if (S.tab === 'read' && m.ax === 'x')
+            S.read.x = clamp(Math.round(x * 2) / 2, -2, 5.5);
+          else if (S.tab === 'read') S.read.y = clamp(Math.round(y), -5, 10);
+          else {
+            var E = SOLVES[S.solve.i].fn;
+            var a = (G.y0 - E.c) / E.m;
+            var b = (G.y1 - E.c) / E.m;
+            S.solve.x = clamp(
+              Math.round(x * 2) / 2,
+              Math.max(G.x0, Math.min(a, b)),
+              Math.min(G.x1, Math.max(a, b)),
+            );
+          }
+          draw();
+        }
+        function nudge(dx, dy) {
+          var m = mover();
+          if (m.p) return moveTo(m.p[0] + dx, m.p[1] + dy);
+          if (S.tab === 'read' && m.ax === 'y') return moveTo(0, S.read.y + (dx || dy));
+          var cur = S.tab === 'read' ? S.read.x : S.solve.x;
+          moveTo(cur + (dx || dy) * m.step, 0);
+        }
+
+        /* ---- One view per step ---- */
+        function drawTable(svg) {
+          var r = RULES[S.table.rule];
+          $('eq').innerHTML = r.name;
+          if (S.table.joined) fnLine(svg, r, C.sky, 'fnline');
+          for (var i = 0; i < S.table.plotted; i += 1)
+            dot(svg, INPUTS[i], r.f(INPUTS[i]), C.sky, 6, 'dot on');
+          var p = S.table.p;
+          handle(svg, p[0], p[1]);
+          var n = S.table.plotted;
+          var tx = $('trow-x');
+          var ty = $('trow-y');
+          tx.innerHTML = '<th scope="row">' + X + '</th>';
+          ty.innerHTML = '<th scope="row">' + Yi + '</th>';
+          INPUTS.forEach(function (x, k) {
+            tx.innerHTML += '<td' + (k === n ? ' class="next"' : '') + '>' + num(x) + '</td>';
+            ty.innerHTML +=
+              '<td' + (k === n ? ' class="next"' : '') + '>' + (k < n ? num(r.f(x)) : '') + '</td>';
+          });
+          $('plotP').disabled = n >= INPUTS.length;
+          $('showMe').disabled = n >= INPUTS.length;
+          $('join').disabled = n < INPUTS.length || S.table.joined;
+          var nx = INPUTS[Math.min(n, INPUTS.length - 1)];
+          $('metrics').innerHTML =
+            (n < INPUTS.length
+              ? metric('left', 'Next input', X + ' = ' + num(nx), 'from the table') +
+                metric('right', 'Its output', '?', 'work out ' + r.work(nx))
+              : metric('ok', 'All six points', 'plotted', 'they lie on a straight line')) +
+            metric('', 'P is at', pt(p[0], p[1]), 'across, then up or down');
+          $('hintline').textContent = S.table.joined
+            ? 'Every point of the line fits the rule, not only the six you plotted.'
+            : 'Points plotted: ' + n + ' of 6.';
+        }
+        function drawRead(svg) {
+          $('eq').innerHTML = READ.name;
+          fnLine(svg, READ, C.sky, 'fnline');
+          var x;
+          var y;
+          if (S.read.dir === 'in') {
+            x = S.read.x;
+            y = READ.f(x);
+            dashed(svg, x, 0, x, y, C.brassDeep);
+            dashed(svg, x, y, 0, y, C.brassDeep);
+            dot(svg, x, y, C.brassDeep, 7, 'dot on');
+            dot(svg, x, 0, C.ink, 9, 'axis');
+            $('metrics').innerHTML =
+              metric('left', 'Input', X + ' = ' + num(x), 'drag along the x-axis') +
+              metric('right', 'Output', Yi + ' = ' + num(y), READ.work(x) + ' = ' + num(y)) +
+              metric('', 'Point on the line', pt(x, y), 'input first, then output');
+            $('hintline').textContent =
+              'Up from x = ' + num(x) + ' to the line, then across: y = ' + num(y) + '.';
+          } else {
+            y = S.read.y;
+            x = (y + 1) / 2;
+            dashed(svg, 0, y, x, y, C.success);
+            dashed(svg, x, y, x, 0, C.success);
+            dot(svg, x, y, C.success, 7, 'dot on');
+            dot(svg, 0, y, C.ink, 9, 'axis');
+            $('metrics').innerHTML =
+              metric('right', 'Output', Yi + ' = ' + num(y), 'drag up and down') +
+              metric(
+                'left',
+                'Input',
+                X + ' = ' + num(x),
+                'check: ' + READ.work(x) + ' = ' + num(y),
+              ) +
+              metric('', 'Point on the line', pt(x, y), 'input first, then output');
+            $('hintline').textContent =
+              'Across from y = ' + num(y) + ' to the line, then down: x = ' + num(x) + '.';
+          }
+        }
+        function drawForms(svg) {
+          var F = FORMS[S.forms.i];
+          $('eq').innerHTML = F.label;
+          fnLine(svg, F.fn, C.sky, 'fnline');
+          var p = S.forms.p;
+          var l = F.lhs(p[0], p[1]);
+          var r = F.rhs(p[0], p[1]);
+          var on = same(l[0], r[0]);
+          if (on) dot(svg, p[0], p[1], C.success, 7, 'dot on');
+          handle(svg, p[0], p[1]);
+          $('metrics').innerHTML =
+            metric('left', 'Left side', num(l[0]), l[1]) +
+            metric('right', 'Right side', num(r[0]), r[1]) +
+            metric(
+              on ? 'ok' : '',
+              'P ' + pt(p[0], p[1]),
+              on ? 'on the line' : 'not on it',
+              on ? 'both sides equal' : 'the sides differ',
+            );
+          $('hintline').innerHTML = F.steps + '.';
+        }
+        function drawSolve(svg) {
+          var E = SOLVES[S.solve.i];
+          $('eq').innerHTML = E.label;
+          fnLine(svg, E.fn, C.sky, 'fnline');
+          level(svg, E.k);
+          var x = S.solve.x;
+          var y = E.fn.f(x);
+          var ok = same(y, E.k);
+          dashed(svg, x, 0, x, y, ok ? C.success : C.muted);
+          dot(svg, x, y, ok ? C.success : C.sky, 7, 'dot on');
+          dot(svg, x, 0, C.ink, 9, 'axis');
+          $('metrics').innerHTML =
+            metric('left', 'Input', X + ' = ' + num(x), 'drag along the x-axis') +
+            metric('left', 'Left side', num(y), E.fn.work(x)) +
+            metric(
+              ok ? 'ok' : 'right',
+              'Right side',
+              num(E.k),
+              ok ? 'equal: solved' : 'move until equal',
+            );
+          $('hintline').textContent = ok
+            ? 'The line reaches y = ' +
+              E.k +
+              ' at (' +
+              num(x) +
+              ', ' +
+              E.k +
+              '), so x = ' +
+              num(x) +
+              '.'
+            : 'Move the input until the line reaches the gold level y = ' + E.k + '.';
+        }
+        function drawPractice(svg) {
+          var c = CH[S.pr.i];
+          $('eq').innerHTML = c.show ? c.fn.name : 'Challenge ' + (S.pr.i + 1);
+          if (c.show) fnLine(svg, c.fn, C.sky, 'fnline');
+          if (c.level !== undefined) level(svg, c.level);
+          if (S.pr.done[S.pr.i]) dot(svg, c.target[0], c.target[1], C.success, 7, 'dot on');
+          var p = S.pr.p;
+          handle(svg, p[0], p[1]);
+          $('metrics').innerHTML = metric(
+            '',
+            'P is at',
+            pt(p[0], p[1]),
+            'input ' + num(p[0]) + ', output ' + num(p[1]),
+          );
+          $('hintline').textContent = '';
+        }
+        function draw() {
+          var svg = $('plot');
+          svg.textContent = '';
+          grid(svg);
+          var m = mover();
+          $('pad').classList.toggle('one', !m.p);
+          $('up').hidden = !m.p;
+          $('down').hidden = !m.p;
+          $('left').setAttribute('aria-label', m.p ? 'Move left' : 'Smaller');
+          $('right').setAttribute('aria-label', m.p ? 'Move right' : 'Larger');
+          if (S.tab === 'table') drawTable(svg);
+          else if (S.tab === 'read') drawRead(svg);
+          else if (S.tab === 'forms') drawForms(svg);
+          else if (S.tab === 'solve') drawSolve(svg);
+          else drawPractice(svg);
+          if (m.p) $('pos').textContent = 'P ' + pt(m.p[0], m.p[1]).replace(/<[^>]+>/g, '');
+          else if (S.tab === 'read' && S.read.dir === 'out')
+            $('pos').textContent = 'y = ' + num(S.read.y);
+          else $('pos').textContent = 'x = ' + num(S.tab === 'read' ? S.read.x : S.solve.x);
+        }
+
+        /* ---- Step 1 actions ---- */
+        function renderRules() {
+          var box = $('rules');
+          box.textContent = '';
+          RULES.forEach(function (r, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn' + (i === S.table.rule ? ' chosen' : '');
+            b.setAttribute('aria-pressed', i === S.table.rule ? 'true' : 'false');
+            b.innerHTML = r.name;
+            b.addEventListener('click', function () {
+              S.table.rule = i;
+              S.table.plotted = 0;
+              S.table.joined = false;
+              feedback('', '');
+              renderRules();
+              draw();
+            });
+            box.appendChild(b);
+          });
+        }
+        function plotNext(auto) {
+          var r = RULES[S.table.rule];
+          var n = S.table.plotted;
+          if (n >= INPUTS.length) return;
+          var x = INPUTS[n];
+          var y = r.f(x);
+          var p = S.table.p;
+          if (!auto && !(p[0] === x && p[1] === y)) {
+            var msg =
+              p[0] !== x
+                ? 'P is at x = ' +
+                  num(p[0]) +
+                  '. The next input is x = ' +
+                  num(x) +
+                  ': move P across first.'
+                : 'Not yet: ' + r.work(x) + ' is not ' + num(p[1]) + '. Work out the output again.';
+            return feedback(italic(msg), 'bad');
+          }
+          S.table.plotted = n + 1;
+          if (auto) {
+            p[0] = x;
+            p[1] = y;
+          }
+          feedback(
+            'Plotted ' + pt(x, y) + ': ' + r.work(x) + ' = ' + num(y) + '.',
+            S.table.plotted === INPUTS.length ? 'good' : '',
+          );
+          draw();
+        }
+        $('plotP').addEventListener('click', function () {
+          plotNext(false);
+        });
+        $('showMe').addEventListener('click', function () {
+          plotNext(true);
+        });
+        $('join').addEventListener('click', function () {
+          S.table.joined = true;
+          feedback('Joined with a ruler: one straight line goes through all six points.', 'good');
+          draw();
+        });
+
+        /* ---- Steps 2 to 4 ---- */
+        ['dirIn', 'dirOut'].forEach(function (id) {
+          $(id).addEventListener('click', function () {
+            S.read.dir = id === 'dirIn' ? 'in' : 'out';
+            ['dirIn', 'dirOut'].forEach(function (o) {
+              $(o).classList.toggle('chosen', o === id);
+              $(o).setAttribute('aria-pressed', o === id ? 'true' : 'false');
+            });
+            draw();
+          });
+        });
+        function picker(boxId, list, key) {
+          var box = $(boxId);
+          box.textContent = '';
+          list.forEach(function (e, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn' + (i === S[key].i ? ' chosen' : '');
+            b.setAttribute('aria-pressed', i === S[key].i ? 'true' : 'false');
+            b.innerHTML = e.label;
+            b.addEventListener('click', function () {
+              S[key].i = i;
+              feedback('', '');
+              picker(boxId, list, key);
+              draw();
+            });
+            box.appendChild(b);
+          });
+        }
+
+        /* ---- Practice ---- */
+        function doneCount() {
+          return S.pr.done.filter(Boolean).length;
+        }
+        function renderPractice() {
+          var c = CH[S.pr.i];
+          var pick = $('pick');
+          pick.textContent = '';
+          CH.forEach(function (_, n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn' + (n === S.pr.i ? ' chosen' : '');
+            b.setAttribute('aria-label', 'Challenge ' + (n + 1) + (S.pr.done[n] ? ', done' : ''));
+            b.setAttribute('aria-pressed', n === S.pr.i ? 'true' : 'false');
+            b.textContent = (S.pr.done[n] ? '✓ ' : '') + (n + 1);
+            b.addEventListener('click', function () {
+              openChallenge(n);
+            });
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done';
+          $('ptitle').textContent = 'Challenge ' + (S.pr.i + 1) + ': ' + c.title;
+          $('pprompt').innerHTML = c.prompt;
+        }
+        function openChallenge(n) {
+          S.pr.i = n;
+          S.pr.p = [0, 0];
+          feedback('', '');
+          renderPractice();
+          draw();
+        }
+        function check() {
+          var c = CH[S.pr.i];
+          var p = S.pr.p;
+          var t = c.target;
+          if (p[0] !== t[0] || p[1] !== t[1]) {
+            var y = c.fn.f(p[0]);
+            var msg;
+            if (c.level !== undefined) {
+              msg =
+                'Not yet. At x = ' +
+                num(p[0]) +
+                ' the line is at y = ' +
+                num(y) +
+                ', not ' +
+                c.level +
+                '.';
+            } else if (p[0] !== t[0]) {
+              msg = 'Not yet. P has the input x = ' + num(p[0]) + '. Read the question again.';
+            } else {
+              msg =
+                'Not yet. P is at ' + pt(p[0], p[1]) + ', but that point does not fit the rule.';
+            }
+            return feedback(italic(msg), 'bad');
+          }
+          feedback(
+            italic(
+              'Yes: ' + pt(t[0], t[1]) + ' lies on ' + c.fn.name.replace(/<[^>]+>/g, '') + '.',
+            ),
+            'good',
+          );
+          if (!S.pr.done[S.pr.i]) {
+            S.pr.done[S.pr.i] = true;
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
+              );
+            }
+            renderPractice();
+          }
+          draw();
+        }
+        $('check').addEventListener('click', check);
+        $('hint').addEventListener('click', function () {
+          feedback(italic(CH[S.pr.i].hint), '');
+        });
+        $('next').addEventListener('click', function () {
+          openChallenge((S.pr.i + 1) % CH.length);
+        });
+
+        /* ---- Tabs, input and reset ---- */
+        function showTab(tab) {
+          S.tab = tab;
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-panel]').forEach(function (p) {
+            p.hidden = p.dataset.panel !== tab;
+          });
+          feedback('', '');
+          if (tab === 'practice') renderPractice();
+          draw();
+        }
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            showTab(t.dataset.tab);
+          });
+        });
+        $('left').addEventListener('click', function () {
+          nudge(-1, 0);
+        });
+        $('right').addEventListener('click', function () {
+          nudge(1, 0);
+        });
+        $('up').addEventListener('click', function () {
+          nudge(0, 1);
+        });
+        $('down').addEventListener('click', function () {
+          nudge(0, -1);
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.pr.done;
+          var tab = S.tab;
+          S = fresh();
+          S.pr.done = done;
+          renderRules();
+          picker('formsPick', FORMS, 'forms');
+          picker('solvePick', SOLVES, 'solve');
+          ['dirIn', 'dirOut'].forEach(function (o) {
+            $(o).classList.toggle('chosen', o === 'dirIn');
+            $(o).setAttribute('aria-pressed', o === 'dirIn' ? 'true' : 'false');
+          });
+          showTab(tab);
+        });
+
+        var plot = $('plot');
+        var dragging = false;
+        function fromPointer(e) {
+          var r = plot.getBoundingClientRect();
+          var vx = ((e.clientX - r.left) / r.width) * VW;
+          var vy = ((e.clientY - r.top) / r.height) * VH;
+          moveTo(G.x0 + (vx - G.l) / G.u, G.y1 - (vy - G.t) / G.u);
+        }
+        plot.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          if (plot.setPointerCapture) plot.setPointerCapture(e.pointerId);
+          fromPointer(e);
+        });
+        plot.addEventListener('pointermove', function (e) {
+          if (dragging) fromPointer(e);
+        });
+        ['pointerup', 'pointercancel'].forEach(function (n) {
+          plot.addEventListener(n, function () {
+            dragging = false;
+          });
+        });
+        plot.addEventListener('keydown', function (e) {
+          var k = e.key;
+          if (k === 'ArrowRight') nudge(1, 0);
+          else if (k === 'ArrowLeft') nudge(-1, 0);
+          else if (k === 'ArrowUp') nudge(0, 1);
+          else if (k === 'ArrowDown') nudge(0, -1);
+          else return;
+          e.preventDefault();
+        });
+
+        renderRules();
+        picker('formsPick', FORMS, 'forms');
+        picker('solvePick', SOLVES, 'solve');
+        showTab('table');
+      })();
+    </script>
+  </body>
+</html>

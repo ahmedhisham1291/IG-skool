@@ -1,0 +1,764 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Functions",
+    "summary": "Make tables of values for linear functions, plot the points and join them with a straight line, and read inputs and outputs from the graph. Then rearrange functions such as x + y = 6, test whether a point lies on a line, and solve equations with a graph.",
+    "notes_md": "## Getting started\n\nA taxi in Giza charges $10$ pounds to start the trip and $3$ pounds for every kilometre.\nA trip of $x$ km costs $y$ pounds, where\n\n$$y = 3x + 10$$\n\nPut in the distance, and the rule gives you the cost: $4$ km costs $3 \\times 4 + 10 = 22$ pounds.\nA rule like this is a **function**. In this lesson you make tables of values for functions,\ndraw their graphs, and read answers from the graphs.\n\nWarm up first.\n\n1. Work out $3 \\times 4 + 10$.\n2. Work out $2 \\times (-3) + 1$.\n3. Find $y$ when $x = 5$ and $y = 9 - x$.\n4. Write the coordinates of the point $3$ to the right of the origin and $2$ up.\n\n**Answers**\n\n1. $12 + 10 = 22$\n2. $-6 + 1 = -5$\n3. $y = 9 - 5 = 4$\n4. $(3, 2)$\n\n## Key words\n\n- **Function** — a rule that turns each input into exactly one output, such as $y = 2x + 1$.\n- **Input** — the value you put into the function, usually $x$.\n- **Output** — the value the function gives back, usually $y$.\n- **Linear function** — a function that can be written as $y = mx + c$, where $m$ and $c$ are\n  numbers. Its graph is a straight line.\n- **Table of values** — a table of chosen inputs with the output for each one.\n- **Coordinates** — a pair of numbers $(x, y)$ that gives the position of a point:\n  across first, then up or down.\n- **Subject** — the letter on its own on one side of a formula, as $y$ is in $y = 6 - x$.\n- **Rearrange** — write a formula in a different form without changing what it means.\n\n## The idea\n\n### 1. Functions and tables of values\n\nA function of the form $y = mx + c$ multiplies the input $x$ by $m$, then adds $c$.\n\n- $y = 2x + 1$: multiply by $2$, then add $1$. Here $m = 2$ and $c = 1$.\n- $y = 4x - 3$: multiply by $4$, then subtract $3$. Here $m = 4$ and $c = -3$.\n- $y = 5 - x$ is the same as $y = -x + 5$. Here $m = -1$ and $c = 5$.\n\nTo make a **table of values**, choose some inputs, then work out the output for each one.\nPut a negative input in brackets so that the signs stay right.\n\n![A table of values for y equals 2x plus 1. Inputs negative 2 to 2 give outputs negative 3, negative 1, 1, 3 and 5. Under negative 1: 2 times negative 1 plus 1 is negative 1.](diagrams/table-of-values.png)\n\nFor $x = -2$: $y = 2 \\times (-2) + 1 = -4 + 1 = -3$.\n\n### 2. Plotting the graph\n\nEach column of the table gives a pair of coordinates $(x, y)$. Plot each point:\ngo across to the $x$ value first, then up or down to the $y$ value.\n\n![The points negative 2, negative 3 up to 2, 5 from the table, plotted on a grid. A ruled straight line passes through all five: the graph of y equals 2x plus 1.](diagrams/plot-and-join.png)\n\nThe points of a linear function always lie on a **straight line**. Join them with a ruler and\ncarry the line on past the first and last points, across the whole grid.\n\nIf one point is not in line with the others, a value in the table is wrong.\nWork that output out again before you draw the line.\n\n### 3. Reading inputs and outputs from the graph\n\nEvery point on the line fits the rule, even between the plotted points.\n\n- **Input to output:** go up (or down) from the input on the $x$-axis to the line,\n  then across to the $y$-axis.\n- **Output to input:** go across from the output on the $y$-axis to the line,\n  then down (or up) to the $x$-axis.\n\n![The graph of y equals 2x minus 1. From x equals 3.5, up to the line and across gives y equals 6. From y equals 3, across to the line and down gives x equals 2.](diagrams/read-the-graph.png)\n\nOn $y = 2x - 1$, the input $3.5$ gives the output $6$, and the output $3$ comes from the input $2$.\nCheck them with the rule: $2 \\times 3.5 - 1 = 6$ and $2 \\times 2 - 1 = 3$.\n\n### 4. Functions in other forms\n\nA function is not always written as $y = \\ldots$.\nTo make a table, first **rearrange** it so that $y$ is the subject.\n\n- $x + y = 6$: subtract $x$ from both sides, so $y = 6 - x$.\n- $2y = x + 4$: divide both sides by $2$, so $y = \\frac{x}{2} + 2$, which is $y = \\frac{1}{2}x + 2$.\n\nTo check whether a point lies on a line, **substitute** its coordinates into the equation.\nIf both sides come out equal, the point is on the line. If not, it is not.\n\n![The graph of x plus y equals 6. Point A at 4, 2 is on the line because 4 plus 2 is 6. Point B at 3, 5 is not on the line because 3 plus 5 is 8.](diagrams/other-forms.png)\n\nIs $(2, 3)$ on $2y = x + 4$? The left side is $2 \\times 3 = 6$ and the right side is $2 + 4 = 6$.\nThey are equal, so yes.\n\n### 5. Using a graph to solve an equation\n\nTo solve $3x - 2 = 7$, draw the graph of $y = 3x - 2$.\nFind where the line reaches the output $7$, then read the input below that point.\n\n![The graph of y equals 3x minus 2 and the flat line y equals 7 meet at 3, 7. A dashed line goes down to x equals 3, the solution of 3x minus 2 equals 7.](diagrams/solve-with-graph.png)\n\nThe line meets $y = 7$ at $(3, 7)$, so $x = 3$. Check: $3 \\times 3 - 2 = 7$.\nA graph also gives answers that are not whole numbers, when you read it carefully.\n\n## Worked examples\n\n### Example 1: a table of values\n\n**Question:** Complete the table of values for $y = 3x - 2$ for $x = -1, 0, 1, 2, 3$.\n\n**Method:** Substitute each input in turn.\n\n- $x = -1$: $3 \\times (-1) - 2 = -3 - 2 = -5$\n- $x = 0$: $3 \\times 0 - 2 = -2$\n- $x = 1$: $3 \\times 1 - 2 = 1$\n- $x = 2$: $3 \\times 2 - 2 = 4$\n- $x = 3$: $3 \\times 3 - 2 = 7$\n\n**Answer:** the outputs are $-5$, $-2$, $1$, $4$ and $7$.\n\n### Example 2: plotting a graph\n\n**Question:** Draw the graph of $y = 4 - x$ for $x$ from $0$ to $4$.\n\n**Method:** Make the table first.\n\n- $x = 0$: $y = 4$, so the point is $(0, 4)$.\n- $x = 1$: $y = 3$, so the point is $(1, 3)$.\n- $x = 2$: $y = 2$, so the point is $(2, 2)$.\n- $x = 3$: $y = 1$, so the point is $(3, 1)$.\n- $x = 4$: $y = 0$, so the point is $(4, 0)$.\n\nPlot the five points. They lie on a straight line that goes down from left to right.\nRule the line through them and across the grid.\n\n**Answer:** a straight line through $(0, 4)$ and $(4, 0)$, labelled $y = 4 - x$.\n\n### Example 3: reading the graph\n\n**Question:** Use the graph of $y = 2x - 1$ (diagram in section 3) to find the output when the\ninput is $1.5$, and the input when the output is $8$.\n\n**Method:** Go up from $x = 1.5$ to the line and across: you reach $y = 2$.\nGo across from $y = 8$ to the line and down: you reach $x = 4.5$.\n\n**Answer:** the output is $2$, and the input is $4.5$.\nCheck: $2 \\times 1.5 - 1 = 2$ and $2 \\times 4.5 - 1 = 8$.\n\n### Example 4: a point out of line\n\n**Question:** Nour makes a table for $y = 2x + 3$. Her outputs for $x = 0, 1, 2, 3$ are\n$3$, $5$, $8$ and $9$. When she plots them, one point is out of line. Which one, and why?\n\n**Method:** Check each output with the rule: $2 \\times 0 + 3 = 3$, $2 \\times 1 + 3 = 5$,\n$2 \\times 2 + 3 = 7$, $2 \\times 3 + 3 = 9$.\n\n**Answer:** the point $(2, 8)$ is out of line. The output for $x = 2$ should be $7$,\nso the point should be $(2, 7)$.\n\n### Example 5: rearranging first\n\n**Question:** Make a table of values for $2y = x + 4$ for $x = -4, -2, 0, 2, 4$.\n\n**Method:** Make $y$ the subject: divide both sides by $2$ to get $y = \\frac{x}{2} + 2$.\nEven inputs give whole-number outputs.\n\n- $x = -4$: $y = -2 + 2 = 0$\n- $x = -2$: $y = -1 + 2 = 1$\n- $x = 0$: $y = 0 + 2 = 2$\n- $x = 2$: $y = 1 + 2 = 3$\n- $x = 4$: $y = 2 + 2 = 4$\n\n**Answer:** the outputs are $0$, $1$, $2$, $3$ and $4$.\n\n### Example 6: is the point on the line?\n\n**Question:** Does $(5, 11)$ lie on $y = 3x - 4$? Does $(-2, 4)$ lie on $x + y = 6$?\n\n**Method:** Substitute the coordinates.\n\n- $y = 3x - 4$: $3 \\times 5 - 4 = 11$, and the point's $y$ is $11$. They match.\n- $x + y = 6$: $-2 + 4 = 2$, which is not $6$.\n\n**Answer:** $(5, 11)$ is on the line $y = 3x - 4$; $(-2, 4)$ is not on the line $x + y = 6$.\n\n### Example 7: solving with a graph\n\n**Question:** The graph of $y = 3x - 2$ is drawn (diagram in section 5).\nUse it to solve $3x - 2 = 4$.\n\n**Method:** Find the output $4$ on the $y$-axis. Go across to the line and down to the $x$-axis.\nYou reach $x = 2$.\n\n**Answer:** $x = 2$. Check: $3 \\times 2 - 2 = 4$.\n\n## Common mistakes\n\n- **Losing the sign of a negative input.** For $y = 2x + 1$ and $x = -3$, the output is\n  $2 \\times (-3) + 1 = -5$, not $7$. Use brackets.\n- **Swapping the coordinates.** The point for $x = 1$, $y = 4$ is $(1, 4)$: across $1$, up $4$.\n  The point $(4, 1)$ is somewhere else.\n- **Joining the dots with a wobbly line.** The points of a linear function lie on one straight\n  line. Use a ruler. If a point is out of line, check its value.\n- **Rearranging only part of the equation.** $2y = x + 4$ gives $y = \\frac{x}{2} + 2$:\n  divide **every** term by $2$. $y = x + 4$ and $y = \\frac{x}{2} + 4$ are wrong.\n- **Reading the wrong axis.** From an input, go to the line first and then across to the\n  $y$-axis. From an output, go to the line first and then down to the $x$-axis.\n\n## Check yourself\n\n1. Find $y$ when $x = -2$ and $y = 5x + 4$.\n2. Write the coordinates of the point for $x = 3$ on $y = 10 - 2x$.\n3. Rearrange $x + y = 8$ to make $y$ the subject.\n4. Does $(1, 6)$ lie on $3y = x + 17$?\n5. The graph of $y = 2x + 3$ is drawn. Where would you read the solution of $2x + 3 = 11$?\n\n**Answers**\n\n1. $5 \\times (-2) + 4 = -6$\n2. $10 - 2 \\times 3 = 4$, so $(3, 4)$\n3. $y = 8 - x$\n4. Left side $3 \\times 6 = 18$; right side $1 + 17 = 18$. Yes.\n5. Go across from $y = 11$ to the line, then down: $x = 4$.\n\n## Summary\n\n- A function turns each input $x$ into one output $y$. A linear function has the form\n  $y = mx + c$.\n- A table of values lists chosen inputs and their outputs. Use brackets for negative inputs.\n- Each column of the table gives a point $(x, y)$. The points of a linear function lie on a\n  straight line: plot them and join them with a ruler.\n- Read the graph from an input up to the line and across, or from an output across to the\n  line and down.\n- To draw $x + y = 6$ or $2y = x + 4$, rearrange it first to make $y$ the subject.\n- A point lies on a line when its coordinates make the equation true.\n- To solve an equation such as $3x - 2 = 7$, read the input where the graph of $y = 3x - 2$\n  reaches the output $7$."
+  },
+  "questions": [
+    {
+      "ref": "fn01-output",
+      "type": "exact",
+      "stem_md": "A function is $y = 4x + 3$. Find $y$ when $x = 5$.",
+      "answer_key": {
+        "accepted": ["23", "y = 23"]
+      },
+      "solution_md": "Substitute $x = 5$: $y = 4 \\times 5 + 3 = 20 + 3 =$ **$23$**.\n\nAdding before multiplying ($4 \\times 8 = 32$) is the common mistake: multiply first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn02-negative-input",
+      "type": "exact",
+      "stem_md": "In a table of values for $y = 2x - 5$, find the output for the input $x = -1$.",
+      "answer_key": {
+        "accepted": ["-7", "y = -7", "−7", "y = −7"]
+      },
+      "solution_md": "Use brackets: $y = 2 \\times (-1) - 5 = -2 - 5 =$ **$-7$**.\n\nLosing the sign gives $2 - 5 = -3$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "table of values"]
+    },
+    {
+      "ref": "fn03-which-table",
+      "type": "mcq",
+      "stem_md": "Which list gives the outputs of $y = 3x + 1$ for the inputs $x = 0, 1, 2, 3$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3, 4, 5, 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1, 4, 7, 10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0, 3, 6, 9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4, 7, 10, 13$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "For each input multiply by $3$, then add $1$: $3 \\times 0 + 1 = 1$, $3 \\times 1 + 1 = 4$, $3 \\times 2 + 1 = 7$, $3 \\times 3 + 1 = 10$. The answer is **$1, 4, 7, 10$**.\n\n$3, 4, 5, 6$ adds $3$ instead of multiplying; $0, 3, 6, 9$ forgets the $+ 1$; $4, 7, 10, 13$ starts from $x = 1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "table of values"]
+    },
+    {
+      "ref": "fn04-coordinates",
+      "type": "exact",
+      "stem_md": "A table of values for $y = 5 - x$ has the input $x = 3$. Write the point for this column as coordinates $(x, y)$.",
+      "answer_key": {
+        "accepted": ["(3, 2)", "(3,2)"]
+      },
+      "solution_md": "The output is $y = 5 - 3 = 2$. The input comes first: **$(3, 2)$**.\n\n$(2, 3)$ swaps the coordinates.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates"]
+    },
+    {
+      "ref": "fn05-input-from-output",
+      "type": "exact",
+      "stem_md": "For the function $y = 2x + 6$, which input $x$ gives the output $y = 20$?",
+      "answer_key": {
+        "accepted": ["7", "x = 7"]
+      },
+      "solution_md": "Solve $2x + 6 = 20$: subtract $6$ to get $2x = 14$, then divide by $2$: **$x = 7$**.\n\nCheck: $2 \\times 7 + 6 = 20$. The answer $46$ is the output for $x = 20$, not the input.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn06-read-up-across",
+      "type": "exact",
+      "stem_md": "The graph of $y = 2x - 1$ is drawn. You go up from $x = 4$ to the line, then across to the $y$-axis. What value do you read there?",
+      "answer_key": {
+        "accepted": ["7", "y = 7"]
+      },
+      "solution_md": "The point on the line above $x = 4$ has $y = 2 \\times 4 - 1 =$ **$7$**, so you read $7$ on the $y$-axis.\n\n$9$ adds the $1$ instead of subtracting it.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading graphs"]
+    },
+    {
+      "ref": "fn07-out-of-line",
+      "type": "mcq",
+      "stem_md": "Karim plots five points from his table for $y = 3x - 2$. Four lie on a straight line and one does not. What does this tell him?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The graph of $y = 3x - 2$ bends at that point."
+        },
+        {
+          "id": "b",
+          "text_md": "He should join the points with a curve."
+        },
+        {
+          "id": "c",
+          "text_md": "One output in his table is wrong."
+        },
+        {
+          "id": "d",
+          "text_md": "That input has two different outputs."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The points of a linear function always lie on one straight line, so **one output in his table is wrong**. He should work out that value again.\n\nThe graph never bends, so a curve is wrong, and a function gives exactly one output for each input.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "straight-line graphs"]
+    },
+    {
+      "ref": "fn08-rearrange-sum",
+      "type": "exact",
+      "stem_md": "Rearrange $x + y = 9$ to make $y$ the subject.",
+      "answer_key": {
+        "accepted": ["y = 9 - x", "y = -x + 9"]
+      },
+      "solution_md": "Subtract $x$ from both sides: **$y = 9 - x$**.\n\n$y = x - 9$ is wrong: check with $x = 0$, where $y$ must be $9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rearranging", "year 9"]
+    },
+    {
+      "ref": "fn09-point-on-line",
+      "type": "mcq",
+      "stem_md": "Which point lies on the line $y = 2x + 3$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 5)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(5, 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(1, 5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(3, 6)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Substitute each $x$: for $x = 1$, $y = 2 \\times 1 + 3 = 5$, so **$(1, 5)$** lies on the line.\n\n$(2, 5)$: $2 \\times 2 + 3 = 7$, not $5$. $(5, 1)$ swaps the coordinates of $(1, 5)$. $(3, 6)$ forgets the $+ 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "points on a line", "year 9"]
+    },
+    {
+      "ref": "fn10-half-form",
+      "type": "exact",
+      "stem_md": "For the function $2y = x + 6$, find $y$ when $x = 4$.",
+      "answer_key": {
+        "accepted": ["5", "y = 5"]
+      },
+      "solution_md": "Substitute: $2y = 4 + 6 = 10$. Divide both sides by $2$: **$y = 5$**.\n\n$10$ is $2y$, not $y$: remember the last step.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "rearranging", "year 9"]
+    },
+    {
+      "ref": "fn11-fix-the-table",
+      "type": "exact",
+      "stem_md": "A table for $y = 4x - 3$ has the inputs $-1, 0, 1, 2, 3$ and the outputs $-7, -3, 1, 6, 9$. One output is wrong. What should it be?",
+      "answer_key": {
+        "accepted": ["5", "y = 5"]
+      },
+      "solution_md": "Check each output: $4 \\times (-1) - 3 = -7$, $4 \\times 0 - 3 = -3$, $4 \\times 1 - 3 = 1$, $4 \\times 2 - 3 = 5$, $4 \\times 3 - 3 = 9$. The output for $x = 2$ should be **$5$**, not $6$.\n\nOn a graph, the point $(2, 6)$ would sit out of line.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "table of values"]
+    },
+    {
+      "ref": "fn12-solve-with-graph",
+      "type": "exact",
+      "stem_md": "The graph of $y = 3x + 2$ is drawn. To solve $3x + 2 = 14$, you find where the line reaches $y = 14$ and read the $x$ value there. What is it?",
+      "answer_key": {
+        "accepted": ["4", "x = 4"]
+      },
+      "solution_md": "The line reaches $y = 14$ where $3x + 2 = 14$, so $3x = 12$ and **$x = 4$**.\n\nCheck: $3 \\times 4 + 2 = 14$. The answer $44$ is the output for $x = 14$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "solving with graphs", "year 9"]
+    },
+    {
+      "ref": "fn13-who-is-right",
+      "type": "mcq",
+      "stem_md": "Does the point $(4, 1)$ lie on the line $2y = x - 2$? Amr says: \"$2 \\times 1 = 2$ and $4 - 2 = 2$, so yes.\" Mona says: \"$y = x - 2 = 2$, which is not $1$, so no.\" Who is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Amr"
+        },
+        {
+          "id": "b",
+          "text_md": "Mona"
+        },
+        {
+          "id": "c",
+          "text_md": "Both of them"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither of them"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Substitute into the equation as it is written: the left side is $2 \\times 1 = 2$ and the right side is $4 - 2 = 2$. They are equal, so **Amr** is right and the point is on the line.\n\nMona used $y = x - 2$, but $2y = x - 2$ rearranges to $y = \\frac{x - 2}{2}$, which gives $y = 1$ for $x = 4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "points on a line", "year 9"]
+    },
+    {
+      "ref": "fn20-negative-output",
+      "type": "exact",
+      "stem_md": "A function is $y = 5x + 2$. Find $y$ when $x = -3$.",
+      "answer_key": {
+        "accepted": ["-13", "y = -13", "−13", "y = −13"]
+      },
+      "solution_md": "$y = 5 \\times (-3) + 2 = -15 + 2 =$ **$-13$**.\n\n$17$ comes from losing the sign of $-3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn21-complete-table",
+      "type": "exact",
+      "stem_md": "Complete the table of values for $y = 2x - 4$ for the inputs $x = 0, 1, 2, 3$. Write the four outputs in order, separated by commas.",
+      "answer_key": {
+        "accepted": ["-4, -2, 0, 2"]
+      },
+      "solution_md": "Multiply each input by $2$, then subtract $4$: $0 - 4 = -4$, $2 - 4 = -2$, $4 - 4 = 0$, $6 - 4 = 2$. The outputs are **$-4, -2, 0, 2$**.\n\n$4, 2, 0, -2$ subtracts the wrong way round.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "table of values"]
+    },
+    {
+      "ref": "fn22-point-from-rule",
+      "type": "exact",
+      "stem_md": "Write the coordinates of the point on the graph of $y = 7 - 2x$ that has $x = 2$.",
+      "answer_key": {
+        "accepted": ["(2, 3)", "(2,3)"]
+      },
+      "solution_md": "$y = 7 - 2 \\times 2 = 7 - 4 = 3$, so the point is **$(2, 3)$**.\n\n$(3, 2)$ swaps the coordinates; $(2, 10)$ works out $(7 - 2) \\times 2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates"]
+    },
+    {
+      "ref": "fn23-which-function",
+      "type": "mcq",
+      "stem_md": "A table of values has the inputs $0, 1, 2, 3$ and the outputs $5, 7, 9, 11$. Which function made it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x + 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5x + 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x + 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 2x + 7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Test each rule on the table. $y = 2x + 5$ gives $5, 7, 9, 11$, so the answer is **$y = 2x + 5$**.\n\n$y = x + 5$ gives $5, 6, 7, 8$; $y = 5x + 2$ gives $2, 7, 12, 17$; $y = 2x + 7$ gives $7, 9, 11, 13$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "table of values"]
+    },
+    {
+      "ref": "fn24-read-half",
+      "type": "exact",
+      "stem_md": "The graph of $y = 3x - 1$ is drawn for $x$ from $0$ to $4$. Read the output when the input is $x = 2.5$.",
+      "answer_key": {
+        "accepted": ["6.5", "y = 6.5"]
+      },
+      "solution_md": "Up from $x = 2.5$ to the line, then across: $y = 3 \\times 2.5 - 1 = 7.5 - 1 =$ **$6.5$**.\n\nA graph gives outputs between the plotted points too.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading graphs"]
+    },
+    {
+      "ref": "fn25-rearrange",
+      "type": "exact",
+      "stem_md": "Rearrange $x + y = 12$ to make $y$ the subject.",
+      "answer_key": {
+        "accepted": ["y = 12 - x", "y = -x + 12"]
+      },
+      "solution_md": "Subtract $x$ from both sides: **$y = 12 - x$**.\n\n$y = x - 12$ is wrong: with $x = 0$, $y$ must be $12$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rearranging", "year 9"]
+    },
+    {
+      "ref": "fn26-which-point",
+      "type": "mcq",
+      "stem_md": "Which point lies on the line $y = 4x - 2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 8)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(10, 3)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(3, 10)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0, 2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "For $x = 3$: $4 \\times 3 - 2 = 10$, so **$(3, 10)$** lies on the line.\n\n$(2, 8)$ forgets the $- 2$; $(10, 3)$ swaps the coordinates; $(0, 2)$ has the wrong sign: the output for $x = 0$ is $-2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "points on a line", "year 9"]
+    },
+    {
+      "ref": "fn27-input",
+      "type": "exact",
+      "stem_md": "For the function $y = 3x + 4$, which input gives the output $19$?",
+      "answer_key": {
+        "accepted": ["5", "x = 5"]
+      },
+      "solution_md": "$3x + 4 = 19$, so $3x = 15$ and **$x = 5$**.\n\nCheck: $3 \\times 5 + 4 = 19$. $61$ is the output for the input $19$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn28-rearrange-half",
+      "type": "exact",
+      "stem_md": "Rearrange $2y = x + 8$ to make $y$ the subject.",
+      "answer_key": {
+        "accepted": [
+          "y = x/2 + 4",
+          "y = 0.5x + 4",
+          "y = (x + 8)/2",
+          "y = 4 + x/2",
+          "y = 1/2 x + 4",
+          "y = 4 + 0.5x",
+          "y = (1/2)x + 4"
+        ]
+      },
+      "solution_md": "Divide **every** term by $2$: $y = \\frac{x}{2} + 4$, which is **$y = \\frac{1}{2}x + 4$**.\n\n$y = \\frac{x}{2} + 8$ divides only the $x$, and $y = x + 4$ divides only the $8$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "rearranging", "year 9"]
+    },
+    {
+      "ref": "fn29-table-other-form",
+      "type": "exact",
+      "stem_md": "Make $y$ the subject of $x + 2y = 10$, then find the outputs for the inputs $x = 0, 2, 4, 6$. Write the four outputs in order, separated by commas.",
+      "answer_key": {
+        "accepted": ["5, 4, 3, 2"]
+      },
+      "solution_md": "Subtract $x$, then divide by $2$: $y = \\frac{10 - x}{2}$. The outputs are $\\frac{10}{2} = 5$, $\\frac{8}{2} = 4$, $\\frac{6}{2} = 3$, $\\frac{4}{2} = 2$: **$5, 4, 3, 2$**.\n\n$10, 8, 6, 4$ forgets to divide by $2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "rearranging", "table of values", "year 9"]
+    },
+    {
+      "ref": "fn30-find-c",
+      "type": "exact",
+      "stem_md": "The function $y = 3x + c$ has a graph through the point $(2, 11)$. Find $c$.",
+      "answer_key": {
+        "accepted": ["5", "c = 5"]
+      },
+      "solution_md": "The point fits the rule: $11 = 3 \\times 2 + c = 6 + c$, so **$c = 5$**.\n\nCheck another point: for $x = 0$, $y = 5$. The answer $17$ adds $6$ instead of subtracting it.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "points on a line"]
+    },
+    {
+      "ref": "fn31-out-of-line",
+      "type": "mcq",
+      "stem_md": "Leila makes a table for $y = 10 - 3x$ with the inputs $0, 1, 2, 3, 4$. Her outputs are $10, 7, 5, 1, -2$. When she plots the points, one is out of line. Which point?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(0, 10)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(2, 5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(3, 1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(4, -2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Check each output: $10 - 0 = 10$, $10 - 3 = 7$, $10 - 6 = 4$, $10 - 9 = 1$, $10 - 12 = -2$. The output for $x = 2$ should be $4$, so **$(2, 5)$** is out of line.\n\nThe other three points fit the rule, so they lie on the straight line.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "straight-line graphs"]
+    },
+    {
+      "ref": "fn32-solve-half",
+      "type": "exact",
+      "stem_md": "The graph of $y = 2x + 1$ is drawn for $x$ from $-2$ to $4$. Use it to solve $2x + 1 = 6$.",
+      "answer_key": {
+        "accepted": ["2.5", "x = 2.5", "5/2", "x = 5/2"]
+      },
+      "solution_md": "Go across from $y = 6$ to the line, then down: $x = 2.5$. By the rule, $2x = 5$, so **$x = 2.5$**.\n\nCheck: $2 \\times 2.5 + 1 = 6$. The answer $13$ is the output for $x = 6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "solving with graphs", "year 9"]
+    },
+    {
+      "ref": "fn33-sum-line-input",
+      "type": "exact",
+      "stem_md": "The graph of $x + y = 6$ is drawn. Find the input $x$ where the output is $y = -2$.",
+      "answer_key": {
+        "accepted": ["8", "x = 8"]
+      },
+      "solution_md": "Substitute $y = -2$: $x + (-2) = 6$, so **$x = 8$**.\n\nCheck: $8 + (-2) = 6$. The answer $4$ comes from $6 - 2$, which loses the sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "rearranging", "year 9"]
+    },
+    {
+      "ref": "fn34-point-other-form",
+      "type": "mcq",
+      "stem_md": "Which point lies on the line $3x + y = 12$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(6, 2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(2, 6)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(2, 10)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(5, -2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Substitute each point: $3 \\times 2 + 6 = 12$, so **$(2, 6)$** lies on the line.\n\n$(6, 2)$: $18 + 2 = 20$. $(2, 10)$: $6 + 10 = 16$. $(5, -2)$: $15 + (-2) = 13$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "points on a line", "year 9"]
+    },
+    {
+      "ref": "fn35-find-the-mistake",
+      "type": "mcq",
+      "stem_md": "Sami wants to draw the graph of $2y = x + 6$. His table has the inputs $0, 2, 4$ and the outputs $6, 8, 10$. What is his mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He should have used the inputs $1, 2, 3$."
+        },
+        {
+          "id": "b",
+          "text_md": "He worked out $2y$, not $y$: each output should be halved."
+        },
+        {
+          "id": "c",
+          "text_md": "He found the inputs instead of the outputs."
+        },
+        {
+          "id": "d",
+          "text_md": "He should have added $6$ and then multiplied by $2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "His outputs are $x + 6$, which is $2y$. Dividing by $2$ gives $y = \\frac{x}{2} + 3$, so the outputs should be $3, 4, 5$. The mistake is that **he worked out $2y$, not $y$**.\n\nAny inputs can be used, so the choice of $0, 2, 4$ is fine.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "rearranging", "year 9"]
+    },
+    {
+      "ref": "fn36-taxi",
+      "type": "numeric",
+      "stem_md": "A taxi in Alexandria charges $y$ pounds for a trip of $x$ km, where $y = 4x + 15$. Mariam pays $47$ pounds. How far did she travel?",
+      "answer_key": {
+        "value": 8,
+        "units": ["km", "kilometres", "kilometers"]
+      },
+      "solution_md": "The output is $47$: $4x + 15 = 47$, so $4x = 32$ and $x = 8$. She travelled **$8$ km**.\n\nCheck: $4 \\times 8 + 15 = 47$. The answer $203$ is the cost of a $47$ km trip.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "context", "functions"]
+    },
+    {
+      "ref": "fn37-two-lines",
+      "type": "mcq",
+      "stem_md": "Hany says the point $(-2, 7)$ lies on the line $x + y = 5$ and on the line $y = 3 - 2x$. Which is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It lies on both lines."
+        },
+        {
+          "id": "b",
+          "text_md": "It lies only on $x + y = 5$."
+        },
+        {
+          "id": "c",
+          "text_md": "It lies only on $y = 3 - 2x$."
+        },
+        {
+          "id": "d",
+          "text_md": "It lies on neither line."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "First line: $-2 + 7 = 5$, so yes. Second line: $3 - 2 \\times (-2) = 3 + 4 = 7$, so yes. **It lies on both lines.**\n\nA common slip is $3 - 4 = -1$, which forgets that subtracting $-4$ adds $4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "points on a line", "year 9"]
+    },
+    {
+      "ref": "fn38-find-k",
+      "type": "exact",
+      "stem_md": "The point $(k, 4)$ lies on the line $2y = x + 3$. Find $k$.",
+      "answer_key": {
+        "accepted": ["5", "k = 5"]
+      },
+      "solution_md": "Substitute $y = 4$: $2 \\times 4 = k + 3$, so $8 = k + 3$ and **$k = 5$**.\n\nCheck: $2 \\times 4 = 8$ and $5 + 3 = 8$. The answer $1$ forgets to double the $4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "points on a line", "year 9"]
+    },
+    {
+      "ref": "fn40-output-negative",
+      "type": "exact",
+      "stem_md": "A function is $y = 6 - x$. Find $y$ when $x = -4$.",
+      "answer_key": {
+        "accepted": ["10", "y = 10"]
+      },
+      "solution_md": "$y = 6 - (-4) = 6 + 4 =$ **$10$**.\n\n$2$ comes from $6 - 4$, which loses the sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn41-coordinates-negative",
+      "type": "exact",
+      "stem_md": "Write the coordinates of the point on the graph of $y = 3x + 5$ that has $x = -2$.",
+      "answer_key": {
+        "accepted": ["(-2, -1)", "(−2, −1)"]
+      },
+      "solution_md": "$y = 3 \\times (-2) + 5 = -6 + 5 = -1$, so the point is **$(-2, -1)$**.\n\n$(-1, -2)$ swaps the coordinates; $(-2, 11)$ loses the sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates"]
+    },
+    {
+      "ref": "fn42-rearrange-three",
+      "type": "exact",
+      "stem_md": "Rearrange $3y = 6x + 9$ to make $y$ the subject.",
+      "answer_key": {
+        "accepted": ["y = 2x + 3", "y = 3 + 2x"]
+      },
+      "solution_md": "Divide every term by $3$: **$y = 2x + 3$**.\n\n$y = 2x + 9$ divides only the $x$ term.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "rearranging", "year 9"]
+    },
+    {
+      "ref": "fn43-solve-negative",
+      "type": "exact",
+      "stem_md": "The graph of $y = 5 - x$ is drawn. Use it to solve $5 - x = 8$.",
+      "answer_key": {
+        "accepted": ["-3", "x = -3", "−3", "x = −3"]
+      },
+      "solution_md": "Go across from $y = 8$ to the line, then down to the $x$-axis: $x = -3$. By the rule, $5 - (-3) = 8$, so **$x = -3$**.\n\nThe answer $3$ gives $5 - 3 = 2$, not $8$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "solving with graphs", "year 9"]
+    },
+    {
+      "ref": "fn44-which-input-wrong",
+      "type": "exact",
+      "stem_md": "A table for $x + y = 4$ has the inputs $-1, 0, 1, 2, 3$ and the outputs $5, 4, 3, 6, 1$. For which input is the output wrong?",
+      "answer_key": {
+        "accepted": ["2", "x = 2"]
+      },
+      "solution_md": "Rearrange: $y = 4 - x$. The outputs should be $5, 4, 3, 2, 1$. For the input **$2$** the output should be $2$, not $6$.\n\nThe answer $6$ is the wrong output, not its input.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "table of values", "year 9"]
+    },
+    {
+      "ref": "fn45-two-steps",
+      "type": "exact",
+      "stem_md": "The point $(3, p)$ lies on the line $y = 2x - 1$, and the point $(q, p)$ lies on the line $x + y = 9$. Find $q$.",
+      "answer_key": {
+        "accepted": ["4", "q = 4"]
+      },
+      "solution_md": "First line: $p = 2 \\times 3 - 1 = 5$. Second line: $q + 5 = 9$, so **$q = 4$**.\n\nThe answer $6$ uses $x = 3$ in the second line instead of finding $q$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "points on a line", "year 9"]
+    }
+  ],
+  "quiz": {
+    "title": "Functions: practice",
+    "questions": [
+      {
+        "ref": "fn01-output"
+      },
+      {
+        "ref": "fn02-negative-input"
+      },
+      {
+        "ref": "fn03-which-table"
+      },
+      {
+        "ref": "fn04-coordinates"
+      },
+      {
+        "ref": "fn05-input-from-output"
+      },
+      {
+        "ref": "fn06-read-up-across"
+      },
+      {
+        "ref": "fn07-out-of-line"
+      },
+      {
+        "ref": "fn08-rearrange-sum"
+      },
+      {
+        "ref": "fn09-point-on-line"
+      },
+      {
+        "ref": "fn10-half-form"
+      },
+      {
+        "ref": "fn11-fix-the-table"
+      },
+      {
+        "ref": "fn12-solve-with-graph"
+      },
+      {
+        "ref": "fn13-who-is-right"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Functions: exam",
+    "time_limit_s": 1800,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "fn20-negative-output"
+      },
+      {
+        "ref": "fn21-complete-table"
+      },
+      {
+        "ref": "fn22-point-from-rule"
+      },
+      {
+        "ref": "fn23-which-function"
+      },
+      {
+        "ref": "fn24-read-half"
+      },
+      {
+        "ref": "fn25-rearrange"
+      },
+      {
+        "ref": "fn26-which-point"
+      },
+      {
+        "ref": "fn27-input"
+      },
+      {
+        "ref": "fn28-rearrange-half"
+      },
+      {
+        "ref": "fn29-table-other-form"
+      },
+      {
+        "ref": "fn30-find-c"
+      },
+      {
+        "ref": "fn31-out-of-line"
+      },
+      {
+        "ref": "fn32-solve-half"
+      },
+      {
+        "ref": "fn33-sum-line-input"
+      },
+      {
+        "ref": "fn34-point-other-form"
+      },
+      {
+        "ref": "fn35-find-the-mistake"
+      },
+      {
+        "ref": "fn36-taxi"
+      },
+      {
+        "ref": "fn37-two-lines"
+      },
+      {
+        "ref": "fn38-find-k"
+      }
+    ]
+  }
+}
