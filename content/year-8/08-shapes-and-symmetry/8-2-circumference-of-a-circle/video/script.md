@@ -95,7 +95,7 @@ pi. Its decimals never stop, so we use three point one four, or the pi key on a 
 
 **On screen:**
 1. 0.0 s: three circles in `brass`: a coin (600, 430) r = 50, a plate (930, 430) r = 120 and a
-   wheel (1410, 430) r = 190, with the names under them at y = 700.
+   wheel (1410, 430) r = 190, with the names under them at y = 700. "not to scale" in `muted` at (960, 200).
 2. "Divide each circumference": the diameters draw in `sky-deep`.
 3. "three point one six": "C ÷ d ≈ 3.16" under the coin (y = 760).
 4. "three point one four": "C ÷ d ≈ 3.14" under the plate and the wheel.
@@ -154,7 +154,7 @@ shape. Add the straight edge, ten centimetres. Five pi plus ten is about twenty-
 centimetres. A quarter circle has two straight edges. Add both radii to its arc. For a quarter circle with radius six, that is three pi plus twelve, about twenty-one point four centimetres."
 
 **On screen:**
-1. 0.0 s: the heading "Perimeter of part of a circle" at (960, 120); a semicircle on a diameter
+1. 0.0 s: the heading "Perimeter of part of a circle" at (960, 120), "not to scale" under it; a semicircle on a diameter
    from x = 300 to 820 at y = 600, its straight edge in `line` grey; "d = 10 cm" under it.
 2. "The curved arc is half": the arc turns `brass`; "arc = ½ × π × 10 = 5π" (x = 1000, y = 300).
 3. "Add the straight edge": the diameter turns `sky-deep`; "+ 10" is written.

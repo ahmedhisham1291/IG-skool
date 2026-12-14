@@ -35,7 +35,7 @@ lessonVideo([
     s.line(560, 720, 1565, 720, { width: 6, color: 'brass' }).draw(turn, 4);
     s.text('How far?', { x: 1060, y: 860, font: 'jost', size: 56 }).show(s.said('But how far?'));
     const ruler = s.said('You cannot hold a straight ruler');
-    s.rect(1265, 372, 600, 22, { color: 'muted', width: 2, radius: 4 }).show(ruler);
+    s.rect(1265, 378, 600, 22, { color: 'muted', width: 2, radius: 4 }).show(ruler);
     s.text('Ruler touches the curve at one point', {
       x: 1565,
       y: 330,
@@ -123,6 +123,7 @@ lessonVideo([
       [1410, 190, 'wheel', '3.14'],
     ];
     s.text('Is it true for every circle?', { x: 960, y: 120, font: 'jost', size: 56 }).show(0);
+    s.text('not to scale', { x: 960, y: 200, size: 28, color: 'muted' }).show(0);
     const divide = s.said('Divide each circumference');
     const said = [
       s.said('three point one six'),
@@ -195,6 +196,7 @@ lessonVideo([
   (s) => {
     const [cx, cy, r] = [560, 600, 260];
     s.text('Perimeter of part of a circle', { x: 960, y: 120, font: 'jost', size: 56 }).show(0);
+    s.text('not to scale', { x: 960, y: 200, size: 28, color: 'muted' }).show(0);
     const curve = s.path(arc(cx, cy, r, 180, 360), { width: 5 }).show(0);
     const edge = s.line(cx - r, cy, cx + r, cy, { width: 5, color: 'line' }).show(0);
     s.math('d = 10 \\text{ cm}', { x: cx, y: 660, size: 44 }).show(0);
