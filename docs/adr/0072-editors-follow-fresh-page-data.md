@@ -1,4 +1,4 @@
-# 0070 Panel editors take fresh page data when they hold no edits; a new item's page resets when shown
+# 0072 Panel editors take fresh page data when they hold no edits; a new item's page resets when shown
 
 - Status: accepted
 - Date: 2026-12-14

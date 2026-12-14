@@ -8,7 +8,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
  * succeeded, the key changes when the page is shown again: <Activity> runs the layout effects
  * then, before paint, so the next "New ..." opens an empty editor. This holds also when the page
  * was left before the create answered. A page left before saving keeps what was typed
- * (docs/adr/0058, 0070).
+ * (docs/adr/0058, 0072).
  */
 export function useNewItemRound(isNew: boolean) {
   const [round, setRound] = useState(0);

@@ -1,6 +1,6 @@
 'use client';
 
-// The version (updated_at) a panel editor saves over (docs/adr/0058, 0070). With cacheComponents,
+// The version (updated_at) a panel editor saves over (docs/adr/0058, 0072). With cacheComponents,
 // Next.js can bring back an earlier state of the editor and hand it fresh page data. A form with
 // no unsaved edits then takes that data and its version, so its next save is not refused. A form
 // with unsaved edits keeps them and its old version: its save is refused with `conflict`, and the
