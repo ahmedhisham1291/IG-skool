@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(17);
+  expect(LAB_SLUGS).toHaveLength(18);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -831,6 +831,40 @@ test('sampling lab: hand, random, size, systematic, bias and practice', async ({
     await expect(page.locator('#feedback')).toHaveText(reply);
   }
   await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('fraction strategies lab: make wholes, common factor, cancel and practice', async ({
+  page,
+}) => {
+  const lab = await openLab(page, 'y8-7-9-making-fraction-calculations-easier');
+  await page.getByRole('button', { name: 'Move 5/8 left' }).click();
+  await expect(page.locator('#wholesEq')).toHaveText('3/8 + 5/8 + 2/5 + 3/5 = 2');
+  await expect(page.locator('#metrics')).toContainText('Whole numbers reached1, 2');
+
+  await page.getByRole('tab', { name: /Common factor/ }).click();
+  await expect(page.locator('#shareEq')).toHaveText('3/4 × 17 + 3/4 × 3 = 3/4 × 20 = 15');
+  await touchDrag(page, '#board', 0.5, 0.9);
+  await expect(page.locator('#shareEq')).toHaveText('3/4 × 19 + 3/4 × 1 = 3/4 × 20 = 15');
+
+  await page.getByRole('tab', { name: /Cancel first/ }).click();
+  await expect(page.locator('#cancelEq')).toHaveText('5/6 × 3/10 = 1/2 × 1/2 = 1/4');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.getByRole('button', { name: 'Challenge 6' }).click();
+  for (const [answer, reply] of [
+    [
+      '2 3/16',
+      'That multiplies only the whole parts and the fraction parts. Use improper fractions.',
+    ],
+    ['3 15/16', 'Correct: 63/16 = 3 15/16, close to the estimate 4.'],
+  ] as const) {
+    await page.fill('#ans', answer);
+    await page.click('#check');
+    await expect(page.locator('#feedback')).toHaveText(reply);
+  }
+  await expect(page.locator('#count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });
