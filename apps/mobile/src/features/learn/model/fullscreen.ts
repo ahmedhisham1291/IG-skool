@@ -14,6 +14,8 @@ export interface Insets {
 /** Room between the button and the safe edge, and its size: the 44-point tap target. */
 export const CLOSE_GAP = 16;
 export const CLOSE_SIZE = 44;
+/** The white ring around the button's ink disc, in points. */
+export const CLOSE_RING = 2;
 /** Extra reach of a touch around the button. */
 export const CLOSE_HIT_SLOP = 12;
 

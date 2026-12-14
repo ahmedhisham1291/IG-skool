@@ -1,6 +1,6 @@
 // Full screen of our own: the native one would cover the username. The app is portrait, so on a
 // portrait window the video is turned a quarter to fill the screen in landscape. The way out is
-// the close button: on an ink disc so it shows over the light lesson pictures, inside the safe
+// the close button: on an ink disc with a white ring so it shows over light and dark pictures, inside the safe
 // area (clear of the status bar and the sensor housing, which a turned stage would otherwise put
 // it under), above everything on the stage, with a generous touch area; Android's back button and the screen reader's escape gesture also close.
 import { StatusBar } from 'expo-status-bar';
@@ -11,7 +11,7 @@ import { Modal, Pressable, StyleSheet, View, useWindowDimensions } from 'react-n
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { strings } from '@/strings';
 import { Icon, colors, radius } from '@/ui';
-import { CLOSE_HIT_SLOP, closeArea, type Insets } from '../model/fullscreen';
+import { CLOSE_HIT_SLOP, CLOSE_RING, closeArea, type Insets } from '../model/fullscreen';
 import { stageFor, type Size } from '../model/playback';
 import { Watermark } from './Watermark';
 
@@ -118,6 +118,10 @@ const styles = StyleSheet.create({
     zIndex: 1,
     borderRadius: radius.round,
     backgroundColor: colors.controlOnVideo,
+    // The ink disc shows over light frames; the white ring shows over dark ones, where the disc
+    // alone melts into the picture.
+    borderWidth: CLOSE_RING,
+    borderColor: colors.onInk,
     alignItems: 'center',
     justifyContent: 'center',
   },

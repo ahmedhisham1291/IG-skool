@@ -100,16 +100,25 @@ function fullScreen() {
 }
 
 /** Phone windows at half size, with their safe areas: held upright (the stage is turned) and
- * held sideways. The close button keeps inside the safe area in both. */
+ * held sideways. The close button keeps inside the safe area in both, and shows over a light
+ * frame (upright) and a dark one (sideways). */
 const WINDOWS = [
-  { window: { width: 196, height: 426 }, insets: { top: 30, right: 0, bottom: 17, left: 0 } },
-  { window: { width: 342, height: 158 }, insets: { top: 0, right: 30, bottom: 10, left: 30 } },
-];
+  {
+    window: { width: 196, height: 426 },
+    insets: { top: 30, right: 0, bottom: 17, left: 0 },
+    under: 'paper',
+  },
+  {
+    window: { width: 342, height: 158 },
+    insets: { top: 0, right: 30, bottom: 10, left: 30 },
+    under: 'dark',
+  },
+] as const;
 
 function closeButton() {
   return (
     <Column>
-      {WINDOWS.map(({ window, insets }) => (
+      {WINDOWS.map(({ window, insets, under }) => (
         <View key={window.width} style={[styles.window, styles.phone, window]}>
           <FullScreenStage
             window={window}
@@ -117,7 +126,7 @@ function closeButton() {
             watermark={NAME}
             moving={false}
             onClose={() => undefined}
-            video={<LessonPicture ground={UNDER.paper} />}
+            video={<LessonPicture ground={UNDER[under]} />}
           />
           <View pointerEvents="none" style={[styles.unsafe, { height: insets.top }]} />
         </View>
@@ -147,7 +156,7 @@ export const watermarkGallery: GalleryEntry[] = [
   },
   {
     id: 'video-full-screen-close',
-    title: 'Video, full screen close button upright and sideways',
+    title: 'Video, full screen close button upright on light, sideways on dark',
     group: g,
     render: closeButton,
   },

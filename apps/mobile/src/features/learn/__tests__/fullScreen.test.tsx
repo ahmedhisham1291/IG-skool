@@ -5,7 +5,14 @@ import { colors, palette } from '@/ui';
 import { FullScreenStage, FullScreenVideo } from '../components/FullScreenVideo';
 import { Watermark } from '../components/Watermark';
 import { composite, contrastOver } from '../model/contrast';
-import { CLOSE_GAP, CLOSE_HIT_SLOP, CLOSE_SIZE, closeArea, type Insets } from '../model/fullscreen';
+import {
+  CLOSE_GAP,
+  CLOSE_HIT_SLOP,
+  CLOSE_RING,
+  CLOSE_SIZE,
+  closeArea,
+  type Insets,
+} from '../model/fullscreen';
 import { stageFor, type Box, type Size } from '../model/playback';
 
 // The still player of jest.setup.ts.
@@ -62,6 +69,23 @@ describe('the close button', () => {
     const disc = composite(colors.controlOnVideo, palette.surface);
     const discOverWhite = `#${disc.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
     expect(contrastOver(colors.onInk, discOverWhite)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('shows on dark frames too: the white ring stands out where the ink disc alone melts in', () => {
+    // A non-text control needs 3:1 against what is around it (WCAG 1.4.11).
+    const hex = (c: readonly number[]) =>
+      `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+    for (const frame of [palette.inkDeep, '#000000', palette.ink]) {
+      const disc = hex(composite(colors.controlOnVideo, frame));
+      expect(contrastOver(disc, frame)).toBeLessThan(1.5);
+      expect(contrastOver(colors.onInk, frame)).toBeGreaterThanOrEqual(3);
+    }
+    // Over light frames the disc itself is the edge.
+    for (const frame of [palette.surface, palette.paper]) {
+      expect(
+        contrastOver(hex(composite(colors.controlOnVideo, frame)), frame),
+      ).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it('follows the safe area of a landscape window, where the stage is not turned', () => {
@@ -156,6 +180,8 @@ describe('the stage', () => {
     expect(screen.getByTestId('full-screen-close')).toBe(last);
     const style = StyleSheet.flatten(screen.getByTestId('full-screen-close').props.style);
     expect(style.backgroundColor).toBe(colors.controlOnVideo);
+    expect(style.borderColor).toBe(colors.onInk);
+    expect(style.borderWidth).toBe(CLOSE_RING);
     expect(style.zIndex).toBeGreaterThan(0);
     expect(screen.getByTestId('video-watermark-layer', hidden).props.pointerEvents).toBe('none');
   });
