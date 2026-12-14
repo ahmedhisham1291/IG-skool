@@ -39,6 +39,8 @@ test('a new question and a new quiz start empty after one was just created', asy
   await expect(page.getByLabel('Correct value').filter({ visible: true })).toHaveCount(0);
 
   // A quiz, then back to the list and "New quiz or exam" again.
+  await page.getByRole('link', { name: 'Question bank' }).first().click();
+  await expect(page).toHaveURL(/\/admin\/questions$/);
   await page.getByRole('link', { name: 'Quizzes and exams' }).first().click();
   await expect(page).toHaveURL(/\/admin\/questions\/assessments$/);
   await page.getByRole('link', { name: 'New quiz or exam' }).click();
