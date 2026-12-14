@@ -154,11 +154,12 @@ select is((select published_pack_hash from public.content_sources where lesson_i
 select is((select published_pack_hash from public.content_sources where lesson_id = tests.uid('lesson2')),
   null, 'the draft lesson gets none');
 update public.lessons set status = 'draft' where id = tests.uid('lesson1');
+insert into saved values ('lesson1', to_jsonb(tests.uid('lesson1'))), ('lesson2', to_jsonb(tests.uid('lesson2')));
 set local role service_role;
-select is(public.publish_content_lesson(tests.uid('lesson1')), 'kept_hidden',
-  'a lesson live before the migration and hidden after it stays hidden');
-select is(public.publish_content_lesson(tests.uid('lesson2')), 'published',
-  'a draft lesson the pipeline never published is published as before');
+select is(public.publish_content_lesson((select (j #>> '{}')::uuid from saved where name = 'lesson1')),
+  'kept_hidden', 'a lesson live before the migration and hidden after it stays hidden');
+select is(public.publish_content_lesson((select (j #>> '{}')::uuid from saved where name = 'lesson2')),
+  'published', 'a draft lesson the pipeline never published is published as before');
 reset role;
 
 select * from finish();
