@@ -222,23 +222,31 @@ test('a handed-over recording is fetched once, kept, rendered with voice; a late
   const { readScenes } = await import('../src/video.mjs');
   const { narrationHash } = await import('../narration-text.mjs');
   const scenes = await readScenes(lessons[0].dir);
-  // Speech at 15 characters a second with 2-second breaks, after a 0.6 s lead-in.
+  const { splitCaptions } = await import('../../lesson-video/src/timing.mjs');
+  // Speech at 15 characters a second with 2-second breaks, after a 0.6 s lead-in, and a 0.3 s
+  // pause after every caption line inside a scene.
   let t = 0.6;
   const breaks = [];
+  const inner = [];
   scenes.forEach((s, i) => {
-    t += s.narration.length / 15;
+    splitCaptions(s.narration).forEach((line, j, all) => {
+      t += line.length / 15;
+      if (j < all.length - 1) {
+        inner.push({ start: t, end: t + 0.3 });
+        t += 0.3;
+      }
+    });
     if (i < scenes.length - 1) breaks.push({ start: t, end: t + 2 });
     t += 2;
   });
   const length = t + 1.5;
+  const lead = { start: 0, end: 0.6 };
+  const tail = { start: length - 1.5, end: Infinity };
   Object.assign(deps.audio, {
     duration: async () => length,
     join: async (_parts, file) => writeFile(file, 'wav'),
-    silences: async () => [
-      { start: 0, end: 0.6 },
-      ...breaks,
-      { start: length - 1.5, end: Infinity },
-    ],
+    silences: async () => [lead, ...breaks, tail],
+    pauses: async () => [lead, ...[...inner, ...breaks].sort((a, b) => a.start - b.start), tail],
     insertSilences: async (_in, _edits, file) => writeFile(file, 'edited'),
     probe: async () => ({ width: 1920, height: 1080, videoSeconds: length, audioSeconds: length }),
     loudness: async () => ({ lufs: -16.2, truePeak: -1.6 }),
@@ -259,6 +267,9 @@ test('a handed-over recording is fetched once, kept, rendered with voice; a late
   const first = await run(lessons, deps, { publish: true });
   assert.equal(first[0].failed, null, first[0].failed);
   assert.ok(first[0].steps.some((s) => s.startsWith('voice=recording_handed_over')));
+  const quality = JSON.parse(first[0].steps.find((s) => s.startsWith('quality=')).slice(8));
+  assert.ok(quality.caption_sync_s <= 0.05, `captions at the voice: ${quality.caption_sync_s}`);
+  assert.equal(quality.step_sync_s, 0, 'steps at their lines');
   assert.deepEqual(fetched, ['GET', 'PUT'], 'downloaded once and kept');
   assert.equal(deps.project.handovers.size, 0, 'the handed-over row is gone');
   const again = await run(lessons, deps, { publish: true });

@@ -20,10 +20,11 @@ import {
   packPictureLinks,
 } from '@ig-skool/shared';
 import { hashOf, sha256 } from './hash.mjs';
+import { withLines } from './line-split.mjs';
 import { narrate } from './narration.mjs';
 import { prepareProvided } from './provided.mjs';
 import { obtainRecording, recordingsFor } from './recordings.mjs';
-import { captionsFor, readScenes } from './video.mjs';
+import { captionsFor, readScenes, stepsDriftFor } from './video.mjs';
 
 const STATE_CHUNK = 200;
 
@@ -301,6 +302,11 @@ async function produceAndUpload(l, hash, deps, note, options, entry) {
       cacheDir: path.join(paths.cache, 'narration', deps.narratorKind),
       workFile: path.join(work, 'narration.wav'),
     });
+    narration.timings = withLines(
+      narration.timings,
+      scenes,
+      await deps.audio.pauses(narration.file),
+    );
     narration.timingsFile = path.join(work, 'timings.json');
     await writeFile(narration.timingsFile, JSON.stringify({ scenes: narration.timings }));
     note(l, `voice=chars_synthesised_${narration.characters}`);
@@ -315,6 +321,8 @@ async function produceAndUpload(l, hash, deps, note, options, entry) {
     });
     note(l, `voice=recording_${recording.from} rates=${JSON.stringify(narration.rates)}`);
   }
+  // A real voice (not the dry run's silence): its loudness and sync are measured.
+  const voiced = deps.narratorKind === 'elevenlabs' || Boolean(entry);
   const vtt = captionsFor(scenes, narration);
   const cached = path.join(paths.cache, 'renders', `${hash}.mp4`);
   let file = cached;
@@ -334,8 +342,10 @@ async function produceAndUpload(l, hash, deps, note, options, entry) {
     vtt,
     scenes,
     narrated: Boolean(narration),
-    measureLoudness: deps.narratorKind === 'elevenlabs' || Boolean(entry),
+    measureLoudness: voiced,
     voice: deps.narration,
+    pauses: voiced ? await deps.audio.pauses(file) : undefined,
+    stepDrift: stepsDriftFor(scenes, narration),
   });
   note(l, `quality=${JSON.stringify(verdict.numbers)}`);
   if (verdict.failures.length > 0)

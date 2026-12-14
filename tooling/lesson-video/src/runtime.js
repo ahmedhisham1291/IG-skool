@@ -4,9 +4,9 @@
  * and then window.__setTime(t) for each frame. Nothing reads a real clock, nothing uses CSS
  * transitions, so a frame at a given time always looks the same.
  *
- * Cue times in a scene file are the script's seconds. When a scene is stretched to fit real
- * narration (length differs from the script's Duration), cue starts are scaled by k = length /
- * duration while each animation keeps its own length, so motion stays at the designed speed.
+ * Cue times in a scene file are the script's seconds. The scene's time map (timing.mjs, timeMap)
+ * takes each cue start to the scene's real seconds, so a step lands while the voice says the line
+ * it was drawn with; each animation keeps its own length, so motion stays at the designed speed.
  */
 /* global katex */
 (function () {
@@ -69,10 +69,10 @@
       this.segs.push({ t, to, dur, ease: ease || 'out' });
       this.segs.sort((a, b) => a.t - b.t);
     }
-    at(now, k) {
+    at(now, time) {
       let v = this.init;
       for (const s of this.segs) {
-        const st = s.t * k;
+        const st = time(s.t);
         if (now < st) break;
         const e = EASE[s.ease](s.dur <= 0 ? 1 : clamp01((now - st) / s.dur));
         v = typeof v === 'string' ? mix(v, s.to, e) : v + (s.to - v) * e;
@@ -236,12 +236,12 @@
       fn(this);
       return this;
     }
-    update(now, k) {
-      const o = r2(this.op.at(now, k));
-      const dx = r2(this.dx.at(now, k));
-      const dy = r2(this.dy.at(now, k));
-      const s = r2(this.sc_.at(now, k));
-      const ro = r2(this.rot.at(now, k));
+    update(now, time) {
+      const o = r2(this.op.at(now, time));
+      const dx = r2(this.dx.at(now, time));
+      const dy = r2(this.dy.at(now, time));
+      const s = r2(this.sc_.at(now, time));
+      const ro = r2(this.rot.at(now, time));
       for (const { el, kind } of this.els) {
         put(el, 'opacity', String(o));
         if (kind === 'html') {
@@ -263,7 +263,7 @@
         }
       }
       for (const [p, tr] of Object.entries(this.colors)) {
-        const v = tr.at(now, k);
+        const v = tr.at(now, time);
         for (const { el, kind } of this.els) {
           if (kind === 'svg' && (p === 'stroke' || p === 'fill')) {
             for (const d of this.paintEls || [el]) put(d, '@' + p, v);
@@ -271,7 +271,7 @@
         }
       }
       if (this.dr) {
-        const d = this.dr.at(now, k);
+        const d = this.dr.at(now, time);
         for (const pe of this.drawEls) {
           put(pe, '@stroke-dashoffset', String(r2(pe.__len * (1 - d))));
           // A round cap would show a dot before the stroke starts.
@@ -280,10 +280,10 @@
         if (this.head) put(this.head, '@opacity', d > 0.97 ? '1' : '0');
       }
       if (this.wp) {
-        const w = this.wp.at(now, k);
+        const w = this.wp.at(now, time);
         put(this.el, 'clip-path', w >= 1 ? 'none' : `inset(-20% ${r2((1 - w) * 100)}% -20% -2%)`);
       }
-      for (const h of this.hooks) h(now, k);
+      for (const h of this.hooks) h(now, time);
     }
   }
 

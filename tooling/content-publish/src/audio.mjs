@@ -2,13 +2,13 @@
 // out; nothing is printed.
 import { spawn } from 'node:child_process';
 
-function run(cmd, args) {
+function run(cmd, args, { keep = 20000 } = {}) {
   return new Promise((resolve, reject) => {
     const p = spawn(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '';
     let err = '';
     p.stdout.on('data', (d) => (out += d));
-    p.stderr.on('data', (d) => (err = (err + d).slice(-20000)));
+    p.stderr.on('data', (d) => (err = (err + d).slice(-keep)));
     p.on('error', reject);
     p.on('close', (code) =>
       code === 0
@@ -167,19 +167,25 @@ export async function loudness(file) {
 }
 
 /** The silence log of a recording (ffmpeg silencedetect at -40 dB, 0.3 s or longer). */
-export async function silences(file) {
+export function silences(file) {
+  return silenceLog(file, 'silencedetect=noise=-40dB:d=0.3');
+}
+
+/**
+ * Every short pause of a recording (-38 dB, 0.08 s or longer): the gaps between sentences and
+ * after most commas, from which the caption lines are placed (line-split.mjs).
+ */
+export function pauses(file) {
+  return silenceLog(file, 'silencedetect=noise=-38dB:d=0.08');
+}
+
+async function silenceLog(file, filter) {
   const { parseSilences } = await import('./scene-split.mjs');
-  const { err } = await run('ffmpeg', [
-    '-hide_banner',
-    '-nostats',
-    '-i',
-    file,
-    '-af',
-    'silencedetect=noise=-40dB:d=0.3',
-    '-f',
-    'null',
-    '-',
-  ]);
+  const { err } = await run(
+    'ffmpeg',
+    ['-hide_banner', '-nostats', '-i', file, '-af', filter, '-f', 'null', '-'],
+    { keep: 2_000_000 },
+  );
   return parseSilences(err);
 }
 
@@ -205,4 +211,13 @@ export async function probe(file) {
   };
 }
 
-export const ffmpegTools = { duration, silence, join, loudness, probe, silences, insertSilences };
+export const ffmpegTools = {
+  duration,
+  silence,
+  join,
+  loudness,
+  probe,
+  silences,
+  pauses,
+  insertSilences,
+};

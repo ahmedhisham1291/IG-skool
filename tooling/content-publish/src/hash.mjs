@@ -20,13 +20,17 @@ export function hashOf(value) {
   return sha256(JSON.stringify(sorted(value)));
 }
 
-/** The renderer's own code: a change to it renders every video again. */
-export function rendererHash(rendererDir) {
+/**
+ * The renderer's own code, and the code that times a recording for it (`timingFiles`, absolute
+ * paths): a change to any of them renders every video again.
+ */
+export function rendererHash(rendererDir, timingFiles = []) {
   const files = [
     'render.mjs',
     ...readdirSync(path.join(rendererDir, 'src'))
       .sort()
       .map((f) => `src/${f}`),
-  ];
-  return hashOf(files.map((f) => [f, sha256(readFileSync(path.join(rendererDir, f)))]));
+  ].map((f) => [f, path.join(rendererDir, f)]);
+  for (const f of timingFiles) files.push([path.basename(f), f]);
+  return hashOf(files.map(([name, file]) => [name, sha256(readFileSync(file))]));
 }

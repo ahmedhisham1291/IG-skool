@@ -30,11 +30,14 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the pub
    with the timing of every character. A scene whose text and voice settings did not change comes
    from the cache and costs nothing. The scenes are joined with pauses and brought to -16 LUFS.
    Without the key the video is rendered without a voice (captions on) and the run says so.
-6. **Video.** `tooling/lesson-video` renders 1920 × 1080 with the real timings, so the animation
-   follows the voice. The tool then checks the file and prints the numbers: 1080p, audio length
-   against video length (within 0.5 s), captions saying every narrated word inside the video,
-   loudness (within 1.5 LU of -16 LUFS, true peak at most -0.5 dBTP). A video that fails is not
-   uploaded.
+6. **Video.** `tooling/lesson-video` renders 1920 × 1080 with the real timings: each scene where
+   its narration is, each caption while its line is spoken, and each step of `scenes.js` when the
+   voice says the line it was drawn with (docs/adr/0061). The tool then checks the file and prints
+   the numbers: 1080p, audio length against video length (within 0.5 s), captions saying every
+   narrated word inside the video, loudness (within 1.5 LU of -16 LUFS, true peak at most
+   -0.5 dBTP), and with a voice the sync measured on the file: `caption_sync_s` (how far a
+   sentence's caption starts from the voice starting it) and `step_sync_s` (how far a step is from
+   its line), each at most 0.3 s. A video that fails is not uploaded.
 7. **Upload.** The function asks Mux for a direct upload (signed playback, the lesson in the
    passthrough), the runner sends the file, and `mux-webhook` marks the video ready. A lesson that
    already had a video keeps playing it until the new one is ready; then the old asset is removed.
@@ -81,7 +84,8 @@ credits through `ELEVENLABS_API_KEY`).
    under the lesson and the hash, and deletes the row: later runs never need the address again.
    It finds each scene by the pauses (the 7 longest in an 8-scene lesson, each clearly longer than
    any pause inside a scene) and checks that every scene is spoken at about the same speed, which
-   catches a break found in the wrong place. Then it renders with those timings and replaces the
+   catches a break found in the wrong place. Inside each scene it finds every caption line by the
+   short pauses after its sentences. Then it renders with those timings and replaces the
    placeholder video.
 
 When a script's narration changes, its hash changes: the run says

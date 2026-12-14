@@ -4,7 +4,7 @@ import test from 'node:test';
 import { ElevenLabsNarrator, speechSpan } from '../src/elevenlabs.mjs';
 import { discover, select, unitOf } from '../src/lessons.mjs';
 import { sceneKey, timeline } from '../src/narration.mjs';
-import { cues, judge } from '../src/video.mjs';
+import { captionDrift, cues, judge } from '../src/video.mjs';
 
 const content = path.resolve(import.meta.dirname, '..', '..', '..', 'content');
 const VOICE = {
@@ -141,6 +141,11 @@ test('ElevenLabs: a missing voice and a refused key fail with one clear line', a
 const VTT =
   'WEBVTT\n\n00:00:00.500 --> 00:00:02.000\nTwo buses leave.\n\n00:00:02.000 --> 00:00:04.000\nWhen?\n';
 const SCENES = [{ narration: 'Two buses leave. When?' }];
+// The voice of VTT: a lead-in, then a pause before "When?".
+const PAUSES = [
+  { start: 0, end: 0.5 },
+  { start: 1.7, end: 2.0 },
+];
 
 test('captions are read as cues', () => {
   assert.deepEqual(cues(VTT), [
@@ -152,8 +157,10 @@ test('captions are read as cues', () => {
 test('the quality bar passes a good video and names each failure', () => {
   const probe = { width: 1920, height: 1080, videoSeconds: 5, audioSeconds: 5.1 };
   const loud = { lufs: -16.3, truePeak: -1.8 };
+  const synced = { pauses: PAUSES, stepDrift: 0.02 };
   assert.deepEqual(
-    judge({ probe, loud, vtt: VTT, scenes: SCENES, narrated: true, voice: VOICE }).failures,
+    judge({ probe, loud, vtt: VTT, scenes: SCENES, narrated: true, voice: VOICE, ...synced })
+      .failures,
     [],
   );
   const bad = judge({
@@ -163,15 +170,28 @@ test('the quality bar passes a good video and names each failure', () => {
     scenes: [{ narration: 'Something else.' }],
     narrated: true,
     voice: VOICE,
+    pauses: [
+      { start: 0, end: 0.5 },
+      { start: 3, end: 3.4 },
+    ],
+    stepDrift: 0.9,
   });
   assert.deepEqual(bad.failures, [
     'not_1080p',
     'captions_differ_from_narration',
     'captions_past_the_end',
     'audio_video_length_differ',
+    'captions_off_voice',
+    'steps_off_voice',
     'loudness_off_target',
     'peaks_too_high',
   ]);
+  const unmeasured = judge({ probe, loud, vtt: VTT, scenes: SCENES, narrated: true, voice: VOICE });
+  assert.deepEqual(
+    unmeasured.failures,
+    ['captions_off_voice', 'steps_off_voice'],
+    'a voiced video is refused when its sync was not measured',
+  );
   const silent = judge({
     probe: { ...probe, audioSeconds: null },
     loud: null,
@@ -181,4 +201,19 @@ test('the quality bar passes a good video and names each failure', () => {
     voice: VOICE,
   });
   assert.deepEqual(silent.failures, [], 'a video without voice needs no audio');
+});
+
+test('a caption shown before its sentence is spoken is measured as that far off the voice', () => {
+  // Captions spread over the speech by length put "When?" at 2.0 s; the voice says it at 3.1 s.
+  const late = [
+    { start: 0, end: 0.5 },
+    { start: 2.8, end: 3.1 },
+  ];
+  assert.equal(captionDrift(cues(VTT), late), 1.1);
+  assert.equal(captionDrift(cues(VTT), PAUSES), 0);
+  // Only a caption that starts a sentence must start at a pause.
+  const split = cues(
+    'WEBVTT\n\n00:00:00.500 --> 00:00:02.000\nTwo buses leave,\n\n00:00:02.000 --> 00:00:04.000\nand go.\n',
+  );
+  assert.equal(captionDrift(split, [{ start: 0, end: 0.5 }]), 0);
 });
