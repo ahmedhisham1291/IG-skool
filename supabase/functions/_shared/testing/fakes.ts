@@ -102,6 +102,8 @@ export class FakeWorld implements Store, AuthAdmin {
   endedSessions = new Set<string>();
   purgedAuthAudit: string[] = [];
   invited: string[] = [];
+  /** Users whose email is not confirmed yet (an invite not opened, a sign-up without its code). */
+  unconfirmed = new Set<string>();
   /** What createUser was given, as Auth would receive it. */
   created: NewAuthUser[] = [];
   rateCounts = new Map<string, number>();
@@ -343,11 +345,15 @@ export class FakeWorld implements Store, AuthAdmin {
     });
     return Promise.resolve({ id });
   }
+  /** As Auth does: a confirmed address is refused; an unconfirmed one is invited again. */
   inviteUser(email: string, displayName: string) {
-    if ([...this.emails.values()].includes(email)) return Promise.resolve(null);
+    const known = [...this.emails].find(([, e]) => e === email)?.[0];
+    if (known && !this.unconfirmed.has(known)) return Promise.resolve(null);
+    this.invited.push(email);
+    if (known) return Promise.resolve({ id: known });
     const id = newId();
     this.emails.set(id, email);
-    this.invited.push(email);
+    this.unconfirmed.add(id);
     this.profiles.set(id, {
       id,
       role: 'parent',
@@ -372,6 +378,28 @@ export class FakeWorld implements Store, AuthAdmin {
   }
   getEmail(id: string) {
     return Promise.resolve(this.emails.get(id) ?? null);
+  }
+  inviteTarget(email: string) {
+    const id = [...this.emails].find(([, e]) => e.toLowerCase() === email.toLowerCase())?.[0];
+    if (!id) return Promise.resolve(null);
+    const role = this.profiles.get(id)?.role ?? null;
+    return Promise.resolve({ id, role, confirmed: !this.unconfirmed.has(id) });
+  }
+  /** A user who signed up or was made elsewhere and has not confirmed the email yet. */
+  addUnconfirmed(email: string, role: Role): string {
+    const id = newId();
+    this.emails.set(id, email);
+    this.unconfirmed.add(id);
+    this.appMetadata.set(id, { role });
+    this.profiles.set(id, {
+      id,
+      role,
+      display_name: 'Pending',
+      username: null,
+      parent_id: null,
+      deactivated_at: null,
+    });
+    return id;
   }
 }
 
