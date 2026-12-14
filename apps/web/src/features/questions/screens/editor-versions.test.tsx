@@ -60,6 +60,7 @@ describe('QuestionEditorScreen versions', () => {
     await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
     expect(sent(0)).toBe(LOADED);
     await waitFor(() => expect(router.refresh).toHaveBeenCalled());
+    await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(button);
     await waitFor(() => expect(save).toHaveBeenCalledTimes(2));
     expect(sent(1)).toBe(SAVED);
@@ -106,6 +107,7 @@ describe('AssessmentEditorScreen versions', () => {
     await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
     expect(sent(0)).toBe(LOADED);
     await waitFor(() => expect(router.refresh).toHaveBeenCalled());
+    await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(button);
     await waitFor(() => expect(save).toHaveBeenCalledTimes(2));
     expect(sent(1)).toBe(SAVED);

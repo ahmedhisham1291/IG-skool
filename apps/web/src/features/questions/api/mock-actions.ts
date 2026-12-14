@@ -11,13 +11,19 @@ const pause = () => galleryPause();
 export async function mockSaveQuestion() {
   guardGallery();
   await pause();
-  return { ok: true as const, data: { id: mockBankRows[0]?.id ?? '' } };
+  return {
+    ok: true as const,
+    data: { id: mockBankRows[0]?.id ?? '', updatedAt: new Date().toISOString() },
+  };
 }
 
 export async function mockSaveAssessment() {
   guardGallery();
   await pause();
-  return { ok: true as const, data: { id: '40000000-0000-4000-8000-0000000000a1' } };
+  return {
+    ok: true as const,
+    data: { id: '40000000-0000-4000-8000-0000000000a1', updatedAt: new Date().toISOString() },
+  };
 }
 
 export async function mockDelete() {

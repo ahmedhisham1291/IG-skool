@@ -23,6 +23,7 @@ export default async function NewAssessmentPage({
   return (
     <AssessmentEditorScreen
       id={null}
+      version={null}
       initial={initial}
       sections={sections}
       save={saveAssessment}

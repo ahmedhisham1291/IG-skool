@@ -10,11 +10,16 @@ const quiz: LessonAssessmentState = {
   assessment: {
     id: '40000000-0000-4000-8000-000000000091',
     values: { ...mockExamValues, kind: 'quiz', title: 'Area of a circle: quiz', published: false },
+    updatedAt: '2026-12-07T10:00:00.000000+00:00',
   },
 };
 const exam: LessonAssessmentState = {
   kind: 'ready',
-  assessment: { id: '40000000-0000-4000-8000-000000000092', values: mockExamValues },
+  assessment: {
+    id: '40000000-0000-4000-8000-000000000092',
+    values: mockExamValues,
+    updatedAt: '2026-12-07T10:00:00.000000+00:00',
+  },
 };
 
 function Section({ kind, state }: { kind: 'quiz' | 'exam'; state: LessonAssessmentState }) {

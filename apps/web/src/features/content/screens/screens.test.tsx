@@ -283,10 +283,11 @@ describe('LessonEditorScreen', () => {
   it('saves over the version it was loaded with, then over the one the save answered', async () => {
     const actions = actionsMock();
     wrap(<LessonEditorScreen lesson={lesson} actions={actions} tabs={null} />);
-    fireEvent.click(screen.getByRole('button', { name: t.editor.saveDraft }));
+    const button = screen.getByRole('button', { name: t.editor.saveDraft });
+    fireEvent.click(button);
     await waitFor(() => expect(actions.saveLesson).toHaveBeenCalledTimes(1));
-    await screen.findAllByText(t.toasts.saved);
-    fireEvent.click(screen.getByRole('button', { name: t.editor.saveDraft }));
+    await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(button);
     await waitFor(() => expect(actions.saveLesson).toHaveBeenCalledTimes(2));
     const sent = actions.saveLesson.mock.calls.map((call) => (call as unknown[])[0]);
     expect(sent).toEqual([

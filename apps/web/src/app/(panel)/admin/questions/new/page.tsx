@@ -14,6 +14,7 @@ export default function NewQuestionPage() {
   return (
     <QuestionEditorScreen
       id={null}
+      version={null}
       initial={emptyQuestionValues()}
       image={{ url: null, stored: false }}
       usedIn={0}

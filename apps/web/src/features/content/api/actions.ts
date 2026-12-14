@@ -150,7 +150,11 @@ export async function reorderContent(input: ReorderInput): Promise<ContentResult
   return done(undefined);
 }
 
-/** Save a lesson's title, summary, notes and lab, and set it to draft or published. */
+/**
+ * Save a lesson's title, summary, notes and lab, and set it to draft or published. The update
+ * matches only the version the form was loaded with: a lesson changed since (by another editor
+ * or the publishing pipeline) answers `conflict` and keeps its newer content (docs/adr/0058).
+ */
 export async function saveLesson(
   input: SaveLessonInput,
 ): Promise<ContentResult<{ updatedAt: string }>> {
@@ -158,16 +162,21 @@ export async function saveLesson(
   if (!parsed.success) return failed('bad_request');
   const session = await editorSession();
   if (!session.ok) return session;
-  const { id, title, summary, notesMd, labSlug, status } = parsed.data;
+  const { id, title, summary, notesMd, labSlug, status, expectedUpdatedAt } = parsed.data;
 
   const { data, error } = await session.supabase
     .from('lessons')
     .update({ title, summary, notes_md: notesMd, lab_slug: labSlug || null, status })
     .eq('id', id)
+    .eq('updated_at', expectedUpdatedAt)
     .select('updated_at');
   if (error) return failed(failureFrom(error));
   const row = data[0];
-  if (!row) return failed('not_found');
+  if (!row) {
+    const found = await session.supabase.from('lessons').select('id').eq('id', id).maybeSingle();
+    if (found.error) return failed(failureFrom(found.error));
+    return failed(found.data ? 'conflict' : 'not_found');
+  }
   refreshContent();
   return done({ updatedAt: row.updated_at });
 }

@@ -84,7 +84,7 @@ export async function getQuestion(id: string): Promise<QuestionDetail | null> {
   const { data, error } = await supabase
     .from('questions')
     .select(
-      'id, type, stem_md, options, marks, calculator, tags, image_path, question_keys(answer_key, solution_md), assessment_questions(assessment_id)',
+      'id, type, stem_md, options, marks, calculator, tags, image_path, updated_at, question_keys(answer_key, solution_md), assessment_questions(assessment_id)',
     )
     .eq('id', id)
     .maybeSingle();
@@ -110,6 +110,7 @@ export async function getQuestion(id: string): Promise<QuestionDetail | null> {
     imageUrl,
     hasImage: Boolean(data.image_path),
     usedIn: data.assessment_questions.length,
+    updatedAt: data.updated_at,
   };
 }
 
@@ -139,7 +140,7 @@ export async function listAssessments(): Promise<AssessmentListRow[]> {
 }
 
 const ASSESSMENT_COLUMNS =
-  'id, kind, title, lesson_id, section_id, time_limit_s, max_attempts, published, assessment_questions(position, marks, questions(id, type, stem_md))';
+  'id, kind, title, lesson_id, section_id, time_limit_s, max_attempts, published, updated_at, assessment_questions(position, marks, questions(id, type, stem_md))';
 
 export async function getAssessment(id: string): Promise<AssessmentDetail | null> {
   const supabase = await editorClient();
@@ -177,6 +178,7 @@ interface AssessmentRow {
   time_limit_s: number | null;
   max_attempts: number | null;
   published: boolean;
+  updated_at: string;
   assessment_questions: Array<{
     position: number;
     marks: number;
@@ -207,11 +209,14 @@ function toDetail(data: AssessmentRow): AssessmentDetail {
       placement: data.lesson_id ? 'lesson' : data.section_id ? 'section' : 'none',
       lessonId: data.lesson_id ?? '',
       sectionId: data.section_id ?? '',
-      timeLimitMin: String(Math.round((data.time_limit_s ?? 1200) / 60)),
-      maxAttempts: String(data.max_attempts ?? 2),
+      // A quiz has no limits: they stay empty, so an exam made from it takes the admin's
+      // defaults in the database (set_exam_defaults), the one source of defaults.
+      timeLimitMin: data.time_limit_s === null ? '' : String(Math.round(data.time_limit_s / 60)),
+      maxAttempts: data.max_attempts === null ? '' : String(data.max_attempts),
       published: data.published,
       items,
     },
+    updatedAt: data.updated_at,
   };
 }
 

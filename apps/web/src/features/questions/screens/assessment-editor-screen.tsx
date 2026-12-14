@@ -25,7 +25,7 @@ import {
   type Placement,
 } from '../model/assessment-form';
 import { QUESTION_ROUTES } from '../model/routes';
-import type { ActionResult, QuestionListRow, SectionOption } from '../model/types';
+import type { ActionResult, QuestionListRow, SavedItem, SectionOption } from '../model/types';
 
 const t = strings.questions.builder;
 const networkFailure = (): ActionResult<never> => ({ ok: false, code: 'network' });
@@ -46,9 +46,11 @@ function resolverFor(id: string | null): Resolver<AssessmentFormValues> {
 
 export interface AssessmentEditorProps {
   id: string | null;
+  /** The quiz's or exam's updated_at when the page was loaded; null for a new one. */
+  version: string | null;
   initial: AssessmentFormValues;
   sections: SectionOption[];
-  save: (input: unknown) => Promise<ActionResult<{ id: string }>>;
+  save: (input: unknown) => Promise<ActionResult<SavedItem>>;
   remove: (input: { id: string }) => Promise<ActionResult>;
   find: (input: { text: string }) => Promise<ActionResult<QuestionListRow[]>>;
   /** Gallery: results already in the picker. */
@@ -70,6 +72,8 @@ function AssessmentEditorScreen(props: AssessmentEditorProps) {
   });
   const values = useWatch({ control: form.control }) as typeof props.initial;
   const errors = form.formState.errors;
+  // Each save goes over the version it last saw; a conflict keeps the form as typed.
+  const [version, setVersion] = React.useState(props.version);
   const saving = useServerAction(props.save, networkFailure, { exclusive: true });
   const deleting = useServerAction(props.remove, networkFailure);
   const failed =
@@ -87,11 +91,12 @@ function AssessmentEditorScreen(props: AssessmentEditorProps) {
     errors[name] ? t.errors[name] : undefined;
 
   const onSubmit = form.handleSubmit(async (submitted) => {
-    const check = checkAssessment(submitted, id);
+    const check = checkAssessment(submitted, id, id ? version : null);
     if (!check.ok) return;
     const result = await saving.run(check.input);
     if (!result?.ok) return;
     toast({ title: t.saved, tone: 'success' });
+    setVersion(result.data.updatedAt);
     if (id) router.refresh();
     else router.replace(QUESTION_ROUTES.assessment(result.data.id));
   });
