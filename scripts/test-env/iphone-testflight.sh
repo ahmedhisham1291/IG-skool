@@ -5,7 +5,7 @@
 # It asks for your Expo and Apple sign-ins itself; nothing you type is stored by this script.
 #
 # Both builds are the store app (bundle id com.igskool.app, fixed by the first TestFlight upload)
-# and differ only in where they point (docs/adr/0058):
+# and differ only in where they point (docs/adr/0060):
 #   test        reads ig-skool-test.env, EAS environment "preview", profile "test", update
 #               channel "test", name "IG Skool Test" on the phone. Never submit it for review.
 #   production  reads ig-skool-production.env, EAS environment "production", profile

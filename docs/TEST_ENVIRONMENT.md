@@ -2,7 +2,7 @@
 
 One hosted Supabase project (`ig-skool-test`, free plan, Frankfurt) with the schema, the Edge Functions and the demo lessons; the web panel on Vercel; the iPhone app through TestFlight. Mux, Twilio, Resend, Sentry and Turnstile stay off: the second step is the authenticator app, lessons have no video yet.
 
-Production is a separate project with its own workflow: [`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md). The test workflows refuse a project marked as production (docs/adr/0058).
+Production is a separate project with its own workflow: [`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md). The test workflows refuse a project marked as production (docs/adr/0060).
 
 No project value lives in this repository. The project address and the publishable key are in the Supabase dashboard (Project Settings, API Keys); they are public by design and end up in the app and the panel.
 

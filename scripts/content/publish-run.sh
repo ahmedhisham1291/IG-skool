@@ -10,7 +10,7 @@
 #
 # Needs SUPABASE_ACCESS_TOKEN (only this script sees it), the supabase CLI, curl, jq, openssl.
 # Optional PROJECT_REF (default: the project named ig-skool-test), SUPABASE_DB_PASSWORD.
-# PUBLISH_ENV=production (the "Publish lessons to production" workflow, docs/adr/0058) looks for
+# PUBLISH_ENV=production (the "Publish lessons to production" workflow, docs/adr/0060) looks for
 # ig-skool-production instead and needs the project marked production by the production
 # workflow; a test run refuses a project marked production.
 # DRY_RUN=1 prints every call instead of making it and needs no token (CI runs it).

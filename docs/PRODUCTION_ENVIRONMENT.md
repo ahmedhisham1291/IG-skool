@@ -5,7 +5,7 @@ The production environment is what real families use: its own Supabase project
 the phone app, and the lessons published to it. It is set up like the test environment
 ([`TEST_ENVIRONMENT.md`](TEST_ENVIRONMENT.md)): you create the accounts and paste keys, one workflow
 does the rest, and it is safe to run again. It shares nothing with the test project: other project,
-other secrets, other app settings. Why it is built this way: [`adr/0058`](adr/0058-separate-production-environment.md).
+other secrets, other app settings. Why it is built this way: [`adr/0060`](adr/0060-separate-production-environment.md).
 
 Each step below is marked **you** (only you can do it, signed in to your own accounts) or
 **automatic** (a workflow or script does it). The publisher is vehiclecoders (Giza, Egypt,

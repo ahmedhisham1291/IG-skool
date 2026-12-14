@@ -3,7 +3,7 @@
 # docs/CONTENT_PIPELINE.md) from the test project to the production project, so production
 # videos get the same voice without a new recording or any ElevenLabs credit. Only files that
 # production does not hold yet are copied; the test project is only read. Run by the
-# "Publish lessons to production" workflow before it opens the run (docs/adr/0058).
+# "Publish lessons to production" workflow before it opens the run (docs/adr/0060).
 #
 # Needs SUPABASE_ACCESS_TOKEN (production), TEST_ACCESS_TOKEN (the repository secret
 # SUPABASE_ACCESS_TOKEN of the test project), curl, jq. Optional PROJECT_REF, TEST_PROJECT_REF.

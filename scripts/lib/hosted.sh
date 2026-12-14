@@ -1,5 +1,5 @@
 # Shared by the scripts that put this repository on a hosted Supabase project (test and
-# production, docs/TEST_ENVIRONMENT.md, docs/PRODUCTION_ENVIRONMENT.md, docs/adr/0058). Sourced,
+# production, docs/TEST_ENVIRONMENT.md, docs/PRODUCTION_ENVIRONMENT.md, docs/adr/0060). Sourced,
 # never run. The caller sets, before sourcing:
 #   LOG           the prefix of every log line, like test-env
 #   TITLE         the title of a failure annotation, like "Test environment"

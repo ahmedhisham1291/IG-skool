@@ -2,7 +2,7 @@ name: Publish lessons
 description: >-
   Puts the lessons of content/ on one Supabase project (docs/CONTENT_PIPELINE.md): opens the run,
   publishes, closes the run, with the narration and render cache. Shared by "Publish lessons"
-  (test) and "Publish lessons to production" (docs/adr/0058). The caller checks out and runs
+  (test) and "Publish lessons to production" (docs/adr/0060). The caller checks out and runs
   ./.github/actions/setup first.
 inputs:
   publish-env:

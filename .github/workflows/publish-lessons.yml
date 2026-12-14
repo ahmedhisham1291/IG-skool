@@ -46,7 +46,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      # The steps are shared with "Publish lessons to production" (docs/adr/0058). This workflow
+      # The steps are shared with "Publish lessons to production" (docs/adr/0060). This workflow
       # only ever uses the test project's secret and variable.
       - uses: ./.github/actions/publish-lessons
         with:

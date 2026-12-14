@@ -151,7 +151,7 @@ repository.
 
 "Publish lessons" only ever writes to the test project. The production project gets lessons from
 **"Publish lessons to production"** (`.github/workflows/publish-lessons-production.yml`,
-docs/adr/0058): started by hand from `main`, with `production` typed in its `confirm` box, in the
+docs/adr/0060): started by hand from `main`, with `production` typed in its `confirm` box, in the
 GitHub environment `production` (its own token, `SUPABASE_PRODUCTION_ACCESS_TOKEN`). Both
 workflows run the same steps (`.github/actions/publish-lessons`) and share the narration and render
 cache. Differences:

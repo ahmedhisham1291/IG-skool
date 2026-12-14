@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Puts this repository on the hosted PRODUCTION project (docs/PRODUCTION_ENVIRONMENT.md,
-# docs/adr/0058). Run by .github/workflows/production-environment.yml in the GitHub environment
+# docs/adr/0060). Run by .github/workflows/production-environment.yml in the GitHub environment
 # "production". Safe to run again: each step checks first and keeps what is already there.
 #
 # Needs: CONFIRM=production, PANEL_URL (the production web panel address),
