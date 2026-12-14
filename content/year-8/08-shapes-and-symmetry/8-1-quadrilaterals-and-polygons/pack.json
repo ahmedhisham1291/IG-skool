@@ -1,0 +1,881 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Quadrilaterals and polygons",
+    "summary": "Name polygons up to the decagon, tell regular from irregular, and sort the special quadrilaterals by their sides, angles, diagonals and symmetry, also from coordinates on a grid.",
+    "notes_md": "## Getting started\n\nA tile shop in Khan el-Khalili sells tiles of many shapes: squares, long rectangles, diamonds,\nkites and six-sided tiles. To sort them we need exact names. Warm up first.\n\n1. How many sides does a triangle have?\n2. How many degrees are in a right angle?\n3. Two straight lines on a page never meet, however far they go. What do we call them?\n4. What do the three angles of a triangle add up to?\n\n**Answers**\n\n1. $3$\n2. $90^\\circ$\n3. Parallel lines\n4. $180^\\circ$\n\n## Key words\n\n- **Polygon** — a flat, closed shape made only of straight sides.\n- **Vertex** (plural **vertices**) — a corner of a polygon, where two sides meet.\n- **Quadrilateral** — a polygon with four sides.\n- **Regular polygon** — a polygon with all its sides equal and all its angles equal.\n- **Irregular polygon** — a polygon whose sides or angles are not all equal.\n- **Parallel** — always the same distance apart, so the lines never meet.\n- **Perpendicular** — meeting at a right angle.\n- **Adjacent** — next to each other: two sides that meet at a vertex.\n- **Diagonal** — a straight line joining two vertices that are not next to each other.\n- **Bisect** — cut into two equal parts.\n- **Line of symmetry** — a fold line: one half fits exactly onto the other.\n- **Order of rotational symmetry** — the number of times a shape fits onto itself\n  in one full turn.\n\n## The idea\n\n### 1. Naming polygons\n\nA polygon takes its name from its number of sides.\n\n![Eight regular polygons in two rows, each with its name and number of sides: triangle 3, quadrilateral 4, pentagon 5, hexagon 6, heptagon 7, octagon 8, nonagon 9 and decagon 10.](diagrams/polygon-names.png)\n\n- $3$ sides: triangle\n- $4$ sides: quadrilateral\n- $5$ sides: pentagon\n- $6$ sides: hexagon\n- $7$ sides: heptagon\n- $8$ sides: octagon\n- $9$ sides: nonagon\n- $10$ sides: decagon\n\nA polygon is **regular** when all its sides are equal **and** all its angles are equal.\nA rhombus has four equal sides, but its angles are not all equal, so it is not regular.\nA rectangle has four equal angles, but its sides are not all equal, so it is not regular\neither. The only regular quadrilateral is the square.\n\n### 2. Marks on a diagram and the angle sum\n\n- Small dashes (ticks) show equal sides: sides with the same number of ticks are equal.\n- Matching arrows show parallel sides.\n- A small square in a corner shows a right angle.\n\nA diagonal cuts any quadrilateral into two triangles.\nThe angles of each triangle add up to $180^\\circ$, so:\n\n$$\\text{angles of a quadrilateral} = 180^\\circ + 180^\\circ = 360^\\circ$$\n\n![A quadrilateral ABCD with the diagonal AC dashed, cutting it into two triangles. Each triangle's angles add up to 180 degrees, so the four angles of the quadrilateral add up to 360 degrees.](diagrams/quad-angle-sum.png)\n\n### 3. The special quadrilaterals\n\n![Seven quadrilaterals with marks: square, rectangle, rhombus, parallelogram, kite, trapezium and isosceles trapezium. Ticks show equal sides, arrows parallel sides, squares right angles.](diagrams/special-quads.png)\n\n- **Square** — four equal sides and four right angles. Opposite sides are parallel.\n- **Rectangle** — four right angles. Opposite sides are equal and parallel.\n- **Rhombus** — four equal sides. Opposite sides are parallel and opposite angles are equal.\n- **Parallelogram** — opposite sides are equal and parallel. Opposite angles are equal.\n- **Kite** — two pairs of equal sides, each pair adjacent. One pair of opposite angles is equal.\n- **Trapezium** — exactly one pair of parallel sides.\n- **Isosceles trapezium** — a trapezium whose two sides that are not parallel are equal.\n  Its angles are equal in pairs, along each parallel side.\n\n### 4. Diagonals\n\nThe diagonals tell the special quadrilaterals apart. Look at three things: are the\ndiagonals **equal**, do they **bisect each other** (cross at their middles), and do they\ncross at **right angles**?\n\n![Diagonals of a square (equal, bisect, at right angles), a rectangle (equal, bisect), a rhombus (bisect at right angles) and a kite (at right angles, one cut in half).](diagrams/quad-diagonals.png)\n\n- Square: equal, bisect each other, at right angles.\n- Rectangle: equal, bisect each other.\n- Rhombus: bisect each other, at right angles.\n- Parallelogram: bisect each other.\n- Kite: at right angles; one diagonal is cut in half by the other.\n- Isosceles trapezium: equal.\n- Trapezium: none of these, in general.\n\n### 5. Symmetry\n\nFold along a **line of symmetry** and the two halves match. Turn a shape about its centre:\nthe **order of rotational symmetry** counts how many times it fits onto itself in one full\nturn. Every shape fits at least once (at the end of the full turn), so the lowest order is\n$1$. Order $1$ means the shape has no rotational symmetry.\n\n- Square: $4$ lines, order $4$.\n- Rectangle: $2$ lines, order $2$.\n- Rhombus: $2$ lines (its diagonals), order $2$.\n- Parallelogram: no lines, order $2$.\n- Kite: $1$ line, order $1$.\n- Isosceles trapezium: $1$ line, order $1$.\n- Trapezium: no lines, order $1$.\n\nA **regular polygon** with $n$ sides has $n$ lines of symmetry and rotational symmetry of\norder $n$. With an odd number of sides, each line goes from a vertex to the middle of the\nopposite side. With an even number, half the lines join opposite vertices and half join the\nmiddles of opposite sides.\n\n![Lines of symmetry dashed: a rectangle with 2 lines and order 2, a kite with 1 line and order 1, a regular pentagon with 5 and order 5, a regular hexagon with 6 and order 6.](diagrams/symmetry.png)\n\n### 6. How the families fit together\n\nA shape can have more than one name. The **most exact** name is the one that tells the most.\n\n- Every square is a rectangle (it has four right angles) and a rhombus (it has four equal\n  sides).\n- Every rectangle and every rhombus is a parallelogram.\n- A rhombus has two pairs of equal adjacent sides, so it is also a special kite.\n- Every isosceles trapezium is a trapezium.\n- It does not work the other way: most rectangles are not squares.\n\nTurning a shape does not change its name. A square standing on one corner is still a square.\n\n### 7. Quadrilaterals on a coordinate grid\n\nPlot the vertices and join them in order. Then count the moves along each side,\nsuch as \"$4$ right, $1$ up\".\n\n- Two sides with the same moves (or the same moves backwards) are **parallel and equal**.\n- Sides are **parallel** when their moves are in the same ratio, like $2$ right $1$ up and\n  $4$ right $2$ up.\n- Swap the two numbers of a move and turn one direction round: the new side is\n  **perpendicular**. So $3$ right $1$ up is perpendicular to $1$ right $3$ down.\n- A slanted move of $1$ right and $3$ up is shorter than $1 + 3 = 4$ units, because\n  the straight path is shorter than going along and then up.\n\n![A grid with A(1, 1), B(5, 1), C(6, 4) and D(2, 4). AB and DC both move 4 right; AD and BC both move 1 right and 3 up. So ABCD is a parallelogram.](diagrams/coordinates.png)\n\n## Worked examples\n\n### Example 1\n\n**Question:** Salma draws a regular polygon with $9$ sides.\n(a) What is it called?\n(b) How many lines of symmetry does it have?\n(c) What is its order of rotational symmetry?\n\n**Method:** Nine sides make a nonagon. A regular polygon with $n$ sides has $n$ lines\nof symmetry and order $n$.\n\n**Answer:** (a) A regular nonagon (b) $9$ (c) $9$\n\n### Example 2\n\n**Question:** Give the most exact name for each quadrilateral.\n(a) Four equal sides, but its diagonals are not equal.\n(b) Two pairs of equal adjacent sides, and only one diagonal is cut in half by the other.\n(c) Exactly one pair of parallel sides, and the other two sides are equal.\n\n**Method:**\n\n- (a) Four equal sides: a square or a rhombus. A square has equal diagonals, so it is not\n  a square.\n- (b) Equal sides in adjacent pairs: a kite. A rhombus would have both diagonals cut in half.\n- (c) One pair of parallel sides is a trapezium. Equal sides that are not parallel make it\n  isosceles.\n\n**Answer:** (a) Rhombus (b) Kite (c) Isosceles trapezium\n\n### Example 3\n\n**Question:**\n(a) One angle of a parallelogram is $70^\\circ$. Find the other three angles.\n(b) A kite has two equal angles of $95^\\circ$ and a third angle of $120^\\circ$.\nFind the fourth angle.\n\n**Method:**\n\n- (a) Opposite angles are equal, so another angle is $70^\\circ$.\n  The other two are equal and share what is left:\n  $(360^\\circ - 70^\\circ - 70^\\circ) \\div 2 = 220^\\circ \\div 2 = 110^\\circ$.\n- (b) The angles add up to $360^\\circ$:\n  $360^\\circ - 95^\\circ - 95^\\circ - 120^\\circ = 50^\\circ$.\n\n**Answer:** (a) $70^\\circ$, $110^\\circ$ and $110^\\circ$ (b) $50^\\circ$\n\n### Example 4\n\n**Question:** Plot $A(1, 1)$, $B(5, 1)$, $C(6, 4)$ and $D(2, 4)$.\nWhat is the most exact name for $ABCD$?\n\n**Method:**\n\n- $AB$: $4$ right. $DC$: $4$ right. Same moves, so $AB$ and $DC$ are parallel and equal.\n- $AD$: $1$ right, $3$ up. $BC$: $1$ right, $3$ up. Parallel and equal too.\n- Two pairs of parallel sides: a parallelogram.\n- No right angle: $AB$ is flat but $AD$ is slanted. So not a rectangle.\n- $AD$ is shorter than $1 + 3 = 4$, but $AB = 4$. The sides are not all equal, so not\n  a rhombus.\n\n**Answer:** A parallelogram\n\n### Example 5\n\n**Question:** $P(3, 1)$, $Q(5, 4)$ and $R(3, 6)$ are three vertices of a kite $PQRS$.\nThe line $PR$ is its line of symmetry. Find $S$.\n\n**Method:** $PR$ is the vertical line through $x = 3$. Reflect $Q$ in it:\n$Q$ is $2$ to the right of the line, so $S$ is $2$ to the left, at the same height.\nCheck: $PQ$ is $2$ right $3$ up and $PS$ is $2$ left $3$ up, so $PQ = PS$.\n\n**Answer:** $S(1, 4)$\n\n### Example 6\n\n**Question:** Nour says: \"My shape has four right angles, so it is a square.\"\nIs Nour right?\n\n**Method:** Four right angles make a rectangle. A rectangle is a square only when its four\nsides are also equal. A shape $6$ cm long and $2$ cm wide has four right angles but is not\na square.\n\n**Answer:** Not always. With four right angles it is certainly a rectangle; it is a square\nonly if all four sides are equal too.\n\n## Common mistakes\n\n1. **Calling a rhombus regular.** Equal sides are not enough. A regular polygon needs equal\n   sides **and** equal angles.\n2. **\"A square is not a rectangle.\"** A rectangle needs four right angles. A square has\n   them, so every square is a rectangle.\n3. **Giving a parallelogram two lines of symmetry along its diagonals.** Fold it along a\n   diagonal and the halves do not match. It has no lines of symmetry, but order $2$.\n4. **Thinking every pair of diagonals cuts each other in half.** In a kite only one\n   diagonal is cut in half.\n5. **Writing order $0$.** Every shape fits onto itself at least once in a full turn, so the\n   lowest order is $1$.\n6. **Renaming a turned shape.** A square standing on one corner is still a square, not a\n   \"diamond\".\n\n## Check yourself\n\n1. What is a polygon with $10$ sides called?\n2. Three angles of a quadrilateral are $100^\\circ$, $80^\\circ$ and $100^\\circ$.\n   Find the fourth angle.\n3. In which quadrilateral are the diagonals equal **and** at right angles?\n\n**Answers**\n\n1. A decagon\n2. $80^\\circ$\n3. The square\n\n## Summary\n\n- Polygons up to ten sides: triangle, quadrilateral, pentagon, hexagon, heptagon, octagon,\n  nonagon, decagon.\n- A regular polygon has all sides equal and all angles equal.\n- The angles of a quadrilateral add up to $360^\\circ$.\n- Square, rectangle, rhombus, parallelogram, kite, trapezium and isosceles trapezium are\n  told apart by their sides, angles and diagonals.\n- A regular polygon with $n$ sides has $n$ lines of symmetry and order $n$.\n- Every square is a rectangle and a rhombus; every rectangle and rhombus is a parallelogram.\n- On a grid, compare the moves along the sides to find parallel and equal sides.\n"
+  },
+  "questions": [
+    {
+      "ref": "q01-hexagon-sides",
+      "type": "numeric",
+      "stem_md": "How many sides does a hexagon have?",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "A hexagon has $6$ sides. A pentagon has $5$ and a heptagon has $7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "polygons"]
+    },
+    {
+      "ref": "q02-name-eight",
+      "type": "mcq",
+      "stem_md": "A polygon has $8$ sides. What is it called?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hexagon"
+        },
+        {
+          "id": "b",
+          "text_md": "Heptagon"
+        },
+        {
+          "id": "c",
+          "text_md": "Octagon"
+        },
+        {
+          "id": "d",
+          "text_md": "Nonagon"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Eight sides make an **octagon**. A hexagon has $6$ sides, a heptagon $7$ and a nonagon $9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "polygons"]
+    },
+    {
+      "ref": "q03-regular-meaning",
+      "type": "mcq",
+      "stem_md": "Which of these describes a **regular** polygon?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "All its sides are equal and all its angles are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "All its sides are equal, but its angles may differ"
+        },
+        {
+          "id": "c",
+          "text_md": "All its angles are right angles"
+        },
+        {
+          "id": "d",
+          "text_md": "It has an even number of sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A regular polygon has all its sides equal **and** all its angles equal. Equal sides alone are not enough: a rhombus has four equal sides but is not regular. Right angles and an even number of sides have nothing to do with it: a regular pentagon has $5$ sides and no right angles.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "polygons"]
+    },
+    {
+      "ref": "q04-square-lines",
+      "type": "numeric",
+      "stem_md": "How many lines of symmetry does a square have?",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "A square has $4$ lines of symmetry: the two diagonals, and the two lines through the middles of opposite sides. Counting only the diagonals gives $2$, which misses two lines.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "q05-parallelogram-order",
+      "type": "numeric",
+      "stem_md": "A parallelogram has no right angles and its sides are not all equal. What is its order of rotational symmetry?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "Turn the parallelogram about its centre. After half a turn it fits onto itself, and again at the end of the full turn. That is $2$ times, so the order is $2$. It has no lines of symmetry, but that does not make the order $0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "q06-four-equal-sides",
+      "type": "mcq",
+      "stem_md": "A quadrilateral has four equal sides, but its angles are not right angles. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rectangle"
+        },
+        {
+          "id": "b",
+          "text_md": "Rhombus"
+        },
+        {
+          "id": "c",
+          "text_md": "Kite"
+        },
+        {
+          "id": "d",
+          "text_md": "Trapezium"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Four equal sides make a square or a rhombus. A square has right angles, so this is a **rhombus**. A rectangle has right angles and its sides are not all equal; a kite has its equal sides in adjacent pairs only.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "quadrilaterals"]
+    },
+    {
+      "ref": "q07-angle-sum",
+      "type": "numeric",
+      "stem_md": "Three angles of a quadrilateral are $95^\\circ$, $70^\\circ$ and $110^\\circ$. Work out the fourth angle.",
+      "answer_key": {
+        "value": 85,
+        "units": ["°", "degrees", "deg"]
+      },
+      "solution_md": "The angles of a quadrilateral add up to $360^\\circ$. $95^\\circ + 70^\\circ + 110^\\circ = 275^\\circ$. $360^\\circ - 275^\\circ = 85^\\circ$. Using $180^\\circ$ instead of $360^\\circ$ gives a wrong answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "angles", "quadrilaterals"]
+    },
+    {
+      "ref": "q08-kite-diagonals",
+      "type": "mcq",
+      "stem_md": "Which is true for the diagonals of **every** kite?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They are equal in length"
+        },
+        {
+          "id": "b",
+          "text_md": "They cross at right angles"
+        },
+        {
+          "id": "c",
+          "text_md": "They bisect each other"
+        },
+        {
+          "id": "d",
+          "text_md": "They are parallel"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The diagonals of a kite cross at right angles. Only one of them is cut in half, so they do not bisect each other (that happens in a rhombus). They are usually different lengths, and diagonals always cross, so they are never parallel.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "diagonals", "quadrilaterals"]
+    },
+    {
+      "ref": "q09-octagon-order",
+      "type": "numeric",
+      "stem_md": "What is the order of rotational symmetry of a regular octagon?",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "A regular polygon with $n$ sides has rotational symmetry of order $n$. An octagon has $8$ sides, so the order is $8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "polygons"]
+    },
+    {
+      "ref": "q10-trapezium-parallel",
+      "type": "numeric",
+      "stem_md": "How many pairs of parallel sides does a trapezium have?",
+      "answer_key": {
+        "value": 1
+      },
+      "solution_md": "A trapezium has exactly $1$ pair of parallel sides. With $2$ pairs it would be a parallelogram.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "quadrilaterals"]
+    },
+    {
+      "ref": "q11-coords-rectangle",
+      "type": "mcq",
+      "stem_md": "$A(1, 2)$, $B(7, 2)$, $C(7, 5)$ and $D(1, 5)$ are joined in order. Choose the most exact name for $ABCD$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Square"
+        },
+        {
+          "id": "b",
+          "text_md": "Rectangle"
+        },
+        {
+          "id": "c",
+          "text_md": "Rhombus"
+        },
+        {
+          "id": "d",
+          "text_md": "Kite"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$AB$ is $6$ right and $BC$ is $3$ up: flat and upright sides meet at right angles, and the same is true at every vertex. So $ABCD$ has four right angles. $AB = 6$ but $BC = 3$, so the sides are not all equal: it is a **rectangle**, not a square. A rhombus or a kite would need equal adjacent sides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "coordinates", "quadrilaterals"]
+    },
+    {
+      "ref": "q12-square-rectangle-claim",
+      "type": "mcq",
+      "stem_md": "Huda says: \"A square is not a rectangle, because a rectangle has two long sides and two short sides.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Huda is right: a square has four equal sides, so it cannot be a rectangle"
+        },
+        {
+          "id": "b",
+          "text_md": "Huda is wrong: a square has four right angles, so it is a rectangle"
+        },
+        {
+          "id": "c",
+          "text_md": "Huda is wrong, because a square has four lines of symmetry"
+        },
+        {
+          "id": "d",
+          "text_md": "Huda is right, because a square is a rhombus"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A rectangle is a quadrilateral with four right angles (so its opposite sides are equal). It does not need two long and two short sides. A square has four right angles, so every square is a rectangle. Its four lines of symmetry, or being a rhombus too, do not decide the question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "quadrilaterals"]
+    },
+    {
+      "ref": "q13-hexagon-lines",
+      "type": "numeric",
+      "stem_md": "How many lines of symmetry does a regular hexagon have?",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry. A hexagon has $6$ sides, so $6$ lines: $3$ join opposite vertices and $3$ join the middles of opposite sides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "polygons"]
+    },
+    {
+      "ref": "e01-decagon-sides",
+      "type": "numeric",
+      "stem_md": "How many sides does a decagon have?",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "A decagon has $10$ sides. A nonagon has $9$ and an octagon $8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "polygons"]
+    },
+    {
+      "ref": "e02-name-seven",
+      "type": "mcq",
+      "stem_md": "What is a polygon with $7$ sides called?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hexagon"
+        },
+        {
+          "id": "b",
+          "text_md": "Heptagon"
+        },
+        {
+          "id": "c",
+          "text_md": "Octagon"
+        },
+        {
+          "id": "d",
+          "text_md": "Nonagon"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Seven sides make a **heptagon**. A hexagon has $6$, an octagon $8$ and a nonagon $9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "polygons"]
+    },
+    {
+      "ref": "e03-rectangle-lines",
+      "type": "numeric",
+      "stem_md": "A rectangle is $8$ cm long and $3$ cm wide. How many lines of symmetry does it have?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "Fold the rectangle across its middle, either way: both folds match. Its diagonals are not lines of symmetry, because the halves do not fit when you fold along one. So it has $2$ lines. Only a square has $4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "e04-kite-order",
+      "type": "numeric",
+      "stem_md": "A kite has sides of $5$ cm, $5$ cm, $9$ cm and $9$ cm. What is its order of rotational symmetry?",
+      "answer_key": {
+        "value": 1
+      },
+      "solution_md": "Turn the kite about its centre: it fits onto itself only at the end of the full turn. So the order is $1$, which means no rotational symmetry. The lowest order is $1$, not $0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "e05-fourth-angle",
+      "type": "numeric",
+      "stem_md": "The angles of a quadrilateral are $78^\\circ$, $124^\\circ$, $90^\\circ$ and $x^\\circ$. Find $x$.",
+      "answer_key": {
+        "value": 68,
+        "units": ["°", "degrees", "deg"]
+      },
+      "solution_md": "The angles add up to $360^\\circ$. $78^\\circ + 124^\\circ + 90^\\circ = 292^\\circ$. $x = 360 - 292 = 68$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "angles", "quadrilaterals"]
+    },
+    {
+      "ref": "e06-equal-diagonals",
+      "type": "mcq",
+      "stem_md": "In which of these quadrilaterals are the diagonals **always** equal in length?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rhombus"
+        },
+        {
+          "id": "b",
+          "text_md": "Kite"
+        },
+        {
+          "id": "c",
+          "text_md": "Rectangle"
+        },
+        {
+          "id": "d",
+          "text_md": "Parallelogram"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A rectangle's diagonals are always equal: each joins opposite corners of the same box. A rhombus, a kite and a parallelogram that is not a rectangle have diagonals of different lengths.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "diagonals", "quadrilaterals"]
+    },
+    {
+      "ref": "e07-nonagon-lines",
+      "type": "numeric",
+      "stem_md": "How many lines of symmetry does a regular nonagon have?",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry. A nonagon has $9$ sides, so $9$ lines, each from a vertex to the middle of the opposite side.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "polygons"]
+    },
+    {
+      "ref": "e08-one-pair-equal-legs",
+      "type": "mcq",
+      "stem_md": "A quadrilateral has exactly one pair of parallel sides, and its other two sides are equal. Choose the most exact name.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Trapezium"
+        },
+        {
+          "id": "b",
+          "text_md": "Isosceles trapezium"
+        },
+        {
+          "id": "c",
+          "text_md": "Kite"
+        },
+        {
+          "id": "d",
+          "text_md": "Parallelogram"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "One pair of parallel sides makes a trapezium. The two sides that are not parallel are equal, so the most exact name is **isosceles trapezium**. A parallelogram has two pairs of parallel sides, and a kite has none.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "quadrilaterals"]
+    },
+    {
+      "ref": "e09-parallelogram-angle",
+      "type": "numeric",
+      "stem_md": "One angle of a parallelogram is $64^\\circ$. Work out the size of an angle next to it.",
+      "answer_key": {
+        "value": 116,
+        "units": ["°", "degrees", "deg"]
+      },
+      "solution_md": "Opposite angles are equal, so there are two angles of $64^\\circ$. The other two are equal and share the rest: $(360^\\circ - 64^\\circ - 64^\\circ) \\div 2 = 232^\\circ \\div 2 = 116^\\circ$. The angle next to the $64^\\circ$ one is $116^\\circ$. $64^\\circ$ is the opposite angle, not the one next to it.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "angles", "quadrilaterals"]
+    },
+    {
+      "ref": "e10-right-angles-diagonals",
+      "type": "mcq",
+      "stem_md": "A quadrilateral has four right angles, and its diagonals do **not** cross at right angles. Choose the most exact name.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rectangle"
+        },
+        {
+          "id": "b",
+          "text_md": "Square"
+        },
+        {
+          "id": "c",
+          "text_md": "Rhombus"
+        },
+        {
+          "id": "d",
+          "text_md": "Kite"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Four right angles make a rectangle or a square. The diagonals of a square cross at right angles, so this is not a square: it is a **rectangle**. A rhombus and a kite have diagonals at right angles.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "diagonals", "quadrilaterals"]
+    },
+    {
+      "ref": "e11-coords-parallelogram",
+      "type": "mcq",
+      "stem_md": "$P(1, 1)$, $Q(6, 1)$, $R(7, 3)$ and $S(2, 3)$ are joined in order. Choose the most exact name for $PQRS$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rectangle"
+        },
+        {
+          "id": "b",
+          "text_md": "Rhombus"
+        },
+        {
+          "id": "c",
+          "text_md": "Parallelogram"
+        },
+        {
+          "id": "d",
+          "text_md": "Trapezium"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$PQ$ and $SR$ both move $5$ right: parallel and equal. $PS$ and $QR$ both move $1$ right and $2$ up: parallel and equal. Two pairs of parallel sides make a parallelogram. $PS$ is shorter than $1 + 2 = 3$ while $PQ = 5$, so it is not a rhombus, and $PS$ is slanted while $PQ$ is flat, so there is no right angle and it is not a rectangle. It is a **parallelogram**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "coordinates", "reasoning", "quadrilaterals"]
+    },
+    {
+      "ref": "e12-square-vertex",
+      "type": "exact",
+      "stem_md": "$A(1, 2)$, $B(4, 2)$ and $C(4, 5)$ are three vertices of a square $ABCD$. Find the coordinates of $D$. Write them like $(2, 3)$.",
+      "answer_key": {
+        "accepted": ["(1,5)", "1,5", "D(1,5)", "D=(1,5)"]
+      },
+      "solution_md": "$AB$ moves $3$ right and $BC$ moves $3$ up, so the side is $3$ long. $D$ must be $3$ up from $A$ (and $3$ left of $C$): $D(1, 5)$. Writing $(5, 1)$ swaps $x$ and $y$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "coordinates", "quadrilaterals"]
+    },
+    {
+      "ref": "e13-kite-angle",
+      "type": "numeric",
+      "stem_md": "A kite has two equal angles of $105^\\circ$ and a third angle of $40^\\circ$. Work out the fourth angle.",
+      "answer_key": {
+        "value": 110,
+        "units": ["°", "degrees", "deg"]
+      },
+      "solution_md": "The four angles add up to $360^\\circ$. $105^\\circ + 105^\\circ + 40^\\circ = 250^\\circ$. $360^\\circ - 250^\\circ = 110^\\circ$. Forgetting one of the equal angles gives $215^\\circ$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "angles", "quadrilaterals"]
+    },
+    {
+      "ref": "e14-regular-sum",
+      "type": "numeric",
+      "stem_md": "A regular polygon's number of lines of symmetry and its order of rotational symmetry add up to $14$. How many sides does it have?",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines and order $n$. So $n + n = 14$, and $n = 7$: a regular heptagon. $14$ counts both numbers together.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "symmetry", "polygons"]
+    },
+    {
+      "ref": "e15-order-two-count",
+      "type": "numeric",
+      "stem_md": "Look at these six shapes: a square, a rectangle that is not a square, a rhombus that is not a square, a parallelogram with no right angles and unequal sides, a kite that is not a rhombus, and a trapezium. How many of them have rotational symmetry of order exactly $2$?",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "Square: order $4$. Rectangle: $2$. Rhombus: $2$. Parallelogram: $2$. Kite: $1$. Trapezium: $1$. So $3$ shapes have order exactly $2$. The square fits $4$ times, so it does not count.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "e16-iso-trapezium-angles",
+      "type": "numeric",
+      "stem_md": "One angle of an isosceles trapezium is $58^\\circ$. Work out the difference between its largest and smallest angles.",
+      "answer_key": {
+        "value": 64,
+        "units": ["°", "degrees", "deg"]
+      },
+      "solution_md": "Along each parallel side the angles are equal in pairs, so there are two angles of $58^\\circ$. The other two share the rest: $(360^\\circ - 58^\\circ - 58^\\circ) \\div 2 = 244^\\circ \\div 2 = 122^\\circ$. The difference is $122^\\circ - 58^\\circ = 64^\\circ$. $122$ is the largest angle, not the difference.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "angles", "quadrilaterals"]
+    },
+    {
+      "ref": "e17-parallelogram-vertex",
+      "type": "exact",
+      "stem_md": "$A(1, 1)$, $B(5, 2)$ and $C(6, 5)$ are three vertices of a parallelogram $ABCD$, in that order. Find the coordinates of $D$. Write them like $(2, 3)$.",
+      "answer_key": {
+        "accepted": ["(2,4)", "2,4", "D(2,4)", "D=(2,4)"]
+      },
+      "solution_md": "In a parallelogram $DC$ makes the same move as $AB$. $AB$ moves $4$ right and $1$ up. So go from $C$ back by that move: $D = (6 - 4, 5 - 1) = (2, 4)$. Check: $AD$ moves $1$ right $3$ up, and so does $BC$. Adding the move to $C$ instead gives $(10, 6)$, which is not in order $ABCD$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "coordinates", "quadrilaterals"]
+    },
+    {
+      "ref": "e18-diagonals-claim",
+      "type": "mcq",
+      "stem_md": "Karim says: \"The diagonals of my quadrilateral bisect each other at right angles, so it must be a square.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Karim is right: only a square has diagonals like that"
+        },
+        {
+          "id": "b",
+          "text_md": "Karim is wrong: it is a rhombus, and a square only if the diagonals are also equal"
+        },
+        {
+          "id": "c",
+          "text_md": "Karim is wrong: it must be a kite"
+        },
+        {
+          "id": "d",
+          "text_md": "Karim is wrong: the diagonals of a square do not cross at right angles"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Diagonals that bisect each other at right angles belong to every rhombus, and a square is a special rhombus. The shape is a square only if its diagonals are also equal. A kite's diagonals do not bisect each other, and a square's diagonals do cross at right angles.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "find the mistake", "diagonals", "quadrilaterals"]
+    },
+    {
+      "ref": "e19-one-line-equal-diagonals",
+      "type": "mcq",
+      "stem_md": "A quadrilateral has exactly one line of symmetry, and its diagonals are equal. Choose the most exact name.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Kite"
+        },
+        {
+          "id": "b",
+          "text_md": "Rectangle"
+        },
+        {
+          "id": "c",
+          "text_md": "Trapezium"
+        },
+        {
+          "id": "d",
+          "text_md": "Isosceles trapezium"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A kite and an isosceles trapezium each have exactly one line of symmetry. A kite's diagonals are not equal (they are equal only in a square, which has four lines). An isosceles trapezium has equal diagonals, so it is an **isosceles trapezium**. A rectangle has two lines and a trapezium has none.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "symmetry", "diagonals", "quadrilaterals"]
+    },
+    {
+      "ref": "s01-pentagon-sign",
+      "type": "mcq",
+      "stem_md": "A road sign has $5$ straight sides, all the same length, and all its angles are equal. What shape is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A regular pentagon"
+        },
+        {
+          "id": "b",
+          "text_md": "An irregular pentagon"
+        },
+        {
+          "id": "c",
+          "text_md": "A regular hexagon"
+        },
+        {
+          "id": "d",
+          "text_md": "A regular octagon"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Five sides make a pentagon. All sides equal **and** all angles equal make it **regular**. An irregular pentagon would have sides or angles that differ.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "polygons"]
+    },
+    {
+      "ref": "s02-rhombus-lines",
+      "type": "numeric",
+      "stem_md": "A rhombus has no right angles. How many lines of symmetry does it have?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "A rhombus folds onto itself along each of its two diagonals, so it has $2$ lines of symmetry. The lines through the middles of opposite sides do not work unless it is a square.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "s03-three-equal-angles",
+      "type": "numeric",
+      "stem_md": "One angle of a quadrilateral is $150^\\circ$. The other three angles are equal. Work out one of them.",
+      "answer_key": {
+        "value": 70,
+        "units": ["°", "degrees", "deg"]
+      },
+      "solution_md": "The angles add up to $360^\\circ$. $360^\\circ - 150^\\circ = 210^\\circ$ is shared by three equal angles: $210^\\circ \\div 3 = 70^\\circ$. Dividing by $4$ forgets that the $150^\\circ$ is already used.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "angles", "quadrilaterals"]
+    },
+    {
+      "ref": "s04-tilted-square",
+      "type": "mcq",
+      "stem_md": "$E(0, 3)$, $F(3, 0)$, $G(6, 3)$ and $H(3, 6)$ are joined in order. Choose the most exact name for $EFGH$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Square"
+        },
+        {
+          "id": "b",
+          "text_md": "Rhombus"
+        },
+        {
+          "id": "c",
+          "text_md": "Kite"
+        },
+        {
+          "id": "d",
+          "text_md": "Rectangle"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Each side moves $3$ across and $3$ up or down, so all four sides are equal. $EF$ moves $3$ right $3$ down and $FG$ moves $3$ right $3$ up: swap the numbers and turn one direction round, so they are perpendicular. Four equal sides and right angles make a **square**, standing on a corner. Calling it a rhombus misses the right angles: its diagonals $EG$ and $FH$ are both $6$ long.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "coordinates", "reasoning", "quadrilaterals"]
+    },
+    {
+      "ref": "s05-twelve-lines",
+      "type": "numeric",
+      "stem_md": "A regular polygon has $12$ lines of symmetry. What is its order of rotational symmetry?",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and order $n$. $12$ lines means $12$ sides, so the order is $12$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "symmetry", "polygons"]
+    },
+    {
+      "ref": "s06-parallelogram-claim",
+      "type": "mcq",
+      "stem_md": "Yara says: \"A parallelogram has two lines of symmetry: its two diagonals.\" The parallelogram has no right angles and its sides are not all equal. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yara is right"
+        },
+        {
+          "id": "b",
+          "text_md": "Yara is wrong: it has no lines of symmetry"
+        },
+        {
+          "id": "c",
+          "text_md": "Yara is wrong: it has exactly one line of symmetry"
+        },
+        {
+          "id": "d",
+          "text_md": "Yara is wrong: it has four lines of symmetry"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Fold a parallelogram along a diagonal and the two halves do not match: one half lands twisted. It has no lines of symmetry. It does have rotational symmetry of order $2$. Only a rhombus folds along its diagonals.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "find the mistake", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "s07-trapezium-vertex",
+      "type": "exact",
+      "stem_md": "$A(0, 0)$, $B(8, 0)$ and $C(6, 4)$ are three vertices of an isosceles trapezium $ABCD$, with $AB$ parallel to $DC$. Find the coordinates of $D$. Write them like $(2, 3)$.",
+      "answer_key": {
+        "accepted": ["(2,4)", "2,4", "D(2,4)", "D=(2,4)"]
+      },
+      "solution_md": "The line of symmetry is the upright line through the middle of $AB$, $x = 4$. $C$ is $2$ to the right of it, so $D$ is $2$ to the left at the same height: $D(2, 4)$. Check: $BC$ moves $2$ left $4$ up and $AD$ moves $2$ right $4$ up, so they are equal. $(0, 4)$ would make $AD$ upright and the trapezium not isosceles.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "coordinates", "symmetry", "quadrilaterals"]
+    }
+  ],
+  "quiz": {
+    "title": "Quadrilaterals and polygons: practice",
+    "questions": [
+      {
+        "ref": "q01-hexagon-sides"
+      },
+      {
+        "ref": "q02-name-eight"
+      },
+      {
+        "ref": "q03-regular-meaning"
+      },
+      {
+        "ref": "q04-square-lines"
+      },
+      {
+        "ref": "q05-parallelogram-order"
+      },
+      {
+        "ref": "q06-four-equal-sides"
+      },
+      {
+        "ref": "q07-angle-sum"
+      },
+      {
+        "ref": "q08-kite-diagonals"
+      },
+      {
+        "ref": "q09-octagon-order"
+      },
+      {
+        "ref": "q10-trapezium-parallel"
+      },
+      {
+        "ref": "q11-coords-rectangle"
+      },
+      {
+        "ref": "q12-square-rectangle-claim"
+      },
+      {
+        "ref": "q13-hexagon-lines"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Quadrilaterals and polygons: exam",
+    "time_limit_s": 1800,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "e01-decagon-sides"
+      },
+      {
+        "ref": "e02-name-seven"
+      },
+      {
+        "ref": "e03-rectangle-lines"
+      },
+      {
+        "ref": "e04-kite-order"
+      },
+      {
+        "ref": "e05-fourth-angle"
+      },
+      {
+        "ref": "e06-equal-diagonals"
+      },
+      {
+        "ref": "e07-nonagon-lines"
+      },
+      {
+        "ref": "e08-one-pair-equal-legs"
+      },
+      {
+        "ref": "e09-parallelogram-angle"
+      },
+      {
+        "ref": "e10-right-angles-diagonals"
+      },
+      {
+        "ref": "e11-coords-parallelogram"
+      },
+      {
+        "ref": "e12-square-vertex"
+      },
+      {
+        "ref": "e13-kite-angle"
+      },
+      {
+        "ref": "e14-regular-sum"
+      },
+      {
+        "ref": "e15-order-two-count"
+      },
+      {
+        "ref": "e16-iso-trapezium-angles"
+      },
+      {
+        "ref": "e17-parallelogram-vertex"
+      },
+      {
+        "ref": "e18-diagonals-claim"
+      },
+      {
+        "ref": "e19-one-line-equal-diagonals"
+      }
+    ]
+  }
+}

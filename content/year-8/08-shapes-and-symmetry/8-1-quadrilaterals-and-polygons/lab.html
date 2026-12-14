@@ -1,0 +1,1970 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Quadrilaterals and polygons lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --tile: #e8f1fa;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      .hit:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow-wrap: anywhere;
+      }
+      #reset {
+        flex: 0 0 auto;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 660px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.text {
+        border-color: transparent;
+        background: transparent;
+        color: var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        min-height: 48px;
+        padding: 6px 12px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: none;
+        text-align: left;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .tab .n {
+        display: block;
+        font-family: var(--read);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+      @media (min-width: 800px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .stage-head .title {
+        font-weight: 600;
+      }
+      .name {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 28px;
+        color: var(--brass-deep);
+        font-weight: 500;
+      }
+      .note {
+        min-height: 22px;
+        color: var(--success);
+        font-weight: 500;
+        margin: 0 0 4px;
+      }
+      svg.stage {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .hit {
+        cursor: grab;
+        fill: transparent;
+        stroke: none;
+      }
+      .hit:focus {
+        outline: none;
+      }
+      .hit:focus-visible + .ring {
+        stroke: var(--sky-deep);
+      }
+      .hintline {
+        font-size: 13px;
+        line-height: 20px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .deck h2 {
+        margin-top: 0;
+      }
+      .deck [data-panel] + [data-panel] h2 {
+        margin-top: 20px;
+      }
+      .field {
+        margin: 12px 0;
+      }
+      .flabel {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chip {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 8px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .chip[aria-pressed='true'] {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: #fff;
+      }
+      .pad {
+        display: grid;
+        grid-template-columns: repeat(3, 48px);
+        grid-template-rows: repeat(3, 48px);
+        gap: 4px;
+      }
+      .pad .btn {
+        padding: 0;
+        font-size: 20px;
+      }
+      .pad .up {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .pad .left {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      .pad .right {
+        grid-column: 3;
+        grid-row: 2;
+      }
+      .pad .down {
+        grid-column: 2;
+        grid-row: 3;
+      }
+      .pad .at {
+        grid-column: 2;
+        grid-row: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .moverow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 44px;
+        accent-color: var(--brass-deep);
+        margin: 0;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .metric .k {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 26px;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+      }
+      .metric .v .row {
+        display: block;
+      }
+      .metric .f {
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--muted);
+        margin-top: 4px;
+        overflow-wrap: anywhere;
+      }
+      .yes {
+        color: var(--success);
+      }
+      .no {
+        color: var(--muted);
+      }
+      .feedback {
+        min-height: 22px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        margin: 12px 0 0;
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .hint {
+        background: var(--paper);
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin: 12px 0 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--brass-deep);
+        font-weight: 500;
+      }
+      .chip.done {
+        border-color: var(--success);
+      }
+      .chip.done[aria-pressed='false'] {
+        color: var(--success);
+      }
+      .ref {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .refs {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 12px;
+      }
+      .refitem {
+        text-align: left;
+        min-height: 44px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 20px;
+        min-width: 0;
+      }
+      .refitem b {
+        display: block;
+        font-family: var(--font);
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .refitem .rule {
+        display: block;
+        color: var(--sky-deep);
+        margin-top: 2px;
+      }
+      .refitem .def {
+        display: block;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      @media (max-width: 420px) {
+        .card {
+          padding: 12px;
+        }
+        main {
+          padding: 16px 12px 32px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Quadrilaterals and polygons<small>Year 8, lesson 8.1</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the shapes">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Shapes that change their name</h1>
+      <p class="intro">
+        Drag the four corners of the quadrilateral on the grid. The cards show its sides, angles,
+        diagonals and symmetry as you move, and its name changes when it becomes a special
+        quadrilateral. Then turn regular polygons and count their lines of symmetry.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-sides" data-tab="sides" aria-selected="true">
+          <span class="n">Step 1</span>Sides and angles
+        </button>
+        <button
+          class="tab"
+          role="tab"
+          id="tab-diagonals"
+          data-tab="diagonals"
+          aria-selected="false"
+        >
+          <span class="n">Step 2</span>Diagonals
+        </button>
+        <button class="tab" role="tab" id="tab-symmetry" data-tab="symmetry" aria-selected="false">
+          <span class="n">Step 3</span>Symmetry
+        </button>
+        <button class="tab" role="tab" id="tab-regular" data-tab="regular" aria-selected="false">
+          <span class="n">Step 4</span>Regular polygons
+        </button>
+        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing stage">
+          <div class="stage-head">
+            <span class="title" id="stageTitle">Sides and angles</span>
+            <span class="name" id="shapeName">Quadrilateral</span>
+          </div>
+          <p class="note" id="nameNote" aria-live="polite"></p>
+          <svg
+            class="stage"
+            id="stage"
+            viewBox="-1 -1 12 10"
+            role="group"
+            aria-label="Coordinate grid with the shape"
+          >
+            <g id="grid"></g>
+            <g id="art"></g>
+            <g id="handles"></g>
+          </svg>
+          <p class="hintline" id="instruction"></p>
+        </section>
+
+        <section class="card deck" aria-label="Controls">
+          <div data-panel="practice" hidden>
+            <h2>Practice</h2>
+            <p><span class="count" id="doneCount">0 of 6 done</span></p>
+            <div class="chips" id="challengeList" role="group" aria-label="Challenges"></div>
+            <p id="challengeText" style="margin-top: 12px"></p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hintBtn" aria-expanded="false">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+            <p class="hint" id="hint" hidden></p>
+            <p class="feedback" id="feedback" aria-live="polite"></p>
+          </div>
+          <div data-panel="quad">
+            <h2 id="quadTitle">Sides and angles</h2>
+            <p id="quadText"></p>
+            <div class="field" id="presetField">
+              <span class="flabel">Start from a shape</span>
+              <div class="chips" id="presets" role="group" aria-label="Start from a shape"></div>
+            </div>
+            <div class="field">
+              <span class="flabel">Move a corner one square at a time</span>
+              <div class="moverow">
+                <div class="chips" id="corners" role="group" aria-label="Choose a corner"></div>
+                <div class="pad" role="group" aria-label="Move the chosen corner">
+                  <button
+                    type="button"
+                    class="btn up"
+                    data-move="0,1"
+                    aria-label="Move the corner up"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    class="btn left"
+                    data-move="-1,0"
+                    aria-label="Move the corner left"
+                  >
+                    ←
+                  </button>
+                  <span class="at" id="cornerAt">A</span>
+                  <button
+                    type="button"
+                    class="btn right"
+                    data-move="1,0"
+                    aria-label="Move the corner right"
+                  >
+                    →
+                  </button>
+                  <button
+                    type="button"
+                    class="btn down"
+                    data-move="0,-1"
+                    aria-label="Move the corner down"
+                  >
+                    ↓
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="actions" id="turnRow" hidden>
+              <button type="button" class="btn primary" id="turnQuad">Turn the shape</button>
+            </div>
+          </div>
+
+          <div data-panel="regular" hidden>
+            <h2>Regular polygons</h2>
+            <p>
+              Choose the number of sides. A regular polygon has all its sides equal and all its
+              angles equal. Count its lines of symmetry, then turn it and count how often it fits.
+            </p>
+            <div class="field">
+              <label for="sides">Number of sides <output id="sides-out">5</output></label>
+              <input
+                type="range"
+                id="sides"
+                min="3"
+                max="10"
+                value="5"
+                aria-label="Number of sides"
+              />
+            </div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="turnPoly">Turn the shape</button>
+              <button type="button" class="btn" id="pull" aria-pressed="false">
+                Pull one corner out
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section
+        class="metrics"
+        id="metrics"
+        aria-label="Live measurements"
+        aria-live="off"
+      ></section>
+
+      <section class="ref" aria-labelledby="refTitle">
+        <h2 id="refTitle">Shapes and their rules</h2>
+        <p class="intro">Choose a shape to put it on the stage.</p>
+        <div class="refs" id="refs"></div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var NS = 'http' + '://www.w3.org/2000/svg';
+        var MAXX = 10;
+        var MAXY = 8;
+        var LETTERS = ['A', 'B', 'C', 'D'];
+        var PRESETS = {
+          square: [
+            [3, 2],
+            [7, 2],
+            [7, 6],
+            [3, 6],
+          ],
+          rectangle: [
+            [2, 2],
+            [8, 2],
+            [8, 5],
+            [2, 5],
+          ],
+          rhombus: [
+            [5, 0],
+            [8, 4],
+            [5, 8],
+            [2, 4],
+          ],
+          parallelogram: [
+            [1, 2],
+            [6, 2],
+            [7, 5],
+            [2, 5],
+          ],
+          kite: [
+            [5, 0],
+            [8, 5],
+            [5, 7],
+            [2, 5],
+          ],
+          trapezium: [
+            [1, 2],
+            [9, 2],
+            [6, 6],
+            [1, 6],
+          ],
+          'isosceles trapezium': [
+            [1, 2],
+            [9, 2],
+            [7, 6],
+            [3, 6],
+          ],
+          quadrilateral: [
+            [1, 1],
+            [8, 2],
+            [7, 7],
+            [2, 5],
+          ],
+        };
+        var PRESET_ORDER = [
+          'square',
+          'rectangle',
+          'rhombus',
+          'parallelogram',
+          'kite',
+          'trapezium',
+          'isosceles trapezium',
+          'quadrilateral',
+        ];
+        var POLY_NAMES = {
+          3: 'triangle',
+          4: 'quadrilateral',
+          5: 'pentagon',
+          6: 'hexagon',
+          7: 'heptagon',
+          8: 'octagon',
+          9: 'nonagon',
+          10: 'decagon',
+        };
+        var STEPS = {
+          sides: {
+            title: 'Sides and angles',
+            text: 'Ticks mark equal sides and arrows mark parallel sides. Watch the four angles: they always add up to 360°.',
+            hint: 'Drag a corner, or choose it below and use the arrows. Corners snap to the grid.',
+          },
+          diagonals: {
+            title: 'Diagonals',
+            text: 'The diagonals join opposite corners. Are they equal? Do they cut each other in half? Do they cross at right angles?',
+            hint: 'Blue lines are the diagonals. Ticks show equal halves; a small square shows a right angle.',
+          },
+          symmetry: {
+            title: 'Symmetry',
+            text: 'Dashed lines are lines of symmetry. Press Turn to spin a copy about the centre and count how many times it fits in one full turn.',
+            hint: 'The order of rotational symmetry is at least 1: every shape fits at the end of a full turn.',
+          },
+        };
+        var PRACTICE_STEP = {
+          title: 'Your shape',
+          text: 'Move the corners to make the shape the challenge asks for, then press Check.',
+          hint: STEPS.sides.hint,
+        };
+        var CHALLENGES = [
+          {
+            text: 'Make a rectangle that is not a square.',
+            start: 'quadrilateral',
+            want: 'rectangle',
+            hint: 'Use flat and upright sides so that every angle is a right angle. Then make one pair of sides longer than the other.',
+          },
+          {
+            text: 'Make a kite.',
+            start: 'square',
+            want: 'kite',
+            hint: 'Keep AB and AD equal. Move C away from A along the diagonal, so CB and CD stay equal but longer.',
+          },
+          {
+            text: 'Make a parallelogram with no right angles.',
+            start: 'rectangle',
+            want: 'parallelogram',
+            hint: 'Slide the top side sideways: move C and D the same number of squares to the right.',
+          },
+          {
+            text: 'Make an isosceles trapezium.',
+            start: 'trapezium',
+            sel: 3,
+            want: 'isosceles trapezium',
+            hint: 'Keep AB and DC parallel. Make AD and BC mirror images: move D as far in from A as C is in from B.',
+          },
+          {
+            text: 'Make a rhombus that is not a square.',
+            start: 'kite',
+            sel: 0,
+            want: 'rhombus',
+            hint: 'The diagonals of a rhombus cut each other in half. Move A up until the middle of AC is where BD crosses it.',
+          },
+          {
+            text: 'Show a regular polygon with 8 lines of symmetry.',
+            poly: 5,
+            want: 8,
+            hint: 'A regular polygon with n sides has n lines of symmetry.',
+          },
+        ];
+        var REFS = [
+          {
+            name: 'Polygon',
+            rule: '3 to 10 sides: triangle to decagon',
+            def: 'A flat, closed shape with straight sides.',
+            poly: 6,
+          },
+          {
+            name: 'Regular polygon',
+            rule: 'n sides: n lines, order n',
+            def: 'All sides equal and all angles equal.',
+            poly: 8,
+          },
+          {
+            name: 'Quadrilateral',
+            rule: 'angles add up to 360°',
+            def: 'Any polygon with four sides.',
+            shape: 'quadrilateral',
+          },
+          {
+            name: 'Square',
+            rule: '4 lines, order 4',
+            def: 'Four equal sides, four right angles. Diagonals equal, bisect, at 90°.',
+            shape: 'square',
+          },
+          {
+            name: 'Rectangle',
+            rule: '2 lines, order 2',
+            def: 'Four right angles. Diagonals equal and bisect each other.',
+            shape: 'rectangle',
+          },
+          {
+            name: 'Rhombus',
+            rule: '2 lines, order 2',
+            def: 'Four equal sides. Diagonals bisect each other at 90°.',
+            shape: 'rhombus',
+          },
+          {
+            name: 'Parallelogram',
+            rule: '0 lines, order 2',
+            def: 'Opposite sides equal and parallel. Diagonals bisect each other.',
+            shape: 'parallelogram',
+          },
+          {
+            name: 'Kite',
+            rule: '1 line, order 1',
+            def: 'Two pairs of equal adjacent sides. Diagonals at 90°.',
+            shape: 'kite',
+          },
+          {
+            name: 'Trapezium',
+            rule: '0 lines, order 1',
+            def: 'Exactly one pair of parallel sides.',
+            shape: 'trapezium',
+          },
+          {
+            name: 'Isosceles trapezium',
+            rule: '1 line, order 1',
+            def: 'A trapezium with equal sloping sides. Diagonals equal.',
+            shape: 'isosceles trapezium',
+          },
+        ];
+
+        var state = {
+          tab: 'sides',
+          pts: copy(PRESETS.quadrilateral),
+          sel: 0,
+          n: 5,
+          pulled: false,
+          lastName: null,
+          challenge: 0,
+          done: [],
+          spin: null,
+        };
+        var reduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function $(id) {
+          return document.getElementById(id);
+        }
+        function copy(p) {
+          return p.map(function (q) {
+            return [q[0], q[1]];
+          });
+        }
+        function el(tag, attrs, parent) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+        function X(p) {
+          return p[0];
+        }
+        function Y(p) {
+          return MAXY - p[1];
+        }
+        function sub(a, b) {
+          return [a[0] - b[0], a[1] - b[1]];
+        }
+        function cross(a, b) {
+          return a[0] * b[1] - a[1] * b[0];
+        }
+        function dot(a, b) {
+          return a[0] * b[0] + a[1] * b[1];
+        }
+        function cap(s) {
+          return s.charAt(0).toUpperCase() + s.slice(1);
+        }
+        function deg(v) {
+          return Math.abs(v - Math.round(v)) < 1e-9
+            ? Math.round(v) + '°'
+            : '≈ ' + Math.round(v) + '°';
+        }
+        function num(v) {
+          var r = Math.round(v * 10) / 10;
+          return Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : '≈ ' + r.toFixed(1);
+        }
+
+        /* ---------- geometry of the quadrilateral ---------- */
+        function segCross(p1, p2, p3, p4) {
+          var d1 = cross(sub(p2, p1), sub(p3, p1));
+          var d2 = cross(sub(p2, p1), sub(p4, p1));
+          var d3 = cross(sub(p4, p3), sub(p1, p3));
+          var d4 = cross(sub(p4, p3), sub(p2, p3));
+          return d1 * d2 < 0 && d3 * d4 < 0;
+        }
+        function analyse(p) {
+          var e = [0, 1, 2, 3].map(function (i) {
+            return sub(p[(i + 1) % 4], p[i]);
+          });
+          var len2 = e.map(function (v) {
+            return dot(v, v);
+          });
+          var turns = [0, 1, 2, 3].map(function (i) {
+            return cross(e[(i + 3) % 4], e[i]);
+          });
+          var a = {
+            pts: p,
+            e: e,
+            len2: len2,
+            ok: true,
+            status: '',
+          };
+          for (var i = 0; i < 4; i++) {
+            if (len2[i] === 0) {
+              a.ok = false;
+              a.status = 'Two corners are on the same point.';
+              return a;
+            }
+            if (turns[i] === 0) {
+              a.ok = false;
+              a.status =
+                'Three corners are in a straight line, so this is a triangle, not a quadrilateral.';
+              return a;
+            }
+          }
+          if (segCross(p[0], p[1], p[2], p[3]) || segCross(p[1], p[2], p[3], p[0])) {
+            a.ok = false;
+            a.status = 'Two sides cross each other, so this is not a polygon.';
+            return a;
+          }
+          var pos = turns.filter(function (t) {
+            return t > 0;
+          }).length;
+          a.convex = pos === 0 || pos === 4;
+          var sign = pos >= 2 ? 1 : -1;
+          a.angles = [0, 1, 2, 3].map(function (i) {
+            var u = e[(i + 3) % 4];
+            var v = e[i];
+            var turn = (Math.atan2(cross(u, v), dot(u, v)) * 180) / Math.PI;
+            return 180 - sign * turn;
+          });
+          a.par1 = cross(e[0], e[2]) === 0;
+          a.par2 = cross(e[1], e[3]) === 0;
+          a.right = [0, 1, 2, 3].map(function (i) {
+            return dot(e[(i + 3) % 4], e[i]) === 0;
+          });
+          var d1 = sub(p[2], p[0]);
+          var d2 = sub(p[3], p[1]);
+          a.diag = {
+            l1: Math.sqrt(dot(d1, d1)),
+            l2: Math.sqrt(dot(d2, d2)),
+            equal: dot(d1, d1) === dot(d2, d2),
+            bisect:
+              p[0][0] + p[2][0] === p[1][0] + p[3][0] && p[0][1] + p[2][1] === p[1][1] + p[3][1],
+            perp: dot(d1, d2) === 0,
+          };
+          a.name = nameOf(a);
+          var sym = symmetry(p);
+          a.lines = sym.lines;
+          a.order = sym.order;
+          a.centre = sym.centre;
+          return a;
+        }
+        function nameOf(a) {
+          var L = a.len2;
+          if (!a.convex) return 'concave quadrilateral';
+          var allEq = L[0] === L[1] && L[1] === L[2] && L[2] === L[3];
+          if (a.par1 && a.par2) {
+            if (a.right[0] && allEq) return 'square';
+            if (allEq) return 'rhombus';
+            if (a.right[0]) return 'rectangle';
+            return 'parallelogram';
+          }
+          if (a.par1 || a.par2) {
+            var legsEqual = a.par1 ? L[1] === L[3] : L[0] === L[2];
+            return legsEqual ? 'isosceles trapezium' : 'trapezium';
+          }
+          if ((L[0] === L[1] && L[2] === L[3]) || (L[1] === L[2] && L[3] === L[0])) return 'kite';
+          return 'quadrilateral';
+        }
+        function article(name) {
+          return /^[aeiou]/.test(name) ? 'an ' + name : 'a ' + name;
+        }
+
+        /* ---------- symmetry of any polygon (vertex set) ---------- */
+        function sameSet(a, b) {
+          return a.every(function (p) {
+            return b.some(function (q) {
+              return Math.abs(p[0] - q[0]) < 1e-6 && Math.abs(p[1] - q[1]) < 1e-6;
+            });
+          });
+        }
+        function reflect(p, a, b) {
+          var d = sub(b, a);
+          var t = dot(sub(p, a), d) / dot(d, d);
+          var f = [a[0] + d[0] * t, a[1] + d[1] * t];
+          return [2 * f[0] - p[0], 2 * f[1] - p[1]];
+        }
+        function rotate(p, c, deg) {
+          var r = (deg * Math.PI) / 180;
+          var x = p[0] - c[0];
+          var y = p[1] - c[1];
+          return [
+            c[0] + x * Math.cos(r) - y * Math.sin(r),
+            c[1] + x * Math.sin(r) + y * Math.cos(r),
+          ];
+        }
+        function symmetry(p) {
+          var n = p.length;
+          var c = [0, 0];
+          p.forEach(function (q) {
+            c[0] += q[0] / n;
+            c[1] += q[1] / n;
+          });
+          var cands = p.slice();
+          for (var i = 0; i < n; i++)
+            cands.push([(p[i][0] + p[(i + 1) % n][0]) / 2, (p[i][1] + p[(i + 1) % n][1]) / 2]);
+          var lines = [];
+          cands.forEach(function (q) {
+            if (Math.hypot(q[0] - c[0], q[1] - c[1]) < 1e-6) return;
+            var image = p.map(function (v) {
+              return reflect(v, c, q);
+            });
+            if (!sameSet(image, p)) return;
+            var ang = Math.atan2(q[1] - c[1], q[0] - c[0]);
+            ang = ((ang % Math.PI) + Math.PI) % Math.PI;
+            var seen = lines.some(function (l) {
+              var d = Math.abs(l - ang);
+              return d < 1e-6 || Math.abs(d - Math.PI) < 1e-6;
+            });
+            if (!seen) lines.push(ang);
+          });
+          var order = 1;
+          for (var k = n; k >= 2; k--) {
+            var img = p.map(function (v) {
+              return rotate(v, c, 360 / k);
+            });
+            if (sameSet(img, p)) {
+              order = k;
+              break;
+            }
+          }
+          return { lines: lines, order: order, centre: c };
+        }
+
+        /* ---------- regular polygon ---------- */
+        function polyPts() {
+          var n = state.n;
+          var r = 3.3;
+          var c = [5, 4];
+          var pts = [];
+          for (var k = 0; k < n; k++) {
+            var t = Math.PI / 2 - (2 * Math.PI * k) / n;
+            var rr = state.pulled && k === 0 ? r + 0.9 : r;
+            pts.push([c[0] + rr * Math.cos(t), c[1] - 0.25 + rr * Math.sin(t)]);
+          }
+          return pts;
+        }
+
+        /* ---------- drawing ---------- */
+        function drawGrid() {
+          var g = $('grid');
+          for (var x = 0; x <= MAXX; x++) {
+            el(
+              'line',
+              { x1: x, y1: 0, x2: x, y2: MAXY, stroke: '#dce2ea', 'stroke-width': 0.03 },
+              g,
+            );
+            var t = el(
+              'text',
+              {
+                x: x,
+                y: MAXY + 0.62,
+                'font-size': 0.38,
+                fill: '#51607a',
+                'text-anchor': 'middle',
+                'font-family': 'Inter',
+              },
+              g,
+            );
+            t.textContent = x;
+          }
+          for (var y = 0; y <= MAXY; y++) {
+            el(
+              'line',
+              {
+                x1: 0,
+                y1: MAXY - y,
+                x2: MAXX,
+                y2: MAXY - y,
+                stroke: '#dce2ea',
+                'stroke-width': 0.03,
+              },
+              g,
+            );
+            if (y > 0) {
+              var s = el(
+                'text',
+                {
+                  x: -0.4,
+                  y: MAXY - y + 0.14,
+                  'font-size': 0.38,
+                  fill: '#51607a',
+                  'text-anchor': 'middle',
+                  'font-family': 'Inter',
+                },
+                g,
+              );
+              s.textContent = y;
+            }
+          }
+        }
+        function ptsAttr(p) {
+          return p
+            .map(function (q) {
+              return X(q).toFixed(3) + ',' + Y(q).toFixed(3);
+            })
+            .join(' ');
+        }
+        function ticksOn(g, a, b, n) {
+          var m = [(X(a) + X(b)) / 2, (Y(a) + Y(b)) / 2];
+          var L = Math.hypot(X(b) - X(a), Y(b) - Y(a));
+          var u = [(X(b) - X(a)) / L, (Y(b) - Y(a)) / L];
+          var nn = [-u[1], u[0]];
+          for (var i = 0; i < n; i++) {
+            var o = (i - (n - 1) / 2) * 0.14;
+            var cx = m[0] + u[0] * o;
+            var cy = m[1] + u[1] * o;
+            el(
+              'line',
+              {
+                x1: cx - nn[0] * 0.2,
+                y1: cy - nn[1] * 0.2,
+                x2: cx + nn[0] * 0.2,
+                y2: cy + nn[1] * 0.2,
+                stroke: '#0f2542',
+                'stroke-width': 0.06,
+                'stroke-linecap': 'round',
+              },
+              g,
+            );
+          }
+        }
+        function arrowsOn(g, a, b, n) {
+          var L = Math.hypot(X(b) - X(a), Y(b) - Y(a));
+          var u = [(X(b) - X(a)) / L, (Y(b) - Y(a)) / L];
+          var nn = [-u[1], u[0]];
+          for (var i = 0; i < n; i++) {
+            var t = (L < 3 ? L * 0.5 - 0.1 : L * 0.3) + i * 0.2;
+            var tx = X(a) + u[0] * t;
+            var ty = Y(a) + u[1] * t;
+            var s = 0.17;
+            el(
+              'polyline',
+              {
+                points: [
+                  tx - u[0] * s + nn[0] * s,
+                  ty - u[1] * s + nn[1] * s,
+                  tx,
+                  ty,
+                  tx - u[0] * s - nn[0] * s,
+                  ty - u[1] * s - nn[1] * s,
+                ].join(','),
+                fill: 'none',
+                stroke: '#1c6fb7',
+                'stroke-width': 0.06,
+                'stroke-linecap': 'round',
+                'stroke-linejoin': 'round',
+              },
+              g,
+            );
+          }
+        }
+        function rightMark(g, v, a, b, s) {
+          var ua = sub(a, v);
+          var ub = sub(b, v);
+          var la = Math.hypot(ua[0], ua[1]);
+          var lb = Math.hypot(ub[0], ub[1]);
+          ua = [ua[0] / la, ua[1] / la];
+          ub = [ub[0] / lb, ub[1] / lb];
+          var p1 = [v[0] + ua[0] * s, v[1] + ua[1] * s];
+          var p2 = [p1[0] + ub[0] * s, p1[1] + ub[1] * s];
+          var p3 = [v[0] + ub[0] * s, v[1] + ub[1] * s];
+          el(
+            'polyline',
+            {
+              points: [X(p1), Y(p1), X(p2), Y(p2), X(p3), Y(p3)].join(','),
+              fill: 'none',
+              stroke: '#51607a',
+              'stroke-width': 0.05,
+            },
+            g,
+          );
+        }
+        function label(g, x, y, text, size, fill, weight) {
+          var t = el(
+            'text',
+            {
+              x: x,
+              y: y,
+              'font-size': size,
+              fill: fill,
+              'text-anchor': 'middle',
+              'dominant-baseline': 'central',
+              'font-family': 'Jost',
+              'font-weight': weight || 500,
+            },
+            g,
+          );
+          t.textContent = text;
+          return t;
+        }
+        function symLines(g, lines, c) {
+          lines.forEach(function (ang) {
+            var d = [Math.cos(ang), Math.sin(ang)];
+            var a = [c[0] - d[0] * 20, c[1] - d[1] * 20];
+            var b = [c[0] + d[0] * 20, c[1] + d[1] * 20];
+            el(
+              'line',
+              {
+                x1: X(a),
+                y1: Y(a),
+                x2: X(b),
+                y2: Y(b),
+                stroke: '#8a6a24',
+                'stroke-width': 0.06,
+                'stroke-dasharray': '0.25 0.18',
+                'clip-path': 'url(#clipStage)',
+              },
+              g,
+            );
+          });
+        }
+        function drawQuad(a) {
+          var g = $('art');
+          g.textContent = '';
+          var defs = el('defs', {}, g);
+          var cp = el('clipPath', { id: 'clipStage' }, defs);
+          el('rect', { x: -0.2, y: -0.2, width: MAXX + 0.4, height: MAXY + 0.4 }, cp);
+          var p = state.pts;
+          el(
+            'polygon',
+            {
+              points: ptsAttr(p),
+              fill: a.ok ? 'rgba(232,241,250,0.75)' : 'rgba(251,234,234,0.6)',
+              stroke: a.ok ? '#0f2542' : '#c23b3b',
+              'stroke-width': 0.08,
+              'stroke-linejoin': 'round',
+            },
+            g,
+          );
+          if (!a.ok) return;
+          var tab = state.tab === 'practice' ? 'sides' : state.tab;
+          if (tab === 'sides') {
+            var groups = {};
+            a.len2.forEach(function (l, i) {
+              (groups[l] = groups[l] || []).push(i);
+            });
+            var k = 0;
+            Object.keys(groups).forEach(function (l) {
+              if (groups[l].length < 2) return;
+              k++;
+              groups[l].forEach(function (i) {
+                ticksOn(g, p[i], p[(i + 1) % 4], k);
+              });
+            });
+            var pc = 0;
+            if (a.par1) {
+              pc++;
+              arrowsOn(g, p[0], p[1], pc);
+              arrowsOn(g, p[3], p[2], pc);
+            }
+            if (a.par2) {
+              pc++;
+              arrowsOn(g, p[0], p[3], pc);
+              arrowsOn(g, p[1], p[2], pc);
+            }
+            p.forEach(function (v, i) {
+              var prev = p[(i + 3) % 4];
+              var nxt = p[(i + 1) % 4];
+              if (a.right[i]) rightMark(g, v, prev, nxt, 0.35);
+              var u1 = sub(prev, v);
+              var u2 = sub(nxt, v);
+              var l1 = Math.hypot(u1[0], u1[1]);
+              var l2 = Math.hypot(u2[0], u2[1]);
+              var bis = [u1[0] / l1 + u2[0] / l2, u1[1] / l1 + u2[1] / l2];
+              var bl = Math.hypot(bis[0], bis[1]) || 1;
+              var inward = a.angles[i] > 180 ? -1 : 1;
+              var q = [v[0] + (inward * bis[0] * 0.85) / bl, v[1] + (inward * bis[1] * 0.85) / bl];
+              label(g, X(q), Y(q), deg(a.angles[i]), 0.36, '#8a6a24', 400);
+            });
+          }
+          if (tab === 'diagonals') {
+            el(
+              'line',
+              {
+                x1: X(p[0]),
+                y1: Y(p[0]),
+                x2: X(p[2]),
+                y2: Y(p[2]),
+                stroke: '#1c6fb7',
+                'stroke-width': 0.06,
+              },
+              g,
+            );
+            el(
+              'line',
+              {
+                x1: X(p[1]),
+                y1: Y(p[1]),
+                x2: X(p[3]),
+                y2: Y(p[3]),
+                stroke: '#1c6fb7',
+                'stroke-width': 0.06,
+              },
+              g,
+            );
+            var m1 = [(p[0][0] + p[2][0]) / 2, (p[0][1] + p[2][1]) / 2];
+            var m2 = [(p[1][0] + p[3][0]) / 2, (p[1][1] + p[3][1]) / 2];
+            if (a.diag.bisect) {
+              ticksOn(g, p[0], m1, 1);
+              ticksOn(g, m1, p[2], 1);
+              ticksOn(g, p[1], m2, 2);
+              ticksOn(g, m2, p[3], 2);
+            }
+            var d = sub(p[2], p[0]);
+            var e2 = sub(p[3], p[1]);
+            var den = cross(d, e2);
+            if (den !== 0) {
+              var t = cross(sub(p[1], p[0]), e2) / den;
+              var s2 = cross(sub(p[1], p[0]), d) / den;
+              if (t > 0 && t < 1 && s2 > 0 && s2 < 1) {
+                var ip = [p[0][0] + d[0] * t, p[0][1] + d[1] * t];
+                if (a.diag.perp) rightMark(g, ip, p[0], p[1], 0.3);
+                el('circle', { cx: X(ip), cy: Y(ip), r: 0.09, fill: '#c9a35b' }, g);
+              }
+            }
+          }
+          if (tab === 'symmetry') {
+            symLines(g, a.lines, a.centre);
+            if (a.order > 1)
+              el('circle', { cx: X(a.centre), cy: Y(a.centre), r: 0.1, fill: '#c9a35b' }, g);
+            var ghost = el(
+              'polygon',
+              {
+                id: 'ghost',
+                points: ptsAttr(p),
+                fill: 'none',
+                stroke: '#c9a35b',
+                'stroke-width': 0.07,
+                'stroke-dasharray': '0.2 0.12',
+                opacity: 0,
+              },
+              g,
+            );
+            ghost.dataset.cx = X(a.centre);
+            ghost.dataset.cy = Y(a.centre);
+          }
+        }
+        function drawRegular() {
+          var g = $('art');
+          g.textContent = '';
+          var defs = el('defs', {}, g);
+          var cp = el('clipPath', { id: 'clipStage' }, defs);
+          el('rect', { x: -0.2, y: -0.2, width: MAXX + 0.4, height: MAXY + 0.4 }, cp);
+          var p = polyPts();
+          var sym = symmetry(p);
+          el(
+            'polygon',
+            {
+              points: ptsAttr(p),
+              fill: 'rgba(232,241,250,0.75)',
+              stroke: '#0f2542',
+              'stroke-width': 0.08,
+              'stroke-linejoin': 'round',
+            },
+            g,
+          );
+          symLines(g, sym.lines, sym.centre);
+          el('circle', { cx: X(sym.centre), cy: Y(sym.centre), r: 0.1, fill: '#c9a35b' }, g);
+          el('circle', { cx: X(p[0]), cy: Y(p[0]), r: 0.13, fill: '#8a6a24' }, g);
+          var ghost = el(
+            'polygon',
+            {
+              id: 'ghost',
+              points: ptsAttr(p),
+              fill: 'none',
+              stroke: '#c9a35b',
+              'stroke-width': 0.07,
+              'stroke-dasharray': '0.2 0.12',
+              opacity: 0,
+            },
+            g,
+          );
+          ghost.dataset.cx = X(sym.centre);
+          ghost.dataset.cy = Y(sym.centre);
+          return { pts: p, lines: sym.lines.length, order: sym.order, regular: !state.pulled };
+        }
+        function placeHandles(show) {
+          var hs = $('handles');
+          hs.style.display = show ? '' : 'none';
+          state.pts.forEach(function (q, i) {
+            var h = hs.querySelector('[data-i="' + i + '"]');
+            h.querySelector('.hit').setAttribute('cx', X(q));
+            h.querySelector('.hit').setAttribute('cy', Y(q));
+            h.querySelector('.ring').setAttribute('cx', X(q));
+            h.querySelector('.ring').setAttribute('cy', Y(q));
+            h.querySelector('.dot').setAttribute('cx', X(q));
+            h.querySelector('.dot').setAttribute('cy', Y(q));
+            var c = state.pts.reduce(
+              function (s, v) {
+                return [s[0] + v[0] / 4, s[1] + v[1] / 4];
+              },
+              [0, 0],
+            );
+            var dx = q[0] - c[0];
+            var dy = q[1] - c[1];
+            var dl = Math.hypot(dx, dy) || 1;
+            var lt = h.querySelector('.lt');
+            lt.setAttribute('x', X(q) + (dx / dl) * 0.55);
+            lt.setAttribute('y', Y(q) - (dy / dl) * 0.55);
+            h.querySelector('.ring').setAttribute('stroke', i === state.sel ? '#c9a35b' : 'none');
+            h.querySelector('.hit').setAttribute(
+              'aria-label',
+              'Point ' +
+                LETTERS[i] +
+                ' (' +
+                q[0] +
+                ', ' +
+                q[1] +
+                '): drag it, or use the arrow keys',
+            );
+          });
+        }
+        function buildHandles() {
+          var hs = $('handles');
+          LETTERS.forEach(function (L, i) {
+            var g = el('g', { 'data-i': i }, hs);
+            var hit = el('circle', { class: 'hit', r: 0.85, tabindex: 0, role: 'button' }, g);
+            el('circle', { class: 'ring', r: 0.32, fill: 'none', 'stroke-width': 0.07 }, g);
+            el('circle', { class: 'dot', r: 0.17, fill: '#0f2542', 'pointer-events': 'none' }, g);
+            var t = label(g, 0, 0, L, 0.46, '#0f2542', 500);
+            t.setAttribute('class', 'lt');
+            t.setAttribute('pointer-events', 'none');
+            hit.addEventListener('pointerdown', function (ev) {
+              ev.preventDefault();
+              state.sel = i;
+              state.drag = i;
+              hit.setPointerCapture(ev.pointerId);
+              hit.focus({ preventScroll: true });
+              render();
+            });
+            hit.addEventListener('pointermove', function (ev) {
+              if (state.drag !== i) return;
+              var m = $('stage').getScreenCTM();
+              if (!m) return;
+              var pt = $('stage').createSVGPoint();
+              pt.x = ev.clientX;
+              pt.y = ev.clientY;
+              var s = pt.matrixTransform(m.inverse());
+              setPoint(i, Math.round(s.x), Math.round(MAXY - s.y));
+            });
+            var end = function () {
+              state.drag = null;
+            };
+            hit.addEventListener('pointerup', end);
+            hit.addEventListener('pointercancel', end);
+            hit.addEventListener('keydown', function (ev) {
+              var mv = {
+                ArrowLeft: [-1, 0],
+                ArrowRight: [1, 0],
+                ArrowUp: [0, 1],
+                ArrowDown: [0, -1],
+              }[ev.key];
+              if (!mv) return;
+              ev.preventDefault();
+              state.sel = i;
+              setPoint(i, state.pts[i][0] + mv[0], state.pts[i][1] + mv[1]);
+            });
+          });
+        }
+        function setPoint(i, x, y) {
+          x = Math.max(0, Math.min(MAXX, x));
+          y = Math.max(0, Math.min(MAXY, y));
+          var cur = state.pts[i];
+          if (cur[0] === x && cur[1] === y) return;
+          var clash = state.pts.some(function (q, j) {
+            return j !== i && q[0] === x && q[1] === y;
+          });
+          if (clash) return;
+          state.pts[i] = [x, y];
+          render();
+        }
+
+        /* ---------- cards ---------- */
+        function move(v) {
+          var parts = [];
+          if (v[0]) parts.push(Math.abs(v[0]) + (v[0] > 0 ? ' right' : ' left'));
+          if (v[1]) parts.push(Math.abs(v[1]) + (v[1] > 0 ? ' up' : ' down'));
+          return parts.join(', ');
+        }
+        function card(k, v, f) {
+          return (
+            '<div class="metric"><div class="k">' +
+            k +
+            '</div><div class="v">' +
+            v +
+            '</div><div class="f">' +
+            f +
+            '</div></div>'
+          );
+        }
+        function yn(b, yes, no) {
+          return '<span class="row ' + (b ? 'yes' : 'no') + '">' + (b ? yes : no) + '</span>';
+        }
+        function quadCards(a) {
+          var p = state.pts;
+          if (!a.ok) {
+            return card('Shape', 'Not a quadrilateral', a.status);
+          }
+          var sides = [0, 1, 2, 3]
+            .map(function (i) {
+              var nm = LETTERS[i] + LETTERS[(i + 1) % 4];
+              return '<span class="row">' + nm + ' ' + num(Math.sqrt(a.len2[i])) + '</span>';
+            })
+            .join('');
+          var moves = [0, 1, 2, 3]
+            .map(function (i) {
+              return LETTERS[i] + LETTERS[(i + 1) % 4] + ': ' + move(a.e[i]);
+            })
+            .join('; ');
+          var par = [];
+          if (a.par1) par.push('AB ∥ DC');
+          if (a.par2) par.push('BC ∥ AD');
+          var ang = a.angles
+            .map(function (v, i) {
+              return '<span class="row">' + LETTERS[i] + ' ' + deg(v) + '</span>';
+            })
+            .join('');
+          var html = '';
+          html += card(
+            'Sides (units)',
+            sides,
+            'Moves: ' + moves + '. Same moves in any direction: equal sides.',
+          );
+          html += card(
+            'Parallel sides',
+            par.length ? par.join('<br />') : 'None',
+            'Moves in the same ratio: parallel.',
+          );
+          html += card('Angles', ang, 'A + B + C + D = 360° exactly; ≈ means rounded.');
+          html += card(
+            'Diagonals',
+            '<span class="row">AC ' +
+              num(a.diag.l1) +
+              ', BD ' +
+              num(a.diag.l2) +
+              '</span>' +
+              yn(a.diag.equal, 'equal', 'not equal') +
+              yn(a.diag.bisect, 'bisect each other', 'do not bisect each other') +
+              yn(a.diag.perp, 'at right angles', 'not at right angles'),
+            'Bisect: they cross at their middles.',
+          );
+          html += card(
+            'Symmetry',
+            '<span class="row">' +
+              a.lines.length +
+              (a.lines.length === 1 ? ' line' : ' lines') +
+              '</span><span class="row">order ' +
+              a.order +
+              '</span>',
+            'Order 1 means no rotational symmetry.',
+          );
+          return html;
+        }
+        function polyName(r) {
+          if (!r.regular) return 'Irregular ' + POLY_NAMES[state.n];
+          return state.n === 4
+            ? 'Square (regular quadrilateral)'
+            : 'Regular ' + POLY_NAMES[state.n];
+        }
+        function polyCards(r) {
+          var n = state.n;
+          var name = polyName(r);
+          return (
+            card(
+              'Name',
+              name,
+              r.regular
+                ? 'All sides and all angles equal.'
+                : 'One corner is pulled out: the sides are not all equal.',
+            ) +
+            card('Sides', String(n), POLY_NAMES[n] + ': ' + n + ' sides') +
+            card(
+              'Lines of symmetry',
+              String(r.lines),
+              r.regular ? 'Regular: n sides, n lines' : 'Only the line through the pulled corner',
+            ) +
+            card(
+              'Order of rotation',
+              String(r.order),
+              r.regular ? 'Regular: order n' : 'It fits only after a full turn',
+            ) +
+            card(
+              'Turn to fit',
+              r.regular ? Math.round((360 / n) * 10) / 10 + '°' : '360°',
+              r.regular ? '360° ÷ ' + n : 'one full turn',
+            )
+          );
+        }
+
+        /* ---------- turning animation ---------- */
+        function spin(order) {
+          var ghost = $('ghost');
+          if (!ghost) return;
+          var cx = ghost.dataset.cx;
+          var cy = ghost.dataset.cy;
+          var total = 360;
+          var fits = order;
+          var note =
+            'In one full turn it fits ' +
+            fits +
+            (fits === 1 ? ' time' : ' times') +
+            ': order ' +
+            order +
+            '.';
+          if (state.spin) cancelAnimationFrame(state.spin);
+          if (reduced) {
+            $('nameNote').textContent = note;
+            return;
+          }
+          var t0 = performance.now();
+          var dur = 2400;
+          ghost.setAttribute('opacity', 1);
+          var step = function (now) {
+            var k = Math.min(1, (now - t0) / dur);
+            ghost.setAttribute(
+              'transform',
+              'rotate(' + (-total * k).toFixed(2) + ' ' + cx + ' ' + cy + ')',
+            );
+            if (k < 1) state.spin = requestAnimationFrame(step);
+            else {
+              ghost.setAttribute('opacity', 0);
+              state.spin = null;
+              $('nameNote').textContent = note;
+            }
+          };
+          state.spin = requestAnimationFrame(step);
+        }
+
+        /* ---------- render ---------- */
+        function currentMode() {
+          if (state.tab === 'regular') return 'regular';
+          if (state.tab === 'practice' && CHALLENGES[state.challenge].poly) return 'regular';
+          return 'quad';
+        }
+        function render() {
+          var mode = currentMode();
+          document.querySelectorAll('[data-panel]').forEach(function (p) {
+            var name = p.getAttribute('data-panel');
+            var show =
+              state.tab === 'practice'
+                ? name === 'practice' || name === mode
+                : name === (mode === 'regular' ? 'regular' : 'quad');
+            p.hidden = !show;
+          });
+          if (mode === 'regular') {
+            var r = drawRegular();
+            placeHandles(false);
+            $('shapeName').textContent = polyName(r);
+            $('stageTitle').textContent = 'Regular polygons';
+            $('instruction').textContent =
+              'Dashed lines are lines of symmetry. Press Turn: a dashed copy spins once round the centre. The dark dot marks one corner.';
+            $('metrics').innerHTML = polyCards(r);
+            $('sides-out').textContent = state.n;
+            $('sides').value = state.n;
+            $('pull').setAttribute('aria-pressed', String(state.pulled));
+            state.lastName = null;
+            state.lastPoly = r;
+          } else {
+            var a = analyse(state.pts);
+            drawQuad(a);
+            placeHandles(true);
+            var nm = a.ok ? a.name : 'not a quadrilateral';
+            $('shapeName').textContent = cap(nm);
+            if (state.lastName !== null && state.lastName !== nm) {
+              $('nameNote').textContent = a.ok ? 'Now it is ' + article(nm) + '.' : a.status;
+            }
+            state.lastName = nm;
+            state.lastQuad = a;
+            var st = state.tab === 'practice' ? PRACTICE_STEP : STEPS[state.tab];
+            $('stageTitle').textContent = st.title;
+            $('quadTitle').textContent = st.title;
+            $('quadText').textContent = st.text;
+            $('instruction').textContent = st.hint;
+            $('turnRow').hidden = state.tab !== 'symmetry';
+            $('presetField').hidden = state.tab === 'practice';
+            $('metrics').innerHTML = quadCards(a);
+            $('cornerAt').textContent =
+              LETTERS[state.sel] +
+              ' (' +
+              state.pts[state.sel][0] +
+              ', ' +
+              state.pts[state.sel][1] +
+              ')';
+            document.querySelectorAll('#corners .chip').forEach(function (b, i) {
+              b.setAttribute('aria-pressed', String(i === state.sel));
+            });
+          }
+          renderPractice();
+        }
+
+        /* ---------- practice ---------- */
+        function renderPractice() {
+          $('doneCount').textContent = state.done.length + ' of ' + CHALLENGES.length + ' done';
+          document.querySelectorAll('#challengeList .chip').forEach(function (b, i) {
+            b.setAttribute('aria-pressed', String(i === state.challenge));
+            b.classList.toggle('done', state.done.indexOf(i) >= 0);
+            b.setAttribute(
+              'aria-label',
+              'Challenge ' + (i + 1) + (state.done.indexOf(i) >= 0 ? ', done' : ''),
+            );
+          });
+          $('challengeText').textContent =
+            'Challenge ' + (state.challenge + 1) + ': ' + CHALLENGES[state.challenge].text;
+          $('hint').textContent = CHALLENGES[state.challenge].hint;
+        }
+        function startChallenge(i) {
+          state.challenge = i;
+          var ch = CHALLENGES[i];
+          if (ch.poly) {
+            state.n = ch.poly;
+            state.pulled = false;
+          } else {
+            state.pts = copy(PRESETS[ch.start]);
+            state.sel = ch.sel === undefined ? 2 : ch.sel;
+          }
+          state.lastName = null;
+          $('feedback').textContent = '';
+          $('feedback').className = 'feedback';
+          $('nameNote').textContent = '';
+          $('hint').hidden = true;
+          $('hintBtn').setAttribute('aria-expanded', 'false');
+          render();
+        }
+        function report() {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({
+                type: 'lab-progress',
+                done: state.done.length,
+                total: CHALLENGES.length,
+              }),
+            );
+          }
+        }
+        function check() {
+          var ch = CHALLENGES[state.challenge];
+          var ok = false;
+          var msg = '';
+          if (ch.poly) {
+            var r = state.lastPoly;
+            if (r.regular && state.n === ch.want) {
+              ok = true;
+              msg = 'Yes: a regular octagon has 8 sides, 8 lines of symmetry and order 8.';
+            } else if (!r.regular) {
+              msg =
+                'Not yet: push the corner back in first. A pulled corner leaves at most 1 line of symmetry.';
+            } else {
+              msg =
+                'Not yet: a regular ' +
+                POLY_NAMES[state.n] +
+                ' has ' +
+                state.n +
+                ' lines of symmetry. You need 8.';
+            }
+          } else {
+            var a = state.lastQuad;
+            var nm = a.ok ? a.name : '';
+            if (nm === ch.want) {
+              ok = true;
+              msg = 'Yes: now it is ' + article(nm) + '. ' + reason(a);
+            } else if (!a.ok) {
+              msg = 'Not yet: ' + a.status;
+            } else if (nm === 'square' && (ch.want === 'rectangle' || ch.want === 'rhombus')) {
+              msg =
+                'That is a square. Every square is ' +
+                article(ch.want) +
+                ', but the challenge asks for one that is not a square.';
+            } else {
+              msg =
+                (nm === 'quadrilateral'
+                  ? 'Not yet: this quadrilateral has no special name. '
+                  : 'Not yet: this is ' + article(nm) + '. ') + reason(a);
+            }
+          }
+          var fb = $('feedback');
+          fb.textContent = msg;
+          fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+          if (ok && state.done.indexOf(state.challenge) < 0) {
+            state.done.push(state.challenge);
+            report();
+          }
+          renderPractice();
+        }
+        function reason(a) {
+          var bits = [];
+          var pairs = (a.par1 ? 1 : 0) + (a.par2 ? 1 : 0);
+          bits.push(
+            pairs === 0
+              ? 'no parallel sides'
+              : pairs === 1
+                ? 'one pair of parallel sides'
+                : 'two pairs of parallel sides',
+          );
+          var rights = a.right.filter(Boolean).length;
+          bits.push(
+            rights === 0
+              ? 'no right angles'
+              : rights + (rights === 1 ? ' right angle' : ' right angles'),
+          );
+          bits.push(
+            a.lines.length === 0
+              ? 'no lines of symmetry'
+              : a.lines.length +
+                  (a.lines.length === 1 ? ' line of symmetry' : ' lines of symmetry'),
+          );
+          return cap(bits.join(', ')) + '.';
+        }
+
+        /* ---------- set-up ---------- */
+        function setTab(t) {
+          state.tab = t;
+          document.querySelectorAll('.tab').forEach(function (b) {
+            b.setAttribute('aria-selected', String(b.dataset.tab === t));
+          });
+          $('nameNote').textContent = '';
+          state.lastName = null;
+          if (t === 'practice') startChallenge(state.challenge);
+          else render();
+        }
+        function loadPreset(name) {
+          state.pts = copy(PRESETS[name]);
+          render();
+        }
+        function init() {
+          drawGrid();
+          buildHandles();
+          document.querySelectorAll('.tab').forEach(function (b) {
+            b.addEventListener('click', function () {
+              setTab(b.dataset.tab);
+            });
+          });
+          var pr = $('presets');
+          PRESET_ORDER.forEach(function (name) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip';
+            b.textContent = name === 'quadrilateral' ? 'Any' : cap(name);
+            b.setAttribute(
+              'aria-label',
+              name === 'quadrilateral' ? 'Start from any quadrilateral' : 'Start from a ' + name,
+            );
+            b.addEventListener('click', function () {
+              loadPreset(name);
+            });
+            pr.appendChild(b);
+          });
+          var cs = $('corners');
+          LETTERS.forEach(function (L, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip';
+            b.textContent = L;
+            b.setAttribute('aria-label', 'Corner ' + L);
+            b.addEventListener('click', function () {
+              state.sel = i;
+              render();
+            });
+            cs.appendChild(b);
+          });
+          document.querySelectorAll('[data-move]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var m = b.dataset.move.split(',').map(Number);
+              var q = state.pts[state.sel];
+              setPoint(state.sel, q[0] + m[0], q[1] + m[1]);
+            });
+          });
+          $('turnQuad').addEventListener('click', function () {
+            spin(state.lastQuad && state.lastQuad.ok ? state.lastQuad.order : 1);
+          });
+          $('turnPoly').addEventListener('click', function () {
+            spin(state.lastPoly.order);
+          });
+          $('sides').addEventListener('input', function () {
+            state.n = Number($('sides').value);
+            render();
+          });
+          $('pull').addEventListener('click', function () {
+            state.pulled = !state.pulled;
+            render();
+          });
+          var cl = $('challengeList');
+          CHALLENGES.forEach(function (c, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip';
+            b.textContent = String(i + 1);
+            b.addEventListener('click', function () {
+              startChallenge(i);
+            });
+            cl.appendChild(b);
+          });
+          $('check').addEventListener('click', check);
+          $('next').addEventListener('click', function () {
+            startChallenge((state.challenge + 1) % CHALLENGES.length);
+          });
+          $('hintBtn').addEventListener('click', function () {
+            var h = $('hint');
+            h.hidden = !h.hidden;
+            $('hintBtn').setAttribute('aria-expanded', String(!h.hidden));
+          });
+          var refs = $('refs');
+          REFS.forEach(function (r) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'refitem';
+            b.innerHTML =
+              '<b>' +
+              r.name +
+              '</b><span class="rule">' +
+              r.rule +
+              '</span><span class="def">' +
+              r.def +
+              '</span>';
+            b.addEventListener('click', function () {
+              if (r.poly) {
+                state.n = r.poly;
+                state.pulled = false;
+                setTab('regular');
+              } else {
+                state.pts = copy(PRESETS[r.shape]);
+                setTab('sides');
+              }
+              window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+            refs.appendChild(b);
+          });
+          $('reset').addEventListener('click', function () {
+            state.pts = copy(PRESETS.quadrilateral);
+            state.sel = 0;
+            state.n = 5;
+            state.pulled = false;
+            $('nameNote').textContent = '';
+            state.lastName = null;
+            if (state.tab === 'practice') startChallenge(state.challenge);
+            else render();
+          });
+          render();
+        }
+        init();
+      })();
+    </script>
+  </body>
+</html>
