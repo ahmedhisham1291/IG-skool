@@ -477,6 +477,134 @@
         "dividing powers",
         "algebra"
       ]
+    },
+    {
+      "ref": "q32-letter-index-form",
+      "type": "exact",
+      "stem_md": "Write $y \\times y \\times y \\times y \\times y \\times y \\times y$ in index form.",
+      "answer_key": {
+        "accepted": ["y^7"]
+      },
+      "solution_md": "There are $7$ factors of $y$, so the base is $y$ and the index is $7$: **$y^7$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "index notation", "algebra"]
+    },
+    {
+      "ref": "q33-two-to-seven",
+      "type": "numeric",
+      "stem_md": "Work out $2^7$.",
+      "answer_key": {
+        "value": 128
+      },
+      "solution_md": "Double $7$ times: $2, 4, 8, 16, 32, 64, 128$. So $2^7 =$ **$128$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "index notation"]
+    },
+    {
+      "ref": "q34-zero-times",
+      "type": "numeric",
+      "stem_md": "Work out $5 \\times 9^0$.",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "Any non-zero number to the power $0$ is $1$, so $9^0 = 1$.\n\n$5 \\times 1 =$ **$5$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "zero index"]
+    },
+    {
+      "ref": "q35-multiply-fours",
+      "type": "exact",
+      "stem_md": "Simplify $4^6 \\times 4^5$. Give your answer as a single power of $4$.",
+      "answer_key": {
+        "accepted": ["4^11"]
+      },
+      "solution_md": "The bases are the same, so add the indices: $6 + 5 = 11$.\n\n$4^6 \\times 4^5 =$ **$4^{11}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "multiplying powers"]
+    },
+    {
+      "ref": "q36-negative-square",
+      "type": "numeric",
+      "stem_md": "Work out $(-5)^2$.",
+      "answer_key": {
+        "value": 25
+      },
+      "solution_md": "$(-5)^2 = (-5) \\times (-5)$. Two negatives multiply to a positive, so the answer is **$25$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "negative numbers"]
+    },
+    {
+      "ref": "q37-missing-index-both",
+      "type": "numeric",
+      "stem_md": "Find the value of $n$ when $x^n \\times x^3 = x^{12} \\div x^2$.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Right side: dividing subtracts the indices, so $x^{12} \\div x^2 = x^{10}$.\n\nLeft side: multiplying adds the indices, so $n + 3 = 10$, which gives $n =$ **$7$**.\n\nCheck: $x^7 \\times x^3 = x^{10}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "indices",
+        "reasoning",
+        "level-2",
+        "multiplying powers",
+        "dividing powers",
+        "algebra"
+      ]
+    },
+    {
+      "ref": "q38-which-negative",
+      "type": "mcq",
+      "stem_md": "Which of these is negative?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-3)^4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-3)^5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-3)^0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-3)^2 \\times (-3)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A power of a negative number is negative when the index is odd and positive when it is even.\n\n- $(-3)^4 = 81$: even index.\n- $(-3)^5 = -243$: odd index, so negative.\n- $(-3)^0 = 1$: any non-zero number to the power $0$ is $1$.\n- $(-3)^2 \\times (-3)^2 = (-3)^4 = 81$.\n\nThe answer is **$(-3)^5$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "reasoning", "level-2", "negative numbers"]
+    },
+    {
+      "ref": "q39-two-unknowns",
+      "type": "numeric",
+      "stem_md": "$3^a \\times 3^b = 3^{10}$ and $3^a \\div 3^b = 3^4$. Find the value of $a$.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Multiplying adds the indices, so $a + b = 10$.\n\nDividing subtracts them, so $a - b = 4$.\n\nAdd the two facts: $2a = 14$, so $a =$ **$7$** (and $b = 3$).\n\nCheck: $3^7 \\times 3^3 = 3^{10}$ and $3^7 \\div 3^3 = 3^4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "indices",
+        "problem solving",
+        "multi-step",
+        "level-3",
+        "multiplying powers",
+        "dividing powers"
+      ]
     }
   ],
   "quiz": {
@@ -557,6 +685,30 @@
       },
       {
         "ref": "q30-two-letters"
+      },
+      {
+        "ref": "q32-letter-index-form"
+      },
+      {
+        "ref": "q33-two-to-seven"
+      },
+      {
+        "ref": "q34-zero-times"
+      },
+      {
+        "ref": "q35-multiply-fours"
+      },
+      {
+        "ref": "q36-negative-square"
+      },
+      {
+        "ref": "q37-missing-index-both"
+      },
+      {
+        "ref": "q38-which-negative"
+      },
+      {
+        "ref": "q39-two-unknowns"
       }
     ]
   }

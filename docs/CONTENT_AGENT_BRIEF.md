@@ -71,7 +71,7 @@ Example: `content/year-8/01-integers/1-4-indices/`.
 | --- | --- | --- |
 | Year folder | `year-7` to `year-12` | publish run (other names are ignored) |
 | Unit folder | `<position>-<name>`, lower-case letters, digits, hyphens: `01-integers` | publish run |
-| Section title | made from the unit folder: `01-integers` is "Integers", position 1. Hyphens become spaces; only the first letter is capitalised; no punctuation possible | publish run |
+| Section title | made from the unit folder: `01-integers` is "Integers", position 1. Hyphens become spaces; only the first letter is capitalised; no punctuation possible (the owner accepts these limits) | publish run |
 | Lesson folder | `<unit>-<lesson>-<name>`, lower-case letters, digits, hyphens: `1-4-indices` | publish run |
 | Lesson order | folder names in numeric order (`1-10` after `1-9`) | publish run |
 | Lesson title | `lesson.title` in `pack.json`, not the folder name | schema |
@@ -195,17 +195,23 @@ Key rules:
 | Tries | unlimited | `max_attempts`: `2` |
 | Time | none | `time_limit_s`: `1800` (30 minutes) |
 | Feedback | right or wrong and the worked solution after each answer | score and which answers were wrong; solutions only after the last attempt or a full-marks attempt |
-| Questions | at least 10 (the four lessons: 12 or 13, 15 to 19 marks) | at least 10 (the four lessons: 11 or 12, 20 to 28 marks) |
-| Level mix in the four lessons | mostly `level-1`, some `level-2`, at most 3 `level-3` | about a third each of `level-1`, `level-2`, `level-3` (lesson 1.1: no `level-1`) |
+| Questions | at least 10 (the four lessons: 12 or 13, 15 to 19 marks) | at least 10, totalling exactly **30 marks** (the four lessons: 14 to 19 questions) |
+| Level mix | mostly `level-1`, some `level-2`, at most 3 `level-3` | by marks, about 9 `level-1`, 13 `level-2` and 8 `level-3` (30%, 45%, 25%); the coordinator's proposal, the owner may adjust it. Lessons 1.3 and 1.4: 9, 13, 8; lesson 1.2: 8, 12, 10; lesson 1.1: 2, 16, 12 |
 
 - Every lesson exam is 30 minutes with 2 attempts (the owner's decision). Write
   `"time_limit_s": 1800` and `"max_attempts": 2` in every exam; never rely on the default. Left
   out, the admin's default applies on the first import only (the product default is 30 minutes
   and 2 attempts since W66a, but an admin can change it). All four lessons set `1800` and `2`.
 - A lesson is complete when 90% of its video is watched and its exam is submitted once.
-- A quiz has at least 10 questions and an exam at least 10. More are welcome when the questions are
-  good and needed; there is no upper limit beyond the schema's 100. By eye: no script checks the 10.
-  The four lessons have 29 or 30 questions in their packs.
+- A quiz has at least 10 questions and an exam at least 10 (the owner's decision). More are welcome
+  when the questions are good and needed; there is no upper limit beyond the schema's 100.
+- Every lesson exam totals exactly 30 marks (the owner's decision). Reach 30 with more questions,
+  never by raising the marks of a question beyond its steps.
+- Enforced: the content check (`node tooling/content-check/check.mjs`, CI) fails a pack whose quiz
+  or exam has fewer than 10 questions or whose exam does not total 30 marks
+  (`LESSON_ASSESSMENT_MIN_QUESTIONS` and `LESSON_EXAM_MARKS` in
+  `packages/shared/src/lesson-pack/course-rules.ts`). The level mix is by eye.
+- The four lessons have 32 to 37 questions in their packs.
 
 ### Tags
 
@@ -228,7 +234,7 @@ Key rules:
 | Exams test only what the lesson teaches. No trick questions that turn on special cases the lesson does not cover. | by eye |
 | Never use the "always true, sometimes true or never true" question form: not in a quiz, an exam or the bank (the owner's decision; the last three were removed from lessons 1.2, 1.3 and 1.4). Testing a claim another way is fine ("Amira says... Which statement is correct?") | by eye |
 | Marks follow the steps: 1 for one step or a choice, 2 for two steps, 3 for a longer method (the four lessons use 1, 2 and 3) | by eye |
-| `calculator: false` unless the question needs one (all 119 questions of the four lessons are `false`) | by eye |
+| `calculator: false` unless the question needs one (all 141 questions of the four lessons are `false`) | by eye |
 
 `answer-checks.json`:
 
@@ -331,11 +337,19 @@ locked WebView on the phone and a sandboxed frame on the web, with no network.
 | The page gets this policy: `default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'`. Pictures only as `data:` URIs or inline SVG; no storage, cookies, windows or forms | `pnpm labs` (fails on any request or console error) |
 | Fonts: name `'Jost'` (titles, numbers, buttons) and `'Inter'` (text); the apps inject them. Never embed or link fonts | `pnpm labs` (checks both load) |
 | Colours: the design tokens as CSS variables: `--ink #0f2542`, `--ink-deep #0a1a30`, `--paper #f5f7fa`, `--surface #ffffff`, `--line #dce2ea`, `--muted #51607a`, `--brass #c9a35b`, `--brass-deep #8a6a24`, `--sky-deep #1c6fb7`, `--success #0e7a5b`, `--success-soft #e3f6ef`, `--danger #c23b3b`, `--danger-soft #fbeaea` | by eye (`docs/DESIGN.md`) |
-| Progress: the only message a lab sends is `window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'lab-progress', done, total }))`, guarded by `if (window.ReactNativeWebView)`. Whole numbers, `done <= total <= 500`, at most 200 characters. Anything else is dropped. Progress is kept on the phone for the session only and does not count for completion | phone's message parser, `pnpm labs` (main paths) |
+| Progress: the only message a lab sends is `window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'lab-progress', done, total }))`, guarded by `if (window.ReactNativeWebView)`. Whole numbers, `done <= total <= 500`, at most 200 characters. Anything else is dropped. Progress is kept on the phone for the session only. A lab does not count towards completing a lesson (decided; see "Labs and completion" below) | phone's message parser, `pnpm labs` (main paths) |
 | Tap targets at least 44 × 44 points | `pnpm labs` |
 | No sideways scrolling at phone (390 × 844) and tablet (820 × 1180) size, even at twice the text size | `pnpm labs` |
 | Accessibility: a label on every control (`aria-label` or a `<label>`), `aria-live` for feedback, works by touch, respects `prefers-reduced-motion`, WCAG AA contrast | `pnpm labs` (partly), by eye |
 | Same shape as the four labs: a few guided steps, then about 6 practice challenges that report progress | by eye |
+
+**Labs and completion** (decided by the coordinator, as the owner left the choice). A lab does not count
+towards completing a lesson. Completion stays the clear server-checked rule: 90% of the video
+watched and the exam submitted once. Lab progress lives only on the phone, and a completion flag
+sent by the app would be easy to fake, while completion is written only by Edge Functions. Labs are
+for exploring, and making completion depend on them would block kids on older or slower phones. A
+possible later item, not decided: record that a lab was opened, so a parent can see it, without
+changing completion.
 
 After adding or changing a lab:
 
@@ -562,7 +576,8 @@ Decided by the owner: each unit gets an end-of-unit test, built from the lessons
 - The end-of-unit test uses only spare questions, never a question already in a lesson's quiz or
   exam.
 - The format and pipeline support are being built by W66, and the Year 8 Unit 1 test is written by
-  W66d. Do not create end-of-unit tests yourself until the format is published.
+  W66d. Do not create end-of-unit tests yourself until the format is published. The test's own
+  mark total and time limit will be stated with that format.
 
 <!-- PLACEHOLDER until W66 merges --> format: see docs/LESSON_PACK.md and docs/CONTENT_PIPELINE.md, end-of-unit tests.
 
@@ -578,6 +593,7 @@ Layout
 Pack
 [ ] pack.json passes the schema; no lab_slug; calculator and tags on every question
 [ ] Quiz at least 10 questions (mostly level 1); exam at least 10 (levels 1 to 3)
+[ ] Exam totals exactly 30 marks; level mix about 9, 13, 8 marks
 [ ] No question in both quiz and exam
 [ ] Exam sets "time_limit_s": 1800 and "max_attempts": 2
 [ ] No "always, sometimes or never true" question anywhere
@@ -625,17 +641,9 @@ Done
 
 ## Open questions for the owner
 
-1. **Counts.** The coordinator's reading of your answer, for you to confirm: at least 10 questions
-   each for the quiz and the exam of every lesson. How many units per year and lessons per unit is
-   still open.
-2. **Exam marks and levels.** Exam totals run from 20 to 28 marks, and lesson 1.1's exam has no
-   level-1 question while the others have 3 or 4. Is there a target total or mix?
-3. **Section titles** come from folder names, so they cannot hold capitals after the first letter
-   or punctuation ("Fractions, decimals and percentages" is not possible). Is that acceptable?
-4. **Labs** keep progress on the phone only and do not count towards completion. Should they?
-5. **Voice licence.** ElevenLabs' pricing page lists a commercial licence as part of the Starter
+1. **Voice licence.** ElevenLabs' pricing page lists a commercial licence as part of the Starter
    plan, and your account is on Starter (checked on 14 Dec 2026 through the connector). It stays
    your responsibility to keep the account on a paid plan while recordings are made, and to check
    the licence terms again if the plan changes.
-6. **Watermark corners.** The corner zones in section 9 use an estimated username width, and the
+2. **Watermark corners.** The corner zones in section 9 use an estimated username width, and the
    faint grey name has been seen only in browser screenshots. Please confirm the look on a phone.

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
+  assessmentProblems,
   captionProblems,
   markdownProblems,
   mathStyle,
@@ -73,4 +74,33 @@ test('captions are WebVTT, in order and readable', () => {
       .length > 0,
   );
   assert.ok(captionProblems(good.replace('Next line.', 'x'.repeat(60))).length > 0);
+});
+
+test('a lesson exam totals 30 marks and the quiz and the exam hold at least 10 questions', () => {
+  const refs = Array.from({ length: 22 }, (_, i) => `q${i}`);
+  const questions = refs.map((ref, i) => ({ ref, marks: i < 10 ? 2 : 1 }));
+  const items = (list) => list.map((ref) => ({ ref }));
+  const pack = (quiz, exam) => ({
+    questions,
+    quiz: { questions: quiz },
+    exam: { questions: exam },
+  });
+  // Exam: ten 2-mark questions (20) and ten 1-mark questions (10) is 30.
+  const exam = items(refs.slice(0, 20));
+  assert.deepEqual(assessmentProblems(pack(items(refs.slice(10, 20)), exam)), []);
+  assert.ok(
+    assessmentProblems(pack(items(refs.slice(10, 19)), exam)).some((p) => /quiz has 9/.test(p)),
+  );
+  assert.ok(
+    assessmentProblems(pack(items(refs.slice(10, 20)), exam.slice(0, 19))).some((p) =>
+      /29 marks/.test(p),
+    ),
+  );
+  const override = [...exam.slice(0, 19), { ref: 'q19', marks: 2 }];
+  assert.ok(
+    assessmentProblems(pack(items(refs.slice(10, 20)), override)).some((p) => /31 marks/.test(p)),
+  );
+  assert.ok(
+    assessmentProblems({ questions, quiz: { questions: [] } }).some((p) => /exam has 0/.test(p)),
+  );
 });

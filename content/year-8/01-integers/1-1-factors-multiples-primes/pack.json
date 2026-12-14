@@ -577,6 +577,48 @@
       "marks": 1,
       "calculator": false,
       "tags": ["factors multiples primes", "prime factorisation", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-33-common-multiple",
+      "type": "mcq",
+      "stem_md": "Which of these numbers is a multiple of both $6$ and $8$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$18$"
+        },
+        {
+          "id": "b",
+          "text_md": "$32$"
+        },
+        {
+          "id": "c",
+          "text_md": "$36$"
+        },
+        {
+          "id": "d",
+          "text_md": "$48$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Test each number with both $6$ and $8$.\n\n- $18 = 6 \\times 3$, but $18 \\div 8$ is not a whole number.\n- $32 = 8 \\times 4$, but $32 \\div 6$ is not a whole number.\n- $36 = 6 \\times 6$, but $36 \\div 8$ is not a whole number.\n- $48 = 6 \\times 8$, so it is a multiple of both.\n\nThe answer is **$48$**. (The common multiples of $6$ and $8$ are the multiples of their LCM, $24$.)",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "multiples", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-34-largest-prime-factor",
+      "type": "numeric",
+      "stem_md": "Find the largest prime factor of $91$.",
+      "answer_key": {
+        "value": 13
+      },
+      "solution_md": "$91$ is odd, its digits add up to $10$ and it does not end in $0$ or $5$, so $2$, $3$ and $5$ do not divide it.\n\nTry $7$: $91 = 7 \\times 13$, and both $7$ and $13$ are prime.\n\nSo $91$ is not prime, and its largest prime factor is **$13$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "primes", "prime factorisation", "fluency", "level-1"]
     }
   ],
   "quiz": {
@@ -660,6 +702,12 @@
       },
       {
         "ref": "fmp-28-odd-number-factors"
+      },
+      {
+        "ref": "fmp-33-common-multiple"
+      },
+      {
+        "ref": "fmp-34-largest-prime-factor"
       }
     ]
   }

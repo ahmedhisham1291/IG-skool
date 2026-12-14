@@ -42,6 +42,7 @@ export {
   rewritePackPictures,
 } from './pictures.ts';
 export type { PackPictureIssue, PackPictureLinks } from './pictures.ts';
+export { LESSON_ASSESSMENT_MIN_QUESTIONS, LESSON_EXAM_MARKS } from './course-rules.ts';
 export { answerChecksSchema, checkPackKeys, keyedNumberText } from './key-check.ts';
 export type { AnswerChecks } from './key-check.ts';
 export { matchPackPictures, PACK_FILES_MAX } from './pack-files.ts';

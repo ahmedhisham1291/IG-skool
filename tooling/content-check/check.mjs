@@ -25,6 +25,10 @@ import {
   rewritePackPictures,
   packPictureLinks,
 } from '../../packages/shared/src/lesson-pack/pictures.ts';
+import {
+  LESSON_ASSESSMENT_MIN_QUESTIONS,
+  LESSON_EXAM_MARKS,
+} from '../../packages/shared/src/lesson-pack/course-rules.ts';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const katex = createRequire(join(ROOT, 'apps/mobile/package.json'))('katex');
@@ -189,6 +193,30 @@ export function packTexts(pack) {
   return { plain, md };
 }
 
+/**
+ * The owner's size rules for a lesson under content/: a quiz and an exam each with at least
+ * LESSON_ASSESSMENT_MIN_QUESTIONS questions, and an exam of exactly LESSON_EXAM_MARKS marks (an
+ * item's own `marks`, else its question's, else 1).
+ */
+export function assessmentProblems(pack) {
+  const problems = [];
+  const marksOf = new Map((pack.questions ?? []).map((q) => [q.ref, q.marks ?? 1]));
+  for (const kind of ['quiz', 'exam']) {
+    const count = pack[kind]?.questions?.length ?? 0;
+    if (count < LESSON_ASSESSMENT_MIN_QUESTIONS)
+      problems.push(
+        `the ${kind} has ${count} questions; a lesson needs at least ${LESSON_ASSESSMENT_MIN_QUESTIONS}`,
+      );
+  }
+  const total = (pack.exam?.questions ?? []).reduce(
+    (sum, item) => sum + (item.marks ?? marksOf.get(item.ref) ?? 1),
+    0,
+  );
+  if (pack.exam && total !== LESSON_EXAM_MARKS)
+    problems.push(`the exam totals ${total} marks; a lesson exam totals ${LESSON_EXAM_MARKS}`);
+  return problems;
+}
+
 /** Most characters a second a caption may ask a student to read. */
 export const MAX_CAPTION_CPS = 20;
 
@@ -253,6 +281,7 @@ function main() {
   for (const file of contentFiles(join(ROOT, 'content'), 'pack.json')) {
     const where = relative(ROOT, file);
     const pack = JSON.parse(readFileSync(file, 'utf8'));
+    for (const p of assessmentProblems(pack)) failures.push(`${where}: ${p}`);
     const { plain, md } = packTexts(pack);
     for (const [field, text] of plain) {
       texts += 1;
