@@ -200,8 +200,8 @@ Key rules:
 
 - Every lesson exam is 30 minutes with 2 attempts (the owner's decision). Write
   `"time_limit_s": 1800` and `"max_attempts": 2` in every exam; never rely on the default. Left
-  out, the admin's default applies on the first import only, and the product default is still
-  20 minutes until W66 changes it to 30. All four lessons set `1800` and `2`.
+  out, the admin's default applies on the first import only (the product default is 30 minutes
+  and 2 attempts since W66a, but an admin can change it). All four lessons set `1800` and `2`.
 - A lesson is complete when 90% of its video is watched and its exam is submitted once.
 - A quiz has at least 10 questions and an exam at least 10. More are welcome when the questions are
   good and needed; there is no upper limit beyond the schema's 100. By eye: no script checks the 10.
