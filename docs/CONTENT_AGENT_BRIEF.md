@@ -91,9 +91,11 @@ lab registries `packages/shared/src/labs/slugs.generated.ts`,
   `subjects`: slug `mathematics` for Year 7, `mathematics-year-<n>` for Years 8 to 12).
 - **New section**: add a unit folder, such as `content/year-8/02-fractions/`.
 - **New year's course**: add `content/year-<n>/`. The subject is made on the first publish.
-- **New subject in a year** (for example a bridging course in Year 9 next to the Year 9 course):
-  not possible with folders today; the publish tool maps one subject to each year. Ask the owner
-  (see "Open questions").
+- **Year 9 holds two courses** (the owner's decision): its own Year 9 course and a bridging course
+  to Year 10. Today the publish tool makes one subject per year, so write only the Year 9 course
+  under `content/year-9/` for now. Content for a second subject in a year waits until W66 adds
+  more than one subject per year.
+  <!-- PLACEHOLDER until W66 merges --> layout: see docs/CONTENT_PIPELINE.md, more than one subject per year.
 
 README: one paragraph saying what the lesson holds (number of questions, quiz and exam sizes,
 time limit, diagrams, lab steps, video length), then "Sources and licences": fonts Jost and Inter
@@ -133,7 +135,7 @@ A question:
 | `tags` | text list | up to 12, each 1 to 40: lower-case letters, digits, spaces, hyphens |
 
 - A question is in the quiz or the exam, never both: the quiz shows solutions. A question in
-  neither stays in the bank only (the four lessons have 6 to 8 such questions). Enforced: schema
+  neither stays in the bank only (the four lessons have 5 to 7 such questions; see open question 3). Enforced: schema
   and database.
 - `marks` on a quiz or exam item overrides the question's own `marks` there.
 - Titles: `"<Lesson title>: practice"` and `"<Lesson title>: exam"` (the four lessons).
@@ -190,17 +192,20 @@ Key rules:
 | | Quiz | Exam |
 | --- | --- | --- |
 | Purpose | practice | the lesson's grade (best exam percentage) |
-| Tries | unlimited | `max_attempts`, default 2 |
-| Time | none | `time_limit_s`, default 1 200 (20 minutes) |
+| Tries | unlimited | `max_attempts`: `2` |
+| Time | none | `time_limit_s`: `1800` (30 minutes) |
 | Feedback | right or wrong and the worked solution after each answer | score and which answers were wrong; solutions only after the last attempt or a full-marks attempt |
-| Questions in the four lessons | 12 or 13 (15 to 21 marks) | 11 or 12 (20 to 28 marks) |
+| Questions | at least 10 (the four lessons: 12 or 13, 15 to 19 marks) | at least 10 (the four lessons: 11 or 12, 20 to 28 marks) |
 | Level mix in the four lessons | mostly `level-1`, some `level-2`, at most 3 `level-3` | about a third each of `level-1`, `level-2`, `level-3` (lesson 1.1: no `level-1`) |
 
-- Set `time_limit_s` and `max_attempts` in every exam. Left out, the admin's default applies on the
-  first import, and a later change of the default is not applied to it. Lessons 1.2 to 1.4 use
-  `1200` and `2`; lesson 1.1 uses `1800` (the owner's choice).
+- Every lesson exam is 30 minutes with 2 attempts (the owner's decision). Write
+  `"time_limit_s": 1800` and `"max_attempts": 2` in every exam; never rely on the default. Left
+  out, the admin's default applies on the first import only, and the product default is still
+  20 minutes until W66 changes it to 30. All four lessons set `1800` and `2`.
 - A lesson is complete when 90% of its video is watched and its exam is submitted once.
-- A pack has about 30 questions (the four lessons: 30 or 31). No schema rule sets these counts.
+- A quiz has at least 10 questions and an exam at least 10. More are welcome when the questions are
+  good and needed; there is no upper limit beyond the schema's 100. By eye: no script checks the 10.
+  The four lessons have 29 or 30 questions in their packs.
 
 ### Tags
 
@@ -220,9 +225,10 @@ Key rules:
 | Plausible distractors: each one a real mistake (sign error, added instead of multiplied, half an answer) | by eye |
 | No give-away: the stem or options must not reveal the answer (a lone option in the right form, an option that repeats the stem's working, a hint word in the stem). 17 such questions were found in the first lessons and rewritten | by eye |
 | A worked solution for every question: the method, each step, the answer, and why the common wrong answer is wrong | by eye |
-| Exams test only what the lesson teaches. No trick questions that turn on special cases the lesson does not cover. The owner removed an "always, sometimes or never true" question about $a^m \times a^n = a^{mn}$ from an exam. Such questions go in the quiz, if anywhere: the quiz gives unlimited tries and a worked solution. Lesson 1.4's quiz keeps one (`q17-negative-always`) under the owner's decision so far, until he answers open question 5 | by eye |
+| Exams test only what the lesson teaches. No trick questions that turn on special cases the lesson does not cover. | by eye |
+| Never use the "always true, sometimes true or never true" question form: not in a quiz, an exam or the bank (the owner's decision; the last three were removed from lessons 1.2, 1.3 and 1.4). Testing a claim another way is fine ("Amira says... Which statement is correct?") | by eye |
 | Marks follow the steps: 1 for one step or a choice, 2 for two steps, 3 for a longer method (the four lessons use 1, 2 and 3) | by eye |
-| `calculator: false` unless the question needs one (all 122 questions of the four lessons are `false`) | by eye |
+| `calculator: false` unless the question needs one (all 119 questions of the four lessons are `false`) | by eye |
 
 `answer-checks.json`:
 
@@ -546,6 +552,13 @@ Never:
 - write content into the database or the web panel; start the production workflow;
 - edit `docs/STATUS.md`.
 
+## End-of-unit tests
+
+Decided: each unit gets an end-of-unit test (the owner's decision). The format and the pipeline
+support are being built by W66. Do not create end-of-unit tests until that format is published.
+
+<!-- PLACEHOLDER until W66 merges --> format: see docs/LESSON_PACK.md and docs/CONTENT_PIPELINE.md, end-of-unit tests.
+
 ## 13. Checklist per lesson
 
 ```
@@ -557,9 +570,10 @@ Layout
 
 Pack
 [ ] pack.json passes the schema; no lab_slug; calculator and tags on every question
-[ ] About 30 questions; quiz about 12 (mostly level 1); exam about 11 to 12 (levels 1 to 3)
+[ ] Quiz at least 10 questions (mostly level 1); exam at least 10 (levels 1 to 3)
 [ ] No question in both quiz and exam
-[ ] Exam sets time_limit_s and max_attempts
+[ ] Exam sets "time_limit_s": 1800 and "max_attempts": 2
+[ ] No "always, sometimes or never true" question anywhere
 [ ] Every key solved by hand; answer-checks.json has likely right forms and mistakes
 [ ] Key check passes
 [ ] Worked solution on every question
@@ -603,28 +617,22 @@ Done
 
 ## Open questions for the owner
 
-1. **What does Year 9 hold?** The Year 9 course, a bridging course to Year 10, or both? Two
-   subjects in one year need a change to the publishing tool (it makes one subject per year).
-2. **Target counts.** How many units per year, lessons per unit, and questions per lesson, quiz and
-   exam? The four lessons have 30 to 31 questions, quizzes of 12 to 13 and exams of 11 to 12, but no
-   rule sets this.
-3. **Exam time.** Lesson 1.1's exam is 30 minutes (your choice); lessons 1.2 to 1.4 are 20 minutes.
-   Should every exam be 20 minutes, 30, or set by length?
-4. **Exam marks and levels.** Exam totals run from 20 to 28 marks, and lesson 1.1's exam has no
+1. **Counts.** The coordinator's reading of your answer, for you to confirm: at least 10 questions
+   each for the quiz and the exam of every lesson. How many units per year and lessons per unit is
+   still open.
+2. **Exam marks and levels.** Exam totals run from 20 to 28 marks, and lesson 1.1's exam has no
    level-1 question while the others have 3 or 4. Is there a target total or mix?
-5. **"Always, sometimes or never" questions.** You removed one from an exam. Lesson 1.4's quiz
-   still has one (`q17-negative-always`); it stays there for now under your decision so far.
-   Keep such questions in quizzes, or drop them?
-6. **Bank-only questions.** Each lesson has 6 to 8 questions in neither the quiz nor the exam.
-   Are they wanted (for teachers, for later tests), or should each pack hold only what is used?
-7. **Unit tests.** Exams can belong to a section as well as a lesson, but the pipeline makes only
-   lesson exams. Do you want end-of-unit tests?
-8. **Section titles** come from folder names, so they cannot hold capitals after the first letter
+3. **Spare questions.** You asked for more details. Each pack holds questions that are in neither
+   the quiz nor the exam: 6, 5, 7 and 6 in lessons 1.1 to 1.4 (24 in all; 26 before the "always,
+   sometimes or never" questions were removed). Kids never see them. They are stored in the
+   question bank, where staff can see them in the web panel. One proposed use is the end-of-unit
+   test. Keep them, use them in unit tests, or leave them out of future packs?
+4. **Section titles** come from folder names, so they cannot hold capitals after the first letter
    or punctuation ("Fractions, decimals and percentages" is not possible). Is that acceptable?
-9. **Labs** keep progress on the phone only and do not count towards completion. Should they?
-10. **Voice licence.** ElevenLabs' pricing page lists a commercial licence as part of the Starter
-    plan, and your account is on Starter (checked on 14 Dec 2026 through the connector). It stays
-    your responsibility to keep the account on a paid plan while recordings are made, and to check
-    the licence terms again if the plan changes.
-11. **Watermark corners.** The corner zones in section 9 use an estimated username width, and the
-    faint grey name has been seen only in browser screenshots. Please confirm the look on a phone.
+5. **Labs** keep progress on the phone only and do not count towards completion. Should they?
+6. **Voice licence.** ElevenLabs' pricing page lists a commercial licence as part of the Starter
+   plan, and your account is on Starter (checked on 14 Dec 2026 through the connector). It stays
+   your responsibility to keep the account on a paid plan while recordings are made, and to check
+   the licence terms again if the plan changes.
+7. **Watermark corners.** The corner zones in section 9 use an estimated username width, and the
+   faint grey name has been seen only in browser screenshots. Please confirm the look on a phone.

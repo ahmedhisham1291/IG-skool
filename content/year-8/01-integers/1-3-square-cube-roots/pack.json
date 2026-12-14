@@ -515,36 +515,6 @@
       "tags": ["roots", "cubes", "real life", "level-3"]
     },
     {
-      "ref": "always-bigger",
-      "type": "mcq",
-      "stem_md": "Is this always true? *The square of a whole number is bigger than the number.*",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Yes, for every whole number."
-        },
-        {
-          "id": "b",
-          "text_md": "No: $1^2 = 1$, which is not bigger than $1$."
-        },
-        {
-          "id": "c",
-          "text_md": "No, it is only false for negative numbers."
-        },
-        {
-          "id": "d",
-          "text_md": "Yes, because squaring always makes a number bigger."
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "One counterexample is enough: $1^2 = 1$ and $0^2 = 0$ are not bigger than the number. (For negative integers it is true, because the square is positive.)",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["squares", "level-3", "always true"]
-    },
-    {
       "ref": "multi-step-roots",
       "type": "numeric",
       "stem_md": "Work out $\\sqrt{6^2 + 8^2} - \\sqrt[3]{-27}$.",
@@ -600,7 +570,7 @@
   },
   "exam": {
     "title": "Square roots and cube roots: exam",
-    "time_limit_s": 1200,
+    "time_limit_s": 1800,
     "max_attempts": 2,
     "questions": [
       {
