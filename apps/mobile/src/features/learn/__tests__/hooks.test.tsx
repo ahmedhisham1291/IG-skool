@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import { AppState } from 'react-native';
+import { useSessionStore } from '@/lib/session';
 import { useHeartbeat, type HeartbeatPlayer } from '../hooks/useHeartbeat';
 import { usePlayback } from '../hooks/usePlayback';
 import { HEARTBEAT_MS } from '../model/watch';
@@ -68,7 +69,11 @@ function answer(body: SaveProgressRequest) {
 }
 
 describe('useHeartbeat', () => {
-  beforeEach(() => jest.useFakeTimers());
+  beforeEach(() => {
+    jest.useFakeTimers();
+    // The heartbeat sends only while the kid it saves for is the one signed in (docs/adr/0071).
+    useSessionStore.getState().set({ userId: 'kid-under-test' });
+  });
   afterEach(() => jest.useRealTimers());
 
   async function start(player: FakePlayer, save: jest.Mock) {

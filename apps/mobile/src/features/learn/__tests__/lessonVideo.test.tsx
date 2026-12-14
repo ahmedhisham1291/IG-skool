@@ -1,6 +1,7 @@
 import { AppError, type PlaybackTokenResponse } from '@ig-skool/shared';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, render, screen } from '@testing-library/react-native';
+import { useSessionStore } from '@/lib/session';
 import { LessonVideo } from '../components/LessonVideo';
 import { TOKEN_REFRESH_MARGIN_MS } from '../model/playback';
 import { sampleLesson } from '../model/samples';
@@ -52,6 +53,8 @@ describe('LessonVideo', () => {
   beforeEach(() => {
     jest.useFakeTimers({ now: Date.parse('2026-12-07T10:00:00Z') });
     mockFocused = true;
+    // The heartbeat sends only while the kid it saves for is the one signed in (docs/adr/0071).
+    useSessionStore.getState().set({ userId: 'kid-under-test' });
     mockFetchPlayback.mockReset();
     mockSaveProgress.mockReset();
     mockSaveProgress.mockResolvedValue({
