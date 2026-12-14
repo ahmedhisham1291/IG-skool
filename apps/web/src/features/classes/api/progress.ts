@@ -12,6 +12,7 @@ import {
   unitTestProgressRow,
   attemptHistoryRow,
   attemptReviewResponse,
+  classKidLessonsRow,
   kidSummaryRow,
   lessonProgressRow,
   toAppError,
@@ -37,7 +38,8 @@ import { staffClient, type StaffClient } from '@/lib/data/staff-client';
 import { TEACHING_ROLES } from './roles';
 
 const uuid = z.uuid();
-const HISTORY_LIMIT = 100;
+/** PostgREST's answer for a function the server does not have (yet). */
+const MISSING_FUNCTION = 'PGRST202';
 
 type DbError = { code?: string | undefined };
 
@@ -129,6 +131,32 @@ export async function listTeacherClasses(): Promise<TeacherClassCard[]> {
   );
 }
 
+/**
+ * Every kid-and-lesson row of the class; null when the caller may not read it. The function
+ * answers one row per kid with that kid's lessons, so the class is computed once and arrives in
+ * one request up to 1,000 kids (docs/adr/0076); readAllRows still counts, so a cut list fails.
+ */
+async function classLessonRows(supabase: ServerSupabase, classId: string) {
+  const byKid = await readAllRows('classes.grid', (from, to) =>
+    supabase
+      .rpc(PROGRESS_RPC.classLessonsByKid, { p_class: classId }, { count: 'exact' })
+      .order('kid_id')
+      .range(from, to),
+  );
+  if (byKid.error?.code === MISSING_FUNCTION) {
+    // A server without migration 20261214210100: one row per kid and lesson, in pages.
+    const rows = await readAllRows('classes.grid', (from, to) =>
+      supabase
+        .rpc(PROGRESS_RPC.classLessons, { p_class: classId }, { count: 'exact' })
+        .order('kid_id')
+        .order('lesson_id')
+        .range(from, to),
+    );
+    return rowsOf('classes.grid', lessonProgressRow, rows);
+  }
+  return rowsOf('classes.grid', classKidLessonsRow, byKid)?.flatMap((kid) => kid.lessons) ?? null;
+}
+
 /** A class's kids and their progress in every live lesson; null when it is not the caller's. */
 export async function getClassProgress(classId: string): Promise<ClassProgress | null> {
   if (!uuid.safeParse(classId).success) return null;
@@ -136,20 +164,12 @@ export async function getClassProgress(classId: string): Promise<ClassProgress |
   const info = await classInfo(client, classId);
   if (!info) return null;
   const { supabase } = client;
-  const [sections, summary, lessons] = await Promise.all([
+  const [sections, summary, lessonRows] = await Promise.all([
     sectionsOf(supabase, info.subjectId),
     summaryOf(supabase, classId),
-    // One row per kid and live lesson: 40 kids and 100 lessons are 4,000 rows, so in pages.
-    readAllRows('classes.grid', (from, to) =>
-      supabase
-        .rpc(PROGRESS_RPC.classLessons, { p_class: classId }, { count: 'exact' })
-        .order('kid_id')
-        .order('lesson_id')
-        .range(from, to),
-    ),
+    classLessonRows(supabase, classId),
   ]);
   const summaryRows = rowsOf('classes.summary', kidSummaryRow, summary);
-  const lessonRows = rowsOf('classes.grid', lessonProgressRow, lessons);
   if (!summaryRows || !lessonRows) return null;
   if (!isCompleteGrid(summaryRows, lessonRows)) {
     logger.error('The class grid came back incomplete', {
@@ -174,7 +194,17 @@ export async function getKidDetail(classId: string, kidId: string): Promise<KidD
     sectionsOf(supabase, info.subjectId),
     summaryOf(supabase, classId),
     supabase.rpc(PROGRESS_RPC.kidLessons, { p_kid: kidId, p_subject: info.subjectId }),
-    supabase.rpc(PROGRESS_RPC.kidAttempts, { p_kid: kidId, p_limit: HISTORY_LIMIT }),
+    // Every attempt of the kid in the class's subject, filtered in the query (docs/adr/0076).
+    readAllRows('classes.kid_attempts', (from, to) =>
+      supabase
+        .from('v_attempt_history')
+        .select('*', { count: 'exact' })
+        .eq('kid_id', kidId)
+        .eq('subject_id', info.subjectId)
+        .order('started_at', { ascending: false })
+        .order('attempt_id')
+        .range(from, to),
+    ),
     supabase.rpc(PROGRESS_RPC.kidUnitTests, { p_kid: kidId, p_subject: info.subjectId }),
   ]);
   const summaryRows = rowsOf('classes.summary', kidSummaryRow, summary);
@@ -189,8 +219,7 @@ export async function getKidDetail(classId: string, kidId: string): Promise<KidD
     sections,
     lessons: lessonRows,
     unitTests: unitTestRows,
-    // Only this class's subject: the teacher sees what they teach.
-    attempts: attemptRows.filter((row) => row.subject_id === info.subjectId),
+    attempts: attemptRows,
   };
 }
 
