@@ -16,8 +16,10 @@ environment" deployed all functions, by hand; "Publish lessons" deployed three.
 - **Test follows main by itself.** "Deploy test server" applies pending migrations, then deploys
   every function, after each merge that changes `supabase/`, `packages/shared/` or the deploy
   tooling. Deploy-only (no seed, settings, secrets or admin), one run at a time, refuses
-  production (0060). "Publish lessons" keeps its own idempotent migration and three-function
-  deploy so a publish run never waits on another workflow.
+  production (0060). "Publish lessons" no longer deploys on its own account (changed by 0075,
+  which replaced "keeps its own idempotent migration and three-function deploy"): a publish run first
+  checks the server; production refuses a server behind the commit, and test deploys its three
+  functions only as a fallback when the server runs nothing newer than this commit.
 - **Production stays by hand** ("Production environment"), run before a production app release
   when server code changed.
 - **Release order.** Functions keep refusing unknown fields (a security rule). Instead an app
@@ -30,8 +32,13 @@ environment" deployed all functions, by hand; "Publish lessons" deployed three.
 ## Consequences
 
 - No server secret or function change is needed to know what a server runs, and nothing reads
-  the project from the app workflows. A deploy made outside these workflows is not seen; there is
-  no such route.
+  the project from the app workflows. A deploy made outside these workflows is not seen. Since
+  0075 the only other route is the test publish fallback above, which never puts older code over
+  newer; only runs whose deploy step ran count, and a deploy refuses a commit that lacks server
+  code the server already runs, so a re-run of an old run cannot put old code back.
+- The production web panel is not part of this order: Vercel deploys it on every merge to `main`
+  while the production server waits for "Production environment" (docs/PRODUCTION_ENVIRONMENT.md,
+  "Run it again").
 - A change of `packages/shared/src` that is app-only still waits for the test deploy (about two
   minutes) and needs a production deploy before a production release: cheap and on the safe side.
 - A server change that removes or renames a field the app sends must wait until no phone runs

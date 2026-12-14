@@ -26,11 +26,15 @@ A server change that removes or renames something the app sends waits until ever
 app that no longer sends it.
 
 **Server check.** "App update" and "App build" check this before they send anything
-(`scripts/app-update/server-check.mjs`, docs/adr/0068): the server's commit is the head of the
-latest successful run of "Deploy test server" (or "Test environment") for test, and of
-"Production environment" for production. If server files (`supabase/functions/`,
+(`scripts/app-update/server-check.mjs`, docs/adr/0068, 0075): the server's commit is the head of
+the latest successful run of "Deploy test server" (or "Test environment") for test, and of
+"Production environment" for production, counting only runs whose deploy step ran (a green run
+without the access token deployed nothing). The server holds a commit's server code when the
+newest commit that touched each server path is in the deployed commit's history (no file lists,
+so any number of lesson merges in between is fine). If server files (`supabase/functions/`,
 `supabase/migrations/`, `packages/shared/src/`) changed after it, the run stops with what to run.
-A test run waits up to 15 minutes for the deploy the same merge started.
+A test run waits, up to 15 minutes, only while a "Deploy test server" run is queued or in progress.
+When GitHub cannot be read the run stops and says so: start it again.
 
 ## What the workflows do
 

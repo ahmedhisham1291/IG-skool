@@ -223,4 +223,19 @@ deploys to it automatically (the test project follows `main` through "Deploy tes
 after new work lands on `main` (new migrations or functions), or after you add a key. When server
 code changed (`supabase/`, `packages/shared/`), run it **before** a production "App update" or
 "App build": the server goes first, then the app (docs/APP_UPDATES.md, "Release order"). It keeps the generated secrets, the admin and every setting an admin changed in the
-panel (`free_period`, feature switches). Run "Publish lessons to production" when lessons changed.
+panel (`free_period`, feature switches). Run "Publish lessons to production" when lessons changed;
+it refuses while the production server is behind the lessons' commit and says to run "Production
+environment" first.
+
+Always start a **new** run (Run workflow, branch `main`), never "Re-run" an old one: a re-run uses
+the old run's commit, and the script refuses it when the server already runs newer server code
+(docs/adr/0075).
+
+**The web panel goes first by itself.** Vercel deploys the production panel
+(https://ig-skool.vercel.app) on every merge to `main` (`apps/web/vercel.json`), but the production
+server moves only when you run "Production environment". So after a merge that changes `supabase/`
+or `packages/shared/`, the panel already runs the new code while the server does not, and the
+panel pages that need the new database functions or tables fail (saving a quiz, for example) until
+you run it. This happened on the test site on 14 December (#85, #86, #87). What to do: after such
+a merge, run "Production environment" (branch `main`) right away; the panel pages work again when
+it is green.

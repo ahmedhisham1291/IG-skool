@@ -15,10 +15,15 @@ Writing lessons? Start with docs/CONTENT_AGENT_BRIEF.md: every rule for content 
 A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the publishing tool starts
 "Publish lessons" (`.github/workflows/publish-lessons.yml`). It runs on `main` only.
 
-1. **Open.** `scripts/content/publish-run.sh open` applies any new migration, deploys the
-   `content-publish`, `mux-upload-url` and `mux-webhook` functions, makes a random key for this run and stores only
-   its SHA-256 in `content_publish_tokens` (valid 150 minutes). Only this step sees
-   `SUPABASE_ACCESS_TOKEN`.
+1. **Open.** `scripts/content/publish-run.sh open` first checks that the test server already runs
+   the server code of this commit (docs/adr/0075): server code reaches it through "Deploy test
+   server", and while a run of it is queued or in progress (a merge that changed lessons and
+   server code) this run waits for it, up to 15 minutes. Only when the server is still behind and
+   runs nothing newer than this commit (an empty project, a failed server deploy) does it apply
+   the migrations and deploy `content-publish`, `mux-upload-url` and `mux-webhook` itself;
+   otherwise it deploys nothing, leaves a notice (a warning when GitHub could not be read) and
+   goes on. Then it makes a random key for this run and stores only its SHA-256 in
+   `content_publish_tokens` (valid 150 minutes). Only this step sees `SUPABASE_ACCESS_TOKEN`.
 2. **Check.** The repository's own checks run first (`tooling/labs/labs.mjs --check`,
    `tooling/diagrams/diagrams.mjs --check`; more can be listed in
    `tooling/content-publish/config.json`), then every pack is read by the same schema as the panel.
@@ -159,7 +164,7 @@ kid has attempts on it; a draft lesson has none). Then run "Publish lessons" aga
 
 | Name | Where | What it is for |
 | --- | --- | --- |
-| `SUPABASE_ACCESS_TOKEN` | GitHub repository secret (exists) | Opening and closing a run: migrations, function deploy, the run key. |
+| `SUPABASE_ACCESS_TOKEN` | GitHub repository secret (exists) | Opening and closing a run: the run key, and the fallback migrations and function deploy. |
 | `ELEVENLABS_API_KEY` | GitHub repository secret | The narration. Missing: videos without a voice. |
 | `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET` | Supabase project, Edge Functions, Secrets (not GitHub) | Upload, webhook and playback. Missing: no video step; lessons wait as drafts. |
 | `PUBLISH_WITHOUT_VIDEO` | GitHub repository **variable** (optional) | `true` publishes lessons while Mux is not set up. Default: they wait. |
@@ -222,6 +227,11 @@ cache. Differences:
   then copied). Untick `copy_narration` to skip the copy.
 - It never publishes without a ready video (`PUBLISH_WITHOUT_VIDEO` is ignored), and it opens only
   a project that the "Production environment" workflow has marked as production.
+- It deploys no server code. It refuses, before changing anything, when the production server does
+  not yet run the server code of the commit being published (the newest successful "Production
+  environment" run lacks a server change of that commit): run **"Production environment"**
+  (branch `main`, confirm `production`), wait until it is green, then run this workflow again.
+  When GitHub could not be read it refuses too, and says so: start the run again.
 - Merges never start it: run it after lessons change.
 
 The production Mux keys go into the GitHub environment `production` and reach the project through

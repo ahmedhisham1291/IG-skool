@@ -50,9 +50,12 @@ jobs:
         if: steps.gate.outputs.on == 'true'
         with:
           version: 3.5.0
+      # scripts/app-update/server-check.mjs counts a run as a deploy only when this step, by this
+      # name, succeeded. The script refuses to put older server code back (adr 0075).
       - name: Migrations, then every Edge Function
         if: steps.gate.outputs.on == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
           PROJECT_REF: ${{ vars.SUPABASE_TEST_PROJECT_REF }}

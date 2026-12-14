@@ -76,9 +76,12 @@ runs:
         TEST_ACCESS_TOKEN: ${{ inputs.copy-narration-token }}
         TEST_PROJECT_REF: ${{ inputs.test-project-ref }}
       run: bash scripts/content/copy-narration.sh
-    - name: Open the run (migrations, functions, a run key)
+    # The server check of docs/adr/0075: production refuses a server behind this commit; test
+    # deploys server code only when its own deploy has not and the server runs nothing newer.
+    - name: Open the run (server check, a run key)
       shell: bash
       env:
+        GH_TOKEN: ${{ github.token }}
         PUBLISH_ENV: ${{ inputs.publish-env }}
         SUPABASE_ACCESS_TOKEN: ${{ inputs.access-token }}
         SUPABASE_DB_PASSWORD: ${{ inputs.db-password }}

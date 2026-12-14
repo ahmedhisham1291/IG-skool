@@ -46,9 +46,19 @@ check 'authenticator key made on the runner' ok 'dry-run body: \["SECOND_STEP_KE
 check 'service keys passed on, Sentry marked production' ok '"SENTRY_ENVIRONMENT","MUX_UPLOAD_CORS_ORIGIN","RESEND_API_KEY","EMAIL_FROM","TURNSTILE_SECRET_KEY"' -- "${all[@]}"
 check 'the local mock code removed' ok 'removed WHATSAPP_MOCK_CODE' -- "${all[@]}"
 check 'missing services reported' ok 'Video \(the five MUX_\*\)' -- "${all[@]}"
+# A re-run of an old run, or a run of a commit main has moved past in server code, changes nothing.
+check 'checks the deployed server code' ok 'dry-run: server-check deployable production' -- "${all[@]}"
+check 'refuses when the server runs newer server code' fails 'already runs newer server code.*Production environment' -- "${all[@]}" DRY_SERVER_STATE=superseded
+check 'refuses when GitHub cannot be read' fails 'GitHub could not be read.*Start the run again' -- "${all[@]}" DRY_SERVER_STATE=unreadable
 check 'without Resend, email sign-up reported off' ok 'parents cannot confirm an email sign-up' -- CONFIRM=production "$panel"
 
 out=$(env -u GITHUB_ACTIONS DRY_RUN=1 "${all[@]}" bash "$script" 2>&1)
+if grep -zqE 'dry-run: server-check deployable production.*dry-run: supabase db push' <<<"$out"; then
+  echo "ok - checks the server code before the migrations"
+else
+  echo "not ok - checks the server code before the migrations"
+  failures=$((failures + 1))
+fi
 if grep -qE 'seed|content\.|-- Content|demo' <<<"$out"; then
   echo "not ok - loads no demo content"
   failures=$((failures + 1))

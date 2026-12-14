@@ -7,7 +7,7 @@
 #   REF_VARIABLE  the GitHub variable that may name the project, like SUPABASE_TEST_PROJECT_REF
 #   TOKEN_SECRET  the GitHub secret that holds the access token, like SUPABASE_ACCESS_TOKEN
 # and gets: fail, step, mask, run, api, sql, find_project (REF, URL), environment_mark,
-# push_schema, generated_secrets, set_templates (TEMPLATES), service_key, make_admin.
+# refuse_older_server_code, push_schema, generated_secrets, set_templates (TEMPLATES), service_key, make_admin.
 # shellcheck shell=bash
 
 API=https://api.supabase.com/v1
@@ -128,6 +128,32 @@ find_project() {
 environment_mark() {
   sql "select coalesce((select value #>> '{}' from public.app_settings where key = 'deployment.environment'), 'none') as n" |
     jq -r '.[0].n // "none" | tostring'
+}
+
+# A deploy never puts older server code back (docs/adr/0075): it is refused when the server's
+# last real deploy already holds server code that this commit (DEPLOY_COMMIT) lacks, as after a
+# re-run of an old run. A commit older than main's head but newer than what is deployed goes on.
+# SERVER_TARGET is test or production, WORKFLOW the workflow to run instead. When GitHub cannot be
+# read, test warns and deploys; production (a run by hand, with someone to start it again)
+# refuses. DRY_SERVER_STATE=superseded|unreadable stands in for GitHub in the dry run (tests).
+refuse_older_server_code() {
+  step older 'GitHub could not be read. Run the workflow again in a few minutes.'
+  local commit="${DEPLOY_COMMIT:-$(git rev-parse HEAD)}" code=0
+  if [ -n "$DRY_RUN" ]; then
+    echo "dry-run: server-check deployable $SERVER_TARGET $commit"
+    case "${DRY_SERVER_STATE:-}" in superseded) code=1 ;; unreadable) code=2 ;; esac
+  else
+    HEAD_SHA="$commit" REPORT=quiet node scripts/app-update/server-check.mjs deployable "$SERVER_TARGET" || code=$?
+  fi
+  case "$code:$SERVER_TARGET" in
+    0:*) ;;
+    1:*) fail "The $SERVER_TARGET server already runs newer server code than commit ${commit:0:7}, so nothing was changed (a re-run of an old run does this). To update the server, start a new run: Actions, \"$WORKFLOW\", Run workflow, branch main." ;;
+    *:test)
+      local text='GitHub could not be read, so this deploy could not check that the server runs nothing newer; it deploys anyway.'
+      if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::warning title=$TITLE ($STEP)::$text"; else echo "$LOG.warning $STEP: $text"; fi
+      ;;
+    *) fail 'GitHub could not be read, so nothing was changed. Start the run again in a few minutes.' ;;
+  esac
 }
 
 push_schema() {
