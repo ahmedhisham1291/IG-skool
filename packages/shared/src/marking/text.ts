@@ -121,6 +121,8 @@ const MAX_UNIT_TEXT = 40;
 /**
  * Splits a unit from the end of an answer when the unit is one of `units`.
  * Returns the remaining text and the normalised unit, or `unit: null` when no listed unit ends the text.
+ * The unit text must have balanced brackets, so the bracket that closes the answer is never cut
+ * off with it: `2(x+4) cm` gives `2(x+4)` and `cm`, not `2(x+4` (W91).
  */
 export function splitTrailingUnit(
   text: string,
@@ -130,11 +132,23 @@ export function splitTrailingUnit(
   const trimmed = text.trim();
   for (let start = Math.max(1, trimmed.length - MAX_UNIT_TEXT); start < trimmed.length; start++) {
     const candidate = normaliseUnit(trimmed.slice(start));
-    if (candidate !== '' && wanted.has(candidate)) {
+    if (candidate !== '' && wanted.has(candidate) && bracketsBalance(trimmed.slice(start))) {
       return { rest: trimmed.slice(0, start).trim(), unit: candidate };
     }
   }
   return { rest: trimmed, unit: null };
+}
+
+const CLOSING: Record<string, string> = { ')': '(', ']': '[', '}': '{' };
+
+/** True when every bracket in the text is closed by its own kind, in order. */
+function bracketsBalance(text: string): boolean {
+  const open: string[] = [];
+  for (const c of text) {
+    if (c === '(' || c === '[' || c === '{') open.push(c);
+    else if (c in CLOSING && open.pop() !== CLOSING[c]) return false;
+  }
+  return open.length === 0;
 }
 
 /** Splits a unit from the start of an answer (currency signs such as `$` or `£`). */
