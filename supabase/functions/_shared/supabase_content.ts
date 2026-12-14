@@ -67,7 +67,12 @@ export class SupabaseContentStore implements ContentStore {
     return new Map(rows.map((r) => [r.id, r.status]));
   }
 
-  async ensureSubject(year: number, slug: string, title: string): Promise<string | null> {
+  async ensureSubject(
+    year: number,
+    slug: string,
+    title: string,
+    position?: number,
+  ): Promise<string | null> {
     const found = await this.db
       .from('subjects')
       .select('id, school_year')
@@ -75,19 +80,29 @@ export class SupabaseContentStore implements ContentStore {
       .maybeSingle();
     const row = check(found, 'subjects.select') as { id: string; school_year: number } | null;
     if (row) return row.school_year === year ? row.id : null;
+    const made = await this.db
+      .from('subjects')
+      .insert({
+        slug,
+        title,
+        school_year: year,
+        position: position ?? (await this.nextSubjectPosition()),
+        published: false,
+      })
+      .select('id')
+      .single();
+    return (check(made, 'subjects.insert') as { id: string }).id;
+  }
+
+  private async nextSubjectPosition(): Promise<number> {
     const last = await this.db
       .from('subjects')
       .select('position')
       .order('position', { ascending: false })
       .limit(1);
-    const position =
-      Number((check(last, 'subjects.select')?.[0] as { position?: number })?.position ?? 0) + 1;
-    const made = await this.db
-      .from('subjects')
-      .insert({ slug, title, school_year: year, position, published: false })
-      .select('id')
-      .single();
-    return (check(made, 'subjects.insert') as { id: string }).id;
+    return (
+      Number((check(last, 'subjects.select')?.[0] as { position?: number })?.position ?? 0) + 1
+    );
   }
 
   async ensureSection(subjectId: string, title: string, position: number): Promise<string> {

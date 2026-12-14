@@ -218,6 +218,32 @@ Deno.test('content-publish: a subject slug of another year is refused', async ()
   assert.equal(w.content.lessons.size, 0);
 });
 
+Deno.test(
+  'content-publish: a second course of a year gets its own subject, title and position',
+  async () => {
+    const w = await world();
+    assert.equal((await send(w, importBody())).code, undefined);
+    const bridging = importBody({
+      source_key: 'year-8/20-bridging-algebra/b1-1-expressions',
+      subject: { slug: 'bridging-to-year-9', title: 'Bridging to Year 9', position: 7 },
+      section: { title: 'Bridging algebra', position: 20 },
+      pack_text: pack('Expressions'),
+    });
+    assert.equal((await send(w, bridging)).code, undefined);
+    const main = w.content.subjects.get('mathematics-year-8')!;
+    const second = w.content.subjects.get('bridging-to-year-9')!;
+    assert.equal(main.year, 8);
+    assert.deepEqual(
+      { year: second.year, title: second.title, position: second.position },
+      { year: 8, title: 'Bridging to Year 9', position: 7 },
+    );
+    assert.notEqual(main.id, second.id);
+    assert.ok(w.content.sections.has(`${second.id}/Bridging algebra`));
+    assert.ok(!w.content.sections.has(`${main.id}/Bridging algebra`));
+    assert.equal(w.content.lessons.size, 2);
+  },
+);
+
 Deno.test('content-publish: a lesson of the same title made by hand is left alone', async () => {
   const w = await world();
   const first = await imported(w);

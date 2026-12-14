@@ -40,6 +40,8 @@ export const contentPublishRequest = z.discriminatedUnion('kind', [
         .max(60)
         .regex(new RegExp(`^${slug}$`)),
       title,
+      /** Only for an extra course of a year (content/year-<n>/courses.json, adr 0066). */
+      position: position.optional(),
     }),
     section: z.strictObject({ title, position }),
     position,

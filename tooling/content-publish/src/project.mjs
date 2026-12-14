@@ -61,6 +61,8 @@ export class MockProject {
   constructor({ videoEnabled = true } = {}) {
     this.videoEnabled = videoEnabled;
     this.rows = new Map();
+    /** Subjects made by imports, by slug: { year, title, position }, as the server keeps them. */
+    this.subjects = new Map();
     this.calls = [];
     this.uploads = [];
     /** Recordings kept, by `<key>/<hash>`, and handed over, by key: { hash, url }. */
@@ -90,6 +92,15 @@ export class MockProject {
             .map((k) => ({ ...this.rows.get(k), published_current: this.publishedIsCurrent(k) })),
         };
       case 'import': {
+        const subject = this.subjects.get(body.subject.slug);
+        if (subject && subject.year !== body.school_year)
+          throw new ProjectError('conflict', 'The subject slug belongs to another year.');
+        if (!subject)
+          this.subjects.set(body.subject.slug, {
+            year: body.school_year,
+            title: body.subject.title,
+            position: body.subject.position ?? this.subjects.size + 1,
+          });
         const created = !row;
         const next = row ?? {
           source_key: body.source_key,

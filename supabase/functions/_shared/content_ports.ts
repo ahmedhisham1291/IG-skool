@@ -51,8 +51,16 @@ export interface ContentStore {
   saveSource(row: SourceRow): Promise<void>;
   /** The lessons' status by id; a missing id was deleted. */
   lessonStatus(lessonIds: string[]): Promise<Map<string, LessonStatus>>;
-  /** The subject of the year with this slug, made unpublished when missing; null when the slug belongs to another year. */
-  ensureSubject(year: number, slug: string, title: string): Promise<string | null>;
+  /**
+   * The subject of the year with this slug, made unpublished when missing (at `position`, or after
+   * every subject when it is left out); null when the slug belongs to another year.
+   */
+  ensureSubject(
+    year: number,
+    slug: string,
+    title: string,
+    position?: number,
+  ): Promise<string | null>;
   /** The section of the subject with this title, made unpublished when missing. */
   ensureSection(subjectId: string, title: string, position: number): Promise<string>;
   /** True when the section already has a lesson with this title (made in the panel or by SQL). */

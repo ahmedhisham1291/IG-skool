@@ -27,7 +27,7 @@ export class FakeContentStore implements ContentStore {
   tokens = new Map<string, Date>();
   rows = new Map<string, SourceRow>();
   lessons = new Map<string, FakeLesson>();
-  subjects = new Map<string, { id: string; year: number }>();
+  subjects = new Map<string, { id: string; year: number; title?: string; position?: number }>();
   sections = new Map<string, string>();
   pictures = new Map<string, Set<string>>();
   captions = new Map<string, string>();
@@ -71,11 +71,11 @@ export class FakeContentStore implements ContentStore {
       ),
     );
   }
-  ensureSubject(year: number, slug: string) {
+  ensureSubject(year: number, slug: string, title: string, position?: number) {
     const found = this.subjects.get(slug);
     if (found) return Promise.resolve(found.year === year ? found.id : null);
     const id = this.#id('a000');
-    this.subjects.set(slug, { id, year });
+    this.subjects.set(slug, { id, year, title, position: position ?? this.subjects.size + 1 });
     return Promise.resolve(id);
   }
   ensureSection(subjectId: string, title: string) {
