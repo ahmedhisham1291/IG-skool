@@ -9,16 +9,20 @@
 The owner could not leave the lesson video's full screen on his iPhone ("X is not working").
 W69 moved the close button out from under the status bar. What we found afterwards:
 
-- Expo Observe showed the phone at 17:28 UTC still running the update made at 16:19 UTC (W66c),
-  not the W69 update (about 17:12 UTC). An update loads on one start and is used from the next,
-  so the test after W69 most likely ran the old code. This is from the data, not from the phone.
+- Expo Observe shows the W69 update (made 17:12 UTC) running on the owner's build 6 from 17:42
+  UTC, and the owner reported after that: the X moved into the safe area still did nothing,
+  while the video played on and the native player's controls all worked. So the status bar was
+  not the whole cause. (Its ink disc is faint over a dark frame, so it looked like a plain X.)
 - Hit testing of the turned stage is sound on paper: no ancestor clips (React Native's
   `overflowInset` counts the turned stage, and the watermark line is 4000 points wide), UIKit
   converts touches through the transform, and `measure()`, which Pressable uses to keep a press,
   includes transforms.
 - Before and after W69, the native player's controls were on in full screen. The native player,
   turned by our transform, owned every touch on the picture, and the only way out was one 44-point
-  button in a corner. If that one button failed for any reason, nothing else worked.
+  button in a corner. If that one button failed for any reason, nothing else worked. The other
+  React Native modals of the app (sheets) take touches on the phone; this one alone had the
+  native player in it. That the native player took the button's touches is the leading
+  explanation, from reading the code only: no phone or simulator was used.
 
 ## Decision
 
