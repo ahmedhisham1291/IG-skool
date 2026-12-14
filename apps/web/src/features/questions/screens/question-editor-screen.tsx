@@ -6,12 +6,14 @@ import { useRouter } from 'next/navigation';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { QUESTION_TYPES, type QuestionType } from '@ig-skool/shared';
 
+import { useEditorVersion } from '@/lib/use-editor-version';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { Field, TextField } from '@/ui/field';
 import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
+import { StaleNotice } from '@/ui/stale-notice';
 import { useToast } from '@/ui/toast';
 import { CheckRow, ChoiceCards, FormSection, TextArea } from '../components/controls';
 import { DeleteDialog } from '../components/delete-dialog';
@@ -22,6 +24,7 @@ import { QuestionPreview } from '../components/question-preview';
 import { TryItPanel } from '../components/try-it-panel';
 import { checkQuestion, type QuestionField, type QuestionFormValues } from '../model/question-form';
 import { QUESTION_ROUTES } from '../model/routes';
+import { isStaleSave } from '../model/stale';
 import type { ActionResult, SavedItem } from '../model/types';
 
 const t = strings.questions.form;
@@ -66,20 +69,29 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
   const router = useRouter();
   const toast = useToast();
   const form = useForm<QuestionFormValues>({ defaultValues: initial, resolver, mode: 'onTouched' });
-  // Each save goes over the version it last saw; a conflict keeps the form as typed.
-  const [version, setVersion] = React.useState(props.version);
   const values = useWatch({ control: form.control }) as typeof props.initial;
   const [imageChoice, setImageChoice] = React.useState<ImageChoice>({ file: null, remove: false });
   const localUrl = useObjectUrl(imageChoice.file);
   const previewUrl = localUrl ?? (imageChoice.remove ? null : image.url);
   const saving = useServerAction(props.save, networkFailure, { exclusive: true });
   const deleting = useServerAction(props.remove, networkFailure);
+  // Only the last action's failure shows: saving and deleting each clear the other's result.
   const failed =
     saving.result?.ok === false
       ? saving.result
       : deleting.result?.ok === false
         ? deleting.result
         : null;
+  // Each save goes over the version it last saw; a conflict keeps the form as typed.
+  const { version, saved, reload } = useEditorVersion({
+    loaded: props.version,
+    dirty: form.formState.isDirty || imageChoice.file !== null || imageChoice.remove,
+    adopt: () => {
+      form.reset(initial);
+      setImageChoice({ file: null, remove: false });
+      saving.reset();
+    },
+  });
   const { trigger } = form;
   const { validateOnMount } = props;
 
@@ -96,10 +108,12 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
     data.set('question', JSON.stringify(check.question));
     if (imageChoice.file) data.set('image', imageChoice.file);
     if (imageChoice.remove) data.set('removeImage', '1');
+    deleting.reset();
     const result = await saving.run(data);
     if (!result?.ok) return;
     toast({ title: t.saved, tone: 'success' });
-    setVersion(result.data.updatedAt);
+    saved(result.data.updatedAt);
+    form.reset(submitted);
     setImageChoice({ file: null, remove: false });
     if (id) {
       router.refresh();
@@ -111,6 +125,7 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
 
   const onDelete = async () => {
     if (!id) return;
+    saving.reset();
     const result = await deleting.run({ id });
     if (!result?.ok) return;
     toast({ title: t.deleted, tone: 'success' });
@@ -194,7 +209,9 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
             <CheckRow label={t.calculator} {...form.register('calculator')} />
           </FormSection>
 
-          {failed && !imageError ? (
+          {isStaleSave(saving.result) ? (
+            <StaleNotice onReload={reload} />
+          ) : failed && !imageError ? (
             <Notice tone="error">
               {id && failed.code === 'conflict' && deleting.result?.ok === false
                 ? t.deleteInUse(usedIn)

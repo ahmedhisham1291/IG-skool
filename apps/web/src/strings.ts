@@ -66,6 +66,10 @@ export const strings = {
       progress: (percent: number) => `${percent}% complete`,
     },
     working: 'Working',
+    stale: {
+      hint: 'To keep what you typed, copy it before you load the latest version.',
+      reload: 'Discard my changes and load the latest version',
+    },
   },
 
   // Sign-in and the second step (features/auth).

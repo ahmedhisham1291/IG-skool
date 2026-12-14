@@ -39,18 +39,19 @@ function cached(page: React.ReactNode) {
       <Activity mode="visible">{page}</Activity>
     </ToastProvider>,
   );
+  const show = (mode: 'hidden' | 'visible') =>
+    act(() =>
+      view.rerender(
+        <ToastProvider>
+          <Activity mode={mode}>{page}</Activity>
+        </ToastProvider>,
+      ),
+    );
   const revisit = () => {
-    for (const mode of ['hidden', 'visible'] as const) {
-      act(() =>
-        view.rerender(
-          <ToastProvider>
-            <Activity mode={mode}>{page}</Activity>
-          </ToastProvider>,
-        ),
-      );
-    }
+    show('hidden');
+    show('visible');
   };
-  return revisit;
+  return Object.assign(revisit, { show });
 }
 
 describe('the page of a new item, shown again after a create', () => {
@@ -71,6 +72,8 @@ describe('the page of a new item, shown again after a create', () => {
     fireEvent.change(screen.getByLabelText(t.value), { target: { value: '4' } });
     fireEvent.click(screen.getByRole('button', { name: t.save }));
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith(`/admin/questions/${ID}`));
+    // The navigation is a transition: the page is left once the save has settled.
+    await screen.findByRole('button', { name: t.save });
     revisit();
     expect((screen.getByLabelText(t.stem) as HTMLTextAreaElement).value).toBe('');
     expect((screen.getByLabelText(t.value) as HTMLInputElement).value).toBe('');
@@ -94,7 +97,37 @@ describe('the page of a new item, shown again after a create', () => {
     await waitFor(() =>
       expect(router.replace).toHaveBeenCalledWith(`/admin/questions/assessments/${ID}`),
     );
+    // The navigation is a transition: the page is left once the save has settled.
+    await screen.findByRole('button', { name: t.save });
     revisit();
+    expect((screen.getByLabelText(t.title) as HTMLInputElement).value).toBe('');
+  });
+
+  it('opens an empty quiz or exam when it was left before the create answered', async () => {
+    let answer: (value: Awaited<ReturnType<typeof saved>>) => void = () => undefined;
+    const slow = vi.fn(() => new Promise<Awaited<ReturnType<typeof saved>>>((r) => (answer = r)));
+    const revisit = cached(
+      <AssessmentEditorScreen
+        id={null}
+        version={null}
+        initial={emptyAssessmentValues()}
+        sections={[]}
+        save={slow}
+        remove={removed}
+        find={async () => ({ ok: true as const, data: [] })}
+      />,
+    );
+    const t = strings.questions.builder;
+    fireEvent.change(screen.getByLabelText(t.title), { target: { value: 'Ratio quiz' } });
+    fireEvent.click(screen.getByRole('button', { name: t.save }));
+    await waitFor(() => expect(slow).toHaveBeenCalled());
+    // The editor goes to another page while the save is on its way.
+    revisit.show('hidden');
+    await act(async () => answer(await saved()));
+    await waitFor(() =>
+      expect(router.replace).toHaveBeenCalledWith(`/admin/questions/assessments/${ID}`),
+    );
+    revisit.show('visible');
     expect((screen.getByLabelText(t.title) as HTMLInputElement).value).toBe('');
   });
 

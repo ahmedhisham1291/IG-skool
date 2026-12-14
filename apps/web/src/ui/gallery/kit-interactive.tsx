@@ -21,6 +21,7 @@ import { TextField } from '@/ui/field';
 import { PageHeader } from '@/ui/page-header';
 import { PasswordInput, strengthFor } from '@/ui/password-input';
 import { Skeleton } from '@/ui/skeleton';
+import { StaleNotice } from '@/ui/stale-notice';
 import { useToast } from '@/ui/toast';
 import { mockQuestions, type MockQuestion } from './mock-questions';
 import { Section } from './section';
@@ -104,6 +105,7 @@ function KitInteractive() {
             offline
             onRetry={() => undefined}
           />
+          <StaleNotice onReload={() => undefined} />
           <div
             className="flex flex-col gap-3 rounded-card border border-line bg-surface p-8"
             aria-hidden
