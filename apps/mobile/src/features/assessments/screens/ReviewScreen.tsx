@@ -128,7 +128,8 @@ export function ReviewScreen({
 }) {
   const review = useAttemptReview(attemptId);
   const [filter, setFilter] = useState<ReviewFilter>('all');
-  if (review.error) {
+  // A failed refresh keeps what is on screen; the error shows only when there is nothing yet.
+  if (review.error && !review.data) {
     return (
       <Screen title={words.title} onBack={onBack}>
         <ErrorState

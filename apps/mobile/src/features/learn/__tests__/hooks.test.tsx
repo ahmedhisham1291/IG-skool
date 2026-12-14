@@ -1,7 +1,8 @@
-import type { PlaybackTokenResponse, SaveProgressRequest } from '@ig-skool/shared';
+import { AppError, type PlaybackTokenResponse, type SaveProgressRequest } from '@ig-skool/shared';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
+import { AppState } from 'react-native';
 import { useHeartbeat, type HeartbeatPlayer } from '../hooks/useHeartbeat';
 import { usePlayback } from '../hooks/usePlayback';
 import { HEARTBEAT_MS } from '../model/watch';
@@ -113,6 +114,34 @@ describe('useHeartbeat', () => {
     await act(async () => hook.unmount());
     expect(save).toHaveBeenCalledTimes(2);
     expect(save.mock.calls[1]?.[0]).toMatchObject({ ranges: [[0, 7]], position_s: 7 });
+  });
+
+  it('sends a failed save again on the next flush, and never the same body twice at once', async () => {
+    const player = new FakePlayer();
+    let fail: (error: Error) => void = () => undefined;
+    let first = true;
+    const save = jest.fn((body: SaveProgressRequest) => {
+      if (!first) return answer(body);
+      first = false;
+      return new Promise<never>((_resolve, reject) => {
+        fail = reject;
+      });
+    });
+    const hook = await start(player, save);
+    await act(async () => player.play(5));
+    await act(async () => player.pause());
+    expect(save).toHaveBeenCalledTimes(1);
+    const toBackground = jest
+      .mocked(AppState.addEventListener)
+      .mock.calls.filter(([event]) => event === 'change')
+      .at(-1)?.[1];
+    await act(async () => toBackground?.('background'));
+    expect(save).toHaveBeenCalledTimes(1);
+    await act(async () => fail(new AppError('network', 'offline')));
+    await act(async () => hook.unmount());
+    expect(save).toHaveBeenCalledTimes(2);
+    expect(save.mock.calls[1]?.[0]).toEqual(save.mock.calls[0]?.[0]);
+    expect(save.mock.calls[1]?.[0]).toMatchObject({ ranges: [[0, 5]], position_s: 5 });
   });
 
   it('does not count a seek as watching', async () => {

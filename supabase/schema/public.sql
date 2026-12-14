@@ -2941,12 +2941,13 @@ $$;
 ALTER FUNCTION "public"."revoke_sessions"("p_user" "uuid", "p_keep" "uuid") OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_questions" "jsonb", "p_id" "uuid" DEFAULT NULL::"uuid") RETURNS "uuid"
+CREATE OR REPLACE FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_questions" "jsonb", "p_id" "uuid" DEFAULT NULL::"uuid", "p_expected_updated_at" timestamp with time zone DEFAULT NULL::timestamp with time zone) RETURNS "jsonb"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
     AS $$
 declare
   v_id uuid;
+  v_version timestamptz;
   v_kind public.assessment_kind := (p_assessment ->> 'kind')::public.assessment_kind;
 begin
   if p_id is null then
@@ -2960,9 +2961,9 @@ begin
       (p_assessment ->> 'max_attempts')::integer,
       coalesce((p_assessment ->> 'published')::boolean, false)
     )
-    returning id into v_id;
+    returning id, updated_at into v_id, v_version;
   else
-    update public.assessments set
+    update public.assessments a set
       kind = v_kind,
       title = p_assessment ->> 'title',
       lesson_id = (p_assessment ->> 'lesson_id')::uuid,
@@ -2970,9 +2971,14 @@ begin
       time_limit_s = (p_assessment ->> 'time_limit_s')::integer,
       max_attempts = (p_assessment ->> 'max_attempts')::integer,
       published = coalesce((p_assessment ->> 'published')::boolean, false)
-    where id = p_id
-    returning id into v_id;
+    where a.id = p_id
+      and (p_expected_updated_at is null or a.updated_at = p_expected_updated_at)
+    returning a.id, a.updated_at into v_id, v_version;
     if v_id is null then
+      if p_expected_updated_at is not null
+        and exists (select 1 from public.assessments a where a.id = p_id) then
+        raise exception 'assessment changed since it was loaded' using errcode = 'IG002';
+      end if;
       raise exception 'assessment not found' using errcode = 'P0002';
     end if;
   end if;
@@ -2990,12 +2996,12 @@ begin
     position = excluded.position,
     marks = excluded.marks;
 
-  return v_id;
+  return jsonb_build_object('id', v_id, 'updated_at', v_version);
 end;
 $$;
 
 
-ALTER FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_questions" "jsonb", "p_id" "uuid") OWNER TO "postgres";
+ALTER FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_questions" "jsonb", "p_id" "uuid", "p_expected_updated_at" timestamp with time zone) OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."save_pack_assessments"("p_lesson" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") RETURNS "void"
@@ -3067,12 +3073,12 @@ begin
     if v_known is not null and not exists (select 1 from public.questions q where q.id = v_known) then
       v_known := null;
     end if;
-    v_qid := public.save_question(
+    v_qid := (public.save_question(
       v_question - 'answer_key' - 'solution_md' - 'ref' - 'image_path',
       v_question -> 'answer_key',
       v_question ->> 'solution_md',
       v_known
-    );
+    ) ->> 'id')::uuid;
     v_refs := v_refs || jsonb_build_object(v_question ->> 'ref', v_qid);
   end loop;
   return v_refs;
@@ -3083,12 +3089,13 @@ $$;
 ALTER FUNCTION "public"."save_pack_questions"("p_pack" "jsonb", "p_refs" "jsonb") OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid" DEFAULT NULL::"uuid") RETURNS "uuid"
+CREATE OR REPLACE FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid" DEFAULT NULL::"uuid", "p_expected_updated_at" timestamp with time zone DEFAULT NULL::timestamp with time zone) RETURNS "jsonb"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
     AS $$
 declare
   v_id uuid;
+  v_version timestamptz;
 begin
   if p_id is null then
     insert into public.questions (type, stem_md, options, marks, calculator, tags, image_path)
@@ -3101,9 +3108,9 @@ begin
       coalesce(array(select jsonb_array_elements_text(p_question -> 'tags')), '{}'),
       p_question ->> 'image_path'
     )
-    returning id into v_id;
+    returning id, updated_at into v_id, v_version;
   else
-    update public.questions set
+    update public.questions q set
       type = (p_question ->> 'type')::public.question_type,
       stem_md = p_question ->> 'stem_md',
       options = nullif(p_question -> 'options', 'null'::jsonb),
@@ -3111,9 +3118,14 @@ begin
       calculator = (p_question ->> 'calculator')::boolean,
       tags = coalesce(array(select jsonb_array_elements_text(p_question -> 'tags')), '{}'),
       image_path = p_question ->> 'image_path'
-    where id = p_id
-    returning id into v_id;
+    where q.id = p_id
+      and (p_expected_updated_at is null or q.updated_at = p_expected_updated_at)
+    returning q.id, q.updated_at into v_id, v_version;
     if v_id is null then
+      if p_expected_updated_at is not null
+        and exists (select 1 from public.questions q where q.id = p_id) then
+        raise exception 'question changed since it was loaded' using errcode = 'IG002';
+      end if;
       raise exception 'question not found' using errcode = 'P0002';
     end if;
   end if;
@@ -3124,12 +3136,12 @@ begin
     answer_key = excluded.answer_key,
     solution_md = excluded.solution_md;
 
-  return v_id;
+  return jsonb_build_object('id', v_id, 'updated_at', v_version);
 end;
 $$;
 
 
-ALTER FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid") OWNER TO "postgres";
+ALTER FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid", "p_expected_updated_at" timestamp with time zone) OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."save_watch"("p_kid" "uuid", "p_lesson" "uuid", "p_ranges" "jsonb", "p_position_s" integer, "p_rate" numeric, "p_slack_s" integer) RETURNS "jsonb"
@@ -6432,9 +6444,9 @@ GRANT ALL ON FUNCTION "public"."revoke_sessions"("p_user" "uuid", "p_keep" "uuid
 
 
 
-REVOKE ALL ON FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_questions" "jsonb", "p_id" "uuid") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_questions" "jsonb", "p_id" "uuid") TO "authenticated";
-GRANT ALL ON FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_questions" "jsonb", "p_id" "uuid") TO "service_role";
+REVOKE ALL ON FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_questions" "jsonb", "p_id" "uuid", "p_expected_updated_at" timestamp with time zone) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_questions" "jsonb", "p_id" "uuid", "p_expected_updated_at" timestamp with time zone) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_questions" "jsonb", "p_id" "uuid", "p_expected_updated_at" timestamp with time zone) TO "service_role";
 
 
 
@@ -6450,9 +6462,9 @@ GRANT ALL ON FUNCTION "public"."save_pack_questions"("p_pack" "jsonb", "p_refs" 
 
 
 
-REVOKE ALL ON FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid") TO "authenticated";
-GRANT ALL ON FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid") TO "service_role";
+REVOKE ALL ON FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid", "p_expected_updated_at" timestamp with time zone) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid", "p_expected_updated_at" timestamp with time zone) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."save_question"("p_question" "jsonb", "p_answer_key" "jsonb", "p_solution_md" "text", "p_id" "uuid", "p_expected_updated_at" timestamp with time zone) TO "service_role";
 
 
 

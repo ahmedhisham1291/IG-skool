@@ -109,7 +109,12 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
   const submit = (next: LessonStatus) =>
     form.handleSubmit(async (values) => {
       setTarget(next);
-      const result = await save.run({ id: lesson.id, status: next, ...values });
+      const result = await save.run({
+        id: lesson.id,
+        status: next,
+        ...values,
+        expectedUpdatedAt: savedAt,
+      });
       if (!result?.ok) return;
       toast({ title: savedToast(status, next), tone: 'success' });
       setStatus(next);

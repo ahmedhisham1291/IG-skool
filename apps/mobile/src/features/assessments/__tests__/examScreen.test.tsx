@@ -1,15 +1,19 @@
 // The exam screen resumes an attempt on its own only from an intro read after it opened, and
 // always with resume_only, so it never opens a new attempt the kid did not start (docs/adr/0054).
 import { AppError } from '@ig-skool/shared';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
+import { AppState } from 'react-native';
+import { followAppState } from '@/lib/queryClient';
 import { strings } from '@/strings';
 import { startAttempt } from '../api/attempts';
 import { fetchExamIntro } from '../api/examIntro';
+import { forgetSavedExam, loadSavedExam } from '../api/savedExam';
 import { assessmentKeys } from '../api/keys';
 import type { ExamIntro } from '../model/types';
 import { ExamScreen } from '../screens/ExamScreen';
+import { SAMPLE_QUESTIONS } from '../screens/samples';
 
 jest.mock('../api/attempts', () => ({
   startAttempt: jest.fn(),
@@ -103,4 +107,83 @@ it('starts a new attempt only when the kid presses Start', async () => {
   await act(async () => fireEvent.press(screen.getByText(words.start)));
   await flush();
   expect(start).toHaveBeenCalledWith(ID, { resumeOnly: false });
+});
+
+describe('a running exam when the app comes back', () => {
+  const ATTEMPT = '80000000-0000-4000-8000-0000000000b2';
+
+  function opened() {
+    const now = new Date().toISOString();
+    return {
+      attempt: {
+        id: ATTEMPT,
+        assessment_id: ID,
+        kind: 'exam' as const,
+        title: 'Fractions exam',
+        status: 'in_progress' as const,
+        started_at: now,
+        deadline_at: new Date(Date.now() + 20 * 60_000).toISOString(),
+        submitted_at: null,
+        score: null,
+        max_score: 6,
+        percent: null,
+      },
+      resumed: false,
+      server_now: now,
+      attempt_number: 1,
+      max_attempts: 2,
+      questions: SAMPLE_QUESTIONS,
+      answered: [],
+    };
+  }
+
+  /** The app goes to the background and returns, as the AppState listener reports it. */
+  async function backAndForth() {
+    followAppState();
+    const listener = jest
+      .mocked(AppState.addEventListener)
+      .mock.calls.filter(([event]) => event === 'change')
+      .at(-1)?.[1];
+    await act(async () => listener?.('background'));
+    await act(async () => listener?.('active'));
+    await flush();
+  }
+
+  afterEach(() => {
+    focusManager.setFocused(undefined);
+    void forgetSavedExam(ATTEMPT);
+  });
+
+  it('keeps the exam on screen when the intro refresh fails, and never writes older answers', async () => {
+    fetchIntro.mockResolvedValueOnce(intro(false, 0));
+    start.mockResolvedValue(opened());
+    await render(<ExamScreen assessmentId={ID} />, { wrapper: setup() });
+    await flush();
+    await act(async () => fireEvent.press(screen.getByText(words.start)));
+    await flush();
+    expect(await screen.findByTestId('exam')).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getAllByRole('radio')[1]!));
+    await flush();
+    const first = SAMPLE_QUESTIONS[0]!.question_id;
+    expect((await loadSavedExam(ATTEMPT))?.answers[first]).toEqual({ choice: 'b' });
+
+    // The intro is now stale: the phone was locked a while, and the network is weak.
+    await act(async () => {
+      await client.invalidateQueries({
+        queryKey: assessmentKeys.examIntro(ID),
+        refetchType: 'none',
+      });
+    });
+    fetchIntro.mockRejectedValue(new AppError('network', 'offline'));
+    await backAndForth();
+    expect(screen.queryByTestId('player-error')).toBeNull();
+    expect(screen.getByTestId('exam')).toBeTruthy();
+
+    // The network is back: whatever refreshes, the answers typed stay saved.
+    fetchIntro.mockResolvedValue(intro(true));
+    await backAndForth();
+    expect(screen.getByTestId('exam')).toBeTruthy();
+    expect((await loadSavedExam(ATTEMPT))?.answers[first]).toEqual({ choice: 'b' });
+    expect(start).toHaveBeenCalledTimes(1);
+  });
 });

@@ -45,6 +45,7 @@ export type QuestionsGalleryId =
   | 'packs-problems';
 
 const noImage = { url: null, stored: false };
+const MOCK_VERSION = '2026-12-07T10:00:00.000000+00:00';
 
 function Screen({ id }: { id: QuestionsGalleryId }) {
   const filters = parseFilters({});
@@ -69,6 +70,7 @@ function Screen({ id }: { id: QuestionsGalleryId }) {
       return (
         <QuestionEditorScreen
           id={mockBankRows[2]?.id ?? null}
+          version={MOCK_VERSION}
           initial={mockMcqValues}
           image={noImage}
           usedIn={3}
@@ -81,6 +83,7 @@ function Screen({ id }: { id: QuestionsGalleryId }) {
       return (
         <QuestionEditorScreen
           id={null}
+          version={null}
           initial={{ ...emptyQuestionValues('mcq'), marks: '0' }}
           image={noImage}
           usedIn={0}
@@ -93,6 +96,7 @@ function Screen({ id }: { id: QuestionsGalleryId }) {
       return (
         <QuestionEditorScreen
           id={null}
+          version={null}
           initial={mockNumericValues}
           image={noImage}
           usedIn={0}
@@ -107,6 +111,7 @@ function Screen({ id }: { id: QuestionsGalleryId }) {
       return (
         <AssessmentEditorScreen
           id={mockAssessments[1]?.id ?? null}
+          version={MOCK_VERSION}
           initial={mockExamValues}
           sections={mockSections}
           save={mockSaveAssessment}

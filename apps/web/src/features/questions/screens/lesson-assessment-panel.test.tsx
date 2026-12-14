@@ -45,7 +45,14 @@ describe('LessonAssessmentPanel', () => {
       <LessonAssessmentPanel
         lessonId={LESSON}
         kind="exam"
-        state={{ kind: 'ready', assessment: { id: EXAM, values: mockExamValues } }}
+        state={{
+          kind: 'ready',
+          assessment: {
+            id: EXAM,
+            values: mockExamValues,
+            updatedAt: '2026-12-07T10:00:00.000000+00:00',
+          },
+        }}
       />,
     );
     expect(screen.getByRole('heading', { name: mockExamValues.title })).toBeTruthy();
@@ -74,7 +81,11 @@ describe('LessonAssessmentPanel', () => {
         kind="quiz"
         state={{
           kind: 'ready',
-          assessment: { id: EXAM, values: { ...mockExamValues, kind: 'quiz', items: [] } },
+          assessment: {
+            id: EXAM,
+            values: { ...mockExamValues, kind: 'quiz', items: [] },
+            updatedAt: '2026-12-07T10:00:00.000000+00:00',
+          },
         }}
       />,
     );

@@ -31,6 +31,7 @@ export function useImageLinks(
       if (!query.isFetching) void query.refetch();
     },
     loading: request !== null && query.isPending,
-    failed: query.isError,
+    // A failed refresh keeps the links already on screen.
+    failed: query.isError && query.data === undefined,
   };
 }

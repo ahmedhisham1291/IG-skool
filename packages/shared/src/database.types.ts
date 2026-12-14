@@ -2807,8 +2807,13 @@ export type Database = {
       restore_kid_code: { Args: { p_code: string }; Returns: undefined };
       revoke_sessions: { Args: { p_keep?: string; p_user: string }; Returns: number };
       save_assessment: {
-        Args: { p_assessment: Json; p_id?: string; p_questions: Json };
-        Returns: string;
+        Args: {
+          p_assessment: Json;
+          p_expected_updated_at?: string;
+          p_id?: string;
+          p_questions: Json;
+        };
+        Returns: Json;
       };
       save_pack_assessments: {
         Args: { p_lesson: string; p_pack: Json; p_refs: Json };
@@ -2816,8 +2821,14 @@ export type Database = {
       };
       save_pack_questions: { Args: { p_pack: Json; p_refs: Json }; Returns: Json };
       save_question: {
-        Args: { p_answer_key: Json; p_id?: string; p_question: Json; p_solution_md: string };
-        Returns: string;
+        Args: {
+          p_answer_key: Json;
+          p_expected_updated_at?: string;
+          p_id?: string;
+          p_question: Json;
+          p_solution_md: string;
+        };
+        Returns: Json;
       };
       save_watch: {
         Args: {

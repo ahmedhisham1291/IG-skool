@@ -103,5 +103,7 @@ export type LessonForm = z.input<typeof lessonFormSchema>;
 export const saveLessonSchema = lessonFormSchema.extend({
   id: z.uuid(),
   status: z.enum(['draft', 'published']),
+  /** The lesson's updated_at when the form was loaded; a newer row refuses the save. */
+  expectedUpdatedAt: z.iso.datetime({ offset: true }),
 });
 export type SaveLessonInput = z.input<typeof saveLessonSchema>;

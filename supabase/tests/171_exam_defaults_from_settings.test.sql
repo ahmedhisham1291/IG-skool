@@ -14,11 +14,11 @@ update public.app_settings set value = '900' where key = 'exam.default_time_limi
 update public.app_settings set value = '3' where key = 'exam.default_max_attempts';
 
 select tests.authenticate_as(tests.uid('editor'));
-insert into saved values ('exam', public.save_assessment(
+insert into saved values ('exam', (public.save_assessment(
   jsonb_build_object('kind', 'exam', 'title', 'Builder exam', 'section_id', tests.uid('section'),
     'time_limit_s', null, 'max_attempts', null, 'published', false),
   jsonb_build_array(jsonb_build_object('question_id', tests.uid('question1'), 'marks', 2))
-));
+) ->> 'id')::uuid);
 select results_eq(
   $$ select time_limit_s, max_attempts from public.assessments where id = (select id from saved where name = 'exam') $$,
   $$ values (900, 3) $$,
