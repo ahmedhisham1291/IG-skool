@@ -21,8 +21,17 @@ export function normaliseExact(text: string, options: ExactOptions = {}): string
     return canonicalStatement(parseStatement(input));
   } catch (error) {
     if (!(error instanceof ExpressionError)) throw error;
-    return input.replace(/[\s$]/g, '');
+    return input.replace(FALLBACK_SPACES, keepSpaceBeforeFraction);
   }
+}
+
+// Spaces and `$` go, except a space between a number and a fraction after it (`1 7/5` is not
+// `17/5`, mixed.ts); a group of three digits there is a thousands space (`1 000/3`).
+const FALLBACK_SPACES = /(\d)\s+(?=([\d.]+)\s*\/)|[\s$]/g;
+
+function keepSpaceBeforeFraction(_: string, digit?: string, next?: string): string {
+  if (digit === undefined) return '';
+  return /^\d{3}$/.test(next ?? '') ? digit : `${digit} `;
 }
 
 /** True when the text reads as maths, so its normal form is not just the fallback. */

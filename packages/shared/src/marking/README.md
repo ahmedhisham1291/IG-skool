@@ -55,7 +55,11 @@ Key fields, all optional except `value`:
   precision and written with exactly that precision. `1200` counts as 2, 3 or 4 significant figures.
 - `units`: accepted units. `cm^2`, `cm²`, `cm2` and `CM^2` are the same unit. Currency signs may come
   first (`$12.50`). With `unit_required: true` an answer without a unit is `missing_unit`.
-- `allow_fraction`: accept `2/5` for 0.4. Off by default.
+- `allow_fraction`: accept `2/5` for 0.4. Off by default. Mixed numbers count as fractions:
+  `1 3/5`, `1  3/5`, `(1 3/5)` and `1\frac{3}{5}` are 8/5, and `-1 3/5` is -8/5 (the minus applies
+  to the whole number). The fraction must be proper (`mixed.ts`); `1 3/5` is never 13/5. A whole
+  number before an improper fraction (`1 7/5`) is not a number, while a space that groups digits in
+  threes stays a thousands space (`1 000/3` is 1000/3). A mixed number is shown back with its space.
 
 Numbers may be written `0.4`, `.4`, `-0.4`, `−0.4`, `1,200`, `1 200`, `1.2e3`, `1.2 × 10^3`, `1.2×10³`
 or `1.2 \times 10^{3}`.
@@ -98,6 +102,10 @@ What counts as the same:
 - `√3`, `sqrt(3)`, `sqrt 3`, `\sqrt{3}`; `∛x`, `cbrt(x)`, `\sqrt[3]{x}`;
 - the order of terms (`3x+2`, `2+3x`) and of factors (`2πr`, `2rπ`); brackets that change nothing;
 - `0.50` and `.5` as `0.5`;
+- a mixed number: `1 3/5`, `1  3/5` and `1\frac{3}{5}` all give `1 3/5`; `-1 3/5` gives `-1 3/5`
+  (minus the whole number). Only at the start, after a sign, `*`, `(` or a separator, with a proper
+  fraction and no power after it. It stays apart from `13/5`, from `8/5` (nothing is evaluated)
+  and from `1+3/5`. A number before an improper fraction (`1 7/5`) is kept apart from `17/5` too;
 - capital and small letters, unless `case_sensitive` is true.
 
 Equations, coordinates and ratios keep their order: `x = 3` is not `3 = x`. Text that cannot be read

@@ -194,7 +194,9 @@ Marking is all or nothing. A typed answer longer than 200 characters is wrong. E
 | `allow_fraction` | `true`: `2/5` is accepted for `0.4`. Off by default. With it, a value that looks rounded needs `tolerance`, `sig_figs` or `decimal_places` (schema) |
 
 Accepted number forms: `0.4`, `.4`, `-0.4`, `−0.4`, `1,200`, `1 200`, `1.2e3`, `1.2 × 10^3`,
-`1.2×10³`, `1.2 \times 10^{3}`.
+`1.2×10³`, `1.2 \times 10^{3}`. With `allow_fraction`, a mixed number may be typed `1 3/5` (a whole
+number, a space, a proper fraction), `-1 3/5` (minus all of it) or `1\frac{3}{5}`: each is 8/5,
+never 13/5. `1 7/5` (improper fraction) is not a number; `1 000/3` is still 1000/3.
 
 **`exact`**: `{ "accepted": ["25pi"], "units"?, "unit_required"?, "case_sensitive"? }`. Each
 accepted form 1 to 200 characters. Nothing is calculated: `25π` and `78.5` differ, and so do
@@ -207,7 +209,9 @@ the same:
 - `±`, `\pm`, `+/-`, `+-` at the start (`x = +-8`);
 - `π`, `pi`, `\pi`; `a/b`, `÷`, `\div`, `\frac`, `\dfrac`, `½`; `x^2`, `x²`, `x**2`, `x^{2}`;
   `√3`, `sqrt(3)`, `sqrt 3`, `\sqrt{3}`; `∛x`, `cbrt(x)`, `\sqrt[3]{x}`;
-- the order of terms and of factors; brackets that change nothing; `0.50` and `.5` as `0.5`.
+- the order of terms and of factors; brackets that change nothing; `0.50` and `.5` as `0.5`;
+- a mixed number `1 3/5`, `1  3/5`, `1\frac{3}{5}` (whole number, space, proper fraction); `-1 3/5`
+  is minus all of it. It is not `13/5`, nor `8/5` nor `1+3/5`: list those forms too if you accept them.
 
 Equations, coordinates and ratios keep their order: `x = 3` is not `3 = x`. Words are read as
 letters with no order, so `-4 and 3` would also accept `-3 and 4`. Use a comma list, or "and" only
