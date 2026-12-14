@@ -306,3 +306,13 @@ a video made by hand. See docs/CONTENT_PIPELINE.md.
    not set up (default: they wait as drafts).
 4. Actions, "Publish lessons", Run workflow on `main`. After that every merge that changes
    `content/**` publishes by itself.
+
+## App fixes without the Mac (W59)
+
+The "App update" and "App build" workflows ([`APP_UPDATES.md`](APP_UPDATES.md), one-time steps):
+the repository secret `EXPO_TOKEN` (an Expo robot user with the Developer role, or a personal
+access token; a repository secret, which production runs read too), the repository variables
+`EAS_PROJECT_ID` and, for builds, `ASC_APP_ID` (the app's Apple ID in App Store Connect), and the
+test values in the EAS environment `preview`. Then one new test build ("App build", target
+`test`), installed from TestFlight. Actions, "App update", action `check` tests the token without
+sending anything.

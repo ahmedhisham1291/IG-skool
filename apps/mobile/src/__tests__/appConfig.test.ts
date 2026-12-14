@@ -40,6 +40,6 @@ describe('app config', () => {
     const config = buildConfig({ EAS_PROJECT_ID: id });
     expect(config.updates).toMatchObject({ url: `https://u.expo.dev/${id}` });
     expect(config.extra).toEqual({ eas: { projectId: id } });
-    expect(config.runtimeVersion).toEqual({ policy: 'appVersion' });
+    expect(config.runtimeVersion).toEqual({ policy: 'fingerprint' });
   });
 });

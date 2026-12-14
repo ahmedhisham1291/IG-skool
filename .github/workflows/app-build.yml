@@ -1,0 +1,94 @@
+# Builds the iPhone app on EAS Build and sends it to TestFlight, with no Mac (docs/APP_UPDATES.md,
+# docs/adr/0064). Started by hand only, from main. Needed after a native change, or to install the
+# first "IG Skool Test" build. Uses the iOS credentials already stored in the EAS project and its
+# App Store Connect API key; production also needs the word production and the owner's approval
+# (GitHub environment "production"). Off (a notice, nothing fails) while EXPO_TOKEN or the
+# variable ASC_APP_ID is missing. The Mac script (scripts/test-env/iphone-testflight.sh) still works.
+name: App build
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: test ("IG Skool Test", channel test) or production ("IG Skool", needs your approval)
+        required: true
+        type: choice
+        options: [test, production]
+        default: test
+      confirm:
+        description: For production only, type the word production
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-build-${{ inputs.target }}
+  cancel-in-progress: false
+
+env:
+  EAS_CLI_VERSION: 28.3.1
+  EXPO_NO_TELEMETRY: 1
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main' && inputs.target == 'test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Is the feature on
+        id: gate
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -n "$EXPO_TOKEN" ]; then echo "on=true" >>"$GITHUB_OUTPUT"; exit 0; fi
+          echo "::notice title=App build::The repository secret EXPO_TOKEN is not set, so builds from GitHub are off (docs/APP_UPDATES.md)."
+          echo "Builds from GitHub are off: the repository secret EXPO_TOKEN is not set (docs/APP_UPDATES.md)." >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: steps.gate.outputs.on == 'true'
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        if: steps.gate.outputs.on == 'true'
+      - name: Build the test app and send it to TestFlight
+        if: steps.gate.outputs.on == 'true'
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
+          ASC_APP_ID: ${{ vars.ASC_APP_ID }}
+        run: bash scripts/app-update/release.sh build test
+
+  production:
+    if: github.ref == 'refs/heads/main' && inputs.target == 'production'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - name: Check the confirmation
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          [ "$CONFIRM" = production ] || { echo "::error title=App build::Type the word production in the confirm box."; exit 1; }
+      - name: Is the feature on
+        id: gate
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -n "$EXPO_TOKEN" ]; then echo "on=true" >>"$GITHUB_OUTPUT"; exit 0; fi
+          echo "::notice title=App build::The secret EXPO_TOKEN is not set, so builds from GitHub are off (docs/APP_UPDATES.md)."
+          echo "Builds from GitHub are off: the secret EXPO_TOKEN is not set (docs/APP_UPDATES.md)." >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: steps.gate.outputs.on == 'true'
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        if: steps.gate.outputs.on == 'true'
+      - name: Build the production app and send it to TestFlight
+        if: steps.gate.outputs.on == 'true'
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
+          ASC_APP_ID: ${{ vars.ASC_APP_ID }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: bash scripts/app-update/release.sh build production

@@ -98,8 +98,9 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
     ],
     experiments: { typedRoutes: true },
     web: { output: 'single', bundler: 'metro' },
-    // The runtime version follows the store version: an update reaches only builds of that version.
-    runtimeVersion: { policy: 'appVersion' },
+    // The runtime version is the fingerprint of the native side (docs/adr/0064): an update reaches
+    // only builds whose native code and native config are the same as the code it was made from.
+    runtimeVersion: { policy: 'fingerprint' },
     updates: projectId
       ? { url: `https://u.expo.dev/${projectId}`, checkAutomatically: 'ON_LOAD' }
       : { enabled: false },

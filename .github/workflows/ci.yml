@@ -50,12 +50,16 @@ jobs:
           echo "$ACTIONLINT_SHA256  $tarball" | sha256sum -c -
           tar -xzf "$tarball" -C "$RUNNER_TEMP" actionlint
           "$RUNNER_TEMP/actionlint" .github/workflows/test-environment.yml .github/workflows/publish-lessons.yml \
-            .github/workflows/production-environment.yml .github/workflows/publish-lessons-production.yml
+            .github/workflows/production-environment.yml .github/workflows/publish-lessons-production.yml \
+            .github/workflows/app-update.yml .github/workflows/app-build.yml
           "$RUNNER_TEMP/actionlint" -shellcheck=
           DRY_RUN=1 PANEL_URL=https://panel.example.com ADMIN_EMAIL=admin@example.com \
             bash scripts/test-env/configure.sh
           # The production script (W54): its guards and strict settings, in its dry run.
           bash scripts/prod-env/configure.test.sh
+          # App updates and builds without a Mac (W59): what goes out, and when nothing does.
+          shellcheck -x -S warning scripts/app-update/*.sh
+          node --test scripts/app-update/*.test.mjs
       # Lesson labs (docs/adr/0034): every content/**/lab.html follows the rules, and the
       # generated registries match content/.
       - name: Lesson labs are self-contained and bundled
