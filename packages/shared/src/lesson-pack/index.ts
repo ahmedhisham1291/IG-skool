@@ -43,7 +43,12 @@ export {
 } from './pictures.ts';
 export type { PackPictureIssue, PackPictureLinks } from './pictures.ts';
 export { LESSON_ASSESSMENT_MIN_QUESTIONS, LESSON_EXAM_MARKS } from './course-rules.ts';
-export { answerChecksSchema, checkPackKeys, keyedNumberText } from './key-check.ts';
+export {
+  answerChecksSchema,
+  checkPackKeys,
+  checkQuestionKeys,
+  keyedNumberText,
+} from './key-check.ts';
 export type { AnswerChecks } from './key-check.ts';
 export { matchPackPictures, PACK_FILES_MAX } from './pack-files.ts';
 export type { PackPicture, PictureMatch, PictureProblem, SuppliedFile } from './pack-files.ts';
@@ -56,3 +61,15 @@ export {
   yearCoursesSchema,
 } from './courses.ts';
 export type { YearCourse, YearCourses, YearCoursesParse } from './courses.ts';
+export {
+  checkUnitTestRefs,
+  isLessonItem,
+  parseUnitTest,
+  UNIT_TEST_FILE,
+  UNIT_TEST_FORMAT,
+  UNIT_TEST_VERSION,
+  unitTestLessonItemSchema,
+  unitTestOwnItemSchema,
+  unitTestSchema,
+} from './unit-test.ts';
+export type { UnitTest, UnitTestItem, UnitTestParse } from './unit-test.ts';

@@ -8,6 +8,7 @@
 //      frame and keeps no English track, adr 0052)
 //   6. publish the lessons whose every part is in place (only with --publish); a lesson staff set
 //      back to draft stays hidden until its pack or video changes (the server decides, adr 0057)
+//   7. import each unit's unit-test.json; published once all its lessons are (adr 0067)
 // A lesson that fails is reported and left as it was; the others go on. Running again is safe:
 // unchanged parts are skipped by their hashes.
 import { existsSync } from 'node:fs';
@@ -25,6 +26,7 @@ import { withLines } from './line-split.mjs';
 import { narrate } from './narration.mjs';
 import { prepareProvided } from './provided.mjs';
 import { obtainRecording, recordingsFor } from './recordings.mjs';
+import { runUnitTests } from './unit-tests.mjs';
 import { captionsFor, readScenes, stepsDriftFor } from './video.mjs';
 
 const STATE_CHUNK = 200;
@@ -276,7 +278,16 @@ export async function run(lessons, deps, options) {
       }
     }
   }
-  return [...report.values()];
+
+  // 7. Unit tests, after their lessons (W66c, adr 0067).
+  const reports = [...report.values()];
+  await runUnitTests(
+    lessons.map((l) => ({ ...l, failed: report.get(l.key).failed })),
+    deps,
+    options,
+    reports,
+  );
+  return reports;
 }
 
 async function recordPublished(project, l, fail) {

@@ -5,6 +5,14 @@ import { z } from 'zod';
 import { LESSON_PACK_MAX_BYTES } from '../lesson-pack/pack.ts';
 import { PACK_FILES_MAX } from '../lesson-pack/pack-files.ts';
 import { schoolYearSchema } from '../school-year.ts';
+import {
+  position,
+  publishSubjectSchema,
+  sha256Hex,
+  SLUG_SOURCE,
+  title,
+} from './content-publish-parts.ts';
+import { unitTestRequests, unitTestResponses } from './content-publish-units.ts';
 import { textTrackStatusSchema, videoStatusSchema } from './video.ts';
 
 /** Largest request body: a pack (1 MB at most) and its pictures (1.9 MB at most) in base64. */
@@ -12,8 +20,7 @@ export const CONTENT_PUBLISH_MAX_BODY_BYTES = 4 * 1024 * 1024;
 /** Most lesson folders one state request may ask about. */
 export const CONTENT_STATE_MAX = 200;
 
-const sha256Hex = z.string().regex(/^[0-9a-f]{64}$/);
-const slug = /[a-z0-9]+(-[a-z0-9]+)*/.source;
+const slug = SLUG_SOURCE;
 
 /** A lesson folder of content/: `year-<n>/<unit folder>/<lesson folder>`. */
 export const contentSourceKeySchema = z
@@ -22,8 +29,6 @@ export const contentSourceKeySchema = z
   .regex(new RegExp(`^year-(7|8|9|10|11|12)/${slug}/${slug}$`));
 
 const sourceKey = contentSourceKeySchema;
-const position = z.number().int().min(0).max(10_000);
-const title = z.string().trim().min(1).max(120);
 
 export const contentPublishRequest = z.discriminatedUnion('kind', [
   z.strictObject({
@@ -34,15 +39,7 @@ export const contentPublishRequest = z.discriminatedUnion('kind', [
     kind: z.literal('import'),
     source_key: sourceKey,
     school_year: schoolYearSchema,
-    subject: z.strictObject({
-      slug: z
-        .string()
-        .max(60)
-        .regex(new RegExp(`^${slug}$`)),
-      title,
-      /** Only for an extra course of a year (content/year-<n>/courses.json, adr 0066). */
-      position: position.optional(),
-    }),
+    subject: publishSubjectSchema,
     section: z.strictObject({ title, position }),
     position,
     pack_hash: sha256Hex,
@@ -96,6 +93,7 @@ export const contentPublishRequest = z.discriminatedUnion('kind', [
   }),
   z.strictObject({ kind: z.literal('publish'), source_key: sourceKey }),
   z.strictObject({ kind: z.literal('unpublish'), source_key: sourceKey }),
+  ...unitTestRequests,
 ]);
 export type ContentPublishRequest = z.infer<typeof contentPublishRequest>;
 
@@ -191,5 +189,6 @@ export const contentPublishResponse = z.discriminatedUnion('kind', [
     /** kept_hidden: staff set the lesson back to draft and its pack and video have not changed. */
     outcome: z.enum(['published', 'kept_hidden', 'unpublished']),
   }),
+  ...unitTestResponses,
 ]);
 export type ContentPublishResponse = z.infer<typeof contentPublishResponse>;

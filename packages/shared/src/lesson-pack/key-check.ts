@@ -96,13 +96,21 @@ function duplicateOptions(question: PackQuestion): string[] {
  * with the same text, and the reviewer's own `checks`.
  */
 export function checkPackKeys(pack: LessonPack, checks: AnswerChecks = {}): string[] {
+  return checkQuestionKeys(pack.questions, checks);
+}
+
+/** The same check for any list of pack questions (a unit test's own questions, W66c). */
+export function checkQuestionKeys(
+  questions: readonly PackQuestion[],
+  checks: AnswerChecks = {},
+): string[] {
   const problems: string[] = [];
-  const refs = new Set(pack.questions.map((q) => q.ref));
+  const refs = new Set(questions.map((q) => q.ref));
   for (const ref of Object.keys(checks)) {
     if (!refs.has(ref))
       problems.push(`${ref}: answer checks name a question that is not in the pack`);
   }
-  for (const question of pack.questions) {
+  for (const question of questions) {
     const own = checks[question.ref];
     const forms = builtInForms(question);
     const right = [...forms.right, ...(own?.right ?? [])];

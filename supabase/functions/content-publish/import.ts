@@ -67,7 +67,11 @@ async function removeQuietly(deps: PublishDeps, lessonId: string, names: string[
   }
 }
 
-async function placement(deps: PublishDeps, body: ImportInput) {
+/** The section of a lesson or unit test: its subject (made when missing) and its unit. */
+export async function sectionFor(
+  deps: PublishDeps,
+  body: Pick<ImportInput, 'school_year' | 'subject' | 'section'>,
+): Promise<string> {
   const subjectId = await deps.content.ensureSubject(
     body.school_year,
     body.subject.slug,
@@ -75,12 +79,11 @@ async function placement(deps: PublishDeps, body: ImportInput) {
     body.subject.position,
   );
   if (!subjectId) throw new AppError('conflict', 'The subject slug belongs to another year.');
-  const sectionId = await deps.content.ensureSection(
-    subjectId,
-    body.section.title,
-    body.section.position,
-  );
-  return { sectionId, position: body.position };
+  return deps.content.ensureSection(subjectId, body.section.title, body.section.position);
+}
+
+async function placement(deps: PublishDeps, body: ImportInput) {
+  return { sectionId: await sectionFor(deps, body), position: body.position };
 }
 
 async function firstImport(

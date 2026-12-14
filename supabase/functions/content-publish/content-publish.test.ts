@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { contentPublishResponse } from '@ig-skool/shared';
 import { createPipelineHandler, tokenHash } from '../_shared/pipeline.ts';
 import { FakeContentStore } from '../_shared/testing/fake_content.ts';
+import { FakeUnitTestStore } from '../_shared/testing/fake_unit_tests.ts';
 import { ready, setupVideo, type VideoEnv } from '../_shared/testing/fake_video.ts';
 import type { AuditEntry } from '../_shared/ports.ts';
 import type { PublishDeps } from './deps.ts';
@@ -55,6 +56,7 @@ async function world(options: { mux?: boolean } = {}): Promise<World> {
   const w = { content, video, audits: [] as AuditEntry[], limited: false } as World;
   const deps: PublishDeps = {
     content,
+    unitTests: new FakeUnitTestStore(),
     video: video.deps,
     store: { audit: (e) => (w.audits.push(e), Promise.resolve()) },
     publishTokenLive: (h) => content.publishTokenLive(h),
