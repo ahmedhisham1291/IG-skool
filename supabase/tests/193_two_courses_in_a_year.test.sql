@@ -27,8 +27,6 @@ select is((select count(*) from public.subjects where school_year = 9), 2::bigin
 select is((select count(*) from public.lessons where id in (
     '30000000-0000-4000-8000-000000000095', '30000000-0000-4000-8000-000000000096')), 2::bigint,
   'a Year 9 kid reads the lessons of both courses');
-select ok(public.can_access_lesson(tests.uid('kid1'), '30000000-0000-4000-8000-000000000096'),
-  'a Year 9 kid may open a bridging lesson');
 
 select tests.authenticate_kid(tests.uid('kid2'));
 select is((select count(*) from public.subjects where school_year = 9), 0::bigint,
@@ -36,6 +34,11 @@ select is((select count(*) from public.subjects where school_year = 9), 0::bigin
 select is((select count(*) from public.lessons where id in (
     '30000000-0000-4000-8000-000000000095', '30000000-0000-4000-8000-000000000096')), 0::bigint,
   'a Year 7 kid reads no lesson of either Year 9 course');
+
+-- can_access_lesson() is for the functions (service role).
+select tests.clear_authentication();
+select ok(public.can_access_lesson(tests.uid('kid1'), '30000000-0000-4000-8000-000000000096'),
+  'a Year 9 kid may open a bridging lesson');
 select ok(not public.can_access_lesson(tests.uid('kid2'), '30000000-0000-4000-8000-000000000096'),
   'a Year 7 kid may not open a bridging lesson');
 
