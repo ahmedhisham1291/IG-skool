@@ -53,7 +53,7 @@ export function nextCaption(count: number, current: number | null): number | nul
 }
 
 export interface Spot {
-  /** Share of the frame from the left and from the top, 0 to 1, for the label's corner. */
+  /** Share of the room left around the label, from the left and from the top, 0 to 1. */
   x: number;
   y: number;
 }
@@ -72,6 +72,57 @@ const SPOTS: readonly Spot[] = [
 export function watermarkSpot(step: number): Spot {
   const i = ((Math.floor(step) % SPOTS.length) + SPOTS.length) % SPOTS.length;
   return SPOTS[i] ?? { x: 0.06, y: 0.08 };
+}
+
+/** The lesson videos are 16:9. */
+export const VIDEO_ASPECT = 16 / 9;
+/** Room kept between the username and the edge of the picture. */
+export const WATERMARK_INSET = 8;
+
+export interface Size {
+  width: number;
+  height: number;
+}
+
+export interface Box extends Size {
+  left: number;
+  top: number;
+}
+
+/** The picture inside a box when it is fitted whole (`contentFit="contain"`), bars aside. */
+export function pictureBox(frame: Size, aspect: number = VIDEO_ASPECT): Box {
+  const width = Math.max(0, frame.width);
+  const height = Math.max(0, frame.height);
+  if (width === 0 || height === 0) return { left: 0, top: 0, width, height };
+  if (width / height > aspect) {
+    const w = height * aspect;
+    return { left: (width - w) / 2, top: 0, width: w, height };
+  }
+  const h = width / aspect;
+  return { left: 0, top: (height - h) / 2, width, height: h };
+}
+
+/**
+ * The username's top-left corner after `step` moves. The spot is a share of the room left once
+ * the label is placed, so the whole label stays inside the picture whatever its length.
+ */
+export function watermarkOrigin(
+  step: number,
+  picture: Box,
+  label: Size,
+): Pick<Box, 'left' | 'top'> {
+  const spot = watermarkSpot(step);
+  const roomX = Math.max(0, picture.width - 2 * WATERMARK_INSET - label.width);
+  const roomY = Math.max(0, picture.height - 2 * WATERMARK_INSET - label.height);
+  return {
+    left: picture.left + WATERMARK_INSET + spot.x * roomX,
+    top: picture.top + WATERMARK_INSET + spot.y * roomY,
+  };
+}
+
+/** The widest the label may be: the picture less the inset on both sides. */
+export function watermarkMaxWidth(picture: Size): number {
+  return Math.max(0, picture.width - 2 * WATERMARK_INSET);
 }
 
 export interface SourcePlan {

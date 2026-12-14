@@ -54,7 +54,7 @@ function PreviewPlayer({
           className="block aspect-video w-full"
           onError={() => setState({ kind: 'failed' })}
         />
-        <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-ink/60 px-2.5 py-0.5 text-on-ink type-caption">
+        <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-ink/64 px-2.5 py-0.5 text-on-ink type-caption">
           {state.source.watermark}
         </span>
       </div>
