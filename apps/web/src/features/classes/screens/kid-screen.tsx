@@ -1,6 +1,10 @@
 'use client';
 
-import type { AttemptHistoryRow, LessonProgressRow } from '@ig-skool/shared';
+import type {
+  AttemptHistoryRow,
+  LessonProgressRow,
+  UnitTestProgressRow,
+} from '@ig-skool/shared';
 import { ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 import * as React from 'react';
@@ -59,6 +63,26 @@ const lessonColumns = lessonColumn.columns([
     header: k.colTries,
     meta: { numeric: true, shrink: true },
     cell: (info) => k.tries(info.getValue(), info.row.original.exam_max_attempts),
+  }),
+]);
+
+const unitColumn = dataTableColumns<UnitTestProgressRow>();
+const unitColumns = unitColumn.columns([
+  unitColumn.accessor('title', { header: k.colUnitTest }),
+  unitColumn.accessor('status', {
+    header: k.colStatus,
+    meta: { shrink: true },
+    cell: (info) => k.unitStatus[info.getValue()],
+  }),
+  unitColumn.accessor('best_pct', {
+    header: k.colBest,
+    meta: { numeric: true, shrink: true },
+    cell: (info) => formatPct(info.getValue()),
+  }),
+  unitColumn.accessor('attempts_used', {
+    header: k.colUnitTries,
+    meta: { numeric: true, shrink: true },
+    cell: (info) => k.tries(info.getValue(), info.row.original.max_attempts),
   }),
 ]);
 
@@ -183,6 +207,18 @@ function KidScreen({ detail }: { detail: KidDetail }) {
         />
       </section>
 
+      {detail.unitTests.length > 0 ? (
+        <section aria-labelledby="kid-unit-tests" className="mb-8 flex flex-col gap-4">
+          <h2 id="kid-unit-tests" className="text-ink type-heading">
+            {k.unitTestsHeading}
+          </h2>
+          <DataTable
+            columns={unitColumns}
+            data={detail.unitTests}
+            caption={k.unitTestsCaption}
+          />
+        </section>
+      ) : null}
       <section aria-labelledby="kid-attempts" className="flex flex-col gap-4">
         <h2 id="kid-attempts" className="text-ink type-heading">
           {k.attemptsHeading}

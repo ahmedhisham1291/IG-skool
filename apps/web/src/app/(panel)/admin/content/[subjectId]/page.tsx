@@ -11,6 +11,7 @@ import {
   reorderContent,
   setPublished,
 } from '@/features/content';
+import { QUESTION_ROUTES } from '@/features/questions';
 import { strings } from '@/strings';
 
 export const metadata: Metadata = { title: strings.content.title };
@@ -26,7 +27,14 @@ const actions = {
 export default async function SubjectPage({ params }: PageProps<'/admin/content/[subjectId]'>) {
   const { subjectId } = await params;
   const id = z.uuid().safeParse(subjectId);
-  const subject = id.success ? await getSubjectTree(id.data) : null;
-  if (!subject) return <ContentNotFound />;
+  const tree = id.success ? await getSubjectTree(id.data) : null;
+  if (!tree) return <ContentNotFound />;
+  // A section's unit test opens in the questions feature's builder (composed here, adr 0053).
+  const subject = {
+    ...tree,
+    sections: tree.sections.map((s) =>
+      s.unitTest ? { ...s, unitTest: { ...s.unitTest, href: QUESTION_ROUTES.assessment(s.unitTest.id) } } : s,
+    ),
+  };
   return <SubjectScreen subject={subject} actions={actions} />;
 }

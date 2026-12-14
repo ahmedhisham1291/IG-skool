@@ -1,13 +1,17 @@
-// The lessons of one section for one child: status and lesson grade.
-import type { LessonProgressRow, SectionProgressRow } from '@ig-skool/shared';
-import { BookOpen, CircleCheck, CircleDashed, CirclePlay } from 'lucide-react-native';
+// The lessons of one section for one child: status and lesson grade, then the unit test (W66c).
+import type {
+  LessonProgressRow,
+  SectionProgressRow,
+  UnitTestProgressRow,
+} from '@ig-skool/shared';
+import { BookOpen, CircleCheck, CircleDashed, CirclePlay, ClipboardCheck } from 'lucide-react-native';
 import { View } from 'react-native';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { EmptyState, ErrorState, Row, Screen, SkeletonGroup, SkeletonRow } from '@/ui';
 import { useBack } from '../hooks/useBack';
-import { useKid, useKidLessons, useKidSections } from '../hooks/useFamily';
-import { lessonGrade, lessonStatus, lessonsOf } from '../model/progress';
+import { useKid, useKidLessons, useKidSections, useKidUnitTests } from '../hooks/useFamily';
+import { lessonGrade, lessonStatus, lessonsOf, unitTestGrade } from '../model/progress';
 import { familyRoutes } from '../model/routes';
 import { kidName } from '../model/summary';
 
@@ -25,9 +29,34 @@ export interface SectionViewProps {
   state: ViewState<LessonProgressRow[]>;
   onRetry: () => void;
   onBack: () => void;
+  /** The section's end-of-unit test with the child's result, when it has one. */
+  unitTest?: UnitTestProgressRow | null;
 }
 
-export function SectionView({ title, subtitle, state, onRetry, onBack }: SectionViewProps) {
+function UnitTestResult({ row }: { row: UnitTestProgressRow }) {
+  const line = words.unitTest(row.attempts_used, row.max_attempts, row.status === 'in_progress');
+  const grade = unitTestGrade(row);
+  return (
+    <Row
+      icon={ClipboardCheck}
+      title={row.title}
+      subtitle={line}
+      value={grade}
+      accessibilityLabel={[row.title, line, grade].filter(Boolean).join(', ')}
+      last
+      testID="kid-section-unit-test"
+    />
+  );
+}
+
+export function SectionView({
+  title,
+  subtitle,
+  state,
+  onRetry,
+  onBack,
+  unitTest,
+}: SectionViewProps) {
   return (
     <Screen testID="kid-section" title={title} subtitle={subtitle} onBack={onBack}>
       {state.status === 'loading' ? (
@@ -66,10 +95,11 @@ export function SectionView({ title, subtitle, state, onRetry, onBack }: Section
                 ]
                   .filter(Boolean)
                   .join(', ')}
-                last={i === state.data.length - 1}
+                last={i === state.data.length - 1 && !unitTest}
               />
             );
           })}
+          {unitTest ? <UnitTestResult row={unitTest} /> : null}
         </View>
       ) : null}
     </Screen>
@@ -81,6 +111,7 @@ export function SectionScreen({ kidId, sectionId }: { kidId: string; sectionId: 
   const kid = useKid(kidId);
   const sections = useKidSections(kidId);
   const lessons = useKidLessons(kidId);
+  const unitTests = useKidUnitTests(kidId);
   const section: SectionProgressRow | undefined = sections.data?.find(
     (row) => row.section_id === sectionId,
   );
@@ -92,6 +123,7 @@ export function SectionScreen({ kidId, sectionId }: { kidId: string; sectionId: 
       state={toViewState({ ...lessons, data: rows })}
       onRetry={() => void lessons.refetch()}
       onBack={back}
+      unitTest={unitTests.data?.find((row) => row.section_id === sectionId) ?? null}
     />
   );
 }

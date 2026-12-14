@@ -6,7 +6,7 @@ import { BookOpen, ListChecks, SearchX } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useFeature } from '@/lib/featureSwitches';
-import { useOutline, type Outline } from '@/features/learn';
+import { unitTestLine, useOutline, type Outline } from '@/features/learn';
 import { AttemptRow, summarize, useAttemptHistory } from '@/features/progress';
 import { formatPercent } from '@/lib/format';
 import { idParam } from '@/lib/routeParams';
@@ -87,9 +87,22 @@ function Lessons({ outline }: { outline: Outline }) {
               title={lesson.title}
               subtitle={kidLessonLine(lesson)}
               value={lesson.bestExamPct === null ? undefined : formatPercent(lesson.bestExamPct)}
-              last={i === section.lessons.length - 1}
+              last={i === section.lessons.length - 1 && !section.unitTest}
             />
           ))}
+          {section.unitTest ? (
+            <Row
+              title={section.unitTest.title}
+              subtitle={unitTestLine(section.unitTest)}
+              value={
+                section.unitTest.bestPct === null
+                  ? undefined
+                  : formatPercent(section.unitTest.bestPct)
+              }
+              last
+              testID={`kid-unit-test-${section.unitTest.id}`}
+            />
+          ) : null}
         </View>
       ))}
     </View>

@@ -41,3 +41,5 @@ export type {
   SectionOption,
 } from './model/types';
 export { questionsGallery } from './screens/gallery';
+/** The question pages' paths, for routes that link into the builder (the subject page, W66c). */
+export { QUESTION_ROUTES } from './model/routes';

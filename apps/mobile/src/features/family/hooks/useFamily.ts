@@ -7,6 +7,7 @@ import {
   ATTEMPTS_PAGE,
   fetchAttempts,
   fetchLessons,
+  fetchUnitTests,
   fetchSections,
   fetchTimeSpent,
 } from '../api/progress';
@@ -49,6 +50,10 @@ export function useKidTimeSpent(kidId: string) {
 
 export function useKidLessons(kidId: string) {
   return useQuery({ queryKey: familyKeys.lessons(kidId), queryFn: () => fetchLessons(kidId) });
+}
+
+export function useKidUnitTests(kidId: string) {
+  return useQuery({ queryKey: familyKeys.unitTests(kidId), queryFn: () => fetchUnitTests(kidId) });
 }
 
 export function useKidAttempts(kidId: string, enabled = true) {

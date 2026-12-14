@@ -397,6 +397,17 @@ export const strings = {
     },
     empty: { title: 'Lessons arrive soon', body: 'Your first sections appear here.' },
     sectionEmpty: { title: 'No lessons here yet', body: 'Lessons of this section appear here.' },
+    unitTest: {
+      heading: 'Unit test',
+      notStarted: 'Not started',
+      inProgress: 'In progress: continue it',
+      best: (grade: string) => `Best ${grade}`,
+      attemptsLeft: (left: number) => (left === 1 ? '1 attempt left' : `${left} attempts left`),
+      noAttemptsLeft: 'No attempts left',
+      minutes: (min: number) => `${min} min`,
+      unfinished: 'Finish the lessons of this unit first for your best result. You can still take the test now.',
+      line: (parts: string[]) => parts.join(', '),
+    },
     backToLearn: 'Back to Learn',
     notFound: {
       title: 'This lesson is not available',
@@ -488,6 +499,8 @@ export const strings = {
     sections: 'Sections',
     sectionSubtitle: (done: number, total: number, grade: string | null) =>
       grade === null ? `${done} of ${total} done` : `${done} of ${total} done, grade ${grade}`,
+    unitTestLine: (grade: string | null) =>
+      grade === null ? 'Unit test: not taken yet' : `Unit test: ${grade}`,
     sectionArc: (title: string) => `${title} lessons done`,
     attempts: 'Attempts',
     kind: { quiz: 'Quiz', exam: 'Exam' },
@@ -639,6 +652,14 @@ export const strings = {
         title: 'No lessons in this section',
         body: 'Lessons appear here when they are published.',
       },
+      unitTest: (used: number, max: number | null, inProgress: boolean) =>
+        inProgress
+          ? 'Unit test in progress'
+          : used === 0
+            ? 'Unit test not taken yet'
+            : max === null
+              ? `Unit test, ${used} ${used === 1 ? 'attempt' : 'attempts'}`
+              : `Unit test, ${used} of ${max} attempts used`,
     },
     device: {
       title: 'Code for a new device',

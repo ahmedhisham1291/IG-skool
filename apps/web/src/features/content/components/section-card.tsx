@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { contentPaths } from '../model/paths';
-import type { LessonSummary, SectionWithLessons } from '../model/types';
+import type { LessonSummary, SectionUnitTest, SectionWithLessons } from '../model/types';
 import { RowMenu } from './row-menu';
 import { SortableList } from './sortable-list';
 import { StatusBadge } from './status-badge';
@@ -80,7 +80,35 @@ function SectionCard({
           renderItem={(lesson, lessonHandle) => <LessonRow lesson={lesson} handle={lessonHandle} />}
         />
       )}
+      {section.unitTest ? <UnitTestRow test={section.unitTest} /> : null}
     </section>
+  );
+}
+
+/** The section's end-of-unit test after its lessons (W66c): opens the exam in the builder. */
+function UnitTestRow({ test }: { test: SectionUnitTest }) {
+  return (
+    <div className="flex min-h-14 items-center gap-3 border-t border-line py-1.5 pr-4 pl-6 sm:gap-4">
+      <span className="text-text-muted type-caption">{t.section.unitTest}</span>
+      {test.href ? (
+        <Link
+          href={test.href}
+          aria-label={t.section.unitTestOpen(test.title)}
+          className="min-w-0 flex-1 truncate text-ink type-body hover:underline hover:underline-offset-4"
+        >
+          {test.title}
+        </Link>
+      ) : (
+        <span className="min-w-0 flex-1 truncate text-ink type-body">{test.title}</span>
+      )}
+      <span className="hidden text-text-muted tabular-nums type-caption sm:inline">
+        {t.section.unitTestLine(test.questionCount)}
+      </span>
+      <StatusBadge
+        status={test.published ? 'published' : 'draft'}
+        className="w-[92px] justify-center"
+      />
+    </div>
   );
 }
 

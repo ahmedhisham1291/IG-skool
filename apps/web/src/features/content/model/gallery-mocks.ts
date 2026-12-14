@@ -82,6 +82,13 @@ export const mockSubjectTree: SubjectTree = {
           updatedAt: at,
         },
       ],
+      unitTest: {
+        id: id(30),
+        title: 'Mensuration: end-of-unit test',
+        published: true,
+        questionCount: 18,
+        href: '/admin/questions/assessments/unit-test',
+      },
     },
     {
       id: id(11),
@@ -103,8 +110,9 @@ export const mockSubjectTree: SubjectTree = {
           updatedAt: at,
         },
       ],
+      unitTest: null,
     },
-    { id: id(12), title: 'Statistics', published: false, lessons: [] },
+    { id: id(12), title: 'Statistics', published: false, lessons: [], unitTest: null },
   ],
 };
 

@@ -333,6 +333,10 @@ export const strings = {
       lessonsLabel: (title: string) => `Lessons of ${title}`,
       empty: 'No lessons in this section yet.',
       hiddenNote: 'Hidden from students',
+      unitTest: 'Unit test',
+      unitTestLine: (questions: number) =>
+        `${questions} ${questions === 1 ? 'question' : 'questions'}`,
+      unitTestOpen: (title: string) => `Open the unit test ${title}`,
     },
     lessonRow: {
       edit: (title: string) => `Edit ${title}`,
@@ -926,6 +930,17 @@ export const strings = {
       colExam: 'Best exam',
       colTries: 'Exam tries',
       tries: (used: number, max: number | null) => (max === null ? '—' : `${used} of ${max}`),
+      unitTestsHeading: 'Unit tests',
+      unitTestsCaption: 'End-of-unit tests of this subject',
+      colUnitTest: 'Unit test',
+      colBest: 'Best',
+      colUnitTries: 'Tries',
+      unitStatus: {
+        not_started: 'Not started',
+        in_progress: 'In progress',
+        tried: 'Tried, not in time',
+        done: 'Taken',
+      },
       attemptsHeading: 'Attempts',
       attemptsCaption: 'Quiz and exam attempts, newest first',
       colAssessment: 'Quiz or exam',

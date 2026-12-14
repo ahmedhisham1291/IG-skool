@@ -1,0 +1,49 @@
+// The end-of-unit test after a section's lessons (W66c, docs/adr/0067): its state, best result and
+// attempts left. It opens the exam screens of the assessments feature.
+import { formatPercent } from '@/lib/format';
+import { strings } from '@/strings';
+import { Arc, Badge, Row } from '@/ui';
+import type { OutlineUnitTest } from '../model/unitTest';
+
+/** What the unit test row says under its title. */
+export function unitTestLine(test: OutlineUnitTest): string {
+  const words = strings.learn.unitTest;
+  const parts: string[] = [];
+  if (test.state === 'locked') return strings.learn.lockedLesson;
+  if (test.state === 'in_progress') return words.inProgress;
+  if (test.bestPct !== null) parts.push(words.best(formatPercent(test.bestPct)));
+  else if (test.state === 'not_started') parts.push(words.notStarted);
+  if (test.state === 'no_attempts_left') parts.push(words.noAttemptsLeft);
+  else if (test.attemptsLeft !== null) parts.push(words.attemptsLeft(test.attemptsLeft));
+  if (test.state === 'not_started' && test.timeLimitS !== null)
+    parts.push(words.minutes(Math.round(test.timeLimitS / 60)));
+  return words.line(parts);
+}
+
+function Mark({ test }: { test: OutlineUnitTest }) {
+  if (test.state === 'locked') return <Badge label={strings.learn.locked} />;
+  if (test.bestPct !== null)
+    return <Arc progress={test.bestPct / 100} size={32} accessibilityLabel={test.title} />;
+  return null;
+}
+
+export function UnitTestRow({
+  test,
+  onOpen,
+}: {
+  test: OutlineUnitTest;
+  onOpen: (assessmentId: string) => void;
+}) {
+  const line = unitTestLine(test);
+  return (
+    <Row
+      title={test.title}
+      subtitle={line}
+      trailing={<Mark test={test} />}
+      onPress={test.state === 'locked' ? undefined : () => onOpen(test.id)}
+      accessibilityLabel={`${test.title}, ${line}`}
+      last
+      testID={`unit-test-${test.id}`}
+    />
+  );
+}

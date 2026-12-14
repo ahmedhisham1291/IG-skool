@@ -1,7 +1,13 @@
 // The kid's course outline from the progress functions (docs/adr/0008): sections with their
 // lessons, each lesson's state, and the one lesson the Continue card leads to. Pure.
 
-import type { LessonProgressRow, SectionProgressRow, SubjectProgressRow } from '@ig-skool/shared';
+import type {
+  LessonProgressRow,
+  SectionProgressRow,
+  SubjectProgressRow,
+  UnitTestProgressRow,
+} from '@ig-skool/shared';
+import { type OutlineUnitTest, toUnitTest } from './unitTest';
 
 export type LessonState = 'locked' | 'done' | 'in_progress' | 'not_started';
 
@@ -32,6 +38,8 @@ export interface OutlineSection {
   avgGradePct: number | null;
   locked: boolean;
   lessons: OutlineLesson[];
+  /** The section's end-of-unit test, shown after its lessons; null when it has none. */
+  unitTest: OutlineUnitTest | null;
 }
 
 export interface OutlineSubject {
@@ -66,6 +74,8 @@ export interface OutlineInput {
   subjects: SubjectProgressRow[];
   sections: SectionProgressRow[];
   lessons: LessonProgressRow[];
+  /** Published unit tests of the kid's year (W66c); none when left out. */
+  unitTests?: UnitTestProgressRow[];
   /** The free period (or later a plan): when false every lesson is locked, as on the server. */
   open: boolean;
 }
@@ -124,8 +134,15 @@ export function pickNext(
   };
 }
 
-export function buildOutline({ subjects, sections, lessons, open }: OutlineInput): Outline {
+export function buildOutline({
+  subjects,
+  sections,
+  lessons,
+  unitTests = [],
+  open,
+}: OutlineInput): Outline {
   const ordered = [...lessons].sort(inCourseOrder);
+  const tests = new Map(unitTests.map((t) => [t.section_id, t]));
   const sectionTitles = new Map(sections.map((s) => [s.section_id, s.section_title]));
   const outlineSubjects = [...subjects]
     .sort((a, b) => a.subject_position - b.subject_position)
@@ -149,6 +166,7 @@ export function buildOutline({ subjects, sections, lessons, open }: OutlineInput
           lessons: ordered
             .filter((l) => l.section_id === s.section_id)
             .map((l) => toLesson(l, open)),
+          unitTest: unitTestOf(tests, s.section_id, open),
         })),
     }))
     .filter((subject) => subject.sections.length > 0);
@@ -158,6 +176,15 @@ export function buildOutline({ subjects, sections, lessons, open }: OutlineInput
     open,
     lessonCount: lessons.length,
   };
+}
+
+function unitTestOf(
+  tests: ReadonlyMap<string, UnitTestProgressRow>,
+  sectionId: string,
+  open: boolean,
+): OutlineUnitTest | null {
+  const row = tests.get(sectionId);
+  return row ? toUnitTest(row, open) : null;
 }
 
 export function findSection(outline: Outline, sectionId: string): OutlineSection | null {

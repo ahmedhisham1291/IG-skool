@@ -6,6 +6,7 @@ import type {
   AttemptReviewResponse,
   KidSummaryRow,
   LessonProgressRow,
+  UnitTestProgressRow,
 } from '@ig-skool/shared';
 
 import type { ActionResult } from '@/lib/results';
@@ -76,6 +77,8 @@ export interface KidDetail {
   summary: KidSummaryRow | null;
   sections: SectionInfo[];
   lessons: LessonProgressRow[];
+  /** The end-of-unit tests of the class's subject with the kid's result (W66c). */
+  unitTests: UnitTestProgressRow[];
   attempts: AttemptHistoryRow[];
 }
 

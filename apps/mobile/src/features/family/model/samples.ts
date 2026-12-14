@@ -5,6 +5,7 @@ import type {
   KidSummaryRow,
   LessonProgressRow,
   SectionProgressRow,
+  UnitTestProgressRow,
 } from '@ig-skool/shared';
 
 /** A made-up consent text; the real words are the `consent.guardian` setting. */
@@ -160,3 +161,20 @@ export const sampleAttempts: AttemptHistoryRow[] = [
 
 /** A made-up code for the gallery: not a code anyone could use. */
 export const SAMPLE_CODE = '48207153';
+
+/** Laila's end-of-unit test of Number (W66c): one attempt used, best 72.5%. */
+export const sampleUnitTest: UnitTestProgressRow = {
+  kid_id: sampleLessons[0]!.kid_id,
+  subject_id: sampleLessons[0]!.subject_id,
+  subject_position: 1,
+  section_id: sampleLessons[0]!.section_id,
+  section_position: 1,
+  assessment_id: '00000000-0000-4000-8000-000000000600',
+  title: 'Number: end-of-unit test',
+  time_limit_s: 2700,
+  max_attempts: 2,
+  attempts_used: 1,
+  best_pct: 72.5,
+  last_attempt_at: null,
+  status: 'done',
+};
