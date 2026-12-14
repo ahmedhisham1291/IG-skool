@@ -99,5 +99,5 @@ Deno.test(
     const theirs = await call(spec, env, KID3, { assessment_id: LEARN.unitTest });
     assert.equal(theirs.status, 200, 'kid3 starts their own attempt, not kid1s');
     assert.notEqual((theirs.body.data as { attempt: { id: string } }).attempt.id, attempt.id);
-    },
+  },
 );
