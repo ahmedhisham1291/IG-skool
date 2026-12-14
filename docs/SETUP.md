@@ -243,6 +243,15 @@ The steps, in order, are in [`RELEASE.md`](RELEASE.md). The values it needs:
 
 The icon and splash are drawn by `pnpm --filter @ig-skool/mobile brand-assets` (needs `rsvg-convert` from librsvg). Run it again only if the mark changes.
 
+### App Store page (W53)
+
+Follow [`store/app-store-checklist.md`](store/app-store-checklist.md) in App Store Connect; it pastes the texts and uploads the pictures from `docs/store/`. What only you can do:
+
+1. Decide the open items at the top of the checklist: seller name (personal or company account), the web addresses, the copyright line, the review contact phone and the review account email.
+2. Decide iPad support: the checklist recommends `supportsTablet: false` in `apps/mobile/app.config.ts` and a new build (0.1.0, build 2) before submitting; if you keep build 1, upload the iPad pictures too.
+3. In production: `SECOND_STEP_KEY` set, the Twilio variables unset (no WhatsApp codes at launch), then the review switch secrets above, then create the review family (RELEASE.md, step 7).
+4. If the screens change, make new pictures with `pnpm --filter @ig-skool/mobile screenshots --store` (written to `docs/store/screenshots/ios/`).
+
 ## Legal pages (W22)
 
 `/privacy` and `/terms` on the web panel are public drafts. A lawyer must review them before launch, including what Egypt's Personal Data Protection Law (Law No. 151 of 2020) and its executive regulations (2025) require; the questions are listed in [`RELEASE.md`](RELEASE.md), step 1. The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`. Fill in every placeholder (they show highlighted on the pages; the tests fail on a placeholder not in this list):
