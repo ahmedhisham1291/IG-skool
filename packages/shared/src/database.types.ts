@@ -2335,7 +2335,11 @@ export type Database = {
     Functions: {
       admin_attachment_kids: {
         Args: Record<PropertyKey, never>;
-        Returns: { display_name: string; kid_id: string; username: string }[];
+        Returns: {
+          display_name: string;
+          kid_id: string;
+          username: string;
+        }[];
       };
       admin_find_kids: {
         Args: { p_query: string };
