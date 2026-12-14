@@ -27,21 +27,31 @@ const { removeContent } = await import('./actions');
 const LESSON = '20000000-0000-4000-8000-000000000003';
 
 describe('a delete the database refuses because kids have worked on it', () => {
-  it('maps the foreign-key refusal to a conflict', () => {
-    expect(failureFrom({ code: '23503' })).toBe('conflict');
-  });
-
-  it('tells the editor that kids have worked on it and it can be set to draft', () => {
-    const message = failureMessage(failureFrom({ code: '23503' }));
-    expect(message).toBe(strings.content.failures.conflict);
+  it('answers removeContent with its own failure: kids have worked on it, set it to draft', async () => {
+    const result = await removeContent({ kind: 'lesson', id: LESSON });
+    expect(result).toEqual({ ok: false, failure: 'in_use' });
+    const message = result.ok ? '' : failureMessage(result.failure);
     expect(message).toMatch(/kids have worked on/i);
     expect(message).toMatch(/draft/i);
     expect(message).not.toBe(strings.errors.not_found);
   });
+});
 
-  it('answers removeContent with that conflict', async () => {
-    const result = await removeContent({ kind: 'lesson', id: LESSON });
-    expect(result).toEqual({ ok: false, failure: 'conflict' });
-    expect(result.ok ? '' : failureMessage(result.failure)).toMatch(/draft/i);
+describe('other conflicts keep their own words', () => {
+  const changed = strings.errors.conflict;
+
+  it('a reorder of a list that changed (PT409) says it changed, not a word about deleting', () => {
+    const message = failureMessage(failureFrom({ code: 'PT409' }));
+    expect(message).toBe(changed);
+    expect(message).not.toMatch(/delet|draft/i);
+  });
+
+  it('a save refused because the row changed (version check) says it changed', () => {
+    expect(failureMessage('conflict')).toBe(changed);
+  });
+
+  it('a foreign-key refusal on an insert or update is a conflict without the delete words', () => {
+    expect(failureFrom({ code: '23503' })).toBe('conflict');
+    expect(failureMessage(failureFrom({ code: '23503' }))).not.toMatch(/delet|draft/i);
   });
 });
