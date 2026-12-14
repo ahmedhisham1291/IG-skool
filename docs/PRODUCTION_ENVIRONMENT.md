@@ -157,7 +157,9 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
     and sends it to TestFlight. The app is the same App Store app as the test builds:
     bundle id **`com.igskool.app`** (the default in `apps/mobile/app.config.ts`, fixed by the first
     TestFlight upload). Test builds are named "IG Skool Test" on the phone: never submit those for
-    review. JavaScript-only fixes later: `eas update --channel production --environment production`.
+    review. Instead of the Mac, the "App build" workflow (target `production`, confirm `production`) can
+    make this build once its one-time steps are done. JavaScript-only fixes later: the "App update"
+    workflow by hand, target `production` ([`APP_UPDATES.md`](APP_UPDATES.md), "How app fixes reach phones").
 
 ### H. Sign-in with Apple and Google, and the store review
 

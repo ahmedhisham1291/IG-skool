@@ -6,7 +6,7 @@ Nothing here creates an account or a build by itself: the owner does each step, 
 
 ## What the repository already has
 
-- `apps/mobile/app.config.ts`: the app name and bundle id from `APP_NAME` and `APP_BUNDLE_ID` (working values "IG Skool" and `com.igskool.app`), the EAS project from `EAS_PROJECT_ID`, Android backup off, unused Android permissions blocked, the iOS export compliance answer (standard HTTPS only), and updates tied to the store version (`runtimeVersion` policy `appVersion`). Development and preview builds get their own name and id (`IG Skool (dev)`, `com.igskool.app.dev`; `.preview`), so they install beside the store app.
+- `apps/mobile/app.config.ts`: the app name and bundle id from `APP_NAME` and `APP_BUNDLE_ID` (working values "IG Skool" and `com.igskool.app`), the EAS project from `EAS_PROJECT_ID`, Android backup off, unused Android permissions blocked, the iOS export compliance answer (standard HTTPS only), and updates tied to the native side of each build (`runtimeVersion` policy `fingerprint`, docs/adr/0064). Development and preview builds get their own name and id (`IG Skool (dev)`, `com.igskool.app.dev`; `.preview`), so they install beside the store app.
 - `apps/mobile/eas.json`: three build profiles, each with its update channel and EAS environment: `development` (development client, internal), `preview` (internal, Android APK) and `production` (store, build number raised by EAS). `eas submit` sends Android builds to the internal track as a draft.
 - Icon, Android adaptive and themed icons, and splash in `apps/mobile/assets/images`, drawn from the arc mark in ink and brass by `pnpm --filter @ig-skool/mobile brand-assets` (needs `rsvg-convert`).
 - The privacy policy and the terms at `<web panel>/privacy` and `<web panel>/terms`, public, marked as drafts. The phone app links to them from sign-up and from the parent's Settings once `EXPO_PUBLIC_WEB_URL` is set; the web panel's sign-in links to them.
@@ -96,7 +96,7 @@ From `apps/mobile`:
 - `eas build --profile preview --platform all`: internal builds of the store code for testers; check the icon, the splash, screenshot blocking and push on real phones (SETUP.md, "Phone app sign-in" step 4 and "Lesson player on a real phone").
 - `eas build --profile test --platform ios`: the store app pointed at the test project (EAS environment `preview`, channel `test`, named "IG Skool Test"; W54). For TestFlight testing only; never submit it for review.
 - `eas build --profile production --platform all`, then `eas submit --profile production --platform ios` (goes to TestFlight) and `--platform android` (goes to the internal track as a draft).
-- Fixes in JavaScript only can go out as updates: `eas update --channel production --message "<what changed>"`. They reach only builds of the same app version. Anything native (a new library, a permission, the icon) needs a new build and a higher `version` in `app.config.ts`.
+- Fixes in JavaScript only go out as updates through the "App update" workflow (test after every merge, production by hand; [`APP_UPDATES.md`](APP_UPDATES.md)). They reach only builds with the same fingerprint. Anything native (a new library, a permission, the icon) needs a new build ("App build" workflow or the Mac script); raise `version` in `app.config.ts` for a store release.
 
 ## 9. Google closed test (new personal accounts)
 

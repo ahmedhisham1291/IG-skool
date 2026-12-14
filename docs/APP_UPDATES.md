@@ -1,0 +1,111 @@
+# How app fixes reach phones
+
+Three kinds of change, three ways to the phones. None of them needs your Mac once the one-time
+steps below are done.
+
+| What changed | How it reaches the phones | When |
+| --- | --- | --- |
+| **Lessons** (`content/`) | The "Publish lessons" workflow puts them on the server. | At once after the merge (test); production by hand. |
+| **The app's JavaScript** (screens, texts, fixes in `apps/mobile/src`, `packages/shared`, the bundled lesson labs) | The **"App update"** workflow sends an over-the-air update (EAS Update). | Test: by itself after every merge. Production: by hand, with your approval. |
+| **The app's native side** (a new native library, `app.config.ts`: plugins, permissions, name, icon; an Expo SDK upgrade; `eas.json`) | Only a **new build** can carry it: the **"App build"** workflow (or the Mac script). | By hand. The "App update" run says when a build is needed and why. |
+
+A phone checks for an update when the app starts, downloads it, and uses it from the next start.
+So after an update: open the app, close it fully, open it again.
+
+## What the workflows do
+
+**App update** (`.github/workflows/app-update.yml`, script `scripts/app-update/release.sh`):
+
+- After a merge to `main` that touches the app (`apps/mobile`, `packages/shared`, the dependency
+  files), it looks at what changed:
+  - nothing that ships in the app (tests, docs): it does nothing;
+  - something native: it sends **nothing** and the run summary says "a new build is needed" with
+    the reason (for example "native package expo-camera was added");
+  - only JavaScript: it works out the fingerprint of the app's native side and sends the update to
+    the channel `test` only for platforms where a finished build on that channel has the **same
+    fingerprint**. With no such build it sends nothing and says a new build is needed. So an update
+    can never reach a build it does not fit (docs/adr/0064).
+- The update is built with the values of the EAS environment `preview` (the test server) and named
+  after the merged pull request's title.
+- **Production**: Actions, "App update", Run workflow, branch `main`, action `update`, target
+  `production`, confirm `production`. GitHub then waits for your "Approve and deploy". It checks the
+  same fingerprint rule against production builds, and refuses if the EAS environment `production`
+  holds the test server's address.
+
+**App build** (`.github/workflows/app-build.yml`): Actions, "App build", Run workflow, branch
+`main`, target `test` (or `production` with confirm `production` and your approval). It starts
+`eas build --platform ios --non-interactive --auto-submit` on EAS with the credentials already
+stored in the EAS project; the build takes 20 to 60 minutes on expo.dev and goes to TestFlight by
+itself. Apple emails you when it is ready to test.
+
+Both are off while the secret `EXPO_TOKEN` is missing: the run is green and says so.
+
+## The one-time steps, in order
+
+1. **Expo access token** (expo.dev, phone browser is fine). Your account, Settings, **Access
+   tokens**. Best: under "Robot users", **Add robot**, name `github`, role **Developer** (Expo's
+   role that may make builds, publish updates and use the stored credentials; nothing more is
+   needed), then create a token for it. If your account offers no robot users, create a
+   **personal access token** on the same page instead. Copy the token; it is shown once.
+2. **GitHub, the repository, Settings, Secrets and variables, Actions, New repository secret**:
+   name `EXPO_TOKEN`, paste the token. It must be a **repository secret** (the list "Repository
+   secrets" on that page): the automatic test updates cannot see a secret kept only in the
+   environment `production`. Production runs read this same repository secret; the environment
+   `production` needs **no copy of its own** (if it has one, that copy is used for production
+   instead, so keep both the same or delete the environment copy). If you added `EXPO_TOKEN`
+   before these steps existed, check where it is and that it is a robot or personal access token
+   as in step 1.
+3. Same page, **Variables** tab, New repository variable: `EAS_PROJECT_ID` = the line
+   `EAS_PROJECT_ID=...` of your `ig-skool-test.env` (also shown as "ID" on the project page on
+   expo.dev). It is public, not secret.
+4. expo.dev, the project `ig-skool`, **Environment variables**: the environment **Preview** must
+   hold the test values: `EAS_PROJECT_ID`, `APP_NAME` = `IG Skool Test`,
+   `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` of the test project, and if you
+   have them `EXPO_PUBLIC_WEB_URL`, `EXPO_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_SENTRY_DSN`
+   (visibility "Plain text"). Your first build (14 December) was made before the test and
+   production split, so today these test values sit in **Production**: add them to Preview. Later,
+   production step 13/14 puts the production project's values in Production
+   ([`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md)). Running the Mac script for the test
+   build once does this step by itself.
+   **Check it** (sends nothing): Actions, "App update", Run workflow, action `check`, target
+   `test`. The summary says whether Expo accepts the token, whether it opens the project, and
+   which values step 4 still lacks. A wrong token ends red with one line ("Expo refused
+   EXPO_TOKEN..."); the token itself is never shown.
+5. For builds without the Mac: GitHub, Variables tab, `ASC_APP_ID` = App Store Connect, IG Skool,
+   App Information, **Apple ID** (a number). Not secret.
+6. **One new test build**: Actions, "App build", Run workflow, target `test`. When the TestFlight
+   email arrives, install **IG Skool Test** from TestFlight. It is the same App Store app as your
+   current build, so it replaces it on the phone.
+   - If that run stops with "App Store Connect API Keys cannot be set up in --non-interactive
+     mode", EAS has no App Store Connect key for the app yet. Make the build once with the Mac
+     script instead (`bash ~/Downloads/ig-skool-test/iphone-testflight.sh`, answer yes to the App
+     Store Connect key); after that the "App build" workflow works without the Mac.
+   Until that build exists, every app merge ends green with "a new build is needed" and sends
+   nothing: that is expected.
+7. From then on every merge that changes the app's JavaScript reaches your phone by itself.
+
+Production needs nothing more: the GitHub environment `production` (with you as required
+reviewer, [`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md) step 4) is what asks for your
+approval; the same `EXPO_TOKEN` is used. Optional, later: on expo.dev protect the channel
+`production` (`eas channel:protect production`); the robot then needs the role **Release
+Manager** to publish there.
+
+### Your current build (build 1, 14 December)
+
+It was built with the `production` profile, so it listens on the channel `production` with the old
+runtime version `0.1.0`, while it talks to the test server. It will **never** receive an update
+from these workflows: test updates go to the channel `test`, and every update now carries the
+fingerprint runtime version, which build 1 does not have. That is safe (it cannot get a production
+update meant for real families), but it means: install the new test build (step 6) to get the
+automatic fixes. Never submit a build named "IG Skool Test" for App Store review.
+
+## Undo a bad update
+
+**Actions, "App update", Run workflow**, action **`rollback`**, target `test` (or `production`,
+with confirm `production` and your approval). It undoes the latest update of that channel: the
+phones go back to the update before it, or to the code inside their build when there is none
+before (`eas update:rollback`). Leave "group" empty; to undo a particular update, paste its
+"Update group" from the summary of the run that sent it (only an update of that channel is
+accepted, and Expo allows undoing only the latest update of its runtime). As with an update,
+phones switch after the app is opened and closed again. Then fix the code and merge; the next
+update replaces the rollback.

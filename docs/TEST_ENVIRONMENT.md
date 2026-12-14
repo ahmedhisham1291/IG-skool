@@ -2,6 +2,8 @@
 
 One hosted Supabase project (`ig-skool-test`, free plan, Frankfurt) with the schema, the Edge Functions and the demo lessons; the web panel on Vercel; the iPhone app through TestFlight. Mux, Twilio, Resend, Sentry and Turnstile stay off: the second step is the authenticator app, lessons have no video yet.
 
+App fixes reach the phones without the Mac: [`APP_UPDATES.md`](APP_UPDATES.md), "How app fixes reach phones" (the "App update" and "App build" workflows).
+
 Production is a separate project with its own workflow: [`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md). The test workflows refuse a project marked as production (docs/adr/0060).
 
 No project value lives in this repository. The project address and the publishable key are in the Supabase dashboard (Project Settings, API Keys); they are public by design and end up in the app and the panel.
@@ -39,5 +41,5 @@ No project value lives in this repository. The project address and the publishab
 - The Year 8 lessons in `content/` are put on the project by the "Publish lessons" workflow (docs/CONTENT_PIPELINE.md): on every merge that changes them, or by hand (Actions, "Publish lessons", Run workflow). Give a test child Year 8 to see them.
 - Leaked password protection, session time boxes and the password hook need paid plans; they are off here.
 - A free project pauses after a week without use: Supabase dashboard, "Restore project".
-- Run the workflow again after new work lands on `main`; it is safe to repeat. Run the Mac script again for a new build (native changes) or use `eas update --channel test --environment preview` for JavaScript-only changes.
-- A test build made before W54 sits on the update channel `production` and will follow production updates once they exist: install a new test build with the Mac script (it is named "IG Skool Test" on the phone). Never submit a test build for App Store review.
+- Run the workflow again after new work lands on `main`; it is safe to repeat. JavaScript fixes to the phone app reach the test build by themselves after each merge (the "App update" workflow); native changes need a new build: Actions, "App build", or the Mac script ([`APP_UPDATES.md`](APP_UPDATES.md)).
+- A test build made before W54 sits on the update channel `production` with the old runtime version `0.1.0`, so it receives no updates at all (W59, docs/adr/0064): install a new test build (Actions, "App build", target `test`, or the Mac script; [`APP_UPDATES.md`](APP_UPDATES.md)) (it is named "IG Skool Test" on the phone). Never submit a test build for App Store review.
