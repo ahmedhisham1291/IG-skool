@@ -121,6 +121,10 @@ export function ExamScreen({ assessmentId }: { assessmentId: string }) {
   const refused = resumeOnly && start.data === null;
   const saved = useSavedExam(start.data?.attempt.id);
 
+  // Once the exam runs, nothing a refresh of the intro answers may replace it (docs/adr/0055).
+  if (start.data && saved.isSuccess) {
+    return <ExamSession key={start.data.attempt.id} data={start.data} saved={saved.data} />;
+  }
   const title = start.data?.attempt.title ?? intro.data?.intro.title ?? words.title;
   const failure = intro.error ?? start.error;
   if (failure) {
@@ -139,9 +143,6 @@ export function ExamScreen({ assessmentId }: { assessmentId: string }) {
         retrying={intro.isFetching}
       />
     );
-  }
-  if (start.data && saved.isSuccess) {
-    return <ExamSession key={start.data.attempt.id} data={start.data} saved={saved.data} />;
   }
   if (!intro.data || (action === 'resume' && !refused) || start.isFetching || start.data) {
     return <PlayerLoading title={title} onClose={leave} />;

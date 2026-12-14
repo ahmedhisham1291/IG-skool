@@ -4,9 +4,11 @@
 // confirms it (docs/adr/0031); a queued one found on opening is sent again at once.
 import type { AppError } from '@ig-skool/shared';
 import { router } from 'expo-router';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { logger } from '@/lib/logger';
 import { sleep } from '@/lib/retry';
+import { assessmentKeys } from '../api/keys';
 import { forgetSavedExam, saveExam } from '../api/savedExam';
 import { queuedSubmit, queueSubmit } from '../api/submitOutbox';
 import { applyKey, type KeypadKey } from '../model/keypad';
@@ -37,11 +39,15 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
   const deliver = useDeliverSubmit();
   const sending = useRef(false);
 
+  const queryClient = useQueryClient();
   useEffect(() => {
-    saveExam(attemptId, toSaved(state)).catch(() =>
+    const latest = toSaved(state);
+    // What a session mounted again for this attempt restores (useSavedExam).
+    queryClient.setQueryData(assessmentKeys.saved(attemptId), latest);
+    saveExam(attemptId, latest).catch(() =>
       logger.error('Exam answers not saved', { where: 'saveExam' }),
     );
-  }, [attemptId, state]);
+  }, [attemptId, state, queryClient]);
 
   // A quiz has no deadline; exams always have one. Without it the timer shows the full limit.
   const deadlineAt = attempt.deadline_at ?? data.server_now;

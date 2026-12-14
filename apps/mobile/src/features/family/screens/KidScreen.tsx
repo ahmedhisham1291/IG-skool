@@ -123,11 +123,13 @@ function useTabBody(kidId: string, tab: Exclude<KidTab, 'files'>): KidTabState {
 function KidDeviceSection({ kidId, name }: { kidId: string; name: string }) {
   const device = useKidDevice(kidId);
   const signOut = useSignOutKidDevice(kidId);
-  const state: KidDeviceState = device.isPending
-    ? { status: 'loading' }
-    : device.isError
-      ? { status: 'error', onRetry: () => void device.refetch() }
-      : { status: 'ready', startedAt: device.data?.startedAt ?? null };
+  // A failed refresh keeps what is on screen (null is an answer: no device).
+  const state: KidDeviceState =
+    device.data !== undefined
+      ? { status: 'ready', startedAt: device.data?.startedAt ?? null }
+      : device.isError
+        ? { status: 'error', onRetry: () => void device.refetch() }
+        : { status: 'loading' };
   return (
     <KidDevice
       key={state.status === 'ready' ? String(state.startedAt) : state.status}

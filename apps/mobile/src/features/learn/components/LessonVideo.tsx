@@ -12,7 +12,7 @@ import { strings } from '@/strings';
 import { formatClock } from '@/lib/format';
 import { useHeartbeat } from '../hooks/useHeartbeat';
 import { usePauseWhenHidden } from '../hooks/usePauseWhenHidden';
-import { usePlayback } from '../hooks/usePlayback';
+import { playbackBlocked, usePlayback } from '../hooks/usePlayback';
 import { nextCaption, nextSpeed, planSource, speedLabel, type SourcePlan } from '../model/playback';
 import { FullScreenVideo } from './FullScreenVideo';
 import { PlayerToolbar } from './PlayerToolbar';
@@ -111,12 +111,13 @@ export function LessonVideo(props: LessonVideoProps) {
   const [full, setFull] = useState(false);
   const flush = useHeartbeat(player, { lessonId, durationS, enabled: hasSource });
   const focused = useIsFocused();
-  usePauseWhenHidden(player, !focused || playback.isError, flush);
+  const blocked = playbackBlocked(playback);
+  usePauseWhenHidden(player, !focused || blocked, flush);
 
   if (locked) return <Framed message={<VideoMessage icon={Lock} message={words.locked} />} />;
   if (!ready) return <Framed message={<VideoMessage icon={Clock} message={words.noVideo} />} />;
   if (playback.isPending) return <Framed message={<VideoLoading />} />;
-  if (playback.isError || !playback.data) {
+  if (blocked || !playback.data) {
     const code = isAppError(playback.error) ? playback.error.code : 'internal';
     const known =
       code === 'not_configured' ? words.notSetUp : code === 'forbidden' ? words.locked : null;

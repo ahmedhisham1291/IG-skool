@@ -121,10 +121,16 @@ export function useExamIntro(assessmentId: string) {
       return { intro, action: introAction(intro, Date.now()) };
     },
     refetchOnMount: 'always',
+    // Read when the screen opens; while an exam runs on it, coming back to the app must not
+    // read it again (docs/adr/0055).
+    refetchOnWindowFocus: false,
   });
 }
 
-/** Answers of an exam attempt kept on the phone, read once before the exam shows. */
+/**
+ * Answers of an exam attempt kept on the phone, read once before the exam shows. The player keeps
+ * this cache in step with every save, so a session mounted again restores the latest answers.
+ */
 export function useSavedExam(attemptId: string | undefined) {
   return useQuery({
     queryKey: assessmentKeys.saved(attemptId ?? ''),
