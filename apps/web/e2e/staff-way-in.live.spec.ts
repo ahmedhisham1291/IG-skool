@@ -13,6 +13,7 @@ import {
   signInWithApp,
   staffWithApp,
   submitUntil,
+  toast,
   url,
 } from './live-helpers';
 
@@ -58,7 +59,7 @@ test(`an admin invites a teacher; a link scanner leaves the link working (Turnst
   await dialog.getByLabel('Email').fill(to);
   await dialog.getByLabel('Name').fill('Karim');
   await dialog.getByRole('button', { name: 'Send invite' }).click();
-  await expect(page.getByText(`Invite sent to ${to}`)).toBeVisible();
+  await expect(toast(page, `Invite sent to ${to}`)).toBeVisible();
 
   // An address that already has a confirmed account (here the admin's own) is refused, plainly.
   await page.getByRole('button', { name: 'Invite a teacher' }).first().click();
