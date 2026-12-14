@@ -143,6 +143,10 @@
       this.colors = {};
       this.parts = [];
       this.hooks = [];
+      // Why this item may overlap others on purpose (a strike-through, a highlight behind text);
+      // the layout check (layout.js) skips its overlaps and lists the reason. Inherited by a
+      // group's children.
+      this.allow = o.allow || (o.parent && o.parent.allow) || null;
       sc.items.push(this);
     }
     get el() {

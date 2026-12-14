@@ -5,6 +5,9 @@ A lesson lives in the repository as a folder `content/year-<n>/<unit>/<lesson>/`
 The **Publish lessons** workflow puts it on the test project with no hand step (W48,
 docs/adr/0052-publishing-lessons-from-the-repository.md).
 
+The rules a lesson video must follow, and the check behind each, are in docs/LESSON_PACK.md,
+"Rules for lesson videos".
+
 ## What happens when a lesson is merged
 
 A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the publishing tool starts
@@ -32,7 +35,8 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the pub
    Without the key the video is rendered without a voice (captions on) and the run says so.
 6. **Video.** `tooling/lesson-video` renders 1920 × 1080 with the real timings: each scene where
    its narration is, each caption while its line is spoken, and each step of `scenes.js` when the
-   voice says the line it was drawn with (docs/adr/0061). The tool then checks the file and prints
+   voice says the line it was drawn with (docs/adr/0061). Before a frame is drawn, the layout of
+   every step is checked (docs/LESSON_PACK.md, "Rules for lesson videos"). The tool then checks the file and prints
    the numbers: 1080p, audio length against video length (within 0.5 s), captions saying every
    narrated word inside the video, loudness (within 1.5 LU of -16 LUFS, true peak at most
    -0.5 dBTP), and with a voice the sync measured on the file: `caption_sync_s` (how far a

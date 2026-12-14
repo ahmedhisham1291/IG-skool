@@ -439,7 +439,7 @@ jobs:
   content-pipeline:
     name: content-pipeline
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -449,6 +449,14 @@ jobs:
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
       - name: Dry run over every lesson
         run: node tooling/content-publish/cli.mjs --all --dry-run --no-render --publish --allow-no-video
+      - name: Layout check of the lesson video tool
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node --test tooling/lesson-video/test/layout.test.mjs
+      - name: Layout of every lesson video
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node tooling/lesson-video/check-layout.mjs --mid-tone $(ls -d content/year-*/*/*/video | xargs -n1 dirname)
       - name: Dry run with a real render of one lesson
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome

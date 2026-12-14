@@ -11,8 +11,8 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { chromium } from 'playwright';
-import { buildPage } from './src/page.mjs';
+import { openPage, shot } from './src/browser.mjs';
+import { checkLayout, describe } from './src/layout-run.mjs';
 import { parseScript } from './src/script.mjs';
 import { FPS, plan, readTimings, toVtt } from './src/timing.mjs';
 
@@ -72,47 +72,6 @@ function probeSeconds(file) {
   });
 }
 
-async function openPage(source) {
-  const browser = await chromium.launch(
-    process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
-  );
-  const page = await browser.newPage({
-    viewport: { width: 1920, height: 1080 },
-    deviceScaleFactor: 1,
-  });
-  // Everything is inlined; refuse any request so a stray URL can never reach a CDN.
-  await page.route('**/*', (r) => r.abort());
-  await page.setContent(await buildPage(source), { waitUntil: 'load' });
-  await page.evaluate(async () => {
-    const faces = [
-      '500 40px Jost',
-      '400 40px Inter',
-      '500 40px Inter',
-      '40px KaTeX_Main',
-      'italic 40px KaTeX_Math',
-      '40px KaTeX_Size1',
-      '40px KaTeX_Size2',
-      '40px KaTeX_AMS',
-    ];
-    await Promise.all(faces.map((f) => document.fonts.load(f)));
-    await document.fonts.ready;
-  });
-  const cdp = await page.context().newCDPSession(page);
-  return { browser, page, cdp };
-}
-
-const shot = async (cdp, format) =>
-  Buffer.from(
-    (
-      await cdp.send('Page.captureScreenshot', {
-        format,
-        quality: format === 'jpeg' ? 92 : undefined,
-        optimizeForSpeed: true,
-      })
-    ).data,
-    'base64',
-  );
-
 async function main() {
   const scenes = parseScript(await readFile(path.join(videoDir, 'script.md'), 'utf8'));
   const source = await readFile(path.join(videoDir, 'scenes.js'), 'utf8');
@@ -130,6 +89,15 @@ async function main() {
   const count = await page.evaluate(() => window.__scenes.length);
   if (count !== scenes.length)
     throw new Error(`scenes.js has ${count} scenes, script.md has ${scenes.length}`);
+  // A video whose layout breaks the rules is not rendered (docs/LESSON_PACK.md, "Rules for
+  // lesson videos"; node check-layout.mjs shows every finding).
+  if (!opt.stills) {
+    const layout = await checkLayout({ page, cdp, planned, slug });
+    if (layout.findings.length)
+      throw new Error(
+        `layout_check_failed (${layout.findings.length}): ${layout.findings.slice(0, 3).map(describe).join('; ')}`,
+      );
+  }
   const load = (i) =>
     page.evaluate(
       ([i, s]) =>

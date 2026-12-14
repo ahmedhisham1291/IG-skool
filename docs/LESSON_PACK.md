@@ -67,6 +67,50 @@ question's own `marks` is used. A question may be in the quiz or in the exam, no
 quiz shows its solution after each try, which would give the exam's answer away (the database
 refuses it). A question in neither is only added to the bank.
 
+## Rules for lesson videos
+
+A lesson's video is made from `video/script.md` and `video/scenes.js` (tooling/lesson-video) and a
+narration recording (docs/CONTENT_PIPELINE.md). Every rule below is checked; the check is named
+after it. A video that breaks one is not rendered or not uploaded, and the old one stays.
+
+1. **Time every step that goes with words by those words.** `.show(s.said('two goes in'))`, never
+   `.show(14)`. Plain seconds are allowed only for the scene's opening set-up (its first 3 s) and
+   for small offsets after a `s.said` time (a step's own parts, a hide just before the next
+   words: up to 1 s before and 3 s after). Checked: `plain_seconds_step` (layout check), and a
+   phrase not in the scene's narration stops the render (`said.test.mjs` runs every scene file).
+2. **Show a result when it is said, not before.** Split a line into parts and show the answer part
+   at its own words: `['\\text{LCM} =', '2^2 \\times 3^2', '= 36']`. Checked by eye on the stills
+   (`check-layout.mjs --stills`); no script can tell an answer from a working.
+3. **Set-up content appears at 0 s**, so no scene opens on a blank page: a title, a number line,
+   the expressions the scene works on.
+4. **Captions come from the recording.** Never write times into `captions.vtt`: the pipeline finds
+   each line in the recording (docs/adr/0061). Checked: `caption_sync_s` and `step_sync_s` at most
+   0.3 s on the finished file (the quality bar in `tooling/content-publish/src/video.mjs`).
+5. **Nothing overlaps, is clipped or sits under the caption band.** No text over text, no text
+   partly over a box or a dot, no line through text, nothing past the frame or below it (the
+   caption band is under the picture). Checked: `text_over_text`, `text_over_shape`,
+   `line_through_text`, `past_the_frame`, `under_the_caption_band`. An overlap that is the point
+   (a strike-through, a ring or a box round an answer, a cross) is made with
+   `{ allow: 'the reason' }`; `boxAround`, `ringAround`, `underline` and `cross` carry their own.
+   `node tooling/lesson-video/check-layout.mjs <lesson-dir> --allowed` lists them.
+6. **Text is at least 26 px on the 1920 × 1080 canvas** (2.4% of the height, about 8 pt when the
+   video fills a phone held across). Checked: `text_too_small`.
+7. **No large mid-tone areas.** Keep fills light (paper, surface, the soft tints) or ink; avoid
+   large areas in grey levels 80 to 176 of 255 (mid greys, `sky` or `brass` as a fill). The app
+   draws the kid's username over the video in the opposite colour of the picture under it
+   (docs/adr/0062), and the opposite of a mid-tone is a mid-tone, so the name fades there (its
+   thin ink ring is all that is left). Checked: `check-layout.mjs --mid-tone` (in CI) warns when
+   such grey covers more than 8% of a frame.
+8. **Breaks between scenes are long and clear.** Print the text with
+   `pnpm content:narration --v4 <lesson-dir>`: eleven_v4 takes no break tags, so the line
+   `[long pause]` stands between scenes. Each break must be at least 0.8 s of silence and 1.3 times
+   the longest pause inside any scene; with eleven_v4 a pause inside a scene reaches about 1.1 s, so
+   aim for 1.5 s. The 1.3 recording had one break too short and needed 1.0 s of silence inserted.
+   Checked: `narration.scene_breaks_unclear`, which says how long the breaks must be and, by the
+   text, which break is too short and where to listen.
+9. **No exam-board names or syllabus codes** in the script, the scenes or the narration. Checked:
+   the brand guard (`pnpm lint`).
+
 ## Pictures
 
 A pack folder holds `pack.json` and, next to it, a `diagrams/` folder. The pictures in

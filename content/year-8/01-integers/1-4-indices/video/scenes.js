@@ -341,7 +341,7 @@ lessonVideo([
     );
     const fours = s.said('four threes');
     const twos = s.said('two more threes');
-    row(6, 960, 100).forEach((x, i) =>
+    row(6, 960, 112).forEach((x, i) =>
       s
         .block('3', x, 760, { parent: a, color: i < 4 ? 'ink' : 'skyDeep' })
         .show(i < 4 ? fours + i * 0.25 : twos + (i - 4) * 0.25, 0.26),
@@ -391,7 +391,8 @@ lessonVideo([
       }).draw(at, 0.5);
     });
     const turn = s.said('Now your turn');
-    list.fade(turn - 0.3, 0.3, 0.4);
+    // The card takes the list's place: rows left half-visible under it would read as clipped.
+    list.hide(turn - 0.3, 0.4);
     const card = s.group();
     s.box({ parent: card, x: 960, y: 540, w: 1240, h: 240, radius: 20, color: 'brass', stroke: 3 });
     s.text('Your turn: $(2x^5 \\times 3x^2) \\div x^4$', {
