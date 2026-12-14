@@ -1,6 +1,7 @@
 // The Mux Video API behind one small interface: the REST API with basic auth in production, a
 // mock in tests. Only the calls the video functions make.
 import type { MuxEnv } from './env.ts';
+import { refusalType, ServiceRefusal } from './log_safe.ts';
 import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export interface NewUpload {
@@ -31,14 +32,17 @@ export interface MuxClient {
 
 const API = 'https://api.mux.com/video/v1';
 
-export class MuxApiError extends Error {
-  constructor(
-    readonly status: number,
-    what: string,
-  ) {
-    super(`Mux ${what} failed with status ${status}`);
+/** A refused Mux call; logged as `mux.<call>`, its status and Mux's `error.type` (log_safe.ts). */
+export class MuxApiError extends ServiceRefusal {
+  constructor(status: number, what: string, type?: unknown) {
+    super(`mux.${what.replaceAll(' ', '_')}`, status, type);
+    this.name = 'MuxApiError';
   }
 }
+
+/** Mux answers a refusal with `{ error: { type, messages } }`; only the type is read. */
+const muxErrorType = (body: Record<string, unknown>): unknown =>
+  (body.error as { type?: unknown } | null | undefined)?.type;
 
 export class MuxRestClient implements MuxClient {
   readonly #auth: string;
@@ -64,10 +68,7 @@ export class MuxRestClient implements MuxClient {
       headers: { authorization: this.#auth, 'content-type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
-    if (!res.ok) {
-      await res.body?.cancel();
-      throw new MuxApiError(res.status, what);
-    }
+    if (!res.ok) throw new MuxApiError(res.status, what, await refusalType(res, muxErrorType));
     if (res.status === 204) return {};
     const json = (await res.json()) as { data?: Record<string, unknown> };
     return json.data ?? {};

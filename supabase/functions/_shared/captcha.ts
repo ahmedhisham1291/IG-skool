@@ -2,6 +2,7 @@
 // code). Cloudflare Turnstile in production, a mock in tests; null while the secret is missing,
 // which turns the check off, as Supabase Auth's CAPTCHA is off without it.
 import type { TurnstileEnv } from './env.ts';
+import { ServiceRefusal } from './log_safe.ts';
 import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export interface CaptchaVerifier {
@@ -32,7 +33,7 @@ export class TurnstileVerifier implements CaptchaVerifier {
     });
     if (!res.ok) {
       await res.body?.cancel();
-      throw new Error(`Turnstile siteverify failed with status ${res.status}`);
+      throw new ServiceRefusal('turnstile.siteverify', res.status);
     }
     const body: unknown = await res.json();
     return (

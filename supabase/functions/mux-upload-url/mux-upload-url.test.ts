@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { muxUploadUrlResponse, UPLOAD_URL_TTL_S } from '@ig-skool/shared';
+import { MuxApiError } from '../_shared/mux.ts';
 import { abuseTests } from '../_shared/testing/abuse.ts';
 import { call, IDS, setup, T0 } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
@@ -240,3 +241,32 @@ Deno.test('mux-upload-url: a failed cleanup is logged without its message', asyn
     { event: 'mux-upload-url.cleanup_failed', data: { name: 'Error', where: 'unknown' } },
   ]);
 });
+
+Deno.test(
+  'mux-upload-url: a refused upload logs the call, the status and a safe type',
+  async () => {
+    for (const [type, logged] of [
+      ['invalid_parameters', { type: 'invalid_parameters' }],
+      ['limit reached for parent.name@example.com', {}],
+    ] as const) {
+      const video = setupVideo();
+      video.mux.createUpload = () => Promise.reject(new MuxApiError(400, 'create upload', type));
+      const { env, res } = await send(video, { kind: 'video', lesson_id: NEW_LESSON });
+      assert.equal(res.status, 500);
+      assert.equal(res.body.error?.code, 'internal');
+      assert.ok(!JSON.stringify(res.body).includes('mux'), 'no internal details');
+      assert.deepEqual(env.errors, [
+        {
+          event: 'mux-upload-url.failed',
+          data: {
+            name: 'MuxApiError',
+            where: 'mux.create_upload',
+            status: 400,
+            ...logged,
+            role: 'editor',
+          },
+        },
+      ]);
+    }
+  },
+);
