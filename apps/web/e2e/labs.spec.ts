@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(9);
+  expect(LAB_SLUGS).toHaveLength(10);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -462,5 +462,51 @@ test('constructions lab: bisectors, triangles, perpendiculars and practice', asy
   }
   await expect(page.locator('#counter')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('expressions lab: rectangle, brackets, L-shape, powers and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-2-1-constructing-expressions');
+  const click = async (label: string, times = 1) => {
+    for (let i = 0; i < times; i += 1) await page.getByRole('button', { name: label }).click();
+  };
+  await click('Decrease x', 2);
+  await click('Increase y');
+  await expect(page.locator('#metrics')).toContainText('Perimeter162x + 2y = 2 × 4 + 2 × 4');
+  await expect(page.locator('#metrics')).toContainText('Area16xy = 4 × 4');
+
+  await page.getByRole('tab', { name: /Brackets/ }).click();
+  await click('Increase x');
+  await expect(page.locator('#metrics')).toContainText('Area243(x + 3) = 3 × 8');
+  await expect(page.locator('#metrics')).toContainText('Without brackets183x + 3');
+
+  await page.getByRole('tab', { name: /L-shape/ }).click();
+  const stage = page.locator('#stage');
+  const box = await stage.boundingBox();
+  if (!box) throw new Error('no stage');
+  // Grid point (12, 4) is the corner of the L-shape when x = 4.
+  await page.mouse.click(
+    box.x + (box.width * (30 + 12 * 20)) / 400,
+    box.y + (box.height * (270 - 4 * 20)) / 300,
+  );
+  await expect(page.locator('#metrics')).toContainText('Perimeter40');
+  await expect(page.locator('#metrics')).toContainText('Area64');
+
+  await page.getByRole('tab', { name: /Powers/ }).click();
+  await click('Decrease x');
+  await expect(page.locator('#metrics')).toContainText('x²4x × x = 2 × 2');
+  await expect(page.locator('#metrics')).toContainText('2x4x + x = 2 + 2');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await click('Challenge 3');
+  await click('Increase x');
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText('Not yet: 10x = 30 when x = 3.');
+  await click('Increase x');
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText('Correct: 10 × 4 = 40.');
+  await expect(page.locator('#count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(await smallTargets(page)).toEqual([]);
   expect(lab.problems).toEqual([]);
 });
