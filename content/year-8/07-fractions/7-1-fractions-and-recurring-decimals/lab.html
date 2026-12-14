@@ -1,0 +1,2459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Fractions and recurring decimals lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2 {
+        font-family: var(--font);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      #reset {
+        flex: none;
+      }
+      .brand small {
+        display: block;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 640px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn.text {
+        border-color: transparent;
+        background: transparent;
+        color: var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .stage-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .handle {
+        cursor: grab;
+        outline: none;
+      }
+      .handle:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .handle .hit {
+        fill: transparent;
+      }
+      .reference {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .refs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+        gap: 8px;
+      }
+      .ref {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        min-height: 44px;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .ref b {
+        display: block;
+        font-family: var(--font);
+        font-weight: 500;
+        font-size: 16px;
+      }
+      .ref span {
+        color: var(--sky-deep);
+      }
+      .work {
+        font-size: 15px;
+        line-height: 24px;
+        background: var(--paper);
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin: 12px 0 0;
+      }
+      .stepper .sbtn {
+        flex: none;
+      }
+      .stepper input[type='range'] {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .ans-input {
+        width: 100%;
+        min-height: 48px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        font-family: var(--font);
+        font-size: 20px;
+        color: var(--ink);
+        background: var(--surface);
+      }
+      .hintline {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .deck h2 {
+        margin-top: 0;
+      }
+      .field {
+        margin: 14px 0;
+      }
+      .field label,
+      .field .flabel {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .field output {
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        background: transparent;
+        -webkit-appearance: none;
+        appearance: none;
+        touch-action: pan-y;
+      }
+      input[type='range']::-webkit-slider-runnable-track {
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+      }
+      input[type='range']::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 28px;
+        height: 28px;
+        margin-top: -12px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      input[type='range']::-moz-range-track {
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+      }
+      input[type='range']::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pick {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 17px;
+      }
+      .pick[aria-pressed='true'] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .actions .btn {
+        flex: 1 1 auto;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      @media (min-width: 760px) {
+        .metrics {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .metric .k {
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .progress {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        font-size: 15px;
+      }
+      .picker {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .picker button {
+        min-height: 44px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 16px;
+        position: relative;
+      }
+      .picker button[aria-current='true'] {
+        border: 2px solid var(--ink);
+      }
+      .picker button.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .prompt {
+        font-size: 17px;
+        line-height: 26px;
+        margin-bottom: 8px;
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .stepper .flabel {
+        flex: 1 1 auto;
+        font-size: 15px;
+      }
+      .stepper .sbtn {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 22px;
+        line-height: 1;
+      }
+      .stepper output {
+        min-width: 44px;
+        text-align: center;
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+      }
+      .choices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .choices .pick {
+        border-radius: 14px;
+        font-size: 20px;
+        min-height: 52px;
+      }
+      .slot {
+        display: inline-block;
+        min-width: 1.4em;
+        padding: 0 4px;
+        line-height: 1.25;
+        border: 1.5px dashed var(--brass);
+        border-radius: 6px;
+        color: var(--brass-deep);
+      }
+      .msg {
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin-top: 12px;
+        font-size: 15px;
+      }
+      .msg.ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .msg.no {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .msg.hint {
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .note {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .stage-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 12px;
+        font-family: var(--font);
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      #stage-side {
+        font-family: var(--read);
+        font-weight: 400;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .rd {
+        position: relative;
+        display: inline-block;
+      }
+      .rd::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0.02em;
+        width: 0.2em;
+        height: 0.2em;
+        margin-left: -0.1em;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .lines {
+        white-space: pre-line;
+      }
+      .metric .k .rd::before,
+      .choices .rd::before {
+        top: -0.05em;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Fractions and recurring decimals<small>Year 8, lesson 7.1</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the fraction and the steps">
+          Reset
+        </button>
+      </div>
+    </header>
+    <main>
+      <h1>Divide, spot the repeat, turn it back</h1>
+      <p class="intro">
+        Drag the brass point to choose a fraction and divide it one digit at a time. Watch the
+        remainders: when one comes back, the digits repeat for ever. Then order recurring decimals
+        and turn them back into fractions.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-divide" data-tab="divide" aria-selected="true">
+          <span class="n">Step 1</span>Divide
+        </button>
+        <button class="tab" role="tab" id="tab-cycle" data-tab="cycle" aria-selected="false">
+          <span class="n">Step 2</span>Remainders
+        </button>
+        <button class="tab" role="tab" id="tab-denom" data-tab="denom" aria-selected="false">
+          <span class="n">Step 3</span>Denominator
+        </button>
+        <button class="tab" role="tab" id="tab-order" data-tab="order" aria-selected="false">
+          <span class="n">Step 4</span>Order
+        </button>
+        <button class="tab" role="tab" id="tab-back" data-tab="back" aria-selected="false">
+          <span class="n">Step 5</span>To a fraction
+        </button>
+        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing stage">
+          <div class="stage-head">
+            <span id="stage-title">Divide</span>
+            <span id="stage-side"></span>
+          </div>
+          <svg
+            class="stage-svg"
+            id="stage"
+            viewBox="0 0 400 300"
+            role="group"
+            aria-label="Drawing stage"
+          ></svg>
+          <p class="hintline" id="instruction"></p>
+        </section>
+
+        <section class="card deck" aria-label="Controls">
+          <div id="fraction-field">
+            <div class="stepper">
+              <span class="flabel">Top <output id="n-out">5</output></span>
+              <button type="button" class="sbtn" id="ndown" aria-label="Decrease the numerator">
+                −
+              </button>
+              <button type="button" class="sbtn" id="nup" aria-label="Increase the numerator">
+                +
+              </button>
+            </div>
+            <div class="stepper">
+              <span class="flabel">Bottom <output id="d-out">8</output></span>
+              <button type="button" class="sbtn" id="ddown" aria-label="Decrease the denominator">
+                −
+              </button>
+              <button type="button" class="sbtn" id="dup" aria-label="Increase the denominator">
+                +
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 1 -->
+          <div data-panel="divide">
+            <h2>A fraction is a division</h2>
+            <p>The top is divided by the bottom. Carry each remainder to the next zero.</p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="nextDigit">Next digit</button>
+              <button type="button" class="btn" id="allDigits">Show all</button>
+            </div>
+            <p class="work lines" id="divideWork" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 2 -->
+          <div data-panel="cycle" hidden>
+            <h2>Follow the remainders</h2>
+            <p>
+              The points round the circle are the remainders you can get. Each arrow is one step of
+              the division. Reach 0 and it stops; come back to a remainder and it repeats.
+            </p>
+            <p class="work lines" id="cycleWork" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 3 -->
+          <div data-panel="denom" hidden>
+            <h2>Look at the denominator</h2>
+            <p>
+              Simplify, then find the prime factors of the bottom. Only 2s and 5s: it terminates.
+              Tap a square to choose the bottom number.
+            </p>
+            <p class="work lines" id="denomWork" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 4 -->
+          <div data-panel="order" hidden>
+            <h2>Order them</h2>
+            <p>Choose a set, then zoom in until every number has its own place.</p>
+            <div class="chips" id="set-chips" role="group" aria-label="Choose a set"></div>
+            <div class="actions">
+              <button type="button" class="btn" id="zoomOut">Zoom out</button>
+              <button type="button" class="btn primary" id="zoomIn">Zoom in</button>
+            </div>
+            <p class="work lines" id="orderWork" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 5 -->
+          <div data-panel="back" hidden>
+            <h2>Back to a fraction</h2>
+            <p>
+              Make a recurring decimal. Then drag the brass grip left to multiply by 10 each time,
+              until the recurring parts line up. Subtract, and x is a fraction.
+            </p>
+            <div class="chips" id="len-chips" role="group" aria-label="Digits that recur"></div>
+            <div class="stepper">
+              <span class="flabel">Whole part <output id="w-out">0</output></span>
+              <button type="button" class="sbtn" id="wdown" aria-label="Decrease the whole part">
+                −
+              </button>
+              <button type="button" class="sbtn" id="wup" aria-label="Increase the whole part">
+                +
+              </button>
+            </div>
+            <div class="stepper">
+              <span class="flabel">First digit <output id="a-out">1</output></span>
+              <button type="button" class="sbtn" id="adown" aria-label="Decrease the first digit">
+                −
+              </button>
+              <button type="button" class="sbtn" id="aup" aria-label="Increase the first digit">
+                +
+              </button>
+            </div>
+            <div class="stepper" id="b-row">
+              <span class="flabel">Second digit <output id="b-out">5</output></span>
+              <button type="button" class="sbtn" id="bdown" aria-label="Decrease the second digit">
+                −
+              </button>
+              <button type="button" class="sbtn" id="bup" aria-label="Increase the second digit">
+                +
+              </button>
+            </div>
+            <div class="stepper">
+              <span class="flabel">Multiply x by <output id="s-out">1</output></span>
+              <button type="button" class="sbtn" id="sdown" aria-label="Divide by 10">−</button>
+              <button type="button" class="sbtn" id="sup" aria-label="Multiply by 10">+</button>
+            </div>
+            <p class="work lines" id="backWork" aria-live="polite"></p>
+          </div>
+
+          <!-- Practice -->
+          <div data-panel="practice" hidden>
+            <h2>Guided practice</h2>
+            <div class="progress">
+              <svg id="arc" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"></svg>
+              <span id="done-count">0 of 6 done</span>
+            </div>
+            <div class="picker" id="picker" role="group" aria-label="Choose a challenge"></div>
+            <p class="prompt" id="prompt"></p>
+            <div id="answer"></div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn text" id="next">Next</button>
+            </div>
+            <div class="msg hint" id="hint-box" hidden></div>
+            <div class="msg" id="feedback" role="status" aria-live="polite" hidden></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="metrics" id="metrics" aria-label="Live measurements">
+        <div class="metric" id="m-1">
+          <div class="k"></div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+        <div class="metric" id="m-2">
+          <div class="k"></div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+        <div class="metric" id="m-3">
+          <div class="k"></div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+        <div class="metric" id="m-4">
+          <div class="k"></div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+      </section>
+
+      <section class="reference" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <div class="refs" id="refs"></div>
+      </section>
+    </main>
+    <script>
+      (function () {
+        'use strict';
+
+        var NS = 'http://www.w3.org/2000/svg';
+        var D_MIN = 2;
+        var D_MAX = 25;
+        var COLS = 9; // digits after the point that the division shows
+        var LX0 = 30; // the number line of step 1, in stage pixels
+        var LX1 = 370;
+        var LY = 64;
+        var CX = 200; // the remainder circle of step 2
+        var CY = 150;
+        var CR = 104;
+        var PX = 200; // the decimal point of step 5
+        var CW = 22;
+        var reduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        var SETS = {
+          one: {
+            label: 'Set 1',
+            items: [
+              { text: '2/9', dots: [], v: 2 / 9, ends: false },
+              { text: '0.23', dots: [], v: 0.23, ends: true },
+              { text: '0.23', dots: [2, 3], v: 23 / 99, ends: false },
+              { text: '0.23', dots: [3], v: 7 / 30, ends: false },
+            ],
+            windows: [
+              [0, 1, 10],
+              [0.2, 0.3, 10],
+              [0.22, 0.24, 20],
+            ],
+          },
+          two: {
+            label: 'Set 2',
+            items: [
+              { text: '0.6', dots: [2], v: 2 / 3, ends: false },
+              { text: '0.66', dots: [], v: 0.66, ends: true },
+              { text: '5/8', dots: [], v: 0.625, ends: true },
+              { text: '0.65', dots: [2, 3], v: 65 / 99, ends: false },
+            ],
+            windows: [
+              [0, 1, 10],
+              [0.6, 0.7, 10],
+              [0.62, 0.67, 10],
+            ],
+          },
+        };
+
+        var DEFAULTS = {
+          tab: 'divide',
+          n: 5,
+          d: 11,
+          k: 1,
+          set: 'one',
+          zoom: 0,
+          w: 0,
+          len: 2,
+          a: 1,
+          b: 5,
+          s: 0,
+        };
+        var state = copy(DEFAULTS);
+
+        // ---------- helpers ----------
+        function copy(o) {
+          var c = {};
+          Object.keys(o).forEach(function (k) {
+            c[k] = o[k];
+          });
+          return c;
+        }
+        function $(id) {
+          return document.getElementById(id);
+        }
+        function clear(node) {
+          while (node.firstChild) node.removeChild(node.firstChild);
+        }
+        function el(tag, cls, kids) {
+          var e = document.createElement(tag);
+          if (cls) e.className = cls;
+          (kids || []).forEach(function (k) {
+            e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k);
+          });
+          return e;
+        }
+        function svg(tag, attrs, parent) {
+          var e = document.createElementNS(NS, tag);
+          Object.keys(attrs).forEach(function (k) {
+            e.setAttribute(k, String(attrs[k]));
+          });
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+        function label(text, x, y, opts, parent) {
+          var o = opts || {};
+          var t = svg(
+            'text',
+            {
+              x: x,
+              y: y,
+              'font-family': o.jost ? 'Jost, sans-serif' : 'Inter, sans-serif',
+              'font-size': o.size || 14,
+              fill: o.color || '#0F2542',
+              'text-anchor': o.anchor || 'middle',
+              'paint-order': 'stroke',
+              stroke: '#ffffff',
+              'stroke-width': 4,
+              'stroke-linejoin': 'round',
+            },
+            parent,
+          );
+          t.textContent = text;
+          return t;
+        }
+        function gcd(a, b) {
+          while (b) {
+            var t = b;
+            b = a % b;
+            a = t;
+          }
+          return a;
+        }
+        function primes(n) {
+          var list = [];
+          for (var p = 2; n > 1; p += 1) {
+            while (n % p === 0) {
+              list.push(p);
+              n = n / p;
+            }
+          }
+          return list;
+        }
+        function ordinal(i) {
+          return ['smallest', '2nd smallest', '3rd smallest', 'largest'][i];
+        }
+
+        // ---------- the maths ----------
+        // The exact decimal of n / d: the digits up to the end of the first recurring block, the
+        // remainder carried into each digit, and where the block starts (-1 when it terminates).
+        function expand(n, d) {
+          var r = n % d;
+          var seen = {};
+          var digits = [];
+          var rems = [];
+          while (r !== 0 && seen[r] === undefined) {
+            seen[r] = digits.length;
+            rems.push(r);
+            digits.push(Math.floor((10 * r) / d));
+            r = (10 * r) % d;
+          }
+          var start = r === 0 ? -1 : seen[r];
+          return {
+            whole: Math.floor(n / d),
+            digits: digits,
+            rems: rems,
+            start: start,
+            len: start < 0 ? 0 : digits.length - start,
+          };
+        }
+        function digitAt(e, i) {
+          if (i < e.digits.length) return e.digits[i];
+          if (e.start < 0) return 0;
+          return e.digits[e.start + ((i - e.start) % e.len)];
+        }
+        function remAt(e, i) {
+          if (i < e.rems.length) return e.rems[i];
+          if (e.start < 0) return 0;
+          return e.rems[e.start + ((i - e.start) % e.len)];
+        }
+        // The decimal written out to `places` digits, with … when it goes on.
+        function longText(e, places) {
+          var s = String(e.whole);
+          if (e.start < 0 && e.digits.length === 0) return s;
+          var shown = e.start < 0 ? Math.min(places, e.digits.length) : places;
+          s += '.';
+          for (var i = 0; i < shown; i += 1) s += digitAt(e, i);
+          return s + (e.start >= 0 || e.digits.length > shown ? '…' : '');
+        }
+        function rd(ch) {
+          return '<span class="rd">' + ch + '</span>';
+        }
+        // A decimal in dot notation as HTML: text such as '0.23', dots at the character indexes.
+        function decHTML(text, dots) {
+          return text
+            .split('')
+            .map(function (ch, i) {
+              return dots.indexOf(i) >= 0 ? rd(ch) : ch;
+            })
+            .join('');
+        }
+        function dotParts(e) {
+          var text = String(e.whole);
+          var dots = [];
+          if (e.digits.length === 0) return { text: text, dots: dots };
+          text += '.';
+          e.digits.forEach(function (dg, i) {
+            if (e.start >= 0 && (i === e.start || i === e.digits.length - 1))
+              dots.push(text.length);
+            text += dg;
+          });
+          return { text: text, dots: dots };
+        }
+        function dotWords(e) {
+          var p = dotParts(e);
+          if (e.start < 0) return p.text;
+          var block = e.digits.slice(e.start).join('');
+          return p.text + ' with ' + block + ' recurring';
+        }
+
+        // ---------- shared drawing ----------
+        // A decimal on the stage with dots over recurring digits: each character in its own column.
+        function drawDec(text, dots, x, y, o, parent) {
+          var size = o.size || 16;
+          var w = size * 0.62;
+          var steps = text.split('').map(function (ch) {
+            return ch === '.' || ch === '/' ? w * 0.55 : w;
+          });
+          var total = steps.reduce(function (s, v) {
+            return s + v;
+          }, 0);
+          var at = x - total / 2;
+          text.split('').forEach(function (ch, i) {
+            var cx = at + steps[i] / 2;
+            label(ch, cx, y, { size: size, color: o.color, jost: true }, parent);
+            if (dots.indexOf(i) >= 0)
+              svg('circle', { cx: cx, cy: y - size * 0.92, r: size * 0.09, fill: o.color }, parent);
+            at += steps[i];
+          });
+        }
+        function arrowLine(x1, y1, x2, y2, colour, parent) {
+          var a = Math.atan2(y2 - y1, x2 - x1);
+          var cut = 9;
+          var sx = x1 + cut * Math.cos(a);
+          var sy = y1 + cut * Math.sin(a);
+          var ex = x2 - cut * Math.cos(a);
+          var ey = y2 - cut * Math.sin(a);
+          svg(
+            'line',
+            { x1: sx, y1: sy, x2: ex, y2: ey, stroke: colour, 'stroke-width': 2 },
+            parent,
+          );
+          var h = function (d) {
+            return (
+              (ex + 8 * Math.cos(a + d)).toFixed(2) + ' ' + (ey + 8 * Math.sin(a + d)).toFixed(2)
+            );
+          };
+          svg(
+            'path',
+            {
+              d:
+                'M' +
+                h(Math.PI * 0.82) +
+                ' L' +
+                ex.toFixed(2) +
+                ' ' +
+                ey.toFixed(2) +
+                ' L' +
+                h(-Math.PI * 0.82),
+              fill: 'none',
+              stroke: colour,
+              'stroke-width': 2,
+              'stroke-linecap': 'round',
+              'stroke-linejoin': 'round',
+            },
+            parent,
+          );
+        }
+        function drawGrid(g) {
+          for (var x = 0; x <= 400; x += 20)
+            svg(
+              'line',
+              { x1: x, y1: 0, x2: x, y2: 300, stroke: '#DCE2EA', 'stroke-width': 0.6 },
+              g,
+            );
+          for (var y = 0; y <= 300; y += 20)
+            svg(
+              'line',
+              { x1: 0, y1: y, x2: 400, y2: y, stroke: '#DCE2EA', 'stroke-width': 0.6 },
+              g,
+            );
+        }
+        function handle(g, x, y, kind, name, value) {
+          var h = svg(
+            'g',
+            {
+              class: 'handle',
+              tabindex: 0,
+              role: 'slider',
+              'aria-label': name,
+              'aria-valuetext': value,
+              'data-drag': kind,
+            },
+            g,
+          );
+          svg('circle', { class: 'hit', cx: x, cy: y, r: 30 }, h);
+          svg(
+            'circle',
+            {
+              class: 'ring',
+              cx: x,
+              cy: y,
+              r: 10,
+              fill: '#C9A35B',
+              stroke: '#0F2542',
+              'stroke-width': 2,
+            },
+            h,
+          );
+          return h;
+        }
+
+        // ---------- step 1: divide ----------
+        function maxK(e) {
+          return e.start < 0 ? e.digits.length : COLS;
+        }
+        function viewDivide(g, hideDigits) {
+          var n = state.n;
+          var d = state.d;
+          var e = expand(n, d);
+          // the number line from 0 to 1 in d equal parts, the point at n / d
+          svg(
+            'line',
+            { x1: LX0, y1: LY, x2: LX1, y2: LY, stroke: '#0F2542', 'stroke-width': 2 },
+            g,
+          );
+          for (var i = 0; i <= d; i += 1) {
+            var tx = LX0 + ((LX1 - LX0) * i) / d;
+            var big = i === 0 || i === d;
+            svg(
+              'line',
+              {
+                x1: tx,
+                y1: LY - (big ? 9 : 5),
+                x2: tx,
+                y2: LY + (big ? 9 : 5),
+                stroke: big ? '#0F2542' : '#51607A',
+                'stroke-width': big ? 2 : 1,
+              },
+              g,
+            );
+          }
+          label('0', LX0, LY + 26, { color: '#51607A' }, g);
+          label('1', LX1, LY + 26, { color: '#51607A' }, g);
+          var hx = LX0 + ((LX1 - LX0) * n) / d;
+          label(
+            n + '/' + d,
+            Math.max(24, Math.min(376, hx)),
+            LY - 20,
+            { size: 16, jost: true, color: '#8A6A24' },
+            g,
+          );
+
+          // short division: d ) n . 0 0 0 ...
+          var y = 204;
+          var nx = 74;
+          var px = 102;
+          var col = function (j) {
+            return 124 + j * 28;
+          };
+          var shown = hideDigits ? 0 : Math.min(state.k, maxK(e));
+          var last = Math.max(shown, 1);
+          var right = col(Math.max(last, Math.min(COLS, 4)) - 1) + 16;
+          svg(
+            'path',
+            {
+              d:
+                'M44 ' +
+                (y + 10) +
+                ' Q54 ' +
+                (y - 12) +
+                ' 44 ' +
+                (y - 34) +
+                ' L' +
+                right +
+                ' ' +
+                (y - 34),
+              fill: 'none',
+              stroke: '#0F2542',
+              'stroke-width': 2,
+            },
+            g,
+          );
+          label(String(d), 24, y, { size: 28, jost: true }, g);
+          label(String(n), nx, y, { size: 28, jost: true }, g);
+          label('.', px, y, { size: 28, jost: true }, g);
+          var zeros = Math.max(last, Math.min(COLS, 4));
+          for (var j = 0; j < zeros; j += 1) label('0', col(j), y, { size: 28, jost: true }, g);
+          // the answer on top and the remainders carried
+          if (shown > 0) {
+            label('0', nx, y - 50, { size: 28, jost: true, color: '#1C6FB7' }, g);
+            label('.', px, y - 50, { size: 28, jost: true, color: '#1C6FB7' }, g);
+          }
+          var seen = e.start >= 0 && shown >= e.start + e.len + 1;
+          for (var m = 0; m < shown; m += 1) {
+            var inBlock = seen && m >= e.start && m < e.start + e.len;
+            label(
+              String(digitAt(e, m)),
+              col(m),
+              y - 50,
+              { size: 28, jost: true, color: inBlock ? '#8A6A24' : '#1C6FB7' },
+              g,
+            );
+            if (inBlock && (m === e.start || m === e.start + e.len - 1))
+              svg('circle', { cx: col(m), cy: y - 50 - 25, r: 3, fill: '#8A6A24' }, g);
+            label(String(remAt(e, m)), col(m) - 12, y - 18, { size: 13, color: '#8A6A24' }, g);
+          }
+          if (seen) {
+            var x1 = col(e.start) - 12;
+            var x2 = col(e.start + e.len) - 12;
+            svg(
+              'path',
+              {
+                d:
+                  'M' +
+                  x1 +
+                  ' ' +
+                  (y + 12) +
+                  ' Q' +
+                  (x1 + x2) / 2 +
+                  ' ' +
+                  (y + 40) +
+                  ' ' +
+                  x2 +
+                  ' ' +
+                  (y + 12),
+                fill: 'none',
+                stroke: '#C9A35B',
+                'stroke-width': 3,
+                'stroke-linecap': 'round',
+              },
+              g,
+            );
+            label(
+              'remainder ' + e.rems[e.start] + ' is back',
+              (x1 + x2) / 2,
+              y + 56,
+              { size: 13, color: '#8A6A24' },
+              g,
+            );
+          } else if (e.start < 0 && shown === e.digits.length && shown > 0) {
+            label(
+              'remainder 0: it stops',
+              col(shown - 1),
+              y + 34,
+              { size: 13, color: '#0E7A5B' },
+              g,
+            );
+          }
+          return hx;
+        }
+
+        // ---------- step 2: the remainder circle ----------
+        function remPoint(r) {
+          var a = ((-90 + (360 * r) / state.d) * Math.PI) / 180;
+          return { x: CX + CR * Math.cos(a), y: CY + CR * Math.sin(a), a: a };
+        }
+        function remPath() {
+          var d = state.d;
+          var r = state.n % d;
+          var path = [r];
+          var seen = {};
+          seen[r] = true;
+          while (r !== 0) {
+            r = (10 * r) % d;
+            path.push(r);
+            if (seen[r]) break;
+            seen[r] = true;
+          }
+          return path;
+        }
+        function viewCycle(g) {
+          var d = state.d;
+          var path = remPath();
+          svg(
+            'circle',
+            { cx: CX, cy: CY, r: CR, fill: 'none', stroke: '#DCE2EA', 'stroke-width': 1.5 },
+            g,
+          );
+          for (var i = 0; i + 1 < path.length; i += 1) {
+            var p = remPoint(path[i]);
+            var q = remPoint(path[i + 1]);
+            if (path[i] === path[i + 1]) {
+              var lx = CX + (CR + 15) * Math.cos(p.a);
+              var ly = CY + (CR + 15) * Math.sin(p.a);
+              svg(
+                'circle',
+                { cx: lx, cy: ly, r: 9, fill: 'none', stroke: '#C9A35B', 'stroke-width': 2 },
+                g,
+              );
+            } else
+              arrowLine(
+                p.x,
+                p.y,
+                q.x,
+                q.y,
+                i + 2 === path.length && path[i + 1] !== 0 ? '#8A6A24' : '#C9A35B',
+                g,
+              );
+          }
+          for (var r = 0; r < d; r += 1) {
+            var pt = remPoint(r);
+            var on = path.indexOf(r) >= 0;
+            svg(
+              'circle',
+              {
+                cx: pt.x,
+                cy: pt.y,
+                r: on ? 5.5 : 4,
+                fill: r === 0 ? '#0E7A5B' : on ? '#C9A35B' : '#51607A',
+              },
+              g,
+            );
+            var lx2 = CX + (CR + 22) * Math.cos(pt.a);
+            var ly2 = CY + (CR + 22) * Math.sin(pt.a) + 5;
+            label(String(r), lx2, ly2, { size: 14, color: r === 0 ? '#0E7A5B' : '#0F2542' }, g);
+          }
+          var start = remPoint(state.n % d);
+          handle(
+            g,
+            start.x,
+            start.y,
+            'n-circle',
+            'Start remainder: drag round the circle',
+            'numerator ' + state.n,
+          );
+        }
+
+        // ---------- step 3: denominators ----------
+        function tileBox(dd) {
+          var i = dd - 2;
+          return { x: 11 + (i % 6) * 64, y: 22 + Math.floor(i / 6) * 64, w: 58 };
+        }
+        function terminates(dd) {
+          return primes(dd).every(function (p) {
+            return p === 2 || p === 5;
+          });
+        }
+        function viewDenom(g, neutral) {
+          for (var dd = 2; dd <= 25; dd += 1) {
+            var b = tileBox(dd);
+            var ends = terminates(dd);
+            var t = svg(
+              'g',
+              {
+                class: 'tile',
+                role: 'button',
+                tabindex: 0,
+                'data-tile': dd,
+                'aria-label':
+                  'Bottom ' +
+                  dd +
+                  (neutral ? '' : ends ? ': 1 over it stops' : ': 1 over it repeats'),
+                'aria-pressed': dd === state.d ? 'true' : 'false',
+                cursor: 'pointer',
+              },
+              g,
+            );
+            svg(
+              'rect',
+              {
+                x: b.x,
+                y: b.y,
+                width: b.w,
+                height: b.w,
+                rx: 12,
+                fill: neutral ? '#FFFFFF' : ends ? '#E3F6EF' : '#FBEAEA',
+                stroke:
+                  dd === state.d ? '#0F2542' : neutral ? '#DCE2EA' : ends ? '#0E7A5B' : '#C23B3B',
+                'stroke-width': dd === state.d ? 3 : 1.2,
+              },
+              t,
+            );
+            label(
+              String(dd),
+              b.x + b.w / 2,
+              b.y + (neutral ? 36 : 30),
+              { size: 20, jost: true },
+              t,
+            );
+            if (!neutral)
+              label(
+                ends ? 'stops' : 'repeats',
+                b.x + b.w / 2,
+                b.y + 48,
+                { size: 12, color: ends ? '#0E7A5B' : '#C23B3B' },
+                t,
+              );
+          }
+        }
+
+        // ---------- step 4: order ----------
+        function viewOrder(g, items, win, showLabels) {
+          var a = win[0];
+          var b = win[1];
+          var parts = win[2];
+          var y = 214;
+          var X = function (v) {
+            return LX0 + ((v - a) / (b - a)) * (LX1 - LX0);
+          };
+          svg(
+            'line',
+            { x1: LX0 - 10, y1: y, x2: LX1 + 10, y2: y, stroke: '#0F2542', 'stroke-width': 2 },
+            g,
+          );
+          for (var i = 0; i <= parts; i += 1) {
+            var v = a + ((b - a) * i) / parts;
+            var big = i === 0 || i === parts || (parts === 20 && i % 5 === 0) || parts === 10;
+            svg(
+              'line',
+              {
+                x1: X(v),
+                y1: y - (big ? 8 : 5),
+                x2: X(v),
+                y2: y + (big ? 8 : 5),
+                stroke: big ? '#0F2542' : '#51607A',
+                'stroke-width': big ? 1.6 : 1,
+              },
+              g,
+            );
+            if (i === 0 || i === parts || (parts === 20 ? i % 10 === 0 : i % 5 === 0)) {
+              var places = b - a >= 0.5 ? 1 : b - a >= 0.05 ? 2 : 3;
+              label(
+                v.toFixed(places).replace(/0+$/, '').replace(/\.$/, ''),
+                X(v),
+                y + 30,
+                { size: 13, color: '#51607A' },
+                g,
+              );
+            }
+          }
+          if (!items.length) return;
+          var sorted = items
+            .map(function (it, k) {
+              return { it: it, k: k, x: X(it.v) };
+            })
+            .sort(function (p, q) {
+              return p.x - q.x;
+            });
+          var rows = [];
+          sorted.forEach(function (p) {
+            var row = 0;
+            while (rows[row] !== undefined && p.x - rows[row] < 56) row += 1;
+            rows[row] = p.x;
+            var ly = 170 - row * 36;
+            var lx = Math.max(26, Math.min(374, p.x));
+            if (showLabels) {
+              svg(
+                'line',
+                { x1: p.x, y1: y, x2: lx, y2: ly + 6, stroke: '#B5BFCC', 'stroke-width': 1 },
+                g,
+              );
+              drawDec(p.it.text, p.it.dots, lx, ly, { size: 18, color: '#1C6FB7' }, g);
+            }
+            svg(
+              'circle',
+              { cx: p.x, cy: y, r: 5, fill: '#C9A35B', stroke: '#0F2542', 'stroke-width': 1.5 },
+              g,
+            );
+          });
+        }
+        function orderWin() {
+          return SETS[state.set].windows[state.zoom];
+        }
+        function apart(items, win) {
+          var xs = items
+            .map(function (it) {
+              return ((it.v - win[0]) / (win[1] - win[0])) * (LX1 - LX0);
+            })
+            .sort(function (p, q) {
+              return p - q;
+            });
+          for (var i = 1; i < xs.length; i += 1) if (xs[i] - xs[i - 1] < 12) return false;
+          return true;
+        }
+
+        // ---------- step 5: back to a fraction ----------
+        function backModel() {
+          var block = state.len === 1 ? String(state.a) : String(state.a) + String(state.b);
+          var frac = '';
+          while (frac.length < 24) frac += block;
+          var whole = String(state.w);
+          var p = Math.pow(10, state.s);
+          var topInt = String(Number(whole + frac.slice(0, state.s)));
+          var topFrac = frac.slice(state.s);
+          var match = true;
+          for (var i = 0; i < 7; i += 1) if (topFrac[i] !== frac[i]) match = false;
+          var den = Math.pow(10, state.len) - 1;
+          var num = state.w * den + Number(block);
+          var g0 = gcd(num, den);
+          return {
+            block: block,
+            frac: frac,
+            whole: whole,
+            p: p,
+            topInt: topInt,
+            topFrac: topFrac,
+            match: match,
+            diff: Number(topInt) - state.w,
+            simple: num / g0 + '/' + den / g0,
+          };
+        }
+        function rowDigits(intPart, fracPart, y, colours, parent) {
+          for (var i = 0; i < intPart.length; i += 1)
+            label(
+              intPart[intPart.length - 1 - i],
+              PX - CW * 0.6 - i * CW,
+              y,
+              { size: 20, jost: true },
+              parent,
+            );
+          label('.', PX, y, { size: 20, jost: true }, parent);
+          for (var j = 0; j < 7; j += 1)
+            label(
+              fracPart[j],
+              PX + CW * 0.6 + j * CW,
+              y,
+              { size: 20, jost: true, color: colours[j] || '#0F2542' },
+              parent,
+            );
+          label('…', PX + CW * 0.6 + 7 * CW, y, { size: 20, jost: true }, parent);
+          return PX - CW * 0.6 - (intPart.length - 1) * CW - CW;
+        }
+        function viewBack(g, hideResult) {
+          var m = backModel();
+          var yTop = 100;
+          var yBot = 150;
+          var colours = [];
+          for (var i = 0; i < 7; i += 1)
+            colours.push(
+              state.s === 0 ? '#0F2542' : m.topFrac[i] === m.frac[i] ? '#0E7A5B' : '#C23B3B',
+            );
+          var topLeft = rowDigits(m.topInt, m.topFrac, yTop, colours, g);
+          var botLeft = rowDigits(m.whole, m.frac, yBot, [], g);
+          var left = Math.min(topLeft, botLeft);
+          label(
+            (state.s === 0 ? '' : m.p) + 'x =',
+            left - 4,
+            yTop,
+            { size: 18, anchor: 'end', jost: true },
+            g,
+          );
+          label('x =', left - 4, yBot, { size: 18, anchor: 'end', jost: true }, g);
+          if (state.s > 0 && m.match) {
+            svg(
+              'rect',
+              {
+                x: PX + 5,
+                y: yTop - 24,
+                width: 7 * CW - 2,
+                height: yBot - yTop + 34,
+                rx: 8,
+                fill: 'none',
+                stroke: '#0E7A5B',
+                'stroke-width': 2,
+              },
+              g,
+            );
+            svg(
+              'line',
+              {
+                x1: 40,
+                y1: yBot + 18,
+                x2: 380,
+                y2: yBot + 18,
+                stroke: '#0F2542',
+                'stroke-width': 1.5,
+              },
+              g,
+            );
+            label('−', 30, (yTop + yBot) / 2 + 6, { size: 22, color: '#51607A' }, g);
+            label(m.p - 1 + 'x = ' + m.diff, PX, yBot + 52, { size: 22, jost: true }, g);
+            if (!hideResult)
+              label(
+                'x = ' + m.diff + '/' + (m.p - 1) + ' = ' + m.simple,
+                PX,
+                yBot + 96,
+                { size: 22, jost: true, color: '#1C6FB7' },
+                g,
+              );
+          } else if (state.s > 0) {
+            label(
+              'The digits after the point do not line up yet.',
+              PX,
+              yBot + 52,
+              { size: 14, color: '#C23B3B' },
+              g,
+            );
+          } else {
+            label(
+              'Drag the grip left: each step multiplies by 10.',
+              PX,
+              yBot + 52,
+              { size: 14, color: '#51607A' },
+              g,
+            );
+          }
+          var gx = PX - CW * 0.6 - (m.topInt.length - 1) * CW;
+          handle(
+            g,
+            gx,
+            yTop - 44,
+            'shift',
+            'Grip: drag left to multiply x by 10',
+            'x times ' + m.p,
+          );
+        }
+
+        // ---------- dragging ----------
+        var drag = null;
+        function stagePoint(e) {
+          var rect = $('stage').getBoundingClientRect();
+          return {
+            x: ((e.clientX - rect.left) / rect.width) * 400,
+            y: ((e.clientY - rect.top) / rect.height) * 300,
+          };
+        }
+        function setN(n) {
+          var next = Math.max(1, Math.min(state.d - 1, n));
+          if (next === state.n) return;
+          state.n = next;
+          state.k = Math.min(state.k, maxK(expand(state.n, state.d))) || 1;
+          render();
+        }
+        function setD(d) {
+          var next = Math.max(D_MIN, Math.min(D_MAX, d));
+          if (next === state.d) return;
+          state.d = next;
+          state.n = Math.min(state.n, next - 1);
+          state.k = 1;
+          render();
+        }
+        function setS(s) {
+          var next = Math.max(0, Math.min(3, s));
+          if (next === state.s) return;
+          state.s = next;
+          render();
+        }
+        $('stage').addEventListener('pointerdown', function (e) {
+          var h = e.target.closest ? e.target.closest('.handle') : null;
+          if (!h) return;
+          drag = { kind: h.getAttribute('data-drag'), x: stagePoint(e).x, s: state.s };
+          try {
+            $('stage').setPointerCapture(e.pointerId);
+          } catch (err) {
+            drag = drag || null;
+          }
+          e.preventDefault();
+        });
+        $('stage').addEventListener('pointermove', function (e) {
+          if (!drag) return;
+          var p = stagePoint(e);
+          if (drag.kind === 'n-line') setN(Math.round(((p.x - LX0) / (LX1 - LX0)) * state.d));
+          else if (drag.kind === 'n-circle') {
+            var deg = (Math.atan2(p.y - CY, p.x - CX) * 180) / Math.PI + 90;
+            var r = Math.round((((deg % 360) + 360) % 360) / (360 / state.d)) % state.d;
+            if (r !== 0) setN(r);
+          } else if (drag.kind === 'shift') setS(drag.s + Math.round((drag.x - p.x) / CW));
+        });
+        function endDrag(e) {
+          if (!drag) return;
+          drag = null;
+          try {
+            $('stage').releasePointerCapture(e.pointerId);
+          } catch (err) {
+            drag = null;
+          }
+          render();
+        }
+        $('stage').addEventListener('pointerup', endDrag);
+        $('stage').addEventListener('pointercancel', endDrag);
+        $('stage').addEventListener('keydown', function (e) {
+          var tile = e.target.closest ? e.target.closest('[data-tile]') : null;
+          if (tile && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            pickTile(Number(tile.getAttribute('data-tile')));
+            return;
+          }
+          var h = e.target.closest ? e.target.closest('.handle') : null;
+          if (!h) return;
+          var kind = h.getAttribute('data-drag');
+          var step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key] || 0;
+          if (!step) return;
+          e.preventDefault();
+          if (kind === 'shift') setS(state.s - step);
+          else setN(state.n + step);
+        });
+        function pickTile(dd) {
+          state.d = dd;
+          state.n = Math.min(state.n, dd - 1);
+          state.k = 1;
+          render();
+          var again = $('stage').querySelector('[data-tile="' + dd + '"]');
+          if (again) again.focus();
+        }
+        $('stage').addEventListener('click', function (e) {
+          var tile = e.target.closest ? e.target.closest('[data-tile]') : null;
+          if (tile) pickTile(Number(tile.getAttribute('data-tile')));
+        });
+
+        // ---------- controls ----------
+        $('ndown').addEventListener('click', function () {
+          setN(state.n - 1);
+        });
+        $('nup').addEventListener('click', function () {
+          setN(state.n + 1);
+        });
+        $('ddown').addEventListener('click', function () {
+          setD(state.d - 1);
+        });
+        $('dup').addEventListener('click', function () {
+          setD(state.d + 1);
+        });
+        $('nextDigit').addEventListener('click', function () {
+          state.k = Math.min(state.k + 1, maxK(expand(state.n, state.d)));
+          render();
+        });
+        $('allDigits').addEventListener('click', function () {
+          state.k = maxK(expand(state.n, state.d));
+          render();
+        });
+        $('zoomIn').addEventListener('click', function () {
+          state.zoom = Math.min(2, state.zoom + 1);
+          render();
+        });
+        $('zoomOut').addEventListener('click', function () {
+          state.zoom = Math.max(0, state.zoom - 1);
+          render();
+        });
+        function digitStep(key, by, lo, hi) {
+          return function () {
+            state[key] = Math.max(lo, Math.min(hi, state[key] + by));
+            fixBlock();
+            render();
+          };
+        }
+        // A block of all 9s is a whole number and a block of all 0s is not recurring: skip them.
+        function fixBlock() {
+          var digits = state.len === 1 ? [state.a] : [state.a, state.b];
+          var all = function (v) {
+            return digits.every(function (x) {
+              return x === v;
+            });
+          };
+          if (all(9)) state.a = 8;
+          if (all(0)) state.a = 1;
+        }
+        $('wdown').addEventListener('click', digitStep('w', -1, 0, 3));
+        $('wup').addEventListener('click', digitStep('w', 1, 0, 3));
+        $('adown').addEventListener('click', digitStep('a', -1, 0, 9));
+        $('aup').addEventListener('click', digitStep('a', 1, 0, 9));
+        $('bdown').addEventListener('click', digitStep('b', -1, 0, 9));
+        $('bup').addEventListener('click', digitStep('b', 1, 0, 9));
+        $('sdown').addEventListener('click', function () {
+          setS(state.s - 1);
+        });
+        $('sup').addEventListener('click', function () {
+          setS(state.s + 1);
+        });
+        $('reset').addEventListener('click', function () {
+          var tab = state.tab;
+          state = copy(DEFAULTS);
+          state.tab = tab;
+          ps.fb = null;
+          ps.hint = false;
+          if (tab === 'practice') prepare();
+          render();
+        });
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () {
+            goTab(t.dataset.tab);
+          });
+          t.addEventListener('keydown', function (e) {
+            var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            if (!step) return;
+            var next = tabs[(i + step + tabs.length) % tabs.length];
+            goTab(next.dataset.tab);
+            next.focus();
+          });
+        });
+        function goTab(tab) {
+          if (state.tab === 'practice' && tab !== 'practice') {
+            var keep = state.tab;
+            state = copy(DEFAULTS);
+            state.tab = keep;
+          }
+          state.tab = tab;
+          if (tab === 'practice') prepare();
+          render();
+        }
+        Object.keys(SETS).forEach(function (key) {
+          var b = el('button', 'pick', [SETS[key].label]);
+          b.type = 'button';
+          b.dataset.value = key;
+          b.addEventListener('click', function () {
+            state.set = key;
+            state.zoom = 0;
+            render();
+          });
+          $('set-chips').appendChild(b);
+        });
+        [
+          [1, 'One digit'],
+          [2, 'Two digits'],
+        ].forEach(function (opt) {
+          var b = el('button', 'pick', [opt[1]]);
+          b.type = 'button';
+          b.dataset.value = String(opt[0]);
+          b.addEventListener('click', function () {
+            state.len = opt[0];
+            state.s = 0;
+            fixBlock();
+            render();
+          });
+          $('len-chips').appendChild(b);
+        });
+
+        // ---------- words and rules ----------
+        var REFS = [
+          ['Terminating decimal', 'remainder 0: 3/8 = 0.375', 'divide'],
+          ['Recurring decimal', 'a remainder comes back', 'cycle'],
+          ['Dot notation', 'dots on the first and last digit', 'divide'],
+          ['Terminates?', 'simplest form, bottom only 2s and 5s', 'denom'],
+          ['Ordering', 'same number of places, compare from the left', 'order'],
+          ['One digit recurs', '10x − x = 9x', 'back'],
+          ['Two digits recur', '100x − x = 99x', 'back'],
+        ];
+        REFS.forEach(function (ref) {
+          var b = el('button', 'ref', [el('b', '', [ref[0]]), el('span', '', [ref[1]])]);
+          b.type = 'button';
+          b.setAttribute('aria-label', ref[0] + ': ' + ref[1] + '. Show it on the stage');
+          b.addEventListener('click', function () {
+            if (ref[0] === 'One digit recurs') state.len = 1;
+            if (ref[0] === 'Two digits recur') state.len = 2;
+            fixBlock();
+            goTab(ref[2]);
+            $('stage').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+          });
+          $('refs').appendChild(b);
+        });
+
+        // ---------- practice ----------
+        var TOTAL = 6;
+        var ps = { i: 0, done: {}, choice: null, hint: false, fb: null };
+        function num(text) {
+          var t = String(text).replace(/−/g, '-').replace(/\s+/g, '');
+          if (!/^-?\d*\.?\d+$/.test(t)) return null;
+          return Number(t);
+        }
+        var LARGEST = [
+          { id: 'a', html: decHTML('0.54', [2, 3]), words: '0.5454…, which is less than 0.5500.' },
+          {
+            id: 'b',
+            html: '0.55',
+            words: '0.5500. Write the others to 4 places too: 0.5555… is larger.',
+          },
+          { id: 'c', html: decHTML('0.54', [3]), words: '0.5444…, which is less than 0.5500.' },
+          { id: 'd', html: decHTML('0.5', [2]), words: '' },
+        ];
+        var CH = [
+          {
+            kind: 'set',
+            tab: 'divide',
+            prompt:
+              'Make a fraction equal to 0.625. Drag the brass point and change the bottom number.',
+            hint: '0.625 is 625 thousandths. Try the bottom 8: which eighth is it?',
+            hide: ['m-2', 'm-3'],
+            setup: function () {
+              state.n = 3;
+              state.d = 10;
+              state.k = 1;
+            },
+            test: function () {
+              var v = state.n / state.d;
+              if (state.n * 8 === 5 * state.d)
+                return {
+                  ok: true,
+                  text: 'Correct: ' + state.n + '/' + state.d + ' = 5/8 = 5 ÷ 8 = 0.625.',
+                };
+              return {
+                ok: false,
+                text:
+                  state.n +
+                  '/' +
+                  state.d +
+                  ' = ' +
+                  longText(expand(state.n, state.d), 4) +
+                  '. Make it ' +
+                  (v < 0.625 ? 'bigger.' : 'smaller.'),
+              };
+            },
+          },
+          {
+            kind: 'number',
+            tab: 'divide',
+            prompt: 'Write 3/16 as a decimal. The stage shows the division; work out the digits.',
+            hint: '16 into 30 goes 1 time, remainder 14. Carry the 14 to make 140, and go on until the remainder is 0.',
+            hide: 'all',
+            hideDigits: true,
+            ans: 0.1875,
+            wrong: {
+              5.333: 'That is 16 ÷ 3. Divide the top by the bottom: 3 ÷ 16.',
+              5.33: 'That is 16 ÷ 3. Divide the top by the bottom: 3 ÷ 16.',
+              0.316: 'The digits are not 3 and 16. Work out 3 ÷ 16.',
+              0.19: 'That is rounded. The decimal stops, so write it all: 4 digits.',
+              0.188: 'That is rounded. The decimal stops, so write it all: 4 digits.',
+            },
+            done: 'Correct: 3 ÷ 16 = 0.1875. The remainder reaches 0, so it stops.',
+            setup: function () {
+              state.n = 3;
+              state.d = 16;
+              state.k = 0;
+            },
+          },
+          {
+            kind: 'set',
+            tab: 'denom',
+            prompt:
+              'Tap a bottom number d from 13 to 25 for which 1/d is a terminating decimal. The colours are hidden.',
+            hint: 'It may only have the prime factors 2 and 5. Try writing 16, 18 and 20 as products of primes.',
+            hide: ['m-2', 'm-3', 'm-4'],
+            neutral: true,
+            setup: function () {
+              state.n = 1;
+              state.d = 12;
+            },
+            test: function () {
+              var d = state.d;
+              if (d < 13) return { ok: false, text: 'Choose a number from 13 to 25.' };
+              var f = primes(d).join(' × ');
+              if (terminates(d))
+                return {
+                  ok: true,
+                  text:
+                    'Correct: ' +
+                    d +
+                    ' = ' +
+                    f +
+                    ', only 2s and 5s, so 1/' +
+                    d +
+                    ' = ' +
+                    longText(expand(1, d), 6) +
+                    '.',
+                };
+              var other = primes(d).filter(function (p) {
+                return p !== 2 && p !== 5;
+              })[0];
+              return {
+                ok: false,
+                text: d + ' = ' + f + ' has the prime ' + other + ', so 1/' + d + ' recurs.',
+              };
+            },
+          },
+          {
+            kind: 'set',
+            tab: 'cycle',
+            promptHTML:
+              'The bottom is 7. Drag the start round the remainder circle to make the fraction whose decimal is ' +
+              decHTML('0.428571', [2, 7]) +
+              '.',
+            hint: 'The first digit is 4. Which remainder r makes 10r ÷ 7 go 4 times?',
+            hide: ['m-2', 'm-3', 'm-4'],
+            fixedD: true,
+            setup: function () {
+              state.n = 1;
+              state.d = 7;
+            },
+            test: function () {
+              if (state.n === 3)
+                return {
+                  ok: true,
+                  text: 'Correct: 3/7 = 0.428571428571…: 30 ÷ 7 = 4 remainder 2, then 20 ÷ 7 = 2 remainder 6, and so on.',
+                };
+              return {
+                ok: false,
+                text:
+                  state.n +
+                  '/7 = ' +
+                  longText(expand(state.n, 7), 6) +
+                  ', which starts 0.' +
+                  digitAt(expand(state.n, 7), 0) +
+                  '. Try another start.',
+              };
+            },
+          },
+          {
+            kind: 'choice',
+            tab: 'order',
+            prompt: 'Which of these is the largest?',
+            hint: 'Write each one to 4 decimal places, then compare from the left.',
+            hide: 'all',
+            options: LARGEST,
+            ans: 'd',
+            done: 'Correct: 0.5555… is larger than 0.5500, 0.5454… and 0.5444….',
+          },
+          {
+            kind: 'fraction',
+            tab: 'back',
+            promptHTML:
+              'Write ' +
+              decHTML('0.27', [2, 3]) +
+              ' as a fraction in its simplest form. The stage can help.',
+            hint: 'Two digits recur, so multiply by 100. Then 99x = 27. Simplify 27/99.',
+            hide: ['m-4'],
+            hideResult: true,
+            setup: function () {
+              state.len = 2;
+              state.a = 2;
+              state.b = 7;
+              state.w = 0;
+              state.s = 0;
+            },
+          },
+        ];
+        function doneCount() {
+          return Object.keys(ps.done).length;
+        }
+        function prepare() {
+          ps.choice = null;
+          ps.hint = false;
+          ps.fb = null;
+          var ch = CH[ps.i];
+          if (ch.setup) ch.setup();
+          buildAnswer();
+        }
+        function buildAnswer() {
+          var box = $('answer');
+          clear(box);
+          var ch = CH[ps.i];
+          if (ch.kind === 'choice') {
+            var grid = el('div', 'choices');
+            grid.setAttribute('role', 'group');
+            grid.setAttribute('aria-label', 'Answers');
+            ch.options.forEach(function (opt) {
+              var b = el('button', 'pick');
+              b.innerHTML = opt.html;
+              b.type = 'button';
+              b.dataset.value = opt.id;
+              b.setAttribute('aria-pressed', 'false');
+              b.addEventListener('click', function () {
+                ps.choice = opt.id;
+                Array.prototype.forEach.call(grid.children, function (c) {
+                  c.setAttribute('aria-pressed', c.dataset.value === opt.id ? 'true' : 'false');
+                });
+              });
+              grid.appendChild(b);
+            });
+            box.appendChild(grid);
+          } else if (ch.kind === 'number' || ch.kind === 'fraction') {
+            var lab = el('label', 'flabel', [
+              ch.kind === 'number' ? 'Your decimal' : 'Your fraction, such as 4/9',
+            ]);
+            lab.setAttribute('for', 'answerInput');
+            var input = el('input', 'ans-input');
+            input.id = 'answerInput';
+            input.type = 'text';
+            input.setAttribute('inputmode', ch.kind === 'number' ? 'decimal' : 'text');
+            input.setAttribute('autocomplete', 'off');
+            input.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') check();
+            });
+            box.appendChild(el('div', 'field', [lab, input]));
+          }
+        }
+        function checkFraction(text) {
+          var m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(String(text).replace(/÷/g, '/'));
+          if (!m) return { ok: false, text: 'Type a fraction, for example 4/9.' };
+          var p = Number(m[1]);
+          var q = Number(m[2]);
+          if (q === 0) return { ok: false, text: 'The bottom of a fraction cannot be 0.' };
+          if (p * 11 === 3 * q) {
+            if (p === 3)
+              return { ok: true, text: 'Correct: 100x − x = 99x = 27, so x = 27/99 = 3/11.' };
+            return {
+              ok: false,
+              text:
+                'That is equal to the answer, but simplify it: divide the top and bottom by ' +
+                gcd(p, q) +
+                '.',
+            };
+          }
+          if (p * 100 === 27 * q)
+            return { ok: false, text: 'That is 0.27 exactly, which stops. Use 100x − x = 99x.' };
+          if (p * 90 === 27 * q || p * 9 === 27 * q)
+            return { ok: false, text: 'Two digits recur, so multiply by 100 and divide by 99.' };
+          return { ok: false, text: 'Not yet. Try the hint.' };
+        }
+        function check() {
+          var ch = CH[ps.i];
+          var res;
+          if (ch.kind === 'set') res = ch.test();
+          else if (ch.kind === 'choice') {
+            if (ps.choice === null) res = { ok: false, text: 'Pick an answer first.' };
+            else if (ps.choice === ch.ans) res = { ok: true, text: ch.done };
+            else {
+              var o = ch.options.filter(function (x) {
+                return x.id === ps.choice;
+              })[0];
+              res = { ok: false, text: 'That is ' + o.words };
+            }
+          } else if (ch.kind === 'fraction') res = checkFraction($('answerInput').value);
+          else {
+            var v = num($('answerInput').value);
+            if (v === null) res = { ok: false, text: 'Type a decimal, for example 0.25.' };
+            else if (v === ch.ans) res = { ok: true, text: ch.done };
+            else res = { ok: false, text: ch.wrong[v] || 'Not yet. Try the hint.' };
+          }
+          ps.fb = res;
+          if (res.ok && !ps.done[ps.i]) {
+            ps.done[ps.i] = true;
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
+              );
+            }
+          }
+          render();
+        }
+        $('check').addEventListener('click', check);
+        $('hint').addEventListener('click', function () {
+          ps.hint = !ps.hint;
+          renderFeedback();
+        });
+        $('next').addEventListener('click', function () {
+          ps.i = (ps.i + 1) % TOTAL;
+          prepare();
+          render();
+        });
+        function drawArc() {
+          var a = $('arc');
+          clear(a);
+          svg(
+            'circle',
+            { cx: 22, cy: 22, r: 18, fill: 'none', stroke: '#DCE2EA', 'stroke-width': 1 },
+            a,
+          );
+          var f = doneCount() / TOTAL;
+          if (f <= 0) return;
+          var ang = Math.min(f * 2 * Math.PI, 2 * Math.PI - 0.01);
+          var x = 22 + 18 * Math.sin(ang);
+          var y = 22 - 18 * Math.cos(ang);
+          svg(
+            'path',
+            {
+              d: 'M22 4 A18 18 0 ' + (f > 0.5 ? 1 : 0) + ' 1 ' + x.toFixed(2) + ' ' + y.toFixed(2),
+              fill: 'none',
+              stroke: '#C9A35B',
+              'stroke-width': 3,
+              'stroke-linecap': 'round',
+            },
+            a,
+          );
+          svg('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: 3, fill: '#C9A35B' }, a);
+        }
+        function renderPicker() {
+          var pk = $('picker');
+          clear(pk);
+          CH.forEach(function (_, i) {
+            var b = el('button', ps.done[i] ? 'done' : '', [String(i + 1)]);
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Challenge ' + (i + 1) + (ps.done[i] ? ', done' : ''));
+            if (i === ps.i) b.setAttribute('aria-current', 'true');
+            b.addEventListener('click', function () {
+              ps.i = i;
+              prepare();
+              render();
+            });
+            pk.appendChild(b);
+          });
+          $('done-count').textContent = doneCount() + ' of ' + TOTAL + ' done';
+          drawArc();
+        }
+        function renderFeedback() {
+          var fb = $('feedback');
+          fb.hidden = !ps.fb;
+          if (ps.fb) {
+            fb.className = 'msg ' + (ps.fb.ok ? 'ok' : 'no');
+            fb.textContent = ps.fb.text;
+          }
+          var hb = $('hint-box');
+          hb.hidden = !ps.hint;
+          hb.textContent = ps.hint ? CH[ps.i].hint : '';
+        }
+
+        // ---------- render ----------
+        var TITLES = {
+          divide: 'Divide the top by the bottom',
+          cycle: 'The remainder circle',
+          denom: 'Which bottoms give a stop?',
+          order: 'Zoom in to order',
+          back: 'Line up the recurring parts',
+        };
+        var INSTRUCTIONS = {
+          divide:
+            'Drag the brass point along the line to change the top. Tap Next digit to divide one step.',
+          cycle: 'Drag the brass start round the circle. Follow the arrows: 0 means stop.',
+          denom: 'Tap a square to choose the bottom. Green: 1 over it stops. Red: it repeats.',
+          order: 'Zoom in until the points stand apart, then read their order from left to right.',
+          back: 'Drag the brass grip left. When the coloured digits all turn green, subtract.',
+          practice: 'Use the stage and the controls, then tap Check.',
+        };
+        function metric(id, k, v, f, html) {
+          var m = $(id);
+          if (html) m.querySelector('.k').innerHTML = k;
+          else m.querySelector('.k').textContent = k;
+          if (html === 'v') m.querySelector('.v').innerHTML = v;
+          else m.querySelector('.v').textContent = v;
+          m.querySelector('.f').textContent = f;
+        }
+        function fractionMetrics() {
+          var n = state.n;
+          var d = state.d;
+          var e = expand(n, d);
+          var g0 = gcd(n, d);
+          var sd = d / g0;
+          var f = primes(sd);
+          var p = dotParts(e);
+          metric('m-1', 'Fraction', n + '/' + d, n + ' ÷ ' + d);
+          metric('m-2', 'Decimal', decHTML(p.text, p.dots), longText(e, 8), 'v');
+          metric(
+            'm-3',
+            'Type',
+            e.start < 0 ? 'Terminating' : 'Recurring',
+            e.start < 0
+              ? 'remainder 0 after ' +
+                  e.digits.length +
+                  (e.digits.length === 1 ? ' digit' : ' digits')
+              : 'remainder ' +
+                  e.rems[e.start] +
+                  ' comes back; ' +
+                  e.len +
+                  (e.len === 1 ? ' digit recurs' : ' digits recur'),
+          );
+          var others = f.filter(function (q) {
+            return q !== 2 && q !== 5;
+          });
+          metric(
+            'm-4',
+            'Bottom in primes',
+            sd === 1 ? '1' : f.join(' × '),
+            (g0 > 1 ? 'simplest form ' + n / g0 + '/' + sd + '; ' : '') +
+              (others.length ? 'has the prime ' + others[0] + ': recurs' : 'only 2s and 5s: stops'),
+          );
+        }
+        function orderMetrics(items, hidden) {
+          // hidden: the values stay '?' in practice
+          var sorted = items.slice().sort(function (p, q) {
+            return p.v - q.v;
+          });
+          items.forEach(function (it, i) {
+            var four = (Math.floor(it.v * 10000 + 1e-9) / 10000).toFixed(4) + (it.ends ? '' : '…');
+            metric(
+              'm-' + (i + 1),
+              decHTML(it.text, it.dots),
+              hidden ? '?' : four,
+              hidden ? 'write it to 4 places' : ordinal(sorted.indexOf(it)),
+              'k',
+            );
+          });
+        }
+        function backMetrics(hide4) {
+          var m = backModel();
+          var p = dotParts({ whole: state.w, digits: m.block.split('').map(Number), start: 0 });
+          metric(
+            'm-1',
+            'x',
+            decHTML(p.text, p.dots),
+            m.whole + '.' + m.frac.slice(0, 8) + '…',
+            'v',
+          );
+          metric(
+            'm-2',
+            (state.s === 0 ? '' : m.p) + 'x',
+            m.topInt + '.' + m.topFrac.slice(0, 4) + '…',
+            'the point moves ' + state.s + (state.s === 1 ? ' place' : ' places'),
+          );
+          var ok = state.s > 0 && m.match;
+          metric(
+            'm-3',
+            'Subtract',
+            ok ? m.p - 1 + 'x = ' + m.diff : '—',
+            ok ? 'the recurring parts cancel' : 'line the parts up first',
+          );
+          metric(
+            'm-4',
+            'Fraction',
+            ok && !hide4 ? m.simple : '?',
+            ok ? 'x = ' + m.diff + '/' + (m.p - 1) + ', simplified' : 'x = ? / ?',
+          );
+        }
+        function renderMetrics(view, ch) {
+          var solved = ps.fb && ps.fb.ok;
+          if (view === 'order') {
+            if (ch) {
+              ['m-1', 'm-2', 'm-3', 'm-4'].forEach(function (id, i) {
+                metric(id, LARGEST[i].html, '?', 'write it to 4 places', 'k');
+              });
+            } else orderMetrics(SETS[state.set].items, false);
+          } else if (view === 'back') backMetrics(ch && !solved && ch.hide.indexOf('m-4') >= 0);
+          else fractionMetrics();
+          ['m-1', 'm-2', 'm-3', 'm-4'].forEach(function (id) {
+            var hide = ch && !solved && (ch.hide === 'all' || ch.hide.indexOf(id) >= 0);
+            if (hide && view !== 'order') {
+              $(id).querySelector('.v').textContent = '?';
+              $(id).querySelector('.f').textContent = '';
+            }
+          });
+        }
+        function renderDeck(view, ch) {
+          var d = state.d;
+          $('n-out').textContent = String(state.n);
+          $('d-out').textContent = String(d);
+          $('ndown').disabled = state.n <= 1;
+          $('nup').disabled = state.n >= d - 1;
+          $('ddown').disabled = d <= D_MIN;
+          $('dup').disabled = d >= D_MAX;
+          var showFraction = ch
+            ? ch.kind === 'set' && ch.tab === 'divide'
+            : view !== 'order' && view !== 'back';
+          $('fraction-field').hidden = !showFraction;
+          var e = expand(state.n, d);
+          var lines = [];
+          var shown = Math.min(state.k, maxK(e));
+          for (var i = 0; i < shown; i += 1)
+            lines.push(
+              remAt(e, i) * 10 +
+                ' ÷ ' +
+                d +
+                ' = ' +
+                digitAt(e, i) +
+                ', remainder ' +
+                remAt(e, i + 1),
+            );
+          if (!shown) lines.push('Tap Next digit to start.');
+          else if (e.start < 0 && shown === e.digits.length)
+            lines.push('Remainder 0: the decimal stops.');
+          else if (e.start >= 0 && shown >= e.start + e.len + 1)
+            lines.push(
+              'Remainder ' +
+                e.rems[e.start] +
+                ' came back, so the digits repeat: ' +
+                dotWords(e) +
+                '.',
+            );
+          $('divideWork').textContent = lines.join('\n');
+          $('nextDigit').disabled = shown >= maxK(e);
+          var path = remPath();
+          var stop = path[path.length - 1] === 0;
+          $('cycleWork').textContent =
+            'Remainders: ' +
+            path.join(' → ') +
+            '.\n' +
+            (stop
+              ? 'It reaches 0, so ' + state.n + '/' + d + ' terminates.'
+              : 'Back to ' +
+                path[path.length - 1] +
+                ', so ' +
+                state.n +
+                '/' +
+                d +
+                ' recurs with ' +
+                e.len +
+                (e.len === 1 ? ' digit' : ' digits') +
+                ' in its block.');
+          var g0 = gcd(state.n, d);
+          var sd = d / g0;
+          $('denomWork').textContent =
+            state.n +
+            '/' +
+            d +
+            (g0 > 1 ? ' = ' + state.n / g0 + '/' + sd : ' is in its simplest form') +
+            '.\n' +
+            (sd === 1
+              ? 'It is a whole number.'
+              : sd +
+                ' = ' +
+                primes(sd).join(' × ') +
+                (terminates(sd)
+                  ? ': only 2s and 5s, so it terminates.'
+                  : ': another prime, so it recurs.'));
+          var set = SETS[state.set];
+          var win = orderWin();
+          var sorted = set.items.slice().sort(function (p, q) {
+            return p.v - q.v;
+          });
+          $('orderWork').textContent =
+            'From ' +
+            win[0] +
+            ' to ' +
+            win[1] +
+            '.\n' +
+            (apart(set.items, win)
+              ? 'Every point has its own place. Smallest first: ' +
+                sorted
+                  .map(function (it) {
+                    return dotWordsItem(it);
+                  })
+                  .join(', ') +
+                '.'
+              : 'Some points still sit on top of each other. Zoom in.');
+          $('zoomIn').disabled = state.zoom >= 2;
+          $('zoomOut').disabled = state.zoom <= 0;
+          Array.prototype.forEach.call(document.querySelectorAll('#set-chips .pick'), function (b) {
+            b.setAttribute('aria-pressed', b.dataset.value === state.set ? 'true' : 'false');
+          });
+          Array.prototype.forEach.call(document.querySelectorAll('#len-chips .pick'), function (b) {
+            b.setAttribute(
+              'aria-pressed',
+              b.dataset.value === String(state.len) ? 'true' : 'false',
+            );
+          });
+          $('b-row').hidden = state.len === 1;
+          $('w-out').textContent = String(state.w);
+          $('a-out').textContent = String(state.a);
+          $('b-out').textContent = String(state.b);
+          $('s-out').textContent = String(Math.pow(10, state.s));
+          $('sdown').disabled = state.s <= 0;
+          $('sup').disabled = state.s >= 3;
+          var m = backModel();
+          $('backWork').textContent =
+            state.s === 0
+              ? 'x = ' + m.whole + '.' + m.frac.slice(0, 8) + '… Multiply it by 10, 100 or 1000.'
+              : m.match
+                ? m.p +
+                  'x − x = ' +
+                  (m.p - 1) +
+                  'x = ' +
+                  m.diff +
+                  (state.tab === 'practice'
+                    ? '.'
+                    : ', so x = ' + m.diff + '/' + (m.p - 1) + ' = ' + m.simple + '.')
+                : 'Times ' +
+                  m.p +
+                  ' moves the point ' +
+                  state.s +
+                  (state.s === 1 ? ' place' : ' places') +
+                  '. The block has ' +
+                  state.len +
+                  (state.len === 1 ? ' digit' : ' digits') +
+                  ': the parts do not match.';
+        }
+        function dotWordsItem(it) {
+          if (!it.dots.length) return it.text;
+          var p = it.text.split('');
+          var block = p.slice(it.dots[0], it.dots[it.dots.length - 1] + 1).join('');
+          return it.text + ' with ' + block + ' recurring';
+        }
+        function render() {
+          tabs.forEach(function (t) {
+            var on = t.dataset.tab === state.tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+          });
+          Array.prototype.forEach.call(document.querySelectorAll('[data-panel]'), function (p) {
+            p.hidden = p.dataset.panel !== state.tab;
+          });
+          var ch = state.tab === 'practice' ? CH[ps.i] : null;
+          var view = ch ? ch.tab : state.tab;
+          var focused = document.activeElement;
+          var keep = focused && focused.getAttribute ? focused.getAttribute('data-drag') : null;
+          var stage = $('stage');
+          clear(stage);
+          var grid = svg('g', {}, stage);
+          if (view !== 'denom') drawGrid(grid);
+          var g = svg('g', {}, stage);
+          var side = '';
+          if (view === 'divide') {
+            var hx = viewDivide(g, ch && ch.hideDigits);
+            if (!ch || ch.kind === 'set')
+              handle(
+                g,
+                hx,
+                LY,
+                'n-line',
+                'Fraction point: drag along the line to change the top',
+                state.n + ' over ' + state.d,
+              );
+            side = state.n + '/' + state.d + ' = ' + state.n + ' ÷ ' + state.d;
+          } else if (view === 'cycle') {
+            viewCycle(g);
+            side = 'remainders 0 to ' + (state.d - 1) + ' when dividing by ' + state.d;
+          } else if (view === 'denom') {
+            viewDenom(g, ch && ch.neutral);
+            side = ch && ch.neutral ? 'colours hidden' : 'green stops · red repeats';
+          } else if (view === 'order') {
+            if (ch) viewOrder(g, [], [0.5, 0.6, 10], false);
+            else viewOrder(g, SETS[state.set].items, orderWin(), true);
+            var w = ch ? [0.5, 0.6] : orderWin();
+            side = 'from ' + w[0] + ' to ' + w[1];
+          } else {
+            viewBack(g, ch && ch.hideResult && !(ps.fb && ps.fb.ok));
+            side = 'decimal points lined up';
+          }
+          if (keep) {
+            var again = stage.querySelector('[data-drag="' + keep + '"]');
+            if (again) again.focus();
+          }
+          $('stage-title').textContent = ch ? 'Your challenge' : TITLES[view];
+          $('stage-side').textContent = side;
+          $('instruction').textContent = INSTRUCTIONS[state.tab];
+          renderDeck(view, ch);
+          renderMetrics(view, ch);
+          if (ch) {
+            var pr = $('prompt');
+            if (ch.promptHTML) pr.innerHTML = 'Challenge ' + (ps.i + 1) + ': ' + ch.promptHTML;
+            else pr.textContent = 'Challenge ' + (ps.i + 1) + ': ' + ch.prompt;
+            renderPicker();
+            renderFeedback();
+          }
+        }
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
