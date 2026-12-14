@@ -66,6 +66,8 @@ export class MockProject {
     /** Recordings kept, by `<key>/<hash>`, and handed over, by key: { hash, url }. */
     this.kept = new Set();
     this.handovers = new Map();
+    /** The pack and video hashes last published, by key (content_sources.published_*_hash). */
+    this.published = new Map();
     this.storageHost = 'kept.example.com';
     this.n = 0;
   }
@@ -85,7 +87,7 @@ export class MockProject {
           video_enabled: this.videoEnabled,
           sources: body.sources
             .filter((k) => this.rows.has(k))
-            .map((k) => ({ ...this.rows.get(k) })),
+            .map((k) => ({ ...this.rows.get(k), published_current: this.publishedIsCurrent(k) })),
         };
       case 'import': {
         const created = !row;
@@ -166,13 +168,28 @@ export class MockProject {
         return { kind: 'narration_cached', source_key: body.source_key };
       default: {
         const r = need();
-        r.lesson_status = body.kind === 'publish' ? 'published' : 'draft';
-        return { kind: body.kind, lesson_id: r.lesson_id, status: r.lesson_status };
+        const outcome = body.kind === 'publish' ? this.publish(r) : 'unpublished';
+        if (outcome === 'unpublished') r.lesson_status = 'draft';
+        return { kind: body.kind, lesson_id: r.lesson_id, status: r.lesson_status, outcome };
       }
     }
   }
 
   async upload(_url, file) {
     this.uploads.push(file);
+  }
+
+  publishedIsCurrent(key) {
+    const r = this.rows.get(key);
+    const last = this.published.get(key);
+    return Boolean(last?.pack) && last.pack === r.pack_hash && last.video === r.video_hash;
+  }
+
+  /** Like publish_content_lesson: a hidden lesson whose hashes are the published ones stays hidden. */
+  publish(r) {
+    if (r.lesson_status === 'draft' && this.publishedIsCurrent(r.source_key)) return 'kept_hidden';
+    r.lesson_status = 'published';
+    this.published.set(r.source_key, { pack: r.pack_hash, video: r.video_hash });
+    return 'published';
   }
 }

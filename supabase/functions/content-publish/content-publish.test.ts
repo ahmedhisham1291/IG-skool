@@ -360,6 +360,45 @@ Deno.test('content-publish: publish and unpublish a known lesson only', async ()
   assert.equal(w.audits.at(-1)?.action, 'content.lesson_unpublished');
 });
 
+Deno.test(
+  'content-publish: a lesson staff hid stays hidden until its pack or video changes',
+  async () => {
+    const w = await world();
+    const { lesson_id: lessonId } = await imported(w);
+    const first = await send(w, { kind: 'publish', source_key: SOURCE });
+    assert.equal(first.body.data.outcome, 'published');
+    // An editor sets the lesson back to draft in the panel.
+    w.content.lessons.get(lessonId)!.status = 'draft';
+    const kept = await send(w, { kind: 'publish', source_key: SOURCE });
+    assert.equal(kept.status, 200, JSON.stringify(kept.body));
+    assert.deepEqual(contentPublishResponse.parse(kept.body.data), {
+      kind: 'publish',
+      lesson_id: lessonId,
+      status: 'draft',
+      outcome: 'kept_hidden',
+    });
+    assert.equal(w.content.lessons.get(lessonId)!.status, 'draft', 'still hidden');
+    assert.equal(w.audits.at(-1)?.action, 'content.lesson_kept_hidden');
+    const state = await send(w, { kind: 'state', sources: [SOURCE] });
+    assert.equal(state.body.data.sources[0].published_current, true);
+    // A changed pack publishes it again.
+    await imported(w, importBody({ pack_hash: 'e'.repeat(64) }));
+    const stale = await send(w, { kind: 'state', sources: [SOURCE] });
+    assert.equal(stale.body.data.sources[0].published_current, false, 'the pack changed');
+    const changed = await send(w, { kind: 'publish', source_key: SOURCE });
+    assert.equal(changed.body.data.outcome, 'published');
+    assert.equal(w.content.lessons.get(lessonId)!.status, 'published');
+    // Hidden again, then a changed video publishes it again.
+    w.content.lessons.get(lessonId)!.status = 'draft';
+    const hidden = await send(w, { kind: 'publish', source_key: SOURCE });
+    assert.equal(hidden.body.data.outcome, 'kept_hidden');
+    w.content.rows.get(SOURCE)!.video_hash = 'd'.repeat(64);
+    const video = await send(w, { kind: 'publish', source_key: SOURCE });
+    assert.equal(video.body.data.outcome, 'published');
+    assert.equal(w.content.lessons.get(lessonId)!.status, 'published');
+  },
+);
+
 // Narration handed over ------------------------------------------------------------------------
 
 const N_HASH = 'c'.repeat(64);

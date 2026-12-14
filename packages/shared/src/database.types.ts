@@ -721,6 +721,8 @@ export type Database = {
           captions_hash: string | null;
           lesson_id: string;
           pack_hash: string | null;
+          published_pack_hash: string | null;
+          published_video_hash: string | null;
           question_refs: NonNullable<Json>;
           source_key: string;
           updated_at: string;
@@ -732,6 +734,8 @@ export type Database = {
           captions_hash?: string | null;
           lesson_id: string;
           pack_hash?: string | null;
+          published_pack_hash?: string | null;
+          published_video_hash?: string | null;
           question_refs?: NonNullable<Json>;
           source_key: string;
           updated_at?: string;
@@ -742,6 +746,8 @@ export type Database = {
           captions_hash?: string | null;
           lesson_id?: string;
           pack_hash?: string | null;
+          published_pack_hash?: string | null;
+          published_video_hash?: string | null;
           question_refs?: NonNullable<Json>;
           source_key?: string;
           updated_at?: string;
@@ -2721,6 +2727,7 @@ export type Database = {
       panel_idle_limit: { Args: Record<PropertyKey, never>; Returns: string };
       prune_old_rows: { Args: Record<PropertyKey, never>; Returns: Json };
       prune_second_steps: { Args: Record<PropertyKey, never>; Returns: undefined };
+      publish_content_lesson: { Args: { p_lesson_id: string }; Returns: string };
       purge_auth_audit: { Args: { p_users: string[] }; Returns: number };
       raise_notification_event: { Args: { p_entity: string; p_kind: string }; Returns: undefined };
       rate_limit_count: { Args: { p_key: string; p_window_s: number }; Returns: number };
@@ -2777,6 +2784,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      record_published_content_sources: { Args: Record<PropertyKey, never>; Returns: number };
       register_push_token: {
         Args: { p_platform: Database['public']['Enums']['push_platform']; p_token: string };
         Returns: undefined;

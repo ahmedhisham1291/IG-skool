@@ -43,9 +43,12 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the pub
    video ready, the run removes an English track left on it and settles any other track with Mux:
    its real state is recorded, a track Mux lost or is stuck on is given again, and after 3 tries
    it is recorded as errored with a reason. The run log says `tracks=...`.
-9. **Publish.** A lesson is published (with its quiz, exam, section and subject) only when its
-   pack and video are in place. A lesson already published stays published while it
-   is updated.
+9. **Publish.** A lesson is published (with its quiz, exam, section and subject, in one
+   transaction: all of it or nothing) only when its pack and video are in place. A lesson already
+   published stays published while it is updated. A lesson that staff set back to draft stays
+   hidden while its pack and video are the ones last published (the run log says
+   `lesson=kept_hidden` and the summary says why); a changed pack or video publishes it again
+   (docs/adr/0057).
 10. **Close.** The run key is deleted, whatever happened.
 
 The run summary (Actions, the run, Summary) has one line per lesson and says whether a voice was
@@ -168,7 +171,8 @@ when the new one is ready.
 ## Roll back a bad lesson
 
 - **Hide it now**: the panel, the lesson, set it to draft (kids stop seeing it at once). The next
-  run publishes it again only if its content changes, so fix it first.
+  run publishes it again only if its content changes, so fix it first. A run that only touches
+  other lessons leaves it hidden; to show it again unchanged, publish it in the panel.
 - **Go back to the earlier version**: revert the commit on `main` (a pull request that reverts it).
   The merge starts a run that imports the earlier pack and renders the earlier video, and replaces
   them in place.

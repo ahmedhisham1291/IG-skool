@@ -13,6 +13,21 @@ export interface SourceRow {
   /** The Mux upload that carried the pipeline's video. */
   video_upload_id: string | null;
   captions_hash: string | null;
+  /** The hashes when the pipeline last published the lesson; written only by setPublished. */
+  published_pack_hash?: string | null;
+  published_video_hash?: string | null;
+}
+
+/**
+ * True when the pipeline published this lesson and its pack and video are still the ones it
+ * published (the test of publish_content_lesson in SQL, for the state answer and the fake).
+ */
+export function publishedIsCurrent(row: SourceRow): boolean {
+  return (
+    typeof row.published_pack_hash === 'string' &&
+    row.published_pack_hash === row.pack_hash &&
+    (row.published_video_hash ?? null) === row.video_hash
+  );
 }
 
 /** A content_narration_sources row: a recording handed over for one lesson's narration text. */
@@ -24,6 +39,9 @@ export interface NarrationRow {
 }
 
 export type LessonStatus = 'draft' | 'published';
+
+/** What setPublished did; kept_hidden: staff hid exactly the content the pipeline last published. */
+export type PublishOutcome = 'published' | 'kept_hidden' | 'unpublished';
 
 export interface ContentStore {
   /** True when the SHA-256 of a run's key is in content_publish_tokens and not expired. */
@@ -75,6 +93,10 @@ export interface ContentStore {
   narrationKeptAny(key: string): Promise<boolean>;
   /** A signed upload address for a recording to keep (Storage: valid 2 hours). */
   narrationUploadUrl(path: string): Promise<string>;
-  /** Publishes the lesson with its quiz, exam, section and subject, or takes the lesson back to draft. */
-  setPublished(lessonId: string, published: boolean): Promise<void>;
+  /**
+   * Publishes the lesson with its quiz, exam, section and subject in one transaction
+   * (publish_content_lesson), unless staff hid it and its pack and video are unchanged since the
+   * pipeline last published it; or takes the lesson back to draft.
+   */
+  setPublished(lessonId: string, published: boolean): Promise<PublishOutcome>;
 }
