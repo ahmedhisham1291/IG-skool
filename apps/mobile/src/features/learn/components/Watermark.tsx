@@ -1,193 +1,124 @@
-// The kid's username floating over the video, moving to a new spot every 10 seconds, so a
-// recording made with another camera still names its source. The letters are white drawn with a
-// "difference" blend, so they take the opposite colour of the picture under them at every moment:
-// black over white, white over black, yellow over blue. Over mid-tones the opposite is close to
-// the picture itself, so a 1-point ink ring outside the letters keeps them readable. Where the
-// platform cannot blend (Android 9 and older), the letters take the opposite of what is known to
-// be under them: white before the first frame, ink over the lesson's paper.
-//
-// Both layers are direct children of the video's frame: React Native blends a view only with
-// its siblings. They ignore touches and are hidden from the screen reader.
-import { useEffect, useId, useState } from 'react';
+// The kid's username over the video, so a recording made with another camera still names its
+// source. One plain line of small, regular, faint grey text (colors.watermark): no chip, no
+// outline, no blend. It sits in a corner of the picture, clear of the burnt-in captions and the
+// player's controls, and moves to another corner at random every 10 seconds. It ignores touches
+// and is hidden from the screen reader; nothing in the app turns it off.
 import {
-  Platform,
-  Text as NativeText,
-  StyleSheet,
-  View,
-  useWindowDimensions,
-  type LayoutChangeEvent,
-} from 'react-native';
-import Svg, { Defs, Mask, Rect, Text as SvgText } from 'react-native-svg';
-import { colors, fonts, type } from '@/ui';
-import {
+  WATERMARK_CORNERS,
   WATERMARK_MOVE_MS,
-  pictureBox,
-  watermarkMaxWidth,
-  watermarkOrigin,
-  type Size,
-} from '../model/playback';
+  nextWatermarkCorner,
+  type WatermarkCorner,
+} from '@ig-skool/shared';
+import { useEffect, useRef, useState } from 'react';
+import { StyleSheet, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
+import { Text, fonts } from '@/ui';
+import { pictureBox, type Box, type Size } from '../model/playback';
 import {
-  WATERMARK_PAD,
-  WATERMARK_RING_STROKE,
-  canBlend,
-  fallbackTone,
+  WATERMARK_FONT_SIZE,
+  WATERMARK_LINE_HEIGHT,
+  allowedCorners,
+  cornerBox,
   fitScale,
-  watermarkFontSize,
-  type PictureTone,
+  watermarkMaxWidth,
+  watermarkScale,
 } from '../model/watermark';
 
 export interface WatermarkProps {
   text: string;
-  /** Starting spot; the gallery fixes it. */
-  step?: number;
+  /** Starting corner; random when left out. The gallery fixes it. */
+  corner?: WatermarkCorner;
   moving?: boolean;
-  /** What is under the name when the platform cannot blend: dark until the first frame. */
-  picture?: PictureTone;
-  /** Overrides the platform check; the gallery and the tests show both ways. */
-  blend?: boolean;
+  /** Areas over the picture the name must not cover, in the frame's points (a close button). */
+  avoid?: readonly Box[];
+  /** 0 to 1; the tests fix it. */
+  random?: () => number;
 }
 
-/**
- * Android draws video on a SurfaceView by default, a hole in the window that views cannot blend
- * with; a TextureView is drawn with the views, so the name can blend with it. It costs some
- * battery and frame timing (and would rule out secure DRM output later), so it is used only where
- * blending is on. iOS ignores the prop. It must not change while the view is mounted.
- */
-export const VIDEO_SURFACE: 'textureView' | 'surfaceView' = canBlend(Platform.OS, Platform.Version)
-  ? 'textureView'
-  : 'surfaceView';
-
 const NONE: Size = { width: 0, height: 0 };
-const LABEL = { fontSize: type.label.fontSize ?? 13, lineHeight: type.label.lineHeight ?? 18 };
-/** Where the baseline sits in the label's line, as a share of the font size below the middle. */
-const BASELINE_SHIFT = 0.35;
+const NO_AREAS: readonly Box[] = [];
 
 function sizeOf(event: LayoutChangeEvent): Size {
   const { width, height } = event.nativeEvent.layout;
   return { width, height };
 }
 
-function useStep(first: number, moving: boolean) {
-  const [step, setStep] = useState(first);
+/** The current corner: moves every 10 seconds to another allowed corner. */
+function useCorner(
+  first: WatermarkCorner | undefined,
+  moving: boolean,
+  random: () => number,
+  allowed: readonly WatermarkCorner[],
+) {
+  const [corner, setCorner] = useState<WatermarkCorner>(
+    () => first ?? nextWatermarkCorner(null, random),
+  );
+  const latest = useRef(allowed);
+  useEffect(() => {
+    latest.current = allowed;
+  });
   useEffect(() => {
     if (!moving) return;
-    const timer = setInterval(() => setStep((s) => s + 1), WATERMARK_MOVE_MS);
+    const timer = setInterval(
+      () => setCorner((c) => nextWatermarkCorner(c, random, latest.current)),
+      WATERMARK_MOVE_MS,
+    );
     return () => clearInterval(timer);
-  }, [moving]);
-  return step;
+  }, [moving, random]);
+  return allowed.includes(corner) ? corner : (allowed[0] ?? corner);
 }
 
 export function Watermark({
   text,
-  step: first = 0,
+  corner: first,
   moving = true,
-  picture = 'light',
-  blend = canBlend(Platform.OS, Platform.Version),
+  avoid = NO_AREAS,
+  random = Math.random,
 }: WatermarkProps) {
-  const step = useStep(first, moving);
   const { fontScale } = useWindowDimensions();
   const [frame, setFrame] = useState<Size>(NONE);
-  const [natural, setNatural] = useState<Size>(NONE);
-  const maskId = `wm${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
-
-  const fontSize = watermarkFontSize(LABEL.fontSize, fontScale);
-  const lineHeight = watermarkFontSize(LABEL.lineHeight, fontScale);
-  const box = pictureBox(frame);
-  const k = fitScale(natural.width, watermarkMaxWidth(box));
-  const size = { width: (natural.width + 2 * WATERMARK_PAD) * k, height: lineHeight * k };
-  const origin = watermarkOrigin(step, box, size);
-  const place = { left: origin.left, top: origin.top, width: size.width, height: size.height };
-  const glyphs = {
-    x: WATERMARK_PAD * k,
-    y: size.height / 2 + BASELINE_SHIFT * fontSize * k,
-    fontSize: fontSize * k,
-    fontFamily: fonts.interMedium,
-  };
-  const fill = blend ? colors.onInk : colors[fallbackTone(picture)];
-  const hidden = {
-    pointerEvents: 'none' as const,
-    accessibilityElementsHidden: true,
-    importantForAccessibility: 'no-hide-descendants' as const,
-  };
+  // The name's width at full size, whatever size it was drawn at when measured.
+  const [full, setFull] = useState<Size>(NONE);
+  const picture = pictureBox(frame);
+  const size = WATERMARK_FONT_SIZE * watermarkScale(fontScale);
+  const k = fitScale(full.width, watermarkMaxWidth(picture));
+  const fontSize = size * k;
+  const lineHeight = WATERMARK_LINE_HEIGHT * watermarkScale(fontScale) * k;
+  const label = { width: full.width * k, height: lineHeight };
+  const allowed = allowedCorners(picture, label, avoid);
+  const corner = useCorner(first, moving, random, allowed.length ? allowed : WATERMARK_CORNERS);
+  const box = cornerBox(corner, picture, label);
 
   return (
-    <>
-      <View
-        {...hidden}
-        style={styles.layer}
-        onLayout={(e) => setFrame(sizeOf(e))}
-        testID="video-watermark-layer"
-      >
-        <View style={styles.measure}>
-          <NativeText
-            allowFontScaling={false}
-            style={[styles.measureText, { fontSize, lineHeight }]}
-            onLayout={(e) => setNatural(sizeOf(e))}
-            testID="video-watermark-measure"
-          >
-            {text}
-          </NativeText>
-        </View>
-        <View style={[styles.place, place]} testID="video-watermark-ring">
-          <Svg width={size.width} height={size.height}>
-            <Defs>
-              <Mask
-                id={maskId}
-                maskUnits="userSpaceOnUse"
-                x={0}
-                y={0}
-                width={size.width}
-                height={size.height}
-              >
-                <Rect width={size.width} height={size.height} fill={colors.onInk} />
-                <SvgText {...glyphs} fill={colors.inkDeep} fillOpacity={1}>
-                  {text}
-                </SvgText>
-              </Mask>
-            </Defs>
-            <SvgText
-              {...glyphs}
-              fill="none"
-              stroke={colors.ink}
-              strokeWidth={WATERMARK_RING_STROKE * k}
-              strokeLinejoin="round"
-              testID="video-watermark-ring-text"
-              mask={`url(#${maskId})`}
-            >
-              {text}
-            </SvgText>
-          </Svg>
-        </View>
+    <View
+      pointerEvents="none"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={styles.layer}
+      onLayout={(e) => setFrame(sizeOf(e))}
+      testID="video-watermark-layer"
+    >
+      <View style={[styles.line, { left: box.left, top: box.top }]} testID="video-watermark-line">
+        <Text
+          tone="watermark"
+          allowFontScaling={false}
+          numberOfLines={1}
+          style={[styles.text, { fontSize, lineHeight }]}
+          onLayout={(e) => {
+            const measured = sizeOf(e);
+            setFull({ width: measured.width / k, height: measured.height / k });
+          }}
+          testID="video-watermark"
+        >
+          {text}
+        </Text>
       </View>
-      <View
-        {...hidden}
-        style={[styles.layer, blend && styles.blend]}
-        testID="video-watermark-blend"
-      >
-        <View style={[styles.place, place]} testID="video-watermark-chip">
-          <Svg width={size.width} height={size.height}>
-            <SvgText {...glyphs} fill={fill} testID="video-watermark">
-              {text}
-            </SvgText>
-          </Svg>
-        </View>
-      </View>
-    </>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   layer: { ...StyleSheet.absoluteFill },
-  blend: { mixBlendMode: 'difference' },
-  place: { position: 'absolute' },
-  // Measures the name at its natural width: wide enough never to wrap, and never drawn.
-  measure: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    width: 4000,
-    opacity: 0,
-    alignItems: 'flex-start',
-  },
-  measureText: { fontFamily: fonts.interMedium },
+  // Wide enough that the name never wraps; it is measured, then shrunk to fit if needed.
+  line: { position: 'absolute', width: 4000, alignItems: 'flex-start' },
+  text: { fontFamily: fonts.inter },
 });

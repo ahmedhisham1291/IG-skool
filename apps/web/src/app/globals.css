@@ -30,6 +30,8 @@
   --on-ink-muted: rgb(255 255 255 / 0.72);
   --on-ink-line: rgb(255 255 255 / 0.12);
   --on-ink-fill: rgb(255 255 255 / 0.06);
+  /* The viewer's name over a video: neutral grey at 70%, faint on purpose (docs/adr/0065). */
+  --watermark: rgb(128 128 128 / 0.7);
   /* A quiet fill for hover and skeletons on light surfaces. */
   --fill: #edf1f6;
 
@@ -76,6 +78,7 @@
   --color-on-ink-muted: var(--on-ink-muted);
   --color-on-ink-line: var(--on-ink-line);
   --color-on-ink-fill: var(--on-ink-fill);
+  --color-watermark: var(--watermark);
   --color-fill: var(--fill);
 
   --color-background: var(--background);

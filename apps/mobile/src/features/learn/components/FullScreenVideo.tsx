@@ -6,21 +6,17 @@ import { Modal, Pressable, StyleSheet, View, useWindowDimensions } from 'react-n
 import { strings } from '@/strings';
 import { Icon, colors, layout, radius, space } from '@/ui';
 import { stageFor } from '../model/playback';
-import type { PictureTone } from '../model/watermark';
-import { VIDEO_SURFACE, Watermark } from './Watermark';
+import { Watermark } from './Watermark';
 
 export interface FullScreenVideoProps {
   visible: boolean;
   player: VideoPlayer;
   watermark: string;
-  /** What is under the name where the platform cannot blend. */
-  picture: PictureTone;
-  onFirstFrame: () => void;
   onClose: () => void;
 }
 
 export function FullScreenVideo(props: FullScreenVideoProps) {
-  const { visible, player, watermark, picture, onFirstFrame, onClose } = props;
+  const { visible, player, watermark, onClose } = props;
   const { width, height } = useWindowDimensions();
   const stage = stageFor(width, height);
   return (
@@ -53,10 +49,8 @@ export function FullScreenVideo(props: FullScreenVideoProps) {
               fullscreenOptions={{ enable: false }}
               allowsPictureInPicture={false}
               accessibilityLabel={strings.learn.video.label}
-              surfaceType={VIDEO_SURFACE}
-              onFirstFrameRender={onFirstFrame}
             />
-            <Watermark text={watermark} picture={picture} />
+            <Watermark text={watermark} avoid={CLOSE_AREA} />
             <Pressable
               onPress={onClose}
               accessibilityRole="button"
@@ -72,16 +66,18 @@ export function FullScreenVideo(props: FullScreenVideoProps) {
   );
 }
 
+/** Where the close button sits on the stage, and so the corner the name never takes under it. */
+const CLOSE_AREA = [
+  { left: space(4), top: space(4), width: layout.tapTarget, height: layout.tapTarget },
+];
+
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.inkDeep },
   stage: { position: 'absolute' },
   video: { flex: 1 },
   close: {
     position: 'absolute',
-    top: space(4),
-    left: space(4),
-    width: layout.tapTarget,
-    height: layout.tapTarget,
+    ...CLOSE_AREA[0],
     borderRadius: radius.round,
     alignItems: 'center',
     justifyContent: 'center',

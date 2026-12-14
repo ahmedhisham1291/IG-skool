@@ -63,3 +63,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0062](0062-watermark-opposite-colour.md) | The username over the video takes the opposite colour of the picture: a difference blend with an ink ring, a TextureView on Android, a known-tone fallback |
 | [0063](0063-lesson-video-layout-check.md) | Lesson videos are checked for overlaps, clipping, text size and plain-seconds steps at every step before they are rendered |
 | [0064](0064-app-updates-by-fingerprint.md) | App fixes reach phones from GitHub; an update goes only to builds of the same fingerprint |
+| [0065](0065-watermark-faint-corners.md) | The username over the video is a faint grey mark: Inter Regular 11 points, grey at 70%, moving between the corners at random every 10 seconds (replaces 0062) |

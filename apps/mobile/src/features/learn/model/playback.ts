@@ -3,8 +3,6 @@
 
 /** Ask for new tokens this long before they stop working. */
 export const TOKEN_REFRESH_MARGIN_MS = 10 * 60_000;
-/** The username moves to a new spot this often. */
-export const WATERMARK_MOVE_MS = 10_000;
 /** Speeds the player offers, in the order a tap cycles through them. save-progress accepts
  * watched time up to twice real time, so 2 is the fastest. */
 export const SPEEDS = [1, 1.25, 1.5, 2, 0.75] as const;
@@ -52,33 +50,8 @@ export function nextCaption(count: number, current: number | null): number | nul
   return current + 1 < count ? current + 1 : null;
 }
 
-export interface Spot {
-  /** Share of the room left around the label, from the left and from the top, 0 to 1. */
-  x: number;
-  y: number;
-}
-
-/** Spots inside the frame that avoid the native controls along the bottom edge. */
-const SPOTS: readonly Spot[] = [
-  { x: 0.06, y: 0.08 },
-  { x: 0.62, y: 0.52 },
-  { x: 0.3, y: 0.3 },
-  { x: 0.66, y: 0.1 },
-  { x: 0.08, y: 0.56 },
-  { x: 0.44, y: 0.18 },
-];
-
-/** Where the username sits after `step` moves. It never stays in the same spot twice. */
-export function watermarkSpot(step: number): Spot {
-  const i = ((Math.floor(step) % SPOTS.length) + SPOTS.length) % SPOTS.length;
-  return SPOTS[i] ?? { x: 0.06, y: 0.08 };
-}
-
 /** The lesson videos are 16:9. */
 export const VIDEO_ASPECT = 16 / 9;
-/** Room kept between the username and the edge of the picture. */
-export const WATERMARK_INSET = 8;
-
 export interface Size {
   width: number;
   height: number;
@@ -100,29 +73,6 @@ export function pictureBox(frame: Size, aspect: number = VIDEO_ASPECT): Box {
   }
   const h = width / aspect;
   return { left: 0, top: (height - h) / 2, width, height: h };
-}
-
-/**
- * The username's top-left corner after `step` moves. The spot is a share of the room left once
- * the label is placed, so the whole label stays inside the picture whatever its length.
- */
-export function watermarkOrigin(
-  step: number,
-  picture: Box,
-  label: Size,
-): Pick<Box, 'left' | 'top'> {
-  const spot = watermarkSpot(step);
-  const roomX = Math.max(0, picture.width - 2 * WATERMARK_INSET - label.width);
-  const roomY = Math.max(0, picture.height - 2 * WATERMARK_INSET - label.height);
-  return {
-    left: picture.left + WATERMARK_INSET + spot.x * roomX,
-    top: picture.top + WATERMARK_INSET + spot.y * roomY,
-  };
-}
-
-/** The widest the label may be: the picture less the inset on both sides. */
-export function watermarkMaxWidth(picture: Size): number {
-  return Math.max(0, picture.width - 2 * WATERMARK_INSET);
 }
 
 export interface SourcePlan {
