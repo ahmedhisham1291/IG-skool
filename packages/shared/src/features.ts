@@ -12,6 +12,7 @@ export const FEATURE_DEFAULTS = {
   notifications: true,
   weekly_email: false,
   teacher_mode: true,
+  mini_player: true,
 } as const satisfies Record<string, boolean>;
 
 export type FeatureName = keyof typeof FEATURE_DEFAULTS;

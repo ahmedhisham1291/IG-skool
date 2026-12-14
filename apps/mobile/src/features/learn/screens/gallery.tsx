@@ -20,6 +20,7 @@ import {
 } from '../model/samples';
 import { LearnView } from './LearnScreen';
 import { LessonView } from './LessonScreen';
+import { miniPlayerGallery } from './miniPlayerGallery';
 import { SectionView } from './SectionScreen';
 import { watermarkGallery } from './watermarkGallery';
 
@@ -365,4 +366,5 @@ export const learnGallery: GalleryEntry[] = [
       }),
   },
   ...watermarkGallery,
+  ...miniPlayerGallery,
 ];

@@ -1,5 +1,7 @@
 // One lesson: the video edge to edge at the top, the title, where the lesson stands, then one
-// segmented control for Notes, Quiz, Exam, Files and, when the app carries one, Lab.
+// segmented control for Notes, Quiz, Exam, Files and, when the app carries one, Lab, which stays
+// pinned at the top of the content while the notes scroll. With the
+// mini player on, the video keeps playing in a corner while the kid reads below it (docs/adr/0073).
 import { isAppError, type ImageUrlResponse } from '@ig-skool/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SearchX } from 'lucide-react-native';
@@ -27,6 +29,7 @@ import { LessonLayout } from '../components/LessonLayout';
 import { LessonVideo } from '../components/LessonVideo';
 import { VideoFrame, VideoLoading } from '../components/VideoFrame';
 import { useLesson, useOutline } from '../hooks/useLearn';
+import { useMiniPlayer, type FloatingTop } from '../hooks/useMiniPlayer';
 import { idParam } from '@/lib/routeParams';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { LESSON_TABS, completionSteps, type LessonDetail, type LessonTab } from '../model/lesson';
@@ -55,6 +58,8 @@ export interface LessonViewProps {
   files?: ReactNode;
   /** The Lab tab: the lesson's bundled lab. Without it (no lab in this app) the tab is not shown. */
   lab?: ReactNode;
+  /** The mini player's layout (switch on); the gallery fixes it. */
+  floating?: FloatingTop;
 }
 
 const TAB_OPTIONS = LESSON_TABS.map((value) => ({ value, label: strings.learn.tabs[value] }));
@@ -66,8 +71,8 @@ function tabOptions(files: boolean, lab: boolean) {
   );
 }
 
-function LessonBody(props: LessonViewProps & { lesson: LessonDetail }) {
-  const { lesson, stats, tab, onTab, celebrate, files, lab } = props;
+/** Title, summary and where the lesson stands: before the pinned row. */
+function LessonLead({ lesson, stats, celebrate }: LessonViewProps & { lesson: LessonDetail }) {
   return (
     <>
       <View style={styles.head}>
@@ -83,12 +88,15 @@ function LessonBody(props: LessonViewProps & { lesson: LessonDetail }) {
         gradePct={stats?.bestExamPct ?? null}
         celebrate={celebrate}
       />
-      <Segmented
-        options={tabOptions(Boolean(files), Boolean(lab))}
-        value={tab}
-        onChange={onTab}
-        accessibilityLabel={strings.learn.tabsLabel}
-      />
+    </>
+  );
+}
+
+/** The open part of the lesson, under the pinned row. */
+function LessonPart(props: LessonViewProps & { lesson: LessonDetail }) {
+  const { lesson, stats, tab, files, lab } = props;
+  return (
+    <>
       {tab === 'notes' ? (
         <NotesPanel lessonId={lesson.id} notes={lesson.notesMd} pictures={props.notePictures} />
       ) : null}
@@ -105,10 +113,28 @@ function LessonBody(props: LessonViewProps & { lesson: LessonDetail }) {
 }
 
 export function LessonView(props: LessonViewProps) {
-  const { state, context, video, onBack, onRetry } = props;
+  const { state, context, video, onBack, onRetry, tab, onTab, files, lab } = props;
   const words = strings.learn;
+  const lesson = state.status === 'ready' ? state.data : null;
   return (
-    <LessonLayout onBack={onBack} context={context} top={video} testID="lesson-screen">
+    <LessonLayout
+      onBack={onBack}
+      context={context}
+      top={video}
+      floating={props.floating}
+      lead={lesson ? <LessonLead {...props} lesson={lesson} /> : undefined}
+      pinned={
+        lesson ? (
+          <Segmented
+            options={tabOptions(Boolean(files), Boolean(lab))}
+            value={tab}
+            onChange={onTab}
+            accessibilityLabel={words.tabsLabel}
+          />
+        ) : undefined
+      }
+      testID="lesson-screen"
+    >
       {state.status === 'loading' ? (
         <SkeletonGroup>
           <Skeleton width="70%" height={28} />
@@ -134,9 +160,7 @@ export function LessonView(props: LessonViewProps) {
           onAction={onBack}
         />
       ) : null}
-      {state.status === 'ready' && state.data ? (
-        <LessonBody {...props} lesson={state.data} />
-      ) : null}
+      {lesson ? <LessonPart {...props} lesson={lesson} /> : null}
     </LessonLayout>
   );
 }
@@ -157,6 +181,8 @@ export function LessonScreen() {
   const [tab, setTab] = useState<LessonTab>('notes');
   const celebrate = useCelebrate(lesson.data);
   const filesOn = useFeature('attachments');
+  const miniOn = useFeature('mini_player');
+  const mini = useMiniPlayer(miniOn);
 
   const found = outline.data ? findLesson(outline.data, lessonId) : null;
   const base = lessonId ? toViewState(lesson) : null;
@@ -175,6 +201,7 @@ export function LessonScreen() {
       locked={outline.data ? !outline.data.open : false}
       durationS={detail.video?.durationS ?? null}
       lastPositionS={detail.lastPositionS}
+      floating={miniOn ? mini.video : undefined}
     />
   ) : (
     // When the lesson fails, the page below says so once, with Retry; the frame stays quiet.
@@ -189,6 +216,7 @@ export function LessonScreen() {
       video={video}
       tab={tab}
       onTab={setTab}
+      floating={miniOn ? mini.layout : undefined}
       celebrate={celebrate}
       onBack={() => (router.canGoBack() ? router.back() : router.replace(learnRoutes.home))}
       onRetry={() => void lesson.refetch()}

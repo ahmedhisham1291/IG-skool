@@ -470,6 +470,13 @@ export const strings = {
       failed: 'The video did not load.',
       retry: 'Retry',
       duration: (time: string) => `${time} video`,
+      // The mini player over the lesson page (W90).
+      mini: {
+        expand: 'Back to the video',
+        play: 'Play video',
+        pause: 'Pause video',
+        close: 'Close the small video',
+      },
     },
   },
   // Lesson labs (W41): an interactive page bundled with the app, opened from a lesson.
