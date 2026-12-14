@@ -57,7 +57,7 @@ describe('LessonAssessmentPanel', () => {
     );
     expect(screen.getByRole('heading', { name: mockExamValues.title })).toBeTruthy();
     expect(screen.getByText(strings.questions.assessments.published)).toBeTruthy();
-    expect(screen.getByText(t.limits(20, 2))).toBeTruthy();
+    expect(screen.getByText(t.limits(30, 2))).toBeTruthy();
     const marks = mockExamValues.items.reduce((sum, item) => sum + Number(item.marks), 0);
     expect(
       screen.getByText(
@@ -89,7 +89,7 @@ describe('LessonAssessmentPanel', () => {
         }}
       />,
     );
-    expect(screen.queryByText(t.limits(20, 2))).toBeNull();
+    expect(screen.queryByText(t.limits(30, 2))).toBeNull();
     expect(screen.getByText(t.noQuestions)).toBeTruthy();
     expect(screen.getByRole('link', { name: t.edit.quiz })).toBeTruthy();
   });

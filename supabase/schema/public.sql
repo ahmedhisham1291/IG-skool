@@ -3403,7 +3403,7 @@ begin
     new.time_limit_s := coalesce(
       new.time_limit_s,
       (select (s.value #>> '{}')::integer from public.app_settings s where s.key = 'exam.default_time_limit_s'),
-      1200
+      1800
     );
     new.max_attempts := coalesce(
       new.max_attempts,

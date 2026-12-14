@@ -4,7 +4,7 @@ import type { AdminSettings } from '@ig-skool/shared';
 
 export const mockSettings: AdminSettings = {
   free_period: true,
-  exam_time_limit_s: 1200,
+  exam_time_limit_s: 1800,
   exam_max_attempts: 2,
   guardian_consent: {
     version: '2026-12-07',
