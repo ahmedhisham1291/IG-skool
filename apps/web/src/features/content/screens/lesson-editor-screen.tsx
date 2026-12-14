@@ -7,6 +7,7 @@ import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { IMAGE_MAX_BYTES, LAB_SLUGS } from '@ig-skool/shared';
 
+import { useEditorVersion } from '@/lib/use-editor-version';
 import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
@@ -14,6 +15,7 @@ import { controlClass, Field, TextField } from '@/ui/field';
 import { Notice } from '@/ui/notice';
 import { Select } from '@/ui/controls';
 import { PageHeader } from '@/ui/page-header';
+import { StaleNotice } from '@/ui/stale-notice';
 import { useToast } from '@/ui/toast';
 import { DeleteDialog } from '../components/delete-dialog';
 import { LocalTime } from '@/ui/local-time';
@@ -30,6 +32,14 @@ import type { ContentActions, LessonDetail, LessonStatus } from '../model/types'
 
 const t = strings.content;
 const FORM_ID = 'lesson-form';
+
+/** The form's fields as the page handed them over. */
+const fieldsOf = (lesson: LessonDetail): LessonForm => ({
+  title: lesson.title,
+  summary: lesson.summary,
+  notesMd: lesson.notesMd,
+  labSlug: lesson.labSlug ?? '',
+});
 
 /** "Publish" ends in "Published"; moving back ends in "Moved back to draft". */
 function savedToast(from: LessonStatus, to: LessonStatus): string {
@@ -49,20 +59,25 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
   const router = useRouter();
   const [confirmDelete, setConfirmDelete] = React.useState(false);
   const [status, setStatus] = React.useState<LessonStatus>(lesson.status);
-  const [savedAt, setSavedAt] = React.useState(lesson.updatedAt);
+  // A save refused because the lesson changed elsewhere; the form keeps what was typed.
+  const [stale, setStale] = React.useState(false);
 
   const form = useForm<LessonForm>({
     resolver: zodResolver(lessonFormSchema),
     mode: 'onTouched',
-    defaultValues: {
-      title: lesson.title,
-      summary: lesson.summary,
-      notesMd: lesson.notesMd,
-      labSlug: lesson.labSlug ?? '',
-    },
+    defaultValues: fieldsOf(lesson),
   });
   const notes = useWatch({ control: form.control, name: 'notesMd' }) ?? '';
   const dirty = form.formState.isDirty;
+  const { version, saved, reload } = useEditorVersion({
+    loaded: lesson.updatedAt,
+    dirty,
+    adopt: () => {
+      form.reset(fieldsOf(lesson));
+      setStatus(lesson.status);
+      setStale(false);
+    },
+  });
   const errors = form.formState.errors;
 
   const save = useContentAction(actions.saveLesson);
@@ -113,12 +128,13 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
         id: lesson.id,
         status: next,
         ...values,
-        expectedUpdatedAt: savedAt,
+        expectedUpdatedAt: version ?? lesson.updatedAt,
       });
+      setStale(result?.ok === false && result.failure === 'conflict');
       if (!result?.ok) return;
       toast({ title: savedToast(status, next), tone: 'success' });
       setStatus(next);
-      setSavedAt(result.data.updatedAt);
+      saved(result.data.updatedAt);
       form.reset(values);
     });
 
@@ -133,7 +149,7 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
           <span className="flex flex-wrap items-center gap-3">
             <StatusBadge status={status} />
             <span className="text-text-muted type-body">
-              <LocalTime iso={savedAt} format={t.editor.lastSaved} />
+              <LocalTime iso={version ?? lesson.updatedAt} format={t.editor.lastSaved} />
             </span>
           </span>
         }
@@ -172,6 +188,7 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
           className="flex max-w-[640px] flex-col gap-6"
           onSubmit={submit(status)}
         >
+          {stale ? <StaleNotice onReload={reload} /> : null}
           <Notice tone={published && lesson.parentsPublished ? 'success' : 'info'}>
             {published
               ? lesson.parentsPublished

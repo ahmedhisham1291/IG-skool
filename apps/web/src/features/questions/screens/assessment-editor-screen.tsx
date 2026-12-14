@@ -5,16 +5,19 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 
+import { useEditorVersion } from '@/lib/use-editor-version';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
-import { Field, FieldMessage, TextField } from '@/ui/field';
+import { FieldMessage, TextField } from '@/ui/field';
 import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
+import { StaleNotice } from '@/ui/stale-notice';
 import { useToast } from '@/ui/toast';
 import { BuilderItems } from '../components/builder-items';
-import { CheckRow, ChoiceCards, FormSection, Select } from '../components/controls';
+import { ChoiceCards, FormSection } from '../components/controls';
 import { DeleteDialog } from '../components/delete-dialog';
+import { PlacementFields } from '../components/placement-fields';
 import { QuestionPicker } from '../components/question-picker';
 import { useNewItemRound } from '../hooks/use-new-item-round';
 import {
@@ -23,9 +26,9 @@ import {
   type AssessmentFormValues,
   type AssessmentKind,
   type BuilderField,
-  type Placement,
 } from '../model/assessment-form';
 import { QUESTION_ROUTES } from '../model/routes';
+import { isStaleSave } from '../model/stale';
 import type { ActionResult, QuestionListRow, SavedItem, SectionOption } from '../model/types';
 
 const t = strings.questions.builder;
@@ -78,31 +81,41 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
   });
   const values = useWatch({ control: form.control }) as typeof props.initial;
   const errors = form.formState.errors;
-  // Each save goes over the version it last saw; a conflict keeps the form as typed.
-  const [version, setVersion] = React.useState(props.version);
   const saving = useServerAction(props.save, networkFailure, { exclusive: true });
   const deleting = useServerAction(props.remove, networkFailure);
+  // Only the last action's failure shows: saving and deleting each clear the other's result.
   const failed =
     saving.result?.ok === false
       ? saving.result
       : deleting.result?.ok === false
         ? deleting.result
         : null;
+  // Each save goes over the version it last saw; a conflict keeps the form as typed.
+  const { version, saved, reload } = useEditorVersion({
+    loaded: props.version,
+    dirty: form.formState.isDirty,
+    adopt: () => {
+      form.reset(props.initial);
+      saving.reset();
+    },
+  });
   const chosen = React.useMemo(
     () => new Set(values.items.map((i) => i.questionId)),
     [values.items],
   );
   const itemsError = (errors.items as { message?: string } | undefined)?.message;
-  const err = (name: Exclude<BuilderField, 'items' | 'marks'>) =>
+  const err = (name: 'title' | 'timeLimitMin' | 'maxAttempts') =>
     errors[name] ? t.errors[name] : undefined;
 
   const onSubmit = form.handleSubmit(async (submitted) => {
     const check = checkAssessment(submitted, id, id ? version : null);
     if (!check.ok) return;
+    deleting.reset();
     const result = await saving.run(check.input);
     if (!result?.ok) return;
     toast({ title: t.saved, tone: 'success' });
-    setVersion(result.data.updatedAt);
+    saved(result.data.updatedAt);
+    form.reset(submitted);
     if (id) {
       router.refresh();
     } else {
@@ -113,6 +126,7 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
 
   const onDelete = async () => {
     if (!id) return;
+    saving.reset();
     const result = await deleting.run({ id });
     if (!result?.ok) return;
     toast({ title: t.deleted, tone: 'success' });
@@ -209,53 +223,7 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
           ) : null}
         </FormSection>
 
-        <FormSection title={t.place}>
-          <ChoiceCards
-            legend={t.place}
-            hideLegend
-            name="placement"
-            value={values.placement}
-            options={[
-              { value: 'none' as Placement, label: t.placeNone, hint: '' },
-              { value: 'lesson' as Placement, label: t.placeLesson, hint: '' },
-              { value: 'section' as Placement, label: t.placeSection, hint: '' },
-            ]}
-            onChange={(placement) => form.setValue('placement', placement, { shouldDirty: true })}
-          />
-          {values.placement === 'lesson' ? (
-            <Field label={t.lesson} error={err('lessonId')}>
-              {(control) => (
-                <Select {...control} {...form.register('lessonId')}>
-                  <option value="">{t.choose}</option>
-                  {sections.map((section) => (
-                    <optgroup key={section.id} label={section.title}>
-                      {section.lessons.map((lesson) => (
-                        <option key={lesson.id} value={lesson.id}>
-                          {lesson.title}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </Select>
-              )}
-            </Field>
-          ) : null}
-          {values.placement === 'section' ? (
-            <Field label={t.section} error={err('sectionId')}>
-              {(control) => (
-                <Select {...control} {...form.register('sectionId')}>
-                  <option value="">{t.choose}</option>
-                  {sections.map((section) => (
-                    <option key={section.id} value={section.id}>
-                      {section.title}
-                    </option>
-                  ))}
-                </Select>
-              )}
-            </Field>
-          ) : null}
-          <CheckRow label={t.published} {...form.register('published')} />
-        </FormSection>
+        <PlacementFields form={form} sections={sections} />
 
         <FormSection
           id="questions"
@@ -275,7 +243,11 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
           </div>
         </FormSection>
 
-        {failure ? <Notice tone="error">{failure}</Notice> : null}
+        {isStaleSave(saving.result) ? (
+          <StaleNotice onReload={reload} />
+        ) : failure ? (
+          <Notice tone="error">{failure}</Notice>
+        ) : null}
 
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
           {id ? (
