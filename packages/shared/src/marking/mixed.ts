@@ -25,3 +25,42 @@ export function mixedValue(negative: boolean, whole: string, num: string, den: s
   const value = Number(whole) + Number(num) / Number(den);
   return negative ? -value : value;
 }
+
+/** The token fields the expression parser's tokens share (expression.ts). */
+export interface MixedToken {
+  t: string;
+  v: string;
+  whole?: boolean;
+}
+
+/** Tokens a mixed number may follow; anything else keeps the old reading. */
+export const MIXED_MAY_FOLLOW = new Set(['+', '-', '±', '*', '(', '[', '=', ',', ':', ';']);
+
+const FRACTION_SHAPES = [
+  ['num', '/', 'num'],
+  ['frac', '(', 'num', ')', '(', 'num', ')'],
+] as const;
+
+/** The whole numerator and denominator of `a/b` or `\frac{a}{b}` at `start`, with the index after it. */
+export function readFraction(
+  tokens: readonly MixedToken[],
+  start: number,
+): { num: string; den: string; end: number } | null {
+  for (const shape of FRACTION_SHAPES) {
+    const digits: string[] = [];
+    const fits = shape.every((want, i) => {
+      const tok = tokens[start + i];
+      if (want === 'num') {
+        if (tok?.t !== 'num' || !tok.whole) return false;
+        digits.push(tok.v);
+        return true;
+      }
+      return want === 'frac'
+        ? tok?.t === 'fn' && tok.v === 'frac'
+        : tok?.t === 'op' && tok.v === want;
+    });
+    if (fits)
+      return { num: digits[0] as string, den: digits[1] as string, end: start + shape.length };
+  }
+  return null;
+}

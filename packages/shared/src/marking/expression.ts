@@ -1,7 +1,7 @@
 // Reads a maths expression as pupils type it (plain text, Unicode or LaTeX) into a small tree.
 // Only structure is read: nothing is evaluated, so `25π` and `78.5` stay different.
 
-import { isProperFraction } from './mixed.ts';
+import { isProperFraction, MIXED_MAY_FOLLOW, readFraction } from './mixed.ts';
 import { trimTrailingZeros } from './numbers.ts';
 import { MAX_ANSWER_LENGTH } from './schemas.ts';
 import { cleanMathText } from './text.ts';
@@ -289,38 +289,6 @@ class Parser {
     if (this.peekOp() !== v) throw new ExpressionError(`Expected ${v}`);
     this.pos++;
   }
-}
-
-/** Tokens a mixed number may follow; anything else keeps the old reading. */
-const MIXED_MAY_FOLLOW = new Set(['+', '-', '±', '*', '(', '[', '=', ',', ':', ';']);
-
-const FRACTION_SHAPES = [
-  ['num', '/', 'num'],
-  ['frac', '(', 'num', ')', '(', 'num', ')'],
-] as const;
-
-/** The whole numerator and denominator of `a/b` or `\frac{a}{b}` at `start`, with the index after it. */
-function readFraction(
-  tokens: readonly Token[],
-  start: number,
-): { num: string; den: string; end: number } | null {
-  for (const shape of FRACTION_SHAPES) {
-    const digits: string[] = [];
-    const fits = shape.every((want, i) => {
-      const tok = tokens[start + i];
-      if (want === 'num') {
-        if (tok?.t !== 'num' || !tok.whole) return false;
-        digits.push(tok.v);
-        return true;
-      }
-      return want === 'frac'
-        ? tok?.t === 'fn' && tok.v === 'frac'
-        : tok?.t === 'op' && tok.v === want;
-    });
-    if (fits)
-      return { num: digits[0] as string, den: digits[1] as string, end: start + shape.length };
-  }
-  return null;
 }
 
 function negate(e: Expr): Expr {
