@@ -92,10 +92,11 @@ lab registries `packages/shared/src/labs/slugs.generated.ts`,
 - **New section**: add a unit folder, such as `content/year-8/02-fractions/`.
 - **New year's course**: add `content/year-<n>/`. The subject is made on the first publish.
 - **Year 9 holds two courses** (the owner's decision): its own Year 9 course and a bridging course
-  to Year 10. Today the publish tool makes one subject per year, so write only the Year 9 course
-  under `content/year-9/` for now. Content for a second subject in a year waits until W66 adds
-  more than one subject per year.
-  <!-- PLACEHOLDER until W66 merges --> layout: see docs/CONTENT_PIPELINE.md, more than one subject per year.
+  to Year 10. Both live under `content/year-9/`. The year's own units go into its main subject as
+  usual. A unit of an extra course (such as the bridging course) is listed in
+  `content/year-9/courses.json`. Layout and format: docs/CONTENT_PIPELINE.md and
+  docs/LESSON_PACK.md, "Several courses in one year" (docs/adr/0066). Once published, a unit stays
+  in its course.
 
 README: one paragraph saying what the lesson holds (number of questions, quiz and exam sizes,
 time limit, diagrams, lab steps, video length), then "Sources and licences": fonts Jost and Inter
