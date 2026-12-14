@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(6);
+  expect(LAB_SLUGS).toHaveLength(7);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -324,6 +324,65 @@ test('3D shapes lab: solids, nets, views, symmetry and practice', async ({ page 
   await expect(page.locator('#feedback')).toHaveText(
     'Correct: a hexagonal prism has 3 × 6 = 18 edges.',
   );
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('polygons lab: drag corners, names, regular polygons and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-8-1-quadrilaterals-and-polygons');
+  const click = async (label: string, times = 1) => {
+    for (let i = 0; i < times; i += 1) await page.getByRole('button', { name: label }).click();
+  };
+  await click('Start from a square');
+  await expect(page.locator('#shapeName')).toHaveText('Square');
+  await expect(page.locator('#metrics')).toContainText('4 lines');
+  await click('Corner C');
+  await click('Move the corner right', 2);
+  await click('Move the corner up', 2);
+  await expect(page.locator('#shapeName')).toHaveText('Kite');
+  await expect(page.locator('#nameNote')).toHaveText('Now it is a kite.');
+  await expect(page.locator('#metrics')).toContainText('A + B + C + D = 360°');
+
+  // A finger drag of corner D, two squares to the right: the kite becomes a quadrilateral.
+  const hit = page.locator('#handles [data-i="3"] .hit');
+  await hit.scrollIntoViewIfNeeded();
+  const box = await hit.boundingBox();
+  const stage = await page.locator('#stage').boundingBox();
+  if (!box || !stage) throw new Error('no stage');
+  const unit = stage.width / 12;
+  const cdp = await page.context().newCDPSession(page);
+  const at = (dx: number) => [{ x: box.x + box.width / 2 + dx, y: box.y + box.height / 2 }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) });
+  for (let i = 1; i <= 10; i += 1)
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: at((2 * unit * i) / 10),
+    });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await expect(page.locator('#cornerAt')).toHaveText('D (5, 6)');
+  await expect(page.locator('#shapeName')).toHaveText('Quadrilateral');
+
+  await page.getByRole('tab', { name: /Diagonals/ }).click();
+  await click('Start from a rhombus');
+  await expect(page.locator('#metrics')).toContainText('bisect each other');
+  await expect(page.locator('#metrics')).toContainText('at right angles');
+
+  await page.getByRole('tab', { name: /Regular polygons/ }).click();
+  await touchDrag(page, '#sides', 0.3, 0.98);
+  await expect(page.locator('#shapeName')).toHaveText('Regular decagon');
+  await expect(page.locator('#metrics')).toContainText('Lines of symmetry10');
+  await click('Pull one corner out');
+  await expect(page.locator('#metrics')).toContainText('Lines of symmetry1');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await click('Challenge 2');
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText(/^Not yet: this is a square\./);
+  await click('Move the corner right', 2);
+  await click('Move the corner up', 2);
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText(/^Yes: now it is a kite\./);
+  await expect(page.locator('#doneCount')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });
