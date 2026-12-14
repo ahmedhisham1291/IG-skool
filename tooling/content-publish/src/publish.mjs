@@ -273,6 +273,8 @@ export async function run(lessons, deps, options) {
       try {
         const done = await project.call({ kind: 'publish', source_key: l.key });
         note(l, done.outcome === 'kept_hidden' ? 'lesson=kept_hidden' : 'lesson=published_now');
+        // Published inside a section or subject that staff hid: that stays hidden (adr 0074).
+        if (done.unit_hidden) note(l, 'unit=kept_hidden');
       } catch (e) {
         fail(l, 'publish', e);
       }
@@ -383,11 +385,24 @@ async function produceAndUpload(l, hash, deps, note, options, entry) {
 
 /** Plain-word notes for the run summary, under the table of lessons. */
 export function summaryNotes(report) {
-  const hidden = report.filter((r) => r.steps.includes('lesson=kept_hidden')).map((r) => r.key);
-  if (hidden.length === 0) return [];
-  return [
-    `Kept hidden: ${hidden.join(', ')}. Staff set ${hidden.length === 1 ? 'this lesson' : 'these lessons'} back to draft, and ${hidden.length === 1 ? 'its' : 'their'} content has not changed since it was last published. A lesson stays hidden until its pack or its video changes; to show it again without a change, publish it in the panel.`,
-  ];
+  const keys = (step) => report.filter((r) => r.steps.includes(step)).map((r) => r.key);
+  const notes = [];
+  const hidden = keys('lesson=kept_hidden');
+  if (hidden.length > 0)
+    notes.push(
+      `Kept hidden: ${hidden.join(', ')}. Staff set ${hidden.length === 1 ? 'this lesson' : 'these lessons'} back to draft, and ${hidden.length === 1 ? 'its' : 'their'} content has not changed since it was last published. A lesson stays hidden until its pack or its video changes; to show it again without a change, publish it in the panel.`,
+    );
+  const inHidden = keys('unit=kept_hidden');
+  if (inHidden.length > 0)
+    notes.push(
+      `Unit kept hidden: ${inHidden.join(', ')}. ${inHidden.length === 1 ? 'This lesson was' : 'These lessons were'} published inside a unit or a subject that staff hid in the panel. The pipeline does not show it again: ${inHidden.length === 1 ? 'the lesson shows' : 'they show'} when staff publish the unit and its subject in the panel.`,
+    );
+  const tests = keys('test=kept_hidden');
+  if (tests.length > 0)
+    notes.push(
+      `Kept hidden: ${tests.join(', ')}. Staff hid ${tests.length === 1 ? 'this unit test' : 'these unit tests'}, and ${tests.length === 1 ? 'its file has' : 'their files have'} not changed since ${tests.length === 1 ? 'it was' : 'they were'} last live. A unit test stays hidden until its file changes; to show it again without a change, publish it in the panel.`,
+    );
+  return notes;
 }
 
 /** The run-log step for an answer of `tracks`: `tracks=removed_1`, `tracks=English:ready`, ... */

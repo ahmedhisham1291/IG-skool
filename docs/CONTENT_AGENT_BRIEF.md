@@ -676,9 +676,11 @@ An item has one of two forms:
 | Own question | `{ "ref": "<ref>", "marks"? }` | one of the test's own `questions` |
 
 - `marks`: 1 to 100; left out, the question's own marks.
-- `reuse`: only `true`. **Spares only:** a question that is in its lesson's quiz or exam is refused
-  unless its item says `"reuse": true`. Do not use `reuse` without the owner's word: the kid has
-  seen that question and its worked solution.
+- `reuse`: only `true`. **Spares only:** a question of its lesson's quiz is always refused (a
+  quiz question can never be in an exam, and a unit test is an exam). A question of its lesson's
+  exam is refused unless its item says `"reuse": true`, and its publish fails once any kid has
+  finished that lesson exam. Do not use `reuse` without the owner's word: the kid has seen that
+  question and its worked solution.
 - Each question is listed once. Every own question must be used by an item.
 - Own questions: allowed when the spares are not enough, to the same rules as pack questions
   (keys, worked solution, `calculator`, a level tag). They cannot carry pictures.
@@ -698,7 +700,8 @@ when:
   an own question no item uses, an own item whose ref is not in `questions`);
 - an item names a lesson folder that is not a lesson of this unit, or a ref that is not in that
   pack;
-- an item uses a quiz or exam question without `"reuse": true`;
+- an item uses a quiz question (with or without `reuse`), or an exam question without
+  `"reuse": true`;
 - an own question fails the key check against `unit-test-checks.json`;
 - a text breaks the text rules of section 5 (title and own questions; content check).
 

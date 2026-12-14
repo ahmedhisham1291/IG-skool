@@ -71,12 +71,15 @@ export async function importUnitTest(deps: PublishDeps, body: Of<'unit_test'>): 
   }
   const waiting = body.publish ? await deps.unitTests.publishUnitTest(assessmentId) : null;
   const [after] = await deps.unitTests.unitTests([body.unit_key]);
+  const published = after?.published ?? false;
   return {
     kind: 'unit_test',
     assessment_id: assessmentId,
     created,
     changed,
-    published: after?.published ?? false,
+    published,
     lessons_waiting: waiting ?? 0,
+    // No lesson waits and the server left it unpublished: staff hid it (adr 0074).
+    kept_hidden: waiting === 0 && !published,
   };
 }

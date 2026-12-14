@@ -67,6 +67,10 @@ export class MockProject {
     this.unitTests = new Map();
     /** Units whose lessons are not all published (publish waits), by unit key: the count. */
     this.unitWaiting = new Map();
+    /** The test_hash last live, by unit key (content_unit_tests.published_test_hash). */
+    this.unitPublished = new Map();
+    /** Unit keys whose section or subject staff hid after it was live (ever_published). */
+    this.hiddenUnits = new Set();
     this.calls = [];
     this.uploads = [];
     /** Recordings kept, by `<key>/<hash>`, and handed over, by key: { hash, url }. */
@@ -83,7 +87,14 @@ export class MockProject {
     const changed = known?.test_hash !== body.test_hash;
     const next = known ?? { assessment_id: id(), published: false };
     const waiting = this.unitWaiting.get(body.unit_key) ?? 0;
-    const published = next.published || (body.publish && waiting === 0);
+    // Like publish_unit_test: a hidden test whose file is the one last live stays hidden.
+    const keptHidden =
+      body.publish &&
+      waiting === 0 &&
+      !next.published &&
+      this.unitPublished.get(body.unit_key) === body.test_hash;
+    const published = next.published || (body.publish && waiting === 0 && !keptHidden);
+    if (published && body.publish) this.unitPublished.set(body.unit_key, body.test_hash);
     this.unitTests.set(body.unit_key, {
       assessment_id: next.assessment_id,
       test_hash: body.test_hash,
@@ -97,6 +108,7 @@ export class MockProject {
       changed,
       published,
       lessons_waiting: body.publish ? waiting : 0,
+      kept_hidden: keptHidden,
     };
   }
 
@@ -219,7 +231,14 @@ export class MockProject {
         const r = need();
         const outcome = body.kind === 'publish' ? this.publish(r) : 'unpublished';
         if (outcome === 'unpublished') r.lesson_status = 'draft';
-        return { kind: body.kind, lesson_id: r.lesson_id, status: r.lesson_status, outcome };
+        const unit = r.source_key.split('/').slice(0, 2).join('/');
+        return {
+          kind: body.kind,
+          lesson_id: r.lesson_id,
+          status: r.lesson_status,
+          outcome,
+          unit_hidden: outcome === 'published' && this.hiddenUnits.has(unit),
+        };
       }
     }
   }

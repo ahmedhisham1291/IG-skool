@@ -24,6 +24,9 @@ export interface UnitTestStore {
     items: UnitTestSyncItem[],
     testHash: string,
   ): Promise<{ assessmentId: string; created: boolean }>;
-  /** publish_unit_test: published once every lesson of its section is; the lessons waiting. */
+  /**
+   * publish_unit_test: published once every lesson of its section is; the lessons waiting. 0 with
+   * the test still unpublished: staff hid it and its file is the one last live (adr 0074).
+   */
   publishUnitTest(assessmentId: string): Promise<number>;
 }

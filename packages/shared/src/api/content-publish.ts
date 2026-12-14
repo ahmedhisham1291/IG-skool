@@ -188,6 +188,11 @@ export const contentPublishResponse = z.discriminatedUnion('kind', [
     status: z.enum(['draft', 'published']),
     /** kept_hidden: staff set the lesson back to draft and its pack and video have not changed. */
     outcome: z.enum(['published', 'kept_hidden', 'unpublished']),
+    /**
+     * True when the lesson was published inside a section or subject that staff hid: it stays
+     * hidden until staff show it (adr 0074). Absent from a function deployed before that.
+     */
+    unit_hidden: z.boolean().default(false),
   }),
   ...unitTestResponses,
 ]);

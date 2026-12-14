@@ -260,11 +260,14 @@ An item is either
 Both take an optional `"marks"` (1 to 100); left out, the question's own marks.
 
 **Which lesson questions may be used.** Only the spare questions of a pack: those in neither the
-lesson's quiz nor its exam. A question that is in the lesson's quiz or exam is refused unless its
-item says `"reuse": true`, because the kid has seen it there (the quiz shows the worked
-solution). While a reused exam question's lesson exam is not finished for the kid, the unit
-test's review keeps that question's key hidden (the rule for questions shared by exams). A
-question is listed once; every own question must be in an item.
+lesson's quiz nor its exam, because the kid has seen the others (the quiz shows the worked
+solution). A question of the lesson's quiz is always refused: a question is in quizzes or in
+exams, never both, and a unit test is an exam. A question of the lesson's exam is refused unless
+its item says `"reuse": true`, and even then the database refuses to publish the unit test (or to
+add the question to a published one) once any kid has finished that lesson exam, since its answer
+may have been shown; the check cannot know this, so the publish fails then. Use `reuse` only
+before launch or with the owner's word. A question is listed once; every own question must be in
+an item.
 
 **Checks.** The publishing tool and CI read the file with the schema, check each lesson item
 against the unit's packs (`checkUnitTestRefs`), run the answer-key check on the own questions
@@ -273,7 +276,8 @@ text check on every text. Pictures are not supported in a unit test's own questi
 
 **Publishing.** The unit folder is the test's identity (`year-8/01-integers`): a changed file
 updates the same exam in place, a question taken out leaves it, and attempts are never touched.
-The test is published once every lesson of the unit is published, and stays published.
+The test is published once every lesson of the unit is published. A test that staff unpublish
+stays hidden until its file changes (docs/adr/0074).
 
 ### Complete unit test example
 

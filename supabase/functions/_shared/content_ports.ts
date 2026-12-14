@@ -107,4 +107,9 @@ export interface ContentStore {
    * pipeline last published it; or takes the lesson back to draft.
    */
   setPublished(lessonId: string, published: boolean): Promise<PublishOutcome>;
+  /**
+   * True when the lesson's section or subject is unpublished: staff hid it after it had been live,
+   * so publishing the lesson left it hidden (adr 0074).
+   */
+  unitHidden(lessonId: string): Promise<boolean>;
 }

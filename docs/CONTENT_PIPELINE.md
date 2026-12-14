@@ -60,7 +60,11 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the pub
    published stays published while it is updated. A lesson that staff set back to draft stays
    hidden while its pack and video are the ones last published (the run log says
    `lesson=kept_hidden` and the summary says why); a changed pack or video publishes it again
-   (docs/adr/0057).
+   (docs/adr/0057). This holds also for a lesson published by hand and hidden before any run saw
+   it live: hiding a lesson records its content as the published one (docs/adr/0074). A section
+   or subject is published with its first lesson only when it has never been published: one that
+   staff hid stays hidden, a new lesson is published inside it (`unit=kept_hidden`, and the
+   summary says so) and shows when staff publish the unit again.
 10. **Close.** The run key is deleted, whatever happened.
 
 The run summary (Actions, the run, Summary) has one line per lesson and says whether a voice was
@@ -94,7 +98,9 @@ docs/adr/0067). After the unit's lessons, each run checks it (schema, each lesso
 the unit's packs, the key check of its own questions with `unit-test-checks.json`) and sends it
 when its hash changed. It becomes one exam of the unit's section, updated in place on later runs
 (attempts are never touched). With `--publish` it is published once every lesson of the unit is
-published, and stays published. The run log has one line per test, such as
+published. A test that staff hid stays hidden while its file is the one last live
+(`test=kept_hidden`); a changed file publishes it again (docs/adr/0074). The run log has one line
+per test, such as
 `publish.lesson year-8/01-integers/unit-test test=imported test=published` or
 `test=draft(lessons_waiting_2)`; a dry run says `test=would_import`. A test that fails its check
 is reported and nothing is sent for it; the unit's lessons are not affected.
@@ -247,7 +253,9 @@ when the new one is ready.
 
 - **Hide it now**: the panel, the lesson, set it to draft (kids stop seeing it at once). The next
   run publishes it again only if its content changes, so fix it first. A run that only touches
-  other lessons leaves it hidden; to show it again unchanged, publish it in the panel.
+  other lessons leaves it hidden; to show it again unchanged, publish it in the panel. The same
+  holds for a unit test (unpublish it), and a unit or a subject that staff unpublish is never
+  published again by a run (docs/adr/0074).
 - **Go back to the earlier version**: revert the commit on `main` (a pull request that reverts it).
   The merge starts a run that imports the earlier pack and renders the earlier video, and replaces
   them in place.
