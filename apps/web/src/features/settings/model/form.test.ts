@@ -31,6 +31,11 @@ describe('settings form', () => {
     expect(settingsFormSchema.safeParse({ ...form, version: '' }).success).toBe(false);
     expect(settingsFormSchema.safeParse(form).success).toBe(true);
   });
+
+  it('reads limits typed with Arabic-Indic digits', () => {
+    const typed = settingsFormSchema.parse({ ...toForm(settings), minutes: '٢٥', attempts: '۳' });
+    expect(fromForm(typed)).toEqual(settings);
+  });
 });
 
 describe('settings rows', () => {

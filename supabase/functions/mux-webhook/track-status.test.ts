@@ -71,3 +71,37 @@ Deno.test('mux-webhook: an errored track is recorded with a reason', async () =>
   assert.equal(track.status, 'errored');
   assert.equal(track.error_message, TRACK_ERRORS.rejected);
 });
+
+const trackStates = (video: VideoEnv) =>
+  video.store.rows.get(LEARN.lesson1)!.text_tracks.map((t) => t.status);
+
+Deno.test('mux-webhook: a late created event keeps a ready track ready', async () => {
+  const { video, trackId } = await pipelineVideoWithTrack();
+  const data = { id: trackId, type: 'text', asset_id: 'assetNew1' };
+  await event(video, 'video.asset.track.ready', { ...data, status: 'ready' });
+  await event(video, 'video.asset.track.created', { ...data, status: 'preparing' });
+  assert.deepEqual(trackStates(video), ['ready']);
+  await event(video, 'video.asset.track.created', data);
+  assert.deepEqual(trackStates(video), ['ready']);
+});
+
+Deno.test('mux-webhook: a late created event keeps an errored track errored', async () => {
+  const { video, trackId } = await pipelineVideoWithTrack();
+  const data = { id: trackId, type: 'text', asset_id: 'assetNew1' };
+  await event(video, 'video.asset.track.errored', data);
+  await event(video, 'video.asset.track.created', { ...data, status: 'preparing' });
+  const track = video.store.rows.get(LEARN.lesson1)!.text_tracks[0]!;
+  assert.equal(track.status, 'errored');
+  assert.equal(track.error_message, TRACK_ERRORS.rejected);
+});
+
+Deno.test('mux-webhook: created, then ready, in the usual order', async () => {
+  const { video, trackId } = await pipelineVideoWithTrack();
+  const data = { id: trackId, type: 'text', asset_id: 'assetNew1' };
+  await event(video, 'video.asset.track.created', { ...data, status: 'preparing' });
+  assert.deepEqual(trackStates(video), ['preparing']);
+  await event(video, 'video.asset.track.ready', { ...data, status: 'ready' });
+  assert.deepEqual(trackStates(video), ['ready']);
+  await event(video, 'video.asset.track.deleted', data);
+  assert.deepEqual(trackStates(video), []);
+});

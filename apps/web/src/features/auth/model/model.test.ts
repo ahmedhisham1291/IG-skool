@@ -104,6 +104,8 @@ describe('schemas', () => {
     expect(phoneSchema.parse({ phone: '+20 100 123 4821' }).phone).toBe('+201001234821');
     expect(phoneSchema.parse({ phone: '0020 100 123 4821' }).phone).toBe('+201001234821');
     expect(phoneSchema.safeParse({ phone: '0100 123 4821' }).success).toBe(false);
+    expect(phoneSchema.parse({ phone: '+٢٠ ١٠٠ ١٢٣ ٤٨٢١' }).phone).toBe('+201001234821');
+    expect(phoneSchema.parse({ phone: '۰۰۲۰ ۱۰۰ ۱۲۳ ۴۸۲۱' }).phone).toBe('+201001234821');
     expect(verifySchema.safeParse({ method: 'sms', code: '123456' }).success).toBe(false);
     expect(sendSchema.safeParse({ phone: '+201001234821' }).success).toBe(false);
   });

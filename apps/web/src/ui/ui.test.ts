@@ -8,6 +8,11 @@ describe('toDigits', () => {
     expect(toDigits('12-34-56-78')).toBe('123456');
     expect(toDigits('abc')).toBe('');
   });
+
+  it('reads Arabic-Indic digits as 0-9', () => {
+    expect(toDigits('١٢٣ ٤٥٦')).toBe('123456');
+    expect(toDigits('۱۲۳۴۵۶۷')).toBe('123456');
+  });
 });
 
 describe('arc geometry', () => {
