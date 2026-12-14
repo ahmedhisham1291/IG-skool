@@ -3,7 +3,7 @@
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { timeMap } from './timing.mjs';
+import { saidAt, timeMap } from './timing.mjs';
 
 const require = createRequire(import.meta.url);
 const here = path.dirname(new URL(import.meta.url).pathname);
@@ -59,7 +59,7 @@ ${style}
 #caption{top:${1080 * s}px;height:${1080 * (1 - s)}px;}
 </style></head><body><div id="stage"></div><div id="caption"></div>
 <script>${katexJs}</script>
-<script>window.__timeMap = ${timeMap.toString()};</script>
+<script>window.__timeMap = ${timeMap.toString()}; window.__saidAt = ${saidAt.toString()};</script>
 ${runtime.map((r) => `<script>${r}</script>`).join('\n')}
 <script>${sceneSource}</script>
 </body></html>`;

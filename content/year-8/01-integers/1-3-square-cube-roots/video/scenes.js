@@ -1,21 +1,27 @@
 /* Scenes for "Square roots and cube roots" (Year 8, lesson 1.3). One function per scene of
- * script.md; cue times are the script's seconds. Rendered by tooling/lesson-video. */
+ * script.md; cue times are the script's seconds, and a step that goes with words takes its time
+ * from them (s.said), so it appears when the voice says them. Rendered by tooling/lesson-video. */
 /* global lessonVideo */
 lessonVideo([
   // Scene 1: Hook
   (s) => {
     const g = s.group({ ox: 960, oy: 440 });
     s.tiles({ parent: g, x: 660, y: 140, cols: 12, rows: 12, size: 50, t: 0, dur: 3 });
-    s.rect(660, 140, 600, 600, { parent: g, width: 3 }).draw(3.5, 1);
-    s.text('144 tiles', { parent: g, x: 960, y: 780, font: 'jost', size: 48 }).show(3.5);
-    s.bracket(660, 1260, 122, { parent: g }).draw(6, 0.6);
-    s.text('?', { parent: g, x: 960, y: 84, font: 'jost', size: 56, color: 'brassDeep' }).show(6.3);
-    g.move(11, { x: 380, scale: 0.6 }, 0.8);
+    const tiles = s.said('with one hundred and forty-four');
+    const side = s.said('How many tiles');
+    s.rect(660, 140, 600, 600, { parent: g, width: 3 }).draw(tiles, 1);
+    s.text('144 tiles', { parent: g, x: 960, y: 780, font: 'jost', size: 48 }).show(tiles);
+    s.bracket(660, 1260, 122, { parent: g }).draw(side, 0.6);
+    s.text('?', { parent: g, x: 960, y: 84, font: 'jost', size: 56, color: 'brassDeep' }).show(
+      side + 0.3,
+    );
+    g.move(s.said('And here is a stranger'), { x: 380, scale: 0.6 }, 0.8);
     const q = s
       .math(['? \\times ? =', '-16'], { x: 1300, y: 450, size: 72, colors: [null, 'danger'] })
-      .show(11.4, 0.4);
-    g.fade(18, 0.3, 0.6);
-    q.fade(18, 0.3, 0.6);
+      .show(s.said('Which number'), 0.4);
+    const end = s.said('By the end of this video');
+    g.fade(end, 0.3, 0.6);
+    q.fade(end, 0.3, 0.6);
   },
 
   // Scene 2: Squares of positive and negative numbers
@@ -34,27 +40,31 @@ lessonVideo([
     });
     const a = s
       .math(['5^2', '=', '5 \\times 5', '=', '25'], { x: 1000, y: 330, anchor: 'left' })
-      .write(2, 0.5);
+      .write(s.said('Five squared means'), 0.5);
     const b = s.math(['(-5)^2', '=', '(\\danger{-5}) \\times (\\danger{-5})', '=', '25'], {
       x: 1000,
       y: 520,
       anchor: 'left',
       colors: [null, null, null, null, 'success'],
     });
-    [0, 1, 2].forEach((i) => b.part(i).show(8 + i * 0.5));
+    const minus = s.said('Now try minus five squared');
+    [0, 1, 2].forEach((i) => b.part(i).show(minus + i * 0.5));
     s.text('negative × negative = positive', {
       x: 1000,
       y: 610,
       anchor: 'left',
       size: 36,
       color: 'skyDeep',
-    }).show(12);
-    b.part(3).show(13.5);
-    b.part(4).show(14);
-    s.boxAround(a.part(4), { pad: 8, color: 'brass' }).draw(17, 0.6);
-    s.boxAround(b.part(4), { pad: 8, color: 'brass' }).draw(17.3, 0.6);
+    }).show(s.said('A negative times a negative'));
+    const also = s.said('so that is also twenty-five');
+    b.part(3).show(also);
+    b.part(4).show(also + 0.5);
+    const same = s.said('So five and minus five');
+    s.boxAround(a.part(4), { pad: 8, color: 'brass' }).draw(same, 0.6);
+    s.boxAround(b.part(4), { pad: 8, color: 'brass' }).draw(same + 0.3, 0.6);
+    const any = s.said('In fact, any number');
     ['3^2 = 9', '(-3)^2 = 9', '0^2 = 0', '(-7)^2 = 49'].forEach((tex, i) =>
-      s.math(tex, { x: 420 + i * 360, y: 900, size: 52 }).show(21 + i * 0.6),
+      s.math(tex, { x: 420 + i * 360, y: 900, size: 52 }).show(any + i * 0.6),
     );
   },
 
@@ -77,38 +87,49 @@ lessonVideo([
         label: '25',
         size: 60,
       })
-      .show(3);
+      .show(s.said('For twenty-five'));
+    const two = s.said('two answers');
     const x5 = nl.xOf(5);
     const xm5 = nl.xOf(-5);
     s.arrow(`M ${x5} 684 C ${x5} 420 1220 260 1048 260`, { parent: top, color: 'skyDeep' }).draw(
-      3.2,
+      two,
       1.5,
     );
     const left = s
       .arrow(`M ${xm5} 684 C ${xm5} 420 700 260 872 260`, { parent: top, color: 'danger' })
-      .draw(3.2, 1.5);
-    s.dot(x5, 700, { parent: top, color: 'skyDeep', r: 11 }).pop(3.2);
-    const dm = s.dot(xm5, 700, { parent: top, color: 'danger', r: 11 }).pop(3.2);
-    s.text('square roots of 25: $\\pm 5$', { parent: top, x: 960, y: 384, size: 40 }).show(7);
-    left.fade(10, 0.2);
-    dm.fade(10, 0.2);
+      .draw(two, 1.5);
+    s.dot(x5, 700, { parent: top, color: 'skyDeep', r: 11 }).pop(two);
+    const dm = s.dot(xm5, 700, { parent: top, color: 'danger', r: 11 }).pop(two);
+    s.text('square roots of 25: $\\pm 5$', { parent: top, x: 960, y: 384, size: 40 }).show(
+      s.said('We write them together'),
+    );
+    const sign = s.said('But the square root sign');
+    left.fade(sign, 0.2);
+    dm.fade(sign, 0.2);
     const root = s
       .math(['\\sqrt{25}', '=', '5'], { parent: top, x: 960, y: 860, size: 80 })
-      .show(10);
-    root.part(0).color(10.4, 'brass', 0.3).color(12.5, 'ink', 0.5);
-    s.math('x^2 = 25 \\Rightarrow x = \\pm 5', { parent: top, x: 960, y: 975, size: 56 }).show(16);
-    left.fade(16, 1);
-    dm.fade(16, 1);
-    top.hide(21, 0.6);
+      .show(sign);
+    root
+      .part(0)
+      .color(sign + 0.4, 'brass', 0.3)
+      .color(s.said('So the square root of twenty-five'), 'ink', 0.5);
+    const solve = s.said('When you solve');
+    s.math('x^2 = 25 \\Rightarrow x = \\pm 5', { parent: top, x: 960, y: 975, size: 56 }).show(
+      solve,
+    );
+    left.fade(solve, 1);
+    dm.fade(solve, 1);
+    top.hide(s.said('Now back to our puzzle'), 0.6);
+    const ask = s.said('What squares to give');
     const box16 = s
       .box({ x: 960, y: 260, w: 170, h: 104, color: 'danger', label: '-16', size: 60 })
-      .show(21.6);
+      .show(ask);
     const pick = (now) => {
-      const u = s.prog(now, 24, 4, 'linear') * 12;
+      const u = s.prog(now, ask + 0.6, 4, 'linear') * 12;
       const n = Math.min(12, Math.floor(u));
       return -6 + n + (n < 12 ? s.prog(u - n, 0, 1, 'inOut') : 0);
     };
-    const mover = s.dot(nl.xOf(-6), 700, { color: 'skyDeep', r: 12 }).show(23.6, 0.3);
+    const mover = s.dot(nl.xOf(-6), 700, { color: 'skyDeep', r: 12 }).show(ask, 0.3);
     mover.hooks.push((now) => s.set(mover.el, '@cx', nl.xOf(pick(now)).toFixed(2)));
     const sq = s
       .live((now) => String(Math.round(pick(now)) ** 2), {
@@ -117,10 +138,12 @@ lessonVideo([
         font: 'jost',
         size: 48,
       })
-      .show(23.6, 0.3);
+      .show(ask, 0.3);
     sq.hooks.push((now) => s.set(sq.el, 'left', `${nl.xOf(pick(now)).toFixed(2)}px`));
-    s.cross(box16, 30, { r: 62 });
-    s.text('no real square root', { x: 960, y: 384, size: 40 }).show(30.4);
+    s.cross(box16, s.said('so no number on the number line works'), { r: 62 });
+    s.text('no real square root', { x: 960, y: 384, size: 40 }).show(
+      s.said('A negative number has no real'),
+    );
   },
 
   // Scene 4: Cubes and cube roots
@@ -172,22 +195,29 @@ lessonVideo([
       }
     }
     faces.forEach(({ f }, i) => f.show(i * 0.1, 0.4));
+    const eight = s.said('is minus eight');
     faces.forEach(({ f, front }) => {
-      f.color(13, 'danger', 0.5, 'stroke');
-      if (front) f.color(13, 'dangerSoft', 0.5, 'fill');
+      f.color(eight, 'danger', 0.5, 'stroke');
+      if (front) f.color(eight, 'dangerSoft', 0.5, 'fill');
     });
-    s.math(['2^3', '=', '2 \\times 2 \\times 2', '=', '8'], { x: 1150, y: 300 }).write(2, 0.5);
+    s.math(['2^3', '=', '2 \\times 2 \\times 2', '=', '8'], { x: 1150, y: 300 }).write(
+      s.said('Two cubed is'),
+      0.5,
+    );
     const b = s.math(['(-2)^3', '=', '(-2) \\times (-2)', '\\times (-2)', '=', '-8'], {
       x: 1150,
       y: 450,
       colors: [null, null, null, null, 'danger', 'danger'],
     });
-    [0, 1, 2, 3].forEach((i) => b.part(i).show(7 + i * 0.5));
+    const minus = s.said('Now minus two cubed');
+    [0, 1, 2, 3].forEach((i) => b.part(i).show(minus + i * 0.5));
     const pb = s.bounds(b.part(2));
-    s.brace(pb.x + 4, pb.x2 - 4, pb.y2 + 6).draw(9.5, 0.5);
-    s.text('+4', { x: pb.cx, y: pb.y2 + 62, font: 'jost', size: 40, color: 'skyDeep' }).show(10);
-    b.part(4).show(12.5);
-    b.part(5).show(12.8);
+    s.brace(pb.x + 4, pb.x2 - 4, pb.y2 + 6).draw(s.said('Minus two times minus two'), 0.5);
+    s.text('+4', { x: pb.cx, y: pb.y2 + 62, font: 'jost', size: 40, color: 'skyDeep' }).show(
+      s.said('is plus four'),
+    );
+    b.part(4).show(eight);
+    b.part(5).show(eight + 0.3);
     const top = s.numberLine({ x1: 360, x2: 1600, y: 760, min: -3, max: 3, labelGap: -44 });
     const fmt = (v) => (v < 0 ? '−' + -v : String(v));
     const bot = s.numberLine({
@@ -208,21 +238,23 @@ lessonVideo([
           s.text(fmt(v), { parent: bot.group, x: bot.xOf(v), y: 986, font: 'jost', size: 30 }),
         );
     }
-    s.math('n', { x: 250, y: 760, size: 48 }).show(17);
-    s.math('n^3', { x: 250, y: 940, size: 48 }).show(17);
-    top.group.show(17);
-    bot.group.show(17);
+    const keeps = s.said('So a cube keeps the sign');
+    s.math('n', { x: 250, y: 760, size: 48 }).show(keeps);
+    s.math('n^3', { x: 250, y: 940, size: 48 }).show(keeps);
+    top.group.show(keeps);
+    bot.group.show(keeps);
     [-3, -2, -1, 0, 1, 2, 3].forEach((n, i) => {
       const c = n < 0 ? 'danger' : n > 0 ? 'success' : 'ink';
       s.line(top.xOf(n), 778, bot.xOf(n ** 3), 922, { color: c, width: 2.5 }).draw(
-        18 + i * 0.3,
+        keeps + 1 + i * 0.3,
         0.4,
       );
     });
+    const roots = s.said('The cube root of eight');
     const r = s
       .math(['\\sqrt[3]{8} = 2', '\\qquad', '\\sqrt[3]{-8} = -2'], { x: 1150, y: 610 })
-      .show(24);
-    s.underline(r, { gap: 6 }).draw(24.4, 0.6);
+      .show(roots);
+    s.underline(r, { gap: 6 }).draw(roots + 0.4, 0.6);
   },
 
   // Scene 5: Worked example: estimating a root
@@ -230,10 +262,14 @@ lessonVideo([
     const g = s.group();
     s.tiles({ parent: g, x: 200, y: 200, cols: 12, rows: 12, size: 30 });
     s.rect(200, 200, 360, 360, { parent: g, width: 3 });
-    s.bracket(200, 560, 184, { parent: g }).draw(0.5, 0.6);
-    s.text('12', { parent: g, x: 380, y: 146, font: 'jost', size: 44, color: 'brassDeep' }).show(1);
-    s.math(['\\sqrt{144}', '=', '12'], { parent: g, x: 1200, y: 300, size: 80 }).write(1.5, 0.5);
-    g.hide(9, 0.5);
+    const side = s.said('The side is');
+    s.bracket(200, 560, 184, { parent: g }).draw(side, 0.6);
+    s.math(['\\sqrt{144}', '=', '12'], { parent: g, x: 1200, y: 300, size: 80 }).write(side, 0.5);
+    s.text('12', { parent: g, x: 380, y: 146, font: 'jost', size: 44, color: 'brassDeep' }).show(
+      s.said('which is twelve'),
+    );
+    const forty = s.said('But what if');
+    g.hide(forty - 0.5, 0.5);
     const a = s.numberLine({ x1: 300, x2: 1620, y: 400, min: 36, max: 49 });
     const b = s.numberLine({
       x1: 300,
@@ -245,21 +281,26 @@ lessonVideo([
       labelSize: 26,
       format: (v) => v.toFixed(1),
     });
-    a.group.show(9.5, 0.5);
-    b.group.show(9.5, 0.5);
-    s.math('36 = 6^2', { x: 300, y: 320, size: 48 }).show(14);
-    s.math('49 = 7^2', { x: 1620, y: 320, size: 48 }).show(14.4);
+    a.group.show(forty, 0.5);
+    b.group.show(forty, 0.5);
+    s.math('36 = 6^2', { x: 300, y: 320, size: 48 }).show(s.said('Thirty-six is six squared'));
+    s.math('49 = 7^2', { x: 1620, y: 320, size: 48 }).show(s.said('forty-nine is seven squared'));
+    const between = s.said('Forty is between them');
     s.dot(a.xOf(40), 330, { color: 'skyDeep', r: 12 })
-      .show(18, 0.2)
-      .move(18, { y: 400 }, 0.5, 'out');
-    s.math('36 < 40 < 49', { x: 960, y: 250 }).show(18.4);
+      .show(between, 0.2)
+      .move(between, { y: 400 }, 0.5, 'out');
+    s.math('36 < 40 < 49', { x: 960, y: 250 }).show(between + 0.4);
     const xb = b.xOf(Math.sqrt(40));
-    s.dashed(a.xOf(40), 412, xb, 708, 22, 1.2);
-    s.dot(xb, 720, { color: 'skyDeep', r: 12 }).pop(23.2);
-    s.math('\\approx 6.3', { x: xb + 20, y: 660, size: 48, anchor: 'left', color: 'skyDeep' }).show(
-      23.4,
+    s.dashed(a.xOf(40), 412, xb, 708, s.said('so the square root of forty'), 1.2);
+    s.math('6 < \\sqrt{40} < 7', { x: 960, y: 880, size: 72 }).wipe(
+      s.said('between six and seven'),
+      0.8,
     );
-    s.math('6 < \\sqrt{40} < 7', { x: 960, y: 880, size: 72 }).wipe(26, 0.8);
+    const closer = s.said('Forty is much closer');
+    s.dot(xb, 720, { color: 'skyDeep', r: 12 }).pop(closer);
+    s.math('\\approx 6.3', { x: xb + 20, y: 660, size: 48, anchor: 'left', color: 'skyDeep' }).show(
+      s.said('It is about six point three'),
+    );
   },
 
   // Scene 6: Worked example: roots in the order of operations
@@ -273,19 +314,25 @@ lessonVideo([
       0.8,
       0.6,
     );
-    s.math('= \\sqrt{25}', { parent: cols, x: 520, y: 390, size: 72 }).show(7);
-    s.math('= 5', { parent: cols, x: 520, y: 510, size: 72 }).show(8.5);
-    s.math('= 4 + 9', { parent: cols, x: 1400, y: 390, size: 72 }).show(13);
-    s.math('= 13', { parent: cols, x: 1400, y: 510, size: 72 }).show(14.5);
-    s.math('\\neq', { parent: cols, x: 960, y: 510, size: 88, color: 'danger' }).show(17);
-    cols.move(20, { y: 260 }, 0.6).fade(20, 0.3, 0.6);
+    s.math('= \\sqrt{25}', { parent: cols, x: 520, y: 390, size: 72 }).show(s.said('In the first'));
+    s.math('= 5', { parent: cols, x: 520, y: 510, size: 72 }).show(s.said('and its root is five'));
+    s.math('= 4 + 9', { parent: cols, x: 1400, y: 390, size: 72 }).show(s.said('In the second'));
+    s.math('= 13', { parent: cols, x: 1400, y: 510, size: 72 }).show(s.said('to get thirteen'));
+    s.math('\\neq', { parent: cols, x: 960, y: 510, size: 88, color: 'danger' }).show(
+      s.said('Same numbers, different'),
+    );
+    const more = s.said('One more');
+    cols.move(more - 0.4, { y: 260 }, 0.6).fade(more - 0.4, 0.3, 0.6);
     const e = s
       .math(['2 \\times', '\\sqrt[3]{-27}', '+ 10'], { x: 960, y: 640, size: 72 })
-      .show(20.4);
-    s.boxAround(e.part(1), { color: 'skyDeep', pad: 8, radius: 10 }).draw(23, 0.5);
-    s.math('= 2 \\times (-3) + 10', { x: 960, y: 730, size: 64 }).show(23.6);
-    s.math('= -6 + 10', { x: 960, y: 820, size: 64 }).show(26.6);
-    s.math(['=', '4'], { x: 960, y: 910, size: 64, colors: [null, 'success'] }).show(29.6);
+      .show(more);
+    const cube = s.said('The cube root is minus three');
+    s.boxAround(e.part(1), { color: 'skyDeep', pad: 8, radius: 10 }).draw(cube, 0.5);
+    s.math('= 2 \\times (-3) + 10', { x: 960, y: 730, size: 64 }).show(cube + 0.6);
+    s.math('= -6 + 10', { x: 960, y: 820, size: 64 }).show(s.said('Two times minus three is'));
+    s.math(['=', '4'], { x: 960, y: 910, size: 64, colors: [null, 'success'] }).show(
+      s.said('Minus six plus ten'),
+    );
   },
 
   // Scene 7: A common mistake
@@ -293,18 +340,23 @@ lessonVideo([
     const w = s
       .math(['-', '6^2', '\\;=\\;', '36'], { x: 960, y: 360, size: 96, gap: 0 })
       .show(0, 0.5);
-    s.cross(w.part(3), 3, { r: 52 });
-    s.ringAround(w.part(1), { pad: 8 }).draw(5, 0.6);
-    s.text('only 6 is squared', { x: 960, y: 470, size: 36, color: 'skyDeep' }).show(5.6);
+    s.cross(w.part(3), s.said('Look closely'), { r: 52 });
+    s.ringAround(w.part(1), { pad: 8 }).draw(s.said('There is no bracket'), 0.6);
+    s.text('only 6 is squared', { x: 960, y: 470, size: 36, color: 'skyDeep' }).show(
+      s.said('so only the six is squared'),
+    );
     s.math(['-6^2', '=', '-(6 \\times 6)', '=', '-36'], {
       x: 960,
       y: 590,
       size: 80,
       colors: [null, null, null, null, 'success'],
-    }).write(9, 0.6);
-    const c = s.math(['(', '-6', ')^2', '\\;= 36'], { x: 960, y: 760, size: 80, gap: 0 }).show(15);
-    c.part(0).color(15.6, 'brass', 0.3);
-    c.part(2).color(15.6, 'brass', 0.3);
+    }).write(s.said('Minus six squared is minus'), 0.6);
+    const c = s
+      .math(['(', '-6', ')^2', '\\;= 36'], { x: 960, y: 760, size: 80, gap: 0 })
+      .show(s.said('Only minus six'));
+    const bracket = s.said('in a bracket, squared, gives');
+    c.part(0).color(bracket, 'brass', 0.3);
+    c.part(2).color(bracket, 'brass', 0.3);
   },
 
   // Scene 8: Recap and your turn
@@ -314,14 +366,14 @@ lessonVideo([
       0,
     );
     const rows = [
-      ['$(\\pm 5)^2 = 25$', 2],
-      ['$x^2 = 25 \\Rightarrow x = \\pm 5$, but $\\sqrt{25} = 5$', 5.5],
-      ['$\\sqrt{-25}$: no real value', 10.5],
-      ['$\\sqrt[3]{-8} = -2$', 13.5],
-      ['$36 < 40 < 49 \\Rightarrow 6 < \\sqrt{40} < 7$', 17],
-      ['$\\sqrt{16 + 9} = 5$', 21],
+      ['$(\\pm 5)^2 = 25$', 'Squaring a positive'],
+      ['$x^2 = 25 \\Rightarrow x = \\pm 5$, but $\\sqrt{25} = 5$', 'A positive number has two'],
+      ['$\\sqrt{-25}$: no real value', 'A negative number has no'],
+      ['$\\sqrt[3]{-8} = -2$', 'Cubes keep their sign'],
+      ['$36 < 40 < 49 \\Rightarrow 6 < \\sqrt{40} < 7$', 'To estimate a root'],
+      ['$\\sqrt{16 + 9} = 5$', 'And always work out'],
     ];
-    rows.forEach(([t, at], i) =>
+    rows.forEach(([t, words], i) =>
       s
         .text(t, {
           parent: list,
@@ -331,9 +383,10 @@ lessonVideo([
           size: 40,
           color: i === 2 ? 'danger' : 'ink',
         })
-        .show(at, 0.4),
+        .show(s.said(words), 0.4),
     );
-    list.hide(26, 0.5);
+    const turn = s.said('Now your turn');
+    list.hide(turn - 0.5, 0.5);
     const card = s.group();
     s.box({
       parent: card,
@@ -362,7 +415,7 @@ lessonVideo([
       size: 80,
       color: 'white',
     });
-    card.show(26.5, 0.5);
-    s.compassArc(1480, 420, 40, 30, 4, { trackColor: 'muted' });
+    card.show(turn, 0.5);
+    s.compassArc(1480, 420, 40, s.said('Work out the cube root'), 4, { trackColor: 'muted' });
   },
 ]);

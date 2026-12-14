@@ -19,7 +19,7 @@ export function captionsFor(scenes, narration) {
 
 /** How far, at most, a step drawn with a caption line appears from that caption (seconds). */
 export function stepsDriftFor(scenes, narration) {
-  return stepDrift(scenes, planFor(scenes, narration));
+  return stepDrift(planFor(scenes, narration));
 }
 
 /** Runs the renderer; answers the MP4 path. Its output is kept short in the log. */

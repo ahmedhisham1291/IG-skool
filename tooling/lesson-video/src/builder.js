@@ -6,11 +6,12 @@
   const { W, H, COLORS, col, EASE, clamp01, r2, put, svgEl, html, rich, Item } = kit;
 
   class SceneBuilder {
-    constructor(root, duration, length, anchors) {
+    constructor(root, duration, length, anchors, scripted) {
       this.root = root;
       this.D = duration;
       this.L = length;
       // Script seconds to scene seconds (timing.mjs, timeMap; inlined by page.mjs).
+      this.scripted = scripted || [];
       this.time = window.__timeMap(
         anchors || [
           [0, 0],
@@ -24,6 +25,11 @@
       this.over = svgEl('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: 'layer' });
       root.append(this.under, this.layer, this.over);
       this.C = COLORS;
+    }
+    // The script second at which the narration says `phrase` (its n-th time), for a step that
+    // belongs with those words: .show(s.said('two goes in')). Unknown words stop the render.
+    said(phrase, n = 1) {
+      return window.__saidAt(this.scripted, phrase, n);
     }
     // Progress of an animation that starts at cue t (script seconds) and lasts dur seconds.
     prog(now, t, dur, ease = 'inOut') {
@@ -267,7 +273,7 @@
     window.__scenes = scenes;
   };
 
-  window.__loadScene = (index, duration, len, sceneCues, showCaptions, anchors) => {
+  window.__loadScene = (index, duration, len, sceneCues, showCaptions, anchors, scripted) => {
     const stage = document.getElementById('stage');
     stage.innerHTML = '';
     captionEl = document.getElementById('caption');
@@ -275,7 +281,7 @@
     captionEl.__c = {};
     cues = sceneCues || [];
     length = len;
-    const sc = new SceneBuilder(stage, duration, len, anchors);
+    const sc = new SceneBuilder(stage, duration, len, anchors, scripted);
     window.__scenes[index](sc);
     current = sc;
     return sc.items.length;

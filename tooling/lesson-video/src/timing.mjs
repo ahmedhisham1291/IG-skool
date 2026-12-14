@@ -87,6 +87,27 @@ export function timeMap(anchors) {
   };
 }
 
+// The script second at which `phrase` is said in a scene whose caption lines take the script's
+// seconds `lines` ([{ start, end, text }]): the start of the line holding it, plus its share of the
+// line by characters. `n` picks a later occurrence. Scene files call it as s.said(phrase), so a
+// step drawn with words appears when the voice says them (the time map does the rest). Runs in
+// the capture page too (page.mjs), so it uses nothing from outside.
+export function saidAt(lines, phrase, n = 1) {
+  const norm = (t) => t.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
+  const want = norm(phrase).trim();
+  let seen = 0;
+  for (const line of lines) {
+    const text = norm(line.text);
+    let at = text.indexOf(want);
+    while (at >= 0) {
+      const edge = at === 0 || /[^a-z0-9']/.test(text[at - 1]);
+      if (edge && ++seen === n) return line.start + ((line.end - line.start) * at) / text.length;
+      at = text.indexOf(want, at + 1);
+    }
+  }
+  throw new Error(`phrase_not_in_narration: "${phrase}"`);
+}
+
 // Plans the video: each scene's span on the timeline, its frame range, its caption cues and the
 // anchors that map the script's seconds (the cue times in scenes.js) to the scene's seconds.
 // Without timings the script's durations are used and the map is the identity. With timings, a
@@ -144,21 +165,20 @@ export function plan(scenes, { timings, audioLength } = {}) {
           [0, 0],
           [s.duration, length],
         ];
-    return { ...s, start, frames: f1 - f0, length, cues, anchors };
+    return { ...s, start, frames: f1 - f0, length, cues, anchors, scripted };
   });
 }
 
 // How far, at most, a step drawn with a caption line appears from that line's caption (seconds):
 // the script's place of each line, through the scene's map, against the line's cue.
-export function stepDrift(scenes, planned) {
+export function stepDrift(planned) {
   let worst = 0;
-  planned.forEach((p, i) => {
+  for (const p of planned) {
     const map = timeMap(p.anchors);
-    const scripted = cueLines(splitCaptions(scenes[i].narration), 0.3, scenes[i].duration - 0.6);
-    scripted.forEach((c, j) => {
+    p.scripted.forEach((c, j) => {
       worst = Math.max(worst, Math.abs(map(c.start) - p.cues[j].start));
     });
-  });
+  }
   return round(worst);
 }
 

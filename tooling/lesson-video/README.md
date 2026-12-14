@@ -100,6 +100,11 @@ lessonVideo([
 
 - Positions are the script's canvas pixels, and an item's `x, y` is its centre unless `anchor`
   is `left` or `right`. Times are the script's seconds within the scene.
+- A step that goes with words takes its time from them: `.show(s.said('two goes in'))` (or
+  `s.said('five.', 2)` for a later time the words come). The words must be in the scene's
+  narration (whole words, any case), or the render stops. With a recording the step then appears
+  as the voice says them; a time written in seconds only follows the voice as far as the script's
+  own reading of its lines does (docs/adr/0061).
 - Colours are the design tokens: `ink`, `muted`, `line`, `brass`, `brassDeep`, `sky`, `skyDeep`,
   `success`, `danger` and their `Soft` fills, `paper`, `surface`. In KaTeX use `\danger{...}`,
   `\success{...}`, `\skyDeep{...}` and so on.

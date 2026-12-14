@@ -137,7 +137,7 @@ test('a step drawn with a line appears when the voice says that line, not stretc
   assert.equal(map((second.start + second.end) / 2), 8);
   assert.equal(map(first.start), 0.5);
   assert.equal(map(0), 0, 'a scene starts at its start');
-  assert.equal(stepDrift(scenes, p), 0);
+  assert.equal(stepDrift(p), 0);
   // Stretched evenly (the old way) it came 0.4 s before the voice.
   const even = plan(scenes, {
     timings: readTimings(SPOKEN, 2).map(({ lines, ...t }) => t),
