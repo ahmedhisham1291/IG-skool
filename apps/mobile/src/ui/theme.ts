@@ -46,6 +46,10 @@ export const colors = {
   onInkLine: 'rgba(255,255,255,0.16)',
   /** Construction lines on ink: white at 6%. */
   construction: 'rgba(255,255,255,0.06)',
+  /** The username over a video: neutral grey at 70%, faint on purpose over light and dark
+   * pictures alike (about 2.3:1 on paper, 2.8:1 on the dark frame). A deterrent mark, not text
+   * to read, so text contrast is deliberately not the target. */
+  watermark: 'rgba(128,128,128,0.70)',
   linkOnInk: palette.sky,
   successOnInk: palette.successOnInk,
   dangerOnInk: palette.dangerOnInk,

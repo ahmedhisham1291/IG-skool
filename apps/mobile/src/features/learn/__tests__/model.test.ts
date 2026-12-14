@@ -13,7 +13,6 @@ import {
   refreshDelayMs,
   resumePosition,
   stageFor,
-  watermarkSpot,
 } from '../model/playback';
 import { idParam as routeId } from '@/lib/routeParams';
 import {
@@ -147,18 +146,6 @@ describe('playback', () => {
     expect(nextCaption(2, null)).toBe(0);
     expect(nextCaption(2, 0)).toBe(1);
     expect(nextCaption(2, 1)).toBeNull();
-  });
-
-  it('moves the username to a new spot on every step, inside the frame', () => {
-    for (let step = 0; step < 12; step += 1) {
-      const a = watermarkSpot(step);
-      const b = watermarkSpot(step + 1);
-      expect(a).not.toEqual(b);
-      expect(a.x).toBeGreaterThanOrEqual(0);
-      expect(a.x).toBeLessThan(0.75);
-      expect(a.y).toBeLessThan(0.7);
-    }
-    expect(watermarkSpot(-1)).toEqual(watermarkSpot(5));
   });
 
   it('turns the full screen stage a quarter on a portrait window', () => {

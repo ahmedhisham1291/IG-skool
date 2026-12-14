@@ -17,8 +17,7 @@ import { nextCaption, nextSpeed, planSource, speedLabel, type SourcePlan } from 
 import { FullScreenVideo } from './FullScreenVideo';
 import { PlayerToolbar } from './PlayerToolbar';
 import { VideoFrame, VideoLoading, VideoMessage } from './VideoFrame';
-import { VIDEO_SURFACE, Watermark } from './Watermark';
-import type { PictureTone } from '../model/watermark';
+import { Watermark } from './Watermark';
 
 export interface LessonVideoProps {
   lessonId: string;
@@ -110,7 +109,6 @@ export function LessonVideo(props: LessonVideoProps) {
   const captions = useTracks(player);
   const [speed, setSpeed] = useState(1);
   const [full, setFull] = useState(false);
-  const [picture, setPicture] = useState<PictureTone>('dark');
   const flush = useHeartbeat(player, { lessonId, durationS, enabled: hasSource });
   const focused = useIsFocused();
   const blocked = playbackBlocked(playback);
@@ -172,19 +170,15 @@ export function LessonVideo(props: LessonVideoProps) {
             fullscreenOptions={{ enable: false }}
             allowsPictureInPicture={false}
             accessibilityLabel={words.label}
-            surfaceType={VIDEO_SURFACE}
-            onFirstFrameRender={() => setPicture('light')}
           />
         )}
-        <Watermark text={watermark} picture={picture} />
+        <Watermark text={watermark} />
       </VideoFrame>
       {toolbar}
       <FullScreenVideo
         visible={full}
         player={player}
         watermark={watermark}
-        picture={picture}
-        onFirstFrame={() => setPicture('light')}
         onClose={() => setFull(false)}
       />
     </>

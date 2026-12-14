@@ -1,47 +1,46 @@
+'use client';
+
+import { WATERMARK_MOVE_MS, nextWatermarkCorner, type WatermarkCorner } from '@ig-skool/shared';
 import * as React from 'react';
 
+/** Each corner, inside the video: 12px in, and the bottom ones above the browser's control bar
+ * and the captions burnt into the bottom tenth of the lesson video. */
+const PLACE: Record<WatermarkCorner, string> = {
+  topLeft: 'top-3 left-3',
+  topRight: 'top-3 right-3',
+  bottomLeft: 'bottom-[calc(max(10%,44px)+12px)] left-3',
+  bottomRight: 'bottom-[calc(max(10%,44px)+12px)] right-3',
+};
+
 /**
- * The viewer's name over the preview, by the same rule as the phone app: white letters blended
- * by "difference" take the opposite colour of the frame under them (black over white, white over
- * black, yellow over blue), and a 1px ink ring outside the letters keeps them readable over
- * mid-tones, where the opposite is close to the frame itself. The span's own text is transparent
- * and only sizes the box; it is not a stacking context, so the letters blend with the video.
+ * The viewer's name over the preview, as the phone app shows it: one plain line of small,
+ * regular, faint grey text in a corner, moving to another corner at random every 10 seconds.
  */
-export function PreviewWatermark({ text }: { text: string }) {
-  const id = `wm${React.useId().replace(/[^a-zA-Z0-9]/g, '')}`;
-  const glyphs = { x: 2, y: '50%', dominantBaseline: 'central' } as const;
+export function PreviewWatermark({
+  text,
+  random = Math.random,
+}: {
+  text: string;
+  random?: () => number;
+}) {
+  const [corner, setCorner] = React.useState<WatermarkCorner>(() =>
+    nextWatermarkCorner(null, random),
+  );
+  React.useEffect(() => {
+    const timer = setInterval(
+      () => setCorner((c) => nextWatermarkCorner(c, random)),
+      WATERMARK_MOVE_MS,
+    );
+    return () => clearInterval(timer);
+  }, [random]);
   return (
     <span
       aria-hidden
       data-testid="preview-watermark"
-      className="pointer-events-none absolute top-3 right-3 px-0.5 text-transparent select-none type-caption"
+      data-corner={corner}
+      className={`pointer-events-none absolute max-w-[calc(100%-24px)] truncate font-sans text-[11px] leading-[14px] font-normal text-watermark select-none ${PLACE[corner]}`}
     >
       {text}
-      <svg className="absolute inset-0 h-full w-full overflow-visible">
-        <defs>
-          {/* Luminance mask: the ring shows outside the letters only. */}
-          <mask id={id} maskUnits="userSpaceOnUse" x="-8" y="-8" width="2000" height="200">
-            <rect x="-8" y="-8" width="2000" height="200" fill="white" />
-            <text {...glyphs} fill="black">
-              {text}
-            </text>
-          </mask>
-        </defs>
-        <text
-          {...glyphs}
-          className="fill-none stroke-ink"
-          strokeWidth={2}
-          strokeLinejoin="round"
-          mask={`url(#${id})`}
-        >
-          {text}
-        </text>
-      </svg>
-      <svg className="absolute inset-0 h-full w-full overflow-visible mix-blend-difference">
-        <text {...glyphs} className="fill-on-ink">
-          {text}
-        </text>
-      </svg>
     </span>
   );
 }

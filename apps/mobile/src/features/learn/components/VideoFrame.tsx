@@ -76,7 +76,7 @@ export function VideoStill({ watermark, time, played = 0, onPlay }: VideoStillPr
       <View style={styles.center}>
         <PlayMark onPress={onPlay} />
       </View>
-      <Watermark text={watermark} step={0} moving={false} picture="dark" />
+      <Watermark text={watermark} corner="topLeft" moving={false} />
       {time ? (
         <View style={styles.bottom} pointerEvents="none">
           <Text variant="caption" tone="onInk" tabular>

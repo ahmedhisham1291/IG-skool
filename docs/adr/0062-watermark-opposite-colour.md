@@ -1,6 +1,6 @@
 # 0062 The username over the video takes the opposite colour of the picture
 
-- Status: accepted
+- Status: replaced by [0065](0065-watermark-faint-corners.md)
 - Date: 2026-12-14
 - Work item: W58
 

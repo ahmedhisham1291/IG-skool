@@ -1,26 +1,41 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { WATERMARK_MOVE_MS } from '@ig-skool/shared';
+import { act, cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { PreviewWatermark } from './preview-watermark';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 
 describe('PreviewWatermark', () => {
-  it('blends white letters by difference over an ink ring kept outside the letters', () => {
-    render(<PreviewWatermark text="omar.k" />);
-    const box = screen.getByTestId('preview-watermark');
-    expect(box.getAttribute('aria-hidden')).toBe('true');
-    expect(box.className).toContain('pointer-events-none');
-    expect(box.className).toContain('text-transparent');
-    const [ringSvg, blendSvg] = Array.from(box.querySelectorAll('svg'));
-    expect(blendSvg?.getAttribute('class')).toContain('mix-blend-difference');
-    expect(blendSvg?.querySelector('text')?.getAttribute('class')).toBe('fill-on-ink');
-    expect(blendSvg?.textContent).toBe('omar.k');
-    const mask = ringSvg?.querySelector('mask');
-    const ring = ringSvg?.querySelector(':scope > text');
-    expect(ring?.getAttribute('class')).toContain('stroke-ink');
-    expect(ring?.getAttribute('mask')).toBe(`url(#${mask?.getAttribute('id')})`);
-    expect(mask?.getAttribute('id')).toMatch(/^wm[a-zA-Z0-9]+$/);
+  it('is one plain line of small, regular, faint grey text, with no blend or outline', () => {
+    render(<PreviewWatermark text="omar.k" random={() => 0} />);
+    const mark = screen.getByTestId('preview-watermark');
+    expect(mark.textContent).toBe('omar.k');
+    expect(mark.children).toHaveLength(0);
+    expect(mark.getAttribute('aria-hidden')).toBe('true');
+    const classes = mark.className.split(' ');
+    for (const c of ['pointer-events-none', 'text-watermark', 'text-[11px]', 'font-normal']) {
+      expect(classes).toContain(c);
+    }
+    expect(mark.className).not.toMatch(/mix-blend|stroke|shadow|bg-/);
+  });
+
+  it('moves to another corner every 10 seconds', () => {
+    vi.useFakeTimers();
+    const draws = [0, 0.5, 0.9, 0.2];
+    let i = 0;
+    render(<PreviewWatermark text="omar.k" random={() => draws[i++ % draws.length] ?? 0} />);
+    const mark = screen.getByTestId('preview-watermark');
+    let previous = mark.dataset.corner;
+    expect(previous).toBe('topLeft');
+    for (let step = 0; step < 4; step += 1) {
+      act(() => vi.advanceTimersByTime(WATERMARK_MOVE_MS));
+      expect(mark.dataset.corner).not.toBe(previous);
+      previous = mark.dataset.corner;
+    }
   });
 });
