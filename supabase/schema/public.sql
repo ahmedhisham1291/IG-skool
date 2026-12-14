@@ -3875,6 +3875,26 @@ COMMENT ON TABLE "public"."consents" IS 'Guardian consent acceptances. create-ki
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."content_narration_sources" (
+    "lesson_key" "text" NOT NULL,
+    "url" "text" NOT NULL,
+    "narration_hash" "text" NOT NULL,
+    "edits" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "content_narration_sources_edits_check" CHECK ((("jsonb_typeof"("edits") = 'array'::"text") AND ("jsonb_array_length"("edits") <= 20))),
+    CONSTRAINT "content_narration_sources_key_format" CHECK ((("char_length"("lesson_key") <= 200) AND ("lesson_key" ~ '^year-(7|8|9|10|11|12)/[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$'::"text"))),
+    CONSTRAINT "content_narration_sources_narration_hash_check" CHECK (("narration_hash" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "content_narration_sources_url" CHECK ((("char_length"("url") <= 4000) AND ("url" ~ '^https://([a-z0-9-]+\.)*elevenlabsusercontent\.com/'::"text")))
+);
+
+
+ALTER TABLE "public"."content_narration_sources" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."content_narration_sources" IS 'Narration recordings waiting to be fetched by the Publish lessons run (W48); each row is deleted once its audio is in the narration bucket. Service role only.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."content_publish_tokens" (
     "token_hash" "text" NOT NULL,
     "expires_at" timestamp with time zone NOT NULL,
@@ -4321,6 +4341,11 @@ ALTER TABLE ONLY "public"."consent_texts"
 
 ALTER TABLE ONLY "public"."consents"
     ADD CONSTRAINT "consents_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."content_narration_sources"
+    ADD CONSTRAINT "content_narration_sources_pkey" PRIMARY KEY ("lesson_key");
 
 
 
@@ -5267,6 +5292,9 @@ CREATE POLICY "consents: parent and admin read" ON "public"."consents" FOR SELEC
 
 
 
+ALTER TABLE "public"."content_narration_sources" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."content_publish_tokens" ENABLE ROW LEVEL SECURITY;
 
 
@@ -5536,6 +5564,10 @@ CREATE POLICY "strong_session" ON "public"."consent_texts" AS RESTRICTIVE TO "au
 
 
 CREATE POLICY "strong_session" ON "public"."consents" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."content_narration_sources" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -6547,6 +6579,10 @@ GRANT SELECT ON TABLE "public"."consent_texts" TO "authenticated";
 
 GRANT ALL ON TABLE "public"."consents" TO "service_role";
 GRANT SELECT ON TABLE "public"."consents" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."content_narration_sources" TO "service_role";
 
 
 
