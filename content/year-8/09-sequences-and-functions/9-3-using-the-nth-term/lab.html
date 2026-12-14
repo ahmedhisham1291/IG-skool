@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Using the nth term lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 18px;
+        line-height: 24px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      .hit:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 660px;
+        color: var(--muted);
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn[aria-pressed='true'] {
+        border-color: var(--brass);
+        background: #fbf6ec;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin: 16px 0;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 8px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .stage-head {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        margin-bottom: 8px;
+      }
+      svg#stage {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      .grid {
+        stroke: var(--line);
+        stroke-width: 0.6;
+      }
+      .seg {
+        stroke: var(--ink);
+        stroke-width: 2.4;
+        stroke-linecap: round;
+      }
+      .ray {
+        stroke: var(--ink);
+        stroke-width: 2;
+        stroke-linecap: round;
+      }
+      .arc {
+        fill: none;
+        stroke: var(--sky-deep);
+        stroke-width: 2;
+        stroke-linecap: round;
+      }
+      .arc.miss {
+        stroke: var(--danger);
+        stroke-dasharray: 5 5;
+      }
+      .ghost {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 1;
+        stroke-dasharray: 3 4;
+      }
+      .result {
+        stroke: var(--brass-deep);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+      }
+      .why {
+        fill: #fbf6ec;
+        stroke: var(--brass);
+        stroke-width: 1.6;
+        stroke-dasharray: 6 4;
+      }
+      .mark {
+        fill: none;
+        stroke: var(--brass-deep);
+        stroke-width: 1.6;
+      }
+      .tick {
+        stroke: var(--brass-deep);
+        stroke-width: 1.6;
+      }
+      .pt {
+        fill: var(--ink);
+      }
+      .pt.made {
+        fill: var(--sky-deep);
+      }
+      .lbl {
+        font-family: 'Inter', sans-serif;
+        font-size: 15px;
+        font-style: italic;
+        fill: var(--ink);
+        paint-order: stroke;
+        stroke: #fff;
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+      .lbl.small {
+        font-size: 12px;
+        font-style: normal;
+        fill: var(--brass-deep);
+      }
+      .handle {
+        fill: #fff;
+        stroke: var(--ink);
+        stroke-width: 2.4;
+      }
+      .handle.free {
+        stroke: var(--brass-deep);
+      }
+      .hit {
+        fill: transparent;
+        cursor: grab;
+      }
+      .draw {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: draw 600ms ease-out forwards;
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .draw {
+          animation: none;
+          stroke-dashoffset: 0;
+          stroke-dasharray: none;
+        }
+      }
+      .stepbox {
+        margin-top: 12px;
+        display: grid;
+        gap: 10px;
+      }
+      .steptext {
+        min-height: 44px;
+        margin: 0;
+      }
+      .steptext b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .msg {
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin: 0;
+      }
+      .msg.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .msg.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .side {
+        display: grid;
+        gap: 16px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 8px;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 12px;
+      }
+      .metric .k {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 24px;
+        line-height: 30px;
+        font-weight: 500;
+      }
+      .metric .f {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 16px;
+      }
+      .slider {
+        display: grid;
+        gap: 2px;
+      }
+      .slider label {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 14px;
+      }
+      .slider output {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      input[type='range'] {
+        width: 100%;
+        min-height: 44px;
+        accent-color: var(--ink);
+        margin: 0;
+      }
+      .ask {
+        font-size: 16px;
+      }
+      .answer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .answer input {
+        min-height: 44px;
+        width: 120px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        font-family: var(--font);
+        font-size: 18px;
+        color: var(--ink);
+      }
+      .options {
+        display: grid;
+        gap: 8px;
+      }
+      .options .btn {
+        text-align: left;
+        font-family: var(--read);
+        font-weight: 400;
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .pill {
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .pill[aria-current='true'] {
+        border-color: var(--ink);
+        border-width: 2px;
+      }
+      .pill.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .counter {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref {
+        margin-top: 16px;
+      }
+      .ref ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .ref li {
+        margin-bottom: 6px;
+      }
+      .ref li b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .axis {
+        stroke: var(--muted);
+        stroke-width: 1.2;
+      }
+      .axnum {
+        font-family: 'Inter', sans-serif;
+        font-size: 10px;
+        fill: var(--muted);
+      }
+      .axname {
+        font-family: 'Inter', sans-serif;
+        font-size: 11px;
+        fill: var(--muted);
+      }
+      .trend {
+        stroke: var(--sky-deep);
+        stroke-width: 1.4;
+        stroke-dasharray: 5 4;
+        fill: none;
+      }
+      .curve {
+        stroke: var(--sky-deep);
+        stroke-width: 1.6;
+        fill: none;
+      }
+      .ghostpt {
+        fill: #fff;
+        stroke: var(--sky-deep);
+        stroke-width: 1.6;
+      }
+      .adj {
+        stroke: var(--brass-deep);
+        stroke-width: 2;
+      }
+      .target {
+        stroke: var(--brass-deep);
+        stroke-width: 1.6;
+        stroke-dasharray: 6 4;
+      }
+      .hot {
+        fill: none;
+        stroke: var(--brass);
+        stroke-width: 2.4;
+      }
+      .tile {
+        fill: #fff;
+        stroke: var(--ink);
+        stroke-width: 1.4;
+      }
+      .tile.border {
+        fill: #fbf6ec;
+        stroke: var(--brass-deep);
+      }
+      .modes {
+        margin-bottom: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Using the nth term</h1>
+      <p class="intro">
+        Each dot is one term: its position n across, its value up. Drag the white points to change
+        the first two terms, and watch the rule, the terms and the graph change together.
+      </p>
+      <div class="tabs" role="tablist" aria-label="Lab steps" id="tabs"></div>
+      <div class="layout">
+        <section class="card" aria-label="Graph of the sequence">
+          <div class="stage-head">
+            <span id="stageTitle"></span
+            ><span id="stageHelp">Drag a white point, or focus it and use the arrow keys</span>
+          </div>
+          <svg id="stage" viewBox="0 0 360 300" role="img" aria-label="Graph of the sequence">
+            <g id="gridLayer"></g>
+            <g id="drawLayer"></g>
+            <g id="handleLayer"></g>
+          </svg>
+          <p class="steptext" id="steptext" aria-live="polite" style="margin-top: 12px"></p>
+        </section>
+        <div class="side">
+          <section class="card" id="controls" aria-label="Controls"></section>
+          <section class="card" id="practice" aria-label="Practice" hidden></section>
+          <section class="card" aria-label="Measurements">
+            <h2>Measurements</h2>
+            <div class="metrics" id="metrics" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+      <section class="card ref" aria-label="Terms">
+        <h2>Terms</h2>
+        <ul>
+          <li>
+            <b>Position-to-term rule</b>: gets a term straight from its position n. Written with n
+            it is the nth term, such as 4n − 1.
+          </li>
+          <li>
+            <b>Any term</b>: put the position in place of n. 10th term of 4n − 1 = 4 × 10 − 1 = 39.
+          </li>
+          <li>
+            <b>Common difference d</b>: the amount a linear sequence goes up (or down) each time.
+            The dots lie on a straight line.
+          </li>
+          <li><b>nth term of a linear sequence</b>: d × n + (first term − d).</li>
+          <li><b>Is it a term?</b> Solve nth term = number. A whole-number n means yes.</li>
+          <li><b>Going down</b>: d is negative, such as 35 − 4n.</li>
+          <li><b>Patterns</b>: the nth term counts the shapes in pattern n.</li>
+          <li>
+            <b>Non-linear</b>: n², n² + 1, 2n². The differences change, so the dots lie on a curve.
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script>
+      (function () {
+        'use strict';
+        const VW = 360;
+        const VH = 300;
+        const NS = 'http://www.w3.org/2000/svg';
+        const $ = (id) => document.getElementById(id);
+        const svg = $('stage');
+        const L = 40;
+        const R = 345;
+        const TOP = 15;
+        const BOT = 268;
+        const NMAX = 8.5;
+
+        // ---------- numbers ----------
+        const neg = (v) => (v < 0 ? '−' + String(-v) : String(v));
+        const fmt = (v) => neg(Math.round(v * 100) / 100);
+        function rule(d, c) {
+          if (d === 0) return neg(c);
+          const dn = d === 1 ? 'n' : d === -1 ? '−n' : neg(d) + 'n';
+          if (d < 0 && c > 0) return `${c} − ${d === -1 ? 'n' : -d + 'n'}`;
+          if (c === 0) return dn;
+          return `${dn} ${c < 0 ? '−' : '+'} ${Math.abs(c)}`;
+        }
+        function sub(d, c, n) {
+          if (d < 0 && c > 0) return `${c} − ${-d} × ${n}`;
+          const m = `${neg(d)} × ${n}`;
+          if (c === 0) return m;
+          return `${m} ${c < 0 ? '−' : '+'} ${Math.abs(c)}`;
+        }
+        const SQ = {
+          sq: ['n²', (n) => n * n],
+          sq1: ['n² + 1', (n) => n * n + 1],
+          dsq: ['2n²', (n) => 2 * n * n],
+        };
+
+        // ---------- state ----------
+        const S = {
+          tab: 'rule',
+          a: 3,
+          d: 4,
+          n: 10,
+          T: 27,
+          mode: 'tiles',
+          k: 3,
+          prac: { i: 0, done: [false, false, false, false, false, false], pick: -1 },
+        };
+        const c = () => S.a - S.d;
+        const term = (n) => S.d * n + c();
+        const TABS = [
+          ['rule', '1 Position to term'],
+          ['find', '2 Find the nth term'],
+          ['test', '3 Is it a term?'],
+          ['more', '4 Patterns and squares'],
+          ['prac', '5 Practice'],
+        ];
+
+        // ---------- graph ----------
+        let range = [-10, 50, 10];
+        const X = (n) => +(L + (n / NMAX) * (R - L)).toFixed(1);
+        const Y = (v) => +(BOT - ((v - range[0]) / (range[1] - range[0])) * (BOT - TOP)).toFixed(1);
+        const inside = (v) => v >= range[0] && v <= range[1];
+        function grid() {
+          let g = '';
+          for (let v = range[0]; v <= range[1]; v += range[2]) {
+            g += `<line class="grid" x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}"/>`;
+            g += `<text class="axnum" x="${L - 5}" y="${Y(v)}" text-anchor="end" dominant-baseline="central">${neg(v)}</text>`;
+          }
+          for (let n = 1; n <= 8; n += 1) {
+            g += `<line class="grid" x1="${X(n)}" y1="${TOP}" x2="${X(n)}" y2="${BOT}"/>`;
+            g += `<text class="axnum" x="${X(n)}" y="${BOT + 12}" text-anchor="middle">${n}</text>`;
+          }
+          const y0 = inside(0) ? Y(0) : BOT;
+          g += `<line class="axis" x1="${L}" y1="${y0}" x2="${R}" y2="${y0}"/>`;
+          g += `<line class="axis" x1="${L}" y1="${TOP}" x2="${L}" y2="${BOT}"/>`;
+          g += `<text class="axname" x="${R}" y="${BOT + 26}" text-anchor="end">Position n</text>`;
+          g += `<text class="axname" x="${L + 6}" y="${TOP + 4}" dominant-baseline="hanging">Term</text>`;
+          $('gridLayer').innerHTML = g;
+        }
+        const dot = (n, v, cls = 'pt', r = 4) =>
+          inside(v) ? `<circle class="${cls}" cx="${X(n)}" cy="${Y(v)}" r="${r}"/>` : '';
+        // The straight line through every term, clipped to the grid.
+        function trend(f) {
+          const pts = [];
+          for (let i = 0; i <= 80; i += 1) {
+            const n = 0.5 + (i / 80) * 7.9;
+            const v = f(n);
+            if (inside(v)) pts.push(`${X(n)},${Y(v)}`);
+          }
+          return pts.length > 1
+            ? `<polyline class="${S.tab === 'more' ? 'curve' : 'trend'}" points="${pts.join(' ')}"/>`
+            : '';
+        }
+        const lbl = (x, y, t, anchor = 'middle') =>
+          `<text class="lbl small" x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="central">${t}</text>`;
+
+        // ---------- views ----------
+        function viewLinear(tab, ch) {
+          range = [-10, 50, 10];
+          grid();
+          const out = [trend(term)];
+          const d = S.d;
+          const cc = c();
+          if (tab === 'find') {
+            for (let n = 1; n <= 8; n += 1) {
+              const g = d * n;
+              if (inside(g) && inside(term(n)) && cc !== 0)
+                out.push(
+                  `<line class="adj" x1="${X(n)}" y1="${Y(g)}" x2="${X(n)}" y2="${Y(term(n))}"/>`,
+                );
+              out.push(dot(n, g, 'ghostpt', 3.5));
+            }
+            if (
+              inside(d * 3) &&
+              inside(term(3)) &&
+              cc !== 0 &&
+              !(ch && ch.hide && ch.hide.includes('Adjustment'))
+            )
+              out.push(
+                lbl(X(3) + 8, (Y(d * 3) + Y(term(3))) / 2, (cc > 0 ? '+' : '') + neg(cc), 'start'),
+              );
+          }
+          if (tab === 'test' && inside(S.T)) {
+            out.push(`<line class="target" x1="${L}" y1="${Y(S.T)}" x2="${R}" y2="${Y(S.T)}"/>`);
+            if (d !== 0) {
+              const n = (S.T - cc) / d;
+              if (n >= 0.5 && n <= 8.4)
+                out.push(
+                  `<line class="target" x1="${X(n)}" y1="${Y(S.T)}" x2="${X(n)}" y2="${BOT}"/>`,
+                  `<circle class="hot" cx="${X(n)}" cy="${Y(S.T)}" r="7"/>`,
+                );
+            }
+          }
+          for (let n = 1; n <= 8; n += 1) out.push(dot(n, term(n)));
+          if (tab === 'rule' && S.n <= 8 && inside(term(S.n)))
+            out.push(`<circle class="hot" cx="${X(S.n)}" cy="${Y(term(S.n))}" r="8"/>`);
+          return out.join('');
+        }
+        function viewSquares() {
+          range = [0, 80, 10];
+          grid();
+          const f = SQ[S.mode][1];
+          const out = [trend(f)];
+          for (let n = 1; n <= 6; n += 1) {
+            out.push(dot(n, f(n)));
+            if (inside(f(n)) && S.tab !== 'prac')
+              out.push(lbl(X(n) - 8, Y(f(n)) - 10, String(f(n)), 'end'));
+          }
+          return out.join('');
+        }
+        function viewTiles() {
+          $('gridLayer').innerHTML = '';
+          const k = S.k;
+          const u = Math.min(30, Math.floor(320 / (k + 2)));
+          const left = (VW - (k + 2) * u) / 2;
+          const top = (VH - 3 * u) / 2;
+          let out = '';
+          let border = 0;
+          for (let r = 0; r < 3; r += 1)
+            for (let col = 0; col < k + 2; col += 1) {
+              const white = r === 1 && col >= 1 && col <= k;
+              if (!white) border += 1;
+              out += `<rect class="tile${white ? '' : ' border'}" x="${left + col * u}" y="${top + r * u}" width="${u}" height="${u}"/>`;
+            }
+          out += lbl(VW / 2, top - 18, `Pattern ${k}: ${k} white, ${border} border tiles`);
+          S.border = border;
+          return out;
+        }
+
+        // ---------- measurements ----------
+        function metricsFor(tab) {
+          const d = S.d;
+          const cc = c();
+          const first = [1, 2, 3, 4, 5].map((n) => neg(term(n))).join(', ');
+          if (tab === 'rule')
+            return [
+              ['Sequence', first + ', …', 'terms 1 to 5'],
+              ['Difference d', neg(d), `term 2 − term 1 = ${neg(term(2))} − ${neg(term(1))}`],
+              ['nth term', rule(d, cc), 'the position-to-term rule'],
+              [`Term ${S.n}`, neg(term(S.n)), `${sub(d, cc, S.n)}`],
+            ];
+          if (tab === 'find')
+            return [
+              ['Difference d', neg(d), 'so compare with ' + rule(d, 0)],
+              [rule(d, 0), [1, 2, 3, 4].map((n) => neg(d * n)).join(', '), 'the hollow dots'],
+              [
+                'Adjustment',
+                neg(cc),
+                `first term − d = ${neg(S.a)} − ${d < 0 ? '(' + neg(d) + ')' : d}`,
+              ],
+              ['nth term', rule(d, cc), 'd × n + adjustment'],
+            ];
+          if (tab === 'test') {
+            const list = [['Solve', `${rule(d, cc)} = ${neg(S.T)}`, 'nth term = the number']];
+            if (d === 0) {
+              list.push([
+                'Is ' + neg(S.T) + ' a term?',
+                S.T === cc ? 'Yes' : 'No',
+                'every term is ' + neg(cc),
+              ]);
+              return list;
+            }
+            const n = (S.T - cc) / d;
+            const whole = Number.isInteger(n) && n >= 1;
+            list.push(
+              [
+                'n',
+                fmt(n),
+                `(${neg(S.T)} ${cc < 0 ? '+' : '−'} ${Math.abs(cc)}) ÷ ${d < 0 ? '(' + neg(d) + ')' : d}`,
+              ],
+              [
+                'Is ' + neg(S.T) + ' a term?',
+                whole ? `Yes, term ${n}` : 'No',
+                whole
+                  ? 'n is a whole number'
+                  : n < 1
+                    ? 'n is less than 1'
+                    : 'n is not a whole number',
+              ],
+            );
+            return list;
+          }
+          if (S.mode === 'tiles')
+            return [
+              ['White tiles', String(S.k), 'pattern number n'],
+              ['Border tiles', String(S.border), `2n + 6 = 2 × ${S.k} + 6`],
+              ['Sequence', '8, 10, 12, 14, …', 'difference 2'],
+            ];
+          const [name, f] = SQ[S.mode];
+          const t = [1, 2, 3, 4, 5].map(f);
+          const d1 = t.slice(1).map((v, i) => v - t[i]);
+          return [
+            ['nth term', name, 'not linear'],
+            ['Terms', t.join(', ') + ', …', 'n = 1 to 5'],
+            ['Differences', d1.join(', '), 'they change: a curve, not a line'],
+            [
+              'Differences of those',
+              d1
+                .slice(1)
+                .map((v, i) => v - d1[i])
+                .join(', '),
+              'the same each time',
+            ],
+          ];
+        }
+
+        // ---------- practice ----------
+        const CH = [
+          {
+            tab: 'rule',
+            setup: () => Object.assign(S, { a: 3, d: 4, n: 1 }),
+            hide: ['Term 1'],
+            ask: 'The nth term is 4n − 1. What is the 10th term?',
+            answer: 39,
+            wrong: {
+              40: 'That is 4 × 10. Now subtract 1.',
+              7: 'That is the 2nd term. Put n = 10.',
+            },
+            ok: 'Correct: 4 × 10 − 1 = 39.',
+            hint: 'Put 10 in place of n: 4 × 10 − 1.',
+          },
+          {
+            tab: 'rule',
+            drag: true,
+            setup: () => Object.assign(S, { a: 1, d: 1, n: 1 }),
+            hide: ['Sequence'],
+            ask: 'Drag the two white points so that the sequence is 5, 8, 11, … Then press Check.',
+            check: () => S.a === 5 && S.d === 3,
+            ok: () => 'Yes: first term 5, difference 3. The nth term is 3n + 2.',
+            bad: () =>
+              `Not yet: your sequence starts ${neg(term(1))}, ${neg(term(2))}, ${neg(term(3))}.`,
+            hint: 'Term 1 is 5, so drag the first point to 5. Term 2 is 8.',
+          },
+          {
+            tab: 'find',
+            setup: () => Object.assign(S, { a: 2, d: 7 }),
+            hide: ['Adjustment', 'nth term'],
+            ask: 'The sequence 2, 9, 16, 23, … has nth term 7n + c. What is c?',
+            answer: -5,
+            wrong: {
+              2: '2 is the first term. The adjustment is the first term minus the difference.',
+              5: 'Check the sign: 2 − 7 is below zero.',
+            },
+            ok: 'Correct: c = 2 − 7 = −5, so the nth term is 7n − 5.',
+            hint: 'Compare with 7n: 7, 14, 21, 28. How far is each term from 7n?',
+          },
+          {
+            tab: 'test',
+            setup: () => Object.assign(S, { a: 5, d: 3, T: 50 }),
+            hide: ['n', 'Is 50 a term?'],
+            ask: 'Is 50 a term of the sequence with nth term 3n + 2?',
+            options: [
+              'No: 50 is not in the 3 times table',
+              'Yes: 3n + 2 = 50 gives n = 16',
+              'Yes: it is the 17th term',
+            ],
+            correct: 1,
+            ok: 'Correct: 3n = 48, so n = 16, a whole number. 50 is the 16th term.',
+            hint: 'Solve 3n + 2 = 50. Take 2 away first, then divide by 3.',
+          },
+          {
+            tab: 'rule',
+            drag: true,
+            setup: () => Object.assign(S, { a: 10, d: 2, n: 1 }),
+            hide: ['nth term', 'Sequence'],
+            ask: 'Drag the two white points to show the sequence with nth term 20 − 3n. Then press Check.',
+            check: () => S.a === 17 && S.d === -3,
+            ok: () => 'Yes: 20 − 3n gives 17, 14, 11, … It goes down by 3.',
+            bad: () =>
+              `Not yet: your sequence starts ${neg(term(1))}, ${neg(term(2))}. Work out 20 − 3 × 1 and 20 − 3 × 2.`,
+            hint: 'Term 1 is 20 − 3 = 17 and term 2 is 20 − 6 = 14.',
+          },
+          {
+            tab: 'more',
+            setup: () => Object.assign(S, { mode: 'dsq' }),
+            hide: ['Terms'],
+            ask: 'The nth term is 2n². What is the 4th term?',
+            answer: 32,
+            wrong: {
+              64: 'That is (2 × 4)². Square 4 first, then double.',
+              16: 'That is 4². Now double it.',
+              8: 'That is 2 × 4. Square 4 first.',
+            },
+            ok: 'Correct: 4² = 16 and 2 × 16 = 32.',
+            hint: 'Square the position first, then multiply by 2.',
+          },
+        ];
+
+        // ---------- rendering ----------
+        const HELP = {
+          rule: 'Each dot is a term. The rule d × n + c gives the term at any position, even one past the graph: move the slider to choose a position.',
+          find: 'The hollow dots are d × n, a times table. The brass gaps are all the same: that gap is the adjustment, first term − d.',
+          test: 'The dashed line is the number. Where it meets the line of the sequence gives n. A whole n means the number is a term.',
+          more: 'In a pattern, the nth term counts the shapes in pattern n. The square sequences curve: their differences change.',
+        };
+        const modeOf = () => (S.tab === 'prac' ? CH[S.prac.i].tab : S.tab);
+        function render() {
+          const m = modeOf();
+          const prac = S.tab === 'prac';
+          const ch = prac ? CH[S.prac.i] : null;
+          $('drawLayer').innerHTML =
+            m === 'more' ? (S.mode === 'tiles' ? viewTiles() : viewSquares()) : viewLinear(m, ch);
+          placeHandles();
+          let list = metricsFor(m);
+          if (ch && ch.hide) list = list.filter((x) => !ch.hide.includes(x[0]));
+          $('metrics').innerHTML = list
+            .map(
+              ([k, v, f]) =>
+                `<div class="metric"><div class="k">${k}</div><div class="v">${v}</div><div class="f">${f}</div></div>`,
+            )
+            .join('');
+          $('stageTitle').textContent = prac
+            ? `Challenge ${S.prac.i + 1} of 6`
+            : TABS.find((t) => t[0] === S.tab)[1].slice(2);
+          $('steptext').textContent = prac ? '' : HELP[m];
+          $('steptext').hidden = prac;
+          $('stageHelp').hidden = handles().length === 0;
+          syncControls();
+        }
+
+        // ---------- handles ----------
+        function handles() {
+          const m = modeOf();
+          if (m === 'more') return [];
+          if (S.tab === 'prac' && !CH[S.prac.i].drag) return [];
+          return [
+            ['a', 1, 'Term 1'],
+            ['b', 2, 'Term 2'],
+          ];
+        }
+        const valueOf = (key) => (key === 'a' ? S.a : S.a + S.d);
+        function placeHandles() {
+          const layer = $('handleLayer');
+          const hs = handles();
+          if (layer.dataset.sig !== hs.map((h) => h[0]).join() + S.tab) {
+            layer.innerHTML = '';
+            for (const [key, , name] of hs) {
+              const g = document.createElementNS(NS, 'g');
+              const ring = document.createElementNS(NS, 'circle');
+              ring.setAttribute('class', 'handle' + (S.tab === 'prac' ? ' free' : ''));
+              ring.setAttribute('r', '7');
+              const hit = document.createElementNS(NS, 'circle');
+              hit.setAttribute('class', 'hit');
+              hit.setAttribute('tabindex', '0');
+              hit.setAttribute('role', 'button');
+              hit.setAttribute('aria-label', name + ': drag up or down, or use the arrow keys');
+              hit.dataset.key = key;
+              hit.addEventListener('keydown', onKey);
+              g.append(ring, hit);
+              layer.append(g);
+            }
+            layer.dataset.sig = hs.map((h) => h[0]).join() + S.tab;
+          }
+          const w = svg.getBoundingClientRect().width || VW;
+          const r = Math.max(16, (24 * VW) / w).toFixed(1);
+          for (const hit of layer.querySelectorAll('.hit')) {
+            const n = hit.dataset.key === 'a' ? 1 : 2;
+            for (const el of hit.parentNode.children) {
+              el.setAttribute('cx', X(n));
+              el.setAttribute('cy', Y(valueOf(hit.dataset.key)));
+            }
+            hit.setAttribute('r', r);
+          }
+        }
+        function setValue(key, v) {
+          const q = Math.max(range[0], Math.min(range[1], Math.round(v)));
+          if (key === 'a') {
+            const second = S.a + S.d;
+            S.a = q;
+            S.d = second - q;
+          } else S.d = q - S.a;
+          clearFeedback();
+          render();
+        }
+        let drag = null;
+        svg.addEventListener('pointerdown', (e) => {
+          const rect = svg.getBoundingClientRect();
+          const px = ((e.clientX - rect.left) / rect.width) * VW;
+          const py = ((e.clientY - rect.top) / rect.height) * VH;
+          let best = null;
+          for (const hit of $('handleLayer').querySelectorAll('.hit')) {
+            const dd = Math.hypot(
+              Number(hit.getAttribute('cx')) - px,
+              Number(hit.getAttribute('cy')) - py,
+            );
+            if (dd < Number(hit.getAttribute('r')) * 1.1 && (!best || dd < best.dd))
+              best = { dd, hit };
+          }
+          if (!best) return;
+          e.preventDefault();
+          drag = best.hit.dataset.key;
+          svg.setPointerCapture(e.pointerId);
+        });
+        svg.addEventListener('pointermove', (e) => {
+          if (!drag) return;
+          const rect = svg.getBoundingClientRect();
+          const py = ((e.clientY - rect.top) / rect.height) * VH;
+          const v = range[0] + ((BOT - py) / (BOT - TOP)) * (range[1] - range[0]);
+          if (Math.round(v) !== valueOf(drag)) setValue(drag, v);
+        });
+        const stop = () => (drag = null);
+        svg.addEventListener('pointerup', stop);
+        svg.addEventListener('pointercancel', stop);
+        function onKey(e) {
+          const step = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          const key = e.currentTarget.dataset.key;
+          setValue(key, valueOf(key) + step);
+          const again = $('handleLayer').querySelector(`[data-key="${key}"]`);
+          if (again) again.focus();
+        }
+
+        // ---------- controls ----------
+        function slider(id, name, min, max, value) {
+          return `<div class="slider"><label for="${id}"><span>${name}</span><output id="${id}-out">${neg(value)}</output></label><input id="${id}" type="range" min="${min}" max="${max}" step="1" value="${value}" aria-label="${name}"/></div>`;
+        }
+        function controls() {
+          const box = $('controls');
+          const m = modeOf();
+          const prac = S.tab === 'prac';
+          let h = '';
+          if (m === 'rule' && !prac)
+            h = '<h2>Choose a position</h2>' + slider('s-n', 'Position n', 1, 50, S.n);
+          if (m === 'test' && !prac)
+            h = '<h2>Choose a number</h2>' + slider('s-T', 'The number', -10, 50, S.T);
+          if (m === 'more' && !prac) {
+            h =
+              '<h2>Pattern or rule</h2><div class="row modes" role="group" aria-label="What to show">';
+            for (const [id, name] of [
+              ['tiles', 'Tile pattern'],
+              ['sq', 'n²'],
+              ['sq1', 'n² + 1'],
+              ['dsq', '2n²'],
+            ])
+              h += `<button class="btn" type="button" data-mode="${id}" aria-pressed="${S.mode === id}">${name}</button>`;
+            h += '</div>';
+            if (S.mode === 'tiles') h += slider('s-k', 'Pattern number n', 1, 8, S.k);
+          }
+          box.hidden = !h;
+          box.innerHTML = h;
+          const bind = (id, key) => {
+            const inp = $(id);
+            if (inp)
+              inp.addEventListener('input', () => {
+                S[key] = Number(inp.value);
+                render();
+              });
+          };
+          bind('s-n', 'n');
+          bind('s-T', 'T');
+          bind('s-k', 'k');
+          for (const b of box.querySelectorAll('[data-mode]'))
+            b.addEventListener('click', () => {
+              S.mode = b.dataset.mode;
+              controls();
+              render();
+            });
+        }
+        function syncControls() {
+          for (const [id, key] of [
+            ['s-n', 'n'],
+            ['s-T', 'T'],
+            ['s-k', 'k'],
+          ]) {
+            const inp = $(id);
+            if (!inp) continue;
+            inp.value = String(S[key]);
+            $(id + '-out').textContent = neg(S[key]);
+          }
+        }
+
+        // ---------- practice panel ----------
+        function practice() {
+          const box = $('practice');
+          box.hidden = S.tab !== 'prac';
+          if (box.hidden) return;
+          const ch = CH[S.prac.i];
+          const done = S.prac.done.filter(Boolean).length;
+          let h = `<div class="stage-head"><h2 style="margin:0">Practice</h2><span class="counter" id="counter">${done} of 6 done</span></div>`;
+          h += '<div class="pills" role="group" aria-label="Challenges">';
+          CH.forEach((_, i) => {
+            h += `<button class="pill${S.prac.done[i] ? ' done' : ''}" type="button" data-ch="${i}" aria-label="Challenge ${i + 1}${S.prac.done[i] ? ', done' : ''}" aria-current="${i === S.prac.i}">${i + 1}</button>`;
+          });
+          h += `</div><p class="ask" style="margin-top:12px">${ch.ask}</p>`;
+          if (ch.answer !== undefined)
+            h += `<div class="answer"><label for="ans">Answer</label><input id="ans" type="text" inputmode="text" autocomplete="off" aria-label="Your answer"/></div>`;
+          if (ch.options)
+            h += `<div class="options" role="group" aria-label="Choices">${ch.options
+              .map(
+                (o, i) =>
+                  `<button class="btn" type="button" data-opt="${i}" aria-pressed="false">${o}</button>`,
+              )
+              .join('')}</div>`;
+          h += `<div class="row" style="margin-top:12px"><button class="btn primary" type="button" id="check">Check</button><button class="btn" type="button" id="hint">Hint</button><button class="btn" type="button" id="nextch">Next</button></div>`;
+          h += `<p class="msg" id="feedback" aria-live="polite" style="margin-top:12px" hidden></p>`;
+          h += `<p class="msg" id="hinttext" style="margin-top:8px;color:var(--muted)" hidden>${ch.hint}</p>`;
+          box.innerHTML = h;
+          box
+            .querySelectorAll('[data-ch]')
+            .forEach((b) => b.addEventListener('click', () => openChallenge(Number(b.dataset.ch))));
+          box.querySelectorAll('[data-opt]').forEach((b) =>
+            b.addEventListener('click', () => {
+              S.prac.pick = Number(b.dataset.opt);
+              box
+                .querySelectorAll('[data-opt]')
+                .forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+            }),
+          );
+          $('check').addEventListener('click', check);
+          $('hint').addEventListener('click', () => ($('hinttext').hidden = false));
+          $('nextch').addEventListener('click', () => openChallenge((S.prac.i + 1) % CH.length));
+          const ans = $('ans');
+          if (ans) ans.addEventListener('keydown', (e) => e.key === 'Enter' && check());
+        }
+        function clearFeedback() {
+          const fb = $('feedback');
+          if (fb && S.tab === 'prac') fb.hidden = true;
+        }
+        function feedback(good, text) {
+          const fb = $('feedback');
+          fb.hidden = false;
+          fb.className = 'msg ' + (good ? 'good' : 'bad');
+          fb.textContent = text;
+        }
+        function readNumber(s) {
+          const t = s.replace(/[−–]/g, '-').replace(/\s+/g, '');
+          return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : null;
+        }
+        function check() {
+          const ch = CH[S.prac.i];
+          let good = false;
+          let text = '';
+          if (ch.answer !== undefined) {
+            const v = readNumber($('ans').value);
+            if (v === null) {
+              feedback(false, 'Type a whole number, for example 12 or −3.');
+              return;
+            }
+            good = v === ch.answer;
+            text = good ? ch.ok : ch.wrong[v] || 'Not yet. ' + ch.hint;
+          } else if (ch.options) {
+            if (S.prac.pick < 0) {
+              feedback(false, 'Choose one of the answers first.');
+              return;
+            }
+            good = S.prac.pick === ch.correct;
+            text = good ? ch.ok : 'Not yet. ' + ch.hint;
+          } else {
+            good = ch.check();
+            text = good ? ch.ok() : ch.bad();
+          }
+          if (good && !S.prac.done[S.prac.i]) {
+            S.prac.done[S.prac.i] = true;
+            const done = S.prac.done.filter(Boolean).length;
+            $('counter').textContent = `${done} of 6 done`;
+            const pill = $('practice').querySelector(`[data-ch="${S.prac.i}"]`);
+            pill.classList.add('done');
+            pill.setAttribute('aria-label', `Challenge ${S.prac.i + 1}, done`);
+            if (window.ReactNativeWebView)
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done, total: 6 }),
+              );
+          }
+          feedback(good, text);
+        }
+        function openChallenge(i) {
+          S.prac.i = i;
+          S.prac.pick = -1;
+          CH[i].setup();
+          controls();
+          practice();
+          render();
+        }
+        function openTab(id) {
+          S.tab = id;
+          for (const t of $('tabs').children)
+            t.setAttribute('aria-selected', String(t.dataset.tab === id));
+          if (id === 'prac') {
+            openChallenge(S.prac.i);
+            return;
+          }
+          if (id !== 'more') Object.assign(S, id === 'find' ? { a: 12, d: 3 } : { a: 3, d: 4 });
+          controls();
+          practice();
+          render();
+        }
+
+        // ---------- set up ----------
+        $('tabs').innerHTML = TABS.map(
+          ([id, name]) =>
+            `<button class="tab" role="tab" type="button" data-tab="${id}" aria-selected="false">${name}</button>`,
+        ).join('');
+        for (const t of $('tabs').children)
+          t.addEventListener('click', () => openTab(t.dataset.tab));
+        window.addEventListener('resize', placeHandles);
+        openTab('rule');
+      })();
+    </script>
+  </body>
+</html>
