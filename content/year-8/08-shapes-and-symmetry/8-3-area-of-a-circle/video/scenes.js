@@ -82,8 +82,8 @@ lessonVideo([
     s.line(620, 540, 790, 370, { color: 'brassDeep', width: 5 }).draw(rad, 0.5);
     s.text('r', { x: 680, y: 420, size: 44, color: 'brassDeep', font: 'jost' }).show(rad + 0.4);
     const dia = s.said('The diameter goes');
-    s.line(380, 620, 860, 620, { color: 'skyDeep', width: 5 }).show(dia, 0.2);
-    s.text('d', { x: 620, y: 670, size: 44, color: 'skyDeep', font: 'jost' }).show(dia + 0.3);
+    s.line(380, 540, 860, 540, { color: 'skyDeep', width: 5 }).show(dia, 0.2);
+    s.text('d', { x: 470, y: 595, size: 44, color: 'skyDeep', font: 'jost' }).show(dia + 0.3);
     s.math('d = 2r', { x: 1320, y: 300, size: 60 }).show(s.said('two radii'));
     s.circle(620, 540, 256, { color: 'brass', width: 5 }).draw(s.said('The circumference is'), 1.2);
     s.math('C = \\pi d', { x: 1320, y: 420, size: 64 }).show(s.said('It is pi times'));

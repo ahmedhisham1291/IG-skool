@@ -358,6 +358,22 @@ Diagrams:
 | Alt text | 1 to 200 characters describing the whole picture for someone who cannot see it, numbers in words where it helps ("3 to the 4 is 81") | `diagrams.mjs --check` (length), by eye (meaning) |
 | Count | up to 30 pictures in the notes (the four lessons: 4 or 5) | `diagrams.mjs --check` |
 
+**Every drawing is mathematically true** (the owner's rule, after a diameter in lesson 8.3 was
+drawn 80 px below the centre). This holds for diagrams, video scenes and labs alike. A picture that
+looks nearly right teaches the wrong thing.
+
+- A diameter goes through the centre, its two ends on the circle. A radius starts at the centre
+  and ends on the circle. A chord, tangent, sector or arc meets the circle exactly where it should.
+- Lengths, angles and positions follow their labels: a side labelled twice another is drawn
+  twice as long, a right-angle mark sits on a true 90°, parallel lines are parallel, equal sides
+  look equal, and a shape named "square" or "regular" is one. Where a picture is "not to scale",
+  say so on it.
+- Compute coordinates from the geometry (centre, radius, angle) rather than placing them by hand,
+  and check them: for every circle element, test with a few lines of code that each end is at the
+  right distance from the centre (within 1 px) and that a diameter's midpoint is the centre.
+- On each still and lab screenshot, look at every line, point and label against the maths, not
+  only at the layout. Name this check in the report.
+
 ## 8. Labs
 
 One `lab.html` per lesson: a single self-contained page bundled into both apps. It runs in a
@@ -798,6 +814,8 @@ Notes and diagrams
 [ ] Notes: Getting started, Key words, The idea, Worked examples, Common mistakes,
     Check yourself, Summary
 [ ] SVG source and generated PNG for each diagram; alt text describes the whole picture
+[ ] Every drawing (diagrams, video, lab) mathematically true and checked: diameters
+    through the centre, ends on the circle, lengths and angles as labelled
 
 Lab
 [ ] One lab.html, under 300 KB, no network, tokens, Jost and Inter by name
