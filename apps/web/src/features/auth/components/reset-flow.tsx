@@ -6,6 +6,7 @@ import { useCallback, useState } from 'react';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
+import { Notice } from '@/ui/notice';
 import { fail, type AuthFailure, type AuthResult } from '../model/failures';
 import type { ResetCodeInput } from '../model/schemas';
 import { AuthHeading } from './auth-frame';
@@ -23,6 +24,8 @@ export type ResetStep = { step: 'email' } | { step: 'code'; email: string };
 
 interface ResetFlowProps {
   actions: ResetActions;
+  /** False while Supabase is not set up on this server. */
+  configured: boolean;
   siteKey: string | null;
   signInHref: string;
   /** For the gallery: start at a given step, or after a failed try. */
@@ -31,7 +34,14 @@ interface ResetFlowProps {
 }
 
 /** "Forgot password?": the address, then the 6-digit code from the email. */
-function ResetFlow({ actions, siteKey, signInHref, initial, initialFailure }: ResetFlowProps) {
+function ResetFlow({
+  actions,
+  configured,
+  siteKey,
+  signInHref,
+  initial,
+  initialFailure,
+}: ResetFlowProps) {
   const t = strings.auth.reset;
   const [state, setState] = useState<ResetStep>(initial ?? { step: 'email' });
   const [email, setEmail] = useState(state.step === 'code' ? state.email : '');
@@ -52,6 +62,11 @@ function ResetFlow({ actions, siteKey, signInHref, initial, initialFailure }: Re
     return (
       <div className="flex flex-col">
         <AuthHeading title={t.title} body={t.body} />
+        {configured ? null : (
+          <Notice tone="error" className="mb-6">
+            {strings.auth.failures.not_configured}
+          </Notice>
+        )}
         <ResetRequestForm
           action={actions.request}
           siteKey={siteKey}

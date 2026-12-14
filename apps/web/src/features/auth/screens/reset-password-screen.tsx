@@ -1,6 +1,4 @@
 import { ROUTES } from '@/lib/access';
-import { strings } from '@/strings';
-import { Notice } from '@/ui/notice';
 import { AuthFrame } from '../components/auth-frame';
 import { ResetFlow, type ResetActions, type ResetStep } from '../components/reset-flow';
 import type { AuthFailure } from '../model/failures';
@@ -25,12 +23,8 @@ function ResetPasswordScreen({
 }: ResetPasswordScreenProps) {
   return (
     <AuthFrame>
-      {configured ? null : (
-        <Notice tone="error" className="mb-6">
-          {strings.auth.failures.not_configured}
-        </Notice>
-      )}
       <ResetFlow
+        configured={configured}
         actions={actions}
         siteKey={turnstileSiteKey ?? null}
         signInHref={ROUTES.signIn}
