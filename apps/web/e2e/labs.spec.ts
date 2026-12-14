@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(12);
+  expect(LAB_SLUGS).toHaveLength(13);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -605,6 +605,35 @@ test('inequalities lab: signs, integers, solving, reverse and practice', async (
   await expect(page.locator('#feedback')).toHaveText('Correct: x < −3.');
   await expect(page.locator('#deck .count')).toHaveText('1 of 6 done');
   expect(await smallTargets(page)).toEqual([]);
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('multiplying decimals lab: area model, drag, related products and practice', async ({
+  page,
+}) => {
+  const lab = await openLab(page, 'y8-4-2-multiplying-decimals');
+  await page.getByRole('button', { name: 'Increase width' }).click();
+  await expect(page.locator('#sum')).toHaveText('2 + 0.5 + 0.6 + 0.15 = 3.25');
+  await touchDrag(page, '#board', 0.5, 0.9);
+  await expect(page.locator('#metrics')).toContainText('Height b1.5');
+  await expect(page.locator('#metrics')).toContainText('Width a2.8');
+
+  await page.getByRole('tab', { name: /Related/ }).click();
+  await page.getByRole('button', { name: 'Multiply the first number by 10' }).click();
+  await expect(page.locator('#relEq')).toHaveText('23 × 4.7 = 108.1');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.getByRole('button', { name: 'Challenge 5' }).click();
+  for (const [answer, reply] of [
+    ['10.81', 'The digits are right. Check the number of decimal places.'],
+    ['1.081', 'Correct: 2 + 1 = 3 decimal places, so 1.081.'],
+  ] as const) {
+    await page.fill('#ans', answer);
+    await page.click('#check');
+    await expect(page.locator('#feedback')).toHaveText(reply);
+  }
+  await expect(page.locator('#count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });

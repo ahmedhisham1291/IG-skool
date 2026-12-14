@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Multiplying decimals lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --tile: #e8f1fa;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button,
+      input {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 660px;
+        color: var(--muted);
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin: 16px 0;
+      }
+      .tab {
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      @media (min-width: 800px) {
+        .work {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 12px;
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      .stage-head b {
+        font-family: var(--font);
+        font-weight: 500;
+        font-size: 16px;
+      }
+      .stage-head span {
+        color: var(--muted);
+      }
+      #board {
+        display: block;
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .hint-line {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .steppers {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 4px;
+        min-width: 0;
+      }
+      .stepper span {
+        font-size: 14px;
+        text-align: center;
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper .btn {
+        padding: 6px 10px;
+        border-color: transparent;
+        background: var(--paper);
+      }
+      .explain {
+        color: var(--ink);
+      }
+      .equation {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 30px;
+        margin: 8px 0 12px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      @media (min-width: 800px) {
+        .metrics {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .metric .label {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .value {
+        font-family: var(--font);
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      .metric .formula {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--sky-deep);
+      }
+      .picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .picker .btn {
+        padding: 6px 0;
+        width: 44px;
+      }
+      .picker .btn[aria-current='true'] {
+        border-color: var(--ink);
+      }
+      .picker .btn.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .count {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .prompt {
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .answer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 8px 0 12px;
+      }
+      .answer label {
+        font-size: 14px;
+        color: var(--muted);
+        width: 100%;
+      }
+      .answer input {
+        min-height: 44px;
+        width: 160px;
+        max-width: 100%;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        font-size: 18px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        min-height: 22px;
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .hint {
+        margin: 12px 0 0;
+        color: var(--brass-deep);
+      }
+      .ref {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .ref-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      @media (min-width: 640px) {
+        .ref-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 1000px) {
+        .ref-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      .ref-item {
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 14px 16px;
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 20px;
+        min-width: 0;
+      }
+      .ref-item b {
+        display: block;
+        font-family: var(--font);
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .ref-item .f {
+        display: block;
+        color: var(--sky-deep);
+        margin: 4px 0;
+      }
+      .ref-item .go {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Multiplying decimals
+          <small>Year 8, Unit 4 Decimals: lab</small>
+        </div>
+        <button class="btn" id="reset" type="button" aria-label="Reset the stage">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Multiply decimals on a grid</h1>
+      <p class="intro">
+        Drag the corner of the rectangle. Its sides are two decimals and its area is their product.
+        Watch the whole-number product, the decimal places and the estimate change as you drag.
+      </p>
+      <div class="tabs" role="tablist" aria-label="Steps">
+        <button class="tab" role="tab" type="button" data-step="area" aria-selected="true">
+          1 Area model
+        </button>
+        <button class="tab" role="tab" type="button" data-step="place" aria-selected="false">
+          2 Place value
+        </button>
+        <button class="tab" role="tab" type="button" data-step="compare" aria-selected="false">
+          3 Smaller or bigger
+        </button>
+        <button class="tab" role="tab" type="button" data-step="related" aria-selected="false">
+          4 Related products
+        </button>
+        <button class="tab" role="tab" type="button" data-step="practice" aria-selected="false">
+          5 Practice
+        </button>
+      </div>
+      <section class="work">
+        <div class="card" role="tabpanel" aria-label="Drawing stage">
+          <div class="stage-head">
+            <b id="stageTitle">Area model</b>
+            <span id="stageNote"></span>
+          </div>
+          <svg id="board" viewBox="0 0 360 360" role="img" aria-label="Drawing stage"></svg>
+          <p class="hint-line" id="stageHelp"></p>
+        </div>
+        <div class="card" id="deck" aria-live="polite"></div>
+      </section>
+      <section class="metrics" id="metrics" aria-label="Live measurements"></section>
+      <section class="ref" aria-labelledby="refTitle">
+        <h2 id="refTitle">Words and rules</h2>
+        <div class="ref-grid" id="ref"></div>
+      </section>
+    </main>
+    <script>
+      (function () {
+        'use strict';
+        var O = { x: 40, y: 330 };
+        var U = 10; // one tenth on the board, in board units
+        var FIRST = 23;
+        var SECOND = 47;
+        var KNOWN = 1081;
+        var state = {
+          step: 'area',
+          A: 24,
+          B: 13,
+          e1: -1,
+          e2: -1,
+          ch: 0,
+          solved: [],
+          hint: false,
+          feedback: null,
+          typed: '',
+        };
+        var board = document.getElementById('board');
+        var deck = document.getElementById('deck');
+        var metrics = document.getElementById('metrics');
+        var dragging = false;
+
+        var CHALLENGES = [
+          {
+            kind: 'drag',
+            prompt: 'Make a rectangle 0.4 wide with an area of 0.24.',
+            hint: 'Area = width × height. 4 × 6 = 24, so try a height of 0.6.',
+            start: [10, 10],
+            ok: function () {
+              return state.A === 4 && state.B === 6;
+            },
+            good: 'Yes: 0.4 × 0.6 = 0.24. That is 24 small squares of 0.01.',
+            bad: function () {
+              if (state.A !== 4) return 'Set the width to 0.4 first.';
+              return 'The area is ' + fmt(state.A * state.B, 2) + '. Change the height.';
+            },
+          },
+          {
+            kind: 'type',
+            view: 'area',
+            dims: [7, 9],
+            prompt: 'Work out 0.7 × 0.9.',
+            hint: 'Count the small squares: 7 × 9 = 63. Each square is 0.01.',
+            answer: 0.63,
+            good: 'Correct: 7 × 9 = 63, and 2 decimal places give 0.63.',
+          },
+          {
+            kind: 'type',
+            view: 'area',
+            dims: [26, 14],
+            prompt: 'Work out 2.6 × 1.4. Estimate first: 3 × 1 = 3.',
+            hint: '26 × 14 = 364. There are 1 + 1 = 2 decimal places.',
+            answer: 3.64,
+            good: 'Correct: 26 × 14 = 364, so 3.64. It is close to the estimate 3.',
+          },
+          {
+            kind: 'drag',
+            prompt:
+              'Set the width to 2.5. Then choose a height that makes the area less than 2.5 but more than 2.',
+            hint: 'A height below 1 makes the area smaller than 2.5. A height of 0.8 gives exactly 2.',
+            start: [10, 10],
+            ok: function () {
+              return state.A === 25 && state.B === 9;
+            },
+            good: 'Yes: 2.5 × 0.9 = 2.25. A height between 0 and 1 makes the area smaller than 2.5.',
+            bad: function () {
+              if (state.A !== 25) return 'Set the width to 2.5 first.';
+              var area = state.A * state.B;
+              if (area >= 250) return 'The area is not less than 2.5. Use a height below 1.';
+              return 'The area is ' + fmt(area, 2) + ', not more than 2. Make it a little taller.';
+            },
+          },
+          {
+            kind: 'type',
+            view: 'related',
+            exps: [-2, -1],
+            prompt: 'You know 23 × 47 = 1081. Work out 0.23 × 4.7.',
+            hint: '0.23 has 2 decimal places and 4.7 has 1. Give the answer 3 places.',
+            answer: 1.081,
+            good: 'Correct: 2 + 1 = 3 decimal places, so 1.081.',
+          },
+          {
+            kind: 'type',
+            view: 'related',
+            exps: [1, -2],
+            prompt: 'You know 23 × 47 = 1081. Work out 230 × 0.47.',
+            hint: '230 is 10 times 23, and 0.47 is 47 ÷ 100. So the answer is 1081 ÷ 10.',
+            answer: 108.1,
+            good: 'Correct: 1081 × 10 ÷ 100 = 108.1.',
+          },
+        ];
+
+        var REF = [
+          ['Product', 'a × b', 'The answer to a multiplication.', 'area'],
+          [
+            'Whole-number product',
+            '2.4 × 1.3 = 24 × 13 ÷ 100',
+            'Leave out the points, multiply, then divide.',
+            'place',
+          ],
+          [
+            'Decimal places',
+            'places in a + places in b',
+            'The answer has as many as both numbers together.',
+            'place',
+          ],
+          ['Estimate', '2.4 × 1.3 ≈ 2 × 1 = 2', 'Round first, to check the point.', 'place'],
+          [
+            'Between 0 and 1',
+            'b < 1 gives a × b < a',
+            'Multiplying by it makes a number smaller.',
+            'compare',
+          ],
+          [
+            'Related product',
+            '23 × 47 = 1081, so 2.3 × 4.7 = 10.81',
+            'One fact gives many by moving the point.',
+            'related',
+          ],
+        ];
+
+        /** n hundredths (or 10^-dp units) written as a decimal, without end zeros. */
+        function fmt(n, dp) {
+          var neg = n < 0;
+          var s = String(Math.abs(n));
+          if (dp > 0) {
+            while (s.length <= dp) s = '0' + s;
+            s = s.slice(0, s.length - dp) + '.' + s.slice(s.length - dp);
+            s = s.replace(/0+$/, '').replace(/\.$/, '');
+          }
+          return (neg ? '−' : '') + s;
+        }
+        /** n hundredths with every place shown: 0.20. */
+        function fmtFull(n, dp) {
+          var s = String(n);
+          while (s.length <= dp) s = '0' + s;
+          return s.slice(0, s.length - dp) + '.' + s.slice(s.length - dp);
+        }
+        /** whole number n times 10 to the e, as text. */
+        function scaled(n, e) {
+          if (e >= 0) return String(n) + '0'.repeat(e);
+          return fmt(n, -e);
+        }
+        function places(e) {
+          return Math.max(0, -e);
+        }
+        function tenths(n) {
+          return fmt(n, 1);
+        }
+        function estimateOf(t) {
+          return t < 10 ? t / 10 : Math.round(t / 10);
+        }
+        function estText(t) {
+          return t < 10 ? tenths(t) : String(Math.round(t / 10));
+        }
+        function esc(s) {
+          return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        }
+
+        function challenge() {
+          return CHALLENGES[state.ch];
+        }
+        function view() {
+          if (state.step !== 'practice') return state.step;
+          var c = challenge();
+          return c.kind === 'drag' ? 'area' : c.view;
+        }
+        function canDrag() {
+          if (state.step === 'related') return false;
+          if (state.step === 'practice') return challenge().kind === 'drag';
+          return true;
+        }
+        function answerHidden() {
+          return (
+            state.step === 'practice' &&
+            challenge().kind === 'type' &&
+            state.solved.indexOf(state.ch) < 0
+          );
+        }
+
+        // ---------- the stage ----------
+        function gridSvg() {
+          var A = state.A;
+          var B = state.B;
+          var v = view();
+          var w = A * U;
+          var h = B * U;
+          var top = O.y - h;
+          var out = '<rect x="0" y="0" width="360" height="360" fill="#ffffff"/>';
+          if (v === 'area') {
+            var wa = Math.floor(A / 10) * 10 * U;
+            var hb = Math.floor(B / 10) * 10 * U;
+            var parts = [
+              [O.x, O.y - hb, wa, hb, '#e8f1fa'],
+              [O.x + wa, O.y - hb, w - wa, hb, '#f5f7fa'],
+              [O.x, top, wa, h - hb, '#f5f7fa'],
+              [O.x + wa, top, w - wa, h - hb, '#e3f6ef'],
+            ];
+            parts.forEach(function (p) {
+              if (p[2] > 0 && p[3] > 0)
+                out +=
+                  '<rect x="' +
+                  p[0] +
+                  '" y="' +
+                  p[1] +
+                  '" width="' +
+                  p[2] +
+                  '" height="' +
+                  p[3] +
+                  '" fill="' +
+                  p[4] +
+                  '"/>';
+            });
+          } else if (v === 'place') {
+            out +=
+              '<rect x="' +
+              O.x +
+              '" y="' +
+              top +
+              '" width="' +
+              w +
+              '" height="' +
+              h +
+              '" fill="#e8f1fa"/>';
+          } else {
+            var fill = B < 10 ? '#e3f6ef' : B === 10 ? '#e8f1fa' : '#f5f7fa';
+            out +=
+              '<rect x="' +
+              O.x +
+              '" y="' +
+              top +
+              '" width="' +
+              w +
+              '" height="' +
+              h +
+              '" fill="' +
+              fill +
+              '"/>';
+          }
+          for (var i = 0; i <= 30; i += 1) {
+            var major = i % 10 === 0;
+            var c = major ? '#9aa6b8' : '#dce2ea';
+            var sw = major ? 1.2 : 0.6;
+            var x = O.x + i * U;
+            var y = O.y - i * U;
+            out +=
+              '<line x1="' +
+              x +
+              '" y1="30" x2="' +
+              x +
+              '" y2="330" stroke="' +
+              c +
+              '" stroke-width="' +
+              sw +
+              '"/>';
+            out +=
+              '<line x1="40" y1="' +
+              y +
+              '" x2="340" y2="' +
+              y +
+              '" stroke="' +
+              c +
+              '" stroke-width="' +
+              sw +
+              '"/>';
+          }
+          out +=
+            '<g font-family="Inter, sans-serif" font-size="13" fill="#51607a" text-anchor="middle">';
+          for (var k = 0; k <= 3; k += 1) {
+            out += '<text x="' + (O.x + k * 100) + '" y="348">' + k + '</text>';
+            if (k) out += '<text x="26" y="' + (O.y - k * 100 + 5) + '">' + k + '</text>';
+          }
+          out += '</g>';
+          if (v === 'compare') {
+            out +=
+              '<rect x="' +
+              O.x +
+              '" y="230" width="' +
+              w +
+              '" height="100" fill="none" stroke="#8a6a24" stroke-width="1.5" stroke-dasharray="5 4"/>';
+            out +=
+              '<text x="344" y="226" font-family="Inter, sans-serif" font-size="12" fill="#8a6a24" text-anchor="end">height 1</text>';
+          }
+          out +=
+            '<rect x="' +
+            O.x +
+            '" y="' +
+            top +
+            '" width="' +
+            w +
+            '" height="' +
+            h +
+            '" fill="none" stroke="#1c6fb7" stroke-width="2.5"/>';
+          if (v === 'area') {
+            var wa2 = Math.floor(A / 10) * 10 * U;
+            var hb2 = Math.floor(B / 10) * 10 * U;
+            if (wa2 > 0 && wa2 < w)
+              out +=
+                '<line x1="' +
+                (O.x + wa2) +
+                '" y1="' +
+                top +
+                '" x2="' +
+                (O.x + wa2) +
+                '" y2="330" stroke="#0f2542" stroke-width="1.5"/>';
+            if (hb2 > 0 && hb2 < h)
+              out +=
+                '<line x1="40" y1="' +
+                (O.y - hb2) +
+                '" x2="' +
+                (O.x + w) +
+                '" y2="' +
+                (O.y - hb2) +
+                '" stroke="#0f2542" stroke-width="1.5"/>';
+            if (!answerHidden()) out += partLabels(A, B);
+          }
+          if (canDrag()) {
+            out += '<circle cx="' + (O.x + w) + '" cy="' + top + '" r="26" fill="transparent"/>';
+            out +=
+              '<circle cx="' +
+              (O.x + w) +
+              '" cy="' +
+              top +
+              '" r="9" fill="#0f2542" stroke="#ffffff" stroke-width="3"/>';
+          }
+          return out;
+        }
+        function partLabels(A, B) {
+          var a = [Math.floor(A / 10), A % 10];
+          var b = [Math.floor(B / 10), B % 10];
+          var xs = [O.x + (a[0] * 100) / 2, O.x + a[0] * 100 + (a[1] * U) / 2];
+          var ys = [O.y - (b[0] * 100) / 2, O.y - b[0] * 100 - (b[1] * U) / 2];
+          var ws = [a[0] * 100, a[1] * U];
+          var hs = [b[0] * 100, b[1] * U];
+          var out =
+            '<g font-family="Inter, sans-serif" font-size="13" fill="#0f2542" text-anchor="middle">';
+          for (var i = 0; i < 2; i += 1)
+            for (var j = 0; j < 2; j += 1) {
+              var val = (i === 0 ? a[0] * 10 : a[1]) * (j === 0 ? b[0] * 10 : b[1]);
+              if (val === 0 || ws[i] < 34 || hs[j] < 18) continue;
+              out += '<text x="' + xs[i] + '" y="' + (ys[j] + 5) + '">' + fmt(val, 2) + '</text>';
+            }
+          return out + '</g>';
+        }
+        function relatedSvg() {
+          function colX(p) {
+            return 22 + (5 - p) * 31 + (p < 0 ? 12 : 0);
+          }
+          var rows = [
+            ['first number', scaled(FIRST, state.e1), 64],
+            ['second number', scaled(SECOND, state.e2), 150],
+            ['product', answerHidden() ? '?' : scaled(KNOWN, state.e1 + state.e2), 250],
+          ];
+          var out = '<rect x="0" y="0" width="360" height="300" fill="#ffffff"/>';
+          out +=
+            '<rect x="' +
+            (colX(0) - 2) +
+            '" y="22" width="30" height="262" rx="8" fill="#e8f1fa"/>';
+          out +=
+            '<text x="' +
+            (colX(0) + 13) +
+            '" y="16" font-family="Inter, sans-serif" font-size="12" fill="#51607a" text-anchor="middle">ones</text>';
+          out += '<line x1="20" y1="206" x2="340" y2="206" stroke="#0f2542" stroke-width="1.5"/>';
+          rows.forEach(function (r) {
+            out +=
+              '<text x="22" y="' +
+              (r[2] - 26) +
+              '" font-family="Inter, sans-serif" font-size="12" fill="#51607a">' +
+              r[0] +
+              '</text>';
+            if (r[1] === '?') {
+              out +=
+                '<text x="' +
+                (colX(0) + 13) +
+                '" y="' +
+                (r[2] + 8) +
+                '" font-family="Jost, sans-serif" font-size="24" fill="#8a6a24" text-anchor="middle">?</text>';
+              return;
+            }
+            var parts = r[1].split('.');
+            var digits = [];
+            for (var i = 0; i < parts[0].length; i += 1)
+              digits.push([parts[0][i], parts[0].length - 1 - i]);
+            var frac = parts[1] || '';
+            for (var k = 0; k < frac.length; k += 1) digits.push([frac[k], -1 - k]);
+            digits.forEach(function (d) {
+              out +=
+                '<rect x="' +
+                colX(d[1]) +
+                '" y="' +
+                (r[2] - 16) +
+                '" width="26" height="32" rx="7" fill="#ffffff" stroke="#dce2ea"/>';
+              out +=
+                '<text x="' +
+                (colX(d[1]) + 13) +
+                '" y="' +
+                (r[2] + 7) +
+                '" font-family="Jost, sans-serif" font-size="20" fill="#0f2542" text-anchor="middle">' +
+                d[0] +
+                '</text>';
+            });
+            if (frac.length)
+              out +=
+                '<circle cx="' +
+                (colX(0) + 33) +
+                '" cy="' +
+                (r[2] + 10) +
+                '" r="3" fill="#1c6fb7"/>';
+          });
+          out +=
+            '<text x="30" y="158" font-family="Jost, sans-serif" font-size="22" fill="#51607a">×</text>';
+          return out;
+        }
+        function drawBoard() {
+          var v = view();
+          if (v === 'related') {
+            board.setAttribute('viewBox', '0 0 360 300');
+            board.innerHTML = relatedSvg();
+            board.setAttribute(
+              'aria-label',
+              'Place value view: ' +
+                scaled(FIRST, state.e1) +
+                ' times ' +
+                scaled(SECOND, state.e2) +
+                (answerHidden() ? '' : ' is ' + scaled(KNOWN, state.e1 + state.e2)),
+            );
+          } else {
+            board.setAttribute('viewBox', '0 0 360 360');
+            board.innerHTML = gridSvg();
+            board.setAttribute(
+              'aria-label',
+              'A rectangle ' +
+                tenths(state.A) +
+                ' wide and ' +
+                tenths(state.B) +
+                ' high on a grid of tenths' +
+                (answerHidden() ? '' : ', area ' + fmt(state.A * state.B, 2)),
+            );
+          }
+        }
+
+        // ---------- dragging ----------
+        function toBoard(ev) {
+          var m = board.getScreenCTM();
+          if (!m) return null;
+          var p = board.createSVGPoint();
+          p.x = ev.clientX;
+          p.y = ev.clientY;
+          return p.matrixTransform(m.inverse());
+        }
+        function moveTo(ev) {
+          var p = toBoard(ev);
+          if (!p) return;
+          var A = Math.round((p.x - O.x) / U);
+          var B = Math.round((O.y - p.y) / U);
+          A = Math.min(30, Math.max(1, A));
+          B = Math.min(30, Math.max(1, B));
+          if (A !== state.A || B !== state.B) {
+            state.A = A;
+            state.B = B;
+            state.feedback = null;
+            render();
+          }
+        }
+        board.addEventListener('pointerdown', function (ev) {
+          if (!canDrag()) return;
+          dragging = true;
+          board.setPointerCapture(ev.pointerId);
+          moveTo(ev);
+          ev.preventDefault();
+        });
+        board.addEventListener('pointermove', function (ev) {
+          if (dragging) moveTo(ev);
+        });
+        function stop() {
+          dragging = false;
+        }
+        board.addEventListener('pointerup', stop);
+        board.addEventListener('pointercancel', stop);
+
+        // ---------- the deck ----------
+        function stepper(label, key, value) {
+          return (
+            '<div class="stepper"><button class="btn" type="button" data-dec="' +
+            key +
+            '" aria-label="Decrease ' +
+            label +
+            '">−</button><span>' +
+            label +
+            ' <b>' +
+            value +
+            '</b></span><button class="btn" type="button" data-inc="' +
+            key +
+            '" aria-label="Increase ' +
+            label +
+            '">+</button></div>'
+          );
+        }
+        function steppers() {
+          return (
+            '<div class="steppers">' +
+            stepper('width', 'A', tenths(state.A)) +
+            stepper('height', 'B', tenths(state.B)) +
+            '</div>'
+          );
+        }
+        function shifter(label, key, value) {
+          var e = state[key];
+          return (
+            '<div class="stepper"><button class="btn" type="button" data-shift="' +
+            key +
+            '" data-by="-1" aria-label="Divide the ' +
+            label +
+            ' by 10"' +
+            (e <= -2 ? ' disabled' : '') +
+            '>÷10</button><span>' +
+            '<b>' +
+            value +
+            '</b></span><button class="btn" type="button" data-shift="' +
+            key +
+            '" data-by="1" aria-label="Multiply the ' +
+            label +
+            ' by 10"' +
+            (e >= 1 ? ' disabled' : '') +
+            '>×10</button></div>'
+          );
+        }
+        function deckHtml() {
+          var A = state.A;
+          var B = state.B;
+          var prod = fmt(A * B, 2);
+          var s = state.step;
+          if (s === 'area') {
+            var a0 = Math.floor(A / 10);
+            var b0 = Math.floor(B / 10);
+            return (
+              '<h2>Area model</h2><p class="explain">The rectangle is ' +
+              tenths(A) +
+              ' wide and ' +
+              tenths(B) +
+              ' high. Split each side into ones and tenths. The four parts add up to the product.</p>' +
+              '<p class="equation" id="sum">' +
+              partsText(A, B) +
+              ' = ' +
+              prod +
+              '</p>' +
+              steppers() +
+              '<p class="hint-line">Whole parts: ' +
+              a0 +
+              ' × ' +
+              b0 +
+              '. Tenth parts give hundredths, like 0.4 × 0.3 = 0.12.</p>'
+            );
+          }
+          if (s === 'place') {
+            return (
+              '<h2>Place value</h2><p class="explain">Each small square is 0.1 by 0.1, so it is 0.01. Leave out the points: ' +
+              A +
+              ' × ' +
+              B +
+              ' = ' +
+              A * B +
+              ' small squares.</p>' +
+              '<p class="equation" id="placeEq">' +
+              tenths(A) +
+              ' × ' +
+              tenths(B) +
+              ' = ' +
+              A * B +
+              ' ÷ 100 = ' +
+              fmtFull(A * B, 2) +
+              '</p>' +
+              steppers() +
+              '<p class="hint-line">Each side has 1 decimal place, so the answer has 1 + 1 = 2. Count the places before you drop end zeros.</p>'
+            );
+          }
+          if (s === 'compare') {
+            var verdict =
+              B < 10
+                ? 'The height is between 0 and 1, so ' +
+                  tenths(A) +
+                  ' × ' +
+                  tenths(B) +
+                  ' = ' +
+                  prod +
+                  ' is smaller than ' +
+                  tenths(A) +
+                  '.'
+                : B === 10
+                  ? 'The height is 1, so the area is ' + tenths(A) + ': the same.'
+                  : 'The height is more than 1, so ' +
+                    tenths(A) +
+                    ' × ' +
+                    tenths(B) +
+                    ' = ' +
+                    prod +
+                    ' is bigger than ' +
+                    tenths(A) +
+                    '.';
+            return (
+              '<h2>Smaller or bigger</h2><p class="explain">The dashed rectangle has height 1, so its area equals the width. Drag the height above and below the dashed line.</p>' +
+              '<p class="equation" id="verdict">' +
+              verdict +
+              '</p>' +
+              steppers()
+            );
+          }
+          if (s === 'related') {
+            var d1 = places(state.e1);
+            var d2 = places(state.e2);
+            return (
+              '<h2>Related products</h2><p class="explain">We know 23 × 47 = 1081. Multiply or divide either number by 10 and watch the point in the answer move the same way.</p>' +
+              '<p class="equation" id="relEq">' +
+              scaled(FIRST, state.e1) +
+              ' × ' +
+              scaled(SECOND, state.e2) +
+              ' = ' +
+              scaled(KNOWN, state.e1 + state.e2) +
+              '</p>' +
+              '<div class="steppers">' +
+              shifter('first number', 'e1', scaled(FIRST, state.e1)) +
+              shifter('second number', 'e2', scaled(SECOND, state.e2)) +
+              '</div><p class="hint-line">Decimal places: ' +
+              d1 +
+              ' + ' +
+              d2 +
+              ' = ' +
+              (d1 + d2) +
+              '.</p>'
+            );
+          }
+          return practiceHtml();
+        }
+        function partsText(A, B) {
+          var a = [Math.floor(A / 10) * 10, A % 10];
+          var b = [Math.floor(B / 10) * 10, B % 10];
+          var vals = [];
+          b.forEach(function (y) {
+            a.forEach(function (x) {
+              if (x * y) vals.push(fmt(x * y, 2));
+            });
+          });
+          return vals.join(' + ');
+        }
+        function practiceHtml() {
+          var c = challenge();
+          var picks = CHALLENGES.map(function (_, i) {
+            var done = state.solved.indexOf(i) >= 0;
+            return (
+              '<button class="btn' +
+              (done ? ' done' : '') +
+              '" type="button" data-ch="' +
+              i +
+              '" aria-label="Challenge ' +
+              (i + 1) +
+              (done ? ', done' : '') +
+              '" aria-current="' +
+              (i === state.ch) +
+              '">' +
+              (i + 1) +
+              '</button>'
+            );
+          }).join('');
+          var body =
+            c.kind === 'type'
+              ? '<div class="answer"><label for="ans">Your answer</label><input id="ans" type="text" inputmode="decimal" autocomplete="off" value="' +
+                esc(state.typed).replace(/"/g, '&quot;') +
+                '" /></div>'
+              : steppers();
+          var fb = state.feedback;
+          return (
+            '<h2>Practice</h2><div class="count" id="count">' +
+            state.solved.length +
+            ' of 6 done</div><div class="picker">' +
+            picks +
+            '</div><p class="prompt" id="prompt">' +
+            'Challenge ' +
+            (state.ch + 1) +
+            ': ' +
+            esc(c.prompt) +
+            '</p>' +
+            body +
+            '<div class="actions"><button class="btn primary" type="button" id="check">Check</button><button class="btn" type="button" id="hintBtn" aria-expanded="' +
+            state.hint +
+            '">Hint</button><button class="btn" type="button" id="next">Next</button></div>' +
+            (state.hint ? '<p class="hint" id="hint">' + esc(c.hint) + '</p>' : '') +
+            '<p class="feedback' +
+            (fb ? (fb.ok ? ' good' : ' bad') : '') +
+            '" id="feedback" role="status">' +
+            (fb ? esc(fb.text) : '') +
+            '</p>'
+          );
+        }
+
+        // ---------- measurements ----------
+        function metric(label, value, formula) {
+          return (
+            '<div class="metric"><div class="label">' +
+            label +
+            '</div><div class="value">' +
+            value +
+            '</div><div class="formula">' +
+            formula +
+            '</div></div>'
+          );
+        }
+        function metricsHtml() {
+          var v = view();
+          var hide = answerHidden();
+          if (v === 'related') {
+            var d1 = places(state.e1);
+            var d2 = places(state.e2);
+            return (
+              metric('First number', scaled(FIRST, state.e1), '23 with ' + d1 + ' decimal places') +
+              metric(
+                'Second number',
+                scaled(SECOND, state.e2),
+                '47 with ' + d2 + ' decimal places',
+              ) +
+              metric(
+                'Decimal places',
+                d1 + ' + ' + d2 + ' = ' + (d1 + d2),
+                'places in the answer',
+              ) +
+              metric(
+                'Product',
+                hide ? '?' : scaled(KNOWN, state.e1 + state.e2),
+                '1081 with the point moved',
+              )
+            );
+          }
+          var A = state.A;
+          var B = state.B;
+          return (
+            metric('Width a', tenths(A), canDrag() ? 'drag the corner' : 'the bottom side') +
+            metric('Height b', tenths(B), canDrag() ? 'drag the corner' : 'the left side') +
+            metric(
+              'Whole-number product',
+              hide ? '? squares' : A + ' × ' + B + ' = ' + A * B,
+              'small squares of 0.01',
+            ) +
+            metric(
+              'Area a × b',
+              hide ? '?' : fmt(A * B, 2),
+              'estimate ' + estText(A) + ' × ' + estText(B) + ' = ' + fmtEst(A, B),
+            )
+          );
+        }
+        function fmtEst(A, B) {
+          var e = estimateOf(A) * estimateOf(B);
+          return String(Math.round(e * 100) / 100);
+        }
+
+        function render() {
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute(
+              'aria-selected',
+              t.getAttribute('data-step') === state.step ? 'true' : 'false',
+            );
+          });
+          var titles = {
+            area: 'Area model',
+            place: 'Place value',
+            compare: 'Smaller or bigger',
+            related: 'Related products',
+          };
+          var v = view();
+          document.getElementById('stageTitle').textContent = titles[v];
+          document.getElementById('stageNote').textContent =
+            v === 'related' ? 'Known fact 23 × 47 = 1081' : 'One square of the grid is 0.1 by 0.1';
+          document.getElementById('stageHelp').textContent = canDrag()
+            ? 'Drag the dark corner, or tap the grid, to change the sides. The + and − buttons work too.'
+            : v === 'related'
+              ? 'The point in the answer moves as the points in the numbers move.'
+              : 'Use the picture to work out the answer, then type it.';
+          drawBoard();
+          var focused = document.activeElement && document.activeElement.id;
+          deck.innerHTML = deckHtml();
+          metrics.innerHTML = metricsHtml();
+          if (focused === 'ans') {
+            var inp = document.getElementById('ans');
+            inp.focus();
+            inp.setSelectionRange(inp.value.length, inp.value.length);
+          }
+        }
+
+        function report() {
+          if (window.ReactNativeWebView)
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: state.solved.length, total: 6 }),
+            );
+        }
+        function parseAnswer(text) {
+          var t = String(text).trim().replace(/−/g, '-').replace(/\s+/g, '');
+          if (!/^-?(\d+\.?\d*|\.\d+)$/.test(t)) return null;
+          return Number(t);
+        }
+        function check() {
+          var c = challenge();
+          var ok;
+          var text;
+          if (c.kind === 'drag') {
+            ok = c.ok();
+            text = ok ? c.good : c.bad();
+          } else {
+            var n = parseAnswer(state.typed);
+            if (n === null) {
+              ok = false;
+              text = 'Type a decimal number, for example 0.5.';
+            } else {
+              ok = Math.abs(n - c.answer) < 1e-9;
+              if (ok) text = c.good;
+              else {
+                var r = n / c.answer;
+                var shifted = [10, 100, 1000, 0.1, 0.01, 0.001].some(function (f) {
+                  return Math.abs(r - f) < 1e-9;
+                });
+                text = shifted
+                  ? 'The digits are right. Check the number of decimal places.'
+                  : 'Not yet. Multiply the whole numbers first, then place the point.';
+              }
+            }
+          }
+          state.feedback = { ok: ok, text: text };
+          if (ok && state.solved.indexOf(state.ch) < 0) {
+            state.solved.push(state.ch);
+            report();
+          }
+          render();
+        }
+        function openChallenge(i) {
+          state.ch = i;
+          state.hint = false;
+          state.feedback = null;
+          state.typed = '';
+          var c = CHALLENGES[i];
+          if (c.kind === 'drag') {
+            state.A = c.start[0];
+            state.B = c.start[1];
+          } else if (c.view === 'area') {
+            state.A = c.dims[0];
+            state.B = c.dims[1];
+          } else {
+            state.e1 = c.exps[0];
+            state.e2 = c.exps[1];
+          }
+          render();
+        }
+
+        deck.addEventListener('click', function (ev) {
+          var b = ev.target.closest('button');
+          if (!b) return;
+          if (b.hasAttribute('data-inc') || b.hasAttribute('data-dec')) {
+            var key = b.getAttribute('data-inc') || b.getAttribute('data-dec');
+            var by = b.hasAttribute('data-inc') ? 1 : -1;
+            state[key] = Math.min(30, Math.max(1, state[key] + by));
+            state.feedback = null;
+            var label = b.getAttribute('aria-label');
+            render();
+            var again = deck.querySelector('[aria-label="' + label + '"]');
+            if (again) again.focus();
+            return;
+          }
+          if (b.hasAttribute('data-shift')) {
+            var k = b.getAttribute('data-shift');
+            state[k] = Math.min(1, Math.max(-2, state[k] + Number(b.getAttribute('data-by'))));
+            var lab = b.getAttribute('aria-label');
+            render();
+            var same = deck.querySelector('[aria-label="' + lab + '"]');
+            if (same && !same.disabled) same.focus();
+            return;
+          }
+          if (b.hasAttribute('data-ch')) return openChallenge(Number(b.getAttribute('data-ch')));
+          if (b.id === 'check') return check();
+          if (b.id === 'hintBtn') {
+            state.hint = !state.hint;
+            render();
+            return;
+          }
+          if (b.id === 'next') return openChallenge((state.ch + 1) % CHALLENGES.length);
+        });
+        deck.addEventListener('input', function (ev) {
+          if (ev.target.id === 'ans') state.typed = ev.target.value;
+        });
+        deck.addEventListener('keydown', function (ev) {
+          if (ev.target.id === 'ans' && ev.key === 'Enter') check();
+        });
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            goTo(t.getAttribute('data-step'));
+          });
+        });
+        function goTo(step) {
+          state.step = step;
+          if (step === 'practice') return openChallenge(state.ch);
+          state.feedback = null;
+          render();
+        }
+        document.getElementById('reset').addEventListener('click', function () {
+          state.A = 24;
+          state.B = 13;
+          state.e1 = -1;
+          state.e2 = -1;
+          if (state.step === 'practice') return openChallenge(state.ch);
+          render();
+        });
+        document.getElementById('ref').innerHTML = REF.map(function (r) {
+          return (
+            '<button class="ref-item" type="button" data-go="' +
+            r[3] +
+            '" aria-label="' +
+            r[0] +
+            ': open its step"><b>' +
+            r[0] +
+            '</b><span class="f">' +
+            r[1] +
+            '</span>' +
+            r[2] +
+            '<span class="go">Step ' +
+            { area: 1, place: 2, compare: 3, related: 4 }[r[3]] +
+            '</span></button>'
+          );
+        }).join('');
+        document.getElementById('ref').addEventListener('click', function (ev) {
+          var b = ev.target.closest('button');
+          if (!b) return;
+          goTo(b.getAttribute('data-go'));
+          window.scrollTo(0, 0);
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>
