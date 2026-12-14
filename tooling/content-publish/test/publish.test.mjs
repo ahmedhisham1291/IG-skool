@@ -61,6 +61,26 @@ test('a first run imports, uploads and publishes; a second run changes nothing',
   assert.equal(deps.project.calls.filter((k) => k === 'import').length, imported, 'imported once');
 });
 
+test('a lesson staff set back to draft stays hidden until its pack changes', async () => {
+  const { lessons, deps } = await setup();
+  await run(lessons, deps, { publish: true });
+  const row = [...deps.project.rows.values()][0];
+  row.lesson_status = 'draft';
+  const second = await run(lessons, deps, { publish: true });
+  assert.equal(second[0].failed, null);
+  assert.deepEqual(steps(second), ['pack=unchanged', 'video=unchanged', 'lesson=kept_hidden']);
+  assert.equal(row.lesson_status, 'draft');
+  const third = await run(lessons, deps, { publish: true });
+  assert.deepEqual(steps(third), ['pack=unchanged', 'video=unchanged', 'lesson=kept_hidden']);
+  const packFile = path.join(lessons[0].dir, 'pack.json');
+  const pack = JSON.parse(await readFile(packFile, 'utf8'));
+  pack.lesson.summary = 'A corrected summary.';
+  await writeFile(packFile, JSON.stringify(pack));
+  const changed = await run(lessons, deps, { publish: true });
+  assert.deepEqual(steps(changed), ['pack=updated', 'video=unchanged', 'lesson=published_now']);
+  assert.equal(row.lesson_status, 'published');
+});
+
 test('a changed pack is updated in place; a changed script is rendered and replaced', async () => {
   const { lessons, deps, renders } = await setup();
   await run(lessons, deps, { publish: true });
