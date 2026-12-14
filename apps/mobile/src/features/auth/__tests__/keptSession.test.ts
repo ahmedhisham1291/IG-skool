@@ -1,5 +1,5 @@
 // A session waiting for its renewal stays signed in at start; a refused one does not
-// (docs/adr/0073).
+// (docs/adr/0077).
 import { getSession } from '../api/auth';
 
 const mockGetSession = jest.fn();

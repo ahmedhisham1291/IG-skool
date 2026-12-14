@@ -39,7 +39,7 @@ generated_secrets
 
 step auth 'The auth settings were refused. Report the lines above to the developers.'
 # Token refreshes as in production: 1800 per 5 minutes per address, for a school behind one
-# address (docs/SETUP.md, "Auth limits"; docs/adr/0073).
+# address (docs/SETUP.md, "Auth limits"; docs/adr/0077).
 redirects="igskool://auth/callback"
 [ -n "$PANEL_URL" ] && redirects="$PANEL_URL/auth/confirm,$PANEL_URL/**,$redirects"
 settings=$(jq -n --arg site "${PANEL_URL:-$URL}" --arg allow "$redirects" \

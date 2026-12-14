@@ -29,7 +29,7 @@ export function useSessionSync(configured: boolean): void {
       });
     const unsubscribe = onSessionChange((event, session) => {
       // The session at start comes from getSession above, which also keeps a session waiting for
-      // its renewal; this event would answer "none" for it (docs/adr/0073).
+      // its renewal; this event would answer "none" for it (docs/adr/0077).
       if (event === 'INITIAL_SESSION') return;
       set(session);
       if (event === 'SIGNED_OUT') {

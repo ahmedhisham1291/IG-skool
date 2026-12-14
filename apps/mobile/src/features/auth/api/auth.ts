@@ -12,7 +12,7 @@ function toInfo(session: Session | null): SessionInfo | null {
 /**
  * The session at start. When an expired access token could not be renewed for a passing reason
  * (no connection, Auth refusing for load), auth-js answers with an error but keeps the session:
- * the person stays signed in and the app waits for a later renewal (docs/adr/0073). Auth refusing
+ * the person stays signed in and the app waits for a later renewal (docs/adr/0077). Auth refusing
  * the refresh token itself removes the session, and then nothing is kept.
  */
 export async function getSession(): Promise<SessionInfo | null> {

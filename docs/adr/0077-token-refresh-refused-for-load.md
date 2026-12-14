@@ -1,4 +1,4 @@
-# 0073 A token refresh refused for load keeps the phone's session
+# 0077 A token refresh refused for load keeps the phone's session
 
 - Status: accepted
 - Date: 2026-12-14

@@ -1,4 +1,4 @@
-// What the phone sends while Supabase Auth refuses token refreshes for load (docs/adr/0073).
+// What the phone sends while Supabase Auth refuses token refreshes for load (docs/adr/0077).
 //
 // Auth limits refreshes per client address, and a school behind one address can reach the limit
 // at the start of a lesson. auth-js treats a 429 like a refused refresh token: once the access

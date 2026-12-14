@@ -34,7 +34,7 @@ function makeClient(): AppSupabaseClient | null {
       flowType: 'pkce',
     },
     // A time limit on every request (docs/adr/0055); a refresh refused for load keeps the session
-    // and nothing goes out as nobody while it waits (docs/adr/0073).
+    // and nothing goes out as nobody while it waits (docs/adr/0077).
     global: {
       fetch: signedInGuard(refreshGate(timedFetch), {
         url,
@@ -59,7 +59,7 @@ export const supabase: AppSupabaseClient | null = makeClient();
  * The user id of the session kept on this phone, read from storage without asking Auth. auth-js
  * answers "no session" while it cannot renew an expired access token (no connection, or Auth
  * refusing for load) although it keeps the session; the app then stays with that person and
- * waits, instead of showing the sign-in screen (docs/adr/0073). Null when nothing is kept.
+ * waits, instead of showing the sign-in screen (docs/adr/0077). Null when nothing is kept.
  */
 export async function keptSessionUserId(): Promise<string | null> {
   if (!env.supabase) return null;

@@ -91,7 +91,7 @@ step auth 'The auth settings were refused. Report the lines above to the develop
 # addresses, email confirmation required, no anonymous users, Supabase MFA off (our own second
 # step), IP forwarding for kid sign-in, one email a minute per address. Token refreshes: 1800 per
 # 5 minutes per address (Supabase's default is 150 with bursts of 30), so a large school behind one
-# address can open the app at the start of a lesson (docs/SETUP.md, "Auth limits"; docs/adr/0073).
+# address can open the app at the start of a lesson (docs/SETUP.md, "Auth limits"; docs/adr/0077).
 settings=$(jq -n --arg site "$PANEL_URL" --arg allow "$PANEL_URL/auth/confirm,igskool://auth/callback" \
   '{site_url: $site, uri_allow_list: $allow, mailer_autoconfirm: false, mailer_otp_exp: 600,
     mailer_secure_email_change_enabled: true, smtp_max_frequency: 60,

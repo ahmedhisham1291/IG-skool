@@ -1,6 +1,6 @@
 // The real Supabase client of the app (auth-js included) against a mocked Auth server: a refresh
 // refused for load keeps the session and is not repeated in a burst; a refresh token Auth refuses
-// as invalid still ends it (docs/adr/0073).
+// as invalid still ends it (docs/adr/0077).
 
 import { createClient } from '@supabase/supabase-js';
 
