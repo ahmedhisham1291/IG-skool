@@ -50,10 +50,20 @@ export interface HeartbeatOptions {
   save?: (body: SaveProgressRequest) => Promise<SaveProgressResponse>;
 }
 
+/**
+ * Puts a save's answer into the lesson. The outline (4 progress reads and a settings read) is read
+ * again at once only when the save completed the lesson: a completion changes its row, the
+ * section counts and may unlock a unit test (docs/adr/0070). Other saves move only the watched
+ * share and the resume point of a lesson not completed, which the outline reads once when the
+ * lesson closes; a completed lesson's row shows neither.
+ */
 function useApplySaved(lessonId: string) {
   const queryClient = useQueryClient();
   const kidId = useCurrentUserId() ?? '';
-  return (answer: SaveProgressResponse) => {
+  const refreshOutline = () =>
+    void queryClient.invalidateQueries({ queryKey: learnKeys.outline(kidId) });
+  /** Applies the answer; true while the outline is behind it (a lesson not completed yet). */
+  const apply = (answer: SaveProgressResponse): boolean => {
     const key = learnKeys.lesson(kidId, lessonId);
     const before = queryClient.getQueryData<LessonDetail>(key);
     queryClient.setQueryData<LessonDetail>(key, (d) =>
@@ -68,8 +78,10 @@ function useApplySaved(lessonId: string) {
         : d,
     );
     if (before && !before.completedAt && answer.completed_at) haptics.success();
-    void queryClient.invalidateQueries({ queryKey: learnKeys.outline(kidId) });
+    if (answer.completed_at !== null && !before?.completedAt) refreshOutline();
+    return answer.completed_at === null;
   };
+  return { apply, refreshOutline };
 }
 
 /** Saves now, if anything changed; does nothing while the heartbeat is off. */
@@ -77,16 +89,19 @@ export type Flush = () => void;
 
 export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions): Flush {
   const { lessonId, durationS, enabled, save = saveProgress } = options;
-  const apply = useApplySaved(lessonId);
+  const { apply, refreshOutline } = useApplySaved(lessonId);
   const kidId = useCurrentUserId();
   const watch = useRef<WatchState>(startWatch());
   // The last body the server took, and the one on its way (not sent again while it travels).
   const lastSaved = useRef<SaveProgressRequest | null>(null);
   const inFlight = useRef<SaveProgressRequest | null>(null);
+  const sending = useRef<Promise<void> | null>(null);
   const flushNow = useRef<Flush | null>(null);
-  const latest = useRef({ apply, save, durationS });
+  // A save the server took whose progress the outline does not show yet.
+  const outlineBehind = useRef(false);
+  const latest = useRef({ apply, refreshOutline, save, durationS });
   useEffect(() => {
-    latest.current = { apply, save, durationS };
+    latest.current = { apply, refreshOutline, save, durationS };
   });
 
   useEffect(() => {
@@ -102,7 +117,7 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
           };
       })
       .catch(() => undefined);
-    const flush = () => {
+    const flush = (): Promise<void> | undefined => {
       const body = heartbeatBody(
         lessonId,
         watch.current,
@@ -116,11 +131,11 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
       // After a sign-out, or with another person signed in, the body waits for this kid.
       if (currentUserId() !== kid) return;
       inFlight.current = body;
-      latest.current
+      const sent = latest.current
         .save(body)
         .then((answer) => {
           lastSaved.current = body;
-          latest.current.apply(answer);
+          outlineBehind.current = latest.current.apply(answer);
           void forgetProgress(kid, body).catch(() => undefined);
         })
         .catch((error: unknown) => {
@@ -129,6 +144,8 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
         .finally(() => {
           if (inFlight.current === body) inFlight.current = null;
         });
+      sending.current = sent;
+      return sent;
     };
     flushNow.current = flush;
 
@@ -139,7 +156,7 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
     };
     const startTimer = () => {
       stopTimer();
-      timer = setInterval(flush, HEARTBEAT_MS);
+      timer = setInterval(() => void flush(), HEARTBEAT_MS);
     };
 
     const subs = [
@@ -151,11 +168,11 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
         if (e.isPlaying) startTimer();
         else {
           stopTimer();
-          flush();
+          void flush();
         }
       }),
       AppState.addEventListener('change', (state) => {
-        if (state !== 'active') flush();
+        if (state !== 'active') void flush();
       }),
     ];
     if (player.playing) startTimer();
@@ -163,9 +180,14 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
       stopTimer();
       subs.forEach((s) => s.remove());
       flushNow.current = null;
-      flush();
+      // The outline is read once when the lesson closes, after its last save, if it is behind.
+      void (flush() ?? sending.current ?? Promise.resolve()).then(() => {
+        if (!outlineBehind.current) return;
+        outlineBehind.current = false;
+        latest.current.refreshOutline();
+      });
     };
   }, [enabled, kidId, lessonId, player]);
 
-  return useCallback(() => flushNow.current?.(), []);
+  return useCallback(() => void flushNow.current?.(), []);
 }
