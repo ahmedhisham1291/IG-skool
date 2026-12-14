@@ -2,6 +2,8 @@
 
 One hosted Supabase project (`ig-skool-test`, free plan, Frankfurt) with the schema, the Edge Functions and the demo lessons; the web panel on Vercel; the iPhone app through TestFlight. Mux, Twilio, Resend, Sentry and Turnstile stay off: the second step is the authenticator app, lessons have no video yet.
 
+Production is a separate project with its own workflow: [`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md). The test workflows refuse a project marked as production (docs/adr/0060).
+
 No project value lives in this repository. The project address and the publishable key are in the Supabase dashboard (Project Settings, API Keys); they are public by design and end up in the app and the panel.
 
 ## What does what
@@ -14,7 +16,7 @@ No project value lives in this repository. The project address and the publishab
   5. loads the demo lessons of `supabase/seed.sql` (the content part only: the seed's demo users have a published password and are never loaded);
   6. with `admin_email`, gives that account the admin role. When the account does not exist yet it sends an invitation, but only when the templates were set (the default invitation link does not open the panel); otherwise it stops and asks you to create the account in the dashboard first (step 4 below).
 - Every failure ends with one line, "Test environment (step)", that says what to do. `DRY_RUN=1 bash scripts/test-env/configure.sh` prints every call instead of making it; CI runs it on every push, with shellcheck and actionlint.
-- `scripts/test-env/iphone-testflight.sh`, run on a Mac: installs the phone app's packages, signs in to Expo, creates the EAS project, sets the EAS variables of the `production` environment, then runs `eas build --platform ios --profile production --auto-submit`, which asks for the Apple sign-in, makes the certificates and the App Store Connect app, and sends the build to TestFlight. It reads the public values from `ig-skool-test.env` (`EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, optional `EXPO_PUBLIC_WEB_URL`), next to the script or in `~/Downloads/ig-skool-test/`.
+- `scripts/test-env/iphone-testflight.sh`, run on a Mac: installs the phone app's packages, signs in to Expo, creates the EAS project, sets the EAS variables of the `preview` environment (since W54; `production` is for the production project only) with the app name "IG Skool Test", then runs `eas build --platform ios --profile test --auto-submit` (update channel `test`, the same store app `com.igskool.app`), which asks for the Apple sign-in, makes the certificates and the App Store Connect app, and sends the build to TestFlight. It reads the public values from `ig-skool-test.env` (`EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, optional `EXPO_PUBLIC_WEB_URL`), next to the script or in `~/Downloads/ig-skool-test/`.
 
 ## The owner's steps, in order
 
@@ -37,4 +39,5 @@ No project value lives in this repository. The project address and the publishab
 - The Year 8 lessons in `content/` are put on the project by the "Publish lessons" workflow (docs/CONTENT_PIPELINE.md): on every merge that changes them, or by hand (Actions, "Publish lessons", Run workflow). Give a test child Year 8 to see them.
 - Leaked password protection, session time boxes and the password hook need paid plans; they are off here.
 - A free project pauses after a week without use: Supabase dashboard, "Restore project".
-- Run the workflow again after new work lands on `main`; it is safe to repeat. Run the Mac script again for a new build (native changes) or use `eas update --channel production` for JavaScript-only changes.
+- Run the workflow again after new work lands on `main`; it is safe to repeat. Run the Mac script again for a new build (native changes) or use `eas update --channel test --environment preview` for JavaScript-only changes.
+- A test build made before W54 sits on the update channel `production` and will follow production updates once they exist: install a new test build with the Mac script (it is named "IG Skool Test" on the phone). Never submit a test build for App Store review.

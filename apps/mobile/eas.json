@@ -29,6 +29,15 @@
         "buildType": "apk"
       }
     },
+    "test": {
+      "extends": "base",
+      "channel": "test",
+      "environment": "preview",
+      "autoIncrement": true,
+      "env": {
+        "APP_VARIANT": "production"
+      }
+    },
     "production": {
       "extends": "base",
       "channel": "production",
@@ -40,6 +49,9 @@
     }
   },
   "submit": {
+    "test": {
+      "extends": "production"
+    },
     "production": {
       "android": {
         "track": "internal",

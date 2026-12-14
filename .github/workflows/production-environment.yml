@@ -1,0 +1,78 @@
+# Puts main on the PRODUCTION project: migrations, Edge Functions, function secrets, strict auth
+# settings, the keys of the outside services, the admin (docs/PRODUCTION_ENVIRONMENT.md,
+# docs/adr/0060). Started by hand only, from main, after typing "production". Its secrets live in
+# the GitHub environment "production", which the test workflows never name. No demo content.
+name: Production environment
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type the word production to change the production project
+        required: true
+        type: string
+      panel_url:
+        description: Production web panel address, like https://ig-skool.vercel.app (no slash at the end)
+        required: true
+        type: string
+      admin_email:
+        description: Email that gets the admin role (optional)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-environment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    steps:
+      # The inputs are personal and this repository is public, so its run logs are too: mask them
+      # before any step can print them (as in the test workflow).
+      - name: Mask the inputs
+        run: |
+          for field in admin_email panel_url; do
+            value=$(jq -r --arg f "$field" '.inputs[$f] // empty' "$GITHUB_EVENT_PATH")
+            [ -n "$value" ] || continue
+            for form in "$value" "${value%/}" "$(tr '[:upper:]' '[:lower:]' <<<"$value")"; do
+              if [ -n "$form" ]; then echo "::add-mask::$form"; fi
+            done
+          done
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+        with:
+          version: 3.5.0
+      - name: Deploy to the production project
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          PANEL_URL: ${{ inputs.panel_url }}
+          ADMIN_EMAIL: ${{ inputs.admin_email }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_PRODUCTION_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_PRODUCTION_DB_PASSWORD }}
+          PROJECT_REF: ${{ vars.SUPABASE_PRODUCTION_PROJECT_REF }}
+          TEST_PROJECT_REF: ${{ vars.SUPABASE_TEST_PROJECT_REF }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+          EXPO_ACCESS_TOKEN: ${{ secrets.EXPO_ACCESS_TOKEN }}
+          MUX_TOKEN_ID: ${{ secrets.MUX_TOKEN_ID }}
+          MUX_TOKEN_SECRET: ${{ secrets.MUX_TOKEN_SECRET }}
+          MUX_SIGNING_KEY_ID: ${{ secrets.MUX_SIGNING_KEY_ID }}
+          MUX_SIGNING_PRIVATE_KEY: ${{ secrets.MUX_SIGNING_PRIVATE_KEY }}
+          MUX_WEBHOOK_SECRET: ${{ secrets.MUX_WEBHOOK_SECRET }}
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_VERIFY_SERVICE_SID: ${{ secrets.TWILIO_VERIFY_SERVICE_SID }}
+          WHATSAPP_COUNTRY_CODES: ${{ vars.WHATSAPP_COUNTRY_CODES }}
+        run: bash scripts/prod-env/configure.sh
