@@ -34,7 +34,8 @@ lessonVideo([
     const all = s.group();
     s.line(600, base, 1320, base, { parent: all, width: 3 }).show(0);
     const sign = s.said('riders must be at least');
-    const top = (h) => base - (h - 100) * 12;
+    // Bars to scale from the ground: 3.4 px for each centimetre.
+    const top = (h) => base - h * 3.4;
     s.dashed(600, top(130), 1320, top(130), sign, 0.6, { parent: all, color: 'brass', width: 4 });
     s.text('at least 130 cm', {
       parent: all,

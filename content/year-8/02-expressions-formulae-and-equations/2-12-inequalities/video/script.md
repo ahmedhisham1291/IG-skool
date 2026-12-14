@@ -34,8 +34,8 @@ write ranges like this, draw them, and solve them."
 
 **On screen:**
 1. 0.0 s: the title "Inequalities" at (960, 110), Jost 64 px; a ground line from x = 600 to 1320 at y = 760.
-2. "riders must be at least": a dashed `brass` line at the 130 cm height (y = 400), labelled "at least 130 cm" in `brass-deep`.
-3. As each name is said: a `tile` bar for Salma (128 cm, x = 720), Adam (130 cm, x = 960) and Farida (141 cm, x = 1200), name below, height above.
+2. "riders must be at least": a dashed `brass` line at the 130 cm height (y = 318), labelled "at least 130 cm" in `brass-deep`.
+3. As each name is said: a `tile` bar drawn to scale (3.4 px per cm) for Salma (128 cm, x = 720), Adam (130 cm, x = 960) and Farida (141 cm, x = 1200), name below, height above.
 4. "Adam and Farida can": "yes" in `success` under Adam and Farida; "but Salma cannot": "no" in `danger` under Salma.
 5. "It is a whole range": the bars fade; a number line from 110 to 150 at y = 560 with a closed `sky-deep` circle at 130 and an arrow to the right; "heights of 130 cm and more" below.
 6. "Today we learn": "write  draw  solve" at (960, 840).
