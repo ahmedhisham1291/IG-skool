@@ -111,4 +111,17 @@ describe('LessonVideo', () => {
     expect(pause).toHaveBeenCalled();
     view.unmount();
   });
+
+  it('keeps playing when a renewal fails for a passing reason while the token still works', async () => {
+    mockFetchPlayback
+      .mockResolvedValueOnce(token())
+      .mockRejectedValue(new AppError('network', 'offline'));
+    const view = await show();
+    await act(async () => jest.advanceTimersByTime(2 * 3600_000 - TOKEN_REFRESH_MARGIN_MS + 1000));
+    for (let i = 0; i < 10; i += 1) await act(async () => jest.advanceTimersByTime(1000));
+    expect(mockFetchPlayback.mock.calls.length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByTestId('lesson-video')).toBeTruthy();
+    expect(pause).not.toHaveBeenCalled();
+    view.unmount();
+  });
 });
