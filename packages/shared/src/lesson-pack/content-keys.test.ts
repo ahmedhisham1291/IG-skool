@@ -12,8 +12,9 @@ const CONTENT = new URL('../../../../content/', import.meta.url);
 function packFolders(dir: URL): URL[] {
   const found: URL[] = [];
   for (const entry of readdirSync(dir).sort()) {
+    // A file (such as a unit-test.json) is not a folder: stat it without the trailing slash.
+    if (!statSync(new URL(entry, dir)).isDirectory()) continue;
     const url = new URL(`${entry}/`, dir);
-    if (!statSync(url).isDirectory()) continue;
     if (existsSync(new URL('pack.json', url))) found.push(url);
     else found.push(...packFolders(url));
   }
