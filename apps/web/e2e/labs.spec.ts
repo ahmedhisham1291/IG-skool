@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(16);
+  expect(LAB_SLUGS).toHaveLength(17);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -774,6 +774,59 @@ test('recurring decimals lab: divide, remainders, denominators, order, back and 
     ['3/11', 'Correct: 100x − x = 99x = 27, so x = 27/99 = 3/11.'],
   ] as const) {
     await page.fill('#answerInput', answer);
+    await page.click('#check');
+    await expect(page.locator('#feedback')).toHaveText(reply);
+  }
+  await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('sampling lab: hand, random, size, systematic, bias and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-6-2-sampling');
+  await expect(page.locator('#m-pop .v')).toHaveText('200');
+  await expect(page.locator('#m-n .v')).toHaveText('0');
+  const stage = await page.locator('#stage').boundingBox();
+  if (!stage) throw new Error('no stage');
+  // A tap on the first student (centre at 56, 24 of the 400 by 262 stage) adds them to the sample.
+  await page.touchscreen.tap(
+    stage.x + (56 / 400) * stage.width,
+    stage.y + (24 / 262) * stage.height,
+  );
+  await expect(page.locator('#m-n .v')).toHaveText('1');
+
+  await page.getByRole('tab', { name: /Random/ }).click();
+  await page.getByRole('button', { name: 'Bigger sample' }).click();
+  await page.click('#draw');
+  await expect(page.locator('#m-n .v')).toHaveText('25');
+  await expect(page.locator('#randNote')).toContainText('25 students chosen');
+
+  await page.getByRole('tab', { name: /Size/ }).click();
+  await page.click('#many');
+  await expect(page.locator('#m-x .k')).toHaveText('Spread of 20 estimates');
+
+  await page.getByRole('tab', { name: /Systematic/ }).click();
+  await page.locator('#sys-chips').getByRole('button', { name: 'n = 25' }).click();
+  await page.getByRole('button', { name: 'Start one later' }).click();
+  await page.getByRole('button', { name: 'Start one later' }).click();
+  await expect(page.locator('#sysList')).toHaveText(
+    'k = 200 ÷ 25 = 8. Chosen: 3, 11, 19, 27, …, 195 (25 students).',
+  );
+  await expect(page.locator('#m-x .v')).toHaveText('8');
+
+  await page.getByRole('tab', { name: /Bias/ }).click();
+  for (let i = 0; i < 12; i += 1)
+    await page.getByRole('button', { name: 'Move the box left' }).click();
+  await expect(page.locator('#biasNote')).toContainText('This sample is biased');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.getByRole('button', { name: 'Challenge 3' }).click();
+  for (const [answer, reply] of [
+    ['35', 'That counts one step too many. The first student is the start itself.'],
+    ['x', 'Type a number, for example 12.'],
+    ['27', 'Correct: 3, 11, 19, 27. That is 3 + 3 × 8 = 27.'],
+  ] as const) {
+    await page.fill('#answer', answer);
     await page.click('#check');
     await expect(page.locator('#feedback')).toHaveText(reply);
   }

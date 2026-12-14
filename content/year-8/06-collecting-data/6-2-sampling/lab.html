@@ -1,0 +1,1833 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Sampling lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2 {
+        font-family: var(--font);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      #reset {
+        flex: none;
+      }
+      .brand small {
+        display: block;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 640px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn.text {
+        border-color: transparent;
+        background: transparent;
+        color: var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .stage-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .handle {
+        cursor: grab;
+        outline: none;
+      }
+      .handle:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .handle .hit {
+        fill: transparent;
+      }
+      .reference {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .refs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+        gap: 8px;
+      }
+      .ref {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        min-height: 44px;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .ref b {
+        display: block;
+        font-family: var(--font);
+        font-weight: 500;
+        font-size: 16px;
+      }
+      .ref span {
+        color: var(--sky-deep);
+      }
+      .work {
+        font-size: 15px;
+        line-height: 24px;
+        background: var(--paper);
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin: 12px 0 0;
+      }
+      .stepper .sbtn {
+        flex: none;
+      }
+      .stepper input[type='range'] {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .ans-input {
+        width: 100%;
+        min-height: 48px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        font-family: var(--font);
+        font-size: 20px;
+        color: var(--ink);
+        background: var(--surface);
+      }
+      .hintline {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .deck h2 {
+        margin-top: 0;
+      }
+      .field {
+        margin: 14px 0;
+      }
+      .field label,
+      .field .flabel {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .field output {
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        background: transparent;
+        -webkit-appearance: none;
+        appearance: none;
+        touch-action: pan-y;
+      }
+      input[type='range']::-webkit-slider-runnable-track {
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+      }
+      input[type='range']::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 28px;
+        height: 28px;
+        margin-top: -12px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      input[type='range']::-moz-range-track {
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+      }
+      input[type='range']::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pick {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 17px;
+      }
+      .pick[aria-pressed='true'] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .actions .btn {
+        flex: 1 1 auto;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      @media (min-width: 760px) {
+        .metrics {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .metric .k {
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .progress {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        font-size: 15px;
+      }
+      .picker {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .picker button {
+        min-height: 44px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 16px;
+        position: relative;
+      }
+      .picker button[aria-current='true'] {
+        border: 2px solid var(--ink);
+      }
+      .picker button.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .prompt {
+        font-size: 17px;
+        line-height: 26px;
+        margin-bottom: 8px;
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .stepper .flabel {
+        flex: 1 1 auto;
+        font-size: 15px;
+      }
+      .stepper .sbtn {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 22px;
+        line-height: 1;
+      }
+      .stepper output {
+        min-width: 44px;
+        text-align: center;
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+      }
+      .choices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .choices .pick {
+        border-radius: 14px;
+        font-size: 20px;
+        min-height: 52px;
+      }
+      .slot {
+        display: inline-block;
+        min-width: 1.4em;
+        padding: 0 4px;
+        line-height: 1.25;
+        border: 1.5px dashed var(--brass);
+        border-radius: 6px;
+        color: var(--brass-deep);
+      }
+      .msg {
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin-top: 12px;
+        font-size: 15px;
+      }
+      .msg.ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .msg.no {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .msg.hint {
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .note {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .stage-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-family: var(--font);
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      #stage-side {
+        color: var(--muted);
+        font-family: var(--read);
+        font-weight: 400;
+        font-size: 14px;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-right: 6px;
+        vertical-align: -1px;
+      }
+      .legend .fan {
+        background: var(--brass);
+        border: 1.5px solid var(--brass-deep);
+      }
+      .legend .not {
+        background: var(--surface);
+        border: 1.5px solid var(--ink);
+      }
+      .legend .in {
+        border: 2.5px solid var(--sky-deep);
+      }
+      .pad {
+        display: grid;
+        grid-template-columns: repeat(4, 48px);
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .pad .sbtn {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 20px;
+      }
+      .numbers {
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      .numbers .skip {
+        color: var(--danger);
+        text-decoration: line-through;
+      }
+      .numbers .take {
+        color: var(--success);
+        font-weight: 600;
+      }
+      #spread {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-top: 8px;
+      }
+      .pick {
+        max-width: 100%;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Sampling<small>Year 8, lesson 6.2</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the yard and the steps">
+          Reset
+        </button>
+      </div>
+    </header>
+    <main>
+      <h1>Choose a sample you can trust</h1>
+      <p class="intro">
+        The yard holds all 200 students of a school, numbered 1 to 200 row by row. Brass students
+        like football. Pick samples by hand, at random and with a step, drag the box to see a biased
+        sample, and compare each estimate with the true value.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-hand" data-tab="hand" aria-selected="true">
+          <span class="n">Step 1</span>Population
+        </button>
+        <button class="tab" role="tab" id="tab-random" data-tab="random" aria-selected="false">
+          <span class="n">Step 2</span>Random
+        </button>
+        <button class="tab" role="tab" id="tab-size" data-tab="size" aria-selected="false">
+          <span class="n">Step 3</span>Size
+        </button>
+        <button class="tab" role="tab" id="tab-system" data-tab="system" aria-selected="false">
+          <span class="n">Step 4</span>Systematic
+        </button>
+        <button class="tab" role="tab" id="tab-bias" data-tab="bias" aria-selected="false">
+          <span class="n">Step 5</span>Bias
+        </button>
+        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing stage">
+          <div class="stage-head">
+            <span id="stage-title">The school yard</span>
+            <span id="stage-side"></span>
+          </div>
+          <svg
+            class="stage-svg"
+            id="stage"
+            viewBox="0 0 400 262"
+            role="group"
+            aria-label="The yard: 200 students in 10 rows of 20, with the football pitch on the left"
+          ></svg>
+          <div class="legend" aria-hidden="true">
+            <span><i class="fan"></i>likes football</span>
+            <span><i class="not"></i>does not</span>
+            <span><i class="in"></i>in the sample</span>
+          </div>
+          <p class="hintline" id="instruction" aria-live="polite"></p>
+        </section>
+
+        <section class="card deck" aria-label="Controls">
+          <!-- Step 1 -->
+          <div data-panel="hand">
+            <h2>Population and sample</h2>
+            <p>
+              The population is all 200 students. Tap students on the yard to put them in your
+              sample, and tap again to take them out.
+            </p>
+            <div class="actions">
+              <button type="button" class="btn" id="clearHand">Clear my sample</button>
+            </div>
+            <p class="work" id="handNote" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 2 and 3 share the sample size -->
+          <div data-panel="random size" hidden>
+            <div class="stepper">
+              <span class="flabel">Sample size n</span>
+              <button type="button" class="sbtn" id="ndown" aria-label="Smaller sample">−</button>
+              <output id="n-out" aria-live="polite">20</output>
+              <button type="button" class="sbtn" id="nup" aria-label="Bigger sample">+</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div data-panel="random" hidden>
+            <h2>A random sample</h2>
+            <p>
+              Random numbers from 1 to 200 pick the students. A repeat is skipped, so nobody is
+              chosen twice.
+            </p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="draw">Pick at random</button>
+            </div>
+            <p class="work numbers" id="randNote" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 3 -->
+          <div data-panel="size" hidden>
+            <h2>Does size matter?</h2>
+            <p>
+              Take 20 random samples of the same size. Each dot below is one sample's estimate. The
+              brass line is the true value.
+            </p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="many">Take 20 samples</button>
+            </div>
+            <svg
+              id="spread"
+              viewBox="0 0 300 70"
+              role="img"
+              aria-label="Estimates of 20 samples"
+            ></svg>
+            <p class="work" id="sizeNote" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 4 -->
+          <div data-panel="system" hidden>
+            <h2>A systematic sample</h2>
+            <p>Choose the sample size. The step is k = 200 ÷ n. Drag the brass start handle.</p>
+            <div
+              class="chips"
+              id="sys-chips"
+              role="group"
+              aria-label="Choose the sample size"
+            ></div>
+            <div class="stepper">
+              <span class="flabel">Start</span>
+              <button type="button" class="sbtn" id="sdown" aria-label="Start one earlier">
+                −
+              </button>
+              <output id="start-out" aria-live="polite">1</output>
+              <button type="button" class="sbtn" id="sup" aria-label="Start one later">+</button>
+            </div>
+            <p class="work numbers" id="sysList" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 5 -->
+          <div data-panel="bias" hidden>
+            <h2>Ask only here</h2>
+            <p>
+              The blue box asks only the 12 students inside it. Drag it next to the pitch and watch
+              the estimate.
+            </p>
+            <div class="pad" role="group" aria-label="Move the box">
+              <button type="button" class="sbtn" id="bleft" aria-label="Move the box left">
+                ←
+              </button>
+              <button type="button" class="sbtn" id="bup" aria-label="Move the box up">↑</button>
+              <button type="button" class="sbtn" id="bdown" aria-label="Move the box down">
+                ↓
+              </button>
+              <button type="button" class="sbtn" id="bright" aria-label="Move the box right">
+                →
+              </button>
+            </div>
+            <p class="work" id="biasNote" aria-live="polite"></p>
+          </div>
+
+          <!-- Practice -->
+          <div data-panel="practice" hidden>
+            <h2>Guided practice</h2>
+            <div class="progress">
+              <svg id="arc" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"></svg>
+              <span id="done-count">0 of 6 done</span>
+            </div>
+            <div class="picker" id="picker" role="group" aria-label="Choose a challenge"></div>
+            <p class="prompt" id="prompt"></p>
+            <div id="answerBox"></div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn text" id="next">Next</button>
+            </div>
+            <div class="msg hint" id="hint-box" hidden></div>
+            <div class="msg" id="feedback" role="status" aria-live="polite" hidden></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="metrics" id="metrics" aria-label="Live measurements">
+        <div class="metric" id="m-pop">
+          <div class="k">Population N</div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+        <div class="metric" id="m-n">
+          <div class="k">Sample size n</div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+        <div class="metric" id="m-est">
+          <div class="k">Estimate from the sample</div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+        <div class="metric" id="m-x">
+          <div class="k"></div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+      </section>
+
+      <section class="reference" aria-label="Words and formulas">
+        <h2>Words and formulas</h2>
+        <div class="refs" id="refs"></div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var NS = 'http://www.w3.org/2000/svg';
+        var COLS = 20;
+        var ROWS = 10;
+        var N = COLS * ROWS;
+        var X0 = 56; // centre of the first column, in stage pixels
+        var Y0 = 24;
+        var GX = 17.5; // spacing of the columns and rows
+        var GY = 24;
+        var BOX_W = 4; // the "ask only here" box: 4 columns by 3 rows
+        var BOX_H = 3;
+        var SIZES = [5, 8, 10, 20, 25, 40, 50];
+        var TOTAL = 6;
+
+        // A seeded random generator: the same yard every time the lab opens.
+        function seeded(seed) {
+          return function () {
+            seed = (seed + 0x6d2b79f5) | 0;
+            var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+        // Students near the pitch (the left columns) like football more often.
+        var LIKES = (function () {
+          var rnd = seeded(62);
+          var out = [];
+          for (var i = 0; i < N; i += 1) {
+            var c = i % COLS;
+            var p = c < 4 ? 0.8 : c < 8 ? 0.45 : 0.3;
+            out.push(rnd() < p);
+          }
+          return out;
+        })();
+        var TRUE_LIKES = LIKES.filter(Boolean).length;
+
+        function col(i) {
+          return i % COLS;
+        }
+        function row(i) {
+          return Math.floor(i / COLS);
+        }
+        function cx(i) {
+          return X0 + col(i) * GX;
+        }
+        function cy(i) {
+          return Y0 + row(i) * GY;
+        }
+        function pct(a, b) {
+          return b ? (100 * a) / b : 0;
+        }
+        function fmt(p) {
+          return (Math.round(p * 10) / 10).toString() + '%';
+        }
+        function likesIn(list) {
+          return list.filter(function (i) {
+            return LIKES[i];
+          }).length;
+        }
+        function randomSample(n) {
+          var seen = {};
+          var picked = [];
+          var drawn = [];
+          while (picked.length < n) {
+            var r = 1 + Math.floor(Math.random() * N);
+            drawn.push(r);
+            if (!seen[r]) {
+              seen[r] = true;
+              picked.push(r - 1);
+            }
+          }
+          return { picked: picked, drawn: drawn };
+        }
+        function systematic(n, start) {
+          var k = N / n;
+          var out = [];
+          for (var m = start; m <= N; m += k) out.push(m - 1);
+          return out;
+        }
+        function boxMembers(bx, by) {
+          var out = [];
+          for (var r = by; r < by + BOX_H; r += 1)
+            for (var c = bx; c < bx + BOX_W; c += 1) out.push(r * COLS + c);
+          return out;
+        }
+
+        var DEFAULTS = {
+          tab: 'hand',
+          hand: [],
+          n: 20,
+          rand: null,
+          spread: null,
+          sysN: 20,
+          start: 1,
+          bx: 12,
+          by: 4,
+        };
+        function copy(o) {
+          return JSON.parse(JSON.stringify(o));
+        }
+        var state = copy(DEFAULTS);
+        var ps = { i: 0, done: [], hint: false, fb: null, choice: null };
+
+        function $(id) {
+          return document.getElementById(id);
+        }
+        function el(tag, cls, kids) {
+          var e = document.createElement(tag);
+          if (cls) e.className = cls;
+          (kids || []).forEach(function (k) {
+            e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k);
+          });
+          return e;
+        }
+        function svg(tag, attrs, parent) {
+          var e = document.createElementNS(NS, tag);
+          Object.keys(attrs).forEach(function (a) {
+            e.setAttribute(a, attrs[a]);
+          });
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+
+        // ---------- the sample each step shows ----------
+        function currentSample() {
+          var t = state.tab === 'practice' ? practiceView() : state.tab;
+          if (t === 'hand') return state.hand;
+          if (t === 'random' || t === 'size') return state.rand ? state.rand.picked : [];
+          if (t === 'system') return systematic(state.sysN, state.start);
+          if (t === 'bias') return boxMembers(state.bx, state.by);
+          return [];
+        }
+        function practiceView() {
+          var c = CHALLENGES[ps.i];
+          return c.view || 'hand';
+        }
+
+        // ---------- the stage ----------
+        var stage = $('stage');
+        function drawStage() {
+          while (stage.firstChild) stage.removeChild(stage.firstChild);
+          var view = state.tab === 'practice' ? practiceView() : state.tab;
+          // a faint grid: one line between neighbouring rows and columns
+          var g = svg('g', { stroke: '#DCE2EA', 'stroke-width': 0.6 }, stage);
+          for (var c = 0; c <= COLS; c += 1) {
+            var x = X0 - GX / 2 + c * GX;
+            svg('line', { x1: x, y1: Y0 - GY / 2, x2: x, y2: Y0 + (ROWS - 0.5) * GY }, g);
+          }
+          for (var r = 0; r <= ROWS; r += 1) {
+            var y = Y0 - GY / 2 + r * GY;
+            svg('line', { x1: X0 - GX / 2, y1: y, x2: X0 + (COLS - 0.5) * GX, y2: y }, g);
+          }
+          // the pitch, left of the yard
+          svg(
+            'rect',
+            {
+              x: 4,
+              y: Y0 - GY / 2,
+              width: X0 - GX / 2 - 10,
+              height: ROWS * GY,
+              rx: 4,
+              fill: '#E3F6EF',
+              stroke: '#0E7A5B',
+              'stroke-width': 1,
+            },
+            stage,
+          );
+          var pitchMid = Y0 - GY / 2 + (ROWS * GY) / 2;
+          svg(
+            'line',
+            {
+              x1: 4,
+              y1: pitchMid,
+              x2: X0 - GX / 2 - 6,
+              y2: pitchMid,
+              stroke: '#0E7A5B',
+              'stroke-width': 1,
+            },
+            stage,
+          );
+          var lab = svg(
+            'text',
+            {
+              x: (X0 - GX / 2 - 2) / 2,
+              y: Y0 + ROWS * GY - 2,
+              'text-anchor': 'middle',
+              'font-size': 9,
+              fill: '#0E7A5B',
+              'font-family': 'Inter',
+            },
+            stage,
+          );
+          lab.textContent = 'pitch';
+          var chosen = {};
+          currentSample().forEach(function (i) {
+            chosen[i] = true;
+          });
+          for (var i = 0; i < N; i += 1) {
+            svg(
+              'circle',
+              {
+                cx: cx(i),
+                cy: cy(i),
+                r: 5,
+                fill: LIKES[i] ? '#C9A35B' : '#FFFFFF',
+                stroke: LIKES[i] ? '#8A6A24' : '#0F2542',
+                'stroke-width': 1.2,
+              },
+              stage,
+            );
+            if (chosen[i])
+              svg(
+                'circle',
+                {
+                  cx: cx(i),
+                  cy: cy(i),
+                  r: 8.5,
+                  fill: 'none',
+                  stroke: '#1C6FB7',
+                  'stroke-width': 2,
+                },
+                stage,
+              );
+          }
+          if (view === 'system') drawStartHandle();
+          if (view === 'bias') drawBox();
+        }
+        function drawStartHandle() {
+          var i = state.start - 1;
+          var k = N / state.sysN;
+          // the members a start may take: 1 to k
+          svg(
+            'path',
+            {
+              d: rangePath(k),
+              fill: 'none',
+              stroke: '#C9A35B',
+              'stroke-width': 1.5,
+              'stroke-dasharray': '3 3',
+            },
+            stage,
+          );
+          var h = svg('g', { class: 'handle', 'data-drag': 'start' }, stage);
+          svg(
+            'circle',
+            {
+              cx: cx(i),
+              cy: cy(i),
+              r: 11,
+              fill: 'none',
+              stroke: '#C9A35B',
+              'stroke-width': 3,
+              class: 'ring',
+            },
+            h,
+          );
+          svg('circle', { cx: cx(i), cy: cy(i), r: 22, class: 'hit' }, h);
+        }
+        // An outline under the members 1 to k, row by row.
+        function rangePath(k) {
+          var d = '';
+          for (var r = 0; r * COLS < k; r += 1) {
+            var last = Math.min(k, (r + 1) * COLS) - 1;
+            var y = Y0 + r * GY + 10;
+            d += 'M ' + (cx(r * COLS) - 6) + ' ' + y + ' H ' + (cx(last) + 6) + ' ';
+          }
+          return d;
+        }
+        function drawBox() {
+          var x = X0 - GX / 2 + state.bx * GX;
+          var y = Y0 - GY / 2 + state.by * GY;
+          var h = svg('g', { class: 'handle', 'data-drag': 'box' }, stage);
+          svg(
+            'rect',
+            {
+              x: x,
+              y: y,
+              width: BOX_W * GX,
+              height: BOX_H * GY,
+              rx: 6,
+              fill: 'rgba(28,111,183,0.06)',
+              stroke: '#1C6FB7',
+              'stroke-width': 2,
+              'stroke-dasharray': '5 3',
+              class: 'ring',
+            },
+            h,
+          );
+        }
+
+        // Dragging on the stage: a finger or a mouse.
+        function toStage(e) {
+          var p = stage.createSVGPoint();
+          p.x = e.clientX;
+          p.y = e.clientY;
+          return p.matrixTransform(stage.getScreenCTM().inverse());
+        }
+        function nearest(pt) {
+          var c = Math.round((pt.x - X0) / GX);
+          var r = Math.round((pt.y - Y0) / GY);
+          if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return -1;
+          return r * COLS + c;
+        }
+        var drag = null;
+        stage.addEventListener('pointerdown', function (e) {
+          var view = state.tab === 'practice' ? practiceView() : state.tab;
+          var pt = toStage(e);
+          if (view === 'hand') {
+            var i = nearest(pt);
+            if (i < 0) return;
+            var at = state.hand.indexOf(i);
+            if (at >= 0) state.hand.splice(at, 1);
+            else state.hand.push(i);
+            render();
+            return;
+          }
+          if (view === 'system' || view === 'bias') {
+            drag = { view: view, x0: pt.x, y0: pt.y, bx: state.bx, by: state.by };
+            if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
+            moveDrag(pt);
+            e.preventDefault();
+          }
+        });
+        stage.addEventListener('pointermove', function (e) {
+          if (drag) moveDrag(toStage(e));
+        });
+        function endDrag() {
+          drag = null;
+        }
+        stage.addEventListener('pointerup', endDrag);
+        stage.addEventListener('pointercancel', endDrag);
+        function moveDrag(pt) {
+          if (drag.view === 'system') {
+            var i = nearest(pt);
+            var k = N / state.sysN;
+            if (i >= 0 && i < k && i + 1 !== state.start) {
+              state.start = i + 1;
+              render();
+            }
+          } else {
+            var bx = clamp(drag.bx + Math.round((pt.x - drag.x0) / GX), 0, COLS - BOX_W);
+            var by = clamp(drag.by + Math.round((pt.y - drag.y0) / GY), 0, ROWS - BOX_H);
+            if (bx !== state.bx || by !== state.by) {
+              state.bx = bx;
+              state.by = by;
+              render();
+            }
+          }
+        }
+        function clamp(v, a, b) {
+          return Math.max(a, Math.min(b, v));
+        }
+
+        // ---------- the spread chart of step 3 ----------
+        function drawSpread() {
+          var s = $('spread');
+          while (s.firstChild) s.removeChild(s.firstChild);
+          var L = 14;
+          var R = 286;
+          var xp = function (p) {
+            return L + ((R - L) * p) / 100;
+          };
+          svg('line', { x1: L, y1: 50, x2: R, y2: 50, stroke: '#51607A', 'stroke-width': 1 }, s);
+          for (var p = 0; p <= 100; p += 25) {
+            svg(
+              'line',
+              { x1: xp(p), y1: 50, x2: xp(p), y2: 54, stroke: '#51607A', 'stroke-width': 1 },
+              s,
+            );
+            var t = svg(
+              'text',
+              {
+                x: xp(p),
+                y: 66,
+                'text-anchor': 'middle',
+                'font-size': 9,
+                fill: '#51607A',
+                'font-family': 'Inter',
+              },
+              s,
+            );
+            t.textContent = p + '%';
+          }
+          var truth = pct(TRUE_LIKES, N);
+          svg(
+            'line',
+            {
+              x1: xp(truth),
+              y1: 6,
+              x2: xp(truth),
+              y2: 50,
+              stroke: '#C9A35B',
+              'stroke-width': 2,
+              'stroke-dasharray': '4 3',
+            },
+            s,
+          );
+          if (!state.spread) return;
+          // stack equal estimates so every sample stays visible
+          var stack = {};
+          state.spread.est.forEach(function (e) {
+            var key = Math.round(e * 10);
+            stack[key] = (stack[key] || 0) + 1;
+            svg('circle', { cx: xp(e), cy: 50 - 6 * stack[key], r: 3, fill: '#0F2542' }, s);
+          });
+        }
+        function takeMany() {
+          var est = [];
+          for (var j = 0; j < 20; j += 1) {
+            var r = randomSample(state.n);
+            est.push(pct(likesIn(r.picked), state.n));
+            if (j === 19) state.rand = r;
+          }
+          state.spread = { n: state.n, est: est };
+        }
+
+        // ---------- measurement cards ----------
+        function setMetric(id, k, v, f) {
+          var m = $(id);
+          if (k !== null) m.querySelector('.k').textContent = k;
+          m.querySelector('.v').textContent = v;
+          m.querySelector('.f').textContent = f;
+        }
+        function renderMetrics() {
+          var view = state.tab === 'practice' ? practiceView() : state.tab;
+          var sample = currentSample();
+          var n = sample.length;
+          var yes = likesIn(sample);
+          setMetric('m-pop', null, String(N), 'all the students in the yard');
+          setMetric(
+            'm-n',
+            null,
+            String(n),
+            n ? 'n ÷ N = ' + n + ' ÷ ' + N + ' = ' + fmt(pct(n, N)) : 'no sample yet',
+          );
+          setMetric(
+            'm-est',
+            null,
+            n ? fmt(pct(yes, n)) : '–',
+            n ? 'likes ÷ n = ' + yes + ' ÷ ' + n : 'estimate = likes ÷ n',
+          );
+          if (view === 'system') {
+            var k = N / state.sysN;
+            setMetric('m-x', 'Step k', String(k), 'k = N ÷ n = ' + N + ' ÷ ' + state.sysN);
+          } else if (view === 'size' && state.spread) {
+            var lo = Math.min.apply(null, state.spread.est);
+            var hi = Math.max.apply(null, state.spread.est);
+            setMetric(
+              'm-x',
+              'Spread of 20 estimates',
+              fmt(lo) + ' to ' + fmt(hi),
+              'each sample of ' + state.spread.n,
+            );
+          } else {
+            setMetric(
+              'm-x',
+              'True value',
+              fmt(pct(TRUE_LIKES, N)),
+              'all likes ÷ N = ' + TRUE_LIKES + ' ÷ ' + N,
+            );
+          }
+        }
+
+        // ---------- step panels ----------
+        function renderPanels() {
+          var t = state.tab;
+          Array.prototype.forEach.call(document.querySelectorAll('[data-panel]'), function (p) {
+            p.hidden = p.getAttribute('data-panel').split(' ').indexOf(t) < 0;
+          });
+          document.querySelectorAll('[role="tab"]').forEach(function (b) {
+            b.setAttribute('aria-selected', String(b.dataset.tab === t));
+            b.tabIndex = b.dataset.tab === t ? 0 : -1;
+          });
+          $('n-out').textContent = String(state.n);
+          $('ndown').disabled = state.n <= 5;
+          $('nup').disabled = state.n >= 100;
+          var hand = state.hand.length;
+          $('handNote').textContent = hand
+            ? 'Your sample has ' +
+              hand +
+              (hand === 1 ? ' student' : ' students') +
+              ', and ' +
+              likesIn(state.hand) +
+              ' of them like football. Did you choose fairly, or did you pick the ones near you?'
+            : 'No students chosen yet. The sample size is 0.';
+          renderRandomNote();
+          $('sizeNote').textContent = state.spread
+            ? 'Samples of ' +
+              state.spread.n +
+              ' give estimates from ' +
+              fmt(Math.min.apply(null, state.spread.est)) +
+              ' to ' +
+              fmt(Math.max.apply(null, state.spread.est)) +
+              '. Try a bigger n: the dots crowd closer to the true value.'
+            : 'Choose n, then take 20 samples.';
+          drawSpread();
+          document.querySelectorAll('#sys-chips .pick').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(Number(b.dataset.value) === state.sysN));
+          });
+          var k = N / state.sysN;
+          $('start-out').textContent = String(state.start);
+          $('sdown').disabled = state.start <= 1;
+          $('sup').disabled = state.start >= k;
+          var list = systematic(state.sysN, state.start).map(function (i) {
+            return i + 1;
+          });
+          $('sysList').textContent =
+            'k = ' +
+            N +
+            ' ÷ ' +
+            state.sysN +
+            ' = ' +
+            k +
+            '. Chosen: ' +
+            (list.length > 5
+              ? list.slice(0, 4).join(', ') + ', …, ' + list[list.length - 1]
+              : list.join(', ')) +
+            ' (' +
+            list.length +
+            ' students).';
+          var box = boxMembers(state.bx, state.by);
+          var yes = likesIn(box);
+          var gap = pct(yes, box.length) - pct(TRUE_LIKES, N);
+          $('biasNote').textContent =
+            'In the box ' +
+            yes +
+            ' of 12 like football: ' +
+            fmt(pct(yes, 12)) +
+            '. The true value is ' +
+            fmt(pct(TRUE_LIKES, N)) +
+            '. ' +
+            (gap >= 20
+              ? 'This sample is biased: students by the pitch are not like the whole school.'
+              : 'Move the box and see how the estimate changes.');
+        }
+        function renderRandomNote() {
+          var note = $('randNote');
+          while (note.firstChild) note.removeChild(note.firstChild);
+          if (!state.rand) {
+            note.textContent = 'Press the button to draw random numbers.';
+            return;
+          }
+          note.appendChild(document.createTextNode('Random numbers: '));
+          var seen = {};
+          state.rand.drawn.slice(0, 12).forEach(function (r, j) {
+            var cls = seen[r] ? 'skip' : 'take';
+            seen[r] = true;
+            if (j) note.appendChild(document.createTextNode(', '));
+            note.appendChild(el('span', cls, [String(r)]));
+          });
+          if (state.rand.drawn.length > 12) note.appendChild(document.createTextNode(', …'));
+          var repeats = state.rand.drawn.length - state.rand.picked.length;
+          note.appendChild(
+            document.createTextNode(
+              '. ' +
+                state.rand.picked.length +
+                ' students chosen; ' +
+                repeats +
+                (repeats === 1 ? ' repeat' : ' repeats') +
+                ' skipped.',
+            ),
+          );
+        }
+
+        var TITLES = {
+          hand: ['The school yard', 'Tap to choose'],
+          random: ['A random sample', 'Every student has the same chance'],
+          size: ['The last of 20 samples', ''],
+          system: ['Every kth student', 'Drag the start'],
+          bias: ['Ask only here', 'Drag the box'],
+        };
+        var TIPS = {
+          hand: 'Tap a student to add or remove them. Blue rings show your sample.',
+          random: 'The blue rings are the students the random numbers picked.',
+          size: 'Bigger samples give estimates that are closer together and closer to the truth.',
+          system: 'The dashed brass line marks students 1 to k: the start must be one of them.',
+          bias: 'Drag the blue box around the yard. Next to the pitch the estimate is far too high.',
+        };
+
+        // ---------- practice ----------
+        var CHALLENGES = [
+          {
+            view: 'hand',
+            prompt:
+              'In a random sample of 40 of the 200 students, 14 like football. Estimate how many of the 200 students like football.',
+            kind: 'number',
+            hint: 'The sample fraction is 14 out of 40. Use the same fraction of 200.',
+            check: function (v) {
+              if (v === 70) return { ok: true, msg: 'Correct: 14 ÷ 40 × 200 = 70 students.' };
+              if (v === 14)
+                return { ok: false, msg: 'That is the sample only. Scale it up to 200 students.' };
+              if (v === 35)
+                return { ok: false, msg: 'That is the percentage, 35%. Now find 35% of 200.' };
+              return { ok: false, msg: 'Not yet. Work out 14 ÷ 40, then multiply by 200.' };
+            },
+          },
+          {
+            view: 'system',
+            prompt:
+              'Make a systematic sample of 25 students that starts at student 3. Set it on the stage, then press Check.',
+            kind: 'stage',
+            hint: 'Choose n = 25 in the size buttons, so k = 200 ÷ 25 = 8. Then drag the start to student 3.',
+            check: function () {
+              if (state.sysN !== 25)
+                return {
+                  ok: false,
+                  msg: 'The sample has ' + state.sysN + ' students. Choose n = 25.',
+                };
+              if (state.start !== 3)
+                return { ok: false, msg: 'The size is right. Now move the start to student 3.' };
+              return { ok: true, msg: 'Correct: k = 200 ÷ 25 = 8, so 3, 11, 19, 27, …, 195.' };
+            },
+          },
+          {
+            view: 'system',
+            prompt:
+              'A systematic sample starts at student 3 and the step is k = 8. What is the number of the fourth student chosen?',
+            kind: 'number',
+            hint: 'Write the list: 3, then add 8 each time.',
+            check: function (v) {
+              if (v === 27)
+                return { ok: true, msg: 'Correct: 3, 11, 19, 27. That is 3 + 3 × 8 = 27.' };
+              if (v === 35)
+                return {
+                  ok: false,
+                  msg: 'That counts one step too many. The first student is the start itself.',
+                };
+              return { ok: false, msg: 'Not yet. List them: 3, 11, …' };
+            },
+          },
+          {
+            view: 'random',
+            prompt:
+              'Students are numbered 001 to 200. The random numbers are 147, 263, 009, 147, 200, 058. How many different students do they choose?',
+            kind: 'number',
+            hint: 'Skip any number above 200, and skip a number you already have.',
+            check: function (v) {
+              if (v === 4)
+                return {
+                  ok: true,
+                  msg: 'Correct: 147, 009, 200 and 058. 263 is not on the list and the second 147 is a repeat.',
+                };
+              if (v === 6)
+                return {
+                  ok: false,
+                  msg: 'Some of these must be skipped: one is too big and one is a repeat.',
+                };
+              if (v === 5)
+                return {
+                  ok: false,
+                  msg: 'Close. Check for a repeat and for a number that is not on the list.',
+                };
+              return { ok: false, msg: 'Not yet. Check each number in turn.' };
+            },
+          },
+          {
+            view: 'bias',
+            prompt:
+              'Drag the box to a place where its estimate is at least 20 percentage points above the true value. Then press Check.',
+            kind: 'stage',
+            hint: 'Football fans gather near the pitch, on the left of the yard.',
+            check: function () {
+              var box = boxMembers(state.bx, state.by);
+              var est = pct(likesIn(box), box.length);
+              var truth = pct(TRUE_LIKES, N);
+              if (est - truth >= 20)
+                return {
+                  ok: true,
+                  msg:
+                    'Yes: the box gives ' +
+                    fmt(est) +
+                    ' but the truth is ' +
+                    fmt(truth) +
+                    '. Asking only by the pitch gives a biased sample.',
+                };
+              return {
+                ok: false,
+                msg:
+                  'The box gives ' +
+                  fmt(est) +
+                  ', which is not far enough above ' +
+                  fmt(truth) +
+                  '. Move it closer to the pitch.',
+              };
+            },
+          },
+          {
+            view: 'hand',
+            prompt:
+              'A cinema wants to know what all its customers think of its snacks. Which plan suits this best?',
+            kind: 'choice',
+            options: [
+              ['a', 'Ask the first 30 customers on Friday evening'],
+              ['b', 'Every 20th customer all week, from a random start'],
+              ['c', 'A form online for anyone who wants to answer'],
+            ],
+            hint: 'Which plan reaches customers on every day and at every time?',
+            check: function (v) {
+              if (v === 'b')
+                return {
+                  ok: true,
+                  msg: 'Correct: a systematic sample over the whole week reaches all kinds of customers.',
+                };
+              if (v === 'a')
+                return {
+                  ok: false,
+                  msg: 'Friday evening customers may not be like the others. Spread the sample out.',
+                };
+              if (v === 'c')
+                return {
+                  ok: false,
+                  msg: 'Volunteers tend to be the people with strong views, so that sample may be biased.',
+                };
+              return { ok: false, msg: 'Choose a plan first.' };
+            },
+          },
+        ];
+
+        function doneCount() {
+          return ps.done.filter(Boolean).length;
+        }
+        function prepare() {
+          ps.hint = false;
+          ps.fb = null;
+          ps.choice = null;
+          var c = CHALLENGES[ps.i];
+          if (c.view === 'system' && ps.i === 1) {
+            state.sysN = 20;
+            state.start = 1;
+          }
+          if (c.view === 'bias') {
+            state.bx = 12;
+            state.by = 4;
+          }
+          var box = $('answerBox');
+          while (box.firstChild) box.removeChild(box.firstChild);
+          if (c.kind === 'number') {
+            var input = el('input', 'ans-input');
+            input.id = 'answer';
+            input.type = 'text';
+            input.inputMode = 'numeric';
+            input.autocomplete = 'off';
+            input.setAttribute('aria-label', 'Your answer');
+            input.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') checkAnswer();
+            });
+            box.appendChild(input);
+          } else if (c.kind === 'choice') {
+            var g = el('div', 'chips');
+            g.setAttribute('role', 'group');
+            g.setAttribute('aria-label', 'Choose a plan');
+            c.options.forEach(function (o) {
+              var b = el('button', 'pick', [o[1]]);
+              b.type = 'button';
+              b.dataset.value = o[0];
+              b.style.textAlign = 'left';
+              b.style.borderRadius = '14px';
+              b.style.fontSize = '15px';
+              b.addEventListener('click', function () {
+                ps.choice = o[0];
+                renderPractice();
+              });
+              g.appendChild(b);
+            });
+            box.appendChild(g);
+          } else if (ps.i === 1) {
+            var chips = el('div', 'chips');
+            chips.setAttribute('role', 'group');
+            chips.setAttribute('aria-label', 'Sample size');
+            SIZES.forEach(function (n) {
+              var b = el('button', 'pick', ['n = ' + n]);
+              b.type = 'button';
+              b.dataset.value = String(n);
+              b.addEventListener('click', function () {
+                state.sysN = n;
+                state.start = Math.min(state.start, N / n);
+                render();
+              });
+              chips.appendChild(b);
+            });
+            box.appendChild(chips);
+            var st = el('div', 'stepper', [el('span', 'flabel', ['Start'])]);
+            [
+              ['−', 'Practice start one earlier', -1],
+              ['+', 'Practice start one later', 1],
+            ].forEach(function (d) {
+              var b = el('button', 'sbtn', [d[0]]);
+              b.type = 'button';
+              b.setAttribute('aria-label', d[1]);
+              b.addEventListener('click', function () {
+                state.start = clamp(state.start + d[2], 1, N / state.sysN);
+                render();
+              });
+              st.appendChild(b);
+            });
+            box.appendChild(st);
+          } else if (c.view === 'bias') {
+            var pad = el('div', 'pad');
+            pad.setAttribute('role', 'group');
+            pad.setAttribute('aria-label', 'Move the box');
+            [
+              ['←', 'left', -1, 0],
+              ['↑', 'up', 0, -1],
+              ['↓', 'down', 0, 1],
+              ['→', 'right', 1, 0],
+            ].forEach(function (m) {
+              var b = el('button', 'sbtn', [m[0]]);
+              b.type = 'button';
+              b.setAttribute('aria-label', 'Practice: move the box ' + m[1]);
+              b.addEventListener('click', function () {
+                state.bx = clamp(state.bx + m[2], 0, COLS - BOX_W);
+                state.by = clamp(state.by + m[3], 0, ROWS - BOX_H);
+                render();
+              });
+              pad.appendChild(b);
+            });
+            box.appendChild(pad);
+          }
+        }
+        function checkAnswer() {
+          var c = CHALLENGES[ps.i];
+          var res;
+          if (c.kind === 'number') {
+            var raw = $('answer').value.trim().replace(/\s/g, '');
+            if (!/^-?\d+(\.\d+)?$/.test(raw))
+              res = { ok: false, msg: 'Type a number, for example 12.' };
+            else res = c.check(Number(raw));
+          } else if (c.kind === 'choice') {
+            res = c.check(ps.choice);
+          } else {
+            res = c.check();
+          }
+          ps.fb = res;
+          if (res.ok && !ps.done[ps.i]) {
+            ps.done[ps.i] = true;
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
+              );
+            }
+          }
+          render();
+        }
+        function drawArc() {
+          var a = $('arc');
+          while (a.firstChild) a.removeChild(a.firstChild);
+          svg(
+            'circle',
+            { cx: 22, cy: 22, r: 18, fill: 'none', stroke: '#DCE2EA', 'stroke-width': 3 },
+            a,
+          );
+          var f = doneCount() / TOTAL;
+          if (f <= 0) return;
+          var ang = -Math.PI / 2 + f * 2 * Math.PI;
+          var ex = 22 + 18 * Math.cos(ang);
+          var ey = 22 + 18 * Math.sin(ang);
+          if (f >= 1)
+            svg(
+              'circle',
+              { cx: 22, cy: 22, r: 18, fill: 'none', stroke: '#C9A35B', 'stroke-width': 3 },
+              a,
+            );
+          else
+            svg(
+              'path',
+              {
+                d: 'M 22 4 A 18 18 0 ' + (f > 0.5 ? 1 : 0) + ' 1 ' + ex + ' ' + ey,
+                fill: 'none',
+                stroke: '#C9A35B',
+                'stroke-width': 3,
+                'stroke-linecap': 'round',
+              },
+              a,
+            );
+          svg('circle', { cx: ex, cy: ey, r: 3.5, fill: '#C9A35B' }, a);
+        }
+        function renderPractice() {
+          var c = CHALLENGES[ps.i];
+          $('done-count').textContent = doneCount() + ' of ' + TOTAL + ' done';
+          drawArc();
+          Array.prototype.forEach.call($('picker').children, function (b, j) {
+            b.setAttribute('aria-current', String(j === ps.i));
+            b.classList.toggle('done', !!ps.done[j]);
+          });
+          $('prompt').textContent = 'Challenge ' + (ps.i + 1) + '. ' + c.prompt;
+          document.querySelectorAll('#answerBox .pick').forEach(function (b) {
+            var v = b.dataset.value;
+            var on = c.kind === 'choice' ? v === ps.choice : Number(v) === state.sysN;
+            b.setAttribute('aria-pressed', String(on));
+          });
+          var hb = $('hint-box');
+          hb.hidden = !ps.hint;
+          hb.textContent = c.hint;
+          var fb = $('feedback');
+          fb.hidden = !ps.fb;
+          if (ps.fb) {
+            fb.textContent = ps.fb.msg;
+            fb.className = 'msg ' + (ps.fb.ok ? 'ok' : 'no');
+          }
+        }
+        for (var j = 0; j < TOTAL; j += 1) {
+          (function (j) {
+            var b = el('button', '', [String(j + 1)]);
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Challenge ' + (j + 1));
+            b.addEventListener('click', function () {
+              ps.i = j;
+              prepare();
+              render();
+            });
+            $('picker').appendChild(b);
+          })(j);
+        }
+        $('check').addEventListener('click', checkAnswer);
+        $('hint').addEventListener('click', function () {
+          ps.hint = true;
+          renderPractice();
+        });
+        $('next').addEventListener('click', function () {
+          ps.i = (ps.i + 1) % TOTAL;
+          prepare();
+          render();
+        });
+
+        // ---------- render ----------
+        function render() {
+          var view = state.tab === 'practice' ? practiceView() : state.tab;
+          var t = TITLES[view];
+          $('stage-title').textContent = t[0];
+          $('stage-side').textContent =
+            view === 'size' && state.spread ? 'n = ' + state.spread.n : t[1];
+          $('instruction').textContent = TIPS[view];
+          drawStage();
+          renderPanels();
+          renderMetrics();
+          if (state.tab === 'practice') renderPractice();
+        }
+
+        // ---------- controls ----------
+        $('clearHand').addEventListener('click', function () {
+          state.hand = [];
+          render();
+        });
+        function setN(n) {
+          state.n = clamp(n, 5, 100);
+          state.rand = null;
+          render();
+        }
+        $('ndown').addEventListener('click', function () {
+          setN(state.n - 5);
+        });
+        $('nup').addEventListener('click', function () {
+          setN(state.n + 5);
+        });
+        $('draw').addEventListener('click', function () {
+          state.rand = randomSample(state.n);
+          render();
+        });
+        $('many').addEventListener('click', function () {
+          takeMany();
+          render();
+        });
+        SIZES.forEach(function (n) {
+          var b = el('button', 'pick', ['n = ' + n]);
+          b.type = 'button';
+          b.dataset.value = String(n);
+          b.addEventListener('click', function () {
+            state.sysN = n;
+            state.start = Math.min(state.start, N / n);
+            render();
+          });
+          $('sys-chips').appendChild(b);
+        });
+        $('sdown').addEventListener('click', function () {
+          state.start = clamp(state.start - 1, 1, N / state.sysN);
+          render();
+        });
+        $('sup').addEventListener('click', function () {
+          state.start = clamp(state.start + 1, 1, N / state.sysN);
+          render();
+        });
+        [
+          ['bleft', -1, 0],
+          ['bright', 1, 0],
+          ['bup', 0, -1],
+          ['bdown', 0, 1],
+        ].forEach(function (m) {
+          $(m[0]).addEventListener('click', function () {
+            state.bx = clamp(state.bx + m[1], 0, COLS - BOX_W);
+            state.by = clamp(state.by + m[2], 0, ROWS - BOX_H);
+            render();
+          });
+        });
+        $('reset').addEventListener('click', function () {
+          var tab = state.tab;
+          state = copy(DEFAULTS);
+          state.tab = tab;
+          if (tab === 'practice') prepare();
+          render();
+        });
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () {
+            goTab(t.dataset.tab);
+          });
+          t.addEventListener('keydown', function (e) {
+            var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            if (!step) return;
+            var next = tabs[(i + step + tabs.length) % tabs.length];
+            goTab(next.dataset.tab);
+            next.focus();
+          });
+        });
+        function goTab(tab) {
+          state.tab = tab;
+          if (tab === 'practice') prepare();
+          render();
+        }
+
+        // ---------- words and formulas ----------
+        var REFS = [
+          ['Population', 'the whole group, size N', 'hand'],
+          ['Sample', 'the part you ask, size n', 'hand'],
+          ['Census', 'ask all N', 'hand'],
+          ['Random sample', 'same chance for each', 'random'],
+          ['Sample size', 'bigger n, more reliable', 'size'],
+          ['Systematic sample', 'k = N ÷ n, start 1 to k', 'system'],
+          ['Biased', 'not like the population', 'bias'],
+          ['Estimate', 'likes ÷ n × N', 'random'],
+        ];
+        REFS.forEach(function (ref) {
+          var b = el('button', 'ref', [el('b', '', [ref[0]]), el('span', '', [ref[1]])]);
+          b.type = 'button';
+          b.setAttribute('aria-label', ref[0] + ': ' + ref[1] + '. Show it on the stage');
+          b.addEventListener('click', function () {
+            goTab(ref[2]);
+            window.scrollTo(0, 0);
+          });
+          $('refs').appendChild(b);
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
