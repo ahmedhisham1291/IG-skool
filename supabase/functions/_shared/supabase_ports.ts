@@ -1,7 +1,7 @@
 // The real Store, AuthAdmin and token check, on supabase-js with the service role.
 // The service role key exists only here, inside the functions.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { SETTING_KEYS, guardianConsentSchema } from '@ig-skool/shared';
+import { SETTING_KEYS, guardianConsentSchema, type Role } from '@ig-skool/shared';
 import type {
   AuditEntry,
   AuthAdmin,
