@@ -15,7 +15,8 @@ function timelines(s, withTicks) {
   return LINES.map((l) => {
     const g = s.group();
     s.line(X0, l.y, 1680, l.y, { parent: g, color: 'line', width: 2, layer: 'under' });
-    s.text(l.label, { parent: g, x: X0, y: l.y - 50, anchor: 'left', size: 32, color: l.color });
+    // Above the bus that waits at the start of the line (its top is 42 px above the line).
+    s.text(l.label, { parent: g, x: X0, y: l.y - 70, anchor: 'left', size: 32, color: l.color });
     if (withTicks) {
       for (let m = 0; m <= 72; m += l.every) {
         s.dot(X0 + m * PX_PER_MIN, l.y, { parent: g, color: l.color, r: 7 });
@@ -134,8 +135,10 @@ lessonVideo([
     };
     num(s, 72, 960, 160, 0, { size: 72 });
     const split = (x, y, a, b, t) => {
-      edge(x, y, x - a, y + 170, t);
-      edge(x, y, x + b, y + 170, t);
+      // The big 72 at the top needs more room than the other numbers.
+      const gap = y === 160 ? { gap: 60 } : {};
+      edge(x, y, x - a, y + 170, t, gap);
+      edge(x, y, x + b, y + 170, t, gap);
     };
     const nine = s.said('eight times nine');
     split(960, 160, 200, 200, nine);
@@ -300,12 +303,14 @@ lessonVideo([
       token(3, a.part(3), 680, 560, s.said('one more three')),
       token(5, b.part(5), 1240, 560, s.said('one more five')),
     ];
-    s.math('\\text{HCF} = 2 \\times 3 \\times 5 = 30', {
+    const hcf = s.math(['\\text{HCF} = 2 \\times 3 \\times 5', '= 30'], {
       x: 1420,
       y: 420,
       size: 44,
       anchor: 'left',
-    }).show(s.said('The highest common factor'));
+    });
+    hcf.part(0).show(s.said('The highest common factor'));
+    hcf.part(1).show(s.said('which is thirty'));
     shared.forEach((t) => t.pulse(s.said('two times three times five, which')));
     s.math('\\text{LCM} = 3 \\times 2 \\times 3 \\times 5 \\times 5', {
       x: 1420,
@@ -338,11 +343,15 @@ lessonVideo([
       size: 44,
       gap: 3.3,
     }).show(s.said('Twelve is two squared'));
-    s.math('\\text{LCM} = 2^2 \\times 3^2 = 36', { x: 960, y: 900, size: 44 }).show(
-      s.said('Take every prime'),
-    );
+    // Each part as it is said: the rule, the powers, then the answer.
+    const lcm = s.math(['\\text{LCM} =', '2^2 \\times 3^2', '= 36'], { x: 960, y: 900, size: 44 });
+    lcm.part(0).show(s.said('Take every prime'));
+    lcm.part(1).show(s.said('two squared times three squared'));
+    lcm.part(2).show(s.said('which is thirty-six'));
     const meet = s.said('So they leave together');
-    s.line(960, 380, 960, 700, { color: 'brass', width: 4 }).draw(meet, 0.6, 'out');
+    // Through both lines at 36, with a gap where the top line's label 36 sits.
+    s.line(960, 380, 960, 440, { color: 'brass', width: 4 }).draw(meet, 0.2, 'out');
+    s.line(960, 480, 960, 680, { color: 'brass', width: 4 }).draw(meet + 0.2, 0.4, 'out');
     buses.forEach((b, i) => {
       const step = LINES[i].every * PX_PER_MIN;
       const hops = 36 / LINES[i].every;
@@ -381,7 +390,7 @@ lessonVideo([
         y: 200,
         font: 'jost',
         size: 48,
-        gap: 0.3,
+        gap: 0.45,
       })
       .show(0);
     const w = s
@@ -389,11 +398,11 @@ lessonVideo([
       .show(s.said('She takes the higher powers'));
     const wb = s.bounds(w);
     const wrong = s.said('But the first number');
-    s.line(wb.x - 12, wb.cy, wb.x2 + 12, wb.cy, { color: 'danger', width: 4 }).draw(
-      wrong,
-      0.4,
-      'out',
-    );
+    s.line(wb.x - 12, wb.cy, wb.x2 + 12, wb.cy, {
+      color: 'danger',
+      width: 4,
+      allow: 'a strike-through over the wrong working',
+    }).draw(wrong, 0.4, 'out');
     s.text('too big', { x: wb.x2 + 40, y: 360, anchor: 'left', size: 32, color: 'danger' }).show(
       wrong + 0.3,
     );
@@ -401,9 +410,14 @@ lessonVideo([
       s.said('and seventy-two cannot'),
     );
     const lower = s.said('take the lower power');
-    s.math('\\text{HCF} = 2 \\times 3 = 6', { x: 960, y: 640, size: 56, color: 'success' }).show(
-      lower,
-    );
+    const six = s.math(['\\text{HCF} = 2 \\times 3', '= 6'], {
+      x: 960,
+      y: 640,
+      size: 56,
+      color: 'success',
+    });
+    six.part(0).show(lower);
+    six.part(1).show(s.said('which is six'));
     s.ringAround(q.part(4), { pad: 10 }).draw(lower + 0.6, 0.5);
     s.ringAround(q.part(2), { pad: 10 }).draw(lower + 1.1, 0.5);
     s.text('Higher powers give the LCM: 72', { x: 960, y: 780, size: 32, color: 'muted' }).show(

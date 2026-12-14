@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkedUrl, fetchRecording, MAX_RECORDING_BYTES } from '../src/provided.mjs';
+import { checkedUrl, fetchRecording, MAX_RECORDING_BYTES, weakestBreak } from '../src/provided.mjs';
 import { MUX_UPLOAD_HOST } from '../src/project.mjs';
 
 const MP3 = new Uint8Array([0x49, 0x44, 0x33, 4, 0, 0]);
@@ -76,5 +76,24 @@ test('uploads go only to the host the server issued', () => {
   assert.throws(
     () => checkedUrl('https://other.supabase.co/storage/v1/x', 'abc.supabase.co', 'narration.keep'),
     /refused/,
+  );
+});
+
+test('a scene break too short to find is placed by the text, so the message says where to listen', () => {
+  // Three scenes of 150 characters at 15 a second; the break after scene 2 has no silence.
+  const scenes = [
+    { narration: 'a'.repeat(150) },
+    { narration: 'b'.repeat(150) },
+    { narration: 'c'.repeat(150) },
+  ];
+  const silences = [
+    { start: 0, end: 0.6 },
+    { start: 10.6, end: 12.6 },
+    { start: 33, end: 33.4 },
+    { start: 34.6, end: Infinity },
+  ];
+  assert.match(
+    weakestBreak(silences, 36.1, scenes, 0.6),
+    /break after scene 2, expected near 23 s of the recording: within 5 s of there, no silence of 0\.3 s or more/,
   );
 });

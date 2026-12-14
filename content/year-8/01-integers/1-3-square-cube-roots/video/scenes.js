@@ -106,9 +106,11 @@ lessonVideo([
     const sign = s.said('But the square root sign');
     left.fade(sign, 0.2);
     dm.fade(sign, 0.2);
-    const root = s
-      .math(['\\sqrt{25}', '=', '5'], { parent: top, x: 960, y: 860, size: 80 })
-      .show(sign);
+    const root = s.math(['\\sqrt{25}', '=', '5'], { parent: top, x: 960, y: 860, size: 80 });
+    root.part(0).show(sign);
+    const five = s.said('is five, not');
+    root.part(1).show(five);
+    root.part(2).show(five);
     root
       .part(0)
       .color(sign + 0.4, 'brass', 0.3)
@@ -291,7 +293,8 @@ lessonVideo([
       .move(between, { y: 400 }, 0.5, 'out');
     s.math('36 < 40 < 49', { x: 960, y: 250 }).show(between + 0.4);
     const xb = b.xOf(Math.sqrt(40));
-    s.dashed(a.xOf(40), 412, xb, 708, s.said('so the square root of forty'), 1.2);
+    // From under the label 40 down to the second line.
+    s.dashed(a.xOf(40), 478, xb, 708, s.said('so the square root of forty'), 1.2);
     s.math('6 < \\sqrt{40} < 7', { x: 960, y: 880, size: 72 }).wipe(
       s.said('between six and seven'),
       0.8,

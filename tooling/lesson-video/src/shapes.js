@@ -156,6 +156,7 @@
     const w = Math.max(...bs.map((b) => b.x2)) + pad - x;
     const h = Math.max(...bs.map((b) => b.y2)) + pad - y;
     return this.rect(x, y, w, h, {
+      allow: 'a box drawn round its items',
       radius: o.radius ?? 14,
       width: o.width ?? 2,
       color: o.color || 'brass',
@@ -167,6 +168,7 @@
     const b = this.bounds(item, o.sel);
     const pad = o.pad ?? 14;
     return this.ellipse(b.cx, b.cy, b.w / 2 + pad, b.h / 2 + pad * 0.7, {
+      allow: 'a ring drawn round its item',
       color: o.color || 'brass',
       width: 3,
       ...o,
@@ -176,14 +178,19 @@
   P.underline = function (item, o = {}) {
     const b = this.bounds(item);
     const y = b.y2 + (o.gap ?? 8);
-    return this.line(b.x - 6, y, b.x2 + 6, y, { color: o.color || 'brass', width: 3, ...o });
+    return this.line(b.x - 6, y, b.x2 + 6, y, {
+      allow: 'an underline under its item',
+      color: o.color || 'brass',
+      width: 3,
+      ...o,
+    });
   };
 
   // A cross over an item: two strokes, drawn one after the other from cue t.
   P.cross = function (item, t, o = {}) {
     const b = typeof item.cx === 'number' ? item : this.bounds(item);
     const r = o.r || Math.max(b.w, b.h) / 2 + 6;
-    const c = { color: 'danger', width: 5, ...o };
+    const c = { allow: 'a cross drawn over what it marks wrong', color: 'danger', width: 5, ...o };
     const a = this.line(b.cx - r, b.cy - r, b.cx + r, b.cy + r, c).draw(t, 0.25, 'out');
     const z = this.line(b.cx + r, b.cy - r, b.cx - r, b.cy + r, c).draw(t + 0.25, 0.25, 'out');
     return [a, z];

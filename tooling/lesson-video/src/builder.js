@@ -12,6 +12,8 @@
       this.L = length;
       // Script seconds to scene seconds (timing.mjs, timeMap; inlined by page.mjs).
       this.scripted = scripted || [];
+      // Every time s.said answered: steps near one of them are timed by words (layout.js).
+      this.saidTimes = [];
       this.time = window.__timeMap(
         anchors || [
           [0, 0],
@@ -29,7 +31,9 @@
     // The script second at which the narration says `phrase` (its n-th time), for a step that
     // belongs with those words: .show(s.said('two goes in')). Unknown words stop the render.
     said(phrase, n = 1) {
-      return window.__saidAt(this.scripted, phrase, n);
+      const t = window.__saidAt(this.scripted, phrase, n);
+      this.saidTimes.push(t);
+      return t;
     }
     // Progress of an animation that starts at cue t (script seconds) and lasts dur seconds.
     prog(now, t, dur, ease = 'inOut') {
@@ -284,6 +288,7 @@
     const sc = new SceneBuilder(stage, duration, len, anchors, scripted);
     window.__scenes[index](sc);
     current = sc;
+    kit.scene = sc;
     return sc.items.length;
   };
 

@@ -327,7 +327,9 @@ lessonVideo([
       width: 2,
       head: 12,
     }).draw(undo, 0.6);
-    s.math('12 \\div (-3) = -4', { parent: left, x: 1380, y: 620, size: 64 }).show(undo + 0.9);
+    const div = s.math(['12 \\div (-3)', '= -4'], { parent: left, x: 1380, y: 620, size: 64 });
+    div.part(0).show(undo + 0.9);
+    div.part(1).show(s.said('is negative four'));
     const many = s.said('With many factors');
     left.hide(many - 0.4, 0.4);
     const factors = [

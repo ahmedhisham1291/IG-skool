@@ -47,7 +47,9 @@ export async function buildPage(sceneSource) {
   const dist = path.join(path.dirname(require.resolve('katex/package.json')), 'dist');
   const katexJs = await readFile(path.join(dist, 'katex.min.js'), 'utf8');
   const runtime = await Promise.all(
-    ['runtime.js', 'builder.js', 'shapes.js'].map((f) => readFile(path.join(here, f), 'utf8')),
+    ['runtime.js', 'builder.js', 'shapes.js', 'layout.js'].map((f) =>
+      readFile(path.join(here, f), 'utf8'),
+    ),
   );
   const style = await readFile(path.join(here, 'page.css'), 'utf8');
   const s = STAGE_SCALE;

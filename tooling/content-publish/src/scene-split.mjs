@@ -26,7 +26,15 @@ export class SplitError extends Error {}
  * `scenes - 1` longest pauses inside the speech are the scene joins. Fails when there are too few
  * pauses, or when a join is not clearly longer than the pauses inside a scene.
  */
-export function splitScenes(silences, length, scenes, { minJoin = 0.8 } = {}) {
+export const MIN_SCENE_BREAK_S = 0.8;
+export const BREAK_OVER_PAUSE = 1.3;
+
+export function splitScenes(
+  silences,
+  length,
+  scenes,
+  { minJoin = MIN_SCENE_BREAK_S, offset = 0 } = {},
+) {
   const lead = silences.find((s) => s.start <= 0.01);
   const tail = silences.find((s) => s.end >= length - 0.01 || s.end === Infinity);
   const speechStart = lead ? lead.end : 0;
@@ -42,10 +50,15 @@ export function splitScenes(silences, length, scenes, { minJoin = 0.8 } = {}) {
   const joins = ranked.slice(0, scenes - 1).sort((a, b) => a.start - b.start);
   const shortest = Math.min(...joins.map((j) => j.len), Infinity);
   const nextLongest = ranked[scenes - 1]?.len ?? 0;
-  if (scenes > 1 && (shortest < minJoin || shortest < nextLongest * 1.3))
+  const needed = Math.max(minJoin, nextLongest * BREAK_OVER_PAUSE);
+  if (scenes > 1 && shortest < needed) {
+    const at = (x) => (x.start - offset).toFixed(1);
+    const weak = joins.find((j) => j.len === shortest);
+    const rival = ranked[scenes - 1];
     throw new SplitError(
-      `narration.scene_breaks_unclear: the shortest scene break is ${shortest.toFixed(2)} s and the longest pause inside a scene ${nextLongest.toFixed(2)} s; record again with longer breaks between scenes`,
+      `narration.scene_breaks_unclear: every break between scenes must be at least ${needed.toFixed(2)} s of silence (at least ${minJoin} s, and ${BREAK_OVER_PAUSE} times the longest pause inside a scene). The shortest break taken is ${shortest.toFixed(2)} s at ${at(weak)} s of the recording, and a pause of ${rival.len.toFixed(2)} s at ${at(rival)} s is nearly as long, so one of these is a break that is too short. Listen there, then record again with a longer break, or hand the recording over with an edit {"insert_silence_at_s": <the break's time>, "duration_s": 1.0}`,
     );
+  }
   const edges = [speechStart, ...joins.flatMap((j) => [j.start, j.end]), speechEnd];
   return Array.from({ length: scenes }, (_, i) => ({
     scene: i + 1,

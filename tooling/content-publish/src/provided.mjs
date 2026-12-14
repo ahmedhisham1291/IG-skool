@@ -4,7 +4,7 @@
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { withLines } from './line-split.mjs';
-import { checkRates, splitScenes } from './scene-split.mjs';
+import { checkRates, splitScenes, SplitError } from './scene-split.mjs';
 
 export async function prepareProvided({ scenes, recording, voice, audio, workDir }) {
   const wav = path.join(workDir, 'narration.wav');
@@ -15,7 +15,16 @@ export async function prepareProvided({ scenes, recording, voice, audio, workDir
     { lufs: voice.loudness_lufs, truePeak: voice.true_peak_db },
   );
   const audioLength = await audio.duration(wav);
-  const spans = splitScenes(await audio.silences(wav), audioLength, scenes.length);
+  const silences = await audio.silences(wav);
+  let spans;
+  try {
+    spans = splitScenes(silences, audioLength, scenes.length, { offset: voice.lead_in_s });
+  } catch (error) {
+    if (!(error instanceof SplitError)) throw error;
+    throw new SplitError(
+      `${error.message}. ${weakestBreak(silences, audioLength, scenes, voice.lead_in_s)}`,
+    );
+  }
   const rates = checkRates(
     spans,
     scenes.map((s) => s.narration.length),
@@ -24,6 +33,38 @@ export async function prepareProvided({ scenes, recording, voice, audio, workDir
   const timingsFile = path.join(workDir, 'timings.json');
   await writeFile(timingsFile, JSON.stringify({ scenes: timings }, null, 2));
   return { file: wav, timings, timingsFile, audioLength, rates };
+}
+
+/**
+ * Where a scene break is most likely too short: each break's place estimated from the characters
+ * spoken before it, and the longest silence near that place. Answers a sentence for the error.
+ */
+export function weakestBreak(silences, length, scenes, offset) {
+  const lead = silences.find((x) => x.start <= 0.01);
+  const start = lead ? lead.end : 0;
+  const tail = silences.find((x) => x.end >= length - 0.01 || x.end === Infinity);
+  const end = tail ? tail.start : length;
+  const chars = scenes.map((x) => x.narration.length);
+  const total = chars.reduce((a, b) => a + b, 0);
+  let done = 0;
+  // Search near each place, but not as far as the next scene.
+  const window = Math.min(15, (0.4 * (end - start)) / scenes.length);
+  let weakest = null;
+  chars.slice(0, -1).forEach((c, i) => {
+    done += c;
+    const guess = start + ((end - start) * done) / total;
+    const near = silences.filter(
+      (x) => x !== lead && x !== tail && Math.abs(x.start - guess) < window,
+    );
+    const best = near.reduce((a, x) => (!a || x.end - x.start > a.end - a.start ? x : a), null);
+    const len = best ? best.end - best.start : 0;
+    if (!weakest || len < weakest.len) weakest = { scene: i + 1, len, guess, at: best?.start };
+  });
+  const found =
+    weakest.at === undefined
+      ? 'no silence of 0.3 s or more'
+      : `the longest silence is ${weakest.len.toFixed(2)} s at ${(weakest.at - offset).toFixed(1)} s`;
+  return `By the text, the weakest is the break after scene ${weakest.scene}, expected near ${(weakest.guess - offset).toFixed(0)} s of the recording: within ${window.toFixed(0)} s of there, ${found}`;
 }
 
 const HOST = /^https:\/\/([a-z0-9-]+\.)*elevenlabsusercontent\.com\//;
