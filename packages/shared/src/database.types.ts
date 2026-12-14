@@ -860,7 +860,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           assessment_id: string;
-          published_test_hash: string | null;
+          published_test_hash?: string | null;
           question_refs?: NonNullable<Json>;
           test_hash?: string | null;
           unit_key: string;
