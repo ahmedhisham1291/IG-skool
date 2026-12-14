@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(13);
+  expect(LAB_SLUGS).toHaveLength(14);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -634,6 +634,45 @@ test('multiplying decimals lab: area model, drag, related products and practice'
     await expect(page.locator('#feedback')).toHaveText(reply);
   }
   await expect(page.locator('#count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('dividing by decimals lab: jumps, scale, size, facts and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-4-3-dividing-by-decimals');
+  await expect(page.locator('#m-quot .big')).toHaveText('12');
+  await page.getByRole('button', { name: 'Increase the divisor by 0.05' }).click();
+  await expect(page.locator('#m-quot .big')).toHaveText('≈ 11.08');
+  await page.locator('#h-d').focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('#m-jumps .big')).toHaveText('12');
+
+  await page.getByRole('tab', { name: /Scale/ }).click();
+  await page.getByRole('button', { name: 'Make the divisor whole' }).click();
+  await expect(page.locator('#m-quot .f')).toHaveText('a ÷ d = 72 ÷ 6');
+  await expect(page.locator('#m-whole .big')).toHaveText('Yes');
+
+  await page.getByRole('tab', { name: /Size/ }).click();
+  for (let i = 0; i < 15; i += 1)
+    await page.getByRole('button', { name: 'Decrease the graph divisor by 0.1' }).click();
+  await expect(page.locator('#m-answer .big')).toHaveText('12');
+  await expect(page.locator('#m-compare .big')).toHaveText('Bigger');
+
+  await page.getByRole('tab', { name: /Facts/ }).click();
+  await page.getByRole('button', { name: 'Multiply the divisor by 10' }).click();
+  await expect(page.locator('#m-answer .big')).toHaveText('2.3');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.getByRole('button', { name: 'Challenge 3' }).click();
+  await page.fill('#ans', '5');
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'That multiplies 3.5 by 10 but 0.07 by 100. Multiply both by 100: 350 ÷ 7.',
+  );
+  await page.fill('#ans', '50');
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText('Correct: 3.5 ÷ 0.07 = 350 ÷ 7 = 50.');
+  await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });
