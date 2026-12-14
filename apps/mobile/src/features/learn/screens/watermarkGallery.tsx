@@ -8,6 +8,7 @@ import { StyleSheet, View } from 'react-native';
 import { Text, colors, layout, palette, space, type GalleryEntry } from '@/ui';
 import { PlayMark, VideoFrame } from '../components/VideoFrame';
 import { FullScreenStage } from '../components/FullScreenVideo';
+import type { FullScreenPlayer } from '../hooks/useFullScreenPlayer';
 import { Watermark } from '../components/Watermark';
 import { pictureBox } from '../model/playback';
 import { contrastOver } from '../model/contrast';
@@ -100,16 +101,27 @@ function fullScreen() {
 }
 
 /** Phone windows at half size, with their safe areas: held upright (the stage is turned) and
- * held sideways. The close button keeps inside the safe area in both. */
+ * held sideways. The exit control keeps inside the safe area in both; the first shows the
+ * controls a tap brings up, the second the picture with only the exit control. */
 const WINDOWS = [
   { window: { width: 196, height: 426 }, insets: { top: 30, right: 0, bottom: 17, left: 0 } },
   { window: { width: 342, height: 158 }, insets: { top: 0, right: 30, bottom: 10, left: 30 } },
 ];
 
+const STILL: FullScreenPlayer = {
+  playing: false,
+  time: 83,
+  duration: 520,
+  shown: true,
+  toggle: () => undefined,
+  playPause: () => undefined,
+  skip: () => undefined,
+};
+
 function closeButton() {
   return (
     <Column>
-      {WINDOWS.map(({ window, insets }) => (
+      {WINDOWS.map(({ window, insets }, i) => (
         <View key={window.width} style={[styles.window, styles.phone, window]}>
           <FullScreenStage
             window={window}
@@ -117,6 +129,7 @@ function closeButton() {
             watermark={NAME}
             moving={false}
             onClose={() => undefined}
+            state={{ ...STILL, shown: i === 0 }}
             video={<LessonPicture ground={UNDER.paper} />}
           />
           <View pointerEvents="none" style={[styles.unsafe, { height: insets.top }]} />
@@ -147,7 +160,7 @@ export const watermarkGallery: GalleryEntry[] = [
   },
   {
     id: 'video-full-screen-close',
-    title: 'Video, full screen close button upright and sideways',
+    title: 'Video, full screen controls and exit upright and sideways',
     group: g,
     render: closeButton,
   },

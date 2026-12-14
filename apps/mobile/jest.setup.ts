@@ -44,6 +44,7 @@ jest.mock('expo-video', () => {
   const { View } = jest.requireActual<typeof import('react-native')>('react-native');
   const player = {
     currentTime: 0,
+    duration: 0,
     playing: false,
     playbackRate: 1,
     subtitleTrack: null,
