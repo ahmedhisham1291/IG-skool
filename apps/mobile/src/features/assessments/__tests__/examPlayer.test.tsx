@@ -8,6 +8,7 @@ import { clearSubmit, queuedSubmit, queuedSubmits, queueSubmit } from '../api/su
 import { useExamPlayer } from '../hooks/useExamPlayer';
 import type { StartedAttempt } from '../hooks/useAttempts';
 import { deviceTime, syncClock } from '../model/clock';
+import { SUBMIT_RETRY } from '../model/submit';
 import { SAMPLE_IDS, SAMPLE_QUESTIONS } from '../screens/samples';
 
 jest.mock('../api/attempts', () => ({ submitAttempt: jest.fn() }));
@@ -82,9 +83,11 @@ it('submits by itself at the deadline, spread by a random wait, once, with the a
   expect((await queuedSubmit(SAMPLE_IDS.attempt))?.answers).toHaveLength(1);
   await wait(5_000);
   expect(submit).toHaveBeenCalledTimes(1);
-  expect(submit).toHaveBeenCalledWith(SAMPLE_IDS.attempt, [
-    { question_id: first, answer: { choice: 'b' } },
-  ]);
+  expect(submit).toHaveBeenCalledWith(
+    SAMPLE_IDS.attempt,
+    [{ question_id: first, answer: { choice: 'b' } }],
+    SUBMIT_RETRY.totalMs,
+  );
   await act(async () => {
     await jest.advanceTimersByTimeAsync(2_000);
   });
@@ -154,7 +157,7 @@ it('sends a submission left queued when the app closed, as soon as the exam open
   submit.mockResolvedValueOnce(started(0).attempt);
   const { result } = await renderHook(() => useExamPlayer(started(600_000), null), { wrapper });
   await wait(10);
-  expect(submit).toHaveBeenCalledWith(SAMPLE_IDS.attempt, answers);
+  expect(submit).toHaveBeenCalledWith(SAMPLE_IDS.attempt, answers, SUBMIT_RETRY.totalMs);
   expect(result.current.phase).toBe('submitting');
   expect(router.replace).toHaveBeenCalledWith(`/kid/results/${SAMPLE_IDS.attempt}`);
   expect(await queuedSubmits()).toEqual([]);

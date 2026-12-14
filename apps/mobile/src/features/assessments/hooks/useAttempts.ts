@@ -1,6 +1,6 @@
 // TanStack Query hooks over the attempts API.
 import { type QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { AnswerInput } from '@ig-skool/shared';
+import { isAppError, type AnswerInput } from '@ig-skool/shared';
 import { resultsChanged } from '@/lib/resultsChanged';
 import { backoffMs } from '@/lib/retry';
 import { answerQuestion, getAttemptReview, startAttempt } from '../api/attempts';
@@ -18,16 +18,34 @@ export interface StartedAttempt extends StartAttemptResponse {
   clock: ServerClock;
 }
 
+export interface StartOptions {
+  enabled?: boolean;
+  /** Only resume the open attempt; the server never starts one (docs/adr/0054). */
+  resumeOnly?: boolean;
+}
+
 /**
  * Starts or resumes an attempt. start-attempt is safe to repeat, but each call to an exam whose
- * attempt has closed opens a new one, so the answer is never refetched by itself.
+ * attempt has closed opens a new one, so the answer is never refetched by itself, and a call the
+ * kid did not ask for by pressing Start is sent with `resumeOnly`. Its `conflict` (nothing left to
+ * resume) answers null once the exam intro has been read again, so the screen shows Start.
  */
-export function useStartAttempt(assessmentId: string, enabled = true) {
+export function useStartAttempt(
+  assessmentId: string,
+  { enabled = true, resumeOnly = false }: StartOptions = {},
+) {
+  const queryClient = useQueryClient();
   return useQuery({
-    queryKey: assessmentKeys.start(assessmentId),
-    queryFn: async (): Promise<StartedAttempt> => {
-      const answer = await startAttempt(assessmentId);
-      return { ...answer, clock: syncClock(answer.server_now, deviceTime()) };
+    queryKey: assessmentKeys.start(assessmentId, resumeOnly ? 'resume' : 'start'),
+    queryFn: async (): Promise<StartedAttempt | null> => {
+      try {
+        const answer = await startAttempt(assessmentId, { resumeOnly });
+        return { ...answer, clock: syncClock(answer.server_now, deviceTime()) };
+      } catch (error) {
+        if (!resumeOnly || !isAppError(error) || error.code !== 'conflict') throw error;
+        await queryClient.invalidateQueries({ queryKey: assessmentKeys.examIntro(assessmentId) });
+        return null;
+      }
     },
     enabled,
     staleTime: Infinity,
@@ -91,7 +109,10 @@ export function useAttemptReview(attemptId: string) {
   });
 }
 
-/** The exam start screen, and what its button does as of the moment it was read. */
+/**
+ * The exam start screen, and what its button does as of the moment it was read. A cached value
+ * shows first; only one with `isFetchedAfterMount` may resume an attempt by itself (adr 0054).
+ */
 export function useExamIntro(assessmentId: string) {
   return useQuery({
     queryKey: assessmentKeys.examIntro(assessmentId),

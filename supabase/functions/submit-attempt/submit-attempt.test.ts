@@ -237,3 +237,26 @@ Deno.test(
     );
   },
 );
+
+// D-6 (docs/adr/0054): every body the request schema accepts fits the size limit.
+Deno.test('submit-attempt: takes 100 answers of 200 square roots each', async () => {
+  const env = setup();
+  const { attempt } = await start(env, LEARN.exam1);
+  const answers = [
+    ...ALL_RIGHT,
+    ...Array.from({ length: 97 }, () => ({ question_id: crypto.randomUUID(), answer: {} })),
+  ].map((a) => ({ question_id: a.question_id, answer: { text: '√'.repeat(200) } }));
+  const res = await submit(env, attempt.id, answers);
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  assert.equal(summary(res).status, 'submitted');
+});
+
+Deno.test('submit-attempt: a choice padded past its length is refused', async () => {
+  const env = setup();
+  const { attempt } = await start(env, LEARN.exam1);
+  const res = await submit(env, attempt.id, [
+    { question_id: LEARN.qMcq, answer: { choice: `b${' '.repeat(5_000)}` } },
+  ]);
+  assert.equal(res.body.error?.code, 'bad_request');
+  assert.equal(env.learning.attempts[0]?.status, 'in_progress');
+});

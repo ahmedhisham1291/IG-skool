@@ -101,12 +101,26 @@ function ExamSession({ data, saved }: { data: StartedAttempt; saved: SavedExam |
   );
 }
 
+/**
+ * The exam start screen, then the exam. Only the kid's press of Start may open a new attempt:
+ * every other call is sent with `resumeOnly`, and an open attempt is resumed by itself only from
+ * an intro read after the screen opened. When the server has nothing to resume, the intro is read
+ * again and shows Start or that no attempts are left (docs/adr/0054).
+ */
 export function ExamScreen({ assessmentId }: { assessmentId: string }) {
   const intro = useExamIntro(assessmentId);
-  const [pressed, setPressed] = useState(false);
+  const [pressed, setPressed] = useState<'start' | 'resume' | null>(null);
+  const resumeOnly = pressed !== 'start';
   const action = intro.data?.action;
-  const start = useStartAttempt(assessmentId, pressed || action === 'resume');
+  // Its answer is kept (never stale), so a refused resume is not sent again by itself.
+  const start = useStartAttempt(assessmentId, {
+    enabled: pressed !== null || (action === 'resume' && intro.isFetchedAfterMount),
+    resumeOnly,
+  });
+  // A resume the server refused answers null, after the intro has been read again.
+  const refused = resumeOnly && start.data === null;
   const saved = useSavedExam(start.data?.attempt.id);
+
   const title = start.data?.attempt.title ?? intro.data?.intro.title ?? words.title;
   const failure = intro.error ?? start.error;
   if (failure) {
@@ -117,8 +131,10 @@ export function ExamScreen({ assessmentId }: { assessmentId: string }) {
         message={userMessage(failure)}
         offline={isAppError(failure) && failure.code === 'network'}
         onRetry={() => {
-          setPressed(false);
+          setPressed(null);
           void intro.refetch();
+          // Safe to repeat: a resume never opens an attempt. A failed Start is left for a press.
+          if (start.error && resumeOnly) void start.refetch();
         }}
         retrying={intro.isFetching}
       />
@@ -127,14 +143,20 @@ export function ExamScreen({ assessmentId }: { assessmentId: string }) {
   if (start.data && saved.isSuccess) {
     return <ExamSession key={start.data.attempt.id} data={start.data} saved={saved.data} />;
   }
-  if (!intro.data || action === 'resume' || start.isFetching || start.data) {
+  if (!intro.data || (action === 'resume' && !refused) || start.isFetching || start.data) {
     return <PlayerLoading title={title} onClose={leave} />;
   }
+  const shown = intro.data;
   return (
     <ExamIntroView
-      intro={intro.data.intro}
-      action={intro.data.action}
-      onStart={() => setPressed(true)}
+      intro={shown.intro}
+      action={shown.action}
+      onStart={() => {
+        const mode = shown.action === 'start' ? 'start' : 'resume';
+        setPressed(mode);
+        // A refused resume keeps its answer; pressing Resume asks the server again.
+        if (mode === 'resume' && refused) void start.refetch();
+      }}
       starting={false}
       onSeeResults={(id) => router.push(assessmentRoutes.results(id))}
       onBack={leave}

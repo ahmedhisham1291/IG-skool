@@ -31,6 +31,81 @@ describe('chunkedStore', () => {
     expect(await store.getItem('k')).toBeNull();
   });
 
+  // A raw store whose writes can be held back, as a slow keychain write would be.
+  function slowRaw() {
+    const raw = memoryRaw();
+    let held: ((value: string) => boolean) | null = null;
+    let gate = Promise.resolve();
+    const slow = {
+      ...raw,
+      set: async (key: string, value: string) => {
+        if (held?.(value)) await gate;
+        await raw.set(key, value);
+      },
+    };
+    const hold = (which: (value: string) => boolean) => {
+      let open: () => void = () => undefined;
+      gate = new Promise((resolve) => (open = resolve));
+      held = which;
+      return () => {
+        held = null;
+        open();
+      };
+    };
+    return { raw: slow, hold };
+  }
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+
+  it('keeps the newer of two saves when the older one finishes last', async () => {
+    const { raw, hold } = slowRaw();
+    const store = chunkedStore(raw, 4);
+    const release = hold((value) => value.startsWith('old') || value.startsWith('valu'));
+    const older = store.setItem('k', 'old-value-1');
+    const newer = store.setItem('k', 'new');
+    await tick();
+    release();
+    await Promise.all([older, newer]);
+    expect(await store.getItem('k')).toBe('new');
+  });
+
+  it('lets a reader between two saves find a value', async () => {
+    const { raw, hold } = slowRaw();
+    const store = chunkedStore(raw, 4);
+    await store.setItem('k', 'first value');
+    const release = hold(() => true);
+    const saving = store.setItem('k', 'second value');
+    await tick();
+    const read = store.getItem('k');
+    await tick();
+    release();
+    await saving;
+    expect(['first value', 'second value']).toContain(await read);
+  });
+
+  it('writes a new value before it removes the parts it no longer needs', async () => {
+    const raw = memoryRaw();
+    const order: string[] = [];
+    const store = chunkedStore(
+      {
+        get: raw.get,
+        set: async (key, value) => {
+          order.push(`set ${key}`);
+          await raw.set(key, value);
+        },
+        remove: async (key) => {
+          order.push(`remove ${key}`);
+          await raw.remove(key);
+        },
+      },
+      4,
+    );
+    await store.setItem('k', 'abcdefghij');
+    order.splice(0);
+    await store.setItem('k', 'abcd');
+    expect(order).toEqual(['set k.0', 'set k.n', 'remove k.1', 'remove k.2']);
+    expect(await store.getItem('k')).toBe('abcd');
+  });
+
   it('makes keys SecureStore accepts', () => {
     expect(safeKey('sb-abc:auth/token')).toBe('sb-abc_auth_token');
   });

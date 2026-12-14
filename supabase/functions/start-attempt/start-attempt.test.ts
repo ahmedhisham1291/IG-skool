@@ -166,3 +166,60 @@ Deno.test('start-attempt: pictures come as signed links of 10 minutes', async ()
   assert.equal(new Date(num?.image_expires_at ?? 0).getTime() - env.world.clock.getTime(), 600_000);
   assert.deepEqual(env.learning.signed[0]?.bucket, 'question-images');
 });
+
+// resume_only (docs/adr/0054): the phone sends it whenever the kid did not press Start, so a
+// resume that comes too late never opens a new attempt on its own.
+const resumeOnly = (env: ReturnType<typeof setup>) =>
+  call(spec, env, KID1, { assessment_id: LEARN.exam1, resume_only: true });
+
+Deno.test(
+  'start-attempt: resume_only on an overdue exam settles it and opens nothing',
+  async () => {
+    const env = setup();
+    const one = await start(env, LEARN.exam1);
+    advance(env, 1200_000 + EXAM_GRACE_S * 1000 + 1_000);
+    const res = await resumeOnly(env);
+    assert.equal(res.status, 409);
+    assert.equal(res.body.error?.code, 'conflict');
+    assert.equal(env.learning.attempts.length, 1);
+    assert.equal(env.learning.attempts[0]?.id, one.attempt.id);
+    assert.equal(env.learning.attempts[0]?.status, 'expired');
+  },
+);
+
+Deno.test('start-attempt: resume_only without an open attempt opens nothing', async () => {
+  const env = setup();
+  const res = await resumeOnly(env);
+  assert.equal(res.status, 409);
+  assert.equal(res.body.error?.code, 'conflict');
+  assert.equal(env.learning.attempts.length, 0);
+});
+
+Deno.test('start-attempt: resume_only resumes an attempt still in time', async () => {
+  const env = setup();
+  const one = await start(env, LEARN.exam1);
+  advance(env, 1200_000 + EXAM_GRACE_S * 1000);
+  const res = await resumeOnly(env);
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  const data = startAttemptResponse.parse(res.body.data);
+  assert.equal(data.attempt.id, one.attempt.id);
+  assert.equal(data.resumed, true);
+  assert.equal(env.learning.attempts.length, 1);
+});
+
+Deno.test(
+  'start-attempt: resume_only false or left out starts a new attempt as before',
+  async () => {
+    const env = setup();
+    const one = await start(env, LEARN.exam1);
+    advance(env, 1200_000 + EXAM_GRACE_S * 1000 + 1_000);
+    const res = await call(spec, env, KID1, { assessment_id: LEARN.exam1, resume_only: false });
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    const two = startAttemptResponse.parse(res.body.data);
+    assert.notEqual(two.attempt.id, one.attempt.id);
+    assert.equal(two.resumed, false);
+    await submit(env, two.attempt.id, []);
+    // Left out: the old behaviour is covered by the tests above.
+    assert.equal(env.learning.attempts.length, 2);
+  },
+);

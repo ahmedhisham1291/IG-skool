@@ -33,7 +33,7 @@ export async function deliverSubmit(
   if (running.has(id)) return { status: 'busy' };
   running.add(id);
   try {
-    const attempt = await withRetry(() => submitAttempt(id, queued.answers), {
+    const attempt = await withRetry((left) => submitAttempt(id, queued.answers, left), {
       ...options,
       retryable: isRetryable,
     });

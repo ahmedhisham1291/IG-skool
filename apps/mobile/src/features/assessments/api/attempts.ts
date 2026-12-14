@@ -28,9 +28,15 @@ function parser<S extends z.ZodType>(schema: S, name: string) {
   };
 }
 
-/** Starts an attempt, or returns the open one (safe to repeat). */
-export function startAttempt(assessmentId: string): Promise<StartAttemptResponse> {
-  const body = startAttemptRequest.parse({ assessment_id: assessmentId });
+/**
+ * Starts an attempt, or returns the open one (safe to repeat). With `resumeOnly` it never starts
+ * one: no open attempt answers `conflict` (docs/adr/0054).
+ */
+export function startAttempt(
+  assessmentId: string,
+  { resumeOnly }: { resumeOnly: boolean },
+): Promise<StartAttemptResponse> {
+  const body = startAttemptRequest.parse({ assessment_id: assessmentId, resume_only: resumeOnly });
   return callFunction('start-attempt', body, {
     parse: parser(startAttemptResponse, 'start-attempt'),
   });
@@ -60,6 +66,8 @@ export function answerQuestion(
 export async function submitAttempt(
   attemptId: string,
   answers?: SubmittedAnswerInput[],
+  /** A shorter time limit than SUBMIT_TIMEOUT_MS: what is left of the delivery's budget. */
+  timeLeftMs?: number,
 ): Promise<AttemptSummary> {
   const body = submitAttemptRequest.parse({
     attempt_id: attemptId,
@@ -67,7 +75,7 @@ export async function submitAttempt(
   });
   const result = await callFunction('submit-attempt', body, {
     parse: parser(submitAttemptResponse, 'submit-attempt'),
-    timeoutMs: SUBMIT_TIMEOUT_MS,
+    timeoutMs: Math.max(1, Math.min(SUBMIT_TIMEOUT_MS, timeLeftMs ?? SUBMIT_TIMEOUT_MS)),
   });
   return result.attempt;
 }

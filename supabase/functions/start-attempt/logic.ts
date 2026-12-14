@@ -1,6 +1,8 @@
 // start-attempt: a kid starts a quiz or an exam of a lesson they can access. An open attempt is
 // returned again (resumed), so the call is safe to repeat; an exam past its deadline and grace is
-// closed as expired first. Exams get a server deadline and count against max_attempts.
+// closed as expired first. Exams get a server deadline and count against max_attempts. With
+// `resume_only` the call never starts an attempt: the phone sends it whenever the kid did not
+// press Start, so a resume that comes too late cannot use up an attempt (docs/adr/0054).
 import type { z } from 'zod';
 import { AppError, canStartAttempt } from '@ig-skool/shared';
 import {
@@ -27,12 +29,14 @@ async function openOrNew(
   kidId: string,
   questions: AssessmentQuestion[],
   now: Date,
+  resumeOnly: boolean,
 ): Promise<{ attempt: Attempt; resumed: boolean }> {
   const open = await learning.openAttempt(assessment.id, kidId);
   if (open) {
     const settled = await settleOverdue(learning, open, now);
     if (settled.status === 'in_progress') return { attempt: settled, resumed: true };
   }
+  if (resumeOnly) throw new AppError('conflict', 'No open attempt to resume.');
   if (assessment.kind === 'exam') {
     const used = await learning.countAttempts(assessment.id, kidId);
     // The exam_limits constraint keeps max_attempts set on exams; unset counts as closed.
@@ -77,7 +81,14 @@ export const spec: FunctionSpec<typeof input, Output> = {
     const questions = await learning.listQuestions(assessment.id);
     if (questions.length === 0) throw new AppError('not_found', 'The assessment has no questions.');
 
-    const { attempt, resumed } = await openOrNew(learning, assessment, caller.id, questions, now);
+    const { attempt, resumed } = await openOrNew(
+      learning,
+      assessment,
+      caller.id,
+      questions,
+      now,
+      body.resume_only === true,
+    );
 
     let answered: Output['answered'] = [];
     if (assessment.kind === 'quiz' && resumed) {

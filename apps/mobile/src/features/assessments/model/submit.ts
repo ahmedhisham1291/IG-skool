@@ -9,10 +9,16 @@ import type { RetryPolicy } from '@/lib/retry';
 /** One send gives up after this long and counts as a lost connection. */
 export const SUBMIT_TIMEOUT_MS = 20_000;
 /**
- * Retries while the exam screen is open: about a minute of tries, inside the server's grace
- * (EXAM_GRACE_S) for a send that starts at the deadline.
+ * Retries while the exam screen is open: at most a minute of tries and waits in all, so a send
+ * that starts at the deadline (after the auto-submit spread) ends inside the server's grace
+ * (EXAM_GRACE_S), and the kid then sees the failure with Retry while it stays queued (adr 0054).
  */
-export const SUBMIT_RETRY: RetryPolicy = { baseMs: 1_000, capMs: 15_000, maxTries: 6 };
+export const SUBMIT_RETRY: RetryPolicy = {
+  baseMs: 1_000,
+  capMs: 15_000,
+  maxTries: 6,
+  totalMs: 60_000,
+};
 /** Retries of queued submissions when the app opens again: a few, then the next opening. */
 export const RESEND_RETRY: RetryPolicy = { baseMs: 1_000, capMs: 8_000, maxTries: 3 };
 /** Quiz answers: a couple of quick retries; the kid can press check again after that. */
