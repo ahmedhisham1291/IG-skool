@@ -18,7 +18,8 @@ select tables_are('public', array[
 ], 'public has exactly the tables of the data model');
 
 select views_are('public', array[
-  'v_lesson_grades', 'v_section_progress', 'v_lesson_progress', 'v_subject_progress', 'v_attempt_history'
+  'v_lesson_grades', 'v_section_progress', 'v_lesson_progress', 'v_subject_progress', 'v_attempt_history',
+  'v_unit_test_progress'
 ], 'public has the progress and grade views');
 
 select is_empty(
