@@ -1,0 +1,1765 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Equations lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      svg:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 17px;
+        line-height: 24px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 40px;
+        text-align: center;
+        margin: 0 0 4px;
+        min-height: 44px;
+      }
+      .eqline i,
+      .legend i,
+      .metric i,
+      .opt i,
+      .feedback i,
+      .ref i,
+      .prompt i {
+        font-family: var(--read);
+      }
+      .frac {
+        display: inline-flex;
+        flex-direction: column;
+        vertical-align: middle;
+        text-align: center;
+        line-height: 1.1;
+        margin: 0 2px;
+      }
+      .frac > span:first-child {
+        border-bottom: 1.5px solid currentColor;
+        padding: 0 4px;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 16px;
+        font-size: 14px;
+        line-height: 20px;
+        margin-bottom: 4px;
+      }
+      .legend .l {
+        color: var(--sky-deep);
+      }
+      .legend .r {
+        color: var(--brass-deep);
+      }
+      .legend span::before {
+        content: '';
+        display: inline-block;
+        width: 16px;
+        height: 3px;
+        border-radius: 2px;
+        background: currentColor;
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+      #plot {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .xbar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .xbar output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 96px;
+        text-align: center;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 8px;
+        margin: 16px 0 0;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        background: var(--surface);
+        min-width: 0;
+      }
+      .metric .k {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 34px;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric.left .v {
+        color: var(--sky-deep);
+      }
+      .metric.right .v {
+        color: var(--brass-deep);
+      }
+      .metric.ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .moves {
+        display: grid;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        min-height: 22px;
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .steps {
+        margin: 8px 0 0;
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .prompt {
+        margin: 12px 0;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      .fade-in {
+        animation: fadein 260ms ease-out;
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0.2;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Equations<small>Year 8, lesson 2.10</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Keep the balance</h1>
+      <p class="intro">
+        An equation balances: the left side equals the right side. The blue line shows the left side
+        and the gold line shows the right side for every value of <i>x</i>. Drag across the grid to
+        move <i>x</i>. Where the lines cross, the sides are equal: that is the solution.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-balance" data-tab="balance" aria-selected="true">
+          <span class="n">Step 1</span>Balance
+        </button>
+        <button class="tab" role="tab" id="tab-both" data-tab="both" aria-selected="false">
+          <span class="n">Step 2</span>Both sides
+        </button>
+        <button
+          class="tab"
+          role="tab"
+          id="tab-fractions"
+          data-tab="fractions"
+          aria-selected="false"
+        >
+          <span class="n">Step 3</span>Fractions
+        </button>
+        <button class="tab" role="tab" id="tab-build" data-tab="build" aria-selected="false">
+          <span class="n">Step 4</span>Build
+        </button>
+        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="legend" id="legend"></div>
+          <svg
+            id="plot"
+            viewBox="0 0 640 420"
+            role="slider"
+            tabindex="0"
+            aria-label="Value of x: drag across the grid or use the arrow keys"
+            aria-valuemin="0"
+            aria-valuemax="12"
+            aria-valuenow="2"
+          ></svg>
+          <div class="xbar">
+            <button type="button" class="btn" id="xdown" aria-label="Decrease x">−</button>
+            <output id="xval" aria-live="polite">x = 2</output>
+            <button type="button" class="btn" id="xup" aria-label="Increase x">+</button>
+          </div>
+          <p class="hintline" id="hintline"></p>
+          <div class="metrics" id="metrics" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="balance">
+            <h2>Do the same to both sides</h2>
+            <p>
+              Choose a move. A good move undoes what was done to <i>x</i>, last thing first. Watch
+              the crossing point: it never moves.
+            </p>
+            <div class="moves" id="moves-balance"></div>
+          </div>
+          <div data-panel="both" hidden>
+            <h2>Brackets and <i>x</i> on both sides</h2>
+            <p>
+              Expand the bracket, then take the smaller <i>x</i> term away from both sides. Then
+              solve as before.
+            </p>
+            <div class="moves" id="moves-both"></div>
+          </div>
+          <div data-panel="fractions" hidden>
+            <h2>Equations with fractions</h2>
+            <p>A fraction is a division. Undo it by multiplying both sides.</p>
+            <div class="chips" role="group" aria-label="Choose an equation">
+              <button type="button" class="btn chosen" id="fracA" aria-pressed="true">
+                <i>x</i> on top
+              </button>
+              <button type="button" class="btn" id="fracB" aria-pressed="false">
+                <i>x</i> underneath
+              </button>
+            </div>
+            <div class="moves" id="moves-fractions"></div>
+          </div>
+          <div data-panel="build" hidden>
+            <h2>Build an equation</h2>
+            <p>
+              A rectangle is <i>x</i> cm wide and (<i>x</i> + 4) cm long. Drag its corner. Which
+              width gives the perimeter you want?
+            </p>
+            <div class="chips" role="group" aria-label="Choose the perimeter">
+              <button type="button" class="btn chosen" data-target="40" aria-pressed="true">
+                40 cm
+              </button>
+              <button type="button" class="btn" data-target="28" aria-pressed="false">28 cm</button>
+              <button type="button" class="btn" data-target="52" aria-pressed="false">52 cm</button>
+            </div>
+            <ol class="steps">
+              <li>Let the width be <i>x</i> cm.</li>
+              <li>Perimeter = 2<i>x</i> + 2(<i>x</i> + 4) = 4<i>x</i> + 8.</li>
+              <li>Set it equal to the perimeter you chose, and solve.</li>
+            </ol>
+          </div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count">0 of 6 done</span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+            <h3 id="ptitle"></h3>
+            <p class="prompt" id="pprompt"></p>
+            <div class="moves" id="popts"></div>
+            <p class="hintline" id="phelp">Set <i>x</i> to your answer, then press Check.</p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+          </div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Equation</b><span class="f">Two sides that are equal: 3<i>x</i> + 5 = 20</span>
+          </li>
+          <li>
+            <b>Solution</b
+            ><span class="f">The value that makes both sides equal: <i>x</i> = 5</span>
+          </li>
+          <li>
+            <b>Inverse operation</b
+            ><span class="f">Undo + with −, and × with ÷, in the opposite order</span>
+          </li>
+          <li>
+            <b>Expand</b
+            ><span class="f"><i>a</i>(<i>b</i> + <i>c</i>) = <i>ab</i> + <i>ac</i></span>
+          </li>
+          <li>
+            <b>Unknown on both sides</b
+            ><span class="f">Take the smaller <i>x</i> term away from both sides</span>
+          </li>
+          <li>
+            <b>Fractions</b
+            ><span class="f"
+              ><span class="frac"
+                ><span><i>a</i></span
+                ><span><i>x</i></span></span
+              >
+              = <i>b</i> gives <i>a</i> = <i>bx</i>; multiply both sides by the denominator</span
+            >
+          </li>
+          <li>
+            <b>Check</b><span class="f">Substitute the answer into both sides of the original</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var X = '<i>x</i>';
+        var MINUS = '−';
+        var TOTAL = 6;
+        var VW = 640;
+        var VH = 420;
+        var PAD = { l: 52, r: 20, t: 16, b: 40 };
+        var XMAX = 12;
+        var reduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function num(n) {
+          var r = Math.round(n * 100) / 100;
+          return (r < 0 ? MINUS : '') + String(Math.abs(r));
+        }
+        function frac(top, bot) {
+          return '<span class="frac"><span>' + top + '</span><span>' + bot + '</span></span>';
+        }
+        function brk(n) {
+          return n < 0 ? '(' + num(n) + ')' : num(n);
+        }
+        function same(a, b) {
+          return Math.abs(a - b) < 1e-9;
+        }
+
+        /* ---- The guided equations: each state is one line of working. ---- */
+        function st(eq, L, R, lf, rf, moves, note) {
+          return { eq: eq, L: L, R: R, lf: lf, rf: rf, moves: moves || [], note: note || '' };
+        }
+        var ok = function (t) {
+          return { t: t, ok: true };
+        };
+        var no = function (t, why) {
+          return { t: t, ok: false, why: why };
+        };
+
+        var STEPS = {
+          balance: {
+            answer: 5,
+            states: [
+              st(
+                '3' + X + ' + 5 = 20',
+                function (x) {
+                  return 3 * x + 5;
+                },
+                function () {
+                  return 20;
+                },
+                function (x) {
+                  return '3 × ' + brk(x) + ' + 5';
+                },
+                function () {
+                  return '20';
+                },
+                [
+                  no('Subtract 3 from both sides', 'The 3 multiplies x. Undo the + 5 first.'),
+                  ok('Subtract 5 from both sides'),
+                  no('Divide both sides by 5', 'Undo the last thing done to x first: the + 5.'),
+                ],
+              ),
+              st(
+                '3' + X + ' = 15',
+                function (x) {
+                  return 3 * x;
+                },
+                function () {
+                  return 15;
+                },
+                function (x) {
+                  return '3 × ' + brk(x);
+                },
+                function () {
+                  return '15';
+                },
+                [
+                  no('Subtract 3 from both sides', '3x means 3 times x, so undo it by dividing.'),
+                  ok('Divide both sides by 3'),
+                ],
+                'Both lines moved down 5, but they still cross at the same x.',
+              ),
+              st(
+                X + ' = 5',
+                function (x) {
+                  return x;
+                },
+                function () {
+                  return 5;
+                },
+                function (x) {
+                  return num(x);
+                },
+                function () {
+                  return '5';
+                },
+                [],
+                'Solved. Check: 3 × 5 + 5 = 20.',
+              ),
+            ],
+          },
+          both: {
+            answer: 7,
+            states: [
+              st(
+                '4(' + X + ' ' + MINUS + ' 2) = 2' + X + ' + 6',
+                function (x) {
+                  return 4 * (x - 2);
+                },
+                function (x) {
+                  return 2 * x + 6;
+                },
+                function (x) {
+                  return '4 × (' + num(x) + ' ' + MINUS + ' 2)';
+                },
+                function (x) {
+                  return '2 × ' + brk(x) + ' + 6';
+                },
+                [
+                  no(
+                    'Add 2 to both sides',
+                    'The 2 is inside the bracket. Expand the bracket first.',
+                  ),
+                  ok('Expand the bracket'),
+                ],
+              ),
+              st(
+                '4' + X + ' ' + MINUS + ' 8 = 2' + X + ' + 6',
+                function (x) {
+                  return 4 * x - 8;
+                },
+                function (x) {
+                  return 2 * x + 6;
+                },
+                function (x) {
+                  return '4 × ' + brk(x) + ' ' + MINUS + ' 8';
+                },
+                function (x) {
+                  return '2 × ' + brk(x) + ' + 6';
+                },
+                [
+                  no(
+                    'Divide both sides by 4',
+                    'Not every term is a multiple of 4. Deal with the x terms first.',
+                  ),
+                  no(
+                    'Subtract 8 from both sides',
+                    'The − 8 is undone by adding 8, not subtracting.',
+                  ),
+                  ok('Subtract 2x from both sides'),
+                ],
+                'Expanding changes how the left side looks, not its value: the line did not move.',
+              ),
+              st(
+                '2' + X + ' ' + MINUS + ' 8 = 6',
+                function (x) {
+                  return 2 * x - 8;
+                },
+                function () {
+                  return 6;
+                },
+                function (x) {
+                  return '2 × ' + brk(x) + ' ' + MINUS + ' 8';
+                },
+                function () {
+                  return '6';
+                },
+                [
+                  no('Subtract 8 from both sides', 'The − 8 is undone by adding 8.'),
+                  ok('Add 8 to both sides'),
+                ],
+                'Now only the left side has an x term.',
+              ),
+              st(
+                '2' + X + ' = 14',
+                function (x) {
+                  return 2 * x;
+                },
+                function () {
+                  return 14;
+                },
+                function (x) {
+                  return '2 × ' + brk(x);
+                },
+                function () {
+                  return '14';
+                },
+                [
+                  ok('Divide both sides by 2'),
+                  no('Subtract 2 from both sides', '2x means 2 times x: divide by 2.'),
+                ],
+              ),
+              st(
+                X + ' = 7',
+                function (x) {
+                  return x;
+                },
+                function () {
+                  return 7;
+                },
+                function (x) {
+                  return num(x);
+                },
+                function () {
+                  return '7';
+                },
+                [],
+                'Solved. Check: 4 × (7 − 2) = 20 and 2 × 7 + 6 = 20.',
+              ),
+            ],
+          },
+          fracA: {
+            answer: 11,
+            states: [
+              st(
+                frac(X + ' + 4', '3') + ' = 5',
+                function (x) {
+                  return (x + 4) / 3;
+                },
+                function () {
+                  return 5;
+                },
+                function (x) {
+                  return '(' + num(x) + ' + 4) ÷ 3';
+                },
+                function () {
+                  return '5';
+                },
+                [
+                  no(
+                    'Subtract 4 from both sides',
+                    'The whole of x + 4 is divided by 3. Undo the division first.',
+                  ),
+                  no(
+                    'Divide both sides by 3',
+                    'The fraction already divides by 3. Multiply to undo it.',
+                  ),
+                  ok('Multiply both sides by 3'),
+                ],
+              ),
+              st(
+                X + ' + 4 = 15',
+                function (x) {
+                  return x + 4;
+                },
+                function () {
+                  return 15;
+                },
+                function (x) {
+                  return num(x) + ' + 4';
+                },
+                function () {
+                  return '15';
+                },
+                [
+                  ok('Subtract 4 from both sides'),
+                  no('Add 4 to both sides', 'The + 4 is undone by subtracting 4.'),
+                ],
+                'Both sides were multiplied by 3. The crossing stays at the same x.',
+              ),
+              st(
+                X + ' = 11',
+                function (x) {
+                  return x;
+                },
+                function () {
+                  return 11;
+                },
+                function (x) {
+                  return num(x);
+                },
+                function () {
+                  return '11';
+                },
+                [],
+                'Solved. Check: (11 + 4) ÷ 3 = 5.',
+              ),
+            ],
+          },
+          fracB: {
+            answer: 4,
+            xmin: 1,
+            states: [
+              st(
+                frac('24', X) + ' = 6',
+                function (x) {
+                  return 24 / x;
+                },
+                function () {
+                  return 6;
+                },
+                function (x) {
+                  return '24 ÷ ' + num(x);
+                },
+                function () {
+                  return '6';
+                },
+                [
+                  no(
+                    'Multiply both sides by 6',
+                    'That gives 144 over x, and x is still underneath.',
+                  ),
+                  ok('Multiply both sides by x'),
+                  no(
+                    'Multiply 24 by 6',
+                    'Do the same to both sides. Multiplying by x brings x to the top.',
+                  ),
+                ],
+              ),
+              st(
+                '24 = 6' + X,
+                function () {
+                  return 24;
+                },
+                function (x) {
+                  return 6 * x;
+                },
+                function () {
+                  return '24';
+                },
+                function (x) {
+                  return '6 × ' + brk(x);
+                },
+                [
+                  no('Subtract 6 from both sides', '6x means 6 times x: divide by 6.'),
+                  ok('Divide both sides by 6'),
+                ],
+                'Now x is on top. The lines still cross at the same x.',
+              ),
+              st(
+                '4 = ' + X,
+                function () {
+                  return 4;
+                },
+                function (x) {
+                  return x;
+                },
+                function () {
+                  return '4';
+                },
+                function (x) {
+                  return num(x);
+                },
+                [],
+                'Solved: x = 4. Check: 24 ÷ 4 = 6.',
+              ),
+            ],
+          },
+        };
+
+        /* ---- Practice challenges ---- */
+        var CH = [
+          {
+            title: 'Two steps',
+            eq: '4' + X + ' ' + MINUS + ' 7 = 13',
+            L: function (x) {
+              return 4 * x - 7;
+            },
+            R: function () {
+              return 13;
+            },
+            lf: function (x) {
+              return '4 × ' + brk(x) + ' ' + MINUS + ' 7';
+            },
+            rf: function () {
+              return '13';
+            },
+            hint: 'Add 7 to both sides, then divide both sides by 4.',
+          },
+          {
+            title: 'A bracket',
+            eq: '3(' + X + ' + 2) = 27',
+            L: function (x) {
+              return 3 * (x + 2);
+            },
+            R: function () {
+              return 27;
+            },
+            lf: function (x) {
+              return '3 × (' + num(x) + ' + 2)';
+            },
+            rf: function () {
+              return '27';
+            },
+            hint: 'Divide both sides by 3 first, or expand the bracket.',
+          },
+          {
+            title: 'x on both sides',
+            eq: '6' + X + ' ' + MINUS + ' 5 = 2' + X + ' + 19',
+            L: function (x) {
+              return 6 * x - 5;
+            },
+            R: function (x) {
+              return 2 * x + 19;
+            },
+            lf: function (x) {
+              return '6 × ' + brk(x) + ' ' + MINUS + ' 5';
+            },
+            rf: function (x) {
+              return '2 × ' + brk(x) + ' + 19';
+            },
+            hint: 'Subtract 2x from both sides, then add 5.',
+          },
+          {
+            title: 'A fraction',
+            eq: frac(X + ' ' + MINUS + ' 2', '3') + ' = 2',
+            L: function (x) {
+              return (x - 2) / 3;
+            },
+            R: function () {
+              return 2;
+            },
+            lf: function (x) {
+              return '(' + num(x) + ' ' + MINUS + ' 2) ÷ 3';
+            },
+            rf: function () {
+              return '2';
+            },
+            hint: 'Multiply both sides by 3, then add 2.',
+          },
+          {
+            title: 'Ages',
+            prompt:
+              'Rana is ' +
+              X +
+              ' years old. Her brother is 4 years older. Their ages add up to 26. Choose the equation, then find Rana’s age.',
+            options: [
+              { t: X + ' + 4 = 26', why: 'That is only the brother’s age. Add Rana’s age too.' },
+              { t: '2' + X + ' + 4 = 26', good: true },
+              { t: '4' + X + ' = 26', why: '4 years older means + 4, not 4 times.' },
+            ],
+            eq: '2' + X + ' + 4 = 26',
+            L: function (x) {
+              return 2 * x + 4;
+            },
+            R: function () {
+              return 26;
+            },
+            lf: function (x) {
+              return num(x) + ' + ' + num(x) + ' + 4';
+            },
+            rf: function () {
+              return '26';
+            },
+            hint: 'Rana is x and her brother is x + 4. Together: x + x + 4 = 2x + 4.',
+          },
+          {
+            title: 'Sharing a bill',
+            prompt:
+              'A meal costs 60 pounds. ' +
+              X +
+              ' friends share it equally, and each pays 12 pounds. Choose the equation, then find how many friends.',
+            options: [
+              { t: '60' + X + ' = 12', why: 'Sharing means dividing 60 by the number of friends.' },
+              { t: frac(X, '60') + ' = 12', why: 'The 60 pounds is shared, so 60 goes on top.' },
+              { t: frac('60', X) + ' = 12', good: true },
+            ],
+            eq: frac('60', X) + ' = 12',
+            xmin: 1,
+            L: function (x) {
+              return 60 / x;
+            },
+            R: function () {
+              return 12;
+            },
+            lf: function (x) {
+              return '60 ÷ ' + num(x);
+            },
+            rf: function () {
+              return '12';
+            },
+            hint: 'Multiply both sides by x: 60 = 12x. Then divide by 12.',
+          },
+        ];
+
+        var S;
+        function fresh() {
+          return {
+            tab: 'balance',
+            x: 2,
+            idx: { balance: 0, both: 0, fracA: 0, fracB: 0 },
+            frac: 'fracA',
+            build: { x: 3, target: 40 },
+            p: {
+              i: 0,
+              x: 0,
+              chosen: -1,
+              checked: false,
+              done: [false, false, false, false, false, false],
+            },
+          };
+        }
+        S = fresh();
+
+        function guidedKey() {
+          return S.tab === 'fractions' ? S.frac : S.tab;
+        }
+        /* The thing the stage shows now: a pair of graphs, or the rectangle. */
+        function current() {
+          if (S.tab === 'build') return null;
+          if (S.tab === 'practice') {
+            var c = CH[S.p.i];
+            var hide = c.options && !(S.p.chosen >= 0 && c.options[S.p.chosen].good);
+            return {
+              eq: hide ? '' : c.eq,
+              L: c.L,
+              R: c.R,
+              lf: c.lf,
+              rf: c.rf,
+              xmin: c.xmin || 0,
+              hidden: hide,
+            };
+          }
+          var g = STEPS[guidedKey()];
+          var s = g.states[S.idx[guidedKey()]];
+          return {
+            eq: s.eq,
+            L: s.L,
+            R: s.R,
+            lf: s.lf,
+            rf: s.rf,
+            xmin: g.xmin || 0,
+            state: s,
+            guided: g,
+          };
+        }
+        function getX() {
+          return S.tab === 'build' ? S.build.x : S.tab === 'practice' ? S.p.x : S.x;
+        }
+        function minX() {
+          if (S.tab === 'build') return 1;
+          var c = current();
+          return c ? c.xmin : 0;
+        }
+        function setX(v) {
+          v = Math.max(minX(), Math.min(XMAX, Math.round(v)));
+          if (v === getX()) return;
+          if (S.tab === 'build') S.build.x = v;
+          else if (S.tab === 'practice') {
+            S.p.x = v;
+            S.p.checked = false;
+          } else S.x = v;
+          draw();
+        }
+
+        /* ---- Drawing ---- */
+        var NS = 'http://www.w3.org/2000/svg';
+        function sv(tag, attrs, text) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (text !== undefined) e.textContent = text;
+          return e;
+        }
+        function niceStep(span) {
+          var steps = [1, 2, 5, 10, 20, 50];
+          for (var i = 0; i < steps.length; i += 1) if (span / steps[i] <= 8) return steps[i];
+          return 100;
+        }
+        function graph(c, x) {
+          var svg = $('plot');
+          svg.textContent = '';
+          var lo = 0;
+          var hi = 0;
+          for (var t = c.xmin; t <= XMAX; t += 0.5) {
+            [c.L(t), c.R(t)].forEach(function (v) {
+              lo = Math.min(lo, v);
+              hi = Math.max(hi, v);
+            });
+          }
+          var step = niceStep(hi - lo || 1);
+          lo = Math.floor(lo / step) * step;
+          hi = Math.ceil(hi / step) * step + step;
+          var pw = VW - PAD.l - PAD.r;
+          var ph = VH - PAD.t - PAD.b;
+          var px = function (v) {
+            return PAD.l + (v / XMAX) * pw;
+          };
+          var py = function (v) {
+            return PAD.t + ((hi - v) / (hi - lo)) * ph;
+          };
+          svg.appendChild(sv('rect', { x: 0, y: 0, width: VW, height: VH, fill: '#ffffff' }));
+          var defs = sv('defs', {});
+          var cp = sv('clipPath', { id: 'clip' });
+          cp.appendChild(sv('rect', { x: PAD.l, y: PAD.t, width: pw, height: ph }));
+          defs.appendChild(cp);
+          svg.appendChild(defs);
+          for (var gx = 0; gx <= XMAX; gx += 1) {
+            svg.appendChild(
+              sv('line', {
+                x1: px(gx),
+                y1: PAD.t,
+                x2: px(gx),
+                y2: PAD.t + ph,
+                stroke: '#dce2ea',
+                'stroke-width': 1,
+              }),
+            );
+            svg.appendChild(
+              sv(
+                'text',
+                {
+                  x: px(gx),
+                  y: VH - PAD.b + 20,
+                  'font-size': 16,
+                  fill: '#51607a',
+                  'text-anchor': 'middle',
+                  'font-family': 'Inter',
+                },
+                String(gx),
+              ),
+            );
+          }
+          for (var gy = lo; gy <= hi + 1e-9; gy += step) {
+            svg.appendChild(
+              sv('line', {
+                x1: PAD.l,
+                y1: py(gy),
+                x2: PAD.l + pw,
+                y2: py(gy),
+                stroke: '#dce2ea',
+                'stroke-width': 1,
+              }),
+            );
+            svg.appendChild(
+              sv(
+                'text',
+                {
+                  x: PAD.l - 8,
+                  y: py(gy) + 4,
+                  'font-size': 16,
+                  fill: '#51607a',
+                  'text-anchor': 'end',
+                  'font-family': 'Inter',
+                },
+                num(gy),
+              ),
+            );
+          }
+          svg.appendChild(
+            sv('line', {
+              x1: PAD.l,
+              y1: py(0),
+              x2: PAD.l + pw,
+              y2: py(0),
+              stroke: '#0f2542',
+              'stroke-width': 1.5,
+            }),
+          );
+          svg.appendChild(
+            sv('line', {
+              x1: px(0),
+              y1: PAD.t,
+              x2: px(0),
+              y2: PAD.t + ph,
+              stroke: '#0f2542',
+              'stroke-width': 1.5,
+            }),
+          );
+          svg.appendChild(
+            sv(
+              'text',
+              {
+                x: PAD.l + pw - 4,
+                y: VH - 4,
+                'font-size': 16,
+                fill: '#51607a',
+                'text-anchor': 'end',
+                'font-family': 'Inter',
+                'font-style': 'italic',
+              },
+              'x',
+            ),
+          );
+          if (c.hidden) return;
+          var plotG = sv('g', { 'clip-path': 'url(#clip)' });
+          if (!reduced) plotG.setAttribute('class', 'fade-in');
+          [
+            [c.L, '#1c6fb7'],
+            [c.R, '#8a6a24'],
+          ].forEach(function (pair) {
+            var pts = [];
+            for (var t2 = c.xmin; t2 <= XMAX + 1e-9; t2 += 0.1)
+              pts.push(px(t2).toFixed(1) + ',' + py(pair[0](t2)).toFixed(1));
+            plotG.appendChild(
+              sv('polyline', {
+                points: pts.join(' '),
+                fill: 'none',
+                stroke: pair[1],
+                'stroke-width': 3,
+                'stroke-linejoin': 'round',
+                'stroke-linecap': 'round',
+              }),
+            );
+          });
+          svg.appendChild(plotG);
+          var l = c.L(x);
+          var r = c.R(x);
+          svg.appendChild(
+            sv('line', {
+              x1: px(x),
+              y1: PAD.t,
+              x2: px(x),
+              y2: PAD.t + ph,
+              stroke: '#0f2542',
+              'stroke-width': 1.5,
+              'stroke-dasharray': '5 5',
+            }),
+          );
+          if (same(l, r)) {
+            svg.appendChild(
+              sv('circle', {
+                cx: px(x),
+                cy: py(l),
+                r: 14,
+                fill: 'none',
+                stroke: '#0e7a5b',
+                'stroke-width': 3,
+              }),
+            );
+            svg.appendChild(sv('circle', { cx: px(x), cy: py(l), r: 6, fill: '#0f2542' }));
+          } else {
+            svg.appendChild(
+              sv('line', {
+                x1: px(x) + 10,
+                y1: py(l),
+                x2: px(x) + 10,
+                y2: py(r),
+                stroke: '#c23b3b',
+                'stroke-width': 3,
+                'clip-path': 'url(#clip)',
+              }),
+            );
+            svg.appendChild(
+              sv('circle', {
+                cx: px(x),
+                cy: py(l),
+                r: 7,
+                fill: '#1c6fb7',
+                'clip-path': 'url(#clip)',
+              }),
+            );
+            svg.appendChild(
+              sv('circle', {
+                cx: px(x),
+                cy: py(r),
+                r: 7,
+                fill: '#8a6a24',
+                'clip-path': 'url(#clip)',
+              }),
+            );
+          }
+          svg.appendChild(
+            sv('circle', {
+              cx: px(x),
+              cy: py(0),
+              r: 11,
+              fill: '#0f2542',
+              stroke: '#ffffff',
+              'stroke-width': 3,
+            }),
+          );
+        }
+
+        function rectangle(x, target) {
+          var svg = $('plot');
+          svg.textContent = '';
+          var u = 22;
+          var ox = 48;
+          var oy = 392;
+          svg.appendChild(sv('rect', { x: 0, y: 0, width: VW, height: VH, fill: '#ffffff' }));
+          for (var i = 0; i <= 26; i += 1)
+            svg.appendChild(
+              sv('line', {
+                x1: ox + i * u,
+                y1: oy - 17 * u,
+                x2: ox + i * u,
+                y2: oy,
+                stroke: '#dce2ea',
+                'stroke-width': 1,
+              }),
+            );
+          for (var j = 0; j <= 17; j += 1)
+            svg.appendChild(
+              sv('line', {
+                x1: ox,
+                y1: oy - j * u,
+                x2: ox + 26 * u,
+                y2: oy - j * u,
+                stroke: '#dce2ea',
+                'stroke-width': 1,
+              }),
+            );
+          var w = (x + 4) * u;
+          var h = x * u;
+          var good = 4 * x + 8 === target;
+          svg.appendChild(
+            sv('rect', {
+              x: ox,
+              y: oy - h,
+              width: w,
+              height: h,
+              fill: good ? '#e3f6ef' : '#ffffff',
+              stroke: good ? '#0e7a5b' : '#0f2542',
+              'stroke-width': 3,
+            }),
+          );
+          svg.appendChild(
+            sv(
+              'text',
+              {
+                x: ox + w / 2,
+                y: oy - h - 10,
+                'font-size': 21,
+                fill: '#1c6fb7',
+                'text-anchor': 'middle',
+                'font-family': 'Inter',
+              },
+              'x + 4 = ' + (x + 4) + ' cm',
+            ),
+          );
+          var side = sv(
+            'text',
+            {
+              x: ox + w + 12,
+              y: oy - h / 2 + 6,
+              'font-size': 21,
+              fill: '#8a6a24',
+              'text-anchor': 'start',
+              'font-family': 'Inter',
+            },
+            'x = ' + x + ' cm',
+          );
+          svg.appendChild(side);
+          svg.appendChild(
+            sv('circle', {
+              cx: ox + w,
+              cy: oy - h,
+              r: 12,
+              fill: '#c9a35b',
+              stroke: '#0f2542',
+              'stroke-width': 2,
+            }),
+          );
+        }
+
+        function metric(cls, k, v, f) {
+          return (
+            '<div class="metric ' +
+            cls +
+            '"><div class="k">' +
+            k +
+            '</div><div class="v">' +
+            v +
+            '</div><div class="f">' +
+            f +
+            '</div></div>'
+          );
+        }
+
+        function draw() {
+          var x = getX();
+          $('xval').innerHTML = (S.tab === 'build' ? 'width ' : '') + X + ' = ' + num(x);
+          $('plot').setAttribute('aria-valuenow', String(x));
+          $('xdown').disabled = x <= minX();
+          $('xup').disabled = x >= XMAX;
+          if (S.tab === 'build') return drawBuild(x);
+          var c = current();
+          $('eq').innerHTML = c.eq || 'Choose the equation first';
+          $('legend').innerHTML = c.hidden
+            ? ''
+            : '<span class="l">left side</span><span class="r">right side</span>';
+          graph(c, x);
+          if (c.hidden) {
+            $('metrics').innerHTML = '';
+            $('hintline').textContent = '';
+            return;
+          }
+          var l = c.L(x);
+          var r = c.R(x);
+          var bal = same(l, r);
+          var showVals = S.tab !== 'practice' || S.p.checked;
+          var q = '?';
+          $('metrics').innerHTML =
+            metric('left', 'Left side', showVals ? num(l) : q, showVals ? c.lf(x) : 'press Check') +
+            metric(
+              'right',
+              'Right side',
+              showVals ? num(r) : q,
+              showVals ? c.rf(x) : 'press Check',
+            ) +
+            metric(
+              bal && showVals ? 'ok' : '',
+              'Difference',
+              showVals ? num(l - r) : q,
+              'left ' + MINUS + ' right',
+            );
+          if (S.tab === 'practice') $('hintline').textContent = '';
+          else if (bal)
+            $('hintline').textContent =
+              'Balanced: both sides are ' + num(l) + ', so x = ' + num(x) + ' is the solution.';
+          else $('hintline').textContent = 'Not balanced yet. Move x until the two dots meet.';
+        }
+
+        function drawBuild(x) {
+          var t = S.build.target;
+          var p = 4 * x + 8;
+          $('eq').innerHTML = '4' + X + ' + 8 = ' + t;
+          $('legend').innerHTML = '';
+          rectangle(x, t);
+          $('metrics').innerHTML =
+            metric('left', 'Width', num(x) + ' cm', X) +
+            metric('left', 'Length', num(x + 4) + ' cm', X + ' + 4') +
+            metric(
+              p === t ? 'ok' : '',
+              'Perimeter',
+              num(p) + ' cm',
+              '2' + X + ' + 2(' + X + ' + 4) = 4' + X + ' + 8',
+            ) +
+            metric('right', 'Target', t + ' cm', 'the perimeter you chose');
+          $('hintline').textContent =
+            p === t
+              ? 'The perimeter is ' +
+                t +
+                ' cm, so x = ' +
+                x +
+                ' solves 4x + 8 = ' +
+                t +
+                '. The rectangle is ' +
+                x +
+                ' cm by ' +
+                (x + 4) +
+                ' cm.'
+              : 'The perimeter is ' + p + ' cm. Drag the corner until it is ' + t + ' cm.';
+        }
+
+        /* ---- Guided moves ---- */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          f.innerHTML = text;
+        }
+        function renderMoves() {
+          ['balance', 'both', 'fractions'].forEach(function (tab) {
+            var box = $('moves-' + tab);
+            var key = tab === 'fractions' ? S.frac : tab;
+            var g = STEPS[key];
+            var i = S.idx[key];
+            var s = g.states[i];
+            box.textContent = '';
+            s.moves.forEach(function (m) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'btn';
+              b.innerHTML = m.t.replace(/(\d)x/g, '$1' + X).replace(/ x\b/g, ' ' + X);
+              b.addEventListener('click', function () {
+                if (!m.ok) return feedback(m.why.replace(/\bx\b/g, X), 'bad');
+                S.idx[key] = i + 1;
+                var nx = g.states[i + 1];
+                feedback(
+                  nx.note || 'Good move: the same was done to both sides.',
+                  nx.moves.length ? '' : 'good',
+                );
+                renderMoves();
+                draw();
+              });
+              box.appendChild(b);
+            });
+            if (i > 0) {
+              var again = document.createElement('button');
+              again.type = 'button';
+              again.className = 'btn';
+              again.textContent = 'Start this equation again';
+              again.addEventListener('click', function () {
+                S.idx[key] = 0;
+                feedback('', '');
+                renderMoves();
+                draw();
+              });
+              box.appendChild(again);
+            }
+          });
+        }
+
+        /* ---- Practice ---- */
+        function doneCount() {
+          return S.p.done.filter(Boolean).length;
+        }
+        function renderPractice() {
+          var c = CH[S.p.i];
+          var pick = $('pick');
+          pick.textContent = '';
+          CH.forEach(function (_, n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn' + (n === S.p.i ? ' chosen' : '');
+            b.setAttribute('aria-label', 'Challenge ' + (n + 1) + (S.p.done[n] ? ', done' : ''));
+            b.setAttribute('aria-pressed', n === S.p.i ? 'true' : 'false');
+            b.textContent = (S.p.done[n] ? '✓ ' : '') + (n + 1);
+            b.addEventListener('click', function () {
+              openChallenge(n);
+            });
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done';
+          $('ptitle').innerHTML =
+            'Challenge ' + (S.p.i + 1) + ': ' + c.title.replace(/^x /, X + ' ');
+          $('pprompt').innerHTML = c.prompt || 'Solve ' + c.eq + '.';
+          var opts = $('popts');
+          opts.textContent = '';
+          (c.options || []).forEach(function (o, n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn opt' + (S.p.chosen === n ? ' chosen' : '');
+            b.setAttribute('aria-pressed', S.p.chosen === n ? 'true' : 'false');
+            b.innerHTML = o.t;
+            b.setAttribute('aria-label', 'Equation ' + (n + 1) + ': ' + b.textContent);
+            b.addEventListener('click', function () {
+              S.p.chosen = n;
+              S.p.checked = false;
+              if (o.good) feedback('Yes, that equation matches. Now find ' + X + '.', '');
+              else feedback(o.why, 'bad');
+              renderPractice();
+              draw();
+            });
+            opts.appendChild(b);
+          });
+        }
+        function openChallenge(n) {
+          S.p.i = n;
+          S.p.x = CH[n].xmin || 0;
+          S.p.chosen = -1;
+          S.p.checked = false;
+          feedback('', '');
+          renderPractice();
+          draw();
+        }
+        function check() {
+          var c = CH[S.p.i];
+          if (c.options && !(S.p.chosen >= 0 && c.options[S.p.chosen].good)) {
+            return feedback('First choose the equation that matches the story.', 'bad');
+          }
+          var x = S.p.x;
+          var l = c.L(x);
+          var r = c.R(x);
+          S.p.checked = true;
+          draw();
+          if (!same(l, r)) {
+            return feedback(
+              'Not yet. With ' +
+                X +
+                ' = ' +
+                num(x) +
+                ' the left side is ' +
+                num(l) +
+                ' and the right side is ' +
+                num(r) +
+                '. Solve it, then set ' +
+                X +
+                ' to your answer.',
+              'bad',
+            );
+          }
+          feedback(
+            'Yes: ' +
+              X +
+              ' = ' +
+              num(x) +
+              '. Check: ' +
+              c.lf(x) +
+              ' = ' +
+              num(l) +
+              ' and the right side is ' +
+              num(r) +
+              '.',
+            'good',
+          );
+          if (!S.p.done[S.p.i]) {
+            S.p.done[S.p.i] = true;
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
+              );
+            }
+            renderPractice();
+          }
+        }
+
+        /* ---- Tabs, input and reset ---- */
+        function showTab(tab) {
+          S.tab = tab;
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-panel]').forEach(function (p) {
+            p.hidden = p.dataset.panel !== tab;
+          });
+          feedback('', '');
+          if (tab === 'practice') renderPractice();
+          if (getX() < minX()) setX(minX());
+          draw();
+        }
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            showTab(t.dataset.tab);
+          });
+        });
+        ['fracA', 'fracB'].forEach(function (id) {
+          $(id).addEventListener('click', function () {
+            S.frac = id;
+            ['fracA', 'fracB'].forEach(function (o) {
+              $(o).classList.toggle('chosen', o === id);
+              $(o).setAttribute('aria-pressed', o === id ? 'true' : 'false');
+            });
+            feedback('', '');
+            if (S.x < minX()) S.x = minX();
+            renderMoves();
+            draw();
+          });
+        });
+        document.querySelectorAll('[data-target]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            S.build.target = Number(b.dataset.target);
+            document.querySelectorAll('[data-target]').forEach(function (o) {
+              o.classList.toggle('chosen', o === b);
+              o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+            });
+            draw();
+          });
+        });
+        $('xdown').addEventListener('click', function () {
+          setX(getX() - 1);
+        });
+        $('xup').addEventListener('click', function () {
+          setX(getX() + 1);
+        });
+        $('check').addEventListener('click', check);
+        $('hint').addEventListener('click', function () {
+          feedback(CH[S.p.i].hint.replace(/(\d)x\b/g, '$1' + X).replace(/\bx\b/g, X), '');
+        });
+        $('next').addEventListener('click', function () {
+          openChallenge((S.p.i + 1) % CH.length);
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.p.done;
+          var tab = S.tab;
+          S = fresh();
+          S.p.done = done;
+          renderMoves();
+          showTab(tab);
+        });
+
+        var plot = $('plot');
+        var dragging = false;
+        function fromPointer(e) {
+          var r = plot.getBoundingClientRect();
+          var vx = ((e.clientX - r.left) / r.width) * VW;
+          if (S.tab === 'build') setX((vx - 48) / 22 - 4);
+          else setX(((vx - PAD.l) / (VW - PAD.l - PAD.r)) * XMAX);
+        }
+        plot.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          if (plot.setPointerCapture) plot.setPointerCapture(e.pointerId);
+          fromPointer(e);
+        });
+        plot.addEventListener('pointermove', function (e) {
+          if (dragging) fromPointer(e);
+        });
+        ['pointerup', 'pointercancel'].forEach(function (n) {
+          plot.addEventListener(n, function () {
+            dragging = false;
+          });
+        });
+        plot.addEventListener('keydown', function (e) {
+          var k = e.key;
+          if (k === 'ArrowRight' || k === 'ArrowUp') setX(getX() + 1);
+          else if (k === 'ArrowLeft' || k === 'ArrowDown') setX(getX() - 1);
+          else if (k === 'Home') setX(minX());
+          else if (k === 'End') setX(XMAX);
+          else return;
+          e.preventDefault();
+        });
+
+        renderMoves();
+        showTab('balance');
+      })();
+    </script>
+  </body>
+</html>

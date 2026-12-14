@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(10);
+  expect(LAB_SLUGS).toHaveLength(11);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -508,5 +508,55 @@ test('expressions lab: rectangle, brackets, L-shape, powers and practice', async
   await expect(page.locator('#count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(await smallTargets(page)).toEqual([]);
+  expect(lab.problems).toEqual([]);
+});
+
+test('equations lab: balance moves, both sides, fractions, rectangle and practice', async ({
+  page,
+}) => {
+  const lab = await openLab(page, 'y8-2-10-constructing-and-solving-equations');
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).click();
+  await click('Subtract 3 from both sides');
+  await expect(page.locator('#feedback')).toHaveText('The 3 multiplies x. Undo the + 5 first.');
+  await click('Subtract 5 from both sides');
+  await click('Divide both sides by 3');
+  await expect(page.locator('#eq')).toHaveText('x = 5');
+  await touchDrag(page, '#plot', 0.1, 0.445);
+  await expect(page.locator('#xval')).toHaveText('x = 5');
+  await expect(page.locator('#metrics')).toContainText('Difference0');
+
+  await page.getByRole('tab', { name: /Both sides/ }).click();
+  for (const move of [
+    'Expand the bracket',
+    'Subtract 2x from both sides',
+    'Add 8 to both sides',
+    'Divide both sides by 2',
+  ])
+    await click(move);
+  await expect(page.locator('#eq')).toHaveText('x = 7');
+
+  await page.getByRole('tab', { name: /Fractions/ }).click();
+  await page.click('#fracB');
+  await click('Multiply both sides by x');
+  await expect(page.locator('#eq')).toHaveText('24 = 6x');
+
+  await page.getByRole('tab', { name: /Build/ }).click();
+  await click('52 cm');
+  await touchDrag(page, '#plot', 0.1, 0.59);
+  await expect(page.locator('#metrics')).toContainText('Perimeter52 cm');
+  expect(await smallTargets(page)).toEqual([]);
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'Not yet. With x = 0 the left side is −7 and the right side is 13. Solve it, then set x to your answer.',
+  );
+  for (let i = 0; i < 5; i += 1) await click('Increase x');
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'Yes: x = 5. Check: 4 × 5 − 7 = 13 and the right side is 13.',
+  );
+  await expect(page.locator('#count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });

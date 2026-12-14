@@ -1,0 +1,659 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Constructing and solving equations",
+    "summary": "Build linear equations from everyday situations and solve them with inverse operations, including brackets, the unknown on both sides and fractions, then check each answer by substituting it.",
+    "notes_md": "## Getting started\n\nSherif buys $3$ notebooks, all the same price, and a pen that costs $5$ pounds.\nHe pays $20$ pounds in all. How much is one notebook?\n\nYou can probably work it out in your head. In this lesson you learn to write\na problem like this as an **equation** and solve it step by step, so that harder\nproblems become just as easy.\n\nWarm up first.\n\n1. Work out $4 \\times 7 - 9$.\n2. Expand $3(x + 5)$.\n3. Simplify $6x - 2x + 3$.\n4. Find $n$ when $n + 8 = 15$.\n\n**Answers**\n\n1. $28 - 9 = 19$\n2. $3x + 15$\n3. $4x + 3$\n4. $n = 7$\n\n## Key words\n\n- **Equation** — two expressions joined by an equals sign, such as $3x + 5 = 20$.\n- **Unknown** — the letter in an equation whose value we want to find.\n- **Solve** — find the value of the unknown that makes both sides equal.\n- **Solution** — the value that makes the equation true, such as $x = 5$.\n- **Inverse operation** — the operation that undoes another one:\n  subtracting undoes adding, dividing undoes multiplying.\n- **Expand** — multiply out a bracket: $4(x - 2) = 4x - 8$.\n- **Substitute** — put a number in place of the letter.\n  We substitute the solution to check it.\n\n## The idea\n\n### 1. An equation is a balance\n\nThink of an equation as a pair of scales that balance.\nThe left side weighs exactly the same as the right side.\n\n![A balance. On the left pan are three boxes marked x and five unit weights. On the right pan are twenty unit weights. The pans are level, showing 3x plus 5 equals 20.](diagrams/balance.png)\n\nThe scales stay level as long as you do **the same thing to both sides**.\nTake $5$ off both pans and they still balance. Then share each pan into\n$3$ equal parts, and one part on each side still balances.\n\n### 2. Solving with inverse operations\n\nTo find the unknown, undo what was done to it, one step at a time.\nIn $3x + 5 = 20$, the $x$ was multiplied by $3$ and then $5$ was added.\nUndo them in the **opposite order**: subtract $5$ first, then divide by $3$.\n\n![Three lines of working. 3x plus 5 equals 20. Subtract 5 from both sides to get 3x equals 15. Divide both sides by 3 to get x equals 5. A check below shows 3 times 5 plus 5 is 20.](diagrams/inverse-steps.png)\n\n$$3x + 5 = 20$$\n$$3x = 15 \\quad \\text{(subtract } 5 \\text{ from both sides)}$$\n$$x = 5 \\quad \\text{(divide both sides by } 3\\text{)}$$\n\n**Check** by substituting: $3 \\times 5 + 5 = 20$. Both sides are $20$, so $x = 5$ is right.\n\n### 3. Equations with brackets\n\nExpand the bracket first, then solve as before.\n\n$$4(x - 2) = 28$$\n$$4x - 8 = 28$$\n$$4x = 36, \\quad x = 9$$\n\nWhen the number outside the bracket divides the other side exactly,\nyou can divide first instead: $4(x - 2) = 28$ gives $x - 2 = 7$, so $x = 9$.\nBoth ways give the same answer.\n\n### 4. The unknown on both sides\n\nWhen there are $x$ terms on both sides, first take the **smaller** $x$ term\naway from both sides. Then only one side has an $x$ term.\n\n![Top balance: five x boxes and 3 units against two x boxes and 18 units. Two x boxes are taken from each side. Bottom balance: three x boxes and 3 units against 18 units.](diagrams/both-sides.png)\n\n$$5x + 3 = 2x + 18$$\n$$3x + 3 = 18 \\quad \\text{(subtract } 2x \\text{ from both sides)}$$\n$$3x = 15, \\quad x = 5$$\n\nCheck: the left side is $5 \\times 5 + 3 = 28$ and the right side is\n$2 \\times 5 + 18 = 28$. They are equal.\n\n### 5. Constructing an equation from a situation\n\nMany problems do not give you an equation. You build one.\n\n1. Choose a letter for the unknown and say what it stands for.\n2. Write the other amounts using that letter.\n3. Find two things that are equal, and join them with $=$.\n4. Solve, then answer the question that was asked.\n\n![A rectangle x centimetres wide and x plus 4 centimetres long, with perimeter 40 centimetres. Adding the four sides gives the equation 4x plus 8 equals 40.](diagrams/perimeter.png)\n\nA rectangle is $4$ cm longer than it is wide, and its perimeter is $40$ cm.\nLet the width be $x$ cm. The length is $(x + 4)$ cm. The perimeter is\n$2x + 2(x + 4) = 4x + 8$, so\n\n$$4x + 8 = 40, \\quad 4x = 32, \\quad x = 8$$\n\nThe rectangle is $8$ cm wide and $12$ cm long.\n\nFacts you may need when you build equations:\n\n- The angles in a triangle add up to $180^\\circ$.\n- Angles on a straight line add up to $180^\\circ$.\n- The angles in a quadrilateral add up to $360^\\circ$.\n- In $n$ years, every person's age goes up by $n$.\n\n### 6. Equations with fractions\n\nA fraction is a division. Undo it by **multiplying both sides** by the denominator.\n\n**The unknown in the numerator.** Multiply both sides by the number underneath.\n\n$$\\frac{x + 4}{3} = 5$$\n$$x + 4 = 15 \\quad \\text{(multiply both sides by } 3\\text{)}$$\n$$x = 11$$\n\n**The unknown in the denominator.** Multiply both sides by the expression\nunderneath, so the unknown moves to the top.\n\n$$\\frac{24}{x} = 6$$\n$$24 = 6x \\quad \\text{(multiply both sides by } x\\text{)}$$\n$$x = 4$$\n\n![Two panels. Left: x plus 4 over 3 equals 5, multiplied by 3 on both sides, gives x plus 4 equals 15. Right: 24 over x equals 6, multiplied by x on both sides, gives 24 equals 6x.](diagrams/fraction-equations.png)\n\n**A fraction on each side.** Multiply both sides by each denominator in turn.\n\n$$\\frac{x + 1}{2} = \\frac{x + 5}{4}$$\n$$2(x + 1) = x + 5 \\quad \\text{(multiply both sides by } 4\\text{)}$$\n$$2x + 2 = x + 5, \\quad x = 3$$\n\nCheck: $\\frac{3 + 1}{2} = 2$ and $\\frac{3 + 5}{4} = 2$.\n\n### 7. Check by substituting\n\nYou can always tell whether your answer is right. Put it back into the\n**original** equation and work out each side on its own. If the two sides\nare equal, the solution is correct. If they are not, look for the step\nwhere the balance was broken.\n\n## Worked examples\n\n### Example 1\n\n**Question:** Solve $5x - 8 = 27$.\n\n**Method:** The $x$ was multiplied by $5$, then $8$ was subtracted.\nUndo in the opposite order. Add $8$ to both sides: $5x = 35$.\nDivide both sides by $5$: $x = 7$.\nCheck: $5 \\times 7 - 8 = 35 - 8 = 27$.\n\n**Answer:** $x = 7$\n\n### Example 2\n\n**Question:** Solve $3(2x + 1) = 33$.\n\n**Method:** Expand: $6x + 3 = 33$. Subtract $3$ from both sides: $6x = 30$.\nDivide by $6$: $x = 5$. (Or divide by $3$ first: $2x + 1 = 11$, so $2x = 10$.)\nCheck: $3 \\times (2 \\times 5 + 1) = 3 \\times 11 = 33$.\n\n**Answer:** $x = 5$\n\n### Example 3\n\n**Question:** Solve $2x + 15 = 5x - 9$.\n\n**Method:** The smaller $x$ term is $2x$, so subtract $2x$ from both sides:\n$15 = 3x - 9$. Add $9$ to both sides: $24 = 3x$. Divide by $3$: $x = 8$.\nCheck: $2 \\times 8 + 15 = 31$ and $5 \\times 8 - 9 = 31$.\n\n**Answer:** $x = 8$\n\n### Example 4\n\n**Question:** Karim buys $4$ bottles of juice and a sandwich that costs $18$ pounds.\nHe pays $50$ pounds in all. Find the price of one bottle.\n\n**Method:** Let one bottle cost $p$ pounds. Then $4p + 18 = 50$.\nSubtract $18$ from both sides: $4p = 32$. Divide by $4$: $p = 8$.\nCheck: $4 \\times 8 + 18 = 50$.\n\n**Answer:** One bottle costs $8$ pounds.\n\n### Example 5\n\n**Question:** Solve $\\frac{3x - 2}{4} = 7$.\n\n**Method:** Multiply both sides by $4$: $3x - 2 = 28$.\nAdd $2$ to both sides: $3x = 30$. Divide by $3$: $x = 10$.\nCheck: $\\frac{3 \\times 10 - 2}{4} = \\frac{28}{4} = 7$.\n\n**Answer:** $x = 10$\n\n### Example 6\n\n**Question:** Solve $\\frac{36}{x + 2} = 4$.\n\n**Method:** Multiply both sides by $(x + 2)$: $36 = 4(x + 2)$.\nExpand: $36 = 4x + 8$. Subtract $8$: $28 = 4x$. Divide by $4$: $x = 7$.\nCheck: $\\frac{36}{7 + 2} = \\frac{36}{9} = 4$.\n\n**Answer:** $x = 7$\n\n### Example 7\n\n**Question:** The angles of a triangle are $x^\\circ$, $(2x + 10)^\\circ$ and $(3x - 10)^\\circ$.\nFind the size of each angle.\n\n**Method:** The angles add up to $180^\\circ$, so $x + 2x + 10 + 3x - 10 = 180$.\nCollect like terms: $6x = 180$, so $x = 30$.\nThe angles are $30^\\circ$, $2 \\times 30 + 10 = 70^\\circ$ and $3 \\times 30 - 10 = 80^\\circ$.\nCheck: $30 + 70 + 80 = 180$.\n\n**Answer:** $30^\\circ$, $70^\\circ$ and $80^\\circ$\n\n### Example 8\n\n**Question:** Mariam is $3$ times as old as her brother Adam.\nIn $10$ years, she will be twice as old as Adam. How old is Mariam now?\n\n**Method:** Let Adam be $a$ years old, so Mariam is $3a$.\nIn $10$ years they will be $a + 10$ and $3a + 10$.\nMariam will be twice Adam's age: $3a + 10 = 2(a + 10)$.\nExpand: $3a + 10 = 2a + 20$. Subtract $2a$: $a + 10 = 20$, so $a = 10$.\nMariam is $3 \\times 10 = 30$.\nCheck: in $10$ years they are $20$ and $40$, and $40$ is twice $20$.\n\n**Answer:** Mariam is $30$ years old.\n\n## Common mistakes\n\n1. **Doing something to one side only.** From $3x + 5 = 20$, writing $3x = 25$\n   adds $5$ instead of taking it away. Undo the $+ 5$ by subtracting $5$\n   from **both** sides: $3x = 15$.\n2. **Multiplying only the first term of a bracket.** $3(x + 4)$ is not $3x + 4$.\n   Multiply every term inside: $3(x + 4) = 3x + 12$.\n3. **Mixing up the signs with $x$ on both sides.** From $5x - 3 = 2x + 9$,\n   subtract $2x$ to get $3x - 3 = 9$, then **add** $3$: $3x = 12$, so $x = 4$.\n4. **Multiplying only part of a fraction equation.** In $\\frac{x + 5}{3} = 4$,\n   the whole of $x + 5$ is divided by $3$. Multiply both sides by $3$:\n   $x + 5 = 12$, so $x = 7$.\n5. **Multiplying when the unknown is underneath.** From $\\frac{20}{x} = 5$,\n   the answer is not $100$. Multiply both sides by $x$: $20 = 5x$, so $x = 4$.\n6. **Stopping at $x$.** If the question asks for the largest angle or a\n   person's age, use the value of $x$ to answer that question.\n\n## Check yourself\n\n1. Solve $7x + 4 = 46$.\n2. Solve $6x - 5 = 2x + 19$.\n3. Solve $\\frac{x - 2}{3} = 5$.\n\n**Answers**\n\n1. $7x = 42$, so $x = 6$.\n2. $4x = 24$, so $x = 6$.\n3. $x - 2 = 15$, so $x = 17$.\n\n## Summary\n\n- An equation balances: do the same thing to both sides.\n- Undo the operations on the unknown in the opposite order.\n- With brackets, expand first (or divide first when it divides exactly).\n- With the unknown on both sides, take the smaller $x$ term away from both sides.\n- To build an equation, choose a letter, write the amounts with it,\n  and set two equal things equal.\n- With a fraction, multiply both sides by the denominator;\n  when the unknown is underneath, multiply both sides by it.\n- Check by substituting your answer into the original equation.\n"
+  },
+  "questions": [
+    {
+      "ref": "eq01-two-step",
+      "type": "exact",
+      "stem_md": "Solve $4x + 9 = 37$.",
+      "answer_key": {
+        "accepted": ["7", "x = 7"]
+      },
+      "solution_md": "Undo the $+ 9$ first: subtract $9$ from both sides to get $4x = 28$. Then divide both sides by $4$: **$x = 7$**.\n\nCheck: $4 \\times 7 + 9 = 37$. Adding $9$ instead ($4x = 46$) breaks the balance.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two-step", "equations"]
+    },
+    {
+      "ref": "eq02-subtract-first",
+      "type": "exact",
+      "stem_md": "Solve $6x - 11 = 25$.",
+      "answer_key": {
+        "accepted": ["6", "x = 6"]
+      },
+      "solution_md": "Add $11$ to both sides: $6x = 36$. Divide both sides by $6$: **$x = 6$**.\n\nCheck: $6 \\times 6 - 11 = 25$. Subtracting $11$ instead gives $6x = 14$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two-step", "equations"]
+    },
+    {
+      "ref": "eq03-bracket",
+      "type": "exact",
+      "stem_md": "Solve $2(x + 4) = 26$.",
+      "answer_key": {
+        "accepted": ["9", "x = 9"]
+      },
+      "solution_md": "Divide both sides by $2$: $x + 4 = 13$. Subtract $4$: **$x = 9$**.\n\nOr expand first: $2x + 8 = 26$, $2x = 18$, $x = 9$. Writing $2x + 4 = 26$ multiplies only the $x$ and gives the wrong answer $11$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "brackets", "equations"]
+    },
+    {
+      "ref": "eq04-think-of-a-number",
+      "type": "mcq",
+      "stem_md": "Dina thinks of a number $n$. She multiplies it by $3$ and then subtracts $4$. Her answer is $20$. Which equation shows this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3n + 4 = 20$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3(n - 4) = 20$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3n - 4 = 20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4 - 3n = 20$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "First she multiplies $n$ by $3$, giving $3n$. Then she subtracts $4$, giving $3n - 4$. This equals $20$: **$3n - 4 = 20$**.\n\n$3(n - 4)$ would subtract $4$ first, and $4 - 3n$ takes $3n$ away from $4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "constructing", "equations"]
+    },
+    {
+      "ref": "eq05-first-step",
+      "type": "mcq",
+      "stem_md": "What is the best first step to solve $5x + 7 = 42$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Divide both sides by $7$"
+        },
+        {
+          "id": "b",
+          "text_md": "Subtract $7$ from both sides"
+        },
+        {
+          "id": "c",
+          "text_md": "Subtract $5$ from both sides"
+        },
+        {
+          "id": "d",
+          "text_md": "Add $7$ to both sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The $x$ was multiplied by $5$, then $7$ was added. Undo in the opposite order, so undo the $+ 7$ first: **subtract $7$ from both sides**, giving $5x = 35$, then $x = 7$.\n\nAdding $7$ makes the $7$ bigger instead of removing it, and the $5$ multiplies $x$, so it is undone by dividing, not subtracting.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse operations", "equations"]
+    },
+    {
+      "ref": "eq06-x-both-sides",
+      "type": "exact",
+      "stem_md": "Solve $9x = 4x + 40$.",
+      "answer_key": {
+        "accepted": ["8", "x = 8"]
+      },
+      "solution_md": "Subtract $4x$ from both sides: $5x = 40$. Divide by $5$: **$x = 8$**.\n\nCheck: $9 \\times 8 = 72$ and $4 \\times 8 + 40 = 72$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "unknown on both sides", "equations"]
+    },
+    {
+      "ref": "eq07-bracket-subtract",
+      "type": "exact",
+      "stem_md": "Solve $5(x - 3) = 30$.",
+      "answer_key": {
+        "accepted": ["9", "x = 9"]
+      },
+      "solution_md": "Divide both sides by $5$: $x - 3 = 6$. Add $3$: **$x = 9$**.\n\nOr expand: $5x - 15 = 30$, $5x = 45$, $x = 9$. Writing $5x - 3 = 30$ multiplies only the $x$ and gives $x = 6.6$, which is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "brackets", "equations"]
+    },
+    {
+      "ref": "eq08-which-solution",
+      "type": "mcq",
+      "stem_md": "Which value of $x$ is the solution of $7x - 3 = 4x + 12$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$15$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Substitute each value and compare the two sides.\n\n- $x = 3$: $18$ and $24$.\n- $x = 5$: $35 - 3 = 32$ and $20 + 12 = 32$. Equal.\n- $x = 9$: $60$ and $48$.\n- $x = 15$: $102$ and $72$.\n\nOnly **$x = 5$** makes both sides equal. Solving gives the same: $3x = 15$, $x = 5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "checking", "substitution", "equations"]
+    },
+    {
+      "ref": "eq09-number-first",
+      "type": "exact",
+      "stem_md": "Solve $8 + 3x = 29$.",
+      "answer_key": {
+        "accepted": ["7", "x = 7"]
+      },
+      "solution_md": "Subtract $8$ from both sides: $3x = 21$. Divide by $3$: **$x = 7$**.\n\nCheck: $8 + 3 \\times 7 = 29$. Adding $8$ instead gives $3x = 37$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two-step", "equations"]
+    },
+    {
+      "ref": "eq30-both-sides-subtract",
+      "type": "exact",
+      "stem_md": "Solve $7x - 4 = 3x + 20$.",
+      "answer_key": {
+        "accepted": ["6", "x = 6"]
+      },
+      "solution_md": "Subtract $3x$ from both sides: $4x - 4 = 20$. Add $4$ to both sides: $4x = 24$. Divide by $4$: **$x = 6$**.\n\nCheck: $7 \\times 6 - 4 = 38$ and $3 \\times 6 + 20 = 38$. Subtracting $4$ instead of adding it gives $4x = 16$ and the wrong answer $4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "unknown on both sides", "equations"]
+    },
+    {
+      "ref": "eq15-smaller-x-term",
+      "type": "exact",
+      "stem_md": "Solve $2x + 13 = 6x - 11$.",
+      "answer_key": {
+        "accepted": ["6", "x = 6"]
+      },
+      "solution_md": "The smaller $x$ term is $2x$. Subtract $2x$ from both sides: $13 = 4x - 11$. Add $11$: $24 = 4x$. Divide by $4$: **$x = 6$**.\n\nCheck: $2 \\times 6 + 13 = 25$ and $6 \\times 6 - 11 = 25$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "unknown on both sides", "equations"]
+    },
+    {
+      "ref": "eq24-negative-answer",
+      "type": "exact",
+      "stem_md": "Solve $3x + 20 = 8 - x$.",
+      "answer_key": {
+        "accepted": ["-3", "x = -3"]
+      },
+      "solution_md": "Add $x$ to both sides: $4x + 20 = 8$. Subtract $20$: $4x = -12$. Divide by $4$: **$x = -3$**.\n\nCheck: $3 \\times (-3) + 20 = 11$ and $8 - (-3) = 11$. A solution can be negative; $x = 3$ gives $29$ and $5$, which are not equal.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "unknown on both sides", "negative numbers", "equations"]
+    },
+    {
+      "ref": "eq14-bracket-both-sides",
+      "type": "exact",
+      "stem_md": "Solve $3(2x - 5) = 4x + 7$.",
+      "answer_key": {
+        "accepted": ["11", "x = 11"]
+      },
+      "solution_md": "Expand the bracket: $6x - 15 = 4x + 7$. Subtract $4x$ from both sides: $2x - 15 = 7$. Add $15$: $2x = 22$. Divide by $2$: **$x = 11$**.\n\nCheck: $3 \\times (22 - 5) = 51$ and $4 \\times 11 + 7 = 51$. Writing $6x - 5$ for the bracket multiplies only the first term.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "brackets", "unknown on both sides", "equations"]
+    },
+    {
+      "ref": "eq18-pens-money",
+      "type": "numeric",
+      "stem_md": "Yasmin buys $5$ pens that cost the same and a folder that costs $12$ pounds. She pays $47$ pounds in all. How much does one pen cost, in pounds?",
+      "answer_key": {
+        "value": 7,
+        "units": ["pounds", "EGP", "LE", "L.E.", "L.E", "egyptian pounds", "£"]
+      },
+      "solution_md": "Let one pen cost $p$ pounds. Then $5p + 12 = 47$. Subtract $12$ from both sides: $5p = 35$. Divide by $5$: $p = 7$.\n\nOne pen costs **$7$ pounds**. Check: $5 \\times 7 + 12 = 47$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "constructing", "money", "equations"]
+    },
+    {
+      "ref": "eq28-square-perimeter",
+      "type": "exact",
+      "stem_md": "A square has sides of length $(x + 3)$ cm. Its perimeter is $36$ cm. Find $x$.",
+      "answer_key": {
+        "accepted": ["6", "x = 6"]
+      },
+      "solution_md": "A square has $4$ equal sides, so $4(x + 3) = 36$. Divide both sides by $4$: $x + 3 = 9$. Subtract $3$: **$x = 6$**.\n\nCheck: each side is $9$ cm and $4 \\times 9 = 36$. Using $x + 3 = 36$ forgets that the perimeter is four sides.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "constructing", "perimeter", "context", "equations"]
+    },
+    {
+      "ref": "eq29-straight-line",
+      "type": "exact",
+      "stem_md": "Two angles on a straight line are $(3x + 15)^\\circ$ and $(2x + 15)^\\circ$. Find $x$.",
+      "answer_key": {
+        "accepted": ["30", "x = 30"]
+      },
+      "solution_md": "Angles on a straight line add up to $180^\\circ$: $3x + 15 + 2x + 15 = 180$. Collect like terms: $5x + 30 = 180$. Subtract $30$: $5x = 150$. Divide by $5$: **$x = 30$**.\n\nCheck: the angles are $105^\\circ$ and $75^\\circ$, which add up to $180^\\circ$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "constructing", "angles", "context", "equations"]
+    },
+    {
+      "ref": "eq19-rectangle-length",
+      "type": "numeric",
+      "stem_md": "A rectangle is $x$ cm wide and $(2x + 3)$ cm long. Its perimeter is $54$ cm. How long is the rectangle, in cm?",
+      "answer_key": {
+        "value": 19,
+        "units": ["cm"]
+      },
+      "solution_md": "Perimeter $= 2x + 2(2x + 3) = 6x + 6$, so $6x + 6 = 54$. Subtract $6$: $6x = 48$. Divide by $6$: $x = 8$.\n\nThe length is $2 \\times 8 + 3 =$ **$19$ cm**. Check: $2 \\times 8 + 2 \\times 19 = 54$. The answer $8$ is the width, not the length; and adding only one width and one length gives $3x + 3 = 54$, which is half the perimeter.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "constructing", "perimeter", "context", "equations"]
+    },
+    {
+      "ref": "eq22-bracket-mistake",
+      "type": "mcq",
+      "stem_md": "Laila solves $3(x + 4) = 27$. She writes $3x + 4 = 27$, so $3x = 23$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake: $x = \\frac{23}{3}$."
+        },
+        {
+          "id": "b",
+          "text_md": "She should subtract $3$ first: $x + 4 = 24$, so $x = 20$."
+        },
+        {
+          "id": "c",
+          "text_md": "She multiplied only the $x$ by $3$. It should be $3x + 12 = 27$, so $x = 5$."
+        },
+        {
+          "id": "d",
+          "text_md": "She should add $4$: $3x = 31$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The $3$ multiplies everything in the bracket: $3(x + 4) = 3x + 12$. Then $3x + 12 = 27$, $3x = 15$, **$x = 5$**.\n\nCheck: $3 \\times (5 + 4) = 27$. With Laila's value, $3 \\times (\\frac{23}{3} + 4) = 35$, not $27$. The $3$ is a multiplier, so it is undone by dividing, not subtracting.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "brackets", "explain", "equations"]
+    },
+    {
+      "ref": "eq31-divided-then-subtract",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{x}{3} - 2 = 4$.",
+      "answer_key": {
+        "accepted": ["18", "x = 18"]
+      },
+      "solution_md": "Add $2$ to both sides: $\\frac{x}{3} = 6$. Multiply both sides by $3$: **$x = 18$**.\n\nCheck: $18 \\div 3 - 2 = 4$. Dividing $6$ by $3$ instead of multiplying gives the wrong answer $2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions", "equations"]
+    },
+    {
+      "ref": "eq10-x-over-four",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{x}{4} = 9$.",
+      "answer_key": {
+        "accepted": ["36", "x = 36"]
+      },
+      "solution_md": "$x$ is divided by $4$. Undo it by multiplying both sides by $4$: **$x = 36$**.\n\nCheck: $36 \\div 4 = 9$. Dividing $9$ by $4$ instead gives $2.25$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions", "equations"]
+    },
+    {
+      "ref": "eq11-numerator-bracket",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{x + 6}{3} = 5$.",
+      "answer_key": {
+        "accepted": ["9", "x = 9"]
+      },
+      "solution_md": "Multiply both sides by $3$: $x + 6 = 15$. Subtract $6$: **$x = 9$**.\n\nCheck: $\\frac{9 + 6}{3} = 5$. Adding $6$ instead of subtracting gives $21$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions", "equations"]
+    },
+    {
+      "ref": "eq12-x-underneath",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{40}{x} = 8$.",
+      "answer_key": {
+        "accepted": ["5", "x = 5"]
+      },
+      "solution_md": "The unknown is underneath. Multiply both sides by $x$: $40 = 8x$. Divide by $8$: **$x = 5$**.\n\nCheck: $40 \\div 5 = 8$. Multiplying $40$ by $8$ gives $320$, and $40 \\div 320$ is not $8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions", "unknown in the denominator", "equations"]
+    },
+    {
+      "ref": "eq13-numerator-two-step",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{2x - 1}{5} = 3$.",
+      "answer_key": {
+        "accepted": ["8", "x = 8"]
+      },
+      "solution_md": "Multiply both sides by $5$: $2x - 1 = 15$. Add $1$: $2x = 16$. Divide by $2$: **$x = 8$**.\n\nCheck: $\\frac{16 - 1}{5} = 3$. Subtracting $1$ instead of adding gives $2x = 14$ and the wrong answer $7$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fractions", "equations"]
+    },
+    {
+      "ref": "eq16-bracket-underneath",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{45}{x - 2} = 9$.",
+      "answer_key": {
+        "accepted": ["7", "x = 7"]
+      },
+      "solution_md": "Multiply both sides by $(x - 2)$: $45 = 9(x - 2)$. Divide both sides by $9$: $5 = x - 2$. Add $2$: **$x = 7$**.\n\nCheck: $\\frac{45}{7 - 2} = 9$. Stopping at $5$ gives the value of $x - 2$, not of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fractions", "unknown in the denominator", "equations"]
+    },
+    {
+      "ref": "eq17-fraction-both-sides",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{x + 7}{2} = x - 1$.",
+      "answer_key": {
+        "accepted": ["9", "x = 9"]
+      },
+      "solution_md": "Multiply both sides by $2$: $x + 7 = 2(x - 1) = 2x - 2$. Subtract $x$ from both sides: $7 = x - 2$. Add $2$: **$x = 9$**.\n\nCheck: $\\frac{9 + 7}{2} = 8$ and $9 - 1 = 8$. Multiplying only the $x$ on the right ($2x - 1$) gives the wrong answer $8$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fractions", "unknown on both sides", "equations"]
+    },
+    {
+      "ref": "eq20-triangle-largest",
+      "type": "numeric",
+      "stem_md": "The angles of a triangle are $x^\\circ$, $(x + 25)^\\circ$ and $(2x - 5)^\\circ$. Find the size of the largest angle, in degrees.",
+      "answer_key": {
+        "value": 75,
+        "units": ["°", "degrees", "deg"]
+      },
+      "solution_md": "The angles add up to $180^\\circ$: $x + x + 25 + 2x - 5 = 180$. Collect like terms: $4x + 20 = 180$, so $4x = 160$ and $x = 40$.\n\nThe angles are $40^\\circ$, $65^\\circ$ and $2 \\times 40 - 5 = 75^\\circ$. The largest is **$75^\\circ$**. Check: $40 + 65 + 75 = 180$. The answer $40$ is $x$, not the largest angle.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "constructing", "angles", "context", "equations"]
+    },
+    {
+      "ref": "eq21-ages",
+      "type": "numeric",
+      "stem_md": "Nour is $4$ times as old as her cousin Ziad. In $6$ years, Nour will be twice as old as Ziad. How old is Nour now, in years?",
+      "answer_key": {
+        "value": 12,
+        "units": ["years", "years old"]
+      },
+      "solution_md": "Let Ziad be $z$ years old, so Nour is $4z$. In $6$ years they will be $z + 6$ and $4z + 6$. Nour will be twice Ziad's age: $4z + 6 = 2(z + 6)$.\n\nExpand: $4z + 6 = 2z + 12$. Subtract $2z$: $2z + 6 = 12$, so $2z = 6$ and $z = 3$. Nour is $4 \\times 3 =$ **$12$ years old**.\n\nCheck: in $6$ years they are $18$ and $9$, and $18$ is twice $9$. The answer $3$ is Ziad's age, not Nour's.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "constructing", "ages", "context", "equations"]
+    },
+    {
+      "ref": "eq23-denominator-mistake",
+      "type": "mcq",
+      "stem_md": "Omar solves $\\frac{36}{x} = 4$ and writes $x = 36 \\times 4 = 144$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake: $x = 144$."
+        },
+        {
+          "id": "b",
+          "text_md": "He multiplied $36$ by $4$. Multiplying both sides by $x$ gives $36 = 4x$, so $x = 9$."
+        },
+        {
+          "id": "c",
+          "text_md": "He should divide $4$ by $36$, so $x = \\frac{1}{9}$."
+        },
+        {
+          "id": "d",
+          "text_md": "He should subtract: $x = 36 - 4 = 32$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The unknown is underneath, so multiply both sides by $x$: $36 = 4x$. Divide by $4$: **$x = 9$**.\n\nCheck by substituting: $36 \\div 9 = 4$, but $36 \\div 144 = 0.25$, not $4$. So Omar's answer is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "find the mistake",
+        "fractions",
+        "unknown in the denominator",
+        "explain",
+        "equations"
+      ]
+    },
+    {
+      "ref": "eq27-which-equation",
+      "type": "mcq",
+      "stem_md": "Which of these equations has the solution $x = 4$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{20}{x} = 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3(x - 1) = 12$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{x + 8}{3} = 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2x + 5 = 3x - 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Substitute $x = 4$ into each one.\n\n- $\\frac{20}{4} = 5$, not $4$.\n- $3 \\times 3 = 9$, not $12$.\n- $\\frac{4 + 8}{3} = \\frac{12}{3} = 4$. True.\n- $2 \\times 4 + 5 = 13$ but $3 \\times 4 - 1 = 11$.\n\nThe answer is **$\\frac{x + 8}{3} = 4$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "checking", "substitution", "fractions", "equations"]
+    },
+    {
+      "ref": "eq32-spare-two-step",
+      "type": "exact",
+      "stem_md": "Solve $3x - 8 = 19$.",
+      "answer_key": {
+        "accepted": ["9", "x = 9"]
+      },
+      "solution_md": "Add $8$ to both sides: $3x = 27$. Divide by $3$: **$x = 9$**.\n\nCheck: $3 \\times 9 - 8 = 19$. Subtracting $8$ instead gives $3x = 11$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two-step", "equations"]
+    },
+    {
+      "ref": "eq33-spare-numerator",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{x - 3}{4} = 5$.",
+      "answer_key": {
+        "accepted": ["23", "x = 23"]
+      },
+      "solution_md": "Multiply both sides by $4$: $x - 3 = 20$. Add $3$: **$x = 23$**.\n\nCheck: $\\frac{23 - 3}{4} = 5$. Subtracting $3$ instead of adding gives $17$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions", "equations"]
+    },
+    {
+      "ref": "eq34-spare-underneath",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{60}{x + 1} = 12$.",
+      "answer_key": {
+        "accepted": ["4", "x = 4"]
+      },
+      "solution_md": "Multiply both sides by $(x + 1)$: $60 = 12(x + 1)$. Divide both sides by $12$: $5 = x + 1$. Subtract $1$: **$x = 4$**.\n\nCheck: $\\frac{60}{4 + 1} = 12$. The value $5$ is $x + 1$, not $x$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fractions", "unknown in the denominator", "equations"]
+    },
+    {
+      "ref": "eq25-phone-plans",
+      "type": "numeric",
+      "stem_md": "Plan A costs $50$ pounds plus $3$ pounds for each gigabyte. Plan B costs $20$ pounds plus $5$ pounds for each gigabyte. For how many gigabytes do the two plans cost the same?",
+      "answer_key": {
+        "value": 15,
+        "units": ["GB", "gigabytes", "gigabyte"]
+      },
+      "solution_md": "Let $g$ be the number of gigabytes. Plan A costs $50 + 3g$ and plan B costs $20 + 5g$. They are equal: $50 + 3g = 20 + 5g$.\n\nSubtract $3g$: $50 = 20 + 2g$. Subtract $20$: $30 = 2g$, so **$g = 15$**.\n\nCheck: plan A costs $50 + 45 = 95$ pounds and plan B costs $20 + 75 = 95$ pounds.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "constructing",
+        "money",
+        "unknown on both sides",
+        "context",
+        "equations"
+      ]
+    },
+    {
+      "ref": "eq26-two-fractions",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{x - 4}{3} = \\frac{x + 2}{5}$.",
+      "answer_key": {
+        "accepted": ["13", "x = 13"]
+      },
+      "solution_md": "Multiply both sides by $3$ and by $5$: $5(x - 4) = 3(x + 2)$. Expand: $5x - 20 = 3x + 6$. Subtract $3x$: $2x - 20 = 6$. Add $20$: $2x = 26$, so **$x = 13$**.\n\nCheck: $\\frac{13 - 4}{3} = 3$ and $\\frac{13 + 2}{5} = 3$. Forgetting to multiply the $4$ and the $2$ ($5x - 4 = 3x + 2$) gives the wrong answer $3$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "fractions", "unknown on both sides", "equations"]
+    },
+    {
+      "ref": "eq35-spare-quadrilateral",
+      "type": "numeric",
+      "stem_md": "The angles of a quadrilateral are $x^\\circ$, $2x^\\circ$, $3x^\\circ$ and $90^\\circ$. Find the size of the largest angle, in degrees.",
+      "answer_key": {
+        "value": 135,
+        "units": ["°", "degrees", "deg"]
+      },
+      "solution_md": "The angles of a quadrilateral add up to $360^\\circ$: $x + 2x + 3x + 90 = 360$. So $6x + 90 = 360$, $6x = 270$ and $x = 45$.\n\nThe angles are $45^\\circ$, $90^\\circ$, $135^\\circ$ and $90^\\circ$. The largest is **$135^\\circ$**. Check: $45 + 90 + 135 + 90 = 360$. The answer $45$ is $x$, not the largest angle.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "constructing", "angles", "context", "equations"]
+    }
+  ],
+  "quiz": {
+    "title": "Constructing and solving equations: practice",
+    "questions": [
+      {
+        "ref": "eq01-two-step"
+      },
+      {
+        "ref": "eq03-bracket"
+      },
+      {
+        "ref": "eq04-think-of-a-number"
+      },
+      {
+        "ref": "eq05-first-step"
+      },
+      {
+        "ref": "eq06-x-both-sides"
+      },
+      {
+        "ref": "eq11-numerator-bracket"
+      },
+      {
+        "ref": "eq31-divided-then-subtract"
+      },
+      {
+        "ref": "eq15-smaller-x-term"
+      },
+      {
+        "ref": "eq27-which-equation"
+      },
+      {
+        "ref": "eq28-square-perimeter"
+      },
+      {
+        "ref": "eq29-straight-line"
+      },
+      {
+        "ref": "eq19-rectangle-length"
+      },
+      {
+        "ref": "eq22-bracket-mistake"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Constructing and solving equations: exam",
+    "time_limit_s": 1800,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "eq02-subtract-first"
+      },
+      {
+        "ref": "eq09-number-first"
+      },
+      {
+        "ref": "eq08-which-solution"
+      },
+      {
+        "ref": "eq07-bracket-subtract"
+      },
+      {
+        "ref": "eq30-both-sides-subtract"
+      },
+      {
+        "ref": "eq10-x-over-four"
+      },
+      {
+        "ref": "eq12-x-underneath"
+      },
+      {
+        "ref": "eq18-pens-money"
+      },
+      {
+        "ref": "eq24-negative-answer"
+      },
+      {
+        "ref": "eq14-bracket-both-sides"
+      },
+      {
+        "ref": "eq13-numerator-two-step"
+      },
+      {
+        "ref": "eq16-bracket-underneath"
+      },
+      {
+        "ref": "eq17-fraction-both-sides"
+      },
+      {
+        "ref": "eq23-denominator-mistake"
+      },
+      {
+        "ref": "eq20-triangle-largest"
+      },
+      {
+        "ref": "eq21-ages"
+      }
+    ]
+  }
+}
