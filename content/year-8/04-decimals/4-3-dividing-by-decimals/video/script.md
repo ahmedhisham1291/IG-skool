@@ -30,9 +30,10 @@
 1. 0.0 s: the title "Dividing by decimals" at (960, 120), Jost 64; a jug outline at (700, 520), 240 × 320, `ink`, with a light `tile` liquid.
 2. "seven point two litres": the label "7.2 litres" under the jug at (700, 730).
 3. "Each small bottle": four small bottle outlines appear at x = 1080 to 1380, y = 560, with "0.6 litres" under them.
-4. "How many bottles": a large "?" in `brass-deep` above the bottles at (1230, 380).
-5. "We need seven point two": the division "7.2 ÷ 0.6" at (960, 880), Jost-sized maths 72 px.
-6. "a simple trick": a `brass` underline draws under the division.
+4. 0.0 s: "Pictures not to scale" in `muted`, 28 px, at (1230, 750): the jug and bottles are pictures, not measures.
+5. "How many bottles": a large "?" in `brass-deep` above the bottles at (1230, 380).
+6. "We need seven point two": the division "7.2 ÷ 0.6" at (960, 880), Jost-sized maths 72 px.
+7. "a simple trick": a `brass` underline draws under the division.
 
 **Duration:** 28 s
 

@@ -17,6 +17,7 @@ lessonVideo([
       s.rect(x - 12, 476, 24, 24, { radius: 4, width: 3, color: 'skyDeep' }).show(at);
     });
     s.text('0.6 litres each', { x: 1230, y: 690, size: 36 }).show(bottle + 0.6);
+    s.text('Pictures not to scale', { x: 1230, y: 750, size: 28, color: 'muted' });
     s.text('?', { x: 1230, y: 390, font: 'jost', size: 120, color: 'brassDeep' }).pop(
       s.said('How many bottles'),
     );
