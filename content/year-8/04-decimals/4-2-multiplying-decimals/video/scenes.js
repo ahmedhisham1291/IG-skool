@@ -101,26 +101,46 @@ lessonVideo([
 
     const agrees = s.said('The area model agrees');
     const g = s.group();
-    const cells = [
-      [1240, 400, 400, 200, 'tile', '2', agrees + 1],
-      [1500, 400, 120, 200, 'surface', '0.4', s.said('plus zero point four')],
-      [1240, 560, 400, 120, 'surface', '0.6', s.said('plus zero point six')],
-      [1500, 560, 120, 120, 'successSoft', '0.12', s.said('plus zero point one two')],
+    // The area model to scale: 240 px for 1, so 2.4 by 1.3 is 576 by 312.
+    const k = 240;
+    const x0 = 1000;
+    const y0 = 280;
+    const cols = [
+      [x0, 2 * k],
+      [x0 + 2 * k, 0.4 * k],
     ];
+    const rows = [
+      [y0, 1 * k],
+      [y0 + 1 * k, 0.3 * k],
+    ];
+    const said = [
+      agrees + 1,
+      s.said('plus zero point four'),
+      s.said('plus zero point six'),
+      s.said('plus zero point one two'),
+    ];
+    const fills = ['tile', 'surface', 'surface', 'successSoft'];
+    const labels = ['2', '0.4', '0.6', '0.12'];
+    const cells = rows.flatMap(([y, h], r) =>
+      cols.map(([x, w], c) => {
+        const i = r * 2 + c;
+        return [x + w / 2, y + h / 2, w, h, fills[i], labels[i], said[i]];
+      }),
+    );
     cells.forEach(([x, y, w, h, fill]) =>
       s.box({ parent: g, x, y, w, h, radius: 0, stroke: 2, fill }),
     );
-    s.text('2', { parent: g, x: 1240, y: 270, size: 36, color: 'muted' });
-    s.text('0.4', { parent: g, x: 1500, y: 270, size: 36, color: 'muted' });
-    s.text('1', { parent: g, x: 1010, y: 400, size: 36, color: 'muted' });
-    s.text('0.3', { parent: g, x: 990, y: 560, size: 36, color: 'muted' });
+    s.text('2', { parent: g, x: x0 + k, y: y0 - 34, size: 36, color: 'muted' });
+    s.text('0.4', { parent: g, x: x0 + 2.2 * k, y: y0 - 34, size: 36, color: 'muted' });
+    s.text('1', { parent: g, x: x0 - 34, y: y0 + k / 2, size: 36, color: 'muted' });
+    s.text('0.3', { parent: g, x: x0 - 50, y: y0 + 1.15 * k, size: 36, color: 'muted' });
     g.show(agrees, 0.4);
     cells.forEach(([x, y, , , , label, t]) =>
-      s.math(label, { x, y, size: label === '2' ? 56 : 40 }).show(t),
+      s.math(label, { x, y, size: label === '2' ? 56 : 36 }).show(t),
     );
     const sum = s.math(['2', '+ 0.4', '+ 0.6', '+ 0.12', '= 3.12'], {
       x: 1310,
-      y: 720,
+      y: 690,
       size: 52,
       gap: 0.2,
     });
@@ -189,8 +209,8 @@ lessonVideo([
       s.math(label, { x: 560, y: y - 80, anchor: 'left', size: 48 }).show(t + 0.3);
     };
     bar(340, 1200, 'surface', s.said('Six times one is six'), '6 \\times 1 = 6');
-    bar(540, 1560, 'tile', s.said('Six times one point five'), '6 \\times 1.5 = 9');
-    bar(740, 920, 'successSoft', s.said('which is three'), '6 \\times 0.5 = 3');
+    bar(540, 1520, 'tile', s.said('Six times one point five'), '6 \\times 1.5 = 9');
+    bar(740, 880, 'successSoft', s.said('which is three'), '6 \\times 0.5 = 3');
     const rule = s.said('Multiplying by a number between zero and one');
     const r = s
       .text('between 0 and 1: the answer is smaller', { x: 960, y: 900, size: 40 })

@@ -72,7 +72,7 @@ plus zero point one two, makes three point one two."
 2. 3.0 s: "24 × 13 = 312" at (560, 330).
 3. 9.0 s: the 4 and the 3 turn `skyDeep`; "1 + 1 = 2 places" at (560, 450).
 4. 17.0 s: "3.12" at (560, 580), the 12 in `skyDeep`.
-5. 22.0 s: on the right, an area model: a 2 by 1 box, a 0.4 by 1 box, a 2 by 0.3 box and a
+5. 22.0 s: on the right, an area model drawn to scale (240 px for 1): a 2 by 1 box, a 0.4 by 1 box, a 2 by 0.3 box and a
    0.4 by 0.3 box, each with its part; the sum "2 + 0.4 + 0.6 + 0.12 = 3.12" below.
 
 **Duration:** 38 s
@@ -106,9 +106,9 @@ does not always make things bigger."
 
 **On screen:**
 1. 0.0 s: the title "Smaller or bigger?" at (960, 110); a dashed `brass` line at x = 1200 marks 6.
-2. 2.0 s: an `ink` bar from x = 480 to 1200 at y = 320, "6 × 1 = 6".
-3. 7.0 s: a longer `tile` bar to x = 1560 at y = 520, "6 × 1.5 = 9".
-4. 12.0 s: a short `successSoft` bar to x = 840 at y = 720, "6 × 0.5 = 3".
+2. 2.0 s: an `ink` bar from x = 560 to 1200 at y = 340 (640 px for 6, to scale), "6 × 1 = 6".
+3. 7.0 s: a longer `tile` bar to x = 1520 at y = 540 (960 px for 9), "6 × 1.5 = 9".
+4. 12.0 s: a short `successSoft` bar to x = 880 at y = 740 (320 px for 3), "6 × 0.5 = 3".
 5. 18.0 s: the rule "between 0 and 1: smaller" in a box at (960, 880).
 
 **Duration:** 27 s
