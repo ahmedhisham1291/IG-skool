@@ -124,7 +124,10 @@ const report = await run(
     audio: ffmpegTools,
     render,
     judge,
-    rendererHash: rendererHash(path.join(root, 'tooling', 'lesson-video')),
+    rendererHash: rendererHash(path.join(root, 'tooling', 'lesson-video'), [
+      path.join(here, 'src', 'scene-split.mjs'),
+      path.join(here, 'src', 'line-split.mjs'),
+    ]),
     paths: { cache, work, renderer: path.join(root, 'tooling', 'lesson-video') },
     config,
     log,

@@ -132,7 +132,7 @@ async function main() {
     throw new Error(`scenes.js has ${count} scenes, script.md has ${scenes.length}`);
   const load = (i) =>
     page.evaluate(
-      ([i, s]) => window.__loadScene(i, s.duration, s.length, s.cues, s.captions),
+      ([i, s]) => window.__loadScene(i, s.duration, s.length, s.cues, s.captions, s.anchors),
       [i, { ...planned[i], captions }],
     );
 

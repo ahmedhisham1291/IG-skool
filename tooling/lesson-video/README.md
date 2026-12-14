@@ -26,7 +26,7 @@ content/year-<n>/<unit>/<lesson>/video/
 - KaTeX, its fonts and Jost and Inter (from `@fontsource-variable`) are inlined into the page, and
   every network request from the page is refused.
 - Each scene is encoded to its own file (H.264, 1920 × 1080, 30 fps, yuv420p, `-preset veryfast
-  -crf 20`), and the scene files are joined without re-encoding into one MP4 with `faststart`.
+-crf 20`), and the scene files are joined without re-encoding into one MP4 with `faststart`.
 - The drawing area is the script's 1920 × 1080 canvas, scaled to 90% so that the captions sit
   below it and never cover the maths.
 
@@ -60,8 +60,16 @@ On a 2-core machine a render takes about half a minute per minute of video.
    the start of the audio:
 
    ```json
-   { "scenes": [{ "scene": 1, "start": 0.4, "end": 28.1 }, { "scene": 2, "start": 29.0, "end": 63.5 }] }
+   {
+     "scenes": [
+       { "scene": 1, "start": 0.4, "end": 28.1 },
+       { "scene": 2, "start": 29.0, "end": 63.5 }
+     ]
+   }
    ```
+
+   A scene may also give `lines`: the spoken `start` and `end` of each of its caption lines (the
+   lines of `splitCaptions`), as the publishing tool writes them from the recording's pauses.
 
 3. Render with both:
 
@@ -71,9 +79,11 @@ On a 2-core machine a render takes about half a minute per minute of video.
 
    Relative paths are read from the lesson's `video/` folder. Each scene then lasts from the middle
    of the pause before its narration to the middle of the pause after it (the last scene runs to
-   the end of the audio). Cue times in `scenes.js` are stretched to the new length while each
-   animation keeps its own speed, the captions are spread over the narration, `captions.vtt` is
-   rewritten, and the audio is muxed in as AAC.
+   the end of the audio). With `lines`, each caption shows while its line is spoken, and cue times
+   in `scenes.js` follow the line they sit in: a step drawn where the script shows a line appears
+   when the voice says it (docs/adr/0061). Without `lines` the cue times are stretched evenly to
+   the new length and the captions are spread over the narration. Each animation keeps its own
+   speed, `captions.vtt` is rewritten, and the audio is muxed in as AAC.
 
 ## Write a scene file
 

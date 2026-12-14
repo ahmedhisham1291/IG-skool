@@ -1,8 +1,9 @@
 // A lesson's narration from one provided recording of its whole text (narration-text.mjs --v4):
 // lead-in and tail added, two-pass loudness, scenes found by their pauses and checked by their
-// speaking rate. Answers what the renderer needs.
+// speaking rate, each caption line found inside its scene. Answers what the renderer needs.
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { withLines } from './line-split.mjs';
 import { checkRates, splitScenes } from './scene-split.mjs';
 
 export async function prepareProvided({ scenes, recording, voice, audio, workDir }) {
@@ -14,11 +15,12 @@ export async function prepareProvided({ scenes, recording, voice, audio, workDir
     { lufs: voice.loudness_lufs, truePeak: voice.true_peak_db },
   );
   const audioLength = await audio.duration(wav);
-  const timings = splitScenes(await audio.silences(wav), audioLength, scenes.length);
+  const spans = splitScenes(await audio.silences(wav), audioLength, scenes.length);
   const rates = checkRates(
-    timings,
+    spans,
     scenes.map((s) => s.narration.length),
   );
+  const timings = withLines(spans, scenes, await audio.pauses(wav));
   const timingsFile = path.join(workDir, 'timings.json');
   await writeFile(timingsFile, JSON.stringify({ scenes: timings }, null, 2));
   return { file: wav, timings, timingsFile, audioLength, rates };

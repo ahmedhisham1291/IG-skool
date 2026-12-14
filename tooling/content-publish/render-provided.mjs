@@ -12,7 +12,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { ffmpegTools } from './src/audio.mjs';
 import { prepareProvided } from './src/provided.mjs';
-import { captionsFor, judge, readScenes, render } from './src/video.mjs';
+import { captionsFor, judge, readScenes, render, stepsDriftFor } from './src/video.mjs';
 
 const here = import.meta.dirname;
 const root = path.resolve(here, '..', '..');
@@ -61,6 +61,8 @@ try {
     scenes,
     narrated: true,
     voice,
+    pauses: await ffmpegTools.pauses(file),
+    stepDrift: stepsDriftFor(scenes, narration),
   });
   console.log(`provided.${slug} quality=${JSON.stringify(verdict.numbers)}`);
   console.log(
