@@ -274,9 +274,21 @@ begin
     left join public.lessons l on l.section_id = s.id and l.status = 'published'
     where s.published
   ),
+  shelf as (
+    select lv.subject_id, lv.subject_title, lv.subject_position,
+      lv.section_id, lv.section_title, lv.section_position,
+      count(distinct lv.lesson_id) as lessons_live
+    from live lv
+    group by lv.subject_id, lv.subject_title, lv.subject_position,
+      lv.section_id, lv.section_title, lv.section_position
+  ),
   progress as (
-    select lp.kid_id, lp.lesson_id, lp.completed_at
-    from public.lesson_progress lp join kids on kids.id = lp.kid_id
+    select lv.section_id, count(distinct lp.kid_id) as kids_started,
+      count(lp.completed_at) as lessons_completed
+    from live lv
+    join public.lesson_progress lp on lp.lesson_id = lv.lesson_id
+    join kids on kids.id = lp.kid_id
+    group by lv.section_id
   ),
   best as (
     select a.kid_id, s.lesson_id, max(100.0 * a.score / a.max_score) as pct
@@ -286,24 +298,26 @@ begin
     where s.kind = 'exam' and s.lesson_id is not null and a.status = 'submitted'
       and a.score is not null and a.max_score > 0
     group by a.kid_id, s.lesson_id
+  ),
+  exams as (
+    select lv.section_id, round(avg(b.pct), 1) as avg_exam_pct
+    from live lv
+    join best b on b.lesson_id = lv.lesson_id
+    group by lv.section_id
   )
   select
-    live.subject_id,
-    live.subject_title,
-    live.section_id,
-    live.section_title,
-    count(distinct live.lesson_id),
-    (select count(distinct p.kid_id) from progress p
-      where p.lesson_id in (select l2.lesson_id from live l2 where l2.section_id = live.section_id)),
-    (select count(*) from progress p
-      where p.completed_at is not null
-        and p.lesson_id in (select l2.lesson_id from live l2 where l2.section_id = live.section_id)),
-    (select round(avg(b.pct), 1) from best b
-      where b.lesson_id in (select l2.lesson_id from live l2 where l2.section_id = live.section_id))
-  from live
-  group by live.subject_id, live.subject_title, live.subject_position,
-    live.section_id, live.section_title, live.section_position
-  order by live.subject_position, live.subject_title, live.section_position, live.section_title;
+    sh.subject_id,
+    sh.subject_title,
+    sh.section_id,
+    sh.section_title,
+    sh.lessons_live,
+    coalesce(p.kids_started, 0),
+    coalesce(p.lessons_completed, 0),
+    e.avg_exam_pct
+  from shelf sh
+  left join progress p on p.section_id = sh.section_id
+  left join exams e on e.section_id = sh.section_id
+  order by sh.subject_position, sh.subject_title, sh.section_position, sh.section_title;
 end;
 $$;
 
@@ -1347,6 +1361,34 @@ $$;
 
 
 ALTER FUNCTION "public"."class_lesson_progress"("p_class" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."class_progress_by_kid"("p_class" "uuid") RETURNS TABLE("kid_id" "uuid", "lessons" "jsonb")
+    LANGUAGE "plpgsql" STABLE
+    SET "search_path" TO ''
+    AS $$
+#variable_conflict use_column
+begin
+  if p_class is null or not (public.strong_session() and (public.teaches_class(p_class) or public.is_admin())) then
+    raise exception 'not allowed to read this class' using errcode = '42501';
+  end if;
+  return query
+    select cm.kid_id, v.lessons
+    from public.classes c
+    join public.class_members cm on cm.class_id = c.id
+    cross join lateral (
+      select jsonb_agg(to_jsonb(lp)
+        order by lp.section_position, lp.lesson_position, lp.lesson_title, lp.lesson_id) as lessons
+      from public.v_lesson_progress lp
+      where lp.kid_id = cm.kid_id and lp.subject_id = c.subject_id
+    ) v
+    where c.id = p_class and v.lessons is not null
+    order by cm.kid_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."class_progress_by_kid"("p_class" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."clear_password_lock"() RETURNS "trigger"
@@ -3679,7 +3721,7 @@ ALTER FUNCTION "public"."storage_cleanup_done"("p_buckets" "text"[], "p_paths" "
 CREATE OR REPLACE FUNCTION "public"."storage_path_in_use"("p_bucket" "text", "p_path" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
-    AS $$
+    AS $_$
   select case p_bucket
     when 'attachments' then exists (select 1 from public.attachments a where a.storage_path = p_path)
     when 'question-images' then exists (select 1 from public.questions q where q.image_path = p_path)
@@ -3688,11 +3730,14 @@ CREATE OR REPLACE FUNCTION "public"."storage_path_in_use"("p_bucket" "text", "p_
       where v.text_tracks @> jsonb_build_array(jsonb_build_object('storage_path', p_path)))
     when 'lesson-images' then exists (
       select 1 from public.lessons l
-      where l.id::text = split_part(p_path, '/', 1)
+      where l.id = case
+          when split_part(p_path, '/', 1) ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+          then split_part(p_path, '/', 1)::uuid
+        end
         and position(('lesson-image:' || split_part(p_path, '/', 2)) in coalesce(l.notes_md, '')) > 0)
     else true
   end
-$$;
+$_$;
 
 
 ALTER FUNCTION "public"."storage_path_in_use"("p_bucket" "text", "p_path" "text") OWNER TO "postgres";
@@ -5075,6 +5120,10 @@ CREATE INDEX "questions_created_at_idx" ON "public"."questions" USING "btree" ("
 
 
 
+CREATE INDEX "questions_image_path_idx" ON "public"."questions" USING "btree" ("image_path") WHERE ("image_path" IS NOT NULL);
+
+
+
 CREATE INDEX "questions_tags_idx" ON "public"."questions" USING "gin" ("tags");
 
 
@@ -6372,6 +6421,12 @@ GRANT SELECT ON TABLE "public"."v_lesson_progress" TO "authenticated";
 REVOKE ALL ON FUNCTION "public"."class_lesson_progress"("p_class" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."class_lesson_progress"("p_class" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."class_lesson_progress"("p_class" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."class_progress_by_kid"("p_class" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."class_progress_by_kid"("p_class" "uuid") TO "service_role";
+GRANT ALL ON FUNCTION "public"."class_progress_by_kid"("p_class" "uuid") TO "authenticated";
 
 
 
