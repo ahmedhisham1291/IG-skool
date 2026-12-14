@@ -53,11 +53,12 @@ export function weakestBreak(silences, length, scenes, offset) {
   chars.slice(0, -1).forEach((c, i) => {
     done += c;
     const guess = start + ((end - start) * done) / total;
-    const near = silences.filter((x) => x !== lead && x !== tail && Math.abs(x.start - guess) < window);
+    const near = silences.filter(
+      (x) => x !== lead && x !== tail && Math.abs(x.start - guess) < window,
+    );
     const best = near.reduce((a, x) => (!a || x.end - x.start > a.end - a.start ? x : a), null);
     const len = best ? best.end - best.start : 0;
-    if (!weakest || len < weakest.len)
-      weakest = { scene: i + 1, len, guess, at: best?.start };
+    if (!weakest || len < weakest.len) weakest = { scene: i + 1, len, guess, at: best?.start };
   });
   const found =
     weakest.at === undefined
