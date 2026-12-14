@@ -1,7 +1,6 @@
 import { AppError, type PlaybackTokenResponse } from '@ig-skool/shared';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, render, screen } from '@testing-library/react-native';
-import { useVideoPlayer } from 'expo-video';
 import { LessonVideo } from '../components/LessonVideo';
 import { TOKEN_REFRESH_MARGIN_MS } from '../model/playback';
 import { sampleLesson } from '../model/samples';
@@ -17,7 +16,7 @@ let mockFocused = true;
 jest.mock('expo-router', () => ({ useIsFocused: () => mockFocused }));
 
 // The still player of jest.setup.ts: one object shared by every render.
-const player = useVideoPlayer(null);
+const player = jest.requireMock<typeof import('expo-video')>('expo-video').useVideoPlayer(null);
 
 function token(): PlaybackTokenResponse {
   return {

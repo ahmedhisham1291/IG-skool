@@ -1,7 +1,9 @@
 // The lesson player on expo-video: the signed stream from playback-token, resume from the saved
 // position, tokens renewed before they expire, the progress heartbeat, speed, captions, and a
-// full screen of our own so the username stays over the video. Picture-in-picture is off.
+// full screen of our own so the username stays over the video. Picture-in-picture is off. The
+// player pauses when the lesson screen loses focus or the video gives way to an error.
 import { isAppError } from '@ig-skool/shared';
+import { useIsFocused } from 'expo-router';
 import { useVideoPlayer, VideoView, type SubtitleTrack, type VideoPlayer } from 'expo-video';
 import { Clock, Lock, VideoOff } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -9,6 +11,7 @@ import { StyleSheet } from 'react-native';
 import { strings } from '@/strings';
 import { formatClock } from '@/lib/format';
 import { useHeartbeat } from '../hooks/useHeartbeat';
+import { usePauseWhenHidden } from '../hooks/usePauseWhenHidden';
 import { usePlayback } from '../hooks/usePlayback';
 import { nextCaption, nextSpeed, planSource, speedLabel, type SourcePlan } from '../model/playback';
 import { FullScreenVideo } from './FullScreenVideo';
@@ -106,7 +109,9 @@ export function LessonVideo(props: LessonVideoProps) {
   const captions = useTracks(player);
   const [speed, setSpeed] = useState(1);
   const [full, setFull] = useState(false);
-  useHeartbeat(player, { lessonId, durationS, enabled: hasSource });
+  const flush = useHeartbeat(player, { lessonId, durationS, enabled: hasSource });
+  const focused = useIsFocused();
+  usePauseWhenHidden(player, !focused || playback.isError, flush);
 
   if (locked) return <Framed message={<VideoMessage icon={Lock} message={words.locked} />} />;
   if (!ready) return <Framed message={<VideoMessage icon={Clock} message={words.noVideo} />} />;

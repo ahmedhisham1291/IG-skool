@@ -1,9 +1,10 @@
 // The save-progress heartbeat: every 30 seconds while the video plays, and on pause, at the end,
-// when the app goes to the background and when the lesson screen closes. Failed saves are not
-// retried on their own: the next save carries every part watched since the lesson opened.
+// when the app goes to the background, when the lesson screen loses focus and when it closes.
+// Failed saves are not retried on their own: a body counts as sent only once the server took it,
+// so the next flush sends every part watched since the lesson opened again.
 import { toAppError, type SaveProgressRequest, type SaveProgressResponse } from '@ig-skool/shared';
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
 import { useCurrentUserId } from '@/features/auth';
 import { logger } from '@/lib/logger';
@@ -63,11 +64,17 @@ function useApplySaved(lessonId: string) {
   };
 }
 
-export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions) {
+/** Saves now, if anything changed; does nothing while the heartbeat is off. */
+export type Flush = () => void;
+
+export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions): Flush {
   const { lessonId, durationS, enabled, save = saveProgress } = options;
   const apply = useApplySaved(lessonId);
   const watch = useRef<WatchState>(startWatch());
-  const lastSent = useRef<SaveProgressRequest | null>(null);
+  // The last body the server took, and the one on its way (not sent again while it travels).
+  const lastSaved = useRef<SaveProgressRequest | null>(null);
+  const inFlight = useRef<SaveProgressRequest | null>(null);
+  const flushNow = useRef<Flush | null>(null);
   const latest = useRef({ apply, save, durationS });
   useEffect(() => {
     latest.current = { apply, save, durationS };
@@ -82,16 +89,24 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
         player.currentTime,
         latest.current.durationS,
       );
-      if (!changedSince(lastSent.current, body)) return;
-      lastSent.current = body;
+      if (!changedSince(lastSaved.current, body)) return;
+      if (inFlight.current && !changedSince(inFlight.current, body)) return;
+      inFlight.current = body;
       latest.current
         .save(body)
-        .then((answer) => latest.current.apply(answer))
+        .then((answer) => {
+          lastSaved.current = body;
+          latest.current.apply(answer);
+        })
         .catch((error: unknown) => {
           const reason = toAppError(error).code;
           if (reason !== 'network') logger.error('progress save failed', { reason });
+        })
+        .finally(() => {
+          if (inFlight.current === body) inFlight.current = null;
         });
     };
+    flushNow.current = flush;
 
     let timer: ReturnType<typeof setInterval> | null = null;
     const stopTimer = () => {
@@ -123,7 +138,10 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
     return () => {
       stopTimer();
       subs.forEach((s) => s.remove());
+      flushNow.current = null;
       flush();
     };
   }, [enabled, lessonId, player]);
+
+  return useCallback(() => flushNow.current?.(), []);
 }

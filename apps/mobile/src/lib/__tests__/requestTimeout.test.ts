@@ -1,5 +1,6 @@
 import { AppError } from '@ig-skool/shared';
 import { z } from 'zod';
+import { limitFor, REQUEST_TIMEOUT_MS, UPLOAD_TIMEOUT_MS } from '../timedFetch';
 
 // A Supabase project that takes every request and never answers, like a dead connection.
 jest.mock('../env', () => ({
@@ -83,5 +84,14 @@ describe('requests that never answer', () => {
     expect(outcome.settled).toBe(true);
     expect(outcome.error).toBeInstanceOf(AppError);
     expect((outcome.error as AppError).code).toBe('network');
+  });
+});
+
+describe('the time limit of a request', () => {
+  it('is longer for an upload to Storage', () => {
+    const upload = 'https://project.example/storage/v1/object/upload/sign/files/a.pdf?token=x';
+    expect(limitFor(upload, { method: 'PUT' })).toBe(UPLOAD_TIMEOUT_MS);
+    expect(limitFor(upload)).toBe(REQUEST_TIMEOUT_MS);
+    expect(limitFor('https://project.example/rest/v1/subjects')).toBe(REQUEST_TIMEOUT_MS);
   });
 });

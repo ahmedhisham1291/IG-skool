@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { Plus, Users } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useCurrentName } from '@/features/auth';
+import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { Button, EmptyState, ErrorState, Screen, Skeleton, SkeletonGroup, space } from '@/ui';
@@ -103,6 +104,7 @@ export function FamilyHomeView(props: FamilyHomeViewProps) {
 
 export function FamilyHomeScreen() {
   const router = useRouter();
+  useRefreshOnFocus();
   const name = useCurrentName();
   const kids = useKids();
   return (

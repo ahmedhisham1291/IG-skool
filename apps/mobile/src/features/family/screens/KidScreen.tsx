@@ -11,6 +11,7 @@ import { useState, type ReactNode } from 'react';
 import { useFeature } from '@/lib/featureSwitches';
 import { StyleSheet, View } from 'react-native';
 import { userMessage } from '@/lib/errors';
+import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { Screen, Segmented, Slot, hasSlot, space, toast } from '@/ui';
@@ -145,6 +146,7 @@ function KidDeviceSection({ kidId, name }: { kidId: string; name: string }) {
 
 export function KidScreen({ kidId }: { kidId: string }) {
   const router = useRouter();
+  useRefreshOnFocus();
   const back = useBack(familyRoutes.home);
   const query = useKid(kidId);
   const [tab, setTab] = useState<KidTab>('progress');
