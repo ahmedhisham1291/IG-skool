@@ -53,6 +53,9 @@ export const colors = {
   linkOnInk: palette.sky,
   successOnInk: palette.successOnInk,
   dangerOnInk: palette.dangerOnInk,
+  /** Behind a control drawn over a video, which may be light or dark: ink at 64%, so a white
+   * icon on it keeps 4.8:1 even over a white picture. */
+  controlOnVideo: 'rgba(15,37,66,0.64)',
   /** Behind a sheet. */
   scrim: 'rgba(10,26,48,0.40)',
   /** Skeleton blocks: the line colour, lighter. */
