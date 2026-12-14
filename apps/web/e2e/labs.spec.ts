@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(4);
+  expect(LAB_SLUGS).toHaveLength(5);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -248,6 +248,40 @@ test('indices lab: powers, laws, zero index and practice', async ({ page }) => {
   for (let i = 0; i < 5; i += 1) await page.getByRole('button', { name: 'Decrease Index' }).click();
   await page.click('#check');
   await expect(page.locator('#feedback')).toHaveText('Correct: 4 + 3 = 7.');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('circle area lab: measure, slices, parts and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-8-3-area-of-a-circle');
+  for (let i = 0; i < 10; i += 1) await page.getByRole('button', { name: 'Radius larger' }).click();
+  await expect(page.locator('#radius-out')).toHaveText('5.0 cm');
+  await expect(page.locator('#metrics')).toContainText('78.54 cm²');
+  await expect(page.locator('#metrics')).toContainText('31.42 cm');
+
+  await page.getByRole('tab', { name: /Slices/ }).click();
+  await touchDrag(page, '#slices', 0.2, 0.99);
+  await expect(page.locator('#slices-out')).toHaveText('32');
+  await page.click('#rearrange');
+  await expect(page.locator('#stage')).toContainText('width ≈ πr = 15.71 cm');
+  await expect(page.locator('#rearrange')).toHaveText('Put the circle back');
+
+  await page.getByRole('tab', { name: /Parts/ }).click();
+  await expect(page.locator('#metrics')).toContainText('Perimeter25.71 cm');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.click('#next');
+  await page.fill('#answer', '18.8');
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'That is the circumference, 2πr. The area is πr².',
+  );
+  await page.fill('#answer', '28.3');
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'Correct: π × 3² = 9π = 28.27…, which is 28.3 cm².',
+  );
+  await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });

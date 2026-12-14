@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-labelledby="t">
+  <title id="t">Left: a semicircle of diameter 12 cm; its perimeter is the curved arc plus the straight diameter. Right: a quarter circle of radius 8 cm; its perimeter is the curved arc plus two straight radii.</title>
+  <rect width="480" height="300" fill="#FFFFFF"/>
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <path d="M 30 190 A 90 90 0 0 1 210 190" fill="#E8F1FA" stroke="#8A6A24" stroke-width="3"/>
+    <line x1="30" y1="190" x2="210" y2="190" stroke="#1C6FB7" stroke-width="3"/>
+    <text x="120" y="216" font-size="16" fill="#1C6FB7">diameter 12 cm</text>
+    <text x="120" y="88" font-size="16" fill="#8A6A24">arc</text>
+    <text x="120" y="256" font-size="16" fill="#0F2542">perimeter = arc + diameter</text>
+    <path d="M 290 230 L 290 90 A 140 140 0 0 1 430 230 Z" fill="#E8F1FA" stroke="none"/>
+    <path d="M 290 90 A 140 140 0 0 1 430 230" fill="none" stroke="#8A6A24" stroke-width="3"/>
+    <line x1="290" y1="90" x2="290" y2="230" stroke="#1C6FB7" stroke-width="3"/>
+    <line x1="290" y1="230" x2="430" y2="230" stroke="#1C6FB7" stroke-width="3"/>
+    <path d="M 290 216 h14 v14" fill="none" stroke="#51607A" stroke-width="1.5"/>
+    <text x="276" y="164" font-size="16" fill="#1C6FB7" text-anchor="end">8 cm</text>
+    <text x="360" y="252" font-size="16" fill="#1C6FB7">8 cm</text>
+    <text x="400" y="120" font-size="16" fill="#8A6A24">arc</text>
+    <text x="360" y="284" font-size="16" fill="#0F2542">perimeter = arc + 2 radii</text>
+  </g>
+</svg>
