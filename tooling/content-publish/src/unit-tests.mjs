@@ -1,6 +1,7 @@
 // End-of-unit tests (W66c, docs/adr/0067): `content/year-<n>/<unit>/unit-test.json` becomes one
 // exam of the unit's section. It runs after the unit's lessons (its lesson questions must be
 // imported first) and is published by the server once every lesson of the unit is published.
+// A test staff hid stays hidden until its file changes (adr 0074): the server answers kept_hidden.
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -104,9 +105,11 @@ export async function runUnitTests(lessons, deps, options, report) {
       entry.steps.push(
         done.published
           ? 'test=published'
-          : options.publish
-            ? `test=draft(lessons_waiting_${done.lessons_waiting})`
-            : 'test=draft',
+          : done.kept_hidden
+            ? 'test=kept_hidden'
+            : options.publish
+              ? `test=draft(lessons_waiting_${done.lessons_waiting})`
+              : 'test=draft',
       );
     } catch (e) {
       entry.failed = `unit_test: ${String(e?.message ?? e).slice(0, 300)}`;

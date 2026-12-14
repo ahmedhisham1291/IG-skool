@@ -168,6 +168,7 @@ async function setPublished(
   if (body.kind === 'publish' && !row.pack_hash)
     throw new AppError('conflict', 'The import of this lesson has not finished.');
   const outcome = await deps.content.setPublished(row.lesson_id, body.kind === 'publish');
+  const unitHidden = outcome === 'published' && (await deps.content.unitHidden(row.lesson_id));
   await deps.store.audit({
     actor_id: null,
     action: AUDIT_ACTION[outcome],
@@ -180,6 +181,7 @@ async function setPublished(
     lesson_id: row.lesson_id,
     status: outcome === 'published' ? 'published' : 'draft',
     outcome,
+    unit_hidden: unitHidden,
   };
 }
 

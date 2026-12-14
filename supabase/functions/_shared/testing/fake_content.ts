@@ -28,6 +28,8 @@ export class FakeContentStore implements ContentStore {
   rows = new Map<string, SourceRow>();
   lessons = new Map<string, FakeLesson>();
   subjects = new Map<string, { id: string; year: number; title?: string; position?: number }>();
+  /** Section ids staff hid after they had been live (sections.ever_published, adr 0074). */
+  hiddenSections = new Set<string>();
   sections = new Map<string, string>();
   pictures = new Map<string, Set<string>>();
   captions = new Map<string, string>();
@@ -164,7 +166,10 @@ export class FakeContentStore implements ContentStore {
   narrationUploadUrl(path: string) {
     return Promise.resolve(`https://storage.example.com/upload/${path}`);
   }
-  /** Like publish_content_lesson: a hidden lesson whose hashes are the published ones stays hidden. */
+  /**
+   * Like publish_content_lesson: a hidden lesson whose hashes are the published ones stays hidden,
+   * and a section in hiddenSections (staff hid it after it was live) is left hidden.
+   */
   setPublished(lessonId: string, published: boolean): Promise<PublishOutcome> {
     const lesson = this.lessons.get(lessonId)!;
     if (!published) {
@@ -176,11 +181,14 @@ export class FakeContentStore implements ContentStore {
     if (lesson.status === 'draft' && publishedIsCurrent(row)) return Promise.resolve('kept_hidden');
     if (lesson.status === 'draft') {
       lesson.status = 'published';
-      lesson.published = { lesson: true, parents: true };
+      lesson.published = { lesson: true, parents: !this.hiddenSections.has(lesson.sectionId) };
     }
     row.published_pack_hash = row.pack_hash;
     row.published_video_hash = row.video_hash;
     return Promise.resolve('published');
+  }
+  unitHidden(lessonId: string) {
+    return Promise.resolve(this.hiddenSections.has(this.lessons.get(lessonId)!.sectionId));
   }
   /** Deletes a lesson as an admin would in the panel: its source row goes with it. */
   deleteLesson(lessonId: string) {

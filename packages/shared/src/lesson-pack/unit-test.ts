@@ -1,8 +1,9 @@
 // An end-of-unit test (W66c, docs/adr/0067): `content/year-<n>/<unit>/unit-test.json`, one exam
 // of the unit's section. Its items are questions of the unit's lesson packs, named by lesson
-// folder and ref, or its own questions written like a pack's. A lesson question in the lesson's
-// quiz or exam is refused unless the item says `"reuse": true`: the kid has seen it (the quiz shows
-// its solution), so by default only the spare questions of a pack are used.
+// folder and ref, or its own questions written like a pack's. By default only the spare questions
+// of a pack are used: the kid has seen the others. A question of the lesson's quiz is always
+// refused (the database never puts a quiz question in an exam); one of the lesson's exam needs
+// `"reuse": true`, and its publish fails once a kid has finished that exam (adr 0074).
 import { z } from 'zod';
 import type { LessonPack } from './pack.ts';
 import {
@@ -31,7 +32,10 @@ export const unitTestLessonItemSchema = z.strictObject({
   lesson: folder,
   ref: refSchema,
   marks,
-  /** Allows a question that is in the lesson's quiz or exam. */
+  /**
+   * Allows a question of the lesson's exam. The publish is refused once a kid has finished that
+   * exam (its answers may have been shown); never allows a quiz question.
+   */
   reuse: z.literal(true).optional(),
 });
 /** A question of the unit test's own `questions`, by ref. */
@@ -126,8 +130,9 @@ export function isLessonItem(
 
 /**
  * The problems of a unit test against the unit's lesson packs (by lesson folder): a folder that
- * is not a lesson of the unit, a ref that is not in the pack, or a question of the lesson's quiz
- * or exam without `"reuse": true`.
+ * is not a lesson of the unit, a ref that is not in the pack, a question of the lesson's quiz
+ * (the database refuses a quiz question in an exam, so `reuse` cannot help) or a question of the
+ * lesson's exam without `"reuse": true`.
  */
 export function checkUnitTestRefs(
   test: UnitTest,
@@ -141,11 +146,16 @@ export function checkUnitTestRefs(
     if (!pack) return problems.push(`${at}: no lesson folder ${item.lesson} in this unit`);
     if (!pack.questions.some((q) => q.ref === item.ref))
       return problems.push(`${at}: no question with this ref in the pack`);
-    const seenBy = (['quiz', 'exam'] as const).filter((kind) =>
-      pack[kind]?.questions.some((q) => q.ref === item.ref),
-    );
-    if (seenBy.length > 0 && !item.reuse)
-      problems.push(`${at}: in the lesson's ${seenBy.join(' and ')}; add "reuse": true to use it`);
+    const inLesson = (kind: 'quiz' | 'exam') =>
+      pack[kind]?.questions.some((q) => q.ref === item.ref) ?? false;
+    if (inLesson('quiz'))
+      problems.push(
+        `${at}: in the lesson's quiz, and a quiz question can never be in a unit test (an exam); use a spare or an own question`,
+      );
+    else if (inLesson('exam') && !item.reuse)
+      problems.push(
+        `${at}: in the lesson's exam; add "reuse": true to use it (publishing fails once a kid has finished that exam)`,
+      );
     return undefined;
   });
   return problems;

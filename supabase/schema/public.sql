@@ -1248,11 +1248,16 @@ CREATE TABLE IF NOT EXISTS "public"."sections" (
     "published" boolean DEFAULT false NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "ever_published" boolean DEFAULT false NOT NULL,
     CONSTRAINT "sections_title_check" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 120)))
 );
 
 
 ALTER TABLE "public"."sections" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."sections"."ever_published" IS 'True once the section has been published. The publishing pipeline publishes only a section that never was (adr 0074).';
+
 
 
 CREATE TABLE IF NOT EXISTS "public"."subjects" (
@@ -1264,6 +1269,7 @@ CREATE TABLE IF NOT EXISTS "public"."subjects" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "school_year" smallint DEFAULT 7 NOT NULL,
+    "ever_published" boolean DEFAULT false NOT NULL,
     CONSTRAINT "subjects_school_year_range" CHECK ((("school_year" >= 7) AND ("school_year" <= 12))),
     CONSTRAINT "subjects_slug_check" CHECK (("slug" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::"text")),
     CONSTRAINT "subjects_title_check" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 120)))
@@ -1271,6 +1277,10 @@ CREATE TABLE IF NOT EXISTS "public"."subjects" (
 
 
 ALTER TABLE "public"."subjects" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."subjects"."ever_published" IS 'True once the subject has been published. The publishing pipeline publishes only a subject that never was (adr 0074).';
+
 
 
 CREATE OR REPLACE VIEW "public"."v_lesson_progress" WITH ("security_invoker"='true') AS
@@ -2707,9 +2717,11 @@ begin
     update public.assessments a set published = true
     where a.lesson_id = p_lesson_id and not a.published
       and exists (select 1 from public.assessment_questions aq where aq.assessment_id = a.id);
-    update public.sections set published = true where id = v_section
-    returning subject_id into v_subject;
-    update public.subjects set published = true where id = v_subject;
+    select s.subject_id into v_subject from public.sections s where s.id = v_section;
+    update public.sections set published = true
+    where id = v_section and not published and not ever_published;
+    update public.subjects set published = true
+    where id = v_subject and not published and not ever_published;
   end if;
 
   update public.content_sources set
@@ -2730,18 +2742,28 @@ CREATE OR REPLACE FUNCTION "public"."publish_unit_test"("p_assessment_id" "uuid"
     AS $$
 declare
   v_section uuid;
+  v_published boolean;
+  v_known public.content_unit_tests;
   v_waiting integer;
 begin
-  select a.section_id into v_section from public.assessments a
+  select a.section_id, a.published into v_section, v_published from public.assessments a
   where a.id = p_assessment_id and a.kind = 'exam' and a.lesson_id is null;
   if v_section is null then
     raise exception 'not a unit test' using errcode = 'P0002';
   end if;
+  select u.* into v_known from public.content_unit_tests u
+  where u.assessment_id = p_assessment_id for update;
   select count(*) filter (where l.status <> 'published') + case when count(*) = 0 then 1 else 0 end
   into v_waiting
   from public.lessons l where l.section_id = v_section;
   if v_waiting = 0 then
+    if not v_published and v_known.published_test_hash is not null
+      and v_known.published_test_hash = v_known.test_hash then
+      return 0;
+    end if;
     update public.assessments set published = true where id = p_assessment_id and not published;
+    update public.content_unit_tests set published_test_hash = test_hash
+    where assessment_id = p_assessment_id and test_hash is not null;
   end if;
   return v_waiting;
 end;
@@ -2991,6 +3013,32 @@ $$;
 
 
 ALTER FUNCTION "public"."release_rate_limit"("p_key" "text", "p_window_s" integer) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."remember_hidden_content"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if tg_table_name = 'lessons' then
+    update public.content_sources s set
+      published_pack_hash = s.pack_hash,
+      published_video_hash = s.video_hash
+    where s.lesson_id = new.id and s.pack_hash is not null;
+  else
+    update public.content_unit_tests u set published_test_hash = u.test_hash
+    where u.assessment_id = new.id and u.test_hash is not null;
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."remember_hidden_content"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."remember_hidden_content"() IS 'A lesson set back to draft or a unit test unpublished: its current content is recorded as the published one, so publishing runs keep it hidden until it changes (adr 0074).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."remove_second_step"("p_user" "uuid", "p_method" "text") RETURNS boolean
@@ -3435,7 +3483,7 @@ begin
           where aa.attempt_id = p_attempt and aa.question_id = aq.question_id
         )
       );
-    select coalesce(sum(aa.marks_awarded), 0) into v_score
+    select coalesce(sum(case when aa.marks_awarded > 0 then aq.marks else 0 end), 0) into v_score
     from public.attempt_answers aa
     join public.assessment_questions aq
       on aq.assessment_id = r.assessment_id and aq.question_id = aa.question_id
@@ -3581,6 +3629,24 @@ $$;
 
 
 ALTER FUNCTION "public"."set_consent_hash"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."set_ever_published"() RETURNS "trigger"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  if tg_op = 'UPDATE' then
+    new.ever_published := new.published or old.ever_published;
+  else
+    new.ever_published := new.published;
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_ever_published"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."set_exam_defaults"() RETURNS "trigger"
@@ -4332,7 +4398,9 @@ CREATE TABLE IF NOT EXISTS "public"."content_unit_tests" (
     "test_hash" "text",
     "question_refs" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "published_test_hash" "text",
     CONSTRAINT "content_unit_tests_key_format" CHECK ((("char_length"("unit_key") <= 200) AND ("unit_key" ~ '^year-(7|8|9|10|11|12)/[a-z0-9]+(-[a-z0-9]+)*$'::"text"))),
+    CONSTRAINT "content_unit_tests_published_test_hash_check" CHECK (("published_test_hash" ~ '^[0-9a-f]{64}$'::"text")),
     CONSTRAINT "content_unit_tests_question_refs_check" CHECK (("jsonb_typeof"("question_refs") = 'object'::"text")),
     CONSTRAINT "content_unit_tests_test_hash_check" CHECK (("test_hash" ~ '^[0-9a-f]{64}$'::"text"))
 );
@@ -4342,6 +4410,10 @@ ALTER TABLE "public"."content_unit_tests" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."content_unit_tests" IS 'Which content/ unit folder made which unit test (a section exam), with the hash of the unit-test.json last imported and its own questions by ref (W66c). Written only by content-publish.';
+
+
+
+COMMENT ON COLUMN "public"."content_unit_tests"."published_test_hash" IS 'test_hash when the unit test was last live (recorded when it is published or hidden). An unpublished test with this hash stays hidden.';
 
 
 
@@ -5196,6 +5268,10 @@ CREATE OR REPLACE TRIGGER "assessments_kind_apart" BEFORE UPDATE OF "kind" ON "p
 
 
 
+CREATE OR REPLACE TRIGGER "assessments_remember_hidden" AFTER UPDATE OF "published" ON "public"."assessments" FOR EACH ROW WHEN (("old"."published" AND (NOT "new"."published") AND ("new"."lesson_id" IS NULL))) EXECUTE FUNCTION "public"."remember_hidden_content"();
+
+
+
 CREATE OR REPLACE TRIGGER "assessments_updated_at" BEFORE UPDATE ON "public"."assessments" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -5280,6 +5356,10 @@ CREATE OR REPLACE TRIGGER "lessons_queue_images" AFTER DELETE ON "public"."lesso
 
 
 
+CREATE OR REPLACE TRIGGER "lessons_remember_hidden" AFTER UPDATE OF "status" ON "public"."lessons" FOR EACH ROW WHEN ((("old"."status" = 'published'::"public"."lesson_status") AND ("new"."status" = 'draft'::"public"."lesson_status"))) EXECUTE FUNCTION "public"."remember_hidden_content"();
+
+
+
 CREATE OR REPLACE TRIGGER "lessons_updated_at" BEFORE UPDATE ON "public"."lessons" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -5328,11 +5408,19 @@ CREATE OR REPLACE TRIGGER "sections_audit" AFTER INSERT OR DELETE OR UPDATE ON "
 
 
 
+CREATE OR REPLACE TRIGGER "sections_ever_published" BEFORE INSERT OR UPDATE ON "public"."sections" FOR EACH ROW EXECUTE FUNCTION "public"."set_ever_published"();
+
+
+
 CREATE OR REPLACE TRIGGER "sections_updated_at" BEFORE UPDATE ON "public"."sections" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
 CREATE OR REPLACE TRIGGER "subjects_audit" AFTER INSERT OR DELETE OR UPDATE ON "public"."subjects" FOR EACH ROW EXECUTE FUNCTION "public"."audit_content_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "subjects_ever_published" BEFORE INSERT OR UPDATE ON "public"."subjects" FOR EACH ROW EXECUTE FUNCTION "public"."set_ever_published"();
 
 
 
@@ -6780,6 +6868,11 @@ GRANT ALL ON FUNCTION "public"."release_rate_limit"("p_key" "text", "p_window_s"
 
 
 
+REVOKE ALL ON FUNCTION "public"."remember_hidden_content"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."remember_hidden_content"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."remove_second_step"("p_user" "uuid", "p_method" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."remove_second_step"("p_user" "uuid", "p_method" "text") TO "service_role";
 
@@ -6869,6 +6962,11 @@ GRANT ALL ON FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "
 
 REVOKE ALL ON FUNCTION "public"."set_consent_hash"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_consent_hash"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_ever_published"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_ever_published"() TO "service_role";
 
 
 

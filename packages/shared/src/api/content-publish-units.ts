@@ -61,5 +61,10 @@ export const unitTestResponses = [
     published: z.boolean(),
     /** Lessons of the unit not published yet; the test waits for them. */
     lessons_waiting: z.number().int().min(0),
+    /**
+     * True when staff hid the test and its file is the one last live: it stays hidden until the
+     * file changes (adr 0074). Absent from a function deployed before that.
+     */
+    kept_hidden: z.boolean().default(false),
   }),
 ] as const;

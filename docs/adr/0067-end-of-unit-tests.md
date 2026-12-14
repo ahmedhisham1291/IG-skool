@@ -24,6 +24,9 @@ The schema, `checkUnitTestRefs` and the key check are in packages/shared.
 reveals it once finished, so a seen question measures memory rather than skill. With `reuse`,
 the existing rule for questions shared by exams (W35) keeps a reused exam question's key hidden
 in the unit test's review while the lesson exam is not finished for the kid.
+Corrected by docs/adr/0074: `reuse` cannot work for a quiz question (the database keeps a question
+in quizzes or in exams, never both), so the check refuses it; for an exam question the database
+refuses the publish once any kid has finished that lesson exam.
 
 **Defaults.** Left out, the time limit and attempts are the admin's exam defaults (30 minutes and
 2 attempts), like a lesson exam. A unit test is usually longer: authors set `time_limit_s`.

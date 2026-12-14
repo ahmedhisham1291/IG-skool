@@ -851,6 +851,7 @@ export type Database = {
       content_unit_tests: {
         Row: {
           assessment_id: string;
+          published_test_hash: string | null;
           question_refs: NonNullable<Json>;
           test_hash: string | null;
           unit_key: string;
@@ -859,6 +860,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           assessment_id: string;
+          published_test_hash?: string | null;
           question_refs?: NonNullable<Json>;
           test_hash?: string | null;
           unit_key: string;
@@ -866,6 +868,7 @@ export type Database = {
         };
         Update: {
           assessment_id?: string;
+          published_test_hash?: string | null;
           question_refs?: NonNullable<Json>;
           test_hash?: string | null;
           unit_key?: string;
@@ -1943,6 +1946,7 @@ export type Database = {
       sections: {
         Row: {
           created_at: string;
+          ever_published: boolean;
           id: string;
           position: number;
           published: boolean;
@@ -1953,6 +1957,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           created_at?: string;
+          ever_published?: boolean;
           id?: string;
           position?: number;
           published?: boolean;
@@ -1962,6 +1967,7 @@ export type Database = {
         };
         Update: {
           created_at?: string;
+          ever_published?: boolean;
           id?: string;
           position?: number;
           published?: boolean;
@@ -2022,6 +2028,7 @@ export type Database = {
       subjects: {
         Row: {
           created_at: string;
+          ever_published: boolean;
           id: string;
           position: number;
           published: boolean;
@@ -2033,6 +2040,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           created_at?: string;
+          ever_published?: boolean;
           id?: string;
           position?: number;
           published?: boolean;
@@ -2043,6 +2051,7 @@ export type Database = {
         };
         Update: {
           created_at?: string;
+          ever_published?: boolean;
           id?: string;
           position?: number;
           published?: boolean;

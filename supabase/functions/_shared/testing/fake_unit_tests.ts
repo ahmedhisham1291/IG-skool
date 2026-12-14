@@ -12,6 +12,8 @@ export interface FakeUnitTest {
 export class FakeUnitTestStore implements UnitTestStore {
   rows = new Map<string, Omit<UnitTestRow, 'published'>>();
   exams = new Map<string, FakeUnitTest>();
+  /** The test_hash last live, by unit key (content_unit_tests.published_test_hash). */
+  publishedHash = new Map<string, string>();
   /** Lessons not yet published, by section id. */
   waiting = new Map<string, number>();
   #n = 0;
@@ -42,10 +44,16 @@ export class FakeUnitTestStore implements UnitTestStore {
     return Promise.resolve({ assessmentId: id, created: !known });
   }
 
+  /** Like publish_unit_test: a hidden test whose hash is the one last live stays hidden. */
   publishUnitTest(assessmentId: string) {
     const exam = this.exams.get(assessmentId)!;
     const waiting = this.waiting.get(exam.sectionId) ?? 0;
-    if (waiting === 0) exam.published = true;
+    const row = [...this.rows.values()].find((r) => r.assessment_id === assessmentId)!;
+    const keptHidden = !exam.published && this.publishedHash.get(row.unit_key) === row.test_hash;
+    if (waiting === 0 && !keptHidden) {
+      exam.published = true;
+      if (row.test_hash) this.publishedHash.set(row.unit_key, row.test_hash);
+    }
     return Promise.resolve(waiting);
   }
 }

@@ -253,4 +253,16 @@ export class SupabaseContentStore implements ContentStore {
     );
     return 'unpublished';
   }
+
+  async unitHidden(lessonId: string): Promise<boolean> {
+    const res = await this.db
+      .from('lessons')
+      .select('sections(published, subjects(published))')
+      .eq('id', lessonId)
+      .maybeSingle();
+    const row = check(res, 'lessons.select') as unknown as {
+      sections: { published: boolean; subjects: { published: boolean } | null } | null;
+    } | null;
+    return !(row?.sections?.published && row.sections.subjects?.published);
+  }
 }

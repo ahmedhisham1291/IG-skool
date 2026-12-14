@@ -81,6 +81,24 @@ test('a lesson staff set back to draft stays hidden until its pack changes', asy
   assert.equal([...deps.project.rows.values()][0].lesson_status, 'published');
 });
 
+test('a new lesson of a unit staff hid is published inside it; the unit stays hidden', async () => {
+  const { lessons, deps } = await setup();
+  const unit = lessons[0].key.split('/').slice(0, 2).join('/');
+  deps.project.hiddenUnits.add(unit);
+  const report = await run(lessons, deps, { publish: true });
+  assert.equal(report[0].failed, null);
+  assert.deepEqual(steps(report), [
+    'pack=imported',
+    'video=uploaded',
+    'lesson=published_now',
+    'unit=kept_hidden',
+  ]);
+  assert.match(
+    summaryNotes(report).join(' '),
+    new RegExp(`Unit kept hidden: ${lessons[0].key}\\.`),
+  );
+});
+
 test('a live lesson updated by a run and hidden after it stays hidden', async () => {
   const { lessons, deps } = await setup();
   await run(lessons, deps, { publish: true });

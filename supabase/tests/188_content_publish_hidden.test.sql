@@ -45,8 +45,14 @@ create function pg_temp.source() returns public.content_sources language sql as 
 
 -- The quiz has no question left: it must stay unpublished. Section and subject start hidden.
 delete from public.assessment_questions where assessment_id = pg_temp.assessment('quiz');
-update public.sections set published = false where id = tests.uid('section');
-update public.subjects set published = false where id = tests.uid('subject');
+-- They start as ensureSection and ensureSubject make them: never published (adr 0074; a section or
+-- subject that staff hid stays hidden, 199_publishing_keeps_hidden).
+alter table public.sections disable trigger sections_ever_published;
+alter table public.subjects disable trigger subjects_ever_published;
+update public.sections set published = false, ever_published = false where id = tests.uid('section');
+update public.subjects set published = false, ever_published = false where id = tests.uid('subject');
+alter table public.sections enable trigger sections_ever_published;
+alter table public.subjects enable trigger subjects_ever_published;
 insert into public.content_sources (source_key, lesson_id, pack_hash, video_hash)
 values ('year-8/01-integers/1-9-hidden', pg_temp.lesson(), repeat('a', 64), repeat('b', 64));
 

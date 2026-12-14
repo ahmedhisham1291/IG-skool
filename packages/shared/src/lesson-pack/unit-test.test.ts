@@ -99,7 +99,7 @@ describe('checkUnitTestRefs', () => {
     return parsed.test;
   };
 
-  it('refuses a quiz or exam question without reuse, an unknown ref and a folder outside the unit', () => {
+  it('refuses a quiz question, an exam question without reuse, an unknown ref and a folder outside the unit', () => {
     expect(
       checkUnitTestRefs(
         test([
@@ -111,22 +111,30 @@ describe('checkUnitTestRefs', () => {
         packs,
       ),
     ).toEqual([
-      `items[0] 3-1-circumference/c-quiz: in the lesson's quiz; add "reuse": true to use it`,
-      `items[1] 3-2-area-of-a-circle/area-in-pi: in the lesson's exam; add "reuse": true to use it`,
+      `items[0] 3-1-circumference/c-quiz: in the lesson's quiz, and a quiz question can never be in a unit test (an exam); use a spare or an own question`,
+      `items[1] 3-2-area-of-a-circle/area-in-pi: in the lesson's exam; add "reuse": true to use it (publishing fails once a kid has finished that exam)`,
       'items[2] 3-2-area-of-a-circle/gone: no question with this ref in the pack',
       'items[3] 4-1-angles/a: no lesson folder 4-1-angles in this unit',
     ]);
   });
 
-  it('takes a spare question, and a seen one with reuse', () => {
+  it('takes a spare question, and an exam question with reuse', () => {
     expect(
       checkUnitTestRefs(
         test([
           { lesson: '3-1-circumference', ref: 'circumference-spare' },
-          { lesson: '3-1-circumference', ref: 'c-quiz', reuse: true },
+          { lesson: '3-2-area-of-a-circle', ref: 'area-in-pi', reuse: true },
         ]),
         packs,
       ),
     ).toEqual([]);
+  });
+
+  it('refuses a quiz question even with reuse: the database never puts it in an exam', () => {
+    expect(
+      checkUnitTestRefs(test([{ lesson: '3-1-circumference', ref: 'c-quiz', reuse: true }]), packs),
+    ).toEqual([
+      `items[0] 3-1-circumference/c-quiz: in the lesson's quiz, and a quiz question can never be in a unit test (an exam); use a spare or an own question`,
+    ]);
   });
 });
