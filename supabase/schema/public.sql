@@ -2496,6 +2496,55 @@ $$;
 ALTER FUNCTION "public"."prune_second_steps"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."publish_content_lesson"("p_lesson_id" "uuid") RETURNS "text"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_source public.content_sources;
+  v_status public.lesson_status;
+  v_section uuid;
+  v_subject uuid;
+begin
+  select s.* into v_source from public.content_sources s where s.lesson_id = p_lesson_id for update;
+  if not found then
+    raise exception 'content source not found' using errcode = 'P0002';
+  end if;
+  if v_source.pack_hash is null then
+    raise exception 'the import of this lesson has not finished' using errcode = '55000';
+  end if;
+  select l.status, l.section_id into v_status, v_section
+  from public.lessons l where l.id = p_lesson_id for update;
+
+  if v_status = 'draft'
+    and v_source.published_pack_hash is not null
+    and v_source.published_pack_hash = v_source.pack_hash
+    and v_source.published_video_hash is not distinct from v_source.video_hash then
+    return 'kept_hidden';
+  end if;
+
+  if v_status = 'draft' then
+    update public.lessons set status = 'published' where id = p_lesson_id;
+    update public.assessments a set published = true
+    where a.lesson_id = p_lesson_id and not a.published
+      and exists (select 1 from public.assessment_questions aq where aq.assessment_id = a.id);
+    update public.sections set published = true where id = v_section
+    returning subject_id into v_subject;
+    update public.subjects set published = true where id = v_subject;
+  end if;
+
+  update public.content_sources set
+    published_pack_hash = pack_hash,
+    published_video_hash = video_hash
+  where source_key = v_source.source_key;
+  return 'published';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."publish_content_lesson"("p_lesson_id" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."purge_auth_audit"("p_users" "uuid"[]) RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -2655,6 +2704,28 @@ $$;
 
 
 ALTER FUNCTION "public"."record_lesson_progress"("p_kid" "uuid", "p_lesson" "uuid", "p_watched_s" integer, "p_watched_pct" numeric, "p_position_s" integer, "p_completed_at" timestamp with time zone) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."record_published_content_sources"() RETURNS integer
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_count integer;
+begin
+  update public.content_sources s set
+    published_pack_hash = s.pack_hash,
+    published_video_hash = s.video_hash
+  from public.lessons l
+  where l.id = s.lesson_id and l.status = 'published'
+    and s.pack_hash is not null and s.published_pack_hash is null;
+  get diagnostics v_count = row_count;
+  return v_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."record_published_content_sources"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."refuse_consent_text_change"() RETURNS "trigger"
@@ -3920,9 +3991,13 @@ CREATE TABLE IF NOT EXISTS "public"."content_sources" (
     "video_upload_id" "text",
     "captions_hash" "text",
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "published_pack_hash" "text",
+    "published_video_hash" "text",
     CONSTRAINT "content_sources_captions_hash_check" CHECK (("captions_hash" ~ '^[0-9a-f]{64}$'::"text")),
     CONSTRAINT "content_sources_key_format" CHECK ((("char_length"("source_key") <= 200) AND ("source_key" ~ '^year-(7|8|9|10|11|12)/[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$'::"text"))),
     CONSTRAINT "content_sources_pack_hash_check" CHECK (("pack_hash" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "content_sources_published_pack_hash_check" CHECK (("published_pack_hash" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "content_sources_published_video_hash_check" CHECK (("published_video_hash" ~ '^[0-9a-f]{64}$'::"text")),
     CONSTRAINT "content_sources_question_refs_check" CHECK (("jsonb_typeof"("question_refs") = 'object'::"text")),
     CONSTRAINT "content_sources_video_hash_check" CHECK (("video_hash" ~ '^[0-9a-f]{64}$'::"text")),
     CONSTRAINT "content_sources_video_upload_id_check" CHECK (("char_length"("video_upload_id") <= 128))
@@ -3933,6 +4008,14 @@ ALTER TABLE "public"."content_sources" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."content_sources" IS 'Which content/ folder made which lesson, with the hashes of what was last imported, uploaded (and the Mux upload that carried it) and captioned (W48). A lesson video whose upload is not video_upload_id was made by hand and is kept. Written only by content-publish.';
+
+
+
+COMMENT ON COLUMN "public"."content_sources"."published_pack_hash" IS 'pack_hash when the pipeline last published the lesson (A-10). Null: never published by it.';
+
+
+
+COMMENT ON COLUMN "public"."content_sources"."published_video_hash" IS 'video_hash when the pipeline last published the lesson (A-10).';
 
 
 
@@ -6237,6 +6320,11 @@ GRANT ALL ON FUNCTION "public"."prune_second_steps"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."publish_content_lesson"("p_lesson_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."publish_content_lesson"("p_lesson_id" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."purge_auth_audit"("p_users" "uuid"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."purge_auth_audit"("p_users" "uuid"[]) TO "service_role";
 
@@ -6269,6 +6357,11 @@ GRANT ALL ON FUNCTION "public"."record_consent_text"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."record_lesson_progress"("p_kid" "uuid", "p_lesson" "uuid", "p_watched_s" integer, "p_watched_pct" numeric, "p_position_s" integer, "p_completed_at" timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."record_lesson_progress"("p_kid" "uuid", "p_lesson" "uuid", "p_watched_s" integer, "p_watched_pct" numeric, "p_position_s" integer, "p_completed_at" timestamp with time zone) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."record_published_content_sources"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."record_published_content_sources"() TO "service_role";
 
 
 
