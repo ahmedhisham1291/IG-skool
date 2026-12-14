@@ -60,16 +60,16 @@ if [ "$action" = update ] && [ -n "${BASE_SHA:-}" ] && [ "${BASE_SHA//0/}" != ""
   esac
 fi
 
-# The EAS environment holds the public values the app is built with, and production never
-#    holds the test project's address (docs/adr/0060).
+# The EAS environment holds the public values the app is built with, and production never holds
+# the test project's address (docs/adr/0060).
 env_check() { # target: the EAS_ENV_CHECK result of that target's EAS environment
   local env_name=preview
   [ "$1" = production ] && env_name=production
   eas env:exec "$env_name" "node $(printf '%q' "$here/check-eas-env.mjs") $1" --non-interactive |
     sed -n 's/^EAS_ENV_CHECK //p' | tail -1
 }
-# The token and the project, before the first Expo call that matters: a wrong token stops with one plain line. The
-# token itself is never printed (GitHub also masks it).
+# The token and the project come first: a wrong token stops with one plain line. The token itself
+# is never printed (GitHub also masks it).
 who=$(eas whoami --json 2>/dev/null || true)
 case "$(jq -r '.status // empty' <<<"$who" 2>/dev/null || true)" in
   signed-in) ;;
