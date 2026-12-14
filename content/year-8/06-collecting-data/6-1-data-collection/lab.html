@@ -1,0 +1,1998 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Data collection lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2 {
+        font-family: var(--font);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      #reset {
+        flex: none;
+      }
+      .brand small {
+        display: block;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 640px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn.text {
+        border-color: transparent;
+        background: transparent;
+        color: var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .stage-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .handle {
+        cursor: grab;
+        outline: none;
+      }
+      .handle:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .handle .hit {
+        fill: transparent;
+      }
+      .reference {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .refs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+        gap: 8px;
+      }
+      .ref {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        min-height: 44px;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .ref b {
+        display: block;
+        font-family: var(--font);
+        font-weight: 500;
+        font-size: 16px;
+      }
+      .ref span {
+        color: var(--sky-deep);
+      }
+      .work {
+        font-size: 15px;
+        line-height: 24px;
+        background: var(--paper);
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin: 12px 0 0;
+      }
+      .stepper .sbtn {
+        flex: none;
+      }
+      .stepper input[type='range'] {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .ans-input {
+        width: 100%;
+        min-height: 48px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        font-family: var(--font);
+        font-size: 20px;
+        color: var(--ink);
+        background: var(--surface);
+      }
+      .hintline {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .deck h2 {
+        margin-top: 0;
+      }
+      .field {
+        margin: 14px 0;
+      }
+      .field label,
+      .field .flabel {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .field output {
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        background: transparent;
+        -webkit-appearance: none;
+        appearance: none;
+        touch-action: pan-y;
+      }
+      input[type='range']::-webkit-slider-runnable-track {
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+      }
+      input[type='range']::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 28px;
+        height: 28px;
+        margin-top: -12px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      input[type='range']::-moz-range-track {
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+      }
+      input[type='range']::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pick {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 17px;
+      }
+      .pick[aria-pressed='true'] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .actions .btn {
+        flex: 1 1 auto;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      @media (min-width: 760px) {
+        .metrics {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .metric .k {
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .progress {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        font-size: 15px;
+      }
+      .picker {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .picker button {
+        min-height: 44px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 16px;
+        position: relative;
+      }
+      .picker button[aria-current='true'] {
+        border: 2px solid var(--ink);
+      }
+      .picker button.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .prompt {
+        font-size: 17px;
+        line-height: 26px;
+        margin-bottom: 8px;
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .stepper .flabel {
+        flex: 1 1 auto;
+        font-size: 15px;
+      }
+      .stepper .sbtn {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 22px;
+        line-height: 1;
+      }
+      .stepper output {
+        min-width: 44px;
+        text-align: center;
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+      }
+      .choices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .choices .pick {
+        border-radius: 14px;
+        font-size: 20px;
+        min-height: 52px;
+      }
+      .slot {
+        display: inline-block;
+        min-width: 1.4em;
+        padding: 0 4px;
+        line-height: 1.25;
+        border: 1.5px dashed var(--brass);
+        border-radius: 6px;
+        color: var(--brass-deep);
+      }
+      .msg {
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin-top: 12px;
+        font-size: 15px;
+      }
+      .msg.ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .msg.no {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .msg.hint {
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .note {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .stage-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-family: var(--font);
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+      #stage-side {
+        color: var(--muted);
+        font-family: var(--read);
+        font-size: 13px;
+      }
+      .work.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .work.warn {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .deck .pick {
+        font-size: 15px;
+        line-height: 20px;
+        text-align: center;
+      }
+      .choices .pick {
+        font-size: 17px;
+      }
+      .ref span {
+        display: block;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Data collection<small>Year 8, lesson 6.1</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset every step">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Collect, record and group data</h1>
+      <p class="intro">
+        Sort data into types, tally answers in fives, drag the edges of answer boxes until every
+        answer fits exactly one box, and drag a height along the line to see which class it is in.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-types" data-tab="types" aria-selected="true">
+          <span class="n">Step 1</span>Types
+        </button>
+        <button class="tab" role="tab" id="tab-tally" data-tab="tally" aria-selected="false">
+          <span class="n">Step 2</span>Tally
+        </button>
+        <button class="tab" role="tab" id="tab-boxes" data-tab="boxes" aria-selected="false">
+          <span class="n">Step 3</span>Boxes
+        </button>
+        <button class="tab" role="tab" id="tab-classes" data-tab="classes" aria-selected="false">
+          <span class="n">Step 4</span>Classes
+        </button>
+        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing stage">
+          <div class="stage-head">
+            <span id="stage-title"></span>
+            <span id="stage-side"></span>
+          </div>
+          <svg
+            class="stage-svg"
+            id="stage"
+            viewBox="0 0 400 300"
+            role="group"
+            aria-label="Drawing stage"
+          ></svg>
+          <p class="hintline" id="instruction"></p>
+        </section>
+
+        <section class="card deck" aria-label="Controls">
+          <!-- Step 1 -->
+          <div data-panel="types">
+            <h2>Types of data</h2>
+            <p>
+              Drag the card into its bin, or tap a bin below. Words are categorical. Ask of a
+              number: do I count it or measure it?
+            </p>
+            <div class="chips" id="type-chips" role="group" aria-label="Choose a type"></div>
+            <p class="work" id="typesMsg" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 2 -->
+          <div data-panel="tally" hidden>
+            <h2>Tally the answers</h2>
+            <p>Twenty pupils say how they travel to school. Tap the row for each answer.</p>
+            <p class="prompt" id="tallyNext" aria-live="polite"></p>
+            <div class="chips" id="row-chips" role="group" aria-label="Choose a row"></div>
+            <div class="actions">
+              <button type="button" class="btn" id="tally-rest">Record the rest</button>
+              <button type="button" class="btn text" id="tally-clear">Start again</button>
+            </div>
+            <p class="work" id="tallyNote" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 3 -->
+          <div data-panel="boxes" hidden>
+            <h2>Answer boxes</h2>
+            <p>
+              "How many hours did you use your phone yesterday?" Drag the brass handles to move the
+              box edges, and drag the blue point to test an answer.
+            </p>
+            <div class="field">
+              <span class="flabel">How the boxes are written</span>
+              <div
+                class="chips"
+                id="style-chips"
+                role="group"
+                aria-label="How the boxes are written"
+              ></div>
+            </div>
+            <div class="field">
+              <button type="button" class="pick" id="last-box" aria-pressed="false">
+                Add a last box "or more"
+              </button>
+            </div>
+            <p class="work" id="boxesNote" aria-live="polite"></p>
+          </div>
+
+          <!-- Step 4 -->
+          <div data-panel="classes" hidden>
+            <h2>Group heights into classes</h2>
+            <p>
+              Twenty heights are shown as dots. Choose the class width, then drag the brass point
+              along the line. A class includes its lower end and not its upper end.
+            </p>
+            <div class="field">
+              <span class="flabel">Class width</span>
+              <div class="chips" id="width-chips" role="group" aria-label="Class width"></div>
+            </div>
+            <p class="work" id="classesNote" aria-live="polite"></p>
+          </div>
+
+          <!-- Practice -->
+          <div data-panel="practice" hidden>
+            <h2>Guided practice</h2>
+            <div class="progress">
+              <svg id="arc" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"></svg>
+              <span id="done-count">0 of 6 done</span>
+            </div>
+            <div class="picker" id="picker" role="group" aria-label="Choose a challenge"></div>
+            <p class="prompt" id="prompt"></p>
+            <div id="answer"></div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn text" id="next">Next</button>
+            </div>
+            <div class="msg hint" id="hint-box" hidden></div>
+            <div class="msg" id="feedback" role="status" aria-live="polite" hidden></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="metrics" id="metrics" aria-label="Live measurements">
+        <div class="metric" id="m-1">
+          <div class="k"></div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+        <div class="metric" id="m-2">
+          <div class="k"></div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+        <div class="metric" id="m-3">
+          <div class="k"></div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+        <div class="metric" id="m-4">
+          <div class="k"></div>
+          <div class="v"></div>
+          <div class="f"></div>
+        </div>
+      </section>
+
+      <section class="reference" aria-label="Words to know">
+        <h2>Words to know</h2>
+        <div class="refs" id="refs"></div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var NS = 'http://www.w3.org/2000/svg';
+        var C = {
+          ink: '#0F2542',
+          muted: '#51607A',
+          line: '#DCE2EA',
+          brass: '#C9A35B',
+          brassDeep: '#8A6A24',
+          sky: '#1C6FB7',
+          ok: '#0E7A5B',
+          okSoft: '#E3F6EF',
+          bad: '#C23B3B',
+          badSoft: '#FBEAEA',
+          surface: '#FFFFFF',
+          paper: '#F5F7FA',
+        };
+
+        function $(id) {
+          return document.getElementById(id);
+        }
+        function clear(node) {
+          while (node.firstChild) node.removeChild(node.firstChild);
+        }
+        function el(tag, cls, kids) {
+          var e = document.createElement(tag);
+          if (cls) e.className = cls;
+          (kids || []).forEach(function (k) {
+            e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k);
+          });
+          return e;
+        }
+        function svg(tag, attrs, parent) {
+          var e = document.createElementNS(NS, tag);
+          Object.keys(attrs).forEach(function (k) {
+            e.setAttribute(k, String(attrs[k]));
+          });
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+        function text(s, x, y, o, parent) {
+          o = o || {};
+          var t = svg(
+            'text',
+            {
+              x: x,
+              y: y,
+              'font-size': o.size || 13,
+              fill: o.color || C.ink,
+              'text-anchor': o.anchor || 'middle',
+              'font-family': o.jost ? 'Jost, Inter, sans-serif' : 'Inter, sans-serif',
+              'font-weight': o.bold ? 500 : 400,
+            },
+            parent,
+          );
+          t.textContent = s;
+          return t;
+        }
+        function fmt(v) {
+          return (Math.round(v * 10) / 10).toFixed(v % 1 === 0 ? 0 : 1);
+        }
+        function fix1(v) {
+          return (Math.round(v * 10) / 10).toFixed(1);
+        }
+        function plural(n, one, many) {
+          return n + ' ' + (n === 1 ? one : many);
+        }
+
+        // ---------- data ----------
+        var ITEMS = [
+          ['Favourite fruit', 'cat'],
+          ['Number of brothers', 'dis'],
+          ['Height of a pupil', 'con'],
+          ['Shoe size', 'dis'],
+          ['Time to run 100 m', 'con'],
+          ['Colour of a car', 'cat'],
+          ['Mass of a melon', 'con'],
+          ['Goals in a match', 'dis'],
+        ];
+        var BINS = [
+          { key: 'cat', name: 'Categorical', sub: 'in words', x: 8 },
+          { key: 'dis', name: 'Discrete', sub: 'counted', x: 138 },
+          { key: 'con', name: 'Continuous', sub: 'measured', x: 268 },
+        ];
+        var WHY = {
+          cat: 'it is a word or a group, not a number',
+          dis: 'it is counted, or comes in fixed steps',
+          con: 'it is measured and can take any value',
+        };
+        var ROWS = [
+          { key: 'walk', name: 'Walk' },
+          { key: 'bus', name: 'Bus' },
+          { key: 'car', name: 'Car' },
+          { key: 'metro', name: 'Metro' },
+        ];
+        var ANSWERS =
+          'bus walk car bus metro walk bus bus car walk bus metro walk car bus walk bus walk car bus'.split(
+            ' ',
+          );
+        var HEIGHTS = [
+          148.2, 151.0, 163.5, 157.9, 160.0, 144.6, 155.3, 169.8, 150.0, 158.4, 162.7, 153.1, 147.5,
+          166.0, 159.9, 152.6, 171.2, 156.8, 161.4, 149.0,
+        ];
+        var STYLES = [
+          { key: 'to', name: '0 to 2, 2 to 4' },
+          { key: 'lt', name: 'less than 2, 2 to less than 4' },
+        ];
+
+        var DEFAULTS = {
+          tab: 'types',
+          ti: 0,
+          placed: {},
+          typesMsg: null,
+          drag: null,
+          n: 0,
+          tallyMsg: null,
+          b: [2, 4, 6],
+          style: 'to',
+          last: false,
+          t: 2,
+          w: 10,
+          h: 150,
+        };
+        function copy(o) {
+          return JSON.parse(JSON.stringify(o));
+        }
+        var state = copy(DEFAULTS);
+
+        // ---------- geometry of the number lines (to scale) ----------
+        // Boxes: 0 to 8 hours from x = 30 to x = 370.
+        var BX0 = 30;
+        var BX1 = 370;
+        var BMAX = 8;
+        function bx(v) {
+          return BX0 + ((BX1 - BX0) * v) / BMAX;
+        }
+        function bval(x) {
+          return ((x - BX0) * BMAX) / (BX1 - BX0);
+        }
+        // Heights: 140 to 180 cm from x = 30 to x = 370.
+        var HX0 = 30;
+        var HX1 = 370;
+        function hx(v) {
+          return HX0 + ((HX1 - HX0) * (v - 140)) / 40;
+        }
+        function hval(x) {
+          return 140 + ((x - HX0) * 40) / (HX1 - HX0);
+        }
+        function snap(v, step) {
+          return Math.round(v / step) * step;
+        }
+
+        // ---------- answer boxes ----------
+        function boxes() {
+          var e = [0, state.b[0], state.b[1], state.b[2]];
+          var list = [];
+          for (var i = 0; i < 3; i += 1) list.push({ a: e[i], z: e[i + 1], open: false });
+          if (state.last) list.push({ a: e[3], z: null, open: true });
+          return list;
+        }
+        function inBox(box, v) {
+          if (box.open) return v >= box.a;
+          if (state.style === 'to') return v >= box.a && v <= box.z;
+          return v >= box.a && v < box.z;
+        }
+        function boxName(box) {
+          if (box.open) return fmt(box.a) + ' or more';
+          if (state.style === 'to') return fmt(box.a) + ' to ' + fmt(box.z);
+          if (box.a === 0) return 'less than ' + fmt(box.z);
+          return fmt(box.a) + ' to less than ' + fmt(box.z);
+        }
+        function fits(v) {
+          return boxes().filter(function (bx_) {
+            return inBox(bx_, v);
+          }).length;
+        }
+        function overlaps() {
+          if (state.style !== 'to') return 0;
+          return state.last ? 3 : 2;
+        }
+
+        // ---------- classes ----------
+        function classOf(v) {
+          var a = 140 + Math.floor((v - 140) / state.w + 1e-9) * state.w;
+          return [a, a + state.w];
+        }
+        function freq(a) {
+          return HEIGHTS.filter(function (v) {
+            return v >= a && v < a + state.w;
+          }).length;
+        }
+        function ineq(a, z) {
+          return a + ' ≤ h < ' + z;
+        }
+
+        // ---------- drawing ----------
+        function grid(g) {
+          for (var x = 0; x <= 400; x += 20)
+            svg('line', { x1: x, y1: 0, x2: x, y2: 300, stroke: '#EEF1F5', 'stroke-width': 1 }, g);
+          for (var y = 0; y <= 300; y += 20)
+            svg('line', { x1: 0, y1: y, x2: 400, y2: y, stroke: '#EEF1F5', 'stroke-width': 1 }, g);
+        }
+        function handle(g, key, x, y, color, label, now, min, max) {
+          var h = svg(
+            'g',
+            {
+              class: 'handle',
+              'data-drag': key,
+              tabindex: 0,
+              role: 'slider',
+              'aria-label': label,
+              'aria-valuenow': now,
+              'aria-valuemin': min,
+              'aria-valuemax': max,
+            },
+            g,
+          );
+          svg('circle', { class: 'hit', cx: x, cy: y, r: 28 }, h);
+          svg(
+            'circle',
+            {
+              class: 'ring',
+              cx: x,
+              cy: y,
+              r: 11,
+              fill: C.surface,
+              stroke: color,
+              'stroke-width': 2,
+            },
+            h,
+          );
+          svg('circle', { cx: x, cy: y, r: 6, fill: color }, h);
+          return h;
+        }
+        function axis(g, y, from, to, step, every, fx, unit) {
+          svg(
+            'line',
+            {
+              x1: fx(from) - 8,
+              y1: y,
+              x2: fx(to) + 8,
+              y2: y,
+              stroke: C.muted,
+              'stroke-width': 1.5,
+            },
+            g,
+          );
+          for (var v = from; v <= to + 1e-9; v += step) {
+            var big = Math.abs((v - from) % every) < 1e-9;
+            svg(
+              'line',
+              {
+                x1: fx(v),
+                y1: y - (big ? 6 : 3),
+                x2: fx(v),
+                y2: y + (big ? 6 : 3),
+                stroke: C.muted,
+                'stroke-width': 1.5,
+              },
+              g,
+            );
+            if (big) text(String(v), fx(v), y + 20, { size: 11, color: C.muted }, g);
+          }
+          if (unit) text(unit, fx(to) + 14, y - 10, { size: 11, color: C.muted, anchor: 'end' }, g);
+        }
+        // A bar from x1 to x2 with a filled start and a filled or open end (null: no end dot).
+        function bar(g, x1, x2, y, color, end) {
+          svg(
+            'line',
+            {
+              x1: x1,
+              y1: y,
+              x2: x2,
+              y2: y,
+              stroke: color,
+              'stroke-width': 4,
+              'stroke-linecap': 'round',
+            },
+            g,
+          );
+          svg('circle', { cx: x1, cy: y, r: 4.5, fill: color }, g);
+          if (end === 'open')
+            svg(
+              'circle',
+              { cx: x2, cy: y, r: 4, fill: C.surface, stroke: color, 'stroke-width': 2 },
+              g,
+            );
+          else if (end === 'filled') svg('circle', { cx: x2, cy: y, r: 4.5, fill: color }, g);
+        }
+        // A tally of n marks: groups of five, four strokes and a fifth across them.
+        function tallyMarks(g, x, y, n) {
+          for (var k = 0; k < n; k += 1) {
+            var grp = Math.floor(k / 5);
+            var j = k % 5;
+            var gx = x + grp * 42;
+            if (j < 4)
+              svg(
+                'line',
+                {
+                  x1: gx + j * 7,
+                  y1: y - 10,
+                  x2: gx + j * 7,
+                  y2: y + 10,
+                  stroke: C.ink,
+                  'stroke-width': 2,
+                  'stroke-linecap': 'round',
+                },
+                g,
+              );
+            else
+              svg(
+                'line',
+                {
+                  x1: gx - 4,
+                  y1: y + 8,
+                  x2: gx + 25,
+                  y2: y - 8,
+                  stroke: C.brassDeep,
+                  'stroke-width': 2,
+                  'stroke-linecap': 'round',
+                },
+                g,
+              );
+          }
+        }
+
+        function viewTypes(g, only) {
+          BINS.forEach(function (b) {
+            svg(
+              'rect',
+              {
+                x: b.x,
+                y: 110,
+                width: 124,
+                height: 182,
+                rx: 14,
+                fill: C.surface,
+                stroke: C.line,
+                'stroke-width': 1.5,
+              },
+              g,
+            );
+            text(b.name, b.x + 62, 132, { size: 14, jost: true, bold: true }, g);
+            text(b.sub, b.x + 62, 148, { size: 11, color: C.muted }, g);
+            var k = 0;
+            ITEMS.forEach(function (it, i) {
+              if (state.placed[i] && it[1] === b.key) {
+                text(it[0], b.x + 62, 170 + k * 16, { size: 10.5, color: C.sky }, g);
+                k += 1;
+              }
+            });
+          });
+          var label = only || (state.ti < ITEMS.length ? ITEMS[state.ti][0] : null);
+          if (!label) {
+            text('All 8 sorted', 200, 52, { size: 16, jost: true, color: C.ok }, g);
+            return;
+          }
+          var d = state.drag && state.drag.key === 'card' ? state.drag : { x: 200, y: 52 };
+          var card = svg('g', { 'data-drag': only ? '' : 'card', class: only ? '' : 'handle' }, g);
+          svg(
+            'rect',
+            {
+              x: d.x - 100,
+              y: d.y - 20,
+              width: 200,
+              height: 40,
+              rx: 12,
+              fill: C.surface,
+              stroke: C.brass,
+              'stroke-width': 2,
+            },
+            card,
+          );
+          text(label, d.x, d.y + 5, { size: 14, jost: true }, card);
+        }
+
+        function viewTally(g, counts, rows) {
+          rows = rows || ROWS;
+          text('Way', 20, 36, { size: 12, color: C.muted, anchor: 'start' }, g);
+          text('Tally', 110, 36, { size: 12, color: C.muted, anchor: 'start' }, g);
+          text('Frequency', 350, 36, { size: 12, color: C.muted }, g);
+          rows.forEach(function (r, i) {
+            var y = 70 + i * 46;
+            svg(
+              'line',
+              { x1: 12, y1: y - 23, x2: 388, y2: y - 23, stroke: C.line, 'stroke-width': 1 },
+              g,
+            );
+            text(r.name, 20, y + 5, { size: 14, anchor: 'start' }, g);
+            tallyMarks(g, 116, y, counts[r.key] || 0);
+            if (counts[r.key] !== undefined && r.showF !== false)
+              text(String(counts[r.key] || 0), 350, y + 6, { size: 16, jost: true, bold: true }, g);
+          });
+          var yb = 70 + rows.length * 46 - 23;
+          svg('line', { x1: 12, y1: yb, x2: 388, y2: yb, stroke: C.line, 'stroke-width': 1 }, g);
+          if (rows === ROWS) {
+            var total = ROWS.reduce(function (s, r) {
+              return s + (counts[r.key] || 0);
+            }, 0);
+            text('Total', 20, yb + 30, { size: 14, anchor: 'start', bold: true }, g);
+            text(
+              String(total),
+              350,
+              yb + 30,
+              { size: 16, jost: true, bold: true, color: C.sky },
+              g,
+            );
+          }
+        }
+
+        function viewBoxes(g, interactive) {
+          axis(g, 240, 0, 8, 1, 1, bx, 'hours');
+          var list = boxes();
+          list.forEach(function (box, i) {
+            var y = 150 + (i % 2) * 34;
+            var x2 = box.open ? bx(BMAX) + 6 : bx(box.z);
+            var color = state.style === 'to' ? C.bad : C.ok;
+            if (box.open) color = C.ok;
+            bar(
+              g,
+              bx(box.a),
+              x2,
+              y,
+              color,
+              box.open ? null : state.style === 'to' ? 'filled' : 'open',
+            );
+            if (box.open)
+              svg(
+                'path',
+                {
+                  d:
+                    'M ' +
+                    (x2 - 7) +
+                    ' ' +
+                    (y - 6) +
+                    ' L ' +
+                    x2 +
+                    ' ' +
+                    y +
+                    ' L ' +
+                    (x2 - 7) +
+                    ' ' +
+                    (y + 6),
+                  fill: 'none',
+                  stroke: color,
+                  'stroke-width': 2.5,
+                  'stroke-linecap': 'round',
+                },
+                g,
+              );
+            var mid = box.open ? (bx(box.a) + x2) / 2 : (bx(box.a) + bx(box.z)) / 2;
+            text(boxName(box), mid, y - 10, { size: 10.5, color: color }, g);
+          });
+          if (!state.last)
+            text(
+              '?',
+              Math.min(bx(state.b[2]) + 22, 390),
+              152,
+              { size: 18, jost: true, color: C.bad },
+              g,
+            );
+          // the test answer
+          var n = fits(state.t);
+          var tc = n === 1 ? C.ok : C.bad;
+          svg(
+            'line',
+            {
+              x1: bx(state.t),
+              y1: 110,
+              x2: bx(state.t),
+              y2: 240,
+              stroke: C.sky,
+              'stroke-width': 1.5,
+              'stroke-dasharray': '4 4',
+            },
+            g,
+          );
+          text(
+            fmt(state.t) + ' h fits ' + plural(n, 'box', 'boxes'),
+            Math.max(70, Math.min(330, bx(state.t))),
+            84,
+            { size: 12, color: tc, bold: true },
+            g,
+          );
+          if (!interactive) return;
+          [0, 1, 2].forEach(function (i) {
+            handle(
+              g,
+              'b' + i,
+              bx(state.b[i]),
+              240,
+              C.brass,
+              'Edge ' + (i + 1) + ' of the boxes, in hours',
+              state.b[i],
+              0.5,
+              7.5,
+            );
+          });
+          handle(g, 't', bx(state.t), 110, C.sky, 'Test answer in hours', state.t, 0, 8);
+        }
+
+        function viewClasses(g, o) {
+          o = o || {};
+          axis(g, 220, 140, 180, 5, 10, hx, 'cm');
+          // Each dot sits at its true height on the line; dots closer than 7 px stack upwards.
+          var placed = [];
+          HEIGHTS.slice()
+            .sort(function (p, q) {
+              return p - q;
+            })
+            .forEach(function (v) {
+              var k = placed.filter(function (u) {
+                return Math.abs(hx(u) - hx(v)) < 7;
+              }).length;
+              placed.push(v);
+              svg('circle', { cx: hx(v), cy: 208 - k * 9, r: 3.6, fill: C.sky, opacity: 0.85 }, g);
+            });
+          var sel = classOf(state.h)[0];
+          var i = 0;
+          for (var a = 140; a < 180; a += state.w) {
+            var y = 252 + (i % 2) * 14;
+            var color = a === sel && !o.noPoint ? C.brassDeep : C.muted;
+            bar(g, hx(a), hx(a + state.w), y, color, 'open');
+            if (!o.hideF)
+              text(
+                String(freq(a)),
+                (hx(a) + hx(a + state.w)) / 2,
+                100,
+                { size: 14, jost: true, bold: true, color: color },
+                g,
+              );
+            i += 1;
+          }
+          if (!o.hideF) text('frequency', 200, 80, { size: 11, color: C.muted }, g);
+          if (o.noPoint) return;
+          svg(
+            'line',
+            {
+              x1: hx(state.h),
+              y1: 110,
+              x2: hx(state.h),
+              y2: 220,
+              stroke: C.brass,
+              'stroke-width': 1.5,
+              'stroke-dasharray': '4 4',
+            },
+            g,
+          );
+          handle(g, 'h', hx(state.h), 220, C.brass, 'Height in centimetres', state.h, 140, 179.5);
+        }
+
+        // ---------- dragging ----------
+        function stagePoint(e) {
+          var s = $('stage');
+          var p = s.createSVGPoint();
+          p.x = e.clientX;
+          p.y = e.clientY;
+          return p.matrixTransform(s.getScreenCTM().inverse());
+        }
+        var dragKey = null;
+        function setValue(key, v) {
+          if (key === 't') state.t = Math.max(0, Math.min(8, snap(v, 0.5)));
+          else if (key === 'h') state.h = Math.max(140, Math.min(179.5, snap(v, 0.5)));
+          else if (key.charAt(0) === 'b') {
+            var i = Number(key.charAt(1));
+            var lo = i === 0 ? 0.5 : state.b[i - 1] + 0.5;
+            var hi = i === 2 ? 7.5 : state.b[i + 1] - 0.5;
+            state.b[i] = Math.max(lo, Math.min(hi, snap(v, 0.5)));
+          }
+        }
+        $('stage').addEventListener('pointerdown', function (e) {
+          var h = e.target.closest ? e.target.closest('[data-drag]') : null;
+          if (!h || !h.getAttribute('data-drag')) return;
+          dragKey = h.getAttribute('data-drag');
+          $('stage').setPointerCapture(e.pointerId);
+          e.preventDefault();
+        });
+        $('stage').addEventListener('pointermove', function (e) {
+          if (!dragKey) return;
+          var p = stagePoint(e);
+          if (dragKey === 'card') state.drag = { key: 'card', x: p.x, y: p.y };
+          else if (dragKey === 'h') setValue('h', hval(p.x));
+          else setValue(dragKey, bval(p.x));
+          render();
+        });
+        function endDrag(e) {
+          if (!dragKey) return;
+          if (dragKey === 'card' && state.drag) {
+            var p = stagePoint(e);
+            if (p.y > 100) {
+              var bin = BINS.filter(function (b) {
+                return p.x >= b.x && p.x <= b.x + 124;
+              })[0];
+              if (bin) sortItem(bin.key);
+            }
+            state.drag = null;
+          }
+          dragKey = null;
+          render();
+        }
+        $('stage').addEventListener('pointerup', endDrag);
+        $('stage').addEventListener('pointercancel', endDrag);
+        $('stage').addEventListener('keydown', function (e) {
+          var h = e.target.closest ? e.target.closest('[data-drag]') : null;
+          if (!h) return;
+          var key = h.getAttribute('data-drag');
+          var step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          var now = key === 't' ? state.t : key === 'h' ? state.h : state.b[Number(key.charAt(1))];
+          setValue(key, now + step * 0.5);
+          render();
+        });
+
+        // ---------- step actions ----------
+        function sortItem(key) {
+          if (state.ti >= ITEMS.length) return;
+          var it = ITEMS[state.ti];
+          var name = BINS.filter(function (b) {
+            return b.key === key;
+          })[0].name;
+          if (it[1] === key) {
+            state.placed[state.ti] = true;
+            state.typesMsg = {
+              ok: true,
+              text:
+                'Correct: ' +
+                it[0].toLowerCase() +
+                ' is ' +
+                name.toLowerCase() +
+                ', because ' +
+                WHY[key] +
+                '.',
+            };
+            state.ti += 1;
+          } else {
+            state.typesMsg = {
+              ok: false,
+              text:
+                'Not ' +
+                name.toLowerCase() +
+                ': ' +
+                it[0].toLowerCase() +
+                ' is not ' +
+                (key === 'cat' ? 'in words' : key === 'dis' ? 'counted' : 'measured') +
+                '. Try again.',
+            };
+          }
+          render();
+        }
+        function tallyCounts(n) {
+          var c = { walk: 0, bus: 0, car: 0, metro: 0 };
+          ANSWERS.slice(0, n).forEach(function (a) {
+            c[a] += 1;
+          });
+          return c;
+        }
+        function recordRow(key) {
+          if (state.n >= ANSWERS.length) return;
+          var want = ANSWERS[state.n];
+          if (key === want) {
+            state.n += 1;
+            state.tallyMsg = null;
+          } else {
+            state.tallyMsg = 'Pupil ' + (state.n + 1) + ' said ' + want + ', not ' + key + '.';
+          }
+          render();
+        }
+
+        // ---------- controls ----------
+        BINS.forEach(function (b) {
+          var btn = el('button', 'pick', [b.name]);
+          btn.type = 'button';
+          btn.addEventListener('click', function () {
+            sortItem(b.key);
+          });
+          $('type-chips').appendChild(btn);
+        });
+        ROWS.forEach(function (r) {
+          var btn = el('button', 'pick', [r.name]);
+          btn.type = 'button';
+          btn.setAttribute('aria-label', 'Tally a mark for ' + r.name);
+          btn.addEventListener('click', function () {
+            recordRow(r.key);
+          });
+          $('row-chips').appendChild(btn);
+        });
+        $('tally-rest').addEventListener('click', function () {
+          state.n = ANSWERS.length;
+          state.tallyMsg = null;
+          render();
+        });
+        $('tally-clear').addEventListener('click', function () {
+          state.n = 0;
+          state.tallyMsg = null;
+          render();
+        });
+        STYLES.forEach(function (st) {
+          var btn = el('button', 'pick', [st.name]);
+          btn.type = 'button';
+          btn.dataset.value = st.key;
+          btn.addEventListener('click', function () {
+            state.style = st.key;
+            render();
+          });
+          $('style-chips').appendChild(btn);
+        });
+        $('last-box').addEventListener('click', function () {
+          state.last = !state.last;
+          render();
+        });
+        [10, 5].forEach(function (w) {
+          var btn = el('button', 'pick', [w + ' cm']);
+          btn.type = 'button';
+          btn.dataset.value = String(w);
+          btn.addEventListener('click', function () {
+            state.w = w;
+            render();
+          });
+          $('width-chips').appendChild(btn);
+        });
+        var REFS = [
+          ['Primary data', 'collected by you'],
+          ['Secondary data', 'collected by someone else'],
+          ['Categorical', 'words or groups'],
+          ['Discrete', 'counted, fixed steps'],
+          ['Continuous', 'measured, any value'],
+          ['Tally', 'groups of five: |||| crossed'],
+          ['Frequency', 'how many times'],
+          ['Leading question', 'pushes one answer'],
+          ['Class', '150 ≤ h < 160'],
+        ];
+        REFS.forEach(function (r) {
+          $('refs').appendChild(el('div', 'ref', [el('b', '', [r[0]]), el('span', '', [r[1]])]));
+        });
+
+        // ---------- practice ----------
+        var TOTAL = 6;
+        var ps = { i: 0, done: {}, choice: null, hint: false, fb: null };
+        function num(s) {
+          var t = String(s)
+            .replace(/−/g, '-')
+            .replace(/pupils|heights|cm|h/gi, '')
+            .replace(/\s+/g, '');
+          if (!/^-?\d*\.?\d+$/.test(t)) return null;
+          return Number(t);
+        }
+        var CH = [
+          {
+            kind: 'choice',
+            prompt: 'What type of data is the time each pupil takes to run 100 m?',
+            hint: 'Is time counted, or is it measured with a stopwatch?',
+            view: 'card',
+            card: 'Time to run 100 m',
+            options: ['Categorical', 'Discrete', 'Continuous'],
+            ans: 'Continuous',
+            wrong: {
+              Categorical: 'Times are numbers, not words, so they are not categorical.',
+              Discrete: 'Time is not counted: it is measured and can be any value, like 14.37 s.',
+            },
+            done: 'Correct: time is measured and can take any value, so it is continuous.',
+          },
+          {
+            kind: 'number',
+            prompt: 'The stage shows the tally for "bicycle". What is its frequency?',
+            hint: 'Each crossed group is five marks. Count the groups, then add the single marks.',
+            view: 'tally13',
+            ans: 13,
+            unit: 'pupils',
+            wrong: {
+              11: 'Each crossed group has five marks: four strokes and the one across them.',
+              3: 'That is only the single marks. Add five for each crossed group.',
+              10: 'Add the three single marks to the two groups of five.',
+            },
+            done: 'Correct: 5 + 5 + 3 = 13.',
+          },
+          {
+            kind: 'choice',
+            prompt: 'Which question on the stage is a leading question?',
+            hint: 'Which question tells people what answer is expected?',
+            view: 'questions',
+            options: ['A', 'B', 'C'],
+            ans: 'B',
+            wrong: {
+              A: 'A asks for a clear number of hours. It does not push an answer.',
+              C: 'C gives a fair choice of months.',
+            },
+            done: 'Correct: "You love maths lessons, don\'t you?" pushes people to say yes.',
+          },
+          {
+            kind: 'drag',
+            prompt:
+              'Change the answer boxes so that every answer, from 0 hours up, fits in exactly one box.',
+            hint: 'Two things: write the boxes so a boundary is in one box only, and add a last box for long times.',
+            view: 'boxes',
+            setup: function () {
+              state.b = [2, 4, 6];
+              state.style = 'to';
+              state.last = false;
+              state.t = 2;
+            },
+            test: function () {
+              if (state.style === 'to')
+                return {
+                  ok: false,
+                  text:
+                    'An answer of ' +
+                    fmt(state.b[0]) +
+                    ' h still fits two boxes. Write the boxes as "less than".',
+                };
+              if (!state.last)
+                return {
+                  ok: false,
+                  text:
+                    'An answer of more than ' +
+                    fmt(state.b[2]) +
+                    ' h fits no box. Add a last box "or more".',
+                };
+              return {
+                ok: true,
+                text: 'Correct: no overlaps, no gaps, and the last box takes every long time.',
+              };
+            },
+          },
+          {
+            kind: 'drag',
+            prompt:
+              'Classes have width 10 cm. Drag the brass point to the smallest height that is in the class 160 ≤ h < 170.',
+            hint: 'The sign ≤ means the lower end is in the class.',
+            view: 'classes',
+            setup: function () {
+              state.w = 10;
+              state.h = 152;
+            },
+            test: function () {
+              var c = classOf(state.h);
+              if (state.h === 160)
+                return {
+                  ok: true,
+                  text: 'Correct: 160 cm is the lower boundary, and 160 ≤ h includes it.',
+                };
+              if (c[0] === 160)
+                return {
+                  ok: false,
+                  text: fix1(state.h) + ' cm is in the class, but a smaller height is too.',
+                };
+              return {
+                ok: false,
+                text: fix1(state.h) + ' cm is in ' + ineq(c[0], c[1]) + ', not in 160 ≤ h < 170.',
+              };
+            },
+          },
+          {
+            kind: 'number',
+            prompt:
+              'Classes have width 10 cm. How many of the 20 heights are in the class 150 ≤ h < 160? Count the dots.',
+            hint: '150.0 cm is in the class. 160.0 cm is not: it goes in the next class.',
+            view: 'classes-count',
+            ans: 9,
+            unit: 'heights',
+            wrong: {
+              8: 'Did you leave out 150.0 cm? The sign ≤ puts it in this class.',
+              10: 'Did you count 160.0 cm? It belongs in 160 ≤ h < 170.',
+            },
+            done: 'Correct: 9 heights are at least 150 cm and less than 160 cm.',
+          },
+        ];
+        function doneCount() {
+          return Object.keys(ps.done).length;
+        }
+        function prepare() {
+          ps.choice = null;
+          ps.hint = false;
+          ps.fb = null;
+          var ch = CH[ps.i];
+          if (ch.setup) ch.setup();
+          if (ch.view === 'classes-count') state.w = 10;
+          buildAnswer();
+        }
+        function buildAnswer() {
+          var box = $('answer');
+          clear(box);
+          var ch = CH[ps.i];
+          if (ch.kind === 'choice') {
+            var g = el('div', 'choices');
+            g.setAttribute('role', 'group');
+            g.setAttribute('aria-label', 'Answers');
+            ch.options.forEach(function (opt) {
+              var b = el('button', 'pick', [opt]);
+              b.type = 'button';
+              b.dataset.value = opt;
+              b.setAttribute('aria-pressed', 'false');
+              b.addEventListener('click', function () {
+                ps.choice = opt;
+                Array.prototype.forEach.call(g.children, function (c) {
+                  c.setAttribute('aria-pressed', c.dataset.value === opt ? 'true' : 'false');
+                });
+              });
+              g.appendChild(b);
+            });
+            box.appendChild(g);
+          } else if (ch.kind === 'number') {
+            var lab = el('label', 'flabel', ['Your answer: number of ' + ch.unit]);
+            lab.setAttribute('for', 'answerInput');
+            var input = el('input', 'ans-input');
+            input.id = 'answerInput';
+            input.type = 'text';
+            input.setAttribute('inputmode', 'numeric');
+            input.setAttribute('autocomplete', 'off');
+            input.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') check();
+            });
+            box.appendChild(el('div', 'field', [lab, input]));
+          } else if (ch.view === 'boxes') {
+            var sg = el('div', 'chips');
+            sg.setAttribute('role', 'group');
+            sg.setAttribute('aria-label', 'How the boxes are written');
+            STYLES.forEach(function (st) {
+              var b2 = el('button', 'pick', [st.name]);
+              b2.type = 'button';
+              b2.setAttribute('aria-pressed', state.style === st.key ? 'true' : 'false');
+              b2.dataset.value = st.key;
+              b2.addEventListener('click', function () {
+                state.style = st.key;
+                buildAnswer();
+                render();
+              });
+              sg.appendChild(b2);
+            });
+            var lb = el('button', 'pick', ['Add a last box "or more"']);
+            lb.type = 'button';
+            lb.setAttribute('aria-pressed', state.last ? 'true' : 'false');
+            lb.addEventListener('click', function () {
+              state.last = !state.last;
+              buildAnswer();
+              render();
+            });
+            box.appendChild(el('div', 'field', [sg]));
+            box.appendChild(el('div', 'field', [lb]));
+          }
+        }
+        function check() {
+          var ch = CH[ps.i];
+          var res;
+          if (ch.kind === 'drag') res = ch.test();
+          else if (ch.kind === 'choice') {
+            if (ps.choice === null) res = { ok: false, text: 'Pick an answer first.' };
+            else if (ps.choice === ch.ans) res = { ok: true, text: ch.done };
+            else res = { ok: false, text: ch.wrong[ps.choice] || 'Not yet. Try the hint.' };
+          } else {
+            var v = num($('answerInput').value);
+            if (v === null) res = { ok: false, text: 'Type a whole number, for example 7.' };
+            else if (v === ch.ans) res = { ok: true, text: ch.done };
+            else res = { ok: false, text: ch.wrong[v] || 'Not yet. Try the hint.' };
+          }
+          ps.fb = res;
+          if (res.ok && !ps.done[ps.i]) {
+            ps.done[ps.i] = true;
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
+              );
+            }
+          }
+          render();
+        }
+        $('check').addEventListener('click', check);
+        $('hint').addEventListener('click', function () {
+          ps.hint = !ps.hint;
+          renderFeedback();
+        });
+        $('next').addEventListener('click', function () {
+          ps.i = (ps.i + 1) % TOTAL;
+          prepare();
+          render();
+        });
+        function drawArc() {
+          var a = $('arc');
+          clear(a);
+          svg(
+            'circle',
+            { cx: 22, cy: 22, r: 18, fill: 'none', stroke: C.line, 'stroke-width': 1 },
+            a,
+          );
+          var f = doneCount() / TOTAL;
+          if (f <= 0) return;
+          var ang = Math.min(f * 2 * Math.PI, 2 * Math.PI - 0.01);
+          var x = 22 + 18 * Math.sin(ang);
+          var y = 22 - 18 * Math.cos(ang);
+          svg(
+            'path',
+            {
+              d: 'M22 4 A18 18 0 ' + (f > 0.5 ? 1 : 0) + ' 1 ' + x.toFixed(2) + ' ' + y.toFixed(2),
+              fill: 'none',
+              stroke: C.brass,
+              'stroke-width': 3,
+              'stroke-linecap': 'round',
+            },
+            a,
+          );
+          svg('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: 3, fill: C.brass }, a);
+        }
+        function renderPicker() {
+          var pk = $('picker');
+          clear(pk);
+          CH.forEach(function (_, i) {
+            var b = el('button', ps.done[i] ? 'done' : '', [String(i + 1)]);
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Challenge ' + (i + 1) + (ps.done[i] ? ', done' : ''));
+            if (i === ps.i) b.setAttribute('aria-current', 'true');
+            b.addEventListener('click', function () {
+              ps.i = i;
+              prepare();
+              render();
+            });
+            pk.appendChild(b);
+          });
+          $('done-count').textContent = doneCount() + ' of ' + TOTAL + ' done';
+          drawArc();
+        }
+        function renderFeedback() {
+          var fb = $('feedback');
+          fb.hidden = !ps.fb;
+          if (ps.fb) {
+            fb.className = 'msg ' + (ps.fb.ok ? 'ok' : 'no');
+            fb.textContent = ps.fb.text;
+          }
+          var hb = $('hint-box');
+          hb.hidden = !ps.hint;
+          hb.textContent = ps.hint ? CH[ps.i].hint : '';
+        }
+        function viewQuestions(g) {
+          [
+            ['A', 'How many hours did you sleep last night?'],
+            ['B', "You love maths lessons, don't you?"],
+            ['C', 'Which month is your birthday in?'],
+          ].forEach(function (q, i) {
+            var y = 50 + i * 80;
+            svg(
+              'rect',
+              {
+                x: 14,
+                y: y - 26,
+                width: 372,
+                height: 52,
+                rx: 14,
+                fill: C.surface,
+                stroke: C.line,
+                'stroke-width': 1.5,
+              },
+              g,
+            );
+            text(q[0], 36, y + 6, { size: 18, jost: true, bold: true, color: C.sky }, g);
+            text(q[1], 58, y + 5, { size: 13, anchor: 'start' }, g);
+          });
+        }
+        function viewPractice(g) {
+          var ch = CH[ps.i];
+          if (ch.view === 'card') viewTypes(g, ch.card);
+          else if (ch.view === 'tally13')
+            viewTally(g, { bike: 13 }, [{ key: 'bike', name: 'Bicycle', showF: false }]);
+          else if (ch.view === 'questions') viewQuestions(g);
+          else if (ch.view === 'boxes') viewBoxes(g, true);
+          else if (ch.view === 'classes') viewClasses(g, { hideF: true });
+          else viewClasses(g, { hideF: true, noPoint: true });
+        }
+
+        // ---------- render ----------
+        var TITLES = {
+          types: 'Sort the data',
+          tally: 'Data-collection sheet',
+          boxes: 'Answer boxes on a number line',
+          classes: 'Heights in classes',
+          practice: 'Your challenge',
+        };
+        var SIDES = {
+          types: '',
+          tally: '20 pupils',
+          boxes: 'to scale: 0 to 8 hours',
+          classes: 'to scale: 140 to 180 cm',
+          practice: '',
+        };
+        var INSTRUCTIONS = {
+          types: 'Drag the brass card into a bin, or use the buttons.',
+          tally: 'Each mark is one answer. The fifth mark crosses the four before it.',
+          boxes:
+            'Drag the brass handles to move the edges. A filled dot is included; an open dot is not.',
+          classes:
+            'Drag the brass point. Its class is drawn in brass, and the dots stack in their classes.',
+          practice: 'Use the stage and the controls, then tap Check.',
+        };
+        function metric(id, k, v, f) {
+          var m = $(id);
+          m.querySelector('.k').textContent = k;
+          m.querySelector('.v').textContent = v;
+          m.querySelector('.f').textContent = f;
+        }
+        function renderMetrics() {
+          var tab = state.tab;
+          if (tab === 'practice') {
+            var v = CH[ps.i].view;
+            tab = v === 'boxes' ? 'boxes' : v === 'classes' ? 'classes' : null;
+          }
+          $('metrics').hidden = !tab;
+          if (tab === 'types') {
+            var n = Object.keys(state.placed).length;
+            var by = { cat: 0, dis: 0, con: 0 };
+            Object.keys(state.placed).forEach(function (i) {
+              by[ITEMS[i][1]] += 1;
+            });
+            metric('m-1', 'Sorted', n + ' of ' + ITEMS.length, 'one card at a time');
+            metric('m-2', 'Categorical', String(by.cat), 'words or groups');
+            metric('m-3', 'Discrete', String(by.dis), 'counted');
+            metric('m-4', 'Continuous', String(by.con), 'measured');
+          } else if (tab === 'tally') {
+            var c = tallyCounts(state.n);
+            var sum = c.walk + c.bus + c.car + c.metro;
+            var top = ROWS.slice().sort(function (p, q) {
+              return c[q.key] - c[p.key];
+            })[0];
+            metric('m-1', 'Answers recorded', state.n + ' of 20', 'one mark each');
+            metric(
+              'm-2',
+              'Total of frequencies',
+              String(sum),
+              c.walk + ' + ' + c.bus + ' + ' + c.car + ' + ' + c.metro,
+            );
+            metric(
+              'm-3',
+              'Most common',
+              state.n ? top.name : '–',
+              state.n ? 'frequency ' + c[top.key] : 'no marks yet',
+            );
+            metric(
+              'm-4',
+              'Check',
+              sum === state.n ? 'Total matches' : 'Check again',
+              'total = answers recorded',
+            );
+          } else if (tab === 'boxes') {
+            var nf = fits(state.t);
+            metric(
+              'm-1',
+              'Boxes',
+              String(boxes().length),
+              state.last
+                ? 'with "' + fmt(state.b[2]) + ' or more"'
+                : 'no box above ' + fmt(state.b[2]) + ' h',
+            );
+            metric(
+              'm-2',
+              'Overlaps',
+              String(overlaps()),
+              state.style === 'to'
+                ? 'each shared edge is in two boxes'
+                : 'lower end in, upper end out',
+            );
+            metric(
+              'm-3',
+              'Not covered',
+              state.last ? 'none' : 'over ' + fmt(state.b[2]) + ' h',
+              state.last ? 'every answer has a box' : 'long times have no box',
+            );
+            metric(
+              'm-4',
+              'Test answer ' + fmt(state.t) + ' h',
+              plural(nf, 'box', 'boxes'),
+              nf === 1 ? 'fits exactly one: good' : nf === 0 ? 'fits no box' : 'fits two: overlap',
+            );
+          } else if (tab === 'classes') {
+            var cl = classOf(state.h);
+            metric('m-1', 'Class width', state.w + ' cm', 'upper end − lower end');
+            metric('m-2', 'Classes', String(40 / state.w), '(180 − 140) ÷ ' + state.w);
+            metric('m-3', 'Height', fix1(state.h) + ' cm', 'goes in ' + ineq(cl[0], cl[1]));
+            metric(
+              'm-4',
+              'Frequency of its class',
+              state.tab === 'practice' ? '?' : String(freq(cl[0])),
+              'all classes total 20',
+            );
+          }
+        }
+        function renderDeck() {
+          var ti = state.ti;
+          $('typesMsg').hidden = !state.typesMsg && ti < ITEMS.length;
+          if (state.typesMsg) {
+            $('typesMsg').textContent = state.typesMsg.text;
+            $('typesMsg').className = 'work ' + (state.typesMsg.ok ? 'good' : 'warn');
+          } else $('typesMsg').textContent = ti < ITEMS.length ? '' : 'All 8 cards are sorted.';
+          var c = tallyCounts(state.n);
+          $('tallyNext').textContent =
+            state.n < ANSWERS.length
+              ? 'Pupil ' + (state.n + 1) + ' of 20 says: ' + ANSWERS[state.n] + '.'
+              : 'All 20 answers are recorded.';
+          $('tallyNote').textContent =
+            state.tallyMsg ||
+            (state.n < ANSWERS.length
+              ? 'Tap the matching row to add a mark.'
+              : 'Check the total: ' +
+                c.walk +
+                ' + ' +
+                c.bus +
+                ' + ' +
+                c.car +
+                ' + ' +
+                c.metro +
+                ' = 20, one mark for each pupil.');
+          Array.prototype.forEach.call($('style-chips').children, function (b) {
+            b.setAttribute('aria-pressed', b.dataset.value === state.style ? 'true' : 'false');
+          });
+          $('last-box').setAttribute('aria-pressed', state.last ? 'true' : 'false');
+          var nf = fits(state.t);
+          $('boxesNote').textContent =
+            'An answer of ' +
+            fmt(state.t) +
+            ' h fits ' +
+            plural(nf, 'box', 'boxes') +
+            '. ' +
+            (overlaps() === 0 && state.last
+              ? 'Every answer fits exactly one box.'
+              : overlaps() > 0
+                ? 'Answers on a shared edge fit two boxes.'
+                : 'Answers over ' + fmt(state.b[2]) + ' h fit no box.');
+          Array.prototype.forEach.call($('width-chips').children, function (b) {
+            b.setAttribute('aria-pressed', b.dataset.value === String(state.w) ? 'true' : 'false');
+          });
+          var cl = classOf(state.h);
+          $('classesNote').textContent =
+            fix1(state.h) +
+            ' cm goes in ' +
+            ineq(cl[0], cl[1]) +
+            ', which holds ' +
+            plural(freq(cl[0]), 'height', 'heights') +
+            '.';
+        }
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () {
+            goTab(t.dataset.tab);
+          });
+          t.addEventListener('keydown', function (e) {
+            var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            if (!step) return;
+            var next = tabs[(i + step + tabs.length) % tabs.length];
+            goTab(next.dataset.tab);
+            next.focus();
+          });
+        });
+        function goTab(tab) {
+          state.tab = tab;
+          state.drag = null;
+          if (tab === 'practice') prepare();
+          render();
+        }
+        $('reset').addEventListener('click', function () {
+          var tab = state.tab;
+          state = copy(DEFAULTS);
+          state.tab = tab;
+          ps.fb = null;
+          ps.hint = false;
+          if (tab === 'practice') prepare();
+          render();
+        });
+        function render() {
+          tabs.forEach(function (t) {
+            var on = t.dataset.tab === state.tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+          });
+          Array.prototype.forEach.call(document.querySelectorAll('[data-panel]'), function (p) {
+            p.hidden = p.dataset.panel !== state.tab;
+          });
+          var focused = document.activeElement;
+          var keep = focused && focused.getAttribute ? focused.getAttribute('data-drag') : null;
+          var stage = $('stage');
+          clear(stage);
+          grid(svg('g', {}, stage));
+          var g = svg('g', {}, stage);
+          if (state.tab === 'types') viewTypes(g);
+          else if (state.tab === 'tally') viewTally(g, tallyCounts(state.n));
+          else if (state.tab === 'boxes') viewBoxes(g, true);
+          else if (state.tab === 'classes') viewClasses(g);
+          else viewPractice(g);
+          if (keep) {
+            var again = stage.querySelector('[data-drag="' + keep + '"]');
+            if (again) again.focus();
+          }
+          $('stage-title').textContent = TITLES[state.tab];
+          $('stage-side').textContent = SIDES[state.tab];
+          $('instruction').textContent = INSTRUCTIONS[state.tab];
+          renderDeck();
+          renderMetrics();
+          if (state.tab === 'practice') {
+            $('prompt').textContent = 'Challenge ' + (ps.i + 1) + ': ' + CH[ps.i].prompt;
+            renderPicker();
+            renderFeedback();
+          }
+        }
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
