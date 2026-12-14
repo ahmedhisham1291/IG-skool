@@ -14,6 +14,7 @@ export const PROGRESS_RPC = {
   kidAttempts: 'kid_attempt_history',
   kidsSummary: 'kids_progress_summary',
   classLessons: 'class_lesson_progress',
+  classLessonsByKid: 'class_progress_by_kid',
   kidTimeSpent: 'kid_time_spent',
   kidUnitTests: 'kid_unit_test_progress',
 } as const;
@@ -75,6 +76,12 @@ export const lessonProgressRow = z.object({
   completed_at: timestamp.nullable(),
   last_activity_at: timestamp.nullable(),
   status: lessonStatusSchema,
+});
+
+/** class_progress_by_kid: one row per kid of the class, with that kid's class_lesson_progress rows. */
+export const classKidLessonsRow = z.object({
+  kid_id: z.uuid(),
+  lessons: z.array(lessonProgressRow),
 });
 
 /** kid_section_progress: one row per published section of a published subject. */

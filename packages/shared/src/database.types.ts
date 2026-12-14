@@ -2788,6 +2788,13 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      class_progress_by_kid: {
+        Args: { p_class: string };
+        Returns: {
+          kid_id: string;
+          lessons: Json;
+        }[];
+      };
       complete_kid_sign_in: {
         Args: { p_code: string; p_device: string; p_kid: string; p_session: string };
         Returns: boolean;

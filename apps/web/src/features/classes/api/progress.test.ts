@@ -50,10 +50,11 @@ function from(table: string) {
   const builder = {
     select: () => builder,
     order: () => builder,
+    range: () => builder,
     eq: (column: string, value: unknown) => (filters.push([column, value]), builder),
     maybeSingle: async () => ({ data: rows()[0] ?? null, error: null }),
-    then: (resolve: (value: { data: Row[]; error: null }) => void) =>
-      resolve({ data: rows(), error: null }),
+    then: (resolve: (value: { data: Row[]; error: null; count: number }) => void) =>
+      resolve({ data: rows(), error: null, count: rows().length }),
   };
   return builder;
 }
@@ -101,7 +102,8 @@ function rpcAnswer(name: string, args: Record<string, unknown>) {
       ],
       error: null,
     };
-  if (name === 'class_lesson_progress') return { data: [K1_LESSON], error: null };
+  if (name === 'class_progress_by_kid')
+    return { data: [{ kid_id: K1, lessons: [K1_LESSON] }], error: null };
   return { data: [], error: null };
 }
 

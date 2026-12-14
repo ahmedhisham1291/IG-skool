@@ -1,7 +1,8 @@
 // E-1: the class grid reads every row of class_lesson_progress. PostgREST answers at most 1,000
 // rows per request and cuts the rest with status 200; a class of 30 kids and 40 lessons is 1,200
 // rows. A read that comes back short fails loudly: the grid never shows "Not started" for a
-// cell that did not arrive.
+// cell that did not arrive. Since docs/adr/0076 the rows come as one row per kid
+// (class_progress_by_kid), so the class is computed once: one request up to 1,000 kids.
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -29,8 +30,11 @@ const { getClassProgress } = await import('./progress');
 const { buildClassGrid } = await import('../model/grid');
 const { classCsv } = await import('../model/csv');
 
-/** A class of `kids` kids, each with a row for every one of `lessons` live lessons. */
-function seed(kids: number, lessons: number) {
+/**
+ * A class of `kids` kids, each with a row for every one of `lessons` live lessons. Without
+ * `byKid` the server is one that does not have class_progress_by_kid yet.
+ */
+function seed(kids: number, lessons: number, byKid = true) {
   const kidIds = Array.from({ length: kids }, (_, k) => id(5, k + 1));
   const lessonIds = Array.from({ length: lessons }, (_, l) => id(6, l + 1));
   server.tables = {
@@ -82,9 +86,14 @@ function seed(kids: number, lessons: number) {
     kids_progress_summary: () => summary,
     class_lesson_progress: () => rows,
   };
+  if (byKid) {
+    server.rpcs.class_progress_by_kid = () =>
+      kidIds.map((kidId) => ({ kid_id: kidId, lessons: rows.filter((r) => r.kid_id === kidId) }));
+  }
 }
 
-const gridCalls = () => server.requests.filter((r) => r.target === 'class_lesson_progress');
+const calls = (target: string) => server.requests.filter((r) => r.target === target);
+const gridCalls = () => [...calls('class_progress_by_kid'), ...calls('class_lesson_progress')];
 
 beforeEach(() => {
   server.maxRows = 1000;
@@ -109,16 +118,47 @@ describe('the class grid reads every row', () => {
     for (const line of lines.slice(1, 31)) expect(line).not.toMatch(/,,,/);
   });
 
-  it('reads 40 kids and 100 lessons in a few round trips', async () => {
+  it('reads 30 kids and 40 lessons in one call that computes the class once', async () => {
+    seed(30, 40);
+    expect((await getClassProgress(CLASS))?.lessons).toHaveLength(1200);
+    expect(gridCalls()).toHaveLength(1);
+    expect(calls('class_progress_by_kid')[0]?.counted).toBe(true);
+  });
+
+  it('reads 40 kids and 100 lessons in one call', async () => {
     seed(40, 100);
     const progress = await getClassProgress(CLASS);
     expect(progress?.lessons).toHaveLength(4000);
-    expect(gridCalls().length).toBeLessThanOrEqual(5);
+    expect(gridCalls()).toHaveLength(1);
   });
 
-  it('fails loudly when the server answers fewer rows than it counted', async () => {
-    seed(30, 40);
+  it('reads 200 kids and 150 lessons in one call', async () => {
+    seed(200, 150);
+    expect((await getClassProgress(CLASS))?.lessons).toHaveLength(30000);
+    expect(gridCalls()).toHaveLength(1);
+  });
+
+  it('still reads every kid of a class larger than one request', async () => {
+    seed(1200, 1);
+    expect((await getClassProgress(CLASS))?.lessons).toHaveLength(1200);
+    expect(calls('class_progress_by_kid')).toHaveLength(2);
+  });
+
+  it('fails loudly when the server answers fewer kids than it counted', async () => {
+    seed(600, 2);
     // A project whose max_rows is lower than the page the panel asks for.
+    server.maxRows = 500;
+    await expect(getClassProgress(CLASS)).rejects.toMatchObject({ code: 'internal' });
+  });
+
+  it('reads every row in pages from a server without the per-kid function', async () => {
+    seed(30, 40, false);
+    expect((await getClassProgress(CLASS))?.lessons).toHaveLength(1200);
+    expect(calls('class_lesson_progress')).toHaveLength(2);
+  });
+
+  it('fails loudly on that server too when rows are cut', async () => {
+    seed(30, 40, false);
     server.maxRows = 500;
     await expect(getClassProgress(CLASS)).rejects.toMatchObject({ code: 'internal' });
   });

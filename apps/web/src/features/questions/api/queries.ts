@@ -4,6 +4,8 @@
 import 'server-only';
 import type { QuestionType } from '@ig-skool/shared';
 
+import { readAllRows } from '@/lib/data/all-rows';
+
 import type { AssessmentKind } from '../model/assessment-form';
 import { PAGE_SIZE, likePattern, stemPreview, type QuestionFilters } from '../model/filters';
 import { IMAGE_LINK_SECONDS } from '../model/image';
@@ -116,13 +118,18 @@ export async function getQuestion(id: string): Promise<QuestionDetail | null> {
 
 export async function listAssessments(): Promise<AssessmentListRow[]> {
   const supabase = await editorClient();
-  const { data, error } = await supabase
-    .from('assessments')
-    .select(
-      'id, kind, title, published, lessons(title), sections(title), assessment_questions(marks)',
-    )
-    .order('updated_at', { ascending: false })
-    .limit(500);
+  // Every assessment, newest first: the page lists them all (docs/adr/0056).
+  const { data, error } = await readAllRows('listAssessments', (from, to) =>
+    supabase
+      .from('assessments')
+      .select(
+        'id, kind, title, published, lessons(title), sections(title), assessment_questions(marks)',
+        { count: 'exact' },
+      )
+      .order('updated_at', { ascending: false })
+      .order('id')
+      .range(from, to),
+  );
   if (error) throw fromDbError('listAssessments', error);
   return data.map((row) => ({
     id: row.id,
