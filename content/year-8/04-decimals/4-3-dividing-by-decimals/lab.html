@@ -1,0 +1,1734 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Dividing by decimals lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button,
+      input {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      .handle:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 640px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.text {
+        border-color: transparent;
+        background: transparent;
+        color: var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .tab {
+        min-height: 44px;
+        padding: 6px 14px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        text-align: left;
+        line-height: 18px;
+      }
+      .tab .n {
+        display: block;
+        font-family: var(--read);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .tab[aria-selected='true'] {
+        border-color: var(--ink);
+        box-shadow: inset 0 -3px 0 var(--brass);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+      @media (min-width: 900px) {
+        .layout {
+          grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-head {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-family: var(--font);
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      #stage-side {
+        color: var(--muted);
+        font-family: var(--read);
+        font-weight: 400;
+      }
+      .stage svg {
+        display: block;
+        width: 100%;
+        max-width: 640px;
+        height: auto;
+        margin: 0 auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .stage text {
+        paint-order: stroke;
+        stroke: #ffffff;
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+      .handle {
+        cursor: grab;
+        touch-action: none;
+      }
+      .hintline {
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      .flabel {
+        display: block;
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .row .val {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chip {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 8px 14px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .chip[aria-pressed='true'] {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: #fff;
+      }
+      .note {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .progress {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        font-family: var(--font);
+      }
+      .picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .picker button {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+      }
+      .picker button[aria-current='true'] {
+        border-color: var(--ink);
+        box-shadow: inset 0 -3px 0 var(--brass);
+      }
+      .picker button.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .prompt {
+        font-weight: 500;
+      }
+      #answer input {
+        width: 160px;
+        max-width: 100%;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 18px;
+      }
+      .msg {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+      }
+      .msg.ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .msg.bad {
+        background: var(--danger-soft);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+      .msg.hint {
+        color: var(--brass-deep);
+        border-color: var(--brass);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .metric .k {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .metric .big {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 34px;
+        font-weight: 500;
+      }
+      .metric .f {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .terms {
+        margin-top: 16px;
+      }
+      .terms dl {
+        margin: 0;
+      }
+      .terms dt {
+        font-family: var(--font);
+        font-weight: 500;
+        margin-top: 10px;
+      }
+      .terms dd {
+        margin: 2px 0 0;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Dividing by decimals<small>Year 8, lesson 4.3</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset every step">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>How many fit?</h1>
+      <p class="intro">
+        A division asks how many times the divisor fits into the dividend. Drag the handles on the
+        number line and the graph, and watch the answer change. You will see why we can make the
+        divisor a whole number first, and why dividing by a number less than 1 gives a bigger
+        answer.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-fit" data-tab="fit" aria-selected="true">
+          <span class="n">Step 1</span>Fit
+        </button>
+        <button class="tab" role="tab" id="tab-scale" data-tab="scale" aria-selected="false">
+          <span class="n">Step 2</span>Scale
+        </button>
+        <button class="tab" role="tab" id="tab-size" data-tab="size" aria-selected="false">
+          <span class="n">Step 3</span>Size
+        </button>
+        <button class="tab" role="tab" id="tab-facts" data-tab="facts" aria-selected="false">
+          <span class="n">Step 4</span>Facts
+        </button>
+        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing">
+          <div class="stage-head">
+            <span id="stage-title">Jumps on a number line</span>
+            <span id="stage-side"></span>
+          </div>
+          <div class="stage" id="stage"></div>
+          <p class="hintline" id="instruction" aria-live="polite"></p>
+        </section>
+
+        <section class="card deck" aria-label="Controls">
+          <div data-panel="fit">
+            <h2>Division as jumps</h2>
+            <p>
+              Jump from 0 in steps of the divisor. The number of jumps that reach the dividend is
+              the answer. Drag the brass handle for the divisor and the navy handle for the
+              dividend.
+            </p>
+            <div class="field">
+              <span class="flabel">Dividend</span>
+              <div class="row">
+                <button
+                  type="button"
+                  class="btn"
+                  data-nudge="a"
+                  data-by="-10"
+                  aria-label="Decrease the dividend by 0.1"
+                >
+                  −
+                </button>
+                <span class="val" id="a-out">7.2</span>
+                <button
+                  type="button"
+                  class="btn"
+                  data-nudge="a"
+                  data-by="10"
+                  aria-label="Increase the dividend by 0.1"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="flabel">Divisor</span>
+              <div class="row">
+                <button
+                  type="button"
+                  class="btn"
+                  data-nudge="d"
+                  data-by="-5"
+                  aria-label="Decrease the divisor by 0.05"
+                >
+                  −
+                </button>
+                <span class="val" id="d-out">0.6</span>
+                <button
+                  type="button"
+                  class="btn"
+                  data-nudge="d"
+                  data-by="5"
+                  aria-label="Increase the divisor by 0.05"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="scale" hidden>
+            <h2>Multiply both numbers</h2>
+            <p>
+              Multiply the dividend and the divisor by the same number. The jumps do not move: only
+              the labels change, so the answer stays the same.
+            </p>
+            <div class="field">
+              <span class="flabel">Multiply both by</span>
+              <div
+                class="chips"
+                id="scale-chips"
+                role="group"
+                aria-label="Multiply both numbers by"
+              ></div>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="make-whole">
+                Make the divisor whole
+              </button>
+            </div>
+            <p class="note">Use the Fit step or the handles to change the numbers.</p>
+          </div>
+
+          <div data-panel="size" hidden>
+            <h2>Small divisor, big answer</h2>
+            <p>
+              The graph shows the dividend divided by every divisor from 0.2 to 4. Drag the point P
+              left and right. Watch the answer when the divisor is less than 1.
+            </p>
+            <div class="field">
+              <span class="flabel">Dividend</span>
+              <div class="chips" id="n-chips" role="group" aria-label="Choose the dividend"></div>
+            </div>
+            <div class="field">
+              <span class="flabel">Divisor</span>
+              <div class="row">
+                <button
+                  type="button"
+                  class="btn"
+                  data-nudge="x"
+                  data-by="-10"
+                  aria-label="Decrease the graph divisor by 0.1"
+                >
+                  −
+                </button>
+                <span class="val" id="x-out">2</span>
+                <button
+                  type="button"
+                  class="btn"
+                  data-nudge="x"
+                  data-by="10"
+                  aria-label="Increase the graph divisor by 0.1"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="facts" hidden>
+            <h2>One fact, many divisions</h2>
+            <p>
+              Start from a multiplication you know. Move the point in the dividend and in the
+              divisor, then make the divisor whole to find the answer.
+            </p>
+            <div class="field">
+              <span class="flabel">Known fact</span>
+              <div
+                class="chips"
+                id="fact-chips"
+                role="group"
+                aria-label="Choose the known fact"
+              ></div>
+            </div>
+            <div class="field">
+              <span class="flabel">Dividend</span>
+              <div class="row">
+                <button
+                  type="button"
+                  class="btn"
+                  data-shift="p"
+                  data-by="1"
+                  aria-label="Divide the dividend by 10"
+                >
+                  ÷ 10
+                </button>
+                <span class="val" id="p-out">3.22</span>
+                <button
+                  type="button"
+                  class="btn"
+                  data-shift="p"
+                  data-by="-1"
+                  aria-label="Multiply the dividend by 10"
+                >
+                  × 10
+                </button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="flabel">Divisor</span>
+              <div class="row">
+                <button
+                  type="button"
+                  class="btn"
+                  data-shift="q"
+                  data-by="1"
+                  aria-label="Divide the divisor by 10"
+                >
+                  ÷ 10
+                </button>
+                <span class="val" id="q-out">0.14</span>
+                <button
+                  type="button"
+                  class="btn"
+                  data-shift="q"
+                  data-by="-1"
+                  aria-label="Multiply the divisor by 10"
+                >
+                  × 10
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="practice" hidden>
+            <h2>Guided practice</h2>
+            <div class="progress">
+              <svg id="arc" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"></svg>
+              <span id="done-count">0 of 6 done</span>
+            </div>
+            <div class="picker" id="picker" role="group" aria-label="Choose a challenge"></div>
+            <p class="prompt" id="prompt"></p>
+            <div id="pnudge"></div>
+            <div id="answer"></div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn text" id="next">Next</button>
+            </div>
+            <div class="msg hint" id="hint-box" hidden></div>
+            <div class="msg" id="feedback" role="status" hidden></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="metrics" id="metrics" aria-label="Live numbers"></section>
+
+      <section class="card terms" aria-label="Words and rules">
+        <h3>Words and rules</h3>
+        <dl>
+          <dt>Dividend</dt>
+          <dd>The number being divided: a in a ÷ d.</dd>
+          <dt>Divisor</dt>
+          <dd>The number you divide by: d in a ÷ d.</dd>
+          <dt>Quotient</dt>
+          <dd>The answer: how many d fit into a.</dd>
+          <dt>Equivalent divisions</dt>
+          <dd>a ÷ d = (a × 10) ÷ (d × 10) = (a × 100) ÷ (d × 100)</dd>
+          <dt>Make the divisor whole</dt>
+          <dd>Multiply both numbers by 10 for each decimal place of the divisor.</dd>
+          <dt>Size of the answer</dt>
+          <dd>d between 0 and 1: a ÷ d &gt; a. d = 1: a ÷ d = a. d &gt; 1: a ÷ d &lt; a.</dd>
+          <dt>Inverse check</dt>
+          <dd>(a ÷ d) × d = a</dd>
+        </dl>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var NS = 'http://www.w3.org/2000/svg';
+        var C = {
+          ink: '#0f2542',
+          line: '#dce2ea',
+          muted: '#51607a',
+          brass: '#c9a35b',
+          brassDeep: '#8a6a24',
+          sky: '#1c6fb7',
+          success: '#0e7a5b',
+          danger: '#c23b3b',
+        };
+        var FACTS = [
+          { a: 23, b: 14, c: 322 },
+          { a: 37, b: 26, c: 962 },
+          { a: 45, b: 16, c: 720 },
+        ];
+        var START = { a: 720, d: 60, scale: 1, n: 6, x: 200, fact: 0, p: 2, q: 2 };
+        var S = {};
+        var tab = 'fit';
+        var mode = 'fit';
+        var drag = null;
+
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        function el(tag, attrs, parent, text) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (text !== undefined) e.textContent = text;
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+
+        // Numbers are whole numbers with a count of decimal places: value = n / 10^dp.
+        function fmt(n, dp) {
+          if (dp <= 0) return String(n * Math.pow(10, -dp));
+          var s = String(n);
+          while (s.length < dp + 1) s = '0' + s;
+          var whole = s.slice(0, s.length - dp);
+          var frac = s.slice(s.length - dp).replace(/0+$/, '');
+          return frac ? whole + '.' + frac : whole;
+        }
+        var h = function (v) {
+          return fmt(v, 2);
+        };
+        // a / d for two numbers in hundredths, as text.
+        function quotient(a, d) {
+          if ((a * 1000) % d === 0) return fmt((a * 1000) / d, 3);
+          return '≈ ' + fmt(Math.round((a * 100) / d), 2);
+        }
+        function svgPoint(svg, ev) {
+          var p = svg.createSVGPoint();
+          p.x = ev.clientX;
+          p.y = ev.clientY;
+          return p.matrixTransform(svg.getScreenCTM().inverse());
+        }
+
+        // A draggable handle: a slider for keyboards and screen readers.
+        function handle(parent, cx, cy, color, label, valueText, key) {
+          var g = el(
+            'g',
+            {
+              class: 'handle',
+              tabindex: '0',
+              role: 'slider',
+              'aria-label': label,
+              'aria-valuetext': valueText,
+              id: 'h-' + key,
+            },
+            parent,
+          );
+          el('circle', { cx: cx, cy: cy, r: 34, fill: 'transparent' }, g);
+          el(
+            'circle',
+            { cx: cx, cy: cy, r: 12, fill: '#ffffff', stroke: color, 'stroke-width': 4 },
+            g,
+          );
+          el('circle', { cx: cx, cy: cy, r: 4, fill: color }, g);
+          // The stage keeps the pointer: the drawing is redrawn while the handle moves.
+          g.addEventListener('pointerdown', function (ev) {
+            drag = key;
+            $('stage').setPointerCapture(ev.pointerId);
+            ev.preventDefault();
+          });
+          g.addEventListener('keydown', function (ev) {
+            var by = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[ev.key];
+            if (!by) return;
+            ev.preventDefault();
+            nudge(key, by * 5);
+            var again = $('h-' + key);
+            if (again) again.focus();
+          });
+          return g;
+        }
+
+        // ---- the number line (steps 1 and 2) ----
+        var NL = { x0: 30, x1: 450, y: 165, max: 800 };
+        var xOfH = function (v) {
+          return NL.x0 + (v / NL.max) * (NL.x1 - NL.x0);
+        };
+        function drawFit(svg) {
+          var a = S.a;
+          var d = S.d;
+          var k = tab === 'scale' ? S.scale : 1;
+          for (var u = 0; u <= 8; u += 1) {
+            var x = xOfH(u * 100);
+            el(
+              'line',
+              { x1: x, y1: NL.y - 8, x2: x, y2: NL.y + 8, stroke: C.ink, 'stroke-width': 1.5 },
+              svg,
+            );
+            el(
+              'text',
+              { x: x, y: NL.y + 30, 'font-size': 15, 'text-anchor': 'middle', fill: C.muted },
+              svg,
+              fmt(u * 100 * k, 2),
+            );
+          }
+          el(
+            'line',
+            {
+              x1: NL.x0 - 10,
+              y1: NL.y,
+              x2: NL.x1 + 14,
+              y2: NL.y,
+              stroke: C.ink,
+              'stroke-width': 2,
+            },
+            svg,
+          );
+          var whole = Math.floor(a / d);
+          for (var i = 0; i < whole; i += 1) {
+            var p = xOfH(i * d);
+            var q = xOfH((i + 1) * d);
+            var up = Math.min(60, Math.max(10, (q - p) * 0.9));
+            el(
+              'path',
+              {
+                d:
+                  'M' +
+                  p +
+                  ' ' +
+                  NL.y +
+                  ' Q' +
+                  (p + q) / 2 +
+                  ' ' +
+                  (NL.y - up * 2) +
+                  ' ' +
+                  q +
+                  ' ' +
+                  NL.y,
+                fill: 'none',
+                stroke: C.sky,
+                'stroke-width': 2,
+              },
+              svg,
+            );
+          }
+          if (a % d !== 0) {
+            el(
+              'path',
+              {
+                d: 'M' + xOfH(whole * d) + ' ' + (NL.y - 4) + ' L' + xOfH(a) + ' ' + (NL.y - 4),
+                stroke: C.brass,
+                'stroke-width': 4,
+                'stroke-dasharray': '5 4',
+              },
+              svg,
+            );
+          }
+          if (whole > 0) {
+            var last = xOfH((whole - 0.5) * d);
+            el(
+              'text',
+              {
+                x: Math.min(Math.max(last, 60), 420),
+                y: NL.y - 78,
+                'font-size': 16,
+                'text-anchor': 'middle',
+                fill: C.sky,
+              },
+              svg,
+              whole + (whole === 1 ? ' jump' : ' jumps'),
+            );
+          }
+          var dx = xOfH(d);
+          el(
+            'line',
+            {
+              x1: dx,
+              y1: 70,
+              x2: dx,
+              y2: NL.y,
+              stroke: C.brass,
+              'stroke-width': 1.5,
+              'stroke-dasharray': '3 3',
+            },
+            svg,
+          );
+          el(
+            'text',
+            {
+              x: Math.min(Math.max(dx, 40), 440),
+              y: 34,
+              'font-size': 15,
+              'text-anchor': 'middle',
+              fill: C.brassDeep,
+            },
+            svg,
+            'divisor ' + h(d * k),
+          );
+          handle(svg, dx, 70, C.brass, 'Divisor', h(d * k), 'd');
+          var ax = xOfH(a);
+          el(
+            'line',
+            { x1: ax, y1: NL.y, x2: ax, y2: NL.y + 12, stroke: C.ink, 'stroke-width': 1.5 },
+            svg,
+          );
+          el(
+            'line',
+            { x1: ax, y1: NL.y + 38, x2: ax, y2: 214, stroke: C.ink, 'stroke-width': 1.5 },
+            svg,
+          );
+          handle(svg, ax, 214, C.ink, 'Dividend', h(a * k), 'a');
+          el(
+            'text',
+            {
+              x: Math.min(Math.max(ax, 50), 430),
+              y: 246,
+              'font-size': 15,
+              'text-anchor': 'middle',
+              fill: C.ink,
+            },
+            svg,
+            'dividend ' + h(a * k),
+          );
+        }
+
+        // ---- the graph of n ÷ d (step 3) ----
+        var G = { x0: 50, x1: 460, y0: 262, y1: 24, xmax: 4, ymax: 30 };
+        var gx = function (v) {
+          return G.x0 + (v / G.xmax) * (G.x1 - G.x0);
+        };
+        var gy = function (v) {
+          return G.y0 - (v / G.ymax) * (G.y0 - G.y1);
+        };
+        function drawSize(svg) {
+          for (var i = 0; i <= 8; i += 1) {
+            var x = gx(i / 2);
+            el(
+              'line',
+              { x1: x, y1: G.y1, x2: x, y2: G.y0, stroke: C.line, 'stroke-width': 1 },
+              svg,
+            );
+            if (i % 2 === 0)
+              el(
+                'text',
+                { x: x, y: G.y0 + 22, 'font-size': 14, 'text-anchor': 'middle', fill: C.muted },
+                svg,
+                String(i / 2),
+              );
+          }
+          for (var j = 0; j <= 30; j += 5) {
+            var y = gy(j);
+            el(
+              'line',
+              { x1: G.x0, y1: y, x2: G.x1, y2: y, stroke: C.line, 'stroke-width': 1 },
+              svg,
+            );
+            el(
+              'text',
+              { x: G.x0 - 8, y: y + 5, 'font-size': 14, 'text-anchor': 'end', fill: C.muted },
+              svg,
+              String(j),
+            );
+          }
+          el(
+            'line',
+            { x1: G.x0, y1: G.y0, x2: G.x1, y2: G.y0, stroke: C.ink, 'stroke-width': 1.5 },
+            svg,
+          );
+          el(
+            'line',
+            { x1: G.x0, y1: G.y0, x2: G.x0, y2: G.y1, stroke: C.ink, 'stroke-width': 1.5 },
+            svg,
+          );
+          el(
+            'text',
+            { x: G.x1, y: G.y0 + 40, 'font-size': 14, 'text-anchor': 'end', fill: C.muted },
+            svg,
+            'divisor',
+          );
+          var pts = [];
+          for (var t = S.n / 30; t <= 4.0001; t += 0.02)
+            pts.push(gx(t).toFixed(1) + ',' + gy(S.n / t).toFixed(1));
+          el(
+            'polyline',
+            { points: pts.join(' '), fill: 'none', stroke: C.sky, 'stroke-width': 2.5 },
+            svg,
+          );
+          el(
+            'line',
+            {
+              x1: G.x0,
+              y1: gy(S.n),
+              x2: G.x1,
+              y2: gy(S.n),
+              stroke: C.brass,
+              'stroke-width': 2,
+              'stroke-dasharray': '6 5',
+            },
+            svg,
+          );
+          el(
+            'text',
+            {
+              x: G.x1 - 4,
+              y: gy(S.n) - 8,
+              'font-size': 14,
+              'text-anchor': 'end',
+              fill: C.brassDeep,
+            },
+            svg,
+            'the dividend, ' + S.n,
+          );
+          el(
+            'line',
+            {
+              x1: gx(1),
+              y1: G.y1,
+              x2: gx(1),
+              y2: G.y0,
+              stroke: C.muted,
+              'stroke-width': 1.5,
+              'stroke-dasharray': '4 4',
+            },
+            svg,
+          );
+          var v = (S.n * 100) / S.x;
+          var px = gx(S.x / 100);
+          var py = gy(v);
+          var color = S.x < 100 ? C.success : S.x === 100 ? C.brassDeep : C.ink;
+          el(
+            'line',
+            {
+              x1: px,
+              y1: py,
+              x2: px,
+              y2: G.y0,
+              stroke: color,
+              'stroke-width': 1,
+              'stroke-dasharray': '2 3',
+            },
+            svg,
+          );
+          handle(svg, px, py, color, 'Point P, the divisor', h(S.x), 'x');
+          var lx = px > 300 ? px - 20 : px + 22;
+          el(
+            'text',
+            {
+              x: lx,
+              y: Math.max(py - 14, 40),
+              'font-size': 15,
+              'text-anchor': px > 300 ? 'end' : 'start',
+              fill: color,
+            },
+            svg,
+            'P: ' + S.n + ' ÷ ' + h(S.x) + ' = ' + quotient(S.n * 100, S.x),
+          );
+        }
+
+        // ---- place value columns (step 4) ----
+        var PV = [3, 2, 1, 0, -1, -2, -3];
+        var PVX = function (k) {
+          return 116 + (3 - k) * 52;
+        };
+        function digitsAt(n, dp) {
+          var out = {};
+          var s = String(n);
+          for (var j = 0; j < s.length; j += 1) out[s.length - 1 - j - dp] = s[j];
+          // A number less than 1 gets a 0 in the ones and zeros up to its first digit.
+          for (var k = 0; k > s.length - 1 - dp; k -= 1) out[k] = '0';
+          return out;
+        }
+        function norm(n, dp) {
+          while (dp > 0 && n % 10 === 0) {
+            n /= 10;
+            dp -= 1;
+          }
+          return { n: n, dp: dp };
+        }
+        function factState() {
+          var f = FACTS[S.fact];
+          var div = norm(f.c, S.p);
+          var dis = norm(f.b, S.q);
+          var whole = Math.max(0, dis.dp);
+          var ans = norm(f.a, S.p - S.q);
+          return { f: f, div: div, dis: dis, whole: whole, ans: ans };
+        }
+        var show = fmt;
+        function drawFacts(svg) {
+          var st = factState();
+          var names = {
+            3: '1000s',
+            2: '100s',
+            1: '10s',
+            0: '1s',
+            '-1': '0.1s',
+            '-2': '0.01s',
+            '-3': '0.001s',
+          };
+          PV.forEach(function (k) {
+            el(
+              'text',
+              { x: PVX(k), y: 30, 'font-size': 13, 'text-anchor': 'middle', fill: C.muted },
+              svg,
+              names[k],
+            );
+            el(
+              'line',
+              {
+                x1: PVX(k) + 26,
+                y1: 40,
+                x2: PVX(k) + 26,
+                y2: 190,
+                stroke: C.line,
+                'stroke-width': 1,
+              },
+              svg,
+            );
+          });
+          el('line', { x1: 64, y1: 40, x2: 476, y2: 40, stroke: C.line, 'stroke-width': 1 }, svg);
+          el('circle', { cx: PVX(0) + 26, cy: 100, r: 3.5, fill: C.ink }, svg);
+          el('circle', { cx: PVX(0) + 26, cy: 166, r: 3.5, fill: C.ink }, svg);
+          el('text', { x: 4, y: 104, 'font-size': 13, fill: C.muted }, svg, 'dividend');
+          el('text', { x: 4, y: 170, 'font-size': 13, fill: C.muted }, svg, 'divisor');
+          [
+            [st.div, 104, C.ink],
+            [st.dis, 170, C.brassDeep],
+          ].forEach(function (r) {
+            var ds = digitsAt(r[0].n, r[0].dp);
+            for (var k in ds) {
+              if (+k <= 3 && +k >= -3)
+                el(
+                  'text',
+                  { x: PVX(+k), y: r[1], 'font-size': 26, 'text-anchor': 'middle', fill: r[2] },
+                  svg,
+                  ds[k],
+                );
+            }
+          });
+          var mult = Math.pow(10, st.whole);
+          var line = show(st.div.n, st.div.dp) + ' ÷ ' + show(st.dis.n, st.dis.dp);
+          var line2 =
+            mult > 1 ? '= ' + show(st.div.n, st.div.dp - st.whole) + ' ÷ ' + st.dis.n : '';
+          el(
+            'text',
+            { x: 240, y: 222, 'font-size': 17, 'text-anchor': 'middle', fill: C.ink },
+            svg,
+            line + ' ' + line2,
+          );
+          el(
+            'text',
+            { x: 240, y: 248, 'font-size': 17, 'text-anchor': 'middle', fill: C.success },
+            svg,
+            '= ' + show(st.ans.n, st.ans.dp),
+          );
+        }
+
+        function drawCard(svg, big, small) {
+          el(
+            'rect',
+            {
+              x: 40,
+              y: 40,
+              width: 400,
+              height: 170,
+              rx: 20,
+              fill: '#ffffff',
+              stroke: C.brass,
+              'stroke-width': 2,
+            },
+            svg,
+          );
+          el(
+            'text',
+            {
+              x: 240,
+              y: 135,
+              'font-size': 40,
+              'text-anchor': 'middle',
+              fill: C.ink,
+              'font-family': 'Jost, Inter, sans-serif',
+            },
+            svg,
+            big,
+          );
+          if (small)
+            el(
+              'text',
+              { x: 240, y: 180, 'font-size': 16, 'text-anchor': 'middle', fill: C.muted },
+              svg,
+              small,
+            );
+        }
+
+        function dragTo(key, svgX) {
+          if (key === 'a' || key === 'd') {
+            var v = Math.round((((svgX - NL.x0) / (NL.x1 - NL.x0)) * NL.max) / 5) * 5;
+            setVal(key, v);
+          } else if (key === 'x') {
+            setVal('x', Math.round((((svgX - G.x0) / (G.x1 - G.x0)) * 400) / 5) * 5);
+          }
+        }
+        var LIM = { a: [50, 800], d: [15, 300], x: [20, 400] };
+        function setVal(key, v) {
+          var lim = LIM[key];
+          v = Math.max(lim[0], Math.min(lim[1], v));
+          if (S[key] === v) return;
+          S[key] = v;
+          render();
+        }
+        function nudge(key, by) {
+          setVal(key, S[key] + by);
+        }
+
+        // ---- metrics ----
+        function metric(k, big, f, id) {
+          return (
+            '<div class="metric"' +
+            (id ? ' id="' + id + '"' : '') +
+            '><div class="k">' +
+            k +
+            '</div><div class="big">' +
+            big +
+            '</div><div class="f">' +
+            f +
+            '</div></div>'
+          );
+        }
+        function metrics() {
+          var m = $('metrics');
+          var html = '';
+          if (mode === 'fit') {
+            var k = tab === 'scale' ? S.scale : 1;
+            var whole = Math.floor(S.a / S.d);
+            html += metric('Dividend', h(S.a * k), 'a, the number being divided');
+            html += metric('Divisor', h(S.d * k), 'd, the size of one jump');
+            html += metric(
+              'Quotient',
+              quotient(S.a, S.d),
+              'a ÷ d = ' + h(S.a * k) + ' ÷ ' + h(S.d * k),
+              'm-quot',
+            );
+            if (tab === 'scale') {
+              html += metric(
+                'Divisor whole?',
+                (S.d * k) % 100 === 0 ? 'Yes' : 'Not yet',
+                'd × ' + k + ' = ' + h(S.d * k),
+                'm-whole',
+              );
+            } else {
+              html += metric(
+                'Whole jumps',
+                String(whole),
+                whole +
+                  ' × ' +
+                  h(S.d) +
+                  ' = ' +
+                  h(whole * S.d) +
+                  (whole * S.d === S.a ? ' = a' : ' ≤ a'),
+                'm-jumps',
+              );
+            }
+          } else if (mode === 'size') {
+            var cmp = S.x < 100 ? 'Bigger' : S.x === 100 ? 'Equal' : 'Smaller';
+            var why =
+              S.x < 100
+                ? 'd < 1, so n ÷ d > n'
+                : S.x === 100
+                  ? 'd = 1, so n ÷ d = n'
+                  : 'd > 1, so n ÷ d < n';
+            html += metric('Dividend', String(S.n), 'n');
+            html += metric('Divisor', h(S.x), 'd, the x of P');
+            html += metric(
+              'Answer',
+              quotient(S.n * 100, S.x),
+              'n ÷ d, the height of P',
+              'm-answer',
+            );
+            html += metric('Compared with ' + S.n, cmp, why, 'm-compare');
+          } else if (mode === 'facts') {
+            var st = factState();
+            var mult = Math.pow(10, st.whole);
+            html += metric(
+              'Known fact',
+              st.f.a + ' × ' + st.f.b + ' = ' + st.f.c,
+              'so ' + st.f.c + ' ÷ ' + st.f.b + ' = ' + st.f.a,
+            );
+            html += metric(
+              'Make the divisor whole',
+              mult > 1 ? 'Both × ' + mult : 'Already whole',
+              show(st.dis.n, st.dis.dp) + ' × ' + mult + ' = ' + st.dis.n,
+              'm-whole',
+            );
+            var newDiv = norm(st.div.n, st.div.dp - st.whole);
+            html += metric(
+              'Whole division',
+              show(newDiv.n, newDiv.dp) + ' ÷ ' + st.dis.n,
+              'compare with ' + st.f.c + ' ÷ ' + st.f.b,
+            );
+            html += metric(
+              'Answer',
+              show(st.ans.n, st.ans.dp),
+              'the dividend is ' + ratio(S.p - st.whole) + ' ' + st.f.c,
+              'm-answer',
+            );
+          }
+          if (tab === 'practice')
+            html = metric('Practice', done.length + ' of 6', 'challenges done') + html;
+          m.innerHTML = html;
+        }
+        function ratio(e) {
+          if (e === 0) return 'the same as';
+          var t = String(Math.pow(10, Math.abs(e)));
+          return t + ' times ' + (e > 0 ? 'smaller than' : 'bigger than');
+        }
+
+        // ---- practice ----
+        var CH = [
+          {
+            mode: 'fit',
+            prompt: 'Set the divisor to 0.5. Then move the dividend so that the answer is 8.',
+            hint: 'You need 8 jumps of 0.5. Work out 8 × 0.5.',
+            setup: { a: 300, d: 100 },
+            nudges: [
+              ['d', 'The divisor', 5],
+              ['a', 'The dividend', 10],
+            ],
+            check: function () {
+              if (S.d !== 50)
+                return [false, 'First make the divisor 0.5. It is ' + h(S.d) + ' now.'];
+              if (S.a === 400) return [true, 'Correct: 4 ÷ 0.5 = 8, because 8 × 0.5 = 4.'];
+              return [
+                false,
+                'The answer is ' + quotient(S.a, S.d) + ' now. You need exactly 8 jumps.',
+              ];
+            },
+          },
+          {
+            mode: 'fit',
+            prompt: 'Make a division with divisor 0.25 and answer 12.',
+            hint: 'Use the inverse: the dividend is 12 × 0.25.',
+            setup: { a: 200, d: 50 },
+            nudges: [
+              ['d', 'The divisor', 5],
+              ['a', 'The dividend', 10],
+            ],
+            check: function () {
+              if (S.d !== 25)
+                return [false, 'First make the divisor 0.25. It is ' + h(S.d) + ' now.'];
+              if (S.a === 300) return [true, 'Correct: 3 ÷ 0.25 = 12, because 12 × 0.25 = 3.'];
+              return [false, 'The answer is ' + quotient(S.a, S.d) + ' now, not 12.'];
+            },
+          },
+          {
+            mode: 'card',
+            card: ['3.5 ÷ 0.07', 'Make the divisor whole first.'],
+            prompt: 'Work out 3.5 ÷ 0.07.',
+            hint: '0.07 has two decimal places, so multiply both numbers by 100.',
+            answer: '50',
+            wrong: {
+              5: 'That multiplies 3.5 by 10 but 0.07 by 100. Multiply both by 100: 350 ÷ 7.',
+              0.5: 'Dividing by a number less than 1 gives an answer bigger than 3.5.',
+              500: 'Check: 500 × 0.07 = 35, not 3.5.',
+            },
+            right: 'Correct: 3.5 ÷ 0.07 = 350 ÷ 7 = 50.',
+          },
+          {
+            mode: 'size',
+            prompt: 'Move P so that 6 ÷ divisor = 15.',
+            hint: 'The answer 15 is bigger than 6, so the divisor is less than 1. Work out 6 ÷ 15.',
+            setup: { n: 6, x: 200 },
+            nudges: [['x', 'The divisor', 10]],
+            check: function () {
+              if (S.n !== 6) return [false, 'Choose the dividend 6 first.'];
+              if (S.x === 40) return [true, 'Correct: 6 ÷ 0.4 = 60 ÷ 4 = 15.'];
+              return [
+                false,
+                '6 ÷ ' +
+                  h(S.x) +
+                  ' = ' +
+                  quotient(600, S.x) +
+                  '. ' +
+                  (600 / S.x < 15
+                    ? 'Move P left: a smaller divisor gives a bigger answer.'
+                    : 'Move P right.'),
+              ];
+            },
+          },
+          {
+            mode: 'card',
+            card: ['32.2 ÷ 0.14', 'You know 23 × 14 = 322.'],
+            prompt: 'Use 23 × 14 = 322 to work out 32.2 ÷ 0.14.',
+            hint: 'Multiply both by 100: 3220 ÷ 14. How does 3220 compare with 322?',
+            answer: '230',
+            wrong: {
+              23: 'Multiply both by 100: 3220 ÷ 14. The dividend is 10 times 322, so the answer is 10 times 23.',
+              2.3: 'Estimate: 32 ÷ 0.1 = 320, so the answer is in the hundreds.',
+              2300: 'Check: 2300 × 0.14 = 322, not 32.2.',
+            },
+            right: 'Correct: 32.2 ÷ 0.14 = 3220 ÷ 14 = 230.',
+          },
+          {
+            mode: 'card',
+            card: ['8.9 ÷ 0.32', 'Estimate: round to friendly numbers.'],
+            prompt: 'Which is the best estimate of 8.9 ÷ 0.32?',
+            hint: 'Round to 9 ÷ 0.3, then multiply both by 10.',
+            options: ['3', '30', '300', '2.7'],
+            answer: '30',
+            wrong: {
+              3: 'Round to 9 ÷ 0.3 = 90 ÷ 3. Remember to multiply both numbers.',
+              300: 'Check: 300 × 0.3 = 90, not 9.',
+              2.7: 'That is about 9 × 0.3, a multiplication.',
+            },
+            right: 'Correct: 9 ÷ 0.3 = 90 ÷ 3 = 30.',
+          },
+        ];
+        var ci = 0;
+        var done = [];
+        var choice = null;
+
+        function renderArc() {
+          var svg = $('arc');
+          svg.innerHTML = '';
+          el(
+            'circle',
+            { cx: 22, cy: 22, r: 17, fill: 'none', stroke: C.line, 'stroke-width': 2 },
+            svg,
+          );
+          var f = done.length / 6;
+          if (f > 0) {
+            var a = f * Math.PI * 2 - Math.PI / 2;
+            var x = 22 + 17 * Math.cos(a);
+            var y = 22 + 17 * Math.sin(a);
+            if (f >= 1)
+              el(
+                'circle',
+                { cx: 22, cy: 22, r: 17, fill: 'none', stroke: C.brass, 'stroke-width': 3 },
+                svg,
+              );
+            else
+              el(
+                'path',
+                {
+                  d:
+                    'M22 5 A17 17 0 ' +
+                    (f > 0.5 ? 1 : 0) +
+                    ' 1 ' +
+                    x.toFixed(2) +
+                    ' ' +
+                    y.toFixed(2),
+                  fill: 'none',
+                  stroke: C.brass,
+                  'stroke-width': 3,
+                  'stroke-linecap': 'round',
+                },
+                svg,
+              );
+            el('circle', { cx: x, cy: y, r: 3.5, fill: C.brass }, svg);
+          }
+          $('done-count').textContent = done.length + ' of 6 done';
+        }
+        function renderPicker() {
+          var p = $('picker');
+          p.innerHTML = '';
+          CH.forEach(function (c, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = String(i + 1);
+            b.setAttribute(
+              'aria-label',
+              'Challenge ' + (i + 1) + (done.indexOf(i) >= 0 ? ', done' : ''),
+            );
+            if (i === ci) b.setAttribute('aria-current', 'true');
+            if (done.indexOf(i) >= 0) b.className = 'done';
+            b.addEventListener('click', function () {
+              openChallenge(i);
+            });
+            p.appendChild(b);
+          });
+        }
+        function openChallenge(i) {
+          ci = i;
+          var c = CH[i];
+          choice = null;
+          if (c.setup) for (var k in c.setup) S[k] = c.setup[k];
+          $('prompt').textContent = c.prompt;
+          $('hint-box').hidden = true;
+          $('feedback').hidden = true;
+          var pn = $('pnudge');
+          pn.innerHTML = '';
+          (c.nudges || []).forEach(function (n) {
+            var row = document.createElement('div');
+            row.className = 'field';
+            row.innerHTML = '<span class="flabel">' + n[1] + '</span><div class="row"></div>';
+            [-1, 1].forEach(function (sign) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'btn';
+              b.textContent = sign < 0 ? '−' : '+';
+              b.setAttribute(
+                'aria-label',
+                (sign < 0 ? 'Decrease ' : 'Increase ') + n[1].toLowerCase() + ' by ' + h(n[2]),
+              );
+              b.addEventListener('click', function () {
+                nudge(n[0], sign * n[2]);
+              });
+              row.lastChild.appendChild(b);
+              if (sign < 0) {
+                var v = document.createElement('span');
+                v.className = 'val';
+                v.id = 'pv-' + n[0];
+                row.lastChild.appendChild(v);
+              }
+            });
+            pn.appendChild(row);
+          });
+          var ans = $('answer');
+          ans.innerHTML = '';
+          if (c.options) {
+            var g = document.createElement('div');
+            g.className = 'chips options';
+            g.setAttribute('role', 'group');
+            g.setAttribute('aria-label', 'Choose an answer');
+            c.options.forEach(function (o) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'chip';
+              b.textContent = o;
+              b.setAttribute('aria-pressed', 'false');
+              b.addEventListener('click', function () {
+                choice = o;
+                [].forEach.call(g.children, function (x) {
+                  x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+                });
+              });
+              g.appendChild(b);
+            });
+            ans.appendChild(g);
+          } else if (c.answer) {
+            var lab = document.createElement('label');
+            lab.className = 'flabel';
+            lab.setAttribute('for', 'ans');
+            lab.textContent = 'Your answer';
+            var inp = document.createElement('input');
+            inp.id = 'ans';
+            inp.type = 'text';
+            inp.setAttribute('inputmode', 'decimal');
+            inp.setAttribute('autocomplete', 'off');
+            ans.appendChild(lab);
+            ans.appendChild(inp);
+          }
+          mode = c.mode;
+          renderPicker();
+          render();
+        }
+        function feedback(ok, text) {
+          var f = $('feedback');
+          f.hidden = false;
+          f.className = 'msg ' + (ok ? 'ok' : 'bad');
+          f.textContent = text;
+        }
+        function check() {
+          var c = CH[ci];
+          var res;
+          if (c.check) res = c.check();
+          else {
+            var given = c.options ? choice : ($('ans').value || '').replace(/[\s,]/g, '');
+            if (given && /^\d*\.?\d+$/.test(given)) given = String(Number(given));
+            if (!given)
+              res = [false, c.options ? 'Choose an answer first.' : 'Type an answer first.'];
+            else if (given === c.answer) res = [true, c.right];
+            else
+              res = [
+                false,
+                (c.wrong && c.wrong[given]) || 'Not yet. Make the divisor whole, then divide.',
+              ];
+          }
+          feedback(res[0], res[1]);
+          if (res[0] && done.indexOf(ci) < 0) {
+            done.push(ci);
+            renderArc();
+            renderPicker();
+            metrics();
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done: done.length, total: 6 }),
+              );
+            }
+          }
+        }
+
+        // ---- render ----
+        var TITLES = {
+          fit: ['Jumps on a number line', 'How many divisors fit?'],
+          size: ['The graph of n ÷ d', 'Drag P'],
+          facts: ['Place value columns', 'Move the points'],
+          card: ['Work it out', 'No calculator'],
+        };
+        var INSTR = {
+          fit: 'Drag the brass handle to change the divisor and the navy handle to change the dividend.',
+          scale: 'Choose × 10 or × 100. The picture stays the same, so the answer stays the same.',
+          size: 'Drag P along the curve. Left of the dashed line at 1, the answer is bigger than the dividend.',
+          facts:
+            'Move the points. The answer moves by the same number of places as the dividend, and the other way for the divisor.',
+        };
+        function render() {
+          var stage = $('stage');
+          stage.innerHTML = '';
+          var svg = el(
+            'svg',
+            {
+              viewBox: '0 0 480 ' + (mode === 'size' ? 310 : 260),
+              role: 'img',
+              'aria-label': TITLES[mode][0],
+            },
+            stage,
+          );
+          if (mode === 'fit') drawFit(svg);
+          else if (mode === 'size') drawSize(svg);
+          else if (mode === 'facts') drawFacts(svg);
+          else drawCard(svg, CH[ci].card[0], CH[ci].card[1]);
+          $('stage-title').textContent = TITLES[mode][0];
+          $('stage-side').textContent = TITLES[mode][1];
+          var k = tab === 'scale' ? S.scale : 1;
+          $('a-out').textContent = h(S.a);
+          $('d-out').textContent = h(S.d);
+          $('x-out').textContent = h(S.x);
+          ['a', 'd', 'x'].forEach(function (k) {
+            var pv = $('pv-' + k);
+            if (pv) pv.textContent = h(S[k]);
+          });
+          var st = factState();
+          $('p-out').textContent = show(st.div.n, st.div.dp);
+          $('q-out').textContent = show(st.dis.n, st.dis.dp);
+          if (tab === 'practice')
+            $('instruction').textContent =
+              mode === 'card' ? 'Use the box below to answer.' : INSTR[mode];
+          else if (tab === 'scale')
+            $('instruction').textContent =
+              INSTR.scale +
+              ' Now: ' +
+              h(S.a * k) +
+              ' ÷ ' +
+              h(S.d * k) +
+              ' = ' +
+              quotient(S.a, S.d) +
+              '.';
+          else $('instruction').textContent = INSTR[tab];
+          chips();
+          metrics();
+        }
+        function chips() {
+          var sc = $('scale-chips');
+          sc.innerHTML = '';
+          [1, 10, 100].forEach(function (v) {
+            sc.appendChild(
+              chip('× ' + v, S.scale === v, function () {
+                S.scale = v;
+                render();
+              }),
+            );
+          });
+          var nc = $('n-chips');
+          nc.innerHTML = '';
+          [3, 6].forEach(function (v) {
+            nc.appendChild(
+              chip(String(v), S.n === v, function () {
+                S.n = v;
+                render();
+              }),
+            );
+          });
+          var fc = $('fact-chips');
+          fc.innerHTML = '';
+          FACTS.forEach(function (f, i) {
+            fc.appendChild(
+              chip(f.a + ' × ' + f.b + ' = ' + f.c, S.fact === i, function () {
+                S.fact = i;
+                render();
+              }),
+            );
+          });
+        }
+        function chip(text, on, fn) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip';
+          b.textContent = text;
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.addEventListener('click', fn);
+          return b;
+        }
+        function setTab(t) {
+          tab = t;
+          [].forEach.call(document.querySelectorAll('.tab'), function (b) {
+            b.setAttribute('aria-selected', b.getAttribute('data-tab') === t ? 'true' : 'false');
+          });
+          [].forEach.call(document.querySelectorAll('[data-panel]'), function (p) {
+            p.hidden = p.getAttribute('data-panel') !== t;
+          });
+          if (t === 'practice') openChallenge(ci);
+          else {
+            mode = t === 'scale' ? 'fit' : t;
+            render();
+          }
+        }
+        function reset() {
+          for (var k in START) S[k] = START[k];
+          done = [];
+          ci = 0;
+          renderArc();
+          if (tab === 'practice') openChallenge(0);
+          else render();
+        }
+
+        [].forEach.call(document.querySelectorAll('.tab'), function (b) {
+          b.addEventListener('click', function () {
+            setTab(b.getAttribute('data-tab'));
+          });
+        });
+        [].forEach.call(document.querySelectorAll('[data-nudge]'), function (b) {
+          b.addEventListener('click', function () {
+            nudge(b.getAttribute('data-nudge'), +b.getAttribute('data-by'));
+          });
+        });
+        [].forEach.call(document.querySelectorAll('[data-shift]'), function (b) {
+          b.addEventListener('click', function () {
+            var key = b.getAttribute('data-shift');
+            S[key] = Math.max(-1, Math.min(3, S[key] + +b.getAttribute('data-by')));
+            render();
+          });
+        });
+        $('make-whole').addEventListener('click', function () {
+          S.scale = S.d % 100 === 0 ? 1 : S.d % 10 === 0 ? 10 : 100;
+          render();
+        });
+        $('check').addEventListener('click', check);
+        $('hint').addEventListener('click', function () {
+          var hb = $('hint-box');
+          hb.hidden = false;
+          hb.textContent = CH[ci].hint;
+        });
+        $('next').addEventListener('click', function () {
+          openChallenge((ci + 1) % CH.length);
+        });
+        $('reset').addEventListener('click', reset);
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' && ev.target && ev.target.id === 'ans') check();
+        });
+        var stageEl = $('stage');
+        stageEl.addEventListener('pointermove', function (ev) {
+          if (!drag) return;
+          var svg = stageEl.querySelector('svg');
+          if (svg) dragTo(drag, svgPoint(svg, ev).x);
+        });
+        ['pointerup', 'pointercancel'].forEach(function (t) {
+          stageEl.addEventListener(t, function () {
+            drag = null;
+          });
+        });
+        reset();
+      })();
+    </script>
+  </body>
+</html>
