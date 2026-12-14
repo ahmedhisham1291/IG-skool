@@ -1,10 +1,20 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type * as React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ToastProvider } from '@/ui/toast';
 import { parsePeopleFilters } from '../model/filters';
 import { PeopleScreen } from './people-screen';
+
+// Typed here so the file typechecks before the screen takes the action (the failing-first commit).
+type InviteTeacherAction = (input: {
+  email: string;
+  displayName: string;
+}) => Promise<{ ok: true; data: { userId: string } } | { ok: false; code: 'conflict' }>;
+const Screen = PeopleScreen as unknown as React.ComponentType<
+  React.ComponentProps<typeof PeopleScreen> & { inviteTeacher: InviteTeacherAction }
+>;
 
 // "Invite a teacher" on the People screen (review E-5).
 
@@ -23,10 +33,10 @@ afterEach(() => {
 const state = { kind: 'ready' as const, page: { rows: [], total: 0 } };
 const teacherId = '10000000-0000-4000-8000-000000000009';
 
-function open(inviteTeacher: ReturnType<typeof vi.fn>) {
+function open(inviteTeacher: InviteTeacherAction) {
   render(
     <ToastProvider>
-      <PeopleScreen state={state} filters={parsePeopleFilters({})} inviteTeacher={inviteTeacher} />
+      <Screen state={state} filters={parsePeopleFilters({})} inviteTeacher={inviteTeacher} />
     </ToastProvider>,
   );
   fireEvent.click(screen.getAllByRole('button', { name: 'Invite a teacher' })[0]!);
@@ -51,7 +61,7 @@ describe('Invite a teacher', () => {
   });
 
   it('checks the form before sending', async () => {
-    const invite = vi.fn();
+    const invite = vi.fn<InviteTeacherAction>();
     open(invite);
     await fill('not an email', '');
     expect(await screen.findByText('Enter an email like name@school.com.')).toBeTruthy();

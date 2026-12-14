@@ -60,9 +60,9 @@ test(`an admin invites a teacher; a link scanner leaves the link working (Turnst
   await dialog.getByRole('button', { name: 'Send invite' }).click();
   await expect(page.getByText(`Invite sent to ${to}`)).toBeVisible();
 
-  // Asking again for the same address says it already has an account.
+  // An address that already has a confirmed account (here the admin's own) is refused, plainly.
   await page.getByRole('button', { name: 'Invite a teacher' }).first().click();
-  await dialog.getByLabel('Email').fill(to);
+  await dialog.getByLabel('Email').fill(adminAddress);
   await dialog.getByLabel('Name').fill('Karim');
   await dialog.getByRole('button', { name: 'Send invite' }).click();
   await expect(dialog.getByText(/already has an account/)).toBeVisible();

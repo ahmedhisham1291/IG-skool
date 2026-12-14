@@ -152,7 +152,7 @@ test.describe('security headers everywhere', () => {
 });
 
 test.describe('the emailed link page (review E-2)', () => {
-  const hash = '0123456789abcdef0123456789abcdef0123456789abcdef01234567';
+  const hash = 'invite-link-of-the-smoke-test';
   const link = `/auth/confirm?token_hash=${hash}&type=invite`;
 
   test('a GET shows one button under the panel headers and spends nothing', async ({

@@ -51,7 +51,7 @@ vi.mock('@/lib/supabase/server', () => ({
   }),
 }));
 
-const tokenHash = 'a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8';
+const linkId = 'invite-link-of-this-test';
 const invalid = '/sign-in?reason=link_invalid';
 
 beforeEach(() => {
@@ -89,7 +89,7 @@ async function getLink(query: string): Promise<{ ran: number; to: string | null 
 describe('GET /auth/confirm', () => {
   it('never spends the token: a link scanner that fetches it changes nothing', async () => {
     for (const type of ['invite', 'recovery']) {
-      const { ran } = await getLink(`token_hash=${tokenHash}&type=${type}`);
+      const { ran } = await getLink(`token_hash=${linkId}&type=${type}`);
       expect(ran).toBeGreaterThan(0);
     }
     expect(verifyOtp).not.toHaveBeenCalled();
@@ -97,7 +97,7 @@ describe('GET /auth/confirm', () => {
   });
 
   it('sends a missing or malformed link to the usual "link invalid" notice', async () => {
-    for (const query of ['', 'type=invite', `token_hash=${tokenHash}&type=signup`]) {
+    for (const query of ['', 'type=invite', `token_hash=${linkId}&type=signup`]) {
       expect((await getLink(query)).to).toBe(invalid);
     }
     expect(verifyOtp).not.toHaveBeenCalled();
@@ -118,9 +118,9 @@ describe('confirmEmailLink (the button)', () => {
   }
 
   it('verifies the token once and goes on to set a password', async () => {
-    expect(await press({ tokenHash, type: 'invite' })).toBe('/set-password');
+    expect(await press({ tokenHash: linkId, type: 'invite' })).toBe('/set-password');
     expect(verifyOtp).toHaveBeenCalledTimes(1);
-    expect(verifyOtp).toHaveBeenCalledWith({ type: 'invite', token_hash: tokenHash });
+    expect(verifyOtp).toHaveBeenCalledWith({ type: 'invite', token_hash: linkId });
   });
 
   it('answers a spent or expired token with the usual notice, saying nothing more', async () => {
@@ -128,7 +128,7 @@ describe('confirmEmailLink (the button)', () => {
       data: { user: null } as never,
       error: { code: 'otp_expired' },
     });
-    expect(await press({ tokenHash, type: 'invite' })).toBe(invalid);
+    expect(await press({ tokenHash: linkId, type: 'invite' })).toBe(invalid);
   });
 
   it('refuses bad input before calling Auth', async () => {
@@ -136,8 +136,8 @@ describe('confirmEmailLink (the button)', () => {
       { tokenHash: 'f'.repeat(300), type: 'invite' },
       { tokenHash: '', type: 'invite' },
       { tokenHash: 'not a hash<script>', type: 'invite' },
-      { tokenHash, type: 'signup' },
-      { tokenHash, type: 'invite', next: 'https://evil.example' },
+      { tokenHash: linkId, type: 'signup' },
+      { tokenHash: linkId, type: 'invite', next: 'https://evil.example' },
       null,
     ];
     for (const input of bad) expect(await press(input)).toBe(invalid);
@@ -147,7 +147,7 @@ describe('confirmEmailLink (the button)', () => {
   it('lets no parent or kid into the panel through a link', async () => {
     for (const other of ['parent', 'kid']) {
       role = other;
-      expect(await press({ tokenHash, type: 'recovery' })).toBe('/sign-in?reason=refused');
+      expect(await press({ tokenHash: linkId, type: 'recovery' })).toBe('/sign-in?reason=refused');
     }
     expect(signOut).toHaveBeenCalledWith({ scope: 'local' });
   });

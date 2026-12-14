@@ -30,11 +30,11 @@ vi.mock('next/navigation', () => ({
 const userId = '10000000-0000-4000-8000-000000000003';
 let role = 'teacher';
 type AuthAnswer = { data: unknown; error: { code?: string; status?: number } | null };
-const resetPasswordForEmail = vi.fn(async (..._args: unknown[]): Promise<AuthAnswer> => ({
+const resetPasswordForEmail = vi.fn<(...args: unknown[]) => Promise<AuthAnswer>>(async () => ({
   data: {},
   error: null,
 }));
-const verifyOtp = vi.fn(async (..._args: unknown[]): Promise<AuthAnswer> => ({
+const verifyOtp = vi.fn<(...args: unknown[]) => Promise<AuthAnswer>>(async () => ({
   data: { user: { id: userId } },
   error: null,
 }));
@@ -54,7 +54,17 @@ vi.mock('@/lib/supabase/server', () => ({
   }),
 }));
 
-const { requestPasswordReset, verifyResetCode } = await import('./reset');
+// Loaded by glob so this file typechecks before ./reset exists (the failing-first commit).
+type Action = (input: unknown) => Promise<unknown>;
+const missing =
+  (name: string): Action =>
+  async () => {
+    throw new Error(`${name} does not exist yet`);
+  };
+const load = import.meta.glob<Partial<Record<string, Action>>>('./reset.ts')['./reset.ts'];
+const reset = load ? await load() : {};
+const requestPasswordReset = reset.requestPasswordReset ?? missing('requestPasswordReset');
+const verifyResetCode = reset.verifyResetCode ?? missing('verifyResetCode');
 
 const known = 'mona.teacher@example.com';
 const unknown = 'nobody.here@example.com';
@@ -121,7 +131,7 @@ describe('requestPasswordReset', () => {
       null,
     ];
     for (const input of bad) {
-      expect(await requestPasswordReset(input as never)).toMatchObject({ ok: false });
+      expect(await requestPasswordReset(input)).toMatchObject({ ok: false });
     }
     expect(resetPasswordForEmail).not.toHaveBeenCalled();
   });
@@ -163,7 +173,7 @@ describe('verifyResetCode', () => {
       { email: known, code: '123456', type: 'invite' },
     ];
     for (const input of bad) {
-      expect(await outcome(() => verifyResetCode(input as never))).toMatchObject({ ok: false });
+      expect(await outcome(() => verifyResetCode(input))).toMatchObject({ ok: false });
     }
     expect(verifyOtp).not.toHaveBeenCalled();
   });

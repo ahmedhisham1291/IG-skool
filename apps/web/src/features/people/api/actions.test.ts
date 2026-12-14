@@ -13,10 +13,12 @@ vi.mock('@/lib/env', () => ({
 const current = vi.fn<() => Promise<Staff | null>>();
 vi.mock('@/lib/access/staff', () => ({ getCurrentStaff: () => current() }));
 const rpc = vi.fn(async () => ({ data: null, error: null }));
-const invoke = vi.fn(async (..._args: unknown[]): Promise<{ data: unknown; error: unknown }> => ({
-  data: { data: { ok: true } },
-  error: null,
-}));
+const invoke = vi.fn<(...args: unknown[]) => Promise<{ data: unknown; error: unknown }>>(
+  async () => ({
+    data: { data: { ok: true } },
+    error: null,
+  }),
+);
 vi.mock('@/lib/supabase/server', () => ({
   createSupabaseServerClient: async () => ({ rpc, functions: { invoke } }),
 }));
@@ -24,6 +26,10 @@ vi.mock('@/lib/supabase/server', () => ({
 const people = await import('./actions');
 const reports = await import('@/features/reports/api/queries');
 const settings = await import('@/features/settings/api/actions');
+// Read this way so the file typechecks before the action exists (the failing-first commit).
+const { inviteTeacher } = people as unknown as {
+  inviteTeacher: (input: unknown) => Promise<unknown>;
+};
 
 const kidId = '10000000-0000-4000-8000-000000000007';
 const staff = (role: Staff['role']): Staff => ({
@@ -97,10 +103,10 @@ describe('inviteTeacher (review E-5)', () => {
   it('is for admins only: an editor or a teacher is refused before the function', async () => {
     for (const role of ['editor', 'teacher'] as const) {
       current.mockResolvedValue(staff(role));
-      expect(await people.inviteTeacher(input)).toEqual({ ok: false, code: 'forbidden' });
+      expect(await inviteTeacher(input)).toEqual({ ok: false, code: 'forbidden' });
     }
     current.mockResolvedValue(null);
-    expect(await people.inviteTeacher(input)).toEqual({ ok: false, code: 'unauthenticated' });
+    expect(await inviteTeacher(input)).toEqual({ ok: false, code: 'unauthenticated' });
     expect(invoke).not.toHaveBeenCalled();
   });
 
@@ -114,7 +120,7 @@ describe('inviteTeacher (review E-5)', () => {
       { email: 'mona@example.com' },
     ];
     for (const value of bad) {
-      expect(await people.inviteTeacher(value as never)).toEqual({
+      expect(await inviteTeacher(value)).toEqual({
         ok: false,
         code: 'bad_request',
       });
@@ -125,7 +131,7 @@ describe('inviteTeacher (review E-5)', () => {
   it('calls invite-teacher with the tidied address and name', async () => {
     current.mockResolvedValue(staff('admin'));
     invoke.mockResolvedValueOnce({ data: { data: { ok: true, user_id: teacherId } }, error: null });
-    expect(await people.inviteTeacher(input)).toEqual({ ok: true, data: { userId: teacherId } });
+    expect(await inviteTeacher(input)).toEqual({ ok: true, data: { userId: teacherId } });
     expect(invoke).toHaveBeenCalledWith('invite-teacher', {
       body: { email: 'new.teacher@example.com', display_name: 'Mona Adel' },
     });
@@ -138,8 +144,8 @@ describe('inviteTeacher (review E-5)', () => {
         new Response(JSON.stringify({ error: { code, message: 'some words' } }), { status: 409 }),
       );
     invoke.mockResolvedValueOnce({ data: null, error: answer('conflict') });
-    expect(await people.inviteTeacher(input)).toEqual({ ok: false, code: 'conflict' });
+    expect(await inviteTeacher(input)).toEqual({ ok: false, code: 'conflict' });
     invoke.mockResolvedValueOnce({ data: null, error: answer('rate_limited') });
-    expect(await people.inviteTeacher(input)).toEqual({ ok: false, code: 'rate_limited' });
+    expect(await inviteTeacher(input)).toEqual({ ok: false, code: 'rate_limited' });
   });
 });
