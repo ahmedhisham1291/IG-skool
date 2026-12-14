@@ -7,7 +7,7 @@
 #   REF_VARIABLE  the GitHub variable that may name the project, like SUPABASE_TEST_PROJECT_REF
 #   TOKEN_SECRET  the GitHub secret that holds the access token, like SUPABASE_ACCESS_TOKEN
 # and gets: fail, step, mask, run, api, sql, find_project (REF, URL), environment_mark,
-# push_schema, generated_secrets, set_templates (TEMPLATES), service_key, make_admin.
+# refuse_older_server_code, push_schema, generated_secrets, set_templates (TEMPLATES), service_key, make_admin.
 # shellcheck shell=bash
 
 API=https://api.supabase.com/v1
@@ -128,6 +128,26 @@ find_project() {
 environment_mark() {
   sql "select coalesce((select value #>> '{}' from public.app_settings where key = 'deployment.environment'), 'none') as n" |
     jq -r '.[0].n // "none" | tostring'
+}
+
+# A deploy puts server code on a project only when its commit (DEPLOY_COMMIT) is still main's
+# newest server code, so a re-run of an old run, or a run of an old commit, never puts older
+# functions and migrations back over newer ones (docs/adr/0075). WORKFLOW names the workflow to
+# run instead. DRY_SERVER_STATE=superseded stands in for GitHub's answer in the dry run (tests).
+refuse_older_server_code() {
+  step latest 'GitHub could not be read. Run the workflow again in a few minutes.'
+  local commit="${DEPLOY_COMMIT:-$(git rev-parse HEAD)}" code=0
+  if [ -n "$DRY_RUN" ]; then
+    echo "dry-run: server-check latest $commit"
+    [ "${DRY_SERVER_STATE:-}" = superseded ] && code=1
+  else
+    HEAD_SHA="$commit" node scripts/app-update/server-check.mjs latest || code=$?
+  fi
+  case "$code" in
+    0) ;;
+    1) fail "Commit ${commit:0:7} is older than the newer server code on main, so nothing was changed (a re-run of an old run does this). To update the server, start a new run: Actions, \"$WORKFLOW\", Run workflow, branch main." ;;
+    *) fail 'GitHub could not be read, so nothing was changed. Run the workflow again in a few minutes.' ;;
+  esac
 }
 
 push_schema() {

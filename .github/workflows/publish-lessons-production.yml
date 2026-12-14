@@ -34,6 +34,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # the server check reads the deploy runs (docs/adr/0075)
 
 # One publishing run at a time on either project: they share the render cache.
 concurrency:

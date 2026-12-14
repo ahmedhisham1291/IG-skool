@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 # Opens and closes one run of the "Publish lessons" workflow (docs/CONTENT_PIPELINE.md, adr 0052).
 #
-#   publish-run.sh open    applies the migrations, deploys content-publish, mux-upload-url and
-#                          mux-webhook (W49),
-#                          makes a random run key, stores only its SHA-256 in
+#   publish-run.sh open    checks that the project's server runs the server code of this commit
+#                          (docs/adr/0075): production refuses when it does not; test waits for
+#                          "Deploy test server" and, only when this commit is still main's newest
+#                          server code, applies the migrations and deploys content-publish,
+#                          mux-upload-url and mux-webhook itself (W49; an empty project, or a
+#                          failed server deploy), otherwise goes on without them;
+#                          then makes a random run key, stores only its SHA-256 in
 #                          content_publish_tokens (valid 150 minutes), and hands the key and the
 #                          project address to the next steps through $GITHUB_ENV, masked.
 #   publish-run.sh close   removes this run's key (and any expired one).
@@ -13,7 +17,9 @@
 # PUBLISH_ENV=production (the "Publish lessons to production" workflow, docs/adr/0060) looks for
 # ig-skool-production instead and needs the project marked production by the production
 # workflow; a test run refuses a project marked production.
-# DRY_RUN=1 prints every call instead of making it and needs no token (CI runs it).
+# GH_TOKEN and GITHUB_SHA serve the server check (scripts/app-update/server-check.mjs).
+# DRY_RUN=1 prints every call instead of making it and needs no token (CI runs it);
+# DRY_SERVER_STATE (current, latest or superseded) then stands in for GitHub's answer (tests).
 set -Eeuo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -92,10 +98,44 @@ if [ "$MODE" = close ]; then
   exit 0
 fi
 
-echo "publish-run.migrations"
-run supabase db push --remote="$REF" --yes
-echo "publish-run.functions"
-DRY_RUN="$DRY_RUN" node tooling/functions-deploy/deploy.mjs content-publish mux-upload-url mux-webhook --remote="$REF" --use-api --yes
+# Server code is put on the projects by "Deploy test server" and "Production environment"
+# (docs/adr/0068, 0075). Exit 0: yes; 1: no; 2: GitHub could not be read.
+server_check() { # test|production: does that server run this commit's server code; latest: is
+  # this commit still main's newest server code
+  if [ -n "$DRY_RUN" ]; then
+    echo "dry-run: server-check $1"
+    case "$1:${DRY_SERVER_STATE:-current}" in
+      test:current | production:current | latest:current | latest:latest) return 0 ;;
+      *) return 1 ;;
+    esac
+  fi
+  local wait=0
+  [ "$1" = test ] && wait=900 # the deploy that the same merge started
+  HEAD_SHA="${GITHUB_SHA:-$(git rev-parse HEAD)}" WAIT_S=$wait REPORT=quiet node scripts/app-update/server-check.mjs "$1"
+}
+notice() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::notice title=Publish lessons::$1"; else echo "publish-run.notice $1"; fi; }
+
+code=0
+server_check "$PUBLISH_ENV" || code=$?
+if [ "$code" = 0 ]; then
+  echo "publish-run.server-current"
+elif [ "$PUBLISH_ENV" = production ]; then
+  [ "$code" = 1 ] || fail 'GitHub could not be read, so nothing was published. Run this workflow again in a few minutes.'
+  fail 'The production server does not run the server code of this commit yet, so nothing was published. First run Actions, "Production environment" (branch main, confirm production) and wait until it is green; then run "Publish lessons to production" again.'
+else
+  code=0
+  server_check latest || code=$?
+  if [ "$code" = 0 ]; then
+    # The server deploy has not caught up (an empty project, or a failed "Deploy test server").
+    echo "publish-run.migrations"
+    run supabase db push --remote="$REF" --yes
+    echo "publish-run.functions"
+    DRY_RUN="$DRY_RUN" node tooling/functions-deploy/deploy.mjs content-publish mux-upload-url mux-webhook --remote="$REF" --use-api --yes
+  else
+    echo "publish-run.server-skipped"
+    notice 'The test server does not run the server code of this commit, and main has newer server code (or GitHub could not be read), so this run deployed no server code and publishes with what the server runs. "Deploy test server" puts main on it.'
+  fi
+fi
 
 key=$(openssl rand -hex 32)
 [ -n "${GITHUB_ACTIONS:-}" ] && echo "::add-mask::$key"

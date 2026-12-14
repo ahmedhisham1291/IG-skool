@@ -52,8 +52,12 @@ jobs:
       - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         with:
           version: 3.5.0
+      # scripts/app-update/server-check.mjs counts a run as a deploy only when this step, by this
+      # name, succeeded. The script refuses a commit older than main's server code (adr 0075).
       - name: Deploy to the production project
         env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_COMMIT: ${{ github.sha }}
           CONFIRM: ${{ inputs.confirm }}
           PANEL_URL: ${{ inputs.panel_url }}
           ADMIN_EMAIL: ${{ inputs.admin_email }}

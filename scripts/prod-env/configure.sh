@@ -10,6 +10,7 @@
 # the outside services (RESEND_API_KEY with EMAIL_FROM, TURNSTILE_SECRET_KEY, SENTRY_DSN, the
 # five MUX_*, the three TWILIO_* with WHATSAPP_COUNTRY_CODES, EXPO_ACCESS_TOKEN): each one given
 # is set on the project; a missing one leaves its feature off (or as set in the dashboard).
+# DEPLOY_COMMIT (default HEAD) and GH_TOKEN serve the check that this is main's newest server code.
 # Unlike the test script it loads no demo lessons and no demo users, and every setting the test
 # project relaxes is at its strict value here.
 # DRY_RUN=1 prints every call instead of making it and needs no token (CI runs it).
@@ -56,6 +57,9 @@ mark=$(environment_mark)
 if [ "$mark" != production ] && [ "$(sql "select count(*)::int as n from auth.users where email like '%@example.com'" | jq -r '.[0].n')" != 0 ]; then
   fail 'This project holds the demo users of the test data. Use a new, empty project for production.'
 fi
+# Only main's newest server code, never an older commit's over it (docs/adr/0075).
+WORKFLOW='Production environment'
+refuse_older_server_code
 
 push_schema
 

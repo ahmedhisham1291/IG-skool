@@ -31,6 +31,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # the server check reads the deploy runs (docs/adr/0075)
 
 concurrency:
   group: publish-lessons
