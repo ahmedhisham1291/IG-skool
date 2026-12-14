@@ -404,6 +404,7 @@ Deno.test(
       lesson_id: lessonId,
       status: 'draft',
       outcome: 'kept_hidden',
+      unit_hidden: false,
     });
     assert.equal(w.content.lessons.get(lessonId)!.status, 'draft', 'still hidden');
     assert.equal(w.audits.at(-1)?.action, 'content.lesson_kept_hidden');
@@ -424,6 +425,23 @@ Deno.test(
     const video = await send(w, { kind: 'publish', source_key: SOURCE });
     assert.equal(video.body.data.outcome, 'published');
     assert.equal(w.content.lessons.get(lessonId)!.status, 'published');
+  },
+);
+
+Deno.test(
+  'content-publish: a lesson of a unit staff hid is published inside it, and the answer says the unit stays hidden',
+  async () => {
+    const w = await world();
+    const { lesson_id: lessonId } = await imported(w);
+    // Staff hid the unit (or its subject) in the panel after it had been live.
+    w.content.hiddenSections.add(w.content.lessons.get(lessonId)!.sectionId);
+    const pub = await send(w, { kind: 'publish', source_key: SOURCE });
+    assert.equal(pub.status, 200, JSON.stringify(pub.body));
+    assert.deepEqual([pub.body.data.outcome, pub.body.data.unit_hidden], ['published', true]);
+    assert.deepEqual(w.content.lessons.get(lessonId)!.published, { lesson: true, parents: false });
+    w.content.hiddenSections.clear();
+    const shown = await send(w, { kind: 'publish', source_key: SOURCE });
+    assert.equal(shown.body.data.unit_hidden, false);
   },
 );
 

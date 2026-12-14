@@ -140,6 +140,32 @@ Deno.test('unit_test: published only once every lesson of the unit is', async ()
   assert.deepEqual([done.published, done.lessons_waiting, done.changed], [true, 0, false]);
 });
 
+Deno.test(
+  'unit_test: a test staff hid stays hidden until its file changes (adr 0074)',
+  async () => {
+    const w = await world();
+    const first = (await w.send(body({ publish: true }))).data;
+    assert.equal(first.published, true);
+    w.unitTests.exams.get(first.assessment_id)!.published = false;
+    const hidden = (await w.send(body({ publish: true }))).data;
+    assert.deepEqual(
+      [hidden.published, hidden.kept_hidden, hidden.lessons_waiting, hidden.changed],
+      [false, true, 0, false],
+    );
+    assert.equal(w.unitTests.exams.get(first.assessment_id)!.published, false, 'still hidden');
+    const changed = (
+      await w.send(
+        body({
+          publish: true,
+          test_hash: H2,
+          test_text: testText([{ lesson: '1-1-alpha', ref: 'spare2' }]),
+        }),
+      )
+    ).data;
+    assert.deepEqual([changed.published, changed.kept_hidden], [true, false]);
+  },
+);
+
 Deno.test('unit_test: refused before anything is written', async () => {
   const w = await world();
   const notImported = await w.send(

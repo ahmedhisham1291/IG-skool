@@ -102,3 +102,24 @@ test('a wrong own key or a wrong file is refused', async () => {
   const r2 = await run(invalid.lessons, invalid.deps, { render: false });
   assert.match(unitLine(r2).failed, /unit_test_invalid: time_limit_s/);
 });
+
+test('a unit test staff hid stays hidden until its file changes (adr 0074)', async () => {
+  const { lessons, project, deps, unitDir } = await setup();
+  const options = { publish: true, render: false, allowNoVideo: true };
+  const first = await run(lessons, deps, options);
+  assert.deepEqual(unitLine(first).steps, ['test=imported', 'test=published']);
+  project.unitTests.get(UNIT).published = false;
+  const hidden = await run(lessons, deps, options);
+  assert.deepEqual(unitLine(hidden).steps, ['test=unchanged', 'test=kept_hidden']);
+  const again = await run(lessons, deps, options);
+  assert.deepEqual(unitLine(again).steps, ['test=unchanged', 'test=kept_hidden']);
+  assert.equal(project.unitTests.get(UNIT).published, false);
+  const file = path.join(unitDir, 'unit-test.json');
+  const changed = {
+    ...JSON.parse(await readFile(file, 'utf8')),
+    title: 'Fixture unit test, corrected',
+  };
+  await writeFile(file, JSON.stringify(changed));
+  const updated = await run(lessons, deps, options);
+  assert.deepEqual(unitLine(updated).steps, ['test=updated', 'test=published']);
+});
