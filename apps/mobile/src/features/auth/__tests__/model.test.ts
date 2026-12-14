@@ -27,6 +27,12 @@ describe('phone numbers', () => {
     expect(toE164('+0 100 123 4567')).toBeNull();
   });
 
+  it('reads a number typed with Arabic-Indic digits', () => {
+    expect(toE164('+٢٠ ١٠٠ ١٢٣ ٤٥٦٧')).toBe('+201001234567');
+    expect(toE164('٠٠٢٠ ۱۰۰ ۱۲۳ ۴۵۶۷')).toBe('+201001234567');
+    expect(toE164('٠١٠٠ ١٢٣ ٤٥٦٧')).toBeNull();
+  });
+
   it('masks all but the country code and the last four digits', () => {
     expect(maskPhone('+201001234821')).toBe('+20 ••• ••• 4821');
     expect(maskPhone('+971501234567')).toContain('+971');

@@ -1,5 +1,7 @@
 // Text clean-up shared by the numeric and exact parsers.
 
+import { toAsciiDigits } from '../digits.ts';
+
 const SUPERSCRIPTS: Record<string, string> = {
   '⁰': '0',
   '¹': '1',
@@ -38,10 +40,12 @@ const VULGAR_FRACTIONS: Record<string, string> = {
  * and `+-` into `±` where it opens an expression (`+-8`, `x = +-8`; `3+-2` stays `3 + (-2)`),
  * so `+-8` is never read as `-8`; turns dashes into `-`,
  * multiplication signs into `*`, division signs into `/`, `**` into `^`, superscripts
- * into `^(...)` and vulgar fractions into `(a/b)`.
+ * into `^(...)` and vulgar fractions into `(a/b)`. Arabic-Indic digits become 0-9, the Arabic
+ * decimal separator `٫` a point and the Arabic thousands separator `٬` a comma.
  */
 export function cleanMathText(input: string): string {
-  let s = input.normalize('NFC');
+  let s = toAsciiDigits(input.normalize('NFC'));
+  s = s.replace(/\u066b/g, '.').replace(/\u066c/g, ',');
   s = s.replace(/\$/g, '');
   s = s.replace(/\\[,;:! ]/g, ' ');
   s = s.replace(/\\(?:left|right)(?![a-zA-Z])/g, '');

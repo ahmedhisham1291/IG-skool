@@ -7,6 +7,7 @@ import {
   exactKeySchema,
   mcqKeySchema,
   numericKeySchema,
+  toAsciiDigits,
   type AuthoredQuestion,
   type AuthoredQuestionInput,
   type McqOption,
@@ -85,9 +86,9 @@ export function splitList(text: string, separator: RegExp = /,/): string[] {
     .filter(Boolean);
 }
 
-/** A number typed in the form; NaN when it is not one, undefined when blank. */
+/** A number typed in the form, Arabic-Indic digits read as 0-9; NaN when it is not one, undefined when blank. */
 function readNumber(text: string): number | undefined {
-  const trimmed = text.trim();
+  const trimmed = toAsciiDigits(text.trim());
   if (!trimmed) return undefined;
   return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(trimmed) ? Number(trimmed) : Number.NaN;
 }

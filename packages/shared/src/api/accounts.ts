@@ -2,6 +2,7 @@
 // these schemas, and the apps use them to build requests and read answers. Request objects are
 // strict: unknown fields are refused.
 import { z } from 'zod';
+import { toAsciiDigits } from '../digits.ts';
 import { schoolYearSchema } from '../school-year.ts';
 
 // Fields ---------------------------------------------------------------------------------------
@@ -29,16 +30,17 @@ export const KID_CODE_LENGTH = 8;
 export const kidCodeSchema = z.string().regex(/^\d{8}$/);
 
 /**
- * The digits of a typed or pasted kid code: spaces, dashes and dots are dropped, so "1234 5678"
- * and "1234-5678" read as "12345678". Anything else stays and fails kidCodeSchema.
+ * The digits of a typed or pasted kid code: Arabic-Indic digits become 0-9, and spaces, dashes and
+ * dots are dropped, so "1234 5678", "1234-5678" and "١٢٣٤ ٥٦٧٨" read as "12345678". Anything else
+ * stays and fails kidCodeSchema.
  */
 export function normalizeKidCode(value: string): string {
-  return value.replace(/[\s.\u2010-\u2015-]/g, '');
+  return toAsciiDigits(value).replace(/[\s.\u2010-\u2015-]/g, '');
 }
 
 /** A kid code as it is shown and typed: two groups of four digits, "1234 5678". */
 export function formatKidCode(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, KID_CODE_LENGTH);
+  const digits = toAsciiDigits(value).replace(/\D/g, '').slice(0, KID_CODE_LENGTH);
   return digits.length > 4 ? `${digits.slice(0, 4)} ${digits.slice(4)}` : digits;
 }
 

@@ -6,6 +6,7 @@ import { z } from 'zod';
 import {
   e164Schema,
   SECOND_STEP_METHODS,
+  toAsciiDigits,
   PASSWORD_MAX_BYTES,
   PASSWORD_MIN_LENGTH,
   utf8ByteLength,
@@ -45,12 +46,15 @@ export type VerifyInput = z.input<typeof verifySchema>;
 export const sendSchema = z.strictObject({ captchaToken });
 export type SendInput = z.input<typeof sendSchema>;
 
-/** International numbers only, by the shared E.164 rule; a leading "00" reads as "+". */
+/**
+ * International numbers only, by the shared E.164 rule; a leading "00" reads as "+", and
+ * Arabic-Indic digits as 0-9.
+ */
 export const phoneSchema = z.strictObject({
   phone: z
     .string()
     .max(32, v.phoneInvalid)
-    .transform((raw) => raw.trim().replace(/^00/, '+'))
+    .transform((raw) => toAsciiDigits(raw).trim().replace(/^00/, '+'))
     .refine((value) => e164Schema.safeParse(value).success, v.phoneInvalid)
     .transform((value) => e164Schema.parse(value)),
   captchaToken,

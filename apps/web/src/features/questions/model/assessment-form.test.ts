@@ -110,6 +110,17 @@ describe('list helpers', () => {
     expect(totalMarks(exam().items)).toBe(4);
     expect(totalMarks([{ questionId: Q1, stem: '', type: 'mcq', marks: '' }])).toBe(0);
   });
+
+  it('reads limits and marks typed with Arabic-Indic digits', () => {
+    const items = [{ questionId: Q1, stem: 'One', type: 'mcq' as const, marks: '٣' }];
+    expect(totalMarks(items)).toBe(3);
+    expect(
+      checkAssessment(exam({ timeLimitMin: '٢٠', maxAttempts: '۲', items }), null),
+    ).toMatchObject({
+      ok: true,
+      input: { time_limit_s: 1200, max_attempts: 2, items: [{ question_id: Q1, marks: 3 }] },
+    });
+  });
 });
 
 describe('newAssessmentValues', () => {

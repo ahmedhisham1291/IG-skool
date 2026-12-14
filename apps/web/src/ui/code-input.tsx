@@ -1,5 +1,6 @@
 'use client';
 
+import { toAsciiDigits } from '@ig-skool/shared';
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
@@ -8,9 +9,12 @@ import { Field } from './field';
 
 export const CODE_LENGTH = 6;
 
-/** Keep the digits of whatever was typed or pasted ("123 456", "12-34-56"), up to `length`. */
+/**
+ * Keep the digits of whatever was typed or pasted ("123 456", "12-34-56", "١٢٣٤٥٦"), up to
+ * `length`; Arabic-Indic digits are read as 0-9.
+ */
 export function toDigits(raw: string, length = CODE_LENGTH): string {
-  return raw.replace(/\D/g, '').slice(0, length);
+  return toAsciiDigits(raw).replace(/\D/g, '').slice(0, length);
 }
 
 interface CodeInputProps {

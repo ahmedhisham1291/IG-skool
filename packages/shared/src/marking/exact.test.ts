@@ -119,8 +119,35 @@ describe('normaliseExact', () => {
     expect(normaliseExact(input)).toBe(expected);
   });
 
+  it.each([
+    ['٢٥π', '25*π'],
+    ['۲۵π', '25*π'],
+    ['٢√٣', '2*sqrt(3)'],
+    ['x = ٣', 'x=3'],
+  ])('reads Arabic digits: %s → %s', (input, expected) => {
+    expect(normaliseExact(input)).toBe(expected);
+  });
+
   it('refuses deep nesting without crashing', () => {
     const deep = '('.repeat(150) + 'x' + ')'.repeat(150);
     expect(() => normaliseExact(deep)).not.toThrow();
+  });
+});
+
+describe('exact: Arabic digits', () => {
+  it.each([
+    [{ accepted: ['25pi'] }, '٢٥π', true],
+    [{ accepted: ['25pi'] }, '۲۵π', true],
+    [{ accepted: ['5'] }, '٥', true],
+    [{ accepted: ['2.5'] }, '٢٫٥', true],
+    [{ accepted: ['25pi'] }, '٢٦π', false],
+    [{ accepted: ['5'] }, '٦', false],
+    [{ accepted: ['2.5'] }, '٢٥', false],
+  ])('%j: %s → %s', (key, text, correct) => {
+    expect(run(key, text).isCorrect).toBe(correct);
+  });
+
+  it('marks a wrong answer in Arabic digits incorrect, not unreadable', () => {
+    expect(run({ accepted: ['25pi'] }, '٢٦π').feedback).toBe('incorrect');
   });
 });

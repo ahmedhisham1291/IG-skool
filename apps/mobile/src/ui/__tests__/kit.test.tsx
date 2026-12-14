@@ -47,6 +47,11 @@ describe('CodeInput', () => {
     expect(cleanCode('12-34-56-78', 6)).toBe('123456');
   });
 
+  it('reads Arabic-Indic digits from an Arabic number pad as 0-9', () => {
+    expect(cleanCode('١٢٣٤٥٦', 6)).toBe('123456');
+    expect(cleanCode('۱۲۳۴ ۵۶۷۸', 8)).toBe('12345678');
+  });
+
   it('reports the full code once when the last digit arrives', async () => {
     const onChangeText = jest.fn();
     const onComplete = jest.fn();

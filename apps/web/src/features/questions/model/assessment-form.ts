@@ -6,6 +6,7 @@ import {
   QUESTION_MARKS_MAX,
   TIME_LIMIT_MAX_S,
   TIME_LIMIT_MIN_S,
+  toAsciiDigits,
   type QuestionType,
 } from '@ig-skool/shared';
 import { z } from 'zod';
@@ -116,7 +117,7 @@ export type AssessmentCheck =
   { ok: true; input: AssessmentInput } | { ok: false; errors: Partial<Record<BuilderField, true>> };
 
 function whole(text: string): number {
-  const t = text.trim();
+  const t = toAsciiDigits(text.trim());
   return /^\d+$/.test(t) ? Number(t) : Number.NaN;
 }
 

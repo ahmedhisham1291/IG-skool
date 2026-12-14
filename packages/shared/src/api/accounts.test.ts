@@ -50,6 +50,9 @@ describe('kid-sign-in', () => {
     expect(normalizeKidCode(' 1234 5678 ')).toBe('12345678');
     expect(normalizeKidCode('1234-5678')).toBe('12345678');
     expect(kidCodeSchema.safeParse(normalizeKidCode('1234 567a')).success).toBe(false);
+    expect(normalizeKidCode('١٢٣٤ ٥٦٧٨')).toBe('12345678');
+    expect(kidCodeSchema.safeParse(normalizeKidCode('۱۲۳۴-۵۶۷۸')).success).toBe(true);
+    expect(kidCodeSchema.safeParse('١٢٣٤٥٦٧٨').success).toBe(false);
   });
 
   it('shows a code in two groups of four, also while it is typed', () => {
@@ -57,6 +60,8 @@ describe('kid-sign-in', () => {
     expect(formatKidCode('12345')).toBe('1234 5');
     expect(formatKidCode('1234')).toBe('1234');
     expect(formatKidCode('12 34-56 78 9')).toBe('1234 5678');
+    expect(formatKidCode('١٢٣٤٥٦٧٨')).toBe('1234 5678');
+    expect(formatKidCode('۱۲۳۴۵')).toBe('1234 5');
   });
 
   it('reads the answer', () => {

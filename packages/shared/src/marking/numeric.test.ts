@@ -226,3 +226,63 @@ describe('numeric: fractions with a precision or a rounded key (W35)', () => {
     expect(roundedKeyNeedsTolerance({ ...key, decimal_places: 3 })).toBe(false);
   });
 });
+
+describe('numeric: Arabic digits and separators', () => {
+  it.each([
+    [{ value: 5 }, '٥', true],
+    [{ value: 5 }, '۵', true],
+    [{ value: 1000 }, '1٬000', true],
+    [{ value: 1000 }, '١٬٠٠٠', true],
+    [{ value: 2.5 }, '٢٫٥', true],
+    [{ value: 2.5 }, '2٫5', true],
+    [{ value: 12.5, units: ['cm'] }, '١٢٫٥ cm', true],
+    [{ value: 5 }, '٦', false],
+    [{ value: 5 }, '۶', false],
+    [{ value: 2.5 }, '٢٬٥', false],
+    [{ value: 1000 }, '1٬00', false],
+    [{ value: 25 }, '٢٫٥', false],
+  ])('%j: %s → %s', (key, text, correct) => {
+    expect(run(key, text).isCorrect).toBe(correct);
+  });
+
+  it('gives the usual feedback', () => {
+    expect(run({ value: 5 }, '٦').feedback).toBe('incorrect');
+    expect(run({ value: 1000 }, '1٬000').normalised).toBe('1000');
+    expect(run({ value: 5, units: ['cm'] }, '٥ kg').feedback).toBe('wrong_unit');
+    expect(run({ value: 3.14159, decimal_places: 2 }, '٣٫١٤١٥٩').feedback).toBe('precision');
+    expect(run({ value: 3.14159, decimal_places: 2 }, '٣٫١٤').feedback).toBe('correct');
+  });
+});
+
+describe('numeric: a trailing point and a bracketed number', () => {
+  it.each([
+    [{ value: 5 }, '5.', true],
+    [{ value: -5 }, '-5.', true],
+    [{ value: 5 }, '(5)', true],
+    [{ value: -5 }, '(-5)', true],
+    [{ value: -5 }, '( -5 )', true],
+    [{ value: -5 }, '(−5)', true],
+    [{ value: 0.5 }, '(.5)', true],
+    [{ value: 5, decimal_places: 0 }, '5.', true],
+    [{ value: 50, sig_figs: 2 }, '50.', true],
+    [{ value: 5 }, '(-5)', false],
+    [{ value: -5 }, '(5)', false],
+    [{ value: 5 }, '6.', false],
+    [{ value: 5 }, '((5))', false],
+    [{ value: 5 }, '(5', false],
+    [{ value: 5 }, '5)', false],
+    [{ value: 5 }, '5..', false],
+    [{ value: 5 }, '.', false],
+    [{ value: 5 }, '()', false],
+    [{ value: 5 }, '(2)(5)', false],
+    [{ value: 5, decimal_places: 1 }, '5.', false],
+    [{ value: 50, sig_figs: 1 }, '50.', false],
+  ])('%j: %s → %s', (key, text, correct) => {
+    expect(run(key, text).isCorrect).toBe(correct);
+  });
+
+  it('reads a trailing point as making the zeros before it significant', () => {
+    expect(run({ value: 50, sig_figs: 1 }, '50.').feedback).toBe('precision');
+    expect(run({ value: 5, decimal_places: 1 }, '5.').feedback).toBe('precision');
+  });
+});

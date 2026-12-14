@@ -67,14 +67,15 @@ Deno.test('sign-up: email code, WhatsApp number, then a strong session', async (
 
 Deno.test('sign-up and sign-in with the authenticator app', async () => {
   const teacher = await makeUser('teacher');
-  const { secret } = await addTotp(teacher.client);
+  const { secret, at } = await addTotp(teacher.client);
   assert.equal(await strong(teacher.client), true, 'the first set-up makes the session strong');
   await teacher.client.auth.signOut({ scope: 'local' });
 
   const again = await makeUserSession(teacher.email);
   assert.equal(await strong(again), false);
-  // The step used at set-up is never accepted again: the next one is.
-  const replay = await verifyStep(again, 'totp', await totp(secret));
+  // The step used at set-up is never accepted again: the next one is. The replay is the code of
+  // that very step (`at`), so it stays the spent step even when the clock moves on meanwhile.
+  const replay = await verifyStep(again, 'totp', await totp(secret, at));
   assert.equal(replay.body.error?.code, 'code_invalid');
   const verified = await verifyStep(again, 'totp', await totp(secret, Date.now() + 30_000));
   assert.equal(verified.status, 200, JSON.stringify(verified.body));

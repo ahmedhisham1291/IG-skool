@@ -97,6 +97,16 @@ describe('checkQuestion', () => {
     });
   });
 
+  it('reads numbers typed with Arabic-Indic digits', () => {
+    const check = checkQuestion(
+      numeric({ value: '١٢.٥٦٦', precision: 'sig_figs', precisionAmount: '٣', marks: '۲' }),
+    );
+    expect(check).toMatchObject({
+      ok: true,
+      question: { marks: 2, answer_key: { value: 12.566, sig_figs: 3 } },
+    });
+  });
+
   it('builds an exact key from one answer per line', () => {
     const values = { ...emptyQuestionValues('exact'), stem_md: 'x', accepted: '25pi\n\n 25π \n' };
     expect(checkQuestion(values)).toMatchObject({
