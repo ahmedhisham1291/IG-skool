@@ -2,10 +2,16 @@
 
 This folder holds one complete lesson. `pack.json` is the lesson pack: notes with 5 worked examples, 31 original questions (19 numeric, 8 multiple choice, 4 exact) with worked solutions, a 12-question quiz and an 11-question exam (20 minutes, 2 attempts), with 8 questions left in the bank. `diagrams/` has the 4 SVG pictures that the notes refer to, each with its PNG (a square of tiles, the two square roots of 25, numbers joined to their cubes, and estimating √40). `lab.html` is a self-contained interactive lab with four steps (squares, two roots, cubes, estimate) and 6 guided-practice challenges. `video/script.md` is the narrated video plan, just under 5 minutes. It covers squares and square roots of positive and negative numbers, positive and negative cubes and cube roots, and roots in the order of operations.
 
-## What a human must still do
+## Publishing
 
-- [ ] Import `pack.json` with the 4 `diagrams/*.png` in the web panel (Questions, Lesson packs) into Mathematics › Year 8 › Integers.
-- [ ] Record the narration of `video/script.md` with the ElevenLabs voice "Sattar".
-- [ ] Animate the video from the script, then upload it to the lesson.
-- [ ] Bundle `lab.html` with the app's lesson labs.
-- [ ] Review the lesson, the quiz and the exam, then publish all three.
+The "Publish lessons" workflow publishes this folder to the test project when a change to it is
+merged (docs/CONTENT_PIPELINE.md). Do not import it by hand in the web panel or by SQL.
+
+## Sources and licences
+
+- All text, questions, diagrams, the lab and the video are our own work (docs/LESSON_PACK.md,
+  "Original work").
+- Fonts: Jost and Inter (SIL Open Font License 1.1, from `@fontsource-variable`); KaTeX and its
+  fonts (MIT).
+- Narration: the ElevenLabs voice "Sattar - Warm Egyptian explainer", under the owner's ElevenLabs
+  plan.

@@ -11,11 +11,16 @@ the index laws for multiplying and dividing, with powers of negative numbers and
 reasoning questions ("always, sometimes or never true", "find the
 mistake"). Negative and fractional indices are left for later years.
 
-## Still to do by a person
+## Publishing
 
-- [ ] Import `pack.json` with the 5 `diagrams/*.png` in the web panel (Questions, Lesson packs) into
-      Year 8, Unit 1 Integers.
-- [ ] Record the narration of `video/script.md` with the ElevenLabs voice "Sattar".
-- [ ] Animate the video from the script, then upload it to the lesson.
-- [ ] Add `lab.html` to the lesson where labs are shown.
-- [ ] Review the lesson, quiz and exam in the app, then publish all three.
+The "Publish lessons" workflow publishes this folder to the test project when a change to it is
+merged (docs/CONTENT_PIPELINE.md). Do not import it by hand in the web panel or by SQL.
+
+## Sources and licences
+
+- All text, questions, diagrams, the lab and the video are our own work (docs/LESSON_PACK.md,
+  "Original work").
+- Fonts: Jost and Inter (SIL Open Font License 1.1, from `@fontsource-variable`); KaTeX and its
+  fonts (MIT).
+- Narration: the ElevenLabs voice "Sattar - Warm Egyptian explainer", under the owner's ElevenLabs
+  plan.

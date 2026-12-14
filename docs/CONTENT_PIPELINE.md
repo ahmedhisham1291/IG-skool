@@ -8,6 +8,8 @@ docs/adr/0052-publishing-lessons-from-the-repository.md).
 The rules a lesson video must follow, and the check behind each, are in docs/LESSON_PACK.md,
 "Rules for lesson videos".
 
+Writing lessons? Start with docs/CONTENT_AGENT_BRIEF.md: every rule for content authors in one file.
+
 ## What happens when a lesson is merged
 
 A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the publishing tool starts
@@ -28,11 +30,13 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the pub
    (`01-integers` becomes "Integers", position 1), the lesson's place follows the folder order, and
    `lab_slug` is `y<year>-<lesson folder>` when the folder has `lab.html`. A changed pack updates
    the **same** lesson (see "Kids' attempts" below).
-5. **Narration.** With `ELEVENLABS_API_KEY`, each scene's narration from `video/script.md` is
-   spoken by the voice "Sattar" (`config.json`: voice id, model, settings), one take per scene,
-   with the timing of every character. A scene whose text and voice settings did not change comes
-   from the cache and costs nothing. The scenes are joined with pauses and brought to -16 LUFS.
-   Without the key the video is rendered without a voice (captions on) and the run says so.
+5. **Narration.** By default the voice comes from the lesson's handed-over recording (see
+   "Narration" below; the run logs `voice=recording_...`). Only when the `voice_api` input is
+   ticked, with `ELEVENLABS_API_KEY`, is each scene's narration from `video/script.md` spoken
+   through the API by the voice "Sattar" (`config.json`: voice id, model, settings), one take per
+   scene with the timing of every character; a scene whose text and voice settings did not change
+   comes from the cache and costs nothing. Either way the result is brought to -16 LUFS. A lesson
+   with no recording is rendered without a voice (captions on) and the run says so.
 6. **Video.** `tooling/lesson-video` renders 1920 × 1080 with the real timings: each scene where
    its narration is, each caption while its line is spoken, and each step of `scenes.js` when the
    voice says the line it was drawn with (docs/adr/0061). Before a frame is drawn, the layout of

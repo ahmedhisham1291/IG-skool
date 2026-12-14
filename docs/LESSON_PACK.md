@@ -12,6 +12,8 @@ read by the tests (`pack.test.ts`), so it always passes the schema.
 A pack holds answer keys and solutions. Treat the file like the question bank itself: share it
 only with editors.
 
+Writing lessons? Start with docs/CONTENT_AGENT_BRIEF.md: every rule for content authors in one file.
+
 ## Shape
 
 | Field             | Type                        | Rules                                                                                                                |
@@ -21,7 +23,7 @@ only with editors.
 | `lesson.title`    | text                        | 1 to 160 characters.                                                                                                 |
 | `lesson.summary`  | text                        | Up to 500 characters. Optional. Plain text: the apps show it as typed, so no Markdown and no `$...$`.                |
 | `lesson.notes_md` | Markdown with `$...$` LaTeX | Up to 100 000 characters. Optional.                                                                                  |
-| `lesson.lab_slug` | text                        | Optional. The interactive lab bundled with the apps: `y<year>-<lesson folder>`, such as `y8-1-3-square-cube-roots` (docs/adr/0034). |
+| `lesson.lab_slug` | text                        | Optional. The interactive lab bundled with the apps: `y<year>-<lesson folder>`, such as `y8-1-3-square-cube-roots` (docs/adr/0034). Leave it out under `content/`: the publishing run sets it when the folder has `lab.html`. |
 | `questions`       | list                        | 1 to 200 questions (below).                                                                                          |
 | `quiz`            | object                      | Optional: `title` and `questions`, a list of `{ "ref", "marks"? }`.                                                  |
 | `exam`            | object                      | Optional: `title`, `time_limit_s` (60 to 14 400) and `max_attempts` (1 to 10), each left out to use the admin's default from the settings (20 minutes and 2 attempts until changed), and `questions`. |
@@ -77,7 +79,8 @@ after it. A video that breaks one is not rendered or not uploaded, and the old o
    `.show(14)`. Plain seconds are allowed only for the scene's opening set-up (its first 3 s) and
    for small offsets after a `s.said` time (a step's own parts, a hide just before the next
    words: up to 1 s before and 3 s after). Checked: `plain_seconds_step` (layout check), and a
-   phrase not in the scene's narration stops the render (`said.test.mjs` runs every scene file).
+   phrase not in the scene's narration stops the layout check (CI runs it on every lesson) and the
+   render. `said.test.mjs` covers only the four Year 8 Unit 1 lessons and is not run by CI.
 2. **Show a result when it is said, not before.** Split a line into parts and show the answer part
    at its own words: `['\\text{LCM} =', '2^2 \\times 3^2', '= 36']`. Checked by eye on the stills
    (`check-layout.mjs --stills`); no script can tell an answer from a working.
