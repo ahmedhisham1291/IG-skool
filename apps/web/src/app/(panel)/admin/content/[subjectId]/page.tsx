@@ -33,7 +33,9 @@ export default async function SubjectPage({ params }: PageProps<'/admin/content/
   const subject = {
     ...tree,
     sections: tree.sections.map((s) =>
-      s.unitTest ? { ...s, unitTest: { ...s.unitTest, href: QUESTION_ROUTES.assessment(s.unitTest.id) } } : s,
+      s.unitTest
+        ? { ...s, unitTest: { ...s.unitTest, href: QUESTION_ROUTES.assessment(s.unitTest.id) } }
+        : s,
     ),
   };
   return <SubjectScreen subject={subject} actions={actions} />;

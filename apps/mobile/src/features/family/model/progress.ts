@@ -1,9 +1,5 @@
 // Words and order for the kid page: sections and lessons, from the W13 rows.
-import type {
-  LessonProgressRow,
-  SectionProgressRow,
-  UnitTestProgressRow,
-} from '@ig-skool/shared';
+import type { LessonProgressRow, SectionProgressRow, UnitTestProgressRow } from '@ig-skool/shared';
 import { formatDay, formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
 

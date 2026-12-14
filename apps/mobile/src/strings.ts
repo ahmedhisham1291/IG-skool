@@ -405,7 +405,8 @@ export const strings = {
       attemptsLeft: (left: number) => (left === 1 ? '1 attempt left' : `${left} attempts left`),
       noAttemptsLeft: 'No attempts left',
       minutes: (min: number) => `${min} min`,
-      unfinished: 'Finish the lessons of this unit first for your best result. You can still take the test now.',
+      unfinished:
+        'Finish the lessons of this unit first for your best result. You can still take the test now.',
       line: (parts: string[]) => parts.join(', '),
     },
     backToLearn: 'Back to Learn',

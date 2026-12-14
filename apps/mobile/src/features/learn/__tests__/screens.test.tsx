@@ -97,7 +97,10 @@ describe('SectionView unit test (W66c)', () => {
   const view = (rows: Parameters<typeof sampleUnitTestRow>[0][], open = true) => {
     const onOpenUnitTest = jest.fn();
     const section = findSection(
-      sampleOutline(open, rows.map((r) => sampleUnitTestRow(r))),
+      sampleOutline(
+        open,
+        rows.map((r) => sampleUnitTestRow(r)),
+      ),
       sampleId(10),
     );
     return {
@@ -115,7 +118,9 @@ describe('SectionView unit test (W66c)', () => {
   };
 
   it('shows the test after the lessons with a gentle note while lessons are unfinished', async () => {
-    const { element, onOpenUnitTest } = view([{ attempts_used: 0, best_pct: null, status: 'not_started' }]);
+    const { element, onOpenUnitTest } = view([
+      { attempts_used: 0, best_pct: null, status: 'not_started' },
+    ]);
     await render(element);
     expect(screen.getByText(unit.heading)).toBeTruthy();
     expect(screen.getByText(unit.unfinished)).toBeTruthy();

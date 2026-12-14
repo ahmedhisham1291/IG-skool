@@ -1,10 +1,6 @@
 'use client';
 
-import type {
-  AttemptHistoryRow,
-  LessonProgressRow,
-  UnitTestProgressRow,
-} from '@ig-skool/shared';
+import type { AttemptHistoryRow, LessonProgressRow, UnitTestProgressRow } from '@ig-skool/shared';
 import { ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 import * as React from 'react';
@@ -212,11 +208,7 @@ function KidScreen({ detail }: { detail: KidDetail }) {
           <h2 id="kid-unit-tests" className="text-ink type-heading">
             {k.unitTestsHeading}
           </h2>
-          <DataTable
-            columns={unitColumns}
-            data={detail.unitTests}
-            caption={k.unitTestsCaption}
-          />
+          <DataTable columns={unitColumns} data={detail.unitTests} caption={k.unitTestsCaption} />
         </section>
       ) : null}
       <section aria-labelledby="kid-attempts" className="flex flex-col gap-4">

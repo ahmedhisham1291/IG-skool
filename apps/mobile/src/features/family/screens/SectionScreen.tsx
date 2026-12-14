@@ -1,10 +1,12 @@
 // The lessons of one section for one child: status and lesson grade, then the unit test (W66c).
-import type {
-  LessonProgressRow,
-  SectionProgressRow,
-  UnitTestProgressRow,
-} from '@ig-skool/shared';
-import { BookOpen, CircleCheck, CircleDashed, CirclePlay, ClipboardCheck } from 'lucide-react-native';
+import type { LessonProgressRow, SectionProgressRow, UnitTestProgressRow } from '@ig-skool/shared';
+import {
+  BookOpen,
+  CircleCheck,
+  CircleDashed,
+  CirclePlay,
+  ClipboardCheck,
+} from 'lucide-react-native';
 import { View } from 'react-native';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
