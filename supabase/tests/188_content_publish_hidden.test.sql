@@ -5,19 +5,24 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(36);
+select plan(37);
 
 select tests.make_world();
 create temporary table saved (name text primary key, j jsonb) on commit drop;
 grant all on saved to authenticated, anon, service_role;
 
+create function pg_temp.question(p_ref text, p_value numeric)
+returns jsonb language sql as $$
+  select jsonb_build_object('ref', p_ref, 'type', 'numeric', 'stem_md', 'What is the value?',
+    'options', null, 'answer_key', jsonb_build_object('value', p_value), 'solution_md', 'Because.',
+    'marks', 1, 'calculator', true, 'tags', '[]'::jsonb)
+$$;
+
 insert into saved values ('pack', jsonb_build_object(
   'format', 'ig-skool/lesson-pack', 'version', 1,
   'lesson', jsonb_build_object('title', 'Hidden lesson', 'notes_md', 'Notes'),
-  'questions', jsonb_build_array(jsonb_build_object('ref', 'q', 'type', 'numeric',
-    'stem_md', 'What is 2 + 2?', 'options', null, 'answer_key', jsonb_build_object('value', 4),
-    'solution_md', 'Because.', 'marks', 1, 'calculator', true, 'tags', '[]'::jsonb)),
-  'quiz', jsonb_build_object('title', 'Quiz', 'questions', jsonb_build_array(jsonb_build_object('ref', 'q'))),
+  'questions', jsonb_build_array(pg_temp.question('q', 4), pg_temp.question('qz', 5)),
+  'quiz', jsonb_build_object('title', 'Quiz', 'questions', jsonb_build_array(jsonb_build_object('ref', 'qz'))),
   'exam', jsonb_build_object('title', 'Exam', 'questions', jsonb_build_array(jsonb_build_object('ref', 'q')))));
 
 select tests.authenticate_as(tests.uid('editor'));
@@ -92,12 +97,15 @@ select is(pg_temp.parents_live(), 'true/true', 'its section and subject are publ
 select is((pg_temp.source()).published_pack_hash, repeat('a', 64), 'the published pack is recorded');
 select is((pg_temp.source()).published_video_hash, repeat('b', 64), 'the published video is recorded');
 
--- Already published: the exam an editor unpublished stays unpublished --------------------------------
+-- Already published and updated: the new hashes are recorded, and the exam an editor unpublished
+-- stays unpublished ------------------------------------------------------------------------------
 update public.assessments set published = false where id = pg_temp.assessment('exam');
+update public.content_sources set pack_hash = repeat('9', 64) where lesson_id = pg_temp.lesson();
 set local role service_role;
 select is(public.publish_content_lesson(pg_temp.lesson()), 'published', 'publishing a live lesson again answers published');
 reset role;
 select ok(not pg_temp.live('exam'), 'and leaves the exam an editor unpublished alone');
+select is((pg_temp.source()).published_pack_hash, repeat('9', 64), 'and records the pack that is live now');
 update public.assessments set published = true where id = pg_temp.assessment('exam');
 
 -- Hidden by staff, nothing changed: it stays hidden ------------------------------------------------
