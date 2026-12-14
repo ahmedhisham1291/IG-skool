@@ -84,6 +84,7 @@ One row per work item in `docs/WORK_ITEMS.md`, from the merged pull requests. St
 | W79 | Year 8 lesson 8.4 | - | merged | [#122](https://github.com/ahmedhisham1291/ig-skool/pull/122) | Lesson 8.4 3D shapes: notes, 39 questions, lab, video script |
 | W80 | Year 8 lesson 8.3 | - | merged | [#121](https://github.com/ahmedhisham1291/ig-skool/pull/121) | Lesson 8.3 The area of a circle |
 | W81 | Unit test locked until lessons done | - | merged | [#125](https://github.com/ahmedhisham1291/ig-skool/pull/125) | A unit test opens only after every published lesson of the unit is completed (ADR 0070) |
+| W87 | Year 8 lesson 5.6 | - | merged | [#128](https://github.com/ahmedhisham1291/ig-skool/pull/128) | Lesson 5.6 Constructions |
 | W88 | Lesson 8.3 drawing fix | - | merged | [#129](https://github.com/ahmedhisham1291/ig-skool/pull/129) | Lesson 8.3 diameter through the centre; brief rule: every drawing mathematically true |
 | W89 | Narration handed over again | - | merged | [#135](https://github.com/ahmedhisham1291/ig-skool/pull/135) | A recording handed over again replaces the kept one |
 | W90 | In-app mini player | - | merged | [#141](https://github.com/ahmedhisham1291/ig-skool/pull/141) | The lesson video shrinks into an in-app window on the lesson page; the row of lesson parts stays pinned (ADR 0073) |
