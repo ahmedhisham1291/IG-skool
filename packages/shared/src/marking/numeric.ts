@@ -126,7 +126,7 @@ function closeToUnrounded(value: number, answer: ParsedNumber): boolean {
 
 /** True when the text is a number followed by letters that are not an accepted unit. */
 function hasUnknownUnit(text: string, allowFraction: boolean): boolean {
-  const trimmed = text.trim();
+  const trimmed = cleanMathText(text);
   let start = 0;
   while (start < trimmed.length && NUMBER_CHARS.has(trimmed[start] as string)) start++;
   if (start === 0 || start === trimmed.length) return false;

@@ -15,7 +15,8 @@ export interface ParsedNumber {
 }
 
 const DIGITS = String.raw`(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?: \d{3})+|\d+)`;
-const MANTISSA = String.raw`(${DIGITS})?(?:\.(\d+))?`;
+// A point with no digits after it (`5.`) is allowed; it makes the zeros before it significant.
+const MANTISSA = String.raw`(${DIGITS})?(?:(\.)(\d*))?`;
 const E_NOTATION = String.raw`[eE]([+-]?\d+)`;
 // These patterns run on text from cleanMathText, where spaces are single, so ` ?` is enough and
 // no two repeats can overlap. Every pattern is anchored at both ends.
@@ -24,14 +25,17 @@ const DECIMAL_RE = new RegExp(String.raw`^([+-])? ?${MANTISSA}(?:${E_NOTATION}|$
 const FRACTION_RE = /^([+-])?\(?(\d+)\/(\d+)\)?$/;
 const LATEX_FRACTION_RE = /^([+-])?\\[dt]?frac\{(\d+)\}\{(\d+)\}$/;
 
-/** Reads a plain number: `-0.4`, `.4`, `1,200`, `1.2e3`, `1.2 × 10^3`, `1.2×10⁻³`. Null when it is not one. */
+/**
+ * Reads a plain number: `-0.4`, `.4`, `5.`, `1,200`, `1.2e3`, `1.2 × 10^3`, `1.2×10⁻³`, and one
+ * such number in one pair of brackets, `(-5)`. Null when it is not one.
+ */
 export function parseDecimal(text: string): ParsedNumber | null {
   if (text.length > MAX_ANSWER_LENGTH) return null;
-  const s = cleanMathText(text);
+  const s = unwrapBrackets(cleanMathText(text));
   const m = DECIMAL_RE.exec(s);
   if (!m) return null;
-  const [, sign, intRaw, frac, expE, expTen] = m;
-  if (intRaw === undefined && frac === undefined) return null;
+  const [, sign, intRaw, point, frac, expE, expTen] = m;
+  if (intRaw === undefined && !frac) return null;
   const intDigits = (intRaw ?? '').replace(/[, ]/g, '');
   const fracDigits = frac ?? '';
   const exponent = Number(expE ?? expTen ?? '0');
@@ -41,10 +45,17 @@ export function parseDecimal(text: string): ParsedNumber | null {
   if (!Number.isFinite(value)) return null;
   return {
     value: Object.is(value, -0) ? 0 : value,
-    sigFigs: countSigFigs(intDigits, fracDigits),
+    sigFigs: countSigFigs(intDigits, fracDigits, point !== undefined),
     decimalPlaces: Math.max(0, fracDigits.length - exponent),
     isFraction: false,
   };
+}
+
+/** `(-5)` → `-5`: the inside of one pair of brackets around the whole text, when it holds no other. */
+function unwrapBrackets(s: string): string {
+  if (!s.startsWith('(') || !s.endsWith(')')) return s;
+  const inside = s.slice(1, -1);
+  return inside.includes('(') || inside.includes(')') ? s : inside.trim();
 }
 
 /** Reads `a/b`, `(a/b)` or `\frac{a}{b}` with whole a and b. Null when it is not one. */
@@ -64,14 +75,21 @@ export function parseFraction(text: string): ParsedNumber | null {
   };
 }
 
-/** Counts the significant figures of a written number from its digits before and after the point. */
-export function countSigFigs(intDigits: string, fracDigits: string): { min: number; max: number } {
+/**
+ * Counts the significant figures of a written number from its digits before and after the point.
+ * A point shown with no digits after it (`50.`) makes the zeros before it significant.
+ */
+export function countSigFigs(
+  intDigits: string,
+  fracDigits: string,
+  pointShown = false,
+): { min: number; max: number } {
   const all = trimLeadingZeros(intDigits + fracDigits);
   if (all === '') {
     const shown = Math.max(1, fracDigits.length);
     return { min: shown, max: shown };
   }
-  if (fracDigits.length > 0) return { min: all.length, max: all.length };
+  if (fracDigits.length > 0 || pointShown) return { min: all.length, max: all.length };
   return { min: trimTrailingZeros(all).length, max: all.length };
 }
 

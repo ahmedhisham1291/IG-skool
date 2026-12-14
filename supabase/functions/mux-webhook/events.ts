@@ -225,6 +225,14 @@ function withStatus(track: TextTrack, status: TextTrack['status']): TextTrack {
     : { ...rest, status };
 }
 
+/**
+ * A status only moves forward: Mux does not promise the order of its events, so a late or
+ * retried `created` never sets a ready, errored or skipped track back to preparing.
+ */
+function moveTo(track: TextTrack, status: TextTrack['status']): TextTrack {
+  return status === 'preparing' && track.status !== 'preparing' ? track : withStatus(track, status);
+}
+
 async function trackEvent(deps: WebhookDeps, type: string, raw: unknown): Promise<EventResult> {
   const data = trackData.parse(raw);
   const row = await deps.video.videos.findByTrack(data.id);
@@ -233,7 +241,7 @@ async function trackEvent(deps: WebhookDeps, type: string, raw: unknown): Promis
   const stored = await changeTracks(deps.video.videos, row, (tracks) =>
     status === 'deleted'
       ? tracks.filter((t) => t.id !== data.id)
-      : tracks.map((t) => (t.id === data.id ? withStatus(t, status) : t)),
+      : tracks.map((t) => (t.id === data.id ? moveTo(t, status) : t)),
   );
   if (!stored) throw new ChangedMeanwhile();
   return { handled: true, action: `track_${status}` };

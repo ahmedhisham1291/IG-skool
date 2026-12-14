@@ -1,3 +1,4 @@
+import { toAsciiDigits } from '@ig-skool/shared';
 import { useRef, useState, type Ref } from 'react';
 import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { colors, layout, radius, space } from '../theme';
@@ -21,9 +22,12 @@ export interface CodeInputProps {
   testID?: string;
 }
 
-/** Keeps the digits only, so a pasted "123 456" or "Your code: 123456" works. */
+/**
+ * Keeps the digits only, so a pasted "123 456" or "Your code: 123456" works. Arabic-Indic digits,
+ * which an Arabic number pad types, are read as 0-9.
+ */
 export function cleanCode(raw: string, length: number): string {
-  return raw.replace(/\D/g, '').slice(0, length);
+  return toAsciiDigits(raw).replace(/\D/g, '').slice(0, length);
 }
 
 /**

@@ -180,17 +180,21 @@ export async function makeUser(
   return { id: data.user.id, email, client };
 }
 
-/** Sets up the authenticator app through two-step-app and returns its secret. */
-export async function addTotp(client: SupabaseClient): Promise<{ secret: string }> {
+/**
+ * Sets up the authenticator app through two-step-app and returns its secret and the time whose
+ * 30-second step it confirmed: that step is spent, and a replay must use exactly `at`.
+ */
+export async function addTotp(client: SupabaseClient): Promise<{ secret: string; at: number }> {
   const started = await callFn(client, 'two-step-app', { action: 'start' });
   const secret = started.body.data?.secret;
   if (typeof secret !== 'string') throw new Error(`two-step-app start: ${started.status}`);
+  const at = Date.now();
   const confirmed = await callFn(client, 'two-step-app', {
     action: 'confirm',
-    code: await totp(secret),
+    code: await totp(secret, at),
   });
   if (confirmed.status !== 200) throw new Error(`two-step-app confirm: ${confirmed.status}`);
-  return { secret };
+  return { secret, at };
 }
 
 /** Sets up a WhatsApp number through two-step-whatsapp with the local stack's fixed code. */

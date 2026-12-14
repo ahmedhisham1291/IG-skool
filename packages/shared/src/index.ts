@@ -34,3 +34,4 @@ export * from './log.ts';
 export * from './monitoring/index.ts';
 export * from './images.ts';
 export * from './school-year.ts';
+export * from './digits.ts';

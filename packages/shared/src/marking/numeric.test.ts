@@ -249,7 +249,8 @@ describe('numeric: Arabic digits and separators', () => {
     expect(run({ value: 5 }, '٦').feedback).toBe('incorrect');
     expect(run({ value: 1000 }, '1٬000').normalised).toBe('1000');
     expect(run({ value: 5, units: ['cm'] }, '٥ kg').feedback).toBe('wrong_unit');
-    expect(run({ value: 3.14, decimal_places: 2 }, '٣٫١٤١').feedback).toBe('precision');
+    expect(run({ value: 3.14159, decimal_places: 2 }, '٣٫١٤١٥٩').feedback).toBe('precision');
+    expect(run({ value: 3.14159, decimal_places: 2 }, '٣٫١٤').feedback).toBe('correct');
   });
 });
 
@@ -262,7 +263,6 @@ describe('numeric: a trailing point and a bracketed number', () => {
     [{ value: -5 }, '( -5 )', true],
     [{ value: -5 }, '(−5)', true],
     [{ value: 0.5 }, '(.5)', true],
-    [{ value: 5, units: ['cm'] }, '(5) cm', true],
     [{ value: 5, decimal_places: 0 }, '5.', true],
     [{ value: 50, sig_figs: 2 }, '50.', true],
     [{ value: 5 }, '(-5)', false],

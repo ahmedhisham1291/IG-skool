@@ -7,6 +7,7 @@ import {
   MAX_ATTEMPTS_MAX,
   TIME_LIMIT_MAX_S,
   TIME_LIMIT_MIN_S,
+  toAsciiDigits,
   type AdminSettings,
 } from '@ig-skool/shared';
 import { z } from 'zod';
@@ -14,12 +15,17 @@ import { z } from 'zod';
 import { strings } from '@/strings';
 
 const t = strings.settings;
+/** A whole number in range; Arabic-Indic digits are read as 0-9. */
 const whole = (min: number, max: number, message: string) =>
   z
     .string()
-    .trim()
-    .regex(/^\d{1,4}$/, message)
-    .refine((v) => Number(v) >= min && Number(v) <= max, message);
+    .transform((v) => toAsciiDigits(v.trim()))
+    .pipe(
+      z
+        .string()
+        .regex(/^\d{1,4}$/, message)
+        .refine((v) => Number(v) >= min && Number(v) <= max, message),
+    );
 
 export const settingsFormSchema = z.object({
   freePeriod: z.boolean(),
