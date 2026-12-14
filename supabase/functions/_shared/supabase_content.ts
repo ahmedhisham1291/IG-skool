@@ -162,14 +162,10 @@ export class SupabaseContentStore implements ContentStore {
     if (res.error) throw new Error(`lesson-images.remove: ${res.error.message}`);
   }
 
-  async storeCaptions(path: string, vtt: string): Promise<boolean> {
-    const res = await this.db.storage
-      .from(CAPTIONS_BUCKET)
-      .upload(path, new Blob([vtt], { type: 'text/vtt' }), {
-        contentType: 'text/vtt',
-        upsert: false,
-      });
-    return !res.error;
+  async removeCaptions(paths: string[]): Promise<void> {
+    if (paths.length === 0) return;
+    const res = await this.db.storage.from(CAPTIONS_BUCKET).remove(paths);
+    if (res.error) throw new Error(`captions.remove: ${res.error.message}`);
   }
 
   async narrationRows(keys: string[]): Promise<NarrationRow[]> {

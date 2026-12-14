@@ -4,7 +4,8 @@
 //   2. ask the project what it holds (content_sources)
 //   3. import every changed pack (a known folder updates the same lesson and questions)
 //   4. narrate, render, check and upload every changed video
-//   5. wait for Mux, then add the captions to every new video
+//   5. wait for Mux, then settle the caption tracks (a pipeline video draws its captions in the
+//      frame and keeps no English track, adr 0052)
 //   6. publish the lessons whose every part is in place (only with --publish)
 // A lesson that fails is reported and left as it was; the others go on. Running again is safe:
 // unchanged parts are skipped by their hashes.
@@ -96,6 +97,12 @@ async function states(project, keys) {
   return map;
 }
 
+/** Where the narration of this run comes from, for the run log. */
+export function voiceLabel(deps, videoOn) {
+  if (deps.narrator) return deps.narratorKind;
+  return videoOn && deps.provided !== false ? 'provided_recordings' : 'none';
+}
+
 /**
  * Runs the phases. `deps`: project, narrator (null: no voice), narration (settings and kind for
  * the hash), audio (ffmpeg tools), render, judge, rendererHash, paths { cache, work, renderer },
@@ -130,7 +137,7 @@ export async function run(lessons, deps, options) {
   );
   const videoOn = options.render !== false && state.videoEnabled;
   log(
-    `publish.start lessons=${lessons.length} video=${videoOn ? 'on' : state.videoEnabled ? 'off_by_option' : 'off_mux_not_set_up'} voice=${deps.narrator ? deps.narratorKind : 'none'} mode=${options.plan ? 'plan' : 'run'}`,
+    `publish.start lessons=${lessons.length} video=${videoOn ? 'on' : state.videoEnabled ? 'off_by_option' : 'off_mux_not_set_up'} voice=${voiceLabel(deps, videoOn)} mode=${options.plan ? 'plan' : 'run'}`,
   );
 
   // 3. Import
@@ -207,7 +214,9 @@ export async function run(lessons, deps, options) {
     }
   }
 
-  // 5. Captions, once each new video is ready
+  // 5. Caption tracks, once each video is ready (W49, adr 0052): the captions of a pipeline
+  //    video are drawn in its frame, so it keeps no English track; other tracks are settled with
+  //    Mux (recorded as Mux has them, given again when lost or stuck).
   if (!options.plan && wanted.size > 0) {
     state = await waitForVideos(
       lessons.filter((l) => wanted.has(l.key) && !report.get(l.key).failed),
@@ -218,29 +227,16 @@ export async function run(lessons, deps, options) {
     for (const l of ok()) {
       const want = wanted.get(l.key);
       const s = state.get(l.key);
-      if (!want || want.manual || s?.video_hash !== want.hash) continue;
-      if (s.video?.status !== 'ready' || s.video.replacing) {
-        note(l, `captions=waiting_for_mux(${s.video?.status ?? 'none'})`);
+      if (!want || !s?.video || (!want.manual && s.video_hash !== want.hash)) continue;
+      if (s.video.status !== 'ready' || s.video.replacing) {
+        note(l, `video=waiting_for_mux(${s.video.status})`);
         continue;
       }
+      if (s.video.tracks === 0) continue;
       try {
-        const vtt = await renderedCaptions(l, want.hash, deps);
-        if (vtt === null) {
-          if (s.captions_hash) want.captions = s.captions_hash;
-          else note(l, 'captions=missing_from_cache(render_again)');
-          continue;
-        }
-        want.captions = sha256(vtt);
-        if (s.captions_hash === want.captions) continue;
-        await project.call({
-          kind: 'captions',
-          source_key: l.key,
-          vtt,
-          captions_hash: want.captions,
-        });
-        note(l, 'captions=added');
+        note(l, tracksNote(await project.call({ kind: 'tracks', source_key: l.key })));
       } catch (e) {
-        fail(l, 'captions', e);
+        fail(l, 'tracks', e);
       }
     }
     state = await states(
@@ -257,11 +253,7 @@ export async function run(lessons, deps, options) {
     const videoDone =
       !l.hasVideo ||
       manualDone ||
-      (want &&
-        s?.video?.status === 'ready' &&
-        !s.video.replacing &&
-        s.video_hash === want.hash &&
-        s.captions_hash === want.captions);
+      (want && s?.video?.status === 'ready' && !s.video.replacing && s.video_hash === want.hash);
     const canPublish = videoDone || (!videoOn && options.allowNoVideo);
     if (s?.lesson_status === 'published') note(l, 'lesson=published');
     else if (!options.publish) note(l, 'lesson=draft');
@@ -338,7 +330,6 @@ async function produceAndUpload(l, hash, deps, note, options, entry) {
     const { copyFile } = await import('node:fs/promises');
     await copyFile(file, cached);
   }
-  await writeFile(path.join(paths.cache, 'renders', `${hash}.vtt`), vtt);
   const upload = await project.call({
     kind: 'video',
     source_key: l.key,
@@ -354,11 +345,15 @@ async function produceAndUpload(l, hash, deps, note, options, entry) {
   note(l, upload.replacing ? 'video=replaced' : 'video=uploaded');
 }
 
-/** The captions of the uploaded render: from the cache, or worked out again when it had no voice. */
-async function renderedCaptions(l, hash, deps) {
-  const file = path.join(deps.paths.cache, 'renders', `${hash}.vtt`);
-  if (existsSync(file)) return readFile(file, 'utf8');
-  return deps.narrator ? null : captionsFor(await readScenes(l.dir), null);
+/** The run-log step for an answer of `tracks`: `tracks=removed_1`, `tracks=English:ready`, ... */
+export function tracksNote(answer) {
+  if (answer.outcome === 'waiting') return 'tracks=waiting_for_mux';
+  const parts = answer.removed > 0 ? [`removed_${answer.removed}`] : [];
+  for (const t of answer.tracks) {
+    const tries = t.tries > 1 ? `(tries_${t.tries})` : '';
+    parts.push(`${t.name}:${t.status}${tries}${t.error_message ? `(${t.error_message})` : ''}`);
+  }
+  return `tracks=${parts.join(',') || 'none'}`;
 }
 
 async function waitForVideos(lessons, deps, options, state) {

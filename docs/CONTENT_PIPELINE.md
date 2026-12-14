@@ -11,7 +11,7 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the pub
 "Publish lessons" (`.github/workflows/publish-lessons.yml`). It runs on `main` only.
 
 1. **Open.** `scripts/content/publish-run.sh open` applies any new migration, deploys the
-   `content-publish` and `mux-upload-url` functions, makes a random key for this run and stores only
+   `content-publish`, `mux-upload-url` and `mux-webhook` functions, makes a random key for this run and stores only
    its SHA-256 in `content_publish_tokens` (valid 150 minutes). Only this step sees
    `SUPABASE_ACCESS_TOKEN`.
 2. **Check.** The repository's own checks run first (`tooling/labs/labs.mjs --check`,
@@ -38,9 +38,13 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the pub
 7. **Upload.** The function asks Mux for a direct upload (signed playback, the lesson in the
    passthrough), the runner sends the file, and `mux-webhook` marks the video ready. A lesson that
    already had a video keeps playing it until the new one is ready; then the old asset is removed.
-8. **Captions.** When Mux has the video ready, the captions (`English`) are stored and attached.
+8. **Captions.** The captions are drawn in the video's frame, so a pipeline video has no English
+   text track (it would show the words twice; docs/adr/0052, addendum W49). When Mux has the
+   video ready, the run removes an English track left on it and settles any other track with Mux:
+   its real state is recorded, a track Mux lost or is stuck on is given again, and after 3 tries
+   it is recorded as errored with a reason. The run log says `tracks=...`.
 9. **Publish.** A lesson is published (with its quiz, exam, section and subject) only when its
-   pack, video and captions are all in place. A lesson already published stays published while it
+   pack and video are in place. A lesson already published stays published while it
    is updated.
 10. **Close.** The run key is deleted, whatever happened.
 

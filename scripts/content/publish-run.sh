@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Opens and closes one run of the "Publish lessons" workflow (docs/CONTENT_PIPELINE.md, adr 0052).
 #
-#   publish-run.sh open    applies the migrations, deploys content-publish and mux-upload-url,
+#   publish-run.sh open    applies the migrations, deploys content-publish, mux-upload-url and
+#                          mux-webhook (W49),
 #                          makes a random run key, stores only its SHA-256 in
 #                          content_publish_tokens (valid 150 minutes), and hands the key and the
 #                          project address to the next steps through $GITHUB_ENV, masked.
@@ -78,7 +79,7 @@ fi
 echo "publish-run.migrations"
 run supabase db push --remote="$REF" --yes
 echo "publish-run.functions"
-DRY_RUN="$DRY_RUN" node tooling/functions-deploy/deploy.mjs content-publish mux-upload-url --remote="$REF" --use-api --yes
+DRY_RUN="$DRY_RUN" node tooling/functions-deploy/deploy.mjs content-publish mux-upload-url mux-webhook --remote="$REF" --use-api --yes
 
 key=$(openssl rand -hex 32)
 [ -n "${GITHUB_ACTIONS:-}" ] && echo "::add-mask::$key"

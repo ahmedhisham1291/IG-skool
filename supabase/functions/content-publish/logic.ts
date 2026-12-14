@@ -5,15 +5,18 @@
 // - import: see import.ts.
 // - video: a Mux direct upload for the lesson (the editor's rule, _shared/video_uploads.ts).
 // - video_done: records the uploaded render's hash once the upload is the lesson's video.
-// - captions: the render's captions into the captions bucket and onto the ready video.
+// - tracks: the caption tracks of the ready video settled with Mux (W49, video_reconcile.ts); a
+//   pipeline video keeps no English track, its captions are drawn in the frame (adr 0052).
 // - narration, narration_upload, narration_cached: see narration.ts.
 // - publish / unpublish: the lesson (with its quiz, exam, section and subject) goes live or back
 //   to draft. The workflow publishes only when every step succeeded.
-import { AppError, CONTENT_PUBLISH_MAX_BODY_BYTES, captionsPath } from '@ig-skool/shared';
+import { AppError, CONTENT_PUBLISH_MAX_BODY_BYTES } from '@ig-skool/shared';
 import type { z } from 'zod';
 import type { SourceRow } from '../_shared/content_ports.ts';
 import type { PipelineSpec } from '../_shared/pipeline.ts';
-import { addCaptions, startUpload, type UploadCtx } from '../_shared/video_uploads.ts';
+import { safeFailure } from '../_shared/log_safe.ts';
+import { settleTracks } from '../_shared/video_reconcile.ts';
+import { startUpload, type UploadCtx } from '../_shared/video_uploads.ts';
 import type { PublishDeps } from './deps.ts';
 import { importLesson } from './import.ts';
 import { narration, narrationCached, narrationUpload } from './narration.ts';
@@ -22,6 +25,9 @@ import { input, type output } from './schema.ts';
 type Input = z.infer<typeof input>;
 type Output = z.infer<typeof output>;
 type Of<K extends Input['kind']> = Extract<Input, { kind: K }>;
+
+/** The language of the captions every pipeline render draws in its frame. */
+export const FRAME_CAPTIONS_LANGUAGE = 'en';
 
 /** Calls one run may make in an hour: a few per lesson for a few hundred lessons. */
 export const CALLS_PER_HOUR = 3000;
@@ -99,7 +105,7 @@ async function videoDone(deps: PublishDeps, body: Of<'video_done'>): Promise<Out
   const current = await deps.video.videos.getVideo(row.lesson_id);
   if (current?.mux_upload_id !== body.upload_id && current?.next_upload_id !== body.upload_id)
     throw new AppError('conflict', "That upload is no longer the lesson's video.");
-  // A new video loses its captions (mux-webhook): they are added again after it is ready.
+  // Captions are drawn in the frame (adr 0052); captions_hash is no longer used.
   await deps.content.saveSource({
     ...row,
     video_hash: body.video_hash,
@@ -109,23 +115,35 @@ async function videoDone(deps: PublishDeps, body: Of<'video_done'>): Promise<Out
   return { kind: 'video_done', lesson_id: row.lesson_id };
 }
 
-async function captions(deps: PublishDeps, body: Of<'captions'>): Promise<Output> {
+async function tracks(deps: PublishDeps, body: Of<'tracks'>): Promise<Output> {
   const row = await known(deps, body.source_key);
   const current = await deps.video.videos.getVideo(row.lesson_id);
-  if (!current || current.status !== 'ready' || current.next_status !== null)
-    throw new AppError('conflict', 'Captions need a ready video.');
-  const path = captionsPath(row.lesson_id, 'English.vtt');
-  if (!(await deps.content.storeCaptions(path, body.vtt)))
-    throw new AppError('internal', 'The caption file could not be stored.');
-  const track = await addCaptions(uploadCtx(deps), deps.video, {
-    lesson_id: row.lesson_id,
-    storage_path: path,
-    language_code: 'en',
-    name: 'English',
-    closed_captions: false,
+  // A video this pipeline made draws its English captions in the frame (adr 0052): an English
+  // track would show them twice, so it is removed. Other tracks are settled with Mux.
+  const ours = row.video_upload_id !== null && current?.mux_upload_id === row.video_upload_id;
+  const settled = await settleTracks(uploadCtx(deps), deps.video, row.lesson_id, {
+    removeLanguage: ours ? FRAME_CAPTIONS_LANGUAGE : undefined,
   });
-  await deps.content.saveSource({ ...row, captions_hash: body.captions_hash });
-  return { kind: 'captions', lesson_id: row.lesson_id, track_id: track.id };
+  if (!settled)
+    return { kind: 'tracks', lesson_id: row.lesson_id, outcome: 'waiting', removed: 0, tracks: [] };
+  const files = settled.removed.flatMap((t) => (t.storage_path ? [t.storage_path] : []));
+  try {
+    await deps.content.removeCaptions(files);
+  } catch (error) {
+    deps.log.error('content-publish.captions_remove_failed', { ...safeFailure(error) });
+  }
+  return {
+    kind: 'tracks',
+    lesson_id: row.lesson_id,
+    outcome: 'settled',
+    removed: settled.removed.length,
+    tracks: settled.tracks.map((t) => ({
+      name: t.name,
+      status: t.status,
+      tries: t.tries ?? 1,
+      error_message: t.error_message ?? null,
+    })),
+  };
 }
 
 async function setPublished(
@@ -162,8 +180,8 @@ export const spec: PipelineSpec<typeof input, Output, PublishDeps> = {
         return video(deps, body);
       case 'video_done':
         return videoDone(deps, body);
-      case 'captions':
-        return captions(deps, body);
+      case 'tracks':
+        return tracks(deps, body);
       case 'narration':
         return narration(deps, body);
       case 'narration_upload':

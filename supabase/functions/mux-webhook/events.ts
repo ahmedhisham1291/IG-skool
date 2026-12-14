@@ -13,6 +13,7 @@ import {
   type VideoRecord,
 } from '../_shared/video_ports.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
+import { TRACK_ERRORS } from '../_shared/video_reconcile.ts';
 import { changeTracks } from '../_shared/video_tracks.ts';
 import { type AssetData, assetData, trackData, type TrackData, uploadData } from './schema.ts';
 
@@ -216,6 +217,14 @@ function trackStatus(type: string, data: TrackData): TextTrack['status'] {
   return parsed.success ? parsed.data : 'preparing';
 }
 
+/** A track's new status; an errored track says why (W49), a settled one drops an old reason. */
+function withStatus(track: TextTrack, status: TextTrack['status']): TextTrack {
+  const { error_message: _old, ...rest } = track;
+  return status === 'errored'
+    ? { ...rest, status, error_message: TRACK_ERRORS.rejected }
+    : { ...rest, status };
+}
+
 async function trackEvent(deps: WebhookDeps, type: string, raw: unknown): Promise<EventResult> {
   const data = trackData.parse(raw);
   const row = await deps.video.videos.findByTrack(data.id);
@@ -224,7 +233,7 @@ async function trackEvent(deps: WebhookDeps, type: string, raw: unknown): Promis
   const stored = await changeTracks(deps.video.videos, row, (tracks) =>
     status === 'deleted'
       ? tracks.filter((t) => t.id !== data.id)
-      : tracks.map((t) => (t.id === data.id ? { ...t, status } : t)),
+      : tracks.map((t) => (t.id === data.id ? withStatus(t, status) : t)),
   );
   if (!stored) throw new ChangedMeanwhile();
   return { handled: true, action: `track_${status}` };

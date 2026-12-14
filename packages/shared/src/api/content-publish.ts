@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { LESSON_PACK_MAX_BYTES } from '../lesson-pack/pack.ts';
 import { PACK_FILES_MAX } from '../lesson-pack/pack-files.ts';
 import { schoolYearSchema } from '../school-year.ts';
-import { MAX_CAPTIONS_BYTES, videoStatusSchema } from './video.ts';
+import { textTrackStatusSchema, videoStatusSchema } from './video.ts';
 
 /** Largest request body: a pack (1 MB at most) and its pictures (1.9 MB at most) in base64. */
 export const CONTENT_PUBLISH_MAX_BODY_BYTES = 4 * 1024 * 1024;
@@ -69,12 +69,12 @@ export const contentPublishRequest = z.discriminatedUnion('kind', [
     upload_id: z.string().regex(/^[A-Za-z0-9]{1,128}$/),
     video_hash: sha256Hex,
   }),
-  z.strictObject({
-    kind: z.literal('captions'),
-    source_key: sourceKey,
-    vtt: z.string().min(6).max(MAX_CAPTIONS_BYTES).startsWith('WEBVTT'),
-    captions_hash: sha256Hex,
-  }),
+  /**
+   * Settles the caption tracks of the lesson's ready video with Mux (W49): an English track on a
+   * pipeline-made video is removed (its captions are drawn in the frame, adr 0052), any other
+   * track still preparing is asked of Mux and recorded, and given again when Mux lost it.
+   */
+  z.strictObject({ kind: z.literal('tracks'), source_key: sourceKey }),
   z.strictObject({
     kind: z.literal('narration'),
     items: z
@@ -165,7 +165,21 @@ export const contentPublishResponse = z.discriminatedUnion('kind', [
   }),
   z.object({ kind: z.literal('narration_upload'), upload_url: z.url() }),
   z.object({ kind: z.literal('narration_cached'), source_key: z.string() }),
-  z.object({ kind: z.literal('captions'), lesson_id: z.uuid(), track_id: z.string() }),
+  z.object({
+    kind: z.literal('tracks'),
+    lesson_id: z.uuid(),
+    /** `waiting`: the video is not ready yet; `settled`: every track was looked at. */
+    outcome: z.enum(['waiting', 'settled']),
+    removed: z.number().int(),
+    tracks: z.array(
+      z.object({
+        name: z.string(),
+        status: textTrackStatusSchema,
+        tries: z.number().int(),
+        error_message: z.string().nullable(),
+      }),
+    ),
+  }),
   z.object({
     kind: z.enum(['publish', 'unpublish']),
     lesson_id: z.uuid(),

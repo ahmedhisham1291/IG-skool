@@ -120,10 +120,24 @@ export class MockProject {
         });
         return { kind: 'video_done', lesson_id: r.lesson_id };
       }
-      case 'captions': {
+      case 'tracks': {
+        // Like the server: a pipeline video keeps no (English) track; others are kept, settled.
         const r = need();
-        Object.assign(r, { captions_hash: body.captions_hash, video: { ...r.video, tracks: 1 } });
-        return { kind: 'captions', lesson_id: r.lesson_id, track_id: 'track1' };
+        const removed = r.video?.source === 'pipeline' ? r.video.tracks : 0;
+        if (r.video) r.video = { ...r.video, tracks: r.video.tracks - removed };
+        const kept = Array.from({ length: r.video?.tracks ?? 0 }, () => ({
+          name: 'English',
+          status: 'ready',
+          tries: 1,
+          error_message: null,
+        }));
+        return {
+          kind: 'tracks',
+          lesson_id: r.lesson_id,
+          outcome: 'settled',
+          removed,
+          tracks: kept,
+        };
       }
       case 'narration':
         return {

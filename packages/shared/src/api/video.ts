@@ -54,6 +54,12 @@ export const textTrackSchema = z.object({
   closed_captions: z.boolean(),
   status: textTrackStatusSchema,
   storage_path: z.string().nullable(),
+  /** When the track was last given to Mux (W49): a track preparing too long is tried again. */
+  added_at: z.string().optional(),
+  /** How often the track was given to Mux (W49). Missing means once. */
+  tries: z.number().int().positive().optional(),
+  /** Why the track is errored, in English, for the panel (W49). */
+  error_message: z.string().optional(),
 });
 export type TextTrack = z.infer<typeof textTrackSchema>;
 
