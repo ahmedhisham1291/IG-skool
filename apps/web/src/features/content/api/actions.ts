@@ -153,7 +153,7 @@ export async function reorderContent(input: ReorderInput): Promise<ContentResult
 /**
  * Save a lesson's title, summary, notes and lab, and set it to draft or published. The update
  * matches only the version the form was loaded with: a lesson changed since (by another editor
- * or the publishing pipeline) answers `conflict` and keeps its newer content (docs/adr/0060).
+ * or the publishing pipeline) answers `conflict` and keeps its newer content (docs/adr/0058).
  */
 export async function saveLesson(
   input: SaveLessonInput,

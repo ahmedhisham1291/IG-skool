@@ -24,7 +24,8 @@ a first name and a school year**; everything else about a kid is learning data t
 | Guardian consent: parent, kid, text version, time | `public.consents` | Proof that a parent accepted before a kid account existed | Deleted with the parent; with the kid the link is cleared and the record kept for the parent | The parent; admin |
 | Kid's registered device: SHA-256 of the app's random install id, session id | `public.kid_sessions` | One signed-in device per kid | Until the kid is deleted | The kid, the parent, admin (the hash is useless to them) |
 | Kid sign-in codes: keyed HMAC of the code, times | `public.device_codes` | Every kid sign-in | Unused ones go when a new code is made; every row a day after it expires, or with the kid or family | Functions only (service role) |
-| Rate-limit and lock counters, keyed by user id or factor id | `public.rate_limits` | Rate limits, sign-in locks | Pruned after 2 days | Functions and Auth hooks only |
+| Rate-limit and lock counters, keyed by user id, kid id, a SHA-256 of the device id, a keyed hash of the WhatsApp number, or the client's IP address and its network (IPv6 /48, IPv4 /24; `kid-sign-in/logic.ts`, `_shared/second_step.ts`) | `public.rate_limits` | Rate limits, sign-in locks | Pruned after 2 days (`housekeeping_if_due()`, every 10 minutes) | Functions and Auth hooks only |
+| Web panel sessions: session id, user id, last activity | `public.panel_sessions` | The panel's 30-minute idle sign-out (docs/adr/0049) | Until the Auth session ends (cascade) or the account is deleted | Written only by `panel_access()`; no client reads it |
 
 ## Learning
 
@@ -42,10 +43,10 @@ Answer keys and solutions are in `question_keys`, readable by editors and admins
 
 | Data | Where | Why | Kept | Who reads it |
 | --- | --- | --- | --- | --- |
-| Inbox rows: title and body (a parent's can name the kid's first name), ids | `notifications` | In-app inbox | Until the user is deleted | The user |
+| Inbox rows: title and body (a parent's can name the kid's first name), ids | `notifications` | In-app inbox | 180 days (`retention.notifications_days`, daily `prune_old_rows()`), or until the user is deleted | The user |
 | Expo push tokens, platform | `push_tokens` | Push messages | Until sign-out on that phone, a dead token, or deletion | The user; send-notification |
-| Push tickets (user id, ticket id) | `push_tickets` | Receipts and dead-token clean-up | A day | Functions only |
-| Notification events (kind, entity id) | `notification_events` | Fan-out of events | 30 days | Functions only |
+| Push tickets (user id, ticket id, push token) | `push_tickets` | Receipts and dead-token clean-up | 2 days (`retention.push_tickets_days`) | Functions only |
+| Notification events (kind, entity id) | `notification_events` | Fan-out of events | 90 days after processing (`retention.notification_events_days`) | Functions only |
 | Weekly report record (parent, week, kid count) | `weekly_reports` | One report a week | Until the parent is deleted | Functions only |
 | Preferences | `notification_prefs` | Push and email choices | Until deleted | The user |
 
@@ -55,8 +56,9 @@ Answer keys and solutions are in `question_keys`, readable by editors and admins
 `data` holds ids, counts, versions and field names only: never names, emails, numbers, codes or
 passwords (tests: `supabase/tests/130_security_pass.test.sql`, `e2e/abuse.e2e.ts`). It has no
 foreign keys, so the history survives account deletion: after a family is deleted, its entries
-name ids that no longer lead to any person. Readable by admins only. Nothing prunes it yet; the
-owner should decide a retention period (suggested: 2 years).
+name ids that no longer lead to any person. Readable by admins only. The daily `prune_old_rows()`
+job deletes entries older than `retention.audit_log_days` (default 730 days, never under 365;
+migration `20261213110200_retention_and_weekly.sql`, docs/OPERATIONS.md "Retention").
 
 ## Account deletion
 
@@ -83,5 +85,9 @@ longer with point-in-time recovery). The privacy policy must say so.
 | Mux | Videos (no personal data); viewers' IP addresses through playback | Video | Mux Data is not used; no viewer ids are sent |
 | Cloudflare Turnstile | Browser and device signals of people signing in | Bot protection | DPA |
 | Sentry (W21, when `SENTRY_DSN` is set) | Error events | Monitoring | Scrub user data; no replays |
+| Expo Observe (EAS; every release build linked to an EAS project, `apps/mobile/src/lib/observe.ts`) | Native crash reports, start-up and screen times, an installation id; no network traces, routes or ids of ours | Crash and performance monitoring | DPA (Expo); privacy answers in docs/store/app-store-checklist.md, section 4 |
+| EAS Update and EAS Build (Expo) | The app's code; the phone's request for updates (IP address, app and runtime version) | Building the app and sending app updates | DPA (Expo) |
+| Vercel (hosts the web panel) | Requests to the panel: IP address, staff sessions in cookies, pages | Hosting the web panel | Region, DPA, log retention |
+| Apple and Google sign-in | The parent's choice to sign in with them; they return an id, the email and the name | Sign-in | Their own terms; nothing is sent beyond the sign-in itself |
 
 No analytics or advertising SDKs are used, in line with the rules for children's apps.

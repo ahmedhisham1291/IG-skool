@@ -88,7 +88,7 @@ some conditions), Low (defence in depth, hygiene).
 | A-06 | Low | No app attestation (App Attest, Play Integrity). | Not stable enough to rely on yet and needs the owner's store set-up (ADR 0023). |
 | A-07 | Low | Root and jailbreak detection is a heuristic that can be hidden. | It warns; the server never trusts the phone anyway. |
 | A-08 | Low | `pnpm audit` lists moderate advisories in `glob` and `minimatch` inside Jest's tooling. | Development only, not shipped; high and critical are clean. Dependabot will update them. |
-| A-09 | Low | `audit_log` has no retention limit. | It holds ids only; the owner should pick a period (suggested 2 years). |
+| A-09 | Low | `audit_log` keeps entries for a long time. | Closed by W36: the daily `prune_old_rows()` job (migration `20261213110200_retention_and_weekly.sql`) deletes entries older than `retention.audit_log_days` (default 730 days, never under 365). It holds ids only. |
 | A-10 | Low | Auth's direct `/signup` answer for a registered email differs from a new one (an empty `identities` list, no `role`), so a direct API caller can tell an email is registered. | No setting changes it (GoTrue's `obfuscatedSignupUser`; with auto-confirm it is an explicit error). Closing it means switching public sign-up off and signing up through our own function and mailer, which also stops Apple and Google sign-up for new users. The apps show the same words either way; Turnstile and Auth's limits slow a sweep. Revisit if Supabase adds an option. |
 | A-11 | Low | Kid sign-in guessing by a botnet: each address and network adds its own budget. | ADR 0025's arithmetic with F-13's network limits: about 0.5% a day of finding some child per address at 1,000 live codes. A global lock would lock every family out; the global warning stays. |
 | A-12 | Low | Whoever has an adult's password before the first second step is set up can set up their own. | First enrolment is trust on first use; parents enrol right after sign-up, invited staff at their first sign-in. |
@@ -111,7 +111,8 @@ analytics, advertising or tracking package is present. `pnpm audit --audit-level
 
 1. A-01 is decided and closed (W32): exam solutions after the last attempt.
 2. Hosted Supabase: turn on leaked password protection, CAPTCHA with the Turnstile secret, the
-   two Auth hooks (Team plan, docs/SETUP.md W24), session time box and inactivity timeout,
+   the one Auth hook, the password verification hook (Team plan, docs/SETUP.md W24), session
+   time box and inactivity timeout (docs/PRODUCTION_ENVIRONMENT.md, "Before you invite real families"),
    asymmetric JWT signing keys; keep the service role key only in the functions' secrets.
 3. Deploy `storage-cleanup` without JWT verification and make sure the Vault secrets
    `project_url` and `cron_secret` exist (docs/SETUP.md, W18 and W20); check the `housekeeping`

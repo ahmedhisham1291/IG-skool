@@ -49,7 +49,7 @@ A daily job (`prune-old-rows`, 02:41 UTC, W36) deletes rows past the period in a
 ### What is backed up
 
 - **Database**: Supabase takes a daily backup of the database on paid plans and keeps it for 7 days (Pro). Point-in-time recovery is an add-on: turn it on before launch if losing up to a day of answers and grades is not acceptable. Check the current retention in the dashboard under Database, Backups.
-- **Storage** (the `attachments`, `question-images` and `captions` buckets): not in the database backups. The weekly export below copies them.
+- **Storage** (the `attachments`, `question-images`, `captions`, `lesson-images` and `narration` buckets): not in the database backups. The weekly export below copies them.
 - **Videos**: kept by Mux. The database keeps the Mux ids; the source files stay with whoever uploaded them.
 - **Code and migrations**: this repository. The database can always be rebuilt empty from `supabase/migrations`.
 
@@ -105,7 +105,7 @@ Rotate on a schedule (every 12 months), when someone with access leaves, and at 
 | Supabase JWT secret, anon and service role keys | Dashboard, Settings, API: roll the keys (or move to the new publishable and secret keys). | Nothing on the functions: Supabase provides `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` (never create them as secrets; names starting with `SUPABASE_` are refused). Web host (`NEXT_PUBLIC_SUPABASE_ANON_KEY`), EAS environment (`EXPO_PUBLIC_SUPABASE_ANON_KEY`). | Redeploy the functions and the web panel; publish an EAS Update for the app. Every session is signed out. Device codes are keyed by the service role key: codes in flight stop working (they last 10 minutes). |
 | Mux token, signing key and webhook secret | Mux dashboard: new access token, new signing key, new webhook secret. | `supabase secrets set MUX_...` | Redeploy the functions, then delete the old Mux key. Playback tokens already given last up to 2 hours. |
 | Resend API key | Resend dashboard. | `supabase secrets set RESEND_API_KEY=...` | Delete the old key. |
-| Twilio auth token | Twilio console: secondary token, promote it. | `supabase secrets set TWILIO_AUTH_TOKEN=...` and the Supabase Auth phone settings. | Check a WhatsApp code arrives, then delete the old token. |
+| Twilio auth token | Twilio console: secondary token, promote it. | `supabase secrets set TWILIO_AUTH_TOKEN=...` (Supabase Auth's phone settings are not used: the second step is ours, docs/adr/0026). | Check a WhatsApp code arrives, then delete the old token. |
 | Turnstile secret | Cloudflare: rotate the widget's secret. | Supabase Auth, Attack Protection, and `supabase secrets set TURNSTILE_SECRET_KEY=...` | The site keys stay. |
 | Expo access token | expo.dev, account settings. | `supabase secrets set EXPO_ACCESS_TOKEN=...` | Revoke the old token. |
 | Auth forwarding key | Supabase, Project Settings, API Keys: create a new secret key. | `supabase secrets set AUTH_FORWARDING_KEY=...` | Try a kid sign-in, then delete the old secret key. |
@@ -116,7 +116,15 @@ After a rotation, check the health endpoints and sign in once as an admin and as
 
 ## Turn a feature off
 
-- **A switch.** Features that can be turned off are `app_settings` rows named `feature.<name>` (the list and defaults are `FEATURE_DEFAULTS` in `packages/shared/src/features.ts`: `whatsapp_codes`, `attachments`, `notifications`, `weekly_email`, `teacher_mode`). An admin turns one off in the web panel, Settings; the change is written to the audit log. Without the panel, in the SQL editor: `update public.app_settings set value = 'false' where key = 'feature.attachments';` The apps hide the feature's entry points at their next load, and the server refuses its calls.
+- **A switch.** Four features have a switch: an `app_settings` row named `feature.<name>` holding `true` or `false` (the list and the defaults are `FEATURE_DEFAULTS` in `packages/shared/src/features.ts`). No migration creates these rows: while a row is missing the default applies. The web panel has no control for them yet (its Settings screen has the free period, the exam defaults and the consent text only), so you change one in the Supabase dashboard, SQL Editor, with this statement, which works whether or not the row exists (put the switch's name in place of `attachments`, and `true` or `false`):
+  `insert into public.app_settings (key, value, is_public) values ('feature.attachments', 'false', true) on conflict (key) do update set value = excluded.value, is_public = true;`
+  `is_public` must be `true`: the apps read only public keys. The change is written to the audit log. What each switch does today:
+  - `whatsapp_codes` (default off): WhatsApp codes for the second step are offered only when it is on and the Twilio secrets are set. When it is off, `two-step-state` stops offering WhatsApp and `two-step-whatsapp` and `two-step-verify` refuse WhatsApp codes (`not_configured`); the store review account still gets its fixed code. Careful: an adult whose only second step is WhatsApp cannot finish signing in while it is off.
+  - `attachments` (default on): when off, the phone app hides the files of a lesson, a class and a kid, and the web panel hides a class's files (its page answers "not found"). The server does not refuse: `attachment-url` and the admin's Attachments page in the panel keep working.
+  - `teacher_mode` (default on): when off, the phone app shows a teacher no class list. The server does not refuse.
+  - `mini_player` (default on): when off, the lesson video does not shrink into the in-app window. Nothing on the server.
+  The apps read the switches when they load (the phone keeps them up to 10 minutes).
+- **Pushes and weekly emails in an incident.** They have no switch. To stop every push, remove the Edge Function secret `EXPO_ACCESS_TOKEN` (Edge Functions, Secrets): `send-notification` then sends no push, and the inbox rows are still written. To stop every email our functions send (the weekly report and the email after `reset-two-step`), remove `RESEND_API_KEY`; the sign-up and reset codes that Supabase Auth sends itself are not affected. To stop only the weekly report, pause its schedule in the SQL Editor: `select cron.alter_job((select jobid from cron.job where jobname = 'weekly-report'), active := false);` and later `active := true` to start it again (Integrations, Cron shows the job). Each parent can also turn off pushes and the weekly email in the phone app's notification settings (stored in `notification_prefs`).
 - **A missing service.** Removing a service's variables (for example the Mux or Resend ones) turns its feature off where the variables are read, and everything else keeps running.
 - **Free period.** `free_period` controls `can_access_lesson()`: turning it off closes every lesson until plans start. Do not use it to stop an incident.
 - **Monitoring.** Remove `SENTRY_DSN` (or `EXPO_PUBLIC_SENTRY_DSN` with an EAS Update) to stop sending events. Expo Observe stops when the build has no EAS project id; it can also be turned off for a build with `dispatchingEnabled: false` in `apps/mobile/src/lib/observe.ts`.
@@ -136,7 +144,7 @@ Maestro needs a simulator or a device, so it does not run in CI. The flows are i
 1. Install Maestro (`curl -fsSL "https://get.maestro.mobile.dev" | bash`) and Java 17.
 2. Start the local stack with the seed and the functions: `supabase start`, `supabase db reset`, `supabase functions serve`.
 3. Build and start a development build pointed at it (`EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` from `supabase status`; on Android use `http://10.0.2.2:54321`).
-4. Run `maestro test apps/mobile/.maestro -e APP_ID=<bundle id>`. The first run on a device asks for a device code: run once, read the code in the parent's app (sign in as `parent@example.com`, open Sam, "Show device code") and run again with `-e DEVICE_CODE=<code>`.
+4. Run `maestro test apps/mobile/.maestro -e APP_ID=<bundle id>`. The first run on a device asks for a device code: run once, read the code in the parent's app (sign in as `parent@example.com`, open Sam, "Code for a new device", then "Show a code") and run again with `-e DEVICE_CODE=<code>`.
 5. The exam allows 2 attempts: `supabase db reset` before running the exam flow a third time. Without Mux the video flow checks the lesson and its notes only.
 
 ## Coverage

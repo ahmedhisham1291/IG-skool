@@ -3,6 +3,9 @@
 // allowed. Internal engineering documents (CLAUDE.md, docs/adr, docs/WORK_ITEMS.md,
 // docs/LESSON_PACK.md) may name the curriculum and are not checked. Everything under content/ is
 // checked, its READMEs included (W44): lesson packs, notes, video scripts, captions and diagrams.
+// The Auth emails (supabase/templates) are checked, and so are the migrations without their SQL
+// comments: their strings hold the default guardian consent texts, and a merged migration's
+// comment may name the curriculum (it is never shown and never edited).
 //   node tooling/brand-guard/check.mjs
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
@@ -31,12 +34,59 @@ export const CHECKED = [
   'docs/store',
   'supabase/functions',
   'supabase/seed.sql',
+  'supabase/templates',
   'content',
   'tooling/lesson-video/src',
   'README.md',
 ];
 
 const TEXT = /\.(?:ts|tsx|mjs|js|json|md|sql|html|txt|vtt|svg|css)$/;
+
+/** Checked for their strings only: SQL comments are taken out first. */
+export const CHECKED_WITHOUT_COMMENTS = ['supabase/migrations'];
+
+/**
+ * The SQL text with its `--` and `/* *\/` comments blanked and its line breaks kept, so line
+ * numbers still match. Quoted strings ('...' with '' or, after E, a backslash escape) and
+ * dollar-quoted bodies ($$...$$, $tag$...$tag$) are kept whole, comments inside bodies included.
+ */
+export function stripSqlComments(sql) {
+  let out = '';
+  let i = 0;
+  while (i < sql.length) {
+    const rest = sql.slice(i);
+    if (rest.startsWith('--')) {
+      const end = sql.indexOf('\n', i);
+      i = end === -1 ? sql.length : end;
+    } else if (rest.startsWith('/*')) {
+      let depth = 0;
+      do {
+        const step = sql.startsWith('/*', i) ? 1 : sql.startsWith('*/', i) ? -1 : 0;
+        if (step === 0 && sql[i] === '\n') out += '\n';
+        depth += step;
+        i += step === 0 ? 1 : 2;
+      } while (depth > 0 && i < sql.length);
+    } else if (sql[i] === "'") {
+      const escapes = /[eE]$/.test(out) && !/\w[eE]$/.test(out);
+      let j = i + 1;
+      while (j < sql.length) {
+        if (escapes && sql[j] === '\\') j += 2;
+        else if (sql[j] === "'" && sql[j + 1] === "'") j += 2;
+        else if (sql[j] === "'") break;
+        else j += 1;
+      }
+      out += sql.slice(i, j + 1);
+      i = j + 1;
+    } else {
+      const tag = /^\$(?:[A-Za-z_][A-Za-z0-9_]*)?\$/.exec(rest)?.[0];
+      const end = tag ? sql.indexOf(tag, i + tag.length) : -1;
+      const stop = tag ? (end === -1 ? sql.length : end + tag.length) : i + 1;
+      out += sql.slice(i, stop);
+      i = stop;
+    }
+  }
+  return out;
+}
 
 /** The forbidden words found in a text, one entry per line and word. */
 export function findForbidden(text) {
@@ -60,10 +110,14 @@ function files(path) {
 
 export function check(root) {
   const problems = [];
-  for (const entry of CHECKED) {
+  const entries = [
+    ...CHECKED.map((entry) => ({ entry, read: (text) => text })),
+    ...CHECKED_WITHOUT_COMMENTS.map((entry) => ({ entry, read: stripSqlComments })),
+  ];
+  for (const { entry, read } of entries) {
     for (const file of files(join(root, entry))) {
       if (!TEXT.test(file)) continue;
-      for (const hit of findForbidden(readFileSync(file, 'utf8')))
+      for (const hit of findForbidden(read(readFileSync(file, 'utf8'))))
         problems.push(`${relative(root, file)}:${hit.line}: "${hit.word}"`);
     }
   }

@@ -1,12 +1,14 @@
 # Store listing
 
-Texts for the App Store and Google Play. Plain and honest: every line describes something the app does today. Before pasting, replace the working name if the owner picks another, and check the lesson count line against the published content. Character counts are given where a store sets a limit.
+Texts for the App Store and Google Play. Plain and honest: every line describes something the app does today. Before pasting, replace the working name if the owner picks another, and compare the "Lessons today" line with the production panel (Content) before pasting: it must name only what is published there. Character counts are given where a store sets a limit.
 
 Publisher: vehiclecoders, Giza, Egypt, info@vehiclecoders.com. The field-by-field App Store guide is [`app-store-checklist.md`](app-store-checklist.md).
 
-What is published today (14 December 2026): Year 8 only, one section ("Integers") with four lessons: factors, multiples and primes; multiplying and dividing integers; square roots and cube roots; indices. Each has a video with captions in the picture, notes, a quiz, an exam and an interactive lab. The app can hold Years 7 to 12, but the texts below promise only what is published; update the "Lessons today" line and the name when more years are published. Adults' second step at launch is an authenticator app (no WhatsApp codes until Twilio is set up).
+What is published: Year 8 units, and more Year 8 lessons are added as they are finished ("Publish lessons to production" publishes everything under `content/`). Each lesson has a video with captions in the picture, notes, a quiz and an exam, and most have an interactive lab; a unit may end with an end-of-unit test that opens when the unit's lessons are completed. The app can hold Years 7 to 12, but the texts below promise only what is published; update the "Lessons today" line and the name when other years are published. Adults' second step at launch is an authenticator app (no WhatsApp codes until Twilio is set up).
 
 No exam board, curriculum body or syllabus is named anywhere in the listing, the keywords, the screenshots or the review notes (owner's decision, W40): the text describes what the app does, and the "independent study aid" line says it is not affiliated with anyone. Do not add words such as "official" or "approved".
+
+`pnpm lint` runs the brand guard (`tooling/brand-guard/check.mjs`) on the phone app, the web panel (its legal pages included), the Edge Functions, the Auth emails (`supabase/templates`), the default guardian consent texts in the migrations (their SQL comments left out), the demo data, `content/` and this folder. Checked by eye only: the screenshots, what you type straight into App Store Connect or the Play Console, and a consent text an admin publishes in the panel (Settings, Guardian consent).
 
 ## Name options
 
@@ -36,14 +38,16 @@ App Store name: 30 characters at most. Google Play title: 30 characters at most.
 ```
 IG Skool helps students learn maths, one lesson at a time. Each child sees the lessons of their own school year.
 
-Lessons today: Year 8, Integers (factors, multiples and primes; multiplying and dividing integers; square roots and cube roots; indices).
+Lessons today: Year 8 maths, unit by unit, with more lessons added as they are ready.
 
 Each lesson has:
 - a short video with captions
 - notes with the maths set clearly
-- an interactive lab to try the ideas step by step
+- in most lessons, an interactive lab to try the ideas step by step
 - a quiz you can try as often as you like, with feedback and a worked solution after every answer
 - a timed exam, marked as soon as you submit, with the solutions afterwards
+
+At the end of a unit, an end-of-unit test opens once all of the unit's lessons are completed.
 
 Progress you can see
 Every lesson and section shows how far you have come. A lesson is complete when you have watched its video and sat its exam. Your best exam result is your grade for the lesson.
@@ -80,7 +84,7 @@ Do not add other companies', exam boards' or apps' names (App Review Guideline 2
 First release:
 
 ```
-First release of IG Skool: Year 8 lessons on integers with video, notes, labs, quizzes with worked solutions and timed exams, progress and grades, and a parent area with two-step sign-in.
+First release of IG Skool: Year 8 maths lessons with video, notes, labs, quizzes with worked solutions and timed exams, progress and grades, and a parent area with two-step sign-in.
 ```
 
 Later releases: one or two plain sentences on what changed for the user, for example "Lessons now remember where you stopped in the video." No marketing words, no emoji.

@@ -13,14 +13,14 @@ describe('feature switches', () => {
   it('reads boolean values of feature keys only', () => {
     const switches = readFeatureSwitches([
       { key: 'feature.attachments', value: false },
-      { key: 'feature.weekly_email', value: true },
-      { key: 'feature.notifications', value: 'no' },
+      { key: 'feature.whatsapp_codes', value: true },
+      { key: 'feature.mini_player', value: 'no' },
       { key: 'feature.unknown', value: true },
       { key: 'free_period', value: false },
     ]);
     expect(switches.attachments).toBe(false);
-    expect(switches.weekly_email).toBe(true);
-    expect(switches.notifications).toBe(FEATURE_DEFAULTS.notifications);
+    expect(switches.whatsapp_codes).toBe(true);
+    expect(switches.mini_player).toBe(FEATURE_DEFAULTS.mini_player);
     expect(Object.keys(switches).sort()).toEqual(Object.keys(FEATURE_DEFAULTS).sort());
   });
 

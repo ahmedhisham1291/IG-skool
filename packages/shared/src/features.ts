@@ -9,8 +9,6 @@
 export const FEATURE_DEFAULTS = {
   whatsapp_codes: false,
   attachments: true,
-  notifications: true,
-  weekly_email: false,
   teacher_mode: true,
   mini_player: true,
 } as const satisfies Record<string, boolean>;

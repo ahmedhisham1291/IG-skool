@@ -40,8 +40,8 @@ The production environment (W54) is set up by the "Production environment" workf
 `supabase/config.jsonc` holds the auth settings for the local stack and CI. On the hosted project, set the same in the dashboard (Authentication) or with `supabase config push`, and then: (the `SUPABASE_AUTH_*` names below are environment variables read by `config.jsonc` on the machine that runs the Supabase CLI, never Edge Function secrets, which may not start with `SUPABASE_`)
 
 1. Email: confirmations on, with the 6-digit code templates in `supabase/templates/` (`confirmation.html`, `recovery.html`); minimum password length 10; refresh token rotation on; turn on leaked password protection (Pro plan).
-2. Phone MFA and TOTP MFA: enroll and verify on (phone MFA is a paid add-on on the hosted plan). SMS provider: Twilio Verify with the `TWILIO_*` values, and a WhatsApp sender connected to the Verify service. In `config.jsonc` this is `SUPABASE_AUTH_SMS_TWILIO_VERIFY_ENABLED=true`.
-3. Do not enable the `send_sms` hook on the hosted project. It points at `local_dev.send_sms`, which exists only on the local stack (a seed file) and keeps codes for the test numbers +1 555 555 0100 to 0109. When running locally with real Twilio, set `SUPABASE_AUTH_HOOK_SEND_SMS_ENABLED=false`.
+2. Supabase's own MFA stays off: Authentication, Multi-Factor, TOTP and phone, "Enroll" and "Verify" both off (`supabase/config.jsonc` and `scripts/prod-env/configure.sh` do the same). The adults' second step is our own, in Edge Functions (docs/adr/0026-own-second-step.md): set it up as "Sign-in hardening (W24)" below says.
+3. No SMS provider, no phone add-on and no SMS hook in Supabase: phone sign-in stays off, and WhatsApp codes go from our functions to Twilio Verify (the `TWILIO_*` function secrets, "Sign-in hardening (W24)", step 3).
 4. Apple and Google sign-in: create the keys, then set `SUPABASE_AUTH_EXTERNAL_APPLE_CLIENT_ID`, `SUPABASE_AUTH_EXTERNAL_APPLE_SECRET`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` and `SUPABASE_AUTH_EXTERNAL_APPLE_ENABLED=true`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_ENABLED=true`.
 5. CAPTCHA: with the Turnstile key, set `TURNSTILE_SECRET_KEY` and `SUPABASE_AUTH_CAPTCHA_ENABLED=true`.
 6. Site URL: the web panel address. Teacher invites from `invite-teacher` link there, so the web panel's set-password page must live under it.
@@ -81,7 +81,7 @@ Since W28 the adults' second step runs in our own Edge Functions (docs/adr/0026-
 ### 3. Edge Function secrets of the second step, and Supabase settings
 
 1. Supabase MFA stays **off**: Authentication, Multi-Factor: TOTP and phone "Enroll" and "Verify" off (config.jsonc does the same locally). No phone add-on, no SMS provider in Supabase.
-2. Function secrets for WhatsApp: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`; optionally `WHATSAPP_COUNTRY_CODES`, comma-separated calling codes such as `20,971,966` (unset accepts every country). Then turn the switch on: `update app_settings set value = 'true', is_public = true where key = 'feature.whatsapp_codes';`
+2. Function secrets for WhatsApp: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`; optionally `WHATSAPP_COUNTRY_CODES`, comma-separated calling codes such as `20,971,966` (unset accepts every country). Then turn the switch on in the Supabase dashboard, SQL Editor (no migration creates the row, and the panel has no control for it yet; this statement works whether or not the row exists): `insert into public.app_settings (key, value, is_public) values ('feature.whatsapp_codes', 'true', true) on conflict (key) do update set value = excluded.value, is_public = true;` The other switches are in docs/OPERATIONS.md, "Turn a feature off".
 3. Function secret for the authenticator app: `SECOND_STEP_KEY`, 32 random bytes in base64, made once with `openssl rand -base64 32`. It encrypts the authenticator secrets (AES-256-GCM). Keep a copy in the password manager: if it is lost or changed, every authenticator app must be set up again (an admin uses `reset-two-step`). While it is missing the authenticator app is not offered. With neither WhatsApp nor this key no adult can finish signing in, and the functions log `env.no_second_step_available` at start-up.
 4. Never set `WHATSAPP_MOCK_CODE` on the hosted project (local stack and CI only; the functions refuse it unless Supabase is reached over the local address).
 5. Deploy the new functions: `supabase functions deploy two-step-state two-step-whatsapp two-step-app two-step-verify reset-two-step`.
@@ -109,7 +109,7 @@ Kids have no password; they sign in with the 8-digit code from the parent's app 
 2. Deploy `kid-sign-in` without the gateway's JWT check: `supabase functions deploy kid-sign-in --no-verify-jwt` (config.jsonc sets `verify_jwt: false` for it). It checks Turnstile with the `TURNSTILE_SECRET_KEY` secret of W24 when that is set.
 3. The key of the code hashes is derived from `SUPABASE_SERVICE_ROLE_KEY`. Rotating that key ends the codes that are live at that moment (10 minutes at most); parents make new ones.
 4. Alerting: the function logs `kid-sign-in.wrong_codes_high` once an hour when more than 500 wrong codes arrive in total. Send that event to whoever watches the logs (Sentry or a log drain).
-5. Optional, recommended: Auth's own `/otp` and `/recover` endpoints still send an email to a kid's internal address when asked (it never arrives: `.invalid` does not resolve, and it gives no session). A Send Email hook that drops addresses ending in `@kids.igskool.invalid` stops these sends and keeps them out of the email quota.
+5. No Send Email hook is needed for kids, and do not add one (docs/SECURITY_REVIEW.md, A-15). A hook that drops a kid's email still answers success, so Auth keeps the code; a hook that refuses takes over every Auth email. Kid addresses are random (W29), so no one can name one to Auth's `/otp` or `/recover` in the first place.
 6. Kid sign-in at scale (W36): Auth counts `/verify` per client address, and every kid sign-in reaches Auth from the function. Supabase's supported fix is IP forwarding ([docs](https://supabase.com/docs/guides/auth/rate-limits/ip-forwarding)): in Authentication, Rate Limits, turn on **Enable IP address forwarding**; in Project Settings, API Keys, create a secret key (`sb_secret_...`) for the functions and set it as the Edge Function secret `AUTH_FORWARDING_KEY` (Supabase refuses secret names that start with `SUPABASE_`). Without `AUTH_FORWARDING_KEY` the functions use the `default` key of `SUPABASE_SECRET_KEYS`, which Supabase provides to Edge Functions on projects that have the new API keys ([docs](https://supabase.com/docs/guides/functions/secrets)); check it is listed in Edge Functions, Secrets. `kid-sign-in` then sends the kid's address in `sb-forwarded-for`, so the limit counts each kid's address. Legacy `service_role` and publishable keys are refused for forwarding. Until both are done, keep the raised limit of step 1.
 
 ## Phone app sign-in (W04)
@@ -148,7 +148,7 @@ Inbox rows are written as soon as the schedule below runs; pushes and emails nee
 4. Deploy `send-notification` and `weekly-report` with JWT verification off (`supabase/config.jsonc` says so; with the CLI, `supabase functions deploy send-notification --no-verify-jwt`, the same for `weekly-report`). They check the scheduler secret themselves.
 5. The migration enables `pg_cron` and `pg_net` and creates two jobs (Integrations, Cron): `send-notification` every minute (it calls the function only when there is work) and `weekly-report` every 5 minutes on Sundays from 15:00 to 18:59 UTC (every 10 before W36); the function works only from 18:00 to 20:59 Cairo time, so summer time needs no change. To test the report by hand: `select net.http_post(url := '<project url>/functions/v1/weekly-report', headers := jsonb_build_object('authorization', 'Bearer <cron secret>', 'content-type', 'application/json'), body := '{"force": true}'::jsonb);` (each parent still gets one report per week).
 6. Note that `pg_net` keeps the request, with the secret header, in `net.http_request_queue` for a short time; only database roles that can log in can read it.
-7. Weekly report size (W36): each run emails up to `weekly_report.batch_size` parents (app_settings, default 100, at most 400). The three hours of the window hold 36 runs: 3,600 families at 100, 10,800 at 300. Raise it with `update app_settings set value = '300' where key = 'weekly_report.batch_size';` when the families grow; Resend's team rate limit and the Edge Function wall-clock limit cap it.
+7. Weekly report size (W36): each run emails up to `weekly_report.batch_size` parents (app_settings, default 100, at most 400). The three hours of the window hold 36 runs: 3,600 families at 100, 10,800 at 300. Raise it in the SQL Editor with `insert into public.app_settings (key, value) values ('weekly_report.batch_size', '300') on conflict (key) do update set value = excluded.value;` (no migration creates this row, so a plain update would change nothing) when the families grow; Resend's team rate limit and the Edge Function wall-clock limit cap it.
 
 ### Push on the phone and the parent's area (W14, W18 phone part)
 
@@ -174,14 +174,14 @@ Nothing to create: the migration makes the private `attachments` bucket (PDF, PN
 
 The web panel sends a file from the browser straight to its signed upload link on the Supabase origin, which the panel's Content-Security-Policy already allows: nothing to set up.
 
-Files whose lesson, class or kid is deleted lose their row with it (cascade) but stay in the bucket, unreachable; a clean-up of such files is left to W20.
+Files whose lesson, class or kid is deleted lose their row with it (cascade) but stay in the bucket, unreachable, until `storage-cleanup` removes them ("Security pass (W20)", step 1).
 
 ## People, reports and settings (W19)
 
 1. Read the default guardian consent text in the panel (Settings, Guardian consent) and have it checked by whoever is responsible for privacy. Replace it with the approved words and a new version before launch; each kid's consent stores the version the parent accepted.
    Since W38 this text is the only one: the phone app shows it, `create-kid` accepts only its current version, and every version you publish is kept with its words (`consent_texts`, ADR 0033). Changed words need a version never used before; a parent who is adding a child while you publish reads the new words again.
 2. Check the exam defaults (30 minutes, 2 attempts) and the free period switch in Settings.
-3. Resending a teacher invite uses the Supabase invite email: keep the invite template and its redirect to `/set-password` as set for W05.
+3. Resending a teacher invite uses the Supabase invite email: keep the invite template and its link to `/auth/confirm` as set for W05 (`supabase/templates/invite.html`).
 
 ## Security pass (W20)
 
