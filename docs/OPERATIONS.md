@@ -93,6 +93,8 @@ An incident is anything that stops kids from learning or exposes data: the panel
   after a merge, check that its latest run is green and names the merged commit.
 - Production: only "Production environment", by hand.
 - Order: server first, then the app that depends on it (docs/APP_UPDATES.md, "Release order").
+  "App update" and "App build" stop when the target server is older than server code changed
+  before the commit they send (docs/adr/0068).
 
 ## Rotate a key
 
