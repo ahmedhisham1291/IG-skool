@@ -33,6 +33,10 @@ it because it was already published. It also published again an exam an editor h
   counts it as a success and says in the run summary that the lesson stays hidden until its content
   changes. The in-memory project of the tool and the fake store of the Deno tests copy the rule so
   their tests and `--dry-run` behave like the database.
+- A live lesson changes too: a run that updates its pack or video leaves it published. The `state`
+  answer says whether the recorded hashes are current (`published_current`), and the tool then
+  calls `publish` on that live lesson so the new hashes are recorded; hiding it afterwards is
+  respected.
 - Unpublishing is one write already and is unchanged; it leaves the recorded hashes, so a lesson
   the pipeline itself took down stays down until its content changes too.
 
