@@ -6,6 +6,47 @@ import { AppError } from '@ig-skool/shared';
 export interface SafeFailure {
   name: string;
   where: string;
+  /** For a refused call to an outside service: its HTTP status. */
+  status?: number;
+  /** ... and the service's machine-readable error type, when it gave a safe one. */
+  type?: string;
+}
+
+/** A service's error type is logged only in this shape: never a message, an address or a body. */
+const SAFE_TYPE = /^[a-z0-9_]{1,40}$/;
+
+/**
+ * A call an outside service refused with an HTTP status. `call` names the call (`mux.create_upload`)
+ * and becomes the logged `where`; `type` is kept only when it is a short code like `invalid_parameters`.
+ */
+export class ServiceRefusal extends Error {
+  readonly type: string | undefined;
+
+  constructor(
+    readonly call: string,
+    readonly status: number,
+    type?: unknown,
+  ) {
+    const safeType = typeof type === 'string' && SAFE_TYPE.test(type) ? type : undefined;
+    super(`${call}: status ${status} code ${safeType ?? 'none'}`);
+    this.name = 'ServiceRefusal';
+    this.type = safeType;
+  }
+}
+
+/** The error type a refusal's JSON body carries, through `pick`; undefined for any other body. */
+export async function refusalType(
+  res: Response,
+  pick: (body: Record<string, unknown>) => unknown,
+): Promise<unknown> {
+  try {
+    const body: unknown = await res.json();
+    return typeof body === 'object' && body !== null
+      ? pick(body as Record<string, unknown>)
+      : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** The error's class and the `step:` prefix our ports put on their errors, or `unknown`. */
@@ -14,13 +55,19 @@ export function safeFailure(error: unknown): SafeFailure {
     error instanceof Error && /^[A-Za-z]{1,40}$/.test(error.name) ? error.name : 'unknown';
   const message = error instanceof Error ? error.message : '';
   const step = /^([a-z][a-z0-9_.]{0,59}):/i.exec(message)?.[1];
-  return { name, where: step ?? 'unknown' };
+  const failure: SafeFailure = { name, where: step ?? 'unknown' };
+  if (error instanceof ServiceRefusal) {
+    failure.status = error.status;
+    if (error.type) failure.type = error.type;
+  }
+  return failure;
 }
 
 /** The same safe form as one short text, for a column that keeps the last failure. */
 export function safeFailureText(error: unknown): string {
-  const { name, where } = safeFailure(error);
-  return `${name} at ${where}`;
+  const { name, where, status, type } = safeFailure(error);
+  const refused = status === undefined ? '' : ` (status ${status}${type ? ` ${type}` : ''})`;
+  return `${name} at ${where}${refused}`;
 }
 
 /**

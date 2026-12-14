@@ -2,6 +2,7 @@
 // Expo takes at most 100 messages per send and 1000 ids per receipt lookup
 // (docs.expo.dev/push-notifications/sending-notifications).
 import type { ExpoPushEnv } from './env.ts';
+import { ServiceRefusal } from './log_safe.ts';
 import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export const PUSH_SEND_BATCH = 100;
@@ -60,7 +61,7 @@ export class ExpoPushSender implements PushSender {
 
   /** Posts to Expo, retrying network errors, 429 and 5xx up to 3 times with backoff. */
   async #post(path: string, body: unknown): Promise<unknown> {
-    let lastError = 'no answer';
+    let last = new Error(`Expo push ${path} failed: no answer`);
     for (let attempt = 0; attempt < 4; attempt++) {
       if (attempt > 0) await this.#sleep(500 * 2 ** (attempt - 1));
       let res: Response;
@@ -75,15 +76,15 @@ export class ExpoPushSender implements PushSender {
           body: JSON.stringify(body),
         });
       } catch {
-        lastError = 'network error';
+        last = new Error(`Expo push ${path} failed: network error`);
         continue;
       }
       if (res.ok) return await res.json();
       await res.body?.cancel();
-      lastError = `status ${res.status}`;
+      last = new ServiceRefusal(`expo_push.${path}`, res.status);
       if (res.status !== 429 && res.status < 500) break;
     }
-    throw new Error(`Expo push ${path} failed: ${lastError}`);
+    throw last;
   }
 
   async send(messages: PushMessage[]): Promise<PushTicket[]> {

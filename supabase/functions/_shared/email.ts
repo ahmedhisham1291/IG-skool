@@ -1,5 +1,6 @@
 // Email goes through this one interface: Resend in production, a mock in tests.
 import type { ResendEnv } from './env.ts';
+import { refusalType, ServiceRefusal } from './log_safe.ts';
 import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export interface EmailMessage {
@@ -35,8 +36,10 @@ export class ResendSender implements EmailSender {
         text: message.text,
       }),
     });
+    // Resend names its errors in `name`, such as `validation_error`; only that is kept.
+    if (!res.ok)
+      throw new ServiceRefusal('resend.send', res.status, await refusalType(res, (b) => b.name));
     await res.body?.cancel();
-    if (!res.ok) throw new Error(`Resend failed with status ${res.status}`);
   }
 }
 

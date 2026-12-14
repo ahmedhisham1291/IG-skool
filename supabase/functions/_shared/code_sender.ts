@@ -3,6 +3,7 @@
 // never passes through us. Our own functions keep the locks and the send limits; Twilio's own
 // caps are a second line only.
 import type { TwilioEnv } from './env.ts';
+import { ServiceRefusal } from './log_safe.ts';
 import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export type CheckResult = 'approved' | 'wrong' | 'expired';
@@ -51,7 +52,7 @@ export class TwilioVerifySender implements CodeSender {
     }
     const code = await twilioCode(res);
     if (res.status === 429 || code === MAX_SEND_ATTEMPTS) throw new Error('rate_limited: twilio');
-    throw new Error(`twilio.start: status ${res.status} code ${code ?? 'none'}`);
+    throw new ServiceRefusal('twilio.start', res.status, code === null ? undefined : String(code));
   }
 
   async check(to: string, code: string): Promise<CheckResult> {
@@ -64,7 +65,11 @@ export class TwilioVerifySender implements CodeSender {
     if (!res.ok) {
       const twilio = await twilioCode(res);
       if (res.status === 429 || twilio === MAX_CHECK_ATTEMPTS) return 'expired';
-      throw new Error(`twilio.check: status ${res.status} code ${twilio ?? 'none'}`);
+      throw new ServiceRefusal(
+        'twilio.check',
+        res.status,
+        twilio === null ? undefined : String(twilio),
+      );
     }
     const body: unknown = await res.json();
     const status = (body as { status?: unknown } | null)?.status;
