@@ -1,0 +1,677 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Representing functions",
+    "summary": "Run a function machine forwards and backwards, show a function as a mapping diagram and a table of values, write it in two ways, find it from a table or from two pairs, and find the inverse of a two-step function.",
+    "notes_md": "## Getting started\n\nYara has a phone game with a secret rule. She types a number and the game answers with\nanother number. She types $2$ and gets $7$. She types $5$ and gets $16$. She types $10$\nand gets $31$. What will the game answer if she types $6$?\n\nA rule that turns every number you put in into exactly one number that comes out is called a\n**function**. In this lesson you learn to run a function forwards and backwards, to draw it, and\nto find a hidden rule from its numbers. (The game multiplies by $3$ and adds $1$, so $6$ gives $19$.)\n\nWarm up first.\n\n1. Work out $4 \\times 6 + 5$.\n2. Work out $3 \\times (2 + 5)$.\n3. Work out $\\frac{18}{2} - 4$.\n4. Find $x$ when $2x + 3 = 11$.\n\n**Answers**\n\n1. $24 + 5 = 29$\n2. $3 \\times 7 = 21$\n3. $9 - 4 = 5$\n4. $2x = 8$, so $x = 4$\n\n## Key words\n\n- **Function** — a rule that turns each input into exactly one output.\n- **Input** — the number that goes into a function. We often call it $x$.\n- **Output** — the number that comes out. We often call it $y$.\n- **Function machine** — a picture of a function as a chain of operations, such as\n  $\\times 3$ then $+ 1$.\n- **Inverse function** — the function that undoes another one: it turns each output back\n  into its input.\n- **Mapping diagram** — a picture with an arrow from each input to its output.\n- **Table of values** — a table that lists inputs in one row and their outputs in the other.\n- **Mapping notation** — writing a function with an arrow: $x \\to 3x + 1$ means\n  \"$x$ maps to $3x + 1$\".\n- **Linear function** — a function of the form $y = mx + c$: multiply by a number, then add or\n  subtract a number.\n\n## The idea\n\n### 1. A function machine\n\nA function machine takes an input, does one or more operations in order, and gives an output.\nHere the machine multiplies by $3$, then adds $1$.\n\n![A function machine. The input 5 goes into a box marked times 3 and comes out as 15. Then 15 goes into a box marked plus 1 and comes out as the output 16.](diagrams/function-machine.png)\n\nPut in $5$: $5 \\times 3 = 15$, then $15 + 1 = 16$. The output is $16$.\nPut in $10$: $10 \\times 3 = 30$, then $30 + 1 = 31$.\n\nThe **order** of the operations matters. Adding $1$ first and then multiplying by $3$ turns\n$5$ into $6 \\times 3 = 18$, not $16$.\n\n### 2. Finding the input from the output\n\nTo run a machine backwards, use the **inverse** of each operation and undo them in the\n**opposite order**: the last step is undone first. Subtracting undoes adding, and dividing undoes\nmultiplying.\n\n![Top row: the input x goes through times 3 then plus 1 and gives 22. Bottom row, right to left: 22 goes through minus 1 to give 21, then through divide by 3 to give 7. So the input was 7.](diagrams/inverse-machine.png)\n\nThe machine $\\times 3$ then $+ 1$ gives the output $22$. Undo the $+ 1$ first: $22 - 1 = 21$.\nThen undo the $\\times 3$: $21 \\div 3 = 7$. The input was $7$.\nCheck: $7 \\times 3 + 1 = 22$.\n\n### 3. Writing a function\n\nFollow what happens to $x$. In the machine $\\times 3$ then $+ 1$, $x$ becomes $3x$ and then\n$3x + 1$. So we write the function in either of two ways:\n\n$$y = 3x + 1 \\qquad \\text{or} \\qquad x \\to 3x + 1$$\n\nBoth say the same thing: the output is three times the input, plus one. The arrow form is read\n\"$x$ maps to $3x + 1$\".\n\n### 4. Mapping diagrams and tables of values\n\nA **table of values** lists some inputs and their outputs. For $y = 3x + 1$:\n\n- $x$: $0$, $1$, $2$, $3$, $4$\n- $y$: $1$, $4$, $7$, $10$, $13$\n\nA **mapping diagram** shows the same pairs with arrows. Here the inputs sit on one number line\nand the outputs on another, and each arrow joins an input to its output.\n\n![Two number lines from 0 to 14, inputs on top and outputs below. Arrows go from 0 to 1, 1 to 4, 2 to 7, 3 to 10 and 4 to 13, showing x maps to 3x plus 1.](diagrams/mapping-diagram.png)\n\nThe outputs go up by $3$ each time the input goes up by $1$. That $3$ is the number $x$ is\nmultiplied by.\n\n### 5. Finding the function from a table\n\nWhen the inputs go up by $1$, the outputs of a linear function go up by the same amount each\ntime. That amount is the **multiplier**. Then compare the outputs with the multiples to find what\nis added or subtracted.\n\n![A table with inputs 1 to 5 and outputs 6, 10, 14, 18, 22. The outputs go up by 4 each time. A row of 4x below shows 4, 8, 12, 16, 20, and each output is 2 more, so y equals 4x plus 2.](diagrams/table-differences.png)\n\nThe outputs $6$, $10$, $14$, $18$, $22$ go up by $4$, so start with $4x$. The values of $4x$\nare $4$, $8$, $12$, $16$, $20$, and each output is $2$ more. So $y = 4x + 2$.\nCheck one pair: $4 \\times 3 + 2 = 14$.\n\nIf the inputs go up by $2$ each time, the outputs go up by twice the multiplier, so divide the\nrise in the outputs by $2$.\n\n### 6. More forms of a function\n\nThe order of the operations shows in the way the function is written.\n\n![Three machines with the input 4. Plus 3 then times 2 gives 14: y equals 2 times x plus 3. Divide by 2 then minus 1 gives 1: y equals x over 2, minus 1. Square gives 16: y equals x squared.](diagrams/forms-machines.png)\n\n- $y = 2(x + 3)$: **add $3$ first**, then multiply by $2$. The bracket is done first.\n  Input $4$: $4 + 3 = 7$, then $7 \\times 2 = 14$.\n- $y = \\frac{x}{2} - 1$: **divide by $2$ first**, then subtract $1$. Input $4$: $4 \\div 2 = 2$,\n  then $2 - 1 = 1$. Compare $y = \\frac{x - 1}{2}$, which subtracts first.\n- $y = x^2$: square the input. Input $4$: $4^2 = 16$. Input $-4$: $(-4)^2 = 16$ too.\n\nA function gives one output for each input, but two different inputs can give the same output.\nFor $y = x^2$, the output $9$ comes from $3$ and from $-3$.\n\n### 7. A linear function from two pairs\n\nSuppose a linear function maps $2$ to $11$ and $5$ to $20$.\n\n- The input goes up by $5 - 2 = 3$ and the output goes up by $20 - 11 = 9$.\n- Each $1$ on the input adds $9 \\div 3 = 3$ to the output, so the multiplier is $3$.\n- $3 \\times 2 = 6$, and $11 - 6 = 5$. So add $5$.\n\nThe function is $y = 3x + 5$. Check the other pair: $3 \\times 5 + 5 = 20$.\n\n### 8. The inverse of a two-step function\n\nThe inverse function undoes the machine in the opposite order. For $y = 4x - 3$, the machine is\n$\\times 4$ then $- 3$. The inverse is $+ 3$ then $\\div 4$.\n\n![Top row: x goes through times 4 then minus 3 to give 4x minus 3. Bottom row: x goes through plus 3 then divide by 4 to give x plus 3 over 4, the inverse function.](diagrams/inverse-function.png)\n\nStart the inverse with $x$: add $3$ to get $x + 3$, then divide by $4$. So the inverse is\n\n$$x \\to \\frac{x + 3}{4}$$\n\nCheck: the function takes $5$ to $4 \\times 5 - 3 = 17$, and the inverse takes $17$ back to\n$\\frac{17 + 3}{4} = 5$.\n\n## Worked examples\n\n### Example 1\n\n**Question:** A function machine multiplies by $4$, then subtracts $5$. Find the output when\nthe input is $6$.\n\n**Method:** Do the operations in order. $6 \\times 4 = 24$, then $24 - 5 = 19$.\n\n**Answer:** $19$\n\n### Example 2\n\n**Question:** A function machine adds $2$, then multiplies by $5$. The output is $45$.\nFind the input.\n\n**Method:** Undo the last step first. $45 \\div 5 = 9$, then $9 - 2 = 7$.\nCheck: $(7 + 2) \\times 5 = 45$.\n\n**Answer:** $7$\n\n### Example 3\n\n**Question:** Complete a table of values for $y = 2x + 3$ with the inputs $-1$, $0$, $1$, $2$\nand $3$.\n\n**Method:** Substitute each input. $2 \\times (-1) + 3 = 1$, $2 \\times 0 + 3 = 3$,\n$2 \\times 1 + 3 = 5$, $2 \\times 2 + 3 = 7$, $2 \\times 3 + 3 = 9$.\n\n**Answer:**\n\n- $x$: $-1$, $0$, $1$, $2$, $3$\n- $y$: $1$, $3$, $5$, $7$, $9$\n\n### Example 4\n\n**Question:** A table of values has the inputs $1$, $2$, $3$, $4$ and the outputs $2$, $7$,\n$12$, $17$. Find the function.\n\n**Method:** The outputs go up by $5$ each time, so start with $5x$. The values of $5x$ are $5$,\n$10$, $15$, $20$. Each output is $3$ less, so subtract $3$.\nCheck: $5 \\times 4 - 3 = 17$.\n\n**Answer:** $y = 5x - 3$, or $x \\to 5x - 3$\n\n### Example 5\n\n**Question:** A function machine adds $4$, then multiplies by $3$. Write the function, then find\nthe output for the input $2$.\n\n**Method:** $x$ becomes $x + 4$, then the whole of $x + 4$ is multiplied by $3$. That needs a\nbracket: $3(x + 4)$. For the input $2$: $2 + 4 = 6$, then $6 \\times 3 = 18$.\n\n**Answer:** $y = 3(x + 4)$; the output is $18$.\n\n### Example 6\n\n**Question:** For $y = \\frac{x}{2} - 1$, find the output when $x = 10$, and the input that\ngives the output $6$.\n\n**Method:** Forwards: $10 \\div 2 = 5$, then $5 - 1 = 4$.\nBackwards, undo the last step first: $6 + 1 = 7$, then $7 \\times 2 = 14$.\nCheck: $14 \\div 2 - 1 = 6$.\n\n**Answer:** The output is $4$; the input is $14$.\n\n### Example 7\n\n**Question:** A linear function maps $2$ to $1$ and $6$ to $21$. Find the function.\n\n**Method:** The input goes up by $4$ and the output goes up by $20$. So the multiplier is\n$20 \\div 4 = 5$. Then $5 \\times 2 = 10$, and $1 - 10 = -9$, so subtract $9$.\nCheck: $5 \\times 6 - 9 = 21$.\n\n**Answer:** $y = 5x - 9$\n\n### Example 8\n\n**Question:** Find the inverse of the function $y = 5x + 2$.\n\n**Method:** The machine is $\\times 5$ then $+ 2$. The inverse undoes the last step first:\n$- 2$, then $\\div 5$. Starting with $x$: $x - 2$, then $\\frac{x - 2}{5}$.\nCheck: $4$ maps to $5 \\times 4 + 2 = 22$, and $\\frac{22 - 2}{5} = 4$.\n\n**Answer:** $x \\to \\frac{x - 2}{5}$\n\n## Common mistakes\n\n1. **Doing the operations in the wrong order.** The machine $\\times 3$ then $+ 1$ is $3x + 1$,\n   but $+ 1$ then $\\times 3$ is $3(x + 1)$. For the input $5$ they give $16$ and $18$.\n2. **Undoing in the same order.** To run $\\times 3$ then $+ 1$ backwards from $22$, subtract\n   $1$ **first**: $21 \\div 3 = 7$. Dividing first gives $22 \\div 3 - 1$, which is not even a whole\n   number.\n3. **Taking the first output as the number to add.** The outputs $2$, $7$, $12$, $17$ (for the\n   inputs $1$ to $4$) are not $y = 5x + 2$. Compare with $5x$: the outputs are $3$ less, so\n   $y = 5x - 3$.\n4. **Forgetting to divide when the inputs jump.** If the inputs go up by $2$ and the outputs go up\n   by $6$, the multiplier is $6 \\div 2 = 3$, not $6$.\n5. **Mixing up $\\frac{x}{2} - 1$ and $\\frac{x - 1}{2}$.** In the first, divide first; in the second,\n   subtract first. For $x = 9$ they give $3.5$ and $4$.\n6. **Squaring a negative input wrongly.** $(-4)^2 = (-4) \\times (-4) = 16$, not $-16$.\n\n## Check yourself\n\n1. A function machine subtracts $3$, then multiplies by $4$. Find the output for the input $8$.\n2. The function $y = 6x - 1$ gives the output $41$. Find the input.\n3. A linear function maps $1$ to $7$ and $3$ to $15$. Find the function.\n\n**Answers**\n\n1. $8 - 3 = 5$, then $5 \\times 4 = 20$.\n2. $41 + 1 = 42$, then $42 \\div 6 = 7$.\n3. The multiplier is $8 \\div 2 = 4$, and $7 - 4 = 3$, so $y = 4x + 3$.\n\n## Summary\n\n- A function turns each input into exactly one output.\n- Run a function machine forwards in order; run it backwards with inverse operations, the last\n  step first.\n- Write a function as $y = 3x + 1$ or $x \\to 3x + 1$. Brackets show what is done first.\n- A table of values and a mapping diagram show inputs and their outputs.\n- For a linear function, the rise in the outputs for each $1$ on the input is the multiplier.\n  Compare with the multiples to find what is added.\n- From two pairs: multiplier = rise in outputs $\\div$ rise in inputs.\n- The inverse function undoes the operations in the opposite order: $x \\to 4x - 3$ has the inverse\n  $x \\to \\frac{x + 3}{4}$.\n- In a later lesson you will draw functions as graphs.\n"
+  },
+  "questions": [
+    {
+      "ref": "fn01-output-two-step",
+      "type": "numeric",
+      "stem_md": "A function machine multiplies by $3$, then adds $4$. What is the output when the input is $5$?",
+      "answer_key": {
+        "value": 19
+      },
+      "solution_md": "Do the operations in order: $5 \\times 3 = 15$, then $15 + 4 = 19$. The output is **$19$**.\n\nAdding first gives $(5 + 4) \\times 3 = 27$, which runs the machine in the wrong order.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "function machines", "functions"]
+    },
+    {
+      "ref": "fn02-output-subtract-first",
+      "type": "numeric",
+      "stem_md": "A function machine subtracts $2$, then multiplies by $4$. What is the output when the input is $9$?",
+      "answer_key": {
+        "value": 28
+      },
+      "solution_md": "Subtract first: $9 - 2 = 7$. Then multiply: $7 \\times 4 = 28$. The output is **$28$**.\n\nMultiplying first gives $9 \\times 4 - 2 = 34$, which is the wrong order.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "function machines", "functions"]
+    },
+    {
+      "ref": "fn03-input-from-output",
+      "type": "numeric",
+      "stem_md": "A function machine multiplies by $2$, then adds $5$. The output is $23$. What was the input?",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "Undo the last step first: $23 - 5 = 18$. Then undo the $\\times 2$: $18 \\div 2 = 9$. The input was **$9$**.\n\nCheck: $9 \\times 2 + 5 = 23$. Dividing first gives $23 \\div 2 - 5 = 6.5$, which does not work.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse", "functions"]
+    },
+    {
+      "ref": "fn04-table-of-values",
+      "type": "mcq",
+      "stem_md": "A table of values for $y = 4x - 1$ has the inputs $0$, $1$, $2$, $3$. Which list gives the outputs?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-1$, $3$, $7$, $11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$, $5$, $9$, $13$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$, $7$, $11$, $15$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-4$, $0$, $4$, $8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Substitute each input: $4 \\times 0 - 1 = -1$, $4 \\times 1 - 1 = 3$, $4 \\times 2 - 1 = 7$, $4 \\times 3 - 1 = 11$. The answer is **$-1$, $3$, $7$, $11$**.\n\nThe list $1$, $5$, $9$, $13$ adds $1$ instead of subtracting it, and $-4$, $0$, $4$, $8$ is $4(x - 1)$, which subtracts before multiplying.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "table of values", "functions"]
+    },
+    {
+      "ref": "fn05-mapping-notation",
+      "type": "mcq",
+      "stem_md": "A function machine multiplies by $5$, then subtracts $2$. Which is the function in mapping notation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x \\to 5(x - 2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x \\to 5x - 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x \\to 2x - 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x \\to 5x + 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$x$ is multiplied by $5$ to give $5x$, then $2$ is subtracted: **$x \\to 5x - 2$**.\n\n$5(x - 2)$ subtracts first and multiplies second, the opposite order. $2x - 5$ swaps the two numbers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "mapping notation", "functions"]
+    },
+    {
+      "ref": "fn06-write-function",
+      "type": "exact",
+      "stem_md": "A function machine multiplies by $6$, then adds $1$. Write the function in the form $y = \\ldots$",
+      "answer_key": {
+        "accepted": ["y = 6x + 1", "6x + 1"]
+      },
+      "solution_md": "$x$ becomes $6x$, then $6x + 1$. So **$y = 6x + 1$**.\n\nWriting $y = 6(x + 1)$ would mean adding $1$ first, which is a different machine.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "writing functions", "functions"]
+    },
+    {
+      "ref": "fn07-mapping-arrow",
+      "type": "numeric",
+      "stem_md": "A mapping diagram shows the function $x \\to 2x + 7$. An arrow starts at the input $6$. Which output does it point to?",
+      "answer_key": {
+        "value": 19
+      },
+      "solution_md": "The arrow points to the output for $6$: $2 \\times 6 + 7 = 12 + 7 = 19$. It points to **$19$**.\n\n$2 \\times (6 + 7) = 26$ adds before multiplying, which is wrong here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "mapping diagrams", "functions"]
+    },
+    {
+      "ref": "fn08-table-to-function",
+      "type": "exact",
+      "stem_md": "A table of values has the inputs $1$, $2$, $3$, $4$ and the outputs $7$, $10$, $13$, $16$. Find the function. Write it in the form $y = \\ldots$",
+      "answer_key": {
+        "accepted": ["y = 3x + 4", "3x + 4"]
+      },
+      "solution_md": "The outputs go up by $3$ each time the input goes up by $1$, so start with $3x$. The values of $3x$ are $3$, $6$, $9$, $12$, and each output is $4$ more. So **$y = 3x + 4$**.\n\nCheck: $3 \\times 4 + 4 = 16$. $y = 3x + 7$ uses the first output as the number to add; it gives $10$ for the input $1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "multi-step", "table of values", "functions"]
+    },
+    {
+      "ref": "fn09-bracket-form",
+      "type": "numeric",
+      "stem_md": "Find the output of $y = 2(x + 3)$ when $x = 4$.",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "The bracket is done first: $4 + 3 = 7$. Then multiply by $2$: $7 \\times 2 = 14$. The output is **$14$**.\n\n$2 \\times 4 + 3 = 11$ forgets that the bracket comes first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "brackets", "functions"]
+    },
+    {
+      "ref": "fn10-halve-then-subtract",
+      "type": "numeric",
+      "stem_md": "Find the output of $y = \\frac{x}{2} - 1$ when $x = 18$.",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "Divide first: $18 \\div 2 = 9$. Then subtract $1$: $9 - 1 = 8$. The output is **$8$**.\n\n$\\frac{18 - 1}{2} = 8.5$ subtracts first, which is the function $y = \\frac{x - 1}{2}$, not this one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn11-square-negative",
+      "type": "numeric",
+      "stem_md": "Find the output of $y = x^2$ when $x = -6$.",
+      "answer_key": {
+        "value": 36
+      },
+      "solution_md": "$(-6)^2 = (-6) \\times (-6) = 36$. A negative times a negative is positive. The output is **$36$**.\n\n$-36$ forgets the sign rule, and $-12$ doubles instead of squaring.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "squares", "functions"]
+    },
+    {
+      "ref": "fn12-two-pairs",
+      "type": "exact",
+      "stem_md": "A linear function maps $1$ to $8$ and $4$ to $17$. Find the function. Write it in the form $y = \\ldots$",
+      "answer_key": {
+        "accepted": ["y = 3x + 5", "3x + 5"]
+      },
+      "solution_md": "The input goes up by $4 - 1 = 3$ and the output goes up by $17 - 8 = 9$. So the multiplier is $9 \\div 3 = 3$. Then $3 \\times 1 = 3$, and $8 - 3 = 5$, so add $5$: **$y = 3x + 5$**.\n\nCheck: $3 \\times 4 + 5 = 17$. Using $9$ as the multiplier forgets to divide by the rise in the inputs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "multi-step", "two pairs", "functions"]
+    },
+    {
+      "ref": "fn13-inverse-choice",
+      "type": "mcq",
+      "stem_md": "Which is the inverse of the function $y = 2x + 6$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x \\to \\frac{x}{2} - 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x \\to \\frac{x + 6}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x \\to \\frac{x - 6}{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x \\to 2x - 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The machine is $\\times 2$ then $+ 6$. Undo the last step first: $- 6$, then $\\div 2$. So the inverse is **$x \\to \\frac{x - 6}{2}$**.\n\nCheck: $5$ maps to $16$, and $\\frac{16 - 6}{2} = 5$. The option $\\frac{x}{2} - 6$ undoes the steps in the same order, and takes $16$ to $2$, not $5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "functions"]
+    },
+    {
+      "ref": "fn20-output-machine",
+      "type": "numeric",
+      "stem_md": "A function machine multiplies by $5$, then subtracts $8$. What is the output when the input is $7$?",
+      "answer_key": {
+        "value": 27
+      },
+      "solution_md": "$7 \\times 5 = 35$, then $35 - 8 = 27$. The output is **$27$**.\n\nSubtracting first gives $(7 - 8) \\times 5 = -5$, the wrong order.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "function machines", "functions"]
+    },
+    {
+      "ref": "fn21-input-one-step",
+      "type": "numeric",
+      "stem_md": "A function machine divides by $4$. The output is $9$. What was the input?",
+      "answer_key": {
+        "value": 36
+      },
+      "solution_md": "The inverse of $\\div 4$ is $\\times 4$: $9 \\times 4 = 36$. The input was **$36$**.\n\nCheck: $36 \\div 4 = 9$. Dividing again gives $2.25$, which runs the machine forwards.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse", "functions"]
+    },
+    {
+      "ref": "fn22-negative-input",
+      "type": "numeric",
+      "stem_md": "In a table of values for $y = 3x - 2$, what is $y$ when $x = -1$?",
+      "answer_key": {
+        "value": -5
+      },
+      "solution_md": "$3 \\times (-1) = -3$, then $-3 - 2 = -5$. So **$y = -5$**.\n\n$1$ comes from $-3 + 2$, adding instead of subtracting; $5$ loses the sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "table of values", "functions"]
+    },
+    {
+      "ref": "fn23-which-function",
+      "type": "mcq",
+      "stem_md": "A function machine adds $5$, then multiplies by $2$. Which function does it show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2x + 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5(x + 2)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2(x + 5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 5x + 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$x$ becomes $x + 5$, then the whole of $x + 5$ is multiplied by $2$: **$y = 2(x + 5)$**.\n\n$y = 2x + 5$ multiplies first; for the input $1$ it gives $7$, but the machine gives $(1 + 5) \\times 2 = 12$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "writing functions", "brackets", "functions"]
+    },
+    {
+      "ref": "fn25-bracket-subtract",
+      "type": "numeric",
+      "stem_md": "Find the output of $y = 3(x - 2)$ when $x = 10$.",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "Bracket first: $10 - 2 = 8$. Then $8 \\times 3 = 24$. The output is **$24$**.\n\n$3 \\times 10 - 2 = 28$ forgets the bracket.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "brackets", "functions"]
+    },
+    {
+      "ref": "fn26-divide-then-add",
+      "type": "numeric",
+      "stem_md": "Find the output of $y = \\frac{x}{4} + 3$ when $x = 20$.",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "Divide first: $20 \\div 4 = 5$. Then add $3$: $5 + 3 = 8$. The output is **$8$**.\n\n$\\frac{20 + 3}{4} = 5.75$ adds first, which is a different function.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn27-input-two-step",
+      "type": "numeric",
+      "stem_md": "A function machine multiplies by $3$, then subtracts $7$. The output is $26$. What was the input?",
+      "answer_key": {
+        "value": 11
+      },
+      "solution_md": "Undo the last step first: $26 + 7 = 33$. Then $33 \\div 3 = 11$. The input was **$11$**.\n\nCheck: $11 \\times 3 - 7 = 26$. Subtracting $7$ instead gives $19 \\div 3$, which is not a whole number.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse", "functions"]
+    },
+    {
+      "ref": "fn28-mapping-diagram",
+      "type": "mcq",
+      "stem_md": "A mapping diagram has arrows from $1$ to $6$, from $2$ to $11$ and from $3$ to $16$. Which function does it show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x \\to x + 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x \\to 6x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x \\to 5x + 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x \\to 5x + 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The outputs go up by $5$ each time, so start with $5x$: $5$, $10$, $15$. Each output is $1$ more, so the function is **$x \\to 5x + 1$**.\n\n$x \\to x + 5$ and $x \\to 6x$ fit only the first arrow ($2$ would go to $7$ or $12$). $x \\to 5x + 6$ uses the first output as the number to add.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "mapping diagrams", "functions"]
+    },
+    {
+      "ref": "fn24-square-inputs",
+      "type": "exact",
+      "stem_md": "For the function $y = x^2$, which inputs give the output $64$? Give both.",
+      "answer_key": {
+        "accepted": [
+          "8, -8",
+          "-8, 8",
+          "±8",
+          "8 and -8",
+          "-8 and 8",
+          "x = 8, x = -8",
+          "x = -8, x = 8",
+          "x = ±8"
+        ]
+      },
+      "solution_md": "$8^2 = 64$ and $(-8)^2 = 64$, so the inputs are **$8$ and $-8$**.\n\nGiving only $8$ misses the negative input. $32$ halves instead of finding the square root.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "squares", "functions"]
+    },
+    {
+      "ref": "fn30-table-function",
+      "type": "exact",
+      "stem_md": "A table of values has the inputs $1$, $2$, $3$, $4$ and the outputs $1$, $5$, $9$, $13$. Find the function. Write it in the form $y = \\ldots$",
+      "answer_key": {
+        "accepted": ["y = 4x - 3", "4x - 3"]
+      },
+      "solution_md": "The outputs go up by $4$, so start with $4x$: $4$, $8$, $12$, $16$. Each output is $3$ less, so **$y = 4x - 3$**.\n\nCheck: $4 \\times 3 - 3 = 9$. $y = 4x + 1$ uses the first output as the number to add.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "multi-step", "table of values", "functions"]
+    },
+    {
+      "ref": "fn31-inputs-jump",
+      "type": "exact",
+      "stem_md": "A table of values has the inputs $2$, $4$, $6$, $8$ and the outputs $7$, $13$, $19$, $25$. Find the function. Write it in the form $y = \\ldots$",
+      "answer_key": {
+        "accepted": ["y = 3x + 1", "3x + 1"]
+      },
+      "solution_md": "The inputs go up by $2$ and the outputs go up by $6$. So each $1$ on the input adds $6 \\div 2 = 3$: start with $3x$. For $x = 2$, $3x = 6$ and the output is $7$, so add $1$: **$y = 3x + 1$**.\n\nCheck: $3 \\times 8 + 1 = 25$. Using $6$ as the multiplier forgets that the inputs jump by $2$: $y = 6x - 5$ gives $43$ for the input $8$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "multi-step", "table of values", "functions"]
+    },
+    {
+      "ref": "fn32-two-pairs",
+      "type": "exact",
+      "stem_md": "A linear function maps $2$ to $9$ and $5$ to $21$. Find the function. Write it in the form $y = \\ldots$",
+      "answer_key": {
+        "accepted": ["y = 4x + 1", "4x + 1"]
+      },
+      "solution_md": "The input goes up by $3$ and the output goes up by $12$, so the multiplier is $12 \\div 3 = 4$. Then $4 \\times 2 = 8$, and $9 - 8 = 1$, so add $1$: **$y = 4x + 1$**.\n\nCheck: $4 \\times 5 + 1 = 21$. $y = 12x - 15$ uses the rise in the outputs without dividing by the rise in the inputs; it gives $45$ for the input $5$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "multi-step", "two pairs", "functions"]
+    },
+    {
+      "ref": "fn33-bracket-backwards",
+      "type": "numeric",
+      "stem_md": "The function $y = 2(x + 3)$ gives the output $26$. What was the input?",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "The machine is $+ 3$ then $\\times 2$. Undo the last step first: $26 \\div 2 = 13$, then $13 - 3 = 10$. The input was **$10$**.\n\nCheck: $2 \\times (10 + 3) = 26$. Subtracting $3$ first gives $23 \\div 2 = 11.5$, the wrong order.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "brackets", "functions"]
+    },
+    {
+      "ref": "fn34-write-inverse",
+      "type": "exact",
+      "stem_md": "Find the inverse of the function $x \\to 5x - 4$. Write it as $x \\to \\ldots$ and type only the expression after the arrow.",
+      "answer_key": {
+        "accepted": ["(x + 4)/5", "y = (x + 4)/5", "x/5 + 4/5", "y = x/5 + 4/5"]
+      },
+      "solution_md": "The machine is $\\times 5$ then $- 4$. The inverse undoes the last step first: $+ 4$, then $\\div 5$. So the inverse is **$x \\to \\frac{x + 4}{5}$**.\n\nCheck: $3$ maps to $5 \\times 3 - 4 = 11$, and $\\frac{11 + 4}{5} = 3$. $x \\to \\frac{x}{5} + 4$ undoes the steps in the same order and takes $11$ to $6.2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "functions"]
+    },
+    {
+      "ref": "fn35-order-matters",
+      "type": "numeric",
+      "stem_md": "Laila's machine adds $4$, then multiplies by $3$. Tamer's machine multiplies by $3$, then adds $4$. Both put in the number $5$. How much bigger is Laila's output than Tamer's?",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "Laila: $5 + 4 = 9$, then $9 \\times 3 = 27$. Tamer: $5 \\times 3 = 15$, then $15 + 4 = 19$. The difference is $27 - 19 =$ **$8$**.\n\nThe operations are the same but the order is not, so the outputs differ: $3(x + 4)$ is not $3x + 4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "multi-step", "function machines", "functions"]
+    },
+    {
+      "ref": "fn40-find-the-mistake",
+      "type": "mcq",
+      "stem_md": "Hana says: \"The function $x \\to 3x - 4$ has the inverse $x \\to \\frac{x}{3} + 4$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hana is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Hana undid the steps in the wrong order. The inverse is $x \\to \\frac{x + 4}{3}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Hana used the wrong operations. The inverse is $x \\to \\frac{x - 4}{3}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Hana should not have divided. The inverse is $x \\to 3x + 4$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The machine is $\\times 3$ then $- 4$. The last step, $- 4$, is undone first with $+ 4$, then divide by $3$: **$x \\to \\frac{x + 4}{3}$**. Hana used the right operations in the wrong order.\n\nTest it: $5$ maps to $3 \\times 5 - 4 = 11$. Hana's rule gives $\\frac{11}{3} + 4$, which is not $5$; the correct inverse gives $\\frac{11 + 4}{3} = 5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "inverse", "functions"]
+    },
+    {
+      "ref": "fn41-two-pairs-use",
+      "type": "numeric",
+      "stem_md": "A linear function maps $3$ to $14$ and $7$ to $30$. What does it map $10$ to?",
+      "answer_key": {
+        "value": 42
+      },
+      "solution_md": "The input goes up by $4$ and the output by $16$, so the multiplier is $16 \\div 4 = 4$. Then $4 \\times 3 = 12$ and $14 - 12 = 2$, so the function is $y = 4x + 2$.\n\nFor the input $10$: $4 \\times 10 + 2 =$ **$42$**. Check: $4 \\times 7 + 2 = 30$.\n\nCarrying on with jumps of $16$ for each $1$ on the input gives $78$, which forgets to divide by $4$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "two pairs", "functions"]
+    },
+    {
+      "ref": "fn42-twice-through",
+      "type": "numeric",
+      "stem_md": "Karim's function is $y = \\frac{x}{2} - 5$. He puts a number in, then puts the output back in again. The final output is $1$. What number did he put in first?",
+      "answer_key": {
+        "value": 34
+      },
+      "solution_md": "Run the inverse twice. The inverse undoes $- 5$ first, then $\\div 2$: add $5$, then multiply by $2$.\n\nFrom $1$: $(1 + 5) \\times 2 = 12$. From $12$: $(12 + 5) \\times 2 = 34$. He first put in **$34$**.\n\nCheck: $34 \\div 2 - 5 = 12$, and $12 \\div 2 - 5 = 1$. Running the inverse only once gives $12$, which is the middle number, not the first.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "inverse", "functions"]
+    },
+    {
+      "ref": "fn50-subtract-multiply",
+      "type": "numeric",
+      "stem_md": "A function machine subtracts $4$, then multiplies by $6$. What is the output when the input is $10$?",
+      "answer_key": {
+        "value": 36
+      },
+      "solution_md": "$10 - 4 = 6$, then $6 \\times 6 = 36$. The output is **$36$**.\n\n$10 \\times 6 - 4 = 56$ runs the machine in the wrong order.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "function machines", "functions"]
+    },
+    {
+      "ref": "fn51-divide-add",
+      "type": "numeric",
+      "stem_md": "Find the output of $y = \\frac{x}{3} + 2$ when $x = 21$.",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "Divide first: $21 \\div 3 = 7$. Then $7 + 2 = 9$. The output is **$9$**.\n\n$\\frac{21 + 2}{3}$ adds first and does not give a whole number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn52-table-to-function",
+      "type": "exact",
+      "stem_md": "A table of values has the inputs $1$, $2$, $3$, $4$ and the outputs $0$, $6$, $12$, $18$. Find the function. Write it in the form $y = \\ldots$",
+      "answer_key": {
+        "accepted": ["y = 6x - 6", "6x - 6", "y = 6(x - 1)", "6(x - 1)"]
+      },
+      "solution_md": "The outputs go up by $6$, so start with $6x$: $6$, $12$, $18$, $24$. Each output is $6$ less, so **$y = 6x - 6$**, which can also be written $y = 6(x - 1)$.\n\nCheck: $6 \\times 4 - 6 = 18$. $y = 6x$ forgets to compare with the multiples.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "multi-step", "table of values", "functions"]
+    },
+    {
+      "ref": "fn53-bracket-backwards",
+      "type": "numeric",
+      "stem_md": "The function $y = 3(x + 2)$ gives the output $36$. What was the input?",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "Undo the last step first: $36 \\div 3 = 12$, then $12 - 2 = 10$. The input was **$10$**.\n\nCheck: $3 \\times (10 + 2) = 36$. Subtracting first gives $34 \\div 3$, which is not a whole number.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "brackets", "functions"]
+    },
+    {
+      "ref": "fn54-inverse-fraction",
+      "type": "exact",
+      "stem_md": "Find the inverse of the function $y = \\frac{x}{4} + 3$. Write it as $x \\to \\ldots$ and type only the expression after the arrow.",
+      "answer_key": {
+        "accepted": ["4(x - 3)", "y = 4(x - 3)", "4x - 12", "y = 4x - 12"]
+      },
+      "solution_md": "The machine is $\\div 4$ then $+ 3$. Undo the last step first: $- 3$, then $\\times 4$. So the inverse is **$x \\to 4(x - 3)$**, which is also $x \\to 4x - 12$.\n\nCheck: $8$ maps to $8 \\div 4 + 3 = 5$, and $4 \\times (5 - 3) = 8$. $x \\to 4x - 3$ undoes the steps in the same order and takes $5$ to $17$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "inverse", "functions"]
+    },
+    {
+      "ref": "fn55-two-pairs-negative",
+      "type": "exact",
+      "stem_md": "A linear function maps $-1$ to $-7$ and $3$ to $13$. Find the function. Write it in the form $y = \\ldots$",
+      "answer_key": {
+        "accepted": ["y = 5x - 2", "5x - 2"]
+      },
+      "solution_md": "The input goes up by $3 - (-1) = 4$ and the output goes up by $13 - (-7) = 20$. So the multiplier is $20 \\div 4 = 5$. Then $5 \\times 3 = 15$, and $13 - 15 = -2$, so subtract $2$: **$y = 5x - 2$**.\n\nCheck: $5 \\times (-1) - 2 = -7$. Taking the rise in the inputs as $3 - 1 = 2$ gives the wrong multiplier $10$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "two pairs", "functions"]
+    }
+  ],
+  "quiz": {
+    "title": "Representing functions: practice",
+    "questions": [
+      {
+        "ref": "fn01-output-two-step"
+      },
+      {
+        "ref": "fn02-output-subtract-first"
+      },
+      {
+        "ref": "fn03-input-from-output"
+      },
+      {
+        "ref": "fn04-table-of-values"
+      },
+      {
+        "ref": "fn05-mapping-notation"
+      },
+      {
+        "ref": "fn06-write-function"
+      },
+      {
+        "ref": "fn07-mapping-arrow"
+      },
+      {
+        "ref": "fn09-bracket-form"
+      },
+      {
+        "ref": "fn10-halve-then-subtract"
+      },
+      {
+        "ref": "fn11-square-negative"
+      },
+      {
+        "ref": "fn08-table-to-function"
+      },
+      {
+        "ref": "fn12-two-pairs"
+      },
+      {
+        "ref": "fn13-inverse-choice"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Representing functions: exam",
+    "time_limit_s": 1800,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "fn20-output-machine"
+      },
+      {
+        "ref": "fn21-input-one-step"
+      },
+      {
+        "ref": "fn22-negative-input"
+      },
+      {
+        "ref": "fn23-which-function"
+      },
+      {
+        "ref": "fn25-bracket-subtract"
+      },
+      {
+        "ref": "fn26-divide-then-add"
+      },
+      {
+        "ref": "fn28-mapping-diagram"
+      },
+      {
+        "ref": "fn27-input-two-step"
+      },
+      {
+        "ref": "fn24-square-inputs"
+      },
+      {
+        "ref": "fn30-table-function"
+      },
+      {
+        "ref": "fn31-inputs-jump"
+      },
+      {
+        "ref": "fn33-bracket-backwards"
+      },
+      {
+        "ref": "fn35-order-matters"
+      },
+      {
+        "ref": "fn34-write-inverse"
+      },
+      {
+        "ref": "fn32-two-pairs"
+      },
+      {
+        "ref": "fn40-find-the-mistake"
+      },
+      {
+        "ref": "fn41-two-pairs-use"
+      },
+      {
+        "ref": "fn42-twice-through"
+      }
+    ]
+  }
+}
