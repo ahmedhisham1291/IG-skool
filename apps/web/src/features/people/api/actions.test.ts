@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { FunctionsHttpError } from '@supabase/supabase-js';
+
 import type { Staff } from '@/lib/access';
 
 // Server actions are plain functions here: the caller's role decides before anything is sent.
@@ -11,7 +13,10 @@ vi.mock('@/lib/env', () => ({
 const current = vi.fn<() => Promise<Staff | null>>();
 vi.mock('@/lib/access/staff', () => ({ getCurrentStaff: () => current() }));
 const rpc = vi.fn(async () => ({ data: null, error: null }));
-const invoke = vi.fn(async () => ({ data: { data: { ok: true } }, error: null }));
+const invoke = vi.fn(async (..._args: unknown[]): Promise<{ data: unknown; error: unknown }> => ({
+  data: { data: { ok: true } },
+  error: null,
+}));
 vi.mock('@/lib/supabase/server', () => ({
   createSupabaseServerClient: async () => ({ rpc, functions: { invoke } }),
 }));
@@ -82,5 +87,59 @@ describe('admin-only actions and reads', () => {
     });
     expect(await people.resetTwoStep({ userId: kidId })).toMatchObject({ ok: true });
     expect(invoke).toHaveBeenCalledWith('reset-two-step', { body: { user_id: kidId } });
+  });
+});
+
+describe('inviteTeacher (review E-5)', () => {
+  const teacherId = '10000000-0000-4000-8000-000000000009';
+  const input = { email: ' New.Teacher@Example.com ', displayName: ' Mona Adel ' };
+
+  it('is for admins only: an editor or a teacher is refused before the function', async () => {
+    for (const role of ['editor', 'teacher'] as const) {
+      current.mockResolvedValue(staff(role));
+      expect(await people.inviteTeacher(input)).toEqual({ ok: false, code: 'forbidden' });
+    }
+    current.mockResolvedValue(null);
+    expect(await people.inviteTeacher(input)).toEqual({ ok: false, code: 'unauthenticated' });
+    expect(invoke).not.toHaveBeenCalled();
+  });
+
+  it('refuses bad input before anything else', async () => {
+    current.mockResolvedValue(staff('admin'));
+    const bad = [
+      { email: 'not an email', displayName: 'Mona' },
+      { email: 'mona@example.com', displayName: '   ' },
+      { email: 'mona@example.com', displayName: 'M'.repeat(81) },
+      { email: 'mona@example.com', displayName: 'Mona', role: 'admin' },
+      { email: 'mona@example.com' },
+    ];
+    for (const value of bad) {
+      expect(await people.inviteTeacher(value as never)).toEqual({
+        ok: false,
+        code: 'bad_request',
+      });
+    }
+    expect(invoke).not.toHaveBeenCalled();
+  });
+
+  it('calls invite-teacher with the tidied address and name', async () => {
+    current.mockResolvedValue(staff('admin'));
+    invoke.mockResolvedValueOnce({ data: { data: { ok: true, user_id: teacherId } }, error: null });
+    expect(await people.inviteTeacher(input)).toEqual({ ok: true, data: { userId: teacherId } });
+    expect(invoke).toHaveBeenCalledWith('invite-teacher', {
+      body: { email: 'new.teacher@example.com', display_name: 'Mona Adel' },
+    });
+  });
+
+  it("passes the function's error code on: an address that already has an account", async () => {
+    current.mockResolvedValue(staff('admin'));
+    const answer = (code: string) =>
+      new FunctionsHttpError(
+        new Response(JSON.stringify({ error: { code, message: 'some words' } }), { status: 409 }),
+      );
+    invoke.mockResolvedValueOnce({ data: null, error: answer('conflict') });
+    expect(await people.inviteTeacher(input)).toEqual({ ok: false, code: 'conflict' });
+    invoke.mockResolvedValueOnce({ data: null, error: answer('rate_limited') });
+    expect(await people.inviteTeacher(input)).toEqual({ ok: false, code: 'rate_limited' });
   });
 });

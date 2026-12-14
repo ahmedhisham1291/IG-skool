@@ -79,6 +79,21 @@ describe('STATIC_SECURITY_HEADERS', () => {
   });
 });
 
+describe('the emailed link page (review E-2)', () => {
+  it('sends no Referer from /auth/confirm, whose address carries a one-time token', async () => {
+    const config = (await import('../../next.config')).default;
+    const rules = (await config.headers?.()) ?? [];
+    const policy = (path: string) =>
+      rules
+        .filter((r) => r.source === path || r.source === '/:path*')
+        .flatMap((r) => r.headers)
+        .filter((h) => h.key === 'Referrer-Policy')
+        .at(-1)?.value;
+    expect(policy('/auth/confirm')).toBe('no-referrer');
+    expect(policy('/sign-in')).toBe('strict-origin-when-cross-origin');
+  });
+});
+
 describe('lab pages', () => {
   it('may be framed by the panel only at the lab path', () => {
     const csp = buildCsp({
