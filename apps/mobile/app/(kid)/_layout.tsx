@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { SubmitOutboxHost } from '@/features/assessments';
 import { RoleGroupGuard } from '@/features/auth';
 import { PushHost } from '@/features/inbox';
+import { ProgressOutboxHost } from '@/features/learn';
 
 export default function KidLayout() {
   return (
@@ -9,6 +10,7 @@ export default function KidLayout() {
       <Stack screenOptions={{ headerShown: false }} />
       <PushHost role="kid" />
       <SubmitOutboxHost />
+      <ProgressOutboxHost />
     </RoleGroupGuard>
   );
 }

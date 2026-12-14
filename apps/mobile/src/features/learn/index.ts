@@ -7,6 +7,8 @@ export { unitTestLine } from './components/UnitTestRow';
 export type { OutlineUnitTest } from './model/unitTest';
 export { LearnScreen } from './screens/LearnScreen';
 export { LessonScreen } from './screens/LessonScreen';
+/** Sends video progress the server has not confirmed yet (docs/adr/0071); kid area only. */
+export { ProgressOutboxHost } from './screens/ProgressOutboxHost';
 export { SectionScreen } from './screens/SectionScreen';
 export { learnGallery } from './screens/gallery';
 /** Mock outline and lesson for other features' gallery entries and tests. */

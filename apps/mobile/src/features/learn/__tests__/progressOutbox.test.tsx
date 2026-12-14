@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { useSessionStore } from '@/lib/session';
 import { runBeforeSignOut } from '@/lib/signOutTasks';
-import { forgetProgress, keepProgress, pendingProgress } from '../api/progressOutbox';
+import { forgetProgress, pendingProgress } from '../api/progressOutbox';
 import { saveProgress } from '../api/video';
 import { useHeartbeat, type HeartbeatPlayer } from '../hooks/useHeartbeat';
 import { useProgressOutbox } from '../hooks/useProgressOutbox';
@@ -113,8 +113,7 @@ beforeEach(async () => {
     >;
   });
   for (const kid of [KID_A, KID_B])
-    for (const body of await pendingProgress(kid))
-      await forgetProgress(kid, { ...body, ranges: [[0, 100_000]] });
+    for (const body of await pendingProgress(kid)) await forgetProgress(kid, body);
   save.mockReset();
   save.mockImplementation(took);
   await signIn(KID_A);
@@ -137,7 +136,7 @@ describe('video progress the server has not confirmed', () => {
     expect(await pendingProgress(KID_A)).toEqual([]);
     await act(async () => appState('active'));
     expect(save).toHaveBeenCalledTimes(1);
-    host.unmount();
+    await host.unmount();
   });
 
   it('is sent when the kid area opens again (app restarted or next sign-in)', async () => {
@@ -145,7 +144,7 @@ describe('video progress the server has not confirmed', () => {
     const host = await renderHook(() => useProgressOutbox(), { wrapper });
     await act(async () => undefined);
     expect(save).toHaveBeenCalledWith(watched);
-    host.unmount();
+    await host.unmount();
   });
 
   it('comes back into the lesson, so its next save carries it', async () => {
@@ -163,7 +162,7 @@ describe('video progress the server has not confirmed', () => {
     await act(async () => player.pause());
     expect(save).toHaveBeenLastCalledWith({ lesson_id: LESSON, ranges: [[0, 25]], position_s: 25 });
     expect(await pendingProgress(KID_A)).toEqual([]);
-    lesson.unmount();
+    await lesson.unmount();
   });
 
   it('is never sent for another kid, and waits for its own kid', async () => {
@@ -179,7 +178,7 @@ describe('video progress the server has not confirmed', () => {
     await act(async () => undefined);
     expect(save).toHaveBeenCalledTimes(1);
     expect(save).toHaveBeenCalledWith(watched);
-    host.unmount();
+    await host.unmount();
   });
 
   it('gets one last try before a sign-out, and stays for the next sign-in when it fails', async () => {
@@ -196,7 +195,7 @@ describe('video progress the server has not confirmed', () => {
     await act(async () => undefined);
     expect(save).toHaveBeenCalledWith(watched);
     expect(await pendingProgress(KID_A)).toEqual([]);
-    host.unmount();
+    await host.unmount();
   });
 
   it('keeps what the lesson saves after the sign-out for that kid only', async () => {
@@ -208,7 +207,7 @@ describe('video progress the server has not confirmed', () => {
     );
     await act(async () => player.play(20));
     await signIn(null);
-    lesson.unmount();
+    await lesson.unmount();
     await act(async () => undefined);
     expect(await pendingProgress(KID_A)).toEqual([watched]);
     expect(await pendingProgress(KID_B)).toEqual([]);
@@ -223,7 +222,7 @@ describe('video progress the server has not confirmed', () => {
     expect(await pendingProgress(KID_A)).toEqual([]);
     await act(async () => appState('active'));
     expect(save).toHaveBeenCalledTimes(1);
-    host.unmount();
+    await host.unmount();
   });
 });
 
@@ -237,7 +236,16 @@ describe('the kept list', () => {
   it('joins saves of one lesson and keeps at most a few lessons', () => {
     let items = withPending([], body(LESSON, [[0, 30]], 30));
     items = withPending(items, body(LESSON, [[60, 90]], 90));
-    expect(items).toEqual([body(LESSON, [[0, 30], [60, 90]], 90)]);
+    expect(items).toEqual([
+      body(
+        LESSON,
+        [
+          [0, 30],
+          [60, 90],
+        ],
+        90,
+      ),
+    ]);
     for (let n = 0; n < MAX_PENDING_LESSONS + 2; n += 1)
       items = withPending(items, body(lessonN(n), [[0, 1]], 1));
     expect(items).toHaveLength(MAX_PENDING_LESSONS);

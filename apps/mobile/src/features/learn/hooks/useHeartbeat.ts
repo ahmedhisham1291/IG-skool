@@ -1,15 +1,23 @@
 // The save-progress heartbeat: every 30 seconds while the video plays, and on pause, at the end,
 // when the app goes to the background, when the lesson screen loses focus and when it closes.
 // Failed saves are not retried on their own: a body counts as sent only once the server took it,
-// so the next flush sends every part watched since the lesson opened again.
-import { toAppError, type SaveProgressRequest, type SaveProgressResponse } from '@ig-skool/shared';
+// so the next flush sends every part watched since the lesson opened again. Each body is kept on
+// the phone under the kid's id before it is sent, and what the lesson kept earlier comes back into
+// it, so a save that fails after the lesson closed is sent later (docs/adr/0071).
+import { mergeRanges, type SaveProgressRequest, type SaveProgressResponse } from '@ig-skool/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
 import { useCurrentUserId } from '@/features/auth';
-import { logger } from '@/lib/logger';
+import { currentUserId } from '@/lib/session';
 import { haptics } from '@/ui';
 import { learnKeys } from '../api/keys';
+import {
+  forgetProgress,
+  keepProgress,
+  pendingProgress,
+  settleFailedSave,
+} from '../api/progressOutbox';
 import { saveProgress } from '../api/video';
 import type { LessonDetail } from '../model/lesson';
 import {
@@ -70,6 +78,7 @@ export type Flush = () => void;
 export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions): Flush {
   const { lessonId, durationS, enabled, save = saveProgress } = options;
   const apply = useApplySaved(lessonId);
+  const kidId = useCurrentUserId();
   const watch = useRef<WatchState>(startWatch());
   // The last body the server took, and the one on its way (not sent again while it travels).
   const lastSaved = useRef<SaveProgressRequest | null>(null);
@@ -81,7 +90,18 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
   });
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !kidId) return;
+    const kid = kidId;
+    pendingProgress(kid)
+      .then((items) => {
+        const kept = items.find((i) => i.lesson_id === lessonId);
+        if (kept)
+          watch.current = {
+            ...watch.current,
+            ranges: mergeRanges([...watch.current.ranges, ...kept.ranges]),
+          };
+      })
+      .catch(() => undefined);
     const flush = () => {
       const body = heartbeatBody(
         lessonId,
@@ -91,16 +111,20 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
       );
       if (!changedSince(lastSaved.current, body)) return;
       if (inFlight.current && !changedSince(inFlight.current, body)) return;
+      // Kept first: the kept list runs its changes in order, so the forget below comes after.
+      void keepProgress(kid, body).catch(() => undefined);
+      // After a sign-out, or with another person signed in, the body waits for this kid.
+      if (currentUserId() !== kid) return;
       inFlight.current = body;
       latest.current
         .save(body)
         .then((answer) => {
           lastSaved.current = body;
           latest.current.apply(answer);
+          void forgetProgress(kid, body).catch(() => undefined);
         })
         .catch((error: unknown) => {
-          const reason = toAppError(error).code;
-          if (reason !== 'network') logger.error('progress save failed', { reason });
+          void settleFailedSave(kid, body, error).catch(() => undefined);
         })
         .finally(() => {
           if (inFlight.current === body) inFlight.current = null;
@@ -141,7 +165,7 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
       flushNow.current = null;
       flush();
     };
-  }, [enabled, lessonId, player]);
+  }, [enabled, kidId, lessonId, player]);
 
   return useCallback(() => flushNow.current?.(), []);
 }
