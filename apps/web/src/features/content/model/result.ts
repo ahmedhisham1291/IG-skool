@@ -4,7 +4,10 @@ import type { ErrorCode } from '@ig-skool/shared';
 
 import { strings } from '@/strings';
 
-export type ContentFailure = ErrorCode | 'slug_taken';
+/** What a database error maps to in every content call. */
+export type DbFailure = ErrorCode | 'slug_taken';
+/** `in_use`: a delete refused because kids have worked on the item (removeContent only). */
+export type ContentFailure = DbFailure | 'in_use';
 
 export type ContentResult<T = undefined> =
   { ok: true; data: T } | { ok: false; failure: ContentFailure };
@@ -20,10 +23,12 @@ export interface DbErrorLike {
   code?: string | undefined;
 }
 
-const BY_CODE: Record<string, ContentFailure> = {
+const BY_CODE: Record<string, DbFailure> = {
   '23505': 'slug_taken',
   '23514': 'bad_request',
-  '23503': 'not_found',
+  // A row another depends on, or a parent that went away meanwhile. A delete reads it through
+  // removeFailureFrom, which says what it means there.
+  '23503': 'conflict',
   '22P02': 'bad_request',
   '22023': 'bad_request',
   PT409: 'conflict',
@@ -33,10 +38,19 @@ const BY_CODE: Record<string, ContentFailure> = {
   PGRST303: 'unauthenticated',
 };
 
-export function failureFrom(error: DbErrorLike): ContentFailure {
+export function failureFrom(error: DbErrorLike): DbFailure {
   return (error.code && BY_CODE[error.code]) || 'internal';
 }
 
+/**
+ * A refused delete. 23503 there means kids have quiz or exam attempts in the lesson, section or
+ * subject (attempts.assessment_id is on delete restrict): it cannot be deleted, only drafted.
+ */
+export function removeFailureFrom(error: DbErrorLike): ContentFailure {
+  return error.code === '23503' ? 'in_use' : failureFrom(error);
+}
+
 export function failureMessage(failure: ContentFailure): string {
-  return failure === 'slug_taken' ? strings.content.failures.slug_taken : strings.errors[failure];
+  if (failure === 'slug_taken' || failure === 'in_use') return strings.content.failures[failure];
+  return strings.errors[failure];
 }

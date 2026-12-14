@@ -7,6 +7,7 @@ import { attachmentSchema, ATTACHMENT_COLUMNS } from '@ig-skool/shared';
 import { z } from 'zod';
 
 import { canReach, getCurrentStaff } from '@/lib/access';
+import { readAllRows } from '@/lib/data/all-rows';
 import { staffClient } from '@/lib/data/staff-client';
 import { fromDbError } from '@/lib/results';
 import { pathText } from '@/lib/utils';
@@ -19,9 +20,12 @@ import {
   type Option,
 } from '../model/admin';
 
+const person = z.object({ display_name: z.string().nullable(), username: z.string().nullable() });
 const rowSchema = attachmentSchema.extend({
   lessons: z.object({ title: z.string(), sections: z.object({ title: z.string() }) }).nullable(),
   classes: z.object({ name: z.string() }).nullable(),
+  kid: person.nullable(),
+  author: person.nullable(),
 });
 
 /**
@@ -37,45 +41,52 @@ function personName(p: { display_name: string | null; username: string | null })
   return p.display_name || p.username || '';
 }
 
+// The rows' names come embedded with them (one request, however many people), and each option
+// list is read in pages, so a list past the Data API's 1,000 rows per request stays whole.
+const LIST_COLUMNS = `${ATTACHMENT_COLUMNS}, lessons(title, sections(title)), classes(name),
+  kid:profiles!attachments_kid_id_fkey(display_name, username),
+  author:profiles!attachments_created_by_fkey(display_name, username)`;
+
 export async function getAdminAttachments(filters: AdminFilters): Promise<AdminAttachmentsPage> {
   const { supabase } = await staffClient(['admin']);
   let query = supabase
     .from('attachments')
-    .select(`${ATTACHMENT_COLUMNS}, lessons(title, sections(title)), classes(name)`)
+    .select(LIST_COLUMNS)
     .order('created_at', { ascending: false })
+    .order('id')
     .limit(ADMIN_ATTACHMENTS_LIMIT + 1);
   if (filters.lesson) query = query.eq('lesson_id', filters.lesson);
   if (filters.class) query = query.eq('class_id', filters.class);
   if (filters.kid) query = query.eq('kid_id', filters.kid);
 
-  const [list, lessons, classes, kidIds] = await Promise.all([
+  const [list, lessons, classes, kids] = await Promise.all([
     query,
-    supabase.from('lessons').select('id, title, position, sections(title, position)'),
-    supabase.from('classes').select('id, name').order('name'),
-    supabase.from('attachments').select('kid_id').not('kid_id', 'is', null).limit(1000),
+    readAllRows('attachments.admin_lessons', (from, to) =>
+      supabase
+        .from('lessons')
+        .select('id, title, position, sections(title, position)', { count: 'exact' })
+        .order('id')
+        .range(from, to),
+    ),
+    readAllRows('attachments.admin_classes', (from, to) =>
+      supabase
+        .from('classes')
+        .select('id, name', { count: 'exact' })
+        .order('name')
+        .order('id')
+        .range(from, to),
+    ),
+    // Each kid with an attachment of their own, once, with their names (SQL, admins only).
+    readAllRows('attachments.admin_kids', (from, to) =>
+      supabase.rpc('admin_attachment_kids', {}, { count: 'exact' }).order('kid_id').range(from, to),
+    ),
   ]);
   if (list.error) throw fromDbError('attachments.admin_list', list.error);
   if (lessons.error) throw fromDbError('attachments.admin_lessons', lessons.error);
   if (classes.error) throw fromDbError('attachments.admin_classes', classes.error);
-  if (kidIds.error) throw fromDbError('attachments.admin_kids', kidIds.error);
+  if (kids.error) throw fromDbError('attachments.admin_kids', kids.error);
 
   const rows = z.array(rowSchema).parse(list.data);
-  const people = [
-    ...new Set([
-      ...rows.flatMap((r) => [r.kid_id, r.created_by]),
-      ...kidIds.data.map((k) => k.kid_id),
-    ]),
-  ].filter((v): v is string => v !== null);
-  const names = new Map<string, string>();
-  if (people.length > 0) {
-    const res = await supabase
-      .from('profiles')
-      .select('id, display_name, username')
-      .in('id', people);
-    if (res.error) throw fromDbError('attachments.admin_people', res.error);
-    for (const p of res.data) names.set(p.id, personName(p));
-  }
-
   const shown: AdminAttachmentRow[] = rows.slice(0, ADMIN_ATTACHMENTS_LIMIT).map((r) => ({
     id: r.id,
     kind: r.kind,
@@ -83,11 +94,11 @@ export async function getAdminAttachments(filters: AdminFilters): Promise<AdminA
     sizeBytes: r.size_bytes,
     lesson: r.lessons ? pathText(r.lessons.sections.title, r.lessons.title) : '',
     forWhom: r.kid_id
-      ? { kind: 'kid', name: names.get(r.kid_id) ?? '' }
+      ? { kind: 'kid', name: r.kid ? personName(r.kid) : '' }
       : r.classes
         ? { kind: 'class', name: r.classes.name }
         : { kind: 'everyone' },
-    author: r.created_by ? (names.get(r.created_by) ?? '') : '',
+    author: r.author ? personName(r.author) : '',
     createdAt: r.created_at,
   }));
 
@@ -97,9 +108,8 @@ export async function getAdminAttachments(filters: AdminFilters): Promise<AdminA
         (a.sections?.position ?? 0) - (b.sections?.position ?? 0) || a.position - b.position,
     )
     .map((l) => ({ id: l.id, label: pathText(l.sections?.title ?? '', l.title) }));
-  const kidOptions: Option[] = [...new Set(kidIds.data.map((k) => k.kid_id))]
-    .filter((v): v is string => v !== null)
-    .map((id) => ({ id, label: names.get(id) ?? '' }))
+  const kidOptions: Option[] = kids.data
+    .map((k) => ({ id: k.kid_id, label: personName(k) }))
     .sort((a, b) => a.label.localeCompare(b.label));
 
   return {

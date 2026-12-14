@@ -101,6 +101,24 @@ CREATE TYPE "public"."video_status" AS ENUM (
 ALTER TYPE "public"."video_status" OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_attachment_kids"() RETURNS TABLE("kid_id" "uuid", "display_name" "text", "username" "text")
+    LANGUAGE "plpgsql" STABLE
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.require_admin();
+  return query
+    select k.id, k.display_name, k.username
+    from (select distinct a.kid_id as id from public.attachments a where a.kid_id is not null) x
+    join public.profiles k on k.id = x.id
+    order by k.display_name, k.username, k.id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_attachment_kids"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_find_kids"("p_query" "text") RETURNS TABLE("kid_id" "uuid", "username" "text", "display_name" "text", "parent_name" "text")
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -5859,6 +5877,12 @@ GRANT USAGE ON SCHEMA "public" TO "postgres";
 GRANT USAGE ON SCHEMA "public" TO "anon";
 GRANT USAGE ON SCHEMA "public" TO "authenticated";
 GRANT USAGE ON SCHEMA "public" TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_attachment_kids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_attachment_kids"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."admin_attachment_kids"() TO "service_role";
 
 
 

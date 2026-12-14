@@ -7,6 +7,7 @@ import { ATTACHMENT_COLUMNS, attachmentSchema } from '@ig-skool/shared';
 import { z } from 'zod';
 
 import { getClassRoster, kidLabel } from '@/features/classes';
+import { readAllRows } from '@/lib/data/all-rows';
 import { fromDbError } from '@/lib/results';
 import { toItems } from '../model/items';
 import type { AttachmentsPage, LessonOption } from '../model/types';
@@ -36,11 +37,15 @@ export async function getAttachmentsPage(
   const lessonId = lessons.find((l) => l.id === lessonParam)?.id ?? lessons[0]?.id ?? null;
   if (!lessonId) return { info, kids, lessons, lessonId, items: [] };
 
-  const { data, error } = await supabase
-    .from('attachments')
-    .select(ATTACHMENT_COLUMNS)
-    .eq('lesson_id', lessonId)
-    .order('created_at', { ascending: false });
+  const { data, error } = await readAllRows('attachments.list', (from, to) =>
+    supabase
+      .from('attachments')
+      .select(ATTACHMENT_COLUMNS, { count: 'exact' })
+      .eq('lesson_id', lessonId)
+      .order('created_at', { ascending: false })
+      .order('id')
+      .range(from, to),
+  );
   if (error) throw fromDbError('attachments.list', error);
   const rows = z.array(attachmentSchema).parse(data);
   const items = toItems(rows, {

@@ -6,6 +6,7 @@
 
 import 'server-only';
 import {
+  AppError,
   PROGRESS_FORBIDDEN_SQLSTATE,
   PROGRESS_RPC,
   attemptHistoryRow,
@@ -16,10 +17,12 @@ import {
 } from '@ig-skool/shared';
 import { z } from 'zod';
 
+import { readAllRows } from '@/lib/data/all-rows';
+import { logger } from '@/lib/logger';
 import { fromDbError } from '@/lib/results';
 import { callFunction } from '@/lib/supabase/functions';
 import type { ServerSupabase } from '@/lib/supabase/server';
-import { average } from '../model/grid';
+import { average, isCompleteGrid } from '../model/grid';
 import type {
   AttemptReview,
   ClassInfo,
@@ -135,11 +138,25 @@ export async function getClassProgress(classId: string): Promise<ClassProgress |
   const [sections, summary, lessons] = await Promise.all([
     sectionsOf(supabase, info.subjectId),
     summaryOf(supabase, classId),
-    supabase.rpc(PROGRESS_RPC.classLessons, { p_class: classId }),
+    // One row per kid and live lesson: 40 kids and 100 lessons are 4,000 rows, so in pages.
+    readAllRows('classes.grid', (from, to) =>
+      supabase
+        .rpc(PROGRESS_RPC.classLessons, { p_class: classId }, { count: 'exact' })
+        .order('kid_id')
+        .order('lesson_id')
+        .range(from, to),
+    ),
   ]);
   const summaryRows = rowsOf('classes.summary', kidSummaryRow, summary);
   const lessonRows = rowsOf('classes.grid', lessonProgressRow, lessons);
   if (!summaryRows || !lessonRows) return null;
+  if (!isCompleteGrid(summaryRows, lessonRows)) {
+    logger.error('The class grid came back incomplete', {
+      where: 'classes.grid',
+      reason: 'incomplete_grid',
+    });
+    throw new AppError('internal', 'classes.grid: incomplete');
+  }
   return { info, sections, summary: summaryRows, lessons: lessonRows };
 }
 

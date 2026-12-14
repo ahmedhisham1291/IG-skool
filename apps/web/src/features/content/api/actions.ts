@@ -8,7 +8,7 @@ import { revalidatePath } from 'next/cache';
 
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { nextPosition } from '../model/order';
-import { done, failed, failureFrom, type ContentResult } from '../model/result';
+import { done, failed, failureFrom, removeFailureFrom, type ContentResult } from '../model/result';
 import {
   createSchema,
   publishSchema,
@@ -191,7 +191,7 @@ export async function removeContent(input: RemoveInput): Promise<ContentResult> 
 
   const table = kind === 'subject' ? 'subjects' : kind === 'section' ? 'sections' : 'lessons';
   const { data, error } = await session.supabase.from(table).delete().eq('id', id).select('id');
-  if (error) return failed(failureFrom(error));
+  if (error) return failed(removeFailureFrom(error));
   if (data.length === 0) return failed('not_found');
   refreshContent();
   return done(undefined);

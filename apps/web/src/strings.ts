@@ -400,6 +400,8 @@ export const strings = {
     },
     failures: {
       slug_taken: 'Another subject uses this web address. Choose another one.',
+      in_use:
+        'Kids have worked on this, so it cannot be deleted. Set it to draft instead to hide it from them.',
     },
     editor: {
       eyebrow: 'Lesson',

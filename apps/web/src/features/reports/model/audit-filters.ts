@@ -22,6 +22,8 @@ export interface AuditFilters {
   /** yyyy-mm-dd, inclusive, in the admin's time zone as typed. */
   from: string;
   to: string;
+  /** The browser's IANA time zone that the form sends with the days; '' for UTC days. */
+  tz: string;
   page: number;
 }
 
@@ -37,6 +39,19 @@ function day(value: string): string {
   return DAY.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`)) ? value : '';
 }
 
+const ZONE = /^[A-Za-z][A-Za-z0-9_+-]*(?:\/[A-Za-z0-9_+-]+){0,2}$/;
+
+/** A time zone name the runtime knows (`Africa/Cairo`, `UTC`), or '' for anything else. */
+function timeZone(value: string): string {
+  if (value.length > 40 || !ZONE.test(value)) return '';
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: value });
+    return value;
+  } catch {
+    return '';
+  }
+}
+
 export function parseAuditFilters(params: Params): AuditFilters {
   const area = first(params.area);
   const actor = first(params.actor);
@@ -48,6 +63,7 @@ export function parseAuditFilters(params: Params): AuditFilters {
     entity: ENTITY.test(entity) ? entity : null,
     from: day(first(params.from)),
     to: day(first(params.to)),
+    tz: timeZone(first(params.tz)),
     page: Number.isFinite(page) && page > 1 ? Math.min(page, 10_000) : 1,
   };
 }
@@ -60,6 +76,7 @@ export function auditHref(filters: Partial<AuditFilters>): string {
   if (filters.entity) params.set('entity', filters.entity);
   if (filters.from) params.set('from', filters.from);
   if (filters.to) params.set('to', filters.to);
+  if (filters.tz) params.set('tz', filters.tz);
   if (filters.page && filters.page > 1) params.set('page', String(filters.page));
   const text = params.toString();
   return text ? `${AUDIT_PATH}?${text}` : AUDIT_PATH;
@@ -74,17 +91,57 @@ export function areaFilter(area: AuditArea): string {
   return AUDIT_AREAS[area].map((prefix) => `action.like.${prefix}*`).join(',');
 }
 
-/** The typed days as a UTC range, `to` inclusive. The server does not know the admin's time
- * zone, so days are UTC days; the table shows each time in the device's zone. */
-export function dayRange(from: string, to: string): { gte: string | null; lt: string | null } {
-  const gte = from ? `${from}T00:00:00.000Z` : null;
-  let lt: string | null = null;
-  if (to) {
-    const end = new Date(`${to}T00:00:00.000Z`);
-    end.setUTCDate(end.getUTCDate() + 1);
-    lt = end.toISOString();
-  }
-  return { gte, lt };
+/** How far the zone's wall clock is ahead of UTC at an instant, in milliseconds. */
+function zoneOffset(instant: number, zone: string): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: zone,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).formatToParts(new Date(instant));
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find((p) => p.type === type)?.value ?? 0);
+  const wall = Date.UTC(
+    part('year'),
+    part('month') - 1,
+    part('day'),
+    part('hour'),
+    part('minute'),
+    part('second'),
+  );
+  return wall - Math.floor(instant / 1000) * 1000;
+}
+
+/** The instant a yyyy-mm-dd day starts in the zone (UTC when the zone is ''). The second pass
+ * takes the offset of that instant itself, so a day next to a clock change starts right. */
+function startOfDay(value: string, zone: string): string {
+  const wall = Date.parse(`${value}T00:00:00.000Z`);
+  if (!zone) return new Date(wall).toISOString();
+  const guess = wall - zoneOffset(wall, zone);
+  return new Date(wall - zoneOffset(guess, zone)).toISOString();
+}
+
+function nextDay(value: string): string {
+  const date = new Date(`${value}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0, 10);
+}
+
+/** The typed days as a range of instants, `to` inclusive. The days are the admin's own days:
+ * the form sends the browser's time zone, and the table shows each time in that zone too. */
+export function dayRange(
+  from: string,
+  to: string,
+  zone: string,
+): { gte: string | null; lt: string | null } {
+  return {
+    gte: from ? startOfDay(from, zone) : null,
+    lt: to ? startOfDay(nextDay(to), zone) : null,
+  };
 }
 
 export function auditPageCount(total: number): number {

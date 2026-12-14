@@ -63,7 +63,7 @@ export async function listAudit(filters: AuditFilters): Promise<AuditPage> {
   if (filters.area) query = query.or(areaFilter(filters.area));
   if (filters.actor) query = query.eq('actor_id', filters.actor);
   if (filters.entity) query = query.eq('entity_id', filters.entity);
-  const { gte, lt } = dayRange(filters.from, filters.to);
+  const { gte, lt } = dayRange(filters.from, filters.to, filters.tz);
   if (gte) query = query.gte('created_at', gte);
   if (lt) query = query.lt('created_at', lt);
   const start = (filters.page - 1) * AUDIT_PAGE_SIZE;
