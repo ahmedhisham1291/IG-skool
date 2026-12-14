@@ -1,58 +1,22 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react-native';
-import type { VideoPlayer } from 'expo-video';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { Profiler, useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { colors, palette } from '@/ui';
 import { FullScreenStage, FullScreenVideo } from '../components/FullScreenVideo';
 import { Watermark } from '../components/Watermark';
 import { composite, contrastOver } from '../model/contrast';
-import type { FullScreenPlayer } from '../hooks/useFullScreenPlayer';
 import {
-  CONTROLS_HIDE_MS,
-  EXIT_GAP,
-  EXIT_HEIGHT,
-  EXIT_HIT_SLOP,
-  EXIT_WIDTH,
-  exitArea,
-  skipTo,
+  CLOSE_GAP,
+  CLOSE_HIT_SLOP,
+  CLOSE_RING,
+  CLOSE_SIZE,
+  closeArea,
   type Insets,
 } from '../model/fullscreen';
 import { stageFor, type Box, type Size } from '../model/playback';
 
-type Listener = (payload: never) => void;
-
-/** A player that remembers its listeners, so a test can play it, pause it and reach its end. */
-class FakePlayer {
-  currentTime = 30;
-  duration = 600;
-  playing = false;
-  private listeners = new Map<string, Set<Listener>>();
-  addListener(event: string, fn: Listener) {
-    const set = this.listeners.get(event) ?? new Set();
-    set.add(fn);
-    this.listeners.set(event, set);
-    return { remove: () => set.delete(fn) };
-  }
-  emit(event: string, payload: object = {}) {
-    this.listeners.get(event)?.forEach((fn) => fn(payload as never));
-  }
-  play() {
-    this.playing = true;
-    this.emit('playingChange', { isPlaying: true });
-  }
-  pause() {
-    this.playing = false;
-    this.emit('playingChange', { isPlaying: false });
-  }
-  listening(event: string) {
-    return this.listeners.get(event)?.size ?? 0;
-  }
-}
-
-let fake = new FakePlayer();
-beforeEach(() => {
-  fake = new FakePlayer();
-});
+// The still player of jest.setup.ts.
+const player = jest.requireMock<typeof import('expo-video')>('expo-video').useVideoPlayer(null);
 const hidden = { includeHiddenElements: true };
 /** An iPhone with a Dynamic Island, held in portrait: the app's window. */
 const PHONE: Size = { width: 393, height: 852 };
@@ -79,38 +43,55 @@ function windowBox(window: Size, box: Box) {
   };
 }
 
-describe('the exit control', () => {
+describe('the close button', () => {
   it('sits inside the safe area of a portrait phone, clear of the status bar and the island', () => {
-    const exit = exitArea(PHONE_INSETS, true);
-    expect(exit).toEqual({
-      left: 59 + EXIT_GAP,
-      top: EXIT_GAP,
-      width: EXIT_WIDTH,
-      height: EXIT_HEIGHT,
+    const close = closeArea(PHONE_INSETS, true);
+    expect(close).toEqual({
+      left: 59 + CLOSE_GAP,
+      top: CLOSE_GAP,
+      width: CLOSE_SIZE,
+      height: CLOSE_SIZE,
     });
-    const onScreen = windowBox(PHONE, exit);
+    const onScreen = windowBox(PHONE, close);
     expect(onScreen.top).toBeGreaterThanOrEqual(PHONE_INSETS.top);
     expect(onScreen.right).toBeLessThanOrEqual(PHONE.width - PHONE_INSETS.right);
     expect(onScreen.left).toBeGreaterThanOrEqual(PHONE_INSETS.left);
     expect(onScreen.bottom).toBeLessThanOrEqual(PHONE.height - PHONE_INSETS.bottom);
   });
 
-  it('was under the status bar before W69: the old fixed spot at 16, 16 lands in the top inset', () => {
+  it('was under the status bar before: the old fixed spot at 16, 16 lands in the top inset', () => {
     const old = windowBox(PHONE, { left: 16, top: 16, width: 44, height: 44 });
     expect(old.top).toBeLessThan(PHONE_INSETS.top);
   });
 
-  it('shows on the light lesson pictures: white on its ink pill, where white alone vanished', () => {
+  it('shows on the light lesson pictures: white on its ink disc, where white alone vanished', () => {
     expect(contrastOver(colors.onInk, palette.paper)).toBeLessThan(1.1);
     const disc = composite(colors.controlOnVideo, palette.surface);
     const discOverWhite = `#${disc.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
     expect(contrastOver(colors.onInk, discOverWhite)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('shows on dark frames too: the white ring stands out where the ink disc alone melts in', () => {
+    // A non-text control needs 3:1 against what is around it (WCAG 1.4.11).
+    const hex = (c: readonly number[]) =>
+      `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+    for (const frame of [palette.inkDeep, '#000000', palette.ink]) {
+      const disc = hex(composite(colors.controlOnVideo, frame));
+      expect(contrastOver(disc, frame)).toBeLessThan(1.5);
+      expect(contrastOver(colors.onInk, frame)).toBeGreaterThanOrEqual(3);
+    }
+    // Over light frames the disc itself is the edge.
+    for (const frame of [palette.surface, palette.paper]) {
+      expect(
+        contrastOver(hex(composite(colors.controlOnVideo, frame)), frame),
+      ).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('follows the safe area of a landscape window, where the stage is not turned', () => {
     const insets = { top: 0, right: 59, bottom: 21, left: 59 };
-    expect(exitArea(insets, false)).toMatchObject({ left: 59 + EXIT_GAP, top: EXIT_GAP });
-    const onScreen = windowBox({ width: 852, height: 393 }, exitArea(insets, false));
+    expect(closeArea(insets, false)).toMatchObject({ left: 59 + CLOSE_GAP, top: CLOSE_GAP });
+    const onScreen = windowBox({ width: 852, height: 393 }, closeArea(insets, false));
     expect(onScreen.left).toBeGreaterThanOrEqual(insets.left);
   });
 });
@@ -125,7 +106,7 @@ function Lesson() {
       </Pressable>
       <FullScreenVideo
         visible={full}
-        player={fake as unknown as VideoPlayer}
+        player={player}
         watermark="omar.k"
         onClose={() => setFull(false)}
       />
@@ -146,19 +127,11 @@ function backToInline() {
 }
 
 describe('leaving full screen', () => {
-  it('returns to the inline view with the worded exit control', async () => {
+  it('returns to the inline view with the close button', async () => {
     await openFullScreen();
-    const exit = screen.getByTestId('full-screen-close');
-    expect(exit.props.hitSlop).toBe(EXIT_HIT_SLOP);
-    expect(exit.props.accessibilityLabel).toBe('Exit full screen');
-    expect(screen.getByText('Exit full screen')).toBeTruthy();
-    await fireEvent.press(exit);
-    backToInline();
-  });
-
-  it('returns by itself when the video reaches its end', async () => {
-    await openFullScreen();
-    await act(async () => fake.emit('playToEnd'));
+    const close = screen.getByTestId('full-screen-close');
+    expect(close.props.hitSlop).toBe(CLOSE_HIT_SLOP);
+    await fireEvent.press(close);
     backToInline();
   });
 
@@ -174,98 +147,18 @@ describe('leaving full screen', () => {
     backToInline();
   });
 
-  it('can be opened and closed again and again, and leaves no listener behind', async () => {
+  it('can be opened and closed again and again', async () => {
     await openFullScreen();
     for (let i = 0; i < 3; i += 1) {
       await fireEvent.press(screen.getByTestId('full-screen-close'));
       backToInline();
-      expect(fake.listening('playToEnd')).toBe(0);
       await fireEvent.press(screen.getByText('open'));
       expect(screen.getByTestId('full-screen-stage')).toBeTruthy();
     }
   });
 });
 
-describe('nothing native sits above our controls', () => {
-  it('turns the native controls off in full screen, so the native player takes no touches', async () => {
-    // Before W72 the full-screen video had the native controls on: the native player, not our
-    // code, owned every touch on the picture, and the only way out was one small button.
-    await openFullScreen();
-    expect(screen.getByTestId('full-screen-video').props.nativeControls).toBe(false);
-  });
-
-  it('puts a tap layer over the whole picture and the exit control above everything', async () => {
-    await openFullScreen();
-    const stage = screen.getByTestId('full-screen-stage');
-    const children = stage.children.filter((c) => typeof c !== 'string');
-    expect(children[0]).toBe(screen.getByTestId('full-screen-video'));
-    expect(children[children.length - 1]).toBe(screen.getByTestId('full-screen-close'));
-    const tap = StyleSheet.flatten(screen.getByTestId('full-screen-tap').props.style);
-    expect(tap).toMatchObject({ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 });
-    expect(screen.getByTestId('video-watermark-layer', hidden).props.pointerEvents).toBe('none');
-    expect(screen.getByTestId('video-watermark', hidden)).toBeTruthy();
-  });
-});
-
-describe('the full-screen controls', () => {
-  beforeEach(() => jest.useFakeTimers());
-  // Unmount while the timers are still fake, then go back to real ones.
-  afterEach(async () => {
-    await cleanup();
-    jest.useRealTimers();
-  });
-
-  it('show at first, hide while playing, and come back with a tap anywhere on the video', async () => {
-    await openFullScreen();
-    expect(screen.getByTestId('full-screen-controls')).toBeTruthy();
-    await act(async () => fake.play());
-    await act(async () => jest.advanceTimersByTime(CONTROLS_HIDE_MS));
-    expect(screen.queryByTestId('full-screen-controls')).toBeNull();
-    expect(screen.getByTestId('full-screen-close')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('full-screen-tap'));
-    expect(screen.getByTestId('full-screen-controls')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('full-screen-tap'));
-    expect(screen.queryByTestId('full-screen-controls')).toBeNull();
-  });
-
-  it('stay while paused', async () => {
-    await openFullScreen();
-    await act(async () => jest.advanceTimersByTime(CONTROLS_HIDE_MS * 3));
-    expect(screen.getByTestId('full-screen-controls')).toBeTruthy();
-  });
-
-  it('play, pause and skip ten seconds', async () => {
-    await openFullScreen();
-    await fireEvent.press(screen.getByTestId('full-screen-play'));
-    expect(fake.playing).toBe(true);
-    expect(screen.getByLabelText('Pause video')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('full-screen-play'));
-    expect(fake.playing).toBe(false);
-    await fireEvent.press(screen.getByTestId('full-screen-forward'));
-    expect(fake.currentTime).toBe(40);
-    await fireEvent.press(screen.getByTestId('full-screen-back'));
-    await fireEvent.press(screen.getByTestId('full-screen-back'));
-    expect(fake.currentTime).toBe(20);
-    expect(screen.getByText('0:20 / 10:00')).toBeTruthy();
-  });
-
-  it('keep a skip inside the video', () => {
-    expect(skipTo(4, -10, 600)).toBe(0);
-    expect(skipTo(595, 10, 600)).toBe(600);
-    expect(skipTo(5, 10, 0)).toBe(15);
-  });
-});
-
 describe('the stage', () => {
-  const still: FullScreenPlayer = {
-    playing: false,
-    time: 0,
-    duration: 600,
-    shown: false,
-    toggle: () => undefined,
-    playPause: () => undefined,
-    skip: () => undefined,
-  };
   function stage(window: Size) {
     return (
       <FullScreenStage
@@ -274,20 +167,32 @@ describe('the stage', () => {
         watermark="omar.k"
         video={null}
         onClose={() => undefined}
-        state={still}
         moving={false}
       />
     );
   }
 
-  it('moves the exit control when the window turns', async () => {
+  it('draws the close button last, on an ink disc, with nothing above it that takes touches', async () => {
+    await render(stage(PHONE));
+    const stageView = screen.getByTestId('full-screen-stage');
+    const children = stageView.children.filter((c) => typeof c !== 'string');
+    const last = children[children.length - 1];
+    expect(screen.getByTestId('full-screen-close')).toBe(last);
+    const style = StyleSheet.flatten(screen.getByTestId('full-screen-close').props.style);
+    expect(style.backgroundColor).toBe(colors.controlOnVideo);
+    expect(style.borderColor).toBe(colors.onInk);
+    expect(style.borderWidth).toBe(CLOSE_RING);
+    expect(style.zIndex).toBeGreaterThan(0);
+    expect(screen.getByTestId('video-watermark-layer', hidden).props.pointerEvents).toBe('none');
+  });
+
+  it('moves the close button when the window turns, and the name keeps clear of it', async () => {
     const view = await render(stage(PHONE));
     const portrait = StyleSheet.flatten(screen.getByTestId('full-screen-close').props.style);
     await view.rerender(stage({ width: PHONE.height, height: PHONE.width }));
     const landscape = StyleSheet.flatten(screen.getByTestId('full-screen-close').props.style);
-    expect(portrait.left).toBe(PHONE_INSETS.top + EXIT_GAP);
-    expect(landscape.left).toBe(PHONE_INSETS.left + EXIT_GAP);
-    expect(landscape.backgroundColor).toBe(colors.controlOnVideo);
+    expect(portrait.left).toBe(PHONE_INSETS.top + CLOSE_GAP);
+    expect(landscape.left).toBe(PHONE_INSETS.left + CLOSE_GAP);
   });
 });
 

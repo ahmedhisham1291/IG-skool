@@ -1,20 +1,17 @@
 // Full screen of our own: the native one would cover the username. The app is portrait, so on a
-// portrait window the video is turned a quarter to fill the screen in landscape. The one video
-// view moves here from the lesson (the inline one is unmounted) and shows no native controls:
-// our controls (FullScreenControls) are the only thing above the picture that takes touches, so
-// the way out never depends on the native player. Ways out: the worded "Exit full screen" pill,
-// always shown inside the safe area; the end of the video; Android's back button; the screen
-// reader's escape gesture (docs/adr/0069).
+// portrait window the video is turned a quarter to fill the screen in landscape. The way out is
+// the close button: on an ink disc with a white ring so it shows over light and dark pictures, inside the safe
+// area (clear of the status bar and the sensor housing, which a turned stage would otherwise put
+// it under), above everything on the stage, with a generous touch area; Android's back button and the screen reader's escape gesture also close.
 import { StatusBar } from 'expo-status-bar';
 import { VideoView, type VideoPlayer } from 'expo-video';
+import { X } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { Modal, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Modal, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { strings } from '@/strings';
-import { colors } from '@/ui';
-import { useFullScreenPlayer, type FullScreenPlayer } from '../hooks/useFullScreenPlayer';
-import { exitArea, type Insets } from '../model/fullscreen';
-import { FullScreenControls } from './FullScreenControls';
+import { Icon, colors, radius } from '@/ui';
+import { CLOSE_HIT_SLOP, CLOSE_RING, closeArea, type Insets } from '../model/fullscreen';
 import { stageFor, type Size } from '../model/playback';
 import { Watermark } from './Watermark';
 
@@ -27,6 +24,8 @@ export interface FullScreenVideoProps {
 
 export function FullScreenVideo(props: FullScreenVideoProps) {
   const { visible, player, watermark, onClose } = props;
+  const window = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   return (
     <Modal
       visible={visible}
@@ -37,40 +36,30 @@ export function FullScreenVideo(props: FullScreenVideoProps) {
       testID="full-screen-modal"
     >
       <View style={styles.root}>
-        {visible ? <Playing player={player} watermark={watermark} onClose={onClose} /> : null}
+        {visible ? (
+          <>
+            <StatusBar hidden />
+            <FullScreenStage
+              window={window}
+              insets={insets}
+              watermark={watermark}
+              onClose={onClose}
+              video={
+                <VideoView
+                  player={player}
+                  style={styles.video}
+                  nativeControls
+                  contentFit="contain"
+                  fullscreenOptions={{ enable: false }}
+                  allowsPictureInPicture={false}
+                  accessibilityLabel={strings.learn.video.label}
+                />
+              }
+            />
+          </>
+        ) : null}
       </View>
     </Modal>
-  );
-}
-
-/** Mounted only while full screen is open, so its listeners and timers live no longer. */
-function Playing({ player, watermark, onClose }: Omit<FullScreenVideoProps, 'visible'>) {
-  const window = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const state = useFullScreenPlayer(player, onClose);
-  return (
-    <>
-      <StatusBar hidden />
-      <FullScreenStage
-        window={window}
-        insets={insets}
-        watermark={watermark}
-        onClose={onClose}
-        state={state}
-        video={
-          <VideoView
-            player={player}
-            style={styles.video}
-            nativeControls={false}
-            contentFit="contain"
-            fullscreenOptions={{ enable: false }}
-            allowsPictureInPicture={false}
-            accessibilityLabel={strings.learn.video.label}
-            testID="full-screen-video"
-          />
-        }
-      />
-    </>
   );
 }
 
@@ -80,16 +69,15 @@ export interface FullScreenStageProps {
   watermark: string;
   video: ReactNode;
   onClose: () => void;
-  state: FullScreenPlayer;
   /** The gallery keeps the name still. */
   moving?: boolean;
 }
 
-/** The turned stage: the video, the name over it, and our controls above both. */
+/** The turned stage: the video, the name over it, and the close button above both. */
 export function FullScreenStage(props: FullScreenStageProps) {
-  const { window, insets, watermark, video, onClose, state, moving } = props;
+  const { window, insets, watermark, video, onClose, moving } = props;
   const stage = stageFor(window.width, window.height);
-  const exit = exitArea(insets, stage.rotate !== '0deg');
+  const close = closeArea(insets, stage.rotate !== '0deg');
   return (
     <View
       style={[
@@ -106,8 +94,17 @@ export function FullScreenStage(props: FullScreenStageProps) {
       testID="full-screen-stage"
     >
       {video}
-      <Watermark text={watermark} avoid={[exit]} moving={moving} />
-      <FullScreenControls state={state} exit={exit} onExit={onClose} />
+      <Watermark text={watermark} avoid={[close]} moving={moving} />
+      <Pressable
+        onPress={onClose}
+        hitSlop={CLOSE_HIT_SLOP}
+        accessibilityRole="button"
+        accessibilityLabel={strings.learn.video.exitFullScreen}
+        style={({ pressed }) => [styles.close, close, pressed && styles.pressed]}
+        testID="full-screen-close"
+      >
+        <Icon icon={X} tone="onInk" />
+      </Pressable>
     </View>
   );
 }
@@ -116,4 +113,17 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.inkDeep },
   stage: { position: 'absolute' },
   video: { flex: 1 },
+  close: {
+    position: 'absolute',
+    zIndex: 1,
+    borderRadius: radius.round,
+    backgroundColor: colors.controlOnVideo,
+    // The ink disc shows over light frames; the white ring shows over dark ones, where the disc
+    // alone melts into the picture.
+    borderWidth: CLOSE_RING,
+    borderColor: colors.onInk,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pressed: { opacity: 0.6 },
 });
