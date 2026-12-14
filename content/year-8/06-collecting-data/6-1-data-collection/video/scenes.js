@@ -269,7 +269,7 @@ lessonVideo([
       card(s, name, x, 350, 330, 100, { size: 36 }).show(at);
       s.text(use, { x, y: 440, size: 30, color: 'muted' }).show(at + 0.3);
     });
-    card(s, '8 friends from one team, on a Saturday', 960, 570, 900, 90, {
+    card(s, '8 friends from one team, about Friday night', 960, 570, 900, 90, {
       size: 34,
       color: 'danger',
       fill: 'dangerSoft',

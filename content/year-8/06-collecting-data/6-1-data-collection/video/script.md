@@ -122,15 +122,15 @@ overlap, and the last box says six or more."
 "Tarek asks: do Year nine pupils sleep enough on school nights? First, choose a method. A
 questionnaire suits habits and opinions. Observation suits counting, like cars at a gate.
 Measuring suits heights and times. Then choose the people. Tarek plans to ask eight friends from
-his football team, on a Saturday. They are not a mix of Year nine pupils, and Saturday is not a
-school night. A better plan asks pupils from every Year nine class about a school night. Always
+his football team, on a Saturday, about the night before. They are not a mix of Year nine pupils,
+and a Friday night is not a school night. A better plan asks pupils from every Year nine class about a school night. Always
 ask: will these data answer my question?"
 
 **On screen:**
 1. 0.0 s: the heading "Choose a method and the people".
 2. "Tarek asks": "Do Year 9 pupils sleep enough on school nights?" at (960, 230), `skyDeep`.
 3. "A questionnaire suits", "Observation suits counting", "Measuring suits heights": three method cards at y = 350 with their uses under them.
-4. "Tarek plans to ask": the card "8 friends from one team, on a Saturday", `danger` on `dangerSoft`; "They are not a mix": the reasons under it.
+4. "Tarek plans to ask": the card "8 friends from one team, about Friday night", `danger` on `dangerSoft`; "They are not a mix": the reasons under it.
 5. "A better plan asks": the card "Pupils from every Year 9 class, about a school night", `success` on `successSoft`.
 6. "will these data answer": "Will these data answer my question?" at (960, 870), Jost 46.
 
