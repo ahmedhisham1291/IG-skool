@@ -25,6 +25,8 @@ check 'test, server current: deploys nothing, publishes' ok 'publish-run.server-
 check 'test, server behind, latest code: deploys, then publishes' ok 'supabase db push.*functions deploy content-publish mux-upload-url mux-webhook.*publish-run.opened' '' -- DRY_SERVER_STATE=latest
 check 'test, older code: deploys nothing, publishes' ok 'publish-run.server-skipped.*publish-run.opened' "$push" -- DRY_SERVER_STATE=superseded
 check 'production, server current: deploys nothing, publishes' ok 'publish-run.server-current.*publish-run.opened' "$push" -- PUBLISH_ENV=production DRY_SERVER_STATE=current
+check 'test, GitHub unreadable: a warning, deploys nothing, publishes' ok 'warning.*publish-run.opened' "$push|error" -- DRY_SERVER_STATE=unreadable
+check 'production, GitHub unreadable: refuses, says to start again' fails 'GitHub could not be read.*again' "$push|publish-run.opened|Production environment" -- PUBLISH_ENV=production DRY_SERVER_STATE=unreadable
 for state in latest superseded; do
   check "production, server behind ($state): refuses, says what to run" fails 'Production environment' "$push|publish-run.opened" -- PUBLISH_ENV=production DRY_SERVER_STATE=$state
 done

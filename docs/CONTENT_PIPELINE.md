@@ -17,11 +17,12 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the pub
 
 1. **Open.** `scripts/content/publish-run.sh open` first checks that the test server already runs
    the server code of this commit (docs/adr/0075): server code reaches it through "Deploy test
-   server", and the run waits up to 15 minutes for the deploy that the same merge started. Only
-   when the server is still behind after that and this commit is still `main`'s newest server code
-   (an empty project, a failed server deploy) does it apply the migrations and deploy
-   `content-publish`, `mux-upload-url` and `mux-webhook` itself; otherwise it deploys nothing, leaves
-   a notice and goes on. Then it makes a random key for this run and stores only its SHA-256 in
+   server", and while a run of it is queued or in progress (a merge that changed lessons and
+   server code) this run waits for it, up to 15 minutes. Only when the server is still behind and
+   runs nothing newer than this commit (an empty project, a failed server deploy) does it apply
+   the migrations and deploy `content-publish`, `mux-upload-url` and `mux-webhook` itself;
+   otherwise it deploys nothing, leaves a notice (a warning when GitHub could not be read) and
+   goes on. Then it makes a random key for this run and stores only its SHA-256 in
    `content_publish_tokens` (valid 150 minutes). Only this step sees `SUPABASE_ACCESS_TOKEN`.
 2. **Check.** The repository's own checks run first (`tooling/labs/labs.mjs --check`,
    `tooling/diagrams/diagrams.mjs --check`; more can be listed in
@@ -228,8 +229,9 @@ cache. Differences:
   a project that the "Production environment" workflow has marked as production.
 - It deploys no server code. It refuses, before changing anything, when the production server does
   not yet run the server code of the commit being published (the newest successful "Production
-  environment" run is older than a server change on `main`): run **"Production environment"**
+  environment" run lacks a server change of that commit): run **"Production environment"**
   (branch `main`, confirm `production`), wait until it is green, then run this workflow again.
+  When GitHub could not be read it refuses too, and says so: start the run again.
 - Merges never start it: run it after lessons change.
 
 The production Mux keys go into the GitHub environment `production` and reach the project through

@@ -24,8 +24,11 @@ check 'sets no secret and no auth setting' bash -c '! grep -qE -- "(POST|PATCH|P
 check 'writes no table, no Vault, no user' bash -c '! grep -qiE -- "vault|insert into|/auth/v1|/invite" <<<"$1"' _ "$out"
 check 'checks the production mark' grep -qE -- 'POST [^ ]*/database/query' <<<"$out"
 # A re-run of an old run, or a run of a commit main has moved past in server code, changes nothing.
-latest=$(line_of 'dry-run: server-check latest' || true)
-check 'checks that this is the latest server code before the migrations' test -n "$latest" -a "${latest:-99999}" -lt "${push:-0}"
+latest=$(line_of 'dry-run: server-check deployable test' || true)
+check 'checks the deployed server code before the migrations' test -n "$latest" -a "${latest:-99999}" -lt "${push:-0}"
 older=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 DRY_SERVER_STATE=superseded bash scripts/test-env/deploy.sh 2>&1) && code=0 || code=$?
-check 'refuses older server code, changing nothing' bash -c '[ "$1" != 0 ] && grep -q "newer server code" <<<"$2" && ! grep -q "db push" <<<"$2"' _ "$code" "$older"
+check 'refuses when the server runs newer server code, changing nothing' bash -c '[ "$1" != 0 ] && grep -q "already runs newer server code" <<<"$2" && ! grep -q "db push" <<<"$2"' _ "$code" "$older"
+# GitHub unreadable: a warning, and the deploy goes on (test only; production refuses).
+unread=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 DRY_SERVER_STATE=unreadable bash scripts/test-env/deploy.sh 2>&1) && code=0 || code=$?
+check 'deploys with a warning when GitHub cannot be read' bash -c '[ "$1" = 0 ] && grep -q "warning" <<<"$2" && grep -q "db push" <<<"$2"' _ "$code" "$unread"
 [ "$failures" = 0 ] || { echo "$failures check(s) failed"; exit 1; }

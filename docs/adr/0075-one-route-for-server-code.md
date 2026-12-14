@@ -32,40 +32,60 @@ may go out. The night review of 14 December found four ways the record and the s
 
 ## Decision
 
-- **Deploys refuse older server code.** `scripts/test-env/deploy.sh` and
-  `scripts/prod-env/configure.sh` ask `server-check.mjs latest` before they change anything: when
-  `main` changed server files (`supabase/functions/`, `supabase/migrations/`,
-  `packages/shared/src/`) after the run's commit, the run fails, changes nothing and says to start
-  a new run from `main`. So a re-run of an old run cannot put old code back, and the newest
-  recorded deploy stays what the server runs. A run started from `main` by hand is always the head
-  and passes; a run that waited while only lessons or docs merged still passes. There is no
-  "force": going back is a revert merged to `main`. "Test environment" (by hand, any branch) is
-  left as it was.
-- **Only real deploys count.** The check takes, per workflow, the newest successful run on `main`
-  whose deploy step (named in `DEPLOY_STEPS`, a test keeps the names equal to the workflows)
-  succeeded, read from the run's jobs; a run whose gate skipped the step is passed over.
+- **What "server code" means, without file lists.** For a commit, its server code is, per server
+  path (`supabase/functions`, `supabase/migrations`, `packages/shared/src`), the newest commit in
+  its history that touched that path (`GET /commits?sha=<commit>&path=<path>&per_page=1`). A
+  server holds it when each of those commits is in the deployed commit's history (the compare
+  endpoint's `status`: `ahead` or `identical`). GitHub cuts the compare file list at 300 files,
+  and lesson merges change about 20 files each, so the earlier rule (read the changed files) took
+  about 14 lesson merges in a row for a server change; ancestry never reads a file list. A commit
+  that touched only a test file under those paths counts as server code: on the safe side.
+- **Only real deploys count.** Per workflow, the newest successful run on `main` whose deploy step
+  (named in `DEPLOY_STEPS`; a test keeps the names equal to the workflows) succeeded, read from
+  the run's jobs; a run whose gate skipped the step is passed over.
+- **A read error is never "behind".** Any failed GitHub call ends the check with exit 2 ("GitHub
+  could not be read"), distinct from exit 1 ("behind" or "refused"), and every caller says so.
+- **The wait waits only for a deploy that is coming.** On test the check waits (up to 15 minutes,
+  every 30 seconds) only while a "Deploy test server" run on `main` is queued or in progress;
+  otherwise it answers at once. This also fixes "App update" on test.
+- **Deploys never put older server code back.** `scripts/test-env/deploy.sh` and
+  `scripts/prod-env/configure.sh` ask `server-check.mjs deployable` before they change anything,
+  and refuse (red, nothing changed, "start a new run from main") only when the server's last real
+  deploy already holds server code that the run's commit lacks: a re-run of an old run. A run
+  whose commit is older than `main`'s head but newer than what is deployed (a merge that lands
+  while the run starts, or while the owner's production run waits for approval) deploys as before;
+  the newer run follows. There is no "force": going back is a revert merged to `main`.
+  "Test environment" (by hand, any branch) is left as it was.
+  - GitHub unreadable on **test**: a `::warning`, and the deploy goes on: the automatic deploy after
+    a merge matters more than the rare re-run case, and the next merge's deploy corrects it.
+  - GitHub unreadable on **production**: refused, "GitHub could not be read, start the run again".
+    The run is by hand, so someone is there to start it again, nothing has changed yet, and
+    production is where putting old code back would reach families.
 - **Publish runs check before they deploy.** `publish-run.sh open` first asks whether the
-  project's server already runs this commit's server code.
+  project's server holds this commit's server code.
   - Production: when it does not, the run stops before anything is changed and says to run
-    "Production environment" first. When it does, nothing is deployed: the server already has it.
-  - Test: it waits up to 15 minutes for "Deploy test server" (the deploy of a combined merge, so
-    the two `db push` no longer overlap). When the server is current, nothing is deployed. When it
-    is not, the run applies the migrations and deploys its three functions only if its commit is
-    still `main`'s newest server code (the first run on an empty project, or a failed server
-    deploy); otherwise, or when GitHub cannot be read, it deploys nothing, leaves a notice and
-    publishes.
+    "Production environment" first; when GitHub cannot be read, it stops and says to start the run
+    again. When it does, nothing is deployed: the server already has it.
+  - Test: when the server holds it, nothing is deployed. When a server deploy is running, it waits
+    for it (so a combined merge no longer runs two `db push` at once). When the server is still
+    behind, the run applies the migrations and deploys its three functions only when the server
+    runs nothing newer than this commit (the first run on an empty project, or a failed server
+    deploy); otherwise it deploys nothing, leaves a notice and publishes. When GitHub cannot be
+    read, it deploys nothing, leaves a `::warning` and publishes (the run ends green).
 - The two publish workflows get `actions: read` to read the deploy runs.
 
 ## Consequences
 
-- A content-only merge no longer touches the server at all. A combined merge publishes after the
-  server deploy, a few minutes later than before. A publish run queued for an hour behind newer
-  server merges finds the server current (it is ahead of the run's commit) and deploys nothing.
-- The first publish on an empty test project, with no deploy on record, waits 15 minutes before it
-  deploys its three functions; run "Test environment" first instead (docs/TEST_ENVIRONMENT.md).
-- A failing "Deploy test server" makes every publish run wait 15 minutes, then do what it did
-  before 0075.
-- A deploy run now needs GitHub's API: when it cannot be read, the run fails and changes nothing.
+- One check makes: one runs list per deploy workflow, one jobs answer per run looked at (usually
+  one), three commits-by-path, and up to three compares per deployed commit: 7 to 13 calls on
+  test, 5 to 8 on production, plus one runs list per 30-second wait.
+- A content-only merge no longer touches the server at all, however many lesson merges came since
+  the last server merge. A combined merge publishes after the server deploy, a few minutes later
+  than before. A publish run queued for an hour behind newer server merges finds the server ahead
+  of its commit and deploys nothing.
+- A failing "Deploy test server" makes the next publish run deploy its three functions itself, at
+  once, as before 0075.
+- A deploy run now reads GitHub's API: on test a read error is a warning, on production a refusal.
 - The production panel still follows `main` through Vercel before its server. That is written
   down for the owner (docs/PRODUCTION_ENVIRONMENT.md, "Run it again"); whether to gate it is the
   owner's decision, not this record's.

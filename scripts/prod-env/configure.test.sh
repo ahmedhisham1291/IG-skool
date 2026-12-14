@@ -47,12 +47,13 @@ check 'service keys passed on, Sentry marked production' ok '"SENTRY_ENVIRONMENT
 check 'the local mock code removed' ok 'removed WHATSAPP_MOCK_CODE' -- "${all[@]}"
 check 'missing services reported' ok 'Video \(the five MUX_\*\)' -- "${all[@]}"
 # A re-run of an old run, or a run of a commit main has moved past in server code, changes nothing.
-check 'checks that this is the latest server code' ok 'dry-run: server-check latest' -- "${all[@]}"
-check 'refuses older server code' fails 'newer server code.*Production environment' -- "${all[@]}" DRY_SERVER_STATE=superseded
+check 'checks the deployed server code' ok 'dry-run: server-check deployable production' -- "${all[@]}"
+check 'refuses when the server runs newer server code' fails 'already runs newer server code.*Production environment' -- "${all[@]}" DRY_SERVER_STATE=superseded
+check 'refuses when GitHub cannot be read' fails 'GitHub could not be read.*Start the run again' -- "${all[@]}" DRY_SERVER_STATE=unreadable
 check 'without Resend, email sign-up reported off' ok 'parents cannot confirm an email sign-up' -- CONFIRM=production "$panel"
 
 out=$(env -u GITHUB_ACTIONS DRY_RUN=1 "${all[@]}" bash "$script" 2>&1)
-if grep -zqE 'dry-run: server-check latest.*dry-run: supabase db push' <<<"$out"; then
+if grep -zqE 'dry-run: server-check deployable production.*dry-run: supabase db push' <<<"$out"; then
   echo "ok - checks the server code before the migrations"
 else
   echo "not ok - checks the server code before the migrations"

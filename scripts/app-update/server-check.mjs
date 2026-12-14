@@ -1,26 +1,25 @@
-// Release order (docs/APP_UPDATES.md, "Release order"): an app update or build goes out only when
-// the target server already runs every server change of the commit being sent. The server's
-// commit is the head of the latest successful run on main of the workflow that deploys it
-// ("Deploy test server" or "Test environment" for test, "Production environment" for
-// production) whose deploy step really ran (docs/adr/0075); GitHub's compare API says which
-// server files changed after it.
-// Usage: node server-check.mjs test|production|latest   (GH_TOKEN, GITHUB_REPOSITORY, HEAD_SHA)
-//   test|production  is that server current for HEAD_SHA? Test waits up to WAIT_S seconds
-//                    (default 900) for the deploy that a merge starts by itself.
-//   latest           is HEAD_SHA still main's newest server code? The deploy scripts and the
-//                    publish runs ask this before they put server code on a project (adr 0075).
-// Exit 0: yes; exit 1: no (one line says what to run; REPORT=quiet prints plain lines only);
-// exit 2: GitHub could not be read.
+// Release order (docs/APP_UPDATES.md, "Release order"; docs/adr/0068, 0075): server code goes on a
+// project before an app or a lesson run that may need it, and never older over newer.
+// What a server runs: the head of the newest successful run on main of a workflow that deploys
+// it ("Deploy test server" or "Test environment" for test, "Production environment" for
+// production) whose deploy step really ran. A commit's "server code" is, per server path, the
+// newest commit that touched it (the commits endpoint); a server holds it when that commit is in
+// the deployed commit's history (the compare endpoint's status, never its file list, which
+// GitHub cuts at 300 files).
+// Usage (GH_TOKEN, GITHUB_REPOSITORY, HEAD_SHA):
+//   node server-check.mjs test|production         does that server hold HEAD_SHA's server code?
+//     Test waits up to WAIT_S seconds (default 900), but only while a "Deploy test server" run
+//     on main is queued or in progress; otherwise it answers at once.
+//   node server-check.mjs deployable test|production   may HEAD_SHA's server code go on it, that
+//     is: does the server not already hold server code newer than HEAD_SHA's?
+// Exit 0: yes; 1: no (one line says what to run; REPORT=quiet prints plain lines only);
+// 2: GitHub could not be read (never reported as "behind").
+// GitHub calls per check: one runs list per deploy workflow, one jobs answer per run looked at
+// (usually one), three commits-by-path, and up to three compares per deployed commit; so test
+// 7 to 13, production 5 to 8, plus one runs list per 30-second wait.
 
-/** Files whose change the server must carry before an app that may depend on it. */
-export function isServerFile(path) {
-  if (path.endsWith('.test.ts')) return false;
-  return (
-    path.startsWith('supabase/functions/') ||
-    path.startsWith('supabase/migrations/') ||
-    path.startsWith('packages/shared/src/')
-  );
-}
+/** Paths whose change the server must carry before an app or a lesson that may depend on it. */
+export const SERVER_PATHS = ['supabase/functions', 'supabase/migrations', 'packages/shared/src'];
 
 export const DEPLOYERS = {
   test: ['deploy-test-server.yml', 'test-environment.yml'],
@@ -35,6 +34,8 @@ export const DEPLOY_STEPS = {
   'production-environment.yml': 'Deploy to the production project',
 };
 
+const PENDING = new Set(['queued', 'in_progress', 'waiting', 'pending', 'requested']);
+
 /** A run's jobs (GET /actions/runs/{id}/jobs, latest attempt) to: did its deploy step succeed. */
 export function deployedBy(jobs, stepName) {
   return (jobs.jobs ?? []).some((job) =>
@@ -42,22 +43,143 @@ export function deployedBy(jobs, stepName) {
   );
 }
 
-/** GitHub's compare answer (deployed...head) to a verdict. A list cut at 300 files counts as behind. */
-export function verdict(compare) {
-  if (compare.status === 'identical' || compare.status === 'behind')
-    return { current: true, files: [] };
-  const files = (compare.files ?? []).map((f) => f.filename).filter(isServerFile);
-  const truncated = (compare.files ?? []).length >= 300;
-  if (files.length === 0 && !truncated) return { current: true, files: [] };
-  return {
-    current: false,
-    files: truncated && files.length === 0 ? ['(more than 300 files changed)'] : files,
-  };
+/** A runs list to: is one of them queued or in progress. */
+export function isPending(runs) {
+  return (runs.workflow_runs ?? []).some((run) => PENDING.has(run.status));
 }
 
-/** GitHub's compare answer (commit...main) to: no server file changed on main after the commit. */
-export function latestVerdict(compare) {
-  return verdict(compare);
+/** The commits the target's deploy workflows last put on the server: per workflow, the newest
+ * successful run on main whose deploy step ran (a green run without the access token did not). */
+async function deployedCommits(gh, target) {
+  const shas = [];
+  for (const file of DEPLOYERS[target]) {
+    const runs = await gh(`/actions/workflows/${file}/runs?branch=main&status=success&per_page=10`);
+    for (const run of runs.workflow_runs ?? []) {
+      if (deployedBy(await gh(`/actions/runs/${run.id}/jobs`), DEPLOY_STEPS[file])) {
+        shas.push(run.head_sha);
+        break;
+      }
+    }
+  }
+  return shas;
+}
+
+/** Per server path, the newest commit in sha's history that touched it. */
+async function serverCommits(gh, sha) {
+  const found = new Set();
+  for (const path of SERVER_PATHS) {
+    const list = await gh(`/commits?sha=${sha}&path=${path}&per_page=1`);
+    if (list[0]?.sha) found.add(list[0].sha);
+  }
+  return [...found];
+}
+
+/** The server commits of `of` that are not in the history of `at`. */
+async function missingIn(gh, at, commits) {
+  const missing = [];
+  for (const c of commits) {
+    if (c === at) continue;
+    const { status } = await gh(`/compare/${c}...${at}`);
+    if (status !== 'ahead' && status !== 'identical') missing.push(c);
+  }
+  return missing;
+}
+
+/** Does any deployed commit hold every server commit of head. */
+async function check(gh, target, head) {
+  const deployed = await deployedCommits(gh, target);
+  if (deployed.length === 0) return { current: false, sha: null, missing: [] };
+  const needed = await serverCommits(gh, head);
+  let behind = null;
+  for (const sha of deployed) {
+    const missing = await missingIn(gh, sha, needed);
+    if (missing.length === 0) return { current: true, sha };
+    behind ??= { current: false, sha, missing };
+  }
+  return behind;
+}
+
+/** Refused when a deployed commit holds server code that head lacks (it would go back). */
+async function deployable(gh, target, head) {
+  for (const sha of await deployedCommits(gh, target)) {
+    const missing = await missingIn(gh, head, await serverCommits(gh, sha));
+    if (missing.length > 0) return { ok: false, sha, missing };
+  }
+  return { ok: true };
+}
+
+const short = (sha) => sha.slice(0, 7);
+
+async function reportDeployable(io, target, head) {
+  const result = await deployable(io.gh, target, head);
+  if (result.ok) {
+    io.log(`server-check.deployable ${short(head)}: the ${target} server runs nothing newer`);
+    return 0;
+  }
+  io.log(
+    `server-check.older ${short(head)}: the ${target} server already runs newer server code (commit ${short(result.sha)}; ${result.missing.map(short).join(', ')})`,
+  );
+  return 1;
+}
+
+/** The command line, with GitHub, the log and the clock given (the tests give recorded ones). */
+export async function main(args, env, io) {
+  const head = env.HEAD_SHA;
+  const [mode, target] = args[0] === 'deployable' ? ['deployable', args[1]] : ['check', args[0]];
+  if (!DEPLOYERS[target] || !head) {
+    io.log('Use: HEAD_SHA=<sha> node server-check.mjs [deployable] test|production');
+    return 2;
+  }
+  try {
+    if (mode === 'deployable') return await reportDeployable(io, target, head);
+    const deadline = io.now() + Number(env.WAIT_S ?? (target === 'test' ? 900 : 0)) * 1000;
+    for (;;) {
+      const result = await check(io.gh, target, head);
+      if (result.current) {
+        io.log(`server-check.current ${target} deployed ${result.sha}`);
+        return 0;
+      }
+      const wait =
+        target === 'test' &&
+        io.now() < deadline &&
+        isPending(
+          await io.gh('/actions/workflows/deploy-test-server.yml/runs?branch=main&per_page=5'),
+        );
+      if (!wait) return behind(io, env, target, result);
+      io.log(
+        `server-check.waiting ${target}: a server deploy is running; checking again in 30 seconds`,
+      );
+      await io.sleep(30_000);
+    }
+  } catch (error) {
+    const why = error instanceof Error ? error.message : 'unknown';
+    if (env.REPORT === 'quiet') io.log(`server-check.unreadable ${why}`);
+    else
+      io.log(
+        `::error title=Server check::Could not read the deploy runs from GitHub (${why}). Run the workflow again.`,
+      );
+    return 2;
+  }
+}
+
+function behind(io, env, target, result) {
+  const where = result.sha
+    ? `runs commit ${short(result.sha)}`
+    : 'has no successful deploy on record';
+  if (env.REPORT === 'quiet') {
+    io.log(`server-check.behind ${target}: the server ${where}`);
+  } else {
+    const how =
+      target === 'test'
+        ? 'Run Actions, "Deploy test server" (branch main), then this workflow again.'
+        : 'Run Actions, "Production environment" (branch main), then this workflow again.';
+    io.log(
+      `::error title=Server check::The ${target} server ${where}, older than server code this app may need. Nothing was sent. ${how}`,
+    );
+  }
+  if (result.missing.length > 0)
+    io.log(`- server commits it lacks: ${result.missing.map(short).join(', ')}`);
+  return 1;
 }
 
 async function gh(path) {
@@ -70,92 +192,12 @@ async function gh(path) {
   return res.json();
 }
 
-/** The commits the target's deploy workflows last put on the server: per workflow, the newest
- * successful run on main whose deploy step ran (a green run without the access token did not). */
-async function deployedCommits(target) {
-  const shas = [];
-  for (const file of DEPLOYERS[target]) {
-    const runs = await gh(
-      `/actions/workflows/${file}/runs?branch=main&status=success&per_page=10`,
-    ).catch(() => null);
-    for (const run of runs?.workflow_runs ?? []) {
-      if (deployedBy(await gh(`/actions/runs/${run.id}/jobs`), DEPLOY_STEPS[file])) {
-        shas.push(run.head_sha);
-        break;
-      }
-    }
-  }
-  return shas;
-}
-
-/** Current when any deployed commit already holds every server change up to head. */
-async function check(target, head) {
-  let behind = null;
-  for (const sha of await deployedCommits(target)) {
-    const result = verdict(await gh(`/compare/${sha}...${head}`));
-    if (result.current) return { current: true, sha };
-    behind = { current: false, sha, files: result.files };
-  }
-  return behind ?? { current: false, sha: null, files: [] };
-}
-
-/** Exit 0 when HEAD_SHA is main's newest server code, 1 when main changed server files after it. */
-async function latest(head) {
-  const result = latestVerdict(await gh(`/compare/${head}...main`));
-  if (result.current) {
-    console.log(`server-check.latest ${head.slice(0, 7)} holds main's newest server code`);
-    return;
-  }
-  console.log(`server-check.older ${head.slice(0, 7)}: main has newer server code`);
-  for (const f of result.files.slice(0, 20)) console.log(`- ${f}`);
-  process.exit(1);
-}
-
-async function main() {
-  const target = process.argv[2];
-  const head = process.env.HEAD_SHA;
-  if (target === 'latest' && head) return latest(head);
-  if (!DEPLOYERS[target] || !head) {
-    console.error('Use: HEAD_SHA=<sha> node server-check.mjs test|production|latest');
-    process.exit(2);
-  }
-  const deadline = Date.now() + Number(process.env.WAIT_S ?? (target === 'test' ? 900 : 0)) * 1000;
-  for (;;) {
-    const result = await check(target, head);
-    if (result.current) {
-      console.log(`server-check.current ${target} deployed ${result.sha}`);
-      return;
-    }
-    if (Date.now() >= deadline) {
-      const how =
-        target === 'test'
-          ? 'Run Actions, "Deploy test server" (branch main), then this workflow again.'
-          : 'Run Actions, "Production environment" (branch main), then this workflow again.';
-      const where = result.sha
-        ? `runs commit ${result.sha.slice(0, 7)}`
-        : 'has no successful deploy on record';
-      if (process.env.REPORT === 'quiet') {
-        console.log(`server-check.behind ${target}: the server ${where}`);
-        process.exit(1);
-      }
-      console.log(
-        `::error title=Server check::The ${target} server ${where}, older than server code this app may need. Nothing was sent. ${how}`,
-      );
-      for (const f of result.files.slice(0, 20)) console.log(`- ${f}`);
-      process.exit(1);
-    }
-    console.log(
-      `server-check.waiting ${target}: the server is behind; checking again in 30 seconds`,
-    );
-    await new Promise((r) => setTimeout(r, 30_000));
-  }
-}
-
 if (process.argv[1] === import.meta.filename) {
-  main().catch((error) => {
-    console.log(
-      `::error title=Server check::Could not read the deploy runs from GitHub (${error instanceof Error ? error.message : 'unknown'}). Run the workflow again.`,
-    );
-    process.exit(2);
-  });
+  const io = {
+    gh,
+    log: (line) => console.log(line),
+    sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    now: () => Date.now(),
+  };
+  process.exit(await main(process.argv.slice(2), process.env, io));
 }

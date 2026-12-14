@@ -53,7 +53,7 @@ jobs:
         with:
           version: 3.5.0
       # scripts/app-update/server-check.mjs counts a run as a deploy only when this step, by this
-      # name, succeeded. The script refuses a commit older than main's server code (adr 0075).
+      # name, succeeded. The script refuses to put older server code back (adr 0075).
       - name: Deploy to the production project
         env:
           GH_TOKEN: ${{ github.token }}

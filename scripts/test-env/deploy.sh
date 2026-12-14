@@ -6,7 +6,7 @@
 #
 # Needs: SUPABASE_ACCESS_TOKEN, the supabase CLI, node, jq, curl. Optional: PROJECT_REF (default:
 # the project named ig-skool-test), SUPABASE_DB_PASSWORD, DEPLOY_COMMIT (the commit, for the
-# summary and the check that it is main's newest server code). DRY_RUN=1 prints every call instead of making it and needs no token (CI runs it).
+# summary and the check that the server runs nothing newer). DRY_RUN=1 prints every call instead of making it and needs no token (CI runs it).
 set -Eeuo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -28,8 +28,8 @@ if [ "$PROJECT_TRUE_NAME" = ig-skool-production ] || [ "$(environment_mark)" = p
   fail 'This project is the production project. This workflow never changes it: point SUPABASE_TEST_PROJECT_REF at the test project, or delete that variable.'
 fi
 
-# Only main's newest server code, never an older commit's over it (docs/adr/0075).
-WORKFLOW='Deploy test server'
+# Never older server code over newer (docs/adr/0075).
+SERVER_TARGET=test WORKFLOW='Deploy test server'
 refuse_older_server_code
 # Migrations, then every function (the same two steps as "Test environment").
 push_schema

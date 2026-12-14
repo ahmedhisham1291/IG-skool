@@ -228,17 +228,14 @@ it refuses while the production server is behind the lessons' commit and says to
 environment" first.
 
 Always start a **new** run (Run workflow, branch `main`), never "Re-run" an old one: a re-run uses
-the old run's commit, and the script refuses it when `main` has newer server code (docs/adr/0075).
+the old run's commit, and the script refuses it when the server already runs newer server code
+(docs/adr/0075).
 
 **The web panel goes first by itself.** Vercel deploys the production panel
 (https://ig-skool.vercel.app) on every merge to `main` (`apps/web/vercel.json`), but the production
 server moves only when you run "Production environment". So after a merge that changes `supabase/`
 or `packages/shared/`, the panel already runs the new code while the server does not, and the
 panel pages that need the new database functions or tables fail (saving a quiz, for example) until
-you run it. This happened on the test site on 14 December (#85, #86, #87). What to do:
-
-- after such a merge, run "Production environment" (branch `main`) as soon as you can; the panel
-  pages work again when it is green;
-- while you cannot, in Vercel, the `ig-skool` project, Deployments, open the deployment from
-  before the merge and choose "Promote to Production" (or "Instant Rollback"); after the server run,
-  promote the newest deployment again.
+you run it. This happened on the test site on 14 December (#85, #86, #87). What to do: after such
+a merge, run "Production environment" (branch `main`) right away; the panel pages work again when
+it is green.
