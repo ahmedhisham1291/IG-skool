@@ -4,8 +4,7 @@
 // httpOnly and no token ever reaches the browser. Every input is parsed again here; the
 // browser's checks are only for comfort.
 
-import { ROUTES, destinationAfterSignIn, isStaffRole, safeNextPath, withNext } from '@/lib/access';
-import type { ServerSupabase } from '@/lib/supabase/server';
+import { ROUTES, destinationAfterSignIn, safeNextPath, withNext } from '@/lib/access';
 import { checkPassword } from '@ig-skool/shared';
 import { redirect } from 'next/navigation';
 
@@ -30,6 +29,7 @@ import {
 } from '../model/schemas';
 import { withNotice } from '../model/notices';
 import { authClient } from './server-client';
+import { staffRole } from './staff-role';
 import {
   appStart,
   confirmMethod,
@@ -40,16 +40,6 @@ import {
 } from './steps';
 
 const client = authClient;
-
-async function staffRole(supabase: ServerSupabase, userId: string) {
-  const { data } = await supabase
-    .from('profiles')
-    .select('role, deactivated_at')
-    .eq('id', userId)
-    .maybeSingle();
-  if (!data || data.deactivated_at || !isStaffRole(data.role)) return null;
-  return data.role;
-}
 
 /** Step one: email and password. Sends the user on to the code, or to enrol a second step. */
 export async function signIn(input: SignInInput): Promise<AuthResult> {

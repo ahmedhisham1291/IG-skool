@@ -1,3 +1,4 @@
+import { ROUTES } from '@/lib/access';
 import { strings } from '@/strings';
 import { Notice, type NoticeTone } from '@/ui/notice';
 import { AuthFrame, AuthHeading } from '../components/auth-frame';
@@ -51,6 +52,7 @@ function SignInScreen({
         next={next}
         siteKey={turnstileSiteKey ?? null}
         initialFailure={initialFailure}
+        forgotHref={ROUTES.resetPassword}
       />
     </AuthFrame>
   );

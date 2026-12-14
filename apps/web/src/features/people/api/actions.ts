@@ -12,8 +12,10 @@ import { failureOf, fromDbError, ok, type ActionResult } from '@/lib/results';
 import { callFunction } from '@/lib/supabase/functions';
 import { PEOPLE_PATH } from '../model/filters';
 import {
+  inviteTeacherSchema,
   personIdSchema,
   setDeactivatedSchema,
+  type InviteTeacherInput,
   type PersonIdInput,
   type SetDeactivatedInput,
 } from '../model/schemas';
@@ -35,6 +37,27 @@ export async function setDeactivated(input: SetDeactivatedInput): Promise<Action
     if (error) throw fromDbError('people: admin_set_deactivated', error);
     refresh();
     return ok(undefined);
+  } catch (error) {
+    return failureOf(error);
+  }
+}
+
+/** Invite a teacher by email (review E-5). invite-teacher makes the account and sends the link. */
+export async function inviteTeacher(
+  input: InviteTeacherInput,
+): Promise<ActionResult<{ userId: string }>> {
+  const parsed = inviteTeacherSchema.safeParse(input);
+  if (!parsed.success) return badRequest;
+  try {
+    const { supabase } = await staffClient(['admin']);
+    const answer = await callFunction(
+      supabase,
+      'invite-teacher',
+      { email: parsed.data.email, display_name: parsed.data.displayName },
+      inviteTeacherResponse,
+    );
+    refresh();
+    return ok({ userId: answer.user_id });
   } catch (error) {
     return failureOf(error);
   }

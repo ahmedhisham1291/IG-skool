@@ -16,13 +16,16 @@ import { strings } from '@/strings';
 
 const v = strings.auth.validation;
 
+const emailField = z
+  .string()
+  .trim()
+  .min(1, v.emailRequired)
+  .max(254, v.emailInvalid)
+  .pipe(z.email(v.emailInvalid))
+  .transform((e) => e.toLowerCase());
+
 export const signInSchema = z.strictObject({
-  email: z
-    .string()
-    .trim()
-    .min(1, v.emailRequired)
-    .pipe(z.email(v.emailInvalid))
-    .transform((e) => e.toLowerCase()),
+  email: emailField,
   password: z.string().min(1, v.passwordRequired).max(200, v.passwordLong),
   next: z.string().max(512).optional(),
   /** The Turnstile pass, while Turnstile is configured. Supabase Auth checks it. */
@@ -33,6 +36,14 @@ export type SignInInput = z.input<typeof signInSchema>;
 export const codeField = z.string().regex(/^\d{6}$/, v.codeLength);
 
 const captchaToken = z.string().min(1).max(2048).optional();
+
+/** "Forgot password?": the address the reset code goes to. */
+export const resetRequestSchema = z.strictObject({ email: emailField, captchaToken });
+export type ResetRequestInput = z.input<typeof resetRequestSchema>;
+
+/** The reset code from the email, with the address it was sent to. */
+export const resetCodeSchema = z.strictObject({ email: emailField, code: codeField });
+export type ResetCodeInput = z.input<typeof resetCodeSchema>;
 
 /** A code of the second step: at sign-in, or the last step of a set-up. */
 export const verifySchema = z.strictObject({

@@ -56,11 +56,17 @@ export const main: Shot[] = [
   { name: '39-lesson-quiz', path: '/gallery/lesson-quiz' },
   { name: '40-lesson-exam-empty', path: '/gallery/lesson-exam-empty' },
   { name: '41-lesson-files', path: '/gallery/lesson-files' },
+  { name: '42-emailed-link', path: '/gallery/confirm-link' },
+  { name: '43-forgot-password-code', path: '/gallery/reset-code' },
+  { name: '44-invite-teacher', path: '/gallery/people-invite' },
 ];
 
 export const states: Shot[] = [
   { name: 'sign-in-failed', path: '/gallery/sign-in-failed' },
   { name: 'sign-in-idle', path: '/gallery/sign-in-idle' },
+  { name: 'emailed-link-phone', path: '/gallery/confirm-link', viewport: phone },
+  { name: 'forgot-password', path: '/gallery/reset-email' },
+  { name: 'forgot-password-wrong', path: '/gallery/reset-code-wrong' },
   { name: 'verify-whatsapp', path: '/gallery/verify-whatsapp' },
   { name: 'verify-wrong', path: '/gallery/verify-wrong' },
   { name: 'verify-locked', path: '/gallery/verify-locked' },
@@ -96,6 +102,7 @@ export const states: Shot[] = [
   },
   { name: 'people-empty', path: '/gallery/people-empty' },
   { name: 'people-loading', path: '/gallery/people-loading' },
+  { name: 'people-invite-taken', path: '/gallery/people-invite-taken' },
   { name: 'person-teacher', path: '/gallery/person-teacher' },
   { name: 'video-none', path: '/gallery/video-none' },
   { name: 'lesson-loading', path: '/gallery/lesson-loading' },

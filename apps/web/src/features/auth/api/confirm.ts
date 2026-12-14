@@ -1,27 +1,34 @@
-// The link in an invite or password-reset email lands on /auth/confirm. It proves the email,
-// starts a first-step session and sends the user to set a password.
+'use server';
 
-import 'server-only';
+// The button of the emailed link page (/auth/confirm). It proves the email, starts a first-step
+// session and sends the user on to set a password. A GET of the page never calls this, so a mail
+// scanner that fetches the link leaves the token unused (review E-2, adr 0059). The token is
+// never logged.
+
 import { ROUTES } from '@/lib/access';
-import { env } from '@/lib/env';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { redirect } from 'next/navigation';
 
-const LINK_TYPES = ['invite', 'recovery'] as const;
-type LinkType = (typeof LINK_TYPES)[number];
+import { emailLinkSchema, type EmailLink } from '../model/email-link';
+import { authClient } from './server-client';
+import { staffRole } from './staff-role';
 
-function isLinkType(value: string | null): value is LinkType {
-  return value !== null && (LINK_TYPES as readonly string[]).includes(value);
-}
+const INVALID = `${ROUTES.signIn}?reason=link_invalid`;
+const REFUSED = `${ROUTES.signIn}?reason=refused`;
 
-/** Returns the path to go to next. */
-export async function confirmEmailLink(params: URLSearchParams): Promise<string> {
-  const tokenHash = params.get('token_hash');
-  const type = params.get('type');
-  const invalid = `${ROUTES.signIn}?reason=link_invalid`;
-  if (!env.supabase || !tokenHash || tokenHash.length > 256 || !isLinkType(type)) return invalid;
+export async function confirmEmailLink(input: EmailLink): Promise<never> {
+  const parsed = emailLinkSchema.safeParse(input);
+  const supabase = parsed.success ? await authClient() : null;
+  if (!parsed.success || !supabase) redirect(INVALID);
 
-  const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
-  if (error) return invalid;
-  return ROUTES.setPassword;
+  const { type, tokenHash } = parsed.data;
+  const { data, error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
+  const userId = data?.user?.id;
+  if (error || !userId) redirect(INVALID);
+
+  // The panel is for staff only: a parent's or a kid's link opens nothing here.
+  if (!(await staffRole(supabase, userId))) {
+    await supabase.auth.signOut({ scope: 'local' });
+    redirect(REFUSED);
+  }
+  redirect(ROUTES.setPassword);
 }

@@ -1,6 +1,7 @@
 // The people pages in the gallery, inside the panel shell, with mock data and mock actions.
 import type * as React from 'react';
 
+import { mockInviteTeacher } from '../api/mock-actions';
 import { parsePeopleFilters } from '../model/filters';
 import { PeopleScreen } from './people-screen';
 import { PersonScreen } from './person-screen';
@@ -41,7 +42,34 @@ const at = '/admin/people';
 export const peopleGallery: GalleryEntry[] = [
   galleryEntry('people', () => (
     <Frame active={at}>
-      <PeopleScreen state={mockPeopleState} filters={parsePeopleFilters({})} />
+      <PeopleScreen
+        state={mockPeopleState}
+        filters={parsePeopleFilters({})}
+        inviteTeacher={mockInviteTeacher}
+      />
+    </Frame>
+  )),
+  galleryEntry('people-invite', () => (
+    <Frame active={at}>
+      <PeopleScreen
+        state={mockPeopleState}
+        filters={parsePeopleFilters({})}
+        inviteTeacher={mockInviteTeacher}
+        initialInvite={{ values: { email: 'karim.f@school.example', displayName: 'Karim Fahmy' } }}
+      />
+    </Frame>
+  )),
+  galleryEntry('people-invite-taken', () => (
+    <Frame active={at}>
+      <PeopleScreen
+        state={mockPeopleState}
+        filters={parsePeopleFilters({})}
+        inviteTeacher={mockInviteTeacher}
+        initialInvite={{
+          values: { email: 'mona.a@school.example', displayName: 'Mona Adel' },
+          failure: { ok: false, code: 'conflict' },
+        }}
+      />
     </Frame>
   )),
   galleryEntry('people-empty', () => (
