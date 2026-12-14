@@ -1,13 +1,14 @@
 // The real Store, AuthAdmin and token check, on supabase-js with the service role.
 // The service role key exists only here, inside the functions.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { SETTING_KEYS, guardianConsentSchema, type Role } from '@ig-skool/shared';
+import { SETTING_KEYS, guardianConsentSchema, isRole, type Role } from '@ig-skool/shared';
 import type {
   AuditEntry,
   AuthAdmin,
   Consent,
   GuardOutcome,
   GuardRequest,
+  InviteTarget,
   KidCodeMatch,
   KidSession,
   KidSignInRecord,
@@ -265,6 +266,19 @@ export class SupabaseAuthAdmin implements AuthAdmin {
     failOnAuthError(error, 'auth.getUser');
     return data.user?.email ?? null;
   }
+
+  async inviteTarget(email: string): Promise<InviteTarget | null> {
+    const res = await this.db.rpc('invite_target', { p_email: email });
+    const row = (check(res, 'invite_target') as InviteTargetRow[] | null)?.[0];
+    if (!row) return null;
+    return { id: row.user_id, role: isRole(row.role) ? row.role : null, confirmed: row.confirmed };
+  }
+}
+
+interface InviteTargetRow {
+  user_id: string;
+  role: string | null;
+  confirmed: boolean;
 }
 
 /** Verifies an access token with Supabase Auth and returns its claims. */
