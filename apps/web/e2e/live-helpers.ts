@@ -34,6 +34,15 @@ export function totp(secret: string, at = Date.now()): string {
     .padStart(6, '0');
 }
 
+/**
+ * The visible toast with this exact title. Radix also copies a new toast's text, prefixed with
+ * "Notifications", into a hidden live region for about a second, so a page-wide `getByText`
+ * can match twice; the toast viewport region holds only the visible card.
+ */
+export function toast(page: Page, title: string) {
+  return page.getByRole('region', { name: /^Notifications/ }).getByText(title, { exact: true });
+}
+
 export function email(prefix: string): string {
   return `${prefix}${Date.now().toString(36)}${Math.floor(Math.random() * 1e6)}@example.com`;
 }
