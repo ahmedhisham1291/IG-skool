@@ -98,6 +98,39 @@ lab registries `packages/shared/src/labs/slugs.generated.ts`,
   docs/LESSON_PACK.md, "Several courses in one year" (docs/adr/0066). Once published, a unit stays
   in its course.
 
+**A second course in one year** (`content/year-<n>/courses.json`, optional). It lists only the
+year's **extra** courses; every unit folder not listed goes into the year's main subject. Folders
+do not move: an extra course's lessons are still `content/year-<n>/<unit>/<lesson>/`.
+
+```json
+{
+  "format": "ig-skool/year-courses",
+  "version": 1,
+  "courses": [
+    {
+      "slug": "bridging-to-year-10",
+      "title": "Bridging to Year 10",
+      "position": 4,
+      "units": ["20-bridging-number", "21-bridging-algebra"]
+    }
+  ]
+}
+```
+
+| Field | Limits |
+| --- | --- |
+| `slug` | lower-case words and digits joined by `-`, at most 60; not the main course's slug |
+| `title` | 1 to 120 characters: the heading kids see above the course's units |
+| `position` | optional, 0 to 10 000: the subject's place in lists; left out, after every other subject |
+| `units` | 1 to 50 unit folders of this year, each present and in one course only |
+
+- At most 5 extra courses a year.
+- **Lesson folder names are unique within a year** (lab slugs are `y<n>-<lesson folder>`), so the
+  lessons of an extra course get names of their own: `b1-1-...` for the bridging course.
+- A wrong file (a unit that is not there, a unit in two courses, a slug twice, the main course's
+  slug) stops the publish run before anything is sent. Enforced: schema (`yearCoursesSchema`) and
+  publish run.
+
 README: one paragraph saying what the lesson holds (number of questions, quiz and exam sizes,
 time limit, diagrams, lab steps, video length), then "Sources and licences": fonts Jost and Inter
 (SIL Open Font License 1.1), KaTeX (MIT), the narration voice, and any other source. Brand guard
@@ -569,18 +602,158 @@ Never:
 
 ## End-of-unit tests
 
-Decided by the owner: each unit gets an end-of-unit test, built from the lessons' spare questions.
+Decided by the owner: each unit ends with one test, built from the lessons' spare questions. The
+first one is Year 8 Unit 1: `content/year-8/01-integers/unit-test.json`. Format:
+docs/LESSON_PACK.md, "Unit tests"; decision: docs/adr/0067; publishing: docs/CONTENT_PIPELINE.md,
+"End-of-unit tests". Schema: `packages/shared/src/lesson-pack/unit-test.ts`.
+
+### Spare questions
 
 - Every lesson pack carries spare questions: in `questions`, but in neither the quiz nor the exam.
   Keep them in the pack. Write about 6 per lesson, spread over `level-1`, `level-2` and `level-3`,
-  to the same standard as exam questions (sections 3 and 4). The four lessons have 6, 5, 7 and 6.
-- The end-of-unit test uses only spare questions, never a question already in a lesson's quiz or
-  exam.
-- The format and pipeline support are being built by W66, and the Year 8 Unit 1 test is written by
-  W66d. Do not create end-of-unit tests yourself until the format is published. The test's own
-  mark total and time limit will be stated with that format.
+  to the same standard as exam questions (sections 3 and 4). They exist for the unit test. The
+  four Year 8 Unit 1 lessons have 6, 5, 7 and 6.
 
-<!-- PLACEHOLDER until W66 merges --> format: see docs/LESSON_PACK.md and docs/CONTENT_PIPELINE.md, end-of-unit tests.
+### File and place
+
+- One file per unit: `content/year-<n>/<unit>/unit-test.json`, in the unit folder next to the
+  lesson folders. Optional: `unit-test-checks.json` beside it.
+- It becomes one exam of the unit's section, shown to kids after the unit's lessons.
+- The **unit folder is the test's identity** (`year-8/01-integers`). Edit the file in place to
+  change the test; never rename the unit folder or move the file. A changed file updates the same
+  exam: a question taken out leaves it, and **kids' attempts are never touched**.
+
+### Fields
+
+Unknown fields are refused. Whole file at most 1 000 000 bytes. Enforced by: the schema in CI (key
+check) and the publish run.
+
+| Field | Type | Limits |
+| --- | --- | --- |
+| `format` | text | exactly `"ig-skool/unit-test"` |
+| `version` | number | exactly `1` |
+| `title` | plain text | 1 to 160 characters: `"<Unit title>: end-of-unit test"` |
+| `time_limit_s` | whole number | 60 to 14 400. Left out: the admin's exam default (30 minutes until changed). Always set it (below) |
+| `max_attempts` | whole number | 1 to 10. Left out: the admin's default (2 until changed). Always set it: `2` |
+| `questions` | list | optional: the test's own questions, written exactly like a pack's questions (section 3), refs unique in the file |
+| `items` | list | 1 to 100, in the order kids see them |
+
+An item has one of two forms:
+
+| Form | Fields | Meaning |
+| --- | --- | --- |
+| Lesson question | `{ "lesson": "<lesson folder>", "ref": "<ref>", "marks"?, "reuse"? }` | a question of a lesson of **this unit**, by its folder name (`1-4-indices`) and its `ref` in that `pack.json`. The same question, never a copy |
+| Own question | `{ "ref": "<ref>", "marks"? }` | one of the test's own `questions` |
+
+- `marks`: 1 to 100; left out, the question's own marks.
+- `reuse`: only `true`. **Spares only:** a question that is in its lesson's quiz or exam is refused
+  unless its item says `"reuse": true`. Do not use `reuse` without the owner's word: the kid has
+  seen that question and its worked solution.
+- Each question is listed once. Every own question must be used by an item.
+- Own questions: allowed when the spares are not enough, to the same rules as pack questions
+  (keys, worked solution, `calculator`, a level tag). They cannot carry pictures.
+
+### Key-check file
+
+`unit-test-checks.json`, beside `unit-test.json`: the same format as `answer-checks.json`
+(section 4), keyed by the refs of the test's **own** questions. Lesson questions are checked in
+their own pack's `answer-checks.json`.
+
+### What the checks refuse
+
+The unit-test check in CI (`content-keys.test.ts`, the key check) and the publish run refuse a test
+when:
+
+- the file does not match the schema (an unknown field, a value out of range, a ref listed twice,
+  an own question no item uses, an own item whose ref is not in `questions`);
+- an item names a lesson folder that is not a lesson of this unit, or a ref that is not in that
+  pack;
+- an item uses a quiz or exam question without `"reuse": true`;
+- an own question fails the key check against `unit-test-checks.json`;
+- a text breaks the text rules of section 5 (title and own questions; content check).
+
+A refused test is reported and nothing is sent for it; the unit's lessons are not affected. Moving
+a lesson question from the spares into its quiz or exam later makes the test fail: change the test
+in the same pull request.
+
+### Publishing
+
+- The publish run handles the test after the unit's lessons and sends it only when the file
+  changed. Its log line: `publish.lesson year-8/01-integers/unit-test test=imported
+  test=published`, or `test=draft(lessons_waiting_2)` while lessons are missing, or
+  `test=would_import` in a dry run.
+- The test is published only when **every lesson of the unit is published**, and then stays
+  published (staff can hide it in the panel).
+- It does not count towards lesson completion. Its grade is the best percentage. Solutions follow
+  the lesson exam rule: after the last attempt or a full-marks attempt.
+
+### Content rules for a unit test (the owner's)
+
+| Rule | Enforced by |
+| --- | --- |
+| Built from the lessons' spare questions | check (spares only without `reuse`) |
+| About 16 to 20 questions | by eye |
+| Every lesson of the unit represented, in balance (Year 8 Unit 1: 5, 4, 5 and 4 questions from its four lessons) | by eye |
+| Ordered easier to harder (`level-1` first, `level-3` last) | by eye |
+| `"max_attempts": 2` | by eye |
+| `time_limit_s`: about 1.5 minutes per mark, rounded up to a whole 5 minutes. Year 8 Unit 1: 36 marks, 54 minutes, rounded up to 55: `3300` | by eye |
+| No "always, sometimes or never true" questions | by eye |
+
+### Example (shortened)
+
+The shape of `content/year-8/01-integers/unit-test.json`, cut to 4 of its 18 items, plus one own
+question to show that form (the real file has none):
+
+```json
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Integers: end-of-unit test",
+  "time_limit_s": 3300,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "u-product-of-negatives",
+      "type": "numeric",
+      "stem_md": "Work out $(-4) \\times (-3) \\times (-5)$.",
+      "answer_key": { "value": -60 },
+      "solution_md": "$(-4) \\times (-3) = 12$, then $12 \\times (-5) = -60$. Three negative factors give a negative answer, so $60$ is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "integers"]
+    }
+  ],
+  "items": [
+    { "lesson": "1-1-factors-multiples-primes", "ref": "fmp-31-pf-1000" },
+    { "lesson": "1-3-square-cube-roots", "ref": "cbrt-1000" },
+    { "ref": "u-product-of-negatives" },
+    { "lesson": "1-4-indices", "ref": "q28-fraction-value" }
+  ]
+}
+```
+
+With its `unit-test-checks.json`:
+
+```json
+{
+  "u-product-of-negatives": { "right": ["-60", "−60"], "wrong": ["60", "-12", "12"] }
+}
+```
+
+### Checklist per unit test
+
+```
+Unit: content/year-__/__-__________/unit-test.json
+
+[ ] Every lesson of the unit is in the same pull request or already merged
+[ ] format, version, title "<Unit title>: end-of-unit test"
+[ ] About 16 to 20 items, every lesson in balance, easier to harder
+[ ] Spare questions only; no "reuse" without the owner's word
+[ ] max_attempts 2; time_limit_s = 1.5 min per mark, rounded up to 5 min
+[ ] No "always, sometimes or never true" question
+[ ] Own questions (if any): worked solution, level tag, unit-test-checks.json
+[ ] Key check, content check and dry run pass; the unit folder was not renamed
+```
 
 ## 13. Checklist per lesson
 
@@ -648,3 +821,6 @@ Done
    the licence terms again if the plan changes.
 2. **Watermark corners.** The corner zones in section 9 use an estimated username width, and the
    faint grey name has been seen only in browser screenshots. Please confirm the look on a phone.
+3. **Opening a unit test.** Today a kid may take a unit test before finishing the unit's lessons
+   (a gentle note above the Start button says so). Should it instead stay locked until the kid
+   has completed every lesson of the unit?
