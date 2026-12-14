@@ -15,6 +15,7 @@ import { sampleId, sampleLabLesson, sampleLesson, sampleOutline } from '../model
 import { LearnView } from './LearnScreen';
 import { LessonView } from './LessonScreen';
 import { SectionView } from './SectionScreen';
+import { watermarkGallery } from './watermarkGallery';
 
 const noop = () => undefined;
 const g = 'Learn';
@@ -276,4 +277,5 @@ export const learnGallery: GalleryEntry[] = [
         ),
       }),
   },
+  ...watermarkGallery,
 ];
