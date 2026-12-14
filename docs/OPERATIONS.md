@@ -86,6 +86,14 @@ An incident is anything that stops kids from learning or exposes data: the panel
 5. **Personal data.** If children's data may have been seen by someone who should not see it: write down what, whose and when; the person responsible for privacy decides within 72 hours whether the authority and the families must be told (GDPR article 33 and the Egyptian Personal Data Protection Law). Do not delete logs that show what happened.
 6. **Learn.** Within a week, write a short note in `docs/incidents/` (date, impact, cause, fix, what changes so it does not happen again) and add a test that would have caught it.
 
+## Deploying server code
+
+- Test: "Deploy test server" applies the migrations and deploys every Edge Function after each
+  merge that changes server code (docs/TEST_ENVIRONMENT.md). If the phone app gets 400 answers
+  after a merge, check that its latest run is green and names the merged commit.
+- Production: only "Production environment", by hand.
+- Order: server first, then the app that depends on it (docs/APP_UPDATES.md, "Release order").
+
 ## Rotate a key
 
 Rotate on a schedule (every 12 months), when someone with access leaves, and at once when a key may have leaked. Each key is set in one place and read through one `env.ts`, so a rotation is: make the new key, set it, redeploy, remove the old one.

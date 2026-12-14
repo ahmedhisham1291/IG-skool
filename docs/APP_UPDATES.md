@@ -12,6 +12,19 @@ steps below are done.
 A phone checks for an update when the app starts, downloads it, and uses it from the next start.
 So after an update: open the app, close it fully, open it again.
 
+## Release order: server first, then app
+
+The app and the server are updated separately, so for at least one release each Edge Function must
+accept the app before it and the app after it. Functions refuse unknown fields (a security rule),
+so an app that sends a new field needs a server that already knows it:
+
+1. the server change merges and is deployed (test: "Deploy test server", by itself; production:
+   "Production environment", by hand);
+2. only then the app update or build that uses it goes out.
+
+A server change that removes or renames something the app sends waits until every phone has the
+app that no longer sends it.
+
 ## What the workflows do
 
 **App update** (`.github/workflows/app-update.yml`, script `scripts/app-update/release.sh`):
