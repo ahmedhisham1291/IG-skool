@@ -4,6 +4,7 @@ import type * as React from 'react';
 import { parseAdminFilters } from '../model/admin';
 import { AdminAttachmentsScreen } from './admin-attachments-screen';
 import { AttachmentsScreen } from './attachments-screen';
+import { lessonFilesGallery } from './lesson-gallery';
 import { mockAttachmentChange, mockRequestUpload } from '../api/mock-actions';
 import { mockAdminAttachments, mockAttachmentsPage } from '../model/gallery-mocks';
 import {
@@ -103,4 +104,5 @@ export const attachmentsGallery: GalleryEntry[] = [
       />
     </Frame>
   )),
+  ...lessonFilesGallery,
 ];

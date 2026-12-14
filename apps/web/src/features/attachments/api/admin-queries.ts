@@ -6,11 +6,13 @@ import 'server-only';
 import { attachmentSchema, ATTACHMENT_COLUMNS } from '@ig-skool/shared';
 import { z } from 'zod';
 
+import { canReach, getCurrentStaff } from '@/lib/access';
 import { staffClient } from '@/lib/data/staff-client';
 import { fromDbError } from '@/lib/results';
 import { pathText } from '@/lib/utils';
 import {
   ADMIN_ATTACHMENTS_LIMIT,
+  ADMIN_ATTACHMENTS_PATH,
   type AdminAttachmentRow,
   type AdminAttachmentsPage,
   type AdminFilters,
@@ -21,6 +23,15 @@ const rowSchema = attachmentSchema.extend({
   lessons: z.object({ title: z.string(), sections: z.object({ title: z.string() }) }).nullable(),
   classes: z.object({ name: z.string() }).nullable(),
 });
+
+/**
+ * Whether the signed-in staff member may open the admins' attachments area. The lesson page shows
+ * its Files section on the same rule; the server refuses everyone else either way.
+ */
+export async function canManageAllAttachments(): Promise<boolean> {
+  const staff = await getCurrentStaff();
+  return staff !== null && canReach(staff.role, ADMIN_ATTACHMENTS_PATH);
+}
 
 function personName(p: { display_name: string | null; username: string | null }): string {
   return p.display_name || p.username || '';

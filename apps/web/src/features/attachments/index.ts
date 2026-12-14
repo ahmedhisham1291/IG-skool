@@ -4,8 +4,9 @@
 
 export { addFile, addLink, removeAttachment, requestUpload } from './api/actions';
 export { adminRemoveAttachment } from './api/admin-actions';
-export { getAdminAttachments } from './api/admin-queries';
+export { canManageAllAttachments, getAdminAttachments } from './api/admin-queries';
 export {
+  lessonFilters,
   parseAdminFilters,
   type AdminAttachmentsPage,
   type AdminAttachmentsState,
@@ -16,4 +17,5 @@ export { ATTACHMENT_ROUTES } from './model/routes';
 export type { AttachmentActions, AttachmentItem, AttachmentsPage } from './model/types';
 export { AdminAttachmentsScreen } from './screens/admin-attachments-screen';
 export { AttachmentsScreen } from './screens/attachments-screen';
+export { LessonFilesPanel } from './screens/lesson-files-panel';
 export { attachmentsGallery } from './screens/gallery';

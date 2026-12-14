@@ -5,6 +5,7 @@ import {
   checkAssessment,
   emptyAssessmentValues,
   moveItem,
+  newAssessmentValues,
   totalMarks,
   type AssessmentFormValues,
 } from './assessment-form';
@@ -108,5 +109,28 @@ describe('list helpers', () => {
   it('totals the marks typed', () => {
     expect(totalMarks(exam().items)).toBe(4);
     expect(totalMarks([{ questionId: Q1, stem: '', type: 'mcq', marks: '' }])).toBe(0);
+  });
+});
+
+describe('newAssessmentValues', () => {
+  it('attaches a new quiz or exam to the lesson named in the address', () => {
+    expect(newAssessmentValues({ lesson: LESSON, kind: 'exam' })).toEqual({
+      ...emptyAssessmentValues(),
+      kind: 'exam',
+      placement: 'lesson',
+      lessonId: LESSON,
+    });
+    expect(newAssessmentValues({ lesson: [LESSON, Q1] }).kind).toBe('quiz');
+  });
+
+  it('starts blank when the address names no valid lesson', () => {
+    expect(newAssessmentValues({})).toEqual(emptyAssessmentValues());
+    expect(newAssessmentValues({ lesson: 'not-an-id', kind: 'exam' })).toEqual(
+      emptyAssessmentValues(),
+    );
+  });
+
+  it('ignores an unknown kind', () => {
+    expect(newAssessmentValues({ lesson: LESSON, kind: 'survey' }).kind).toBe('quiz');
   });
 });

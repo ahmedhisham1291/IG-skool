@@ -1,50 +1,33 @@
 import type { Metadata } from 'next';
-import { z } from 'zod';
 
 import {
   ContentNotFound,
   LessonEditorScreen,
-  getLesson,
+  LessonTabs,
   removeContent,
   saveLesson,
   signLessonImages,
   uploadLessonImage,
 } from '@/features/content';
-import {
-  VideoPanel,
-  addCaptions,
-  getLessonVideo,
-  getPlayback,
-  refreshVideo,
-  removeCaptions,
-  startUpload,
-} from '@/features/video';
 import { strings } from '@/strings';
+import { lessonHub } from './_hub';
 
 export const metadata: Metadata = { title: strings.content.editor.eyebrow };
 
 const actions = { saveLesson, remove: removeContent, uploadLessonImage, signLessonImages };
-const videoActions = {
-  refresh: refreshVideo,
-  startUpload,
-  addCaptions,
-  removeCaptions,
-  playback: getPlayback,
-};
 
+/** The lesson page's overview: title, summary, lab and notes (docs/adr/0053). */
 export default async function LessonPage({
   params,
 }: PageProps<'/admin/content/lessons/[lessonId]'>) {
-  const { lessonId } = await params;
-  const id = z.uuid().safeParse(lessonId);
-  const lesson = id.success ? await getLesson(id.data) : null;
-  if (!lesson) return <ContentNotFound />;
-  const video = await getLessonVideo(lesson.id);
+  const hub = await lessonHub((await params).lessonId);
+  if (!hub) return <ContentNotFound />;
+  const { lesson, files } = hub;
   return (
     <LessonEditorScreen
       lesson={lesson}
       actions={actions}
-      videoPanel={<VideoPanel lessonId={lesson.id} initial={video} actions={videoActions} />}
+      tabs={<LessonTabs lessonId={lesson.id} current="overview" files={files} />}
     />
   );
 }

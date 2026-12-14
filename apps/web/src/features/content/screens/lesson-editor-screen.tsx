@@ -1,14 +1,13 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { IMAGE_MAX_BYTES, LAB_SLUGS } from '@ig-skool/shared';
 
-import { cn, pathText } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { controlClass, Field, TextField } from '@/ui/field';
@@ -18,6 +17,7 @@ import { PageHeader } from '@/ui/page-header';
 import { useToast } from '@/ui/toast';
 import { DeleteDialog } from '../components/delete-dialog';
 import { LocalTime } from '@/ui/local-time';
+import { LessonEyebrow } from '../components/lesson-eyebrow';
 import { NotesEditor } from '../components/notes-editor';
 import { NotesPreview } from '../components/notes-preview';
 import { useLessonPictures } from '../hooks/use-lesson-pictures';
@@ -40,15 +40,12 @@ function savedToast(from: LessonStatus, to: LessonStatus): string {
 interface LessonEditorScreenProps {
   lesson: LessonDetail;
   actions: Pick<ContentActions, 'saveLesson' | 'remove' | 'uploadLessonImage' | 'signLessonImages'>;
-  /**
-   * The video panel. W07 passes its upload panel here; until then the route passes the
-   * read-only VideoStatus.
-   */
-  videoPanel: React.ReactNode;
+  /** The sections of the lesson page (LessonTabs); the editor is its overview. */
+  tabs: React.ReactNode;
 }
 
-/** Title, summary and notes with a live preview; draft and published; the video beside them. */
-function LessonEditorScreen({ lesson, actions, videoPanel }: LessonEditorScreenProps) {
+/** Title, summary, lab and notes with a live preview; draft and published. */
+function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) {
   const router = useRouter();
   const [confirmDelete, setConfirmDelete] = React.useState(false);
   const [status, setStatus] = React.useState<LessonStatus>(lesson.status);
@@ -125,15 +122,7 @@ function LessonEditorScreen({ lesson, actions, videoPanel }: LessonEditorScreenP
   return (
     <>
       <PageHeader
-        eyebrow={
-          <Link
-            href={contentPaths.subject(lesson.subject.id)}
-            className="inline-flex min-h-11 items-center gap-1 text-sky-deep hover:underline hover:underline-offset-4"
-          >
-            <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
-            {pathText(lesson.subject.title, lesson.section.title)}
-          </Link>
-        }
+        eyebrow={<LessonEyebrow lesson={lesson} />}
         title={lesson.title}
         description={
           <span className="flex flex-wrap items-center gap-3">
@@ -169,7 +158,9 @@ function LessonEditorScreen({ lesson, actions, videoPanel }: LessonEditorScreenP
         }
       />
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+      {tabs}
+
+      <div className="flex flex-col gap-8">
         <form
           id={FORM_ID}
           noValidate
@@ -216,9 +207,7 @@ function LessonEditorScreen({ lesson, actions, videoPanel }: LessonEditorScreenP
           </Field>
           {dirty ? <p className="text-text-muted type-caption">{t.editor.unsaved}</p> : null}
         </form>
-        {/* W07: the video panel slot. */}
-        <aside className="flex flex-col gap-4 lg:row-span-2">{videoPanel}</aside>
-        <div className="lg:col-start-1">
+        <div>
           <NotesEditor
             value={notes}
             error={errors.notesMd?.message}

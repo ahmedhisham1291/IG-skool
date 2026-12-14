@@ -53,6 +53,8 @@ export interface AssessmentEditorProps {
   find: (input: { text: string }) => Promise<ActionResult<QuestionListRow[]>>;
   /** Gallery: results already in the picker. */
   initialResults?: QuestionListRow[];
+  /** The lesson page's section for this quiz or exam, when it is attached to a lesson. */
+  lessonHref?: string | null;
 }
 
 /** Build a quiz or an exam: details, where it is attached, and its ordered questions. */
@@ -133,6 +135,13 @@ function AssessmentEditorScreen(props: AssessmentEditorProps) {
         }
         title={id ? t.editTitle : t.newTitle}
         description={t.description}
+        actions={
+          props.lessonHref ? (
+            <Button asChild variant="tertiary">
+              <Link href={props.lessonHref}>{t.openLesson}</Link>
+            </Button>
+          ) : undefined
+        }
       />
       <form
         onSubmit={onSubmit}

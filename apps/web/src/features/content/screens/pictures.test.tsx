@@ -69,7 +69,7 @@ describe('pictures in notes', () => {
     const a = actions();
     render(
       <ToastProvider>
-        <LessonEditorScreen lesson={lesson} actions={a} videoPanel={null} />
+        <LessonEditorScreen lesson={lesson} actions={a} tabs={null} />
       </ToastProvider>,
     );
     const preview = screen.getByRole('region', { name: t.previewLabel });
@@ -84,7 +84,7 @@ describe('pictures in notes', () => {
     const a = actions();
     render(
       <ToastProvider>
-        <LessonEditorScreen lesson={lesson} actions={a} videoPanel={null} />
+        <LessonEditorScreen lesson={lesson} actions={a} tabs={null} />
       </ToastProvider>,
     );
     const input = document.querySelector('input[type="file"]') as HTMLInputElement;
@@ -103,7 +103,7 @@ describe('pictures in notes', () => {
     );
     render(
       <ToastProvider>
-        <LessonEditorScreen lesson={lesson} actions={a} videoPanel={null} />
+        <LessonEditorScreen lesson={lesson} actions={a} tabs={null} />
       </ToastProvider>,
     );
     const input = document.querySelector('input[type="file"]') as HTMLInputElement;

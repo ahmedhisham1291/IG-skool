@@ -1,0 +1,21 @@
+import { ChevronLeft } from 'lucide-react';
+import Link from 'next/link';
+
+import { pathText } from '@/lib/utils';
+import { contentPaths } from '../model/paths';
+import type { LessonDetail } from '../model/types';
+
+/** Back to the lesson's subject, named by its path: "Mathematics › Mensuration". */
+function LessonEyebrow({ lesson }: { lesson: Pick<LessonDetail, 'subject' | 'section'> }) {
+  return (
+    <Link
+      href={contentPaths.subject(lesson.subject.id)}
+      className="inline-flex min-h-11 items-center gap-1 text-sky-deep hover:underline hover:underline-offset-4"
+    >
+      <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
+      {pathText(lesson.subject.title, lesson.section.title)}
+    </Link>
+  );
+}
+
+export { LessonEyebrow };

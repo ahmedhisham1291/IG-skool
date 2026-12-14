@@ -4,14 +4,17 @@ import { email, signInWithApp, staffWithApp } from './live-helpers';
 
 // The admin's content flow against the real local stack (W21): sign in with the second step,
 // add a lesson to the seeded section, a question to the bank, and a quiz with that question
-// attached to the new lesson.
+// attached to the new lesson. Then the lesson page leads to the lesson's quiz, exam and files
+// (W51), and the quiz leads back to its lesson.
 //
 // With cacheComponents, Next.js keeps up to three earlier states of each route level mounted in a
 // hidden <Activity> (display: none) for back and forward navigation, so a page can briefly hold a
 // hidden copy of its form. Role locators skip hidden elements; label and text locators do not, so
 // they are kept to the visible element (`filter({ visible: true })`).
 
-test('an admin creates a lesson, a question and a quiz', async ({ page }) => {
+test('an admin creates a lesson, a question and a quiz, and reaches them from the lesson', async ({
+  page,
+}) => {
   test.setTimeout(120_000);
   const stamp = Date.now().toString(36);
   const lesson = `Ratio and proportion ${stamp}`;
@@ -35,6 +38,7 @@ test('an admin creates a lesson, a question and a quiz', async ({ page }) => {
   await lessonDialog.getByRole('button', { name: 'Add lesson' }).click();
   await expect(page).toHaveURL(/\/admin\/content\/lessons\/[0-9a-f-]{36}$/);
   await expect(page.getByRole('heading', { level: 1, name: lesson })).toBeVisible();
+  const lessonPath = new URL(page.url()).pathname;
 
   // A numeric question in the bank.
   await page.goto('/admin/questions/new');
@@ -66,4 +70,38 @@ test('an admin creates a lesson, a question and a quiz', async ({ page }) => {
   const row = page.getByRole('row', { name: new RegExp(quiz) });
   await expect(row).toContainText(`Lesson: ${lesson}`);
   await expect(row).toContainText('Published');
+
+  // The lesson page: its quiz with the question, no exam yet, and its files.
+  await page.goto(lessonPath);
+  const parts = page.getByRole('navigation', { name: 'Parts of this lesson' });
+  await parts.getByRole('link', { name: 'Quiz', exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${lessonPath}/quiz$`));
+  await expect(page.getByRole('heading', { level: 2, name: quiz })).toBeVisible();
+  await expect(page.getByRole('list', { name: `Questions of ${quiz}` })).toContainText('Share 20');
+
+  await parts.getByRole('link', { name: 'Exam', exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${lessonPath}/exam$`));
+  await expect(page.getByRole('heading', { name: 'This lesson has no exam yet' })).toBeVisible();
+  await page.getByRole('link', { name: 'Create exam' }).click();
+  await expect(page).toHaveURL(
+    /\/admin\/questions\/assessments\/new\?lesson=[0-9a-f-]{36}&kind=exam$/,
+  );
+  await expect(page.getByRole('radio', { name: /^Exam/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: /^A lesson/ })).toBeChecked();
+  await expect(page.getByLabel('Lesson', { exact: true }).filter({ visible: true })).toHaveValue(
+    lessonPath.split('/').pop() ?? '',
+  );
+
+  await page.goto(lessonPath);
+  await parts.getByRole('link', { name: 'Files', exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${lessonPath}/files$`));
+  await expect(page.getByRole('heading', { name: 'No files on this lesson yet' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open in Attachments' })).toBeVisible();
+
+  // From the quiz back to its lesson.
+  await page.goto(`${lessonPath}/quiz`);
+  await page.getByRole('link', { name: 'Edit quiz' }).click();
+  await expect(page).toHaveURL(/\/admin\/questions\/assessments\/[0-9a-f-]{36}$/);
+  await page.getByRole('link', { name: 'Open the lesson' }).click();
+  await expect(page).toHaveURL(new RegExp(`${lessonPath}/quiz$`));
 });

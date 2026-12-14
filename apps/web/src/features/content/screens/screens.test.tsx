@@ -233,7 +233,7 @@ const lesson: LessonDetail = {
 
 describe('LessonEditorScreen', () => {
   it('shows the notes in a live preview', () => {
-    wrap(<LessonEditorScreen lesson={lesson} actions={actionsMock()} videoPanel={null} />);
+    wrap(<LessonEditorScreen lesson={lesson} actions={actionsMock()} tabs={null} />);
     const notes = screen.getByLabelText(t.forms.notes);
     fireEvent.change(notes, { target: { value: '## Circles\n\n$A = \\pi r^2$' } });
     const preview = screen.getByRole('region', { name: t.editor.previewLabel });
@@ -243,8 +243,8 @@ describe('LessonEditorScreen', () => {
 
   it('publishes the lesson with its edited notes', async () => {
     const actions = actionsMock();
-    wrap(<LessonEditorScreen lesson={lesson} actions={actions} videoPanel={<p>Video slot</p>} />);
-    expect(screen.getByText('Video slot')).toBeTruthy();
+    wrap(<LessonEditorScreen lesson={lesson} actions={actions} tabs={<p>Lesson sections</p>} />);
+    expect(screen.getByText('Lesson sections')).toBeTruthy();
     fireEvent.change(screen.getByLabelText(t.forms.notes), { target: { value: 'New notes' } });
     fireEvent.click(screen.getByRole('button', { name: t.editor.publish }));
     await waitFor(() =>
@@ -270,7 +270,7 @@ describe('LessonEditorScreen', () => {
       <LessonEditorScreen
         lesson={{ ...lesson, status: 'published' }}
         actions={actions}
-        videoPanel={null}
+        tabs={null}
       />,
     );
     fireEvent.click(screen.getByRole('button', { name: t.editor.unpublish }));
@@ -281,7 +281,7 @@ describe('LessonEditorScreen', () => {
 
   it('does not save without a title', async () => {
     const actions = actionsMock();
-    wrap(<LessonEditorScreen lesson={lesson} actions={actions} videoPanel={null} />);
+    wrap(<LessonEditorScreen lesson={lesson} actions={actions} tabs={null} />);
     fireEvent.change(screen.getByLabelText(t.forms.title), { target: { value: '' } });
     fireEvent.click(screen.getByRole('button', { name: t.editor.publish }));
     expect(await screen.findByText(t.forms.titleRequired)).toBeTruthy();
