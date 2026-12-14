@@ -306,7 +306,7 @@ locked WebView on the phone and a sandboxed frame on the web, with no network.
 | Rule | Enforced by |
 | --- | --- |
 | Under 300 KB (the four labs: 45 to 50 KB) | `labs.mjs --check` (CI) |
-| Starts with `<!doctype html>`; `<html lang="en">`; a visible `<h1>` | lab unit tests, `pnpm labs` |
+| Starts with `<!doctype html>` (app unit tests); a visible `<h1>` (`pnpm labs`); `<html lang="en">` (by eye) | as listed |
 | Inline CSS and JS only: no `<script src`, no `eval(`, no `http(s)://` or `//` in `src`, `href`, `action`, `poster`, `srcset`, CSS `url()` or `@import`, no `fetch(` or `import` from the network | `labs.mjs --check` |
 | The page gets this policy: `default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'`. Pictures only as `data:` URIs or inline SVG; no storage, cookies, windows or forms | `pnpm labs` (fails on any request or console error) |
 | Fonts: name `'Jost'` (titles, numbers, buttons) and `'Inter'` (text); the apps inject them. Never embed or link fonts | `pnpm labs` (checks both load) |
