@@ -11,6 +11,20 @@ script can see it. "CI" means the pull request's checks.
 IG Skool is a maths app for kids aged about 11 to 18 in Egyptian IG schools, Year 7 to Year 12.
 Everything is in English. A lesson has notes, one video, one lab, one quiz and one exam.
 
+## Rules that come first
+
+Never break these. The full rules are in the sections named.
+
+- **No exam-board names.** Never the words Cambridge, IGCSE or Checkpoint, course numbers,
+  objective codes or stage names anywhere a user sees, narration and file names shown to users
+  included. "IG" alone is allowed. Never claim the content is official or approved (section 6).
+- **Content enters only by a pull request under `content/`.** Never through the database or the
+  web panel (section 1).
+- **Everything original.** Nothing copied or closely paraphrased from a textbook, past paper or
+  other course (section 6).
+- **No spending or weakening.** No ElevenLabs credits beyond the lesson's own recording, no
+  accounts or paid resources, no weakened or skipped check (sections 10 and 12).
+
 ## 1. How content gets into the app
 
 1. Add or change files under `content/` on a branch. Open a pull request. Get CI green.
@@ -206,7 +220,7 @@ Key rules:
 | Plausible distractors: each one a real mistake (sign error, added instead of multiplied, half an answer) | by eye |
 | No give-away: the stem or options must not reveal the answer (a lone option in the right form, an option that repeats the stem's working, a hint word in the stem). 17 such questions were found in the first lessons and rewritten | by eye |
 | A worked solution for every question: the method, each step, the answer, and why the common wrong answer is wrong | by eye |
-| Exams test only what the lesson teaches. No trick questions that turn on special cases the lesson does not cover. The owner removed an "always, sometimes or never true" question about $a^m \times a^n = a^{mn}$ from an exam. Such questions go in the quiz, if anywhere | by eye |
+| Exams test only what the lesson teaches. No trick questions that turn on special cases the lesson does not cover. The owner removed an "always, sometimes or never true" question about $a^m \times a^n = a^{mn}$ from an exam. Such questions go in the quiz, if anywhere: the quiz gives unlimited tries and a worked solution. Lesson 1.4's quiz keeps one (`q17-negative-always`) under the owner's decision so far, until he answers open question 5 | by eye |
 | Marks follow the steps: 1 for one step or a choice, 2 for two steps, 3 for a longer method (the four lessons use 1, 2 and 3) | by eye |
 | `calculator: false` unless the question needs one (all 122 questions of the four lessons are `false`) | by eye |
 
@@ -369,7 +383,7 @@ caption band.
 | 7 | No large mid-tone areas: no fill in grey levels 80 to 176 of 255 (mid greys, `sky` or `brass` as a fill) over more than 8% of a frame. Fills are light (paper, surface, soft tints) or ink | `check-layout.mjs --mid-tone` (a warning in CI, not a failure; treat it as a failure) |
 | 8 | Long, clear breaks between scenes in the recording (section 10) | publish run `narration.scene_breaks_unclear` |
 | 9 | No banned names (section 6) in the script, scenes or narration | brand guard |
-| 10 | Keep the corners free of small essential content (below) | by eye on the stills (confirm after W62) |
+| 10 | Keep the corners free of small essential content (below) | by eye on the stills |
 | 11 | Captions at most 20 characters a second and in order (the renderer writes them; keep sentences short) | content check on `captions.vtt` |
 
 **Corners (rule 10).** The app draws the viewer's username as small, faint grey text that moves
@@ -382,9 +396,12 @@ and fine print out of these zones of the 1920 × 1080 frame:
 | Top corners | `x < 560` or `x > 1360`, and `y < 180` | `x < 520` or `x > 1400`, and `y < 200` |
 | Bottom corners | `x < 560` or `x > 1360`, and `y` from 700 to the caption band (972) | `x < 520` or `x > 1400`, and `y > 780` |
 
-Large shapes and decoration may pass through. Derivation, from W62 (branch
-`w62-watermark-subtle`, docs/adr/0065; not merged when this was written, so confirm after it
-merges): Inter 11 pt on a 14 pt line, growing up to 1.3 times with the phone's text size; 12 pt in
+Large ink or light shapes and decoration may pass through. Large filled `sky` or `brass` areas
+may not: the grey name (`#808080` at 70%) nearly disappears over them (contrast about 1.2:1 over
+sky and 1.4:1 over brass).
+
+Derivation, from the merged W62 code (docs/adr/0065; `packages/shared/src/watermark.ts`,
+`apps/mobile/src/features/learn/model/watermark.ts`): the name moves every 10 s; Inter 11 pt on a 14 pt line, growing up to 1.3 times with the phone's text size; 12 pt in
 from the picture's edge; the bottom corners a further `max(10% of the picture height, 44 pt)` up,
 clear of the caption band and the controls bar. On a phone held upright the picture is about 390 pt
 wide, so 1 pt is about 4.9 video px: the top name ends about 150 px down, the bottom name sits
@@ -439,6 +456,7 @@ well. A render takes about half a minute per minute of video on 2 cores.
 | Model | `eleven_v4` |
 | How it is recorded | through the ElevenLabs connector (MCP), one take for the whole lesson, by whoever the owner names. Never through the API: API synthesis in the pipeline stays off (the `voice_api` input of Publish lessons stays unticked) |
 | Cost | about 1 900 credits per lesson. Spend credits only on the lesson's own recording |
+| Credits | before a batch, check the account's remaining credits (the Starter plan allows about 30 000 a month, about 15 lessons). Report the credits each lesson used |
 | Text to record | `pnpm content:narration --v4 <lesson-dir>`: one paragraph per scene, a `[long pause]` line between scenes (`eleven_v4` takes no `<break>` tags). The last line gives the characters and the `narration_hash` (SHA-256 of that exact text). Record it exactly as printed |
 
 Breaks between scenes (enforced by the publish run, `narration.scene_breaks_unclear`): each must be
@@ -595,7 +613,8 @@ Done
 4. **Exam marks and levels.** Exam totals run from 20 to 28 marks, and lesson 1.1's exam has no
    level-1 question while the others have 3 or 4. Is there a target total or mix?
 5. **"Always, sometimes or never" questions.** You removed one from an exam. Lesson 1.4's quiz
-   still has one (`q17-negative-always`). Keep them in quizzes, or drop them?
+   still has one (`q17-negative-always`); it stays there for now under your decision so far.
+   Keep such questions in quizzes, or drop them?
 6. **Bank-only questions.** Each lesson has 6 to 8 questions in neither the quiz nor the exam.
    Are they wanted (for teachers, for later tests), or should each pack hold only what is used?
 7. **Unit tests.** Exams can belong to a section as well as a lesson, but the pipeline makes only
@@ -603,8 +622,9 @@ Done
 8. **Section titles** come from folder names, so they cannot hold capitals after the first letter
    or punctuation ("Fractions, decimals and percentages" is not possible). Is that acceptable?
 9. **Labs** keep progress on the phone only and do not count towards completion. Should they?
-10. **Voice licence.** Which ElevenLabs plan covers commercial use of the recordings is still for you
-    to confirm.
-11. **Watermark corners.** The corner zones in section 9 come from the W62 branch (corner-only,
-    faint grey name), which was not merged when this brief was written; they need a check once it
-    is.
+10. **Voice licence.** ElevenLabs' pricing page lists a commercial licence as part of the Starter
+    plan, and your account is on Starter (checked on 14 Dec 2026 through the connector). It stays
+    your responsibility to keep the account on a paid plan while recordings are made, and to check
+    the licence terms again if the plan changes.
+11. **Watermark corners.** The corner zones in section 9 use an estimated username width, and the
+    faint grey name has been seen only in browser screenshots. Please confirm the look on a phone.
