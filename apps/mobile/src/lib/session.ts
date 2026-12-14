@@ -25,6 +25,11 @@ export function useCurrentUserId(): string | null {
   return useSessionStore((s) => s.session?.userId ?? null);
 }
 
+/** The signed-in person's user id at this moment, for work that runs outside rendering. */
+export function currentUserId(): string | null {
+  return useSessionStore.getState().session?.userId ?? null;
+}
+
 /**
  * Runs `reset` whenever the signed-in user changes: at sign-out, and when another person signs in
  * on the same phone. Memory that belongs to one person (a store outside the query cache, which
