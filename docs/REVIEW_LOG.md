@@ -19,23 +19,103 @@ States of a finding: **fixed in #N** (merged, with a test that fails before and 
 
 | Area                        | Last deep pass                                                  |
 | --------------------------- | --------------------------------------------------------------- |
-| (a) Edge Functions          | 2026-12-13 night                                                |
-| (b) SQL                     | 2026-12-13 night                                                |
-| (c) Security as an attacker | 2026-12-13 night                                                |
-| (d) Phone app               | never (its storage, links and WebViews were read under (c))     |
-| (e) Web panel               | never (its headers and server actions were read under (c))      |
-| (f) Performance and load    | never (B-2 was found under (b))                                 |
+| (a) Edge Functions          | 2026-12-13 night; what merged up to 93d86dc, 2026-12-14 morning |
+| (b) SQL                     | 2026-12-13 night; what merged up to 93d86dc, 2026-12-14 morning |
+| (c) Security as an attacker | 2026-12-13 night; what merged up to 93d86dc, 2026-12-14 morning |
+| (d) Phone app               | 2026-12-14 morning                                              |
+| (e) Web panel               | 2026-12-14 morning                                              |
+| (f) Performance and load    | never (B-2 under (b), E-1 under (e), D-10 under (d))            |
 | (g) Architecture            | never                                                           |
 | (h) Docs against the code   | never                                                           |
 
 ## Carried over: the next run starts here
 
-1. **The assessment builder's hidden copy.** The live panel specs now ignore hidden copies of a form (#67), which is what made `admin-content.live.spec.ts` flaky. Shown: Next 16.5 with `cacheComponents` keeps earlier states of a route mounted in a hidden `<Activity>`. Not shown: what makes the route change right after a fresh load. A lead, not proven: every panel render logs "Date.now() while prerendering", from supabase-js inside `getCurrentStaff`.
-2. **A second flaky test, not fixed:** `supabase/functions/e2e/flows.e2e.ts` ("sign-up and sign-in with the authenticator app") failed once and passed on the next run; if the 30-second code step rolls over between set-up and the replay check, the replayed code is a new, valid one.
-3. **Merged by other sessions during this run and not reviewed:** #58 (W44 marking), #62 (W45 pack diagrams), #65 (W44 content), #68 (W45 test environment workflow and `configure.sh`). A second Dependabot pull request, #69, is open beside #50.
-4. **Waiting for the owner:** C-4, C-5, Dependabot #50, and the Auth rate limits of C-1 (docs/SETUP.md, "Web panel").
-5. The "not reached" lists of the entry below.
-6. Areas for the next runs, in order: (e) web panel, (d) phone app, (f) performance and load, then (g) and (h).
+1. **The hosted test project is behind `main` (needs the owner, O-1 below).** Vercel deploys the panel on every merge; the database and the functions of the test project move only when the owner runs "Test environment" (the database and three functions also when "Publish lessons" runs). Until then the panel of the test site cannot save a quiz, an exam or a question (#86 changed `save_assessment` and `save_question`), the admins' attachments page misses its new SQL (#85), and the functions there are the ones of 13 December.
+2. **Merged by other sessions during this run and not reviewed:** #84 (W52 a file or a link on a lesson), #88 (W53 App Store pack), #89 (W55 publisher details, legal pages), #90 (W54 production environment).
+3. **Open: low, confirmed by reading, not fixed yet.**
+   - A panel form that Next brings back from its route cache keeps the version it was first loaded with. After a change made elsewhere (a reorder of its section also moves a lesson's `updated_at`), every save answers `conflict` until a full reload, although the page was given fresh data (`lesson-editor-screen.tsx`, the question and the assessment editors; ADR 0058 accepts the reorder case). In the same editors, after a refused delete, a later save conflict shows the delete's words.
+   - `listAssessments` (`questions/api/queries.ts`) stops at the newest 500 without saying so. A kid's attempt history on the teacher's page is capped at 100 across all subjects before it is filtered to the class's subject (`getKidDetail`).
+   - A video save that is still on its way when the kid leaves the lesson, and then fails, is not sent again (what is left of D-3).
+   - A lesson published by hand and never by the pipeline has no recorded hashes: hidden, it is published again by the next publishing run. Lessons left half published before #82 are not repaired (publish the exam in the panel).
+   - `assessment-editor-screen.tsx` is 302 lines.
+4. **Suspected, not confirmed.** Marks changed while an exam attempt is open: `score_attempt()` takes `max_score` from the current marks while the answers were marked with the old ones, so a full-marks attempt could score under 100% (older than this run's changes; trace it under (a)). The pipeline adopts a hand-made section by title and a subject by slug and then publishes them, with whatever lessons are marked published inside. The class grid runs `class_lesson_progress` once per page of 1,000 rows (4 runs for 40 kids and 100 lessons): measure it under (f).
+5. **Waiting for the owner:** O-1 to O-6 of the entry below, and from the first run C-4, C-5 and the Auth rate limits of C-1 (docs/SETUP.md, "Web panel").
+6. The "not reached" lists of the two entries below.
+7. Areas for the next runs, in order: (f) performance and load, (g) architecture, (h) docs against the code; then (a), (b) and (c) again.
+
+## 2026-12-14, morning (07:42 to about 12:30 Africa/Cairo)
+
+Second run. Reviewed at `main` 93d86dc: (e) the web panel and (d) the phone app, each for the first time, and the backend, tooling and CI side of what merged since the first run (#58, #62, #65, #68, #71 to #73, #75 to #78, with the carried-over items of the first run), one reviewer each, read-only, every finding traced through the code and checked again by the coordinator before any fix. `main` was green at the start and after the merges of this run (the CI runs of e62dfa8 and 96161a7 were cancelled by the merge that followed within seconds; the next commit's run covers them). The fixes are eight pull requests: #79 to #83 and #85 to #87. Each was read before its merge: #79 to #83 by the coordinator, #85 to #87 by an independent reviewer each, with no blocking finding. Reading #79 found D-5b, a way to lose a running exam that #79 itself would have opened: it was fixed in #79 before the merge and was never on `main`.
+
+How much is proven. Every fix has a test that failed before it and passes after it. The failure is on record in CI for A-10 (runs 49224770188 and 49225266175), A-12 (49224835310), D-1 on the server and D-6 (49226065278), A-13 (49240863001), D-5b (49235451539), the SQL of E-9 (49241733212) and of E-3 (49241889570), E-4 (49243312541), E-2, E-5 and the staff reset (49244899692) and A-14 (49253226224). It was seen on a local run only, because CI stopped earlier at lint or typecheck, for A-11, D-9, E-1, E-6, E-7, E-8 and the phone tests of D-1, D-2, D-3, D-4, D-5, D-7, D-8, D-10 and D-11. The flaky test (item 2 of the first run) cannot be made to fail on purpose. Nothing was tried on a real phone: that an Arabic keyboard types Arabic-Indic digits into the code fields (D-9), that a video plays on behind an exam (D-4) and that Android never gives up on a request (D-10) were read in the app's code and in the code of React Native, Expo and expo-video. Findings marked needs the owner, open or suspected were confirmed by reading only.
+
+### Medium
+
+| ID | Finding | State |
+| --- | --- | --- |
+| A-10 | Every publishing run put lessons that staff had set back to draft live again, the opposite of what docs/CONTENT_PIPELINE.md promises ("Hide it now"), and a publish that failed halfway left a lesson live without its exam for good. | fixed in #82: `content_sources` records what the pipeline last published; `publish_content_lesson()` publishes lesson, quiz, exam, section and subject in one transaction and keeps a hidden lesson hidden until its pack or video changes (ADR 0057) |
+| A-11 | The marking engine refused right answers typed with Arabic-Indic digits (`٥` for 5 was "invalid"), with the Arabic decimal or thousands separator, with a trailing point (`5.`) or in brackets (`(-5)`). Answers come from the app's own keypad by default, so it needs the kid to switch to the system keyboard. | fixed in #80: one `toAsciiDigits()` in `packages/shared`, used by the engine's clean-up; wrong answers stay wrong (tests) |
+| D-1 | Opening an exam again could start a new attempt without the kid pressing Start: the screen resumed from a cached answer worked out with the device clock, and `start-attempt` opens a new attempt once the old one is overdue. A kid who left with minutes to go and came back just after the end used up an attempt (of 2). | fixed in #81: `start-attempt` takes `resume_only` and then never opens an attempt; the phone sends it unless Start was pressed (ADR 0054) |
+| D-2 | Signing out deleted exam submissions that had not reached the server: one try, then the queue was emptied whatever the answer, also on a forced sign-out, and before a sign-out that could itself fail offline. | fixed in #81: an entry leaves the queue only when delivered or refused for good; the rest is sent at the kid's next sign-in on that phone |
+| D-3 | A video save that failed counted as sent, so the end of a video could be lost and the lesson stayed under its 90%. | fixed in #79: a save counts only once the server took it (ADR 0055) |
+| D-4 | The lesson video kept playing, with its sound, behind the quiz and the exam, and went on counting as watched. | fixed in #79: the player pauses and saves when the lesson loses focus |
+| D-5 | Screens that stay mounted never refreshed: a parent's home showed the grades of its first load until the app was killed, and a read that failed offline was not tried again. | fixed in #79: stale data is read again when the app or a screen comes back |
+| D-5b | Found while reading #79: with that refresh, a failed re-read of the exam's start screen replaced a running exam by an error screen, and on return the answers typed since the start were overwritten by the first snapshot. | fixed in #79 before its merge: a failed refresh never replaces data on screen (exam, results, review, child device, pictures, video), and an exam restores its latest answers |
+| D-9 | Codes typed with Arabic-Indic digits were thrown away by every code field (the kid's sign-in code, the email, WhatsApp and authenticator codes on the phone, the second step on the panel), and phone numbers typed that way were refused: `\d` in JavaScript is ASCII only. On a phone whose keyboard is Arabic the number pad types such digits. | fixed in #80: the same `toAsciiDigits()` in both code fields, the kid code helpers, the phone number fields and the panel's number fields; the servers stay strict |
+| D-10 | No request of the phone app had a time limit except answering and submitting, and on Android React Native sets none at all: a dead connection could leave a screen loading for good. | fixed in #79: 20 seconds for every request of the Supabase client (5 minutes for uploads), ending in the screens' retry state |
+| E-1 | The class progress grid and its CSV were cut at 1,000 rows (kids times lessons), and the kids cut off showed as "Not started": 30 kids and 40 lessons are enough. | fixed in #85: the grid pages with an exact count and fails loudly on a short read (ADR 0056) |
+| E-2 | An emailed invite or reset link was used up by a plain GET: a school mail gateway that opens links spent it before the teacher did, and the panel had no "Forgot password?", so the teacher was locked out with no way back from the panel. | fixed in #87: the link opens a page with one button and only the button verifies; staff can reset a password from the sign-in page with the emailed code (ADR 0059, staff way in) |
+| E-3 | Two saves of one lesson, quiz, exam or question: the later one silently wiped the earlier one, also a change made by the publishing pipeline, and could put a hidden lesson back live. | fixed in #86: a save carries the version it was loaded with and is refused with "this changed while you were working" (ADR 0058) |
+
+### Low
+
+| ID | Finding | State |
+| --- | --- | --- |
+| A-12 | A late or repeated `track.created` webhook set a ready caption track back to "preparing", so kids lost the captions. | fixed in #80: a track's status only moves forward |
+| A-13 | CI never type-checked the functions' entry points and real adapters; one type error (`Role` not imported) was on `main`. | fixed in #83: `deno check` over every `*/index.ts` |
+| A-14 | `invite-teacher` turned an existing account whose email was not confirmed yet into a teacher (a parent who had not typed the email code; a pending editor or admin). Found by the author of #87 and confirmed by its reviewer. | fixed in #87: the function looks the address up first (`invite_target()`) and changes nothing unless it is a pending teacher |
+| D-6 | `submit-attempt` refused bodies its own schema allows (16 KB against 100 long answers), and the phone dropped such a submission as final. | fixed in #81: the limit follows the schema |
+| D-7 | "Submitting" could last about 150 seconds with no way out. | fixed in #81: 60 seconds in all, then Retry, with the submission still queued |
+| D-8 | A kid's lab progress and a parent's push prompt stayed in memory for the next person on the phone. | fixed in #79 |
+| D-11 | The keychain store removed a value before writing the new one, and two saves of one key could interleave. | fixed in #81: one key's operations run in order, and it writes before it removes; the stored format is unchanged |
+| E-4 | "New question" and "New quiz or exam" came back filled with the item just created (Next 16.5 keeps earlier states of a route), so a second save made a duplicate. This also explains item 1 of the first run. | fixed in #86 (a live spec failed first) |
+| E-5 | Nobody could invite a teacher from the panel: the function existed, a form did not. | fixed in #87: "Invite a teacher" on People, admins only. No control to change roles: see O-5 |
+| E-6 | A delete refused because kids have worked on the content said "We could not find this". | fixed in #85: it says so and points to "set it to draft" |
+| E-7 | Turning a quiz into an exam saved a fixed 20 minutes and 2 attempts instead of the admin's defaults. | fixed in #86 |
+| E-8 | The audit log's date filter used UTC days while the table shows local times. | fixed in #85: the admin's own days |
+| E-9 | The admins' attachments page built its kid filter from 1,000 rows and its names from one very long request. | fixed in #85: `admin_attachment_kids()` |
+| item 2 | The flaky authenticator test of the first run: a test bug, not a product bug. The "replayed" code was a new valid one when the 30-second step rolled over. | fixed in #80: the test replays the spent step itself |
+
+### Needs the owner
+
+| ID | What | What to do |
+| --- | --- | --- |
+| O-1 | The hosted test project is behind `main` (item 1 of "Carried over" above). | GitHub, Actions, "Test environment", Run workflow (docs/TEST_ENVIRONMENT.md). Then paste the new words of the invite and reset emails if the run says it could not set the templates (docs/SETUP.md, "Web panel", step 7) |
+| O-2 | Vercel's preview deployment fails on every pull request that touches the panel, since Vercel was connected; the deployments of `main` succeed (the one of e62dfa8 says "Canceled from the Vercel Dashboard"). The build log is only in the Vercel account. The pull requests of this run were merged with CI and CodeQL green and this status red. | Open one failed preview in Vercel and read its log, or turn previews off |
+| O-3 | The emailed 6-digit reset code is never locked after wrong tries: Auth limits the checks per address only (30 in 5 minutes), about 60 guesses per code through one address and no ceiling across many addresses. A right guess gives a first-step session: it can set a new password, and on an account with no second step yet it can add one. The parents' reset in the phone app has always worked this way; the staff reset of #87 uses the same code and adds no new exposure (the numbers are in the review of #87). | A product and plan decision: longer email codes (an Auth setting; the apps' fields must follow) and custom SMTP (O-4) |
+| O-4 | Auth's email budget is one for the whole project: reset requests can use it up, and sign-up codes and invites then stop. | Custom SMTP with a higher limit before launch (docs/SETUP.md, "Web panel", step 7) |
+| O-5 | `set-role` has no screen: an admin cannot make an editor or another admin from the panel. | Decide whether admins get a role control |
+| O-6 | Dependabot: #74 holds everything #50 has (the same target SHAs) and `publish-lessons.yml` too. Only `uses:` lines change and every action stays pinned to a full SHA; several are major versions (checkout 5 to 7, cache 4 to 6, setup-node 5 to 7, upload-artifact 4 to 7, gitleaks-action 2 to 3, pnpm/action-setup 4 to 6, supabase/setup-cli 1 to 3). The SHAs could not be compared with the actions' own repositories from this workspace. | Close #50; have #74 rebased and merge it, or close it |
+
+### Also looked at
+
+- **Item 1 of the first run** (the assessment builder's hidden copy): explained by E-4. Next 16.5 with `cacheComponents` keeps up to three earlier states of a route and reuses one on any navigation to it. The "Date.now() while prerendering" lead was not proven. No `use cache`, `unstable_cache` or `revalidate` exists in `apps/web/src`, and `getCurrentStaff` is cached per request only, so no per-user data reaches a cache shared between users.
+- **Deploying.** "Publish lessons" ran on `main` after #82 and succeeded: the test project has migration 20261214150000 and the new `content-publish`. The later migrations (150100 of #86, 150200 of #85, 150300 of #87) and the other functions wait for O-1.
+- **Decision records** of this run: 0054 to 0058 and "0059 staff way in". Two records carry the number 0059: this run gave its numbers out before W55 merged its own.
+- **Not blocking, from the readings of #85 to #87:** items 3 and 4 of "Carried over" above. In the staff reset a known address answers more slowly than an unknown one, because Auth sends the email inside the request (the same in the phone app).
+
+### Checked and found sound
+
+- (d) The exam clock (server time, never more than the server allows); answers kept on the phone and restored after a kill; a queued submission sent again on opening and on return; a double tap sends once; repeated submits are safe; grades and progress refreshed before the results show; quiz answers safe to repeat; solutions withheld by the server; the video token renewed before it expires; the whole query cache cleared at sign-out; a replaced kid session signed out with a notice; the push token removed before sign-out; role guards; the device-code countdown on the server's time.
+- (e) Every server action guards itself (people, settings, reports and exports are admin only inside the action); teacher routes check class, kid and attempt against each other; deactivation takes effect at once; the idle rule (ADR 0049) and the staff send limits (ADR 0051) lock out no honest user; CSV formula escaping on every export; double submit; a lesson pack import rolls back when a picture fails; question images are checked on the server.
+- (a), (b), (c) for what merged since the first run: who may call `content-publish` (a run key of 64 hex characters, stored hashed, at most 3 hours, checked before the body is read); the new tables reached with the service role only, with pgTAP; the narration bucket private; the pack sync is one transaction that never deletes questions or attempts and runs under the same exam-secrecy triggers; a pack cannot reach another year's lesson or a hand-made one; pictures are checked by their bytes and no SVG is stored or rendered; the publishing workflow (main only, `concurrency`, pinned actions, a masked key, a failed lesson fails the run); F-27 and F-28 are no worse than documented; `configure.sh`; the W44 marking changes; the W46 answer-key check.
+
+### Not reached
+
+- (d) Lesson notes in the WebView (behaviour and speed); the lab screen beyond its store; add a kid (how the consent is rendered), edit a kid, change of year, delete the family; the teacher's side on the phone and its upload; inbox paging and opening a push; the kid sign-in screen; the round trips of the home and section screens.
+- (e) The video upload screen's status polling and replacement; the lesson hub's files, lab and preview pages; the pack route; `reorder_content`; consent versions in settings beyond the action.
+- Merged work: `video_uploads.startUpload` and the Mux track calls; `tooling/diagrams`, `tooling/labs` and the narration tools; the parse rules of `expression.ts` and `numbers.ts` beyond the probes; whether the Deno tests of `content-publish` cover every abuse case; caption (VTT) text as untrusted input; the lesson position rule when a pack moves a lesson.
+- The "not reached" lists of the first run stand, except its item on the 16 KB body limit (now D-6).
 
 ## 2026-12-13, night (20:42 to about 22:45 Africa/Cairo)
 
