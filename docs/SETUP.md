@@ -245,13 +245,10 @@ The icon and splash are drawn by `pnpm --filter @ig-skool/mobile brand-assets` (
 
 ## Legal pages (W22)
 
-`/privacy` and `/terms` on the web panel are public drafts. A lawyer must review them before launch, including what Egypt's Personal Data Protection Law (Law No. 151 of 2020) and its executive regulations (2025) require; the questions are listed in [`RELEASE.md`](RELEASE.md), step 1. The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`. Fill in every placeholder (they show highlighted on the pages; the tests fail on a placeholder not in this list):
+`/privacy` and `/terms` on the web panel are public drafts. A lawyer must review them before launch, including what Egypt's Personal Data Protection Law (Law No. 151 of 2020) and its executive regulations (2025) require; the questions are listed in [`RELEASE.md`](RELEASE.md), step 1. The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`. The publisher is filled in (W55): vehiclecoders, Giza, Egypt, info@vehiclecoders.com; the lawyer confirms the legal name, form and registration (a `review` note asks). Make sure that inbox is read: it receives privacy and deletion requests. Fill in every placeholder (they show highlighted on the pages; the tests fail on a placeholder not in this list):
 
 | Placeholder | What to put |
 | --- | --- |
-| `[Company name]` | The legal name of the company that publishes the app |
-| `[Company address]` | Its registered address |
-| `[Contact email]` | An address that is read, for privacy and deletion requests |
 | `[Country of law]` | The country whose law governs the terms |
 | `[Effective date]` | The date the documents take effect |
 | `[Hosting provider]` | The web panel's host (for example Vercel) |

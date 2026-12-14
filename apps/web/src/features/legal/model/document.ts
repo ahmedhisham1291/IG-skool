@@ -1,6 +1,6 @@
 // The shape of a legal page. The words are content, kept with the feature like a lesson's notes,
 // so that the owner's lawyer can review one file per document. Placeholders in square brackets
-// (`[Company name]`) are what the owner fills in before launch (docs/SETUP.md, "Legal pages").
+// (`[Effective date]`) are what the owner fills in before launch (docs/SETUP.md, "Legal pages").
 
 export type LegalBlock =
   | { kind: 'p'; text: string }
@@ -29,9 +29,6 @@ export const review = (text: string): LegalBlock => ({ kind: 'review', text });
 
 /** Everything the owner must fill in. A placeholder not listed here fails the tests. */
 export const PLACEHOLDERS = [
-  '[Company name]',
-  '[Company address]',
-  '[Contact email]',
   '[Country of law]',
   '[Effective date]',
   '[Hosting provider]',

@@ -6,16 +6,19 @@ export const privacyPolicy: LegalDocument = {
   title: 'Privacy policy',
   summary:
     'What IG Skool collects about parents, children and teachers, why, who helps us run the service, and how to delete it.',
-  version: 'draft-2026-12',
+  version: 'draft-2026-12-14',
   sections: [
     {
       id: 'about',
       heading: 'About this policy',
       blocks: [
         p(
-          'IG Skool is an app for learning maths from Year 7 to Year 12, with lesson videos, notes, quizzes and exams. It is run by [Company name], [Company address] ("we"). This policy applies to the IG Skool phone app and web panel from [Effective date].',
+          'IG Skool is an app for learning maths from Year 7 to Year 12, with lesson videos, notes, quizzes and exams. It is run by vehiclecoders, Giza, Egypt ("we"). This policy applies to the IG Skool phone app and web panel from [Effective date].',
         ),
-        p('Questions about privacy go to [Contact email].'),
+        p('Questions about privacy go to info@vehiclecoders.com.'),
+        review(
+          'For the lawyer: confirm that "vehiclecoders" is the full legal name of the publisher, and whether its legal form, commercial registration number and full street address must be stated here.',
+        ),
       ],
     },
     {
@@ -142,7 +145,7 @@ export const privacyPolicy: LegalDocument = {
           'Delete one child: in the app, open the child, then Remove under Manage. Their sign-in, progress and grades are deleted.',
           'Change names and the sign-in steps in the app at any time.',
           'Turn push notifications and the weekly email off in Settings.',
-          'Ask for a copy of your data, a correction, or deletion by writing to [Contact email].',
+          'Ask for a copy of your data, a correction, or deletion by writing to info@vehiclecoders.com.',
         ),
       ],
     },
@@ -160,7 +163,7 @@ export const privacyPolicy: LegalDocument = {
       heading: 'Laws and your rights',
       blocks: [
         p(
-          'Data protection laws give you rights over your data, such as access, correction and deletion. Write to [Contact email] to use them.',
+          'Data protection laws give you rights over your data, such as access, correction and deletion. Write to info@vehiclecoders.com to use them.',
         ),
         review(
           "For the lawyer: Egypt's Personal Data Protection Law (Law No. 151 of 2020) and its executive regulations (2025) may apply, as may the laws of other countries where families use the app. Confirm which laws apply, the legal basis for each use of data, any registration, licence or data protection officer that is required, how children's data must be handled, and the deadline for answering requests.",
@@ -179,7 +182,7 @@ export const privacyPolicy: LegalDocument = {
     {
       id: 'contact',
       heading: 'Contact',
-      blocks: [p('[Company name], [Company address]. Email: [Contact email].')],
+      blocks: [p('vehiclecoders, Giza, Egypt. Email: info@vehiclecoders.com.')],
     },
   ],
 };

@@ -25,7 +25,7 @@ describe('legal documents', () => {
       docs.flatMap((doc) => documentTexts(doc).flatMap((text) => text.match(/\[[^\]]+\]/g) ?? [])),
     );
     expect([...used].filter((p) => !(PLACEHOLDERS as readonly string[]).includes(p))).toEqual([]);
-    expect(used.has('[Company name]')).toBe(true);
+    expect(used.has('[Effective date]')).toBe(true);
     expect(used.has('[Country of law]')).toBe(true);
   });
 
@@ -34,6 +34,14 @@ describe('legal documents', () => {
       const ids = doc.sections.map((s) => s.id);
       expect(new Set(ids).size).toBe(ids.length);
       for (const section of doc.sections) expect(section.blocks.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('names the publisher and its contact email', () => {
+    for (const doc of docs) {
+      const words = documentTexts(doc).join(' ');
+      expect(words).toContain('vehiclecoders, Giza, Egypt');
+      expect(words).toContain('info@vehiclecoders.com');
     }
   });
 
