@@ -25,7 +25,7 @@ function setup() {
       calls.puts.push(new Uint8Array(init.body));
       return new Response(null, { status: 200 });
     }
-    const body = url.includes('elevenlabsusercontent.com') ? HANDED : KEPT;
+    const body = new URL(url).hostname === STORAGE ? KEPT : HANDED;
     return new Response(body, { status: 200, headers: { 'content-type': 'audio/mpeg' } });
   };
   const audio = {
