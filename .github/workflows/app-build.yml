@@ -35,7 +35,10 @@ jobs:
   test:
     if: github.ref == 'refs/heads/main' && inputs.target == 'test'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
     steps:
       - name: Is the feature on
         id: gate
@@ -51,6 +54,14 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
         if: steps.gate.outputs.on == 'true'
+      # Release order (docs/APP_UPDATES.md): the test server must already run every server
+      # change of this commit; test waits for the deploy a merge starts by itself.
+      - name: Is the test server up to date
+        if: steps.gate.outputs.on == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.sha }}
+        run: node scripts/app-update/server-check.mjs test
       - name: Build the test app and send it to TestFlight
         if: steps.gate.outputs.on == 'true'
         env:
@@ -64,6 +75,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: production
+    permissions:
+      contents: read
+      actions: read
     steps:
       - name: Check the confirmation
         env:
@@ -84,6 +98,14 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
         if: steps.gate.outputs.on == 'true'
+      # Release order (docs/APP_UPDATES.md): the production server must already run every server
+      # change of this commit; test waits for the deploy a merge starts by itself.
+      - name: Is the production server up to date
+        if: steps.gate.outputs.on == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.sha }}
+        run: node scripts/app-update/server-check.mjs production
       - name: Build the production app and send it to TestFlight
         if: steps.gate.outputs.on == 'true'
         env:

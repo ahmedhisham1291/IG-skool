@@ -59,6 +59,9 @@ jobs:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.target == 'test')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
     steps:
       # The token is the switch: without it the run ends here, green, with a notice.
       - name: Is the feature on
@@ -76,6 +79,14 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
         if: steps.gate.outputs.on == 'true'
+      # Release order (docs/APP_UPDATES.md): the test server must already run every server
+      # change of this commit; test waits for the deploy a merge starts by itself.
+      - name: Is the test server up to date
+        if: steps.gate.outputs.on == 'true' && (github.event_name == 'push' || inputs.action == 'update')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.sha }}
+        run: node scripts/app-update/server-check.mjs test
       - name: Publish to the test channel
         if: steps.gate.outputs.on == 'true'
         env:
@@ -92,6 +103,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: production
+    permissions:
+      contents: read
+      actions: read
     steps:
       - name: Check the confirmation
         env:
@@ -112,6 +126,14 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
         if: steps.gate.outputs.on == 'true'
+      # Release order (docs/APP_UPDATES.md): the production server must already run every server
+      # change of this commit; test waits for the deploy a merge starts by itself.
+      - name: Is the production server up to date
+        if: steps.gate.outputs.on == 'true' && inputs.action == 'update'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.sha }}
+        run: node scripts/app-update/server-check.mjs production
       - name: Publish to the production channel
         if: steps.gate.outputs.on == 'true'
         env:
