@@ -14,6 +14,8 @@ import {
   isRetryable,
   readIndex,
   readQueued,
+  SUBMIT_RETRY,
+  SUBMIT_TIMEOUT_MS,
 } from '../model/submit';
 
 jest.mock('../api/attempts', () => ({ submitAttempt: jest.fn() }));
@@ -119,12 +121,43 @@ describe('after an app restart', () => {
     hook.unmount();
   });
 
-  it('gives the queue one last try before a sign-out, then empties it', async () => {
-    await queueSubmit(queued(A));
-    await queueSubmit(queued(B));
-    submit.mockResolvedValueOnce(null as never).mockRejectedValueOnce(new AppError('network'));
+  it('gives the queue one last try before a sign-out and keeps what was not delivered', async () => {
+    const C = '70000000-0000-4000-8000-000000000003';
+    const D = '70000000-0000-4000-8000-000000000004';
+    for (const id of [A, B, C, D]) await queueSubmit(queued(id));
+    submit
+      .mockResolvedValueOnce(null as never)
+      .mockRejectedValueOnce(new AppError('network'))
+      .mockRejectedValueOnce(new AppError('weak_session'))
+      .mockRejectedValueOnce(new AppError('not_found'));
     await emptyQueueBeforeSignOut();
-    expect(submit).toHaveBeenCalledTimes(2);
-    expect(await queuedSubmits()).toEqual([]);
+    expect(submit).toHaveBeenCalledTimes(4);
+    // Delivered (A) and refused for good (D) leave the queue; the rest waits for the next sign-in.
+    expect((await queuedSubmits()).map((q) => q.attempt_id)).toEqual([B, C]);
+  });
+});
+
+describe('the time budget of a delivery', () => {
+  afterEach(() => jest.useRealTimers());
+
+  it('gives up within about a minute when every send hangs, and keeps the submission', async () => {
+    jest.useFakeTimers();
+    // Each send fails as a lost connection after its time limit, as callFunction does.
+    submit.mockImplementation(
+      (...args: unknown[]) =>
+        new Promise<never>((_, reject) => {
+          const limit = typeof args[2] === 'number' ? args[2] : SUBMIT_TIMEOUT_MS;
+          setTimeout(() => reject(new AppError('network', 'timed out')), limit);
+        }),
+    );
+    await queueSubmit(queued(A));
+    let result: unknown = null;
+    void deliverSubmit(queued(A), { ...SUBMIT_RETRY, random: () => 0.5 }).then((r) => {
+      result = r;
+    });
+    await jest.advanceTimersByTimeAsync(60_000);
+    expect(result).toMatchObject({ status: 'failed', dropped: false });
+    expect(EXAM_GRACE_S * 1000 - 60_000).toBeGreaterThanOrEqual(AUTO_SUBMIT_SPREAD_MS);
+    expect(await queuedSubmit(A)).not.toBeNull();
   });
 });

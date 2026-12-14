@@ -43,4 +43,34 @@ describe('withRetry', () => {
     expect(run).toHaveBeenCalledTimes(4);
     expect(waits).toEqual([500, 1000, 2000]);
   });
+
+  it('stops when the time budget is used, and gives the last try only what is left', async () => {
+    jest.useFakeTimers();
+    try {
+      const limits: (number | undefined)[] = [];
+      const run = jest.fn(
+        (limit?: number) =>
+          new Promise<never>((_, reject) => {
+            limits.push(limit);
+            setTimeout(() => reject('timeout'), Math.min(20_000, limit ?? 20_000));
+          }),
+      );
+      let outcome: unknown = 'still running';
+      void withRetry(run, {
+        baseMs: 1000,
+        capMs: 1000,
+        maxTries: 10,
+        totalMs: 50_000,
+        retryable: (e: unknown) => e === 'timeout',
+        random: () => 0,
+      }).catch((e: unknown) => {
+        outcome = e;
+      });
+      await jest.advanceTimersByTimeAsync(50_000);
+      expect(outcome).toBe('timeout');
+      expect(limits).toEqual([50_000, 30_000, 10_000]);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
 });
