@@ -103,6 +103,7 @@ export const states: Shot[] = [
   { name: 'lesson-quiz-error', path: '/gallery/lesson-quiz-error' },
   { name: 'lesson-lab-none', path: '/gallery/lesson-lab-none' },
   { name: 'lesson-lab-missing', path: '/gallery/lesson-lab-missing' },
+  { name: 'lesson-files-add', path: '/gallery/lesson-files-add' },
   { name: 'lesson-files-empty', path: '/gallery/lesson-files-empty' },
   { name: 'lesson-files-error', path: '/gallery/lesson-files-error' },
   { name: 'settings-phone', path: '/gallery/settings', viewport: phone, fullPage: true },

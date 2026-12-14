@@ -34,6 +34,8 @@ const a = strings.attachments;
 const t = a.lessonFiles;
 const LESSON = '60000000-0000-4000-8000-000000000001';
 const filters = lessonFilters(LESSON);
+const lesson = { id: LESSON, title: 'Ratio' };
+const add = { requestUpload: vi.fn(), addFile: vi.fn(), addLink: vi.fn() };
 
 function show(
   rows = mockAdminAttachments.rows,
@@ -42,9 +44,10 @@ function show(
   render(
     <ToastProvider>
       <LessonFilesPanel
-        lessonId={LESSON}
+        lesson={lesson}
         state={{ kind: 'ready', page: { ...mockAdminAttachments, filters, rows } }}
         remove={remove}
+        add={add}
       />
     </ToastProvider>,
   );
@@ -73,7 +76,12 @@ describe('LessonFilesPanel', () => {
 
   it('shows an error with Retry when the files did not load', () => {
     render(
-      <LessonFilesPanel lessonId={LESSON} state={{ kind: 'error', filters }} remove={vi.fn()} />,
+      <LessonFilesPanel
+        lesson={lesson}
+        state={{ kind: 'error', filters }}
+        remove={vi.fn()}
+        add={add}
+      />,
     );
     expect(screen.getByRole('heading', { name: a.errorTitle })).toBeTruthy();
     expect(screen.getByRole('button', { name: strings.ui.states.retry })).toBeTruthy();

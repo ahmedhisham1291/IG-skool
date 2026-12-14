@@ -5,7 +5,8 @@ import { email, signInWithApp, staffWithApp } from './live-helpers';
 // The admin's content flow against the real local stack (W21): sign in with the second step,
 // add a lesson to the seeded section, a question to the bank, and a quiz with that question
 // attached to the new lesson. Then the lesson page leads to the lesson's quiz, exam and files
-// (W51), and the quiz leads back to its lesson.
+// (W51), where a link is added for everyone and removed (W52), and the quiz leads back to its
+// lesson.
 //
 // With cacheComponents, Next.js keeps up to three earlier states of each route level mounted in a
 // hidden <Activity> (display: none) for back and forward navigation, so a page can briefly hold a
@@ -97,6 +98,23 @@ test('an admin creates a lesson, a question and a quiz, and reaches them from th
   await expect(page).toHaveURL(new RegExp(`${lessonPath}/files$`));
   await expect(page.getByRole('heading', { name: 'No files on this lesson yet' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open in Attachments' })).toBeVisible();
+
+  // Add a link for everyone on the lesson (W52), see it listed, and remove it. A file is covered
+  // by the unit and function tests: the local stack signs upload links for the functions' own
+  // address (kong), which the browser cannot reach.
+  const link = `https://example.com/ratio-${stamp}`;
+  await page.getByRole('button', { name: 'Add file' }).click();
+  const fileDialog = page.getByRole('dialog', { name: 'Add a file or a link' });
+  await fileDialog.getByRole('radio', { name: 'Link' }).check();
+  await fileDialog.getByRole('textbox', { name: 'Link' }).fill(link);
+  await fileDialog.getByRole('textbox', { name: 'Note' }).fill('Read before the quiz');
+  await fileDialog.getByRole('button', { name: 'Add to lesson' }).click();
+  await expect(fileDialog).toBeHidden();
+  const files = page.getByRole('table', { name: 'Files and links of this lesson' });
+  await expect(files).toContainText(link);
+  await files.getByRole('button', { name: `Remove ${link}` }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Remove' }).click();
+  await expect(page.getByRole('heading', { name: 'No files on this lesson yet' })).toBeVisible();
 
   // From the quiz back to its lesson.
   await page.goto(`${lessonPath}/quiz`);

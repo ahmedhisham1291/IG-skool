@@ -26,3 +26,5 @@ The lesson page becomes one hub with a section per part of the lesson: Overview 
 ## Consequences
 
 A new part of a lesson is a new section name in `model/lesson-hub.ts`, a panel in the owning feature and a small route file. There is no way yet to add a file for everyone on a lesson from the panel (the server allows admins and editors to); the Files section lists and removes, and links to the Attachments area.
+
+Update (W52): the Files section now adds a file or a link for everyone on the lesson. It reuses the teachers' dialog and the same calls to attachment-url (`api/add.ts`), bound to the lesson instead of a class (`model/add.ts`). It stays admin-only like the rest of the section, although attachment-url would also let an editor add for a whole lesson: editors do not see the Files section, and opening it to them is a separate decision. No migration: `attachment_may_add()` already allows admins to add for everyone, the bucket is reached only through the function's signed links, and `attachment_may_read()` already gives lesson-wide rows to the kids of the lesson's year on a live lesson.

@@ -19,11 +19,12 @@ import { useToast } from '@/ui/toast';
 import { uploadToSignedUrl } from '../api/upload';
 import { checkFile, cleanFileName } from '../model/file';
 import { linkField, noteField } from '../model/schemas';
-import type { AttachmentActions, KidOption, Target } from '../model/types';
+import type { AddAttachmentActions } from '../model/types';
 
-// Add a file or a link to a lesson, for the whole class or one kid. A file goes in three steps:
-// an upload link from the server, the file straight to Storage, then the server checks the
-// stored file and adds the row. What was typed stays until it succeeds.
+// Add a file or a link to a lesson: for a class or one kid of it (a "For" choice), or for
+// everyone on the lesson (no choice). A file goes in three steps: an upload link from the server,
+// the file straight to Storage, then the server checks the stored file and adds the row. What
+// was typed stays until it succeeds.
 
 const t = strings.attachments;
 const f = t.form;
@@ -38,13 +39,19 @@ export interface AddAttachmentValues {
   note: string;
 }
 
+export interface TargetOption {
+  value: string;
+  label: string;
+}
+
 interface AddAttachmentDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  classId: string;
-  lesson: { id: string; title: string };
-  kids: KidOption[];
-  actions: Omit<AttachmentActions, 'remove'>;
+  /** The dialog's words: its title, the line under it, and the button that adds. */
+  labels: { title: string; body: string; submit: string };
+  /** The choices under "For"; none when the attachment is for everyone on the lesson. */
+  targets?: readonly TargetOption[];
+  actions: AddAttachmentActions;
   /** Gallery and tests: the form's starting values and errors. */
   initial?: Partial<AddAttachmentValues>;
   initialErrors?: Errors;
@@ -60,14 +67,9 @@ function AddAttachmentDialog(props: AddAttachmentDialogProps) {
   );
 }
 
-function toTarget(value: string): Target {
-  return value === 'class' ? { kind: 'class' } : { kind: 'kid', kidId: value };
-}
-
 function AddAttachmentForm({
-  classId,
-  lesson,
-  kids,
+  labels,
+  targets,
   actions,
   onOpenChange,
   initial,
@@ -76,7 +78,7 @@ function AddAttachmentForm({
   const toast = useToast();
   const [values, setValues] = React.useState<AddAttachmentValues>({
     kind: 'file',
-    target: 'class',
+    target: targets?.[0]?.value ?? '',
     url: '',
     note: '',
     ...initial,
@@ -111,34 +113,30 @@ function AddAttachmentForm({
     const found = validate();
     setErrors(found);
     if (Object.keys(found).length > 0) return;
-    const scope = { classId, lessonId: lesson.id, target: toTarget(values.target) };
+    const target = values.target;
     const note = values.note.trim();
     setPending(true);
     try {
       let result;
       if (values.kind === 'link') {
-        result = await actions.addLink({ ...scope, url: values.url.trim(), note });
+        result = await actions.addLink({ url: values.url.trim(), note }, target);
       } else {
         const check = checkFile(file);
         if (!file || !check.ok) return;
         const fileName = cleanFileName(file.name);
-        const link = await actions.requestUpload({
-          ...scope,
-          fileName,
-          contentType: check.contentType,
-          sizeBytes: file.size,
-        });
+        const link = await actions.requestUpload(
+          { fileName, contentType: check.contentType, sizeBytes: file.size },
+          target,
+        );
         if (!link.ok) return failed(link.code);
         const upload = actions.upload ?? uploadToSignedUrl;
         if (!(await upload(link.data.uploadUrl, file, check.contentType))) {
           return failed('upload');
         }
-        result = await actions.addFile({
-          ...scope,
-          storagePath: link.data.storagePath,
-          fileName,
-          note,
-        });
+        result = await actions.addFile(
+          { storagePath: link.data.storagePath, fileName, note },
+          target,
+        );
       }
       if (!result.ok) return failed(result.code);
       toast({ title: t.toasts.added, tone: 'success' });
@@ -153,8 +151,8 @@ function AddAttachmentForm({
   return (
     <form noValidate onSubmit={submit}>
       <DialogHeader>
-        <DialogTitle>{f.title}</DialogTitle>
-        <DialogDescription>{f.body(lesson.title)}</DialogDescription>
+        <DialogTitle>{labels.title}</DialogTitle>
+        <DialogDescription>{labels.body}</DialogDescription>
       </DialogHeader>
       <div className="mt-6 flex flex-col gap-5">
         <fieldset className="flex flex-col gap-2">
@@ -182,23 +180,24 @@ function AddAttachmentForm({
           </div>
         </fieldset>
 
-        <Field label={f.for}>
-          {(control) => (
-            <select
-              className={controlClass}
-              {...control}
-              value={values.target}
-              onChange={(e) => set({ target: e.target.value })}
-            >
-              <option value="class">{f.forClass}</option>
-              {kids.map((kid) => (
-                <option key={kid.id} value={kid.id}>
-                  {kid.name}
-                </option>
-              ))}
-            </select>
-          )}
-        </Field>
+        {targets && targets.length > 0 ? (
+          <Field label={f.for}>
+            {(control) => (
+              <select
+                className={controlClass}
+                {...control}
+                value={values.target}
+                onChange={(e) => set({ target: e.target.value })}
+              >
+                {targets.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Field>
+        ) : null}
 
         {values.kind === 'file' ? (
           <Field label={f.file} hint={f.fileHint} error={errors.file}>
@@ -264,7 +263,7 @@ function AddAttachmentForm({
           </Button>
         </DialogClose>
         <Button type="submit" loading={pending}>
-          {pending && values.kind === 'file' ? f.uploading : f.submit}
+          {pending && values.kind === 'file' ? f.uploading : labels.submit}
         </Button>
       </DialogFooter>
     </form>
