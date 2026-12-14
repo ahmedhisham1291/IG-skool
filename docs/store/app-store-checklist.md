@@ -4,7 +4,7 @@ Every field App Store Connect asks for before "Submit for review", in the order 
 
 Apple's rules were checked on Apple's own pages on **14 December 2026** (list at the end). Apple changes these pages; if a field below no longer matches what you see, follow the page and tell the team.
 
-Launch configuration this checklist is written for: no WhatsApp codes (the Twilio variables are not set), so parents use an authenticator app as their second step; the privacy policy and terms at `/privacy` and `/terms` are the launch texts; published lessons are Year 8 only (one section, "Integers", four lessons).
+Launch configuration this checklist is written for: no WhatsApp codes (the Twilio variables are not set), so parents use an authenticator app as their second step; the privacy policy and terms at `/privacy` and `/terms` are the launch texts; published lessons are Year 8 only (Year 8 units, each lesson with a video, notes, a quiz and an exam; end-of-unit tests open when a unit's lessons are completed; more lessons are published as they are finished).
 
 ## Needs the owner
 
@@ -27,6 +27,7 @@ Publisher details (given by you): name **vehiclecoders**, email **info@vehicleco
 - [ ] Sign in with Apple and Google work in the production app (docs/SETUP.md, "Sign-in settings"): the reviewer sees both buttons on the iPhone sign-up screen and may try them.
 - [ ] The web panel is online and `/privacy` and `/terms` open, with the publisher details filled in.
 - [ ] Decide iPad support (section 9) before you choose the build.
+- [ ] Compare the texts you paste (`store/listing.md`, `store/review-notes.md`) with the production panel (Content) before pasting: they must name only what is published there.
 
 ## 1. App Information (left menu, "App Information")
 

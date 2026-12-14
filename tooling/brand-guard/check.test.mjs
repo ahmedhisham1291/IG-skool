@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
-import { check, findForbidden } from './check.mjs';
+import { check, findForbidden, stripSqlComments } from './check.mjs';
 
 test('finds the curriculum names and codes', () => {
   const words = findForbidden(
@@ -50,6 +50,45 @@ test('checks everything under content/: packs, scripts, captions, diagrams and R
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('checks the Auth email templates', () => {
+  const root = mkdtempSync(join(tmpdir(), 'brand-guard-'));
+  try {
+    mkdirSync(join(root, 'supabase', 'templates'), { recursive: true });
+    writeFileSync(join(root, 'supabase', 'templates', 'invite.html'), '<p>Your IGCSE class</p>\n');
+    assert.deepEqual(check(root), ['supabase/templates/invite.html:1: "IGCSE"']);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('checks the strings of migrations, such as the consent text, but not their comments', () => {
+  const root = mkdtempSync(join(tmpdir(), 'brand-guard-'));
+  try {
+    mkdirSync(join(root, 'supabase', 'migrations'), { recursive: true });
+    writeFileSync(
+      join(root, 'supabase', 'migrations', '1_consent.sql'),
+      [
+        '-- Follows the Cambridge order (a comment: not shown)',
+        "insert into t values ('-- not a comment', 'it''s fine'); /* Stage 7",
+        'still a comment */ select 1; -- IGCSE',
+        "insert into t values ('text', 'the Cambridge course');",
+        "select $$ a body's 8Ni.03 $$;",
+      ].join('\n'),
+    );
+    assert.deepEqual(check(root), [
+      'supabase/migrations/1_consent.sql:4: "Cambridge"',
+      'supabase/migrations/1_consent.sql:5: "8Ni.03"',
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('strips SQL comments and keeps strings and line numbers', () => {
+  const sql = "a -- x\n'b -- c' /* d\n e */ f\nE'g\\' -- h' i";
+  assert.equal(stripSqlComments(sql), "a \n'b -- c' \n f\nE'g\\' -- h' i");
 });
 
 test('the user-facing files of the repository are clean', () => {

@@ -7,9 +7,9 @@ Nothing here creates an account or a build by itself: the owner does each step, 
 ## What the repository already has
 
 - `apps/mobile/app.config.ts`: the app name and bundle id from `APP_NAME` and `APP_BUNDLE_ID` (working values "IG Skool" and `com.igskool.app`), the EAS project from `EAS_PROJECT_ID`, Android backup off, unused Android permissions blocked, the iOS export compliance answer (standard HTTPS only), and updates tied to the native side of each build (`runtimeVersion` policy `fingerprint`, docs/adr/0064). Development and preview builds get their own name and id (`IG Skool (dev)`, `com.igskool.app.dev`; `.preview`), so they install beside the store app.
-- `apps/mobile/eas.json`: three build profiles, each with its update channel and EAS environment: `development` (development client, internal), `preview` (internal, Android APK) and `production` (store, build number raised by EAS). `eas submit` sends Android builds to the internal track as a draft.
+- `apps/mobile/eas.json`: four build profiles, each with its update channel and EAS environment: `development` (development client, internal), `preview` (internal, Android APK), `test` (the store app pointed at the test project, for TestFlight only, below) and `production` (store, build number raised by EAS). `eas submit` sends Android builds to the internal track as a draft.
 - Icon, Android adaptive and themed icons, and splash in `apps/mobile/assets/images`, drawn from the arc mark in ink and brass by `pnpm --filter @ig-skool/mobile brand-assets` (needs `rsvg-convert`).
-- The privacy policy and the terms at `<web panel>/privacy` and `<web panel>/terms`, public, marked as drafts. The phone app links to them from sign-up and from the parent's Settings once `EXPO_PUBLIC_WEB_URL` is set; the web panel's sign-in links to them.
+- The privacy policy and the terms at `<web panel>/privacy` and `<web panel>/terms`, public and in force (docs/adr/0059-legal-pages-in-force-without-review.md). The phone app links to them from sign-up and from the parent's Settings once `EXPO_PUBLIC_WEB_URL` is set; the web panel's sign-in links to them.
 - Account deletion in the app: parent, Settings tab, "Delete family account", type DELETE, "Delete family account" (three taps and a word). One child: Family tab, the child, "Remove <name>" under Manage.
 - A database test (`supabase/tests/130_review_demo.test.sql`) that proves the reviewer's path works on the demo data of `supabase/seed.sql`: the parent sees the child after the second step, the child reaches the published lessons with their quiz and exam, the teacher sees the child.
 
@@ -130,7 +130,7 @@ Play Console, Create app: name, default language, App (not game), Free, accept t
 
 - Does the app collect or share user data: yes, collects; shares: no (service providers acting for us are not "sharing" in Google's terms).
 - Encrypted in transit: yes. Users can request deletion: yes (in the app and by email).
-- Collected types, all "collected", "not shared", "processed ephemerally: no", purpose "App functionality" and "Account management" (and "Fraud prevention, security and compliance" for the phone number and device id):
+- Collected types, all "collected", "not shared", "processed ephemerally: no", purpose "App functionality" and "Account management" (and "Fraud prevention, security and compliance" for the phone number and device id; "Analytics" also for the app interactions, diagnostics and device ids that Expo Observe records, as in the App Store answers):
 
 | Google data type | What it is | Required or optional |
 | --- | --- | --- |
@@ -138,10 +138,13 @@ Play Console, Create app: name, default language, App (not game), Free, accept t
 | Personal info, Email address | Parent's and teacher's email | Required for adults |
 | Personal info, User IDs | Account id, child's username | Required |
 | Personal info, Phone number | WhatsApp number for codes | Optional |
-| App activity, App interactions | Lesson video progress, completed lessons | Required |
+| App activity, App interactions | Lesson video progress, completed lessons, lab progress; screen timings (Expo Observe) | Required |
 | App activity, Other user-generated content | Quiz and exam answers | Required |
-| App info and performance, Crash logs and Diagnostics | Error reports, once monitoring is on | Required |
-| Device or other IDs | Random installation id of a child's phone | Required for children |
+| App info and performance, Crash logs | Native crash reports from Expo Observe, in every release build; error reports from Sentry once `EXPO_PUBLIC_SENTRY_DSN` is set | Required |
+| App info and performance, Diagnostics | Start-up and screen times from Expo Observe, in every release build | Required |
+| Device or other IDs | Random installation id of a child's phone; the Expo push token; Expo Observe's installation id | Required |
+
+The IP address and device type that Supabase Auth keeps with each sign-in, and the client address in our rate-limit counters (pruned after 2 days), are used for security only and never to work out where someone is, so no location type is ticked (Google asks to disclose IP addresses by how they are used; docs/DATA_MAP.md). These answers follow docs/store/app-store-checklist.md, section 4, and docs/DATA_MAP.md: when one changes, change the others.
 
 Not collected: location, financial info, health, messages, photos and videos, audio, files, calendar, contacts, web browsing, installed apps.
 

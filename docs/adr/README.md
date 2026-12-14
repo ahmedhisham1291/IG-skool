@@ -50,6 +50,8 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0049](0049-panel-idle-on-the-server.md) | The panel's idle sign-out is kept on the server |
 | [0050](0050-answers-under-lock-and-reset-unlock.md) | Answers stored and scored under one lock; a new password lifts the password lock |
 | [0051](0051-staff-send-limits.md) | Staff WhatsApp codes are not limited by the panel's shared address |
+| [0052](0052-lesson-text-check-and-lab-fonts.md) | Lesson texts are checked in CI with the apps' own renderers; labs carry the Jost and Inter fonts (shares its number with the next record) |
+| [0052](0052-publishing-lessons-from-the-repository.md) | Lessons are published from the repository by a workflow through one function, `content-publish`, with a key made for each run |
 | [0053](0053-lesson-hub-by-composition.md) | The lesson page is a hub of sections, composed by its routes from each feature's lesson-scoped panel |
 | [0054](0054-exams-never-lost-on-the-phone.md) | Exams are never lost on the phone: resume only, a delivery budget, a queue that outlives sign-out |
 | [0055](0055-phone-video-focus-and-request-limits.md) | Phone video on focus, data refresh that never replaces data on screen, user-owned memory, request time limits |
@@ -64,8 +66,15 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0063](0063-lesson-video-layout-check.md) | Lesson videos are checked for overlaps, clipping, text size and plain-seconds steps at every step before they are rendered |
 | [0064](0064-app-updates-by-fingerprint.md) | App fixes reach phones from GitHub; an update goes only to builds of the same fingerprint |
 | [0065](0065-watermark-faint-corners.md) | The username over the video is a faint grey mark: Inter Regular 11 points, grey at 70%, moving between the corners at random every 10 seconds (replaces 0062) |
+| [0066](0066-several-courses-in-a-year.md) | Several courses in one school year: `content/year-<n>/courses.json` lists a year's extra courses |
+| [0067](0067-end-of-unit-tests.md) | End-of-unit tests: `unit-test.json` in a unit's folder becomes an exam on the section, built from lesson questions and its own (when it opens: see 0070) |
 | [0068](0068-server-before-app.md) | The test server follows main by itself; an app update or build goes out only when its server already runs the server code it needs |
 | [0069](0069-full-screen-close-on-any-frame.md) | The full-screen close button is an ink disc with a white ring, visible over light and dark frames; test a fix after a second cold start |
 | [0070](0070-unit-test-locked-until-lessons-done.md) | An end-of-unit test stays locked for a kid until every published lesson of its unit is completed; start-attempt refuses with `unit_test_locked`, an open attempt may finish |
 | [0071](0071-video-progress-kept-until-saved.md) | Video progress the server has not confirmed is kept on the phone under the kid and sent again; a save that fails after the lesson closed is not lost |
+| [0072](0072-editors-follow-fresh-page-data.md) | Panel editors take fresh page data when they hold no edits; a new item's page resets when shown |
 | [0073](0073-in-app-mini-player.md) | The lesson video shrinks into an in-app window while the kid reads the lesson's page; system picture-in-picture stays off; exams and unit tests pause and close it; the row of lesson parts stays pinned |
+| [0074](0074-hiding-is-remembered.md) | Hiding is remembered: a unit test, a lesson published by hand, a section or a subject that staff hid stays hidden through publishing runs until its content changes |
+| [0075](0075-one-route-for-server-code.md) | One route for server code: publish runs check the server instead of deploying, and a deploy refuses to put older server code back |
+| [0076](0076-panel-reads-one-pass.md) | The class grid is one row per kid (`class_progress_by_kid`); panel reads filter before they page |
+| [0077](0077-token-refresh-refused-for-load.md) | A token refresh refused for load keeps the phone's session: it fails like a lost connection, pauses, and nothing goes out as nobody meanwhile |

@@ -128,7 +128,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
 12. **You, then automatic.** GitHub, Actions, **"Publish lessons to production"**, Run workflow
     (branch `main`): `confirm` = `production`, leave the rest. First tick "Only say what a run
     would do" once to read the plan in the summary; then run it for real. It:
-    - copies the kept narration recordings of the four Year 8 lessons from the test project
+    - copies every narration recording the test project keeps
       (reading only) into production's private `narration` bucket, so the same voice is used and
       **no ElevenLabs credit is spent** (a recording is found by the lesson folder and the hash of
       its script, so it fits as long as the script did not change since it was recorded);
@@ -206,6 +206,9 @@ Everything the test project relaxes is strict in production:
 - [ ] Resend domain verified; sign up once yourself as a parent with a fresh email and receive the
       code; reset that password once.
 - [ ] Turnstile on (the workflow summary no longer lists CAPTCHA).
+- [ ] Session limits (the workflow does not set them; Pro plan): Supabase dashboard,
+      Authentication, Sessions: set "Time-box user sessions" (for example 30 days) and
+      "Inactivity timeout" (for example 14 days), then Save.
 - [ ] Mux on; each Year 8 lesson plays in the production app.
 - [ ] Review switch off: no `REVIEW_ACCOUNT_EMAIL` / `REVIEW_ACCOUNT_CODE` in Edge Functions,
       Secrets, once the stores approved.
@@ -223,7 +226,7 @@ deploys to it automatically (the test project follows `main` through "Deploy tes
 after new work lands on `main` (new migrations or functions), or after you add a key. When server
 code changed (`supabase/`, `packages/shared/`), run it **before** a production "App update" or
 "App build": the server goes first, then the app (docs/APP_UPDATES.md, "Release order"). It keeps the generated secrets, the admin and every setting an admin changed in the
-panel (`free_period`, feature switches). Run "Publish lessons to production" when lessons changed;
+panel (`free_period`) or in the SQL Editor (feature switches, docs/OPERATIONS.md "Turn a feature off"). Run "Publish lessons to production" when lessons changed;
 it refuses while the production server is behind the lessons' commit and says to run "Production
 environment" first.
 
