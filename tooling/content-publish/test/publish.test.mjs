@@ -186,12 +186,10 @@ test('a handed-over recording is fetched once, kept, rendered with voice; a late
   const fetched = [];
   deps.fetchFn = async (url, init = {}) => {
     fetched.push(init.method ?? 'GET');
-    return {
-      ok: true,
-      status: 200,
-      headers: new Map([['content-type', 'audio/mpeg']]),
-      arrayBuffer: async () => new Uint8Array([0x49, 0x44, 0x33, 1, 2]).buffer,
-    };
+    assert.equal(init.redirect, 'error', 'no redirect is followed');
+    return new Response(new Uint8Array([0x49, 0x44, 0x33, 1, 2]), {
+      headers: { 'content-type': 'audio/mpeg' },
+    });
   };
   const hash = narrationHash(scenes);
   deps.project.handovers.set(lessons[0].key, {

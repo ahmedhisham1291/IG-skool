@@ -3,6 +3,10 @@
 // key or upload URL is ever printed.
 import { readFile } from 'node:fs/promises';
 import { contentPublishResponse } from '@ig-skool/shared';
+import { checkedUrl } from './provided.mjs';
+
+/** Mux direct uploads are served from mux.com hosts. */
+export const MUX_UPLOAD_HOST = /^https:\/\/([a-z0-9-]+\.)*mux\.com\//;
 
 export class ProjectError extends Error {
   constructor(code, message) {
@@ -14,6 +18,8 @@ export class ProjectError extends Error {
 export class FunctionProject {
   constructor({ url, key, fetchFn = fetch }) {
     this.endpoint = `${url.replace(/\/+$/, '')}/functions/v1/content-publish`;
+    /** The project's own host: kept recordings are read from and written to it only. */
+    this.storageHost = new URL(url).host;
     this.key = key;
     this.fetch = fetchFn;
   }
@@ -38,10 +44,11 @@ export class FunctionProject {
     return contentPublishResponse.parse(json.data);
   }
 
-  /** PUTs the file to a Mux direct upload URL. */
+  /** PUTs the file to the Mux direct upload URL the function issued for this run. */
   async upload(uploadUrl, file) {
-    const res = await this.fetch(uploadUrl, {
+    const res = await this.fetch(checkedUrl(uploadUrl, MUX_UPLOAD_HOST, 'video.upload'), {
       method: 'PUT',
+      redirect: 'error',
       headers: { 'content-type': 'video/mp4' },
       body: await readFile(file),
     });
@@ -59,6 +66,7 @@ export class MockProject {
     /** Recordings kept, by `<key>/<hash>`, and handed over, by key: { hash, url }. */
     this.kept = new Set();
     this.handovers = new Map();
+    this.storageHost = 'kept.example.com';
     this.n = 0;
   }
 

@@ -5,7 +5,13 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { narrationHash } from '../narration-text.mjs';
-import { fetchRecording } from './provided.mjs';
+import {
+  checkedUrl,
+  fetchRecording,
+  looksLikeMp3,
+  MAX_RECORDING_BYTES,
+  readCapped,
+} from './provided.mjs';
 import { readScenes } from './video.mjs';
 
 /** What the project holds of each lesson's recording: Map key -> { hash, item }. */
@@ -28,9 +34,13 @@ export async function obtainRecording(l, entry, { project, audio, fetchFn = fetc
   const { item, hash } = entry;
   const file = path.join(work, 'recording.mp3');
   if (item?.cached_url) {
-    const res = await fetchFn(item.cached_url);
+    // Only from the project's own Storage, at an address the function signed for this run.
+    const address = checkedUrl(item.cached_url, project.storageHost, 'narration.kept');
+    const res = await fetchFn(address, { redirect: 'error' });
     if (!res.ok) throw new Error(`narration.cache_http_${res.status}`);
-    await writeFile(file, new Uint8Array(await res.arrayBuffer()));
+    const bytes = await readCapped(res, MAX_RECORDING_BYTES);
+    if (!looksLikeMp3(bytes)) throw new Error('narration.kept_not_mp3');
+    await writeFile(file, bytes);
     return { file, from: 'kept' };
   }
   if (!item?.handover) return null;
@@ -43,7 +53,8 @@ export async function obtainRecording(l, entry, { project, audio, fetchFn = fetc
     source_key: l.key,
     narration_hash: hash,
   });
-  const put = await fetchFn(uploadUrl, {
+  const put = await fetchFn(checkedUrl(uploadUrl, project.storageHost, 'narration.keep'), {
+    redirect: 'error',
     method: 'PUT',
     headers: { 'content-type': 'audio/mpeg', 'x-upsert': 'true' },
     body: await readFile(file),
