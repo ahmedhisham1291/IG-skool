@@ -1,20 +1,27 @@
 // The lesson player on expo-video: the signed stream from playback-token, resume from the saved
 // position, tokens renewed before they expire, the progress heartbeat, speed, captions, and a
 // full screen of our own so the username stays over the video. Picture-in-picture is off. The
-// player pauses when the lesson screen loses focus or the video gives way to an error.
+// player pauses when the lesson screen loses focus or the video gives way to an error. In mini
+// mode (docs/adr/0073) the same view shows in a small window with its own controls; the toolbar
+// and the way into full screen are hidden there.
 import { isAppError } from '@ig-skool/shared';
 import { useIsFocused } from 'expo-router';
 import { useVideoPlayer, VideoView, type SubtitleTrack, type VideoPlayer } from 'expo-video';
 import { Clock, Lock, VideoOff } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { MiniFrame } from '../model/miniPlayer';
 import { StyleSheet } from 'react-native';
 import { strings } from '@/strings';
 import { formatClock } from '@/lib/format';
 import { useHeartbeat } from '../hooks/useHeartbeat';
+import type { MiniVideo } from '../hooks/useMiniPlayer';
 import { usePauseWhenHidden } from '../hooks/usePauseWhenHidden';
+import { useVideoActivity } from '../hooks/useVideoActivity';
 import { playbackBlocked, usePlayback } from '../hooks/usePlayback';
+import { miniControlBoxes } from '../model/miniPlayer';
 import { nextCaption, nextSpeed, planSource, speedLabel, type SourcePlan } from '../model/playback';
 import { FullScreenVideo } from './FullScreenVideo';
+import { MiniControls } from './MiniControls';
 import { PlayerToolbar } from './PlayerToolbar';
 import { VideoFrame, VideoLoading, VideoMessage } from './VideoFrame';
 import { Watermark } from './Watermark';
@@ -27,6 +34,8 @@ export interface LessonVideoProps {
   locked: boolean;
   durationS: number | null;
   lastPositionS: number;
+  /** The mini player's state from the lesson screen; left out, the video stays in the page. */
+  floating?: MiniVideo;
 }
 
 // expo-video is driven by setting properties on the player object.
@@ -113,6 +122,13 @@ export function LessonVideo(props: LessonVideoProps) {
   const focused = useIsFocused();
   const blocked = playbackBlocked(playback);
   usePauseWhenHidden(player, !focused || blocked, flush);
+  const activity = useVideoActivity(player);
+  const onActiveChange = props.floating?.onActiveChange;
+  const canFloat = activity.started && !blocked && !locked && ready && !full;
+  useEffect(() => {
+    onActiveChange?.(canFloat);
+  }, [onActiveChange, canFloat]);
+  const mini = props.floating?.mini ?? null;
 
   if (locked) return <Framed message={<VideoMessage icon={Lock} message={words.locked} />} />;
   if (!ready) return <Framed message={<VideoMessage icon={Clock} message={words.noVideo} />} />;
@@ -136,7 +152,7 @@ export function LessonVideo(props: LessonVideoProps) {
   }
 
   const track = captions.index === null ? null : captions.tracks[captions.index];
-  const toolbar = (
+  const toolbar = mini ? null : (
     <PlayerToolbar
       speed={speedLabel(speed)}
       onSpeed={() => {
@@ -165,14 +181,26 @@ export function LessonVideo(props: LessonVideoProps) {
           <VideoView
             player={player}
             style={styles.view}
-            nativeControls
+            nativeControls={!mini}
             contentFit="contain"
             fullscreenOptions={{ enable: false }}
             allowsPictureInPicture={false}
             accessibilityLabel={words.label}
           />
         )}
-        <Watermark text={watermark} />
+        {mini && props.floating ? (
+          <MiniControls
+            playing={activity.playing}
+            onToggle={() => (activity.playing ? player.pause() : player.play())}
+            onExpand={props.floating.onExpand}
+            onClose={() => {
+              player.pause();
+              flush();
+              props.floating?.onCloseMini();
+            }}
+          />
+        ) : null}
+        <Watermark text={watermark} avoid={miniAvoid(mini)} />
       </VideoFrame>
       {toolbar}
       <FullScreenVideo
@@ -183,6 +211,13 @@ export function LessonVideo(props: LessonVideoProps) {
       />
     </>
   );
+}
+
+const NO_AREAS: ReturnType<typeof miniControlBoxes> = [];
+
+/** In the mini window the username keeps clear of its two controls. */
+function miniAvoid(mini: MiniFrame | null) {
+  return mini ? miniControlBoxes(mini) : NO_AREAS;
 }
 
 function Framed({ message }: { message: ReactNode }) {

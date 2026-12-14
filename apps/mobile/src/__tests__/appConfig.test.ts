@@ -1,6 +1,15 @@
 import { buildConfig, identity } from '../../app.config';
 
 describe('app config', () => {
+  // docs/adr/0073: system picture-in-picture stays off; the username cannot follow the video there.
+  it('keeps system picture-in-picture and background playback off', () => {
+    const video = buildConfig({}).plugins?.find((p) => Array.isArray(p) && p[0] === 'expo-video');
+    expect(video).toEqual([
+      'expo-video',
+      { supportsBackgroundPlayback: false, supportsPictureInPicture: false },
+    ]);
+  });
+
   it('uses the working name and id when nothing is set', () => {
     const config = buildConfig({});
     expect(config.name).toBe('IG Skool');

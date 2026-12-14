@@ -68,3 +68,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0069](0069-full-screen-close-on-any-frame.md) | The full-screen close button is an ink disc with a white ring, visible over light and dark frames; test a fix after a second cold start |
 | [0070](0070-unit-test-locked-until-lessons-done.md) | An end-of-unit test stays locked for a kid until every published lesson of its unit is completed; start-attempt refuses with `unit_test_locked`, an open attempt may finish |
 | [0071](0071-video-progress-kept-until-saved.md) | Video progress the server has not confirmed is kept on the phone under the kid and sent again; a save that fails after the lesson closed is not lost |
+| [0073](0073-in-app-mini-player.md) | The lesson video shrinks into an in-app window while the kid reads the lesson's page; system picture-in-picture stays off; exams and unit tests pause and close it; the row of lesson parts stays pinned |
