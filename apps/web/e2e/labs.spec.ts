@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(7);
+  expect(LAB_SLUGS).toHaveLength(8);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -383,6 +383,47 @@ test('polygons lab: drag corners, names, regular polygons and practice', async (
   await click('Check');
   await expect(page.locator('#feedback')).toHaveText(/^Yes: now it is a kite\./);
   await expect(page.locator('#doneCount')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('circumference lab: parts, roll, formula, shapes and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-8-2-circumference-of-a-circle');
+  await page.locator('#part-chips').getByRole('button', { name: 'Diameter' }).click();
+  await expect(page.locator('#partInfo')).toContainText('through the centre');
+  for (let i = 0; i < 5; i += 1)
+    await page.getByRole('button', { name: 'Increase radius' }).click();
+  await expect(page.locator('#m-d .v')).toHaveText('5.0 cm');
+  await expect(page.locator('#m-c .v')).toHaveText('15.7 cm');
+
+  await page.getByRole('tab', { name: /Roll/ }).click();
+  await page.click('#roll');
+  await expect(page.locator('#rollNote')).toContainText('3 diameters and a bit more', {
+    timeout: 10_000,
+  });
+
+  await page.getByRole('tab', { name: /Formula/ }).click();
+  await touchDrag(page, '#radius', 0.3, 0.99);
+  await expect(page.locator('#radius-out')).toHaveText('3.0 cm');
+  await expect(page.locator('#m-c .v')).toHaveText('18.8 cm');
+  await expect(page.locator('#formulaWork')).toContainText('6π cm exactly');
+
+  await page.getByRole('tab', { name: /Shapes/ }).click();
+  await page.getByRole('button', { name: 'Quarter circle', exact: true }).click();
+  await expect(page.locator('#m-x .v')).toHaveText('10.7 cm');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.getByRole('button', { name: 'Challenge 4' }).click();
+  for (const [answer, reply] of [
+    ['9.4', 'That is π × 3. The formula C = πd needs the diameter, 6 cm.'],
+    ['x', 'Type a number, for example 12.5.'],
+    ['18.8 cm', 'Correct: C = π × 6 = 6π = 18.849…, so 18.8 cm.'],
+  ] as const) {
+    await page.fill('#answerInput', answer);
+    await page.click('#check');
+    await expect(page.locator('#feedback')).toHaveText(reply);
+  }
+  await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });
