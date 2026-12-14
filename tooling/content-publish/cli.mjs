@@ -146,7 +146,7 @@ const failed = report.filter((r) => r.failed).length;
 const summary = [
   '## Publish lessons',
   '',
-  `Voice: ${narratorKind === 'elevenlabs' ? `ElevenLabs, voice "${config.narration.voice_name}"` : 'none (no ELEVENLABS_API_KEY): videos without narration, with captions'}`,
+  `Voice: ${narratorKind === 'elevenlabs' ? `ElevenLabs, voice "${config.narration.voice_name}"` : narratorKind === 'none' ? 'recordings handed over (no speech synthesis); a lesson without one gets a video without a voice' : narratorKind}`,
   '',
   '| Lesson | Result |',
   '| --- | --- |',

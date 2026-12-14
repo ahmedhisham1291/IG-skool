@@ -141,6 +141,8 @@ Deno.test(
       closed_captions: false,
       status: 'preparing',
       storage_path: path,
+      added_at: T0.toISOString(),
+      tries: 1,
     };
     assert.deepEqual(res.body.data, { kind: 'captions', lesson_id: LEARN.lesson1, track });
     assert.deepEqual(video.store.signed, [{ path, expiresInS: CAPTIONS_URL_TTL_S }]);

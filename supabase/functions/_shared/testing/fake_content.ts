@@ -129,9 +129,9 @@ export class FakeContentStore implements ContentStore {
     for (const name of names) this.pictures.get(lessonId)?.delete(name);
     return Promise.resolve();
   }
-  storeCaptions(path: string, vtt: string) {
-    this.captions.set(path, vtt);
-    return Promise.resolve(true);
+  removeCaptions(paths: string[]) {
+    for (const path of paths) this.captions.delete(path);
+    return Promise.resolve();
   }
   narrationRows(keys: string[]) {
     return Promise.resolve(this.narrationRowsList.filter((r) => keys.includes(r.lesson_key)));

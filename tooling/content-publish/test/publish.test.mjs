@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { discover } from '../src/lessons.mjs';
 import { MockProject } from '../src/project.mjs';
-import { run } from '../src/publish.mjs';
+import { run, tracksNote, voiceLabel } from '../src/publish.mjs';
 import { judge } from '../src/video.mjs';
 
 const repo = path.resolve(import.meta.dirname, '..', '..', '..');
@@ -49,16 +49,11 @@ async function setup() {
 
 const steps = (report) => report[0].steps.filter((s) => !s.startsWith('quality='));
 
-test('a first run imports, uploads, captions and publishes; a second run changes nothing', async () => {
+test('a first run imports, uploads and publishes; a second run changes nothing', async () => {
   const { lessons, deps, renders } = await setup();
   const first = await run(lessons, deps, { publish: true });
   assert.equal(first[0].failed, null);
-  assert.deepEqual(steps(first), [
-    'pack=imported',
-    'video=uploaded',
-    'captions=added',
-    'lesson=published_now',
-  ]);
+  assert.deepEqual(steps(first), ['pack=imported', 'video=uploaded', 'lesson=published_now']);
   const imported = deps.project.calls.filter((k) => k === 'import').length;
   const second = await run(lessons, deps, { publish: true });
   assert.deepEqual(steps(second), ['pack=unchanged', 'video=unchanged', 'lesson=published']);
@@ -77,12 +72,7 @@ test('a changed pack is updated in place; a changed script is rendered and repla
   const scriptFile = path.join(lessons[0].dir, 'video/script.md');
   await writeFile(scriptFile, `${await readFile(scriptFile, 'utf8')}\n`);
   const again = await run(lessons, deps, { publish: true });
-  assert.deepEqual(steps(again), [
-    'pack=updated',
-    'video=replaced',
-    'captions=added',
-    'lesson=published',
-  ]);
+  assert.deepEqual(steps(again), ['pack=updated', 'video=replaced', 'lesson=published']);
   assert.equal([...deps.project.rows.values()][0].lesson_id, lessonId);
   assert.equal(renders.length, 2);
 });
@@ -149,12 +139,48 @@ test('a video uploaded in the panel is kept, needs no captions and lets the less
   assert.deepEqual(steps(report), ['pack=unchanged', 'video=manual(kept)', 'lesson=published_now']);
   assert.equal(renders.length, before, 'not rendered again');
   const replaced = await run(lessons, deps, { publish: true, replaceManual: true });
-  assert.deepEqual(steps(replaced), [
+  assert.deepEqual(steps(replaced), ['pack=unchanged', 'video=replaced', 'lesson=published']);
+});
+
+test('the English track of a pipeline video is removed; the video is not rendered again', async () => {
+  const { lessons, deps, renders } = await setup();
+  await run(lessons, deps, { publish: true });
+  // The test project on 14 Dec: the voiced video ready, its English track stuck at preparing.
+  const row = [...deps.project.rows.values()][0];
+  row.video = { ...row.video, tracks: 1 };
+  const report = await run(lessons, deps, { publish: true });
+  assert.deepEqual(steps(report), [
     'pack=unchanged',
-    'video=replaced',
-    'captions=added',
+    'video=unchanged',
+    'tracks=removed_1',
     'lesson=published',
   ]);
+  assert.equal(row.video.tracks, 0);
+  assert.equal(renders.length, 1, 'rendered once, in the first run');
+  const again = await run(lessons, deps, { publish: true });
+  assert.deepEqual(steps(again), ['pack=unchanged', 'video=unchanged', 'lesson=published']);
+});
+
+test('the run log names the voice and the tracks as they are', () => {
+  assert.equal(voiceLabel({ narrator: {}, narratorKind: 'elevenlabs' }, true), 'elevenlabs');
+  assert.equal(voiceLabel({ narrator: null }, true), 'provided_recordings');
+  assert.equal(voiceLabel({ narrator: null, provided: false }, true), 'none');
+  assert.equal(voiceLabel({ narrator: null }, false), 'none');
+  assert.equal(
+    tracksNote({ outcome: 'waiting', removed: 0, tracks: [] }),
+    'tracks=waiting_for_mux',
+  );
+  assert.equal(
+    tracksNote({
+      outcome: 'settled',
+      removed: 1,
+      tracks: [
+        { name: 'Arabic', status: 'ready', tries: 1, error_message: null },
+        { name: 'French', status: 'errored', tries: 3, error_message: 'Mux could not use it.' },
+      ],
+    }),
+    'tracks=removed_1,Arabic:ready,French:errored(tries_3)(Mux could not use it.)',
+  );
 });
 
 test('a handed-over recording is fetched once, kept, rendered with voice; a later text change keeps the video', async () => {

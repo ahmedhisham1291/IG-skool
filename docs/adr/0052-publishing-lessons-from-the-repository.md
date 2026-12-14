@@ -55,7 +55,44 @@ run logs are public.
 
 - The publish step holds a key that can change content for up to 150 minutes; content is reviewed
   in pull requests before it reaches `main`.
-- Every run applies pending migrations and redeploys `content-publish` and `mux-upload-url` on the
-  test project, so the server matches `main`.
+- Every run applies pending migrations and redeploys `content-publish`, `mux-upload-url` and
+  `mux-webhook` (W49) on the test project, so the server matches `main`.
 - Published lessons are updated live when their folder changes; a bad change is rolled back by
   reverting it (docs/CONTENT_PIPELINE.md).
+
+## Addendum (W49, 14 Dec 2026): captions in the frame, no English text track
+
+**What happened.** The first run with recordings left each of the four videos ready with an
+English text track at `preparing`. The Edge Function logs showed why: every Mux track event
+reached `mux-webhook` and failed with 500 at `lesson_videos.select`, and Postgres logged
+`invalid input syntax for type json`. `findByTrack` filtered with
+`.contains('text_tracks', [{ id }])`; supabase-js writes an array as a Postgres array literal
+(`cs.{[object Object]}`), which a jsonb column refuses. So no track status was ever recorded, for
+any video, panel or pipeline. Mux had the tracks (it had answered with their ids). The filter now
+goes as JSON text (`_shared/supabase_video.test.ts` reads the request supabase-js builds).
+
+**Decision.** Every pipeline render draws the narration as captions inside the frame
+(`tooling/lesson-video`, on by default, and the quality bar checks them against the narration).
+Today the phone player starts with captions off and lets a kid cycle through the text tracks
+(`nextCaption`), and the panel's preview is a plain `<video>` with the HLS stream, where a
+subtitle track is off unless the viewer turns it on. With both a drawn caption and an English
+track, turning the track on shows the words twice; with the drawn captions taken out and the
+track off by default, a kid sees none. So:
+
+- **Pipeline videos keep their drawn captions and have no English text track.** The run's
+  `tracks` step removes an English track from a video the pipeline made (in Mux, in
+  `lesson_videos.text_tracks` and its file in the captions bucket). Tracks in other languages are
+  kept. The pipeline no longer adds a track, so `content_sources.captions_hash` stays null.
+- Captions are always shown and the same on every player; no re-render was needed, so no
+  narration was spoken again (the recordings stay in the private `narration` bucket either way).
+- The cost: a kid cannot turn these captions off, and a screen reader does not get them as text.
+  If that matters later, the alternative is a render with `--no-captions`, the track on by default
+  in the phone player (`subtitleTrack` set when the tracks arrive) and in the preview, and a check
+  on a real phone; a re-render then uses the kept recordings and costs no ElevenLabs credits.
+
+**No track stays preparing for ever.** `_shared/video_reconcile.ts` (`settleTracks`) asks Mux for
+the asset's tracks and records each track that is preparing (or errored with tries left): Mux's
+state as it is; given again with a new 10-minute link when Mux does not have it or still
+prepares it after 30 minutes; after 3 tries `errored` with a reason in `error_message`. A track
+event that says `errored` is recorded with a reason too. The publish run settles the tracks of
+every lesson it handles, and a panel video's tracks are settled the same way, not removed.

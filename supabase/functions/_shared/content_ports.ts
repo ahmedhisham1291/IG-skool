@@ -64,8 +64,8 @@ export interface ContentStore {
   listPictures(lessonId: string): Promise<string[]>;
   /** Removes pictures of the lesson; failures are the caller's to log. */
   removePictures(lessonId: string, names: string[]): Promise<void>;
-  /** Writes a caption file to the captions bucket; false when refused. */
-  storeCaptions(path: string, vtt: string): Promise<boolean>;
+  /** Removes caption files from the captions bucket (W49: tracks a pipeline video does not keep). */
+  removeCaptions(paths: string[]): Promise<void>;
   narrationRows(keys: string[]): Promise<NarrationRow[]>;
   /** Removes the handed-over row of this lesson and text, once its audio is kept. */
   deleteNarrationRow(key: string, narrationHash: string): Promise<void>;

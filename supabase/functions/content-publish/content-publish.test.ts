@@ -52,9 +52,6 @@ async function world(options: { mux?: boolean } = {}): Promise<World> {
   const content = new FakeContentStore();
   content.tokens.set(await tokenHash(KEY), new Date('2026-12-14T11:00:00Z'));
   const video = setupVideo(options);
-  // The captions bucket is one: what the function stores, the video store can sign.
-  const store = content.storeCaptions.bind(content);
-  content.storeCaptions = (path, vtt) => (video.store.files.add(path), store(path, vtt));
   const w = { content, video, audits: [] as AuditEntry[], limited: false } as World;
   const deps: PublishDeps = {
     content,
@@ -241,7 +238,7 @@ Deno.test('content-publish: a lesson deleted in the panel is imported anew', asy
 
 // Video, captions and publishing -----------------------------------------------------------------
 
-Deno.test('content-publish: the video upload, its hash and its captions', async () => {
+Deno.test('content-publish: the video upload and its hash', async () => {
   const w = await world();
   const { lesson_id: lessonId } = await imported(w);
   w.video.store.lessons.add(lessonId);
@@ -253,23 +250,80 @@ Deno.test('content-publish: the video upload, its hash and its captions', async 
   assert.equal((await send(w, { ...done, upload_id: 'other1' })).code, 'conflict');
   assert.equal((await send(w, { ...done, upload_id: 'upload1' })).status, 200);
   assert.equal(w.content.rows.get(SOURCE)!.video_hash, HASH);
-
-  const captions = { kind: 'captions', source_key: SOURCE, vtt: 'WEBVTT\n\n', captions_hash: HASH };
-  assert.equal((await send(w, captions)).code, 'conflict', 'not ready yet');
   w.video.store.rows.set(lessonId, ready(lessonId, 'upload1', 'asset9', 'play9', 300));
-  const added = await send(w, captions);
-  assert.equal(added.status, 200, JSON.stringify(added.body));
-  assert.equal(w.content.rows.get(SOURCE)!.captions_hash, HASH);
-  assert.equal(w.content.captions.size, 1);
-  assert.equal(w.video.mux.tracks[0]?.assetId, 'asset9');
 
   const state = await send(w, { kind: 'state', sources: [SOURCE, 'year-8/01-integers/none'] });
   const data = contentPublishResponse.parse(state.body.data);
   assert.ok(data.kind === 'state' && data.video_enabled);
   assert.deepEqual(data.kind === 'state' && data.sources.map((s) => s.video), [
-    { status: 'ready', replacing: false, tracks: 1, source: 'pipeline' },
+    { status: 'ready', replacing: false, tracks: 0, source: 'pipeline' },
   ]);
 });
+
+Deno.test('content-publish: tracks removes the English track of a pipeline video', async () => {
+  const w = await world();
+  const { lesson_id: lessonId } = await imported(w);
+  w.video.store.lessons.add(lessonId);
+  const up = await send(w, { kind: 'video', source_key: SOURCE });
+  const uploadId = up.body.data.upload_id;
+  await send(w, { kind: 'video_done', source_key: SOURCE, upload_id: uploadId, video_hash: HASH });
+  const tracks = { kind: 'tracks', source_key: SOURCE };
+  assert.equal((await send(w, tracks)).body.data.outcome, 'waiting', 'not ready yet');
+  // The state of the test project on 14 Dec: an English track stuck at preparing.
+  const file = `${lessonId}/English-1797210112461.vtt`;
+  const english = {
+    id: 'stuck1',
+    name: 'English',
+    language_code: 'en',
+    closed_captions: false,
+    status: 'preparing' as const,
+    storage_path: file,
+  };
+  w.video.store.rows.set(lessonId, ready(lessonId, uploadId, 'asset9', 'play9', 245.3, [english]));
+  w.content.captions.set(file, 'WEBVTT');
+  const res = await send(w, tracks);
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  assert.deepEqual(res.body.data, {
+    kind: 'tracks',
+    lesson_id: lessonId,
+    outcome: 'settled',
+    removed: 1,
+    tracks: [],
+  });
+  assert.deepEqual(w.video.mux.deletedTracks, [{ assetId: 'asset9', trackId: 'stuck1' }]);
+  assert.deepEqual(w.video.store.rows.get(lessonId)!.text_tracks, []);
+  assert.equal(w.video.store.rows.get(lessonId)!.status, 'ready', 'the video is untouched');
+  assert.equal(w.content.captions.has(file), false);
+  assert.equal(w.audits.at(-1)?.action, 'video.captions_settled');
+  const again = await send(w, tracks);
+  assert.equal(again.body.data.removed, 0, 'a second run changes nothing');
+});
+
+Deno.test(
+  'content-publish: tracks of a panel video are settled with Mux, not removed',
+  async () => {
+    const w = await world();
+    const { lesson_id: lessonId } = await imported(w);
+    w.video.store.lessons.add(lessonId);
+    const lost = {
+      id: 'lost1',
+      name: 'English',
+      language_code: 'en',
+      closed_captions: false,
+      status: 'preparing' as const,
+      storage_path: `${lessonId}/English-1.vtt`,
+    };
+    w.video.store.rows.set(lessonId, ready(lessonId, 'manual1', 'asset7', 'play7', 240, [lost]));
+    w.video.store.files.add(lost.storage_path);
+    const res = await send(w, { kind: 'tracks', source_key: SOURCE });
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    assert.deepEqual(res.body.data.tracks, [
+      { name: 'English', status: 'preparing', tries: 2, error_message: null },
+    ]);
+    assert.equal(w.video.mux.tracks[0]?.assetId, 'asset7', 'given to Mux again');
+    assert.equal(w.video.mux.deletedTracks.length, 0);
+  },
+);
 
 Deno.test('content-publish: a video uploaded in the panel is kept unless asked', async () => {
   const w = await world();

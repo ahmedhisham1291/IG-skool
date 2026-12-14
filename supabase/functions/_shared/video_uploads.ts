@@ -181,6 +181,8 @@ export async function addCaptions(
     closed_captions: body.closed_captions,
     status: status.success ? status.data : 'preparing',
     storage_path: body.storage_path,
+    added_at: ctx.now().toISOString(),
+    tries: 1,
   };
   const stored = await changeTracks(video.videos, row, (tracks) => [
     ...tracks.filter((t) => t.id !== sameName?.id && t.id !== track.id),

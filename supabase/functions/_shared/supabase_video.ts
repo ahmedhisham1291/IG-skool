@@ -60,12 +60,14 @@ export class SupabaseVideoStore implements VideoStore {
   }
 
   async findByTrack(trackId: string): Promise<VideoRecord | null> {
+    // W49: the jsonb value goes as JSON text. `.contains(column, array)` writes a Postgres array
+    // literal (`cs.{[object Object]}`), which jsonb refuses, so every track event failed.
     const res = await this.db
       .from('lesson_videos')
       .select(COLUMNS)
-      .contains('text_tracks', [{ id: trackId }])
+      .filter('text_tracks', 'cs', JSON.stringify([{ id: trackId }]))
       .limit(1);
-    const rows = (check(res, 'lesson_videos.select') ?? []) as Record<string, unknown>[];
+    const rows = (check(res, 'lesson_videos.select') ?? []) as unknown as Record<string, unknown>[];
     return toRecord(rows[0] ?? null);
   }
 

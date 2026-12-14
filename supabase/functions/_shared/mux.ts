@@ -25,6 +25,8 @@ export interface MuxClient {
   deleteAsset(assetId: string): Promise<void>;
   createTextTrack(assetId: string, track: NewTextTrack): Promise<{ id: string; status: string }>;
   deleteTrack(assetId: string, trackId: string): Promise<void>;
+  /** The asset's text tracks as Mux holds them now: track id to status (W49). */
+  textTracks(assetId: string): Promise<Map<string, string>>;
 }
 
 const API = 'https://api.mux.com/video/v1';
@@ -130,6 +132,17 @@ export class MuxRestClient implements MuxClient {
       if (!(error instanceof MuxApiError && error.status === 404)) throw error;
     }
   }
+
+  async textTracks(assetId: string): Promise<Map<string, string>> {
+    const data = await this.#call('get asset', 'GET', `/assets/${encodeURIComponent(assetId)}`);
+    const tracks = Array.isArray(data.tracks) ? (data.tracks as Record<string, unknown>[]) : [];
+    const found = new Map<string, string>();
+    for (const t of tracks) {
+      if (t.type === 'text' && typeof t.id === 'string')
+        found.set(t.id, typeof t.status === 'string' ? t.status : 'preparing');
+    }
+    return found;
+  }
 }
 
 /** Records every call; ids are predictable (`upload-1`, `track-1`, ...). */
@@ -139,6 +152,10 @@ export class MockMuxClient implements MuxClient {
   readonly deletedAssets: string[] = [];
   readonly tracks: (NewTextTrack & { id: string; assetId: string })[] = [];
   readonly deletedTracks: { assetId: string; trackId: string }[] = [];
+  /** What Mux says of a track it has; `preparing` when not set. */
+  readonly trackStates = new Map<string, string>();
+  /** Tracks Mux has lost, as if the add had failed on Mux's side. */
+  readonly lostTracks = new Set<string>();
   /** Set to make every call fail, as when Mux is down. */
   failing = false;
   #n = 0;
@@ -173,5 +190,15 @@ export class MockMuxClient implements MuxClient {
     this.#check();
     this.deletedTracks.push({ assetId, trackId });
     return Promise.resolve();
+  }
+  textTracks(assetId: string) {
+    this.#check();
+    const gone = new Set(this.deletedTracks.map((d) => d.trackId));
+    const found = new Map<string, string>();
+    for (const t of this.tracks) {
+      if (t.assetId === assetId && !gone.has(t.id) && !this.lostTracks.has(t.id))
+        found.set(t.id, this.trackStates.get(t.id) ?? 'preparing');
+    }
+    return Promise.resolve(found);
   }
 }

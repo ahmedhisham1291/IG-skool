@@ -28,7 +28,7 @@ describe('content-publish requests', () => {
       },
       { kind: 'video', source_key: KEY },
       { kind: 'video_done', source_key: KEY, upload_id: 'Upload1', video_hash: HASH },
-      { kind: 'captions', source_key: KEY, vtt: 'WEBVTT\n\n', captions_hash: HASH },
+      { kind: 'tracks', source_key: KEY },
       { kind: 'publish', source_key: KEY },
       { kind: 'unpublish', source_key: KEY },
     ];
@@ -36,7 +36,8 @@ describe('content-publish requests', () => {
     for (const body of [
       { kind: 'publish', source_key: KEY, lesson_id: HASH },
       { kind: 'video_done', source_key: KEY, upload_id: '../x', video_hash: HASH },
-      { kind: 'captions', source_key: KEY, vtt: '<script>', captions_hash: HASH },
+      { kind: 'tracks', source_key: KEY, vtt: 'WEBVTT\n\n' },
+      { kind: 'captions', source_key: KEY, vtt: 'WEBVTT\n\n', captions_hash: HASH },
       { kind: 'state', sources: [] },
       { kind: 'drop_everything' },
     ]) {
