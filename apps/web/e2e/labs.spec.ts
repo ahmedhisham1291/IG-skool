@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(11);
+  expect(LAB_SLUGS).toHaveLength(12);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -557,6 +557,54 @@ test('equations lab: balance moves, both sides, fractions, rectangle and practic
     'Yes: x = 5. Check: 4 × 5 − 7 = 13 and the right side is 13.',
   );
   await expect(page.locator('#count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('inequalities lab: signs, integers, solving, reverse and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-2-12-inequalities');
+  const click = async (label: string, times = 1) => {
+    for (let i = 0; i < times; i += 1) await page.getByRole('button', { name: label }).click();
+  };
+  await expect(page.locator('#stageTitle')).toHaveText('x > 1');
+  await click('Move boundary left', 3);
+  await click('Closed circle');
+  await expect(page.locator('#stageTitle')).toHaveText('x ≥ −2');
+  await expect(page.getByRole('button', { name: 'Closed circle' })).toBeFocused();
+  await expect(page.locator('#deck .metric.good')).toContainText('3 ≥ −2 is true');
+  // Drag the boundary with one finger from −2 (0.39 of the line) to 7 (0.9).
+  await touchDrag(page, '#stage', 0.39, 0.9);
+  await expect(page.locator('#stageTitle')).toHaveText('x ≥ 7');
+  await expect(page.locator('#deck')).toContainText('3 ≥ 7 is false');
+
+  await page.getByRole('tab', { name: '2 Integers' }).click();
+  await expect(page.locator('#deck')).toContainText('−1, 0, 1, 2, 3');
+  await click('Closed circle at lower end');
+  await expect(page.locator('#stageTitle')).toHaveText('−2 ≤ x ≤ 3');
+  await expect(page.locator('#deck .metric').nth(2)).toContainText('6');
+
+  await page.getByRole('tab', { name: '3 Solve' }).click();
+  await expect(page.locator('#solveAnswer')).toHaveText('x < 3');
+  await click('Decrease a', 3);
+  await expect(page.locator('#stageTitle')).toHaveText('−2x + 1 < 7');
+  await expect(page.locator('#solveAnswer')).toHaveText('x > −3');
+  await expect(page.locator('#deck .metric.flip')).toContainText('reversed');
+
+  await page.getByRole('tab', { name: '4 Reverse' }).click();
+  await expect(page.locator('#stageTitle')).toHaveText('2 < 5   →   −2 > −5');
+
+  await page.getByRole('tab', { name: '5 Practice' }).click();
+  await click('Challenge 5');
+  await click('Move boundary left', 3);
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'Not yet. You showed x > −3. Dividing by −2 reverses the sign.',
+  );
+  await click('Arrow direction');
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText('Correct: x < −3.');
+  await expect(page.locator('#deck .count')).toHaveText('1 of 6 done');
+  expect(await smallTargets(page)).toEqual([]);
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });

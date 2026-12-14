@@ -1,0 +1,99 @@
+{
+  "iq01-true-statement": { "right": ["b"], "wrong": ["a", "c", "d"] },
+  "iq02-closed-left": { "right": ["b"], "wrong": ["a", "c", "d"] },
+  "iq03-list-integers": {
+    "right": ["-3, -2, -1, 0", "−3, −2, −1, 0", "0, -1, -2, -3"],
+    "wrong": ["-3, -2, -1, 0, 1", "-3, -2, -1", "-2, -1, 0", "-3, -2, -1, 1"]
+  },
+  "iq04-add-seven": {
+    "right": ["x > -4", "x>−4", "-4 < x", "X > -4"],
+    "wrong": ["x > 10", "x < -4", "x = -4", "x > 4", "-4"]
+  },
+  "iq05-divide-five": {
+    "right": ["x <= 7", "x ≤ 7", "x \\le 7", "x \\leq 7", "7 >= x", "7 ≥ x"],
+    "wrong": ["x < 7", "x >= 7", "x = 7", "x <= 30", "7"]
+  },
+  "iq06-two-step": {
+    "right": ["x < 5", "5 > x"],
+    "wrong": ["x < 7/3", "x > 5", "x <= 5", "x = 5", "x < 15"]
+  },
+  "iq07-not-a-solution": { "right": ["c"], "wrong": ["a", "b", "d"] },
+  "iq08-smallest-integer": { "right": ["-2", "−2"], "wrong": ["-3", "-2.5", "3", "-1"] },
+  "iq09-which-two-sided": { "right": ["b"], "wrong": ["a", "c", "d"] },
+  "iq10-divide-negative": {
+    "right": ["x < -3", "x<−3", "-3 > x"],
+    "wrong": ["x > -3", "x < 3", "x > 3", "x <= -3", "x < -108"]
+  },
+  "iq11-two-sided": {
+    "right": ["-2 < x <= 4", "−2 < x ≤ 4", "-2 < x \\le 4", "4 >= x > -2", "4 ≥ x > −2"],
+    "wrong": ["-2 <= x <= 4", "-2 < x < 4", "-4 < x <= 8", "-2 < x <= 9", "x <= 4"]
+  },
+  "iq12-both-sides": {
+    "right": ["x > 4", "4 < x"],
+    "wrong": ["x < 4", "x >= 4", "x > 16/7", "x > 12", "x = 4"]
+  },
+  "iq13-your-turn": {
+    "right": ["x >= -4", "x ≥ −4", "x \\geq -4", "-4 <= x", "−4 ≤ x"],
+    "wrong": ["x <= -4", "x >= 4", "x > -4", "x <= -7", "x = -4"]
+  },
+  "iq14-find-mistake": { "right": ["c"], "wrong": ["a", "b", "d"] },
+  "ie01-at-most": { "right": ["b"], "wrong": ["a", "c", "d"] },
+  "ie02-open-right": { "right": ["a"], "wrong": ["b", "c", "d"] },
+  "ie03-list-integers": {
+    "right": ["-2, -1, 0, 1, 2", "−2, −1, 0, 1, 2", "-2,-1,0,1,2"],
+    "wrong": ["-2, -1, 0, 1, 2, 3", "-1, 0, 1, 2", "-1, 0, 1, 2, 3", "-2, -1, 1, 2"]
+  },
+  "ie04-add-six": {
+    "right": ["x <= 8", "x ≤ 8", "8 >= x"],
+    "wrong": ["x <= -4", "x < 8", "x >= 8", "x = 8", "8"]
+  },
+  "ie05-two-step": {
+    "right": ["x > 5", "5 < x", "X>5"],
+    "wrong": ["x < 5", "x >= 5", "x = 5", "x > 6.5", "x > 20"]
+  },
+  "ie06-count-integers": { "right": ["4"], "wrong": ["5", "6", "3"] },
+  "ie07-fraction": {
+    "right": ["x >= 8", "x ≥ 8", "8 <= x", "x \\ge 8"],
+    "wrong": ["x >= 2", "x > 8", "x <= 8", "x >= 4", "x = 8"]
+  },
+  "ie08-largest-integer": { "right": ["4"], "wrong": ["5", "4.57", "3"] },
+  "ie09-reverse": {
+    "right": ["x >= -4", "x ≥ −4", "-4 <= x", "−4 ≤ x"],
+    "wrong": ["x <= -4", "x >= 4", "x <= 4", "x > -4", "x = -4"]
+  },
+  "ie10-two-sided": {
+    "right": ["-2 <= x < 3", "−2 ≤ x < 3", "-2 \\leq x < 3", "3 > x >= -2"],
+    "wrong": ["-2 < x < 3", "-2 <= x <= 3", "-6 <= x < 9", "-8/3 <= x < 7/3", "x < 3"]
+  },
+  "ie11-both-sides": {
+    "right": ["x >= 4", "x ≥ 4", "4 <= x"],
+    "wrong": ["x <= 4", "x > 4", "x >= 12", "x >= 6/13", "x = 4"]
+  },
+  "ie12-count-two-sided": { "right": ["5"], "wrong": ["6", "4", "3"] },
+  "ie13-lift-inequality": { "right": ["a"], "wrong": ["b", "c", "d"] },
+  "ie14-lift-boxes": { "right": ["14", "14 boxes"], "wrong": ["15", "17", "14.85", "13"] },
+  "ie15-brackets-negative": {
+    "right": ["x < -7", "x < −7", "-7 > x", "−7 > x"],
+    "wrong": ["x > -7", "x < 7", "x > 7", "x < -5", "x <= -7"]
+  },
+  "ie16-both-true": { "right": ["4"], "wrong": ["3", "5", "3.5"] },
+  "ie17-taxi": {
+    "right": ["7", "7 km", "7 kilometres", "7km"],
+    "wrong": ["6", "8", "6 km", "12"]
+  },
+  "is01-which-solution": { "right": ["c"], "wrong": ["a", "b", "d"] },
+  "is02-positive-divide": {
+    "right": ["x >= -4", "x ≥ −4", "-4 <= x"],
+    "wrong": ["x <= -4", "x >= 4", "x > -4", "x = -4"]
+  },
+  "is03-two-sided": {
+    "right": ["-3 < x < 4", "−3 < x < 4", "4 > x > -3"],
+    "wrong": ["-3 <= x < 4", "-6 < x < 8", "-3 < x < 1", "-6 < x < 2", "x < 4"]
+  },
+  "is04-smallest-both-sides": { "right": ["-3", "−3"], "wrong": ["-4", "3", "-2", "4"] },
+  "is05-pens": { "right": ["7", "7 pens"], "wrong": ["8", "10", "11", "7.85"] },
+  "is06-both-sides-negative": {
+    "right": ["x <= 5", "x ≤ 5", "5 >= x", "5 ≥ x", "x \\leq 5"],
+    "wrong": ["x >= 5", "x < 5", "x <= -5", "x <= 25", "x = 5"]
+  }
+}
