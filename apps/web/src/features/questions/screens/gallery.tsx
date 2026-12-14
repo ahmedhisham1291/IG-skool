@@ -3,6 +3,7 @@ import { parseFilters } from '../model/filters';
 import { emptyQuestionValues } from '../model/question-form';
 import { AssessmentEditorScreen } from './assessment-editor-screen';
 import { AssessmentsScreen } from './assessments-screen';
+import { lessonAssessmentGallery } from './lesson-gallery';
 import { PacksScreen } from './packs-screen';
 import { QuestionBankScreen } from './question-bank-screen';
 import { QuestionEditorScreen } from './question-editor-screen';
@@ -170,4 +171,5 @@ export const questionsGallery: GalleryEntry[] = [
   galleryEntry('packs', () => <GalleryQuestions id="packs" />),
   galleryEntry('packs-pictures', () => <GalleryQuestions id="packs-pictures" />),
   galleryEntry('packs-problems', () => <GalleryQuestions id="packs-problems" />),
+  ...lessonAssessmentGallery,
 ];

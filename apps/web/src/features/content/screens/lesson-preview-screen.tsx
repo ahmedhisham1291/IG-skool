@@ -9,6 +9,7 @@ import { cn, pathText } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
+import { LabFrame } from '../components/lab-frame';
 import { NotesPreview } from '../components/notes-preview';
 import { useLessonPictures, type SignPictures } from '../hooks/use-lesson-pictures';
 import { contentPaths } from '../model/paths';
@@ -17,25 +18,6 @@ import type { LessonDetail } from '../model/types';
 const t = strings.content.preview;
 const TABS = ['notes', 'quiz', 'exam', 'files', 'lab'] as const;
 type Tab = (typeof TABS)[number];
-
-/**
- * A bundled lab in a sandboxed frame: scripts run, but with an opaque origin (no
- * allow-same-origin), so the lab cannot read the panel; its route adds a strict policy of its own.
- */
-function LabFrame({ slug }: { slug: string }) {
-  return (
-    <div className="flex flex-col gap-3">
-      <iframe
-        src={contentPaths.lab(slug)}
-        sandbox="allow-scripts"
-        referrerPolicy="no-referrer"
-        title={t.labFrame(slug)}
-        className="h-[640px] w-full rounded-card border border-line bg-surface"
-      />
-      <p className="text-text-muted type-caption">{t.labNote}</p>
-    </div>
-  );
-}
 
 /**
  * The lesson as a student sees it in the phone app (docs/DESIGN.md, "Layout": the video edge to

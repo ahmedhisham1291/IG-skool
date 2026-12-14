@@ -4,10 +4,11 @@
 import 'server-only';
 import type { QuestionType } from '@ig-skool/shared';
 
-import type { AssessmentFormValues, AssessmentKind } from '../model/assessment-form';
+import type { AssessmentKind } from '../model/assessment-form';
 import { PAGE_SIZE, likePattern, stemPreview, type QuestionFilters } from '../model/filters';
 import { IMAGE_LINK_SECONDS } from '../model/image';
 import type {
+  AssessmentDetail,
   AssessmentListRow,
   QuestionDetail,
   QuestionListRow,
@@ -137,22 +138,53 @@ export async function listAssessments(): Promise<AssessmentListRow[]> {
   }));
 }
 
-export interface AssessmentDetail {
-  id: string;
-  values: AssessmentFormValues;
-}
+const ASSESSMENT_COLUMNS =
+  'id, kind, title, lesson_id, section_id, time_limit_s, max_attempts, published, assessment_questions(position, marks, questions(id, type, stem_md))';
 
 export async function getAssessment(id: string): Promise<AssessmentDetail | null> {
   const supabase = await editorClient();
   const { data, error } = await supabase
     .from('assessments')
-    .select(
-      'id, kind, title, lesson_id, section_id, time_limit_s, max_attempts, published, assessment_questions(position, marks, questions(id, type, stem_md))',
-    )
+    .select(ASSESSMENT_COLUMNS)
     .eq('id', id)
     .maybeSingle();
   if (error) throw fromDbError('getAssessment', error);
-  if (!data) return null;
+  return data ? toDetail(data) : null;
+}
+
+/** A lesson's quiz or its exam (a lesson has at most one of each), or null. */
+export async function getLessonAssessment(
+  lessonId: string,
+  kind: AssessmentKind,
+): Promise<AssessmentDetail | null> {
+  const supabase = await editorClient();
+  const { data, error } = await supabase
+    .from('assessments')
+    .select(ASSESSMENT_COLUMNS)
+    .eq('lesson_id', lessonId)
+    .eq('kind', kind)
+    .maybeSingle();
+  if (error) throw fromDbError('getLessonAssessment', error);
+  return data ? toDetail(data) : null;
+}
+
+interface AssessmentRow {
+  id: string;
+  kind: string;
+  title: string;
+  lesson_id: string | null;
+  section_id: string | null;
+  time_limit_s: number | null;
+  max_attempts: number | null;
+  published: boolean;
+  assessment_questions: Array<{
+    position: number;
+    marks: number;
+    questions: { id: string; type: string; stem_md: string } | null;
+  }>;
+}
+
+function toDetail(data: AssessmentRow): AssessmentDetail {
   const items = [...data.assessment_questions]
     .sort((a, b) => a.position - b.position)
     .flatMap((aq) =>

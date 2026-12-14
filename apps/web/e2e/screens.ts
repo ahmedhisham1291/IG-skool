@@ -53,6 +53,9 @@ export const main: Shot[] = [
   { name: '36-video-not-set-up', path: '/gallery/video-not-configured' },
   { name: '37-privacy', path: '/privacy' },
   { name: '38-admin-attachments', path: '/gallery/attachments-admin' },
+  { name: '39-lesson-quiz', path: '/gallery/lesson-quiz' },
+  { name: '40-lesson-exam-empty', path: '/gallery/lesson-exam-empty' },
+  { name: '41-lesson-files', path: '/gallery/lesson-files' },
 ];
 
 export const states: Shot[] = [
@@ -95,6 +98,13 @@ export const states: Shot[] = [
   { name: 'people-loading', path: '/gallery/people-loading' },
   { name: 'person-teacher', path: '/gallery/person-teacher' },
   { name: 'video-none', path: '/gallery/video-none' },
+  { name: 'lesson-loading', path: '/gallery/lesson-loading' },
+  { name: 'lesson-exam', path: '/gallery/lesson-exam' },
+  { name: 'lesson-quiz-error', path: '/gallery/lesson-quiz-error' },
+  { name: 'lesson-lab-none', path: '/gallery/lesson-lab-none' },
+  { name: 'lesson-lab-missing', path: '/gallery/lesson-lab-missing' },
+  { name: 'lesson-files-empty', path: '/gallery/lesson-files-empty' },
+  { name: 'lesson-files-error', path: '/gallery/lesson-files-error' },
   { name: 'settings-phone', path: '/gallery/settings', viewport: phone, fullPage: true },
   { name: 'terms-phone', path: '/terms', viewport: phone },
 ];

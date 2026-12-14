@@ -50,3 +50,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0049](0049-panel-idle-on-the-server.md) | The panel's idle sign-out is kept on the server |
 | [0050](0050-answers-under-lock-and-reset-unlock.md) | Answers stored and scored under one lock; a new password lifts the password lock |
 | [0051](0051-staff-send-limits.md) | Staff WhatsApp codes are not limited by the panel's shared address |
+| [0053](0053-lesson-hub-by-composition.md) | The lesson page is a hub of sections, composed by its routes from each feature's lesson-scoped panel |

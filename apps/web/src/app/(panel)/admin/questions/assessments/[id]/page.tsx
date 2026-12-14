@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { contentPaths } from '@/features/content';
 import {
   AssessmentEditorScreen,
   deleteAssessment,
@@ -20,6 +21,7 @@ export default async function EditAssessmentPage({
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const [assessment, sections] = await Promise.all([getAssessment(id), getContentTree()]);
   if (!assessment) notFound();
+  const { placement, lessonId, kind } = assessment.values;
   return (
     <AssessmentEditorScreen
       key={assessment.id}
@@ -29,6 +31,7 @@ export default async function EditAssessmentPage({
       save={saveAssessment}
       remove={deleteAssessment}
       find={findQuestions}
+      lessonHref={placement === 'lesson' ? contentPaths.lessonSection(lessonId, kind) : null}
     />
   );
 }

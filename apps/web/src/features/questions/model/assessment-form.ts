@@ -52,12 +52,33 @@ export function emptyAssessmentValues(): AssessmentFormValues {
 }
 
 const uuid = z.uuid();
+const kindSchema = z.enum(['quiz', 'exam']);
+const firstOf = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+/**
+ * The new quiz or exam page: blank, or attached to one lesson when the address names it
+ * (`?lesson=<id>&kind=exam`, from the lesson page). Anything else in the address is ignored.
+ */
+export function newAssessmentValues(
+  params: Record<string, string | string[] | undefined>,
+): AssessmentFormValues {
+  const blank = emptyAssessmentValues();
+  const lesson = uuid.safeParse(firstOf(params.lesson));
+  if (!lesson.success) return blank;
+  const kind = kindSchema.safeParse(firstOf(params.kind));
+  return {
+    ...blank,
+    kind: kind.success ? kind.data : 'quiz',
+    placement: 'lesson',
+    lessonId: lesson.data,
+  };
+}
 
 /** What the server action receives and checks again. */
 export const assessmentInputSchema = z
   .strictObject({
     id: uuid.nullable(),
-    kind: z.enum(['quiz', 'exam']),
+    kind: kindSchema,
     title: z.string().trim().min(1).max(160),
     lesson_id: uuid.nullable(),
     section_id: uuid.nullable(),

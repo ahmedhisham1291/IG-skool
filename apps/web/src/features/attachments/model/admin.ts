@@ -2,6 +2,9 @@
 import { z } from 'zod';
 
 export const ADMIN_ATTACHMENTS_PATH = '/admin/attachments';
+/** The admins' page filtered to one lesson. */
+export const adminAttachmentsOf = (lessonId: string) =>
+  `${ADMIN_ATTACHMENTS_PATH}?lesson=${lessonId}`;
 /** Rows on one page; the newest first. */
 export const ADMIN_ATTACHMENTS_LIMIT = 100;
 
@@ -22,6 +25,11 @@ export function parseAdminFilters(
   params: Record<string, string | string[] | undefined>,
 ): AdminFilters {
   return { lesson: one(params.lesson), class: one(params.class), kid: one(params.kid) };
+}
+
+/** The filters of one lesson's files on the lesson page. */
+export function lessonFilters(lessonId: string): AdminFilters {
+  return { lesson: lessonId, class: null, kid: null };
 }
 
 export function hasAdminFilters(f: AdminFilters): boolean {

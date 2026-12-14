@@ -3,7 +3,7 @@
 
 import type { ErrorCode, QuestionType } from '@ig-skool/shared';
 
-import type { AssessmentKind } from './assessment-form';
+import type { AssessmentFormValues, AssessmentKind } from './assessment-form';
 
 export interface QuestionListRow {
   id: string;
@@ -44,6 +44,15 @@ export interface AssessmentListRow {
   marks: number;
   published: boolean;
 }
+
+export interface AssessmentDetail {
+  id: string;
+  values: AssessmentFormValues;
+}
+
+/** A lesson's quiz or exam for its section of the lesson page; null when it has none yet. */
+export type LessonAssessmentState =
+  { kind: 'ready'; assessment: AssessmentDetail | null } | { kind: 'error' };
 
 export interface LessonOption {
   id: string;

@@ -9,6 +9,7 @@ export {
   type AssessmentEditorProps,
 } from './screens/assessment-editor-screen';
 export { PacksScreen, type PacksProps } from './screens/packs-screen';
+export { LessonAssessmentPanel } from './screens/lesson-assessment-panel';
 export {
   deleteAssessment,
   deleteQuestion,
@@ -19,6 +20,7 @@ export {
 export {
   getAssessment,
   getContentTree,
+  getLessonAssessment,
   getQuestion,
   listAssessments,
   listQuestions,
@@ -27,6 +29,15 @@ export { exportLessonPack } from './api/export';
 export { importLessonPack } from './api/pack-import';
 export { parseFilters } from './model/filters';
 export { emptyQuestionValues, toFormValues, type QuestionFormValues } from './model/question-form';
-export { emptyAssessmentValues, type AssessmentFormValues } from './model/assessment-form';
-export type { AssessmentListRow, QuestionListRow, SectionOption } from './model/types';
+export {
+  emptyAssessmentValues,
+  newAssessmentValues,
+  type AssessmentFormValues,
+} from './model/assessment-form';
+export type {
+  AssessmentListRow,
+  LessonAssessmentState,
+  QuestionListRow,
+  SectionOption,
+} from './model/types';
 export { questionsGallery } from './screens/gallery';
