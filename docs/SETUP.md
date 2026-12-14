@@ -31,6 +31,8 @@ The full path to the stores, in order, with the time each step takes, is in [`RE
 
 A hosted test environment (one free Supabase project, the panel on Vercel, the iPhone app on TestFlight) and the owner's steps for it are in [`TEST_ENVIRONMENT.md`](TEST_ENVIRONMENT.md): it needs the repository secret `SUPABASE_ACCESS_TOKEN`.
 
+The production environment (W54) is set up by the "Production environment" workflow from the GitHub environment `production`, which the owner creates by hand (Settings, Environments, New environment `production`, deployment branch `main`, required reviewer). Its secrets: `SUPABASE_PRODUCTION_ACCESS_TOKEN` (required), `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `EXPO_ACCESS_TOKEN`, the five `MUX_*`, later the three `TWILIO_*`, optional `SUPABASE_PRODUCTION_DB_PASSWORD`; its variables: `EMAIL_FROM`, `SENTRY_DSN`, optional `SUPABASE_PRODUCTION_PROJECT_REF` and `WHATSAPP_COUNTRY_CODES`. The steps, in order, are in [`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md).
+
 ## Sign-in settings (W03)
 
 `supabase/config.jsonc` holds the auth settings for the local stack and CI. On the hosted project, set the same in the dashboard (Authentication) or with `supabase config push`, and then: (the `SUPABASE_AUTH_*` names below are environment variables read by `config.jsonc` on the machine that runs the Supabase CLI, never Edge Function secrets, which may not start with `SUPABASE_`)

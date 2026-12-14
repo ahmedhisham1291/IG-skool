@@ -147,6 +147,31 @@ watched each month are free, then $0.001 a minute. Rendering runs on the GitHub 
 a minute per minute of video, so about 10 minutes for the four) and costs nothing on a public
 repository.
 
+## Production
+
+"Publish lessons" only ever writes to the test project. The production project gets lessons from
+**"Publish lessons to production"** (`.github/workflows/publish-lessons-production.yml`,
+docs/adr/0058): started by hand from `main`, with `production` typed in its `confirm` box, in the
+GitHub environment `production` (its own token, `SUPABASE_PRODUCTION_ACCESS_TOKEN`). Both
+workflows run the same steps (`.github/actions/publish-lessons`) and share the narration and render
+cache. Differences:
+
+- Before opening the run it copies the kept recordings production does not hold yet from the test
+  project's `narration` bucket (`scripts/content/copy-narration.sh`; the test project is only
+  read, with the repository secret `SUPABASE_ACCESS_TOKEN`). A recording is kept per project under
+  `<lesson folder>/<narration_hash>.mp3`, so the copy makes the production run find the same
+  recording for the same text: the four Year 8 lessons get their voice without a new recording and
+  without any ElevenLabs credit, and the render cache usually skips the render too. A script whose
+  text changed after its recording needs a new recording handed over on production (or on test,
+  then copied). Untick `copy_narration` to skip the copy.
+- It never publishes without a ready video (`PUBLISH_WITHOUT_VIDEO` is ignored), and it opens only
+  a project that the "Production environment" workflow has marked as production.
+- Merges never start it: run it after lessons change.
+
+The production Mux keys go into the GitHub environment `production` and reach the project through
+the "Production environment" workflow (docs/PRODUCTION_ENVIRONMENT.md); use a separate Mux
+environment for production.
+
 ## Kids' attempts when a lesson is published again
 
 A changed pack updates the same lesson, the same questions (matched by their `ref` in the pack)

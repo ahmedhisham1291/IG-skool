@@ -60,7 +60,7 @@ Apple lists the app under the name of the enrolled entity, so enrol the company,
 
 ## 5. Backend accounts and keys
 
-Follow [`SETUP.md`](SETUP.md) from "Needed before launch" down: hosted Supabase (production project, sign-in settings, functions and secrets), Mux, Resend with the domain, Sentry, Twilio Verify and the WhatsApp sender (start early: Meta approves the business and the sender; the codes go through Twilio Verify and are checked by our own functions, so no Supabase phone-MFA add-on is needed), Cloudflare Turnstile, and hosting for the web panel on the domain. Publish the web panel before submitting: both stores check the privacy policy link.
+The production project, its secrets and its settings are set up by one workflow: follow [`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md) (it links back here for the store parts). The details of each service are in [`SETUP.md`](SETUP.md) from "Needed before launch" down: hosted Supabase (production project, sign-in settings, functions and secrets), Mux, Resend with the domain, Sentry, Twilio Verify and the WhatsApp sender (start early: Meta approves the business and the sender; the codes go through Twilio Verify and are checked by our own functions, so no Supabase phone-MFA add-on is needed), Cloudflare Turnstile, and hosting for the web panel on the domain. Publish the web panel before submitting: both stores check the privacy policy link.
 
 For the stores, Apple and Google sign-in need their keys (SETUP.md, "Sign-in settings", step 4):
 
@@ -94,6 +94,7 @@ From `apps/mobile`:
 
 - `eas build --profile development --platform all`: development client for the team (installs as "IG Skool (dev)").
 - `eas build --profile preview --platform all`: internal builds of the store code for testers; check the icon, the splash, screenshot blocking and push on real phones (SETUP.md, "Phone app sign-in" step 4 and "Lesson player on a real phone").
+- `eas build --profile test --platform ios`: the store app pointed at the test project (EAS environment `preview`, channel `test`, named "IG Skool Test"; W54). For TestFlight testing only; never submit it for review.
 - `eas build --profile production --platform all`, then `eas submit --profile production --platform ios` (goes to TestFlight) and `--platform android` (goes to the internal track as a draft).
 - Fixes in JavaScript only can go out as updates: `eas update --channel production --message "<what changed>"`. They reach only builds of the same app version. Anything native (a new library, a permission, the icon) needs a new build and a higher `version` in `app.config.ts`.
 

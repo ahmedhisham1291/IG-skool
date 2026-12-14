@@ -1,0 +1,125 @@
+name: Publish lessons
+description: >-
+  Puts the lessons of content/ on one Supabase project (docs/CONTENT_PIPELINE.md): opens the run,
+  publishes, closes the run, with the narration and render cache. Shared by "Publish lessons"
+  (test) and "Publish lessons to production" (docs/adr/0058). The caller checks out and runs
+  ./.github/actions/setup first.
+inputs:
+  publish-env:
+    description: test or production
+    required: true
+  access-token:
+    description: The Supabase access token of that project
+    required: true
+  db-password:
+    description: The project's database password (optional)
+    required: false
+    default: ''
+  project-ref:
+    description: The project's reference id (optional; default the project's name)
+    required: false
+    default: ''
+  elevenlabs-key:
+    description: ElevenLabs API key (used only with voice-api)
+    required: false
+    default: ''
+  lessons:
+    description: Lesson folders separated by spaces (empty for every lesson)
+    required: false
+    default: ''
+  dry-run:
+    description: true to only say what a run would do
+    required: false
+    default: 'false'
+  voice-api:
+    description: true to narrate through the ElevenLabs API
+    required: false
+    default: 'false'
+  without-video:
+    description: true to publish lessons while Mux is not set up
+    required: false
+    default: 'false'
+  copy-narration-token:
+    description: Production only, the test project's access token, to copy its kept recordings first
+    required: false
+    default: ''
+  test-project-ref:
+    description: Production only, the test project's reference id (optional)
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+      with:
+        version: 3.5.0
+    # The renderer drives the runner's own Google Chrome; ffmpeg comes from Ubuntu 24.04.
+    - name: Install ffmpeg
+      shell: bash
+      run: |
+        command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+        ffmpeg -version | head -n 1
+    # Narration clips and renders, by content hash: an unchanged scene is never synthesised (or
+    # charged) twice, an unchanged video never rendered twice, on either project.
+    - name: Restore the narration and render cache
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      with:
+        path: .cache/content-publish
+        key: content-publish-${{ github.run_id }}
+        restore-keys: content-publish-
+    - name: Copy the kept recordings from the test project
+      if: inputs.publish-env == 'production' && inputs.copy-narration-token != ''
+      shell: bash
+      env:
+        SUPABASE_ACCESS_TOKEN: ${{ inputs.access-token }}
+        PROJECT_REF: ${{ inputs.project-ref }}
+        TEST_ACCESS_TOKEN: ${{ inputs.copy-narration-token }}
+        TEST_PROJECT_REF: ${{ inputs.test-project-ref }}
+      run: bash scripts/content/copy-narration.sh
+    - name: Open the run (migrations, functions, a run key)
+      shell: bash
+      env:
+        PUBLISH_ENV: ${{ inputs.publish-env }}
+        SUPABASE_ACCESS_TOKEN: ${{ inputs.access-token }}
+        SUPABASE_DB_PASSWORD: ${{ inputs.db-password }}
+        PROJECT_REF: ${{ inputs.project-ref }}
+      run: bash scripts/content/publish-run.sh open
+    # The inputs reach the command through the environment only, never pasted into the script.
+    - name: Publish
+      shell: bash
+      env:
+        ELEVENLABS_API_KEY: ${{ inputs.elevenlabs-key }}
+        LESSONS: ${{ inputs.lessons }}
+        DRY_RUN: ${{ inputs.dry-run }}
+        VOICE_API: ${{ inputs.voice-api }}
+        PUBLISH_WITHOUT_VIDEO: ${{ inputs.without-video }}
+        CHROMIUM_PATH: /usr/bin/google-chrome
+      run: |
+        args=(--publish)
+        [ "$DRY_RUN" = true ] && args+=(--plan)
+        [ "$VOICE_API" = true ] && args+=(--voice-api)
+        [ "$PUBLISH_WITHOUT_VIDEO" = true ] && args+=(--allow-no-video)
+        if [ -n "$LESSONS" ]; then
+          read -ra chosen <<<"$LESSONS"
+          for folder in "${chosen[@]}"; do
+            [[ "$folder" =~ ^year-(7|8|9|10|11|12)(/[a-z0-9-]+){0,2}$ ]] || { echo "::error title=Publish lessons::Not a lesson folder: use the form year-8/01-integers/1-4-indices"; exit 1; }
+            args+=("content/$folder")
+          done
+        else
+          args+=(--all)
+        fi
+        node tooling/content-publish/cli.mjs "${args[@]}"
+    - name: Close the run
+      if: always()
+      shell: bash
+      env:
+        PUBLISH_ENV: ${{ inputs.publish-env }}
+        SUPABASE_ACCESS_TOKEN: ${{ inputs.access-token }}
+        PROJECT_REF: ${{ inputs.project-ref }}
+      run: bash scripts/content/publish-run.sh close
+    - name: Save the narration and render cache
+      if: always()
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      with:
+        path: .cache/content-publish
+        key: content-publish-${{ github.run_id }}
