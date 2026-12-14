@@ -145,7 +145,7 @@ insert into saved values ('exam', (public.save_assessment(
 ) ->> 'id')::uuid);
 select results_eq(
   $$ select time_limit_s, max_attempts, section_id from public.assessments where id = (select id from saved where name = 'exam') $$,
-  $$ values (1200, 2, tests.uid('section')) $$,
+  $$ values (1800, 2, tests.uid('section')) $$,
   'an exam gets the default limits'
 );
 select lives_ok(

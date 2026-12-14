@@ -122,7 +122,7 @@ export const sampleLesson: LessonDetail = {
   labSlug: null,
   video: { status: 'ready', durationS: 520 },
   quiz: { id: sampleId(500), title: 'Ratio quiz', timeLimitS: null, maxAttempts: null },
-  exam: { id: sampleId(501), title: 'Ratio exam', timeLimitS: 1200, maxAttempts: 2 },
+  exam: { id: sampleId(501), title: 'Ratio exam', timeLimitS: 1800, maxAttempts: 2 },
   watchedS: 208,
   watchedPct: 40,
   lastPositionS: 192,
@@ -141,5 +141,5 @@ export const sampleLabLesson: LessonDetail = {
   ].join('\n\n'),
   labSlug: 'y8-1-3-square-cube-roots',
   quiz: { id: sampleId(500), title: 'Roots quiz', timeLimitS: null, maxAttempts: null },
-  exam: { id: sampleId(501), title: 'Roots exam', timeLimitS: 1200, maxAttempts: 2 },
+  exam: { id: sampleId(501), title: 'Roots exam', timeLimitS: 1800, maxAttempts: 2 },
 };

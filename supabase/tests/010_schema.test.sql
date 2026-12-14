@@ -95,7 +95,7 @@ select throws_ok(
 select isnt((select published_at from public.lessons where id = tests.uid('lesson1')), null, 'a published lesson gets published_at');
 select is(
   (select array[time_limit_s, max_attempts] from public.assessments where id = tests.uid('exam1')),
-  array[1200, 2], 'an exam defaults to 20 minutes and 2 attempts'
+  array[1800, 2], 'an exam defaults to 30 minutes and 2 attempts'
 );
 select ok(public.can_access_lesson(tests.uid('kid1'), tests.uid('lesson1')), 'can_access_lesson(): live lesson in the free period');
 select ok(not public.can_access_lesson(tests.uid('kid1'), tests.uid('lesson2')), 'can_access_lesson(): not a draft lesson');

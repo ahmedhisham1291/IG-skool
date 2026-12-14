@@ -21,7 +21,7 @@ export const MAX_ATTEMPTS_MAX = 10;
  * the admin has not set `exam.default_*`. Packs and the builder send no limits of their own when
  * left empty, so the database trigger set_exam_defaults applies the admin's settings (W37).
  */
-export const EXAM_DEFAULTS = { time_limit_s: 1200, max_attempts: 2 } as const;
+export const EXAM_DEFAULTS = { time_limit_s: 1800, max_attempts: 2 } as const;
 
 const refSchema = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,39}$/, {
   message: 'Use 1 to 40 lower-case letters, digits, - and _',

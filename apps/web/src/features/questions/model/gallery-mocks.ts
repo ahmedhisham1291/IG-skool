@@ -179,7 +179,7 @@ export const mockExamValues: AssessmentFormValues = {
   placement: 'lesson',
   lessonId: id(24),
   sectionId: '',
-  timeLimitMin: '20',
+  timeLimitMin: '30',
   maxAttempts: '2',
   published: true,
   items: mockBankRows.slice(0, 3).map((row) => ({
