@@ -78,3 +78,5 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0075](0075-one-route-for-server-code.md) | One route for server code: publish runs check the server instead of deploying, and a deploy refuses to put older server code back |
 | [0076](0076-panel-reads-one-pass.md) | The class grid is one row per kid (`class_progress_by_kid`); panel reads filter before they page |
 | [0077](0077-token-refresh-refused-for-load.md) | A token refresh refused for load keeps the phone's session: it fails like a lost connection, pauses, and nothing goes out as nobody meanwhile |
+| [0078](0078-unit-test-lock-counts-completable-lessons.md) | The unit test lock counts the lessons that can be completed, as the section header does; one published end-of-unit test per unit |
+| [0079](0079-phone-reads-whole-and-protection-holds.md) | The phone reads a class whole or fails loudly, a broken picture asks for one new link, and screen protection is tried until it holds |
