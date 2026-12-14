@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Gradient and intercept lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      svg:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 17px;
+        line-height: 24px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 40px;
+        text-align: center;
+        margin: 0 0 4px;
+        min-height: 44px;
+      }
+      .eqline i,
+      .metric i,
+      .opt i,
+      .feedback i,
+      .ref i,
+      .prompt i {
+        font-family: var(--read);
+      }
+      #plot {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 8px;
+        margin: 16px 0 0;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        background: var(--surface);
+        min-width: 0;
+      }
+      .metric .k {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 34px;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric.left .v {
+        color: var(--sky-deep);
+      }
+      .metric.right .v {
+        color: var(--brass-deep);
+      }
+      .metric.ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        min-height: 22px;
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .prompt {
+        margin: 12px 0;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      #plot {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .pad {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .pad output {
+        font-family: var(--font);
+        font-size: 20px;
+        min-width: 96px;
+        text-align: center;
+      }
+      .pad .btn {
+        min-width: 48px;
+        text-align: center;
+      }
+      .pad.mc output {
+        order: -1;
+        flex-basis: 100%;
+      }
+      .metric.wide {
+        grid-column: 1 / -1;
+      }
+      .chips.centre {
+        justify-content: center;
+        margin: 8px 0 0;
+      }
+      .fr {
+        display: inline-flex;
+        flex-direction: column;
+        vertical-align: middle;
+        text-align: center;
+        font-size: 0.72em;
+        line-height: 1.15;
+        margin: 0 1px;
+      }
+      .fr > span + span {
+        border-top: 1px solid currentColor;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Gradient and intercept<small>Year 8, lesson 11.3</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Rise, run and y = mx + c</h1>
+      <p class="intro">
+        The gradient of a straight line is how far it goes up for each step across: rise over run.
+        Drag the points on the grid, or use the buttons under it, and watch the triangle, the
+        numbers and the equation change.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-rise" data-tab="rise" aria-selected="true">
+          <span class="n">Step 1</span>Rise and run
+        </button>
+        <button class="tab" role="tab" id="tab-mc" data-tab="mc" aria-selected="false">
+          <span class="n">Step 2</span>y = mx + c
+        </button>
+        <button class="tab" role="tab" id="tab-par" data-tab="par" aria-selected="false">
+          <span class="n">Step 3</span>Parallel
+        </button>
+        <button class="tab" role="tab" id="tab-pts" data-tab="pts" aria-selected="false">
+          <span class="n">Step 4</span>Two points
+        </button>
+        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            id="plot"
+            viewBox="0 0 432 450"
+            role="application"
+            tabindex="0"
+            aria-label="Coordinate grid: drag a point to move it, or use the arrow keys"
+          ></svg>
+          <div class="chips centre" id="which" role="group" aria-label="Choose the point to move">
+            <button type="button" class="btn" id="selA" aria-pressed="false">Move A</button>
+            <button type="button" class="btn chosen" id="selB" aria-pressed="true">Move B</button>
+          </div>
+          <div class="pad" id="pad" role="group" aria-label="Move">
+            <button type="button" class="btn" id="left" aria-label="Move left">←</button>
+            <button type="button" class="btn" id="down" aria-label="Move down">↓</button>
+            <output id="pos" aria-live="polite"></output>
+            <button type="button" class="btn" id="up" aria-label="Move up">↑</button>
+            <button type="button" class="btn" id="right" aria-label="Move right">→</button>
+          </div>
+          <p class="hintline" id="hintline"></p>
+          <div class="metrics" id="metrics" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="rise">
+            <h2>Gradient is rise over run</h2>
+            <p>
+              Go across from the left point (the run), then up or down to the right point (the
+              rise). Divide the rise by the run. Move A or B and see the gradient change: uphill
+              lines are positive, downhill lines negative, flat lines zero.
+            </p>
+          </div>
+          <div data-panel="mc" hidden>
+            <h2>Gradient m and intercept c</h2>
+            <p>
+              In <i>y</i> = <i>mx</i> + <i>c</i>, the line crosses the <i>y</i>-axis at (0,
+              <i>c</i>) and climbs <i>m</i> for every 1 across. Drag the gold point on the
+              <i>y</i>-axis to change <i>c</i>, and the point above 2 to change the rise. Or use the
+              m and c buttons.
+            </p>
+          </div>
+          <div data-panel="par" hidden>
+            <h2>Parallel lines</h2>
+            <p>
+              The gold line is <i>y</i> = ½<i>x</i> + 1. Change the blue line until it is parallel:
+              same gradient, different intercept. Lines with different gradients always meet.
+            </p>
+          </div>
+          <div data-panel="pts" hidden>
+            <h2>The equation from two points</h2>
+            <p>
+              Find <i>m</i> from the rise and the run. Then put one point into <i>y</i> =
+              <i>mx</i> + <i>c</i> to find <i>c</i>. Move A and B and follow the working.
+            </p>
+          </div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count">0 of 6 done</span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+            <h3 id="ptitle"></h3>
+            <p class="prompt" id="pprompt"></p>
+            <p class="hintline">Move A and B to make the line, then press Check.</p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+          </div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Gradient</b><span class="f">rise ÷ run, going across from left to right</span></li>
+          <li>
+            <b>Positive, negative, zero</b
+            ><span class="f">uphill is positive, downhill is negative, a flat line is 0</span>
+          </li>
+          <li>
+            <b><i>y</i>-intercept</b
+            ><span class="f">where the line crosses the <i>y</i>-axis: (0, <i>c</i>)</span>
+          </li>
+          <li>
+            <b><i>y</i> = <i>mx</i> + <i>c</i></b
+            ><span class="f"><i>m</i> is the gradient, <i>c</i> the intercept</span>
+          </li>
+          <li>
+            <b>Parallel lines</b><span class="f">the same gradient <i>m</i></span>
+          </li>
+          <li>
+            <b>From two points</b
+            ><span class="f"
+              ><i>m</i> = (<i>y</i>₂ − <i>y</i>₁) ÷ (<i>x</i>₂ − <i>x</i>₁), then put a point in to
+              find <i>c</i></span
+            >
+          </li>
+          <li>
+            <b>Rearrange first</b
+            ><span class="f"
+              >2<i>x</i> + 3<i>y</i> = 6 gives <i>y</i> = −⅔<i>x</i> + 2: the gradient is −⅔</span
+            >
+          </li>
+          <li>
+            <b>Rate of change</b
+            ><span class="f"
+              >on a real-life graph the gradient is a rate, such as litres per minute</span
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var X = '<i>x</i>';
+        var Yi = '<i>y</i>';
+        var MINUS = '−';
+        var TOTAL = 6;
+        /* The grid: x from -5 to 6 and y from -5 to 7, 34 px to one unit on both axes. */
+        var G = { x0: -5, x1: 6, y0: -5, y1: 7, u: 34, l: 36, t: 16 };
+        var VW = 432;
+        var VH = 450;
+        var C = {
+          ink: '#0f2542',
+          muted: '#51607a',
+          line: '#dce2ea',
+          brass: '#c9a35b',
+          brassDeep: '#8a6a24',
+          sky: '#1c6fb7',
+          success: '#0e7a5b',
+          danger: '#c23b3b',
+        };
+
+        function num(n) {
+          var r = Math.round(n * 100) / 100;
+          return (r < 0 ? MINUS : '') + String(Math.abs(r));
+        }
+        function brk(n) {
+          return n < 0 ? '(' + num(n) + ')' : num(n);
+        }
+        function pt(p) {
+          return '(' + num(p[0]) + ', ' + num(p[1]) + ')';
+        }
+        function px(x) {
+          return G.l + (x - G.x0) * G.u;
+        }
+        function py(y) {
+          return G.t + (G.y1 - y) * G.u;
+        }
+        function clamp(v, lo, hi) {
+          return Math.max(lo, Math.min(hi, v));
+        }
+
+        /* ---- Exact fractions: gradients and intercepts are worked out as whole numbers over whole numbers ---- */
+        function gcd(a, b) {
+          a = Math.abs(a);
+          b = Math.abs(b);
+          while (b) {
+            var t = a % b;
+            a = b;
+            b = t;
+          }
+          return a || 1;
+        }
+        function R(n, d) {
+          if (d < 0) {
+            n = -n;
+            d = -d;
+          }
+          var g = gcd(n, d);
+          return { n: n / g, d: d / g };
+        }
+        function rv(r) {
+          return r.n / r.d;
+        }
+        function req(a, b) {
+          return a.n === b.n && a.d === b.d;
+        }
+        function rHtml(r) {
+          if (r.d === 1) return num(r.n);
+          return (
+            (r.n < 0 ? MINUS : '') +
+            '<span class="fr"><span>' +
+            Math.abs(r.n) +
+            '</span><span>' +
+            r.d +
+            '</span></span>'
+          );
+        }
+        function rText(r) {
+          return r.d === 1 ? num(r.n) : (r.n < 0 ? MINUS : '') + Math.abs(r.n) + '/' + r.d;
+        }
+        function withDecimal(r) {
+          return r.d === 1 ? rHtml(r) : rHtml(r) + ' = ' + num(rv(r));
+        }
+        /* y = mx + c, written the way the lesson writes it: no 1 in front of x, no + 0. */
+        function eqHtml(m, c) {
+          var s = Yi + ' = ';
+          if (m.n === 0) return s + rHtml(c);
+          s += (m.d === 1 && Math.abs(m.n) === 1 ? (m.n < 0 ? MINUS : '') : rHtml(m)) + X;
+          if (c.n !== 0) s += (c.n < 0 ? ' ' + MINUS + ' ' : ' + ') + rHtml(R(Math.abs(c.n), c.d));
+          return s;
+        }
+        /* The line through two grid points: run, rise, and (when it is not upright) m and c. */
+        function through(a, b) {
+          var p = a[0] <= b[0] ? a : b;
+          var q = p === a ? b : a;
+          var run = q[0] - p[0];
+          var rise = q[1] - p[1];
+          if (run === 0) return { p: p, q: q, run: 0, rise: rise };
+          return {
+            p: p,
+            q: q,
+            run: run,
+            rise: rise,
+            m: R(rise, run),
+            c: R(p[1] * run - rise * p[0], run),
+          };
+        }
+
+        var CH = [
+          {
+            title: 'Gradient 3',
+            prompt: 'Move the points so that the line AB has a gradient of 3.',
+            a: [0, -2],
+            b: [2, 0],
+            m: R(3, 1),
+            hint: 'Rise ÷ run must be 3: for every 1 across, go 3 up. From A, try 1 across and 3 up.',
+          },
+          {
+            title: 'Downhill',
+            prompt: 'Make the line AB go downhill with a gradient of ' + MINUS + '½.',
+            a: [-2, 1],
+            b: [2, 3],
+            m: R(-1, 2),
+            hint: 'From A go 2 across and 1 down: rise −1 over run 2.',
+          },
+          {
+            title: 'From m and c',
+            prompt:
+              'Draw the line ' +
+              Yi +
+              ' = 2' +
+              X +
+              ' ' +
+              MINUS +
+              ' 3. Put A on its ' +
+              Yi +
+              '-intercept and B on another of its points.',
+            a: [0, 0],
+            b: [2, 2],
+            m: R(2, 1),
+            c: R(-3, 1),
+            hint: 'Put A at (0, −3). Then go 1 across and 2 up for B.',
+          },
+          {
+            title: 'Parallel',
+            prompt:
+              'The gold line is ' +
+              Yi +
+              ' = ' +
+              MINUS +
+              X +
+              ' + 2. Draw the line parallel to it that crosses the ' +
+              Yi +
+              '-axis at (0, ' +
+              MINUS +
+              '1).',
+            a: [-2, 4],
+            b: [2, 4],
+            base: { m: R(-1, 1), c: R(2, 1) },
+            m: R(-1, 1),
+            c: R(-1, 1),
+            hint: 'Parallel means the same gradient, −1. Start at (0, −1), then 1 across and 1 down.',
+          },
+          {
+            title: 'Rearrange first',
+            prompt:
+              'Draw the line 2' +
+              X +
+              ' + 3' +
+              Yi +
+              ' = 6. Rearrange it to the form ' +
+              Yi +
+              ' = ' +
+              '<i>mx</i> + <i>c</i> first.',
+            a: [-3, 1],
+            b: [3, 1],
+            m: R(-2, 3),
+            c: R(2, 1),
+            hint: '3y = −2x + 6, so y = −⅔x + 2. Start at (0, 2), then 3 across and 2 down.',
+          },
+          {
+            title: 'A rate',
+            prompt:
+              'A jug holds 6 litres. Water pours out at 1.5 litres a minute. Draw the litres (' +
+              Yi +
+              ') against the minutes (' +
+              X +
+              ').',
+            a: [-2, 1],
+            b: [1, 1],
+            m: R(-3, 2),
+            c: R(6, 1),
+            hint: 'At 0 minutes there are 6 litres: (0, 6). The water goes down 1.5 a minute, so 2 across and 3 down.',
+          },
+        ];
+
+        var S;
+        function fresh() {
+          return {
+            tab: 'rise',
+            rise: { a: [1, 1], b: [4, 7], sel: 'b' },
+            mc: { m2: 2, c: 1, grab: 'm' },
+            par: { m2: 4, c: -2, grab: 'm' },
+            pts: { a: [-1, 5], b: [2, -1], sel: 'b' },
+            pr: {
+              i: 0,
+              a: [0, -2],
+              b: [2, 0],
+              sel: 'b',
+              done: [false, false, false, false, false, false],
+            },
+          };
+        }
+        S = fresh();
+
+        /* ---- Drawing ---- */
+        var NS = 'http://www.w3.org/2000/svg';
+        function sv(parent, tag, attrs, text) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (text !== undefined) e.textContent = text;
+          parent.appendChild(e);
+          return e;
+        }
+        var LAB = {
+          'font-family': 'Inter',
+          stroke: '#ffffff',
+          'stroke-width': 3,
+          'paint-order': 'stroke',
+        };
+        function txt(svg, x, y, t, o) {
+          return sv(svg, 'text', Object.assign({ x: x, y: y, 'font-size': 15 }, LAB, o || {}), t);
+        }
+        function grid(svg) {
+          sv(svg, 'rect', { x: 0, y: 0, width: VW, height: VH, fill: '#ffffff' });
+          var i;
+          for (i = G.x0; i <= G.x1; i += 1)
+            sv(svg, 'line', {
+              x1: px(i),
+              y1: py(G.y0),
+              x2: px(i),
+              y2: py(G.y1),
+              stroke: i === 0 ? C.ink : C.line,
+              'stroke-width': i === 0 ? 1.5 : 1,
+            });
+          for (i = G.y0; i <= G.y1; i += 1)
+            sv(svg, 'line', {
+              x1: px(G.x0),
+              y1: py(i),
+              x2: px(G.x1),
+              y2: py(i),
+              stroke: i === 0 ? C.ink : C.line,
+              'stroke-width': i === 0 ? 1.5 : 1,
+            });
+          for (i = G.x0; i <= G.x1; i += 1)
+            if (i !== 0)
+              txt(svg, px(i), py(0) + 16, num(i), { 'text-anchor': 'middle', fill: C.muted });
+          for (i = G.y0; i <= G.y1; i += 1)
+            if (i !== 0)
+              txt(svg, px(0) - 6, py(i) + 5, num(i), { 'text-anchor': 'end', fill: C.muted });
+          txt(svg, px(0) - 6, py(0) + 16, '0', { 'text-anchor': 'end', fill: C.muted });
+          txt(svg, px(G.x1) + 6, py(0) - 6, 'x', {
+            'font-style': 'italic',
+            fill: C.ink,
+            'font-size': 16,
+          });
+          txt(svg, px(0) + 8, py(G.y1) + 14, 'y', {
+            'font-style': 'italic',
+            fill: C.ink,
+            'font-size': 16,
+          });
+        }
+        /* The part of y = m x + c inside the grid; its ends are worked out from m and c. */
+        function fnLine(svg, m, c, colour, id) {
+          var lo = G.x0;
+          var hi = G.x1;
+          if (m !== 0) {
+            var a = (G.y0 - c) / m;
+            var b = (G.y1 - c) / m;
+            lo = Math.max(lo, Math.min(a, b));
+            hi = Math.min(hi, Math.max(a, b));
+          }
+          return sv(svg, 'line', {
+            x1: px(lo),
+            y1: py(m * lo + c),
+            x2: px(hi),
+            y2: py(m * hi + c),
+            stroke: colour,
+            'stroke-width': 3,
+            'stroke-linecap': 'round',
+            'data-m': m,
+            'data-c': c,
+            id: id || '',
+          });
+        }
+        function upright(svg, x, colour) {
+          sv(svg, 'line', {
+            x1: px(x),
+            y1: py(G.y0),
+            x2: px(x),
+            y2: py(G.y1),
+            stroke: colour,
+            'stroke-width': 3,
+            'stroke-dasharray': '7 6',
+          });
+        }
+        /* Run from p across to (q.x, p.y), then rise to q, with a true right-angle mark. */
+        function triangle(svg, L) {
+          var p = L.p;
+          var q = L.q;
+          if (L.run === 0) return;
+          sv(svg, 'line', {
+            x1: px(p[0]),
+            y1: py(p[1]),
+            x2: px(q[0]),
+            y2: py(p[1]),
+            stroke: C.sky,
+            'stroke-width': 3,
+            id: 'run',
+          });
+          var below = L.rise >= 0;
+          txt(svg, (px(p[0]) + px(q[0])) / 2, py(p[1]) + (below ? 20 : -9), 'run ' + num(L.run), {
+            'text-anchor': 'middle',
+            fill: C.sky,
+          });
+          if (L.rise === 0) return;
+          sv(svg, 'line', {
+            x1: px(q[0]),
+            y1: py(p[1]),
+            x2: px(q[0]),
+            y2: py(q[1]),
+            stroke: C.brassDeep,
+            'stroke-width': 3,
+            id: 'rise',
+          });
+          var k = 9;
+          var dy = L.rise > 0 ? -k : k;
+          sv(svg, 'path', {
+            d:
+              'M ' +
+              (px(q[0]) - k) +
+              ' ' +
+              py(p[1]) +
+              ' L ' +
+              (px(q[0]) - k) +
+              ' ' +
+              (py(p[1]) + dy) +
+              ' L ' +
+              px(q[0]) +
+              ' ' +
+              (py(p[1]) + dy),
+            fill: 'none',
+            stroke: C.muted,
+            'stroke-width': 1.5,
+          });
+          var right = q[0] <= G.x1 - 2;
+          txt(
+            svg,
+            px(q[0]) + (right ? 8 : -8),
+            (py(p[1]) + py(q[1])) / 2 + 5,
+            'rise ' + num(L.rise),
+            {
+              'text-anchor': right ? 'start' : 'end',
+              fill: C.brassDeep,
+            },
+          );
+        }
+        function dot(svg, x, y, colour, r) {
+          return sv(svg, 'circle', {
+            cx: px(x),
+            cy: py(y),
+            r: r || 6,
+            fill: colour,
+            'data-x': x,
+            'data-y': y,
+            class: 'dot',
+          });
+        }
+        function handle(svg, p, name, chosen, fill) {
+          sv(svg, 'circle', {
+            cx: px(p[0]),
+            cy: py(p[1]),
+            r: 14,
+            fill: fill || C.brass,
+            'fill-opacity': 0.25,
+            stroke: C.brassDeep,
+            'stroke-width': chosen ? 3.5 : 1.5,
+          });
+          dot(svg, p[0], p[1], C.ink, 5);
+          var west = p[0] >= G.x1 - 1;
+          if (name)
+            txt(
+              svg,
+              px(p[0]) + (west ? -16 : 16),
+              py(p[1]) + (p[1] >= G.y1 - 0.5 ? 26 : -12),
+              name,
+              {
+                'font-family': 'Jost',
+                'font-size': 17,
+                fill: C.ink,
+                'text-anchor': west ? 'end' : 'start',
+              },
+            );
+        }
+        function lineAB(svg, L, colour) {
+          if (L.run === 0) upright(svg, L.p[0], colour);
+          else fnLine(svg, rv(L.m), rv(L.c), colour, 'fnline');
+        }
+
+        function metric(cls, k, v, f) {
+          return (
+            '<div class="metric ' +
+            cls +
+            '"><div class="k">' +
+            k +
+            '</div><div class="v">' +
+            v +
+            '</div><div class="f">' +
+            f +
+            '</div></div>'
+          );
+        }
+        function feedback(html, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          f.innerHTML = html;
+        }
+
+        /* ---- What moves: point A or B, or the m and c handles ---- */
+        function pair() {
+          if (S.tab === 'rise') return S.rise;
+          if (S.tab === 'pts') return S.pts;
+          if (S.tab === 'practice') return S.pr;
+          return null;
+        }
+        function line() {
+          return S.tab === 'mc' ? S.mc : S.tab === 'par' ? S.par : null;
+        }
+        function setC(o, c) {
+          o.c = clamp(c, -4, 6);
+          o.m2 = clamp(o.m2, G.y0 - o.c, G.y1 - o.c);
+        }
+        function setM2(o, m2) {
+          o.m2 = clamp(m2, Math.max(-6, G.y0 - o.c), Math.min(6, G.y1 - o.c));
+        }
+        function moveTo(x, y, pick) {
+          var P = pair();
+          if (P) {
+            if (pick) {
+              var da = Math.hypot(P.a[0] - x, P.a[1] - y);
+              var db = Math.hypot(P.b[0] - x, P.b[1] - y);
+              P.sel = da < db ? 'a' : 'b';
+            }
+            P[P.sel] = [clamp(Math.round(x), G.x0, G.x1), clamp(Math.round(y), G.y0, G.y1)];
+          } else {
+            var o = line();
+            if (pick) o.grab = Math.abs(x) < Math.abs(x - 2) ? 'c' : 'm';
+            if (o.grab === 'c') setC(o, Math.round(y));
+            else setM2(o, Math.round(y) - o.c);
+          }
+          draw();
+        }
+        function nudge(dx, dy) {
+          var P = pair();
+          if (P) return moveTo(P[P.sel][0] + dx, P[P.sel][1] + dy, false);
+          var o = line();
+          if (dy) setC(o, o.c + dy);
+          else setM2(o, o.m2 + dx);
+          draw();
+        }
+
+        /* ---- One view per step ---- */
+        function drawPair(svg, P, withLine) {
+          var L = through(P.a, P.b);
+          if (withLine) lineAB(svg, L, C.sky);
+          triangle(svg, L);
+          handle(svg, P.a, 'A', P.sel === 'a');
+          handle(svg, P.b, 'B', P.sel === 'b');
+          return L;
+        }
+        function drawRise(svg) {
+          var P = S.rise;
+          var L = drawPair(svg, P, true);
+          $('eq').innerHTML = 'A' + pt(P.a) + ' and B' + pt(P.b);
+          if (L.run === 0) {
+            $('metrics').innerHTML = metric(
+              '',
+              'Run',
+              '0',
+              L.rise === 0 ? 'A and B are the same point' : 'the line is upright: no gradient',
+            );
+            $('hintline').textContent = 'Move one point across: the run must not be 0.';
+            return;
+          }
+          var kind =
+            L.rise > 0 ? 'uphill: positive' : L.rise < 0 ? 'downhill: negative' : 'flat: zero';
+          $('metrics').innerHTML =
+            metric('left', 'Run', num(L.run), num(L.q[0]) + ' ' + MINUS + ' ' + brk(L.p[0])) +
+            metric('right', 'Rise', num(L.rise), num(L.q[1]) + ' ' + MINUS + ' ' + brk(L.p[1])) +
+            metric(
+              L.rise === 0 ? '' : 'ok',
+              'Gradient',
+              rHtml(L.m),
+              'rise ÷ run = ' +
+                num(L.rise) +
+                ' ÷ ' +
+                num(L.run) +
+                (L.m.d === 1 ? '' : ' = ' + num(rv(L.m))),
+            );
+          $('hintline').textContent = 'The line goes ' + kind + '.';
+        }
+        function drawMc(svg, o, base) {
+          var m = R(o.m2, 2);
+          var c = R(o.c, 1);
+          if (base) fnLine(svg, rv(base.m), rv(base.c), C.brassDeep, 'baseline');
+          fnLine(svg, rv(m), o.c, C.sky, 'fnline');
+          triangle(svg, through([0, o.c], [2, o.c + o.m2]));
+          handle(svg, [0, o.c], 'c', o.grab === 'c');
+          handle(svg, [2, o.c + o.m2], '', o.grab === 'm', C.sky);
+          $('eq').innerHTML = eqHtml(m, c);
+          return { m: m, c: c };
+        }
+        function drawMcStep(svg) {
+          var r = drawMc(svg, S.mc);
+          $('metrics').innerHTML =
+            metric(
+              'left',
+              'Gradient <i>m</i>',
+              rHtml(r.m),
+              'rise ' + num(S.mc.m2) + ' ÷ run 2' + (r.m.d === 1 ? '' : ' = ' + num(rv(r.m))),
+            ) +
+            metric(
+              'right',
+              'Intercept',
+              '(0, ' + num(S.mc.c) + ')',
+              '<i>c</i> = ' + num(S.mc.c) + ': where ' + X + ' = 0',
+            ) +
+            metric('wide', 'Equation', eqHtml(r.m, r.c), '<i>y</i> = <i>mx</i> + <i>c</i>');
+          $('hintline').textContent =
+            S.mc.m2 === 0
+              ? 'A flat line: the gradient is 0.'
+              : 'Start at (0, ' +
+                num(S.mc.c) +
+                '), then 2 across and ' +
+                num(Math.abs(S.mc.m2)) +
+                (S.mc.m2 > 0 ? ' up.' : ' down.');
+        }
+        var BASE = { m: R(1, 2), c: R(1, 1) };
+        function drawPar(svg) {
+          var r = drawMc(svg, S.par, BASE);
+          var same = req(r.m, BASE.m);
+          var status = same ? (req(r.c, BASE.c) ? 'the same line' : 'parallel') : 'they meet';
+          $('metrics').innerHTML =
+            metric('left', 'Blue gradient', rHtml(r.m), eqHtml(r.m, r.c)) +
+            metric('right', 'Gold gradient', rHtml(BASE.m), eqHtml(BASE.m, BASE.c)) +
+            metric(
+              same && status === 'parallel' ? 'ok' : '',
+              'The lines',
+              status,
+              same ? 'same gradient' : 'different gradients',
+            );
+          $('hintline').textContent = same
+            ? status === 'parallel'
+              ? 'Same gradient, different intercept: parallel lines never meet.'
+              : 'Same gradient and same intercept: change c to move the blue line.'
+            : 'Change m until the blue line has the same gradient as the gold line.';
+        }
+        function drawPts(svg) {
+          var P = S.pts;
+          var L = drawPair(svg, P, true);
+          if (L.run === 0) {
+            $('eq').innerHTML = 'A' + pt(P.a) + ' and B' + pt(P.b);
+            $('metrics').innerHTML = metric('', 'Run', '0', 'no gradient: move a point across');
+            $('hintline').textContent = 'An upright line has no equation of the form y = mx + c.';
+            return;
+          }
+          if (L.c.n / L.c.d >= G.y0 && L.c.n / L.c.d <= G.y1) dot(svg, 0, rv(L.c), C.brassDeep, 7);
+          $('eq').innerHTML = eqHtml(L.m, L.c);
+          var p = L.p;
+          $('metrics').innerHTML =
+            metric(
+              'left',
+              'Gradient <i>m</i>',
+              rHtml(L.m),
+              'rise ' + num(L.rise) + ' ÷ run ' + num(L.run),
+            ) +
+            metric(
+              'right',
+              'Intercept <i>c</i>',
+              rHtml(L.c),
+              num(p[1]) + ' = ' + rHtml(L.m) + ' × ' + brk(p[0]) + ' + <i>c</i>',
+            ) +
+            metric('ok wide', 'Equation', eqHtml(L.m, L.c), 'check: the other point fits');
+          $('hintline').textContent = 'The gold dot is the y-intercept (0, ' + rText(L.c) + ').';
+        }
+        function drawPractice(svg) {
+          var ch = CH[S.pr.i];
+          if (ch.base) fnLine(svg, rv(ch.base.m), rv(ch.base.c), C.brassDeep, 'baseline');
+          var L = drawPair(svg, S.pr, true);
+          $('eq').innerHTML = 'Challenge ' + (S.pr.i + 1);
+          $('metrics').innerHTML =
+            L.run === 0
+              ? metric('', 'Your line', 'upright', 'no gradient')
+              : metric(
+                  'wide',
+                  'Your line',
+                  eqHtml(L.m, L.c),
+                  'gradient ' + rHtml(L.m) + ', intercept (0, ' + rHtml(L.c) + ')',
+                );
+          $('hintline').textContent = '';
+        }
+        function draw() {
+          var svg = $('plot');
+          svg.textContent = '';
+          grid(svg);
+          var P = pair();
+          $('which').hidden = !P;
+          $('pad').classList.toggle('mc', !P);
+          var lab = P
+            ? ['Move left', 'Move down', 'Move up', 'Move right', '←', '↓', '↑', '→']
+            : [
+                'Smaller gradient',
+                'Lower intercept',
+                'Higher intercept',
+                'Larger gradient',
+                'm −',
+                'c −',
+                'c +',
+                'm +',
+              ];
+          ['left', 'down', 'up', 'right'].forEach(function (id, i) {
+            $(id).setAttribute('aria-label', lab[i]);
+            $(id).textContent = lab[i + 4];
+          });
+          if (P) {
+            $('selA').classList.toggle('chosen', P.sel === 'a');
+            $('selB').classList.toggle('chosen', P.sel === 'b');
+            $('selA').setAttribute('aria-pressed', P.sel === 'a' ? 'true' : 'false');
+            $('selB').setAttribute('aria-pressed', P.sel === 'b' ? 'true' : 'false');
+          }
+          if (S.tab === 'rise') drawRise(svg);
+          else if (S.tab === 'mc') drawMcStep(svg);
+          else if (S.tab === 'par') drawPar(svg);
+          else if (S.tab === 'pts') drawPts(svg);
+          else drawPractice(svg);
+          if (P) $('pos').textContent = (P.sel === 'a' ? 'A ' : 'B ') + pt(P[P.sel]);
+          else {
+            var o = line();
+            $('pos').innerHTML = 'm = ' + rHtml(R(o.m2, 2)) + ', c = ' + num(o.c);
+          }
+        }
+
+        /* ---- Practice ---- */
+        function doneCount() {
+          return S.pr.done.filter(Boolean).length;
+        }
+        function renderPractice() {
+          var ch = CH[S.pr.i];
+          var pick = $('pick');
+          pick.textContent = '';
+          CH.forEach(function (_, n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn' + (n === S.pr.i ? ' chosen' : '');
+            b.setAttribute('aria-label', 'Challenge ' + (n + 1) + (S.pr.done[n] ? ', done' : ''));
+            b.setAttribute('aria-pressed', n === S.pr.i ? 'true' : 'false');
+            b.textContent = (S.pr.done[n] ? '✓ ' : '') + (n + 1);
+            b.addEventListener('click', function () {
+              openChallenge(n);
+            });
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done';
+          $('ptitle').textContent = 'Challenge ' + (S.pr.i + 1) + ': ' + ch.title;
+          $('pprompt').innerHTML = ch.prompt;
+        }
+        function openChallenge(n) {
+          S.pr.i = n;
+          S.pr.a = CH[n].a.slice();
+          S.pr.b = CH[n].b.slice();
+          S.pr.sel = 'b';
+          feedback('', '');
+          renderPractice();
+          draw();
+        }
+        function check() {
+          var ch = CH[S.pr.i];
+          var L = through(S.pr.a, S.pr.b);
+          if (L.run === 0)
+            return feedback(
+              'Not yet. A and B are one above the other, so the line has no gradient. Move one of them across.',
+              'bad',
+            );
+          var okM = req(L.m, ch.m);
+          var okC = !ch.c || req(L.c, ch.c);
+          if (!okM || !okC) {
+            var msg = 'Not yet. Your line has gradient ' + rHtml(L.m);
+            if (ch.c) msg += ' and crosses the ' + Yi + '-axis at (0, ' + rHtml(L.c) + ')';
+            return feedback(msg + '.', 'bad');
+          }
+          feedback('Yes: ' + eqHtml(L.m, L.c) + ' has gradient ' + rHtml(L.m) + '.', 'good');
+          if (!S.pr.done[S.pr.i]) {
+            S.pr.done[S.pr.i] = true;
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
+              );
+            }
+            renderPractice();
+          }
+          draw();
+        }
+        $('check').addEventListener('click', check);
+        $('hint').addEventListener('click', function () {
+          feedback(CH[S.pr.i].hint, '');
+        });
+        $('next').addEventListener('click', function () {
+          openChallenge((S.pr.i + 1) % CH.length);
+        });
+
+        /* ---- Tabs, input and reset ---- */
+        function showTab(tab) {
+          S.tab = tab;
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-panel]').forEach(function (p) {
+            p.hidden = p.dataset.panel !== tab;
+          });
+          feedback('', '');
+          if (tab === 'practice') renderPractice();
+          draw();
+        }
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            showTab(t.dataset.tab);
+          });
+        });
+        ['selA', 'selB'].forEach(function (id) {
+          $(id).addEventListener('click', function () {
+            pair().sel = id === 'selA' ? 'a' : 'b';
+            draw();
+          });
+        });
+        $('left').addEventListener('click', function () {
+          nudge(-1, 0);
+        });
+        $('right').addEventListener('click', function () {
+          nudge(1, 0);
+        });
+        $('up').addEventListener('click', function () {
+          nudge(0, 1);
+        });
+        $('down').addEventListener('click', function () {
+          nudge(0, -1);
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.pr.done;
+          var tab = S.tab;
+          var i = S.pr.i;
+          S = fresh();
+          S.pr.done = done;
+          S.pr.i = i;
+          S.pr.a = CH[i].a.slice();
+          S.pr.b = CH[i].b.slice();
+          showTab(tab);
+        });
+
+        var plot = $('plot');
+        var dragging = false;
+        function fromPointer(e, pick) {
+          var r = plot.getBoundingClientRect();
+          var vx = ((e.clientX - r.left) / r.width) * VW;
+          var vy = ((e.clientY - r.top) / r.height) * VH;
+          moveTo(G.x0 + (vx - G.l) / G.u, G.y1 - (vy - G.t) / G.u, pick);
+        }
+        plot.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          if (plot.setPointerCapture) plot.setPointerCapture(e.pointerId);
+          fromPointer(e, true);
+        });
+        plot.addEventListener('pointermove', function (e) {
+          if (dragging) fromPointer(e, false);
+        });
+        ['pointerup', 'pointercancel'].forEach(function (n) {
+          plot.addEventListener(n, function () {
+            dragging = false;
+          });
+        });
+        plot.addEventListener('keydown', function (e) {
+          var k = e.key;
+          if (k === 'ArrowRight') nudge(1, 0);
+          else if (k === 'ArrowLeft') nudge(-1, 0);
+          else if (k === 'ArrowUp') nudge(0, 1);
+          else if (k === 'ArrowDown') nudge(0, -1);
+          else return;
+          e.preventDefault();
+        });
+
+        showTab('rise');
+      })();
+    </script>
+  </body>
+</html>
