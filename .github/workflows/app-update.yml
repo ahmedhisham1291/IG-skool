@@ -80,7 +80,7 @@ jobs:
         if: steps.gate.outputs.on == 'true'
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
+          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID || secrets.EAS_PROJECT_ID || '245f7fdb-f3b7-4255-a03d-29c70d6f827a' }}
           ACTION: ${{ github.event_name == 'push' && 'update' || inputs.action }}
           GROUP_ID: ${{ inputs.group }}
           BASE_SHA: ${{ github.event.before }}
@@ -116,7 +116,7 @@ jobs:
         if: steps.gate.outputs.on == 'true'
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
+          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID || secrets.EAS_PROJECT_ID || '245f7fdb-f3b7-4255-a03d-29c70d6f827a' }}
           CONFIRM: ${{ inputs.confirm }}
           ACTION: ${{ inputs.action }}
           GROUP_ID: ${{ inputs.group }}

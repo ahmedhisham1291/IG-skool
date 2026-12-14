@@ -55,9 +55,10 @@ Both are off while the secret `EXPO_TOKEN` is missing: the run is green and says
    instead, so keep both the same or delete the environment copy). If you added `EXPO_TOKEN`
    before these steps existed, check where it is and that it is a robot or personal access token
    as in step 1.
-3. Same page, **Variables** tab, New repository variable: `EAS_PROJECT_ID` = the line
-   `EAS_PROJECT_ID=...` of your `ig-skool-test.env` (also shown as "ID" on the project page on
-   expo.dev). It is public, not secret.
+3. Nothing to do for this project: the workflows carry the project's public id as a built-in
+   default. Only a different EAS project needs a value: same page, **Variables** tab, New
+   repository variable `EAS_PROJECT_ID` (a repository secret of that name works too). It is
+   public, not secret.
 4. expo.dev, the project `ig-skool`, **Environment variables**: the environment **Preview** must
    hold the test values: `EAS_PROJECT_ID`, `APP_NAME` = `IG Skool Test`,
    `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` of the test project, and if you
@@ -71,8 +72,9 @@ Both are off while the secret `EXPO_TOKEN` is missing: the run is green and says
    `test`. The summary says whether Expo accepts the token, whether it opens the project, and
    which values step 4 still lacks. A wrong token ends red with one line ("Expo refused
    EXPO_TOKEN..."); the token itself is never shown.
-5. For builds without the Mac: GitHub, Variables tab, `ASC_APP_ID` = App Store Connect, IG Skool,
-   App Information, **Apple ID** (a number). Not secret.
+5. For builds without the Mac: nothing to set for this app; the workflow carries its App Store
+   Connect app id as a built-in default. Another app needs the variable `ASC_APP_ID` = App Store
+   Connect, App Information, **Apple ID** (a number). Not secret.
 6. **One new test build**: Actions, "App build", Run workflow, target `test`. When the TestFlight
    email arrives, install **IG Skool Test** from TestFlight. It is the same App Store app as your
    current build, so it replaces it on the phone.
