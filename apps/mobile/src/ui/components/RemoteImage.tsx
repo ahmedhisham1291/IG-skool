@@ -1,6 +1,8 @@
 // A private picture behind a short-lived signed link: a still skeleton while there is no link,
 // the picture in a hairline frame at its own proportions, and a one-line failure with a retry.
-// A failed load asks the owner for a fresh link once per link (it may simply have expired).
+// A failed load asks the owner for one fresh link (it may simply have expired); until a load
+// succeeds it asks no more, so a picture that downloads but cannot be decoded shows its retry
+// instead of asking for new links in a loop. The person may always press Retry.
 import { ImageOff } from 'lucide-react-native';
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
@@ -28,6 +30,8 @@ export interface RemoteImageProps {
 export function RemoteImage({ uri, description, failed, onRefresh, testID }: RemoteImageProps) {
   const [ratio, setRatio] = useState<number | null>(null);
   const [brokenUri, setBrokenUri] = useState<string | null>(null);
+  /** Whether a fresh link was asked for by itself since the last load that worked. */
+  const [askedAgain, setAskedAgain] = useState(false);
   const broken = failed || (uri !== null && brokenUri === uri);
   const fitTo = (width: number, height: number) => {
     if (width > 0 && height > 0) setRatio(width / height);
@@ -66,6 +70,7 @@ export function RemoteImage({ uri, description, failed, onRefresh, testID }: Rem
         resizeMode="contain"
         style={[styles.image, ratio ? { aspectRatio: ratio } : { height: PLACEHOLDER_HEIGHT }]}
         onLoad={(e) => {
+          setAskedAgain(false);
           // The web build has no source size on the event: ask for it instead.
           const size = e.nativeEvent?.source;
           if (size) fitTo(size.width, size.height);
@@ -73,6 +78,8 @@ export function RemoteImage({ uri, description, failed, onRefresh, testID }: Rem
         }}
         onError={() => {
           setBrokenUri(uri);
+          if (askedAgain) return;
+          setAskedAgain(true);
           onRefresh();
         }}
       />

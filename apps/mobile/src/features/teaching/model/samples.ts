@@ -95,16 +95,16 @@ function lessonRow(
   };
 }
 
+/** Every kid-and-lesson row of these kids, as class_lesson_progress answers them. */
+export function sampleLessonRows(kids: readonly KidSummaryRow[]): LessonProgressRow[] {
+  return kids.flatMap((k) => LESSONS.map((l) => lessonRow(k, l)));
+}
+
 export function sampleClassDetail(): ClassDetail {
   const kids = sampleKidRows.filter((k) =>
     MEMBERS.some((m) => m.class_id === BLUE && m.kid_id === k.kid_id),
   );
-  return buildClassDetail(
-    { id: BLUE, name: 'Year 10 Blue' },
-    kids,
-    kids.flatMap((k) => LESSONS.map((l) => lessonRow(k, l))),
-    NOW,
-  );
+  return buildClassDetail({ id: BLUE, name: 'Year 10 Blue' }, kids, sampleLessonRows(kids), NOW);
 }
 
 export function sampleAttempt(

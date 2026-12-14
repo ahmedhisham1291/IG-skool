@@ -13,6 +13,7 @@ import {
   attemptHistoryRow,
   attemptReviewResponse,
   classKidLessonsRow,
+  isCompleteGrid,
   kidSummaryRow,
   lessonProgressRow,
   toAppError,
@@ -24,7 +25,7 @@ import { logger } from '@/lib/logger';
 import { fromDbError } from '@/lib/results';
 import { callFunction } from '@/lib/supabase/functions';
 import type { ServerSupabase } from '@/lib/supabase/server';
-import { average, isCompleteGrid } from '../model/grid';
+import { average } from '../model/grid';
 import type {
   AttemptReview,
   ClassInfo,
