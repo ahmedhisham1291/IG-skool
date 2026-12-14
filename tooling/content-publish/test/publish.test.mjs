@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { discover } from '../src/lessons.mjs';
 import { MockProject } from '../src/project.mjs';
-import { run, tracksNote, voiceLabel } from '../src/publish.mjs';
+import { run, summaryNotes, tracksNote, voiceLabel } from '../src/publish.mjs';
 import { judge } from '../src/video.mjs';
 
 const repo = path.resolve(import.meta.dirname, '..', '..', '..');
@@ -78,7 +78,21 @@ test('a lesson staff set back to draft stays hidden until its pack changes', asy
   await writeFile(packFile, JSON.stringify(pack));
   const changed = await run(lessons, deps, { publish: true });
   assert.deepEqual(steps(changed), ['pack=updated', 'video=unchanged', 'lesson=published_now']);
-  assert.equal(row.lesson_status, 'published');
+  assert.equal([...deps.project.rows.values()][0].lesson_status, 'published');
+});
+
+test('a live lesson updated by a run and hidden after it stays hidden', async () => {
+  const { lessons, deps } = await setup();
+  await run(lessons, deps, { publish: true });
+  const packFile = path.join(lessons[0].dir, 'pack.json');
+  const pack = JSON.parse(await readFile(packFile, 'utf8'));
+  pack.lesson.summary = 'A newer summary.';
+  await writeFile(packFile, JSON.stringify(pack));
+  const updated = await run(lessons, deps, { publish: true });
+  assert.deepEqual(steps(updated), ['pack=updated', 'video=unchanged', 'lesson=published']);
+  [...deps.project.rows.values()][0].lesson_status = 'draft';
+  const hidden = await run(lessons, deps, { publish: true });
+  assert.deepEqual(steps(hidden), ['pack=unchanged', 'video=unchanged', 'lesson=kept_hidden']);
 });
 
 test('a changed pack is updated in place; a changed script is rendered and replaced', async () => {
@@ -267,4 +281,16 @@ test('a handed-over recording is fetched once, kept, rendered with voice; a late
   );
   assert.ok(changed[0].steps.includes('video=kept(narration_missing)'));
   assert.equal(renders.length, 1, 'no silent render over the voiced video');
+});
+
+test('the run summary says in plain words that a hidden lesson stays hidden', () => {
+  const report = [
+    { key: 'year-8/01-integers/1-3-a', steps: ['pack=unchanged', 'lesson=kept_hidden'] },
+    { key: 'year-8/01-integers/1-4-b', steps: ['pack=unchanged', 'lesson=published'] },
+  ];
+  const [line, ...rest] = summaryNotes(report);
+  assert.deepEqual(rest, []);
+  assert.match(line, /^Kept hidden: year-8\/01-integers\/1-3-a\./);
+  assert.match(line, /stays hidden until its pack or its video changes/);
+  assert.deepEqual(summaryNotes([report[1]]), []);
 });

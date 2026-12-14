@@ -106,6 +106,8 @@ export const contentSourceState = z.object({
   video_hash: sha256Hex.nullable(),
   captions_hash: sha256Hex.nullable(),
   lesson_status: z.enum(['draft', 'published']),
+  /** True when the pack and video hashes are the ones recorded when the pipeline last published it. */
+  published_current: z.boolean(),
   /**
    * The lesson's video: null without one. `replacing` while a newer upload is processed. `source`:
    * `pipeline` when its upload is the one this pipeline made, `manual` when someone uploaded it in
@@ -184,6 +186,8 @@ export const contentPublishResponse = z.discriminatedUnion('kind', [
     kind: z.enum(['publish', 'unpublish']),
     lesson_id: z.uuid(),
     status: z.enum(['draft', 'published']),
+    /** kept_hidden: staff set the lesson back to draft and its pack and video have not changed. */
+    outcome: z.enum(['published', 'kept_hidden', 'unpublished']),
   }),
 ]);
 export type ContentPublishResponse = z.infer<typeof contentPublishResponse>;

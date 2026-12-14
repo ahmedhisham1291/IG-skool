@@ -8,7 +8,13 @@ import {
   LESSON_IMAGES_BUCKET,
   lessonImagePath,
 } from '@ig-skool/shared';
-import type { ContentStore, LessonStatus, NarrationRow, SourceRow } from './content_ports.ts';
+import type {
+  ContentStore,
+  LessonStatus,
+  NarrationRow,
+  PublishOutcome,
+  SourceRow,
+} from './content_ports.ts';
 
 const NARRATION_BUCKET = 'narration';
 
@@ -20,7 +26,7 @@ function check<T>(result: Result<T>, what: string): T {
 }
 
 const SOURCE_COLUMNS =
-  'source_key, lesson_id, pack_hash, question_refs, video_hash, video_upload_id, captions_hash';
+  'source_key, lesson_id, pack_hash, question_refs, video_hash, video_upload_id, captions_hash, published_pack_hash, published_video_hash';
 
 export class SupabaseContentStore implements ContentStore {
   constructor(private readonly db: SupabaseClient) {}
@@ -41,7 +47,17 @@ export class SupabaseContentStore implements ContentStore {
   }
 
   async saveSource(row: SourceRow): Promise<void> {
-    check(await this.db.from('content_sources').upsert(row), 'content_sources.upsert');
+    // The published hashes are left out: only publish_content_lesson writes them.
+    const saved = {
+      source_key: row.source_key,
+      lesson_id: row.lesson_id,
+      pack_hash: row.pack_hash,
+      question_refs: row.question_refs,
+      video_hash: row.video_hash,
+      video_upload_id: row.video_upload_id,
+      captions_hash: row.captions_hash,
+    };
+    check(await this.db.from('content_sources').upsert(saved), 'content_sources.upsert');
   }
 
   async lessonStatus(lessonIds: string[]): Promise<Map<string, LessonStatus>> {
@@ -211,38 +227,15 @@ export class SupabaseContentStore implements ContentStore {
     return res.data.signedUrl;
   }
 
-  async setPublished(lessonId: string, published: boolean): Promise<void> {
-    const status = published ? 'published' : 'draft';
-    const lesson = await this.db
-      .from('lessons')
-      .update({ status })
-      .eq('id', lessonId)
-      .select('section_id')
-      .single();
-    const { section_id: sectionId } = check(lesson, 'lessons.update') as { section_id: string };
-    if (!published) return;
-    const withQuestions = await this.db
-      .from('assessments')
-      .select('id, assessment_questions!inner(question_id)')
-      .eq('lesson_id', lessonId);
-    const ids = ((check(withQuestions, 'assessments.select') ?? []) as { id: string }[]).map(
-      (a) => a.id,
-    );
-    if (ids.length > 0)
-      check(
-        await this.db.from('assessments').update({ published: true }).in('id', ids),
-        'assessments.update',
-      );
-    const section = await this.db
-      .from('sections')
-      .update({ published: true })
-      .eq('id', sectionId)
-      .select('subject_id')
-      .single();
-    const { subject_id: subjectId } = check(section, 'sections.update') as { subject_id: string };
+  async setPublished(lessonId: string, published: boolean): Promise<PublishOutcome> {
+    if (published) {
+      const res = await this.db.rpc('publish_content_lesson', { p_lesson_id: lessonId });
+      return check(res, 'publish_content_lesson') as PublishOutcome;
+    }
     check(
-      await this.db.from('subjects').update({ published: true }).eq('id', subjectId),
-      'subjects.update',
+      await this.db.from('lessons').update({ status: 'draft' }).eq('id', lessonId),
+      'lessons.update',
     );
+    return 'unpublished';
   }
 }

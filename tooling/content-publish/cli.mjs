@@ -21,7 +21,7 @@ import { ElevenLabsNarrator, SilentNarrator } from './src/elevenlabs.mjs';
 import { rendererHash } from './src/hash.mjs';
 import { discover, select } from './src/lessons.mjs';
 import { FunctionProject, MockProject } from './src/project.mjs';
-import { run } from './src/publish.mjs';
+import { run, summaryNotes } from './src/publish.mjs';
 import { judge, render } from './src/video.mjs';
 
 const here = import.meta.dirname;
@@ -142,6 +142,7 @@ const report = await run(
 
 for (const r of report)
   log(`publish.lesson ${r.key} ${r.failed ? `FAILED ${r.failed} ` : ''}${r.steps.join(' ')}`);
+for (const line of summaryNotes(report)) log(`publish.note ${line}`);
 const failed = report.filter((r) => r.failed).length;
 const summary = [
   '## Publish lessons',
@@ -153,6 +154,7 @@ const summary = [
   ...report.map(
     (r) => `| ${r.key} | ${r.failed ? `**failed** ${r.failed}` : r.steps.join(', ')} |`,
   ),
+  ...summaryNotes(report).flatMap((line) => ['', line]),
 ].join('\n');
 if (process.env.GITHUB_STEP_SUMMARY) {
   const { appendFileSync } = await import('node:fs');

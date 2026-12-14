@@ -8,11 +8,16 @@
 // - tracks: the caption tracks of the ready video settled with Mux (W49, video_reconcile.ts); a
 //   pipeline video keeps no English track, its captions are drawn in the frame (adr 0052).
 // - narration, narration_upload, narration_cached: see narration.ts.
-// - publish / unpublish: the lesson (with its quiz, exam, section and subject) goes live or back
-//   to draft. The workflow publishes only when every step succeeded.
+// - publish / unpublish: the lesson (with its quiz, exam, section and subject) goes live in one
+//   transaction, or back to draft. A lesson staff hid stays hidden while its pack and video are
+//   the ones last published (A-10, adr 0057). The workflow publishes only when every step succeeded.
 import { AppError, CONTENT_PUBLISH_MAX_BODY_BYTES } from '@ig-skool/shared';
 import type { z } from 'zod';
-import type { SourceRow } from '../_shared/content_ports.ts';
+import {
+  type PublishOutcome,
+  publishedIsCurrent,
+  type SourceRow,
+} from '../_shared/content_ports.ts';
 import type { PipelineSpec } from '../_shared/pipeline.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
 import { settleTracks } from '../_shared/video_reconcile.ts';
@@ -63,6 +68,7 @@ async function state(deps: PublishDeps, body: Of<'state'>): Promise<Output> {
       video_hash: row.video_hash,
       captions_hash: row.captions_hash,
       lesson_status: status,
+      published_current: publishedIsCurrent(row),
       video: video
         ? {
             status: video.status,
@@ -146,6 +152,12 @@ async function tracks(deps: PublishDeps, body: Of<'tracks'>): Promise<Output> {
   };
 }
 
+const AUDIT_ACTION: Record<PublishOutcome, string> = {
+  published: 'content.lesson_published',
+  kept_hidden: 'content.lesson_kept_hidden',
+  unpublished: 'content.lesson_unpublished',
+};
+
 async function setPublished(
   deps: PublishDeps,
   body: Of<'publish'> | Of<'unpublish'>,
@@ -153,16 +165,20 @@ async function setPublished(
   const row = await known(deps, body.source_key);
   if (body.kind === 'publish' && !row.pack_hash)
     throw new AppError('conflict', 'The import of this lesson has not finished.');
-  const live = body.kind === 'publish';
-  await deps.content.setPublished(row.lesson_id, live);
+  const outcome = await deps.content.setPublished(row.lesson_id, body.kind === 'publish');
   await deps.store.audit({
     actor_id: null,
-    action: live ? 'content.lesson_published' : 'content.lesson_unpublished',
+    action: AUDIT_ACTION[outcome],
     entity: 'lesson',
     entity_id: row.lesson_id,
     data: { source: row.source_key },
   });
-  return { kind: body.kind, lesson_id: row.lesson_id, status: live ? 'published' : 'draft' };
+  return {
+    kind: body.kind,
+    lesson_id: row.lesson_id,
+    status: outcome === 'published' ? 'published' : 'draft',
+    outcome,
+  };
 }
 
 export const spec: PipelineSpec<typeof input, Output, PublishDeps> = {

@@ -379,8 +379,12 @@ Deno.test(
     });
     assert.equal(w.content.lessons.get(lessonId)!.status, 'draft', 'still hidden');
     assert.equal(w.audits.at(-1)?.action, 'content.lesson_kept_hidden');
+    const state = await send(w, { kind: 'state', sources: [SOURCE] });
+    assert.equal(state.body.data.sources[0].published_current, true);
     // A changed pack publishes it again.
     await imported(w, importBody({ pack_hash: 'e'.repeat(64) }));
+    const stale = await send(w, { kind: 'state', sources: [SOURCE] });
+    assert.equal(stale.body.data.sources[0].published_current, false, 'the pack changed');
     const changed = await send(w, { kind: 'publish', source_key: SOURCE });
     assert.equal(changed.body.data.outcome, 'published');
     assert.equal(w.content.lessons.get(lessonId)!.status, 'published');

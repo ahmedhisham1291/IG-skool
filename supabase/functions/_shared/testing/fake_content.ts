@@ -2,7 +2,14 @@
 // function relies on: refs map to stable question ids, a sync keeps the lesson id, a deleted
 // lesson takes its source row with it. The SQL itself is tested in supabase/tests (pgTAP).
 import type { ImageKind, Json } from '@ig-skool/shared';
-import type { ContentStore, LessonStatus, NarrationRow, SourceRow } from '../content_ports.ts';
+import {
+  type ContentStore,
+  type LessonStatus,
+  type NarrationRow,
+  type PublishOutcome,
+  publishedIsCurrent,
+  type SourceRow,
+} from '../content_ports.ts';
 
 export interface FakeLesson {
   id: string;
@@ -47,8 +54,14 @@ export class FakeContentStore implements ContentStore {
       keys.flatMap((k) => (this.rows.has(k) ? [structuredClone(this.rows.get(k)!)] : [])),
     );
   }
+  /** Like the real store, the published hashes are kept as they were. */
   saveSource(row: SourceRow) {
-    this.rows.set(row.source_key, structuredClone(row));
+    const before = this.rows.get(row.source_key);
+    this.rows.set(row.source_key, {
+      ...structuredClone(row),
+      published_pack_hash: before?.published_pack_hash ?? null,
+      published_video_hash: before?.published_video_hash ?? null,
+    });
     return Promise.resolve();
   }
   lessonStatus(ids: string[]) {
@@ -151,11 +164,23 @@ export class FakeContentStore implements ContentStore {
   narrationUploadUrl(path: string) {
     return Promise.resolve(`https://storage.example.com/upload/${path}`);
   }
-  setPublished(lessonId: string, published: boolean) {
+  /** Like publish_content_lesson: a hidden lesson whose hashes are the published ones stays hidden. */
+  setPublished(lessonId: string, published: boolean): Promise<PublishOutcome> {
     const lesson = this.lessons.get(lessonId)!;
-    lesson.status = published ? 'published' : 'draft';
-    lesson.published = { lesson: published, parents: published || lesson.published.parents };
-    return Promise.resolve();
+    if (!published) {
+      lesson.status = 'draft';
+      lesson.published = { ...lesson.published, lesson: false };
+      return Promise.resolve('unpublished');
+    }
+    const row = [...this.rows.values()].find((r) => r.lesson_id === lessonId)!;
+    if (lesson.status === 'draft' && publishedIsCurrent(row)) return Promise.resolve('kept_hidden');
+    if (lesson.status === 'draft') {
+      lesson.status = 'published';
+      lesson.published = { lesson: true, parents: true };
+    }
+    row.published_pack_hash = row.pack_hash;
+    row.published_video_hash = row.video_hash;
+    return Promise.resolve('published');
   }
   /** Deletes a lesson as an admin would in the panel: its source row goes with it. */
   deleteLesson(lessonId: string) {

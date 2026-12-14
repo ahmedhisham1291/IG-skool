@@ -6,7 +6,8 @@
 //   4. narrate, render, check and upload every changed video
 //   5. wait for Mux, then settle the caption tracks (a pipeline video draws its captions in the
 //      frame and keeps no English track, adr 0052)
-//   6. publish the lessons whose every part is in place (only with --publish)
+//   6. publish the lessons whose every part is in place (only with --publish); a lesson staff set
+//      back to draft stays hidden until its pack or video changes (the server decides, adr 0057)
 // A lesson that fails is reported and left as it was; the others go on. Running again is safe:
 // unchanged parts are skipped by their hashes.
 import { existsSync } from 'node:fs';
@@ -255,20 +256,33 @@ export async function run(lessons, deps, options) {
       manualDone ||
       (want && s?.video?.status === 'ready' && !s.video.replacing && s.video_hash === want.hash);
     const canPublish = videoDone || (!videoOn && options.allowNoVideo);
-    if (s?.lesson_status === 'published') note(l, 'lesson=published');
-    else if (!options.publish) note(l, 'lesson=draft');
+    if (s?.lesson_status === 'published') {
+      note(l, 'lesson=published');
+      // A live lesson updated by this run: the server records its hashes as the published ones,
+      // so hiding it later is respected (adr 0057).
+      if (options.publish && !options.plan && canPublish && !s.published_current)
+        await recordPublished(project, l, fail);
+    } else if (!options.publish) note(l, 'lesson=draft');
     else if (!canPublish) note(l, 'lesson=draft(video_not_ready)');
     else if (options.plan) note(l, 'lesson=would_publish');
     else {
       try {
-        await project.call({ kind: 'publish', source_key: l.key });
-        note(l, 'lesson=published_now');
+        const done = await project.call({ kind: 'publish', source_key: l.key });
+        note(l, done.outcome === 'kept_hidden' ? 'lesson=kept_hidden' : 'lesson=published_now');
       } catch (e) {
         fail(l, 'publish', e);
       }
     }
   }
   return [...report.values()];
+}
+
+async function recordPublished(project, l, fail) {
+  try {
+    await project.call({ kind: 'publish', source_key: l.key });
+  } catch (e) {
+    fail(l, 'publish', e);
+  }
 }
 
 async function produceAndUpload(l, hash, deps, note, options, entry) {
@@ -343,6 +357,15 @@ async function produceAndUpload(l, hash, deps, note, options, entry) {
     video_hash: hash,
   });
   note(l, upload.replacing ? 'video=replaced' : 'video=uploaded');
+}
+
+/** Plain-word notes for the run summary, under the table of lessons. */
+export function summaryNotes(report) {
+  const hidden = report.filter((r) => r.steps.includes('lesson=kept_hidden')).map((r) => r.key);
+  if (hidden.length === 0) return [];
+  return [
+    `Kept hidden: ${hidden.join(', ')}. Staff set ${hidden.length === 1 ? 'this lesson' : 'these lessons'} back to draft, and ${hidden.length === 1 ? 'its' : 'their'} content has not changed since it was last published. A lesson stays hidden until its pack or its video changes; to show it again without a change, publish it in the panel.`,
+  ];
 }
 
 /** The run-log step for an answer of `tracks`: `tracks=removed_1`, `tracks=English:ready`, ... */
