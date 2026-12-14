@@ -38,7 +38,7 @@ select tests.clear_authentication();
 
 -- First import -------------------------------------------------------------------------------------
 set local role service_role;
-insert into saved select 'first', public.sync_unit_test('year-8/01-x', tests.uid('section'),
+insert into saved select 'first', public.sync_unit_test('year-8/01-x', '20000000-0000-4000-8000-000000000002',
   (select j from saved where name = 'test1'), (select j from saved where name = 'items1'), repeat('a', 64));
 reset role;
 
@@ -84,7 +84,7 @@ values ('21300000-0000-4000-8000-0000000066c1', pg_temp.exam(), tests.uid('kid1'
 
 update saved set j = j || '{"time_limit_s": 2400}'::jsonb where name = 'test1';
 set local role service_role;
-insert into saved select 'second', public.sync_unit_test('year-8/01-x', tests.uid('section'),
+insert into saved select 'second', public.sync_unit_test('year-8/01-x', '20000000-0000-4000-8000-000000000002',
   (select j from saved where name = 'test1'),
   jsonb_build_array(jsonb_build_object('own_ref', 'own1')), repeat('b', 64));
 reset role;
@@ -104,7 +104,7 @@ select is((select count(*) from public.attempts where id = '21300000-0000-4000-8
 -- Refusals -------------------------------------------------------------------------------------------
 set local role service_role;
 select throws_ok(format($$ select public.sync_unit_test('year-8/01-x', %L, %L, %L, %L) $$,
-  tests.uid('section'), (select j from saved where name = 'test1'),
+  '20000000-0000-4000-8000-000000000002', (select j from saved where name = 'test1'),
   jsonb_build_array(jsonb_build_object('own_ref', 'nope')), repeat('c', 64)),
   '22023', null, 'an item that names no question is refused');
 select throws_ok(format($$ select public.sync_unit_test('year-8/01-x', %L, %L, %L, %L) $$,
