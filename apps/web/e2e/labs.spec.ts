@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(22);
+  expect(LAB_SLUGS).toHaveLength(23);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -1053,6 +1053,57 @@ test('functions lab: table and line, reading, other forms, solving and practice'
   for (let i = 0; i < 5; i += 1) await click('Move up');
   await click('Check');
   await expect(page.locator('#feedback')).toHaveText('Yes: (2, 5) lies on y = 3x − 1.');
+  await expect(page.locator('#count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('plotting graphs lab: scale, across and up, intercepts, real life and practice', async ({
+  page,
+}) => {
+  const lab = await openLab(page, 'y8-11-2-plotting-graphs');
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).click();
+  await expect(page.locator('#metrics')).toContainText('4 of 7');
+  await click('2 a square');
+  await expect(page.locator('#metrics')).toContainText('7 of 7');
+  await click('Larger');
+  await expect(page.locator('#metrics')).toContainText('3 × 1.5 − 2 = 2.5');
+
+  await page.getByRole('tab', { name: /Across and up/ }).click();
+  await expect(page.locator('#eq')).toHaveText('y = 3');
+  await click('Vertical');
+  await click('Move left');
+  await click('Move left');
+  await click('Move left');
+  await click('Move left');
+  await expect(page.locator('#eq')).toHaveText('x = −2');
+  await click('Both');
+  await expect(page.locator('#metrics')).toContainText('(−2, 3)');
+
+  await page.getByRole('tab', { name: /Intercepts/ }).click();
+  await expect(page.locator('#fnline')).toHaveCount(0);
+  for (let i = 0; i < 5; i += 1) await click('Move A up');
+  for (let i = 0; i < 3; i += 1) await click('Move B right');
+  await expect(page.locator('#fnline')).toHaveCount(1);
+  await expect(page.locator('#metrics')).toContainText('Check (2, 3)');
+
+  await page.getByRole('tab', { name: /Real life/ }).click();
+  await expect(page.locator('#metrics')).toContainText('190 pounds');
+  await touchDrag(page, '#plot', 0.5, 0.2);
+  await page.locator('#realPick').getByRole('button', { name: 'Two plans' }).click();
+  for (let i = 0; i < 10; i += 1) await click('Smaller');
+  for (let i = 0; i < 4; i += 1) await click('Larger');
+  await expect(page.locator('#metrics')).toContainText('the same');
+  await page.locator('#realPick').getByRole('button', { name: 'Miles to km' }).click();
+  await expect(page.locator('#metrics')).toContainText('1.6 × 25 = 40');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await click('Check');
+  await expect(page.locator('#feedback')).toContainText('Not yet');
+  for (let i = 0; i < 4; i += 1) await click('Move left');
+  for (let i = 0; i < 3; i += 1) await click('Move down');
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText('Yes: (−4, −3) is right.');
   await expect(page.locator('#count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);

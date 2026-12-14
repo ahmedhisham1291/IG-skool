@@ -1,0 +1,758 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Plotting graphs",
+    "summary": "Choose a scale and draw axes, plot straight lines with negative inputs and fractions, draw horizontal and vertical lines, use the two-intercept method for lines such as 3x + 2y = 12, and draw and read cost and conversion graphs.",
+    "notes_md": "## Getting started\n\nHana wants to draw the graph of $y = 3x - 2$ for $x$ from $-2$ to $4$. Her grid has $10$ squares\nup the side. With one square for each unit, the point $(4, 10)$ falls off the top of the page.\nThe fix is not a bigger page: it is a better **scale**.\n\nIn this lesson you choose a scale and draw the axes, plot straight-line graphs with negative\ninputs and fractions, draw horizontal and vertical lines, plot lines from equations such as\n$3x + 2y = 12$, and draw and read graphs from real life.\n\nWarm up first.\n\n1. Find $y$ when $x = -4$ and $y = \\frac{1}{2}x + 3$.\n2. Find $y$ when $x = -2$ and $y = 1 - 3x$.\n3. What is the $y$-coordinate of every point on the $x$-axis?\n4. Solve $4x = 20$.\n\n**Answers**\n\n1. $\\frac{1}{2} \\times (-4) + 3 = -2 + 3 = 1$\n2. $1 - 3 \\times (-2) = 1 + 6 = 7$\n3. $0$\n4. $x = 5$\n\n## Key words\n\n- **Axes** — the two number lines of a graph: the $x$-axis across and the $y$-axis up.\n- **Scale** — how many units one square stands for on an axis. The steps must be equal all along\n  the axis.\n- **Range of values** — the inputs from the smallest to the largest that the graph shows, such as\n  $x$ from $-2$ to $4$.\n- **Straight-line graph** — the graph of an equation such as $y = 2x - 5$ or $3x + 2y = 12$.\n- **Horizontal line** — a line straight across. Every point on it has the same $y$-coordinate, so\n  its equation is $y = k$ for a number $k$.\n- **Vertical line** — a line straight up and down. Every point on it has the same\n  $x$-coordinate, so its equation is $x = k$.\n- **Intercept** — a point where a line crosses an axis, such as $(0, 6)$ on the $y$-axis or\n  $(4, 0)$ on the $x$-axis.\n- **Conversion graph** — a straight-line graph that changes one unit into another, such as miles\n  into kilometres.\n\n## The idea\n\n### 1. Choosing a scale and drawing the axes\n\nBefore you draw, make the table of values. Its smallest and largest outputs tell you how far the\n$y$-axis must go.\n\nFor $y = 3x - 2$ with $x$ from $-2$ to $4$, the outputs run from $-8$ to $10$. That is $18$ units,\ntoo many for $10$ squares at one unit a square. At **two units a square**, the $y$-axis goes from\n$-10$ to $10$ and every point fits.\n\n![The graph of y equals 3x minus 2 for x from negative 2 to 4. The y-axis goes up 2 a square, from negative 10 to 10, and the x-axis goes up 1 a square.](diagrams/scale-choice.png)\n\nRules for good axes:\n\n- Use equal steps along each axis. The two axes may use different scales.\n- Choose easy steps: $1$, $2$, $5$ or $10$ units a square, never $3$ or $7$.\n- Number the grid lines, not the spaces between them. Mark $0$ where the axes cross.\n- Label each axis with its letter, $x$ or $y$, or with what it measures.\n- Use as much of the grid as you can, so that you can read the graph accurately.\n\n### 2. Negative inputs and fractions\n\nA negative input goes in brackets: for $y = 1 - 2x$ and $x = -3$, work out\n$1 - 2 \\times (-3) = 1 + 6 = 7$.\n\nWhen the equation has a fraction, such as $y = \\frac{1}{2}x - 1$, choose inputs that make the\nworking easy. Even inputs give whole-number outputs: $x = -4$ gives\n$\\frac{1}{2} \\times (-4) - 1 = -3$.\n\n![The graph of y equals a half x minus 1 through the points from x equals negative 4 to 4. A dashed line from x equals 3 up to the line and across reads y equals 0.5.](diagrams/fraction-line.png)\n\n**Reading off values.** Once the line is drawn, you can read any point of it. Use the scale to\nread between the grid lines: on this graph, $x = 3$ gives $y = 0.5$, half a square above the\n$x$-axis. On an axis with $2$ units a square, half a square is $1$ unit.\n\n### 3. Horizontal and vertical lines\n\nThe points $(-4, 3)$, $(1, 3)$ and $(4, 3)$ all have the $y$-coordinate $3$. They lie on a\nhorizontal line, the line $y = 3$. The value of $x$ can be anything.\n\nThe points $(-2, -1)$, $(-2, 0)$ and $(-2, 3)$ all have the $x$-coordinate $-2$. They lie on a\nvertical line, the line $x = -2$.\n\n![The horizontal line y equals 3 and the vertical line x equals negative 2 on one grid. They meet at the point negative 2, 3.](diagrams/flat-and-upright.png)\n\n- $y = k$ is **horizontal**: it crosses the $y$-axis at $k$.\n- $x = k$ is **vertical**: it crosses the $x$-axis at $k$.\n- The $x$-axis itself is the line $y = 0$, and the $y$-axis is the line $x = 0$.\n\nThe lines $x = -2$ and $y = 3$ meet at the point $(-2, 3)$.\n\n### 4. Equations that need rearranging: the two-intercept method\n\nAn equation such as $3x + 2y = 12$ does not start with $y =$. You could rearrange it to\n$y = 6 - \\frac{3}{2}x$, but there is a quicker way. Find where the line crosses the two axes.\n\n- On the $y$-axis, $x = 0$: $3 \\times 0 + 2y = 12$, so $2y = 12$ and $y = 6$. The point is $(0, 6)$.\n- On the $x$-axis, $y = 0$: $3x + 2 \\times 0 = 12$, so $3x = 12$ and $x = 4$. The point is $(4, 0)$.\n\nPlot the two intercepts, rule a line through them, and check with a third point.\n\n![The line 3x plus 2y equals 12 crosses the y-axis at 0, 6 and the x-axis at 4, 0. The point 2, 3 also lies on it, as a check.](diagrams/intercepts.png)\n\nCheck with $(2, 3)$: $3 \\times 2 + 2 \\times 3 = 6 + 6 = 12$. It fits, so the line is right.\nWhen an intercept is not a whole number, rearrange to $y = \\ldots$ and use a table instead.\n\n### 5. Real-life graphs: cost and choosing a range\n\nA felucca on the Nile costs $40$ pounds to book plus $60$ pounds an hour. For $h$ hours the cost is\n$C$ pounds, where $C = 60h + 40$. Time goes across and cost goes up.\n\nChoose a **sensible range**. Time cannot be negative, so $h$ starts at $0$; a trip of up to $5$\nhours is realistic. The costs then run from $40$ to $340$ pounds, so $50$ pounds a square fits.\n\n![A cost graph, C equals 60h plus 40, for 0 to 5 hours, cost from 0 to 350 pounds in steps of 50. Dashed lines read 2.5 hours as 190 pounds.](diagrams/cost-graph.png)\n\nRead off: up from $2.5$ hours to the line, then across, gives $190$ pounds.\nCheck: $60 \\times 2.5 + 40 = 150 + 40 = 190$.\n\nTwo plans on one grid can be compared. Plan B costs $80$ pounds an hour with nothing to book,\nso $C = 80h$. Where the two lines cross, the plans cost the same.\n\n![Two cost lines: plan A, C equals 60h plus 40, and plan B, C equals 80h. They cross at 2 hours and 160 pounds, where both plans cost the same.](diagrams/two-plans.png)\n\nThe lines cross at $(2, 160)$: for $2$ hours both plans cost $160$ pounds. Check:\n$60 \\times 2 + 40 = 160$ and $80 \\times 2 = 160$.\n\n### 6. Conversion graphs\n\n$50$ miles is $80$ km, and $0$ miles is $0$ km. A conversion graph is the straight line through\n$(0, 0)$ and $(50, 80)$. Use it both ways.\n\n![A conversion graph from miles to kilometres: a straight line from 0, 0 to 50 miles and 80 km. Dashed lines read 25 miles as 40 km and 60 km as 37.5 miles.](diagrams/conversion.png)\n\n- Miles to km: up from $25$ miles to the line, then across: $40$ km.\n- Km to miles: across from $60$ km to the line, then down: $37.5$ miles.\n\nFor a value off the graph, scale up: $150$ miles is $3 \\times 50$ miles, so it is\n$3 \\times 80 = 240$ km.\n\n**Coming next.** Some lines are steeper than others, and each crosses the $y$-axis somewhere. In\nlesson 11.3 you will see how the steepness (the **gradient**) and the crossing point on the\n$y$-axis can be read straight from an equation such as $y = 3x - 2$.\n\n## Worked examples\n\n### Example 1: choosing a scale\n\n**Question:** You want to draw $y = 4x - 3$ for $x$ from $-2$ to $3$. Your grid has $12$ squares up\nthe side. Choose a scale for the $y$-axis.\n\n**Method:** Find the smallest and largest outputs.\n\n- $x = -2$: $y = 4 \\times (-2) - 3 = -11$\n- $x = 3$: $y = 4 \\times 3 - 3 = 9$\n\nThe $y$-axis must reach from $-11$ to $9$, which is $20$ units. One unit a square needs $20$\nsquares: too many. Two units a square needs $10$ squares: it fits.\n\n**Answer:** $2$ units a square, with the $y$-axis from $-12$ to $12$.\n\n### Example 2: a fraction in the equation\n\n**Question:** Draw the graph of $y = \\frac{1}{3}x + 2$ for $x$ from $-6$ to $6$.\n\n**Method:** Choose inputs that $3$ divides into: $-6$, $-3$, $0$, $3$, $6$.\n\n- $x = -6$: $y = \\frac{1}{3} \\times (-6) + 2 = -2 + 2 = 0$\n- $x = -3$: $y = -1 + 2 = 1$\n- $x = 0$: $y = 2$\n- $x = 3$: $y = 3$\n- $x = 6$: $y = 4$\n\nPlot $(-6, 0)$, $(-3, 1)$, $(0, 2)$, $(3, 3)$ and $(6, 4)$ and rule a line through them.\n\n**Answer:** a straight line from $(-6, 0)$ to $(6, 4)$. It rises one square for every three\nsquares across.\n\n### Example 3: a negative coefficient and negative inputs\n\n**Question:** Complete the table for $y = 1 - 2x$ for $x = -3, -2, -1, 0, 1, 2$.\n\n**Method:** Put each negative input in brackets.\n\n- $x = -3$: $1 - 2 \\times (-3) = 1 + 6 = 7$\n- $x = -2$: $1 - 2 \\times (-2) = 1 + 4 = 5$\n- $x = -1$: $1 - 2 \\times (-1) = 1 + 2 = 3$\n- $x = 0$: $1 - 0 = 1$\n- $x = 1$: $1 - 2 = -1$\n- $x = 2$: $1 - 4 = -3$\n\n**Answer:** the outputs are $7$, $5$, $3$, $1$, $-1$ and $-3$. The line goes down from left to\nright, because each step of $1$ across takes $y$ down by $2$.\n\n### Example 4: horizontal and vertical lines\n\n**Question:** A line goes through $(4, -1)$ and $(4, 5)$. Another goes through $(-3, 2)$ and\n$(6, 2)$. Write the equation of each line and find where they meet.\n\n**Method:** The first two points share the $x$-coordinate $4$, so that line is vertical: $x = 4$.\nThe other two share the $y$-coordinate $2$, so that line is horizontal: $y = 2$. They meet at the\npoint with $x = 4$ and $y = 2$.\n\n**Answer:** $x = 4$ and $y = 2$; they meet at $(4, 2)$.\n\n### Example 5: the two-intercept method\n\n**Question:** Draw the graph of $2x + 5y = 10$.\n\n**Method:**\n\n- $x = 0$: $5y = 10$, so $y = 2$. The point is $(0, 2)$.\n- $y = 0$: $2x = 10$, so $x = 5$. The point is $(5, 0)$.\n\nPlot $(0, 2)$ and $(5, 0)$ and rule the line through them, on past both points. Check with a third\npoint, $(-5, 4)$: $2 \\times (-5) + 5 \\times 4 = -10 + 20 = 10$. It fits.\n\n**Answer:** the straight line through $(0, 2)$ and $(5, 0)$.\n\n### Example 6: an intercept below the $x$-axis\n\n**Question:** Find where $3x - 4y = 12$ crosses each axis.\n\n**Method:**\n\n- $x = 0$: $-4y = 12$, so $y = -3$. The point is $(0, -3)$.\n- $y = 0$: $3x = 12$, so $x = 4$. The point is $(4, 0)$.\n\nCheck with $(8, 3)$: $3 \\times 8 - 4 \\times 3 = 24 - 12 = 12$. It fits.\n\n**Answer:** $(0, -3)$ on the $y$-axis and $(4, 0)$ on the $x$-axis.\n\n### Example 7: a real-life cost graph\n\n**Question:** A plumber in Mansoura charges $80$ pounds to come out plus $50$ pounds an hour, so\n$C = 50h + 80$. Choose a range, then use the graph to find the cost of $2.5$ hours and the time\nthat costs $230$ pounds.\n\n**Method:** Hours cannot be negative, and a job of up to $4$ hours is realistic, so $h$ goes from\n$0$ to $4$. The cost goes from $80$ to $280$ pounds: $50$ pounds a square fits on $6$ squares.\nPlot $(0, 80)$, $(2, 180)$ and $(4, 280)$ and rule the line.\n\n- Up from $2.5$ hours to the line, then across: $50 \\times 2.5 + 80 = 205$ pounds.\n- Across from $230$ pounds to the line, then down: $50h + 80 = 230$ gives $50h = 150$, so $h = 3$.\n\n**Answer:** $205$ pounds; $3$ hours.\n\n### Example 8: a conversion graph\n\n**Question:** Use the miles to kilometres graph (section 6) to change $15$ miles into km and\n$72$ km into miles.\n\n**Method:** Up from $15$ miles to the line, then across: $24$ km (check: $1.6 \\times 15 = 24$).\nAcross from $72$ km to the line, then down: $45$ miles (check: $1.6 \\times 45 = 72$).\n\n**Answer:** $15$ miles is $24$ km; $72$ km is $45$ miles.\n\n## Common mistakes\n\n- **Uneven steps.** An axis numbered $0, 1, 2, 4, 8$ bends every line. Keep the steps equal.\n- **Forgetting the scale.** On an axis with $2$ units a square, $3$ squares up is $6$, not $3$.\n- **Mixing up $x = k$ and $y = k$.** $y = 3$ is horizontal (every $y$ is $3$); $x = 3$ is vertical.\n- **Swapping the intercepts.** For $3x + 2y = 12$, putting $x = 0$ gives the point on the\n  $y$-axis, $(0, 6)$, not $(6, 0)$.\n- **Losing the sign.** $1 - 2 \\times (-3)$ is $1 + 6 = 7$, not $-5$. Use brackets.\n- **A range that makes no sense.** A cost graph with negative hours, or a range so long that the\n  line squeezes into one corner.\n\n## Check yourself\n\n1. Find $y$ when $x = -6$ and $y = \\frac{1}{2}x + 4$.\n2. Write the equation of the vertical line through $(-5, 2)$.\n3. Where does $4x + 3y = 24$ cross each axis?\n4. A taxi costs $C = 5d + 15$ pounds for $d$ km. What is the smallest sensible value of $d$?\n\n**Answers**\n\n1. $\\frac{1}{2} \\times (-6) + 4 = -3 + 4 = 1$\n2. $x = -5$\n3. $(0, 8)$ on the $y$-axis and $(6, 0)$ on the $x$-axis\n4. $0$: a distance cannot be negative.\n\n## Summary\n\n- Make the table first, then choose a scale with equal, easy steps that fits every point.\n- Put negative inputs in brackets. With a fraction such as $\\frac{1}{2}x$, choose even inputs.\n- $y = k$ is a horizontal line and $x = k$ is a vertical line.\n- For $ax + by = c$, put $x = 0$ and then $y = 0$ to find the two intercepts, plot them, and check\n  with a third point.\n- Real-life graphs: choose a sensible range (no negative time), label the axes with what they\n  measure, and read off values in both directions.\n"
+  },
+  "questions": [
+    {
+      "ref": "pg01-half-negative",
+      "type": "numeric",
+      "stem_md": "Find $y$ when $x = -4$ for the line $y = \\frac{1}{2}x + 3$.",
+      "answer_key": {
+        "value": 1
+      },
+      "solution_md": "Half of $-4$ is $-2$, so $y = \\frac{1}{2} \\times (-4) + 3 = -2 + 3 = 1$. The answer $5$ comes from using $+4$ instead of $-4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "plotting graphs", "fractions"]
+    },
+    {
+      "ref": "pg02-negative-coefficient",
+      "type": "numeric",
+      "stem_md": "Find $y$ when $x = -2$ for the line $y = 5 - 3x$.",
+      "answer_key": {
+        "value": 11
+      },
+      "solution_md": "Put the input in brackets: $5 - 3 \\times (-2) = 5 + 6 = 11$. Writing $5 - 6 = -1$ loses the sign of $-2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "plotting graphs", "negative numbers"]
+    },
+    {
+      "ref": "pg03-horizontal-line",
+      "type": "mcq",
+      "stem_md": "Which describes the graph of $y = -2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A horizontal line through $(0, -2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A vertical line through $(-2, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A horizontal line through $(-2, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A line through $(0, 0)$ that goes down from left to right"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Every point of $y = -2$ has the $y$-coordinate $-2$, whatever $x$ is, so the line goes straight across and crosses the $y$-axis at $(0, -2)$. A vertical line through $(-2, 0)$ is $x = -2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "pg04-vertical-equation",
+      "type": "exact",
+      "stem_md": "A vertical line goes through the point $(5, -1)$. Write its equation.",
+      "answer_key": {
+        "accepted": ["x=5"]
+      },
+      "solution_md": "Every point on a vertical line has the same $x$-coordinate. This one goes through $(5, -1)$, so every point has $x = 5$. The answer $y = -1$ is the horizontal line through that point.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "pg05-even-scale",
+      "type": "mcq",
+      "stem_md": "Four pupils numbered the $y$-axis of a grid, one number on each grid line from the bottom. Which axis has a correct scale?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0, 2, 4, 6, 10, 12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0, 1, 2, 4, 8, 16$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-4, -2, 0, 2, 4, 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-4, -3, -1, 0, 1, 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A scale needs equal steps. $-4, -2, 0, 2, 4, 6$ goes up by $2$ every time. The others change step: $6$ to $10$ jumps $4$, $2$ to $4$ jumps $2$ after steps of $1$, and $-3$ to $-1$ jumps $2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scales and axes"]
+    },
+    {
+      "ref": "pg06-y-intercept",
+      "type": "exact",
+      "stem_md": "The line $2x + 3y = 12$ crosses the $y$-axis. Write the coordinates of that point.",
+      "answer_key": {
+        "accepted": ["(0,4)", "0,4"]
+      },
+      "solution_md": "On the $y$-axis $x = 0$, so $3y = 12$ and $y = 4$. The point is $(0, 4)$. The point $(6, 0)$ is where the line crosses the $x$-axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "intercepts"]
+    },
+    {
+      "ref": "pg07-x-intercept",
+      "type": "exact",
+      "stem_md": "The line $5x + 2y = 20$ crosses the $x$-axis. Write the coordinates of that point.",
+      "answer_key": {
+        "accepted": ["(4,0)", "4,0"]
+      },
+      "solution_md": "On the $x$-axis $y = 0$, so $5x = 20$ and $x = 4$. The point is $(4, 0)$. Writing $(0, 4)$ puts the numbers the wrong way round; $(0, 10)$ is where the line crosses the $y$-axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "intercepts"]
+    },
+    {
+      "ref": "pg08-lines-meet",
+      "type": "exact",
+      "stem_md": "Write the coordinates of the point where the lines $x = -3$ and $y = 4$ meet.",
+      "answer_key": {
+        "accepted": ["(-3,4)", "-3,4", "(−3,4)", "−3,4"]
+      },
+      "solution_md": "The meeting point lies on both lines, so its $x$-coordinate is $-3$ and its $y$-coordinate is $4$: $(-3, 4)$. Writing $(4, -3)$ swaps the coordinates; the $x$-coordinate always comes first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "pg09-read-scale",
+      "type": "numeric",
+      "stem_md": "On a graph, the $y$-axis goes up $2$ units for each square. A point is $7$ squares above the $x$-axis. What is its $y$-coordinate?",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "Each square is $2$ units, so $7$ squares is $7 \\times 2 = 14$. The answer $7$ counts squares and forgets the scale.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scales and axes", "reading graphs"]
+    },
+    {
+      "ref": "pg10-cost-rule",
+      "type": "numeric",
+      "stem_md": "Bike hire in Ismailia costs $C = 15h + 20$ pounds for $h$ hours. Find the cost of $3$ hours.",
+      "answer_key": {
+        "value": 65,
+        "units": ["pounds", "EGP", "LE", "L.E.", "L.E", "£", "egyptian pounds"]
+      },
+      "solution_md": "$C = 15 \\times 3 + 20 = 45 + 20 = 65$ pounds. The answer $45$ leaves out the $20$ pounds charged at the start.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "context", "real-life graphs"]
+    },
+    {
+      "ref": "pg11-conversion",
+      "type": "numeric",
+      "stem_md": "A conversion graph from miles to kilometres is a straight line through $(0, 0)$ and $(50, 80)$. Use it to change $20$ miles into kilometres.",
+      "answer_key": {
+        "value": 32,
+        "units": ["km", "kilometres", "kilometers"]
+      },
+      "solution_md": "$50$ miles is $80$ km, so $10$ miles is $16$ km and $20$ miles is $2 \\times 16 = 32$ km. Reading $12.5$ goes the wrong way: that changes $20$ km into miles.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "context", "conversion graphs"]
+    },
+    {
+      "ref": "pg12-sensible-range",
+      "type": "mcq",
+      "stem_md": "A plumber's cost is $C = 50h + 80$ pounds for $h$ hours, and a job lasts at most $8$ hours. Which range of $h$ should the graph show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$h$ from $-4$ to $4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$h$ from $0$ to $8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$h$ from $0$ to $80$"
+        },
+        {
+          "id": "d",
+          "text_md": "$h$ from $-8$ to $8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Time cannot be negative, so the range starts at $0$, and a job lasts at most $8$ hours, so it stops at $8$. A range from $-4$ or $-8$ shows times that cannot happen, and $0$ to $80$ squeezes the useful part of the line into one corner.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "real-life graphs"]
+    },
+    {
+      "ref": "pg13-who-is-right",
+      "type": "mcq",
+      "stem_md": "Tamer says: \\\"The graph of $x = 2$ is a horizontal line, because it has a $2$ in it, like $y = 2$.\\\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Tamer is right: $x = 2$ and $y = 2$ are the same line."
+        },
+        {
+          "id": "b",
+          "text_md": "Tamer is wrong: every point of $x = 2$ has $x$-coordinate $2$, so the line is vertical."
+        },
+        {
+          "id": "c",
+          "text_md": "Tamer is wrong: $x = 2$ goes through $(0, 0)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Tamer is wrong: $x = 2$ is the same line as $y = 2x$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Points on $x = 2$ include $(2, -1)$, $(2, 0)$ and $(2, 5)$: the $x$-coordinate is always $2$ and $y$ can be anything, so the points stack straight up. The line is vertical, and it crosses the $x$-axis at $(2, 0)$. $y = 2$ is the horizontal one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "ex01-quarter",
+      "type": "numeric",
+      "stem_md": "Find $y$ when $x = -8$ for the line $y = \\frac{1}{4}x - 2$.",
+      "answer_key": {
+        "value": -4
+      },
+      "solution_md": "A quarter of $-8$ is $-2$, so $y = -2 - 2 = -4$. The answer $0$ comes from $2 - 2$, losing the sign of the input.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "plotting graphs", "fractions"]
+    },
+    {
+      "ref": "ex02-negative-input",
+      "type": "numeric",
+      "stem_md": "Find $y$ when $x = -3$ for the line $y = 4 - 2x$.",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "$4 - 2 \\times (-3) = 4 + 6 = 10$. Writing $4 - 6 = -2$ forgets that minus a negative is plus.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "plotting graphs", "negative numbers"]
+    },
+    {
+      "ref": "ex03-which-vertical",
+      "type": "mcq",
+      "stem_md": "Which of these lines is vertical?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = -4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = -4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 4x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x - 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A vertical line has the same $x$-coordinate at every point, so its equation is $x = k$: here $x = -4$. The line $y = -4$ is horizontal, and $y = 4x$ and $y = x - 4$ are sloping lines.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "ex04-horizontal-equation",
+      "type": "exact",
+      "stem_md": "A horizontal line goes through the point $(3, -6)$. Write its equation.",
+      "answer_key": {
+        "accepted": ["y=-6"]
+      },
+      "solution_md": "Every point on a horizontal line has the same $y$-coordinate. This one goes through $(3, -6)$, so its equation is $y = -6$. The answer $x = 3$ is the vertical line through the point.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "ex05-fraction-table",
+      "type": "exact",
+      "stem_md": "Complete the table of values for $y = \\frac{1}{2}x + 1$ for the inputs $x = -4, -2, 0, 2, 4$. Write the five outputs in order, with commas between them.",
+      "answer_key": {
+        "accepted": ["-1,0,1,2,3"]
+      },
+      "solution_md": "Half of each input, then add $1$: $-2 + 1 = -1$, $-1 + 1 = 0$, $0 + 1 = 1$, $1 + 1 = 2$, $2 + 1 = 3$. The outputs are $-1, 0, 1, 2, 3$. Forgetting to halve gives $-3, -1, 1, 3, 5$, which is the table of $y = x + 1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "plotting graphs", "fractions"]
+    },
+    {
+      "ref": "ex06-scale-per-square",
+      "type": "numeric",
+      "stem_md": "A $y$-axis goes from $-12$ at the bottom to $12$ at the top, with $12$ equal squares. How many units does each square stand for?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "From $-12$ to $12$ is $24$ units. Shared over $12$ squares, that is $24 \\div 12 = 2$ units a square. The answer $1$ forgets the negative half of the axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scales and axes"]
+    },
+    {
+      "ref": "ex07-y-intercept",
+      "type": "exact",
+      "stem_md": "The line $4x + 3y = 24$ crosses the $y$-axis. Write the coordinates of that point.",
+      "answer_key": {
+        "accepted": ["(0,8)", "0,8"]
+      },
+      "solution_md": "On the $y$-axis $x = 0$, so $3y = 24$ and $y = 8$. The point is $(0, 8)$. The point $(6, 0)$ is on the $x$-axis, and $(8, 0)$ swaps the coordinates.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "intercepts"]
+    },
+    {
+      "ref": "ex08-lines-meet",
+      "type": "exact",
+      "stem_md": "Write the coordinates of the point where the lines $x = 5$ and $y = -2$ meet.",
+      "answer_key": {
+        "accepted": ["(5,-2)", "5,-2", "(5,−2)", "5,−2"]
+      },
+      "solution_md": "The meeting point is on both lines: $x = 5$ and $y = -2$, so it is $(5, -2)$. Writing $(-2, 5)$ puts the $y$-coordinate first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "ex09-both-intercepts",
+      "type": "exact",
+      "stem_md": "Find where the line $3x + 5y = 15$ crosses each axis. Write the point on the $x$-axis first, then the point on the $y$-axis, with a comma between them.",
+      "answer_key": {
+        "accepted": ["(5,0),(0,3)"]
+      },
+      "solution_md": "On the $x$-axis $y = 0$: $3x = 15$, so $x = 5$ and the point is $(5, 0)$. On the $y$-axis $x = 0$: $5y = 15$, so $y = 3$ and the point is $(0, 3)$. Writing $(3, 0), (0, 5)$ divides by the wrong number.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "intercepts", "rearranging"]
+    },
+    {
+      "ref": "ex10-point-on-line",
+      "type": "numeric",
+      "stem_md": "The point $(3, k)$ lies on the line $2x + 3y = 18$. Find $k$.",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "Substitute $x = 3$ and $y = k$: $2 \\times 3 + 3k = 18$, so $6 + 3k = 18$, $3k = 12$ and $k = 4$. Check: $6 + 12 = 18$. The answer $6$ comes from $18 \\div 3$ without taking the $6$ away first.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "plotting graphs", "rearranging"]
+    },
+    {
+      "ref": "ex11-rearrange-table",
+      "type": "exact",
+      "stem_md": "Rearrange $x + 2y = 6$ to make $y$ the subject. Then find the outputs for the inputs $x = -2, 0, 2, 4$. Write the four outputs in order, with commas between them.",
+      "answer_key": {
+        "accepted": ["4,3,2,1"]
+      },
+      "solution_md": "$2y = 6 - x$, so $y = 3 - \\frac{1}{2}x$. Then $x = -2$ gives $3 + 1 = 4$, $x = 0$ gives $3$, $x = 2$ gives $2$ and $x = 4$ gives $1$. Dividing only the $6$ by $2$ gives $y = 3 - x$ and the wrong outputs $5, 3, 1, -1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "rearranging", "plotting graphs"]
+    },
+    {
+      "ref": "ex12-cost-backwards",
+      "type": "numeric",
+      "stem_md": "A print shop in Assiut charges $30$ pounds to set up a job and $2$ pounds a page, so $C = 2n + 30$ for $n$ pages. Its cost graph is drawn for $n$ from $0$ to $50$. How many pages cost $110$ pounds?",
+      "answer_key": {
+        "value": 40,
+        "units": ["pages", "page"]
+      },
+      "solution_md": "Go across from $110$ pounds to the line, then down, or solve $2n + 30 = 110$: $2n = 80$, so $n = 40$ pages. Check: $2 \\times 40 + 30 = 110$. The answer $55$ is $110 \\div 2$, which forgets the $30$ pounds set-up charge.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "real-life graphs"]
+    },
+    {
+      "ref": "ex13-km-to-miles",
+      "type": "numeric",
+      "stem_md": "A conversion graph from kilometres to miles is a straight line through $(0, 0)$ and $(80, 50)$. Use it to change $56$ km into miles.",
+      "answer_key": {
+        "value": 35,
+        "units": ["miles", "mile"]
+      },
+      "solution_md": "$80$ km is $50$ miles, so $8$ km is $5$ miles. $56$ km is $7 \\times 8$ km, so it is $7 \\times 5 = 35$ miles. The answer $89.6$ changes miles into km, the wrong way.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "conversion graphs"]
+    },
+    {
+      "ref": "ex14-uneven-axis",
+      "type": "mcq",
+      "stem_md": "Kareem numbers the $x$-axis of his graph $0, 1, 2, 3, 4, 6, 8, 10$, one number on each grid line. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The step changes from $1$ to $2$ after $4$, so the scale is not even."
+        },
+        {
+          "id": "b",
+          "text_md": "The axis must start at a negative number."
+        },
+        {
+          "id": "c",
+          "text_md": "The numbers should go in the spaces between the grid lines."
+        },
+        {
+          "id": "d",
+          "text_md": "An axis must have exactly $10$ numbers."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The steps must be equal. Kareem goes up by $1$ to $4$, then by $2$, so the squares after $4$ stand for more and a straight line would bend there. Starting at $0$ is fine, the numbers do go on the lines, and an axis can have any number of squares.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scales and axes"]
+    },
+    {
+      "ref": "ex15-rectangle-area",
+      "type": "numeric",
+      "stem_md": "The lines $x = -2$, $x = 4$, $y = -1$ and $y = 3$ are drawn on one grid. They enclose a rectangle. Find its area, in square units.",
+      "answer_key": {
+        "value": 24,
+        "units": ["square units", "units^2", "units²", "units squared"]
+      },
+      "solution_md": "The two vertical lines are $4 - (-2) = 6$ units apart and the two horizontal lines are $3 - (-1) = 4$ units apart. The area is $6 \\times 4 = 24$ square units. The answer $8$ comes from $4 - 2$ and $3 - 1$, which ignores the signs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "ex16-two-plans",
+      "type": "numeric",
+      "stem_md": "Felucca company A charges $C = 50h + 100$ pounds for $h$ hours, and company B charges $C = 75h$ pounds. Both lines are drawn on one cost graph. For how many hours do the two companies cost the same?",
+      "answer_key": {
+        "value": 4,
+        "units": ["hours", "hour", "h"]
+      },
+      "solution_md": "The plans cost the same where the lines cross, where $50h + 100 = 75h$. Take $50h$ from both sides: $100 = 25h$, so $h = 4$ hours. Check: $50 \\times 4 + 100 = 300$ and $75 \\times 4 = 300$. The answer $300$ is the cost at that point, not the time.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "real-life graphs", "multi-step"]
+    },
+    {
+      "ref": "ex17-negative-intercept",
+      "type": "exact",
+      "stem_md": "Find where the line $3x - 4y = 12$ crosses each axis. Write the point on the $x$-axis first, then the point on the $y$-axis, with a comma between them.",
+      "answer_key": {
+        "accepted": ["(4,0),(0,-3)", "(4,0),(0,−3)"]
+      },
+      "solution_md": "On the $x$-axis $y = 0$: $3x = 12$, so $x = 4$ and the point is $(4, 0)$. On the $y$-axis $x = 0$: $-4y = 12$, so $y = -3$ and the point is $(0, -3)$. Check with $(8, 3)$: $24 - 12 = 12$. Losing the minus sign gives $(0, 3)$, which is not on the line.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "multi-step", "intercepts"]
+    },
+    {
+      "ref": "ex18-off-the-graph",
+      "type": "numeric",
+      "stem_md": "A conversion graph from miles to kilometres only goes up to $50$ miles, where it shows $80$ km. Use it to change $200$ miles into kilometres.",
+      "answer_key": {
+        "value": 320,
+        "units": ["km", "kilometres", "kilometers"]
+      },
+      "solution_md": "$200$ miles is $4 \\times 50$ miles, so it is $4 \\times 80 = 320$ km. The answer $125$ uses the graph the wrong way: it changes $200$ km into miles.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "conversion graphs"]
+    },
+    {
+      "ref": "ex19-swapped-intercepts",
+      "type": "mcq",
+      "stem_md": "Laila draws $2x + 5y = 20$ with the two-intercept method. She plots $(0, 10)$ and $(4, 0)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both points are right."
+        },
+        {
+          "id": "b",
+          "text_md": "Both points are wrong: they should be $(0, 4)$ and $(10, 0)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Only $(0, 10)$ is wrong: it should be $(0, 4)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Only $(4, 0)$ is wrong: it should be $(10, 0)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "With $x = 0$, $5y = 20$, so $y = 4$: the point is $(0, 4)$. With $y = 0$, $2x = 20$, so $x = 10$: the point is $(10, 0)$. Laila divided each side by the wrong number, so both of her points are wrong. Check: $2 \\times 0 + 5 \\times 10 = 50$, not $20$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "intercepts"]
+    },
+    {
+      "ref": "sp01-third",
+      "type": "numeric",
+      "stem_md": "Find $y$ when $x = -9$ for the line $y = \\frac{1}{3}x - 1$.",
+      "answer_key": {
+        "value": -4
+      },
+      "solution_md": "A third of $-9$ is $-3$, so $y = -3 - 1 = -4$. The answer $2$ comes from $3 - 1$, losing the sign of the input.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "plotting graphs", "fractions"]
+    },
+    {
+      "ref": "sp02-x-axis-equation",
+      "type": "exact",
+      "stem_md": "Write the equation of the $x$-axis.",
+      "answer_key": {
+        "accepted": ["y=0"]
+      },
+      "solution_md": "Every point on the $x$-axis, such as $(-3, 0)$ or $(5, 0)$, has the $y$-coordinate $0$. So the $x$-axis is the line $y = 0$. The line $x = 0$ is the $y$-axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "sp03-which-horizontal",
+      "type": "mcq",
+      "stem_md": "Which line is horizontal and goes through $(-2, 3)$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = -2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A horizontal line keeps the same $y$-coordinate. Through $(-2, 3)$ that is $3$, so the line is $y = 3$. The line $x = -2$ also goes through the point, but it is vertical.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "sp04-both-intercepts",
+      "type": "exact",
+      "stem_md": "Find where the line $6x + 4y = 24$ crosses each axis. Write the point on the $x$-axis first, then the point on the $y$-axis, with a comma between them.",
+      "answer_key": {
+        "accepted": ["(4,0),(0,6)"]
+      },
+      "solution_md": "With $y = 0$: $6x = 24$, so $x = 4$ and the point is $(4, 0)$. With $x = 0$: $4y = 24$, so $y = 6$ and the point is $(0, 6)$. Writing $(6, 0), (0, 4)$ divides by the wrong number.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "intercepts"]
+    },
+    {
+      "ref": "sp05-hire-backwards",
+      "type": "numeric",
+      "stem_md": "Kayak hire in Aswan costs $C = 12h + 18$ pounds for $h$ hours. For how many hours does the hire cost $78$ pounds?",
+      "answer_key": {
+        "value": 5,
+        "units": ["hours", "hour", "h"]
+      },
+      "solution_md": "Solve $12h + 18 = 78$: $12h = 60$, so $h = 5$ hours. Check: $12 \\times 5 + 18 = 78$. The answer $6.5$ is $78 \\div 12$, which forgets the $18$ pounds.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "real-life graphs"]
+    },
+    {
+      "ref": "sp06-triangle-area",
+      "type": "numeric",
+      "stem_md": "The line $x + 2y = 8$ and the two axes enclose a triangle. Find its area, in square units.",
+      "answer_key": {
+        "value": 16,
+        "units": ["square units", "units^2", "units²", "units squared"]
+      },
+      "solution_md": "The intercepts are $(8, 0)$ and $(0, 4)$, so the triangle has a right angle at the origin, a base of $8$ and a height of $4$. Its area is $\\frac{1}{2} \\times 8 \\times 4 = 16$ square units. The answer $32$ forgets the half.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "intercepts", "multi-step"]
+    },
+    {
+      "ref": "sp07-do-they-meet",
+      "type": "mcq",
+      "stem_md": "Omar says: \\\"The lines $x = 7$ and $y = 7$ never meet, because one is vertical and the other is horizontal.\\\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Omar is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Omar is wrong: they meet at $(0, 0)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Omar is wrong: they meet at $(7, 7)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Omar is wrong: they meet at $(7, 0)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A vertical line and a horizontal line always cross. The point on both has $x = 7$ and $y = 7$, so they meet at $(7, 7)$. Lines that never meet are parallel, such as $x = 7$ and $x = 2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "horizontal and vertical lines"]
+    }
+  ],
+  "quiz": {
+    "title": "Plotting graphs: practice",
+    "questions": [
+      {
+        "ref": "pg01-half-negative"
+      },
+      {
+        "ref": "pg02-negative-coefficient"
+      },
+      {
+        "ref": "pg03-horizontal-line"
+      },
+      {
+        "ref": "pg04-vertical-equation"
+      },
+      {
+        "ref": "pg05-even-scale"
+      },
+      {
+        "ref": "pg06-y-intercept"
+      },
+      {
+        "ref": "pg07-x-intercept"
+      },
+      {
+        "ref": "pg08-lines-meet"
+      },
+      {
+        "ref": "pg09-read-scale"
+      },
+      {
+        "ref": "pg10-cost-rule"
+      },
+      {
+        "ref": "pg11-conversion"
+      },
+      {
+        "ref": "pg12-sensible-range"
+      },
+      {
+        "ref": "pg13-who-is-right"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Plotting graphs: exam",
+    "time_limit_s": 1800,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "ex01-quarter"
+      },
+      {
+        "ref": "ex02-negative-input"
+      },
+      {
+        "ref": "ex03-which-vertical"
+      },
+      {
+        "ref": "ex04-horizontal-equation"
+      },
+      {
+        "ref": "ex05-fraction-table"
+      },
+      {
+        "ref": "ex06-scale-per-square"
+      },
+      {
+        "ref": "ex07-y-intercept"
+      },
+      {
+        "ref": "ex08-lines-meet"
+      },
+      {
+        "ref": "ex09-both-intercepts"
+      },
+      {
+        "ref": "ex10-point-on-line"
+      },
+      {
+        "ref": "ex11-rearrange-table"
+      },
+      {
+        "ref": "ex12-cost-backwards"
+      },
+      {
+        "ref": "ex13-km-to-miles"
+      },
+      {
+        "ref": "ex14-uneven-axis"
+      },
+      {
+        "ref": "ex15-rectangle-area"
+      },
+      {
+        "ref": "ex16-two-plans"
+      },
+      {
+        "ref": "ex17-negative-intercept"
+      },
+      {
+        "ref": "ex18-off-the-graph"
+      },
+      {
+        "ref": "ex19-swapped-intercepts"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Plotting graphs lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      svg:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 17px;
+        line-height: 24px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 40px;
+        text-align: center;
+        margin: 0 0 4px;
+        min-height: 44px;
+      }
+      .eqline i,
+      .metric i,
+      .opt i,
+      .feedback i,
+      .ref i,
+      .prompt i {
+        font-family: var(--read);
+      }
+      #plot {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 8px;
+        margin: 16px 0 0;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        background: var(--surface);
+        min-width: 0;
+      }
+      .metric .k {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 34px;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric.left .v {
+        color: var(--sky-deep);
+      }
+      .metric.right .v {
+        color: var(--brass-deep);
+      }
+      .metric.ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        min-height: 22px;
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .prompt {
+        margin: 12px 0;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      #plot {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .pad {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .pad output {
+        font-family: var(--font);
+        font-size: 20px;
+        min-width: 96px;
+        text-align: center;
+      }
+      .pad .btn {
+        min-width: 48px;
+        text-align: center;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Plotting graphs<small>Year 8, lesson 11.2</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Draw straight-line graphs</h1>
+      <p class="intro">
+        A good graph starts with a good scale. Try the scale, horizontal and vertical lines, the
+        two-intercept method and graphs from real life. Drag on the grid, or use the arrow buttons,
+        and watch the numbers change.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-scale" data-tab="scale" aria-selected="true">
+          <span class="n">Step 1</span>Scale
+        </button>
+        <button class="tab" role="tab" id="tab-lines" data-tab="lines" aria-selected="false">
+          <span class="n">Step 2</span>Across and up
+        </button>
+        <button class="tab" role="tab" id="tab-cross" data-tab="cross" aria-selected="false">
+          <span class="n">Step 3</span>Intercepts
+        </button>
+        <button class="tab" role="tab" id="tab-real" data-tab="real" aria-selected="false">
+          <span class="n">Step 4</span>Real life
+        </button>
+        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            id="plot"
+            viewBox="0 0 440 480"
+            role="application"
+            tabindex="0"
+            aria-label="Coordinate grid: drag to move, or use the arrow keys"
+          ></svg>
+          <div class="pad" id="pad" role="group" aria-label="Move the point">
+            <button type="button" class="btn" id="left" aria-label="Move left">←</button>
+            <button type="button" class="btn" id="down" aria-label="Move down">↓</button>
+            <output id="pos" aria-live="polite"></output>
+            <button type="button" class="btn" id="up" aria-label="Move up">↑</button>
+            <button type="button" class="btn" id="right" aria-label="Move right">→</button>
+          </div>
+          <p class="hintline" id="hintline"></p>
+          <div class="metrics" id="metrics" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="scale">
+            <h2>Choose a scale</h2>
+            <p>
+              The graph of <i>y</i> = 3<i>x</i> − 2 for <i>x</i> from −2 to 4 has outputs from −8 to
+              10. The grid has 10 squares up the side. Choose how many units one square stands for,
+              then move P along the line to read it.
+            </p>
+            <div class="chips" role="group" aria-label="Choose the y scale" id="scalePick"></div>
+          </div>
+          <div data-panel="lines" hidden>
+            <h2>Horizontal and vertical lines</h2>
+            <p>
+              Move P. A horizontal line through P keeps its <i>y</i>-coordinate; a vertical line
+              keeps its <i>x</i>-coordinate.
+            </p>
+            <div class="chips" role="group" aria-label="Choose the line" id="linePick"></div>
+          </div>
+          <div data-panel="cross" hidden>
+            <h2>The two-intercept method</h2>
+            <p>
+              Move A up and down the <i>y</i>-axis (where <i>x</i> = 0) and B along the
+              <i>x</i>-axis (where <i>y</i> = 0). When both fit the equation, the line is drawn
+              through them and checked with a third point.
+            </p>
+            <div class="chips" role="group" aria-label="Choose an equation" id="crossPick"></div>
+          </div>
+          <div data-panel="real" hidden>
+            <h2>Graphs from real life</h2>
+            <p>
+              Time and distance cannot be negative, so these graphs start at 0. Move the input along
+              the bottom axis and read the value across.
+            </p>
+            <div class="chips" role="group" aria-label="Choose a graph" id="realPick"></div>
+          </div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count">0 of 6 done</span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+            <h3 id="ptitle"></h3>
+            <p class="prompt" id="pprompt"></p>
+            <p class="hintline">Move P to your answer, then press Check.</p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+          </div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Scale</b
+            ><span class="f">Units for one square: equal, easy steps such as 1, 2, 5 or 10</span>
+          </li>
+          <li>
+            <b>Horizontal line</b
+            ><span class="f"><i>y</i> = <i>k</i>: every point has the same <i>y</i></span>
+          </li>
+          <li>
+            <b>Vertical line</b
+            ><span class="f"><i>x</i> = <i>k</i>: every point has the same <i>x</i></span>
+          </li>
+          <li>
+            <b>Intercepts</b
+            ><span class="f"
+              >3<i>x</i> + 2<i>y</i> = 12: <i>x</i> = 0 gives (0, 6), <i>y</i> = 0 gives (4,
+              0)</span
+            >
+          </li>
+          <li>
+            <b>Cost graph</b
+            ><span class="f"
+              ><i>C</i> = 60<i>h</i> + 40: start at <i>h</i> = 0, no negative time</span
+            >
+          </li>
+          <li>
+            <b>Conversion graph</b><span class="f">A line through (0, 0): 50 miles = 80 km</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var X = '<i>x</i>';
+        var Yi = '<i>y</i>';
+        var MINUS = '−';
+        var TOTAL = 6;
+        var VW = 440;
+        var VH = 480;
+        var C = {
+          ink: '#0f2542',
+          muted: '#51607a',
+          line: '#dce2ea',
+          brass: '#c9a35b',
+          brassDeep: '#8a6a24',
+          sky: '#1c6fb7',
+          success: '#0e7a5b',
+          danger: '#c23b3b',
+        };
+        /* The standard grid: x from -6 to 6 and y from -6 to 8, one unit a square. */
+        var STD = { x0: -6, x1: 6, xs: 1, y0: -6, y1: 8, ys: 1 };
+        var G;
+        /* Fit a grid view into the stage: same size squares on both axes, centred. */
+        function setGrid(v) {
+          var nx = (v.x1 - v.x0) / v.xs;
+          var ny = (v.y1 - v.y0) / v.ys;
+          var left = v.xt ? 64 : 40;
+          var bottom = v.xt ? 56 : 30;
+          var u = Math.floor(Math.min((VW - left - 24) / nx, (VH - 16 - bottom) / ny));
+          G = Object.assign({}, v, { u: u, nx: nx, ny: ny });
+          G.l = left + Math.floor((VW - left - 24 - nx * u) / 2);
+          G.t = 16;
+        }
+        function px(x) {
+          return G.l + ((x - G.x0) / G.xs) * G.u;
+        }
+        function py(y) {
+          return G.t + ((G.y1 - y) / G.ys) * G.u;
+        }
+        function num(n) {
+          var r = Math.round(n * 100) / 100;
+          return (r < 0 ? MINUS : '') + String(Math.abs(r));
+        }
+        function brk(n) {
+          return n < 0 ? '(' + num(n) + ')' : num(n);
+        }
+        function pt(x, y) {
+          return '(' + num(x) + ', ' + num(y) + ')';
+        }
+        function same(a, b) {
+          return Math.abs(a - b) < 1e-9;
+        }
+        function clamp(v, lo, hi) {
+          return Math.max(lo, Math.min(hi, v));
+        }
+        function snap(v, step) {
+          return Math.round(v / step) * step;
+        }
+        /* A straight line a x + b y = c, with its name. */
+        function eqn(a, b, c, name) {
+          return { a: a, b: b, c: c, name: name };
+        }
+        function yOf(e, x) {
+          return (e.c - e.a * x) / e.b;
+        }
+
+        /* Step 1: y = 3x - 2 for x from -2 to 4, on 10 squares up. */
+        var SCALE_EQ = eqn(-3, 1, -2, Yi + ' = 3' + X + ' ' + MINUS + ' 2');
+        var SCALE_X = [-2, -1, 0, 1, 2, 3, 4];
+        var SCALES = [1, 2, 5];
+        /* Step 3: equations for the two-intercept method, each with a check point. */
+        var CROSS = [
+          { e: eqn(3, 2, 12, '3' + X + ' + 2' + Yi + ' = 12'), check: [2, 3] },
+          { e: eqn(2, 5, 10, '2' + X + ' + 5' + Yi + ' = 10'), check: [-5, 4] },
+          { e: eqn(3, -4, 12, '3' + X + ' ' + MINUS + ' 4' + Yi + ' = 12'), check: [-4, -6] },
+        ];
+        function side(e, x, y) {
+          var t1 = e.a === 1 ? brk(x) : e.a + ' × ' + brk(x);
+          var t2 = Math.abs(e.b) + ' × ' + brk(y);
+          return t1 + (e.b < 0 ? ' ' + MINUS + ' ' : ' + ') + t2;
+        }
+        /* Step 4: real-life graphs. */
+        var REAL = [
+          {
+            label: 'Felucca cost',
+            view: {
+              x0: 0,
+              x1: 6,
+              xs: 1,
+              y0: 0,
+              y1: 400,
+              ys: 50,
+              xt: 'Time (hours)',
+              yt: 'Cost (pounds)',
+            },
+            lines: [{ e: eqn(-60, 1, 40, 'C = 60h + 40'), colour: C.sky, id: 'fnline' }],
+            step: 0.5,
+            hi: 6,
+          },
+          {
+            label: 'Two plans',
+            view: {
+              x0: 0,
+              x1: 6,
+              xs: 1,
+              y0: 0,
+              y1: 400,
+              ys: 50,
+              xt: 'Time (hours)',
+              yt: 'Cost (pounds)',
+            },
+            lines: [
+              { e: eqn(-60, 1, 40, 'A'), colour: C.sky, id: 'fnline' },
+              { e: eqn(-80, 1, 0, 'B'), colour: C.brassDeep, id: 'fnline2' },
+            ],
+            step: 0.5,
+            hi: 5,
+          },
+          {
+            label: 'Miles to km',
+            view: {
+              x0: 0,
+              x1: 50,
+              xs: 5,
+              y0: 0,
+              y1: 80,
+              ys: 10,
+              xt: 'Distance (miles)',
+              yt: 'Distance (km)',
+            },
+            lines: [{ e: eqn(-1.6, 1, 0, 'km = 1.6 × miles'), colour: C.sky, id: 'fnline' }],
+            step: 2.5,
+            hi: 50,
+          },
+        ];
+        /* Practice: P on the standard grid; each target is worked out from its equations. */
+        var CH = [
+          {
+            title: 'A fraction',
+            prompt:
+              'Plot the point of ' +
+              Yi +
+              ' = ½' +
+              X +
+              ' ' +
+              MINUS +
+              ' 1 that has ' +
+              X +
+              ' = ' +
+              MINUS +
+              '4.',
+            target: [-4, -3],
+            hint: 'Half of −4 is −2, then take away 1.',
+          },
+          {
+            title: 'A negative input',
+            prompt:
+              'Plot the point of ' +
+              Yi +
+              ' = 2 ' +
+              MINUS +
+              ' 3' +
+              X +
+              ' that has ' +
+              X +
+              ' = ' +
+              MINUS +
+              '1.',
+            target: [-1, 5],
+            hint: 'Use brackets: 2 − 3 × (−1) = 2 + 3.',
+          },
+          {
+            title: 'Where lines meet',
+            prompt: 'Put P where the lines ' + X + ' = ' + MINUS + '3 and ' + Yi + ' = 4 meet.',
+            target: [-3, 4],
+            hint: 'The point is on both lines: its x is −3 and its y is 4.',
+          },
+          {
+            title: 'Cross the y-axis',
+            prompt: 'Put P where 2' + X + ' + 3' + Yi + ' = 12 crosses the ' + Yi + '-axis.',
+            target: [0, 4],
+            hint: 'On the y-axis x = 0, so 3y = 12.',
+          },
+          {
+            title: 'Cross the x-axis',
+            prompt:
+              'Put P where 3' + X + ' ' + MINUS + ' 2' + Yi + ' = 6 crosses the ' + X + '-axis.',
+            target: [2, 0],
+            hint: 'On the x-axis y = 0, so 3x = 6.',
+          },
+          {
+            title: 'Read off',
+            prompt:
+              'The line ' + Yi + ' = ½' + X + ' + 1 is drawn. Put P on it where ' + Yi + ' = 3.',
+            show: eqn(-0.5, 1, 1, Yi + ' = ½' + X + ' + 1'),
+            target: [4, 3],
+            hint: 'Go across from y = 3 to the line, then read x.',
+          },
+        ];
+
+        var S;
+        function fresh() {
+          return {
+            tab: 'scale',
+            scale: { k: 0, x: 1 },
+            lines: { kind: 'h', p: [2, 3] },
+            cross: { i: 0, a: 1, b: 1, active: 'A' },
+            real: { i: 0, x: 2.5 },
+            pr: { i: 0, p: [0, 0], done: [false, false, false, false, false, false] },
+          };
+        }
+        S = fresh();
+
+        /* ---- Drawing ---- */
+        var NS = 'http://www.w3.org/2000/svg';
+        function sv(parent, tag, attrs, text) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (text !== undefined) e.textContent = text;
+          parent.appendChild(e);
+          return e;
+        }
+        var LAB = {
+          'font-size': 14,
+          fill: C.muted,
+          'font-family': 'Inter',
+          stroke: '#ffffff',
+          'stroke-width': 3,
+          'paint-order': 'stroke',
+        };
+        function grid(svg) {
+          sv(svg, 'rect', { x: 0, y: 0, width: VW, height: VH, fill: '#ffffff' });
+          ['l', 't', 'u', 'x0', 'y1', 'xs', 'ys'].forEach(function (k) {
+            svg.setAttribute('data-' + k, G[k]);
+          });
+          var i;
+          var v;
+          for (i = 0; i <= G.nx; i += 1) {
+            v = G.x0 + i * G.xs;
+            sv(svg, 'line', { x1: px(v), y1: py(G.y0), x2: px(v), y2: py(G.y1), stroke: C.line });
+          }
+          for (i = 0; i <= G.ny; i += 1) {
+            v = G.y0 + i * G.ys;
+            sv(svg, 'line', { x1: px(G.x0), y1: py(v), x2: px(G.x1), y2: py(v), stroke: C.line });
+          }
+          var ax = clamp(0, G.y0, G.y1);
+          var ay = clamp(0, G.x0, G.x1);
+          sv(svg, 'line', {
+            x1: px(G.x0),
+            y1: py(ax),
+            x2: px(G.x1),
+            y2: py(ax),
+            stroke: C.ink,
+            'stroke-width': 1.5,
+          });
+          sv(svg, 'line', {
+            x1: px(ay),
+            y1: py(G.y0),
+            x2: px(ay),
+            y2: py(G.y1),
+            stroke: C.ink,
+            'stroke-width': 1.5,
+          });
+          var every = G.u < 34 && G.nx > 8 ? 2 : 1;
+          for (i = 0; i <= G.nx; i += every) {
+            v = G.x0 + i * G.xs;
+            if (v === 0 && !G.xt) continue;
+            sv(
+              svg,
+              'text',
+              Object.assign({ x: px(v), y: py(ax) + 17, 'text-anchor': 'middle' }, LAB),
+              num(v),
+            );
+          }
+          for (i = 0; i <= G.ny; i += 1) {
+            v = G.y0 + i * G.ys;
+            if (v === 0) continue;
+            sv(
+              svg,
+              'text',
+              Object.assign({ x: px(ay) - 6, y: py(v) + 5, 'text-anchor': 'end' }, LAB),
+              num(v),
+            );
+          }
+          if (G.xt) {
+            sv(
+              svg,
+              'text',
+              Object.assign(
+                { x: (px(G.x0) + px(G.x1)) / 2, y: py(G.y0) + 40, 'text-anchor': 'middle' },
+                LAB,
+                { fill: C.ink },
+              ),
+              G.xt,
+            );
+            var my = (py(G.y0) + py(G.y1)) / 2;
+            sv(
+              svg,
+              'text',
+              Object.assign(
+                { x: 16, y: my, 'text-anchor': 'middle', transform: 'rotate(-90 16 ' + my + ')' },
+                LAB,
+                { fill: C.ink },
+              ),
+              G.yt,
+            );
+            return;
+          }
+          sv(
+            svg,
+            'text',
+            Object.assign({ x: px(0) - 6, y: py(0) + 17, 'text-anchor': 'end' }, LAB),
+            '0',
+          );
+          var it = { 'font-size': 16, fill: C.ink, 'font-style': 'italic', 'font-family': 'Inter' };
+          sv(
+            svg,
+            'text',
+            Object.assign({ x: px(G.x1) - 4, y: py(0) - 8, 'text-anchor': 'end' }, it),
+            'x',
+          );
+          sv(svg, 'text', Object.assign({ x: px(0) + 8, y: py(G.y1) + 14 }, it), 'y');
+        }
+        /* The part of a x + b y = c inside the grid, its ends worked out from the equation. */
+        function eqLine(svg, e, colour, id) {
+          var ends = [];
+          function keep(x, y) {
+            if (x < G.x0 - 1e-9 || x > G.x1 + 1e-9 || y < G.y0 - 1e-9 || y > G.y1 + 1e-9) return;
+            for (var k = 0; k < ends.length; k += 1)
+              if (same(ends[k][0], x) && same(ends[k][1], y)) return;
+            ends.push([x, y]);
+          }
+          if (e.b !== 0) {
+            keep(G.x0, yOf(e, G.x0));
+            keep(G.x1, yOf(e, G.x1));
+          }
+          if (e.a !== 0) {
+            keep((e.c - e.b * G.y0) / e.a, G.y0);
+            keep((e.c - e.b * G.y1) / e.a, G.y1);
+          }
+          if (ends.length < 2) return null;
+          var el = sv(svg, 'line', {
+            x1: px(ends[0][0]),
+            y1: py(ends[0][1]),
+            x2: px(ends[1][0]),
+            y2: py(ends[1][1]),
+            stroke: colour,
+            'stroke-width': 3,
+            'stroke-linecap': 'round',
+            'data-a': e.a,
+            'data-b': e.b,
+            'data-c': e.c,
+            class: 'eqline',
+          });
+          if (id) el.id = id;
+          return el;
+        }
+        function dashed(svg, x1, y1, x2, y2, colour) {
+          sv(svg, 'line', {
+            x1: px(x1),
+            y1: py(y1),
+            x2: px(x2),
+            y2: py(y2),
+            stroke: colour,
+            'stroke-width': 2,
+            'stroke-dasharray': '6 5',
+          });
+        }
+        function dot(svg, x, y, colour, r, cls) {
+          return sv(svg, 'circle', {
+            cx: px(x),
+            cy: py(y),
+            r: r || 6,
+            fill: colour,
+            'data-x': x,
+            'data-y': y,
+            class: cls || 'dot',
+          });
+        }
+        function handle(svg, x, y, name, faint) {
+          sv(svg, 'circle', {
+            cx: px(x),
+            cy: py(y),
+            r: 13,
+            fill: C.brass,
+            'fill-opacity': faint ? 0.1 : 0.25,
+            stroke: C.brassDeep,
+            'stroke-width': faint ? 1.5 : 2.5,
+          });
+          dot(svg, x, y, C.ink, 5, 'handle');
+          var right = px(x) > VW - 70;
+          var low = py(y) < 40;
+          sv(
+            svg,
+            'text',
+            Object.assign({}, LAB, {
+              x: px(x) + (right ? -16 : 16),
+              y: py(y) + (low ? 28 : -12),
+              'font-size': 16,
+              'font-family': 'Jost',
+              fill: C.ink,
+              'text-anchor': right ? 'end' : 'start',
+            }),
+            name || 'P',
+          );
+        }
+        function metric(cls, k, v, f) {
+          return (
+            '<div class="metric ' +
+            cls +
+            '"><div class="k">' +
+            k +
+            '</div><div class="v">' +
+            v +
+            '</div><div class="f">' +
+            f +
+            '</div></div>'
+          );
+        }
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          f.innerHTML = text;
+        }
+
+        /* ---- What moves in each step ---- */
+        function scaleRange() {
+          var s = SCALES[S.scale.k];
+          /* inputs from -2 to 4 whose output fits on the grid, in half steps */
+          var lo = Math.max(-2, Math.ceil(((-5 * s + 2) / 3) * 2) / 2);
+          var hi = Math.min(4, Math.floor(((5 * s + 2) / 3) * 2) / 2);
+          return [lo, hi];
+        }
+        function moveTo(x, y, which) {
+          if (S.tab === 'scale') {
+            var r = scaleRange();
+            S.scale.x = clamp(snap(x, 0.5), r[0], r[1]);
+          } else if (S.tab === 'lines') {
+            S.lines.p = [clamp(Math.round(x), G.x0, G.x1), clamp(Math.round(y), G.y0, G.y1)];
+          } else if (S.tab === 'cross') {
+            if ((which || S.cross.active) === 'A') S.cross.a = clamp(Math.round(y), G.y0, G.y1);
+            else S.cross.b = clamp(Math.round(x), G.x0, G.x1);
+          } else if (S.tab === 'real') {
+            var R = REAL[S.real.i];
+            S.real.x = clamp(snap(x, R.step), 0, R.hi);
+          } else {
+            S.pr.p = [clamp(Math.round(x), G.x0, G.x1), clamp(Math.round(y), G.y0, G.y1)];
+          }
+          draw();
+        }
+        function nudge(dx, dy) {
+          if (S.tab === 'scale') return moveTo(S.scale.x + 0.5 * (dx || dy), 0);
+          if (S.tab === 'real') return moveTo(S.real.x + REAL[S.real.i].step * (dx || dy), 0);
+          if (S.tab === 'cross') {
+            if (dy) return moveTo(0, S.cross.a + dy, 'A');
+            return moveTo(S.cross.b + dx, 0, 'B');
+          }
+          var p = S.tab === 'lines' ? S.lines.p : S.pr.p;
+          moveTo(p[0] + dx, p[1] + dy);
+        }
+
+        /* ---- One view per step ---- */
+        function drawScale(svg) {
+          var s = SCALES[S.scale.k];
+          $('eq').innerHTML = SCALE_EQ.name;
+          eqLine(svg, SCALE_EQ, C.sky, 'fnline');
+          var fit = 0;
+          SCALE_X.forEach(function (x) {
+            var y = yOf(SCALE_EQ, x);
+            if (Math.abs(y) <= 5 * s) {
+              fit += 1;
+              dot(svg, x, y, C.ink, 5, 'dot on');
+            }
+          });
+          var x = S.scale.x;
+          var y = yOf(SCALE_EQ, x);
+          dashed(svg, x, 0, x, y, C.brassDeep);
+          dashed(svg, x, y, 0, y, C.brassDeep);
+          handle(svg, x, y);
+          var used = Math.round((18 / (10 * s)) * 100);
+          $('metrics').innerHTML =
+            metric(
+              fit === 7 ? 'ok' : '',
+              'Points that fit',
+              fit + ' of 7',
+              'outputs from −8 to 10',
+            ) +
+            metric(
+              'left',
+              'Height used',
+              used > 100 ? 'too much' : used + '%',
+              '18 units of ' + 10 * s,
+            ) +
+            metric('right', 'Read P', pt(x, y), '3 × ' + brk(x) + ' − 2 = ' + num(y));
+          $('hintline').textContent =
+            s === 1
+              ? 'One unit a square: ' + (7 - fit) + ' points fall off the grid. Try a bigger scale.'
+              : s === 2
+                ? 'Two units a square: every point fits and the line fills the grid. A good choice.'
+                : 'Five units a square: it fits, but the line is squeezed and harder to read.';
+        }
+        function drawLines(svg) {
+          var p = S.lines.p;
+          var k = S.lines.kind;
+          var h = eqn(0, 1, p[1], Yi + ' = ' + num(p[1]));
+          var v = eqn(1, 0, p[0], X + ' = ' + num(p[0]));
+          if (k !== 'v') eqLine(svg, h, C.brassDeep, 'hline');
+          if (k !== 'h') eqLine(svg, v, C.sky, 'vline');
+          if (k !== 'v') dot(svg, 0, p[1], C.brassDeep, 6, 'dot on');
+          if (k !== 'h') dot(svg, p[0], 0, C.sky, 6, 'dot on');
+          handle(svg, p[0], p[1]);
+          if (k === 'h') {
+            $('eq').innerHTML = h.name;
+            $('metrics').innerHTML =
+              metric('right', 'Equation', h.name, 'a horizontal line') +
+              metric('', 'Every point', Yi + ' = ' + num(p[1]), X + ' can be anything') +
+              metric('', 'Crosses the ' + Yi + '-axis', pt(0, p[1]), 'where ' + X + ' = 0');
+          } else if (k === 'v') {
+            $('eq').innerHTML = v.name;
+            $('metrics').innerHTML =
+              metric('left', 'Equation', v.name, 'a vertical line') +
+              metric('', 'Every point', X + ' = ' + num(p[0]), Yi + ' can be anything') +
+              metric('', 'Crosses the ' + X + '-axis', pt(p[0], 0), 'where ' + Yi + ' = 0');
+          } else {
+            $('eq').innerHTML = v.name + ' and ' + h.name;
+            $('metrics').innerHTML =
+              metric('left', 'Vertical', v.name, 'same ' + X + ' all the way') +
+              metric('right', 'Horizontal', h.name, 'same ' + Yi + ' all the way') +
+              metric('ok', 'They meet at', pt(p[0], p[1]), X + ' first, then ' + Yi);
+          }
+          $('hintline').textContent = 'P is at ' + pt(p[0], p[1]) + '.';
+        }
+        function drawCross(svg) {
+          var c = CROSS[S.cross.i];
+          var e = c.e;
+          var a = S.cross.a;
+          var b = S.cross.b;
+          $('eq').innerHTML = e.name;
+          var la = e.b * a;
+          var lb = e.a * b;
+          var okA = same(la, e.c);
+          var okB = same(lb, e.c);
+          if (okA && okB) {
+            eqLine(svg, e, C.sky, 'fnline');
+            dot(svg, c.check[0], c.check[1], C.success, 7, 'dot on');
+          }
+          if (okA) dot(svg, 0, a, C.success, 8, 'dot on');
+          if (okB) dot(svg, b, 0, C.success, 8, 'dot on');
+          handle(svg, 0, a, 'A', S.cross.active !== 'A');
+          handle(svg, b, 0, 'B', S.cross.active !== 'B');
+          $('metrics').innerHTML =
+            metric(
+              okA ? 'ok' : 'left',
+              'A ' + pt(0, a),
+              num(la) + (okA ? ' = ' : ' ≠ ') + e.c,
+              side(e, 0, a),
+            ) +
+            metric(
+              okB ? 'ok' : 'right',
+              'B ' + pt(b, 0),
+              num(lb) + (okB ? ' = ' : ' ≠ ') + e.c,
+              side(e, b, 0),
+            ) +
+            (okA && okB
+              ? metric(
+                  'ok',
+                  'Check ' + pt(c.check[0], c.check[1]),
+                  '= ' + e.c,
+                  side(e, c.check[0], c.check[1]),
+                )
+              : '');
+          $('hintline').textContent =
+            okA && okB
+              ? 'Both intercepts fit, so the line is drawn. The third point checks it.'
+              : 'Up and down move A; left and right move B.';
+        }
+        function drawReal(svg) {
+          var R = REAL[S.real.i];
+          var x = S.real.x;
+          R.lines.forEach(function (l) {
+            eqLine(svg, l.e, l.colour, l.id);
+          });
+          var ys = R.lines.map(function (l) {
+            return yOf(l.e, x);
+          });
+          dashed(svg, x, 0, x, Math.max.apply(null, ys), C.muted);
+          R.lines.forEach(function (l, k) {
+            dashed(svg, x, ys[k], 0, ys[k], l.colour);
+            dot(svg, x, ys[k], l.colour, 7, 'dot on');
+          });
+          dot(svg, x, 0, C.ink, 9, 'axis');
+          if (S.real.i === 1) {
+            [
+              ['A', 5.5, 370, 10, 18, 'start', C.sky],
+              ['B', 4.5, 360, -10, 0, 'end', C.brassDeep],
+            ].forEach(function (l) {
+              sv(
+                svg,
+                'text',
+                Object.assign({}, LAB, {
+                  x: px(l[1]) + l[3],
+                  y: py(l[2]) + l[4],
+                  'text-anchor': l[5],
+                  fill: l[6],
+                  'font-size': 16,
+                  'font-family': 'Jost',
+                }),
+                l[0],
+              );
+            });
+          }
+          if (S.real.i === 0) {
+            $('eq').innerHTML = '<i>C</i> = 60<i>h</i> + 40';
+            $('metrics').innerHTML =
+              metric('left', 'Time', num(x) + ' hours', 'from 0: no negative time') +
+              metric(
+                'right',
+                'Cost',
+                num(ys[0]) + ' pounds',
+                '60 × ' + num(x) + ' + 40 = ' + num(ys[0]),
+              );
+          } else if (S.real.i === 1) {
+            $('eq').innerHTML = 'A: <i>C</i> = 60<i>h</i> + 40, B: <i>C</i> = 80<i>h</i>';
+            var cmp = same(ys[0], ys[1])
+              ? 'the same'
+              : ys[0] < ys[1]
+                ? 'A is cheaper'
+                : 'B is cheaper';
+            $('metrics').innerHTML =
+              metric('left', 'Plan A', num(ys[0]) + ' pounds', '60 × ' + num(x) + ' + 40') +
+              metric('right', 'Plan B', num(ys[1]) + ' pounds', '80 × ' + num(x)) +
+              metric(
+                same(ys[0], ys[1]) ? 'ok' : '',
+                'For ' + num(x) + ' hours',
+                cmp,
+                'the lines cross at (2, 160)',
+              );
+          } else {
+            $('eq').innerHTML = '50 miles = 80 km';
+            $('metrics').innerHTML =
+              metric('left', 'Miles', num(x), 'move along the bottom') +
+              metric('right', 'Kilometres', num(ys[0]), '1.6 × ' + num(x) + ' = ' + num(ys[0]));
+          }
+          $('hintline').textContent =
+            'Up from the input to the line, then across to read the value.';
+        }
+        function drawPractice(svg) {
+          var c = CH[S.pr.i];
+          $('eq').innerHTML = c.show ? c.show.name : 'Challenge ' + (S.pr.i + 1);
+          if (c.show) eqLine(svg, c.show, C.sky, 'fnline');
+          if (S.pr.done[S.pr.i]) dot(svg, c.target[0], c.target[1], C.success, 8, 'dot on');
+          var p = S.pr.p;
+          handle(svg, p[0], p[1]);
+          $('metrics').innerHTML = metric('', 'P is at', pt(p[0], p[1]), X + ' first, then ' + Yi);
+          $('hintline').textContent = '';
+        }
+        function draw() {
+          var svg = $('plot');
+          svg.textContent = '';
+          if (S.tab === 'scale') {
+            var s = SCALES[S.scale.k];
+            setGrid({ x0: -3, x1: 5, xs: 1, y0: -5 * s, y1: 5 * s, ys: s });
+          } else if (S.tab === 'real') setGrid(REAL[S.real.i].view);
+          else setGrid(STD);
+          grid(svg);
+          var two = S.tab === 'lines' || S.tab === 'cross' || S.tab === 'practice';
+          $('up').hidden = !two;
+          $('down').hidden = !two;
+          var cross = S.tab === 'cross';
+          $('left').setAttribute(
+            'aria-label',
+            cross ? 'Move B left' : two ? 'Move left' : 'Smaller',
+          );
+          $('right').setAttribute(
+            'aria-label',
+            cross ? 'Move B right' : two ? 'Move right' : 'Larger',
+          );
+          $('up').setAttribute('aria-label', cross ? 'Move A up' : 'Move up');
+          $('down').setAttribute('aria-label', cross ? 'Move A down' : 'Move down');
+          if (S.tab === 'scale') {
+            drawScale(svg);
+            $('pos').textContent = 'x = ' + num(S.scale.x);
+          } else if (S.tab === 'lines') {
+            drawLines(svg);
+            $('pos').textContent = 'P ' + pt(S.lines.p[0], S.lines.p[1]);
+          } else if (S.tab === 'cross') {
+            drawCross(svg);
+            $('pos').textContent = 'A ' + pt(0, S.cross.a) + ' B ' + pt(S.cross.b, 0);
+          } else if (S.tab === 'real') {
+            drawReal(svg);
+            $('pos').textContent = (S.real.i === 2 ? 'miles = ' : 'h = ') + num(S.real.x);
+          } else {
+            drawPractice(svg);
+            $('pos').textContent = 'P ' + pt(S.pr.p[0], S.pr.p[1]);
+          }
+        }
+
+        /* ---- Pickers ---- */
+        function chips(boxId, labels, current, onPick) {
+          var box = $(boxId);
+          box.textContent = '';
+          labels.forEach(function (label, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn' + (i === current ? ' chosen' : '');
+            b.setAttribute('aria-pressed', i === current ? 'true' : 'false');
+            b.innerHTML = label;
+            b.addEventListener('click', function () {
+              onPick(i);
+              feedback('', '');
+              renderPickers();
+              draw();
+            });
+            box.appendChild(b);
+          });
+        }
+        var KINDS = ['h', 'v', 'both'];
+        function renderPickers() {
+          chips('scalePick', ['1 a square', '2 a square', '5 a square'], S.scale.k, function (i) {
+            S.scale.k = i;
+            var r = scaleRange();
+            S.scale.x = clamp(S.scale.x, r[0], r[1]);
+          });
+          chips(
+            'linePick',
+            ['Horizontal', 'Vertical', 'Both'],
+            KINDS.indexOf(S.lines.kind),
+            function (i) {
+              S.lines.kind = KINDS[i];
+            },
+          );
+          chips(
+            'crossPick',
+            CROSS.map(function (c) {
+              return c.e.name;
+            }),
+            S.cross.i,
+            function (i) {
+              S.cross.i = i;
+              S.cross.a = 1;
+              S.cross.b = 1;
+            },
+          );
+          chips(
+            'realPick',
+            REAL.map(function (r) {
+              return r.label;
+            }),
+            S.real.i,
+            function (i) {
+              S.real.i = i;
+              S.real.x = clamp(S.real.x, 0, REAL[i].hi);
+              if (i === 2) S.real.x = 25;
+            },
+          );
+        }
+
+        /* ---- Practice ---- */
+        function doneCount() {
+          return S.pr.done.filter(Boolean).length;
+        }
+        function renderPractice() {
+          var c = CH[S.pr.i];
+          var pick = $('pick');
+          pick.textContent = '';
+          CH.forEach(function (_, n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn' + (n === S.pr.i ? ' chosen' : '');
+            b.setAttribute('aria-label', 'Challenge ' + (n + 1) + (S.pr.done[n] ? ', done' : ''));
+            b.setAttribute('aria-pressed', n === S.pr.i ? 'true' : 'false');
+            b.textContent = (S.pr.done[n] ? '✓ ' : '') + (n + 1);
+            b.addEventListener('click', function () {
+              openChallenge(n);
+            });
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done';
+          $('ptitle').textContent = 'Challenge ' + (S.pr.i + 1) + ': ' + c.title;
+          $('pprompt').innerHTML = c.prompt;
+        }
+        function openChallenge(n) {
+          S.pr.i = n;
+          S.pr.p = [0, 0];
+          feedback('', '');
+          renderPractice();
+          draw();
+        }
+        function check() {
+          var c = CH[S.pr.i];
+          var p = S.pr.p;
+          var t = c.target;
+          if (p[0] !== t[0] || p[1] !== t[1]) {
+            var msg =
+              p[0] === t[0]
+                ? 'Not yet. P has the right x-coordinate, but its y-coordinate is wrong.'
+                : p[1] === t[1]
+                  ? 'Not yet. P has the right y-coordinate, but its x-coordinate is wrong.'
+                  : 'Not yet. P is at ' + pt(p[0], p[1]) + '. Try the hint.';
+            return feedback(msg, 'bad');
+          }
+          feedback('Yes: ' + pt(t[0], t[1]) + ' is right.', 'good');
+          if (!S.pr.done[S.pr.i]) {
+            S.pr.done[S.pr.i] = true;
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
+              );
+            }
+            renderPractice();
+          }
+          draw();
+        }
+        $('check').addEventListener('click', check);
+        $('hint').addEventListener('click', function () {
+          feedback(CH[S.pr.i].hint, '');
+        });
+        $('next').addEventListener('click', function () {
+          openChallenge((S.pr.i + 1) % CH.length);
+        });
+
+        /* ---- Tabs, input and reset ---- */
+        function showTab(tab) {
+          S.tab = tab;
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-panel]').forEach(function (p) {
+            p.hidden = p.dataset.panel !== tab;
+          });
+          feedback('', '');
+          if (tab === 'practice') renderPractice();
+          draw();
+        }
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            showTab(t.dataset.tab);
+          });
+        });
+        [
+          ['left', -1, 0],
+          ['right', 1, 0],
+          ['up', 0, 1],
+          ['down', 0, -1],
+        ].forEach(function (b) {
+          $(b[0]).addEventListener('click', function () {
+            nudge(b[1], b[2]);
+          });
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.pr.done;
+          var tab = S.tab;
+          S = fresh();
+          S.pr.done = done;
+          renderPickers();
+          showTab(tab);
+        });
+
+        var plot = $('plot');
+        var dragging = false;
+        function toGrid(e) {
+          var r = plot.getBoundingClientRect();
+          var vx = ((e.clientX - r.left) / r.width) * VW;
+          var vy = ((e.clientY - r.top) / r.height) * VH;
+          return [G.x0 + ((vx - G.l) / G.u) * G.xs, G.y1 - ((vy - G.t) / G.u) * G.ys];
+        }
+        plot.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          if (plot.setPointerCapture) plot.setPointerCapture(e.pointerId);
+          var q = toGrid(e);
+          if (S.tab === 'cross') {
+            /* pick the handle nearer to the finger */
+            var dA = Math.hypot(q[0], q[1] - S.cross.a);
+            var dB = Math.hypot(q[0] - S.cross.b, q[1]);
+            S.cross.active = dA <= dB ? 'A' : 'B';
+          }
+          moveTo(q[0], q[1]);
+        });
+        plot.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          var q = toGrid(e);
+          moveTo(q[0], q[1]);
+        });
+        ['pointerup', 'pointercancel'].forEach(function (n) {
+          plot.addEventListener(n, function () {
+            dragging = false;
+          });
+        });
+        plot.addEventListener('keydown', function (e) {
+          var k = e.key;
+          if (k === 'ArrowRight') nudge(1, 0);
+          else if (k === 'ArrowLeft') nudge(-1, 0);
+          else if (k === 'ArrowUp') nudge(0, 1);
+          else if (k === 'ArrowDown') nudge(0, -1);
+          else return;
+          e.preventDefault();
+        });
+
+        renderPickers();
+        showTab('scale');
+      })();
+    </script>
+  </body>
+</html>
