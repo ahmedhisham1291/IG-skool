@@ -254,22 +254,15 @@ Follow [`store/app-store-checklist.md`](store/app-store-checklist.md) in App Sto
 
 ## Legal pages (W22)
 
-`/privacy` and `/terms` on the web panel are public drafts. A lawyer must review them before launch, including what Egypt's Personal Data Protection Law (Law No. 151 of 2020) and its executive regulations (2025) require; the questions are listed in [`RELEASE.md`](RELEASE.md), step 1. The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`. Fill in every placeholder (they show highlighted on the pages; the tests fail on a placeholder not in this list):
+`/privacy` and `/terms` on the web panel are the texts the app launches with: the owner decided that no lawyer reviews them now (W55, [ADR 0059](adr/0059-legal-pages-in-force-without-review.md)). The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`; the publisher is vehiclecoders, Giza, Egypt, info@vehiclecoders.com. Make sure that inbox is read: it receives privacy and deletion requests. The `review(...)` notes in those files are internal and never shown; the open legal questions are listed in [`RELEASE.md`](RELEASE.md), step 1.
+
+One placeholder is still on the page, marked, because nobody has given its value (the tests fail on a placeholder not in this list):
 
 | Placeholder | What to put |
 | --- | --- |
-| `[Company name]` | The legal name of the company that publishes the app |
-| `[Company address]` | Its registered address |
-| `[Contact email]` | An address that is read, for privacy and deletion requests |
-| `[Country of law]` | The country whose law governs the terms |
-| `[Effective date]` | The date the documents take effect |
-| `[Hosting provider]` | The web panel's host (for example Vercel) |
-| `[Data locations]` | The countries or regions where Supabase and the other providers keep the data |
-| `[Deletion period]` | How soon a deleted account leaves the live database (deletion in the app is immediate; say so, or the period the lawyer prefers) |
-| `[Backup retention]` | How long Supabase backups keep deleted data (depends on the plan) |
-| `[Audit retention]` | How long `audit_log` rows are kept |
+| `[Country of law]` | The country whose law governs the terms (`terms.ts`, "Law and disputes") |
 
-Then remove the `review(...)` notes and the draft notice, and change each document's `version`. The phone app links to the pages only when `EXPO_PUBLIC_WEB_URL` is set.
+Fill it in and change both documents' `version` to the date of the change. Other values the pages state come from the code: deletion in the app is immediate, and audit records are kept two years (`retention.audit_log_days`, 730 by default); if you change that setting, change the privacy policy with it. The phone app links to the pages only when `EXPO_PUBLIC_WEB_URL` is set.
 
 ## Accessibility check on a real phone (W25)
 

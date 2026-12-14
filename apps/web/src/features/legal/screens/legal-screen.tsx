@@ -4,11 +4,15 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { BrandMark } from '@/ui/brand-mark';
-import { Notice } from '@/ui/notice';
-import { splitPlaceholders, type LegalBlock, type LegalDocument } from '../model/document';
+import {
+  publicBlocks,
+  splitPlaceholders,
+  type LegalBlock,
+  type LegalDocument,
+} from '../model/document';
 
-// A public legal page: no sign-in, readable on a phone, the draft notice first, then the
-// document with a short table of contents. Placeholders the owner must fill in are marked.
+// A public legal page: no sign-in, readable on a phone, the document with a short table of
+// contents. The internal review notes are never shown. A placeholder still to fill in is marked.
 
 const LINKS = [
   { slug: 'privacy', href: '/privacy', label: strings.legal.privacy },
@@ -39,16 +43,6 @@ function Block({ block }: { block: LegalBlock }) {
       </ul>
     );
   }
-  if (block.kind === 'review') {
-    return (
-      <aside className="flex flex-col gap-1 border-l border-brass pl-4 text-text-muted">
-        <span className="text-ink type-label">{strings.legal.reviewLabel}</span>
-        <span>
-          <Text text={block.text} />
-        </span>
-      </aside>
-    );
-  }
   return (
     <p>
       <Text text={block.text} />
@@ -66,9 +60,6 @@ function LegalScreen({ document: doc }: { document: LegalDocument }) {
         </div>
       </header>
       <main id="main" className="mx-auto flex max-w-[720px] flex-col gap-8 px-6 py-12">
-        <Notice>
-          <strong className="font-medium">{t.draftTitle}.</strong> {t.draftBody}
-        </Notice>
         <div className="flex flex-col gap-2">
           <h1 className="text-ink type-title">{doc.title}</h1>
           <p className="text-text-muted type-body-lg">
@@ -103,7 +94,7 @@ function LegalScreen({ document: doc }: { document: LegalDocument }) {
             <h2 id={`${section.id}-heading`} className="text-ink type-heading">
               {section.heading}
             </h2>
-            {section.blocks.map((block, i) => (
+            {publicBlocks(section).map((block, i) => (
               <Block key={i} block={block} />
             ))}
           </section>
