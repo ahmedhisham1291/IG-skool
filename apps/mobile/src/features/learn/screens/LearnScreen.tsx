@@ -19,6 +19,7 @@ import {
 import { ContinueCard } from '../components/ContinueCard';
 import { SectionRow } from '../components/OutlineRows';
 import { useOutline } from '../hooks/useLearn';
+import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import type { Outline } from '../model/outline';
 import { learnRoutes } from '../model/routes';
@@ -108,6 +109,7 @@ export function LearnView({ title, state, onRetry, ...open }: LearnViewProps) {
 
 export function LearnScreen() {
   const router = useRouter();
+  useRefreshOnFocus();
   const name = useCurrentName();
   const outline = useOutline();
   return (

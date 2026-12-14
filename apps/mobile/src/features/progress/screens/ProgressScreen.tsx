@@ -6,6 +6,7 @@ import { ChartLine, ListChecks } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { learnRoutes, useOutline, type Outline, type OutlineSection } from '@/features/learn';
 import { formatPercent } from '@/lib/format';
+import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import {
@@ -164,6 +165,7 @@ export function ProgressView(props: ProgressViewProps) {
 
 export function ProgressScreen() {
   const router = useRouter();
+  useRefreshOnFocus();
   const outline = useOutline();
   const history = useAttemptHistory();
   const rows = history.data ? history.data.pages.flat() : undefined;

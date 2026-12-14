@@ -24,3 +24,14 @@ export const useSessionStore = create<SessionState>((set) => ({
 export function useCurrentUserId(): string | null {
   return useSessionStore((s) => s.session?.userId ?? null);
 }
+
+/**
+ * Runs `reset` whenever the signed-in user changes: at sign-out, and when another person signs in
+ * on the same phone. Memory that belongs to one person (a store outside the query cache, which
+ * the auth feature clears) registers here so the next person never sees it.
+ */
+export function onUserChange(reset: () => void): () => void {
+  return useSessionStore.subscribe((state, before) => {
+    if ((state.session?.userId ?? null) !== (before.session?.userId ?? null)) reset();
+  });
+}

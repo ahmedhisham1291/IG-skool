@@ -12,6 +12,16 @@ import { needsRefresh, refreshDelayMs } from '../model/playback';
 /** Answers a retry cannot change: no access, no ready video, Mux not set up. */
 const FINAL = new Set(['forbidden', 'conflict', 'not_configured', 'not_found', 'weak_session']);
 
+/**
+ * True when the token query failed so that the video cannot play: no token yet, or the server
+ * refused for good. A renewal that failed for a passing reason keeps the video on screen: the
+ * token in hand still works for TOKEN_REFRESH_MARGIN_MS, and the timer asks again (adr 0055).
+ */
+export function playbackBlocked(query: { data: unknown; error: unknown }): boolean {
+  if (!query.error) return false;
+  return query.data === undefined || (isAppError(query.error) && FINAL.has(query.error.code));
+}
+
 export function usePlayback(lessonId: string, enabled: boolean) {
   const kidId = useCurrentUserId() ?? '';
   const query = useQuery({
