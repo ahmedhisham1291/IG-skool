@@ -3,6 +3,7 @@
 import 'server-only';
 import { z } from 'zod';
 
+import { readAllRows } from '@/lib/data/all-rows';
 import { fromDbError } from '@/lib/results';
 import type { AdminClassDetail, ClassListItem, Member, Option } from '../model/types';
 import { staffClient } from '@/lib/data/staff-client';
@@ -10,10 +11,16 @@ import { ADMIN_ROLES } from './roles';
 
 export async function listClassesForAdmin(): Promise<ClassListItem[]> {
   const { supabase } = await staffClient(ADMIN_ROLES);
-  const { data, error } = await supabase
-    .from('classes')
-    .select('id, name, subjects(title), profiles(display_name), class_members(count)')
-    .order('name');
+  const { data, error } = await readAllRows('classes.admin_list', (from, to) =>
+    supabase
+      .from('classes')
+      .select('id, name, subjects(title), profiles(display_name), class_members(count)', {
+        count: 'exact',
+      })
+      .order('name')
+      .order('id')
+      .range(from, to),
+  );
   if (error) throw fromDbError('classes.admin_list', error);
   return data.map((row) => ({
     id: row.id,
@@ -63,13 +70,24 @@ export async function getClassForAdmin(id: string): Promise<AdminClassDetail | n
 export async function getClassFormOptions(): Promise<{ subjects: Option[]; teachers: Option[] }> {
   const { supabase } = await staffClient(ADMIN_ROLES);
   const [subjects, teachers] = await Promise.all([
-    supabase.from('subjects').select('id, title').order('position'),
-    supabase
-      .from('profiles')
-      .select('id, display_name')
-      .eq('role', 'teacher')
-      .is('deactivated_at', null)
-      .order('display_name'),
+    readAllRows('classes.subjects', (from, to) =>
+      supabase
+        .from('subjects')
+        .select('id, title', { count: 'exact' })
+        .order('position')
+        .order('id')
+        .range(from, to),
+    ),
+    readAllRows('classes.teachers', (from, to) =>
+      supabase
+        .from('profiles')
+        .select('id, display_name', { count: 'exact' })
+        .eq('role', 'teacher')
+        .is('deactivated_at', null)
+        .order('display_name')
+        .order('id')
+        .range(from, to),
+    ),
   ]);
   if (subjects.error) throw fromDbError('classes.subjects', subjects.error);
   if (teachers.error) throw fromDbError('classes.teachers', teachers.error);

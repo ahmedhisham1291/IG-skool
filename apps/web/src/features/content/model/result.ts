@@ -23,7 +23,9 @@ export interface DbErrorLike {
 const BY_CODE: Record<string, ContentFailure> = {
   '23505': 'slug_taken',
   '23514': 'bad_request',
-  '23503': 'not_found',
+  // A row others depend on: a lesson, section or subject that kids have attempts in
+  // (attempts.assessment_id is on delete restrict). Deleting it is refused; drafting is not.
+  '23503': 'conflict',
   '22P02': 'bad_request',
   '22023': 'bad_request',
   PT409: 'conflict',
@@ -38,5 +40,6 @@ export function failureFrom(error: DbErrorLike): ContentFailure {
 }
 
 export function failureMessage(failure: ContentFailure): string {
-  return failure === 'slug_taken' ? strings.content.failures.slug_taken : strings.errors[failure];
+  if (failure === 'slug_taken' || failure === 'conflict') return strings.content.failures[failure];
+  return strings.errors[failure];
 }

@@ -4,6 +4,7 @@ import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { Select } from '@/ui/controls';
 import { Field, Input } from '@/ui/field';
+import { DeviceTimeZoneInput } from '@/ui/local-time';
 import {
   AUDIT_AREA_IDS,
   AUDIT_PATH,
@@ -32,6 +33,7 @@ function AuditFiltersBar({
       >
         {filters.actor ? <input type="hidden" name="actor" value={filters.actor} /> : null}
         {filters.entity ? <input type="hidden" name="entity" value={filters.entity} /> : null}
+        <DeviceTimeZoneInput name="tz" fallback={filters.tz} />
         <Field label={t.area}>
           {(control) => (
             <Select {...control} name="area" defaultValue={filters.area ?? ''}>

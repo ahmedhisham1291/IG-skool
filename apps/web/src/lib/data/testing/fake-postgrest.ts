@@ -66,7 +66,8 @@ function builder(server: FakeServer, target: string, source: Source, counted: bo
     },
     eq: (column: string, value: unknown) => (filters.push((r) => r[column] === value), chain),
     is: (column: string, value: unknown) => (filters.push((r) => r[column] === value), chain),
-    not: (column: string, _op: 'is', _value: null) => (
+    /** Only `.not(column, 'is', null)`. */
+    not: (column: string) => (
       filters.push((r) => r[column] !== null && r[column] !== undefined),
       chain
     ),

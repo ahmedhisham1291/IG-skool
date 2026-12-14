@@ -377,6 +377,8 @@ export const strings = {
     },
     failures: {
       slug_taken: 'Another subject uses this web address. Choose another one.',
+      conflict:
+        'This could not be done. If kids have worked on it, it cannot be deleted: set it to draft instead to hide it from them. Otherwise it may have changed while you were working: refresh and try again.',
     },
     editor: {
       eyebrow: 'Lesson',

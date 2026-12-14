@@ -26,4 +26,17 @@ function LocalTime({
   return <time dateTime={iso}>{format ? format(text) : text}</time>;
 }
 
-export { LocalTime };
+/**
+ * A hidden form field with the device's time zone (`Africa/Cairo`), so the server can read typed
+ * days as the user's own days. Before the page runs in the browser it holds `fallback`.
+ */
+function DeviceTimeZoneInput({ name, fallback }: { name: string; fallback: string }) {
+  const zone = useSyncExternalStore(
+    noopSubscribe,
+    () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+    () => fallback,
+  );
+  return <input type="hidden" name={name} value={zone} />;
+}
+
+export { DeviceTimeZoneInput, LocalTime };
