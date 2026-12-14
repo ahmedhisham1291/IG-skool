@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(14);
+  expect(LAB_SLUGS).toHaveLength(15);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -672,6 +672,60 @@ test('dividing by decimals lab: jumps, scale, size, facts and practice', async (
   await page.fill('#ans', '50');
   await page.click('#check');
   await expect(page.locator('#feedback')).toHaveText('Correct: 3.5 ÷ 0.07 = 350 ÷ 7 = 50.');
+  await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('data collection lab: types, tally, boxes, classes and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-6-1-data-collection');
+  const chips = page.locator('#type-chips');
+  await chips.getByRole('button', { name: 'Discrete' }).click();
+  await expect(page.locator('#typesMsg')).toContainText('Not discrete');
+  await chips.getByRole('button', { name: 'Categorical' }).click();
+  await expect(page.locator('#typesMsg')).toContainText('Correct: favourite fruit is categorical');
+  await expect(page.locator('#m-1 .v')).toHaveText('1 of 8');
+
+  await page.getByRole('tab', { name: /Tally/ }).click();
+  await page.getByRole('button', { name: 'Tally a mark for Walk' }).click();
+  await expect(page.locator('#tallyNote')).toHaveText('Pupil 1 said bus, not walk.');
+  await page.getByRole('button', { name: 'Tally a mark for Bus' }).click();
+  await expect(page.locator('#m-1 .v')).toHaveText('1 of 20');
+  await page.click('#tally-rest');
+  await expect(page.locator('#tallyNote')).toContainText('6 + 8 + 4 + 2 = 20');
+
+  await page.getByRole('tab', { name: /Boxes/ }).click();
+  await expect(page.locator('#m-4 .v')).toHaveText('2 boxes');
+  await page
+    .locator('#style-chips')
+    .getByRole('button', { name: /less than 2/ })
+    .click();
+  await expect(page.locator('#m-2 .v')).toHaveText('0');
+  await expect(page.locator('#m-4 .v')).toHaveText('1 box');
+  await page.locator('[data-drag="t"]').focus();
+  for (let i = 0; i < 10; i += 1) await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#m-4 .v')).toHaveText('0 boxes');
+  await page.click('#last-box');
+  await expect(page.locator('#boxesNote')).toContainText('Every answer fits exactly one box.');
+
+  await page.getByRole('tab', { name: /Classes/ }).click();
+  await expect(page.locator('#classesNote')).toHaveText(
+    '150.0 cm goes in 150 ≤ h < 160, which holds 9 heights.',
+  );
+  await page.locator('#width-chips').getByRole('button', { name: '5 cm' }).click();
+  await expect(page.locator('#m-2 .v')).toHaveText('8');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.getByRole('button', { name: 'Challenge 6' }).click();
+  for (const [answer, reply] of [
+    ['8', 'Did you leave out 150.0 cm? The sign ≤ puts it in this class.'],
+    ['x', 'Type a whole number, for example 7.'],
+    ['9', 'Correct: 9 heights are at least 150 cm and less than 160 cm.'],
+  ] as const) {
+    await page.fill('#answerInput', answer);
+    await page.click('#check');
+    await expect(page.locator('#feedback')).toHaveText(reply);
+  }
   await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
