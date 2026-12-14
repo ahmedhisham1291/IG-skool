@@ -18,6 +18,9 @@ values (tests.uid('lesson1'), tests.uid('editor'), 'file', tests.uid('lesson1') 
 update public.questions set image_path = '30000000-0000-4000-8000-000000001991.png' where id = tests.uid('question1');
 update public.lesson_videos set text_tracks = '[{"storage_path": "c/used.vtt"}]' where lesson_id = tests.uid('lesson1');
 update public.lessons set notes_md = 'See ![](lesson-image:pic.png).' where id = tests.uid('lesson1');
+-- A lesson whose id has letters, to see that an upper-case id in a path is not that lesson's.
+insert into public.lessons (id, section_id, title, status, notes_md)
+values ('30000000-0000-4000-8000-0000000019ab', tests.uid('section'), 'Lettered id', 'draft', 'lesson-image:pic.png');
 
 select is(
   array[
@@ -46,14 +49,17 @@ select is(
     public.storage_path_in_use('lesson-images', tests.uid('lesson1') || '/other.png'),
     public.storage_path_in_use('lesson-images', tests.uid('lesson2') || '/pic.png'),
     public.storage_path_in_use('lesson-images', 'not-a-uuid/pic.png'),
-    public.storage_path_in_use('lesson-images', upper(tests.uid('lesson1')::text) || '/pic.png'),
-    public.storage_path_in_use('lesson-images', 'zzzzzzzz-zzzz-zzzz-zzzz-zzzzzzzzzzzz/pic.png')
-  ], array[true, false, false, false, false, false],
+    public.storage_path_in_use('lesson-images', '30000000-0000-4000-8000-0000000019ab/pic.png'),
+    public.storage_path_in_use('lesson-images', '30000000-0000-4000-8000-0000000019AB/pic.png'),
+    public.storage_path_in_use('lesson-images', 'zzzzzzzz-zzzz-zzzz-zzzz-zzzzzzzzzzzz/pic.png'),
+    public.storage_path_in_use('lesson-images', '')
+  ], array[true, false, false, false, true, false, false, false],
   'lesson pictures: used, unused, another lesson, and malformed ids answer false without an error'
 );
 select is(public.storage_path_in_use('unknown-bucket', 'x'), true, 'an unknown bucket is kept');
 
--- Each check reads a handful of rows, not the table. enable_seqscan is off because this world is
+-- Each check reads a handful of rows, not the table (a path not in use, so that no early match
+-- ends a scan). enable_seqscan is off because this world is
 -- small: without a usable index the scan stays sequential and reads every row.
 insert into public.lessons (section_id, title, status, position)
 select tests.uid('section'), 'Draft ' || g, 'draft', 100 + g from generate_series(1, 2000) g;
@@ -69,7 +75,7 @@ create function pg_temp.reads(p_table regclass) returns bigint language sql as $
 $$;
 create temp table reads (label text primary key, n bigint);
 insert into reads values ('lessons before', pg_temp.reads('public.lessons'));
-select public.storage_path_in_use('lesson-images', tests.uid('lesson1') || '/pic.png');
+select public.storage_path_in_use('lesson-images', tests.uid('lesson1') || '/other.png');
 insert into reads values ('lessons after', pg_temp.reads('public.lessons'));
 insert into reads values ('questions before', pg_temp.reads('public.questions'));
 select public.storage_path_in_use('question-images', '30000000-0000-4000-8000-000000001992.png');
