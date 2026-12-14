@@ -373,17 +373,24 @@ caption band.
 | 11 | Captions at most 20 characters a second and in order (the renderer writes them; keep sentences short) | content check on `captions.vtt` |
 
 **Corners (rule 10).** The app draws the viewer's username as small, faint grey text that moves
-between the four corners of the picture every 10 seconds. Keep labels, answers and fine print out
-of a 560 × 180 px box in each corner of the 1920 × 1080 frame. In `scenes.js` canvas coordinates
-that is: no small essential content at `x < 520` or `x > 1400` when `y < 200` or `y > 1000`.
-Large shapes and decoration may pass through. Derivation, from the mobile code on `main`
-(`apps/mobile/src/features/learn/model/playback.ts`, `watermark.ts`): the name sits 8 pt from the
-picture's edge (`WATERMARK_INSET`), in the 13 pt label style on an 18 pt line, growing up to 1.5
-times with the phone's text size, and up to 30 characters long. On a phone held upright the picture
-is about 390 pt wide, so 1 pt is about 4.9 video px: 8 pt is about 40 px, a 27 pt line about
-133 px (180 px with the inset), and a 12-character name about 90 pt or 440 px (560 px with inset
-and margin). Longer names reach further. W62 (corner-only watermark) was not merged when this was
-written: confirm these numbers after W62.
+between the four corners of the picture every 10 seconds. The bottom corners sit above the caption
+band and the player's controls, so they are higher than the frame's corner. Keep labels, answers
+and fine print out of these zones of the 1920 × 1080 frame:
+
+| Zone | Frame pixels | `scenes.js` canvas coordinates |
+| --- | --- | --- |
+| Top corners | `x < 560` or `x > 1360`, and `y < 180` | `x < 520` or `x > 1400`, and `y < 200` |
+| Bottom corners | `x < 560` or `x > 1360`, and `y` from 700 to the caption band (972) | `x < 520` or `x > 1400`, and `y > 780` |
+
+Large shapes and decoration may pass through. Derivation, from W62 (branch
+`w62-watermark-subtle`, docs/adr/0065; not merged when this was written, so confirm after it
+merges): Inter 11 pt on a 14 pt line, growing up to 1.3 times with the phone's text size; 12 pt in
+from the picture's edge; the bottom corners a further `max(10% of the picture height, 44 pt)` up,
+clear of the caption band and the controls bar. On a phone held upright the picture is about 390 pt
+wide, so 1 pt is about 4.9 video px: the top name ends about 150 px down, the bottom name sits
+between about 715 and 805 px, and a 12-character name with its inset is about 520 px wide. Held
+across (picture about 690 pt wide) the bottom name sits lower, about 875 to 925 px. Names can be
+up to 30 characters, so longer names reach further in.
 
 ### Palette and type
 
@@ -598,5 +605,6 @@ Done
 9. **Labs** keep progress on the phone only and do not count towards completion. Should they?
 10. **Voice licence.** Which ElevenLabs plan covers commercial use of the recordings is still for you
     to confirm.
-11. **Watermark corners.** The corner sizes in section 9 come from the current mobile code; confirm
-    them once W62 (corner-only watermark) is merged.
+11. **Watermark corners.** The corner zones in section 9 come from the W62 branch (corner-only,
+    faint grey name), which was not merged when this brief was written; they need a check once it
+    is.
