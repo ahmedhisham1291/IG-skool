@@ -3,8 +3,9 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-import { answerChecksSchema, checkPackKeys } from './key-check.ts';
-import { parseLessonPack } from './pack.ts';
+import { answerChecksSchema, checkPackKeys, checkQuestionKeys } from './key-check.ts';
+import { type LessonPack, parseLessonPack } from './pack.ts';
+import { checkUnitTestRefs, parseUnitTest } from './unit-test.ts';
 
 const CONTENT = new URL('../../../../content/', import.meta.url);
 
@@ -34,5 +35,31 @@ describe('answer keys in content/', () => {
       ? answerChecksSchema.parse(JSON.parse(readFileSync(checksFile, 'utf8')))
       : {};
     expect(checkPackKeys(parsed.pack, checks)).toEqual([]);
+  });
+});
+
+// Every unit test under content/ (W66c): the schema, its lesson questions against the unit's
+// packs (spares only, unless "reuse"), and its own keys with `unit-test-checks.json`.
+const units = [...new Set(folders.map(([, url]) => new URL('../', url).href))]
+  .map((href) => new URL(href))
+  .filter((url) => existsSync(new URL('unit-test.json', url)))
+  .map((url) => [url.pathname.slice(CONTENT.pathname.length), url] as const);
+
+describe('unit tests in content/', () => {
+  it.each(units)('%s passes the schema, the reference check and the key check', (_, unit) => {
+    const parsed = parseUnitTest(readFileSync(new URL('unit-test.json', unit), 'utf8'));
+    if (!parsed.ok) throw new Error(parsed.issues.join('; '));
+    const packs = new Map<string, LessonPack>();
+    for (const [where, folder] of folders) {
+      if (!folder.href.startsWith(unit.href)) continue;
+      const pack = parseLessonPack(readFileSync(new URL('pack.json', folder), 'utf8'));
+      if (pack.ok) packs.set(where.split('/').at(-2) ?? '', pack.pack);
+    }
+    expect(checkUnitTestRefs(parsed.test, packs)).toEqual([]);
+    const checksFile = new URL('unit-test-checks.json', unit);
+    const checks = existsSync(checksFile)
+      ? answerChecksSchema.parse(JSON.parse(readFileSync(checksFile, 'utf8')))
+      : {};
+    expect(checkQuestionKeys(parsed.test.questions ?? [], checks)).toEqual([]);
   });
 });

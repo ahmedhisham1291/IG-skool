@@ -217,6 +217,12 @@ export function assessmentProblems(pack) {
   return problems;
 }
 
+/** The texts of a unit-test.json (W66c): its title and its own questions. */
+export function unitTestTexts(test) {
+  const { md } = packTexts({ questions: test.questions ?? [] });
+  return { plain: [['title', test.title]], md };
+}
+
 /** Most characters a second a caption may ask a student to read. */
 export const MAX_CAPTION_CPS = 20;
 
@@ -278,11 +284,16 @@ function main() {
     for (const p of captionProblems(readFileSync(file, 'utf8')))
       failures.push(`${relative(ROOT, file)}: ${p}`);
   }
-  for (const file of contentFiles(join(ROOT, 'content'), 'pack.json')) {
+  const files = [
+    ...contentFiles(join(ROOT, 'content'), 'pack.json').map((f) => [f, packTexts]),
+    ...contentFiles(join(ROOT, 'content'), 'unit-test.json').map((f) => [f, unitTestTexts]),
+  ];
+  for (const [file, textsOf] of files) {
     const where = relative(ROOT, file);
-    const pack = JSON.parse(readFileSync(file, 'utf8'));
-    for (const p of assessmentProblems(pack)) failures.push(`${where}: ${p}`);
-    const { plain, md } = packTexts(pack);
+    const parsed = JSON.parse(readFileSync(file, 'utf8'));
+    if (textsOf === packTexts)
+      for (const p of assessmentProblems(parsed)) failures.push(`${where}: ${p}`);
+    const { plain, md } = textsOf(parsed);
     for (const [field, text] of plain) {
       texts += 1;
       for (const p of plainProblems(text ?? '')) failures.push(`${where} ${field}: ${p}`);

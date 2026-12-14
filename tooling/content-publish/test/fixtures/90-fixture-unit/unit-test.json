@@ -1,0 +1,40 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Fixture unit: end-of-unit test",
+  "time_limit_s": 1200,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "own1",
+      "type": "numeric",
+      "stem_md": "Work out $12 \\div 4$.",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "$12 \\div 4 = 3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["fixture"]
+    }
+  ],
+  "items": [
+    {
+      "lesson": "1-1-alpha",
+      "ref": "q4"
+    },
+    {
+      "lesson": "1-2-beta",
+      "ref": "q5"
+    },
+    {
+      "lesson": "1-1-alpha",
+      "ref": "q3",
+      "reuse": true
+    },
+    {
+      "ref": "own1",
+      "marks": 3
+    }
+  ]
+}

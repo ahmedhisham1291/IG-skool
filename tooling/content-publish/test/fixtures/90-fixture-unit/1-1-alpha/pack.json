@@ -1,0 +1,90 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Fixture alpha",
+    "summary": "A lesson used by tests only.",
+    "notes_md": "Notes for a test lesson."
+  },
+  "questions": [
+    {
+      "ref": "q1",
+      "type": "numeric",
+      "stem_md": "Work out $3 \\times 3$.",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "$3 \\times 3 = 9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["fixture"]
+    },
+    {
+      "ref": "q2",
+      "type": "numeric",
+      "stem_md": "Work out $4 \\times 4$.",
+      "answer_key": {
+        "value": 16
+      },
+      "solution_md": "$4 \\times 4 = 16$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["fixture"]
+    },
+    {
+      "ref": "q3",
+      "type": "numeric",
+      "stem_md": "Work out $5 \\times 5$.",
+      "answer_key": {
+        "value": 25
+      },
+      "solution_md": "$5 \\times 5 = 25$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["fixture"]
+    },
+    {
+      "ref": "q4",
+      "type": "numeric",
+      "stem_md": "Work out $6 \\times 6$.",
+      "answer_key": {
+        "value": 36
+      },
+      "solution_md": "$6 \\times 6 = 36$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["fixture"]
+    },
+    {
+      "ref": "q5",
+      "type": "numeric",
+      "stem_md": "Work out $7 \\times 7$.",
+      "answer_key": {
+        "value": 49
+      },
+      "solution_md": "$7 \\times 7 = 49$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["fixture"]
+    }
+  ],
+  "quiz": {
+    "title": "Fixture alpha: practice",
+    "questions": [
+      {
+        "ref": "q1"
+      },
+      {
+        "ref": "q2"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Fixture alpha: exam",
+    "questions": [
+      {
+        "ref": "q3"
+      }
+    ]
+  }
+}

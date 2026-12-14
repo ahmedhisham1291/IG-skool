@@ -9,6 +9,7 @@ import {
   packTexts,
   plainProblems,
   textStyle,
+  unitTestTexts,
 } from './check.mjs';
 
 test('good Markdown with maths has no problem', () => {
@@ -103,4 +104,16 @@ test('a lesson exam totals 30 marks and the quiz and the exam hold at least 10 q
   assert.ok(
     assessmentProblems({ questions, quiz: { questions: [] } }).some((p) => /exam has 0/.test(p)),
   );
+});
+
+test('a unit test gives its title and its own questions to the check (W66c)', () => {
+  const { plain, md } = unitTestTexts({
+    title: 'Unit test',
+    questions: [{ ref: 'own1', stem_md: 'Work out $2 + 2$.', solution_md: '$4$' }],
+  });
+  assert.deepEqual(plain, [['title', 'Unit test']]);
+  assert.deepEqual(md, [
+    ['own1.stem_md', 'Work out $2 + 2$.'],
+    ['own1.solution_md', '$4$'],
+  ]);
 });

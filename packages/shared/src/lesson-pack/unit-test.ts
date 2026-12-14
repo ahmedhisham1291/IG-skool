@@ -1,0 +1,152 @@
+// An end-of-unit test (W66c, docs/adr/0067): `content/year-<n>/<unit>/unit-test.json`, one exam
+// of the unit's section. Its items are questions of the unit's lesson packs, named by lesson
+// folder and ref, or its own questions written like a pack's. A lesson question in the lesson's
+// quiz or exam is refused unless the item says `"reuse": true`: the kid has seen it (the quiz shows
+// its solution), so by default only the spare questions of a pack are used.
+import { z } from 'zod';
+import type { LessonPack } from './pack.ts';
+import {
+  ASSESSMENT_QUESTIONS_MAX,
+  formatPath,
+  LESSON_PACK_MAX_BYTES,
+  MAX_ATTEMPTS_MAX,
+  packQuestionsSchema,
+  refSchema,
+  TIME_LIMIT_MAX_S,
+  TIME_LIMIT_MIN_S,
+} from './pack.ts';
+
+export const UNIT_TEST_FILE = 'unit-test.json';
+export const UNIT_TEST_FORMAT = 'ig-skool/unit-test';
+export const UNIT_TEST_VERSION = 1;
+
+const folder = z
+  .string()
+  .max(80)
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, { message: 'A lesson folder of this unit' });
+const marks = z.number().int().min(1).max(100).optional();
+
+/** A question of a lesson pack of the unit, by its folder and ref. */
+export const unitTestLessonItemSchema = z.strictObject({
+  lesson: folder,
+  ref: refSchema,
+  marks,
+  /** Allows a question that is in the lesson's quiz or exam. */
+  reuse: z.literal(true).optional(),
+});
+/** A question of the unit test's own `questions`, by ref. */
+export const unitTestOwnItemSchema = z.strictObject({ ref: refSchema, marks });
+
+export const unitTestSchema = z
+  .strictObject({
+    format: z.literal(UNIT_TEST_FORMAT),
+    version: z.literal(UNIT_TEST_VERSION),
+    title: z.string().trim().min(1).max(160),
+    /** Left out: the admin's exam default from the settings (30 minutes until changed). */
+    time_limit_s: z.number().int().min(TIME_LIMIT_MIN_S).max(TIME_LIMIT_MAX_S).optional(),
+    /** Left out: the admin's exam default from the settings (2 until changed). */
+    max_attempts: z.number().int().min(1).max(MAX_ATTEMPTS_MAX).optional(),
+    questions: packQuestionsSchema.optional(),
+    items: z
+      .array(z.union([unitTestLessonItemSchema, unitTestOwnItemSchema]))
+      .min(1)
+      .max(ASSESSMENT_QUESTIONS_MAX),
+  })
+  .superRefine((test, ctx) => {
+    const own = new Set<string>();
+    test.questions?.forEach((q, index) => {
+      if (own.has(q.ref))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['questions', index, 'ref'],
+          message: `The ref "${q.ref}" is used twice`,
+        });
+      own.add(q.ref);
+    });
+    const seen = new Set<string>();
+    const used = new Set<string>();
+    test.items.forEach((item, index) => {
+      const path = ['items', index];
+      const id = 'lesson' in item ? `${item.lesson}/${item.ref}` : item.ref;
+      if (seen.has(id)) ctx.addIssue({ code: 'custom', path, message: `"${id}" is listed twice` });
+      seen.add(id);
+      if ('lesson' in item) return;
+      used.add(item.ref);
+      if (!own.has(item.ref))
+        ctx.addIssue({
+          code: 'custom',
+          path,
+          message: `No own question has the ref "${item.ref}"`,
+        });
+    });
+    test.questions?.forEach((q, index) => {
+      if (!used.has(q.ref))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['questions', index, 'ref'],
+          message: `The question "${q.ref}" is in no item`,
+        });
+    });
+  });
+
+export type UnitTest = z.output<typeof unitTestSchema>;
+export type UnitTestItem = UnitTest['items'][number];
+
+export type UnitTestParse =
+  | { ok: true; test: UnitTest }
+  | { ok: false; reason: 'too_large' | 'not_json' | 'invalid'; issues: string[] };
+
+/** Reads a `unit-test.json` text; each issue names its place in the file. */
+export function parseUnitTest(text: string): UnitTestParse {
+  if (new TextEncoder().encode(text).length > LESSON_PACK_MAX_BYTES)
+    return { ok: false, reason: 'too_large', issues: [] };
+  let json: unknown;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    return { ok: false, reason: 'not_json', issues: [] };
+  }
+  const parsed = unitTestSchema.safeParse(json);
+  if (parsed.success) return { ok: true, test: parsed.data };
+  return {
+    ok: false,
+    reason: 'invalid',
+    issues: parsed.error.issues
+      .slice(0, 20)
+      .map((issue) => `${formatPath(issue.path) || '(file)'}: ${issue.message}`),
+  };
+}
+
+/** True for an item that names a lesson question. */
+export function isLessonItem(
+  item: UnitTestItem,
+): item is z.output<typeof unitTestLessonItemSchema> {
+  return 'lesson' in item;
+}
+
+/**
+ * The problems of a unit test against the unit's lesson packs (by lesson folder): a folder that
+ * is not a lesson of the unit, a ref that is not in the pack, or a question of the lesson's quiz
+ * or exam without `"reuse": true`.
+ */
+export function checkUnitTestRefs(
+  test: UnitTest,
+  packs: ReadonlyMap<string, LessonPack>,
+): string[] {
+  const problems: string[] = [];
+  test.items.forEach((item, index) => {
+    if (!isLessonItem(item)) return;
+    const at = `items[${index}] ${item.lesson}/${item.ref}`;
+    const pack = packs.get(item.lesson);
+    if (!pack) return problems.push(`${at}: no lesson folder ${item.lesson} in this unit`);
+    if (!pack.questions.some((q) => q.ref === item.ref))
+      return problems.push(`${at}: no question with this ref in the pack`);
+    const seenBy = (['quiz', 'exam'] as const).filter((kind) =>
+      pack[kind]?.questions.some((q) => q.ref === item.ref),
+    );
+    if (seenBy.length > 0 && !item.reuse)
+      problems.push(`${at}: in the lesson's ${seenBy.join(' and ')}; add "reuse": true to use it`);
+    return undefined;
+  });
+  return problems;
+}

@@ -8,6 +8,7 @@
 // - tracks: the caption tracks of the ready video settled with Mux (W49, video_reconcile.ts); a
 //   pipeline video keeps no English track, its captions are drawn in the frame (adr 0052).
 // - narration, narration_upload, narration_cached: see narration.ts.
+// - unit_test_state, unit_test: a unit's end-of-unit test, see unit-test.ts (W66c).
 // - publish / unpublish: the lesson (with its quiz, exam, section and subject) goes live in one
 //   transaction, or back to draft. A lesson staff hid stays hidden while its pack and video are
 //   the ones last published (A-10, adr 0057). The workflow publishes only when every step succeeded.
@@ -26,6 +27,7 @@ import type { PublishDeps } from './deps.ts';
 import { importLesson } from './import.ts';
 import { narration, narrationCached, narrationUpload } from './narration.ts';
 import { input, type output } from './schema.ts';
+import { importUnitTest, unitTestState } from './unit-test.ts';
 
 type Input = z.infer<typeof input>;
 type Output = z.infer<typeof output>;
@@ -207,6 +209,10 @@ export const spec: PipelineSpec<typeof input, Output, PublishDeps> = {
       case 'publish':
       case 'unpublish':
         return setPublished(deps, body);
+      case 'unit_test_state':
+        return unitTestState(deps, body);
+      case 'unit_test':
+        return importUnitTest(deps, body);
     }
   },
 };

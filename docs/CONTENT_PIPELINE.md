@@ -87,6 +87,18 @@ already published. Each run (and a dry run) logs one line per course, for exampl
 A wrong file (a unit that is not there, a unit in two courses, the main course's slug) stops the
 run before anything is sent. Once published, a unit stays in its course.
 
+## End-of-unit tests
+
+A unit folder may hold `unit-test.json` (format in docs/LESSON_PACK.md, "Unit tests";
+docs/adr/0067). After the unit's lessons, each run checks it (schema, each lesson question against
+the unit's packs, the key check of its own questions with `unit-test-checks.json`) and sends it
+when its hash changed. It becomes one exam of the unit's section, updated in place on later runs
+(attempts are never touched). With `--publish` it is published once every lesson of the unit is
+published, and stays published. The run log has one line per test, such as
+`publish.lesson year-8/01-integers/unit-test test=imported test=published` or
+`test=draft(lessons_waiting_2)`; a dry run says `test=would_import`. A test that fails its check
+is reported and nothing is sent for it; the unit's lessons are not affected.
+
 ## Narration
 
 The narration is recorded outside the run, one recording per lesson, and handed over; the run

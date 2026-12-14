@@ -771,6 +771,39 @@ export type Database = {
           },
         ];
       };
+      content_unit_tests: {
+        Row: {
+          assessment_id: string;
+          question_refs: NonNullable<Json>;
+          test_hash: string | null;
+          unit_key: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          assessment_id: string;
+          question_refs?: NonNullable<Json>;
+          test_hash?: string | null;
+          unit_key: string;
+          updated_at?: string;
+        };
+        Update: {
+          assessment_id?: string;
+          question_refs?: NonNullable<Json>;
+          test_hash?: string | null;
+          unit_key?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'content_unit_tests_assessment_id_fkey';
+            columns: ['assessment_id'];
+            isOneToOne: true;
+            referencedRelation: 'assessments';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       device_codes: {
         Row: {
           code_hash: string;
@@ -2744,6 +2777,7 @@ export type Database = {
       prune_old_rows: { Args: Record<PropertyKey, never>; Returns: Json };
       prune_second_steps: { Args: Record<PropertyKey, never>; Returns: undefined };
       publish_content_lesson: { Args: { p_lesson_id: string }; Returns: string };
+      publish_unit_test: { Args: { p_assessment_id: string }; Returns: number };
       purge_auth_audit: { Args: { p_users: string[] }; Returns: number };
       raise_notification_event: { Args: { p_entity: string; p_kind: string }; Returns: undefined };
       rate_limit_count: { Args: { p_key: string; p_window_s: number }; Returns: number };
@@ -2905,6 +2939,16 @@ export type Database = {
       strong_session: { Args: Record<PropertyKey, never>; Returns: boolean };
       sync_lesson_pack: {
         Args: { p_lesson_id: string; p_pack: Json; p_refs: Json };
+        Returns: Json;
+      };
+      sync_unit_test: {
+        Args: {
+          p_items: Json;
+          p_section_id: string;
+          p_test: Json;
+          p_test_hash: string;
+          p_unit_key: string;
+        };
         Returns: Json;
       };
       teaches_class: { Args: { class: string }; Returns: boolean };

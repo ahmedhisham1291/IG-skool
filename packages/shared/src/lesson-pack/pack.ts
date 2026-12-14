@@ -23,7 +23,7 @@ export const MAX_ATTEMPTS_MAX = 10;
  */
 export const EXAM_DEFAULTS = { time_limit_s: 1800, max_attempts: 2 } as const;
 
-const refSchema = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,39}$/, {
+export const refSchema = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,39}$/, {
   message: 'Use 1 to 40 lower-case letters, digits, - and _',
 });
 
@@ -49,7 +49,7 @@ export const packExamSchema = z.strictObject({
 });
 
 /** Each question is its `ref` plus an authored question; issues keep their place in the file. */
-const packQuestionsSchema = z
+export const packQuestionsSchema = z
   .array(z.unknown())
   .min(1)
   .max(PACK_QUESTIONS_MAX)

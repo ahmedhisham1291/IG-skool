@@ -233,6 +233,80 @@ At most 5 extra courses a year. Give the lessons of an extra course folder names
 (`b1-1-...`): a lesson folder name is unique within a year. The schema is `yearCoursesSchema` in
 `packages/shared/src/lesson-pack/courses.ts`.
 
+## Unit tests
+
+A unit can end with one test: `unit-test.json` in the unit folder, next to its lesson folders
+(`content/year-8/01-integers/unit-test.json`). It becomes one exam of the unit's section (an
+`assessments` row with `section_id` set and no lesson), shown to kids after the unit's lessons
+(docs/adr/0067). Schema: `unitTestSchema` and `parseUnitTest` in
+`packages/shared/src/lesson-pack/unit-test.ts`.
+
+| Field          | Rules                                                                                                     |
+| -------------- | --------------------------------------------------------------------------------------------------------- |
+| `format`       | `"ig-skool/unit-test"`                                                                                    |
+| `version`      | `1`                                                                                                       |
+| `title`        | 1 to 160 characters, such as "Integers: end-of-unit test".                                                |
+| `time_limit_s` | 60 to 14 400. Left out: the admin's exam default (30 minutes until changed). Set it for a longer test.   |
+| `max_attempts` | 1 to 10. Left out: the admin's default (2 until changed).                                                 |
+| `questions`    | Optional: the test's own questions, written exactly like a pack's (with `ref`, keys and solutions).      |
+| `items`        | 1 to 100, in the order kids see them. Each is a lesson question or an own question (below).              |
+
+An item is either
+
+- `{ "lesson": "<lesson folder>", "ref": "<ref in its pack.json>" }`: a question of a lesson of
+  **this unit**, used as it is (the same question in the bank, never a copy), or
+- `{ "ref": "<ref in questions>" }`: one of the test's own questions.
+
+Both take an optional `"marks"` (1 to 100); left out, the question's own marks.
+
+**Which lesson questions may be used.** Only the spare questions of a pack: those in neither the
+lesson's quiz nor its exam. A question that is in the lesson's quiz or exam is refused unless its
+item says `"reuse": true`, because the kid has seen it there (the quiz shows the worked
+solution). While a reused exam question's lesson exam is not finished for the kid, the unit
+test's review keeps that question's key hidden (the rule for questions shared by exams). A
+question is listed once; every own question must be in an item.
+
+**Checks.** The publishing tool and CI read the file with the schema, check each lesson item
+against the unit's packs (`checkUnitTestRefs`), run the answer-key check on the own questions
+(with `unit-test-checks.json` beside it, same format as `answer-checks.json`) and the lesson
+text check on every text. Pictures are not supported in a unit test's own questions.
+
+**Publishing.** The unit folder is the test's identity (`year-8/01-integers`): a changed file
+updates the same exam in place, a question taken out leaves it, and attempts are never touched.
+The test is published once every lesson of the unit is published, and stays published.
+
+### Complete unit test example
+
+The lesson `3-2-area-of-a-circle` is the pack of the complete example below; `3-1-circumference`
+holds a spare question `circumference-spare`.
+
+```json
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Circles: end-of-unit test",
+  "time_limit_s": 1500,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "u-sector",
+      "type": "numeric",
+      "stem_md": "A circle has radius $6$ cm. Find the area of a quarter of it, correct to 3 significant figures.",
+      "answer_key": { "value": 28.2743339, "sig_figs": 3, "units": ["cm^2"] },
+      "solution_md": "The circle's area is $\\pi \\times 6^2 = 36\\pi$. A quarter is $9\\pi = 28.27\\ldots$, which is $28.3$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["circles"]
+    }
+  ],
+  "items": [
+    { "lesson": "3-1-circumference", "ref": "circumference-spare" },
+    { "lesson": "3-2-area-of-a-circle", "ref": "area-3sf", "reuse": true, "marks": 2 },
+    { "ref": "u-sector" }
+  ]
+}
+```
+
 ## Complete example
 
 ```json

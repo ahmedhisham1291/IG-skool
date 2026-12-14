@@ -63,6 +63,10 @@ export class MockProject {
     this.rows = new Map();
     /** Subjects made by imports, by slug: { year, title, position }, as the server keeps them. */
     this.subjects = new Map();
+    /** Unit tests by unit key: { assessment_id, test_hash, published, request }. */
+    this.unitTests = new Map();
+    /** Units whose lessons are not all published (publish waits), by unit key: the count. */
+    this.unitWaiting = new Map();
     this.calls = [];
     this.uploads = [];
     /** Recordings kept, by `<key>/<hash>`, and handed over, by key: { hash, url }. */
@@ -72,6 +76,28 @@ export class MockProject {
     this.published = new Map();
     this.storageHost = 'kept.example.com';
     this.n = 0;
+  }
+
+  unitTest(body, id) {
+    const known = this.unitTests.get(body.unit_key);
+    const changed = known?.test_hash !== body.test_hash;
+    const next = known ?? { assessment_id: id(), published: false };
+    const waiting = this.unitWaiting.get(body.unit_key) ?? 0;
+    const published = next.published || (body.publish && waiting === 0);
+    this.unitTests.set(body.unit_key, {
+      assessment_id: next.assessment_id,
+      test_hash: body.test_hash,
+      published,
+      request: body,
+    });
+    return {
+      kind: 'unit_test',
+      assessment_id: next.assessment_id,
+      created: !known,
+      changed,
+      published,
+      lessons_waiting: body.publish ? waiting : 0,
+    };
   }
 
   async call(body) {
@@ -91,6 +117,18 @@ export class MockProject {
             .filter((k) => this.rows.has(k))
             .map((k) => ({ ...this.rows.get(k), published_current: this.publishedIsCurrent(k) })),
         };
+      case 'unit_test_state':
+        return {
+          kind: 'unit_test_state',
+          units: body.units
+            .filter((k) => this.unitTests.has(k))
+            .map((k) => {
+              const { request: _request, ...state } = this.unitTests.get(k);
+              return { unit_key: k, ...state };
+            }),
+        };
+      case 'unit_test':
+        return this.unitTest(body, id);
       case 'import': {
         const subject = this.subjects.get(body.subject.slug);
         if (subject && subject.year !== body.school_year)
