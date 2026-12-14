@@ -105,7 +105,9 @@ test('an admin creates a lesson, a question and a quiz, and reaches them from th
   const link = `https://example.com/ratio-${stamp}`;
   await page.getByRole('button', { name: 'Add file' }).click();
   const fileDialog = page.getByRole('dialog', { name: 'Add a file or a link' });
-  await fileDialog.getByRole('radio', { name: 'Link' }).check();
+  // The choice is a segmented control: its radio is visually hidden, so its label is clicked.
+  await fileDialog.locator('label', { hasText: /^Link$/ }).click();
+  await expect(fileDialog.getByRole('radio', { name: 'Link' })).toBeChecked();
   await fileDialog.getByRole('textbox', { name: 'Link' }).fill(link);
   await fileDialog.getByRole('textbox', { name: 'Note' }).fill('Read before the quiz');
   await fileDialog.getByRole('button', { name: 'Add to lesson' }).click();
