@@ -31,6 +31,8 @@ The full path to the stores, in order, with the time each step takes, is in [`RE
 
 A hosted test environment (one free Supabase project, the panel on Vercel, the iPhone app on TestFlight) and the owner's steps for it are in [`TEST_ENVIRONMENT.md`](TEST_ENVIRONMENT.md): it needs the repository secret `SUPABASE_ACCESS_TOKEN`.
 
+The production environment (W54) is set up by the "Production environment" workflow from the GitHub environment `production`, which the owner creates by hand (Settings, Environments, New environment `production`, deployment branch `main`, required reviewer). Its secrets: `SUPABASE_PRODUCTION_ACCESS_TOKEN` (required), `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `EXPO_ACCESS_TOKEN`, the five `MUX_*`, later the three `TWILIO_*`, optional `SUPABASE_PRODUCTION_DB_PASSWORD`; its variables: `EMAIL_FROM`, `SENTRY_DSN`, optional `SUPABASE_PRODUCTION_PROJECT_REF` and `WHATSAPP_COUNTRY_CODES`. The steps, in order, are in [`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md).
+
 ## Sign-in settings (W03)
 
 `supabase/config.jsonc` holds the auth settings for the local stack and CI. On the hosted project, set the same in the dashboard (Authentication) or with `supabase config push`, and then: (the `SUPABASE_AUTH_*` names below are environment variables read by `config.jsonc` on the machine that runs the Supabase CLI, never Edge Function secrets, which may not start with `SUPABASE_`)
@@ -51,6 +53,7 @@ A hosted test environment (one free Supabase project, the panel on Vercel, the i
 4. CAPTCHA: the panel's sign-in sends a Turnstile pass since W24; see "Sign-in hardening (W24)" below.
 5. The first admin: invite or create the account, set `profiles.role` to `admin`, then sign in at `/sign-in`; the panel asks the admin to add an authenticator app before anything else.
 6. Auth limits and the panel (review C-1): the panel signs staff in, checks invite and reset links and refreshes sessions from its own server, so Supabase Auth counts every staff member as the panel host's one address. In the dashboard (Authentication, Rate Limits) check the limits for sign-ups and sign-ins, token verifications and token refreshes. If staff see "too many requests" in the panel, raise those three for the size of the staff (Turnstile and the password lock per account stay in front). WhatsApp codes for staff are not limited by the panel's address (ADR 0051), and staff can always enrol the authenticator app, which sends nothing.
+7. Staff way in (review of 14 Dec, E-2 and E-5): the invite link now opens a page with a "Choose a password" button, so a mail scanner that fetches the link no longer uses it up; nothing changes in the invite template's link. Admins invite teachers from People ("Invite a teacher"). Staff who lost the link or forgot the password use "Forgot password?" on `/sign-in`: Auth emails the same 6-digit reset code as parents get. Paste the new `supabase/templates/recovery.html` and `invite.html` into the dashboard (Authentication, Email templates: Reset password, Invite user); the words changed, the placeholders did not. Before launch, set up custom SMTP (Authentication, Emails, SMTP settings, for example with Resend): Supabase's built-in sender is for testing only (a few emails an hour for the whole project, and it may send only to the project team's addresses), and parents' codes, staff invites and reset codes all go through it. In Rate Limits, also check "emails sent" next to the three limits of step 6.
 
 ## Sign-in hardening (W24)
 
@@ -243,24 +246,26 @@ The steps, in order, are in [`RELEASE.md`](RELEASE.md). The values it needs:
 
 The icon and splash are drawn by `pnpm --filter @ig-skool/mobile brand-assets` (needs `rsvg-convert` from librsvg). Run it again only if the mark changes.
 
+### App Store page (W53)
+
+Follow [`store/app-store-checklist.md`](store/app-store-checklist.md) in App Store Connect; it pastes the texts and uploads the pictures from `docs/store/`. What only you can do:
+
+1. Decide the open items at the top of the checklist: seller name (personal or company account), the web addresses, the copyright line, the review contact phone and the review account email.
+2. Decide iPad support: the checklist recommends `supportsTablet: false` in `apps/mobile/app.config.ts` and a new build (0.1.0, build 2) before submitting; if you keep build 1, upload the iPad pictures too.
+3. In production: `SECOND_STEP_KEY` set, the Twilio variables unset (no WhatsApp codes at launch), then the review switch secrets above, then create the review family (RELEASE.md, step 7).
+4. If the screens change, make new pictures with `pnpm --filter @ig-skool/mobile screenshots --store` (written to `docs/store/screenshots/ios/`).
+
 ## Legal pages (W22)
 
-`/privacy` and `/terms` on the web panel are public drafts. A lawyer must review them before launch, including what Egypt's Personal Data Protection Law (Law No. 151 of 2020) and its executive regulations (2025) require; the questions are listed in [`RELEASE.md`](RELEASE.md), step 1. The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`. Fill in every placeholder (they show highlighted on the pages; the tests fail on a placeholder not in this list):
+`/privacy` and `/terms` on the web panel are the texts the app launches with: the owner decided that no lawyer reviews them now (W55, [ADR 0059](adr/0059-legal-pages-in-force-without-review.md)). The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`; the publisher is vehiclecoders, Giza, Egypt, info@vehiclecoders.com. Make sure that inbox is read: it receives privacy and deletion requests. The `review(...)` notes in those files are internal and never shown; the open legal questions are listed in [`RELEASE.md`](RELEASE.md), step 1.
+
+One placeholder is still on the page, marked, because nobody has given its value (the tests fail on a placeholder not in this list):
 
 | Placeholder | What to put |
 | --- | --- |
-| `[Company name]` | The legal name of the company that publishes the app |
-| `[Company address]` | Its registered address |
-| `[Contact email]` | An address that is read, for privacy and deletion requests |
-| `[Country of law]` | The country whose law governs the terms |
-| `[Effective date]` | The date the documents take effect |
-| `[Hosting provider]` | The web panel's host (for example Vercel) |
-| `[Data locations]` | The countries or regions where Supabase and the other providers keep the data |
-| `[Deletion period]` | How soon a deleted account leaves the live database (deletion in the app is immediate; say so, or the period the lawyer prefers) |
-| `[Backup retention]` | How long Supabase backups keep deleted data (depends on the plan) |
-| `[Audit retention]` | How long `audit_log` rows are kept |
+| `[Country of law]` | The country whose law governs the terms (`terms.ts`, "Law and disputes") |
 
-Then remove the `review(...)` notes and the draft notice, and change each document's `version`. The phone app links to the pages only when `EXPO_PUBLIC_WEB_URL` is set.
+Fill it in and change both documents' `version` to the date of the change. Other values the pages state come from the code: deletion in the app is immediate, and audit records are kept two years (`retention.audit_log_days`, 730 by default); if you change that setting, change the privacy policy with it. The phone app links to the pages only when `EXPO_PUBLIC_WEB_URL` is set.
 
 ## Accessibility check on a real phone (W25)
 

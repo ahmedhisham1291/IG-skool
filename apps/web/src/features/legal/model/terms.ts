@@ -1,18 +1,22 @@
-// Draft terms of use. A lawyer must review them before launch (docs/RELEASE.md).
+// Terms of use. In force without a lawyer's review (the owner's decision, W55; docs/adr/0059).
+// The review(...) notes are internal questions for a later legal review: the page never shows them.
 import { list, p, review, type LegalDocument } from './document';
 
 export const termsOfUse: LegalDocument = {
   slug: 'terms',
   title: 'Terms of use',
-  summary: 'The agreement between families, teachers and [Company name] for using IG Skool.',
-  version: 'draft-2026-12',
+  summary: 'The agreement between families, teachers and vehiclecoders for using IG Skool.',
+  version: '2026-12-14',
   sections: [
     {
       id: 'about',
       heading: 'About these terms',
       blocks: [
         p(
-          'These terms are an agreement between you and [Company name], [Company address], for the IG Skool phone app and web panel. They apply from [Effective date]. The privacy policy explains how we handle personal data.',
+          'These terms are an agreement between you and vehiclecoders, Giza, Egypt, for the IG Skool phone app and web panel. This version applies from the date shown at the top of this page. The privacy policy explains how we handle personal data.',
+        ),
+        review(
+          'For the lawyer: confirm that "vehiclecoders" is the full legal name of the publisher, and whether its legal form, commercial registration number and full street address must be stated here.',
         ),
       ],
     },
@@ -37,7 +41,7 @@ export const termsOfUse: LegalDocument = {
           'The parent creates the accounts of their children, aged about 11 to 18 (Year 7 to Year 12), after accepting the guardian consent, and is responsible for how those accounts are used.',
           'Teachers get an account by invitation only.',
           'Keep your password and sign-in codes to yourself. Adults sign in with two steps. A child signs in only with a one-time code from the parent’s account; give it only to your own child.',
-          'Tell us at [Contact email] if you think someone else has used your account.',
+          'Tell us at info@vehiclecoders.com if you think someone else has used your account.',
         ),
       ],
     },
@@ -59,7 +63,7 @@ export const termsOfUse: LegalDocument = {
       heading: 'Lessons and other content',
       blocks: [
         p(
-          'The lessons, videos, notes and questions belong to [Company name] or to those who licensed them to us. You may use them for the personal study of the children in your family, or, for teachers, with the classes you teach in IG Skool.',
+          'The lessons, videos, notes and questions belong to vehiclecoders or to those who licensed them to us. You may use them for the personal study of the children in your family, or, for teachers, with the classes you teach in IG Skool.',
         ),
         review(
           "For the lawyer: check the app's name and listing, the rules for children under 13 (Years 7 and 8), and that every lesson, video and question is owned or licensed.",
@@ -118,7 +122,7 @@ export const termsOfUse: LegalDocument = {
     {
       id: 'contact',
       heading: 'Contact',
-      blocks: [p('[Company name], [Company address]. Email: [Contact email].')],
+      blocks: [p('vehiclecoders, Giza, Egypt. Email: info@vehiclecoders.com.')],
     },
   ],
 };

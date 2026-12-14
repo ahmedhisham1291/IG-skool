@@ -10,12 +10,20 @@
 #
 # Needs SUPABASE_ACCESS_TOKEN (only this script sees it), the supabase CLI, curl, jq, openssl.
 # Optional PROJECT_REF (default: the project named ig-skool-test), SUPABASE_DB_PASSWORD.
+# PUBLISH_ENV=production (the "Publish lessons to production" workflow, docs/adr/0060) looks for
+# ig-skool-production instead and needs the project marked production by the production
+# workflow; a test run refuses a project marked production.
 # DRY_RUN=1 prints every call instead of making it and needs no token (CI runs it).
 set -Eeuo pipefail
 cd "$(dirname "$0")/../.."
 
 API=https://api.supabase.com/v1
-PROJECT_NAME=ig-skool-test
+PUBLISH_ENV="${PUBLISH_ENV:-test}"
+case "$PUBLISH_ENV" in
+  test) PROJECT_NAME=ig-skool-test REF_VARIABLE=SUPABASE_TEST_PROJECT_REF TOKEN_SECRET=SUPABASE_ACCESS_TOKEN ;;
+  production) PROJECT_NAME=ig-skool-production REF_VARIABLE=SUPABASE_PRODUCTION_PROJECT_REF TOKEN_SECRET=SUPABASE_PRODUCTION_ACCESS_TOKEN ;;
+  *) echo "publish-run.error PUBLISH_ENV must be test or production"; exit 1 ;;
+esac
 DRY_RUN="${DRY_RUN:+1}"
 MODE="${1:-}"
 export SUPABASE_TELEMETRY_DISABLED=1
@@ -46,7 +54,7 @@ api() { # method path [json body]: the Management API; prints the body
     echo "publish-run.api ${2%%\?*} http_$code: $(jq -r '.message // .error // empty' "$out" 2>/dev/null | head -c 300)" >&2
     rm -f "$out"
     case "$code" in
-      401 | 403) fail 'Supabase refused the access token. Replace the repository secret SUPABASE_ACCESS_TOKEN (Supabase dashboard, your avatar, Access Tokens).' ;;
+      401 | 403) fail 'Supabase refused the access token. Replace the GitHub secret '"$TOKEN_SECRET"' (Supabase dashboard, your avatar, Access Tokens).' ;;
     esac
     return 1
   fi
@@ -59,14 +67,22 @@ to_env() { if [ -n "${GITHUB_ENV:-}" ]; then echo "$1=$2" >>"$GITHUB_ENV"; else 
 
 [ "$MODE" = open ] || [ "$MODE" = close ] || fail 'Use: publish-run.sh open|close'
 if [ -z "$DRY_RUN" ] && [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
-  fail 'The repository secret SUPABASE_ACCESS_TOKEN is missing (docs/TEST_ENVIRONMENT.md, step 2).'
+  fail "The GitHub secret $TOKEN_SECRET is missing (docs/TEST_ENVIRONMENT.md, docs/PRODUCTION_ENVIRONMENT.md)."
 fi
 
 REF="${PROJECT_REF:-}"
 if [ -z "$REF" ]; then
   REF=$(api GET /projects | jq -r --arg n "$PROJECT_NAME" '[.[] | select(.name == $n)][0] | (.ref // .id // empty)')
 fi
-[[ "$REF" =~ ^[a-z]{20}$ ]] || fail "No project named $PROJECT_NAME, and no valid repository variable SUPABASE_TEST_PROJECT_REF."
+[[ "$REF" =~ ^[a-z]{20}$ ]] || fail "No project named $PROJECT_NAME, and no valid GitHub variable $REF_VARIABLE."
+# Test runs never reach production; production runs only a project the production workflow set up.
+mark=$(sql "select coalesce((select value #>> '{}' from public.app_settings where key = 'deployment.environment'), 'none') as n" | jq -r '.[0].n // "none" | tostring')
+if [ "$PUBLISH_ENV" = test ] && [ "$mark" = production ]; then
+  fail 'This project is the production project. Publish to it only with "Publish lessons to production"; point SUPABASE_TEST_PROJECT_REF at the test project.'
+fi
+if [ "$PUBLISH_ENV" = production ] && [ "$mark" != production ] && [ -z "$DRY_RUN" ]; then
+  fail 'This project is not marked as production. Run the "Production environment" workflow first.'
+fi
 
 if [ "$MODE" = close ]; then
   hash="${CONTENT_PUBLISH_KEY_HASH:-}"

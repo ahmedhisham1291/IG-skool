@@ -1793,6 +1793,21 @@ $$;
 ALTER FUNCTION "public"."in_class"("class" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."invite_target"("p_email" "text") RETURNS TABLE("user_id" "uuid", "role" "text", "confirmed" boolean)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select u.id, p.role::text, u.email_confirmed_at is not null
+  from auth.users u
+  left join public.profiles p on p.id = u.id
+  where lower(u.email) = lower(btrim(p_email)) and btrim(p_email) <> ''
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."invite_target"("p_email" "text") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."invoke_scheduled_function"("p_name" "text", "p_body" "jsonb" DEFAULT '{}'::"jsonb") RETURNS bigint
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -6186,6 +6201,11 @@ GRANT ALL ON FUNCTION "public"."import_lesson_pack_with_refs"("p_section_id" "uu
 REVOKE ALL ON FUNCTION "public"."in_class"("class" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."in_class"("class" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."in_class"("class" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."invite_target"("p_email" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."invite_target"("p_email" "text") TO "service_role";
 
 
 

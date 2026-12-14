@@ -28,6 +28,10 @@ describe('decideAccess without a session', () => {
     }
   });
 
+  it('shows "Forgot password?" to a visitor without a session', () => {
+    expect(decideAccess('/sign-in/reset', '', null)).toEqual({ kind: 'allow' });
+  });
+
   it('leaves the confirm link handler and the gallery open', () => {
     expect(decideAccess('/auth/confirm', '?token_hash=x', null).kind).toBe('allow');
     expect(decideAccess('/gallery/sign-in', '', null).kind).toBe('allow');
@@ -154,6 +158,19 @@ describe('decideAccess refusals', () => {
         to: '/sign-in?reason=refused',
         signOut: true,
       });
+    }
+  });
+
+  it('signs out a parent or kid who opened a reset code or link, wherever they land', () => {
+    for (const role of ['parent', 'kid'] as const) {
+      for (const path of ['/set-password', '/sign-in/setup', '/sign-in/reset', '/auth/x']) {
+        const weak = staff({ role, strong: false, hasSecondStep: false });
+        expect(decideAccess(path, '', weak)).toEqual({
+          kind: 'redirect',
+          to: '/sign-in?reason=refused',
+          signOut: true,
+        });
+      }
     }
   });
 

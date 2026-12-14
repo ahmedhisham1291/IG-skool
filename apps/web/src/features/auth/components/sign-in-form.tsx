@@ -1,6 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
@@ -24,9 +25,11 @@ interface SignInFormProps {
   siteKey?: string | null;
   /** For the gallery: show the form as it looks after a failed try. */
   initialFailure?: AuthFailure;
+  /** "Forgot password?" (review E-2). */
+  forgotHref: string;
 }
 
-function SignInForm({ action, next, siteKey = null, initialFailure }: SignInFormProps) {
+function SignInForm({ action, next, siteKey = null, initialFailure, forgotHref }: SignInFormProps) {
   const t = strings.auth.signIn;
   const onThrow = useCallback(() => fail('network'), []);
   const { run, pending, result } = useServerAction(action, onThrow);
@@ -72,6 +75,12 @@ function SignInForm({ action, next, siteKey = null, initialFailure }: SignInForm
           {...form.register('password')}
         />
       </div>
+      <Link
+        href={forgotHref}
+        className="mt-2 inline-flex min-h-11 items-center self-start text-sky-deep type-body underline-offset-4 hover:underline"
+      >
+        {t.forgot}
+      </Link>
       {siteKey ? (
         <Turnstile
           siteKey={siteKey}

@@ -5,6 +5,7 @@ import { isAppError, type ErrorCode } from '@ig-skool/shared';
 
 export const AUTH_FAILURES = [
   'invalid_credentials',
+  'email_invalid',
   'not_staff',
   'code_wrong',
   'code_expired',

@@ -1,0 +1,71 @@
+# Puts the lessons of content/ on the PRODUCTION project (docs/CONTENT_PIPELINE.md, "Production";
+# docs/adr/0060). Started by hand only, from main, after typing "production": a merge never
+# publishes to production. It first copies the kept narration recordings from the test project
+# (read only), so production videos get the same voice without spending ElevenLabs credits.
+# Lessons are never published here without a ready video.
+name: Publish lessons to production
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type the word production to publish to the production project
+        required: true
+        type: string
+      lessons:
+        description: Lesson folders, like year-8/01-integers/1-4-indices, separated by spaces (empty for every lesson)
+        required: false
+        type: string
+      dry_run:
+        description: Only say what a run would do; change nothing
+        required: false
+        type: boolean
+        default: false
+      copy_narration:
+        description: Copy the kept narration recordings from the test project first (reads the test project only)
+        required: false
+        type: boolean
+        default: true
+      voice_api:
+        description: Narrate through the ElevenLabs API (spends ElevenLabs credits; off by default)
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One publishing run at a time on either project: they share the render cache.
+concurrency:
+  group: publish-lessons
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    environment: production
+    steps:
+      - name: Check the confirmation
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          [ "$CONFIRM" = production ] || { echo "::error title=Publish lessons to production::Type the word production in the confirm box."; exit 1; }
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/publish-lessons
+        with:
+          publish-env: production
+          access-token: ${{ secrets.SUPABASE_PRODUCTION_ACCESS_TOKEN }}
+          db-password: ${{ secrets.SUPABASE_PRODUCTION_DB_PASSWORD }}
+          project-ref: ${{ vars.SUPABASE_PRODUCTION_PROJECT_REF }}
+          elevenlabs-key: ${{ secrets.ELEVENLABS_API_KEY }}
+          lessons: ${{ inputs.lessons }}
+          dry-run: ${{ inputs.dry_run }}
+          voice-api: ${{ inputs.voice_api }}
+          without-video: 'false'
+          copy-narration-token: ${{ inputs.copy_narration && !inputs.dry_run && secrets.SUPABASE_ACCESS_TOKEN || '' }}
+          test-project-ref: ${{ vars.SUPABASE_TEST_PROJECT_REF }}

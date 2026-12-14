@@ -1,0 +1,241 @@
+# Shared by the scripts that put this repository on a hosted Supabase project (test and
+# production, docs/TEST_ENVIRONMENT.md, docs/PRODUCTION_ENVIRONMENT.md, docs/adr/0060). Sourced,
+# never run. The caller sets, before sourcing:
+#   LOG           the prefix of every log line, like test-env
+#   TITLE         the title of a failure annotation, like "Test environment"
+#   PROJECT_NAME  the project's expected name, like ig-skool-test
+#   REF_VARIABLE  the GitHub variable that may name the project, like SUPABASE_TEST_PROJECT_REF
+#   TOKEN_SECRET  the GitHub secret that holds the access token, like SUPABASE_ACCESS_TOKEN
+# and gets: fail, step, mask, run, api, sql, find_project (REF, URL), environment_mark,
+# push_schema, generated_secrets, set_templates (TEMPLATES), service_key, make_admin.
+# shellcheck shell=bash
+
+API=https://api.supabase.com/v1
+DRY_RUN="${DRY_RUN:+1}"
+export SUPABASE_TELEMETRY_DISABLED=1
+[ -n "${SUPABASE_DB_PASSWORD:-}" ] || unset SUPABASE_DB_PASSWORD
+STEP=start
+HINT=''
+
+# Every failure ends with one plain sentence saying what to do.
+fail() {
+  if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::error title=$TITLE ($STEP)::$1"; else echo "$LOG.error $STEP: $1"; fi
+  exit 1
+}
+on_error() { [ "$BASH_SUBSHELL" -eq 0 ] && fail "this step stopped. $HINT"; return 0; }
+trap on_error ERR
+step() { STEP=$1; HINT=$2; echo "$LOG.$1"; }
+mask() { [ -n "${GITHUB_ACTIONS:-}" ] && [ -n "$1" ] && echo "::add-mask::$1"; return 0; }
+run() { # a command that changes the project
+  if [ -n "$DRY_RUN" ]; then echo "dry-run: $*"; else "$@"; fi
+}
+
+# Answers of the dry run: enough for every branch to print what it would do.
+dry_answer() {
+  case "$1" in
+    'GET /projects') echo "[{\"name\": \"$PROJECT_NAME\", \"ref\": \"dryrunprojectrefabcd\"}]" ;;
+    'GET /projects/'*/api-keys*) echo '[{"name": "service_role", "api_key": "dry run key"}]' ;;
+    'GET /projects/'*/secrets) echo '[{"name": "WHATSAPP_MOCK_CODE"}]' ;;
+    'GET /projects/'*) echo "{\"status\": \"ACTIVE_HEALTHY\", \"name\": \"$PROJECT_NAME\"}" ;;
+    'POST /projects/'*/database/query) echo '[{"n": 0}]' ;;
+    *) echo '{}' ;;
+  esac
+}
+
+# The dry run shows what a settings or secrets call would send, with every value that could be
+# secret replaced, so CI can check the settings (scripts/prod-env/configure.test.sh).
+dry_body() {
+  case "$2" in
+    */config/auth) jq -c 'with_entries(if (.key | test("(secret|pass|content)$")) then .value = "(hidden)" else . end)' <<<"$3" ;;
+    */secrets) jq -c 'if type == "array" then map(if type == "object" then .name else . end) else . end' <<<"$3" ;;
+    *) return 0 ;;
+  esac | sed 's/^/dry-run body: /' >&2
+}
+
+api() { # method path [json body]: the Management API with the access token; prints the body
+  if [ -n "$DRY_RUN" ]; then
+    echo "dry-run: $1 $API${2%%\?*}" >&2
+    [ -z "${3:-}" ] || dry_body "$1" "$2" "$3"
+    dry_answer "$1 $2"
+    return 0
+  fi
+  local data=() out code
+  [ -n "${3:-}" ] && data=(--data "$3")
+  out=$(mktemp)
+  code=$(curl -sS -o "$out" -w '%{http_code}' -X "$1" "$API$2" \
+    -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H 'Content-Type: application/json' \
+    "${data[@]}") || code=000
+  if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+    echo "$LOG.api ${2%%\?*} http_$code: $(jq -r '.message // .error // empty' "$out" 2>/dev/null | head -c 300)" >&2
+    rm -f "$out"
+    case "$code" in
+      401 | 403) fail "Supabase refused the access token. Make a new token (Supabase dashboard, your avatar, Access Tokens) and replace the GitHub secret $TOKEN_SECRET." ;;
+      000) fail 'api.supabase.com could not be reached. Run the workflow again in a few minutes.' ;;
+    esac
+    return 1
+  fi
+  cat "$out"
+  rm -f "$out"
+}
+sql() { api POST "/projects/$REF/database/query" "$(jq -n --arg q "$1" '{query: $q}')"; }
+
+need_tools() {
+  for tool in curl jq openssl node supabase; do
+    command -v "$tool" >/dev/null || [ "$tool:$DRY_RUN" = "supabase:1" ] || fail "$tool is not installed on the runner. The workflow must install it before this script."
+  done
+  if [ -z "$DRY_RUN" ] && [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
+    fail "The GitHub secret $TOKEN_SECRET is missing. Supabase dashboard, your avatar, Access Tokens, Generate new token; then add it on GitHub as $TOKEN_SECRET."
+  fi
+}
+
+check_panel_url() {
+  if [ -n "$PANEL_URL" ] && ! [[ "$PANEL_URL" =~ ^https://[A-Za-z0-9.-]+$ ]]; then
+    fail 'panel_url must be the panel address alone, like https://ig-skool.vercel.app. Run the workflow again with that form.'
+  fi
+}
+
+check_admin_email() {
+  if [ -n "$ADMIN_EMAIL" ] && ! [[ "$ADMIN_EMAIL" =~ ^[^@[:space:]\'\"]+@[^@[:space:]\'\"]+\.[^@[:space:]\'\"]+$ ]]; then
+    fail 'admin_email is not an email address. Run the workflow again with your sign-in email.'
+  fi
+}
+
+# REF and URL of the project: PROJECT_REF, or the project named PROJECT_NAME. Prints the name
+# the project really has (PROJECT_TRUE_NAME) so callers can refuse the wrong one.
+find_project() {
+  REF="${PROJECT_REF:-}"
+  if [ -z "$REF" ]; then
+    REF=$(api GET /projects | jq -r --arg n "$PROJECT_NAME" '[.[] | select(.name == $n)][0] | (.ref // .id // empty)')
+    [ -n "$REF" ] || fail "No project named $PROJECT_NAME is visible to the access token. Create it in the Supabase dashboard with that name, or set the GitHub variable $REF_VARIABLE to the project's reference id (Project Settings, General)."
+  fi
+  [[ "$REF" =~ ^[a-z]{20}$ ]] || fail "The GitHub variable $REF_VARIABLE is not a project reference id (20 lower-case letters, Project Settings, General). Correct it or delete it."
+  local project status
+  project=$(api GET "/projects/$REF")
+  status=$(jq -r '.status // empty' <<<"$project")
+  # shellcheck disable=SC2034 # read by the scripts that source this file
+  PROJECT_TRUE_NAME=$(jq -r '.name // empty' <<<"$project")
+  case "$status" in
+    ACTIVE_HEALTHY) ;;
+    INACTIVE | PAUSED*) fail 'The project is paused. Supabase dashboard, the project, Restore project; wait until it is active, then run the workflow again.' ;;
+    *) fail "The project is not ready (status ${status:-unknown}). Wait until the dashboard shows it as active, then run the workflow again." ;;
+  esac
+  URL="https://$REF.supabase.co"
+  echo "$LOG.project $REF"
+}
+
+# Which environment the project says it is (app_settings deployment.environment, written by the
+# production workflow): production, test, or none.
+environment_mark() {
+  sql "select coalesce((select value #>> '{}' from public.app_settings where key = 'deployment.environment'), 'none') as n" |
+    jq -r '.[0].n // "none" | tostring'
+}
+
+push_schema() {
+  step migrations 'Read the lines above: a migration was refused by the project. Report it to the developers.'
+  # --remote=<ref> finds the IPv4 pooler through the token (GitHub runners have no IPv6).
+  # --yes: the CLI asks before changing a hosted project and cannot ask on a runner.
+  run supabase db push --remote="$REF" --yes
+
+  step functions 'Read the lines above: a function did not deploy. Report it to the developers.'
+  # pnpm functions:deploy: syncs packages/shared, refuses a stale copy, deploys every function
+  # (verify_jwt per function from supabase/config.jsonc), bundled by Supabase without Docker.
+  DRY_RUN="$DRY_RUN" node tooling/functions-deploy/deploy.mjs --remote="$REF" --use-api --yes
+}
+
+project_secrets() { api GET "/projects/$REF/secrets" | jq -r '.[].name'; }
+set_secrets() { # name value [name value ...]: Edge Function secrets in one call
+  local body='[]'
+  while [ $# -ge 2 ]; do
+    body=$(jq -c --arg n "$1" --arg v "$2" '. + [{name: $n, value: $v}]' <<<"$body")
+    shift 2
+  done
+  api POST "/projects/$REF/secrets" "$body" >/dev/null
+}
+vault_has() { sql "select count(*)::int as n from vault.secrets where name = '$1'" | jq -r '.[0].n'; }
+vault_put() { # name value (hex or URL only: no quotes)
+  sql "do \$\$ declare i uuid; begin
+    select id into i from vault.secrets where name = '$1';
+    if i is null then perform vault.create_secret('$2', '$1'); else perform vault.update_secret(i, '$2'); end if;
+  end \$\$;" >/dev/null
+}
+
+# SECOND_STEP_KEY and CRON_SECRET, made on the runner once (nobody sees them), and the project
+# address in Vault for the scheduled jobs. Existing values are kept.
+generated_secrets() {
+  step secrets 'Function secrets or Vault could not be written. Run the workflow again.'
+  local have value
+  have=$(project_secrets)
+  if ! grep -qx SECOND_STEP_KEY <<<"$have"; then
+    value=$(openssl rand -base64 32)
+    mask "$value"
+    set_secrets SECOND_STEP_KEY "$value"
+  fi
+  if ! grep -qx CRON_SECRET <<<"$have" || [ "$(vault_has cron_secret)" = 0 ]; then
+    value=$(openssl rand -hex 32)
+    mask "$value"
+    set_secrets CRON_SECRET "$value"
+    vault_put cron_secret "$value"
+  fi
+  vault_put project_url "$URL"
+}
+
+# The email templates of supabase/templates/. Projects that still use Supabase's own email may
+# refuse them: TEMPLATES is then "refused" and the rest goes on.
+set_templates() {
+  template() { jq -Rs . <"supabase/templates/$1.html"; }
+  local templates
+  templates=$(jq -n --argjson confirmation "$(template confirmation)" \
+    --argjson recovery "$(template recovery)" --argjson invite "$(template invite)" \
+    '{mailer_templates_confirmation_content: $confirmation,
+      mailer_templates_recovery_content: $recovery, mailer_templates_invite_content: $invite}')
+  TEMPLATES='set'
+  if ! api PATCH "/projects/$REF/config/auth" "$templates" >/dev/null; then
+    TEMPLATES=refused
+    echo "$LOG.auth templates_refused (Supabase's default emails stay)"
+  fi
+}
+
+# KEY (and BEARER) of the project's service role, for the Auth and Storage admin APIs.
+service_key() {
+  local keys
+  keys=$(api GET "/projects/$REF/api-keys?reveal=true")
+  # The legacy service_role key goes in both headers; a new secret key only as apikey.
+  KEY=$(jq -r '[.[] | select(.name == "service_role")][0].api_key // empty' <<<"$keys")
+  BEARER=yes
+  if [ -z "$KEY" ]; then
+    KEY=$(jq -r '[.[] | select(.type == "secret")][0].api_key // empty' <<<"$keys")
+    BEARER=
+  fi
+  [ -n "$KEY" ] || fail 'The project has no service_role or secret API key. Supabase dashboard, Project Settings, API Keys: create a secret key, then run the workflow again.'
+  mask "$KEY"
+}
+
+# ADMIN_EMAIL gets the admin role; an account that does not exist yet is invited, but only when
+# the invitation template was set (the default invitation link does not open the panel).
+make_admin() {
+  step admin 'The admin account could not be set up. Check admin_email and run the workflow again.'
+  service_key
+  auth() { # method path body: the project's Auth admin API; prints the body
+    if [ -n "$DRY_RUN" ]; then
+      echo "dry-run: $1 $URL/auth/v1$2" >&2
+      echo '{"id": "dry run id"}'
+      return 0
+    fi
+    local headers=(-H "apikey: $KEY" -H 'Content-Type: application/json')
+    [ -n "$BEARER" ] && headers+=(-H "Authorization: Bearer $KEY")
+    curl -sS -X "$1" "$URL/auth/v1$2" "${headers[@]}" --data "$3"
+  }
+  local email id
+  email=$(jq -rn --arg e "$ADMIN_EMAIL" '$e | ascii_downcase')
+  id=$(sql "select id as n from auth.users where lower(email) = '${email//\'/\'\'}'" | jq -r '.[0].n // empty')
+  [ "$id" != 0 ] || id=
+  if [ -z "$id" ]; then
+    [ "$TEMPLATES" = set ] || fail 'No account with admin_email yet, and the invitation email would carry a link the panel cannot open (default template). Create the account first: Supabase dashboard, Authentication, Users, Add user, Create new user, your email, a password, Auto Confirm User on. Then run the workflow again.'
+    id=$(auth POST /invite "$(jq -n --arg e "$email" '{email: $e}')" | jq -r '.id // empty')
+    [ -n "$id" ] || fail 'Supabase did not send the invitation. Create the account in the dashboard instead (Authentication, Users, Add user, Create new user, Auto Confirm User on), then run the workflow again.'
+    echo "$LOG.admin invited"
+  fi
+  run_auth() { if [ -n "$DRY_RUN" ]; then auth "$@" >/dev/null; else auth "$@" | jq -e '.id' >/dev/null; fi; }
+  run_auth PUT "/admin/users/$id" '{"app_metadata": {"role": "admin", "display_name": "Admin"}}'
+  sql "select role as n from public.profiles where id = '$id'" | jq -r "\"$LOG.admin role \" + ((.[0].n // \"none\") | tostring)"
+}

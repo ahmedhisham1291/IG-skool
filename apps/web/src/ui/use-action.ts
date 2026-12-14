@@ -4,6 +4,7 @@
 // a toast for the outcome (the message comes from strings.errors by code), and a dropped
 // connection as a `network` failure.
 
+import type { ErrorCode } from '@ig-skool/shared';
 import { useCallback } from 'react';
 
 import { fail, type ActionResult } from '@/lib/results';
@@ -18,13 +19,15 @@ interface Options<T> {
   failure: string;
   /** Drop a call made while the last one still runs (creating actions). */
   exclusive?: boolean;
+  /** Words for a failure code that mean more here than the general ones of strings.errors. */
+  messages?: Partial<Record<ErrorCode, string>>;
 }
 
 const onThrow = () => fail('network');
 
 export function useAction<I, T>(
   action: (input: I) => Promise<ActionResult<T>>,
-  { success, failure, exclusive }: Options<T>,
+  { success, failure, exclusive, messages }: Options<T>,
 ) {
   const toast = useToast();
   const { run, pending } = useServerAction(action, onThrow, { exclusive });
@@ -39,11 +42,12 @@ export function useAction<I, T>(
           toast({ title, tone: 'success' });
         }
       } else {
-        toast({ title: failure, description: strings.errors[result.code], tone: 'error' });
+        const description = messages?.[result.code] ?? strings.errors[result.code];
+        toast({ title: failure, description, tone: 'error' });
       }
       return result;
     },
-    [run, success, failure, toast],
+    [run, success, failure, messages, toast],
   );
 
   return { run: execute, pending };

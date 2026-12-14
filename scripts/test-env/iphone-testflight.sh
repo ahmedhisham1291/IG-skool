@@ -1,19 +1,51 @@
 #!/usr/bin/env bash
-# Builds the iPhone app against the hosted test project and sends it to TestFlight
-# (docs/TEST_ENVIRONMENT.md). Run on a Mac in Terminal: bash iphone-testflight.sh
+# Builds the iPhone app and sends it to TestFlight. Run on a Mac in Terminal:
+#   bash iphone-testflight.sh              the TEST build (docs/TEST_ENVIRONMENT.md)
+#   bash iphone-testflight.sh production   the PRODUCTION build (docs/PRODUCTION_ENVIRONMENT.md)
 # It asks for your Expo and Apple sign-ins itself; nothing you type is stored by this script.
 #
-# Reads ig-skool-test.env next to this script or in ~/Downloads/ig-skool-test/ (public values
-# only: EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_ANON_KEY, optional EXPO_PUBLIC_WEB_URL
-# and EAS_PROJECT_ID), and writes EAS_PROJECT_ID back to it after the first run.
+# Both builds are the store app (bundle id com.igskool.app, fixed by the first TestFlight upload)
+# and differ only in where they point (docs/adr/0060):
+#   test        reads ig-skool-test.env, EAS environment "preview", profile "test", update
+#               channel "test", name "IG Skool Test" on the phone. Never submit it for review.
+#   production  reads ig-skool-production.env, EAS environment "production", profile
+#               "production", update channel "production", name "IG Skool".
+# The env file (next to this script or in ~/Downloads/ig-skool-<target>/) holds public values
+# only: EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_ANON_KEY, EXPO_PUBLIC_WEB_URL, optional
+# EXPO_PUBLIC_TURNSTILE_SITE_KEY, EXPO_PUBLIC_SENTRY_DSN and EAS_PROJECT_ID (written back after
+# the first run).
 set -euo pipefail
 
+target="${1:-test}"
+case "$target" in
+  test) easenv=preview profile=test app_name='IG Skool Test' ;;
+  production) easenv=production profile=production app_name='IG Skool' ;;
+  *) echo "Use: bash iphone-testflight.sh [test|production]"; exit 1 ;;
+esac
+
 here=$(cd "$(dirname "$0")" && pwd)
-envfile="$here/ig-skool-test.env"
-[ -f "$envfile" ] || envfile="$HOME/Downloads/ig-skool-test/ig-skool-test.env"
-[ -f "$envfile" ] || { echo "ig-skool-test.env not found (see docs/TEST_ENVIRONMENT.md)"; exit 1; }
+find_env() { # target: the env file of that target, or nothing
+  local f="$here/ig-skool-$1.env"
+  [ -f "$f" ] || f="$HOME/Downloads/ig-skool-$1/ig-skool-$1.env"
+  [ -f "$f" ] && echo "$f"
+  return 0
+}
+envfile=$(find_env "$target")
+[ -n "$envfile" ] || { echo "ig-skool-$target.env not found (see docs/TEST_ENVIRONMENT.md or docs/PRODUCTION_ENVIRONMENT.md)"; exit 1; }
 set -a; . "$envfile"; set +a
 : "${EXPO_PUBLIC_SUPABASE_URL:?missing in $envfile}" "${EXPO_PUBLIC_SUPABASE_ANON_KEY:?missing in $envfile}"
+
+if [ "$target" = production ]; then
+  : "${EXPO_PUBLIC_WEB_URL:?missing in $envfile: the stores need the privacy page of the web panel}"
+  # Never a production build that points at the test project.
+  testfile=$(find_env test)
+  if [ -n "$testfile" ] && grep -qxF "EXPO_PUBLIC_SUPABASE_URL=$EXPO_PUBLIC_SUPABASE_URL" "$testfile"; then
+    echo "ig-skool-production.env has the TEST project's address. Put the production project's address in it."
+    exit 1
+  fi
+  read -r -p "This builds the app for real families, pointing at $EXPO_PUBLIC_SUPABASE_URL. Type production to go on: " answer
+  [ "$answer" = production ] || { echo "Stopped; nothing was changed."; exit 1; }
+fi
 
 command -v node >/dev/null || { echo "Install Node 22 first: https://nodejs.org"; exit 1; }
 command -v git >/dev/null || { echo "Install git first: xcode-select --install"; exit 1; }
@@ -47,16 +79,18 @@ if [ -z "${EXPO_PUBLIC_WEB_URL:-}" ]; then
   [ -z "$EXPO_PUBLIC_WEB_URL" ] || printf 'EXPO_PUBLIC_WEB_URL=%s\n' "$EXPO_PUBLIC_WEB_URL" >>"$envfile"
 fi
 export EXPO_PUBLIC_WEB_URL
+export APP_NAME="$app_name"
 
-# The cloud build reads these from the EAS "production" environment, not from this Mac.
-for name in EAS_PROJECT_ID EXPO_PUBLIC_SUPABASE_URL EXPO_PUBLIC_SUPABASE_ANON_KEY EXPO_PUBLIC_WEB_URL; do
+# The cloud build reads these from the EAS environment of the target, not from this Mac.
+for name in EAS_PROJECT_ID APP_NAME EXPO_PUBLIC_SUPABASE_URL EXPO_PUBLIC_SUPABASE_ANON_KEY \
+  EXPO_PUBLIC_WEB_URL EXPO_PUBLIC_TURNSTILE_SITE_KEY EXPO_PUBLIC_SENTRY_DSN; do
   value="${!name:-}"
   [ -n "$value" ] || continue
-  eas env:set --environment production --name "$name" --value "$value" \
+  eas env:set --environment "$easenv" --name "$name" --value "$value" \
     --visibility plaintext --non-interactive >/dev/null
-  echo "EAS variable $name set"
+  echo "EAS variable $name set ($easenv)"
 done
 
-# Asks for the Apple sign-in, makes the certificates and the App Store Connect app, builds in
-# the cloud and sends the build to TestFlight.
-eas build --platform ios --profile production --auto-submit
+# Asks for the Apple sign-in, makes the certificates and the App Store Connect app (first time),
+# builds in the cloud and sends the build to TestFlight.
+eas build --platform ios --profile "$profile" --auto-submit

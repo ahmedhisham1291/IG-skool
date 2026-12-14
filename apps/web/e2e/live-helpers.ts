@@ -13,6 +13,7 @@ export const captchaToken = captchaOn ? process.env.E2E_CAPTCHA_TOKEN : undefine
 export const PASSWORD = 'quiet harbour lantern 4817';
 
 export const options = { auth: { persistSession: false, autoRefreshToken: false } };
+const mailpit = process.env.E2E_MAILPIT_URL ?? 'http://127.0.0.1:54324';
 export const admin = createClient(url, serviceKey, options);
 
 function base32(secret: string): Buffer {
@@ -91,4 +92,48 @@ export async function signInWithApp(page: Page, address: string, secret: string)
     .getByLabel('6-digit code')
     .filter({ visible: true })
     .fill(totp(secret, Date.now() + 30_000));
+}
+
+/** The HTML of the newest email to `to` whose subject matches, read from Mailpit. */
+async function newestMail(to: string, subject: RegExp, after = 0): Promise<string> {
+  for (let i = 0; i < 40; i++) {
+    const list = (await (
+      await fetch(`${mailpit}/api/v1/search?query=${encodeURIComponent(`to:"${to}"`)}`)
+    ).json()) as { messages?: { ID: string; Subject: string; Created: string }[] };
+    const found = list.messages?.find(
+      (m) => subject.test(m.Subject) && Date.parse(m.Created) >= after,
+    );
+    if (found) {
+      const msg = (await (await fetch(`${mailpit}/api/v1/message/${found.ID}`)).json()) as {
+        HTML?: string;
+      };
+      if (msg.HTML) return msg.HTML;
+    }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error('no such email');
+}
+
+/** The link of the newest invite email to `to`. */
+export async function inviteLink(to: string): Promise<string> {
+  const html = await newestMail(to, /invited/i);
+  const href = /href="([^"]+)"/.exec(html)?.[1];
+  if (!href) throw new Error('no link in the invite');
+  return href.replaceAll('&amp;', '&');
+}
+
+/** The 6-digit code of the newest password reset email to `to`, sent at `after` or later. */
+export async function resetCode(to: string, after: number): Promise<string> {
+  const html = await newestMail(to, /password reset/i, after - 1000);
+  const code = />\s*(\d{6})\s*</.exec(html)?.[1];
+  if (!code) throw new Error('no code in the reset email');
+  return code;
+}
+
+/** Fill a sign-in family form and press its button until the Turnstile pass lets it through. */
+export async function submitUntil(page: Page, button: string, done: () => Promise<void>) {
+  await expect(async () => {
+    await page.getByRole('button', { name: button }).click();
+    await done();
+  }).toPass({ timeout: 30_000 });
 }

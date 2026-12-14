@@ -78,12 +78,15 @@ test.describe('legal pages', () => {
     ['/privacy', 'Privacy policy'],
     ['/terms', 'Terms of use'],
   ] as const) {
-    test(`${path} opens without a session and says it is a draft`, async ({ page }) => {
+    test(`${path} opens without a session, with no draft notice or review notes`, async ({
+      page,
+    }) => {
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
       await expect(page).toHaveURL(path);
       await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
-      await expect(page.getByText('Draft for legal review')).toBeVisible();
+      await expect(page.getByText('Draft for legal review')).toHaveCount(0);
+      await expect(page.getByText('For the lawyer', { exact: false })).toHaveCount(0);
     });
   }
 
@@ -148,6 +151,49 @@ test.describe('security headers everywhere', () => {
       });
     expect((await post('https://evil.example')).status()).toBe(500);
     expect((await post(new URL(baseURL!).origin)).status()).toBe(200);
+  });
+});
+
+test.describe('the emailed link page (review E-2)', () => {
+  const hash = 'invite-link-of-the-smoke-test';
+  const link = `/auth/confirm?token_hash=${hash}&type=invite`;
+
+  test('a GET shows one button under the panel headers and spends nothing', async ({
+    page,
+    baseURL,
+  }) => {
+    const violations: string[] = [];
+    const outside: string[] = [];
+    page.on('console', (message) => {
+      if (/Content Security Policy|Refused to/i.test(message.text()))
+        violations.push(message.text());
+    });
+    page.on('request', (request) => {
+      if (new URL(request.url()).origin !== new URL(baseURL!).origin) outside.push(request.url());
+    });
+    const response = await page.goto(link);
+    expect(response?.status()).toBe(200);
+    const headers = response?.headers() ?? {};
+    expect(headers['referrer-policy']).toBe('no-referrer');
+    expect(headers['content-security-policy']).toMatch(/script-src 'self' 'nonce-/);
+    expect(headers['content-security-policy']).not.toContain('unsafe-inline');
+    expect(headers['x-frame-options']).toBe('DENY');
+    expect(headers['x-robots-tag']).toContain('noindex');
+    await expect(page.getByRole('button', { name: 'Choose a password' })).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`token_hash=${hash}`));
+    expect(outside).toEqual([]);
+    expect(violations).toEqual([]);
+  });
+
+  test('a link Auth cannot check ends at the usual notice after the button', async ({ page }) => {
+    await page.goto(link);
+    await page.getByRole('button', { name: 'Choose a password' }).click();
+    await expect(page).toHaveURL(/\/sign-in\?reason=link_invalid$/);
+  });
+
+  test('a malformed link goes straight to the usual notice', async ({ page }) => {
+    await page.goto('/auth/confirm?type=invite');
+    await expect(page).toHaveURL(/\/sign-in\?reason=link_invalid$/);
   });
 });
 

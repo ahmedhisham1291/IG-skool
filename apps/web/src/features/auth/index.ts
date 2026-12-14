@@ -14,6 +14,8 @@ export {
   verifyCode,
 } from './api/actions';
 export { confirmEmailLink } from './api/confirm';
+export { requestPasswordReset, verifyResetCode } from './api/reset';
+export { readEmailLink } from './model/email-link';
 export {
   getPasswordContext,
   getSecurityContext,
@@ -33,6 +35,8 @@ export { CaptchaScreen } from './screens/captcha-screen';
 export { VerifyScreen } from './screens/verify-screen';
 export { SetupScreen } from './screens/setup-screen';
 export { SetPasswordScreen } from './screens/set-password-screen';
+export { ConfirmLinkScreen } from './screens/confirm-link-screen';
+export { ResetPasswordScreen } from './screens/reset-password-screen';
 export { SecurityScreen, type SecurityActions } from './screens/security-screen';
 export {
   changePassword,

@@ -80,7 +80,8 @@ export const strings = {
       email: 'Email',
       password: 'Password',
       submit: 'Sign in',
-      help: 'Trouble signing in? Ask an admin to send you a new invite.',
+      help: 'First time here? Open the invitation email an admin sent you.',
+      forgot: 'Forgot password?',
       captcha: 'Check that you are not a robot',
       captchaWait: 'Wait for the robot check to finish, then sign in.',
     },
@@ -93,7 +94,8 @@ export const strings = {
       signed_out: 'You are signed out.',
       refused:
         'This panel is for teachers and the content team. Parents and students use the IG Skool app.',
-      link_invalid: 'That link has expired or was already used. Ask an admin for a new one.',
+      link_invalid:
+        'That link has expired or was already used. Choose "Forgot password?" to get a code by email.',
       password_saved: 'Your password is saved. Sign in with it to continue.',
     },
     verify: {
@@ -146,6 +148,26 @@ export const strings = {
       submit: 'Save password',
       saved: 'Password saved.',
     },
+    // The page an emailed link opens (review E-2): the button spends the link, a GET does not.
+    confirm: {
+      title: 'Your staff account',
+      body: 'Continue to choose a password. You then add a second step for signing in.',
+      submit: 'Choose a password',
+      note: 'This link works once and for a limited time.',
+    },
+    // "Forgot password?" (review E-2): a code by email, the same words for every address.
+    reset: {
+      title: 'Reset your password',
+      body: 'Enter the email of your staff account. We will email you a 6-digit code.',
+      email: 'Email',
+      submit: 'Send code',
+      captchaWait: 'Wait for the robot check to finish, then send the code.',
+      codeTitle: 'Enter the code',
+      sent: 'If this address has a staff account, we have emailed it a 6-digit code. It works for 10 minutes.',
+      codeSubmit: 'Continue',
+      again: 'Send a new code',
+      back: 'Back to sign in',
+    },
     validation: {
       emailRequired: 'Enter your email.',
       emailInvalid: 'Enter an email like name@school.com.',
@@ -158,6 +180,7 @@ export const strings = {
     },
     failures: {
       invalid_credentials: 'That email and password do not match. Check them and try again.',
+      email_invalid: 'Enter an email like name@school.com.',
       not_staff:
         'This panel is for teachers and the content team. Parents and students use the IG Skool app.',
       code_wrong: 'That code is not right. Check it and try again.',
@@ -1086,6 +1109,28 @@ export const strings = {
     next: 'Next page',
     emptyTitle: 'Nobody here yet',
     emptyBody: 'Parents appear when they sign up in the app; teachers when an admin invites them.',
+    // "Invite a teacher" (review E-5). Roles other than teacher are not given here.
+    invite: {
+      open: 'Invite a teacher',
+      title: 'Invite a teacher',
+      body: 'We email them a link to choose a password. They add a second step at their first sign-in.',
+      email: 'Email',
+      name: 'Name',
+      nameHint: 'Shown to their classes and in the panel.',
+      submit: 'Send invite',
+      cancel: 'Cancel',
+      sent: (email: string) => `Invite sent to ${email}`,
+      failures: {
+        conflict:
+          'This address already has an account. If it is a teacher who lost the link, they can use "Forgot password?" on the sign-in page.',
+      } as Partial<Record<ErrorCode, string>>,
+      validation: {
+        emailRequired: 'Enter their email.',
+        emailInvalid: 'Enter an email like name@school.com.',
+        nameRequired: 'Enter their name.',
+        nameLong: 'Use 80 characters or fewer.',
+      },
+    },
     noMatchTitle: 'No one matches',
     noMatchBody: 'Try another name, or search everyone.',
     clearSearch: 'Show everyone',
@@ -1126,6 +1171,8 @@ export const strings = {
       reactivateHint: 'They can sign in again with their password and second step.',
       resendInvite: 'Resend invite',
       resendInviteHint: 'Emails a new invitation link. The old link stops working.',
+      resendInviteUsed:
+        'They have already opened their invitation, so it cannot be sent again. Ask them to use "Forgot password?" on the sign-in page.',
       resetTwoStep: 'Reset second step',
       resetTwoStepHint:
         'Only after you have checked who they are. They set it up again at the next sign-in, and we email them.',
@@ -1353,10 +1400,6 @@ export const strings = {
 
   // Public privacy policy and terms (features/legal); the documents' words are in its model.
   legal: {
-    draftTitle: 'Draft for legal review',
-    draftBody:
-      'This text has not been reviewed by a lawyer yet and is not in force. Words in brackets are filled in before launch.',
-    reviewLabel: 'Open question',
     version: (version: string) => `Version ${version}`,
     contents: 'On this page',
     otherPages: 'Legal',
@@ -1384,6 +1427,10 @@ export const strings = {
       'setup-phone': 'Add a second step, WhatsApp number',
       'setup-phone-code': 'Add a second step, WhatsApp code',
       'set-password': 'Set password',
+      'confirm-link': 'Emailed link, before the button',
+      'reset-email': 'Forgot password, the address',
+      'reset-code': 'Forgot password, the code',
+      'reset-code-wrong': 'Forgot password, wrong code',
       'panel-admin': 'Panel, admin placeholder',
       'panel-teacher': 'Panel, teacher placeholder',
       'panel-table': 'Panel, a table page',
@@ -1440,6 +1487,8 @@ export const strings = {
       people: 'People',
       'people-empty': 'People, no match',
       'people-loading': 'People, loading',
+      'people-invite': 'People, invite a teacher',
+      'people-invite-taken': 'People, invite to an address with an account',
       'person-kid': 'Person, a student with their family',
       'person-teacher': 'Person, an invited teacher',
       'reports-usage': 'Reports, usage',

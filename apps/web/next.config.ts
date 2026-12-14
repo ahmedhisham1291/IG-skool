@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
         source: '/admin/content/labs/:slug',
         headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
       },
+      // The emailed link page carries a one-time token in its address: no Referer at all.
+      { source: '/auth/confirm', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] },
     ];
   },
 };

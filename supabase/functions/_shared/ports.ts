@@ -157,6 +157,17 @@ export interface AuthAdmin {
   updateUser(id: string, patch: { appMetadata: Record<string, string> }): Promise<void>;
   deleteUser(id: string): Promise<void>;
   getEmail(id: string): Promise<string | null>;
+  /**
+   * The account that has this email, if any: its role and whether the email is confirmed
+   * (invite_target() in SQL). invite-teacher asks before inviting.
+   */
+  inviteTarget(email: string): Promise<InviteTarget | null>;
+}
+
+export interface InviteTarget {
+  id: string;
+  role: Role | null;
+  confirmed: boolean;
 }
 
 export interface NewSession {
