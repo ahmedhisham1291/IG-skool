@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(15);
+  expect(LAB_SLUGS).toHaveLength(16);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -721,6 +721,57 @@ test('data collection lab: types, tally, boxes, classes and practice', async ({ 
     ['8', 'Did you leave out 150.0 cm? The sign ≤ puts it in this class.'],
     ['x', 'Type a whole number, for example 7.'],
     ['9', 'Correct: 9 heights are at least 150 cm and less than 160 cm.'],
+  ] as const) {
+    await page.fill('#answerInput', answer);
+    await page.click('#check');
+    await expect(page.locator('#feedback')).toHaveText(reply);
+  }
+  await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('recurring decimals lab: divide, remainders, denominators, order, back and practice', async ({
+  page,
+}) => {
+  const lab = await openLab(page, 'y8-7-1-fractions-and-recurring-decimals');
+  await page.click('#allDigits');
+  await expect(page.locator('#divideWork')).toContainText('Remainder 5 came back');
+  await expect(page.locator('#m-3 .v')).toHaveText('Recurring');
+  for (let i = 0; i < 3; i += 1)
+    await page.getByRole('button', { name: 'Decrease the denominator' }).click();
+  await expect(page.locator('#m-1 .v')).toHaveText('5/8');
+  await expect(page.locator('#m-2 .v')).toHaveText('0.625');
+  await page.getByRole('slider', { name: /Fraction point/ }).press('ArrowRight');
+  await expect(page.locator('#m-4 .f')).toContainText('simplest form 3/4');
+
+  await page.getByRole('tab', { name: /Remainders/ }).click();
+  await page.getByRole('slider', { name: /Start remainder/ }).press('ArrowLeft');
+  await expect(page.locator('#cycleWork')).toContainText('5 → 2 → 4 → 0');
+
+  await page.getByRole('tab', { name: /Denominator/ }).click();
+  await page.locator('[data-tile="12"]').click();
+  await expect(page.locator('#denomWork')).toContainText('12 = 2 × 2 × 3');
+
+  await page.getByRole('tab', { name: /Order/ }).click();
+  await page.click('#zoomIn');
+  await page.click('#zoomIn');
+  await expect(page.locator('#orderWork')).toContainText(
+    'Smallest first: 2/9, 0.23, 0.23 with 23 recurring, 0.23 with 3 recurring.',
+  );
+
+  await page.getByRole('tab', { name: /To a fraction/ }).click();
+  await page.click('#sup');
+  await expect(page.locator('#m-3 .v')).toHaveText('—');
+  await page.click('#sup');
+  await expect(page.locator('#m-4 .v')).toHaveText('5/33');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.getByRole('button', { name: 'Challenge 6' }).click();
+  for (const [answer, reply] of [
+    ['27/99', 'That is equal to the answer, but simplify it: divide the top and bottom by 9.'],
+    ['x', 'Type a fraction, for example 4/9.'],
+    ['3/11', 'Correct: 100x − x = 99x = 27, so x = 27/99 = 3/11.'],
   ] as const) {
     await page.fill('#answerInput', answer);
     await page.click('#check');
