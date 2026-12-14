@@ -41,7 +41,7 @@ Start the slow steps first; they run in parallel with the rest.
    - The age from which a child may agree alone, and whether the guardian consent and the way a parent is identified are enough.
    - Transfers of data to the providers' countries (Supabase region, Mux, Twilio, Cloudflare, Resend, Expo, Sentry).
    - Retention periods, the limits of liability, the governing law, the app's name and listing (no exam board or syllabus is named in anything users or stores see; the final name is the owner's call), and the rules for children under 13 (Years 7 and 8 start at about 11).
-4. Fill in the placeholders in both documents with the lawyer's answers (SETUP.md, "Legal pages"), remove the `review` notes, change `version` in each file, and remove the draft notice (`strings.legal.draftTitle` and its `Notice` in `features/legal/screens/legal-screen.tsx`). If the consent text changes, publish it in Settings under a new version.
+4. Done in W55 (ADR 0059): the owner decided to launch with the current texts without a lawyer's review. The publisher is filled in, the draft notice is gone, the `review` notes stay internal, and each `version` is its date. Still open before the pages are complete: `[Country of law]` (SETUP.md, "Legal pages"). Open legal questions, for whenever a lawyer looks at them: every question in point 3; the publisher's full legal name, legal form, commercial registration and street address (the pages say "vehiclecoders, Giza, Egypt"); the regions where the data is kept (the pages say only that providers may keep it outside the user's country); how long backups keep deleted data (the pages say "when those backups expire"); and a data protection officer or a registration with the Personal Data Protection Center, if needed. If the consent text changes, publish it in Settings under a new version.
 
 ## 2 and 3. Apple Developer Program as an organisation
 
@@ -107,45 +107,9 @@ Personal developer accounts created after 13 November 2023 must run a closed tes
 
 ## 10. App Store: listing, privacy, age rating, review
 
-App Store Connect, Apps, "+", New App: platform iOS, the name, primary language English (U.K.) or (U.S.), the bundle id, a SKU (any internal code).
+The app record exists (App Store Connect app id 6847022331) and a first build is on TestFlight. Every field to fill in, in order, with the value to paste or the answer to choose (app information, price and availability, the age rating questionnaire and the Kids Category, App Privacy, export compliance, review account and notes, URLs, copyright, screenshots), is in [`store/app-store-checklist.md`](store/app-store-checklist.md), checked against Apple's pages on 14 December 2026. Its "Needs the owner" list at the top names what is still to decide.
 
-### App information
-
-- Category: Education. Not the Kids category.
-- Privacy policy URL: `https://<web panel>/privacy`. Terms: Apple's standard licence is fine; add `https://<web panel>/terms` as the EULA link or in the description.
-- Content rights: the app shows content the company owns or licensed.
-
-### App privacy (the "nutrition label")
-
-Data used to track you: none. No data is used for tracking or advertising, and no data broker receives any. For each type below, "Linked to the user: yes", "Used for tracking: no".
-
-| Apple data type | What it is in IG Skool | Purpose |
-| --- | --- | --- |
-| Contact info, Email address | Parent's and teacher's sign-in email | App functionality |
-| Contact info, Name | Parent's display name, child's first name | App functionality |
-| Contact info, Phone number | Parent's WhatsApp number for sign-in codes (optional) | App functionality |
-| Identifiers, User ID | The account id | App functionality |
-| Identifiers, Device ID | The random installation id of the phone a child signs in on | App functionality |
-| User content, Other user content | Quiz and exam answers | App functionality |
-| Usage data, Product interaction | Lesson video progress, completed lessons | App functionality |
-| Diagnostics, Crash data and Performance data | Error reports (Sentry), once monitoring is on | App functionality |
-| Other data | Grades and the guardian consent record | App functionality |
-
-Not collected: location, contacts, photos or videos, audio, browsing or search history, health, financial information, purchases, advertising data. If the monitoring work sends the user id with error reports, mark the diagnostics "linked"; otherwise "not linked".
-
-### Age rating
-
-Answer the questionnaire as the app is: no violence, no sexual content or nudity, no profanity, no horror, no drugs, alcohol or tobacco, no gambling or contests, no medical or wellness content, no unrestricted web access (the in-app browser opens only the app's own legal pages), no user-generated content shared with others and no messaging between users. In-app controls: yes, parental controls (the parent creates and manages each child's account, and a child signs in only with a one-time code from the parent). Age assurance: no.
-
-The calculated rating will likely be the lowest. The terms set the children's age at about 11 to 18 (Year 7 to Year 12, W34), so do not override to 13+: keep the calculated rating, or the one the lawyer advises. "Made for Kids": no.
-
-### Review notes and demo account
-
-App Review Information: sign-in required, with the review parent's email and password, and in Notes the text of [`store/review-notes.md`](store/review-notes.md) filled in: the fixed second-step code of the review switch (step 7) and the path to the student sign-in (parent, Family, the child, "Code for a new device", sign out, "Student", enter the code). Contact: a person and phone number reachable during review.
-
-### Build and submit
-
-Pick the TestFlight build, answer export compliance (already set: standard encryption only), add the screenshots and texts from `store/listing.md`, set the price to free and the countries chosen with the lawyer, then "Add for Review" and "Submit". Status becomes "Waiting for Review", then "In Review".
+In short: category Education, not the Kids Category; price free; rating 4+ from the questionnaire, no override; no data used for tracking; export compliance answered in the build (`usesNonExemptEncryption: false`); the review parent passes the second step with the review switch (step 7); screenshots in `store/screenshots/ios/`.
 
 ## 11. Google Play: listing, data safety, content rating, review
 

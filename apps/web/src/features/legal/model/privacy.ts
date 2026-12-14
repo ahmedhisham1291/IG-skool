@@ -1,4 +1,5 @@
-// Draft privacy policy. A lawyer must review it before launch (docs/RELEASE.md).
+// Privacy policy. In force without a lawyer's review (the owner's decision, W55; docs/adr/0059).
+// The review(...) notes are internal questions for a later legal review: the page never shows them.
 import { list, p, review, type LegalDocument } from './document';
 
 export const privacyPolicy: LegalDocument = {
@@ -6,16 +7,19 @@ export const privacyPolicy: LegalDocument = {
   title: 'Privacy policy',
   summary:
     'What IG Skool collects about parents, children and teachers, why, who helps us run the service, and how to delete it.',
-  version: 'draft-2026-12',
+  version: '2026-12-14',
   sections: [
     {
       id: 'about',
       heading: 'About this policy',
       blocks: [
         p(
-          'IG Skool is an app for learning maths from Year 7 to Year 12, with lesson videos, notes, quizzes and exams. It is run by [Company name], [Company address] ("we"). This policy applies to the IG Skool phone app and web panel from [Effective date].',
+          'IG Skool is an app for learning maths from Year 7 to Year 12, with lesson videos, notes, quizzes and exams. It is run by vehiclecoders, Giza, Egypt ("we"). This policy applies to the IG Skool phone app and web panel; its version and date are shown at the top of this page.',
         ),
-        p('Questions about privacy go to [Contact email].'),
+        p('Questions about privacy go to info@vehiclecoders.com.'),
+        review(
+          'For the lawyer: confirm that "vehiclecoders" is the full legal name of the publisher, and whether its legal form, commercial registration number and full street address must be stated here.',
+        ),
       ],
     },
     {
@@ -112,9 +116,11 @@ export const privacyPolicy: LegalDocument = {
           'Expo: push notifications and app updates. Apple and Google deliver the notifications to phones.',
           'Sentry: error reports.',
           'Apple and Google: sign-in with their accounts, if you choose it.',
-          '[Hosting provider]: hosting of the web panel.',
+          'The company that hosts the web panel: hosting of the web panel.',
         ),
-        p('Data is stored and processed in [Data locations].'),
+        p(
+          'These providers may store and process data outside your country, in the countries where they run their services.',
+        ),
         review(
           'For the lawyer: check the agreement with each provider, and whether moving data to these countries needs a permit, a contract clause or consent under the laws that apply.',
         ),
@@ -126,10 +132,10 @@ export const privacyPolicy: LegalDocument = {
       blocks: [
         list(
           'Account and learning data: while the account exists.',
-          'After an account is deleted: removed from the live service within [Deletion period] and from backups within [Backup retention].',
+          'After an account is deleted: removed from the live service at once, and from backups when those backups expire.',
           'Sign-in codes: they expire after 10 minutes. WhatsApp codes are made and checked by Twilio and never stored by us; children’s codes are stored only in a scrambled form.',
           'The WhatsApp number and the authenticator key of the second step: while the account exists; removed when you remove that step or delete the account.',
-          'The security record of important actions: [Audit retention].',
+          'The security record of important actions: two years, then it is deleted automatically.',
         ),
       ],
     },
@@ -142,7 +148,7 @@ export const privacyPolicy: LegalDocument = {
           'Delete one child: in the app, open the child, then Remove under Manage. Their sign-in, progress and grades are deleted.',
           'Change names and the sign-in steps in the app at any time.',
           'Turn push notifications and the weekly email off in Settings.',
-          'Ask for a copy of your data, a correction, or deletion by writing to [Contact email].',
+          'Ask for a copy of your data, a correction, or deletion by writing to info@vehiclecoders.com.',
         ),
       ],
     },
@@ -160,7 +166,7 @@ export const privacyPolicy: LegalDocument = {
       heading: 'Laws and your rights',
       blocks: [
         p(
-          'Data protection laws give you rights over your data, such as access, correction and deletion. Write to [Contact email] to use them.',
+          'Data protection laws give you rights over your data, such as access, correction and deletion. Write to info@vehiclecoders.com to use them.',
         ),
         review(
           "For the lawyer: Egypt's Personal Data Protection Law (Law No. 151 of 2020) and its executive regulations (2025) may apply, as may the laws of other countries where families use the app. Confirm which laws apply, the legal basis for each use of data, any registration, licence or data protection officer that is required, how children's data must be handled, and the deadline for answering requests.",
@@ -179,7 +185,7 @@ export const privacyPolicy: LegalDocument = {
     {
       id: 'contact',
       heading: 'Contact',
-      blocks: [p('[Company name], [Company address]. Email: [Contact email].')],
+      blocks: [p('vehiclecoders, Giza, Egypt. Email: info@vehiclecoders.com.')],
     },
   ],
 };

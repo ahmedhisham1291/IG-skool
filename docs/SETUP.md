@@ -244,24 +244,26 @@ The steps, in order, are in [`RELEASE.md`](RELEASE.md). The values it needs:
 
 The icon and splash are drawn by `pnpm --filter @ig-skool/mobile brand-assets` (needs `rsvg-convert` from librsvg). Run it again only if the mark changes.
 
+### App Store page (W53)
+
+Follow [`store/app-store-checklist.md`](store/app-store-checklist.md) in App Store Connect; it pastes the texts and uploads the pictures from `docs/store/`. What only you can do:
+
+1. Decide the open items at the top of the checklist: seller name (personal or company account), the web addresses, the copyright line, the review contact phone and the review account email.
+2. Decide iPad support: the checklist recommends `supportsTablet: false` in `apps/mobile/app.config.ts` and a new build (0.1.0, build 2) before submitting; if you keep build 1, upload the iPad pictures too.
+3. In production: `SECOND_STEP_KEY` set, the Twilio variables unset (no WhatsApp codes at launch), then the review switch secrets above, then create the review family (RELEASE.md, step 7).
+4. If the screens change, make new pictures with `pnpm --filter @ig-skool/mobile screenshots --store` (written to `docs/store/screenshots/ios/`).
+
 ## Legal pages (W22)
 
-`/privacy` and `/terms` on the web panel are public drafts. A lawyer must review them before launch, including what Egypt's Personal Data Protection Law (Law No. 151 of 2020) and its executive regulations (2025) require; the questions are listed in [`RELEASE.md`](RELEASE.md), step 1. The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`. Fill in every placeholder (they show highlighted on the pages; the tests fail on a placeholder not in this list):
+`/privacy` and `/terms` on the web panel are the texts the app launches with: the owner decided that no lawyer reviews them now (W55, [ADR 0059](adr/0059-legal-pages-in-force-without-review.md)). The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`; the publisher is vehiclecoders, Giza, Egypt, info@vehiclecoders.com. Make sure that inbox is read: it receives privacy and deletion requests. The `review(...)` notes in those files are internal and never shown; the open legal questions are listed in [`RELEASE.md`](RELEASE.md), step 1.
+
+One placeholder is still on the page, marked, because nobody has given its value (the tests fail on a placeholder not in this list):
 
 | Placeholder | What to put |
 | --- | --- |
-| `[Company name]` | The legal name of the company that publishes the app |
-| `[Company address]` | Its registered address |
-| `[Contact email]` | An address that is read, for privacy and deletion requests |
-| `[Country of law]` | The country whose law governs the terms |
-| `[Effective date]` | The date the documents take effect |
-| `[Hosting provider]` | The web panel's host (for example Vercel) |
-| `[Data locations]` | The countries or regions where Supabase and the other providers keep the data |
-| `[Deletion period]` | How soon a deleted account leaves the live database (deletion in the app is immediate; say so, or the period the lawyer prefers) |
-| `[Backup retention]` | How long Supabase backups keep deleted data (depends on the plan) |
-| `[Audit retention]` | How long `audit_log` rows are kept |
+| `[Country of law]` | The country whose law governs the terms (`terms.ts`, "Law and disputes") |
 
-Then remove the `review(...)` notes and the draft notice, and change each document's `version`. The phone app links to the pages only when `EXPO_PUBLIC_WEB_URL` is set.
+Fill it in and change both documents' `version` to the date of the change. Other values the pages state come from the code: deletion in the app is immediate, and audit records are kept two years (`retention.audit_log_days`, 730 by default); if you change that setting, change the privacy policy with it. The phone app links to the pages only when `EXPO_PUBLIC_WEB_URL` is set.
 
 ## Accessibility check on a real phone (W25)
 
