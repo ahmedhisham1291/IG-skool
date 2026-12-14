@@ -54,6 +54,10 @@ async function shownThenRefreshFails(ui: ReactElement) {
   await act(async () => {
     await client.refetchQueries({ queryKey: assessmentKeys.review(ATTEMPT) });
   });
+  // Let the query's batched notification reach the screen.
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 0));
+  });
   expect(review).toHaveBeenCalledTimes(2);
   expect(screen.queryByText(strings.kit.errorState.offlineTitle)).toBeNull();
   expect(screen.getAllByText('Fractions exam')).not.toHaveLength(0);

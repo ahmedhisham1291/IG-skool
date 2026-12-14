@@ -54,6 +54,10 @@ it('keeps the signed-in device when a refresh of it fails', async () => {
   await act(async () => {
     await client.refetchQueries({ queryKey: familyKeys.device(SAMPLE_KID_ID) });
   });
+  // Let the query's batched notification reach the screen.
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 0));
+  });
   expect(fetchKidDevice).toHaveBeenCalledTimes(2);
   expect(screen.queryByText(words.failed)).toBeNull();
   expect(screen.getByText(words.none)).toBeTruthy();
