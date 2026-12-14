@@ -21,6 +21,7 @@ describe('audit filters', () => {
       entity: 'free_period',
       from: '2026-12-01',
       to: '',
+      tz: '',
       page: 1,
     });
     const junk = parseAuditFilters({
@@ -40,11 +41,41 @@ describe('audit filters', () => {
   });
 
   it('turns days into a UTC range that includes the last day', () => {
-    expect(dayRange('2026-12-01', '2026-12-31')).toEqual({
+    expect(dayRange('2026-12-01', '2026-12-31', 'UTC')).toEqual({
       gte: '2026-12-01T00:00:00.000Z',
       lt: '2027-01-01T00:00:00.000Z',
     });
-    expect(dayRange('', '')).toEqual({ gte: null, lt: null });
+    expect(dayRange('', '', 'UTC')).toEqual({ gte: null, lt: null });
+  });
+
+  it('takes the days in the admin’s own time zone (E-8)', () => {
+    // Cairo in December is UTC+02:00: 14 December there runs from 22:00 UTC on the 13th.
+    const cairo = { gte: '2026-12-13T22:00:00.000Z', lt: '2026-12-14T22:00:00.000Z' };
+    expect(dayRange('2026-12-14', '2026-12-14', 'Africa/Cairo')).toEqual(cairo);
+    expect(dayRange('2026-12-14', '2026-12-14', 'Etc/GMT-2')).toEqual(cairo);
+    expect(dayRange('2026-12-14', '2026-12-14', 'UTC')).toEqual({
+      gte: '2026-12-14T00:00:00.000Z',
+      lt: '2026-12-15T00:00:00.000Z',
+    });
+    // A zone with summer time: each day takes the offset it has on that day.
+    expect(dayRange('2026-07-01', '2026-12-01', 'Europe/London')).toEqual({
+      gte: '2026-06-30T23:00:00.000Z',
+      lt: '2026-12-02T00:00:00.000Z',
+    });
+    // Without a zone (no script ran in the browser) the days are UTC days.
+    expect(dayRange('2026-12-14', '', '')).toEqual({ gte: '2026-12-14T00:00:00.000Z', lt: null });
+  });
+
+  it('keeps only a real time zone name from the address', () => {
+    expect(parseAuditFilters({ tz: 'Africa/Cairo' }).tz).toBe('Africa/Cairo');
+    expect(parseAuditFilters({ tz: 'UTC' }).tz).toBe('UTC');
+    for (const junk of ['Mars/Olympus', '../etc', '+02:00', 'a'.repeat(80), 'Africa/Cairo;drop']) {
+      expect(parseAuditFilters({ tz: junk }).tz).toBe('');
+    }
+    expect(hasAuditFilters(parseAuditFilters({ tz: 'Africa/Cairo' }))).toBe(false);
+    expect(auditHref({ from: '2026-12-14', tz: 'Africa/Cairo', page: 2 })).toBe(
+      '/admin/reports/audit?from=2026-12-14&tz=Africa%2FCairo&page=2',
+    );
   });
 
   it('writes addresses without defaults and short data lines', () => {

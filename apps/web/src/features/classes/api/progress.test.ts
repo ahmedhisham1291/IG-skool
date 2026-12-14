@@ -58,31 +58,72 @@ function from(table: string) {
   return builder;
 }
 
+const K1_LESSON = {
+  kid_id: K1,
+  subject_id: SUBJECT,
+  subject_position: 1,
+  section_id: '20000000-0000-4000-8000-000000000002',
+  section_position: 1,
+  lesson_id: '20000000-0000-4000-8000-000000000003',
+  lesson_title: 'Fractions',
+  lesson_position: 1,
+  watched_pct: 100,
+  last_position_s: 0,
+  quiz_attempts_submitted: 1,
+  best_quiz_pct: 90,
+  exam_attempts_used: 1,
+  exam_max_attempts: 2,
+  best_exam_pct: 80,
+  completed_at: '2026-12-01T10:10:00Z',
+  last_activity_at: '2026-12-01T10:10:00Z',
+  status: 'completed',
+};
+
+/** What the progress functions answer the current teacher. */
+function rpcAnswer(name: string, args: Record<string, unknown>) {
+  calls.push(name);
+  const classId = args.p_class;
+  const mine = world.classes!.some((c) => c.id === classId && c.teacher_id === staff.current.id);
+  if (classId && !mine) return { data: null, error: { code: '42501' } };
+  if (name === 'kids_progress_summary')
+    return {
+      data: [
+        {
+          kid_id: K1,
+          username: 't_kid1',
+          display_name: 'Omar',
+          lessons_total: 1,
+          lessons_completed: 1,
+          completed_pct: 100,
+          avg_best_exam_pct: 80,
+          last_activity_at: null,
+        },
+      ],
+      error: null,
+    };
+  if (name === 'class_lesson_progress') return { data: [K1_LESSON], error: null };
+  return { data: [], error: null };
+}
+
+/** An RPC call as the client's builder: an order and a range are taken, the answer is the same. */
+function rpc(name: string, args: Record<string, unknown>) {
+  const chain = {
+    order: () => chain,
+    range: () => chain,
+    then: <T>(resolve: (value: unknown) => T, reject?: (reason: unknown) => T) =>
+      Promise.resolve()
+        .then(() => {
+          const answer = rpcAnswer(name, args);
+          return { ...answer, count: answer.data?.length ?? null };
+        })
+        .then(resolve, reject),
+  };
+  return chain;
+}
+
 const fakeClient = {
   from,
-  rpc: async (name: string, args: Record<string, unknown>) => {
-    calls.push(name);
-    const classId = args.p_class;
-    const mine = world.classes!.some((c) => c.id === classId && c.teacher_id === staff.current.id);
-    if (classId && !mine) return { data: null, error: { code: '42501' } };
-    if (name === 'kids_progress_summary')
-      return {
-        data: [
-          {
-            kid_id: K1,
-            username: 't_kid1',
-            display_name: 'Omar',
-            lessons_total: 1,
-            lessons_completed: 1,
-            completed_pct: 100,
-            avg_best_exam_pct: 80,
-            last_activity_at: null,
-          },
-        ],
-        error: null,
-      };
-    return { data: [], error: null };
-  },
+  rpc,
   functions: {
     invoke: async (_name: string, { body }: { body: { attempt_id: string } }) => ({
       data: {
