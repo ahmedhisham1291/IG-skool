@@ -113,6 +113,8 @@ export interface LearningStore {
   ): Promise<{ question_id: string; exam: Assessment }[]>;
   /** can_access_lesson() in SQL. */
   canAccessLesson(userId: string, lessonId: string): Promise<boolean>;
+  /** can_access_section() in SQL: a unit test (an exam of a section, W66c). */
+  canAccessSection(userId: string, sectionId: string): Promise<boolean>;
   teachesKid(teacherId: string, kidId: string): Promise<boolean>;
 
   getAttempt(id: string): Promise<Attempt | null>;

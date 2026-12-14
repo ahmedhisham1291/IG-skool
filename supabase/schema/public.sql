@@ -792,6 +792,29 @@ $$;
 ALTER FUNCTION "public"."can_access_lesson"("user" "uuid", "lesson" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."can_access_section"("user" "uuid", "section" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.profiles p
+    where p.id = can_access_section."user" and p.deactivated_at is null
+      and (
+        p.role in ('editor', 'admin')
+        or (
+          public.section_is_live(can_access_section.section)
+          and public.year_allows_section(can_access_section."user", can_access_section.section)
+          and coalesce((select s.value = 'true'::jsonb from public.app_settings s where s.key = 'free_period'), false)
+        )
+      )
+  )
+  and exists (select 1 from public.sections s where s.id = can_access_section.section)
+$$;
+
+
+ALTER FUNCTION "public"."can_access_section"("user" "uuid", "section" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."can_add_attachment"("p_lesson" "uuid", "p_class" "uuid", "p_kid" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -1905,7 +1928,7 @@ CREATE OR REPLACE VIEW "public"."v_attempt_history" WITH ("security_invoker"='tr
     "s"."title" AS "assessment_title",
     "s"."lesson_id",
     "l"."title" AS "lesson_title",
-    "l"."section_id",
+    COALESCE("l"."section_id", "s"."section_id") AS "section_id",
     "sec"."subject_id",
     "a"."status",
     ("row_number"() OVER (PARTITION BY "a"."kid_id", "a"."assessment_id" ORDER BY "a"."started_at", "a"."id"))::integer AS "attempt_number",
@@ -1923,7 +1946,7 @@ CREATE OR REPLACE VIEW "public"."v_attempt_history" WITH ("security_invoker"='tr
    FROM ((("public"."attempts" "a"
      JOIN "public"."assessments" "s" ON (("s"."id" = "a"."assessment_id")))
      LEFT JOIN "public"."lessons" "l" ON (("l"."id" = "s"."lesson_id")))
-     LEFT JOIN "public"."sections" "sec" ON (("sec"."id" = "l"."section_id")));
+     LEFT JOIN "public"."sections" "sec" ON (("sec"."id" = COALESCE("l"."section_id", "s"."section_id"))));
 
 
 ALTER VIEW "public"."v_attempt_history" OWNER TO "postgres";
@@ -2106,6 +2129,79 @@ $$;
 
 
 ALTER FUNCTION "public"."kid_time_spent"("p_kid" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE VIEW "public"."v_unit_test_progress" WITH ("security_invoker"='true') AS
+ WITH "tests" AS (
+         SELECT "a"."id" AS "assessment_id",
+            "a"."title",
+            "a"."time_limit_s",
+            "a"."max_attempts",
+            "s"."id" AS "section_id",
+            "s"."position" AS "section_position",
+            "su"."id" AS "subject_id",
+            "su"."position" AS "subject_position",
+            "su"."school_year"
+           FROM (("public"."assessments" "a"
+             JOIN "public"."sections" "s" ON (("s"."id" = "a"."section_id")))
+             JOIN "public"."subjects" "su" ON (("su"."id" = "s"."subject_id")))
+          WHERE (("a"."kind" = 'exam'::"public"."assessment_kind") AND ("a"."lesson_id" IS NULL) AND "a"."published" AND "s"."published" AND "su"."published")
+        ), "tries" AS (
+         SELECT "t"."kid_id",
+            "t"."assessment_id",
+            "count"(*) AS "attempts_used",
+            "max"("round"((((100)::numeric * "t"."score") / "t"."max_score"), 2)) FILTER (WHERE (("t"."status" = 'submitted'::"public"."attempt_status") AND ("t"."score" IS NOT NULL) AND ("t"."max_score" > (0)::numeric))) AS "best_pct",
+            "bool_or"(("t"."status" = 'in_progress'::"public"."attempt_status")) AS "in_progress",
+            "max"(COALESCE("t"."submitted_at", "t"."started_at")) AS "last_attempt_at"
+           FROM "public"."attempts" "t"
+          GROUP BY "t"."kid_id", "t"."assessment_id"
+        )
+ SELECT "k"."id" AS "kid_id",
+    "tests"."subject_id",
+    "tests"."subject_position",
+    "tests"."section_id",
+    "tests"."section_position",
+    "tests"."assessment_id",
+    "tests"."title",
+    "tests"."time_limit_s",
+    "tests"."max_attempts",
+    (COALESCE("tr"."attempts_used", (0)::bigint))::integer AS "attempts_used",
+    "tr"."best_pct",
+    "tr"."last_attempt_at",
+        CASE
+            WHEN COALESCE("tr"."in_progress", false) THEN 'in_progress'::"text"
+            WHEN ("tr"."best_pct" IS NOT NULL) THEN 'done'::"text"
+            WHEN ("tr"."attempts_used" IS NOT NULL) THEN 'tried'::"text"
+            ELSE 'not_started'::"text"
+        END AS "status"
+   FROM (("public"."profiles" "k"
+     JOIN "tests" ON (("tests"."school_year" = "k"."school_year")))
+     LEFT JOIN "tries" "tr" ON ((("tr"."kid_id" = "k"."id") AND ("tr"."assessment_id" = "tests"."assessment_id"))))
+  WHERE ("k"."role" = 'kid'::"public"."app_role");
+
+
+ALTER VIEW "public"."v_unit_test_progress" OWNER TO "postgres";
+
+
+COMMENT ON VIEW "public"."v_unit_test_progress" IS 'Each published unit test (a section exam) of a kid''s year with the kid''s attempts used, best percentage and status (W66c). RLS of the caller applies.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."kid_unit_test_progress"("p_kid" "uuid", "p_subject" "uuid" DEFAULT NULL::"uuid") RETURNS SETOF "public"."v_unit_test_progress"
+    LANGUAGE "plpgsql" STABLE
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.assert_can_see_kid(p_kid);
+  return query
+    select v.* from public.v_unit_test_progress v
+    where v.kid_id = p_kid and (p_subject is null or v.subject_id = p_subject)
+    order by v.subject_position, v.section_position, v.section_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."kid_unit_test_progress"("p_kid" "uuid", "p_subject" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."kids_progress_summary"("p_class" "uuid" DEFAULT NULL::"uuid", "p_subject" "uuid" DEFAULT NULL::"uuid") RETURNS TABLE("kid_id" "uuid", "username" "text", "display_name" "text", "lessons_total" integer, "lessons_completed" integer, "completed_pct" numeric, "avg_best_exam_pct" numeric, "last_activity_at" timestamp with time zone)
@@ -3349,6 +3445,22 @@ $$;
 
 
 ALTER FUNCTION "public"."second_step_try"("p_user" "uuid", "p_method" "text", "p_valid" boolean) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."section_is_live"("section" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1
+    from public.sections s
+    join public.subjects su on su.id = s.subject_id
+    where s.id = section and s.published and su.published
+  )
+$$;
+
+
+ALTER FUNCTION "public"."section_is_live"("section" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."session_is_active"("p_user" "uuid", "p_session" "uuid") RETURNS boolean
@@ -5463,7 +5575,12 @@ CREATE POLICY "assessments: editor update" ON "public"."assessments" FOR UPDATE 
 
 
 
-CREATE POLICY "assessments: published or editor read" ON "public"."assessments" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ("published" AND (("lesson_id" IS NULL) OR ( SELECT "public"."lesson_is_live"("assessments"."lesson_id") AS "lesson_is_live")))));
+CREATE POLICY "assessments: published or editor read" ON "public"."assessments" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ("published" AND
+CASE
+    WHEN ("lesson_id" IS NOT NULL) THEN ( SELECT "public"."lesson_is_live"("assessments"."lesson_id") AS "lesson_is_live")
+    WHEN ("section_id" IS NOT NULL) THEN ( SELECT "public"."section_is_live"("assessments"."section_id") AS "section_is_live")
+    ELSE true
+END)));
 
 
 
@@ -6126,6 +6243,11 @@ GRANT ALL ON FUNCTION "public"."can_access_lesson"("user" "uuid", "lesson" "uuid
 
 
 
+REVOKE ALL ON FUNCTION "public"."can_access_section"("user" "uuid", "section" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."can_access_section"("user" "uuid", "section" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."can_add_attachment"("p_lesson" "uuid", "p_class" "uuid", "p_kid" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."can_add_attachment"("p_lesson" "uuid", "p_class" "uuid", "p_kid" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."can_add_attachment"("p_lesson" "uuid", "p_class" "uuid", "p_kid" "uuid") TO "authenticated";
@@ -6430,6 +6552,17 @@ GRANT ALL ON FUNCTION "public"."kid_time_spent"("p_kid" "uuid") TO "service_role
 
 
 
+GRANT ALL ON TABLE "public"."v_unit_test_progress" TO "authenticated";
+GRANT ALL ON TABLE "public"."v_unit_test_progress" TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."kid_unit_test_progress"("p_kid" "uuid", "p_subject" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."kid_unit_test_progress"("p_kid" "uuid", "p_subject" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."kid_unit_test_progress"("p_kid" "uuid", "p_subject" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."kids_progress_summary"("p_class" "uuid", "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kids_progress_summary"("p_class" "uuid", "p_subject" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."kids_progress_summary"("p_class" "uuid", "p_subject" "uuid") TO "authenticated";
@@ -6652,6 +6785,12 @@ GRANT ALL ON FUNCTION "public"."second_step_locked"("p_user" "uuid", "p_method" 
 
 REVOKE ALL ON FUNCTION "public"."second_step_try"("p_user" "uuid", "p_method" "text", "p_valid" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."second_step_try"("p_user" "uuid", "p_method" "text", "p_valid" boolean) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."section_is_live"("section" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."section_is_live"("section" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."section_is_live"("section" "uuid") TO "service_role";
 
 
 

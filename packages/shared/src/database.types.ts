@@ -54,6 +54,13 @@ export type Database = {
             referencedColumns: ['id'];
           },
           {
+            foreignKeyName: 'assessment_questions_assessment_id_fkey';
+            columns: ['assessment_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['assessment_id'];
+          },
+          {
             foreignKeyName: 'assessment_questions_question_id_fkey';
             columns: ['question_id'];
             isOneToOne: false;
@@ -134,6 +141,13 @@ export type Database = {
             columns: ['section_id'];
             isOneToOne: false;
             referencedRelation: 'v_section_progress';
+            referencedColumns: ['section_id'];
+          },
+          {
+            foreignKeyName: 'assessments_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['section_id'];
           },
         ];
@@ -222,6 +236,13 @@ export type Database = {
             referencedColumns: ['kid_id'];
           },
           {
+            foreignKeyName: 'attachments_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
             foreignKeyName: 'attachments_kid_id_fkey';
             columns: ['kid_id'];
             isOneToOne: false;
@@ -247,6 +268,13 @@ export type Database = {
             columns: ['kid_id'];
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'attachments_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
           {
@@ -365,6 +393,13 @@ export type Database = {
             referencedColumns: ['id'];
           },
           {
+            foreignKeyName: 'attempts_assessment_id_fkey';
+            columns: ['assessment_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['assessment_id'];
+          },
+          {
             foreignKeyName: 'attempts_kid_id_fkey';
             columns: ['kid_id'];
             isOneToOne: false;
@@ -390,6 +425,13 @@ export type Database = {
             columns: ['kid_id'];
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'attempts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
         ];
@@ -478,6 +520,13 @@ export type Database = {
             referencedRelation: 'v_subject_progress';
             referencedColumns: ['kid_id'];
           },
+          {
+            foreignKeyName: 'class_members_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       classes: {
@@ -529,6 +578,13 @@ export type Database = {
             referencedColumns: ['subject_id'];
           },
           {
+            foreignKeyName: 'classes_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['subject_id'];
+          },
+          {
             foreignKeyName: 'classes_teacher_id_fkey';
             columns: ['teacher_id'];
             isOneToOne: false;
@@ -554,6 +610,13 @@ export type Database = {
             columns: ['teacher_id'];
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'classes_teacher_id_fkey';
+            columns: ['teacher_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
         ];
@@ -636,6 +699,13 @@ export type Database = {
             referencedColumns: ['kid_id'];
           },
           {
+            foreignKeyName: 'consents_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
             foreignKeyName: 'consents_parent_id_fkey';
             columns: ['parent_id'];
             isOneToOne: false;
@@ -661,6 +731,13 @@ export type Database = {
             columns: ['parent_id'];
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'consents_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
           {
@@ -802,6 +879,13 @@ export type Database = {
             referencedRelation: 'assessments';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'content_unit_tests_assessment_id_fkey';
+            columns: ['assessment_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['assessment_id'];
+          },
         ];
       };
       device_codes: {
@@ -863,6 +947,13 @@ export type Database = {
             referencedColumns: ['kid_id'];
           },
           {
+            foreignKeyName: 'device_codes_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
             foreignKeyName: 'device_codes_kid_id_fkey';
             columns: ['kid_id'];
             isOneToOne: false;
@@ -888,6 +979,13 @@ export type Database = {
             columns: ['kid_id'];
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'device_codes_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
         ];
@@ -944,6 +1042,13 @@ export type Database = {
             referencedColumns: ['subject_id'];
           },
           {
+            foreignKeyName: 'entitlements_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['subject_id'];
+          },
+          {
             foreignKeyName: 'entitlements_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
@@ -969,6 +1074,13 @@ export type Database = {
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'entitlements_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
         ];
@@ -1020,6 +1132,13 @@ export type Database = {
             columns: ['kid_id'];
             isOneToOne: true;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'kid_sessions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
         ];
@@ -1083,6 +1202,13 @@ export type Database = {
             columns: ['kid_id'];
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'lesson_progress_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
           {
@@ -1234,6 +1360,13 @@ export type Database = {
             referencedRelation: 'v_section_progress';
             referencedColumns: ['section_id'];
           },
+          {
+            foreignKeyName: 'lessons_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['section_id'];
+          },
         ];
       };
       notification_events: {
@@ -1319,6 +1452,13 @@ export type Database = {
             referencedRelation: 'v_subject_progress';
             referencedColumns: ['kid_id'];
           },
+          {
+            foreignKeyName: 'notification_prefs_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       notifications: {
@@ -1385,6 +1525,13 @@ export type Database = {
             referencedRelation: 'v_subject_progress';
             referencedColumns: ['kid_id'];
           },
+          {
+            foreignKeyName: 'notifications_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       panel_sessions: {
@@ -1431,6 +1578,13 @@ export type Database = {
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'panel_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
         ];
@@ -1533,6 +1687,13 @@ export type Database = {
             referencedRelation: 'v_subject_progress';
             referencedColumns: ['kid_id'];
           },
+          {
+            foreignKeyName: 'profiles_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       push_tickets: {
@@ -1584,6 +1745,13 @@ export type Database = {
             referencedRelation: 'v_subject_progress';
             referencedColumns: ['kid_id'];
           },
+          {
+            foreignKeyName: 'push_tickets_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       push_tokens: {
@@ -1633,6 +1801,13 @@ export type Database = {
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'push_tokens_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
         ];
@@ -1737,6 +1912,13 @@ export type Database = {
             referencedRelation: 'v_subject_progress';
             referencedColumns: ['kid_id'];
           },
+          {
+            foreignKeyName: 'questions_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       rate_limits: {
@@ -1807,6 +1989,13 @@ export type Database = {
             columns: ['subject_id'];
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['subject_id'];
+          },
+          {
+            foreignKeyName: 'sections_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['subject_id'];
           },
         ];
@@ -1929,6 +2118,13 @@ export type Database = {
             referencedColumns: ['kid_id'];
           },
           {
+            foreignKeyName: 'subscriptions_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
             foreignKeyName: 'subscriptions_plan_id_fkey';
             columns: ['plan_id'];
             isOneToOne: false;
@@ -1995,6 +2191,13 @@ export type Database = {
             referencedRelation: 'v_subject_progress';
             referencedColumns: ['kid_id'];
           },
+          {
+            foreignKeyName: 'totp_steps_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       verified_sessions: {
@@ -2046,6 +2249,13 @@ export type Database = {
             referencedRelation: 'v_subject_progress';
             referencedColumns: ['kid_id'];
           },
+          {
+            foreignKeyName: 'verified_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
       weekly_reports: {
@@ -2095,6 +2305,13 @@ export type Database = {
             columns: ['parent_id'];
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'weekly_reports_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
         ];
@@ -2154,6 +2371,13 @@ export type Database = {
             referencedRelation: 'v_subject_progress';
             referencedColumns: ['kid_id'];
           },
+          {
+            foreignKeyName: 'whatsapp_steps_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
         ];
       };
     };
@@ -2204,6 +2428,13 @@ export type Database = {
             referencedColumns: ['id'];
           },
           {
+            foreignKeyName: 'attempts_assessment_id_fkey';
+            columns: ['assessment_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['assessment_id'];
+          },
+          {
             foreignKeyName: 'attempts_kid_id_fkey';
             columns: ['kid_id'];
             isOneToOne: false;
@@ -2232,25 +2463,11 @@ export type Database = {
             referencedColumns: ['kid_id'];
           },
           {
-            foreignKeyName: 'lessons_section_id_fkey';
-            columns: ['section_id'];
+            foreignKeyName: 'attempts_kid_id_fkey';
+            columns: ['kid_id'];
             isOneToOne: false;
-            referencedRelation: 'sections';
-            referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'lessons_section_id_fkey';
-            columns: ['section_id'];
-            isOneToOne: false;
-            referencedRelation: 'v_lesson_progress';
-            referencedColumns: ['section_id'];
-          },
-          {
-            foreignKeyName: 'lessons_section_id_fkey';
-            columns: ['section_id'];
-            isOneToOne: false;
-            referencedRelation: 'v_section_progress';
-            referencedColumns: ['section_id'];
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
           },
           {
             foreignKeyName: 'sections_subject_id_fkey';
@@ -2271,6 +2488,13 @@ export type Database = {
             columns: ['subject_id'];
             isOneToOne: false;
             referencedRelation: 'v_subject_progress';
+            referencedColumns: ['subject_id'];
+          },
+          {
+            foreignKeyName: 'sections_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['subject_id'];
           },
         ];
@@ -2346,6 +2570,13 @@ export type Database = {
             referencedRelation: 'v_subject_progress';
             referencedColumns: ['subject_id'];
           },
+          {
+            foreignKeyName: 'sections_subject_id_fkey';
+            columns: ['subject_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['subject_id'];
+          },
         ];
       };
       v_subject_progress: {
@@ -2360,6 +2591,25 @@ export type Database = {
           subject_position: number;
           subject_slug: string;
           subject_title: string;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
+      v_unit_test_progress: {
+        Row: {
+          assessment_id: string;
+          attempts_used: number | null;
+          best_pct: number | null;
+          kid_id: string;
+          last_attempt_at: string | null;
+          max_attempts: number | null;
+          section_id: string;
+          section_position: number;
+          status: string | null;
+          subject_id: string;
+          subject_position: number;
+          time_limit_s: number | null;
+          title: string;
         };
         ComputedFields: never;
         Relationships: [];
@@ -2474,6 +2724,7 @@ export type Database = {
         Returns: boolean;
       };
       can_access_lesson: { Args: { lesson: string; user: string }; Returns: boolean };
+      can_access_section: { Args: { section: string; user: string }; Returns: boolean };
       can_add_attachment: {
         Args: { p_class: string; p_kid: string; p_lesson: string };
         Returns: boolean;
@@ -2707,6 +2958,30 @@ export type Database = {
           video_s: number;
         }[];
       };
+      kid_unit_test_progress: {
+        Args: { p_kid: string; p_subject?: string };
+        Returns: {
+          assessment_id: string;
+          attempts_used: number | null;
+          best_pct: number | null;
+          kid_id: string;
+          last_attempt_at: string | null;
+          max_attempts: number | null;
+          section_id: string;
+          section_position: number;
+          status: string | null;
+          subject_id: string;
+          subject_position: number;
+          time_limit_s: number | null;
+          title: string;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'v_unit_test_progress';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
       kids_progress_summary: {
         Args: { p_class?: string; p_subject?: string };
         Returns: {
@@ -2914,6 +3189,7 @@ export type Database = {
         Args: { p_method: string; p_user: string; p_valid: boolean };
         Returns: string;
       };
+      section_is_live: { Args: { section: string }; Returns: boolean };
       session_is_active: { Args: { p_session: string; p_user: string }; Returns: boolean };
       session_strength: { Args: { p_session: string; p_user: string }; Returns: string };
       set_notification_prefs: {
