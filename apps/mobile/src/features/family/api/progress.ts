@@ -5,10 +5,12 @@ import {
   kidTimeSpentRow,
   lessonProgressRow,
   sectionProgressRow,
+  unitTestProgressRow,
   type AttemptHistoryRow,
   type KidTimeSpentRow,
   type LessonProgressRow,
   type SectionProgressRow,
+  type UnitTestProgressRow,
 } from '@ig-skool/shared';
 import { z } from 'zod';
 import { db, parseResult } from '@/lib/db';
@@ -30,6 +32,12 @@ export async function fetchTimeSpent(kidId: string): Promise<KidTimeSpentRow> {
 export async function fetchLessons(kidId: string): Promise<LessonProgressRow[]> {
   const result = await db().rpc(PROGRESS_RPC.kidLessons, { p_kid: kidId });
   return parseResult(z.array(lessonProgressRow), result, 'kid lessons');
+}
+
+/** The kid's end-of-unit tests with attempts and best result (W66c). */
+export async function fetchUnitTests(kidId: string): Promise<UnitTestProgressRow[]> {
+  const result = await db().rpc(PROGRESS_RPC.kidUnitTests, { p_kid: kidId });
+  return parseResult(z.array(unitTestProgressRow), result, 'kid unit tests');
 }
 
 /** A page of attempts, newest first; `before` is the started_at of the last row shown. */

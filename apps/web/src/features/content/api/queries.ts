@@ -9,6 +9,7 @@ import { failureFrom } from '../model/result';
 import type {
   LessonDetail,
   LessonSummary,
+  SectionUnitTest,
   SectionWithLessons,
   SubjectSummary,
   SubjectTree,
@@ -41,13 +42,35 @@ export async function listSubjects(): Promise<SubjectSummary[]> {
   }));
 }
 
+/** The section's end-of-unit test: its exam that belongs to no lesson (W66c). */
+function unitTestOf(
+  rows: {
+    id: string;
+    title: string;
+    kind: string;
+    lesson_id: string | null;
+    published: boolean;
+    assessment_questions: { count: number }[];
+  }[],
+): SectionUnitTest | null {
+  const row = rows.find((a) => a.kind === 'exam' && a.lesson_id === null);
+  if (!row) return null;
+  return {
+    id: row.id,
+    title: row.title,
+    published: row.published,
+    questionCount: row.assessment_questions[0]?.count ?? 0,
+    href: null,
+  };
+}
+
 /** One subject with its sections and their lessons in order, or null when it does not exist. */
 export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from('subjects')
     .select(
-      'id, slug, title, school_year, published, sections(id, title, position, published, lessons(id, title, position, status, updated_at, lesson_videos(status)))',
+      'id, slug, title, school_year, published, sections(id, title, position, published, lessons(id, title, position, status, updated_at, lesson_videos(status)), assessments(id, title, kind, lesson_id, published, assessment_questions(count)))',
     )
     .eq('id', id)
     .maybeSingle();
@@ -65,6 +88,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
       videoStatus: lesson.lesson_videos?.status ?? null,
       updatedAt: lesson.updated_at,
     })),
+    unitTest: unitTestOf(section.assessments),
   }));
   return {
     id: data.id,

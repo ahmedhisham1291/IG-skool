@@ -15,6 +15,7 @@ import {
   sampleLessons,
   sampleNewKid,
   sampleSections,
+  sampleUnitTest,
 } from '../model/samples';
 import { DeviceCodeView } from './DeviceCodeScreen';
 import { EditKidView, type EditKidViewProps } from './EditKidScreen';
@@ -283,7 +284,7 @@ export const familyGallery: GalleryEntry[] = [
   },
   {
     id: 'kid-section',
-    title: 'Child, a section',
+    title: 'Child, a section with its unit test',
     group: g,
     render: () => (
       <SectionView
@@ -292,6 +293,7 @@ export const familyGallery: GalleryEntry[] = [
         state={{ status: 'ready', data: sampleLessons }}
         onRetry={noop}
         onBack={noop}
+        unitTest={sampleUnitTest}
       />
     ),
   },

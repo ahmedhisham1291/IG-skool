@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { strings } from '@/strings';
 import { findSection } from '../model/outline';
-import { sampleId, sampleLesson, sampleOutline } from '../model/samples';
+import { sampleId, sampleLesson, sampleOutline, sampleUnitTestRow } from '../model/samples';
 import { LearnView } from '../screens/LearnScreen';
 import { LessonView, type LessonViewProps } from '../screens/LessonScreen';
 import { SectionView } from '../screens/SectionScreen';
@@ -71,6 +71,7 @@ describe('SectionView', () => {
         onBack={jest.fn()}
         onRetry={jest.fn()}
         onOpenLesson={onOpenLesson}
+        onOpenUnitTest={jest.fn()}
       />,
     );
     expect(screen.getByText(words.sectionSubtitle(3, 6))).toBeTruthy();
@@ -84,9 +85,66 @@ describe('SectionView', () => {
         onBack={jest.fn()}
         onRetry={jest.fn()}
         onOpenLesson={onOpenLesson}
+        onOpenUnitTest={jest.fn()}
       />,
     );
     expect(screen.queryByRole('button', { name: /^4\. Ratio/ })).toBeNull();
+  });
+});
+
+describe('SectionView unit test (W66c)', () => {
+  const unit = strings.learn.unitTest;
+  const view = (rows: Parameters<typeof sampleUnitTestRow>[0][], open = true) => {
+    const onOpenUnitTest = jest.fn();
+    const section = findSection(
+      sampleOutline(
+        open,
+        rows.map((r) => sampleUnitTestRow(r)),
+      ),
+      sampleId(10),
+    );
+    return {
+      onOpenUnitTest,
+      element: (
+        <SectionView
+          state={{ status: 'ready', data: section }}
+          onBack={jest.fn()}
+          onRetry={jest.fn()}
+          onOpenLesson={jest.fn()}
+          onOpenUnitTest={onOpenUnitTest}
+        />
+      ),
+    };
+  };
+
+  it('shows the test after the lessons with a gentle note while lessons are unfinished', async () => {
+    const { element, onOpenUnitTest } = view([
+      { attempts_used: 0, best_pct: null, status: 'not_started' },
+    ]);
+    await render(element);
+    expect(screen.getByText(unit.heading)).toBeTruthy();
+    expect(screen.getByText(unit.unfinished)).toBeTruthy();
+    await fireEvent.press(screen.getByTestId(`unit-test-${sampleId(600)}`));
+    expect(onOpenUnitTest).toHaveBeenCalledWith(sampleId(600));
+  });
+
+  it('shows the best result and the attempts left, and no note once taken', async () => {
+    const { element } = view([{ attempts_used: 1, best_pct: 72.5, status: 'done' }]);
+    await render(element);
+    expect(screen.queryByText(unit.unfinished)).toBeNull();
+    expect(screen.getByText(/1 attempt left/)).toBeTruthy();
+  });
+
+  it('keeps a locked test shut and shows no row without a test', async () => {
+    const { element, onOpenUnitTest } = view(
+      [{ attempts_used: 0, best_pct: null, status: 'not_started' }],
+      false,
+    );
+    const shown = await render(element);
+    await fireEvent.press(screen.getByTestId(`unit-test-${sampleId(600)}`));
+    expect(onOpenUnitTest).not.toHaveBeenCalled();
+    await shown.rerender(view([]).element);
+    expect(screen.queryByText(unit.heading)).toBeNull();
   });
 });
 

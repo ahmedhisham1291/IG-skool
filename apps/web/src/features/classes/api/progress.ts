@@ -9,6 +9,7 @@ import {
   AppError,
   PROGRESS_FORBIDDEN_SQLSTATE,
   PROGRESS_RPC,
+  unitTestProgressRow,
   attemptHistoryRow,
   attemptReviewResponse,
   kidSummaryRow,
@@ -169,22 +170,25 @@ export async function getKidDetail(classId: string, kidId: string): Promise<KidD
   const { supabase } = client;
   const kid = await memberOf(supabase, classId, kidId);
   if (!kid) return null;
-  const [sections, summary, lessons, attempts] = await Promise.all([
+  const [sections, summary, lessons, attempts, unitTests] = await Promise.all([
     sectionsOf(supabase, info.subjectId),
     summaryOf(supabase, classId),
     supabase.rpc(PROGRESS_RPC.kidLessons, { p_kid: kidId, p_subject: info.subjectId }),
     supabase.rpc(PROGRESS_RPC.kidAttempts, { p_kid: kidId, p_limit: HISTORY_LIMIT }),
+    supabase.rpc(PROGRESS_RPC.kidUnitTests, { p_kid: kidId, p_subject: info.subjectId }),
   ]);
   const summaryRows = rowsOf('classes.summary', kidSummaryRow, summary);
   const lessonRows = rowsOf('classes.kid_lessons', lessonProgressRow, lessons);
   const attemptRows = rowsOf('classes.kid_attempts', attemptHistoryRow, attempts);
-  if (!summaryRows || !lessonRows || !attemptRows) return null;
+  const unitTestRows = rowsOf('classes.kid_unit_tests', unitTestProgressRow, unitTests);
+  if (!summaryRows || !lessonRows || !attemptRows || !unitTestRows) return null;
   return {
     info,
     kid,
     summary: summaryRows.find((row) => row.kid_id === kidId) ?? null,
     sections,
     lessons: lessonRows,
+    unitTests: unitTestRows,
     // Only this class's subject: the teacher sees what they teach.
     attempts: attemptRows.filter((row) => row.subject_id === info.subjectId),
   };

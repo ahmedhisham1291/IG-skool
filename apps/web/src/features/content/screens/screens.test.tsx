@@ -162,11 +162,25 @@ const tree: SubjectTree = {
           updatedAt: '',
         },
       ],
+      unitTest: {
+        id: id(6),
+        title: 'Algebra test',
+        published: false,
+        questionCount: 12,
+        href: '/admin/questions/assessments/x',
+      },
     },
   ],
 };
 
 describe('SubjectScreen', () => {
+  it('shows the section unit test after its lessons, linked to the builder (W66c)', () => {
+    wrap(<SubjectScreen subject={tree} actions={actionsMock()} />);
+    const link = screen.getByRole('link', { name: t.section.unitTestOpen('Algebra test') });
+    expect(link.getAttribute('href')).toBe('/admin/questions/assessments/x');
+    expect(screen.getByText(t.section.unitTestLine(12))).toBeTruthy();
+  });
+
   it('reorders lessons inside their section', async () => {
     const actions = actionsMock();
     wrap(<SubjectScreen subject={tree} actions={actions} />);

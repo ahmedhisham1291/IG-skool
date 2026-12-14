@@ -52,6 +52,23 @@ function Failed({ state, onRetry }: { state: ViewState<unknown>; onRetry: () => 
   );
 }
 
+/** The section's share and grade, and its unit test result when it has one (W66c). */
+function sectionLines(s: OutlineSection): string[] {
+  const words = strings.progress;
+  const lines = [
+    words.sectionSubtitle(
+      s.lessonsCompleted,
+      s.lessonsTotal,
+      s.avgGradePct === null ? null : formatPercent(s.avgGradePct),
+    ),
+  ];
+  if (s.unitTest)
+    lines.push(
+      words.unitTestLine(s.unitTest.bestPct === null ? null : formatPercent(s.unitTest.bestPct)),
+    );
+  return lines;
+}
+
 function SectionGrades({
   sections,
   onOpen,
@@ -67,11 +84,7 @@ function SectionGrades({
         <Row
           key={s.id}
           title={s.title}
-          subtitle={words.sectionSubtitle(
-            s.lessonsCompleted,
-            s.lessonsTotal,
-            s.avgGradePct === null ? null : formatPercent(s.avgGradePct),
-          )}
+          subtitle={sectionLines(s)}
           trailing={
             <Arc
               progress={s.lessonsCompleted / Math.max(1, s.lessonsTotal)}

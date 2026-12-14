@@ -1,5 +1,10 @@
 // Mock data for the gallery and the tests. Invented ids and names only.
-import type { LessonProgressRow, SectionProgressRow, SubjectProgressRow } from '@ig-skool/shared';
+import type {
+  LessonProgressRow,
+  SectionProgressRow,
+  SubjectProgressRow,
+  UnitTestProgressRow,
+} from '@ig-skool/shared';
 import type { LessonDetail } from './lesson';
 import { buildOutline, type Outline } from './outline';
 
@@ -100,11 +105,38 @@ export const sampleSubjectRows: SubjectProgressRow[] = [
   },
 ];
 
-export function sampleOutline(open = true): Outline {
+/** The end-of-unit test of Number (W66c), in the state asked for. */
+export function sampleUnitTestRow(
+  state: Pick<UnitTestProgressRow, 'attempts_used' | 'best_pct' | 'status'> = {
+    attempts_used: 0,
+    best_pct: null,
+    status: 'not_started',
+  },
+): UnitTestProgressRow {
+  return {
+    kid_id: KID,
+    subject_id: SUBJECT,
+    subject_position: 1,
+    section_id: NUMBER,
+    section_position: 1,
+    assessment_id: sampleId(600),
+    title: 'Number: end-of-unit test',
+    time_limit_s: 2700,
+    max_attempts: 2,
+    last_attempt_at: null,
+    ...state,
+  };
+}
+
+export function sampleOutline(
+  open = true,
+  unitTests: UnitTestProgressRow[] = [sampleUnitTestRow()],
+): Outline {
   return buildOutline({
     subjects: sampleSubjectRows,
     sections: sampleSectionRows,
     lessons: sampleLessonRows,
+    unitTests,
     open,
   });
 }

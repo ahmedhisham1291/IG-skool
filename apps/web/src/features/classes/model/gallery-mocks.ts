@@ -220,6 +220,23 @@ export const mockKidDetail: KidDetail = {
   summary: summary[1]!,
   sections: SECTIONS,
   lessons: LESSONS.map((_, l) => lessonRow(1, l)),
+  unitTests: [
+    {
+      kid_id: id(101),
+      subject_id: MOCK_CLASS_IDS.subject,
+      subject_position: 1,
+      section_id: SECTIONS[0]!.id,
+      section_position: 1,
+      assessment_id: id(41),
+      title: 'Number: end-of-unit test',
+      time_limit_s: 2700,
+      max_attempts: 2,
+      attempts_used: 1,
+      best_pct: 68,
+      last_attempt_at: '2026-12-10T09:00:00Z',
+      status: 'done',
+    },
+  ],
   attempts: [
     attempt(0, 6, 'quiz', 1, null, 'in_progress'),
     attempt(1, 5, 'exam', 2, 71),

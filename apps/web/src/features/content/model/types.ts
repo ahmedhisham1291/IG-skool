@@ -34,11 +34,22 @@ export interface LessonSummary {
   updatedAt: string;
 }
 
+/** The end-of-unit test of a section (W66c): an exam of the section, not of a lesson. */
+export interface SectionUnitTest {
+  id: string;
+  title: string;
+  published: boolean;
+  questionCount: number;
+  /** The exam in the builder; set by the route (docs/adr/0053), null when it has no link. */
+  href: string | null;
+}
+
 export interface SectionWithLessons {
   id: string;
   title: string;
   published: boolean;
   lessons: LessonSummary[];
+  unitTest: SectionUnitTest | null;
 }
 
 export interface SubjectTree {

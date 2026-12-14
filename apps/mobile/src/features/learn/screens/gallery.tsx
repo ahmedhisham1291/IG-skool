@@ -11,7 +11,13 @@ import { PlayerToolbar } from '../components/PlayerToolbar';
 import { VideoFrame, VideoLoading, VideoMessage, VideoStill } from '../components/VideoFrame';
 import type { LessonDetail, LessonTab } from '../model/lesson';
 import { findLesson, findSection, type OutlineLesson } from '../model/outline';
-import { sampleId, sampleLabLesson, sampleLesson, sampleOutline } from '../model/samples';
+import {
+  sampleId,
+  sampleLabLesson,
+  sampleLesson,
+  sampleOutline,
+  sampleUnitTestRow,
+} from '../model/samples';
 import { LearnView } from './LearnScreen';
 import { LessonView } from './LessonScreen';
 import { SectionView } from './SectionScreen';
@@ -152,7 +158,7 @@ export const learnGallery: GalleryEntry[] = [
   },
   {
     id: 'learn-section',
-    title: 'Section, lessons',
+    title: 'Section, lessons and the unit test (not started, lessons unfinished)',
     group: g,
     render: () => (
       <SectionView
@@ -160,6 +166,51 @@ export const learnGallery: GalleryEntry[] = [
         onBack={noop}
         onRetry={noop}
         onOpenLesson={noop}
+        onOpenUnitTest={noop}
+      />
+    ),
+  },
+  {
+    id: 'learn-section-unit-test-done',
+    title: 'Section, unit test taken (best result, one attempt left)',
+    group: g,
+    render: () => (
+      <SectionView
+        state={{
+          status: 'ready',
+          data: findSection(
+            sampleOutline(true, [
+              sampleUnitTestRow({ attempts_used: 1, best_pct: 72.5, status: 'done' }),
+            ]),
+            sampleId(10),
+          ),
+        }}
+        onBack={noop}
+        onRetry={noop}
+        onOpenLesson={noop}
+        onOpenUnitTest={noop}
+      />
+    ),
+  },
+  {
+    id: 'learn-section-unit-test-used',
+    title: 'Section, unit test with no attempts left',
+    group: g,
+    render: () => (
+      <SectionView
+        state={{
+          status: 'ready',
+          data: findSection(
+            sampleOutline(true, [
+              sampleUnitTestRow({ attempts_used: 2, best_pct: 45, status: 'done' }),
+            ]),
+            sampleId(10),
+          ),
+        }}
+        onBack={noop}
+        onRetry={noop}
+        onOpenLesson={noop}
+        onOpenUnitTest={noop}
       />
     ),
   },
@@ -168,7 +219,13 @@ export const learnGallery: GalleryEntry[] = [
     title: 'Section, loading',
     group: g,
     render: () => (
-      <SectionView state={{ status: 'loading' }} onBack={noop} onRetry={noop} onOpenLesson={noop} />
+      <SectionView
+        state={{ status: 'loading' }}
+        onBack={noop}
+        onRetry={noop}
+        onOpenLesson={noop}
+        onOpenUnitTest={noop}
+      />
     ),
   },
   {
@@ -181,6 +238,7 @@ export const learnGallery: GalleryEntry[] = [
         onBack={noop}
         onRetry={noop}
         onOpenLesson={noop}
+        onOpenUnitTest={noop}
       />
     ),
   },
