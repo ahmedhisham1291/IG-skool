@@ -1,11 +1,11 @@
 // The shape of a legal page. The words are content, kept with the feature like a lesson's notes,
-// so that the owner's lawyer can review one file per document. Placeholders in square brackets
-// (`[Effective date]`) are what the owner fills in before launch (docs/SETUP.md, "Legal pages").
+// so that a lawyer can review one file per document. Placeholders in square brackets
+// (`[Country of law]`) are what the owner still fills in (docs/SETUP.md, "Legal pages").
 
 export type LegalBlock =
   | { kind: 'p'; text: string }
   | { kind: 'list'; items: readonly string[] }
-  /** A question the owner's lawyer must answer; shown on the page while it is a draft. */
+  /** An open question for a later legal review; internal, never shown on the page. */
   | { kind: 'review'; text: string };
 
 export interface LegalSection {
@@ -28,21 +28,18 @@ export const list = (...items: string[]): LegalBlock => ({ kind: 'list', items }
 export const review = (text: string): LegalBlock => ({ kind: 'review', text });
 
 /** Everything the owner must fill in. A placeholder not listed here fails the tests. */
-export const PLACEHOLDERS = [
-  '[Country of law]',
-  '[Effective date]',
-  '[Hosting provider]',
-  '[Data locations]',
-  '[Deletion period]',
-  '[Backup retention]',
-  '[Audit retention]',
-] as const;
+export const PLACEHOLDERS = ['[Country of law]'] as const;
 
 const PLACEHOLDER = /(\[[A-Z][a-z]+(?: [a-z]+)*\])/;
 
 export interface TextPart {
   text: string;
   placeholder: boolean;
+}
+
+/** The blocks a reader sees: the internal review notes are left out. */
+export function publicBlocks(section: LegalSection): LegalBlock[] {
+  return section.blocks.filter((block) => block.kind !== 'review');
 }
 
 /** Splits text so that placeholders can be marked on the page. */

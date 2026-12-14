@@ -78,12 +78,15 @@ test.describe('legal pages', () => {
     ['/privacy', 'Privacy policy'],
     ['/terms', 'Terms of use'],
   ] as const) {
-    test(`${path} opens without a session and says it is a draft`, async ({ page }) => {
+    test(`${path} opens without a session, with no draft notice or review notes`, async ({
+      page,
+    }) => {
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
       await expect(page).toHaveURL(path);
       await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
-      await expect(page.getByText('Draft for legal review')).toBeVisible();
+      await expect(page.getByText('Draft for legal review')).toHaveCount(0);
+      await expect(page.getByText('For the lawyer', { exact: false })).toHaveCount(0);
     });
   }
 

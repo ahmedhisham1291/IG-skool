@@ -1,18 +1,19 @@
-// Draft terms of use. A lawyer must review them before launch (docs/RELEASE.md).
+// Terms of use. In force without a lawyer's review (the owner's decision, W55; docs/adr/0059).
+// The review(...) notes are internal questions for a later legal review: the page never shows them.
 import { list, p, review, type LegalDocument } from './document';
 
 export const termsOfUse: LegalDocument = {
   slug: 'terms',
   title: 'Terms of use',
   summary: 'The agreement between families, teachers and vehiclecoders for using IG Skool.',
-  version: 'draft-2026-12-14',
+  version: '2026-12-14',
   sections: [
     {
       id: 'about',
       heading: 'About these terms',
       blocks: [
         p(
-          'These terms are an agreement between you and vehiclecoders, Giza, Egypt, for the IG Skool phone app and web panel. They apply from [Effective date]. The privacy policy explains how we handle personal data.',
+          'These terms are an agreement between you and vehiclecoders, Giza, Egypt, for the IG Skool phone app and web panel. This version applies from the date shown at the top of this page. The privacy policy explains how we handle personal data.',
         ),
         review(
           'For the lawyer: confirm that "vehiclecoders" is the full legal name of the publisher, and whether its legal form, commercial registration number and full street address must be stated here.',

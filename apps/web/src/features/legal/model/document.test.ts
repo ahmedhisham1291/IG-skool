@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { PLACEHOLDERS, documentTexts, splitPlaceholders } from './document';
+import { PLACEHOLDERS, documentTexts, publicBlocks, splitPlaceholders } from './document';
 import { privacyPolicy } from './privacy';
 import { termsOfUse } from './terms';
 
@@ -25,7 +25,6 @@ describe('legal documents', () => {
       docs.flatMap((doc) => documentTexts(doc).flatMap((text) => text.match(/\[[^\]]+\]/g) ?? [])),
     );
     expect([...used].filter((p) => !(PLACEHOLDERS as readonly string[]).includes(p))).toEqual([]);
-    expect(used.has('[Effective date]')).toBe(true);
     expect(used.has('[Country of law]')).toBe(true);
   });
 
@@ -42,6 +41,17 @@ describe('legal documents', () => {
       const words = documentTexts(doc).join(' ');
       expect(words).toContain('vehiclecoders, Giza, Egypt');
       expect(words).toContain('info@vehiclecoders.com');
+    }
+  });
+
+  it('is published: no draft version, and the review notes stay off the page', () => {
+    for (const doc of docs) {
+      expect(doc.version).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const notes = doc.sections.flatMap((s) => s.blocks).filter((b) => b.kind === 'review');
+      expect(notes.length).toBeGreaterThan(0);
+      for (const section of doc.sections) {
+        expect(publicBlocks(section).some((b) => b.kind === 'review')).toBe(false);
+      }
     }
   });
 
