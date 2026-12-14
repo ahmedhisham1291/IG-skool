@@ -255,6 +255,7 @@ describe('LessonEditorScreen', () => {
         summary: 'Radius and area.',
         notesMd: 'New notes',
         labSlug: '',
+        expectedUpdatedAt: '2026-12-06T12:20:00Z',
       }),
     );
     // The badge and the toast both say Published.
@@ -277,6 +278,35 @@ describe('LessonEditorScreen', () => {
     await waitFor(() =>
       expect(actions.saveLesson).toHaveBeenCalledWith(expect.objectContaining({ status: 'draft' })),
     );
+  });
+
+  it('saves over the version it was loaded with, then over the one the save answered', async () => {
+    const actions = actionsMock();
+    wrap(<LessonEditorScreen lesson={lesson} actions={actions} tabs={null} />);
+    fireEvent.click(screen.getByRole('button', { name: t.editor.saveDraft }));
+    await waitFor(() => expect(actions.saveLesson).toHaveBeenCalledTimes(1));
+    await screen.findAllByText(t.toasts.saved);
+    fireEvent.click(screen.getByRole('button', { name: t.editor.saveDraft }));
+    await waitFor(() => expect(actions.saveLesson).toHaveBeenCalledTimes(2));
+    const sent = actions.saveLesson.mock.calls.map((call) => (call as unknown[])[0]);
+    expect(sent).toEqual([
+      expect.objectContaining({ expectedUpdatedAt: '2026-12-06T12:20:00Z' }),
+      expect.objectContaining({ expectedUpdatedAt: '2026-12-07T10:00:00Z' }),
+    ]);
+  });
+
+  it('says the lesson changed while you were working and keeps the typed notes', async () => {
+    const actions = actionsMock();
+    actions.saveLesson.mockImplementationOnce(() =>
+      Promise.resolve({ ok: false, failure: 'conflict' } as never),
+    );
+    wrap(<LessonEditorScreen lesson={lesson} actions={actions} tabs={null} />);
+    const notes = screen.getByLabelText(t.forms.notes);
+    fireEvent.change(notes, { target: { value: 'Notes typed meanwhile' } });
+    fireEvent.click(screen.getByRole('button', { name: t.editor.publish }));
+    expect(await screen.findByText(strings.errors.conflict)).toBeTruthy();
+    expect((notes as HTMLTextAreaElement).value).toBe('Notes typed meanwhile');
+    expect(screen.getByText(t.status.draft)).toBeTruthy();
   });
 
   it('does not save without a title', async () => {
