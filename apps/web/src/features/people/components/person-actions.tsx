@@ -11,6 +11,9 @@ import { personActions, personName } from '../model/person';
 import type { Person } from '../model/types';
 
 const t = strings.people;
+// A teacher who opened the link (or whose mail scanner did) can no longer be invited again: Auth
+// refuses a confirmed user. "Forgot password?" is their way in (review E-2).
+const RESEND_MESSAGES = { conflict: t.actions.resendInviteUsed };
 type Open = 'deactivate' | 'reactivate' | 'twoStep' | null;
 
 function ActionRow({ hint, children }: { hint: string; children: React.ReactNode }) {
@@ -39,7 +42,7 @@ function PersonActionsPanel({
 
   const deactivate = useAdminAction(actions.setDeactivated, t.toasts.deactivated);
   const reactivate = useAdminAction(actions.setDeactivated, t.toasts.reactivated);
-  const invite = useAdminAction(actions.resendInvite, t.toasts.inviteSent);
+  const invite = useAdminAction(actions.resendInvite, t.toasts.inviteSent, RESEND_MESSAGES);
   const twoStep = useAdminAction(actions.resetTwoStep, t.toasts.twoStepReset);
 
   const close = (next: boolean) => {

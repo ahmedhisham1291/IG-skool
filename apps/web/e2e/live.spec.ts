@@ -1,27 +1,17 @@
 import { expect, test } from '@playwright/test';
 
-import { admin, captchaOn, email, PASSWORD, signInWithApp, staffWithApp } from './live-helpers';
+import {
+  admin,
+  captchaOn,
+  email,
+  inviteLink,
+  PASSWORD,
+  signInWithApp,
+  staffWithApp,
+} from './live-helpers';
 
 // The web panel against the real local Supabase stack (CI `e2e` job, W24). Runs twice: with
 // Turnstile off and with Cloudflare's always-pass test keys (E2E_CAPTCHA=on).
-
-const mailpit = process.env.E2E_MAILPIT_URL ?? 'http://127.0.0.1:54324';
-
-async function inviteLink(to: string): Promise<string> {
-  for (let i = 0; i < 40; i++) {
-    const list = await (
-      await fetch(`${mailpit}/api/v1/search?query=${encodeURIComponent(`to:"${to}"`)}`)
-    ).json();
-    const id = list.messages?.[0]?.ID;
-    if (id) {
-      const msg = await (await fetch(`${mailpit}/api/v1/message/${id}`)).json();
-      const href = /href="([^"]+)"/.exec(msg.HTML ?? '')?.[1];
-      if (href) return href.replaceAll('&amp;', '&');
-    }
-    await new Promise((r) => setTimeout(r, 250));
-  }
-  throw new Error('no invite email');
-}
 
 test('an invited teacher reaches the set-password page from the email link', async ({ page }) => {
   const to = email('invite');
@@ -34,7 +24,9 @@ test('an invited teacher reaches the set-password page from the email link', asy
   const link = await inviteLink(to);
   expect(link).toMatch(/\/auth\/confirm\?token_hash=[0-9a-f]+&type=invite$/);
 
+  // The link only shows a page; its button spends the token (review E-2).
   await page.goto(link);
+  await page.getByRole('button', { name: 'Choose a password' }).click();
   await expect(page).toHaveURL(/\/set-password$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Set your password' })).toBeVisible();
   await page.getByLabel('New password').filter({ visible: true }).fill(PASSWORD);

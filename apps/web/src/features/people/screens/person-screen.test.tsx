@@ -77,4 +77,22 @@ describe('PersonActionsPanel', () => {
     expect(screen.getByText(t.actions.none)).toBeTruthy();
     expect(screen.queryAllByRole('button')).toHaveLength(0);
   });
+
+  it('points an admin to "Forgot password?" when the invite can no longer be resent', async () => {
+    const actions = actionsMock();
+    actions.resendInvite.mockResolvedValueOnce({ ok: false, code: 'conflict' } as never);
+    const teacher: Person = {
+      ...kid,
+      role: 'teacher',
+      username: null,
+      parentId: null,
+      parentName: null,
+      email: 'karim@school.example',
+      invitePending: true,
+    };
+    wrap(<PersonActionsPanel person={teacher} viewerId={admin} actions={actions} />);
+    fireEvent.click(screen.getByRole('button', { name: t.actions.resendInvite }));
+    expect(await screen.findByText(/Forgot password\?/)).toBeTruthy();
+    expect(refresh).not.toHaveBeenCalled();
+  });
 });

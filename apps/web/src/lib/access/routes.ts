@@ -13,6 +13,7 @@ export function isStaffRole(role: unknown): role is StaffRole {
 export const ROUTES = {
   root: '/',
   signIn: '/sign-in',
+  resetPassword: '/sign-in/reset',
   verify: '/sign-in/verify',
   setup: '/sign-in/setup',
   setPassword: '/set-password',
@@ -63,7 +64,7 @@ export function classifyPath(path: string): PathKind {
   // The privacy policy and terms are public: the stores and the sign-up screen link to them.
   if (path === ROUTES.privacy || path === ROUTES.terms) return 'open';
   if (path === ROUTES.verify || path === ROUTES.setup) return 'second-step';
-  if (path === ROUTES.signIn) return 'sign-in';
+  if (path === ROUTES.signIn || path === ROUTES.resetPassword) return 'sign-in';
   if (path === ROUTES.setPassword) return 'set-password';
   if (path === ROUTES.root) return 'root';
   return 'panel';

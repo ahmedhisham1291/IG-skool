@@ -1,10 +1,14 @@
 // invite-teacher: an admin invites a teacher by email. Supabase Auth sends the invite link; the
 // teacher sets a password on the web panel and enrols the second step at first sign-in.
+// An invitation never changes the role of an account that exists: only a fresh address, or a
+// teacher who has not opened the invite yet ("Resend invite"), is invited (review 14 Dec).
 import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
+
+const taken = () => new AppError('conflict', 'This email address already has an account.');
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   name: 'invite-teacher',
@@ -13,8 +17,12 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   rateLimit: [{ max: 30, windowS: 3600 }],
   async run(ctx, body) {
     const { store, auth, caller } = ctx;
+    // Auth invites an unconfirmed address again (a parent who has not typed the email code, an
+    // editor made elsewhere): look first, so such an account is neither emailed nor changed.
+    const existing = await auth.inviteTarget(body.email);
+    if (existing && (existing.confirmed || existing.role !== 'teacher')) throw taken();
     const invited = await auth.inviteUser(body.email, body.display_name);
-    if (!invited) throw new AppError('conflict', 'This email address already has an account.');
+    if (!invited || (existing && invited.id !== existing.id)) throw taken();
     // The profile starts as a parent (the trigger's default for users without app_metadata).
     await auth.updateUser(invited.id, {
       appMetadata: { role: 'teacher', display_name: body.display_name },

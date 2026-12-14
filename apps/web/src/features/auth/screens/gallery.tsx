@@ -10,6 +10,7 @@ import { strings } from '@/strings';
 import { galleryEntry, type GalleryEntry } from '@/ui/gallery/entry';
 import {
   mockChangePassword,
+  mockConfirmLink,
   mockRemoveMethod,
   mockSendCode,
   mockSetPassword,
@@ -21,6 +22,8 @@ import {
 import { IdleWarning } from '../components/idle-guard';
 import { type Method } from '../model/factors';
 import { type SecurityActions, SecurityScreen } from './security-screen';
+import { ConfirmLinkScreen } from './confirm-link-screen';
+import { ResetPasswordScreen } from './reset-password-screen';
 import { SetPasswordScreen } from './set-password-screen';
 import { SetupScreen } from './setup-screen';
 import { SignInScreen } from './sign-in-screen';
@@ -32,6 +35,8 @@ const whatsapp: Method = {
   kind: 'whatsapp',
   maskedPhone: mockPhoneEnrolment.maskedPhone,
 };
+const resetActions = { request: mockSetPassword, verify: mockVerify };
+const sentTo = { step: 'code' as const, email: mockUsers.teacher.email };
 const setupActions = { startTotp: mockStartTotp, startPhone: mockStartPhone, finish: mockVerify };
 
 const actions: SecurityActions = {
@@ -135,6 +140,24 @@ export const authGallery: GalleryEntry[] = [
       email={mockUsers.teacher.email}
       context={{ email: mockUsers.teacher.email, firstName: 'Karim' }}
       initialPassword="long walk by the nile"
+    />
+  )),
+  galleryEntry('confirm-link', () => (
+    <ConfirmLinkScreen
+      link={{ tokenHash: 'gallery-invite-link', type: 'invite' }}
+      action={mockConfirmLink}
+    />
+  )),
+  galleryEntry('reset-email', () => <ResetPasswordScreen actions={resetActions} configured />),
+  galleryEntry('reset-code', () => (
+    <ResetPasswordScreen actions={resetActions} configured initial={sentTo} />
+  )),
+  galleryEntry('reset-code-wrong', () => (
+    <ResetPasswordScreen
+      actions={resetActions}
+      configured
+      initial={sentTo}
+      initialFailure="code_wrong"
     />
   )),
   galleryEntry('idle-warning', () => (

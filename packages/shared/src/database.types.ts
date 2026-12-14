@@ -2541,6 +2541,14 @@ export type Database = {
       import_lesson_pack: { Args: { p_pack: Json; p_section_id: string }; Returns: string };
       import_lesson_pack_with_refs: { Args: { p_pack: Json; p_section_id: string }; Returns: Json };
       in_class: { Args: { class: string }; Returns: boolean };
+      invite_target: {
+        Args: { p_email: string };
+        Returns: {
+          confirmed: boolean;
+          role: string;
+          user_id: string;
+        }[];
+      };
       invoke_scheduled_function: { Args: { p_body?: Json; p_name: string }; Returns: number };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_editor: { Args: Record<PropertyKey, never>; Returns: boolean };

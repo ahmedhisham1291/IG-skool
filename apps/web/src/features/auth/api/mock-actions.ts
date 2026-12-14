@@ -57,3 +57,8 @@ export async function mockRemoveMethod(): Promise<{ ok: true; data: undefined }>
   await galleryPause(PAUSE_MS);
   return { ok: true, data: undefined };
 }
+
+export async function mockConfirmLink(): Promise<void> {
+  guardGallery();
+  await galleryPause(PAUSE_MS);
+}

@@ -1,0 +1,98 @@
+'use client';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback, useState } from 'react';
+import { useForm } from 'react-hook-form';
+
+import { useServerAction } from '@/lib/use-server-action';
+import { strings } from '@/strings';
+import { Button } from '@/ui/button';
+import { TextField } from '@/ui/field';
+import { Notice } from '@/ui/notice';
+import { Turnstile } from '@/ui/turnstile';
+import { useStepCaptcha } from '../hooks/use-step-captcha';
+import { fail, type AuthFailure, type AuthResult } from '../model/failures';
+import { resetRequestSchema, type ResetRequestInput } from '../model/schemas';
+import { FailureNotice } from './failure-notice';
+
+export type ResetRequestAction = (input: ResetRequestInput) => Promise<AuthResult>;
+
+interface ResetRequestFormProps {
+  action: ResetRequestAction;
+  siteKey: string | null;
+  defaultEmail: string;
+  /** Called with the address once the server has answered; it never says if it is registered. */
+  onSent: (email: string) => void;
+  initialFailure?: AuthFailure;
+}
+
+/** The address for the reset code, with the robot check while Turnstile is on. */
+function ResetRequestForm({
+  action,
+  siteKey,
+  defaultEmail,
+  onSent,
+  initialFailure,
+}: ResetRequestFormProps) {
+  const t = strings.auth.reset;
+  const onThrow = useCallback(() => fail('network'), []);
+  const { run, pending, result } = useServerAction(action, onThrow, { exclusive: true });
+  const captcha = useStepCaptcha(siteKey);
+  const [waiting, setWaiting] = useState(false);
+  const form = useForm<ResetRequestInput>({
+    resolver: zodResolver(resetRequestSchema),
+    mode: 'onTouched',
+    defaultValues: { email: defaultEmail },
+  });
+  const failure = result && !result.ok ? result.failure : initialFailure;
+
+  const submit = async (values: ResetRequestInput) => {
+    if (!captcha.ready) {
+      setWaiting(true);
+      return;
+    }
+    setWaiting(false);
+    const answer = await run({ email: values.email, captchaToken: captcha.token });
+    captcha.renew();
+    if (answer?.ok) onSent(values.email.trim());
+  };
+
+  return (
+    <form noValidate onSubmit={form.handleSubmit(submit)} className="flex flex-col">
+      <FailureNotice failure={failure} />
+      <TextField
+        label={t.email}
+        type="email"
+        autoComplete="username"
+        inputMode="email"
+        autoCapitalize="none"
+        spellCheck={false}
+        error={form.formState.errors.email?.message}
+        {...form.register('email')}
+      />
+      {siteKey ? (
+        <Turnstile
+          siteKey={siteKey}
+          action="password-reset"
+          label={strings.auth.signIn.captcha}
+          resetKey={captcha.round}
+          onToken={(token) => {
+            captcha.setToken(token);
+            if (token) setWaiting(false);
+          }}
+          className="mt-6"
+        />
+      ) : null}
+      {waiting ? (
+        <Notice tone="info" className="mt-4">
+          {t.captchaWait}
+        </Notice>
+      ) : null}
+      <Button type="submit" size="lg" block loading={pending} className="mt-8">
+        {t.submit}
+      </Button>
+    </form>
+  );
+}
+
+export { ResetRequestForm };
