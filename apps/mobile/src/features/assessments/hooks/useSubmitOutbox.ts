@@ -1,20 +1,21 @@
 // Sends exam submissions left queued on the phone (docs/adr/0031): when the kid's app opens and
 // each time it comes back to the foreground. Once one is confirmed, the kid lands on its results.
-// Before a sign-out the queue gets one last try and is then emptied.
+// Before a sign-out the queue gets one last try; what was not delivered stays in the keychain
+// and is sent at the next kid sign-in on this phone. Another kid's session is refused that
+// attempt (`not_found`), which drops it as final, so it never shows to them (docs/adr/0054).
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { onBeforeSignOut } from '@/lib/signOutTasks';
 import { deliverQueued } from '../api/deliverSubmit';
-import { clearSubmit, queuedSubmits } from '../api/submitOutbox';
 import { assessmentRoutes } from '../model/routes';
 import { RESEND_RETRY } from '../model/submit';
 import { refreshAfterSubmit } from './useAttempts';
 
-export async function emptyQueueBeforeSignOut(): Promise<void> {
+/** One last try of each queued submission; only delivered and hopeless ones leave the queue. */
+export async function lastTryBeforeSignOut(): Promise<void> {
   await deliverQueued({ ...RESEND_RETRY, maxTries: 1 });
-  for (const queued of await queuedSubmits()) await clearSubmit(queued.attempt_id);
 }
 
 export function useSubmitOutbox() {
@@ -39,7 +40,7 @@ export function useSubmitOutbox() {
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'active') void resend();
     });
-    const removeTask = onBeforeSignOut(emptyQueueBeforeSignOut);
+    const removeTask = onBeforeSignOut(lastTryBeforeSignOut);
     return () => {
       sub.remove();
       removeTask();

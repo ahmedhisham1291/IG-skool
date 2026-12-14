@@ -2,9 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   answerInputSchema,
   answerQuestionRequest,
+  MAX_ANSWER_INPUT_LENGTH,
   MAX_ANSWERS_PER_SUBMIT,
+  MAX_CHOICE_INPUT_LENGTH,
   saveProgressRequest,
   startAttemptRequest,
+  SUBMIT_ATTEMPT_MAX_BODY_BYTES,
   submitAttemptRequest,
 } from './attempts.ts';
 import { MAX_WATCH_RANGES } from './coverage.ts';
@@ -67,5 +70,32 @@ describe('requests', () => {
     expect(saveProgressRequest.safeParse({ ...ok, watched_s: 10 }).success).toBe(false);
     const many = Array.from({ length: MAX_WATCH_RANGES + 1 }, (_, i) => [2 * i, 2 * i + 1]);
     expect(saveProgressRequest.safeParse({ ...ok, ranges: many }).success).toBe(false);
+  });
+});
+
+describe('the submit-attempt body limit (adr 0054)', () => {
+  const bytes = (v: unknown) => new TextEncoder().encode(JSON.stringify(v)).byteLength;
+  const body = (answer: { text: string } | { choice: string }) => ({
+    attempt_id: '00000000-0000-4000-8000-000000000001',
+    answers: Array.from({ length: MAX_ANSWERS_PER_SUBMIT }, (_, i) => ({
+      question_id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`,
+      answer,
+    })),
+  });
+
+  it('fits every body the schema accepts, at its widest characters', () => {
+    for (const ch of ['\u0001', '"', '√', '😀'.slice(0, 1), 'x']) {
+      const widest = body({ text: ch.repeat(MAX_ANSWER_INPUT_LENGTH) });
+      expect(submitAttemptRequest.safeParse(widest).success).toBe(true);
+      expect(bytes(widest)).toBeLessThanOrEqual(SUBMIT_ATTEMPT_MAX_BODY_BYTES);
+    }
+    const choices = body({ choice: '\u0001'.repeat(MAX_CHOICE_INPUT_LENGTH) });
+    expect(submitAttemptRequest.safeParse(choices).success).toBe(true);
+    expect(bytes(choices)).toBeLessThanOrEqual(SUBMIT_ATTEMPT_MAX_BODY_BYTES);
+  });
+
+  it('refuses a choice padded past its length', () => {
+    const padded = body({ choice: `b${' '.repeat(MAX_CHOICE_INPUT_LENGTH)}` });
+    expect(submitAttemptRequest.safeParse(padded).success).toBe(false);
   });
 });

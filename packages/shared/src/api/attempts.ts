@@ -19,6 +19,18 @@ export const COMPLETION_WATCHED_PCT = 90;
 export const MAX_ANSWER_INPUT_LENGTH = 1000;
 /** Most answers one submit-attempt may carry. */
 export const MAX_ANSWERS_PER_SUBMIT = 100;
+/** Longest option id a multiple-choice answer may carry, before and after trimming. */
+export const MAX_CHOICE_INPUT_LENGTH = 20;
+/**
+ * The body size submit-attempt accepts, derived from the schema's limits so that every request
+ * it allows fits (docs/adr/0054). A character of answer text takes at most 6 bytes in a JSON body
+ * (an escape such as \u0001; UTF-8 needs at most 3 per UTF-16 unit), and the JSON around one text
+ * answer ({"question_id":"<uuid>","answer":{"text":""}}, and a comma) takes under 80. The 1 KB is
+ * the attempt id and the brackets around the answers.
+ */
+export const SUBMIT_ATTEMPT_MAX_BODY_BYTES =
+  1024 +
+  MAX_ANSWERS_PER_SUBMIT * (80 + 6 * Math.max(MAX_ANSWER_INPUT_LENGTH, MAX_CHOICE_INPUT_LENGTH));
 /** Longest video position or watched range save-progress accepts, in seconds (12 hours). */
 export const MAX_VIDEO_SECONDS = 43_200;
 
@@ -26,7 +38,8 @@ export const MAX_VIDEO_SECONDS = 43_200;
 
 /** An answer as sent: `{ choice }` for multiple choice, `{ text }` for numeric and exact. */
 export const answerInputSchema = z.union([
-  z.strictObject({ choice: z.string().trim().min(1).max(20) }),
+  // The length is checked before the trim too, so padding cannot make a body of any size.
+  z.strictObject({ choice: z.string().max(MAX_CHOICE_INPUT_LENGTH).trim().min(1) }),
   z.strictObject({ text: z.string().max(MAX_ANSWER_INPUT_LENGTH) }),
 ]);
 export const markFeedbackSchema = z.enum(MARK_FEEDBACK);
@@ -81,7 +94,14 @@ export const attemptSummary = z.object({
 
 // start-attempt --------------------------------------------------------------------------------
 
-export const startAttemptRequest = z.strictObject({ assessment_id: z.uuid() });
+export const startAttemptRequest = z.strictObject({
+  assessment_id: z.uuid(),
+  /**
+   * Only resume the open attempt; never start a new one (`conflict` when none is open after an
+   * overdue one is settled). The phone sends it whenever the kid did not press Start (adr 0054).
+   */
+  resume_only: z.boolean().optional(),
+});
 export const startAttemptResponse = z.object({
   attempt: attemptSummary,
   /** True when an open attempt was returned instead of a new one. */

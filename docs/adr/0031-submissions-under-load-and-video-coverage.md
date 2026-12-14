@@ -1,6 +1,6 @@
 # 0031 Exam submissions under load, and video progress as coverage
 
-- Status: accepted
+- Status: accepted; the retry budget, the sign-out rule and the submission size are replaced by [0054](0054-exams-never-lost-on-the-phone.md)
 - Date: 2026-12-13
 - Work item: W36
 

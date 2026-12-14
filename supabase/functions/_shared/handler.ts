@@ -67,6 +67,8 @@ export interface FunctionSpec<S extends z.ZodType, O> {
   input: S;
   /** Calls per caller, on top of any limit inside the logic. */
   rateLimit: readonly Limit[];
+  /** Largest body read, checked after the guard; MAX_BODY_BYTES when left out. */
+  maxBodyBytes?: number;
   run(ctx: Ctx, input: z.infer<S>): Promise<O>;
 }
 
@@ -124,7 +126,7 @@ export function createHandler<S extends z.ZodType, O>(
         `fn:${spec.name}`,
         spec.rateLimit,
       );
-      const input = parseInput(spec.input, await readJson(req));
+      const input = parseInput(spec.input, await readJson(req, spec.maxBodyBytes));
       const data = await spec.run({ ...deps, caller, clientAddress: clientAddress(req) }, input);
       return json(200, { data });
     } catch (error) {

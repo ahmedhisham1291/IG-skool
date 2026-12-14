@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { submitAttempt } from '../api/attempts';
 import { deliverSubmit } from '../api/deliverSubmit';
 import { clearSubmit, queuedSubmit, queuedSubmits, queueSubmit } from '../api/submitOutbox';
-import { emptyQueueBeforeSignOut, useSubmitOutbox } from '../hooks/useSubmitOutbox';
+import { lastTryBeforeSignOut, useSubmitOutbox } from '../hooks/useSubmitOutbox';
 import {
   autoSubmitDelayMs,
   AUTO_SUBMIT_SPREAD_MS,
@@ -115,7 +115,8 @@ describe('after an app restart', () => {
       await new Promise((r) => setTimeout(r, 1_500));
     });
     expect(submit).toHaveBeenCalledTimes(2);
-    expect(submit).toHaveBeenLastCalledWith(A, queued(A).answers);
+    // Without a time budget each send keeps its own limit.
+    expect(submit).toHaveBeenLastCalledWith(A, queued(A).answers, undefined);
     expect(router.push).toHaveBeenCalledWith(`/kid/results/${A}`);
     expect(await queuedSubmits()).toEqual([]);
     hook.unmount();
@@ -130,7 +131,7 @@ describe('after an app restart', () => {
       .mockRejectedValueOnce(new AppError('network'))
       .mockRejectedValueOnce(new AppError('weak_session'))
       .mockRejectedValueOnce(new AppError('not_found'));
-    await emptyQueueBeforeSignOut();
+    await lastTryBeforeSignOut();
     expect(submit).toHaveBeenCalledTimes(4);
     // Delivered (A) and refused for good (D) leave the queue; the rest waits for the next sign-in.
     expect((await queuedSubmits()).map((q) => q.attempt_id)).toEqual([B, C]);

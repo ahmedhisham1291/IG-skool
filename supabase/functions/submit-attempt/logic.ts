@@ -6,7 +6,12 @@
 // out, and so is one whose key cannot be marked: score_attempt() counts neither in the score or
 // in max_score (adr 0047), and the unmarkable question is logged for staff to repair.
 import type { z } from 'zod';
-import { type AnswerInput, AppError, MarkingError } from '@ig-skool/shared';
+import {
+  type AnswerInput,
+  AppError,
+  MarkingError,
+  SUBMIT_ATTEMPT_MAX_BODY_BYTES,
+} from '@ig-skool/shared';
 import {
   completeIfDone,
   markOne,
@@ -73,6 +78,8 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     { max: 20, windowS: 60 },
     { max: 200, windowS: 3600 },
   ],
+  // Every body the schema accepts fits: 100 answers of 1,000 characters (adr 0054).
+  maxBodyBytes: SUBMIT_ATTEMPT_MAX_BODY_BYTES,
   async run(ctx, body) {
     const { learning, caller } = ctx;
     const now = ctx.now();

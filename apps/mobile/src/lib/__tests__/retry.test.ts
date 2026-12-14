@@ -63,6 +63,7 @@ describe('withRetry', () => {
         totalMs: 50_000,
         retryable: (e: unknown) => e === 'timeout',
         random: () => 0,
+        sleep: async () => undefined,
       }).catch((e: unknown) => {
         outcome = e;
       });

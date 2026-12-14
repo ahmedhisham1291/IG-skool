@@ -2,7 +2,7 @@
 // role, a weak session, unknown fields, oversized input, a non-POST method and a flood of calls.
 import assert from 'node:assert/strict';
 import type { z } from 'zod';
-import type { FunctionSpec } from '../handler.ts';
+import { type FunctionSpec, MAX_BODY_BYTES } from '../handler.ts';
 import { call, setup } from './fakes.ts';
 
 export interface AbuseCase<S extends z.ZodType, O> {
@@ -50,7 +50,8 @@ export function abuseTests<S extends z.ZodType, O>(c: AbuseCase<S, O>): void {
     assert.equal(extra.body.error?.code, 'bad_request');
     const notJson = await call(c.spec, env, c.goodToken, null, { rawBody: '{not json' });
     assert.equal(notJson.body.error?.code, 'bad_request');
-    const huge = await call(c.spec, env, c.goodToken, { ...c.body, padding: 'x'.repeat(20_000) });
+    const limit = c.spec.maxBodyBytes ?? MAX_BODY_BYTES;
+    const huge = await call(c.spec, env, c.goodToken, { ...c.body, padding: 'x'.repeat(limit) });
     assert.equal(huge.body.error?.code, 'bad_request');
     assert.match(huge.body.error?.message ?? '', /too large/);
     const get = await call(c.spec, env, c.goodToken, null, { method: 'GET' });
