@@ -1,0 +1,905 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Constructions",
+    "summary": "Construct the perpendicular bisector of a line segment, the bisector of an angle and triangles from given sides and angles with a ruler and compasses, then the perpendicular from and at a point, and see why each one works.",
+    "notes_md": "## Getting started\n\nA school in Giza is planting a row of palm trees. The gardener wants a straight path that is\nexactly the same distance from two of the trees, and it must cross the line between them at a\nright angle. He has only a long ruler and a rope tied to a peg, which works like a pair of\ncompasses. In this lesson you learn how to do jobs like this with a ruler and compasses only.\n\nWarm up first.\n\n1. What is half of $9$ cm?\n2. An angle of $70^\\circ$ is cut into two equal parts. How big is each part?\n3. A shape has four equal sides. What is it called?\n\n**Answers**\n\n1. $4.5$ cm\n2. $35^\\circ$\n3. A rhombus (a square is a special rhombus).\n\n## Key words\n\n- **Construct** — draw accurately with a ruler and compasses (and a protractor only when an angle is given).\n- **Arc** — part of a circle. Every point on an arc is the same distance from the compass point.\n- **Line segment** — the straight line between two points, such as $AB$.\n- **Bisect** — cut into two equal parts.\n- **Perpendicular** — at right angles ($90^\\circ$) to a line.\n- **Perpendicular bisector** — the line that cuts a segment in half and is perpendicular to it.\n- **Angle bisector** — the line that cuts an angle into two equal angles.\n- **Midpoint** — the point halfway along a segment.\n- **Rhombus** — a shape with four equal sides.\n- **Kite** — a shape with two pairs of equal sides, each pair next to each other.\n\n## The idea\n\nCompasses keep one distance fixed. Two arcs drawn with the same width give two equal lengths,\nand every construction in this lesson is built on that one fact. Leave your arcs on the page:\nthey show your method.\n\n### 1. The perpendicular bisector of a line segment\n\n1. Draw the segment $AB$.\n2. Open the compasses to **more than half** of $AB$.\n   With the point on $A$, draw an arc above $AB$ and an arc below it.\n3. Keep the same width. With the point on $B$, draw two more arcs.\n   They cross the first two at $P$ and $Q$.\n4. Join $P$ and $Q$ with a ruler.\n\n![Segment AB with equal arcs from A and B crossing at P above and Q below. The line PQ cuts AB at its midpoint M at a right angle, and APBQ is shaded as a rhombus.](diagrams/perpendicular-bisector.png)\n\n$PQ$ meets $AB$ at its midpoint $M$, at $90^\\circ$, so $AM = MB = AB \\div 2$.\nEvery point on the perpendicular bisector is the same distance from $A$ and from $B$.\n\nIf the width is half of $AB$ or less, the arcs from $A$ and $B$ do not cross,\nso there is nothing to join.\n\n### 2. The bisector of an angle\n\n1. With the point on the vertex $O$, draw an arc that crosses both arms, at $X$ and $Y$.\n2. With the point on $X$, draw an arc inside the angle.\n3. Keep the same width. With the point on $Y$, draw an arc that crosses the last one, at $C$.\n4. Join $O$ to $C$.\n\n![Angle AOB with an arc from O cutting the arms at X and Y. Equal arcs from X and Y cross at C, and the line OC splits the angle into two equal angles. OXCY is shaded as a kite.](diagrams/angle-bisector.png)\n\n$OC$ cuts angle $AOB$ into two equal angles: each is half of angle $AOB$.\nEvery point on the angle bisector is the same distance from both arms.\n\n### 3. Triangles from given sides and angles\n\n**Three sides.** Draw the longest side with a ruler. Set the compasses to the second length and\ndraw an arc from one end. Set them to the third length and draw an arc from the other end.\nThe third corner is where the arcs cross. Join it to both ends.\n\n![Triangle ABC with AB 7 cm. An arc of radius 5 cm from A and an arc of radius 6 cm from B cross at C, which is joined to A and B.](diagrams/triangle-three-sides.png)\n\nThe arcs cross only when the two shorter sides add up to **more than** the longest side.\nWith sides $3$ cm, $4$ cm and $8$ cm, $3 + 4 = 7$, which is less than $8$, so no triangle can be made.\n\n**Two sides and the angle between them.** Draw one side. Use a protractor to mark the angle at\none end and draw a long arm. Measure the second side along that arm. Join the ends.\n\n**Two angles and the side between them.** Draw the side. Use a protractor to draw each angle at\neach end. The arms cross at the third corner.\n\n### 4. The perpendicular from a point to a line\n\n$P$ is a point that is not on the line.\n\n1. With the point on $P$, draw an arc that cuts the line twice, at $A$ and $B$.\n2. Open the compasses to more than half of $AB$. With the point on $A$, draw an arc on the\n   other side of the line.\n3. Keep the same width. With the point on $B$, draw an arc that crosses it, at $Q$.\n4. Join $P$ to $Q$. It meets the line at $F$.\n\n![A point P above a line. An arc from P cuts the line at A and B. Equal arcs from A and B cross at Q below the line. PQ meets the line at F at a right angle, and PAQB is shaded as a kite.](diagrams/perpendicular-from-point.png)\n\n$PF$ is perpendicular to the line. It is the **shortest distance** from $P$ to the line:\nany other path from $P$ to the line is longer. $F$ is the midpoint of $AB$.\n\n### 5. The perpendicular at a point on a line\n\n$P$ is a point on the line.\n\n1. With the point on $P$, draw arcs that cut the line on both sides, at $A$ and $B$.\n2. Open the compasses wider. With the point on $A$, draw an arc above the line.\n3. Keep the same width. With the point on $B$, draw an arc that crosses it, at $Q$.\n4. Join $P$ to $Q$.\n\n![A point P on a line. Arcs from P cut the line at A and B, so PA equals PB. Equal arcs from A and B cross at Q above. PQ is at a right angle to the line at P.](diagrams/perpendicular-at-point.png)\n\n$PA = PB$, so $P$ is the midpoint of $AB$. This is the perpendicular bisector of $AB$ again.\n\n### 6. Why the constructions work\n\nEqual arcs give equal sides, and the shapes they make have the properties we need.\n\n![A rhombus with four equal sides and a kite with two pairs of equal sides. In each, the two diagonals cross at a right angle.](diagrams/rhombus-and-kite.png)\n\n- **Perpendicular bisector:** $AP = PB = BQ = QA$ (one compass width), so $APBQ$ is a\n  **rhombus**. The diagonals of a rhombus cut each other in half at $90^\\circ$.\n- **Angle bisector:** $OX = OY$ and $XC = YC$, so $OXCY$ is a **kite**. A kite is symmetrical\n  about the diagonal $OC$, so the two angles at $O$ are equal.\n- **Perpendicular from a point:** $PA = PB$ and $QA = QB$, so $PAQB$ is a kite (a rhombus if\n  both widths are the same). Its diagonals $PQ$ and $AB$ cross at $90^\\circ$, and $PQ$ cuts\n  $AB$ in half.\n- **Perpendicular at a point:** $QA = QB$ and $PA = PB$. Both $Q$ and $P$ are the same distance\n  from $A$ and $B$, so both lie on the perpendicular bisector of $AB$. So $PQ$ is that bisector.\n\n## Worked examples\n\n### Example 1\n\n**Question:** Construct the perpendicular bisector of a segment $AB$ of length $7$ cm.\nHow far is the midpoint $M$ from $A$?\n\n**Method:** Draw $AB = 7$ cm. Half of $7$ cm is $3.5$ cm, so set the compasses to more than\n$3.5$ cm, say $5$ cm. Draw arcs from $A$ above and below, then from $B$ with the same width.\nJoin the two crossing points. It meets $AB$ at $M$.\n\n**Answer:** $AM = 7 \\div 2 = 3.5$ cm.\n\n### Example 2\n\n**Question:** Angle $DEF$ is $112^\\circ$. Construct its bisector $EG$. What size is angle $DEG$?\n\n**Method:** Arc from $E$ crossing both arms. Equal arcs from those two points cross at $G$.\nJoin $E$ to $G$. The bisector cuts the angle into two equal halves:\n$112 \\div 2 = 56$.\n\n**Answer:** Angle $DEG = 56^\\circ$. Check with a protractor.\n\n### Example 3\n\n**Question:** Construct triangle $KLM$ with $KL = 8$ cm, $KM = 5$ cm and $LM = 6.5$ cm.\n\n**Method:** Check first: $5 + 6.5 = 11.5$, which is more than $8$, so the triangle exists.\nDraw $KL = 8$ cm. Compasses at $5$ cm: arc from $K$. Compasses at $6.5$ cm: arc from $L$.\nThey cross at $M$. Join $M$ to $K$ and to $L$.\n\n**Answer:** The triangle, with both arcs left on the page.\n\n### Example 4\n\n**Question:** Construct triangle $RST$ with $RS = 6$ cm, angle $R = 50^\\circ$ and $RT = 4.5$ cm.\n\n**Method:** Draw $RS = 6$ cm. At $R$, use a protractor to mark $50^\\circ$ and draw a long arm.\nMeasure $4.5$ cm along the arm to mark $T$. Join $T$ to $S$.\n\n**Answer:** The triangle. The angle given is between the two sides, so there is only one triangle.\n\n### Example 5\n\n**Question:** A point $P$ is above a line. An arc centred at $P$ cuts the line at $A$ and $B$,\n$10$ cm apart. The perpendicular from $P$ meets the line at $F$. How long is $AF$?\n\n**Method:** $PA = PB$ (one arc) and the arcs from $A$ and $B$ give $QA = QB$, so $PAQB$ is a kite.\nIts diagonal $PQ$ cuts $AB$ in half, so $F$ is the midpoint of $AB$.\n\n**Answer:** $AF = 10 \\div 2 = 5$ cm.\n\n### Example 6\n\n**Question:** In the construction of the perpendicular from $P$, angle $APB = 80^\\circ$.\nFind angle $PAF$.\n\n**Method:** The kite $PAQB$ is symmetrical about $PQ$, so $PF$ cuts angle $APB$ in half:\nangle $APF = 40^\\circ$. Angle $PFA = 90^\\circ$. The angles of triangle $PAF$ add to $180^\\circ$:\n$180 - 90 - 40 = 50$.\n\n**Answer:** Angle $PAF = 50^\\circ$.\n\n## Common mistakes\n\n1. **Compasses too narrow.** For a perpendicular bisector the width must be **more than** half\n   of the segment. At exactly half, the arcs only touch at the midpoint, so there is no line.\n2. **Changing the width halfway.** The two arcs from $A$ and $B$ (or from $X$ and $Y$) must\n   have the same width. If not, the shape is not a rhombus or a kite and the line is in the\n   wrong place.\n3. **Rubbing out the arcs.** The arcs are your working. Leave them on the page.\n4. **Measuring instead of constructing.** Halving $AB$ with a ruler and drawing a right angle\n   with a protractor is not a construction. Use compasses.\n5. **Thinking any three lengths make a triangle.** Check that the two shorter sides add up to\n   more than the longest.\n\n## Check yourself\n\n1. $AB = 11$ cm. Which compass width works for its perpendicular bisector: $5$ cm or $6$ cm?\n2. Angle $PQR = 98^\\circ$. Its bisector meets the angle at $Q$. What size is each half?\n3. Can you construct a triangle with sides $4$ cm, $5$ cm and $10$ cm?\n4. Which shape shows why the perpendicular bisector works?\n\n**Answers**\n\n1. $6$ cm: it is more than $5.5$ cm, half of $11$ cm.\n2. $49^\\circ$\n3. No: $4 + 5 = 9$, which is less than $10$.\n4. A rhombus: its diagonals cut each other in half at $90^\\circ$.\n\n## Summary\n\n- Compasses keep a distance fixed: equal arcs give equal lengths.\n- Perpendicular bisector of $AB$: width more than half of $AB$, equal arcs from $A$ and $B$,\n  join the crossing points. It passes through the midpoint at $90^\\circ$.\n- Angle bisector: one arc from the vertex, equal arcs from where it cuts the arms, join the\n  vertex to the crossing point. Each half is half of the angle.\n- Triangle from three sides: draw one side, arcs of the other two lengths from its ends.\n  The two shorter sides must add to more than the longest.\n- Perpendicular from a point $P$: arc from $P$ cuts the line at $A$ and $B$, then bisect $AB$.\n  It is the shortest distance from $P$ to the line.\n- Perpendicular at a point $P$ on a line: arcs from $P$ give $PA = PB$, then equal arcs from $A$ and $B$.\n- They work because of the rhombus and the kite: diagonals cross at $90^\\circ$, and a diagonal\n  of symmetry cuts an angle in half.\n"
+  },
+  "questions": [
+    {
+      "ref": "c01-name-the-line",
+      "type": "mcq",
+      "stem_md": "Which construction gives a line that passes through the midpoint of a segment $AB$ at $90^\\circ$ to it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The angle bisector"
+        },
+        {
+          "id": "b",
+          "text_md": "The perpendicular bisector of $AB$"
+        },
+        {
+          "id": "c",
+          "text_md": "A triangle from three sides"
+        },
+        {
+          "id": "d",
+          "text_md": "The perpendicular at the point $A$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A line through the midpoint at $90^\\circ$ cuts $AB$ in half (bisects it) and is perpendicular to it: the **perpendicular bisector**. The perpendicular at $A$ is at $90^\\circ$ but passes through $A$, not the midpoint.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c02-half-of-twelve",
+      "type": "numeric",
+      "stem_md": "The perpendicular bisector of $AB$ meets $AB$ at $M$. $AB = 12$ cm. How long is $AM$, in cm?",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The perpendicular bisector cuts $AB$ into two equal parts, so $AM = 12 \\div 2 = 6$ cm. $12$ is the whole segment, not the part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c03-bisect-84",
+      "type": "numeric",
+      "stem_md": "Angle $ABC = 84^\\circ$. You construct its bisector. What size is each of the two new angles, in degrees?",
+      "answer_key": {
+        "value": 42,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "A bisector cuts the angle into two equal angles: $84 \\div 2 = 42$. So each is $42^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c04-angle-with-segment",
+      "type": "numeric",
+      "stem_md": "The perpendicular bisector of $CD$ crosses $CD$ at $M$. What is the angle between the bisector and $CD$, in degrees?",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Perpendicular means at right angles, so the angle is $90^\\circ$. Each of the four angles at $M$ is $90^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c05-compass-width",
+      "type": "mcq",
+      "stem_md": "You construct the perpendicular bisector of a segment $AB = 10$ cm. Which compass width works?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$2.5$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The width must be **more than** half of $AB$. Half of $10$ cm is $5$ cm, so only $6$ cm works. At exactly $5$ cm the arcs only touch at the midpoint, so there are no two points to join; at $4$ cm and $2.5$ cm they do not meet at all.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c06-first-step-angle",
+      "type": "mcq",
+      "stem_md": "What is the **first** step when you construct the bisector of angle $AOB$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw an arc centred at $O$ that crosses both arms"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw arcs centred at $A$ and $B$ inside the angle"
+        },
+        {
+          "id": "c",
+          "text_md": "Join $O$ to the point where two arcs cross"
+        },
+        {
+          "id": "d",
+          "text_md": "Measure angle $AOB$ with a protractor and halve it"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "First an arc centred at the vertex $O$ cuts both arms at two points that are the same distance from $O$. Then equal arcs are drawn from those two points, and last the vertex is joined to their crossing point. Measuring with a protractor is not a construction.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c07-equal-distance",
+      "type": "numeric",
+      "stem_md": "$P$ is a point on the perpendicular bisector of $AB$. $PA = 7.5$ cm. How long is $PB$, in cm?",
+      "answer_key": {
+        "value": 7.5,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Every point on the perpendicular bisector of $AB$ is the same distance from $A$ and from $B$. So $PB = PA = 7.5$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c08-which-triangle",
+      "type": "mcq",
+      "stem_md": "Which three lengths can be the sides of a triangle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$ cm, $4$ cm, $8$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$2$ cm, $5$ cm, $7$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$ cm, $5$ cm, $6$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$1$ cm, $2$ cm, $4$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The two shorter sides must add up to **more than** the longest. $4 + 5 = 9$, more than $6$: a triangle. $3 + 4 = 7 < 8$ and $1 + 2 = 3 < 4$: the arcs never meet. $2 + 5 = 7$ is equal to $7$, not more, so the arcs only touch on the line and the triangle is flat.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-1", "fluency"]
+    },
+    {
+      "ref": "c09-arc-radius",
+      "type": "numeric",
+      "stem_md": "You construct triangle $PQR$ with $PQ = 8$ cm, $QR = 5$ cm and $PR = 6$ cm. You draw $PQ$ first. What radius, in cm, do you set for the arc centred at $Q$?",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The arc centred at $Q$ gives every point $5$ cm from $Q$, and $R$ must be $QR = 5$ cm from $Q$. The arc centred at $P$ has radius $PR = 6$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-1", "fluency"]
+    },
+    {
+      "ref": "c10-shortest-distance",
+      "type": "mcq",
+      "stem_md": "Which construction shows the shortest distance from a point $P$ to a straight line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The angle bisector at $P$"
+        },
+        {
+          "id": "b",
+          "text_md": "The perpendicular from $P$ to the line"
+        },
+        {
+          "id": "c",
+          "text_md": "An arc centred at $P$"
+        },
+        {
+          "id": "d",
+          "text_md": "A triangle from three sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The shortest path from a point to a line meets the line at $90^\\circ$: the perpendicular from $P$ to the line. An arc from $P$ only finds points that are all the same distance from $P$, not the nearest one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular from a point", "level-1", "fluency"]
+    },
+    {
+      "ref": "c11-at-point-ab",
+      "type": "numeric",
+      "stem_md": "$P$ is a point on a line. To construct the perpendicular at $P$, you draw arcs centred at $P$ with radius $4$ cm. They cut the line at $A$ and $B$. How long is $AB$, in cm?",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$A$ and $B$ are on opposite sides of $P$, each $4$ cm away. So $AB = 4 + 4 = 8$ cm. $4$ cm is only $PA$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular at a point", "level-2", "reasoning"]
+    },
+    {
+      "ref": "c12-kite-or-rhombus",
+      "type": "mcq",
+      "stem_md": "When you bisect angle $AOB$, the first arc gives $OX = OY = 5$ cm and the next two arcs give $XC = YC = 4$ cm. What shape is $OXCY$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A kite"
+        },
+        {
+          "id": "b",
+          "text_md": "A rhombus"
+        },
+        {
+          "id": "c",
+          "text_md": "A rectangle"
+        },
+        {
+          "id": "d",
+          "text_md": "A trapezium"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$OX = OY$ and $XC = YC$: two pairs of equal sides next to each other, with $5 \\neq 4$. That is a kite. It would be a rhombus only if all four sides were equal.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "why it works", "level-2", "reasoning"]
+    },
+    {
+      "ref": "c13-isosceles-angle",
+      "type": "numeric",
+      "stem_md": "You construct the perpendicular at $P$ on a line. Arcs from $A$ and $B$ cross at $Q$, so $QA = QB$. Angle $AQB = 70^\\circ$. What is angle $QAB$, in degrees?",
+      "answer_key": {
+        "value": 55,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$QA = QB$, so triangle $QAB$ is isosceles and its base angles are equal. $180 - 70 = 110$, and $110 \\div 2 = 55$. So angle $QAB = 55^\\circ$. $35^\\circ$ is half of angle $AQB$, which is angle $AQP$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular at a point", "why it works", "level-2", "multi-step"]
+    },
+    {
+      "ref": "c14-arcs-miss",
+      "type": "mcq",
+      "stem_md": "Omar tries to construct a triangle with sides $7$ cm, $4$ cm and $2$ cm. His arcs do not meet. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He set the compasses wrongly"
+        },
+        {
+          "id": "b",
+          "text_md": "$4 + 2$ is less than $7$, so no triangle has these sides"
+        },
+        {
+          "id": "c",
+          "text_md": "He should have drawn the $2$ cm side first"
+        },
+        {
+          "id": "d",
+          "text_md": "The arcs must be drawn with the same radius"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$4 + 2 = 6$, which is less than $7$. Arcs of $4$ cm and $2$ cm from the ends of a $7$ cm side cannot reach each other, whichever side is drawn first. No triangle has these sides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-2", "reasoning", "find the mistake"]
+    },
+    {
+      "ref": "e01-half-fifteen",
+      "type": "numeric",
+      "stem_md": "The perpendicular bisector of $AB$ meets $AB$ at $M$. $AB = 15$ cm. How long is $AM$, in cm?",
+      "answer_key": {
+        "value": 7.5,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$M$ is the midpoint, so $AM = 15 \\div 2 = 7.5$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "e02-bisect-130",
+      "type": "numeric",
+      "stem_md": "Angle $XYZ = 130^\\circ$. You construct its bisector. What size is each new angle, in degrees?",
+      "answer_key": {
+        "value": 65,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The bisector makes two equal angles: $130 \\div 2 = 65$, so each is $65^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "e03-width-nine",
+      "type": "mcq",
+      "stem_md": "You construct the perpendicular bisector of a segment $9$ cm long. Which compass width works?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$4.5$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$5$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The width must be more than half of $9$ cm, which is $4.5$ cm. Only $5$ cm is more. At $4.5$ cm the arcs only touch at the midpoint.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "e04-which-perpendicular",
+      "type": "mcq",
+      "stem_md": "Hana marks a point $P$ on a straight wall line and needs a line through $P$ at $90^\\circ$ to the wall. Which construction does she use?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The perpendicular at a point on a line"
+        },
+        {
+          "id": "b",
+          "text_md": "The perpendicular from a point to a line"
+        },
+        {
+          "id": "c",
+          "text_md": "The angle bisector"
+        },
+        {
+          "id": "d",
+          "text_md": "A triangle from three sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$P$ is **on** the line, so she needs the perpendicular at a point on a line. The perpendicular from a point is for a point that is not on the line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular at a point", "level-1", "fluency"]
+    },
+    {
+      "ref": "e05-equidistant",
+      "type": "numeric",
+      "stem_md": "$Q$ lies on the perpendicular bisector of $CD$. $QC = 11$ cm. How long is $QD$, in cm?",
+      "answer_key": {
+        "value": 11,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Every point on the perpendicular bisector of $CD$ is the same distance from $C$ and $D$, so $QD = 11$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "e06-cannot-build",
+      "type": "mcq",
+      "stem_md": "Which three lengths can **not** be the sides of a triangle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$ cm, $6$ cm, $10$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$ cm, $4$ cm, $7$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$ cm, $6$ cm, $10$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$ cm, $6$ cm, $6$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Add the two shorter sides and compare with the longest. $3 + 6 = 9$, which is less than $10$, so the arcs never meet. The others work: $5 + 6 = 11 > 10$, $4 + 4 = 8 > 7$, $6 + 6 = 12 > 6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-1", "fluency"]
+    },
+    {
+      "ref": "e07-arc-from-x",
+      "type": "numeric",
+      "stem_md": "You construct triangle $XYZ$ with $XY = 10$ cm, $XZ = 7$ cm and $YZ = 9$ cm. You draw $XY$ first. What radius, in cm, do you set for the arc centred at $X$?",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$Z$ must be $XZ = 7$ cm from $X$, so the arc centred at $X$ has radius $7$ cm. The arc centred at $Y$ has radius $9$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-1", "fluency"]
+    },
+    {
+      "ref": "e08-first-step-from-point",
+      "type": "mcq",
+      "stem_md": "What is the **first** step when you construct the perpendicular from a point $P$ to a line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw an arc centred at $P$ that cuts the line twice"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw arcs centred at two points on the line"
+        },
+        {
+          "id": "c",
+          "text_md": "Join $P$ to the nearest point of the line by eye"
+        },
+        {
+          "id": "d",
+          "text_md": "Draw a circle centred at the midpoint of the line"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "First an arc centred at $P$ cuts the line at two points $A$ and $B$ with $PA = PB$. Then equal arcs from $A$ and $B$ cross on the other side, and $P$ is joined to that crossing point.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular from a point", "level-1", "fluency"]
+    },
+    {
+      "ref": "e09-whole-angle",
+      "type": "numeric",
+      "stem_md": "A bisector cuts an angle into two angles of $29^\\circ$. How big was the whole angle, in degrees?",
+      "answer_key": {
+        "value": 58,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The two halves are equal, so the whole angle is $29 \\times 2 = 58$. So $58^\\circ$. $14.5^\\circ$ halves the half again.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "e10-rhombus-perimeter",
+      "type": "numeric",
+      "stem_md": "You construct the perpendicular bisector of $AB$ with the compasses set to $6$ cm. The arcs cross at $P$ and $Q$. What is the perimeter of $APBQ$, in cm?",
+      "answer_key": {
+        "value": 24,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$AP$, $PB$, $BQ$ and $QA$ are each one compass width, $6$ cm, so $APBQ$ is a rhombus. Perimeter $= 4 \\times 6 = 24$ cm.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "why it works", "level-2", "reasoning"]
+    },
+    {
+      "ref": "e11-isosceles-apex",
+      "type": "numeric",
+      "stem_md": "$P$ lies on the perpendicular bisector of $AB$. Angle $PAB = 52^\\circ$. What is angle $APB$, in degrees?",
+      "answer_key": {
+        "value": 76,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$PA = PB$, so triangle $PAB$ is isosceles and angle $PBA = 52^\\circ$ too. Then angle $APB = 180 - 52 - 52 = 76$, so $76^\\circ$. $128^\\circ$ forgets the second base angle.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-2", "multi-step"]
+    },
+    {
+      "ref": "e12-coordinate-bisector",
+      "type": "exact",
+      "stem_md": "$A$ is $(2, 1)$ and $B$ is $(8, 1)$. Write the equation of the perpendicular bisector of $AB$.",
+      "answer_key": {
+        "accepted": ["x=5"]
+      },
+      "solution_md": "$AB$ is horizontal, so its perpendicular bisector is vertical. It passes through the midpoint $\\left(\\frac{2 + 8}{2}, 1\\right) = (5, 1)$. A vertical line through $x = 5$ has equation $x = 5$. $y = 1$ is the line $AB$ itself.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-2", "reasoning"]
+    },
+    {
+      "ref": "e13-foot-coordinate",
+      "type": "numeric",
+      "stem_md": "$P$ is above the $x$-axis. An arc centred at $P$ cuts the $x$-axis at $(-1, 0)$ and $(9, 0)$. The perpendicular from $P$ meets the $x$-axis at $F$. What is the $x$-coordinate of $F$?",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "$PA = PB$, so $F$ is the midpoint of $AB$. The midpoint of $-1$ and $9$ is $(-1 + 9) \\div 2 = 4$. $5$ is half the distance $AB$, not the coordinate.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular from a point", "level-2", "multi-step"]
+    },
+    {
+      "ref": "e14-triangle-qab",
+      "type": "numeric",
+      "stem_md": "You construct the perpendicular at $P$ on a line. The first arcs have radius $3$ cm and cut the line at $A$ and $B$. The arcs from $A$ and $B$ have radius $5$ cm and cross at $Q$. What is the perimeter of triangle $QAB$, in cm?",
+      "answer_key": {
+        "value": 16,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$PA = PB = 3$ cm, so $AB = 6$ cm. $QA = QB = 5$ cm. Perimeter $= 5 + 5 + 6 = 16$ cm. $13$ cm uses $AB = 3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular at a point", "level-2", "multi-step"]
+    },
+    {
+      "ref": "e15-largest-side",
+      "type": "numeric",
+      "stem_md": "A triangle has sides $5$ cm and $9$ cm. The third side is a whole number of centimetres. What is the longest it can be, in cm?",
+      "answer_key": {
+        "value": 13,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The third side must be less than $5 + 9 = 14$ cm, or the arcs from its ends cannot meet. The longest whole number below $14$ is $13$ cm. $14$ cm gives a flat shape.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-2", "reasoning"]
+    },
+    {
+      "ref": "e16-why-at-point",
+      "type": "mcq",
+      "stem_md": "Why does the perpendicular at a point $P$ on a line work?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$PA = PB$ and $QA = QB$, so $P$ and $Q$ both lie on the perpendicular bisector of $AB$"
+        },
+        {
+          "id": "b",
+          "text_md": "$PQ$ is the same length as $AB$"
+        },
+        {
+          "id": "c",
+          "text_md": "$QA = QB$, so angle $AQB$ is $90^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "The arcs from $A$ and $B$ have the same radius as the arcs from $P$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$P$ and $Q$ are each the same distance from $A$ and $B$, and the points that are the same distance from $A$ and $B$ form the perpendicular bisector of $AB$. So $PQ$ is that line, at $90^\\circ$ to $AB$. Angle $AQB$ is not $90^\\circ$ in general, and the second width is usually larger than the first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular at a point", "why it works", "level-2", "explain"]
+    },
+    {
+      "ref": "e17-two-bisectors",
+      "type": "numeric",
+      "stem_md": "A ray from a point $O$ on a straight line splits the straight angle into $70^\\circ$ and $110^\\circ$. You bisect both angles. What is the angle between the two bisectors, in degrees?",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The bisectors make $70 \\div 2 = 35^\\circ$ and $110 \\div 2 = 55^\\circ$ with the ray, on its two sides. So the angle between them is $35 + 55 = 90$, which is $90^\\circ$. This works for any split, because it is half of $180^\\circ$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-3", "problem solving", "multi-step"]
+    },
+    {
+      "ref": "e18-kite-angle",
+      "type": "numeric",
+      "stem_md": "You construct the perpendicular from $P$ to a line. The arc from $P$ cuts the line at $A$ and $B$, and $PQ$ meets the line at $F$. Angle $APB = 100^\\circ$. What is angle $PAF$, in degrees?",
+      "answer_key": {
+        "value": 40,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$PAQB$ is a kite, symmetrical about $PQ$, so $PF$ cuts angle $APB$ in half: angle $APF = 50^\\circ$. Angle $PFA = 90^\\circ$. In triangle $PAF$: $180 - 90 - 50 = 40$. So angle $PAF = 40^\\circ$. $50^\\circ$ is angle $APF$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "constructions",
+        "perpendicular from a point",
+        "why it works",
+        "level-3",
+        "problem solving",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "e19-find-b",
+      "type": "numeric",
+      "stem_md": "$P$ is the point $(4, 7)$. An arc centred at $P$ cuts the $x$-axis at $A(-2, 0)$ and at $B$. What is the $x$-coordinate of $B$?",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "The perpendicular from $P$ to the $x$-axis is vertical, so it meets the axis at $F(4, 0)$. $PA = PB$, so $F$ is the midpoint of $AB$. $A$ is $6$ to the left of $4$, so $B$ is $6$ to the right: $4 + 6 = 10$. $2$ reflects $A$ in the $y$-axis instead of in the line $x = 4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "constructions",
+        "perpendicular from a point",
+        "level-3",
+        "problem solving",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "s01-bisect-47",
+      "type": "numeric",
+      "stem_md": "Angle $LMN = 47^\\circ$. You construct its bisector. What size is each new angle, in degrees?",
+      "answer_key": {
+        "value": 23.5,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$47 \\div 2 = 23.5$, so each angle is $23.5^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "s02-same-from-arms",
+      "type": "mcq",
+      "stem_md": "Which construction gives the points that are the same distance from both arms of an angle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The perpendicular bisector"
+        },
+        {
+          "id": "b",
+          "text_md": "The angle bisector"
+        },
+        {
+          "id": "c",
+          "text_md": "The perpendicular from a point"
+        },
+        {
+          "id": "d",
+          "text_md": "A triangle from three sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Every point on the angle bisector is the same distance from both arms. The perpendicular bisector gives points the same distance from two **points**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "s03-vertical-segment",
+      "type": "exact",
+      "stem_md": "$A$ is $(1, 2)$ and $B$ is $(1, 10)$. Write the equation of the perpendicular bisector of $AB$.",
+      "answer_key": {
+        "accepted": ["y=6"]
+      },
+      "solution_md": "$AB$ is vertical, so its perpendicular bisector is horizontal, through the midpoint $(1, 6)$. Its equation is $y = 6$. $x = 1$ is the line $AB$ itself.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-2", "reasoning"]
+    },
+    {
+      "ref": "s04-isosceles-arcs",
+      "type": "numeric",
+      "stem_md": "Rana constructs an isosceles triangle with base $AB = 10$ cm and perimeter $24$ cm. The two other sides are equal. What radius, in cm, does she use for both arcs?",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The two equal sides together are $24 - 10 = 14$ cm, so each is $14 \\div 2 = 7$ cm. Arcs of radius $7$ cm from $A$ and from $B$ cross at the third corner.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-2", "multi-step", "context"]
+    },
+    {
+      "ref": "s05-how-many",
+      "type": "numeric",
+      "stem_md": "Nadia constructs triangles with two sides $6$ cm and $8$ cm. The third side is a whole number of centimetres. How many different lengths can the third side have?",
+      "answer_key": {
+        "value": 11
+      },
+      "solution_md": "The third side must be less than $6 + 8 = 14$ cm. Also $6$ plus the third side must be more than $8$, so it must be more than $2$ cm. The whole numbers from $3$ to $13$ are $13 - 3 + 1 = 11$ lengths.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-3", "problem solving"]
+    },
+    {
+      "ref": "s06-shortest",
+      "type": "mcq",
+      "stem_md": "The perpendicular from $P$ meets a line at $F$, with $PF = 6$ cm. $A$ is another point on the line. Which could be the length $PA$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$8$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$PF$ is the shortest distance from $P$ to the line, and $A$ is not $F$, so $PA$ is more than $6$ cm. Only $8$ cm is possible.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular from a point", "level-3", "reasoning"]
+    },
+    {
+      "ref": "s07-changed-width",
+      "type": "mcq",
+      "stem_md": "Lina bisects an angle. After the arc from $O$, she draws an arc from $X$ with width $5$ cm and then an arc from $Y$ with width $7$ cm. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Her line is still the bisector, because any arcs that cross work"
+        },
+        {
+          "id": "b",
+          "text_md": "Her line is not the bisector in general: $XC$ and $YC$ must be equal so that $OXCY$ is a kite"
+        },
+        {
+          "id": "c",
+          "text_md": "Her line is the bisector because $OX = OY$"
+        },
+        {
+          "id": "d",
+          "text_md": "Her line is the bisector if the angle is acute"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The method needs $XC = YC$ as well as $OX = OY$. Then $OXCY$ is a kite and $OC$ is its line of symmetry. With $XC = 5$ cm and $YC = 7$ cm the shape is not a kite, so $C$ is off the bisector.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "why it works", "level-3", "find the mistake"]
+    }
+  ],
+  "quiz": {
+    "title": "Constructions: practice",
+    "questions": [
+      {
+        "ref": "c01-name-the-line"
+      },
+      {
+        "ref": "c02-half-of-twelve"
+      },
+      {
+        "ref": "c03-bisect-84"
+      },
+      {
+        "ref": "c04-angle-with-segment"
+      },
+      {
+        "ref": "c05-compass-width"
+      },
+      {
+        "ref": "c06-first-step-angle"
+      },
+      {
+        "ref": "c07-equal-distance"
+      },
+      {
+        "ref": "c08-which-triangle"
+      },
+      {
+        "ref": "c09-arc-radius"
+      },
+      {
+        "ref": "c10-shortest-distance"
+      },
+      {
+        "ref": "c11-at-point-ab"
+      },
+      {
+        "ref": "c12-kite-or-rhombus"
+      },
+      {
+        "ref": "c13-isosceles-angle"
+      },
+      {
+        "ref": "c14-arcs-miss"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Constructions: exam",
+    "time_limit_s": 1800,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "e01-half-fifteen"
+      },
+      {
+        "ref": "e02-bisect-130"
+      },
+      {
+        "ref": "e03-width-nine"
+      },
+      {
+        "ref": "e04-which-perpendicular"
+      },
+      {
+        "ref": "e05-equidistant"
+      },
+      {
+        "ref": "e06-cannot-build"
+      },
+      {
+        "ref": "e07-arc-from-x"
+      },
+      {
+        "ref": "e08-first-step-from-point"
+      },
+      {
+        "ref": "e09-whole-angle"
+      },
+      {
+        "ref": "e10-rhombus-perimeter"
+      },
+      {
+        "ref": "e11-isosceles-apex"
+      },
+      {
+        "ref": "e12-coordinate-bisector"
+      },
+      {
+        "ref": "e13-foot-coordinate"
+      },
+      {
+        "ref": "e14-triangle-qab"
+      },
+      {
+        "ref": "e15-largest-side"
+      },
+      {
+        "ref": "e16-why-at-point"
+      },
+      {
+        "ref": "e17-two-bisectors"
+      },
+      {
+        "ref": "e18-kite-angle"
+      },
+      {
+        "ref": "e19-find-b"
+      }
+    ]
+  }
+}
