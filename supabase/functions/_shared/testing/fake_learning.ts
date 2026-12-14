@@ -26,6 +26,12 @@ export const LEARN = {
   draftQuiz: '50000000-0000-4000-8000-000000000013',
   sectionQuiz: '50000000-0000-4000-8000-000000000014',
   hiddenExam: '50000000-0000-4000-8000-000000000015',
+  /** A unit test (an exam of section1, W66c); its questions are set by the tests that use it. */
+  unitTest: '50000000-0000-4000-8000-000000000016',
+  /** A unit test of a section the kids may not open (another year, or not live). */
+  closedUnitTest: '50000000-0000-4000-8000-000000000017',
+  section1: '50000000-0000-4000-8000-000000000031',
+  section2: '50000000-0000-4000-8000-000000000032',
   qMcq: '50000000-0000-4000-8000-000000000021',
   qNum: '50000000-0000-4000-8000-000000000022',
   qExact: '50000000-0000-4000-8000-000000000023',
@@ -106,6 +112,11 @@ export class FakeLearning implements LearningStore {
     [LEARN.draftQuiz, assessment(LEARN.draftQuiz, 'quiz', LEARN.lesson2)],
     [LEARN.sectionQuiz, assessment(LEARN.sectionQuiz, 'quiz', null, { section_id: newId() })],
     [LEARN.hiddenExam, assessment(LEARN.hiddenExam, 'exam', LEARN.lesson1, { published: false })],
+    [LEARN.unitTest, assessment(LEARN.unitTest, 'exam', null, { section_id: LEARN.section1 })],
+    [
+      LEARN.closedUnitTest,
+      assessment(LEARN.closedUnitTest, 'exam', null, { section_id: LEARN.section2 }),
+    ],
   ]);
   links = new Map<string, { question_id: string; position: number; marks: number }[]>([
     [
@@ -127,8 +138,8 @@ export class FakeLearning implements LearningStore {
     [LEARN.hiddenExam, [{ question_id: LEARN.qMcq, position: 1, marks: 1 }]],
   ]);
   keys = new Map(KEYS.map((k) => [k.question_id, k]));
-  /** Lessons can_access_lesson() lets kids into: live lessons during the free period. */
-  accessible = new Set<string>([LEARN.lesson1]);
+  /** Lessons and sections can_access_lesson() and can_access_section() let kids into. */
+  accessible = new Set<string>([LEARN.lesson1, LEARN.section1]);
   videos = new Map<string, LessonVideo>([
     [LEARN.lesson1, { duration_s: 600, status: 'ready' }],
     [LEARN.lesson2, { duration_s: 300, status: 'ready' }],
@@ -192,6 +203,9 @@ export class FakeLearning implements LearningStore {
   }
   canAccessLesson(_userId: string, lessonId: string) {
     return Promise.resolve(this.accessible.has(lessonId));
+  }
+  canAccessSection(_userId: string, sectionId: string) {
+    return Promise.resolve(this.accessible.has(sectionId));
   }
   teachesKid(teacherId: string, kidId: string) {
     return Promise.resolve(this.teaching.has(`${teacherId}:${kidId}`));

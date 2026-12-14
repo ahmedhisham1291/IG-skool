@@ -133,8 +133,8 @@ totp_steps(user_id pk, secret_enc, confirmed_at, last_step, pending_secret_enc, 
 verified_sessions(session_id pk, user_id, method whatsapp|totp, verified_at)
 content_sources(source_key pk, lesson_id, pack_hash, question_refs, video_hash, captions_hash)    content_publish_tokens(token_hash pk, expires_at)
 content_unit_tests(unit_key pk, assessment_id, test_hash, question_refs)
-views: v_lesson_grades(kid_id, lesson_id, best_quiz_pct, best_exam_pct, completed_at), v_section_progress
-sql helpers: is_admin(), is_editor(), is_parent_of(kid), teaches_kid(kid), can_access_lesson(user, lesson), year_allows_subject|section|lesson(user, id), strong_session(), check_rate_limit(key, max, window_s)
+views: v_lesson_grades(kid_id, lesson_id, best_quiz_pct, best_exam_pct, completed_at), v_section_progress, v_unit_test_progress(kid_id, section_id, assessment_id, attempts_used, best_pct, status)
+sql helpers: is_admin(), is_editor(), is_parent_of(kid), teaches_kid(kid), can_access_lesson(user, lesson), can_access_section(user, section), year_allows_subject|section|lesson(user, id), strong_session(), check_rate_limit(key, max, window_s)
 ```
 
 Row-level security is on for every table and denies by default. A kid reads their own rows, a parent the rows of their kids, a teacher the rows of kids in their classes, an editor the content tables, an admin everything. `question_keys` is readable by editors and admins only. `device_codes`, `rate_limits`, `whatsapp_steps`, `totp_steps`, `verified_sessions`, `content_sources`, `content_unit_tests` and `content_publish_tokens` are reached only by functions with the service role.

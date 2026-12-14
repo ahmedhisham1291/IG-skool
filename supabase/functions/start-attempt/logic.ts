@@ -1,4 +1,5 @@
-// start-attempt: a kid starts a quiz or an exam of a lesson they can access. An open attempt is
+// start-attempt: a kid starts a quiz or an exam of a lesson they can access, or the end-of-unit
+// test (an exam of a section, W66c) of a section they can access. An open attempt is
 // returned again (resumed), so the call is safe to repeat; an exam past its deadline and grace is
 // closed as expired first. Exams get a server deadline and count against max_attempts. With
 // `resume_only` the call never starts an attempt: the phone sends it whenever the kid did not
@@ -74,10 +75,15 @@ export const spec: FunctionSpec<typeof input, Output> = {
     const { learning, caller } = ctx;
     const now = ctx.now();
     const assessment = await learning.getAssessment(body.assessment_id);
-    // Only published assessments of a lesson: section-level ones have no access rule yet.
-    if (!assessment?.published || !assessment.lesson_id) throw new AppError('not_found');
-    if (!(await learning.canAccessLesson(caller.id, assessment.lesson_id)))
-      throw new AppError('forbidden', 'No access to this lesson.');
+    if (!assessment?.published) throw new AppError('not_found');
+    // A lesson's quiz or exam follows the lesson; a unit test (a section exam) its section (W66c).
+    const open = assessment.lesson_id
+      ? await learning.canAccessLesson(caller.id, assessment.lesson_id)
+      : assessment.section_id && assessment.kind === 'exam'
+        ? await learning.canAccessSection(caller.id, assessment.section_id)
+        : null;
+    if (open === null) throw new AppError('not_found');
+    if (!open) throw new AppError('forbidden', 'No access to this lesson.');
     const questions = await learning.listQuestions(assessment.id);
     if (questions.length === 0) throw new AppError('not_found', 'The assessment has no questions.');
 
