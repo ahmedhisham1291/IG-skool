@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Constructions lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 18px;
+        line-height: 24px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      .hit:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 660px;
+        color: var(--muted);
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn[aria-pressed='true'] {
+        border-color: var(--brass);
+        background: #fbf6ec;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin: 16px 0;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 8px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .stage-head {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        margin-bottom: 8px;
+      }
+      svg#stage {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      .grid {
+        stroke: var(--line);
+        stroke-width: 0.6;
+      }
+      .seg {
+        stroke: var(--ink);
+        stroke-width: 2.4;
+        stroke-linecap: round;
+      }
+      .ray {
+        stroke: var(--ink);
+        stroke-width: 2;
+        stroke-linecap: round;
+      }
+      .arc {
+        fill: none;
+        stroke: var(--sky-deep);
+        stroke-width: 2;
+        stroke-linecap: round;
+      }
+      .arc.miss {
+        stroke: var(--danger);
+        stroke-dasharray: 5 5;
+      }
+      .ghost {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 1;
+        stroke-dasharray: 3 4;
+      }
+      .result {
+        stroke: var(--brass-deep);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+      }
+      .why {
+        fill: #fbf6ec;
+        stroke: var(--brass);
+        stroke-width: 1.6;
+        stroke-dasharray: 6 4;
+      }
+      .mark {
+        fill: none;
+        stroke: var(--brass-deep);
+        stroke-width: 1.6;
+      }
+      .tick {
+        stroke: var(--brass-deep);
+        stroke-width: 1.6;
+      }
+      .pt {
+        fill: var(--ink);
+      }
+      .pt.made {
+        fill: var(--sky-deep);
+      }
+      .lbl {
+        font-family: 'Inter', sans-serif;
+        font-size: 15px;
+        font-style: italic;
+        fill: var(--ink);
+        paint-order: stroke;
+        stroke: #fff;
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+      .lbl.small {
+        font-size: 12px;
+        font-style: normal;
+        fill: var(--brass-deep);
+      }
+      .handle {
+        fill: #fff;
+        stroke: var(--ink);
+        stroke-width: 2.4;
+      }
+      .handle.free {
+        stroke: var(--brass-deep);
+      }
+      .hit {
+        fill: transparent;
+        cursor: grab;
+      }
+      .draw {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: draw 600ms ease-out forwards;
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .draw {
+          animation: none;
+          stroke-dashoffset: 0;
+          stroke-dasharray: none;
+        }
+      }
+      .stepbox {
+        margin-top: 12px;
+        display: grid;
+        gap: 10px;
+      }
+      .steptext {
+        min-height: 44px;
+        margin: 0;
+      }
+      .steptext b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .msg {
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin: 0;
+      }
+      .msg.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .msg.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .side {
+        display: grid;
+        gap: 16px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 8px;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 12px;
+      }
+      .metric .k {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 24px;
+        line-height: 30px;
+        font-weight: 500;
+      }
+      .metric .f {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 16px;
+      }
+      .slider {
+        display: grid;
+        gap: 2px;
+      }
+      .slider label {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 14px;
+      }
+      .slider output {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      input[type='range'] {
+        width: 100%;
+        min-height: 44px;
+        accent-color: var(--ink);
+        margin: 0;
+      }
+      .ask {
+        font-size: 16px;
+      }
+      .answer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .answer input {
+        min-height: 44px;
+        width: 120px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        font-family: var(--font);
+        font-size: 18px;
+        color: var(--ink);
+      }
+      .options {
+        display: grid;
+        gap: 8px;
+      }
+      .options .btn {
+        text-align: left;
+        font-family: var(--read);
+        font-weight: 400;
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .pill {
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .pill[aria-current='true'] {
+        border-color: var(--ink);
+        border-width: 2px;
+      }
+      .pill.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .counter {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref {
+        margin-top: 16px;
+      }
+      .ref ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .ref li {
+        margin-bottom: 6px;
+      }
+      .ref li b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Constructions</h1>
+      <p class="intro">
+        Use a ruler and compasses on the grid. Drag the points, set the compass width with the
+        sliders, and build each construction one step at a time. Each grid square is 1 cm.
+      </p>
+      <div class="tabs" role="tablist" aria-label="Lab steps" id="tabs"></div>
+      <div class="layout">
+        <section class="card" aria-label="Drawing stage">
+          <div class="stage-head">
+            <span id="stageTitle"></span
+            ><span>Drag a white point, or focus it and use the arrow keys</span>
+          </div>
+          <svg id="stage" viewBox="0 0 360 300" role="img" aria-label="Construction drawing">
+            <g id="gridLayer"></g>
+            <g id="drawLayer"></g>
+            <g id="handleLayer"></g>
+          </svg>
+          <div class="stepbox" id="stepbox">
+            <p class="steptext" id="steptext" aria-live="polite"></p>
+            <div class="row">
+              <button class="btn" id="back" type="button">Back</button>
+              <button class="btn primary" id="next" type="button">Next step</button>
+              <button class="btn" id="all" type="button">Show all</button>
+              <button class="btn" id="why" type="button" aria-pressed="false">Why it works</button>
+            </div>
+          </div>
+          <p class="msg" id="stagemsg" aria-live="polite" hidden></p>
+        </section>
+        <div class="side">
+          <section class="card" id="controls" aria-label="Compass and lengths"></section>
+          <section class="card" id="practice" aria-label="Practice" hidden></section>
+          <section class="card" aria-label="Measurements">
+            <h2>Measurements</h2>
+            <div class="metrics" id="metrics" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+      <section class="card ref" aria-label="Terms">
+        <h2>Terms</h2>
+        <ul>
+          <li>
+            <b>Perpendicular bisector</b>: the line that cuts a segment AB in half at 90°. Every
+            point on it is the same distance from A and B. Compass width more than AB ÷ 2.
+          </li>
+          <li>
+            <b>Angle bisector</b>: the line that cuts an angle into two equal angles, each half of
+            the angle. Every point on it is the same distance from both arms.
+          </li>
+          <li>
+            <b>Triangle from three sides</b>: draw one side, then arcs of the other two lengths from
+            its ends. The two shorter sides must add to more than the longest.
+          </li>
+          <li>
+            <b>Perpendicular from a point</b>: the line from P that meets a line at 90°. Its length
+            PF is the shortest distance from P to the line.
+          </li>
+          <li>
+            <b>Perpendicular at a point</b>: the line at 90° through a point P on a line. P is the
+            midpoint of AB, so it lies on the perpendicular bisector of AB.
+          </li>
+          <li>
+            <b>Rhombus and kite</b>: equal arcs give equal sides. A rhombus has four equal sides; a
+            kite has two pairs of equal sides next to each other. Their diagonals cross at 90°.
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script>
+      (function () {
+        'use strict';
+        const U = 30;
+        const VW = 360;
+        const VH = 300;
+        const NS = 'http://www.w3.org/2000/svg';
+        const $ = (id) => document.getElementById(id);
+        const svg = $('stage');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // ---------- geometry ----------
+        const P = (x, y) => ({ x, y });
+        const sub = (a, b) => P(a.x - b.x, a.y - b.y);
+        const add = (a, b) => P(a.x + b.x, a.y + b.y);
+        const mul = (a, k) => P(a.x * k, a.y * k);
+        const len = (a) => Math.hypot(a.x, a.y);
+        const dist = (a, b) => len(sub(a, b));
+        const unit = (a) => mul(a, 1 / (len(a) || 1));
+        const mid = (a, b) => mul(add(a, b), 0.5);
+        const ang = (c, p) => Math.atan2(p.y - c.y, p.x - c.x);
+        const fmt = (v, dp = 1) => {
+          const r = Math.round(v * 10 ** dp) / 10 ** dp;
+          return (r < 0 ? '−' : '') + String(Math.abs(r));
+        };
+        const deg = (r) => (r * 180) / Math.PI;
+        function circles(c1, r1, c2, r2) {
+          const d = dist(c1, c2);
+          if (d < 1e-9 || d >= r1 + r2 - 1e-9 || d <= Math.abs(r1 - r2) + 1e-9) return [];
+          const a = (r1 * r1 - r2 * r2 + d * d) / (2 * d);
+          const h = Math.sqrt(Math.max(0, r1 * r1 - a * a));
+          const e = unit(sub(c2, c1));
+          const m = add(c1, mul(e, a));
+          return [P(m.x - h * e.y, m.y + h * e.x), P(m.x + h * e.y, m.y - h * e.x)];
+        }
+        function foot(p, a, b) {
+          const u = unit(sub(b, a));
+          const t = (p.x - a.x) * u.x + (p.y - a.y) * u.y;
+          return add(a, mul(u, t));
+        }
+        function angleAt(v, a, b) {
+          const u = unit(sub(a, v));
+          const w = unit(sub(b, v));
+          return deg(Math.acos(Math.max(-1, Math.min(1, u.x * w.x + u.y * w.y))));
+        }
+
+        // ---------- drawing ----------
+        const X = (p) => (p.x * U).toFixed(1);
+        const Y = (p) => (VH - p.y * U).toFixed(1);
+        let fresh = -1;
+        const anim = (s) => (s === fresh && !reduced ? ' draw' : '');
+        const pl = (s) => (s === fresh && !reduced ? ' pathLength="1"' : '');
+        const seg = (a, b, cls = 'seg', s = -2) =>
+          `<line class="${cls}${anim(s)}"${pl(s)} x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}"/>`;
+        function longLine(a, b, cls, s) {
+          const u = unit(sub(b, a));
+          return seg(add(a, mul(u, -30)), add(a, mul(u, 30)), cls, s);
+        }
+        function arc(c, r, a0, a1, cls, s) {
+          const p0 = add(c, P(r * Math.cos(a0), r * Math.sin(a0)));
+          const p1 = add(c, P(r * Math.cos(a1), r * Math.sin(a1)));
+          const large = a1 - a0 > Math.PI ? 1 : 0;
+          return `<path class="arc${cls ? ' ' + cls : ''}${anim(s)}"${pl(s)} d="M${X(p0)} ${Y(p0)}A${(r * U).toFixed(1)} ${(r * U).toFixed(1)} 0 ${large} 0 ${X(p1)} ${Y(p1)}"/>`;
+        }
+        const arcAt = (c, r, t, s, span = 0.42) =>
+          arc(c, r, ang(c, t) - span, ang(c, t) + span, '', s);
+        const ghost = (c, r) =>
+          `<circle class="ghost" cx="${X(c)}" cy="${Y(c)}" r="${(r * U).toFixed(1)}"/>`;
+        const dot = (p, made) =>
+          `<circle class="pt${made ? ' made' : ''}" cx="${X(p)}" cy="${Y(p)}" r="4"/>`;
+        function label(p, text, away) {
+          const d = away ? unit(sub(p, away)) : P(-0.6, 0.6);
+          const q = add(p, mul(d, 0.62));
+          return `<text class="lbl" x="${X(q)}" y="${Y(q)}" text-anchor="middle" dominant-baseline="central">${text}</text>`;
+        }
+        function note(p, text) {
+          return `<text class="lbl small" x="${X(p)}" y="${Y(p)}" text-anchor="middle" dominant-baseline="central">${text}</text>`;
+        }
+        function square(f, u, v) {
+          const k = 0.42;
+          const a = add(f, mul(u, k));
+          const b = add(a, mul(v, k));
+          const c = add(f, mul(v, k));
+          return `<path class="mark" d="M${X(a)} ${Y(a)}L${X(b)} ${Y(b)}L${X(c)} ${Y(c)}"/>`;
+        }
+        function tick(a, b, n = 1) {
+          const m = mid(a, b);
+          const u = unit(sub(b, a));
+          const v = P(-u.y, u.x);
+          let out = '';
+          for (let i = 0; i < n; i += 1) {
+            const c = add(m, mul(u, (i - (n - 1) / 2) * 0.16));
+            out += seg(add(c, mul(v, 0.2)), add(c, mul(v, -0.2)), 'tick');
+          }
+          return out;
+        }
+        const poly = (ps) =>
+          `<path class="why" d="M${ps.map((p) => X(p) + ' ' + Y(p)).join('L')}Z"/>`;
+        function arcMark(v, a, b, r = 0.8) {
+          let a0 = ang(v, a);
+          let a1 = ang(v, b);
+          if (a1 < a0) a1 += Math.PI * 2;
+          if (a1 - a0 > Math.PI) [a0, a1] = [a1, a0 + Math.PI * 2];
+          return arc(v, r, a0, a1, 'mark-arc').replace('class="arc mark-arc"', 'class="mark"');
+        }
+
+        // ---------- state ----------
+        const fresh0 = () => ({
+          bis: { A: P(2, 5), B: P(10, 5), r: 5 },
+          ang: { O: P(2, 2), A: P(10, 2.5), B: P(6.5, 8.5), r1: 3, r2: 3 },
+          tri: { A: P(2, 2), B: P(9, 2), C: P(5, 6), b: 5, a: 6 },
+          perp: { mode: 'from', L1: P(1, 4.5), L2: P(11, 5), P: P(5.5, 8.5), r1: 5, r2: 4.5 },
+        });
+        const S = Object.assign(fresh0(), {
+          tab: 'bis',
+          step: 0,
+          why: false,
+          prac: { i: 0, done: [false, false, false, false, false, false], hint: false, pick: -1 },
+        });
+        const TABS = [
+          ['bis', '1 Bisect a line'],
+          ['ang', '2 Bisect an angle'],
+          ['tri', '3 Triangles'],
+          ['perp', '4 Perpendiculars'],
+          ['prac', '5 Practice'],
+        ];
+
+        // ---------- constructions ----------
+        // Each build returns the steps, the drawing up to step n, the measurements and a message.
+        function buildBis(st, n) {
+          const { A, B, r } = st;
+          const d = dist(A, B);
+          const pts = circles(A, r, B, r);
+          const [Pp, Q] = pts;
+          const out = [seg(A, B)];
+          let msg = null;
+          if (n >= 1) {
+            if (pts.length) out.push(arcAt(A, r, Pp, 1), arcAt(A, r, Q, 1));
+            else out.push(arc(A, r, ang(A, B) - 1.1, ang(A, B) + 1.1, 'miss', 1));
+          }
+          if (n >= 2) {
+            if (pts.length) out.push(arcAt(B, r, Pp, 2), arcAt(B, r, Q, 2));
+            else out.push(arc(B, r, ang(B, A) - 1.1, ang(B, A) + 1.1, 'miss', 2));
+          }
+          if (n >= 1 && !pts.length)
+            msg = [
+              'bad',
+              `The arcs do not meet. Open the compasses wider: more than half of AB, so more than ${fmt(d / 2, 2)} cm.`,
+            ];
+          if (S.why && pts.length && n >= 2) out.unshift(poly([A, Pp, B, Q]));
+          if (n >= 2 && pts.length)
+            out.push(dot(Pp, 1), dot(Q, 1), label(Pp, 'P', A), label(Q, 'Q', A));
+          const M = mid(A, B);
+          if (n >= 3 && pts.length) {
+            out.push(longLine(Pp, Q, 'result', 3), dot(M, 1), tick(A, M, 1), tick(M, B, 1));
+            out.push(square(M, unit(sub(B, A)), unit(sub(Pp, M))));
+            out.push(label(M, 'M', add(M, mul(add(unit(sub(Pp, M)), unit(sub(B, M))), -1))));
+          }
+          if (S.why && pts.length && n >= 2)
+            [
+              [A, Pp],
+              [Pp, B],
+              [B, Q],
+              [Q, A],
+            ].forEach(([a, b]) => out.push(note(mid(a, b), 'r')));
+          out.push(dot(A), dot(B), label(A, 'A', B), label(B, 'B', A));
+          const metrics = [
+            ['AB', fmt(d) + ' cm', 'measured with the ruler'],
+            ['Compass width r', fmt(r) + ' cm', `must be more than AB ÷ 2 = ${fmt(d / 2, 2)}`],
+          ];
+          if (n >= 2 && pts.length) metrics.push(['PA = PB', fmt(r) + ' cm', 'same compass width']);
+          if (n >= 3 && pts.length)
+            metrics.push(
+              ['AM = MB', fmt(d / 2, 2) + ' cm', 'AB ÷ 2: M is the midpoint'],
+              ['Angle PMA', '90°', 'a rhombus has diagonals at 90°'],
+            );
+          return {
+            steps: [
+              'Draw the line segment AB with a ruler.',
+              'Open the compasses wider than half of AB. With the point on A, draw arcs above and below AB.',
+              'Keep the same width. With the point on B, draw two more arcs. They cross the first arcs at P and Q.',
+              'Join P and Q with the ruler. PQ is the perpendicular bisector of AB: it meets AB at its midpoint M, at 90°.',
+            ],
+            why: 'AP, PB, BQ and QA are all the same compass width, so APBQ is a rhombus. The diagonals of a rhombus cut each other in half at 90°.',
+            out,
+            msg,
+            metrics,
+            pts,
+          };
+        }
+        function buildAng(st, n) {
+          const { O, A, B, r1, r2 } = st;
+          const ua = unit(sub(A, O));
+          const ub = unit(sub(B, O));
+          const Xp = add(O, mul(ua, r1));
+          const Yp = add(O, mul(ub, r1));
+          const both = circles(Xp, r2, Yp, r2);
+          const C = both.length ? (dist(both[0], O) > dist(both[1], O) ? both[0] : both[1]) : null;
+          const t = angleAt(O, A, B);
+          const out = [seg(O, add(O, mul(ua, 30)), 'ray'), seg(O, add(O, mul(ub, 30)), 'ray')];
+          let msg = null;
+          if (S.why && C && n >= 3) out.unshift(poly([O, Xp, C, Yp]));
+          out.push(arcMark(O, A, B, 0.9));
+          if (n >= 1) {
+            let a0 = ang(O, Xp);
+            let a1 = ang(O, Yp);
+            if (a1 < a0) a1 += Math.PI * 2;
+            if (a1 - a0 > Math.PI) [a0, a1] = [a1, a0 + Math.PI * 2];
+            out.push(arc(O, r1, a0 - 0.12, a1 + 0.12, '', 1), dot(Xp, 1), dot(Yp, 1));
+            out.push(label(Xp, 'X', add(Xp, ub)), label(Yp, 'Y', add(Yp, ua)));
+          }
+          const far = add(mid(Xp, Yp), mul(unit(sub(mid(Xp, Yp), O)), 2));
+          if (n >= 2)
+            out.push(
+              C ? arcAt(Xp, r2, C, 2) : arc(Xp, r2, ang(Xp, Yp) - 1, ang(Xp, Yp) + 1, 'miss', 2),
+            );
+          if (n >= 3)
+            out.push(
+              C ? arcAt(Yp, r2, C, 3) : arc(Yp, r2, ang(Yp, Xp) - 1, ang(Yp, Xp) + 1, 'miss', 3),
+            );
+          if (n >= 2 && !C)
+            msg = [
+              'bad',
+              `The arcs from X and Y do not meet. Make the second width more than half of XY, so more than ${fmt(dist(Xp, Yp) / 2, 2)} cm.`,
+            ];
+          if (n >= 3 && C) out.push(dot(C, 1), label(C, 'C', O));
+          if (n >= 4 && C) out.push(seg(O, add(O, mul(unit(sub(C, O)), 30)), 'result', 4));
+          if (S.why && C && n >= 3)
+            [
+              [O, Xp],
+              [O, Yp],
+            ].forEach(([a, b]) => out.push(tick(a, b, 1)));
+          if (S.why && C && n >= 3)
+            [
+              [Xp, C],
+              [Yp, C],
+            ].forEach(([a, b]) => out.push(tick(a, b, 2)));
+          out.push(dot(O), label(O, 'O', far), label(A, 'A', O), label(B, 'B', O));
+          const metrics = [['Angle AOB', fmt(t, 0) + '°', 'measured with a protractor']];
+          if (n >= 1) metrics.push(['OX = OY', fmt(r1) + ' cm', 'first compass width']);
+          if (n >= 3 && C) metrics.push(['XC = YC', fmt(r2) + ' cm', 'second compass width']);
+          if (n >= 4 && C)
+            metrics.push(
+              ['Angle AOC', fmt(t / 2, 1) + '°', `half of ${fmt(t, 0)}°`],
+              ['Angle COB', fmt(t / 2, 1) + '°', 'the two halves are equal'],
+            );
+          return {
+            steps: [
+              'Start with the angle AOB.',
+              'With the point on O, draw an arc that crosses both arms, at X and Y. Now OX = OY.',
+              'Set a width more than half of XY. With the point on X, draw an arc inside the angle.',
+              'Keep the same width. With the point on Y, draw an arc that crosses the last one, at C.',
+              'Join O to C. OC is the angle bisector: angle AOC = angle COB.',
+            ],
+            why: 'OX = OY and XC = YC, so OXCY is a kite. A kite is symmetrical about the diagonal OC, so OC cuts the angle at O into two equal halves.',
+            out,
+            msg,
+            metrics,
+            C,
+          };
+        }
+        function buildTri(st, n, dragC) {
+          const { A, B, a, b } = st;
+          const c = dist(A, B);
+          const both = circles(A, b, B, a);
+          const C = both.length ? both[0] : null;
+          const out = [seg(A, B)];
+          let msg = null;
+          if (n >= 1)
+            out.push(
+              ghost(A, b),
+              C ? arcAt(A, b, C, 1, 0.5) : arc(A, b, ang(A, B) - 0.4, ang(A, B) + 1.6, 'miss', 1),
+            );
+          if (n >= 2)
+            out.push(
+              ghost(B, a),
+              C ? arcAt(B, a, C, 2, 0.5) : arc(B, a, ang(B, A) - 1.6, ang(B, A) + 0.4, 'miss', 2),
+            );
+          const sides = [a, b, c].sort((p, q) => p - q);
+          if (n >= 2 && !C)
+            msg = [
+              'bad',
+              `The arcs do not meet: ${fmt(sides[0])} + ${fmt(sides[1])} = ${fmt(sides[0] + sides[1])}, which is not more than ${fmt(sides[2])}. No triangle has these sides.`,
+            ];
+          if (dragC) {
+            out.push(seg(A, st.C, 'ray'), seg(B, st.C, 'ray'), label(st.C, 'C', mid(A, B)));
+          } else if (n >= 3 && C) {
+            out.push(
+              seg(A, C, 'result', 3),
+              seg(B, C, 'result', 3),
+              dot(C, 1),
+              label(C, 'C', mid(A, B)),
+            );
+          }
+          out.push(dot(A), dot(B), label(A, 'A', B), label(B, 'B', A));
+          const metrics = [
+            ['AB', fmt(c) + ' cm', 'the side you draw first'],
+            ['AC', fmt(b) + ' cm', 'arc centred at A'],
+            ['BC', fmt(a) + ' cm', 'arc centred at B'],
+            [
+              'Shorter two',
+              fmt(sides[0] + sides[1]),
+              sides[0] + sides[1] > sides[2] + 1e-9
+                ? `more than ${fmt(sides[2])}: the arcs meet`
+                : `not more than ${fmt(sides[2])}: no triangle`,
+            ],
+          ];
+          if (n >= 3 && C && !dragC) {
+            const angA = angleAt(A, B, C);
+            const angB = angleAt(B, A, C);
+            metrics.push(
+              ['Angle A', fmt(angA, 0) + '°', 'measured'],
+              ['Angle B', fmt(angB, 0) + '°', 'measured'],
+              ['Angle C', fmt(180 - angA - angB, 0) + '°', 'the three angles add to 180°'],
+            );
+          }
+          return {
+            steps: [
+              'Draw the longest side, AB, with the ruler.',
+              'Set the compasses to the length of AC. With the point on A, draw an arc.',
+              'Set the compasses to the length of BC. With the point on B, draw an arc that crosses the first.',
+              'C is where the arcs cross. Join it to A and to B.',
+            ],
+            why: 'Every point on the first arc is AC away from A, and every point on the second is BC away from B. Only where they cross are both lengths right.',
+            out,
+            msg,
+            metrics,
+            C,
+          };
+        }
+        function buildPerp(st, n) {
+          const { L1, L2, r1, r2, mode } = st;
+          const u = unit(sub(L2, L1));
+          const F0 = foot(st.P, L1, L2);
+          const Pp = mode === 'at' ? F0 : st.P;
+          const h = dist(Pp, F0);
+          const nrm = mode === 'at' || h < 0.25 ? P(-u.y, u.x) : unit(sub(Pp, F0));
+          let A = null;
+          let B = null;
+          if (r1 > h + 1e-9) {
+            const s = Math.sqrt(r1 * r1 - h * h);
+            A = add(F0, mul(u, -s));
+            B = add(F0, mul(u, s));
+          }
+          let Q = null;
+          if (A) {
+            const both = circles(A, r2, B, r2);
+            if (both.length) {
+              const side = (q) => (q.x - F0.x) * nrm.x + (q.y - F0.y) * nrm.y;
+              Q =
+                mode === 'at'
+                  ? side(both[0]) > side(both[1])
+                    ? both[0]
+                    : both[1]
+                  : side(both[0]) < side(both[1])
+                    ? both[0]
+                    : both[1];
+            }
+          }
+          const out = [longLine(L1, L2, 'seg')];
+          let msg = null;
+          if (S.why && Q && n >= 3) out.unshift(poly(mode === 'at' ? [A, Q, B] : [Pp, A, Q, B]));
+          if (n >= 1) {
+            if (A) {
+              out.push(arcAt(Pp, r1, A, 1, 0.3), arcAt(Pp, r1, B, 1, 0.3), dot(A, 1), dot(B, 1));
+              out.push(label(A, 'A', add(A, mul(nrm, 1))), label(B, 'B', add(B, mul(nrm, 1))));
+            } else {
+              out.push(arc(Pp, r1, ang(Pp, F0) - 0.9, ang(Pp, F0) + 0.9, 'miss', 1));
+              msg = [
+                'bad',
+                `The arc does not reach the line. Make the first width more than ${fmt(h, 2)} cm.`,
+              ];
+            }
+          }
+          if (n >= 2 && A)
+            out.push(Q ? arcAt(A, r2, Q, 2) : arc(A, r2, ang(A, B) - 1, ang(A, B) + 1, 'miss', 2));
+          if (n >= 3 && A)
+            out.push(Q ? arcAt(B, r2, Q, 3) : arc(B, r2, ang(B, A) - 1, ang(B, A) + 1, 'miss', 3));
+          if (n >= 2 && A && !Q)
+            msg = [
+              'bad',
+              `The arcs from A and B do not meet. Make the second width more than half of AB, so more than ${fmt(dist(A, B) / 2, 2)} cm.`,
+            ];
+          if (n >= 3 && Q) out.push(dot(Q, 1), label(Q, 'Q', add(Q, mul(u, -1))));
+          if (n >= 4 && Q) {
+            out.push(longLine(Pp, Q, 'result', 4), square(F0, u, nrm));
+            if (mode === 'from') out.push(dot(F0, 1), label(F0, 'F', add(F0, add(nrm, u))));
+          }
+          if (S.why && Q && n >= 3) {
+            out.push(tick(Pp, A, 1), tick(Pp, B, 1), tick(A, Q, 2), tick(B, Q, 2));
+          }
+          out.push(dot(Pp), label(Pp, 'P', add(Pp, add(mul(nrm, mode === 'at' ? 1 : -1), u))));
+          const metrics = [];
+          if (mode === 'from')
+            metrics.push(['P to the line', fmt(h, 2) + ' cm', 'the shortest distance, PF']);
+          if (n >= 1 && A)
+            metrics.push(
+              ['PA = PB', fmt(r1) + ' cm', 'first compass width'],
+              [
+                'AB',
+                fmt(dist(A, B), 2) + ' cm',
+                mode === 'at' ? 'P is the midpoint: AP = PB' : 'F will be its midpoint',
+              ],
+            );
+          if (n >= 3 && Q) metrics.push(['QA = QB', fmt(r2) + ' cm', 'second compass width']);
+          if (n >= 4 && Q)
+            metrics.push([
+              'Angle at ' + (mode === 'at' ? 'P' : 'F'),
+              '90°',
+              'PQ is perpendicular to the line',
+            ]);
+          return {
+            steps:
+              mode === 'at'
+                ? [
+                    'P is a point on the line.',
+                    'With the point on P, draw arcs that cut the line at A and B. Now PA = PB.',
+                    'Open the compasses wider. With the point on A, draw an arc above the line.',
+                    'Keep the same width. With the point on B, draw an arc that crosses it, at Q.',
+                    'Join P and Q. PQ is perpendicular to the line at P.',
+                  ]
+                : [
+                    'P is a point off the line.',
+                    'With the point on P, draw an arc that cuts the line twice, at A and B. Now PA = PB.',
+                    'Set a width more than half of AB. With the point on A, draw an arc on the other side of the line.',
+                    'Keep the same width. With the point on B, draw an arc that crosses it, at Q.',
+                    'Join P and Q. PQ meets the line at F, at 90°. PF is the shortest distance from P to the line.',
+                  ],
+            why:
+              mode === 'at'
+                ? 'QA = QB and PA = PB, so both Q and P are the same distance from A and B. Both lie on the perpendicular bisector of AB, so PQ is at 90° to the line.'
+                : 'PA = PB and QA = QB, so PAQB is a kite (a rhombus if both widths are the same). The diagonals of a kite cross at 90°, so PQ is perpendicular to AB.',
+            out,
+            msg,
+            metrics,
+            A,
+            B,
+            Q,
+            F: F0,
+            h,
+          };
+        }
+
+        // ---------- practice ----------
+        const CH = [
+          {
+            tab: 'bis',
+            setup: () => Object.assign(S.bis, { A: P(2, 5), B: P(10, 5), r: 3 }),
+            step: 2,
+            sliders: true,
+            ask: 'AB is 8 cm. Use the slider to set a compass width so that the arcs from A and B cross. Then press Check.',
+            check: () => S.bis.r > 4 + 1e-9,
+            ok: () =>
+              `Yes: ${fmt(S.bis.r)} cm is more than half of 8 cm, so the arcs cross at P and Q.`,
+            bad: () =>
+              `With ${fmt(S.bis.r)} cm the arcs do not cross. The width must be more than half of AB.`,
+            hint: 'Half of 8 cm is 4 cm. Choose any width bigger than 4 cm.',
+          },
+          {
+            tab: 'bis',
+            setup: () => Object.assign(S.bis, { A: P(1.5, 4), B: P(10.5, 4), r: 6 }),
+            step: 3,
+            hideMetric: ['AM = MB'],
+            ask: 'AB is 9 cm. The perpendicular bisector meets AB at M. How long is AM, in cm?',
+            answer: 4.5,
+            ok: () => 'Correct: M is the midpoint, so AM = 9 ÷ 2 = 4.5 cm.',
+            hint: 'The perpendicular bisector cuts AB into two equal parts.',
+          },
+          {
+            tab: 'ang',
+            setup: () =>
+              Object.assign(S.ang, {
+                O: P(2, 2),
+                A: P(11, 2),
+                B: add(
+                  P(2, 2),
+                  P(7 * Math.cos((76 * Math.PI) / 180), 7 * Math.sin((76 * Math.PI) / 180)),
+                ),
+                r1: 3,
+                r2: 3,
+              }),
+            step: 0,
+            ask: 'Angle AOB is 76°. You construct its bisector OC. What is angle AOC, in degrees?',
+            answer: 38,
+            ok: () => 'Correct: the bisector cuts 76° into two equal angles of 38°.',
+            hint: 'Bisect means cut into two equal parts. Halve 76.',
+          },
+          {
+            tab: 'tri',
+            setup: () =>
+              Object.assign(S.tri, { A: P(2, 2), B: P(9, 2), C: P(9.5, 8.5), b: 5, a: 6 }),
+            step: 2,
+            dragC: true,
+            ask: 'AB = 7 cm. The arcs show AC = 5 cm and BC = 6 cm. Drag C to the point where the arcs cross. Then press Check.',
+            check: () =>
+              Math.abs(dist(S.tri.A, S.tri.C) - 5) < 0.35 &&
+              Math.abs(dist(S.tri.B, S.tri.C) - 6) < 0.35,
+            ok: () =>
+              `Yes: AC is about ${fmt(dist(S.tri.A, S.tri.C))} cm and BC about ${fmt(dist(S.tri.B, S.tri.C))} cm.`,
+            bad: () =>
+              `Not yet: AC is ${fmt(dist(S.tri.A, S.tri.C))} cm and BC is ${fmt(dist(S.tri.B, S.tri.C))} cm. C must be on both arcs.`,
+            hint: 'Points on the arc centred at A are 5 cm from A. Find where it crosses the arc centred at B.',
+          },
+          {
+            tab: 'tri',
+            setup: () => Object.assign(S.tri, { A: P(1.5, 2), B: P(9.5, 2), b: 3, a: 4 }),
+            step: 2,
+            ask: 'Can a triangle with sides 8 cm, 3 cm and 4 cm be constructed?',
+            options: [
+              'Yes: the arcs of 3 cm and 4 cm cross above AB',
+              'No: 3 + 4 is less than 8, so the arcs never meet',
+              'Yes, but only with a protractor',
+            ],
+            correct: 1,
+            ok: () => 'Correct: 3 + 4 = 7, which is less than 8, so no triangle has these sides.',
+            hint: 'Add the two shorter sides and compare with the longest.',
+          },
+          {
+            tab: 'perp',
+            setup: () =>
+              Object.assign(S.perp, {
+                mode: 'from',
+                L1: P(1, 2),
+                L2: P(11, 2),
+                P: P(6, 5),
+                r1: 5,
+                r2: 5,
+              }),
+            step: 1,
+            hideMetric: ['P to the line'],
+            ask: 'The arc centred at P cuts the line at A and B, 8 cm apart. The perpendicular from P meets the line at F. How far is F from A, in cm?',
+            answer: 4,
+            ok: () => 'Correct: PA = PB, so F is the midpoint of AB and AF = 8 ÷ 2 = 4 cm.',
+            hint: 'PAQB is a kite. Its diagonal PQ cuts AB in half.',
+          },
+        ];
+
+        // ---------- rendering ----------
+        let gridDone = false;
+        function drawGrid() {
+          if (gridDone) return;
+          let g = '';
+          for (let x = 0; x <= VW; x += U)
+            g += `<line class="grid" x1="${x}" y1="0" x2="${x}" y2="${VH}"/>`;
+          for (let y = 0; y <= VH; y += U)
+            g += `<line class="grid" x1="0" y1="${y}" x2="${VW}" y2="${y}"/>`;
+          $('gridLayer').innerHTML = g;
+          gridDone = true;
+        }
+        function modeOf() {
+          return S.tab === 'prac' ? CH[S.prac.i].tab : S.tab;
+        }
+        function build() {
+          const m = modeOf();
+          const n = S.step;
+          if (m === 'bis') return buildBis(S.bis, n);
+          if (m === 'ang') return buildAng(S.ang, n);
+          if (m === 'tri') return buildTri(S.tri, n, S.tab === 'prac' && CH[S.prac.i].dragC);
+          return buildPerp(S.perp, n);
+        }
+        function handles() {
+          if (S.tab === 'prac') return CH[S.prac.i].dragC ? [['tri', 'C', 'Point C']] : [];
+          const m = S.tab;
+          if (m === 'bis')
+            return [
+              ['bis', 'A', 'Point A'],
+              ['bis', 'B', 'Point B'],
+            ];
+          if (m === 'ang')
+            return [
+              ['ang', 'O', 'Vertex O'],
+              ['ang', 'A', 'Arm end A'],
+              ['ang', 'B', 'Arm end B'],
+            ];
+          if (m === 'tri')
+            return [
+              ['tri', 'A', 'Point A'],
+              ['tri', 'B', 'Point B'],
+            ];
+          return [
+            ['perp', 'L1', 'Line point 1'],
+            ['perp', 'L2', 'Line point 2'],
+            ['perp', 'P', 'Point P'],
+          ];
+        }
+        function placeHandles() {
+          const hs = handles();
+          const layer = $('handleLayer');
+          layer.innerHTML = '';
+          for (const [obj, key, name] of hs) {
+            const g = document.createElementNS(NS, 'g');
+            const ring = document.createElementNS(NS, 'circle');
+            ring.setAttribute('class', 'handle' + (S.tab === 'prac' ? ' free' : ''));
+            ring.setAttribute('r', '7');
+            const hit = document.createElementNS(NS, 'circle');
+            hit.setAttribute('class', 'hit');
+            hit.setAttribute('tabindex', '0');
+            hit.setAttribute('role', 'button');
+            hit.setAttribute('aria-label', name + ': drag, or use the arrow keys');
+            hit.dataset.obj = obj;
+            hit.dataset.key = key;
+            hit.addEventListener('keydown', onKey);
+            g.append(ring, hit);
+            layer.append(g);
+          }
+          moveHandles();
+        }
+        function hitRadius() {
+          const w = svg.getBoundingClientRect().width || VW;
+          return Math.max(16, (24 * VW) / w);
+        }
+        function moveHandles() {
+          const r = hitRadius().toFixed(1);
+          for (const hit of $('handleLayer').querySelectorAll('.hit')) {
+            let p = S[hit.dataset.obj][hit.dataset.key];
+            if (hit.dataset.obj === 'perp' && hit.dataset.key === 'P' && S.perp.mode === 'at')
+              p = foot(S.perp.P, S.perp.L1, S.perp.L2);
+            for (const c of hit.parentNode.children) {
+              c.setAttribute('cx', X(p));
+              c.setAttribute('cy', Y(p));
+            }
+            hit.setAttribute('r', r);
+          }
+        }
+        function metricHTML(list) {
+          return list
+            .map(
+              ([k, v, f]) =>
+                `<div class="metric"><div class="k">${k}</div><div class="v">${v}</div><div class="f">${f}</div></div>`,
+            )
+            .join('');
+        }
+        function render() {
+          drawGrid();
+          const b = build();
+          const max = b.steps.length - 1;
+          if (S.step > max) S.step = max;
+          $('drawLayer').innerHTML = b.out.join('');
+          fresh = -1;
+          moveHandles();
+          const prac = S.tab === 'prac';
+          const ch = CH[S.prac.i];
+          let metrics = b.metrics;
+          if (prac && ch.hideMetric) metrics = metrics.filter((m) => !ch.hideMetric.includes(m[0]));
+          $('metrics').innerHTML = metricHTML(metrics);
+          $('stepbox').hidden = prac;
+          $('stageTitle').textContent = prac
+            ? `Challenge ${S.prac.i + 1} of 6`
+            : TABS.find((t) => t[0] === S.tab)[1].slice(2);
+          if (!prac) {
+            $('steptext').innerHTML = `<b>Step ${S.step + 1} of ${max + 1}.</b> ${b.steps[S.step]}`;
+            $('back').disabled = S.step === 0;
+            $('next').disabled = S.step === max;
+            $('all').disabled = S.step === max;
+            $('why').setAttribute('aria-pressed', String(S.why));
+          }
+          const msg = b.msg || (!prac && S.why ? ['good', b.why] : null);
+          const box = $('stagemsg');
+          box.hidden = !msg;
+          if (msg) {
+            box.className = 'msg ' + msg[0];
+            box.textContent = msg[1];
+          }
+          syncSliders();
+        }
+
+        // ---------- controls ----------
+        const SLIDERS = {
+          bis: [['r', 'Compass width r']],
+          ang: [
+            ['r1', 'First width (from O)'],
+            ['r2', 'Second width (from X and Y)'],
+          ],
+          tri: [
+            ['b', 'AC (arc from A)'],
+            ['a', 'BC (arc from B)'],
+          ],
+          perp: [
+            ['r1', 'First width (from P)'],
+            ['r2', 'Second width (from A and B)'],
+          ],
+        };
+        function controls() {
+          const box = $('controls');
+          const prac = S.tab === 'prac';
+          const ch = CH[S.prac.i];
+          const m = modeOf();
+          const show = !prac || ch.sliders;
+          box.hidden = !show;
+          if (!show) return;
+          let h = '<h2>Compasses</h2>';
+          if (m === 'perp' && !prac)
+            h += `<div class="row" style="margin-bottom:8px"><button class="btn" type="button" data-mode="from" aria-pressed="${S.perp.mode === 'from'}">From a point</button><button class="btn" type="button" data-mode="at" aria-pressed="${S.perp.mode === 'at'}">At a point</button></div>`;
+          for (const [key, name] of SLIDERS[m]) {
+            const id = `s-${m}-${key}`;
+            h += `<div class="slider"><label for="${id}"><span>${name}</span><output id="${id}-out"></output></label><input id="${id}" type="range" min="1" max="10" step="0.5" data-key="${key}" aria-label="${name}"/></div>`;
+          }
+          box.innerHTML = h;
+          for (const inp of box.querySelectorAll('input')) {
+            inp.addEventListener('input', () => {
+              S[m][inp.dataset.key] = Number(inp.value);
+              clearFeedback();
+              render();
+            });
+          }
+          for (const btn of box.querySelectorAll('[data-mode]')) {
+            btn.addEventListener('click', () => {
+              S.perp.mode = btn.dataset.mode;
+              Object.assign(
+                S.perp,
+                btn.dataset.mode === 'at' ? { r1: 3, r2: 5 } : { r1: 5, r2: 4.5 },
+              );
+              S.step = 0;
+              controls();
+              render();
+            });
+          }
+        }
+        function syncSliders() {
+          const m = modeOf();
+          for (const inp of $('controls').querySelectorAll('input[type=range]')) {
+            const v = S[m][inp.dataset.key];
+            inp.value = String(v);
+            $(inp.id + '-out').textContent = fmt(v) + ' cm';
+          }
+        }
+        function practice() {
+          const box = $('practice');
+          box.hidden = S.tab !== 'prac';
+          if (box.hidden) return;
+          const ch = CH[S.prac.i];
+          const done = S.prac.done.filter(Boolean).length;
+          let h = `<div class="stage-head"><h2 style="margin:0">Practice</h2><span class="counter" id="counter">${done} of 6 done</span></div>`;
+          h += '<div class="pills" role="group" aria-label="Challenges">';
+          CH.forEach((_, i) => {
+            h += `<button class="pill${S.prac.done[i] ? ' done' : ''}" type="button" data-ch="${i}" aria-label="Challenge ${i + 1}${S.prac.done[i] ? ', done' : ''}" aria-current="${i === S.prac.i}">${i + 1}</button>`;
+          });
+          h += `</div><p class="ask" style="margin-top:12px">${ch.ask}</p>`;
+          if (ch.answer !== undefined)
+            h += `<div class="answer"><label for="ans">Answer</label><input id="ans" type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer"/></div>`;
+          if (ch.options)
+            h += `<div class="options" role="group" aria-label="Choices">${ch.options
+              .map(
+                (o, i) =>
+                  `<button class="btn" type="button" data-opt="${i}" aria-pressed="${S.prac.pick === i}">${o}</button>`,
+              )
+              .join('')}</div>`;
+          h += `<div class="row" style="margin-top:12px"><button class="btn primary" type="button" id="check">Check</button><button class="btn" type="button" id="hint">Hint</button><button class="btn" type="button" id="nextch">Next</button></div>`;
+          h += `<p class="msg" id="feedback" aria-live="polite" style="margin-top:12px" hidden></p>`;
+          h += `<p class="msg" id="hinttext" style="margin-top:8px;color:var(--muted)" hidden>${ch.hint}</p>`;
+          box.innerHTML = h;
+          box
+            .querySelectorAll('[data-ch]')
+            .forEach((b) => b.addEventListener('click', () => openChallenge(Number(b.dataset.ch))));
+          box.querySelectorAll('[data-opt]').forEach((b) =>
+            b.addEventListener('click', () => {
+              S.prac.pick = Number(b.dataset.opt);
+              box
+                .querySelectorAll('[data-opt]')
+                .forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+            }),
+          );
+          $('check').addEventListener('click', check);
+          $('hint').addEventListener('click', () => ($('hinttext').hidden = false));
+          $('nextch').addEventListener('click', () => openChallenge((S.prac.i + 1) % CH.length));
+          const ans = $('ans');
+          if (ans) ans.addEventListener('keydown', (e) => e.key === 'Enter' && check());
+        }
+        function clearFeedback() {
+          const fb = $('feedback');
+          if (fb && S.tab === 'prac') fb.hidden = true;
+        }
+        function feedback(good, text) {
+          const fb = $('feedback');
+          fb.hidden = false;
+          fb.className = 'msg ' + (good ? 'good' : 'bad');
+          fb.textContent = text;
+        }
+        function readNumber(s) {
+          const t = s
+            .replace(/−/g, '-')
+            .replace(/cm|°|degrees?/gi, '')
+            .trim();
+          if (!/^-?\d+(\.\d+)?$/.test(t)) return null;
+          return Number(t);
+        }
+        function check() {
+          const ch = CH[S.prac.i];
+          let good = false;
+          let text = '';
+          if (ch.answer !== undefined) {
+            const v = readNumber($('ans').value);
+            if (v === null) {
+              feedback(false, 'Type a number, for example 3.5.');
+              return;
+            }
+            good = Math.abs(v - ch.answer) < 1e-9;
+            text = good
+              ? ch.ok()
+              : v === ch.answer * 2
+                ? 'That is the whole. Halve it.'
+                : 'Not yet. ' + ch.hint;
+          } else if (ch.options) {
+            if (S.prac.pick < 0) {
+              feedback(false, 'Choose one of the answers first.');
+              return;
+            }
+            good = S.prac.pick === ch.correct;
+            text = good ? ch.ok() : 'Not yet. ' + ch.hint;
+          } else {
+            good = ch.check();
+            text = good ? ch.ok() : ch.bad();
+          }
+          if (good && !S.prac.done[S.prac.i]) {
+            S.prac.done[S.prac.i] = true;
+            const done = S.prac.done.filter(Boolean).length;
+            $('counter').textContent = `${done} of 6 done`;
+            const pill = $('practice').querySelector(`[data-ch="${S.prac.i}"]`);
+            pill.classList.add('done');
+            pill.setAttribute('aria-label', `Challenge ${S.prac.i + 1}, done`);
+            if (window.ReactNativeWebView)
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done, total: 6 }),
+              );
+          }
+          if (good && ch.tab === 'tri' && ch.dragC) {
+            S.step = 3;
+            render();
+          }
+          feedback(good, text);
+        }
+        function openChallenge(i) {
+          S.prac.i = i;
+          S.prac.pick = -1;
+          S.why = false;
+          const ch = CH[i];
+          ch.setup();
+          S.step = ch.step;
+          placeHandles();
+          controls();
+          practice();
+          render();
+        }
+        function openTab(id) {
+          S.tab = id;
+          for (const t of $('tabs').children)
+            t.setAttribute('aria-selected', String(t.dataset.tab === id));
+          if (id === 'prac') {
+            openChallenge(S.prac.i);
+            return;
+          }
+          Object.assign(S, { [id]: fresh0()[id] });
+          S.step = 0;
+          S.why = false;
+          placeHandles();
+          controls();
+          practice();
+          render();
+        }
+
+        // ---------- dragging ----------
+        let drag = null;
+        function toWorld(e) {
+          const r = svg.getBoundingClientRect();
+          return P(
+            ((e.clientX - r.left) / r.width) * (VW / U),
+            (VH - ((e.clientY - r.top) / r.height) * VH) / U,
+          );
+        }
+        function setPoint(obj, key, p) {
+          const q = P(
+            Math.min(11.5, Math.max(0.5, Math.round(p.x * 2) / 2)),
+            Math.min(9.5, Math.max(0.5, Math.round(p.y * 2) / 2)),
+          );
+          const others = handles().filter((hd) => hd[0] === obj && hd[1] !== key);
+          if (others.some((hd) => dist(S[obj][hd[1]], q) < 0.9)) return;
+          S[obj][key] = q;
+          clearFeedback();
+          render();
+        }
+        svg.addEventListener('pointerdown', (e) => {
+          const w = toWorld(e);
+          let best = null;
+          for (const hit of $('handleLayer').querySelectorAll('.hit')) {
+            const p = P(
+              Number(hit.getAttribute('cx')) / U,
+              (VH - Number(hit.getAttribute('cy'))) / U,
+            );
+            const d = dist(p, w);
+            if (d < (Number(hit.getAttribute('r')) / U) * 1.1 && (!best || d < best.d))
+              best = { d, hit };
+          }
+          if (!best) return;
+          e.preventDefault();
+          drag = best.hit.dataset;
+          svg.setPointerCapture(e.pointerId);
+        });
+        svg.addEventListener('pointermove', (e) => {
+          if (!drag) return;
+          setPoint(drag.obj, drag.key, toWorld(e));
+        });
+        const stop = () => (drag = null);
+        svg.addEventListener('pointerup', stop);
+        svg.addEventListener('pointercancel', stop);
+        function onKey(e) {
+          const d = {
+            ArrowLeft: P(-0.5, 0),
+            ArrowRight: P(0.5, 0),
+            ArrowUp: P(0, 0.5),
+            ArrowDown: P(0, -0.5),
+          }[e.key];
+          if (!d) return;
+          e.preventDefault();
+          const { obj, key } = e.currentTarget.dataset;
+          setPoint(obj, key, add(S[obj][key], d));
+        }
+
+        // ---------- set up ----------
+        $('tabs').innerHTML = TABS.map(
+          ([id, name]) =>
+            `<button class="tab" role="tab" type="button" data-tab="${id}" aria-selected="false">${name}</button>`,
+        ).join('');
+        for (const t of $('tabs').children)
+          t.addEventListener('click', () => openTab(t.dataset.tab));
+        $('next').addEventListener('click', () => {
+          S.step += 1;
+          fresh = S.step;
+          render();
+        });
+        $('back').addEventListener('click', () => {
+          S.step = Math.max(0, S.step - 1);
+          render();
+        });
+        $('all').addEventListener('click', () => {
+          S.step = 99;
+          render();
+        });
+        $('why').addEventListener('click', () => {
+          S.why = !S.why;
+          render();
+        });
+        window.addEventListener('resize', moveHandles);
+        openTab('bis');
+      })();
+    </script>
+  </body>
+</html>

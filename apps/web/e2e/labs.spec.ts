@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(8);
+  expect(LAB_SLUGS).toHaveLength(9);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -424,6 +424,43 @@ test('circumference lab: parts, roll, formula, shapes and practice', async ({ pa
     await expect(page.locator('#feedback')).toHaveText(reply);
   }
   await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('constructions lab: bisectors, triangles, perpendiculars and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-5-6-constructions');
+  for (let i = 0; i < 3; i += 1) await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(page.locator('#metrics')).toContainText('AM = MB4 cm');
+  await page.getByRole('button', { name: /^Point B/ }).focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('#metrics')).toContainText('AB7.5 cm');
+  await touchDrag(page, '#controls input[type=range]', 0.5, 0.05);
+  await expect(page.locator('#stagemsg')).toContainText('The arcs do not meet.');
+
+  await page.getByRole('tab', { name: /Triangles/ }).click();
+  await page.locator('#s-tri-a').fill('2');
+  await page.getByRole('button', { name: 'Show all' }).click();
+  await expect(page.locator('#stagemsg')).toHaveText(
+    'The arcs do not meet: 2 + 5 = 7, which is not more than 7. No triangle has these sides.',
+  );
+
+  await page.getByRole('tab', { name: /Perpendiculars/ }).click();
+  await page.getByRole('button', { name: 'At a point' }).click();
+  await page.getByRole('button', { name: 'Show all' }).click();
+  await expect(page.locator('#metrics')).toContainText('Angle at P90°');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.getByRole('button', { name: 'Challenge 2', exact: true }).click();
+  for (const [answer, reply] of [
+    ['9', 'That is the whole. Halve it.'],
+    ['4.5', 'Correct: M is the midpoint, so AM = 9 ÷ 2 = 4.5 cm.'],
+  ] as const) {
+    await page.fill('#ans', answer);
+    await page.getByRole('button', { name: 'Check' }).click();
+    await expect(page.locator('#feedback')).toHaveText(reply);
+  }
+  await expect(page.locator('#counter')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });
