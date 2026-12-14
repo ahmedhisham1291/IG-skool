@@ -395,32 +395,6 @@
       "tags": ["indices", "multi-step", "level-3", "find the mistake", "zero index", "explain"]
     },
     {
-      "ref": "q25-always-mn",
-      "type": "mcq",
-      "stem_md": "Is this statement always true, sometimes true or never true?\n\n*$a^m \\times a^n = a^{mn}$*",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Always true"
-        },
-        {
-          "id": "b",
-          "text_md": "Sometimes true"
-        },
-        {
-          "id": "c",
-          "text_md": "Never true"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "The correct law is $a^m \\times a^n = a^{m+n}$. The statement is only true when $a^{m+n}$ happens to equal $a^{mn}$. For example $2^2 \\times 2^2 = 2^4$ and $2 \\times 2 = 4$, so it is true there. It is also true whenever $a = 1$. But $2^3 \\times 2^4 = 2^7$, not $2^{12}$, so it is not always true. It is sometimes true.",
-      "marks": 3,
-      "calculator": false,
-      "tags": ["indices", "multi-step", "level-3", "always sometimes never", "multiplying powers"]
-    },
-    {
       "ref": "q26-different-bases",
       "type": "mcq",
       "stem_md": "Sara wants to write $2^3 \\times 5^2$ as a single power. Which statement is correct?",
@@ -606,9 +580,6 @@
       },
       {
         "ref": "q24-zero-reason"
-      },
-      {
-        "ref": "q25-always-mn"
       },
       {
         "ref": "q27-three-steps"
