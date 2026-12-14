@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(5);
+  expect(LAB_SLUGS).toHaveLength(6);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -282,6 +282,48 @@ test('circle area lab: measure, slices, parts and practice', async ({ page }) =>
     'Correct: π × 3² = 9π = 28.27…, which is 28.3 cm².',
   );
   await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('3D shapes lab: solids, nets, views, symmetry and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-8-4-3d-shapes');
+  await page.getByRole('button', { name: 'Prism', exact: true }).click();
+  for (let i = 0; i < 3; i += 1) await page.getByRole('button', { name: 'More sides' }).click();
+  await expect(page.locator('#metrics')).toContainText('Faces, F8');
+  await expect(page.locator('#metrics')).toContainText('Edges, E18');
+  await expect(page.locator('#metrics')).toContainText('8 + 12 − 18 = 2');
+  const turned = await page.locator('#turn').textContent();
+  await touchDrag(page, '#view', 0.3, 0.8);
+  await expect(page.locator('#turn')).not.toHaveText(turned ?? '');
+
+  await page.getByRole('tab', { name: /Nets/ }).click();
+  await page.click('#fold');
+  await expect(page.locator('#fold-out')).toHaveText('100% folded');
+
+  await page.getByRole('tab', { name: /Views/ }).click();
+  await page.getByRole('button', { name: 'Pyramid', exact: true }).click();
+  await page.click('#look-plan');
+  await expect(page.locator('#stage-side')).toHaveText('Plan view');
+  await expect(page.locator('#metrics')).toContainText('a hexagon with lines to the apex');
+
+  await page.getByRole('tab', { name: /Symmetry/ }).click();
+  await page.getByRole('button', { name: 'Cube', exact: true }).click();
+  await expect(page.locator('#metrics')).toContainText('Planes of symmetry9');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.getByRole('button', { name: 'Challenge 1' }).click();
+  await page.getByRole('button', { name: 'Prism', exact: true }).click();
+  await page.getByRole('button', { name: 'Fewer sides' }).click();
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'This prism has 15 edges. You need 18, and a prism has 3n edges.',
+  );
+  await page.getByRole('button', { name: 'More sides' }).click();
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'Correct: a hexagonal prism has 3 × 6 = 18 edges.',
+  );
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });

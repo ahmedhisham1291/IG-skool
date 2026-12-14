@@ -1,0 +1,2280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>3D shapes lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      canvas:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 640px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn.text {
+        border-color: transparent;
+        background: transparent;
+        color: var(--sky-deep);
+      }
+      .btn:disabled,
+      .sbtn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        margin-bottom: 8px;
+      }
+      .canvas-wrap {
+        position: relative;
+        width: 100%;
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--paper);
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      .turns {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .turns .sbtn {
+        width: 44px;
+        height: 44px;
+      }
+      .turns output {
+        flex: 1 1 auto;
+        text-align: right;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .hintline {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .field {
+        margin: 14px 0;
+      }
+      .flabel {
+        display: block;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pick {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 16px;
+      }
+      .pick[aria-pressed='true'] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .stepper .flabel {
+        flex: 1 1 auto;
+        font-size: 15px;
+        margin: 0;
+        font-weight: 400;
+      }
+      .sbtn {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 20px;
+        line-height: 1;
+        flex: 0 0 auto;
+      }
+      .stepper output {
+        min-width: 44px;
+        text-align: center;
+        font-family: var(--font);
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .actions .btn {
+        flex: 1 1 auto;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      @media (min-width: 760px) {
+        .metrics {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .metric .k {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .metric svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin-top: 6px;
+      }
+      .metric.good .v {
+        color: var(--success);
+      }
+      .progress {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .picker {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .picker button {
+        min-height: 44px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .picker button[aria-current='true'] {
+        border: 2px solid var(--ink);
+      }
+      .picker button.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .prompt {
+        font-size: 17px;
+        line-height: 26px;
+        margin-bottom: 8px;
+      }
+      .choices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .choices .pick {
+        border-radius: 14px;
+        min-height: 52px;
+        padding: 6px;
+      }
+      .choices svg {
+        display: block;
+        margin: 0 auto;
+      }
+      .msg {
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin-top: 12px;
+      }
+      .msg.ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .msg.no {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .msg.hint {
+        background: var(--paper);
+        border: 1px solid var(--line);
+      }
+      .note {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .ref {
+        margin-top: 16px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .fm {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">3D shapes<small>Year 8, lesson 8.4</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Solids, nets and views</h1>
+      <p class="intro">
+        Drag the solid to turn it. Count its faces, edges and vertices, fold its net, look at it
+        from above, the front and the side, and find its planes of symmetry.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="solids" aria-selected="true">
+          <span class="n">Step 1</span>Solids
+        </button>
+        <button class="tab" role="tab" data-tab="nets" aria-selected="false">
+          <span class="n">Step 2</span>Nets
+        </button>
+        <button class="tab" role="tab" data-tab="views" aria-selected="false">
+          <span class="n">Step 3</span>Views
+        </button>
+        <button class="tab" role="tab" data-tab="symmetry" aria-selected="false">
+          <span class="n">Step 4</span>Symmetry
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing stage">
+          <div class="stage-head">
+            <span id="stage-title">Turn the solid</span>
+            <span id="stage-side"></span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="view" tabindex="0" role="img" aria-label="A solid"></canvas>
+          </div>
+          <div class="turns" role="group" aria-label="Turn the solid">
+            <button type="button" class="sbtn" data-turn="left" aria-label="Turn left">←</button>
+            <button type="button" class="sbtn" data-turn="right" aria-label="Turn right">→</button>
+            <button type="button" class="sbtn" data-turn="up" aria-label="Tilt up">↑</button>
+            <button type="button" class="sbtn" data-turn="down" aria-label="Tilt down">↓</button>
+            <output id="turn" aria-live="off">turned 0°, tilted 0°</output>
+          </div>
+          <p class="hintline" id="instruction"></p>
+        </section>
+
+        <section class="card deck" aria-label="Controls">
+          <div id="shape-box">
+            <div class="field">
+              <span class="flabel">Solid</span>
+              <div class="chips" id="kinds" role="group" aria-label="Choose the solid"></div>
+            </div>
+            <div class="stepper" id="sides-box">
+              <span class="flabel">Sides of the base</span>
+              <button type="button" class="sbtn" id="sides-down" aria-label="Fewer sides">−</button>
+              <output id="sides" aria-live="polite">3</output>
+              <button type="button" class="sbtn" id="sides-up" aria-label="More sides">+</button>
+            </div>
+          </div>
+
+          <div data-panel="solids">
+            <h2>Faces, edges and vertices</h2>
+            <p>
+              Pick a solid and drag it round. Hidden edges are dashed. Light up the parts one kind
+              at a time and count them.
+            </p>
+            <div class="field">
+              <span class="flabel">Light up</span>
+              <div class="chips" id="marks" role="group" aria-label="Light up a part"></div>
+            </div>
+          </div>
+
+          <div data-panel="nets" hidden>
+            <h2>Fold the net</h2>
+            <p>
+              A net is the solid cut open and laid flat. Fold it and watch every face swing up into
+              place. Drag the stage to look from another side.
+            </p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="fold">Fold the net</button>
+              <button type="button" class="btn" id="unfold">Lay it flat</button>
+            </div>
+            <p class="note" id="fold-out" aria-live="polite">0% folded</p>
+          </div>
+
+          <div data-panel="views" hidden>
+            <h2>Plan and elevations</h2>
+            <p>
+              Look straight down for the plan, straight at the front for the front elevation, and
+              from the right for the side elevation. The three views are drawn on squared paper
+              below.
+            </p>
+            <div class="actions">
+              <button type="button" class="btn" id="look-plan">Look from above</button>
+              <button type="button" class="btn" id="look-front">Look from the front</button>
+              <button type="button" class="btn" id="look-side">Look from the side</button>
+            </div>
+          </div>
+
+          <div data-panel="symmetry" hidden>
+            <h2>Planes of symmetry</h2>
+            <p>
+              A plane of symmetry cuts the solid into two mirror-image halves. Step through the
+              planes and count them.
+            </p>
+            <div class="actions">
+              <button type="button" class="btn" id="plane-prev">Previous plane</button>
+              <button type="button" class="btn primary" id="plane-next">Next plane</button>
+            </div>
+          </div>
+
+          <div data-panel="practice" hidden>
+            <h2>Guided practice</h2>
+            <div class="progress">
+              <svg id="arc" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"></svg>
+              <span id="done-count">0 of 6 done</span>
+            </div>
+            <div class="picker" id="picker" role="group" aria-label="Choose a challenge"></div>
+            <p class="prompt" id="prompt"></p>
+            <div id="answer"></div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn text" id="next">Next</button>
+            </div>
+            <div class="msg hint" id="hint-box" hidden></div>
+            <div class="msg" id="feedback" role="status" hidden></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="metrics" id="metrics" aria-label="Live counts" aria-live="polite"></section>
+
+      <section class="card ref" aria-label="Words and formulas">
+        <h2>Words and formulas</h2>
+        <ul>
+          <li><b>Face</b> a flat surface <span class="fm">F</span></li>
+          <li><b>Edge</b> a line where two surfaces meet <span class="fm">E</span></li>
+          <li>
+            <b>Vertex</b> a corner where edges meet <span class="fm">V (plural vertices)</span>
+          </li>
+          <li>
+            <b>Prism</b> the same cross-section all the way through
+            <span class="fm">F = n + 2, E = 3n, V = 2n</span>
+          </li>
+          <li>
+            <b>Pyramid</b> a base and triangles that meet at the apex
+            <span class="fm">F = n + 1, E = 2n, V = n + 1</span>
+          </li>
+          <li>
+            <b>Euler's formula</b> for solids with flat faces
+            <span class="fm">F + V − E = 2</span>
+          </li>
+          <li>
+            <b>Net</b> a flat shape that folds into a solid
+            <span class="fm">a cube net has 6 squares; there are 11 of them</span>
+          </li>
+          <li>
+            <b>Plan, front and side elevation</b> the views from above, the front and the side
+            <span class="fm">drawn flat, on squared paper</span>
+          </li>
+          <li>
+            <b>Plane of symmetry</b> a cut into two mirror-image halves
+            <span class="fm">cuboid 3, cube 9, square-based pyramid 4</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var MINUS = '−';
+        var COL = {
+          ink: '#0F2542',
+          muted: '#51607A',
+          line: '#DCE2EA',
+          grid: '#E6EBF1',
+          paper: '#F5F7FA',
+          surface: '#FFFFFF',
+          tile: '#E8F1FA',
+          brass: '#C9A35B',
+          brassDeep: '#8A6A24',
+          brassSoft: 'rgba(201, 163, 91, 0.30)',
+          sky: '#1C6FB7',
+        };
+        var REDUCED =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var KINDS = [
+          { id: 'cube', name: 'Cube' },
+          { id: 'cuboid', name: 'Cuboid' },
+          { id: 'prism', name: 'Prism' },
+          { id: 'pyramid', name: 'Pyramid' },
+        ];
+        var POLY = {
+          3: 'triangle',
+          4: 'square',
+          5: 'pentagon',
+          6: 'hexagon',
+          7: 'heptagon',
+          8: 'octagon',
+        };
+        var ADJ = {
+          3: 'triangular',
+          4: 'square',
+          5: 'pentagonal',
+          6: 'hexagonal',
+          7: 'heptagonal',
+          8: 'octagonal',
+        };
+
+        // ---------- vectors ----------
+        function sub(a, b) {
+          return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+        }
+        function add(a, b) {
+          return [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+        }
+        function mul(a, k) {
+          return [a[0] * k, a[1] * k, a[2] * k];
+        }
+        function dot(a, b) {
+          return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        }
+        function cross(a, b) {
+          return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+        }
+        function len(a) {
+          return Math.sqrt(dot(a, a));
+        }
+        function centroid(pts) {
+          var c = [0, 0, 0];
+          pts.forEach(function (p) {
+            c = add(c, p);
+          });
+          return mul(c, 1 / pts.length);
+        }
+        function normalOf(pts) {
+          var n = [0, 0, 0];
+          for (var i = 0; i < pts.length; i++) n = add(n, cross(pts[i], pts[(i + 1) % pts.length]));
+          return n;
+        }
+        // 3 by 3 matrices as arrays of rows.
+        function mmul(A, B) {
+          var C = [];
+          for (var i = 0; i < 3; i++) {
+            C.push([]);
+            for (var j = 0; j < 3; j++)
+              C[i].push(A[i][0] * B[0][j] + A[i][1] * B[1][j] + A[i][2] * B[2][j]);
+          }
+          return C;
+        }
+        function mvec(A, v) {
+          return [dot(A[0], v), dot(A[1], v), dot(A[2], v)];
+        }
+        var I3 = [
+          [1, 0, 0],
+          [0, 1, 0],
+          [0, 0, 1],
+        ];
+        function axisRot(u, a) {
+          var c = Math.cos(a),
+            s = Math.sin(a),
+            t = 1 - c,
+            x = u[0],
+            y = u[1],
+            z = u[2];
+          return [
+            [t * x * x + c, t * x * y - s * z, t * x * z + s * y],
+            [t * x * y + s * z, t * y * y + c, t * y * z - s * x],
+            [t * x * z - s * y, t * y * z + s * x, t * z * z + c],
+          ];
+        }
+
+        // ---------- solids ----------
+        // A solid: vertices v (x right, y up, z towards the front) and faces f (vertex lists,
+        // turned so that each normal points out).
+        function orient(s) {
+          var c = centroid(s.v);
+          s.f = s.f.map(function (face) {
+            var pts = face.map(function (i) {
+              return s.v[i];
+            });
+            return dot(normalOf(pts), sub(centroid(pts), c)) < 0 ? face.slice().reverse() : face;
+          });
+          return s;
+        }
+        function regular(n, side) {
+          // A regular polygon with one side at the bottom, centred on the origin (x, y).
+          var r = side / (2 * Math.sin(Math.PI / n));
+          var pts = [];
+          for (var k = 0; k < n; k++) {
+            var a = -Math.PI / 2 - Math.PI / n + (2 * Math.PI * k) / n;
+            pts.push([r * Math.cos(a), r * Math.sin(a)]);
+          }
+          return pts;
+        }
+        // A prism lying along z, with cross-section sec (a convex polygon, anticlockwise, with
+        // its first side on the ground).
+        function prismOf(sec, length) {
+          var n = sec.length,
+            minY = Math.min.apply(
+              null,
+              sec.map(function (p) {
+                return p[1];
+              }),
+            ),
+            v = [],
+            f = [],
+            k;
+          [length / 2, -length / 2].forEach(function (z) {
+            sec.forEach(function (p) {
+              v.push([p[0], p[1] - minY, z]);
+            });
+          });
+          f.push(
+            sec.map(function (_, i) {
+              return i;
+            }),
+          );
+          f.push(
+            sec.map(function (_, i) {
+              return n + i;
+            }),
+          );
+          for (k = 0; k < n; k++) f.push([k, (k + 1) % n, n + ((k + 1) % n), n + k]);
+          return orient({ v: v, f: f, sec: sec, length: length, cy: -minY });
+        }
+        function pyramidOf(n, side, h) {
+          var base = regular(n, side),
+            v = [],
+            f = [
+              base.map(function (_, i) {
+                return i;
+              }),
+            ];
+          // Base in the x-z plane, one side facing the front.
+          base.forEach(function (p) {
+            v.push([p[0], 0, -p[1]]);
+          });
+          v.push([0, h, 0]);
+          for (var k = 0; k < n; k++) f.push([k, (k + 1) % n, n]);
+          return orient({ v: v, f: f, base: base, h: h, side: side });
+        }
+        function rect(w, h) {
+          return [
+            [-w / 2, -h / 2],
+            [w / 2, -h / 2],
+            [w / 2, h / 2],
+            [-w / 2, h / 2],
+          ];
+        }
+        function makeSolid(kind, n) {
+          var s;
+          if (kind === 'cube') s = prismOf(rect(2, 2), 2);
+          else if (kind === 'cuboid') s = prismOf(rect(4, 2), 3);
+          else if (kind === 'prism') s = prismOf(regular(n, 2), 3.2);
+          else s = pyramidOf(n, 2, 2.6);
+          s.kind = kind;
+          s.n = kind === 'cube' || kind === 'cuboid' ? 4 : n;
+          s.edges = edgesOf(s.f);
+          return s;
+        }
+        function edgesOf(faces) {
+          var map = {},
+            out = [];
+          faces.forEach(function (face, fi) {
+            face.forEach(function (a, k) {
+              var b = face[(k + 1) % face.length],
+                key = Math.min(a, b) + '-' + Math.max(a, b);
+              if (!map[key]) {
+                map[key] = { a: a, b: b, faces: [] };
+                out.push(map[key]);
+              }
+              map[key].faces.push(fi);
+            });
+          });
+          return out;
+        }
+        function solidName(kind, n) {
+          if (kind === 'cube') return 'cube';
+          if (kind === 'cuboid') return 'cuboid';
+          if (kind === 'prism') return ADJ[n] + ' prism';
+          return n === 4 ? 'square-based pyramid' : ADJ[n] + ' pyramid';
+        }
+
+        // ---------- nets ----------
+        // A net: faces with flat points (X, Y) on the ground, a parent face, a hinge (two flat
+        // points shared with the parent) and a fold angle. The root face stays on the ground.
+        function prismNet(s) {
+          var sec = s.sec,
+            n = sec.length,
+            L = s.length,
+            widths = [],
+            turn = [],
+            faces = [],
+            k;
+          for (k = 0; k < n; k++) {
+            var a = sec[k],
+              b = sec[(k + 1) % n],
+              c = sec[(k + 2) % n];
+            widths.push(Math.hypot(b[0] - a[0], b[1] - a[1]));
+            var d1 = [b[0] - a[0], b[1] - a[1]],
+              d2 = [c[0] - b[0], c[1] - b[1]];
+            turn.push(Math.atan2(d1[0] * d2[1] - d1[1] * d2[0], d1[0] * d2[0] + d1[1] * d2[1]));
+          }
+          // Strip order: start one side before the ground side so that the ground is face 1.
+          var root = n === 3 ? 1 : Math.floor((n - 1) / 2);
+          var order = [];
+          for (k = 0; k < n; k++) order.push((k - root + n) % n);
+          var x = 0,
+            xs = [];
+          order.forEach(function (e, i) {
+            xs.push(x);
+            faces.push({
+              pts: [
+                [x, 0],
+                [x + widths[e], 0],
+                [x + widths[e], L],
+                [x, L],
+              ],
+              kind: 'rect',
+            });
+            x += widths[e];
+          });
+          for (k = 0; k < n; k++) {
+            if (k > root) {
+              faces[k].parent = k - 1;
+              faces[k].hinge = [
+                [xs[k], 0],
+                [xs[k], L],
+              ];
+              faces[k].angle = turn[order[k - 1]];
+            } else if (k < root) {
+              faces[k].parent = k + 1;
+              faces[k].hinge = [
+                [xs[k + 1], 0],
+                [xs[k + 1], L],
+              ];
+              faces[k].angle = turn[order[k]];
+            } else faces[k].parent = -1;
+          }
+          // The two ends, on the ground face's short sides.
+          var x0 = xs[root],
+            x1 = xs[root] + widths[0];
+          [
+            [x1, 0, x0, 0, -1],
+            [x0, L, x1, L, 1],
+          ].forEach(function (q) {
+            var p0 = sec[0],
+              p1 = sec[1 % n],
+              ang = Math.atan2(q[3] - q[1], q[2] - q[0]) - Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
+            var cs = Math.cos(ang),
+              sn = Math.sin(ang);
+            var pts = sec.map(function (p) {
+              var dx = p[0] - p0[0],
+                dy = p[1] - p0[1];
+              return [q[0] + dx * cs - dy * sn, q[1] + dx * sn + dy * cs];
+            });
+            faces.push({
+              pts: pts,
+              kind: 'end',
+              parent: root,
+              hinge: [
+                [x0, q[1]],
+                [x1, q[1]],
+              ],
+              angle: Math.PI / 2,
+            });
+          });
+          return { faces: faces, root: root };
+        }
+        function pyramidNet(s) {
+          var base = s.base,
+            n = base.length,
+            faces = [{ pts: base, kind: 'base', parent: -1 }];
+          var apo = s.side / (2 * Math.tan(Math.PI / n));
+          var slant = Math.hypot(s.h, apo);
+          for (var k = 0; k < n; k++) {
+            var a = base[k],
+              b = base[(k + 1) % n],
+              m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
+              l = Math.hypot(m[0], m[1]);
+            var tip = [m[0] + (m[0] / l) * slant, m[1] + (m[1] / l) * slant];
+            faces.push({
+              pts: [a, b, tip],
+              kind: 'tri',
+              parent: 0,
+              hinge: [a, b],
+              angle: Math.PI - Math.atan2(s.h, apo),
+            });
+          }
+          return { faces: faces, root: 0 };
+        }
+        // A cube net from grid cells [row, col]; the first cell stays on the ground.
+        function gridNet(cells) {
+          var faces = cells.map(function (c) {
+            var x = c[1] * 2,
+              y = c[0] * 2;
+            return {
+              pts: [
+                [x, y],
+                [x + 2, y],
+                [x + 2, y + 2],
+                [x, y + 2],
+              ],
+              kind: 'sq',
+              cell: c,
+            };
+          });
+          faces[0].parent = -1;
+          var seen = [0],
+            queue = [0];
+          while (queue.length) {
+            var i = queue.shift(),
+              ci = cells[i];
+            cells.forEach(function (c, j) {
+              if (seen.indexOf(j) >= 0) return;
+              var dr = c[0] - ci[0],
+                dc = c[1] - ci[1];
+              if (Math.abs(dr) + Math.abs(dc) !== 1) return;
+              var x = ci[1] * 2,
+                y = ci[0] * 2,
+                h;
+              if (dc === 1)
+                h = [
+                  [x + 2, y],
+                  [x + 2, y + 2],
+                ];
+              else if (dc === -1)
+                h = [
+                  [x, y],
+                  [x, y + 2],
+                ];
+              else if (dr === 1)
+                h = [
+                  [x, y + 2],
+                  [x + 2, y + 2],
+                ];
+              else
+                h = [
+                  [x, y],
+                  [x + 2, y],
+                ];
+              faces[j].parent = i;
+              faces[j].hinge = h;
+              faces[j].angle = Math.PI / 2;
+              seen.push(j);
+              queue.push(j);
+            });
+          }
+          return { faces: faces, root: 0 };
+        }
+        function to3(p) {
+          return [p[0], 0, p[1]];
+        }
+        // Each face's place when the net is folded by the fraction t.
+        function foldNet(net, t) {
+          var M = [];
+          function place(i) {
+            if (M[i]) return M[i];
+            var fc = net.faces[i];
+            if (fc.parent < 0) return (M[i] = { R: I3, T: [0, 0, 0] });
+            var P = place(fc.parent);
+            var A = to3(fc.hinge[0]),
+              u = sub(to3(fc.hinge[1]), A);
+            u = mul(u, 1 / len(u));
+            // Fold upwards: test which way a small turn lifts the face's middle.
+            if (fc.sign === undefined) {
+              var cm = sub(centroid(fc.pts.map(to3)), A);
+              fc.sign = mvec(axisRot(u, 0.1), cm)[1] > 0 ? 1 : -1;
+            }
+            var Rr = axisRot(u, fc.sign * fc.angle * t);
+            var R = mmul(P.R, Rr);
+            var T = add(mvec(P.R, sub(A, mvec(Rr, A))), P.T);
+            return (M[i] = { R: R, T: T });
+          }
+          return net.faces.map(function (fc, i) {
+            var m = place(i);
+            return fc.pts.map(function (p) {
+              return add(mvec(m.R, to3(p)), m.T);
+            });
+          });
+        }
+        // True when two folded faces of a cube net land on the same place.
+        function overlaps(folded) {
+          var cs = folded.map(centroid);
+          for (var i = 0; i < cs.length; i++)
+            for (var j = i + 1; j < cs.length; j++) if (len(sub(cs[i], cs[j])) < 0.2) return true;
+          return false;
+        }
+
+        // ---------- planes of symmetry ----------
+        // Each plane: a point and a normal. A cube has 9, a cuboid 3, a prism n + 1 and a
+        // pyramid n (regular base).
+        function planesOf(s) {
+          var out = [],
+            k,
+            a,
+            c = [0, s.kind === 'pyramid' ? 0 : s.cy, 0];
+          if (s.kind === 'pyramid') {
+            for (k = 0; k < s.n; k++) {
+              a = Math.PI / 2 + (k * Math.PI) / s.n;
+              out.push({ c: c, n: [-Math.sin(a), 0, -Math.cos(a)] });
+            }
+            return out;
+          }
+          var cy = c[1];
+          out.push({ c: [0, cy, 0], n: [0, 0, 1] });
+          if (s.kind === 'cuboid') {
+            out.push({ c: [0, cy, 0], n: [1, 0, 0] });
+            out.push({ c: [0, cy, 0], n: [0, 1, 0] });
+            return out;
+          }
+          for (k = 0; k < s.n; k++) {
+            a = Math.PI / 2 + (k * Math.PI) / s.n;
+            out.push({ c: [0, cy, 0], n: [-Math.sin(a), Math.cos(a), 0] });
+          }
+          if (s.kind === 'cube') {
+            var r = Math.SQRT1_2;
+            [
+              [r, 0, r],
+              [r, 0, -r],
+              [0, r, r],
+              [0, r, -r],
+            ].forEach(function (nn) {
+              out.push({ c: [0, cy, 0], n: nn });
+            });
+          }
+          return out;
+        }
+        function ys(s) {
+          return s.v.map(function (p) {
+            return p[1];
+          });
+        }
+        function section(s, pl) {
+          var pts = [];
+          s.edges.forEach(function (e) {
+            var A = s.v[e.a],
+              B = s.v[e.b],
+              da = dot(sub(A, pl.c), pl.n),
+              db = dot(sub(B, pl.c), pl.n);
+            if (Math.abs(da) < 1e-6) pts.push(A);
+            if (Math.abs(db) < 1e-6) pts.push(B);
+            if (da * db < -1e-12) pts.push(add(A, mul(sub(B, A), da / (da - db))));
+          });
+          var uniq = [];
+          pts.forEach(function (p) {
+            if (
+              !uniq.some(function (q) {
+                return len(sub(p, q)) < 1e-6;
+              })
+            )
+              uniq.push(p);
+          });
+          if (uniq.length < 3) return [];
+          var m = centroid(uniq),
+            e1 = sub(uniq[0], m);
+          e1 = mul(e1, 1 / len(e1));
+          var e2 = cross(pl.n, e1);
+          return uniq.sort(function (p, q) {
+            var dp = sub(p, m),
+              dq = sub(q, m);
+            return Math.atan2(dot(dp, e2), dot(dp, e1)) - Math.atan2(dot(dq, e2), dot(dq, e1));
+          });
+        }
+
+        // ---------- state ----------
+        var DEFAULTS = {
+          kind: 'cube',
+          n: 3,
+          mark: 'none',
+          fold: 0,
+          plane: 0,
+          yaw: -0.6,
+          pitch: 0.45,
+        };
+        var state = Object.assign({ tab: 'solids', look: '' }, DEFAULTS);
+        var solid = makeSolid(state.kind, state.n);
+        var net = null;
+        var anim = null;
+
+        function $(id) {
+          return document.getElementById(id);
+        }
+        function el(tag, cls, kids) {
+          var n = document.createElement(tag);
+          if (cls) n.className = cls;
+          (kids || []).forEach(function (k) {
+            n.appendChild(typeof k === 'string' ? document.createTextNode(k) : k);
+          });
+          return n;
+        }
+        function clear(n) {
+          while (n.firstChild) n.removeChild(n.firstChild);
+        }
+        var SVGNS = 'http://www.w3.org/2000/svg';
+        function svgEl(tag, attrs) {
+          var n = document.createElementNS(SVGNS, tag);
+          Object.keys(attrs || {}).forEach(function (k) {
+            n.setAttribute(k, attrs[k]);
+          });
+          return n;
+        }
+
+        // ---------- camera and drawing ----------
+        var canvas = $('view'),
+          ctx = canvas.getContext('2d'),
+          W = 0,
+          H = 0,
+          dirty = true;
+        function resize() {
+          var w = canvas.parentNode.clientWidth;
+          var h = Math.round(Math.max(240, Math.min(420, w * 0.72)));
+          var dpr = Math.min(2, window.devicePixelRatio || 1);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          canvas.style.height = h + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          W = w;
+          H = h;
+          dirty = true;
+        }
+        function rotator(yaw, pitch) {
+          var cy = Math.cos(yaw),
+            sy = Math.sin(yaw),
+            cp = Math.cos(pitch),
+            sp = Math.sin(pitch);
+          return function (p) {
+            var x1 = p[0] * cy + p[2] * sy,
+              z1 = -p[0] * sy + p[2] * cy;
+            return [x1, p[1] * cp - z1 * sp, p[1] * sp + z1 * cp];
+          };
+        }
+        function fitScale(points, rot) {
+          var r = 0;
+          points.forEach(function (p) {
+            var q = rot(p);
+            r = Math.max(r, Math.abs(q[0]), Math.abs(q[1]));
+          });
+          return Math.min(W, H) / 2 / Math.max(r, 0.5) / 1.18;
+        }
+        function polyPath(pts) {
+          ctx.beginPath();
+          pts.forEach(function (p, i) {
+            if (i) ctx.lineTo(p[0], p[1]);
+            else ctx.moveTo(p[0], p[1]);
+          });
+          ctx.closePath();
+        }
+        function drawGrid() {
+          ctx.fillStyle = COL.paper;
+          ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = COL.grid;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          var g = 24;
+          for (var x = (W / 2) % g; x < W; x += g) {
+            ctx.moveTo(Math.round(x) + 0.5, 0);
+            ctx.lineTo(Math.round(x) + 0.5, H);
+          }
+          for (var y = (H / 2) % g; y < H; y += g) {
+            ctx.moveTo(0, Math.round(y) + 0.5);
+            ctx.lineTo(W, Math.round(y) + 0.5);
+          }
+          ctx.stroke();
+        }
+        // Draws a solid: visible faces filled, hidden edges dashed (when asked), and the parts
+        // that are lit up.
+        function drawSolid(s, opt) {
+          var centre = [0, (Math.min.apply(null, ys(s)) + Math.max.apply(null, ys(s))) / 2, 0];
+          var rot = rotator(state.yaw, state.pitch);
+          var pts3 = s.v.map(function (p) {
+            return rot(sub(p, centre));
+          });
+          var sc = fitScale(
+            s.v.map(function (p) {
+              return sub(p, centre);
+            }),
+            rot,
+          );
+          var P = pts3.map(function (q) {
+            return [W / 2 + q[0] * sc, H / 2 - q[1] * sc];
+          });
+          var vis = s.f.map(function (face) {
+            return (
+              normalOf(
+                face.map(function (i) {
+                  return pts3[i];
+                }),
+              )[2] > 1e-6
+            );
+          });
+          var mark = opt.mark || 'none';
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          if (opt.plane) {
+            hiddenEdges(s, P, vis, mark);
+            var sec = section(s, opt.plane);
+            if (sec.length) {
+              polyPath(
+                sec.map(function (p) {
+                  var q = rot(sub(p, centre));
+                  return [W / 2 + q[0] * sc, H / 2 - q[1] * sc];
+                }),
+              );
+              ctx.fillStyle = COL.brassSoft;
+              ctx.fill();
+              ctx.strokeStyle = COL.brassDeep;
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            }
+            s.f.forEach(function (face, i) {
+              if (!vis[i]) return;
+              polyPath(
+                face.map(function (k) {
+                  return P[k];
+                }),
+              );
+              ctx.strokeStyle = COL.ink;
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            });
+            return;
+          }
+          s.f.forEach(function (face, i) {
+            if (!vis[i]) return;
+            polyPath(
+              face.map(function (k) {
+                return P[k];
+              }),
+            );
+            ctx.fillStyle = mark === 'faces' ? (i % 2 ? COL.tile : '#D6E6F5') : COL.surface;
+            ctx.fill();
+            ctx.strokeStyle = COL.ink;
+            ctx.lineWidth = mark === 'edges' ? 1 : 2;
+            ctx.stroke();
+          });
+          if (opt.hidden !== false) hiddenEdges(s, P, vis, mark);
+          if (mark === 'edges') {
+            ctx.strokeStyle = COL.brass;
+            ctx.lineWidth = 4;
+            s.edges.forEach(function (e) {
+              var shown = e.faces.some(function (fi) {
+                return vis[fi];
+              });
+              if (!shown) return;
+              ctx.beginPath();
+              ctx.moveTo(P[e.a][0], P[e.a][1]);
+              ctx.lineTo(P[e.b][0], P[e.b][1]);
+              ctx.stroke();
+            });
+          }
+          if (mark === 'vertices') {
+            P.forEach(function (p, i) {
+              var front = s.f.some(function (face, fi) {
+                return vis[fi] && face.indexOf(i) >= 0;
+              });
+              ctx.beginPath();
+              ctx.arc(p[0], p[1], 6, 0, Math.PI * 2);
+              ctx.fillStyle = front ? COL.brass : COL.surface;
+              ctx.fill();
+              ctx.strokeStyle = COL.brassDeep;
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            });
+          }
+        }
+        function hiddenEdges(s, P, vis, mark) {
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = mark === 'edges' ? COL.brassDeep : COL.muted;
+          ctx.lineWidth = mark === 'edges' ? 2.5 : 1.5;
+          s.edges.forEach(function (e) {
+            var shown = e.faces.some(function (fi) {
+              return vis[fi];
+            });
+            if (shown) return;
+            ctx.beginPath();
+            ctx.moveTo(P[e.a][0], P[e.a][1]);
+            ctx.lineTo(P[e.b][0], P[e.b][1]);
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+        // Draws a net folded by t, faces sorted back to front.
+        function drawNet(nt, t) {
+          var flat = foldNet(nt, 0),
+            folded = foldNet(nt, 1),
+            now = foldNet(nt, t);
+          var all = [];
+          flat.forEach(function (f) {
+            all = all.concat(f);
+          });
+          var allF = [];
+          folded.forEach(function (f) {
+            allF = allF.concat(f);
+          });
+          var cFlat = centroid(all),
+            cFold = centroid(allF);
+          var centre = add(mul(cFlat, 1 - t), mul(cFold, t));
+          var rot = rotator(state.yaw, state.pitch);
+          var scFlat = fitScale(
+            all.map(function (p) {
+              return sub(p, cFlat);
+            }),
+            rot,
+          );
+          // The folded solid is smaller than its net: zoom in as it folds.
+          var scFold = Math.min(
+            scFlat * 1.8,
+            fitScale(
+              allF.map(function (p) {
+                return sub(p, cFold);
+              }),
+              rot,
+            ) * 0.85,
+          );
+          var sc = scFlat + (scFold - scFlat) * t;
+          var faces = now.map(function (pts, i) {
+            var q = pts.map(function (p) {
+              return rot(sub(p, centre));
+            });
+            // The side that faces up on the flat net becomes the inside of the solid.
+            var up = normalOf(flat[i])[1] > 0 ? 1 : -1;
+            return { q: q, z: centroid(q)[2], inside: normalOf(q)[2] * up > 0 };
+          });
+          faces.sort(function (a, b) {
+            return a.z - b.z;
+          });
+          ctx.lineJoin = 'round';
+          faces.forEach(function (f) {
+            polyPath(
+              f.q.map(function (q) {
+                return [W / 2 + q[0] * sc, H / 2 - q[1] * sc];
+              }),
+            );
+            ctx.fillStyle = f.inside ? COL.surface : COL.tile;
+            ctx.fill();
+            ctx.strokeStyle = COL.ink;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          });
+        }
+        function draw() {
+          if (!dirty) return;
+          dirty = false;
+          drawGrid();
+          var v = stageView();
+          if (v.type === 'net') drawNet(v.net, v.t);
+          else drawSolid(v.solid, v);
+        }
+        function frame() {
+          if (anim) {
+            var now = performance.now();
+            var done = anim.step(now);
+            dirty = true;
+            if (done) anim = null;
+          }
+          draw();
+          window.requestAnimationFrame(frame);
+        }
+
+        // What the stage shows now.
+        function stageView() {
+          if (state.tab === 'nets') return { type: 'net', net: net, t: state.fold };
+          if (state.tab === 'symmetry')
+            return { solid: solid, plane: planesOf(solid)[state.plane] };
+          if (state.tab === 'views') return { solid: solid, hidden: false };
+          if (state.tab === 'practice') return practiceView();
+          return { solid: solid, mark: state.mark };
+        }
+
+        // ---------- animation ----------
+        function animate(dur, fn) {
+          if (REDUCED) {
+            fn(1);
+            dirty = true;
+            render();
+            return;
+          }
+          var t0 = performance.now();
+          anim = {
+            step: function (now) {
+              var k = Math.min(1, (now - t0) / dur);
+              var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+              fn(e);
+              if (k >= 1) render();
+              else liveTexts();
+              return k >= 1;
+            },
+          };
+        }
+        function foldTo(target) {
+          var from = state.fold;
+          animate(1400 * Math.abs(target - from) + 1, function (e) {
+            state.fold = from + (target - from) * e;
+          });
+        }
+        function lookTo(yaw, pitch, name) {
+          var y0 = state.yaw,
+            p0 = state.pitch;
+          state.look = name;
+          animate(700, function (e) {
+            state.yaw = y0 + (yaw - y0) * e;
+            state.pitch = p0 + (pitch - p0) * e;
+          });
+        }
+
+        // ---------- dragging ----------
+        var drag = null;
+        canvas.addEventListener('pointerdown', function (e) {
+          drag = { x: e.clientX, y: e.clientY };
+          canvas.setPointerCapture(e.pointerId);
+        });
+        canvas.addEventListener('pointermove', function (e) {
+          if (!drag) return;
+          turn((e.clientX - drag.x) * 0.012, (e.clientY - drag.y) * 0.012);
+          drag = { x: e.clientX, y: e.clientY };
+        });
+        function endDrag() {
+          drag = null;
+        }
+        canvas.addEventListener('pointerup', endDrag);
+        canvas.addEventListener('pointercancel', endDrag);
+        canvas.addEventListener('keydown', function (e) {
+          var k = {
+            ArrowLeft: [-0.2, 0],
+            ArrowRight: [0.2, 0],
+            ArrowUp: [0, -0.2],
+            ArrowDown: [0, 0.2],
+          }[e.key];
+          if (!k) return;
+          e.preventDefault();
+          turn(k[0], k[1]);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-turn]'), function (b) {
+          b.addEventListener('click', function () {
+            var d = { left: [-0.3, 0], right: [0.3, 0], up: [0, -0.3], down: [0, 0.3] }[
+              b.dataset.turn
+            ];
+            turn(d[0], d[1]);
+          });
+        });
+        function turn(dy, dp) {
+          anim = null;
+          state.yaw += dy;
+          state.pitch = Math.max(-1.55, Math.min(1.5708, state.pitch + dp));
+          state.look = '';
+          dirty = true;
+          liveTexts();
+        }
+
+        // ---------- controls ----------
+        KINDS.forEach(function (k) {
+          var b = el('button', 'pick', [k.name]);
+          b.type = 'button';
+          b.dataset.kind = k.id;
+          b.addEventListener('click', function () {
+            state.kind = k.id;
+            rebuild();
+          });
+          $('kinds').appendChild(b);
+        });
+        $('sides-down').addEventListener('click', function () {
+          state.n = Math.max(3, state.n - 1);
+          rebuild();
+        });
+        $('sides-up').addEventListener('click', function () {
+          state.n = Math.min(8, state.n + 1);
+          rebuild();
+        });
+        [
+          ['none', 'Nothing'],
+          ['faces', 'Faces'],
+          ['edges', 'Edges'],
+          ['vertices', 'Vertices'],
+        ].forEach(function (m) {
+          var b = el('button', 'pick', [m[1]]);
+          b.type = 'button';
+          b.dataset.mark = m[0];
+          b.addEventListener('click', function () {
+            state.mark = m[0];
+            render();
+          });
+          $('marks').appendChild(b);
+        });
+        $('fold').addEventListener('click', function () {
+          foldTo(1);
+        });
+        $('unfold').addEventListener('click', function () {
+          foldTo(0);
+        });
+        $('look-plan').addEventListener('click', function () {
+          lookTo(0, Math.PI / 2, 'plan');
+        });
+        $('look-front').addEventListener('click', function () {
+          lookTo(0, 0, 'front');
+        });
+        $('look-side').addEventListener('click', function () {
+          lookTo(-Math.PI / 2, 0, 'side');
+        });
+        $('plane-next').addEventListener('click', function () {
+          state.plane = (state.plane + 1) % planesOf(solid).length;
+          render();
+        });
+        $('plane-prev').addEventListener('click', function () {
+          var n = planesOf(solid).length;
+          state.plane = (state.plane - 1 + n) % n;
+          render();
+        });
+        $('reset').addEventListener('click', function () {
+          anim = null;
+          Object.assign(state, DEFAULTS);
+          state.look = '';
+          rebuild();
+        });
+        function rebuild() {
+          solid = makeSolid(state.kind, state.n);
+          net = solid.kind === 'pyramid' ? pyramidNet(solid) : prismNet(solid);
+          state.plane = 0;
+          state.fold = state.tab === 'nets' ? 0 : state.fold;
+          if (state.tab === 'practice') onPracticeShape();
+          render();
+        }
+
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () {
+            anim = null;
+            state.tab = t.dataset.tab;
+            state.look = '';
+            if (state.tab === 'nets') {
+              state.fold = 0;
+              state.yaw = -0.5;
+              state.pitch = 0.95;
+            } else if (state.tab !== 'practice') {
+              state.yaw = DEFAULTS.yaw;
+              state.pitch = DEFAULTS.pitch;
+            }
+            if (state.tab === 'practice') setupChallenge();
+            render();
+          });
+          t.addEventListener('keydown', function (e) {
+            var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (!d) return;
+            var nt = tabs[(i + d + tabs.length) % tabs.length];
+            nt.focus();
+            nt.click();
+          });
+        });
+
+        // ---------- counts and metrics ----------
+        function counts(s) {
+          return { F: s.f.length, E: s.edges.length, V: s.v.length };
+        }
+        function rule(s, what) {
+          var n = s.n;
+          if (s.kind === 'pyramid')
+            return { F: 'n + 1 = ' + (n + 1), E: '2n = ' + 2 * n, V: 'n + 1 = ' + (n + 1) }[what];
+          return { F: 'n + 2 = ' + (n + 2), E: '3n = ' + 3 * n, V: '2n = ' + 2 * n }[what];
+        }
+        function metric(k, v, f, cls) {
+          var m = el('div', 'metric' + (cls ? ' ' + cls : ''), [
+            el('div', 'k', [k]),
+            el('div', 'v', [v]),
+          ]);
+          if (f) m.appendChild(typeof f === 'string' ? el('div', 'f', [f]) : f);
+          return m;
+        }
+        function setMetrics(items) {
+          var box = $('metrics');
+          clear(box);
+          items.forEach(function (it) {
+            box.appendChild(it);
+          });
+        }
+        function countMetrics(s) {
+          var c = counts(s),
+            nLabel = 'n = ' + s.n + ', ';
+          return [
+            metric('Faces, F', String(c.F), nLabel + rule(s, 'F')),
+            metric('Edges, E', String(c.E), nLabel + rule(s, 'E')),
+            metric('Vertices, V', String(c.V), nLabel + rule(s, 'V')),
+            metric(
+              'F + V ' + MINUS + ' E',
+              String(c.F + c.V - c.E),
+              c.F + ' + ' + c.V + ' ' + MINUS + ' ' + c.E + ' = ' + (c.F + c.V - c.E),
+              'good',
+            ),
+          ];
+        }
+        // A flat view (plan or elevation) of a solid as an SVG on squared paper.
+        function viewSvg(s, yaw, pitch, label) {
+          var centre = [0, 0, 0],
+            rot = rotator(yaw, pitch);
+          var q = s.v.map(function (p) {
+            return rot(sub(p, centre));
+          });
+          var minX = Infinity,
+            maxX = -Infinity,
+            minY = Infinity,
+            maxY = -Infinity;
+          q.forEach(function (p) {
+            minX = Math.min(minX, p[0]);
+            maxX = Math.max(maxX, p[0]);
+            minY = Math.min(minY, p[1]);
+            maxY = Math.max(maxY, p[1]);
+          });
+          var g = 16,
+            pad = 1,
+            gx0 = Math.floor(minX) - pad,
+            gx1 = Math.ceil(maxX) + pad,
+            gy0 = Math.floor(minY) - pad,
+            gy1 = Math.ceil(maxY) + pad;
+          var w = (gx1 - gx0) * g,
+            h = (gy1 - gy0) * g;
+          var svg = svgEl('svg', {
+            width: String(w),
+            height: String(h),
+            viewBox: '0 0 ' + w + ' ' + h,
+            role: 'img',
+            'aria-label': label,
+          });
+          for (var x = 0; x <= gx1 - gx0; x++)
+            svg.appendChild(
+              svgEl('line', {
+                x1: x * g,
+                y1: 0,
+                x2: x * g,
+                y2: h,
+                stroke: COL.line,
+                'stroke-width': 1,
+              }),
+            );
+          for (var y = 0; y <= gy1 - gy0; y++)
+            svg.appendChild(
+              svgEl('line', {
+                x1: 0,
+                y1: y * g,
+                x2: w,
+                y2: y * g,
+                stroke: COL.line,
+                'stroke-width': 1,
+              }),
+            );
+          s.f.forEach(function (face) {
+            var pts = face.map(function (i) {
+              return q[i];
+            });
+            if (normalOf(pts)[2] <= 1e-6) return;
+            var d =
+              'M ' +
+              pts
+                .map(function (p) {
+                  return ((p[0] - gx0) * g).toFixed(1) + ' ' + ((gy1 - p[1]) * g).toFixed(1);
+                })
+                .join(' L ') +
+              ' Z';
+            svg.appendChild(
+              svgEl('path', {
+                d: d,
+                fill: COL.tile,
+                stroke: COL.sky,
+                'stroke-width': 2,
+                'stroke-linejoin': 'round',
+              }),
+            );
+          });
+          return svg;
+        }
+        function viewName(s, which) {
+          var k = s.kind,
+            n = s.n;
+          if (k === 'cube') return 'a square';
+          if (k === 'cuboid')
+            return which === 'plan'
+              ? '4 by 3 rectangle'
+              : which === 'front'
+                ? '4 by 2 rectangle'
+                : '3 by 2 rectangle';
+          if (k === 'prism') {
+            if (which === 'front') return 'a ' + POLY[n];
+            if (which === 'plan') return n === 4 ? 'a rectangle' : 'rectangles side by side';
+            return n <= 4 ? 'a rectangle' : 'rectangles, one above another';
+          }
+          if (which === 'plan') return 'a ' + POLY[n] + ' with lines to the apex';
+          return 'a triangle';
+        }
+
+        // ---------- practice ----------
+        var NET_NO = [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [1, 2],
+          [1, 3],
+          [0, 2],
+        ];
+        var NET_YES = [
+          [1, 1],
+          [0, 0],
+          [0, 1],
+          [1, 2],
+          [2, 2],
+          [2, 3],
+        ];
+        var CH = [
+          {
+            kind: 'build',
+            prompt:
+              'Make a prism that has 18 edges. Use the solid buttons and the sides of the base.',
+            ok: function () {
+              return state.kind === 'prism' && state.n === 6;
+            },
+            right: 'Correct: a hexagonal prism has 3 × 6 = 18 edges.',
+            hint: 'A prism whose end has n sides has 3n edges. What times 3 is 18?',
+            wrong: function () {
+              var c = counts(solid);
+              if (state.kind !== 'prism') return 'Pick Prism first. Yours has ' + c.E + ' edges.';
+              return 'This prism has ' + c.E + ' edges. You need 18, and a prism has 3n edges.';
+            },
+          },
+          {
+            kind: 'build',
+            prompt:
+              'A solid has 7 vertices and 12 edges. Use F + V ' +
+              MINUS +
+              ' E = 2 to find its faces, then make it.',
+            ok: function () {
+              return state.kind === 'pyramid' && state.n === 6;
+            },
+            right:
+              'Correct: F = 2 ' +
+              MINUS +
+              ' 7 + 12 = 7. A hexagonal pyramid has 7 faces, 7 vertices and 12 edges.',
+            hint:
+              'F = 2 ' +
+              MINUS +
+              ' V + E. A pyramid has the same number of faces as vertices: n + 1.',
+            wrong: function () {
+              var c = counts(solid);
+              return (
+                'Yours has ' +
+                c.F +
+                ' faces, ' +
+                c.V +
+                ' vertices and ' +
+                c.E +
+                ' edges. You need 7 vertices and 12 edges.'
+              );
+            },
+          },
+          {
+            kind: 'net',
+            cells: NET_NO,
+            prompt: 'Does this net fold into a cube? Tap Fold to test it, then choose.',
+            answer: 'no',
+            right: 'Correct: both top squares fold onto the same face, and the bottom stays open.',
+            hint: 'In a row of 4 squares, the other 2 squares must be on opposite sides of the row.',
+            wrong: 'Fold it and look from below: one face of the cube is missing.',
+          },
+          {
+            kind: 'net',
+            cells: NET_YES,
+            prompt: 'Does this net fold into a cube? Tap Fold to test it, then choose.',
+            answer: 'yes',
+            right: 'Correct: this staircase net closes up into a cube with no gaps.',
+            hint: 'Fold it. Do any two squares land on the same face?',
+            wrong: 'Fold it and turn it: every face is covered exactly once.',
+          },
+          {
+            kind: 'view',
+            prompt:
+              'This square-based pyramid has its apex above the centre. Which picture is its plan?',
+            answer: 'diag',
+            right:
+              'Correct: from above you see the square and the 4 sloping edges meeting at the apex.',
+            hint: 'Tap Look from above in step 3, or turn the stage until you look straight down.',
+            wrong: {
+              square: 'Close, but from above you also see the 4 sloping edges.',
+              tri: 'A triangle is what you see from the front or the side.',
+              one: 'There are 4 sloping edges, so you see both diagonals.',
+            },
+          },
+          {
+            kind: 'planes',
+            prompt:
+              'How many planes of symmetry does this triangular prism have? Step through the planes on the stage.',
+            answer: 4,
+            right: 'Correct: 3 along its length and 1 across the middle make 4.',
+            hint: 'Count the upright planes through the triangle, then the one across the middle.',
+            wrong: 'Step through all the planes with Next plane and count them.',
+          },
+        ];
+        var TOTAL = CH.length;
+        var FIXED = {};
+        function fixed(kind, n) {
+          return FIXED[kind + n] || (FIXED[kind + n] = makeSolid(kind, n));
+        }
+        var ps = { i: 0, done: {}, choice: null, count: 0, hint: false, fb: null, fold: 0 };
+        var practiceNets = {};
+
+        function practiceView() {
+          var ch = CH[ps.i];
+          if (ch.kind === 'net') {
+            if (!practiceNets[ps.i]) practiceNets[ps.i] = gridNet(ch.cells);
+            return { type: 'net', net: practiceNets[ps.i], t: ps.fold };
+          }
+          if (ch.kind === 'view') return { solid: fixed('pyramid', 4), hidden: false };
+          if (ch.kind === 'planes') {
+            var s = fixed('prism', 3);
+            return { solid: s, plane: planesOf(s)[state.plane % 4] };
+          }
+          return { solid: solid, mark: 'none' };
+        }
+        function setupChallenge() {
+          var ch = CH[ps.i];
+          ps.choice = null;
+          ps.count = 0;
+          ps.hint = false;
+          ps.fb = null;
+          ps.fold = 0;
+          state.plane = 0;
+          if (ch.kind === 'net') {
+            state.yaw = -0.5;
+            state.pitch = 1.0;
+          } else {
+            state.yaw = DEFAULTS.yaw;
+            state.pitch = DEFAULTS.pitch;
+          }
+          buildAnswer();
+        }
+        function onPracticeShape() {
+          ps.fb = null;
+        }
+        function doneCount() {
+          return Object.keys(ps.done).length;
+        }
+        function drawArc() {
+          var svg = $('arc');
+          clear(svg);
+          svg.appendChild(
+            svgEl('circle', {
+              cx: 22,
+              cy: 22,
+              r: 18,
+              fill: 'none',
+              stroke: COL.line,
+              'stroke-width': 1,
+            }),
+          );
+          var f = doneCount() / TOTAL;
+          if (f <= 0) return;
+          var ang = Math.min(f * 2 * Math.PI, 2 * Math.PI - 0.01);
+          var x = 22 + 18 * Math.sin(ang),
+            y = 22 - 18 * Math.cos(ang);
+          svg.appendChild(
+            svgEl('path', {
+              d: 'M22 4 A18 18 0 ' + (f > 0.5 ? 1 : 0) + ' 1 ' + x.toFixed(2) + ' ' + y.toFixed(2),
+              fill: 'none',
+              stroke: COL.brass,
+              'stroke-width': 3,
+              'stroke-linecap': 'round',
+            }),
+          );
+          svg.appendChild(
+            svgEl('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: 3.5, fill: COL.brass }),
+          );
+        }
+        function icon(kind) {
+          var s = svgEl('svg', {
+            width: 56,
+            height: 40,
+            viewBox: '0 0 56 40',
+            'aria-hidden': 'true',
+          });
+          var st = { fill: 'none', stroke: COL.ink, 'stroke-width': 2, 'stroke-linejoin': 'round' };
+          if (kind === 'tri')
+            s.appendChild(svgEl('path', Object.assign({ d: 'M10 36 L46 36 L28 4 Z' }, st)));
+          else {
+            s.appendChild(svgEl('rect', Object.assign({ x: 12, y: 4, width: 32, height: 32 }, st)));
+            if (kind === 'diag' || kind === 'one')
+              s.appendChild(svgEl('path', Object.assign({ d: 'M12 4 L44 36' }, st)));
+            if (kind === 'diag')
+              s.appendChild(svgEl('path', Object.assign({ d: 'M44 4 L12 36' }, st)));
+          }
+          return s;
+        }
+        function choiceGrid(list) {
+          var grid = el('div', 'choices');
+          grid.setAttribute('role', 'group');
+          grid.setAttribute('aria-label', 'Answer choices');
+          list.forEach(function (c) {
+            var b = el('button', 'pick', [c.node || c.text]);
+            b.type = 'button';
+            b.dataset.id = c.id;
+            b.setAttribute('aria-pressed', 'false');
+            b.setAttribute('aria-label', c.label || c.text);
+            b.addEventListener('click', function () {
+              ps.choice = c.id;
+              ps.fb = null;
+              Array.prototype.forEach.call(grid.children, function (x) {
+                x.setAttribute('aria-pressed', x.dataset.id === c.id ? 'true' : 'false');
+              });
+              renderFeedback();
+            });
+            grid.appendChild(b);
+          });
+          return grid;
+        }
+        function buildAnswer() {
+          var ch = CH[ps.i],
+            box = $('answer');
+          clear(box);
+          $('prompt').textContent = 'Challenge ' + (ps.i + 1) + '. ' + ch.prompt;
+          if (ch.kind === 'net') {
+            var row = el('div', 'actions');
+            var f = el('button', 'btn', ['Fold']);
+            f.type = 'button';
+            f.id = 'pfold';
+            f.addEventListener('click', function () {
+              var from = ps.fold,
+                to = from > 0.5 ? 0 : 1;
+              animate(1400, function (e) {
+                ps.fold = from + (to - from) * e;
+              });
+            });
+            row.appendChild(f);
+            box.appendChild(row);
+            box.appendChild(
+              choiceGrid([
+                { id: 'yes', text: 'Folds into a cube' },
+                { id: 'no', text: 'Does not fold into a cube' },
+              ]),
+            );
+          } else if (ch.kind === 'view') {
+            box.appendChild(
+              choiceGrid([
+                { id: 'square', node: icon('square'), label: 'A square' },
+                { id: 'diag', node: icon('diag'), label: 'A square with both diagonals' },
+                { id: 'tri', node: icon('tri'), label: 'A triangle' },
+                { id: 'one', node: icon('one'), label: 'A square with one diagonal' },
+              ]),
+            );
+          } else if (ch.kind === 'planes') {
+            var r2 = el('div', 'actions');
+            var nb = el('button', 'btn', ['Next plane']);
+            nb.type = 'button';
+            nb.addEventListener('click', function () {
+              state.plane = (state.plane + 1) % 4;
+              dirty = true;
+              liveTexts();
+            });
+            r2.appendChild(nb);
+            box.appendChild(r2);
+            var stp = el('div', 'stepper');
+            var out = el('output', '', [String(ps.count)]);
+            out.id = 'pcount';
+            out.setAttribute('aria-live', 'polite');
+            var minus = el('button', 'sbtn', [MINUS]),
+              plus = el('button', 'sbtn', ['+']);
+            minus.type = plus.type = 'button';
+            minus.setAttribute('aria-label', 'Fewer planes');
+            plus.setAttribute('aria-label', 'More planes');
+            minus.addEventListener('click', function () {
+              ps.count = Math.max(0, ps.count - 1);
+              out.textContent = String(ps.count);
+              ps.fb = null;
+              renderFeedback();
+            });
+            plus.addEventListener('click', function () {
+              ps.count = Math.min(12, ps.count + 1);
+              out.textContent = String(ps.count);
+              ps.fb = null;
+              renderFeedback();
+            });
+            stp.appendChild(el('span', 'flabel', ['Planes of symmetry']));
+            stp.appendChild(minus);
+            stp.appendChild(out);
+            stp.appendChild(plus);
+            box.appendChild(stp);
+          }
+        }
+        function renderPicker() {
+          var pk = $('picker');
+          clear(pk);
+          CH.forEach(function (_, i) {
+            var b = el('button', ps.done[i] ? 'done' : '', [String(i + 1)]);
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Challenge ' + (i + 1) + (ps.done[i] ? ', done' : ''));
+            if (i === ps.i) b.setAttribute('aria-current', 'true');
+            b.addEventListener('click', function () {
+              anim = null;
+              ps.i = i;
+              setupChallenge();
+              render();
+            });
+            pk.appendChild(b);
+          });
+          $('done-count').textContent = doneCount() + ' of ' + TOTAL + ' done';
+          drawArc();
+        }
+        function renderFeedback() {
+          var fb = $('feedback');
+          fb.hidden = !ps.fb;
+          if (ps.fb) {
+            fb.className = 'msg ' + (ps.fb.ok ? 'ok' : 'no');
+            fb.textContent = ps.fb.text;
+          }
+          var hb = $('hint-box');
+          hb.hidden = !ps.hint;
+          hb.textContent = ps.hint ? CH[ps.i].hint : '';
+          $('hint').textContent = ps.hint ? 'Hide hint' : 'Hint';
+        }
+        function check() {
+          var ch = CH[ps.i],
+            ok,
+            text;
+          if (ch.kind === 'build') {
+            ok = ch.ok();
+            text = ok ? ch.right : ch.wrong();
+          } else if (ch.kind === 'planes') {
+            ok = ps.count === ch.answer;
+            text = ok ? ch.right : ch.wrong;
+          } else {
+            if (ps.choice === null) {
+              ps.fb = { ok: false, text: 'Pick an answer first.' };
+              renderFeedback();
+              return;
+            }
+            ok = ps.choice === ch.answer;
+            text = ok ? ch.right : typeof ch.wrong === 'string' ? ch.wrong : ch.wrong[ps.choice];
+          }
+          ps.fb = { ok: ok, text: text };
+          if (ok && !ps.done[ps.i]) {
+            ps.done[ps.i] = true;
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
+              );
+            }
+          }
+          render();
+        }
+        $('check').addEventListener('click', check);
+        $('hint').addEventListener('click', function () {
+          ps.hint = !ps.hint;
+          renderFeedback();
+        });
+        $('next').addEventListener('click', function () {
+          anim = null;
+          ps.i = (ps.i + 1) % TOTAL;
+          setupChallenge();
+          render();
+        });
+
+        // ---------- texts that follow the stage ----------
+        function deg(a) {
+          var d = Math.round((a * 180) / Math.PI) % 360;
+          if (d > 180) d -= 360;
+          if (d < -180) d += 360;
+          return (d < 0 ? MINUS : '') + Math.abs(d) + '°';
+        }
+        function liveTexts() {
+          $('turn').textContent = 'turned ' + deg(state.yaw) + ', tilted ' + deg(state.pitch);
+          var v = stageView(),
+            name = v.type === 'net' ? 'net' : solidName(v.solid.kind, v.solid.n);
+          var desc = name;
+          if (state.tab === 'nets')
+            $('fold-out').textContent = Math.round(state.fold * 100) + '% folded';
+          if (state.tab === 'practice' && CH[ps.i].kind === 'net' && ps.fold > 0.999) {
+            var bad = overlaps(foldNet(practiceNets[ps.i], 1));
+            $('stage-side').textContent = bad
+              ? 'Two squares land on the same face'
+              : 'Every face is covered once';
+          }
+          if (
+            state.tab === 'symmetry' ||
+            (state.tab === 'practice' && CH[ps.i].kind === 'planes')
+          ) {
+            var total = state.tab === 'symmetry' ? planesOf(solid).length : 4;
+            $('stage-side').textContent = 'plane ' + ((state.plane % total) + 1) + ' of ' + total;
+          }
+          if (state.tab === 'views')
+            $('stage-side').textContent =
+              state.look === 'plan'
+                ? 'Plan view'
+                : state.look === 'front'
+                  ? 'Front elevation'
+                  : state.look === 'side'
+                    ? 'Side elevation'
+                    : 'Drag, or pick a view';
+          if (v.type !== 'net') {
+            var c = counts(v.solid);
+            desc += ': ' + c.F + ' faces, ' + c.E + ' edges, ' + c.V + ' vertices';
+          }
+          canvas.setAttribute(
+            'aria-label',
+            'The stage shows a ' + desc + ', ' + $('turn').textContent,
+          );
+        }
+
+        // ---------- render ----------
+        function render() {
+          tabs.forEach(function (t) {
+            var on = t.dataset.tab === state.tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+          });
+          Array.prototype.forEach.call(document.querySelectorAll('[data-panel]'), function (p) {
+            p.hidden = p.dataset.panel !== state.tab;
+          });
+          var practice = state.tab === 'practice';
+          var showShape = !practice || CH[ps.i].kind === 'build';
+          $('shape-box').hidden = !showShape;
+          Array.prototype.forEach.call(document.querySelectorAll('#kinds .pick'), function (b) {
+            b.setAttribute('aria-pressed', b.dataset.kind === state.kind ? 'true' : 'false');
+          });
+          Array.prototype.forEach.call(document.querySelectorAll('#marks .pick'), function (b) {
+            b.setAttribute('aria-pressed', b.dataset.mark === state.mark ? 'true' : 'false');
+          });
+          var sided = state.kind === 'prism' || state.kind === 'pyramid';
+          $('sides-box').hidden = !sided;
+          $('sides').textContent = String(state.n);
+          $('sides-down').disabled = state.n <= 3;
+          $('sides-up').disabled = state.n >= 8;
+          var name = solidName(solid.kind, solid.n);
+          var title = {
+            solids: 'Turn the solid',
+            nets: 'The net of a ' + name,
+            views: 'Views of a ' + name,
+            symmetry: 'Planes of symmetry of a ' + name,
+            practice: 'Challenge ' + (ps.i + 1),
+          }[state.tab];
+          $('stage-title').textContent = title;
+          $('stage-side').textContent = '';
+          var ins = {
+            solids:
+              'Drag the stage, or use the arrows, to turn the solid. Dashed edges are hidden at the back.',
+            nets: 'Tap Fold the net. Turn the stage while it folds.',
+            views: 'Pick a view, then compare the stage with the drawings below.',
+            symmetry: 'The shaded cut is a plane of symmetry. Tap Next plane to see the next one.',
+            practice: 'Use the stage and the controls, then tap Check.',
+          };
+          $('instruction').textContent = ins[state.tab];
+          if (state.tab === 'solids') setMetrics(countMetrics(solid));
+          else if (state.tab === 'nets') {
+            var c = counts(solid),
+              shapes =
+                solid.kind === 'pyramid'
+                  ? '1 ' + POLY[solid.n] + ', ' + solid.n + ' triangles'
+                  : solid.kind === 'cube'
+                    ? '6 squares'
+                    : solid.kind === 'cuboid'
+                      ? '3 pairs of rectangles'
+                      : '2 ' + POLY[solid.n] + 's, ' + solid.n + ' rectangles';
+            setMetrics([
+              metric('Faces in the net', String(c.F), 'one shape for each face'),
+              metric(
+                'Shapes',
+                shapes,
+                solid.kind === 'pyramid' ? 'base and sides' : 'ends and sides',
+              ),
+              metric('Edges', String(c.E), 'cut edges are glued in pairs'),
+              metric('Vertices', String(c.V), 'corners meet when it folds'),
+            ]);
+          } else if (state.tab === 'views') {
+            setMetrics([
+              metric(
+                'Plan',
+                viewName(solid, 'plan'),
+                viewSvg(solid, 0, Math.PI / 2, 'Plan of the ' + name),
+              ),
+              metric(
+                'Front elevation',
+                viewName(solid, 'front'),
+                viewSvg(solid, 0, 0, 'Front elevation of the ' + name),
+              ),
+              metric(
+                'Side elevation',
+                viewName(solid, 'side'),
+                viewSvg(solid, -Math.PI / 2, 0, 'Side elevation of the ' + name),
+              ),
+              metric('Squared paper', '1 square', '= 1 unit of length'),
+            ]);
+          } else if (state.tab === 'symmetry') {
+            var np = planesOf(solid).length;
+            setMetrics([
+              metric('Planes of symmetry', String(np), symRule(solid)),
+              metric('This plane', String(state.plane + 1), 'of ' + np),
+              metric('Each half', 'a mirror image', 'of the other half'),
+              metric('Faces, F', String(counts(solid).F), solidName(solid.kind, solid.n)),
+            ]);
+          } else {
+            renderPicker();
+            renderFeedback();
+            setMetrics(
+              CH[ps.i].kind === 'build'
+                ? countMetrics(solid)
+                : [
+                    metric('Prism', 'n + 2, 3n, 2n', 'faces, edges, vertices'),
+                    metric('Pyramid', 'n + 1, 2n, n + 1', 'faces, edges, vertices'),
+                    metric('Euler', 'F + V ' + MINUS + ' E = 2', 'solids with flat faces'),
+                    metric('Cube nets', '11', 'different nets of 6 squares'),
+                  ],
+            );
+          }
+          dirty = true;
+          liveTexts();
+        }
+        function symRule(s) {
+          if (s.kind === 'cube') return '3 across + 6 diagonal';
+          if (s.kind === 'cuboid') return 'one across each length';
+          if (s.kind === 'prism') return 'n + 1 = ' + (s.n + 1) + ' for a regular end';
+          return 'n = ' + s.n + ' for a regular base';
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        rebuild();
+        window.requestAnimationFrame(frame);
+      })();
+    </script>
+  </body>
+</html>
