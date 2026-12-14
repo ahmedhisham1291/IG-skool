@@ -17,6 +17,8 @@ test('a new question and a new quiz start empty after one was just created', asy
   const address = email('editor');
   const secret = await staffWithApp(address, 'editor');
   await signInWithApp(page, address, secret);
+  // The code is sent on its own; wait for the panel before leaving the page.
+  await expect(page).toHaveURL(/\/admin(\/|$)/);
 
   // A question, then back to the bank and "Add question" again.
   await page.goto('/admin/questions/new');

@@ -16,6 +16,7 @@ import { BuilderItems } from '../components/builder-items';
 import { CheckRow, ChoiceCards, FormSection, Select } from '../components/controls';
 import { DeleteDialog } from '../components/delete-dialog';
 import { QuestionPicker } from '../components/question-picker';
+import { useNewItemRound } from '../hooks/use-new-item-round';
 import {
   checkAssessment,
   totalMarks,
@@ -61,7 +62,12 @@ export interface AssessmentEditorProps {
 
 /** Build a quiz or an exam: details, where it is attached, and its ordered questions. */
 function AssessmentEditorScreen(props: AssessmentEditorProps) {
-  const { id, sections } = props;
+  const { round, markCreated } = useNewItemRound(props.id === null);
+  return <AssessmentEditor key={round} {...props} onCreated={markCreated} />;
+}
+
+function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void }) {
+  const { id, sections, onCreated } = props;
   const router = useRouter();
   const toast = useToast();
   const resolver = React.useMemo(() => resolverFor(id), [id]);
@@ -97,8 +103,12 @@ function AssessmentEditorScreen(props: AssessmentEditorProps) {
     if (!result?.ok) return;
     toast({ title: t.saved, tone: 'success' });
     setVersion(result.data.updatedAt);
-    if (id) router.refresh();
-    else router.replace(QUESTION_ROUTES.assessment(result.data.id));
+    if (id) {
+      router.refresh();
+    } else {
+      onCreated();
+      router.replace(QUESTION_ROUTES.assessment(result.data.id));
+    }
   });
 
   const onDelete = async () => {

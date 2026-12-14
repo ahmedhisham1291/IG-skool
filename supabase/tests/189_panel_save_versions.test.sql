@@ -6,7 +6,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(27);
+select plan(31);
 
 select tests.make_world();
 create temporary table saved (name text primary key, j jsonb) on commit drop;

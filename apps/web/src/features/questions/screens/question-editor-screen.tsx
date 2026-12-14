@@ -17,6 +17,7 @@ import { CheckRow, ChoiceCards, FormSection, TextArea } from '../components/cont
 import { DeleteDialog } from '../components/delete-dialog';
 import { ImageField, useObjectUrl, type ImageChoice } from '../components/image-field';
 import { KeyFields } from '../components/key-fields';
+import { useNewItemRound } from '../hooks/use-new-item-round';
 import { QuestionPreview } from '../components/question-preview';
 import { TryItPanel } from '../components/try-it-panel';
 import { checkQuestion, type QuestionField, type QuestionFormValues } from '../model/question-form';
@@ -56,7 +57,12 @@ export interface QuestionEditorProps {
 
 /** Create or edit one question: the form, a live preview and the try-it panel. */
 function QuestionEditorScreen(props: QuestionEditorProps) {
-  const { id, initial, image, usedIn } = props;
+  const { round, markCreated } = useNewItemRound(props.id === null);
+  return <QuestionEditor key={round} {...props} onCreated={markCreated} />;
+}
+
+function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) {
+  const { id, initial, image, usedIn, onCreated } = props;
   const router = useRouter();
   const toast = useToast();
   const form = useForm<QuestionFormValues>({ defaultValues: initial, resolver, mode: 'onTouched' });
@@ -95,8 +101,12 @@ function QuestionEditorScreen(props: QuestionEditorProps) {
     toast({ title: t.saved, tone: 'success' });
     setVersion(result.data.updatedAt);
     setImageChoice({ file: null, remove: false });
-    if (id) router.refresh();
-    else router.replace(QUESTION_ROUTES.question(result.data.id));
+    if (id) {
+      router.refresh();
+    } else {
+      onCreated();
+      router.replace(QUESTION_ROUTES.question(result.data.id));
+    }
   });
 
   const onDelete = async () => {
