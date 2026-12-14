@@ -549,6 +549,12 @@ Publish lessons run fetches it, keeps it in the private `narration` bucket under
 `<lesson folder>/<narration_hash>.mp3`, deletes the row, and renders. Details:
 `docs/CONTENT_PIPELINE.md`, "Narration".
 
+A sentence that runs into the next with almost no gap fails the publish check `captions_off_voice`
+(a caption must start within 0.3 s of a pause of at least 0.15 s). Fix it the same way: hand the
+recording over again with `{"insert_silence_at_s": <time>, "duration_s": 0.25}` at that gap; the
+new row replaces the kept recording. Check a recording before handover with
+`node tooling/content-publish/render-provided.mjs <lesson-dir> <recording.mp3>`.
+
 Changing any narration text changes the hash: the run logs `narration=out_of_date(record_again)`
 and keeps the old voiced video until a new recording is handed over. Fix narration before the
 recording, not after.

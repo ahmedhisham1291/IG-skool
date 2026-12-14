@@ -130,6 +130,10 @@ credits through `ELEVENLABS_API_KEY`).
    short pauses after its sentences. Then it renders with those timings and replaces the
    placeholder video.
 
+To change a kept recording without a new one (for example a silence edit after
+`captions_off_voice` or a short scene break), hand the same address over again with the same hash and
+the new `edits`: a handed-over row replaces the kept recording (W89).
+
 When a script's narration changes, its hash changes: the run says
 `narration=out_of_date(record_again)` and keeps the lesson's voiced video until the new recording
 is handed over. A lesson with no recording yet gets a video without a voice, with captions.

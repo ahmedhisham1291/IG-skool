@@ -29,11 +29,14 @@ export async function recordingsFor(lessons, project) {
   return map;
 }
 
-/** The recording as a local file, or null when the project has none for this text. */
+/**
+ * The recording as a local file, or null when the project has none for this text. A recording
+ * handed over again for the same text (for example with a silence edit) replaces the kept one.
+ */
 export async function obtainRecording(l, entry, { project, audio, fetchFn = fetch }, work) {
   const { item, hash } = entry;
   const file = path.join(work, 'recording.mp3');
-  if (item?.cached_url) {
+  if (item?.cached_url && !item.handover) {
     // Only from the project's own Storage, at an address the function signed for this run.
     const address = checkedUrl(item.cached_url, project.storageHost, 'narration.kept');
     const res = await fetchFn(address, { redirect: 'error' });
