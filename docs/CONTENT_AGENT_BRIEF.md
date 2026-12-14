@@ -189,7 +189,7 @@ Marking is all or nothing. A typed answer longer than 200 characters is wrong. E
 | --- | --- |
 | `tolerance` | `{ "abs": 0.01 }` or `{ "rel": 0.001 }`. Without it the answer must equal `value` |
 | `sig_figs` (1 to 15) or `decimal_places` (0 to 10) | not both. The answer must be `value` rounded half away from zero and written at exactly that precision (`0.40` for 2 d.p.). `1200` counts as 2, 3 or 4 s.f. Wrong rounding is marked `precision` |
-| `units` | accepted unit spellings, each 1 to 20 characters: `["cm^2"]`. `cm2`, `cm²`, `CM^2` match too. A currency sign may come first (`$12.50`) |
+| `units` | accepted unit spellings, each 1 to 20 characters: `["cm^2"]`. `cm2`, `cm²`, `CM^2` match too. A currency sign may come first (`$12.50`). A unit may follow a closing bracket (`2(x+4) cm`) |
 | `unit_required` | `true`: an answer without a unit is wrong. Needs `units` |
 | `allow_fraction` | `true`: `2/5` is accepted for `0.4`. Off by default. With it, a value that looks rounded needs `tolerance`, `sig_figs` or `decimal_places` (schema) |
 
