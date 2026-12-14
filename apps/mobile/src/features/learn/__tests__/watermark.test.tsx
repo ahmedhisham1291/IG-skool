@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { colors, palette } from '@/ui';
-import { WATERMARK_MAX_FONT_SCALE, Watermark } from '../components/Watermark';
+import { VIDEO_SURFACE, Watermark } from '../components/Watermark';
 import {
   WATERMARK_INSET,
   WATERMARK_MOVE_MS,
@@ -12,6 +12,17 @@ import {
   type Box,
   type Size,
 } from '../model/playback';
+import {
+  WATERMARK_PAD,
+  canBlend,
+  contrast,
+  fallbackTone,
+  fitScale,
+  hexToRgb,
+  invertedName,
+  rgbToHex,
+  watermarkFontSize,
+} from '../model/watermark';
 
 const STEPS = [0, 1, 2, 3, 4, 5, 6, 11];
 
@@ -103,56 +114,84 @@ describe('watermark position', () => {
   });
 });
 
-/** WCAG contrast of two colours, with `rgba(...)` laid over `under`. */
-function channels(color: string, under: number[] = [255, 255, 255]): number[] {
-  const rgba = /rgba\((\d+),(\d+),(\d+),([\d.]+)\)/.exec(color);
-  if (rgba) {
-    const a = Number(rgba[4]);
-    return [1, 2, 3].map((i) => a * Number(rgba[i]) + (1 - a) * (under[i - 1] ?? 0));
-  }
-  const hex = color.replace('#', '');
-  return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+/** The colours the lesson videos are drawn with (tooling/lesson-video/src/runtime.js). */
+const VIDEO_COLOURS = {
+  paper: '#F5F7FA',
+  surface: '#FFFFFF',
+  tile: '#E8F1FA',
+  line: '#DCE2EA',
+  successSoft: '#E3F6EF',
+  dangerSoft: '#FBEAEA',
+  ink: '#0F2542',
+  inkDeep: '#0A1A30',
+  muted: '#51607A',
+  brass: '#C9A35B',
+  brassDeep: '#8A6A24',
+  sky: '#3498DB',
+  skyDeep: '#1C6FB7',
+  success: '#0E7A5B',
+  danger: '#C23B3B',
+};
+/** The large areas: backgrounds, tiles and the player's dark frame. */
+const AREAS = ['paper', 'surface', 'tile', 'line', 'successSoft', 'dangerSoft', 'inkDeep'] as const;
+
+/** How well the letters stand out: the fill from the picture, or the ring from either. */
+function legibility(hex: string): number {
+  const under = hexToRgb(hex);
+  const fill = invertedName(under);
+  const ring = hexToRgb(colors.ink);
+  return Math.max(contrast(fill, under), contrast(ring, under), contrast(ring, fill));
 }
 
-function luminance(rgb: number[]): number {
-  const [r = 0, g = 0, b = 0] = rgb.map((c) => {
-    const s = c / 255;
-    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+describe('watermark colour', () => {
+  it('gives the opposite colour: black over white, white over black, yellow over blue', () => {
+    expect(rgbToHex(invertedName(hexToRgb('#FFFFFF')))).toBe('#000000');
+    expect(rgbToHex(invertedName(hexToRgb('#000000')))).toBe('#FFFFFF');
+    expect(rgbToHex(invertedName(hexToRgb('#0000FF')))).toBe('#FFFF00');
+    expect(rgbToHex(invertedName(hexToRgb(VIDEO_COLOURS.paper)))).toBe('#0A0805');
+    expect(rgbToHex(invertedName(hexToRgb(VIDEO_COLOURS.sky)))).toBe('#CB6724');
   });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
 
-function contrast(a: number[], b: number[]): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return ((hi ?? 0) + 0.05) / ((lo ?? 0) + 0.05);
-}
-
-describe('watermark colours', () => {
-  const grounds = {
-    surface: palette.surface,
-    paper: palette.paper,
-    line: palette.line,
-    sky: palette.sky,
-    brass: palette.brass,
-    inkDeep: palette.inkDeep,
-  };
-
-  it('keeps white text at AA (4.5:1) on its chip over light, coloured and dark pictures', () => {
-    for (const ground of Object.values(grounds)) {
-      const chip = channels(colors.watermark, channels(ground));
-      expect(contrast(channels(colors.onInk), chip)).toBeGreaterThanOrEqual(4.5);
+  it('keeps the name at AA (4.5:1) by its colour alone over every large area of a lesson', () => {
+    for (const area of AREAS) {
+      const under = hexToRgb(VIDEO_COLOURS[area]);
+      expect(contrast(invertedName(under), under)).toBeGreaterThanOrEqual(4.5);
     }
   });
 
-  it('sets the chip apart from a light picture (3:1) and lets the picture show through', () => {
-    for (const ground of [palette.surface, palette.paper, palette.line]) {
-      expect(
-        contrast(channels(colors.watermark, channels(ground)), channels(ground)),
-      ).toBeGreaterThan(3);
+  it('needs the ink ring over mid-tones, and with it every lesson colour stays readable', () => {
+    const sky = hexToRgb(VIDEO_COLOURS.sky);
+    expect(contrast(invertedName(sky), sky)).toBeLessThan(1.5);
+    for (const hex of Object.values(VIDEO_COLOURS)) {
+      expect(legibility(hex)).toBeGreaterThanOrEqual(4.5);
     }
-    const alpha = Number(/,([\d.]+)\)$/.exec(colors.watermark)?.[1]);
-    expect(alpha).toBeGreaterThanOrEqual(0.6);
-    expect(alpha).toBeLessThanOrEqual(0.7);
+    expect(legibility('#808080')).toBeGreaterThan(3.8);
+  });
+
+  it('blends on iOS, the web and Android 10 or later, and uses a TextureView only there', () => {
+    expect(canBlend('ios', '18.0')).toBe(true);
+    expect(canBlend('web', 0)).toBe(true);
+    expect(canBlend('android', 29)).toBe(true);
+    expect(canBlend('android', 28)).toBe(false);
+    expect(canBlend('windows', 10)).toBe(false);
+    expect(['textureView', 'surfaceView']).toContain(VIDEO_SURFACE);
+  });
+
+  it('falls back to the opposite of what is known: white on the dark frame, ink on paper', () => {
+    expect(fallbackTone('dark')).toBe('onInk');
+    expect(fallbackTone('light')).toBe('ink');
+    expect(contrast(hexToRgb(colors.onInk), hexToRgb(palette.inkDeep))).toBeGreaterThan(15);
+    expect(contrast(hexToRgb(colors.ink), hexToRgb(VIDEO_COLOURS.paper))).toBeGreaterThan(14);
+  });
+
+  it('follows the text size from 100% to 150% and shrinks a name that would not fit', () => {
+    expect(watermarkFontSize(13, 0.8)).toBe(13);
+    expect(watermarkFontSize(13, 1.2)).toBeCloseTo(15.6);
+    expect(watermarkFontSize(13, 3)).toBe(19.5);
+    expect(watermarkFontSize(13, Number.NaN)).toBe(13);
+    expect(fitScale(100, 300)).toBe(1);
+    expect(fitScale(296, 150)).toBeCloseTo(150 / (296 + 2 * WATERMARK_PAD));
+    expect(fitScale(0, 0)).toBe(1);
   });
 });
 
@@ -161,55 +200,89 @@ describe('Watermark', () => {
 
   const hidden = { includeHiddenElements: true };
 
-  async function layout(testID: string, width: number, height: number) {
-    await fireEvent(screen.getByTestId(testID, hidden), 'layout', {
+  async function layout(width: number, height: number, label: Size) {
+    await fireEvent(screen.getByTestId('video-watermark-layer', hidden), 'layout', {
       nativeEvent: { layout: { width, height } },
+    });
+    await fireEvent(screen.getByTestId('video-watermark-measure', hidden), 'layout', {
+      nativeEvent: { layout: label },
     });
   }
 
-  function chipStyle() {
+  /** react-native-svg hands colours to the native side as ARGB numbers. */
+  function paint(hex: string) {
+    return { type: 0, payload: (0xff000000 + parseInt(hex.slice(1), 16)) >>> 0 };
+  }
+
+  function fillOf(id: string) {
+    return screen.getByTestId(id, hidden).props.fill;
+  }
+
+  function placed() {
     return StyleSheet.flatten(screen.getByTestId('video-watermark-chip', hidden).props.style);
   }
 
-  it('draws white text on the ink chip, hidden from touches and the screen reader', async () => {
-    await render(<Watermark text="omar.k" moving={false} />);
-    const text = screen.getByTestId('video-watermark', hidden);
-    expect(text).toHaveTextContent('omar.k');
-    expect(StyleSheet.flatten(text.props.style).color).toBe(colors.onInk);
-    expect(text.props.maxFontSizeMultiplier).toBe(WATERMARK_MAX_FONT_SCALE);
-    expect(chipStyle().backgroundColor).toBe(colors.watermark);
-    const layer = screen.getByTestId('video-watermark-layer', hidden);
-    expect(layer.props.pointerEvents).toBe('none');
-    expect(layer.props.accessibilityElementsHidden).toBe(true);
-    expect(layer.props.importantForAccessibility).toBe('no-hide-descendants');
+  it('draws white letters blended by difference over an ink ring, hidden and touch-free', async () => {
+    await render(<Watermark text="omar.k" moving={false} blend />);
+    expect(fillOf('video-watermark')).toEqual(paint(colors.onInk));
+    const blend = screen.getByTestId('video-watermark-blend', hidden);
+    expect(StyleSheet.flatten(blend.props.style).mixBlendMode).toBe('difference');
+    for (const id of ['video-watermark-blend', 'video-watermark-layer']) {
+      const layer = screen.getByTestId(id, hidden);
+      expect(layer.props.pointerEvents).toBe('none');
+      expect(layer.props.accessibilityElementsHidden).toBe(true);
+      expect(layer.props.importantForAccessibility).toBe('no-hide-descendants');
+    }
     expect(screen.queryByTestId('video-watermark')).toBeNull();
+    expect(screen.getByTestId('video-watermark-ring-text', hidden).props.stroke).toEqual(
+      paint(colors.ink),
+    );
   });
 
-  it('places the chip inside the picture of the full-screen stage, then moves it every 10 s', async () => {
+  it('without blending, uses white over the dark frame and ink over the lesson', async () => {
+    const view = await render(
+      <Watermark text="omar.k" moving={false} blend={false} picture="dark" />,
+    );
+    const blend = screen.getByTestId('video-watermark-blend', hidden);
+    expect(StyleSheet.flatten(blend.props.style).mixBlendMode).toBeUndefined();
+    expect(fillOf('video-watermark')).toEqual(paint(colors.onInk));
+    await view.rerender(<Watermark text="omar.k" moving={false} blend={false} picture="light" />);
+    expect(fillOf('video-watermark')).toEqual(paint(colors.ink));
+  });
+
+  it('places the name inside the picture of the full-screen stage, then moves it every 10 s', async () => {
     jest.useFakeTimers();
-    await render(<Watermark text="abdelrahman.mostafa_elsayed.07" />);
+    await render(<Watermark text="abdelrahman.mostafa_elsayed.07" blend />);
     const stage = stageFor(390, 844);
-    await layout('video-watermark-layer', stage.width, stage.height);
-    await layout('video-watermark-chip', 300, 30);
+    await layout(stage.width, stage.height, { width: 296, height: 27 });
     const picture = pictureBox(stage);
-    const label = { width: 300, height: 30 };
-    const first = chipStyle();
+    const first = placed();
+    const label = { width: first.width as number, height: first.height as number };
+    expect(label.width).toBe(296 + 2 * WATERMARK_PAD);
     expect(first.left).toBeCloseTo(watermarkOrigin(0, picture, label).left);
     expect(first.top).toBeCloseTo(watermarkOrigin(0, picture, label).top);
-    expect(first.maxWidth).toBe(watermarkMaxWidth(picture));
     await act(async () => jest.advanceTimersByTime(WATERMARK_MOVE_MS));
-    const second = chipStyle();
+    const second = placed();
     expect(second.left).toBeCloseTo(watermarkOrigin(1, picture, label).left);
     expect(second.top).not.toBe(first.top);
   });
 
+  it('shrinks a name wider than a small picture so it stays whole and inside', async () => {
+    await render(<Watermark text="abdelrahman.mostafa_elsayed.07" moving={false} step={3} blend />);
+    await layout(200, 112.5, { width: 296, height: 27 });
+    const box = placed();
+    expect(box.width).toBeCloseTo(watermarkMaxWidth({ width: 200, height: 112.5 }));
+    expect((box.left as number) + (box.width as number)).toBeLessThanOrEqual(
+      200 - WATERMARK_INSET + 1e-9,
+    );
+  });
+
   it('stays still in the gallery', async () => {
     jest.useFakeTimers();
-    await render(<Watermark text="omar.k" step={3} moving={false} />);
-    await layout('video-watermark-layer', 320, 180);
-    await layout('video-watermark-chip', 64, 22);
-    const before = chipStyle();
+    await render(<Watermark text="omar.k" step={3} moving={false} blend />);
+    await layout(320, 180, { width: 40, height: 18 });
+    const before = placed();
     await act(async () => jest.advanceTimersByTime(WATERMARK_MOVE_MS * 3));
-    expect(chipStyle()).toEqual(before);
+    expect(placed()).toEqual(before);
   });
 });

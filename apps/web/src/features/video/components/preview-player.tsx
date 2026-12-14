@@ -7,6 +7,7 @@ import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { Notice } from '@/ui/notice';
 import type { Playback, VideoActions } from '../model/types';
+import { PreviewWatermark } from './preview-watermark';
 
 const t = strings.video;
 const HLS = 'application/vnd.apple.mpegurl';
@@ -54,9 +55,7 @@ function PreviewPlayer({
           className="block aspect-video w-full"
           onError={() => setState({ kind: 'failed' })}
         />
-        <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-ink/64 px-2.5 py-0.5 text-on-ink type-caption">
-          {state.source.watermark}
-        </span>
+        <PreviewWatermark text={state.source.watermark} />
       </div>
     );
   }

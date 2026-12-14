@@ -6,16 +6,21 @@ import { Modal, Pressable, StyleSheet, View, useWindowDimensions } from 'react-n
 import { strings } from '@/strings';
 import { Icon, colors, layout, radius, space } from '@/ui';
 import { stageFor } from '../model/playback';
-import { Watermark } from './Watermark';
+import type { PictureTone } from '../model/watermark';
+import { VIDEO_SURFACE, Watermark } from './Watermark';
 
 export interface FullScreenVideoProps {
   visible: boolean;
   player: VideoPlayer;
   watermark: string;
+  /** What is under the name where the platform cannot blend. */
+  picture: PictureTone;
+  onFirstFrame: () => void;
   onClose: () => void;
 }
 
-export function FullScreenVideo({ visible, player, watermark, onClose }: FullScreenVideoProps) {
+export function FullScreenVideo(props: FullScreenVideoProps) {
+  const { visible, player, watermark, picture, onFirstFrame, onClose } = props;
   const { width, height } = useWindowDimensions();
   const stage = stageFor(width, height);
   return (
@@ -48,8 +53,10 @@ export function FullScreenVideo({ visible, player, watermark, onClose }: FullScr
               fullscreenOptions={{ enable: false }}
               allowsPictureInPicture={false}
               accessibilityLabel={strings.learn.video.label}
+              surfaceType={VIDEO_SURFACE}
+              onFirstFrameRender={onFirstFrame}
             />
-            <Watermark text={watermark} />
+            <Watermark text={watermark} picture={picture} />
             <Pressable
               onPress={onClose}
               accessibilityRole="button"
