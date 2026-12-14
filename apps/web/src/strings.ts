@@ -1029,10 +1029,15 @@ export const strings = {
     },
     lessonFiles: {
       description:
-        'Files and links on this lesson, newest first. Teachers add them for their classes from their class pages.',
+        'Files and links on this lesson, newest first. Add one here for everyone on the lesson; teachers add them for their classes from their class pages.',
+      add: 'Add file',
+      addTitle: 'Add a file or a link',
+      addBody: (lesson: string) =>
+        `On ${lesson}, for everyone who can open it. Students see it in the lesson and in their inbox.`,
+      addSubmit: 'Add to lesson',
       caption: 'Files and links of this lesson',
       emptyTitle: 'No files on this lesson yet',
-      emptyBody: 'Files and links appear here once teachers add them for their classes.',
+      emptyBody: 'Add a file or a link for everyone on this lesson.',
       more: (n: number) => `Showing the newest ${n}. See them all in Attachments.`,
       openAll: 'Open in Attachments',
     },
@@ -1478,6 +1483,7 @@ export const strings = {
       'attachments-admin': 'Attachments, all for admins',
       'attachments-admin-empty': 'Attachments, nothing matches',
       'lesson-files': 'Lesson page, files',
+      'lesson-files-add': 'Lesson page, add a file or a link',
       'lesson-files-empty': 'Lesson page, no files',
       'lesson-files-error': 'Lesson page, files did not load',
       people: 'People',

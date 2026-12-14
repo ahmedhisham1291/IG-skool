@@ -15,6 +15,7 @@ import { PageHeader } from '@/ui/page-header';
 import { useAction } from '@/ui/use-action';
 import { AddAttachmentDialog, type AddAttachmentValues } from '../components/add-attachment-dialog';
 import { AttachmentList } from '../components/attachment-list';
+import { CLASS_TARGET, classAddActions } from '../model/add';
 import { ATTACHMENT_ROUTES } from '../model/routes';
 import type { AttachmentActions, AttachmentItem, AttachmentsPage } from '../model/types';
 
@@ -40,6 +41,14 @@ function AttachmentsScreen({ page, classHref, actions, initialDialog }: Attachme
 
   const { info, lessons, lessonId, items } = page;
   const lesson = lessons.find((l) => l.id === lessonId) ?? null;
+
+  const targets = React.useMemo(
+    () => [
+      { value: CLASS_TARGET, label: t.form.forClass },
+      ...page.kids.map((kid) => ({ value: kid.id, label: kid.name })),
+    ],
+    [page.kids],
+  );
 
   const addButton = lesson ? <Button onClick={() => setAdding(true)}>{t.add}</Button> : null;
 
@@ -101,10 +110,9 @@ function AttachmentsScreen({ page, classHref, actions, initialDialog }: Attachme
               setAdding(open);
               if (!open) router.refresh();
             }}
-            classId={info.id}
-            lesson={lesson}
-            kids={page.kids}
-            actions={actions}
+            labels={{ title: t.form.title, body: t.form.body(lesson.title), submit: t.form.submit }}
+            targets={targets}
+            actions={classAddActions(actions, info.id, lesson.id)}
             initial={initialDialog}
             initialErrors={initialDialog?.errors}
           />
