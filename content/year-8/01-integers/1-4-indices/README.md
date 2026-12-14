@@ -1,7 +1,7 @@
 # Year 8, lesson 1.4: Indices
 
-This folder holds the complete lesson 1.4 "Indices" of Year 8, Unit 1 Integers: `pack.json` is the lesson pack (notes with 6 worked examples, 31
-questions with worked solutions, a 13-question practice quiz and a 12-question exam of other
+This folder holds the complete lesson 1.4 "Indices" of Year 8, Unit 1 Integers: `pack.json` is the lesson pack (notes with 6 worked examples, 30
+questions with worked solutions, a 13-question practice quiz and an 11-question exam of other
 questions, 20 minutes and 2 attempts); `diagrams/` holds the 5 SVG pictures the notes use (index
 notation, the multiplying law, the dividing law, the zero-index pattern and powers of −2); `lab.html`
 is a self-contained interactive lab (four steps, Powers, Multiply, Divide and Zero, then 6 guided
