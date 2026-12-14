@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Constructing expressions lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --tile: #e8f1fa;
+        --brass-soft: #fbf6ec;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 640px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        margin-bottom: 8px;
+      }
+      .stage-head b {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      svg#stage {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .hintline {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .steppers {
+        display: grid;
+        gap: 10px;
+        margin: 14px 0;
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .stepper .name {
+        font-size: 15px;
+      }
+      .stepper .ctl {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 32px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      .var {
+        font-style: italic;
+        font-family: var(--read);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 16px 0 24px;
+      }
+      @media (min-width: 760px) {
+        .metrics {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .metric .k {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 28px;
+        line-height: 36px;
+        font-variant-numeric: tabular-nums;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .metric.hi {
+        border-color: var(--brass);
+      }
+      .picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 8px 0 12px;
+      }
+      .picker .btn {
+        padding: 6px 10px;
+        min-width: 44px;
+      }
+      .picker .btn[aria-current='true'] {
+        border-color: var(--ink);
+        border-width: 2px;
+      }
+      .picker .btn.done {
+        background: var(--success-soft);
+        color: var(--success);
+        border-color: var(--success);
+      }
+      .count {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .prompt {
+        font-size: 16px;
+        line-height: 24px;
+        margin: 8px 0 12px;
+      }
+      .options {
+        display: grid;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .options .btn {
+        text-align: left;
+        font-family: var(--read);
+      }
+      .options .btn[aria-pressed='true'] {
+        border-color: var(--sky-deep);
+        border-width: 2px;
+        background: var(--tile);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .msg {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .msg:empty {
+        display: none;
+      }
+      .msg.ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .msg.no {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .msg.hint {
+        background: var(--paper);
+        border: 1px solid var(--line);
+      }
+      .refs {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      .refgrid {
+        display: grid;
+        gap: 10px;
+      }
+      @media (min-width: 560px) {
+        .refgrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 900px) {
+        .refgrid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      .ref {
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        font-family: var(--read);
+        min-height: 44px;
+        display: block;
+        width: 100%;
+      }
+      .ref .t {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-family: var(--font);
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .ref .t span:last-child {
+        font-family: var(--read);
+        font-weight: 400;
+        color: var(--sky-deep);
+      }
+      .ref .d {
+        display: block;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Constructing expressions<small>Year 8, lesson 2.1</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset every shape">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Build expressions from shapes</h1>
+      <p class="intro">
+        Each side of a shape is an expression. Drag the brass handle, or use the plus and minus
+        buttons, and watch the perimeter and area change. The expression stays the same; only the
+        value of the letter changes.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="rect" aria-selected="true">
+          <span class="n">Step 1</span>Rectangle
+        </button>
+        <button class="tab" role="tab" data-tab="brackets" aria-selected="false">
+          <span class="n">Step 2</span>Brackets
+        </button>
+        <button class="tab" role="tab" data-tab="lshape" aria-selected="false">
+          <span class="n">Step 3</span>L-shape
+        </button>
+        <button class="tab" role="tab" data-tab="powers" aria-selected="false">
+          <span class="n">Step 4</span>Powers
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing">
+          <div class="stage-head">
+            <span id="stage-title">Rectangle</span>
+            <span id="stage-side"></span>
+          </div>
+          <svg id="stage" viewBox="0 0 400 300" role="img" aria-label="Drawing"></svg>
+          <p class="hintline" id="instruction"></p>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div id="explain"></div>
+          <div class="steppers" id="steppers"></div>
+          <div id="practice" hidden>
+            <div class="count" id="count" aria-live="polite">0 of 6 done</div>
+            <div class="picker" id="picker" role="group" aria-label="Choose a challenge"></div>
+            <p class="prompt" id="prompt"></p>
+            <div class="options" id="options" role="group" aria-label="Answers"></div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+            <p class="msg" id="feedback" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+
+      <section class="metrics" id="metrics" aria-label="Measurements" aria-live="polite"></section>
+
+      <section class="refs" aria-labelledby="refs-title">
+        <h2 id="refs-title">Words and formulas</h2>
+        <div class="refgrid" id="refs"></div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var NS = 'http://www.w3.org/2000/svg';
+        var U = 20;
+        var OX = 30;
+        var OY = 270;
+        var TOTAL = 6;
+        var MINUS = '−';
+
+        var DEFAULTS = { rect: [6, 3], brackets: [4], lshape: [2], powers: [3], rect2: [3] };
+        var vals = {};
+        function resetVals() {
+          Object.keys(DEFAULTS).forEach(function (k) {
+            vals[k] = DEFAULTS[k].slice();
+          });
+        }
+        resetVals();
+
+        /* Each mode: its letters with their ranges, its drawing and its measurement cards. */
+        var MODES = {
+          rect: {
+            title: 'Rectangle',
+            letters: [
+              ['x', 1, 16, 'width'],
+              ['y', 1, 11, 'height'],
+            ],
+          },
+          brackets: { title: 'Brackets', letters: [['x', 1, 13, 'the first part']] },
+          lshape: { title: 'L-shape', letters: [['x', 1, 5, 'the side of the square']] },
+          powers: { title: 'Square and cube', letters: [['x', 1, 6, 'the side']] },
+          rect2: { title: 'Rectangle', letters: [['x', 1, 5, 'the letter']] },
+        };
+
+        var EXPLAIN = {
+          rect: [
+            'Several unknowns',
+            'The rectangle is x wide and y high. Two letters, because the two lengths can change on their own. Going round adds x + y + x + y, and collecting like terms gives 2x + 2y.',
+            'Drag the corner handle anywhere on the grid.',
+          ],
+          brackets: [
+            'Brackets: add first',
+            'The length is x + 3, and the height is 3. The area is 3 times the whole length, so the adding is done first: 3(x + 3). Compare it with 3x + 3, which multiplies first.',
+            'Drag the handle on the right edge.',
+          ],
+          lshape: [
+            'Perimeter and area with x',
+            'A square of side x sits on a rectangle 3x by x. Add the six sides and collect like terms for the perimeter. Add the two parts for the area: x² + 3x².',
+            'Drag the handle at the corner of the L-shape.',
+          ],
+          powers: [
+            'x squared and x cubed',
+            'A square of side x has area x × x = x². A cube of edge x has volume x × x × x = x³. Compare x² with 2x: they are different expressions.',
+            'Drag the corner of the square.',
+          ],
+        };
+
+        var CHALLENGES = [
+          {
+            mode: 'rect',
+            start: [6, 3],
+            prompt:
+              'Make a rectangle whose perimeter 2x + 2y is 18 and whose area xy is 20. Then press Check.',
+            hint: 'The perimeter is 18, so x + y must be 9. Which two numbers add to 9 and multiply to 20?',
+          },
+          {
+            mode: 'brackets',
+            start: [4],
+            prompt: 'Drag until the area 3(x + 3) is 30.',
+            hint: 'Brackets first: x + 3 must be 30 ÷ 3 = 10.',
+          },
+          {
+            mode: 'lshape',
+            start: [2],
+            prompt: 'Make the perimeter of the L-shape 40.',
+            hint: 'The perimeter is 10x. Which x makes 10x equal 40?',
+          },
+          {
+            mode: 'powers',
+            start: [4],
+            prompt: 'Find the value of x where x² and 2x are equal.',
+            hint: 'Watch the x² and 2x cards as you change x. Try small numbers.',
+          },
+          {
+            mode: 'rect2',
+            start: [3],
+            prompt: 'The rectangle is 2x long and x + 1 high. Which expression is its perimeter?',
+            options: [
+              ['6x + 2', true, 'Correct: 2x + (x + 1) + 2x + (x + 1) = 6x + 2.'],
+              ['3x + 1', false, 'That is only two of the four sides. Go all the way round.'],
+              ['6x + 1', false, 'Each of the two heights brings a 1, so the numbers add to 2.'],
+              [
+                '2x(x + 1)',
+                false,
+                'That is the area: length times height. The perimeter adds the sides.',
+              ],
+            ],
+            hint: 'Add all four sides: 2x + (x + 1) + 2x + (x + 1). Collect the x terms, then the numbers.',
+          },
+          {
+            mode: 'lshape',
+            start: [3],
+            hideArea: true,
+            prompt: 'Which expression is the area of the L-shape?',
+            options: [
+              ['10x', false, 'That is the perimeter. Area multiplies lengths.'],
+              ['4x', false, 'The parts are x by x and 3x by x, so each area has x × x in it.'],
+              ['4x²', true, 'Correct: x² + 3x² = 4x².'],
+              ['x² + 3x', false, 'The rectangle is 3x by x, so its area is 3x × x = 3x².'],
+            ],
+            hint: 'Split the shape along the dashed line. The square is x by x, the rectangle is 3x by x.',
+          },
+        ];
+
+        var state = {
+          tab: 'rect',
+          ch: 0,
+          done: [false, false, false, false, false, false],
+          choice: null,
+          fb: null,
+        };
+
+        function mode() {
+          return state.tab === 'practice' ? CHALLENGES[state.ch].mode : state.tab;
+        }
+        function v() {
+          return vals[mode()];
+        }
+
+        /* ---------- drawing ---------- */
+        function el(name, attrs, parent) {
+          var e = document.createElementNS(NS, name);
+          Object.keys(attrs).forEach(function (k) {
+            e.setAttribute(k, attrs[k]);
+          });
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+        function px(gx) {
+          return OX + gx * U;
+        }
+        function py(gy) {
+          return OY - gy * U;
+        }
+        function label(svg, gx, gy, text, opt) {
+          var o = opt || {};
+          var t = el(
+            'text',
+            {
+              x: px(gx) + (o.dx || 0),
+              y: py(gy) + (o.dy || 0),
+              'text-anchor': o.anchor || 'middle',
+              'dominant-baseline': 'middle',
+              'font-size': o.size || 15,
+              fill: o.color || '#0f2542',
+              'font-family': 'Inter, sans-serif',
+              'font-style': o.plain ? 'normal' : 'italic',
+            },
+            svg,
+          );
+          t.textContent = text;
+          return t;
+        }
+        function poly(svg, pts, fill, stroke) {
+          return el(
+            'path',
+            {
+              d:
+                pts
+                  .map(function (p, i) {
+                    return (i ? 'L' : 'M') + px(p[0]) + ' ' + py(p[1]);
+                  })
+                  .join(' ') + ' Z',
+              fill: fill,
+              stroke: stroke || '#0f2542',
+              'stroke-width': 2,
+              'stroke-linejoin': 'round',
+            },
+            svg,
+          );
+        }
+        function grid(svg) {
+          var g = el('g', { stroke: '#dce2ea', 'stroke-width': 1 }, svg);
+          for (var i = 0; i <= 18; i += 1)
+            el('line', { x1: px(i), y1: py(0), x2: px(i), y2: py(12) }, g);
+          for (var j = 0; j <= 12; j += 1)
+            el('line', { x1: px(0), y1: py(j), x2: px(18), y2: py(j) }, g);
+          el(
+            'path',
+            {
+              d: 'M' + px(0) + ' ' + py(12) + ' V' + py(0) + ' H' + px(18),
+              stroke: '#51607a',
+              'stroke-width': 1.5,
+              fill: 'none',
+            },
+            svg,
+          );
+          label(svg, 0, 0, '0', { dx: -10, dy: 10, size: 12, color: '#51607a', plain: true });
+          label(svg, 18, 0, '1 square = 1 unit', {
+            anchor: 'end',
+            dy: 16,
+            size: 12,
+            color: '#51607a',
+            plain: true,
+          });
+        }
+        function handle(svg, gx, gy) {
+          el('circle', { cx: px(gx), cy: py(gy), r: 24, fill: 'transparent' }, svg);
+          el(
+            'circle',
+            {
+              cx: px(gx),
+              cy: py(gy),
+              r: 9,
+              fill: '#ffffff',
+              stroke: '#8a6a24',
+              'stroke-width': 3,
+            },
+            svg,
+          );
+          el('circle', { cx: px(gx), cy: py(gy), r: 3, fill: '#8a6a24' }, svg);
+        }
+
+        var DRAW = {
+          rect: function (svg, a) {
+            var x = a[0];
+            var y = a[1];
+            poly(
+              svg,
+              [
+                [0, 0],
+                [x, 0],
+                [x, y],
+                [0, y],
+              ],
+              '#e8f1fa',
+            );
+            label(svg, x / 2, 0, 'x', { dy: 14 });
+            label(svg, x, y / 2, 'y', { dx: 14 });
+            label(svg, x / 2, y, 'x', { dy: -12 });
+            label(svg, 0, y / 2, 'y', { dx: -14 });
+            return [x, y];
+          },
+          brackets: function (svg, a) {
+            var x = a[0];
+            poly(
+              svg,
+              [
+                [0, 0],
+                [x, 0],
+                [x, 3],
+                [0, 3],
+              ],
+              '#e8f1fa',
+            );
+            poly(
+              svg,
+              [
+                [x, 0],
+                [x + 3, 0],
+                [x + 3, 3],
+                [x, 3],
+              ],
+              '#fbf6ec',
+              '#8a6a24',
+            );
+            label(svg, x / 2, 0, 'x', { dy: 14 });
+            label(svg, x + 1.5, 0, '3', { dy: 14, plain: true, color: '#8a6a24' });
+            label(svg, 0, 1.5, '3', { dx: -14, plain: true });
+            el(
+              'path',
+              {
+                d: 'M' + px(0) + ' ' + (py(3) - 10) + ' v-8 H' + px(x + 3) + ' v8',
+                fill: 'none',
+                stroke: '#c9a35b',
+                'stroke-width': 2,
+              },
+              svg,
+            );
+            label(svg, (x + 3) / 2, 3, 'x + 3', { dy: -32 });
+            label(svg, x / 2, 1.5, '3x', { size: 14, color: '#1c6fb7' });
+            label(svg, x + 1.5, 1.5, '9', { size: 14, color: '#8a6a24', plain: true });
+            return [x + 3, 1.5];
+          },
+          lshape: function (svg, a) {
+            var x = a[0];
+            poly(
+              svg,
+              [
+                [0, 0],
+                [3 * x, 0],
+                [3 * x, x],
+                [x, x],
+                [x, 2 * x],
+                [0, 2 * x],
+              ],
+              '#e8f1fa',
+            );
+            el(
+              'line',
+              {
+                x1: px(0),
+                y1: py(x),
+                x2: px(x),
+                y2: py(x),
+                stroke: '#1c6fb7',
+                'stroke-width': 1.5,
+                'stroke-dasharray': '5 4',
+              },
+              svg,
+            );
+            label(svg, 1.5 * x, 0, '3x', { dy: 14 });
+            label(svg, 3 * x, x / 2, 'x', { dx: 14 });
+            label(svg, 2 * x, x, '2x', { dy: -12 });
+            label(svg, x, 1.5 * x, 'x', { dx: 14 });
+            label(svg, x / 2, 2 * x, 'x', { dy: -12 });
+            label(svg, 0, x, '2x', { dx: -15 });
+            return [3 * x, x];
+          },
+          powers: function (svg, a) {
+            var x = a[0];
+            var ox = x + 2;
+            /* Edge x drawn at 45 degrees with its full length, so every edge is x long. */
+            var d = x / Math.SQRT2;
+            poly(
+              svg,
+              [
+                [0, 0],
+                [x, 0],
+                [x, x],
+                [0, x],
+              ],
+              '#e8f1fa',
+            );
+            label(svg, x / 2, 0, 'x', { dy: 14 });
+            label(svg, 0, x / 2, 'x', { dx: -14 });
+            if (x > 1) label(svg, x / 2, x / 2, 'x²', { size: 14, color: '#1c6fb7' });
+            poly(
+              svg,
+              [
+                [ox + d, x + d],
+                [ox + x + d, x + d],
+                [ox + x, x],
+                [ox, x],
+              ],
+              '#ffffff',
+            );
+            poly(
+              svg,
+              [
+                [ox + x, 0],
+                [ox + x + d, d],
+                [ox + x + d, x + d],
+                [ox + x, x],
+              ],
+              '#ffffff',
+            );
+            poly(
+              svg,
+              [
+                [ox, 0],
+                [ox + x, 0],
+                [ox + x, x],
+                [ox, x],
+              ],
+              '#e8f1fa',
+            );
+            label(svg, ox + x / 2, 0, 'x', { dy: 14 });
+            label(svg, ox, x / 2, 'x', { dx: -14 });
+            label(svg, ox + x + d / 2, d / 2, 'x', { dx: 14 });
+            if (x > 1) label(svg, ox + x / 2, x / 2, 'x³', { size: 14, color: '#1c6fb7' });
+            return [x, x];
+          },
+          rect2: function (svg, a) {
+            var x = a[0];
+            poly(
+              svg,
+              [
+                [0, 0],
+                [2 * x, 0],
+                [2 * x, x + 1],
+                [0, x + 1],
+              ],
+              '#e8f1fa',
+            );
+            label(svg, x, 0, '2x', { dy: 14 });
+            label(svg, 2 * x, (x + 1) / 2, 'x + 1', { dx: 10, anchor: 'start' });
+            label(svg, x, x + 1, '2x', { dy: -12 });
+            return [2 * x, x + 1];
+          },
+        };
+        /* Where the handle may sit for each value, to snap a drag to the nearest one. */
+        function fromPoint(m, gx, gy) {
+          var L = MODES[m].letters;
+          if (m === 'rect')
+            return [
+              clamp(Math.round(gx), L[0][1], L[0][2]),
+              clamp(Math.round(gy), L[1][1], L[1][2]),
+            ];
+          var best = vals[m][0];
+          var bestD = Infinity;
+          for (var k = L[0][1]; k <= L[0][2]; k += 1) {
+            var h = handleAt(m, [k]);
+            var dd = (h[0] - gx) * (h[0] - gx) + (h[1] - gy) * (h[1] - gy);
+            if (dd < bestD) {
+              bestD = dd;
+              best = k;
+            }
+          }
+          return [best];
+        }
+        function handleAt(m, a) {
+          var x = a[0];
+          if (m === 'rect') return [a[0], a[1]];
+          if (m === 'brackets') return [x + 3, 1.5];
+          if (m === 'lshape') return [3 * x, x];
+          if (m === 'powers') return [x, x];
+          return [2 * x, x + 1];
+        }
+        function clamp(n, lo, hi) {
+          return Math.max(lo, Math.min(hi, n));
+        }
+
+        /* ---------- numbers and text ---------- */
+        function num(n) {
+          return n < 0 ? MINUS + String(-n) : String(n);
+        }
+        function metrics(m, a) {
+          var x = a[0];
+          var y = a[1];
+          var hide = state.tab === 'practice' && CHALLENGES[state.ch].hideArea;
+          var practiceChoice = state.tab === 'practice' && CHALLENGES[state.ch].options;
+          if (m === 'rect')
+            return [
+              ['Width', 'x = ' + x, 'one unknown'],
+              ['Height', 'y = ' + y, 'another unknown'],
+              ['Perimeter', String(2 * x + 2 * y), '2x + 2y = 2 × ' + x + ' + 2 × ' + y, true],
+              ['Area', String(x * y), 'xy = ' + x + ' × ' + y, true],
+            ];
+          if (m === 'brackets')
+            return [
+              ['Letter', 'x = ' + x, 'the first part'],
+              ['Length', String(x + 3), 'x + 3 = ' + x + ' + 3'],
+              ['Area', String(3 * (x + 3)), '3(x + 3) = 3 × ' + (x + 3), true],
+              ['Without brackets', String(3 * x + 3), '3x + 3 = 3 × ' + x + ' + 3'],
+            ];
+          if (m === 'lshape') {
+            var out = [
+              ['Letter', 'x = ' + x, 'the side of the square'],
+              ['Perimeter', String(10 * x), '3x + x + 2x + x + x + 2x = 10x', true],
+            ];
+            if (!hide)
+              out.push(
+                ['Area', String(4 * x * x), 'x² + 3x² = 4x²', true],
+                ['Square part', String(x * x), 'x² = ' + x + ' × ' + x],
+              );
+            else out.push(['Bottom part', '3x by x', 'a rectangle']);
+            return out;
+          }
+          if (m === 'powers')
+            return [
+              ['Letter', 'x = ' + x, 'the side'],
+              ['x²', String(x * x), 'x × x = ' + x + ' × ' + x, true],
+              ['2x', String(2 * x), 'x + x = ' + x + ' + ' + x, true],
+              ['x³', String(x * x * x), 'x × x × x', true],
+            ];
+          return [
+            ['Letter', 'x = ' + x, 'change it to test'],
+            ['Length', String(2 * x), '2x = 2 × ' + x],
+            ['Height', String(x + 1), 'x + 1 = ' + x + ' + 1'],
+            practiceChoice ? ['Sides', '4', 'two lengths, two heights'] : ['', '', ''],
+          ];
+        }
+
+        /* ---------- render ---------- */
+        var svg = $('stage');
+        function render() {
+          var m = mode();
+          var a = v();
+          while (svg.firstChild) svg.removeChild(svg.firstChild);
+          grid(svg);
+          DRAW[m](svg, a);
+          var h = handleAt(m, a);
+          handle(svg, h[0], h[1]);
+          var cards = metrics(m, a);
+          svg.setAttribute(
+            'aria-label',
+            MODES[m].title +
+              ' on a grid. ' +
+              cards
+                .map(function (c) {
+                  return c[0] + ' ' + c[1];
+                })
+                .join(', '),
+          );
+          $('stage-title').textContent = MODES[m].title;
+          $('stage-side').innerHTML = MODES[m].letters
+            .map(function (L, i) {
+              return '<span class="var">' + L[0] + '</span> = <b>' + a[i] + '</b>';
+            })
+            .join(' · ');
+
+          $('metrics').innerHTML = cards
+            .filter(function (c) {
+              return c[0];
+            })
+            .map(function (c) {
+              return (
+                '<div class="metric' +
+                (c[3] ? ' hi' : '') +
+                '"><div class="k">' +
+                c[0] +
+                '</div><div class="v">' +
+                c[1] +
+                '</div><div class="f">' +
+                c[2] +
+                '</div></div>'
+              );
+            })
+            .join('');
+
+          var practice = state.tab === 'practice';
+          $('practice').hidden = !practice;
+          if (!practice) {
+            var e = EXPLAIN[m];
+            $('explain').innerHTML = '<h2>' + e[0] + '</h2><p>' + e[1] + '</p>';
+            $('instruction').textContent = e[2] + ' Or use the buttons.';
+          } else {
+            var ch = CHALLENGES[state.ch];
+            $('explain').innerHTML = '<h2>Challenge ' + (state.ch + 1) + ' of 6</h2>';
+            $('prompt').textContent = ch.prompt;
+            $('instruction').textContent = 'Drag the handle or use the buttons.';
+            renderPractice(ch);
+          }
+          renderSteppers(m, a);
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute('aria-selected', String(t.dataset.tab === state.tab));
+          });
+        }
+
+        function renderSteppers(m, a) {
+          var box = $('steppers');
+          box.innerHTML = '';
+          MODES[m].letters.forEach(function (L, i) {
+            var row = document.createElement('div');
+            row.className = 'stepper';
+            row.innerHTML =
+              '<span class="name"><span class="var">' +
+              L[0] +
+              '</span>, ' +
+              L[3] +
+              '</span><span class="ctl"><button type="button" class="btn" aria-label="Decrease ' +
+              L[0] +
+              '">' +
+              MINUS +
+              '</button><output aria-label="' +
+              L[0] +
+              '">' +
+              a[i] +
+              '</output><button type="button" class="btn" aria-label="Increase ' +
+              L[0] +
+              '">+</button></span>';
+            var bs = row.querySelectorAll('button');
+            bs[0].disabled = a[i] <= L[1];
+            bs[1].disabled = a[i] >= L[2];
+            bs[0].addEventListener('click', function () {
+              change(i, -1);
+            });
+            bs[1].addEventListener('click', function () {
+              change(i, 1);
+            });
+            box.appendChild(row);
+          });
+        }
+
+        function change(i, by) {
+          var m = mode();
+          var L = MODES[m].letters[i];
+          vals[m][i] = clamp(vals[m][i] + by, L[1], L[2]);
+          state.fb = null;
+          render();
+          var b = $('steppers').querySelectorAll('.stepper')[i].querySelectorAll('button');
+          var keep = b[by < 0 ? 0 : 1];
+          (keep.disabled ? b[by < 0 ? 1 : 0] : keep).focus();
+        }
+
+        function renderPractice(ch) {
+          $('count').textContent = doneCount() + ' of 6 done';
+          var pick = $('picker');
+          pick.innerHTML = '';
+          CHALLENGES.forEach(function (c, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn' + (state.done[i] ? ' done' : '');
+            b.textContent = String(i + 1);
+            b.setAttribute('aria-label', 'Challenge ' + (i + 1) + (state.done[i] ? ', done' : ''));
+            b.setAttribute('aria-current', String(i === state.ch));
+            b.addEventListener('click', function () {
+              go(i);
+            });
+            pick.appendChild(b);
+          });
+          var opts = $('options');
+          opts.innerHTML = '';
+          opts.hidden = !ch.options;
+          (ch.options || []).forEach(function (o, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn';
+            b.textContent = o[0];
+            b.setAttribute('aria-pressed', String(state.choice === i));
+            b.addEventListener('click', function () {
+              state.choice = i;
+              state.fb = null;
+              render();
+            });
+            opts.appendChild(b);
+          });
+          var fb = $('feedback');
+          fb.className = 'msg' + (state.fb ? ' ' + state.fb.kind : '');
+          fb.textContent = state.fb ? state.fb.text : '';
+        }
+
+        function doneCount() {
+          return state.done.filter(Boolean).length;
+        }
+
+        function go(i) {
+          state.ch = i;
+          state.choice = null;
+          state.fb = null;
+          var ch = CHALLENGES[i];
+          vals[ch.mode] = ch.start.slice();
+          render();
+        }
+
+        function verdict(ch) {
+          var a = vals[ch.mode];
+          var x = a[0];
+          if (ch.options) {
+            if (state.choice === null) return [null, 'Choose an answer first.'];
+            var o = ch.options[state.choice];
+            return [o[1], o[2]];
+          }
+          if (ch.mode === 'rect') {
+            var p = 2 * a[0] + 2 * a[1];
+            var ar = a[0] * a[1];
+            if (p === 18 && ar === 20)
+              return [
+                true,
+                'Correct: 2 × ' +
+                  a[0] +
+                  ' + 2 × ' +
+                  a[1] +
+                  ' = 18 and ' +
+                  a[0] +
+                  ' × ' +
+                  a[1] +
+                  ' = 20.',
+              ];
+            return [
+              false,
+              'Not yet: the perimeter is ' + p + ' and the area is ' + ar + '. You need 18 and 20.',
+            ];
+          }
+          if (ch.mode === 'brackets') {
+            if (3 * (x + 3) === 30) return [true, 'Correct: 3(7 + 3) = 3 × 10 = 30.'];
+            return [
+              false,
+              'Not yet: 3(' + x + ' + 3) = ' + 3 * (x + 3) + '. Do the brackets first.',
+            ];
+          }
+          if (ch.mode === 'lshape') {
+            if (10 * x === 40) return [true, 'Correct: 10 × 4 = 40.'];
+            return [false, 'Not yet: 10x = ' + 10 * x + ' when x = ' + x + '.'];
+          }
+          if (x * x === 2 * x) return [true, 'Correct: 2² = 4 and 2 × 2 = 4.'];
+          return [false, 'Not yet: x² = ' + x * x + ' but 2x = ' + 2 * x + '.'];
+        }
+
+        function check() {
+          var ch = CHALLENGES[state.ch];
+          var r = verdict(ch);
+          state.fb = { kind: r[0] === true ? 'ok' : r[0] === false ? 'no' : 'hint', text: r[1] };
+          if (r[0] === true && !state.done[state.ch]) {
+            state.done[state.ch] = true;
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
+              );
+            }
+          }
+          render();
+          $('check').focus();
+        }
+
+        $('check').addEventListener('click', check);
+        $('hint').addEventListener('click', function () {
+          state.fb = { kind: 'hint', text: CHALLENGES[state.ch].hint };
+          render();
+        });
+        $('next').addEventListener('click', function () {
+          go((state.ch + 1) % CHALLENGES.length);
+        });
+
+        /* ---------- tabs, reset, references ---------- */
+        function setTab(t) {
+          state.tab = t;
+          state.fb = null;
+          if (t === 'practice') go(state.ch);
+          else render();
+        }
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            setTab(t.dataset.tab);
+          });
+        });
+        $('reset').addEventListener('click', function () {
+          resetVals();
+          if (state.tab === 'practice') go(state.ch);
+          else render();
+        });
+
+        var REFS = [
+          ['Term', '4ab', 'A number, a letter, or both multiplied together.', 'rect'],
+          ['Coefficient', '3 in 3x', 'The number in front of the letters.', 'brackets'],
+          ['Like terms', '3x + 5x = 8x', 'Same letters, same powers: collect them.', 'lshape'],
+          [
+            'Brackets',
+            '3(x + 3)',
+            'Do the inside first, then multiply the whole of it.',
+            'brackets',
+          ],
+          [
+            'Order of operations',
+            '( ), powers, × ÷, + ' + MINUS,
+            'Expressions follow the same order as sums.',
+            'brackets',
+          ],
+          [
+            'Perimeter of a rectangle',
+            '2x + 2y',
+            'Add every side, then collect like terms.',
+            'rect',
+          ],
+          ['Area of a rectangle', 'xy', 'Length times width.', 'rect'],
+          ['Square', 'x² = x × x', 'Not the same as 2x = x + x.', 'powers'],
+          ['Cube', 'x³ = x × x × x', 'The volume of a cube of edge x.', 'powers'],
+        ];
+        var refs = $('refs');
+        REFS.forEach(function (r) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ref';
+          b.setAttribute('aria-label', r[0] + ': ' + r[1] + '. ' + r[2] + ' Show it in the lab.');
+          b.innerHTML =
+            '<span class="t"><span>' +
+            r[0] +
+            '</span><span>' +
+            r[1] +
+            '</span></span><span class="d">' +
+            r[2] +
+            '</span>';
+          b.addEventListener('click', function () {
+            setTab(r[3]);
+            window.scrollTo(0, 0);
+          });
+          refs.appendChild(b);
+        });
+
+        /* ---------- dragging ---------- */
+        var dragging = false;
+        function toGrid(ev) {
+          var p = svg.createSVGPoint();
+          p.x = ev.clientX;
+          p.y = ev.clientY;
+          var q = p.matrixTransform(svg.getScreenCTM().inverse());
+          return [(q.x - OX) / U, (OY - q.y) / U];
+        }
+        function moveTo(ev) {
+          var m = mode();
+          var g = toGrid(ev);
+          var next = fromPoint(m, g[0], g[1]);
+          if (next.join() !== vals[m].join()) {
+            vals[m] = next;
+            state.fb = null;
+            render();
+          }
+        }
+        svg.addEventListener('pointerdown', function (ev) {
+          dragging = true;
+          if (svg.setPointerCapture) svg.setPointerCapture(ev.pointerId);
+          moveTo(ev);
+          ev.preventDefault();
+        });
+        svg.addEventListener('pointermove', function (ev) {
+          if (dragging) moveTo(ev);
+        });
+        ['pointerup', 'pointercancel'].forEach(function (n) {
+          svg.addEventListener(n, function () {
+            dragging = false;
+          });
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
