@@ -42,6 +42,17 @@ function sizeOf(event: LayoutChangeEvent): Size {
   return { width, height };
 }
 
+/** Sizes closer than this are the same: rounding while the name is measured, shrunk and measured
+ * again must not set state again, or layout would chase itself. */
+const SAME = 0.5;
+
+/** Keeps the previous size when the new one is the same within rounding. */
+function settle(previous: Size, next: Size): Size {
+  const same =
+    Math.abs(previous.width - next.width) < SAME && Math.abs(previous.height - next.height) < SAME;
+  return same ? previous : next;
+}
+
 /** The current corner: moves every 10 seconds to another allowed corner. */
 function useCorner(
   first: WatermarkCorner | undefined,
@@ -94,7 +105,10 @@ export function Watermark({
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={styles.layer}
-      onLayout={(e) => setFrame(sizeOf(e))}
+      onLayout={(e) => {
+        const next = sizeOf(e);
+        setFrame((previous) => settle(previous, next));
+      }}
       testID="video-watermark-layer"
     >
       <View style={[styles.line, { left: box.left, top: box.top }]} testID="video-watermark-line">
@@ -105,7 +119,8 @@ export function Watermark({
           style={[styles.text, { fontSize, lineHeight }]}
           onLayout={(e) => {
             const measured = sizeOf(e);
-            setFull({ width: measured.width / k, height: measured.height / k });
+            const next = { width: measured.width / k, height: measured.height / k };
+            setFull((previous) => settle(previous, next));
           }}
           testID="video-watermark"
         >
