@@ -135,7 +135,7 @@ A question:
 | `tags` | text list | up to 12, each 1 to 40: lower-case letters, digits, spaces, hyphens |
 
 - A question is in the quiz or the exam, never both: the quiz shows solutions. A question in
-  neither stays in the bank only (the four lessons have 5 to 7 such questions; see open question 3). Enforced: schema
+  neither is a spare question (section "End-of-unit tests"; the four lessons have 6, 5, 7 and 6). Enforced: schema
   and database.
 - `marks` on a quiz or exam item overrides the question's own `marks` there.
 - Titles: `"<Lesson title>: practice"` and `"<Lesson title>: exam"` (the four lessons).
@@ -554,8 +554,15 @@ Never:
 
 ## End-of-unit tests
 
-Decided: each unit gets an end-of-unit test (the owner's decision). The format and the pipeline
-support are being built by W66. Do not create end-of-unit tests until that format is published.
+Decided by the owner: each unit gets an end-of-unit test, built from the lessons' spare questions.
+
+- Every lesson pack carries spare questions: in `questions`, but in neither the quiz nor the exam.
+  Keep them in the pack. Write about 6 per lesson, spread over `level-1`, `level-2` and `level-3`,
+  to the same standard as exam questions (sections 3 and 4). The four lessons have 6, 5, 7 and 6.
+- The end-of-unit test uses only spare questions, never a question already in a lesson's quiz or
+  exam.
+- The format and pipeline support are being built by W66, and the Year 8 Unit 1 test is written by
+  W66d. Do not create end-of-unit tests yourself until the format is published.
 
 <!-- PLACEHOLDER until W66 merges --> format: see docs/LESSON_PACK.md and docs/CONTENT_PIPELINE.md, end-of-unit tests.
 
@@ -574,6 +581,7 @@ Pack
 [ ] No question in both quiz and exam
 [ ] Exam sets "time_limit_s": 1800 and "max_attempts": 2
 [ ] No "always, sometimes or never true" question anywhere
+[ ] About 6 spare questions (levels 1 to 3) for the end-of-unit test
 [ ] Every key solved by hand; answer-checks.json has likely right forms and mistakes
 [ ] Key check passes
 [ ] Worked solution on every question
@@ -622,17 +630,12 @@ Done
    still open.
 2. **Exam marks and levels.** Exam totals run from 20 to 28 marks, and lesson 1.1's exam has no
    level-1 question while the others have 3 or 4. Is there a target total or mix?
-3. **Spare questions.** You asked for more details. Each pack holds questions that are in neither
-   the quiz nor the exam: 6, 5, 7 and 6 in lessons 1.1 to 1.4 (24 in all; 26 before the "always,
-   sometimes or never" questions were removed). Kids never see them. They are stored in the
-   question bank, where staff can see them in the web panel. One proposed use is the end-of-unit
-   test. Keep them, use them in unit tests, or leave them out of future packs?
-4. **Section titles** come from folder names, so they cannot hold capitals after the first letter
+3. **Section titles** come from folder names, so they cannot hold capitals after the first letter
    or punctuation ("Fractions, decimals and percentages" is not possible). Is that acceptable?
-5. **Labs** keep progress on the phone only and do not count towards completion. Should they?
-6. **Voice licence.** ElevenLabs' pricing page lists a commercial licence as part of the Starter
+4. **Labs** keep progress on the phone only and do not count towards completion. Should they?
+5. **Voice licence.** ElevenLabs' pricing page lists a commercial licence as part of the Starter
    plan, and your account is on Starter (checked on 14 Dec 2026 through the connector). It stays
    your responsibility to keep the account on a paid plan while recordings are made, and to check
    the licence terms again if the plan changes.
-7. **Watermark corners.** The corner zones in section 9 use an estimated username width, and the
+6. **Watermark corners.** The corner zones in section 9 use an estimated username width, and the
    faint grey name has been seen only in browser screenshots. Please confirm the look on a phone.
