@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
+import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
 import { findSection } from '../model/outline';
 import { sampleId, sampleLesson, sampleOutline, sampleUnitTestRow } from '../model/samples';
@@ -132,6 +133,28 @@ describe('SectionView unit test (W66c)', () => {
     expect(screen.getByText(unit.heading)).toBeTruthy();
     expect(screen.getByText(unit.lessonsFirst)).toBeTruthy();
     expect(screen.getByText(unit.lessonsDone(1, 3))).toBeTruthy();
+    await fireEvent.press(screen.getByTestId(`unit-test-${sampleId(600)}`));
+    expect(onOpenUnitTest).not.toHaveBeenCalled();
+  });
+
+  it('keeps the best grade in view when a new lesson locks a taken test again', async () => {
+    const { element, onOpenUnitTest } = view([
+      {
+        attempts_used: 1,
+        best_pct: 72.5,
+        status: 'done',
+        lessons_done: 2,
+        lessons_total: 3,
+        locked: true,
+      },
+    ]);
+    await render(element);
+    expect(
+      screen.getByText(unit.line([unit.best(formatPercent(72.5)), unit.lessonsDone(2, 3)])),
+    ).toBeTruthy();
+    expect(screen.getByText(unit.lessonsFirst)).toBeTruthy();
+    // The arc is the grade, not the lessons count.
+    expect(screen.queryByLabelText(unit.lessonsDone(2, 3))).toBeNull();
     await fireEvent.press(screen.getByTestId(`unit-test-${sampleId(600)}`));
     expect(onOpenUnitTest).not.toHaveBeenCalled();
   });

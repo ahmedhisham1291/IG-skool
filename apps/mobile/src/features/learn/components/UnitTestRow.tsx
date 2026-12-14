@@ -10,9 +10,11 @@ export function unitTestLine(test: OutlineUnitTest): string {
   const words = strings.learn.unitTest;
   const parts: string[] = [];
   if (test.state === 'locked') return strings.learn.lockedLesson;
-  if (test.state === 'lessons_left') return words.lessonsDone(test.lessonsDone, test.lessonsTotal);
   if (test.state === 'in_progress') return words.inProgress;
   if (test.bestPct !== null) parts.push(words.best(formatPercent(test.bestPct)));
+  // Locked again by a lesson published after the test was taken: the grade stays (adr 0078).
+  if (test.state === 'lessons_left')
+    return words.line([...parts, words.lessonsDone(test.lessonsDone, test.lessonsTotal)]);
   else if (test.state === 'not_started') parts.push(words.notStarted);
   if (test.state === 'no_attempts_left') parts.push(words.noAttemptsLeft);
   else if (test.attemptsLeft !== null) parts.push(words.attemptsLeft(test.attemptsLeft));
@@ -28,6 +30,8 @@ function closed(test: OutlineUnitTest): boolean {
 
 function Mark({ test }: { test: OutlineUnitTest }) {
   if (test.state === 'locked') return <Badge label={strings.learn.locked} />;
+  if (test.bestPct !== null)
+    return <Arc progress={test.bestPct / 100} size={32} accessibilityLabel={test.title} />;
   if (test.state === 'lessons_left')
     return (
       <Arc
@@ -36,8 +40,6 @@ function Mark({ test }: { test: OutlineUnitTest }) {
         accessibilityLabel={strings.learn.unitTest.lessonsDone(test.lessonsDone, test.lessonsTotal)}
       />
     );
-  if (test.bestPct !== null)
-    return <Arc progress={test.bestPct / 100} size={32} accessibilityLabel={test.title} />;
   return null;
 }
 

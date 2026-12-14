@@ -146,13 +146,15 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
   const failure =
     failed?.field === 'lessonTaken'
       ? t.errors.lessonTaken
-      : failed?.field === 'keyRevealed'
-        ? t.errors.keyRevealed
-        : failed?.code === 'conflict' && deleting.result?.ok === false
-          ? t.deleteHasAttempts
-          : failed
-            ? strings.errors[failed.code]
-            : null;
+      : failed?.field === 'unitTaken'
+        ? t.errors.unitTaken
+        : failed?.field === 'keyRevealed'
+          ? t.errors.keyRevealed
+          : failed?.code === 'conflict' && deleting.result?.ok === false
+            ? t.deleteHasAttempts
+            : failed
+              ? strings.errors[failed.code]
+              : null;
 
   return (
     <>

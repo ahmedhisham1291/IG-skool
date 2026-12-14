@@ -68,7 +68,13 @@ const unitColumns = unitColumn.columns([
   unitColumn.accessor('status', {
     header: k.colStatus,
     meta: { shrink: true },
-    cell: (info) => k.unitStatus[info.getValue()],
+    // The lock comes from the server's columns (adr 0070, 0078); an open attempt may still finish.
+    cell: (info) => {
+      const row = info.row.original;
+      return row.locked && info.getValue() !== 'in_progress'
+        ? k.unitLocked(row.lessons_done, row.lessons_total)
+        : k.unitStatus[info.getValue()];
+    },
   }),
   unitColumn.accessor('best_pct', {
     header: k.colBest,
