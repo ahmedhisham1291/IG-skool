@@ -124,7 +124,8 @@ export function ResultsLoading() {
 
 export function ResultsScreen({ attemptId }: { attemptId: string }) {
   const review = useAttemptReview(attemptId);
-  if (review.error) {
+  // A failed refresh keeps what is on screen; the error shows only when there is nothing yet.
+  if (review.error && !review.data) {
     return (
       <Screen onBack={leave}>
         <ErrorState

@@ -15,8 +15,11 @@ interface DbError {
   message?: string;
 }
 
-/** A request that never reached the server: PostgREST answers it with no code. */
-const UNREACHABLE = /network request failed|failed to fetch|fetch failed/i;
+/**
+ * A request that never reached the server, or ran out of time (src/lib/timedFetch): PostgREST
+ * answers it with no code.
+ */
+const UNREACHABLE = /network request failed|failed to fetch|fetch failed|aborterror/i;
 
 /**
  * Turns a PostgREST error into an AppError: 42501 is "not allowed", no connection is

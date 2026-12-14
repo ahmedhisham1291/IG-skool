@@ -33,6 +33,8 @@ export interface QuestionDetail {
   imageUrl: string | null;
   hasImage: boolean;
   usedIn: number;
+  /** The version the editor saves over (updated_at); a newer one refuses the save. */
+  updatedAt: string;
 }
 
 export interface AssessmentListRow {
@@ -48,6 +50,14 @@ export interface AssessmentListRow {
 export interface AssessmentDetail {
   id: string;
   values: AssessmentFormValues;
+  /** The version the builder saves over (updated_at); a newer one refuses the save. */
+  updatedAt: string;
+}
+
+/** What a save of a question, a quiz or an exam answers: the id and the new version. */
+export interface SavedItem {
+  id: string;
+  updatedAt: string;
 }
 
 /** A lesson's quiz or exam for its section of the lesson page; null when it has none yet. */

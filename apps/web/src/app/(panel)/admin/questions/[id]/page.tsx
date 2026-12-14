@@ -20,6 +20,7 @@ export default async function EditQuestionPage({ params }: PageProps<'/admin/que
     <QuestionEditorScreen
       key={question.id}
       id={question.id}
+      version={question.updatedAt}
       initial={toFormValues(question)}
       image={{ url: question.imageUrl, stored: question.hasImage }}
       usedIn={question.usedIn}

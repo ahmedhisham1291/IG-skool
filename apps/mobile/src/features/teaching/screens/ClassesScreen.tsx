@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { useCurrentName } from '@/features/auth';
 import { useFeature } from '@/lib/featureSwitches';
 import { formatPercent } from '@/lib/format';
+import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import {
@@ -124,6 +125,7 @@ export function ClassesView({ title, ...rest }: ClassesViewProps) {
 
 export function ClassesScreen() {
   const router = useRouter();
+  useRefreshOnFocus();
   const name = useCurrentName();
   const on = useFeature('teacher_mode');
   const list = useClassList();

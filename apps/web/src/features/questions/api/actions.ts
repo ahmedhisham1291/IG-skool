@@ -10,11 +10,20 @@ import { z } from 'zod';
 import { assessmentInputSchema } from '../model/assessment-form';
 import { SEARCH_MAX } from '../model/filters';
 import { checkImage, imageObjectName } from '../model/image';
-import type { ActionResult, QuestionListRow } from '../model/types';
+import type { ActionResult, QuestionListRow, SavedItem } from '../model/types';
 import { IMAGE_BUCKET, editorClient, fromDbError } from './client';
 import { searchQuestions } from './queries';
 
 const uuid = z.uuid();
+const version = z.iso.datetime({ offset: true });
+/** What save_question and save_assessment answer: the id and the new version. */
+const savedSchema = z.object({ id: uuid, updated_at: version });
+
+function savedItem(data: unknown): ActionResult<SavedItem> {
+  const saved = savedSchema.safeParse(data);
+  if (!saved.success) return fail('internal');
+  return { ok: true, data: { id: saved.data.id, updatedAt: saved.data.updated_at } };
+}
 
 function failure(error: unknown): { ok: false; code: ErrorCode } {
   if (isAppError(error)) return { ok: false, code: error.code };
@@ -33,14 +42,18 @@ async function readImage(value: FormDataEntryValue | null) {
 
 /**
  * Creates or updates a question with its key, and its image. FormData fields: `id` (to update),
- * `question` (the authored question as JSON), `image` (a file) and `removeImage` ("1").
+ * `version` (to update: the question's updated_at when the form was loaded; a question changed
+ * since answers `conflict`), `question` (the authored question as JSON), `image` (a file) and
+ * `removeImage` ("1").
  */
-export async function saveQuestion(form: FormData): Promise<ActionResult<{ id: string }>> {
+export async function saveQuestion(form: FormData): Promise<ActionResult<SavedItem>> {
   try {
     const supabase = await editorClient();
     const idText = form.get('id');
     const id = typeof idText === 'string' && idText ? uuid.safeParse(idText) : null;
     if (id && !id.success) return fail('bad_request');
+    const expected = id ? version.safeParse(form.get('version')) : null;
+    if (expected && !expected.success) return fail('bad_request');
     const raw = form.get('question');
     if (typeof raw !== 'string' || raw.length > 200_000) return fail('bad_request');
     let json: unknown;
@@ -77,11 +90,11 @@ export async function saveQuestion(form: FormData): Promise<ActionResult<{ id: s
     const imagePath = newPath ?? (form.get('removeImage') === '1' ? null : oldPath);
 
     const { answer_key, solution_md, ...question } = parsed.data;
-    const { data: savedId, error } = await supabase.rpc('save_question', {
+    const { data: saved, error } = await supabase.rpc('save_question', {
       p_question: { ...question, image_path: imagePath } as Json,
       p_answer_key: answer_key as Json,
       p_solution_md: solution_md,
-      ...(id ? { p_id: id.data } : {}),
+      ...(id && expected?.success ? { p_id: id.data, p_expected_updated_at: expected.data } : {}),
     });
     if (error) {
       if (newPath) await supabase.storage.from(IMAGE_BUCKET).remove([newPath]);
@@ -90,7 +103,7 @@ export async function saveQuestion(form: FormData): Promise<ActionResult<{ id: s
     if (oldPath && oldPath !== imagePath) {
       await supabase.storage.from(IMAGE_BUCKET).remove([oldPath]);
     }
-    return { ok: true, data: { id: savedId } };
+    return savedItem(saved);
   } catch (error) {
     return failure(error);
   }
@@ -117,22 +130,26 @@ export async function deleteQuestion(input: { id: string }): Promise<ActionResul
   }
 }
 
-/** Creates or updates a quiz or exam and its ordered questions. */
-export async function saveAssessment(input: unknown): Promise<ActionResult<{ id: string }>> {
+/**
+ * Creates or updates a quiz or exam and its ordered questions. An update carries the version the
+ * builder was loaded with; a quiz or exam changed since answers `conflict`.
+ */
+export async function saveAssessment(input: unknown): Promise<ActionResult<SavedItem>> {
   try {
     const parsed = assessmentInputSchema.safeParse(input);
     if (!parsed.success) return fail('bad_request');
+    const { id, items, expected_updated_at: expected, ...assessment } = parsed.data;
+    if (id && !expected) return fail('bad_request');
     const supabase = await editorClient();
-    const { id, items, ...assessment } = parsed.data;
     const { data, error } = await supabase.rpc('save_assessment', {
       p_assessment: assessment as Json,
       p_questions: items as Json,
-      ...(id ? { p_id: id } : {}),
+      ...(id && expected ? { p_id: id, p_expected_updated_at: expected } : {}),
     });
     if (error?.code === '23505') return fail('conflict', 'lessonTaken');
     if (error?.code === 'IG001') return fail('conflict', 'keyRevealed');
     if (error) throw fromDbError('saveAssessment', error);
-    return { ok: true, data: { id: data } };
+    return savedItem(data);
   } catch (error) {
     return failure(error);
   }

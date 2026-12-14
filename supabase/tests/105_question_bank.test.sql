@@ -71,11 +71,11 @@ select is_empty($$ select 1 from storage.objects where bucket_id = 'question-ima
 
 -- save_question ----------------------------------------------------------------------------------
 select tests.authenticate_as(tests.uid('editor'));
-insert into saved values ('q', public.save_question(
+insert into saved values ('q', (public.save_question(
   '{"type": "exact", "stem_md": "Simplify $\\sqrt{12}$", "options": null, "marks": 2, "calculator": false, "tags": ["surds", "number"], "image_path": "30000000-0000-4000-8000-000000000001.png"}',
   '{"accepted": ["2sqrt(3)"]}',
   'Since $12 = 4 \times 3$, $\sqrt{12} = 2\sqrt{3}$.'
-));
+) ->> 'id')::uuid);
 select results_eq(
   $$ select type::text, marks, calculator, tags, image_path from public.questions where id = (select id from saved where name = 'q') $$,
   $$ values ('exact', 2, false, array['surds', 'number'], '30000000-0000-4000-8000-000000000001.png') $$,
@@ -136,13 +136,13 @@ select throws_ok(
 
 -- save_assessment --------------------------------------------------------------------------------
 select tests.authenticate_as(tests.uid('editor'));
-insert into saved values ('exam', public.save_assessment(
+insert into saved values ('exam', (public.save_assessment(
   jsonb_build_object('kind', 'exam', 'title', 'Section test', 'section_id', tests.uid('section'), 'published', false),
   jsonb_build_array(
     jsonb_build_object('question_id', (select id from saved where name = 'q'), 'marks', 3),
     jsonb_build_object('question_id', tests.uid('question1'), 'marks', 5)
   )
-));
+) ->> 'id')::uuid);
 select results_eq(
   $$ select time_limit_s, max_attempts, section_id from public.assessments where id = (select id from saved where name = 'exam') $$,
   $$ values (1200, 2, tests.uid('section')) $$,

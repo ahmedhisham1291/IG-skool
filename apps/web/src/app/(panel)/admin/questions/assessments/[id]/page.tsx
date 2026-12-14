@@ -26,6 +26,7 @@ export default async function EditAssessmentPage({
     <AssessmentEditorScreen
       key={assessment.id}
       id={assessment.id}
+      version={assessment.updatedAt}
       initial={assessment.values}
       sections={sections}
       save={saveAssessment}

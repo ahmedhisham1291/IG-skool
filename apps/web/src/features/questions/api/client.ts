@@ -24,6 +24,8 @@ const BY_SQLSTATE: Record<string, ErrorCode> = {
   '22P02': 'bad_request',
   '23502': 'bad_request',
   '23514': 'bad_request',
+  // The row changed since the form was loaded (save_question, save_assessment).
+  IG002: 'conflict',
   PGRST116: 'not_found',
 };
 

@@ -7,6 +7,7 @@ import type { Database } from '@ig-skool/shared';
 import { AppState, Platform } from 'react-native';
 import { env } from './env';
 import { secureStorage } from './secureStorage';
+import { timedFetch } from './timedFetch';
 
 export type AppSupabaseClient = SupabaseClient<Database>;
 
@@ -20,6 +21,8 @@ function makeClient(): AppSupabaseClient | null {
       detectSessionInUrl: false,
       flowType: 'pkce',
     },
+    // A time limit on every request (docs/adr/0055).
+    global: { fetch: timedFetch },
   });
   // Refresh tokens only while the app is in front (Supabase's guidance for React Native).
   if (Platform.OS !== 'web') {

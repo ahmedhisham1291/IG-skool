@@ -24,13 +24,14 @@ const QID = '40000000-0000-4000-8000-000000000001';
 function setup() {
   const save = vi.fn(async (form: FormData) => {
     void form;
-    return { ok: true as const, data: { id: QID } };
+    return { ok: true as const, data: { id: QID, updatedAt: '2026-12-07T10:00:00.000000+00:00' } };
   });
   const remove = vi.fn(async () => ({ ok: true as const, data: undefined }));
   render(
     <ToastProvider>
       <QuestionEditorScreen
         id={null}
+        version={null}
         initial={emptyQuestionValues('numeric')}
         image={{ url: null, stored: false }}
         usedIn={0}

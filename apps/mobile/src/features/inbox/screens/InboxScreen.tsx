@@ -3,6 +3,7 @@ import type { NotificationRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
 import { Inbox } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
+import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { Button, EmptyState, ErrorState, Screen, SkeletonGroup, SkeletonRow, space } from '@/ui';
@@ -122,6 +123,7 @@ export function InboxView(props: InboxViewProps) {
 
 export function InboxScreen({ role }: { role: InboxRole }) {
   const router = useRouter();
+  useRefreshOnFocus();
   const list = useNotifications();
   const unread = useUnreadCount();
   const markRead = useMarkRead();
