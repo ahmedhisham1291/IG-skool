@@ -57,7 +57,8 @@ Both are off while the secret `EXPO_TOKEN` is missing: the run is green and says
    as in step 1.
 3. Same page, **Variables** tab, New repository variable: `EAS_PROJECT_ID` = the line
    `EAS_PROJECT_ID=...` of your `ig-skool-test.env` (also shown as "ID" on the project page on
-   expo.dev). It is public, not secret.
+   expo.dev). It is public, not secret. If you saved it under the Secrets tab instead, that works
+   too: the workflows read the variable first, then a repository secret of the same name.
 4. expo.dev, the project `ig-skool`, **Environment variables**: the environment **Preview** must
    hold the test values: `EAS_PROJECT_ID`, `APP_NAME` = `IG Skool Test`,
    `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` of the test project, and if you

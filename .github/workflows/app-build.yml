@@ -55,8 +55,8 @@ jobs:
         if: steps.gate.outputs.on == 'true'
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
-          ASC_APP_ID: ${{ vars.ASC_APP_ID }}
+          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID || secrets.EAS_PROJECT_ID }}
+          ASC_APP_ID: ${{ vars.ASC_APP_ID || secrets.ASC_APP_ID }}
         run: bash scripts/app-update/release.sh build test
 
   production:
@@ -88,7 +88,7 @@ jobs:
         if: steps.gate.outputs.on == 'true'
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
-          ASC_APP_ID: ${{ vars.ASC_APP_ID }}
+          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID || secrets.EAS_PROJECT_ID }}
+          ASC_APP_ID: ${{ vars.ASC_APP_ID || secrets.ASC_APP_ID }}
           CONFIRM: ${{ inputs.confirm }}
         run: bash scripts/app-update/release.sh build production
