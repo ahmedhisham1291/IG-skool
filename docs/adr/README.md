@@ -51,5 +51,11 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0050](0050-answers-under-lock-and-reset-unlock.md) | Answers stored and scored under one lock; a new password lifts the password lock |
 | [0051](0051-staff-send-limits.md) | Staff WhatsApp codes are not limited by the panel's shared address |
 | [0053](0053-lesson-hub-by-composition.md) | The lesson page is a hub of sections, composed by its routes from each feature's lesson-scoped panel |
+| [0054](0054-exams-never-lost-on-the-phone.md) | Exams are never lost on the phone: resume only, a delivery budget, a queue that outlives sign-out |
+| [0055](0055-phone-video-focus-and-request-limits.md) | Phone video on focus, data refresh that never replaces data on screen, user-owned memory, request time limits |
+| [0056](0056-panel-lists-read-whole.md) | The panel reads its lists whole: paging with an exact count, a short read is an error |
+| [0057](0057-publishing-keeps-hidden-lessons-hidden.md) | Publishing keeps a lesson staff hid hidden until its content changes; a publish is one transaction |
+| [0058](0058-panel-saves-carry-their-version.md) | The panel's saves carry the version they were loaded with |
+| [0059](0059-staff-way-in.md) | Staff way in: emailed links verified by a button, a password reset on the panel, teachers invited from People (shares its number with the next record) |
 | [0059](0059-legal-pages-in-force-without-review.md) | The legal pages are in force without a lawyer's review; review notes stay internal |
 | [0060](0060-separate-production-environment.md) | Production is a separate project, kept apart by a GitHub environment, its own secret names and a mark in the project |
