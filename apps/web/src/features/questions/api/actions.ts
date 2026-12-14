@@ -146,7 +146,9 @@ export async function saveAssessment(input: unknown): Promise<ActionResult<Saved
       p_questions: items as Json,
       ...(id && expected ? { p_id: id, p_expected_updated_at: expected } : {}),
     });
-    if (error?.code === '23505') return fail('conflict', 'lessonTaken');
+    // One quiz and one exam per lesson, one published unit test per section (adr 0078).
+    if (error?.code === '23505')
+      return fail('conflict', assessment.section_id ? 'unitTaken' : 'lessonTaken');
     if (error?.code === 'IG001') return fail('conflict', 'keyRevealed');
     if (error) throw fromDbError('saveAssessment', error);
     return savedItem(data);

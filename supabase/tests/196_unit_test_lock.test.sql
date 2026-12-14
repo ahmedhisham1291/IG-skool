@@ -30,6 +30,9 @@ select is(
 
 insert into public.lessons (id, section_id, title, status, position) values
   ('30000000-0000-4000-8000-000000000082', tests.uid('section'), 'New lesson', 'published', 9);
+-- With a ready video, so that it can be completed (adr 0078: only such lessons count).
+insert into public.lesson_videos (lesson_id, duration_s, status) values
+  ('30000000-0000-4000-8000-000000000082', 300, 'ready');
 select results_eq(
   format($$ select lessons_done, lessons_total, locked from public.v_unit_test_progress
      where kid_id = %L and assessment_id = '30000000-0000-4000-8000-000000000081' $$, tests.uid('kid1')),

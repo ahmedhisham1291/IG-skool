@@ -2236,14 +2236,14 @@ CREATE OR REPLACE VIEW "public"."v_unit_test_progress" WITH ("security_invoker"=
             ("count"(*) FILTER (WHERE ("p"."completed_at" IS NOT NULL)))::integer AS "lessons_done"
            FROM ("public"."lessons" "l"
              LEFT JOIN "public"."lesson_progress" "p" ON ((("p"."lesson_id" = "l"."id") AND ("p"."kid_id" = "k"."id"))))
-          WHERE (("l"."section_id" = "tests"."section_id") AND ("l"."status" = 'published'::"public"."lesson_status"))) "lc")
+          WHERE (("l"."section_id" = "tests"."section_id") AND ("l"."status" = 'published'::"public"."lesson_status") AND "public"."lesson_completable"("l"."id"))) "lc")
   WHERE ("k"."role" = 'kid'::"public"."app_role");
 
 
 ALTER VIEW "public"."v_unit_test_progress" OWNER TO "postgres";
 
 
-COMMENT ON VIEW "public"."v_unit_test_progress" IS 'Each published unit test (a section exam) of a kid''s year with the kid''s attempts used, best percentage, status (W66c), and the lessons of the unit done; locked until all are done (W81). RLS of the caller applies.';
+COMMENT ON VIEW "public"."v_unit_test_progress" IS 'Each published unit test (a section exam) of a kid''s year with the kid''s attempts used, best percentage, status (W66c), and the lessons of the unit done; locked until all are done (W81), counting only lessons that can be completed (lesson_completable). RLS of the caller applies.';
 
 
 
@@ -5025,6 +5025,14 @@ CREATE INDEX "assessment_questions_question_idx" ON "public"."assessment_questio
 
 
 CREATE UNIQUE INDEX "assessments_lesson_kind_idx" ON "public"."assessments" USING "btree" ("lesson_id", "kind") WHERE ("lesson_id" IS NOT NULL);
+
+
+
+CREATE UNIQUE INDEX "assessments_one_unit_test_idx" ON "public"."assessments" USING "btree" ("section_id") WHERE (("kind" = 'exam'::"public"."assessment_kind") AND ("section_id" IS NOT NULL) AND "published");
+
+
+
+COMMENT ON INDEX "public"."assessments_one_unit_test_idx" IS 'One published end-of-unit test per section (docs/adr/0067, 0078).';
 
 
 

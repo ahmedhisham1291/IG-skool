@@ -24,11 +24,16 @@ insert into public.questions (id, type, stem_md, marks) values
 
 -- A section quiz holds qq; kid1 answered it there (the quiz showed the worked solution), and the
 -- quiz attempt is still open.
+-- A section has one published exam (adr 0078), so exams B, the draft and E each have their own.
+insert into public.sections (id, subject_id, title, published) values
+  ('41000000-0000-4000-8000-0000000000d3', tests.uid('subject'), 'Section B', true),
+  ('41000000-0000-4000-8000-0000000000d4', tests.uid('subject'), 'Section D', true),
+  ('41000000-0000-4000-8000-0000000000d1', tests.uid('subject'), 'Section E', true);
 insert into public.assessments (id, kind, section_id, title, published) values
   ('41000000-0000-4000-8000-0000000000c1', 'quiz', tests.uid('section'), 'Section quiz', true),
   ('41000000-0000-4000-8000-0000000000e2', 'exam', tests.uid('section'), 'Exam A', true),
-  ('41000000-0000-4000-8000-0000000000e3', 'exam', tests.uid('section'), 'Exam B', true),
-  ('41000000-0000-4000-8000-0000000000e4', 'exam', tests.uid('section'), 'Draft exam', false);
+  ('41000000-0000-4000-8000-0000000000e3', 'exam', '41000000-0000-4000-8000-0000000000d3', 'Exam B', true),
+  ('41000000-0000-4000-8000-0000000000e4', 'exam', '41000000-0000-4000-8000-0000000000d4', 'Draft exam', false);
 insert into public.assessment_questions (assessment_id, question_id, position, marks) values
   ('41000000-0000-4000-8000-0000000000c1', '41000000-0000-4000-8000-0000000000b1', 1, 1);
 insert into public.attempts (id, assessment_id, kid_id, max_score) values
@@ -92,7 +97,7 @@ select ok(
 select tests.authenticate_as(tests.uid('editor'));
 select throws_ok(
   $$ select public.save_assessment(
-       jsonb_build_object('kind', 'exam', 'title', 'Draft exam', 'section_id', tests.uid('section'),
+       jsonb_build_object('kind', 'exam', 'title', 'Draft exam', 'section_id', '41000000-0000-4000-8000-0000000000d4',
          'time_limit_s', 1200, 'max_attempts', 2, 'published', true),
        jsonb_build_array(jsonb_build_object('question_id', '41000000-0000-4000-8000-0000000000b1', 'marks', 1)),
        '41000000-0000-4000-8000-0000000000e4') $$,
@@ -116,7 +121,7 @@ select has_column('public', 'attempts', 'question_ids', 'attempts records the qu
 
 -- Exam E (section level, published) holds qa and qb.
 insert into public.assessments (id, kind, section_id, title, published) values
-  ('41000000-0000-4000-8000-0000000000e1', 'exam', tests.uid('section'), 'Exam E', true);
+  ('41000000-0000-4000-8000-0000000000e1', 'exam', '41000000-0000-4000-8000-0000000000d1', 'Exam E', true);
 insert into public.assessment_questions (assessment_id, question_id, position, marks) values
   ('41000000-0000-4000-8000-0000000000e1', '41000000-0000-4000-8000-0000000000a1', 1, 2),
   ('41000000-0000-4000-8000-0000000000e1', '41000000-0000-4000-8000-0000000000a2', 2, 3);

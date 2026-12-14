@@ -144,6 +144,30 @@ describe('saveAssessment', () => {
     expect(await saveAssessment(quizInput(null))).toEqual({ ok: false, code: 'bad_request' });
     expect(rpc).not.toHaveBeenCalled();
   });
+
+  // The unique indexes: one quiz and one exam per lesson, one published unit test per section.
+  it('names the taken unit or lesson when the database refuses a second one', async () => {
+    const exam = (place: { lesson_id: string | null; section_id: string | null }) => ({
+      ...quizInput(null),
+      id: null,
+      kind: 'exam',
+      ...place,
+      published: true,
+      items: [{ question_id: QUESTION, marks: 1 }],
+    });
+    rpc.mockResolvedValueOnce({ data: null, error: { code: '23505' } } as never);
+    expect(await saveAssessment(exam({ lesson_id: null, section_id: QUIZ }))).toEqual({
+      ok: false,
+      code: 'conflict',
+      field: 'unitTaken',
+    });
+    rpc.mockResolvedValueOnce({ data: null, error: { code: '23505' } } as never);
+    expect(await saveAssessment(exam({ lesson_id: QUIZ, section_id: null }))).toEqual({
+      ok: false,
+      code: 'conflict',
+      field: 'lessonTaken',
+    });
+  });
 });
 
 describe('saveQuestion', () => {

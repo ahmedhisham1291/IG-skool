@@ -71,7 +71,7 @@ describe('QuestionEditorScreen versions', () => {
     const stem = screen.getByLabelText(strings.questions.form.stem);
     fireEvent.change(stem, { target: { value: 'Half of 10?' } });
     fireEvent.click(screen.getByRole('button', { name: strings.questions.form.save }));
-    expect(await screen.findByText(strings.errors.conflict)).toBeTruthy();
+    expect(await screen.findByText(strings.ui.stale.message)).toBeTruthy();
     expect((stem as HTMLTextAreaElement).value).toBe('Half of 10?');
   });
 });
@@ -118,7 +118,7 @@ describe('AssessmentEditorScreen versions', () => {
     const title = screen.getByLabelText(strings.questions.builder.title);
     fireEvent.change(title, { target: { value: 'Ratio quiz, part 2' } });
     fireEvent.click(screen.getByRole('button', { name: strings.questions.builder.save }));
-    expect(await screen.findByText(strings.errors.conflict)).toBeTruthy();
+    expect(await screen.findByText(strings.ui.stale.message)).toBeTruthy();
     expect((title as HTMLInputElement).value).toBe('Ratio quiz, part 2');
   });
 });

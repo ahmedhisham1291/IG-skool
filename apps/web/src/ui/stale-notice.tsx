@@ -9,7 +9,7 @@ import { Notice } from './notice';
 function StaleNotice({ onReload }: { onReload: () => void }) {
   return (
     <Notice tone="error">
-      <p>{strings.errors.conflict}</p>
+      <p>{strings.ui.stale.message}</p>
       <p className="text-text-muted">{strings.ui.stale.hint}</p>
       <Button type="button" variant="tertiary" onClick={onReload}>
         {strings.ui.stale.reload}

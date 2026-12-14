@@ -319,8 +319,10 @@ describe('LessonEditorScreen', () => {
     const notes = screen.getByLabelText(t.forms.notes);
     fireEvent.change(notes, { target: { value: 'Notes typed meanwhile' } });
     fireEvent.click(screen.getByRole('button', { name: t.editor.publish }));
-    // In the toast, and in the notice that stays with the way out (lesson-editor-fresh-data).
-    expect(await screen.findAllByText(strings.errors.conflict)).toHaveLength(2);
+    // In the toast, and the notice that stays with the way out says only what happened
+    // (lesson-editor-fresh-data).
+    expect(await screen.findByText(strings.errors.conflict)).toBeTruthy();
+    expect(screen.getByText(strings.ui.stale.message)).toBeTruthy();
     expect((notes as HTMLTextAreaElement).value).toBe('Notes typed meanwhile');
     expect(screen.getByText(t.status.draft)).toBeTruthy();
   });

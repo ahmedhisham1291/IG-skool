@@ -67,6 +67,7 @@ export const strings = {
     },
     working: 'Working',
     stale: {
+      message: 'This changed while you were working.',
       hint: 'To keep what you typed, copy it before you load the latest version.',
       reload: 'Discard my changes and load the latest version',
     },
@@ -745,6 +746,8 @@ export const strings = {
         marks: 'Marks are whole numbers from 1 to 100.',
         lessonTaken:
           'This lesson already has one of these. Edit that one, or choose another lesson.',
+        unitTaken:
+          'This unit already has a published unit test. Unpublish that one first, or keep this one as a draft.',
         keyRevealed:
           'Students may already have seen the answer to a question here: it was answered in a quiz, or it is or was in another exam they have finished. Use a new question, or keep this exam as a draft.',
       },
@@ -946,6 +949,7 @@ export const strings = {
         tried: 'Tried, not in time',
         done: 'Taken',
       },
+      unitLocked: (done: number, total: number) => `Locked, ${done} of ${total} lessons done`,
       attemptsHeading: 'Attempts',
       attemptsCaption: 'Quiz and exam attempts, newest first',
       colAssessment: 'Quiz or exam',

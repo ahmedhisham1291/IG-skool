@@ -96,13 +96,13 @@ describe('QuestionEditorScreen with fresh page data', () => {
     handOver({ version: FRESH, initial: initial('Half of 12?') });
     expect(stem().value).toBe('Half of 10?');
     submit();
-    expect(await screen.findByText(strings.errors.conflict)).toBeTruthy();
+    expect(await screen.findByText(strings.ui.stale.message)).toBeTruthy();
     expect(sent(0)).toBe(LOADED);
     expect(stem().value).toBe('Half of 10?');
     fireEvent.click(screen.getByRole('button', { name: stale.reload }));
     expect(router.refresh).toHaveBeenCalled();
     expect(stem().value).toBe('Half of 12?');
-    expect(screen.queryByText(strings.errors.conflict)).toBeNull();
+    expect(screen.queryByText(strings.ui.stale.message)).toBeNull();
     submit();
     await waitFor(() => expect(save).toHaveBeenCalledTimes(2));
     expect(sent(1)).toBe(FRESH);
@@ -116,7 +116,7 @@ describe('QuestionEditorScreen with fresh page data', () => {
     expect(await screen.findByText(t.deleteInUse(0))).toBeTruthy();
     fireEvent.keyDown(dialog, { key: 'Escape' });
     submit();
-    expect(await screen.findByText(strings.errors.conflict)).toBeTruthy();
+    expect(await screen.findByText(strings.ui.stale.message)).toBeTruthy();
     expect(screen.queryByText(t.deleteInUse(0))).toBeNull();
   });
 });
@@ -159,7 +159,7 @@ describe('AssessmentEditorScreen with fresh page data', () => {
     handOver({ version: FRESH, initial: initial('Ratio exam') });
     expect(title().value).toBe('Ratio quiz, part 2');
     submit();
-    expect(await screen.findByText(strings.errors.conflict)).toBeTruthy();
+    expect(await screen.findByText(strings.ui.stale.message)).toBeTruthy();
     expect(sent(0)).toBe(LOADED);
     fireEvent.click(screen.getByRole('button', { name: stale.reload }));
     expect(router.refresh).toHaveBeenCalled();
@@ -177,7 +177,7 @@ describe('AssessmentEditorScreen with fresh page data', () => {
     expect(await screen.findByText(t.deleteHasAttempts)).toBeTruthy();
     fireEvent.keyDown(dialog, { key: 'Escape' });
     submit();
-    expect(await screen.findByText(strings.errors.conflict)).toBeTruthy();
+    expect(await screen.findByText(strings.ui.stale.message)).toBeTruthy();
     expect(screen.queryByText(t.deleteHasAttempts)).toBeNull();
   });
 });
