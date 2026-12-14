@@ -86,6 +86,8 @@ export const assessmentInputSchema = z
     time_limit_s: z.number().int().min(TIME_LIMIT_MIN_S).max(TIME_LIMIT_MAX_S).nullable(),
     max_attempts: z.number().int().min(1).max(MAX_ATTEMPTS_MAX).nullable(),
     published: z.boolean(),
+    /** The version the builder was loaded with; required to update (checked by the action). */
+    expected_updated_at: z.iso.datetime({ offset: true }).nullable(),
     items: z
       .array(
         z.strictObject({
@@ -129,6 +131,7 @@ function limit(text: string, scale = 1): number | null {
 export function toAssessmentInput(
   values: AssessmentFormValues,
   id: string | null,
+  version: string | null = null,
 ): AssessmentInput {
   const exam = values.kind === 'exam';
   return {
@@ -140,6 +143,7 @@ export function toAssessmentInput(
     time_limit_s: exam ? limit(values.timeLimitMin, 60) : null,
     max_attempts: exam ? limit(values.maxAttempts) : null,
     published: values.published,
+    expected_updated_at: version,
     items: values.items.map((item) => ({ question_id: item.questionId, marks: whole(item.marks) })),
   };
 }
@@ -153,8 +157,12 @@ const FIELD_BY_PATH: Record<string, BuilderField> = {
   items: 'items',
 };
 
-export function checkAssessment(values: AssessmentFormValues, id: string | null): AssessmentCheck {
-  const parsed = assessmentInputSchema.safeParse(toAssessmentInput(values, id));
+export function checkAssessment(
+  values: AssessmentFormValues,
+  id: string | null,
+  version: string | null = null,
+): AssessmentCheck {
+  const parsed = assessmentInputSchema.safeParse(toAssessmentInput(values, id, version));
   if (parsed.success) return { ok: true, input: parsed.data };
   const errors: Partial<Record<BuilderField, true>> = {};
   for (const issue of parsed.error.issues) {

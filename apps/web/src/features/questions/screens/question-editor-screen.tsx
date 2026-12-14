@@ -17,11 +17,12 @@ import { CheckRow, ChoiceCards, FormSection, TextArea } from '../components/cont
 import { DeleteDialog } from '../components/delete-dialog';
 import { ImageField, useObjectUrl, type ImageChoice } from '../components/image-field';
 import { KeyFields } from '../components/key-fields';
+import { useNewItemRound } from '../hooks/use-new-item-round';
 import { QuestionPreview } from '../components/question-preview';
 import { TryItPanel } from '../components/try-it-panel';
 import { checkQuestion, type QuestionField, type QuestionFormValues } from '../model/question-form';
 import { QUESTION_ROUTES } from '../model/routes';
-import type { ActionResult } from '../model/types';
+import type { ActionResult, SavedItem } from '../model/types';
 
 const t = strings.questions.form;
 
@@ -41,10 +42,12 @@ const networkFailure = (): ActionResult<never> => ({ ok: false, code: 'network' 
 
 export interface QuestionEditorProps {
   id: string | null;
+  /** The question's updated_at when the page was loaded; null for a new question. */
+  version: string | null;
   initial: QuestionFormValues;
   image: { url: string | null; stored: boolean };
   usedIn: number;
-  save: (form: FormData) => Promise<ActionResult<{ id: string }>>;
+  save: (form: FormData) => Promise<ActionResult<SavedItem>>;
   remove: (input: { id: string }) => Promise<ActionResult>;
   /** Gallery: show the try-it result for this answer. */
   initialAnswer?: string;
@@ -54,10 +57,17 @@ export interface QuestionEditorProps {
 
 /** Create or edit one question: the form, a live preview and the try-it panel. */
 function QuestionEditorScreen(props: QuestionEditorProps) {
-  const { id, initial, image, usedIn } = props;
+  const { round, markCreated } = useNewItemRound(props.id === null);
+  return <QuestionEditor key={round} {...props} onCreated={markCreated} />;
+}
+
+function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) {
+  const { id, initial, image, usedIn, onCreated } = props;
   const router = useRouter();
   const toast = useToast();
   const form = useForm<QuestionFormValues>({ defaultValues: initial, resolver, mode: 'onTouched' });
+  // Each save goes over the version it last saw; a conflict keeps the form as typed.
+  const [version, setVersion] = React.useState(props.version);
   const values = useWatch({ control: form.control }) as typeof props.initial;
   const [imageChoice, setImageChoice] = React.useState<ImageChoice>({ file: null, remove: false });
   const localUrl = useObjectUrl(imageChoice.file);
@@ -82,15 +92,21 @@ function QuestionEditorScreen(props: QuestionEditorProps) {
     if (!check.ok) return;
     const data = new FormData();
     if (id) data.set('id', id);
+    if (id && version) data.set('version', version);
     data.set('question', JSON.stringify(check.question));
     if (imageChoice.file) data.set('image', imageChoice.file);
     if (imageChoice.remove) data.set('removeImage', '1');
     const result = await saving.run(data);
     if (!result?.ok) return;
     toast({ title: t.saved, tone: 'success' });
+    setVersion(result.data.updatedAt);
     setImageChoice({ file: null, remove: false });
-    if (id) router.refresh();
-    else router.replace(QUESTION_ROUTES.question(result.data.id));
+    if (id) {
+      router.refresh();
+    } else {
+      onCreated();
+      router.replace(QUESTION_ROUTES.question(result.data.id));
+    }
   });
 
   const onDelete = async () => {

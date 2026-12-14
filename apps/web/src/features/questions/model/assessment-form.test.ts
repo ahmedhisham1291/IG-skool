@@ -42,6 +42,7 @@ describe('checkAssessment', () => {
         time_limit_s: 1200,
         max_attempts: 2,
         published: false,
+        expected_updated_at: null,
         items: [
           { question_id: Q1, marks: 1 },
           { question_id: Q2, marks: 3 },
