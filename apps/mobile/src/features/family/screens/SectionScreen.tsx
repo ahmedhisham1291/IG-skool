@@ -36,7 +36,12 @@ export interface SectionViewProps {
 }
 
 function UnitTestResult({ row }: { row: UnitTestProgressRow }) {
-  const line = words.unitTest(row.attempts_used, row.max_attempts, row.status === 'in_progress');
+  const inProgress = row.status === 'in_progress';
+  // A test with lessons left does not open for the child (W81); an open attempt may finish.
+  const line =
+    row.locked && !inProgress
+      ? words.unitTestLocked
+      : words.unitTest(row.attempts_used, row.max_attempts, inProgress);
   const grade = unitTestGrade(row);
   return (
     <Row

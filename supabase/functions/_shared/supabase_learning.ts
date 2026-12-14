@@ -140,6 +140,16 @@ export class SupabaseLearningStore implements LearningStore {
     return check(res, 'can_access_section') === true;
   }
 
+  async unitTestLocked(kidId: string, assessmentId: string): Promise<boolean> {
+    const res = await this.db
+      .from('v_unit_test_progress')
+      .select('locked')
+      .eq('kid_id', kidId)
+      .eq('assessment_id', assessmentId)
+      .maybeSingle();
+    return check(res, 'v_unit_test_progress.select')?.locked !== false;
+  }
+
   async teachesKid(teacherId: string, kidId: string): Promise<boolean> {
     const res = await this.db
       .from('class_members')

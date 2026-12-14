@@ -15,6 +15,9 @@ const row = {
   best_pct: 70,
   last_attempt_at: '2026-12-14T10:00:00Z',
   status: 'done',
+  lessons_done: 4,
+  lessons_total: 4,
+  locked: false,
 };
 
 describe('unit test progress rows', () => {
@@ -27,5 +30,6 @@ describe('unit test progress rows', () => {
   it('refuses an unknown status or a percentage over 100', () => {
     expect(unitTestProgressRow.safeParse({ ...row, status: 'passed' }).success).toBe(false);
     expect(unitTestProgressRow.safeParse({ ...row, best_pct: 101 }).success).toBe(false);
+    expect(unitTestProgressRow.safeParse({ ...row, locked: undefined }).success).toBe(false);
   });
 });

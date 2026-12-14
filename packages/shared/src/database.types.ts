@@ -2602,6 +2602,9 @@ export type Database = {
           best_pct: number | null;
           kid_id: string;
           last_attempt_at: string | null;
+          lessons_done: number | null;
+          lessons_total: number | null;
+          locked: boolean | null;
           max_attempts: number | null;
           section_id: string;
           section_position: number;
@@ -2966,6 +2969,9 @@ export type Database = {
           best_pct: number | null;
           kid_id: string;
           last_attempt_at: string | null;
+          lessons_done: number | null;
+          lessons_total: number | null;
+          locked: boolean | null;
           max_attempts: number | null;
           section_id: string;
           section_position: number;

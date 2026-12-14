@@ -22,7 +22,6 @@ import { idParam } from '@/lib/routeParams';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { findSection, type OutlineSection } from '../model/outline';
 import { learnRoutes } from '../model/routes';
-import { lessonsUnfinished } from '../model/unitTest';
 
 export interface SectionViewProps {
   /** Ready with null: no such section for this kid. */
@@ -43,11 +42,10 @@ function UnitTest({
   const test = section.unitTest;
   if (!test) return null;
   const words = strings.learn.unitTest;
-  const note = test.state === 'not_started' && lessonsUnfinished(section);
   return (
     <View>
       <Text variant="heading">{words.heading}</Text>
-      {note ? <Notice message={words.unfinished} /> : null}
+      {test.state === 'lessons_left' ? <Notice message={words.lessonsFirst} /> : null}
       <UnitTestRow test={test} onOpen={onOpen} />
     </View>
   );
