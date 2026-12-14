@@ -46,9 +46,6 @@ export const colors = {
   onInkLine: 'rgba(255,255,255,0.16)',
   /** Construction lines on ink: white at 6%. */
   construction: 'rgba(255,255,255,0.06)',
-  /** The chip under the username floating over a video: ink at 64%, so white text on it keeps
-   * 4.8:1 even over a white picture, and the picture still shows through. */
-  watermark: 'rgba(15,37,66,0.64)',
   linkOnInk: palette.sky,
   successOnInk: palette.successOnInk,
   dangerOnInk: palette.dangerOnInk,

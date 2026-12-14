@@ -60,3 +60,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0059](0059-legal-pages-in-force-without-review.md) | The legal pages are in force without a lawyer's review; review notes stay internal |
 | [0060](0060-separate-production-environment.md) | Production is a separate project, kept apart by a GitHub environment, its own secret names and a mark in the project |
 | [0061](0061-video-timing-follows-each-spoken-line.md) | Lesson video captions and steps follow each spoken line of the recording, and a video that drifts is refused |
+| [0062](0062-watermark-opposite-colour.md) | The username over the video takes the opposite colour of the picture: a difference blend with an ink ring, a TextureView on Android, a known-tone fallback |
