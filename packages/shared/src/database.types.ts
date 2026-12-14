@@ -672,6 +672,31 @@ export type Database = {
           },
         ];
       };
+      content_narration_sources: {
+        Row: {
+          created_at: string;
+          edits: NonNullable<Json>;
+          lesson_key: string;
+          narration_hash: string;
+          url: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          edits?: NonNullable<Json>;
+          lesson_key: string;
+          narration_hash: string;
+          url: string;
+        };
+        Update: {
+          created_at?: string;
+          edits?: NonNullable<Json>;
+          lesson_key?: string;
+          narration_hash?: string;
+          url?: string;
+        };
+        Relationships: [];
+      };
       content_publish_tokens: {
         Row: {
           created_at: string;

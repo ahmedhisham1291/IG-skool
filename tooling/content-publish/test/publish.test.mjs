@@ -121,7 +121,7 @@ test('a plan changes nothing', async () => {
     'video=would_render',
     'lesson=draft(video_not_ready)',
   ]);
-  assert.deepEqual(deps.project.calls, ['state']);
+  assert.deepEqual(deps.project.calls, ['state', 'narration'], 'reads only');
   assert.equal(renders.length, 0);
 });
 
@@ -155,4 +155,70 @@ test('a video uploaded in the panel is kept, needs no captions and lets the less
     'captions=added',
     'lesson=published',
   ]);
+});
+
+test('a handed-over recording is fetched once, kept, rendered with voice; a later text change keeps the video', async () => {
+  const { lessons, deps, renders } = await setup();
+  const { readScenes } = await import('../src/video.mjs');
+  const { narrationHash } = await import('../narration-text.mjs');
+  const scenes = await readScenes(lessons[0].dir);
+  // Speech at 15 characters a second with 2-second breaks, after a 0.6 s lead-in.
+  let t = 0.6;
+  const breaks = [];
+  scenes.forEach((s, i) => {
+    t += s.narration.length / 15;
+    if (i < scenes.length - 1) breaks.push({ start: t, end: t + 2 });
+    t += 2;
+  });
+  const length = t + 1.5;
+  Object.assign(deps.audio, {
+    duration: async () => length,
+    join: async (_parts, file) => writeFile(file, 'wav'),
+    silences: async () => [
+      { start: 0, end: 0.6 },
+      ...breaks,
+      { start: length - 1.5, end: Infinity },
+    ],
+    insertSilences: async (_in, _edits, file) => writeFile(file, 'edited'),
+    probe: async () => ({ width: 1920, height: 1080, videoSeconds: length, audioSeconds: length }),
+    loudness: async () => ({ lufs: -16.2, truePeak: -1.6 }),
+  });
+  const fetched = [];
+  deps.fetchFn = async (url, init = {}) => {
+    fetched.push(init.method ?? 'GET');
+    assert.equal(init.redirect, 'error', 'no redirect is followed');
+    return new Response(new Uint8Array([0x49, 0x44, 0x33, 1, 2]), {
+      headers: { 'content-type': 'audio/mpeg' },
+    });
+  };
+  const hash = narrationHash(scenes);
+  deps.project.handovers.set(lessons[0].key, {
+    hash,
+    url: 'https://x.elevenlabsusercontent.com/r.mp3',
+  });
+  const first = await run(lessons, deps, { publish: true });
+  assert.equal(first[0].failed, null, first[0].failed);
+  assert.ok(first[0].steps.some((s) => s.startsWith('voice=recording_handed_over')));
+  assert.deepEqual(fetched, ['GET', 'PUT'], 'downloaded once and kept');
+  assert.equal(deps.project.handovers.size, 0, 'the handed-over row is gone');
+  const again = await run(lessons, deps, { publish: true });
+  assert.ok(again[0].steps.includes('video=unchanged'));
+  assert.equal(renders.length, 1);
+  // The narration text changes: the voiced video is kept until a new recording arrives.
+  const scriptFile = path.join(lessons[0].dir, 'video/script.md');
+  await writeFile(
+    scriptFile,
+    (await readFile(scriptFile, 'utf8')).replace('**Narration:**\n', '**Narration:**\nNew words. '),
+  );
+  deps.project.handovers.set(lessons[0].key, {
+    hash: 'old',
+    url: 'https://x.elevenlabsusercontent.com/r.mp3',
+  });
+  const changed = await run(lessons, deps, { publish: true });
+  assert.ok(
+    changed[0].steps.includes('narration=out_of_date(record_again)'),
+    changed[0].steps.join(' '),
+  );
+  assert.ok(changed[0].steps.includes('video=kept(narration_missing)'));
+  assert.equal(renders.length, 1, 'no silent render over the voiced video');
 });

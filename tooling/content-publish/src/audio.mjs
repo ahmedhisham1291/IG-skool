@@ -105,6 +105,48 @@ export async function join(parts, file, { lufs, truePeak }) {
   ]);
 }
 
+/**
+ * Puts silences into a recording (each edit: { insert_silence_at_s, duration_s }) and writes it as
+ * MP3 at 192 kb/s. Used to give a scene break the length a recording lacked.
+ */
+export async function insertSilences(input, edits, file) {
+  const cuts = [...edits].sort((a, b) => a.insert_silence_at_s - b.insert_silence_at_s);
+  const n = cuts.length + 1;
+  const fmt = 'aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=mono';
+  const pieces = [
+    `[0:a]${fmt},asplit=${n}${Array.from({ length: n }, (_, i) => `[p${i}]`).join('')}`,
+  ];
+  const order = [];
+  cuts.forEach((cut, i) => {
+    const from = i === 0 ? 0 : cuts[i - 1].insert_silence_at_s;
+    pieces.push(
+      `[p${i}]atrim=start=${from}:end=${cut.insert_silence_at_s},asetpts=PTS-STARTPTS[s${i}]`,
+    );
+    pieces.push(`anullsrc=r=44100:cl=mono,atrim=duration=${cut.duration_s},${fmt}[z${i}]`);
+    order.push(`[s${i}]`, `[z${i}]`);
+  });
+  const last = cuts.at(-1)?.insert_silence_at_s ?? 0;
+  pieces.push(`[p${n - 1}]atrim=start=${last},asetpts=PTS-STARTPTS[s${n - 1}]`);
+  order.push(`[s${n - 1}]`);
+  const filter = `${pieces.join(';')};${order.join('')}concat=n=${order.length}:v=0:a=1[out]`;
+  await run('ffmpeg', [
+    '-y',
+    '-loglevel',
+    'error',
+    '-i',
+    input,
+    '-filter_complex',
+    filter,
+    '-map',
+    '[out]',
+    '-c:a',
+    'libmp3lame',
+    '-b:a',
+    '192k',
+    file,
+  ]);
+}
+
 /** Integrated loudness (LUFS) and true peak (dBTP) of a file's audio. */
 export async function loudness(file) {
   const { err } = await run('ffmpeg', [
@@ -163,4 +205,4 @@ export async function probe(file) {
   };
 }
 
-export const ffmpegTools = { duration, silence, join, loudness, probe };
+export const ffmpegTools = { duration, silence, join, loudness, probe, silences, insertSilences };

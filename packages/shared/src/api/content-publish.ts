@@ -75,6 +75,23 @@ export const contentPublishRequest = z.discriminatedUnion('kind', [
     vtt: z.string().min(6).max(MAX_CAPTIONS_BYTES).startsWith('WEBVTT'),
     captions_hash: sha256Hex,
   }),
+  z.strictObject({
+    kind: z.literal('narration'),
+    items: z
+      .array(z.strictObject({ source_key: sourceKey, narration_hash: sha256Hex }))
+      .min(1)
+      .max(CONTENT_STATE_MAX),
+  }),
+  z.strictObject({
+    kind: z.literal('narration_upload'),
+    source_key: sourceKey,
+    narration_hash: sha256Hex,
+  }),
+  z.strictObject({
+    kind: z.literal('narration_cached'),
+    source_key: sourceKey,
+    narration_hash: sha256Hex,
+  }),
   z.strictObject({ kind: z.literal('publish'), source_key: sourceKey }),
   z.strictObject({ kind: z.literal('unpublish'), source_key: sourceKey }),
 ]);
@@ -105,6 +122,13 @@ export const contentSourceState = z.object({
 });
 export type ContentSourceState = z.infer<typeof contentSourceState>;
 
+/** An edit made to a handed-over recording before scenes are found: a silence put in. */
+export const narrationEditSchema = z.strictObject({
+  insert_silence_at_s: z.number().min(0).max(7200),
+  duration_s: z.number().gt(0).max(10),
+});
+export type NarrationEdit = z.infer<typeof narrationEditSchema>;
+
 export const contentPublishResponse = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('state'),
@@ -122,6 +146,25 @@ export const contentPublishResponse = z.discriminatedUnion('kind', [
     replacing: z.boolean(),
   }),
   z.object({ kind: z.literal('video_done'), lesson_id: z.uuid() }),
+  z.object({
+    kind: z.literal('narration'),
+    items: z.array(
+      z.object({
+        source_key: z.string(),
+        narration_hash: sha256Hex,
+        /** A 10-minute signed address of the kept recording; null when none is kept. */
+        cached_url: z.url().nullable(),
+        /** A recording handed over for this text and not yet kept; never log its address. */
+        handover: z.object({ url: z.url(), edits: z.array(narrationEditSchema) }).nullable(),
+        /** True when a recording was handed over for another text (the script changed). */
+        handover_out_of_date: z.boolean(),
+        /** True when some recording of this lesson is kept: its video has a voice. */
+        kept_any: z.boolean(),
+      }),
+    ),
+  }),
+  z.object({ kind: z.literal('narration_upload'), upload_url: z.url() }),
+  z.object({ kind: z.literal('narration_cached'), source_key: z.string() }),
   z.object({ kind: z.literal('captions'), lesson_id: z.uuid(), track_id: z.string() }),
   z.object({
     kind: z.enum(['publish', 'unpublish']),

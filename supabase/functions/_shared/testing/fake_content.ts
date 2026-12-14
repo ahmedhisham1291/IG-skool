@@ -2,7 +2,7 @@
 // function relies on: refs map to stable question ids, a sync keeps the lesson id, a deleted
 // lesson takes its source row with it. The SQL itself is tested in supabase/tests (pgTAP).
 import type { ImageKind, Json } from '@ig-skool/shared';
-import type { ContentStore, LessonStatus, SourceRow } from '../content_ports.ts';
+import type { ContentStore, LessonStatus, NarrationRow, SourceRow } from '../content_ports.ts';
 
 export interface FakeLesson {
   id: string;
@@ -24,6 +24,8 @@ export class FakeContentStore implements ContentStore {
   sections = new Map<string, string>();
   pictures = new Map<string, Set<string>>();
   captions = new Map<string, string>();
+  narrationRowsList: NarrationRow[] = [];
+  kept = new Set<string>();
   questionIds = new Set<string>();
   /** Set to refuse the n-th picture upload (1-based). */
   refusePicture = 0;
@@ -77,6 +79,11 @@ export class FakeContentStore implements ContentStore {
     }
     return out;
   }
+  sectionHasTitle(sectionId: string, title: string) {
+    return Promise.resolve(
+      [...this.lessons.values()].some((l) => l.sectionId === sectionId && l.title === title),
+    );
+  }
   importPack(sectionId: string, pack: Json) {
     const p = pack as unknown as PackLike;
     const id = this.#id('d000');
@@ -125,6 +132,24 @@ export class FakeContentStore implements ContentStore {
   storeCaptions(path: string, vtt: string) {
     this.captions.set(path, vtt);
     return Promise.resolve(true);
+  }
+  narrationRows(keys: string[]) {
+    return Promise.resolve(this.narrationRowsList.filter((r) => keys.includes(r.lesson_key)));
+  }
+  deleteNarrationRow(key: string, hash: string) {
+    this.narrationRowsList = this.narrationRowsList.filter(
+      (r) => !(r.lesson_key === key && r.narration_hash === hash),
+    );
+    return Promise.resolve();
+  }
+  narrationUrl(path: string) {
+    return Promise.resolve(this.kept.has(path) ? `https://storage.example.com/sign/${path}` : null);
+  }
+  narrationKeptAny(key: string) {
+    return Promise.resolve([...this.kept].some((p) => p.startsWith(`${key}/`)));
+  }
+  narrationUploadUrl(path: string) {
+    return Promise.resolve(`https://storage.example.com/upload/${path}`);
   }
   setPublished(lessonId: string, published: boolean) {
     const lesson = this.lessons.get(lessonId)!;

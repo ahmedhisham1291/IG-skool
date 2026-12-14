@@ -19,6 +19,8 @@ import {
 } from '@ig-skool/shared';
 import { hashOf, sha256 } from './hash.mjs';
 import { narrate } from './narration.mjs';
+import { prepareProvided } from './provided.mjs';
+import { obtainRecording, recordingsFor } from './recordings.mjs';
 import { captionsFor, readScenes } from './video.mjs';
 
 const STATE_CHUNK = 200;
@@ -158,6 +160,14 @@ export async function run(lessons, deps, options) {
   // 4. Video
   const wanted = new Map();
   const narrationKey = deps.narrator ? deps.narration : 'none';
+  // Without a narrator (the default), narration comes from provided recordings.
+  const recordings =
+    videoOn && !deps.narrator && deps.provided !== false
+      ? await recordingsFor(
+          ok().filter((l) => l.hasVideo),
+          project,
+        )
+      : null;
   for (const l of ok()) {
     if (!l.hasVideo) continue;
     if (!videoOn) {
@@ -171,7 +181,17 @@ export async function run(lessons, deps, options) {
       continue;
     }
     try {
-      const hash = await videoHashOf(l, deps.rendererHash, narrationKey);
+      const entry = recordings?.get(l.key);
+      const voiced = Boolean(entry?.item?.cached_url || entry?.item?.handover);
+      if (entry?.item?.handover_out_of_date) note(l, 'narration=out_of_date(record_again)');
+      const key = voiced ? { kind: 'provided', hash: entry.hash } : narrationKey;
+      const hash = await videoHashOf(l, deps.rendererHash, key);
+      if (recordings && !voiced && entry?.item?.kept_any && current?.status === 'ready') {
+        // A voiced video whose text changed: kept until its new recording arrives.
+        wanted.set(l.key, { manual: true });
+        note(l, 'video=kept(narration_missing)');
+        continue;
+      }
       wanted.set(l.key, { hash });
       if (state.get(l.key)?.video_hash === hash && current?.source === 'pipeline') {
         note(l, 'video=unchanged');
@@ -181,7 +201,7 @@ export async function run(lessons, deps, options) {
         note(l, 'video=would_render');
         continue;
       }
-      await produceAndUpload(l, hash, deps, note, options);
+      await produceAndUpload(l, hash, deps, note, options, voiced ? entry : null);
     } catch (e) {
       fail(l, 'video', e);
     }
@@ -259,7 +279,7 @@ export async function run(lessons, deps, options) {
   return [...report.values()];
 }
 
-async function produceAndUpload(l, hash, deps, note, options) {
+async function produceAndUpload(l, hash, deps, note, options, entry) {
   const { project, paths } = deps;
   const work = path.join(paths.work, l.folder);
   await mkdir(work, { recursive: true });
@@ -278,6 +298,16 @@ async function produceAndUpload(l, hash, deps, note, options) {
     narration.timingsFile = path.join(work, 'timings.json');
     await writeFile(narration.timingsFile, JSON.stringify({ scenes: narration.timings }));
     note(l, `voice=chars_synthesised_${narration.characters}`);
+  } else if (entry) {
+    const recording = await obtainRecording(l, entry, deps, work);
+    narration = await prepareProvided({
+      scenes,
+      recording: recording.file,
+      voice: deps.narration,
+      audio: deps.audio,
+      workDir: work,
+    });
+    note(l, `voice=recording_${recording.from} rates=${JSON.stringify(narration.rates)}`);
   }
   const vtt = captionsFor(scenes, narration);
   const cached = path.join(paths.cache, 'renders', `${hash}.mp4`);
@@ -298,7 +328,7 @@ async function produceAndUpload(l, hash, deps, note, options) {
     vtt,
     scenes,
     narrated: Boolean(narration),
-    measureLoudness: deps.narratorKind === 'elevenlabs',
+    measureLoudness: deps.narratorKind === 'elevenlabs' || Boolean(entry),
     voice: deps.narration,
   });
   note(l, `quality=${JSON.stringify(verdict.numbers)}`);

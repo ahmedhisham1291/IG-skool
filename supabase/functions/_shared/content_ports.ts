@@ -15,6 +15,14 @@ export interface SourceRow {
   captions_hash: string | null;
 }
 
+/** A content_narration_sources row: a recording handed over for one lesson's narration text. */
+export interface NarrationRow {
+  lesson_key: string;
+  url: string;
+  narration_hash: string;
+  edits: unknown;
+}
+
 export type LessonStatus = 'draft' | 'published';
 
 export interface ContentStore {
@@ -29,6 +37,8 @@ export interface ContentStore {
   ensureSubject(year: number, slug: string, title: string): Promise<string | null>;
   /** The section of the subject with this title, made unpublished when missing. */
   ensureSection(subjectId: string, title: string, position: number): Promise<string>;
+  /** True when the section already has a lesson with this title (made in the panel or by SQL). */
+  sectionHasTitle(sectionId: string, title: string): Promise<boolean>;
   /** import_lesson_pack_with_refs: the panel's import. */
   importPack(
     sectionId: string,
@@ -56,6 +66,15 @@ export interface ContentStore {
   removePictures(lessonId: string, names: string[]): Promise<void>;
   /** Writes a caption file to the captions bucket; false when refused. */
   storeCaptions(path: string, vtt: string): Promise<boolean>;
+  narrationRows(keys: string[]): Promise<NarrationRow[]>;
+  /** Removes the handed-over row of this lesson and text, once its audio is kept. */
+  deleteNarrationRow(key: string, narrationHash: string): Promise<void>;
+  /** A signed download address of a kept recording, or null when there is none. */
+  narrationUrl(path: string, expiresInS: number): Promise<string | null>;
+  /** True when any recording of this lesson is kept (its video then has a voice). */
+  narrationKeptAny(key: string): Promise<boolean>;
+  /** A signed upload address for a recording to keep (Storage: valid 2 hours). */
+  narrationUploadUrl(path: string): Promise<string>;
   /** Publishes the lesson with its quiz, exam, section and subject, or takes the lesson back to draft. */
   setPublished(lessonId: string, published: boolean): Promise<void>;
 }

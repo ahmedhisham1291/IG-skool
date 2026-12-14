@@ -3,6 +3,10 @@
 // key or upload URL is ever printed.
 import { readFile } from 'node:fs/promises';
 import { contentPublishResponse } from '@ig-skool/shared';
+import { checkedUrl } from './provided.mjs';
+
+/** Mux direct uploads are served from mux.com hosts. */
+export const MUX_UPLOAD_HOST = /^https:\/\/([a-z0-9-]+\.)*mux\.com\//;
 
 export class ProjectError extends Error {
   constructor(code, message) {
@@ -14,6 +18,8 @@ export class ProjectError extends Error {
 export class FunctionProject {
   constructor({ url, key, fetchFn = fetch }) {
     this.endpoint = `${url.replace(/\/+$/, '')}/functions/v1/content-publish`;
+    /** The project's own host: kept recordings are read from and written to it only. */
+    this.storageHost = new URL(url).host;
     this.key = key;
     this.fetch = fetchFn;
   }
@@ -38,10 +44,11 @@ export class FunctionProject {
     return contentPublishResponse.parse(json.data);
   }
 
-  /** PUTs the file to a Mux direct upload URL. */
+  /** PUTs the file to the Mux direct upload URL the function issued for this run. */
   async upload(uploadUrl, file) {
-    const res = await this.fetch(uploadUrl, {
+    const res = await this.fetch(checkedUrl(uploadUrl, MUX_UPLOAD_HOST, 'video.upload'), {
       method: 'PUT',
+      redirect: 'error',
       headers: { 'content-type': 'video/mp4' },
       body: await readFile(file),
     });
@@ -56,6 +63,10 @@ export class MockProject {
     this.rows = new Map();
     this.calls = [];
     this.uploads = [];
+    /** Recordings kept, by `<key>/<hash>`, and handed over, by key: { hash, url }. */
+    this.kept = new Set();
+    this.handovers = new Map();
+    this.storageHost = 'kept.example.com';
     this.n = 0;
   }
 
@@ -114,6 +125,31 @@ export class MockProject {
         Object.assign(r, { captions_hash: body.captions_hash, video: { ...r.video, tracks: 1 } });
         return { kind: 'captions', lesson_id: r.lesson_id, track_id: 'track1' };
       }
+      case 'narration':
+        return {
+          kind: 'narration',
+          items: body.items.map((i) => ({
+            ...i,
+            cached_url: this.kept.has(`${i.source_key}/${i.narration_hash}`)
+              ? 'https://kept.example.com/a.mp3'
+              : null,
+            handover:
+              this.handovers.get(i.source_key)?.hash === i.narration_hash
+                ? { url: this.handovers.get(i.source_key).url, edits: [] }
+                : null,
+            kept_any: [...this.kept].some((k) => k.startsWith(`${i.source_key}/`)),
+            handover_out_of_date: Boolean(
+              this.handovers.get(i.source_key) &&
+              this.handovers.get(i.source_key).hash !== i.narration_hash,
+            ),
+          })),
+        };
+      case 'narration_upload':
+        return { kind: 'narration_upload', upload_url: 'https://kept.example.com/upload' };
+      case 'narration_cached':
+        this.kept.add(`${body.source_key}/${body.narration_hash}`);
+        this.handovers.delete(body.source_key);
+        return { kind: 'narration_cached', source_key: body.source_key };
       default: {
         const r = need();
         r.lesson_status = body.kind === 'publish' ? 'published' : 'draft';

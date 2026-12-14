@@ -11,7 +11,7 @@
 // is off by default: the narration then comes from provided recordings or the video has no voice).
 // --dry-run needs none of them: a project in memory, a silent narrator, a real render.
 // --plan reads the project's state and says what a run would do, changing nothing.
-import { mkdir } from 'node:fs/promises';
+import { mkdir, mkdtemp } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -72,8 +72,10 @@ for (const [script, ...args] of config.checks) {
 
 const cache = path.join(root, '.cache', 'content-publish');
 // Scratch files of this run: in the workspace, beside (not inside) the cached folder.
-const work = path.join(root, '.cache', 'content-publish-work');
-await mkdir(work, { recursive: true });
+const workRoot = path.join(root, '.cache', 'content-publish-work');
+await mkdir(workRoot, { recursive: true, mode: 0o700 });
+// A private folder of this run, named by mkdtemp: no path part comes from a download or a table.
+const work = await mkdtemp(path.join(workRoot, 'run-'));
 
 let project;
 let narrator = null;

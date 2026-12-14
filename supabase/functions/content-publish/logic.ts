@@ -6,6 +6,7 @@
 // - video: a Mux direct upload for the lesson (the editor's rule, _shared/video_uploads.ts).
 // - video_done: records the uploaded render's hash once the upload is the lesson's video.
 // - captions: the render's captions into the captions bucket and onto the ready video.
+// - narration, narration_upload, narration_cached: see narration.ts.
 // - publish / unpublish: the lesson (with its quiz, exam, section and subject) goes live or back
 //   to draft. The workflow publishes only when every step succeeded.
 import { AppError, CONTENT_PUBLISH_MAX_BODY_BYTES, captionsPath } from '@ig-skool/shared';
@@ -15,6 +16,7 @@ import type { PipelineSpec } from '../_shared/pipeline.ts';
 import { addCaptions, startUpload, type UploadCtx } from '../_shared/video_uploads.ts';
 import type { PublishDeps } from './deps.ts';
 import { importLesson } from './import.ts';
+import { narration, narrationCached, narrationUpload } from './narration.ts';
 import { input, type output } from './schema.ts';
 
 type Input = z.infer<typeof input>;
@@ -162,6 +164,12 @@ export const spec: PipelineSpec<typeof input, Output, PublishDeps> = {
         return videoDone(deps, body);
       case 'captions':
         return captions(deps, body);
+      case 'narration':
+        return narration(deps, body);
+      case 'narration_upload':
+        return narrationUpload(deps, body);
+      case 'narration_cached':
+        return narrationCached(deps, body);
       case 'publish':
       case 'unpublish':
         return setPublished(deps, body);

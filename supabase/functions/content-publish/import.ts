@@ -89,6 +89,13 @@ async function firstImport(
   pictures: PackPicture[],
 ): Promise<string> {
   const place = await placement(deps, body);
+  // A lesson of the same title that no folder owns was made by hand: it is never adopted or
+  // changed, and no second copy is made beside it (docs/CONTENT_PIPELINE.md, duplicates).
+  if (await deps.content.sectionHasTitle(place.sectionId, pack.lesson.title))
+    throw new AppError(
+      'conflict',
+      'The section already has a lesson with this title that the pipeline did not make.',
+    );
   const { lessonId, refs } = await deps.content.importPack(
     place.sectionId,
     pack as unknown as Json,
