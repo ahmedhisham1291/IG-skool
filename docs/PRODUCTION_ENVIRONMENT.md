@@ -218,6 +218,9 @@ Everything the test project relaxes is strict in production:
 
 ## Run it again
 
-Run "Production environment" after new work lands on `main` (new migrations or functions), or after
-you add a key. It keeps the generated secrets, the admin and every setting an admin changed in the
+The production server is updated **only** by running "Production environment" by hand: nothing
+deploys to it automatically (the test project follows `main` through "Deploy test server"). Run it
+after new work lands on `main` (new migrations or functions), or after you add a key. When server
+code changed (`supabase/`, `packages/shared/`), run it **before** a production "App update" or
+"App build": the server goes first, then the app (docs/APP_UPDATES.md, "Release order"). It keeps the generated secrets, the admin and every setting an admin changed in the
 panel (`free_period`, feature switches). Run "Publish lessons to production" when lessons changed.

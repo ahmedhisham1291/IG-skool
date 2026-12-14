@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Checks of scripts/test-env/deploy.sh in its dry run (no account, no network): it applies the
+# migrations before it deploys every function, and changes nothing else on the project. Run by CI.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+out=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 DEPLOY_COMMIT=dry-run-commit bash scripts/test-env/deploy.sh 2>&1)
+failures=0
+check() { # name: the command after it must succeed
+  local name=$1
+  shift
+  if "$@"; then echo "ok - $name"; else echo "not ok - $name"; failures=$((failures + 1)); fi
+}
+line_of() { grep -nE -- "$1" <<<"$out" | head -n 1 | cut -d: -f1; }
+
+push=$(line_of 'dry-run: supabase db push')
+deploy=$(line_of 'supabase functions deploy')
+count=$(node --input-type=module -e "import { functionNames } from './tooling/functions-deploy/vendor.mjs'; console.log(functionNames().length)")
+check 'applies the migrations' test -n "$push"
+check 'deploys the functions after the migrations' test -n "$deploy" -a "${push:-0}" -lt "${deploy:-0}"
+check 'deploys every function (none named)' grep -qE -- "deploy answer-question .*weekly-report --remote" <<<"$out"
+check 'reports the commit and the count' grep -qF -- "commit dry-run-commit, $count functions deployed" <<<"$out"
+# Deploy-only: no secrets, no Vault, no auth settings, no seed, no admin.
+check 'sets no secret and no auth setting' bash -c '! grep -qE -- "(POST|PATCH|PUT|DELETE) [^ ]*/(secrets|config/auth)" <<<"$1"' _ "$out"
+check 'writes no table, no Vault, no user' bash -c '! grep -qiE -- "vault|insert into|/auth/v1|/invite" <<<"$1"' _ "$out"
+check 'checks the production mark' grep -qE -- 'POST [^ ]*/database/query' <<<"$out"
+[ "$failures" = 0 ] || { echo "$failures check(s) failed"; exit 1; }
