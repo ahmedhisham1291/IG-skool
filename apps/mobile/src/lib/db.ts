@@ -2,7 +2,8 @@
 // with a shared zod schema, so a shape the app does not expect fails in one place.
 
 import { AppError } from '@ig-skool/shared';
-import type { z } from 'zod';
+import { z } from 'zod';
+import { logger } from './logger';
 import { supabase, type AppSupabaseClient } from './supabase';
 
 export function db(): AppSupabaseClient {
@@ -43,6 +44,27 @@ export function parseResult<S extends z.ZodType>(
   const parsed = schema.safeParse(result.data);
   if (!parsed.success) throw new AppError('internal', `unexpected ${where} answer`);
   return parsed.data;
+}
+
+/** A read that did not bring everything it should: logged, and failed as `internal`. */
+export function incompleteRead(where: string, reason = 'incomplete_read'): never {
+  logger.error('A list read came back incomplete', { where, reason });
+  throw new AppError('internal', `${where}: incomplete read`);
+}
+
+/**
+ * Every row of a list read in one request with `count: 'exact'`. The Data API answers at most
+ * max_rows rows and cuts the rest with status 200 and no error (docs/adr/0056): when fewer rows
+ * arrived than the server counted, the read fails instead of handing a screen a list with holes.
+ */
+export function parseWholeList<S extends z.ZodType>(
+  schema: S,
+  result: { data: unknown; error: DbError | null; count: number | null },
+  where: string,
+): z.infer<S>[] {
+  const rows: z.infer<S>[] = parseResult(z.array(schema), result, where);
+  if (result.count !== rows.length) incompleteRead(where);
+  return rows;
 }
 
 /** A parser for callFunction: the answer checked with `schema`. */

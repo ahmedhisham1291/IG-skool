@@ -1,8 +1,8 @@
 // The teacher's reads: their classes, one class by kid and by lesson, and one kid's name. RLS
 // and the progress functions (adr/0008) return only classes the teacher teaches and their kids.
-import { PROGRESS_RPC, kidSummaryRow, lessonProgressRow } from '@ig-skool/shared';
+import { PROGRESS_RPC, classKidLessonsRow, isCompleteGrid, kidSummaryRow } from '@ig-skool/shared';
 import { z } from 'zod';
-import { db, parseResult } from '@/lib/db';
+import { db, incompleteRead, parseResult, parseWholeList } from '@/lib/db';
 import {
   buildClassDetail,
   buildClassList,
@@ -39,7 +39,11 @@ export async function fetchClassList(teacherId: string, now = new Date()): Promi
   );
 }
 
-/** One class; null when the teacher may not see it. */
+/**
+ * One class; null when the teacher may not see it. The lessons come one row per kid, so any real
+ * class is one counted request, and the grid is checked whole before it is drawn: a cut answer
+ * fails (the screen's error and retry) instead of showing kids as not started (docs/adr/0079).
+ */
 export async function fetchClassDetail(
   classId: string,
   now = new Date(),
@@ -51,16 +55,16 @@ export async function fetchClassDetail(
     'class',
   );
   if (!cls) return null;
-  const [kids, lessons] = await Promise.all([
+  const [kids, byKid] = await Promise.all([
     client.rpc(PROGRESS_RPC.kidsSummary, { p_class: classId }),
-    client.rpc(PROGRESS_RPC.classLessons, { p_class: classId }),
+    client.rpc(PROGRESS_RPC.classLessonsByKid, { p_class: classId }, { count: 'exact' }),
   ]);
-  return buildClassDetail(
-    cls,
-    parseResult(z.array(kidSummaryRow), kids, 'class kids'),
-    parseResult(z.array(lessonProgressRow), lessons, 'class lessons'),
-    now,
+  const summary = parseResult(z.array(kidSummaryRow), kids, 'class kids');
+  const lessons = parseWholeList(classKidLessonsRow, byKid, 'class lessons').flatMap(
+    (kid) => kid.lessons,
   );
+  if (!isCompleteGrid(summary, lessons)) incompleteRead('class lessons', 'incomplete_grid');
+  return buildClassDetail(cls, summary, lessons, now);
 }
 
 const kidProfile = z.object({

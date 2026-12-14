@@ -60,26 +60,6 @@ export function average(values: ReadonlyArray<number | null>): number | null {
   return Math.round((present.reduce((a, b) => a + b, 0) / present.length) * 10) / 10;
 }
 
-/**
- * Whether the lesson rows hold exactly one cell for every kid and live lesson, so the grid never
- * draws "Not started" for a cell that did not arrive. Every kid that has rows has one for each
- * lesson, no pair comes twice, and every kid the summary counts lessons for has rows. A kid
- * with no lesson of the subject in their school year has neither.
- */
-export function isCompleteGrid(
-  summary: ClassProgress['summary'],
-  rows: readonly LessonProgressRow[],
-): boolean {
-  const kids = new Set(rows.map((row) => row.kid_id));
-  const lessons = new Set(rows.map((row) => row.lesson_id));
-  const pairs = new Set(rows.map((row) => `${row.kid_id}/${row.lesson_id}`));
-  return (
-    pairs.size === rows.length &&
-    pairs.size === kids.size * lessons.size &&
-    summary.every((kid) => kid.lessons_total === 0 || kids.has(kid.kid_id))
-  );
-}
-
 function lessonsInOrder(rows: readonly LessonProgressRow[]): GridLesson[] {
   const seen = new Map<string, LessonProgressRow>();
   for (const row of rows) if (!seen.has(row.lesson_id)) seen.set(row.lesson_id, row);
