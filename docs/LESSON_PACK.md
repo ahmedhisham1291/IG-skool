@@ -200,6 +200,39 @@ questions, keys, solutions, video scripts, narration, captions, diagrams and lab
 W44 compared the Year 8 Unit 1 lessons with a published textbook and rewrote the few places that
 reused its numbers; follow this rule so that no later lesson needs the same review.
 
+## Several courses in one year
+
+A year folder holds one course: the year's main subject. When a year holds more (Year 9: its own
+course and a bridging course to Year 10), put `courses.json` in the year folder and list each
+**extra** course with its unit folders. Units not listed stay in the main course. Folders do not
+move: a lesson is still `content/year-<n>/<unit>/<lesson>/` (docs/adr/0066).
+
+```json
+{
+  "format": "ig-skool/year-courses",
+  "version": 1,
+  "courses": [
+    {
+      "slug": "bridging-to-year-10",
+      "title": "Bridging to Year 10",
+      "position": 4,
+      "units": ["20-bridging-number", "21-bridging-algebra"]
+    }
+  ]
+}
+```
+
+| Field      | Rules                                                                                     |
+| ---------- | ----------------------------------------------------------------------------------------- |
+| `slug`     | Lower case words and digits joined by `-`, at most 60; not the main course's slug.       |
+| `title`    | 1 to 120 characters; the heading kids see above the course's units.                      |
+| `position` | Optional, 0 to 10 000: the subject's place in lists. Left out: after every other subject. |
+| `units`    | 1 to 50 unit folders of this year; each in one course only and present in the folder.     |
+
+At most 5 extra courses a year. Give the lessons of an extra course folder names of their own
+(`b1-1-...`): a lesson folder name is unique within a year. The schema is `yearCoursesSchema` in
+`packages/shared/src/lesson-pack/courses.ts`.
+
 ## Complete example
 
 ```json

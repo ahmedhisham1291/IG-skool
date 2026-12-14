@@ -28,7 +28,8 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the pub
    with its questions, quiz and exam, and its pictures). The subject is the year's
    ("Mathematics", slug `mathematics-year-8` for Year 8), the section is the unit folder
    (`01-integers` becomes "Integers", position 1), the lesson's place follows the folder order, and
-   `lab_slug` is `y<year>-<lesson folder>` when the folder has `lab.html`. A changed pack updates
+   `lab_slug` is `y<year>-<lesson folder>` when the folder has `lab.html`. A unit listed in the
+   year's `courses.json` goes into that extra course instead (see "Several courses in one year"). A changed pack updates
    the **same** lesson (see "Kids' attempts" below).
 5. **Narration.** By default the voice comes from the lesson's handed-over recording (see
    "Narration" below; the run logs `voice=recording_...`). Only when the `voice_api` input is
@@ -64,6 +65,27 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the pub
 
 The run summary (Actions, the run, Summary) has one line per lesson and says whether a voice was
 used. A failed lesson does not stop the others; the run then ends red.
+
+## Several courses in one year
+
+A year folder is one course (the year's main subject in `tooling/content-publish/config.json`)
+unless it has `content/year-<n>/courses.json`, which names **extra** courses and the unit folders
+that belong to each (docs/adr/0066). Year 9, for example: its own units go into "Mathematics"
+(`mathematics-year-9`) as usual, and the bridging units are listed under a second course:
+
+```
+content/year-9/
+  courses.json                      extra courses and their unit folders
+  01-number/1-1-.../pack.json       main course (not listed)
+  20-bridging-number/b1-1-.../      listed under "bridging-to-year-10"
+```
+
+The format is in docs/LESSON_PACK.md, "Several courses in one year". The keys stay
+`year-<n>/<unit>/<lesson>`, so adding the file never moves, re-creates or re-imports a lesson
+already published. Each run (and a dry run) logs one line per course, for example
+`publish.course year=9 subject=bridging-to-year-10 title="Bridging to Year 10" extra lessons=3`.
+A wrong file (a unit that is not there, a unit in two courses, the main course's slug) stops the
+run before anything is sent. Once published, a unit stays in its course.
 
 ## Narration
 

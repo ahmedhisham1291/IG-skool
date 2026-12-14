@@ -44,4 +44,21 @@ describe('content-publish requests', () => {
       expect(contentPublishRequest.safeParse(body).success).toBe(false);
     }
   });
+
+  it('takes a subject position only as a whole number (an extra course of a year)', () => {
+    const body = {
+      kind: 'import',
+      source_key: 'year-9/20-bridging-algebra/b1-1-expressions',
+      school_year: 9,
+      subject: { slug: 'bridging-to-year-10', title: 'Bridging to Year 10', position: 2 },
+      section: { title: 'Bridging algebra', position: 20 },
+      position: 0,
+      pack_hash: HASH,
+      pack_text: '{}',
+      pictures: [],
+    };
+    expect(contentPublishRequest.safeParse(body).success).toBe(true);
+    const bad = { ...body, subject: { ...body.subject, position: -1 } };
+    expect(contentPublishRequest.safeParse(bad).success).toBe(false);
+  });
 });

@@ -46,3 +46,12 @@ export { answerChecksSchema, checkPackKeys, keyedNumberText } from './key-check.
 export type { AnswerChecks } from './key-check.ts';
 export { matchPackPictures, PACK_FILES_MAX } from './pack-files.ts';
 export type { PackPicture, PictureMatch, PictureProblem, SuppliedFile } from './pack-files.ts';
+export {
+  parseYearCourses,
+  YEAR_COURSES_FILE,
+  YEAR_COURSES_FORMAT,
+  YEAR_COURSES_MAX,
+  yearCourseSchema,
+  yearCoursesSchema,
+} from './courses.ts';
+export type { YearCourse, YearCourses, YearCoursesParse } from './courses.ts';

@@ -72,6 +72,7 @@ async function placement(deps: PublishDeps, body: ImportInput) {
     body.school_year,
     body.subject.slug,
     body.subject.title,
+    body.subject.position,
   );
   if (!subjectId) throw new AppError('conflict', 'The subject slug belongs to another year.');
   const sectionId = await deps.content.ensureSection(

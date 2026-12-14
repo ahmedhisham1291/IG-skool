@@ -20,6 +20,7 @@ import {
   packPictureLinks,
 } from '@ig-skool/shared';
 import { hashOf, sha256 } from './hash.mjs';
+import { courseLines, subjectOf } from './lessons.mjs';
 import { withLines } from './line-split.mjs';
 import { narrate } from './narration.mjs';
 import { prepareProvided } from './provided.mjs';
@@ -55,9 +56,7 @@ export async function readLesson(lesson, config) {
     const bytes = await readFile(path.join(lesson.dir, 'diagrams', file));
     pictures.push({ file, data_base64: bytes.toString('base64'), sha: sha256(bytes) });
   }
-  const subject = config.subjects[String(lesson.year)];
-  if (!subject)
-    throw new Error(`no_subject_for_year_${lesson.year} (tooling/content-publish/config.json)`);
+  const subject = subjectOf(lesson, config);
   const request = {
     kind: 'import',
     source_key: lesson.key,
@@ -141,6 +140,8 @@ export async function run(lessons, deps, options) {
   log(
     `publish.start lessons=${lessons.length} video=${videoOn ? 'on' : state.videoEnabled ? 'off_by_option' : 'off_mux_not_set_up'} voice=${voiceLabel(deps, videoOn)} mode=${options.plan ? 'plan' : 'run'}`,
   );
+
+  for (const line of courseLines(lessons, deps.config)) log(line);
 
   // 3. Import
   for (const l of ok()) {
