@@ -475,32 +475,6 @@
       ]
     },
     {
-      "ref": "always-bigger",
-      "type": "mcq",
-      "stem_md": "Is this statement always true, sometimes true or never true?\n\n*The product of two integers is bigger than both of the integers.*",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Always true"
-        },
-        {
-          "id": "b",
-          "text_md": "Sometimes true"
-        },
-        {
-          "id": "c",
-          "text_md": "Never true"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "It is sometimes true. $3 \\times 4 = 12$ is bigger than both, but $4 \\times (-3) = -12$ is smaller than both, and $1 \\times 5 = 5$ is not bigger than $5$.\n\nOne counterexample is enough to show it is not always true.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["integers", "multiplying and dividing", "level-3", "reasoning", "convincing"]
-    },
-    {
       "ref": "car-park-lift",
       "type": "numeric",
       "stem_md": "In a building in New Cairo, floors below the ground floor are numbered $-1, -2, -3, \\ldots$ (the ground floor is floor $0$). A lift starts at floor $6$. It goes down $3$ floors, stops, and does this $4$ times in total. Which floor does it end on?",
@@ -625,7 +599,7 @@
   },
   "exam": {
     "title": "Multiplying and dividing integers: exam",
-    "time_limit_s": 1200,
+    "time_limit_s": 1800,
     "max_attempts": 2,
     "questions": [
       {

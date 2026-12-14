@@ -230,32 +230,6 @@
       "tags": ["indices", "reasoning", "level-2", "negative numbers"]
     },
     {
-      "ref": "q17-negative-always",
-      "type": "mcq",
-      "stem_md": "Is this statement always true, sometimes true or never true?\n\n*A power of a negative number is negative.*",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Always true"
-        },
-        {
-          "id": "b",
-          "text_md": "Sometimes true"
-        },
-        {
-          "id": "c",
-          "text_md": "Never true"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "It depends on the index. $(-2)^3 = -8$ is negative, but $(-2)^2 = 4$ is positive. An odd index gives a negative answer and an even index gives a positive answer, so the statement is sometimes true.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["indices", "reasoning", "level-2", "negative numbers", "always sometimes never"]
-    },
-    {
       "ref": "q18-divide-then-evaluate",
       "type": "numeric",
       "stem_md": "Work out the value of $5^9 \\div 5^7$.",
@@ -536,9 +510,6 @@
         "ref": "q14-coefficients-mult"
       },
       {
-        "ref": "q17-negative-always"
-      },
-      {
         "ref": "q23-find-mistake-bases"
       },
       {
@@ -551,7 +522,7 @@
   },
   "exam": {
     "title": "Indices: exam",
-    "time_limit_s": 1200,
+    "time_limit_s": 1800,
     "max_attempts": 2,
     "questions": [
       {

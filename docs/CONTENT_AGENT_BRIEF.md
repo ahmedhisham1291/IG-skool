@@ -11,6 +11,20 @@ script can see it. "CI" means the pull request's checks.
 IG Skool is a maths app for kids aged about 11 to 18 in Egyptian IG schools, Year 7 to Year 12.
 Everything is in English. A lesson has notes, one video, one lab, one quiz and one exam.
 
+## Rules that come first
+
+Never break these. The full rules are in the sections named.
+
+- **No exam-board names.** Never the words Cambridge, IGCSE or Checkpoint, course numbers,
+  objective codes or stage names anywhere a user sees, narration and file names shown to users
+  included. "IG" alone is allowed. Never claim the content is official or approved (section 6).
+- **Content enters only by a pull request under `content/`.** Never through the database or the
+  web panel (section 1).
+- **Everything original.** Nothing copied or closely paraphrased from a textbook, past paper or
+  other course (section 6).
+- **No spending or weakening.** No ElevenLabs credits beyond the lesson's own recording, no
+  accounts or paid resources, no weakened or skipped check (sections 10 and 12).
+
 ## 1. How content gets into the app
 
 1. Add or change files under `content/` on a branch. Open a pull request. Get CI green.
@@ -77,9 +91,11 @@ lab registries `packages/shared/src/labs/slugs.generated.ts`,
   `subjects`: slug `mathematics` for Year 7, `mathematics-year-<n>` for Years 8 to 12).
 - **New section**: add a unit folder, such as `content/year-8/02-fractions/`.
 - **New year's course**: add `content/year-<n>/`. The subject is made on the first publish.
-- **New subject in a year** (for example a bridging course in Year 9 next to the Year 9 course):
-  not possible with folders today; the publish tool maps one subject to each year. Ask the owner
-  (see "Open questions").
+- **Year 9 holds two courses** (the owner's decision): its own Year 9 course and a bridging course
+  to Year 10. Today the publish tool makes one subject per year, so write only the Year 9 course
+  under `content/year-9/` for now. Content for a second subject in a year waits until W66 adds
+  more than one subject per year.
+  <!-- PLACEHOLDER until W66 merges --> layout: see docs/CONTENT_PIPELINE.md, more than one subject per year.
 
 README: one paragraph saying what the lesson holds (number of questions, quiz and exam sizes,
 time limit, diagrams, lab steps, video length), then "Sources and licences": fonts Jost and Inter
@@ -119,7 +135,7 @@ A question:
 | `tags` | text list | up to 12, each 1 to 40: lower-case letters, digits, spaces, hyphens |
 
 - A question is in the quiz or the exam, never both: the quiz shows solutions. A question in
-  neither stays in the bank only (the four lessons have 6 to 8 such questions). Enforced: schema
+  neither is a spare question (section "End-of-unit tests"; the four lessons have 6, 5, 7 and 6). Enforced: schema
   and database.
 - `marks` on a quiz or exam item overrides the question's own `marks` there.
 - Titles: `"<Lesson title>: practice"` and `"<Lesson title>: exam"` (the four lessons).
@@ -176,17 +192,20 @@ Key rules:
 | | Quiz | Exam |
 | --- | --- | --- |
 | Purpose | practice | the lesson's grade (best exam percentage) |
-| Tries | unlimited | `max_attempts`, default 2 |
-| Time | none | `time_limit_s`, default 1 200 (20 minutes) |
+| Tries | unlimited | `max_attempts`: `2` |
+| Time | none | `time_limit_s`: `1800` (30 minutes) |
 | Feedback | right or wrong and the worked solution after each answer | score and which answers were wrong; solutions only after the last attempt or a full-marks attempt |
-| Questions in the four lessons | 12 or 13 (15 to 21 marks) | 11 or 12 (20 to 28 marks) |
+| Questions | at least 10 (the four lessons: 12 or 13, 15 to 19 marks) | at least 10 (the four lessons: 11 or 12, 20 to 28 marks) |
 | Level mix in the four lessons | mostly `level-1`, some `level-2`, at most 3 `level-3` | about a third each of `level-1`, `level-2`, `level-3` (lesson 1.1: no `level-1`) |
 
-- Set `time_limit_s` and `max_attempts` in every exam. Left out, the admin's default applies on the
-  first import, and a later change of the default is not applied to it. Lessons 1.2 to 1.4 use
-  `1200` and `2`; lesson 1.1 uses `1800` (the owner's choice).
+- Every lesson exam is 30 minutes with 2 attempts (the owner's decision). Write
+  `"time_limit_s": 1800` and `"max_attempts": 2` in every exam; never rely on the default. Left
+  out, the admin's default applies on the first import only (the product default is 30 minutes
+  and 2 attempts since W66a, but an admin can change it). All four lessons set `1800` and `2`.
 - A lesson is complete when 90% of its video is watched and its exam is submitted once.
-- A pack has about 30 questions (the four lessons: 30 or 31). No schema rule sets these counts.
+- A quiz has at least 10 questions and an exam at least 10. More are welcome when the questions are
+  good and needed; there is no upper limit beyond the schema's 100. By eye: no script checks the 10.
+  The four lessons have 29 or 30 questions in their packs.
 
 ### Tags
 
@@ -206,9 +225,10 @@ Key rules:
 | Plausible distractors: each one a real mistake (sign error, added instead of multiplied, half an answer) | by eye |
 | No give-away: the stem or options must not reveal the answer (a lone option in the right form, an option that repeats the stem's working, a hint word in the stem). 17 such questions were found in the first lessons and rewritten | by eye |
 | A worked solution for every question: the method, each step, the answer, and why the common wrong answer is wrong | by eye |
-| Exams test only what the lesson teaches. No trick questions that turn on special cases the lesson does not cover. The owner removed an "always, sometimes or never true" question about $a^m \times a^n = a^{mn}$ from an exam. Such questions go in the quiz, if anywhere | by eye |
+| Exams test only what the lesson teaches. No trick questions that turn on special cases the lesson does not cover. | by eye |
+| Never use the "always true, sometimes true or never true" question form: not in a quiz, an exam or the bank (the owner's decision; the last three were removed from lessons 1.2, 1.3 and 1.4). Testing a claim another way is fine ("Amira says... Which statement is correct?") | by eye |
 | Marks follow the steps: 1 for one step or a choice, 2 for two steps, 3 for a longer method (the four lessons use 1, 2 and 3) | by eye |
-| `calculator: false` unless the question needs one (all 122 questions of the four lessons are `false`) | by eye |
+| `calculator: false` unless the question needs one (all 119 questions of the four lessons are `false`) | by eye |
 
 `answer-checks.json`:
 
@@ -369,7 +389,7 @@ caption band.
 | 7 | No large mid-tone areas: no fill in grey levels 80 to 176 of 255 (mid greys, `sky` or `brass` as a fill) over more than 8% of a frame. Fills are light (paper, surface, soft tints) or ink | `check-layout.mjs --mid-tone` (a warning in CI, not a failure; treat it as a failure) |
 | 8 | Long, clear breaks between scenes in the recording (section 10) | publish run `narration.scene_breaks_unclear` |
 | 9 | No banned names (section 6) in the script, scenes or narration | brand guard |
-| 10 | Keep the corners free of small essential content (below) | by eye on the stills (confirm after W62) |
+| 10 | Keep the corners free of small essential content (below) | by eye on the stills |
 | 11 | Captions at most 20 characters a second and in order (the renderer writes them; keep sentences short) | content check on `captions.vtt` |
 
 **Corners (rule 10).** The app draws the viewer's username as small, faint grey text that moves
@@ -382,9 +402,12 @@ and fine print out of these zones of the 1920 × 1080 frame:
 | Top corners | `x < 560` or `x > 1360`, and `y < 180` | `x < 520` or `x > 1400`, and `y < 200` |
 | Bottom corners | `x < 560` or `x > 1360`, and `y` from 700 to the caption band (972) | `x < 520` or `x > 1400`, and `y > 780` |
 
-Large shapes and decoration may pass through. Derivation, from W62 (branch
-`w62-watermark-subtle`, docs/adr/0065; not merged when this was written, so confirm after it
-merges): Inter 11 pt on a 14 pt line, growing up to 1.3 times with the phone's text size; 12 pt in
+Large ink or light shapes and decoration may pass through. Large filled `sky` or `brass` areas
+may not: the grey name (`#808080` at 70%) nearly disappears over them (contrast about 1.2:1 over
+sky and 1.4:1 over brass).
+
+Derivation, from the merged W62 code (docs/adr/0065; `packages/shared/src/watermark.ts`,
+`apps/mobile/src/features/learn/model/watermark.ts`): the name moves every 10 s; Inter 11 pt on a 14 pt line, growing up to 1.3 times with the phone's text size; 12 pt in
 from the picture's edge; the bottom corners a further `max(10% of the picture height, 44 pt)` up,
 clear of the caption band and the controls bar. On a phone held upright the picture is about 390 pt
 wide, so 1 pt is about 4.9 video px: the top name ends about 150 px down, the bottom name sits
@@ -439,6 +462,7 @@ well. A render takes about half a minute per minute of video on 2 cores.
 | Model | `eleven_v4` |
 | How it is recorded | through the ElevenLabs connector (MCP), one take for the whole lesson, by whoever the owner names. Never through the API: API synthesis in the pipeline stays off (the `voice_api` input of Publish lessons stays unticked) |
 | Cost | about 1 900 credits per lesson. Spend credits only on the lesson's own recording |
+| Credits | before a batch, check the account's remaining credits (the Starter plan allows about 30 000 a month, about 15 lessons). Report the credits each lesson used |
 | Text to record | `pnpm content:narration --v4 <lesson-dir>`: one paragraph per scene, a `[long pause]` line between scenes (`eleven_v4` takes no `<break>` tags). The last line gives the characters and the `narration_hash` (SHA-256 of that exact text). Record it exactly as printed |
 
 Breaks between scenes (enforced by the publish run, `narration.scene_breaks_unclear`): each must be
@@ -528,6 +552,20 @@ Never:
 - write content into the database or the web panel; start the production workflow;
 - edit `docs/STATUS.md`.
 
+## End-of-unit tests
+
+Decided by the owner: each unit gets an end-of-unit test, built from the lessons' spare questions.
+
+- Every lesson pack carries spare questions: in `questions`, but in neither the quiz nor the exam.
+  Keep them in the pack. Write about 6 per lesson, spread over `level-1`, `level-2` and `level-3`,
+  to the same standard as exam questions (sections 3 and 4). The four lessons have 6, 5, 7 and 6.
+- The end-of-unit test uses only spare questions, never a question already in a lesson's quiz or
+  exam.
+- The format and pipeline support are being built by W66, and the Year 8 Unit 1 test is written by
+  W66d. Do not create end-of-unit tests yourself until the format is published.
+
+<!-- PLACEHOLDER until W66 merges --> format: see docs/LESSON_PACK.md and docs/CONTENT_PIPELINE.md, end-of-unit tests.
+
 ## 13. Checklist per lesson
 
 ```
@@ -539,9 +577,11 @@ Layout
 
 Pack
 [ ] pack.json passes the schema; no lab_slug; calculator and tags on every question
-[ ] About 30 questions; quiz about 12 (mostly level 1); exam about 11 to 12 (levels 1 to 3)
+[ ] Quiz at least 10 questions (mostly level 1); exam at least 10 (levels 1 to 3)
 [ ] No question in both quiz and exam
-[ ] Exam sets time_limit_s and max_attempts
+[ ] Exam sets "time_limit_s": 1800 and "max_attempts": 2
+[ ] No "always, sometimes or never true" question anywhere
+[ ] About 6 spare questions (levels 1 to 3) for the end-of-unit test
 [ ] Every key solved by hand; answer-checks.json has likely right forms and mistakes
 [ ] Key check passes
 [ ] Worked solution on every question
@@ -585,26 +625,17 @@ Done
 
 ## Open questions for the owner
 
-1. **What does Year 9 hold?** The Year 9 course, a bridging course to Year 10, or both? Two
-   subjects in one year need a change to the publishing tool (it makes one subject per year).
-2. **Target counts.** How many units per year, lessons per unit, and questions per lesson, quiz and
-   exam? The four lessons have 30 to 31 questions, quizzes of 12 to 13 and exams of 11 to 12, but no
-   rule sets this.
-3. **Exam time.** Lesson 1.1's exam is 30 minutes (your choice); lessons 1.2 to 1.4 are 20 minutes.
-   Should every exam be 20 minutes, 30, or set by length?
-4. **Exam marks and levels.** Exam totals run from 20 to 28 marks, and lesson 1.1's exam has no
+1. **Counts.** The coordinator's reading of your answer, for you to confirm: at least 10 questions
+   each for the quiz and the exam of every lesson. How many units per year and lessons per unit is
+   still open.
+2. **Exam marks and levels.** Exam totals run from 20 to 28 marks, and lesson 1.1's exam has no
    level-1 question while the others have 3 or 4. Is there a target total or mix?
-5. **"Always, sometimes or never" questions.** You removed one from an exam. Lesson 1.4's quiz
-   still has one (`q17-negative-always`). Keep them in quizzes, or drop them?
-6. **Bank-only questions.** Each lesson has 6 to 8 questions in neither the quiz nor the exam.
-   Are they wanted (for teachers, for later tests), or should each pack hold only what is used?
-7. **Unit tests.** Exams can belong to a section as well as a lesson, but the pipeline makes only
-   lesson exams. Do you want end-of-unit tests?
-8. **Section titles** come from folder names, so they cannot hold capitals after the first letter
+3. **Section titles** come from folder names, so they cannot hold capitals after the first letter
    or punctuation ("Fractions, decimals and percentages" is not possible). Is that acceptable?
-9. **Labs** keep progress on the phone only and do not count towards completion. Should they?
-10. **Voice licence.** Which ElevenLabs plan covers commercial use of the recordings is still for you
-    to confirm.
-11. **Watermark corners.** The corner zones in section 9 come from the W62 branch (corner-only,
-    faint grey name), which was not merged when this brief was written; they need a check once it
-    is.
+4. **Labs** keep progress on the phone only and do not count towards completion. Should they?
+5. **Voice licence.** ElevenLabs' pricing page lists a commercial licence as part of the Starter
+   plan, and your account is on Starter (checked on 14 Dec 2026 through the connector). It stays
+   your responsibility to keep the account on a paid plan while recordings are made, and to check
+   the licence terms again if the plan changes.
+6. **Watermark corners.** The corner zones in section 9 use an estimated username width, and the
+   faint grey name has been seen only in browser screenshots. Please confirm the look on a phone.
