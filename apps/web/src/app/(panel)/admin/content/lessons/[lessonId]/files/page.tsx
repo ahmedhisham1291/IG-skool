@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 
 import {
   LessonFilesPanel,
+  addLessonFile,
+  addLessonLink,
   adminRemoveAttachment,
   getAdminAttachments,
   lessonFilters,
+  requestLessonUpload,
   type AdminAttachmentsState,
 } from '@/features/attachments';
 import { ContentNotFound, LessonHubScreen } from '@/features/content';
@@ -14,7 +17,7 @@ import { lessonHub } from '../_hub';
 
 export const metadata: Metadata = { title: strings.content.hub.tabs.files };
 
-/** Admins only, like the attachments area: the same reads and the same removal. */
+/** Admins only, like the attachments area: the same reads and removal, and adding for everyone. */
 export default async function LessonFilesPage({
   params,
 }: PageProps<'/admin/content/lessons/[lessonId]/files'>) {
@@ -28,7 +31,16 @@ export default async function LessonFilesPage({
   );
   return (
     <LessonHubScreen lesson={hub.lesson} current="files" files={hub.files}>
-      <LessonFilesPanel lessonId={hub.lesson.id} state={state} remove={adminRemoveAttachment} />
+      <LessonFilesPanel
+        lesson={{ id: hub.lesson.id, title: hub.lesson.title }}
+        state={state}
+        remove={adminRemoveAttachment}
+        add={{
+          requestUpload: requestLessonUpload,
+          addFile: addLessonFile,
+          addLink: addLessonLink,
+        }}
+      />
     </LessonHubScreen>
   );
 }
