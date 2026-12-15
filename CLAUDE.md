@@ -72,7 +72,7 @@ The aim: a feature can be added, changed or removed without touching the others,
 - Attempts, answers, grades, completion and notifications are written only by Edge Functions with the service role.
 - Video plays online only through `playback-token`, which checks `can_access_lesson()` and returns a Mux token valid for 2 hours. No DRM at launch. No downloads and no offline cache of videos or questions.
 - The phone app blocks screenshots and screen recording on every screen, shows the kid's username floating over the video, and allows one signed-in device per kid.
-- `can_access_lesson()` returns true while `app_settings.free_period` is true. The tables for plans exist but stay unused.
+- `can_access_lesson()` returns true while `app_settings.free_period` is true. Payments (docs/adr/0083) are built in stages behind it: with it false, `content_open_for()` opens content to a kid with a current entitlement, a parent with at least one such kid, and teachers. Nothing is switched off until the owner decides.
 - Account deletion works inside the app: a parent can delete the family, with all kids and their data.
 - The names Cambridge and IGCSE and the syllabus codes never appear in anything a user or a store sees: app texts, store listing and review notes, legal pages, consent, emails and notifications, demo content and screenshots. Describe the app in neutral words ("Maths for Year 7 to Year 12") and never claim it is official or approved. "IG" is allowed ("IG Skool", "IG schools"; the owner approved the name). `tooling/brand-guard/check.mjs` checks this in CI (`pnpm lint`).
 - All user-facing text lives in one `strings.ts` per app. Times are stored in UTC and shown in the device time zone.
@@ -130,7 +130,9 @@ push_tokens(user_id, token, platform, updated_at)    notification_prefs(user_id 
 notification_events(id, kind, entity_id, created_at, claimed_at, tries, processed_at, last_error)    push_tickets(ticket_id pk, user_id, token, created_at)
 weekly_reports(parent_id, week_ending, sent_at, kids)    consent_texts(version pk, text, text_sha256, published_at)
 panel_sessions(session_id pk, user_id, seen_at)    storage_deletions(bucket, path, queued_at)
-plans, subscriptions, entitlements                    app_settings(key pk, value jsonb)
+plans(+ level 1-3, provider, store_product_id), subscriptions(+ status, provider, provider_ref, environment, auto_renew, grace_ends_at, pending_plan_id, last_event_at; one live per family), entitlements(+ kind trial|pro|grant)    app_settings(key pk, value jsonb)
+family_billing(parent_id pk, trials_used 0-3, updated_at)    trial_memory(hash pk, used, expires_at)
+billing_intents(id, parent_id, plan_id, provider, created_at, expires_at, used_at)    billing_events(provider, event_id, received_at, kind)
 audit_log(id, actor_id, action, entity, entity_id, data jsonb, created_at)
 whatsapp_steps(user_id pk, phone_e164, verified_at, pending_phone_e164, pending_expires_at, updated_at)
 totp_steps(user_id pk, secret_enc, confirmed_at, last_step, pending_secret_enc, pending_expires_at, updated_at)
@@ -141,14 +143,16 @@ content_narration_sources(lesson_key pk, url, narration_hash, edits jsonb, creat
 views: v_lesson_grades(kid_id, lesson_id, best_quiz_pct, best_exam_pct, completed_at), v_section_progress, v_unit_test_progress(kid_id, section_id, assessment_id, attempts_used, best_pct, status)
 views: v_lesson_progress(kid_id, subject_id, section_id, lesson_id, lesson_title, subject_position, section_position, lesson_position, status, watched_pct, last_position_s, completed_at, best_quiz_pct, best_exam_pct, quiz_attempts_submitted, exam_attempts_used, exam_max_attempts, last_activity_at), v_attempt_history(attempt_id, kid_id, assessment_id, assessment_title, kind, lesson_id, lesson_title, section_id, subject_id, attempt_number, status, started_at, deadline_at, submitted_at, score, max_score, percent, max_attempts, counts_for_grade), v_subject_progress(kid_id, subject_id, subject_slug, subject_title, subject_position, lessons_total, lessons_completed, completed_pct, avg_best_exam_pct, last_activity_at)
 sql helpers: is_admin(), is_editor(), is_parent_of(kid), teaches_kid(kid), can_access_lesson(user, lesson), can_access_section(user, section), year_allows_subject|section|lesson(user, id), strong_session(), check_rate_limit(key, max, window_s)
+sql helpers (payments, service role only): kid_has_access(kid), content_open_for(user), recompute_family_access(parent)
 sql helpers: can_see_kid(kid), teaches_class(class), in_class(class), lesson_completable(lesson), lesson_is_live(lesson), section_is_live(section), class_progress_by_kid(class), kids_progress_summary(class, subject), kid_time_spent(kid), weekly_kid_summary(kids, since, until), prune_old_rows(), housekeeping_if_due()
 ```
 
-Row-level security is on for every table and denies by default. A kid reads their own rows, a parent the rows of their kids, a teacher the rows of kids in their classes, an editor the content tables, an admin everything. `question_keys` is readable by editors and admins only. `device_codes`, `rate_limits`, `whatsapp_steps`, `totp_steps`, `verified_sessions`, `content_sources`, `content_unit_tests` and `content_publish_tokens` are reached only by functions with the service role.
+Row-level security is on for every table and denies by default. A kid reads their own rows, a parent the rows of their kids, a teacher the rows of kids in their classes, an editor the content tables, an admin everything. `question_keys` is readable by editors and admins only. `device_codes`, `rate_limits`, `whatsapp_steps`, `totp_steps`, `verified_sessions`, `content_sources`, `content_unit_tests`, `content_publish_tokens`, `trial_memory`, `billing_intents` and `billing_events` are reached only by functions with the service role.
 
 ## Edge Functions
 
 `create-kid`, `update-kid`, `delete-kid`, `delete-family`, `invite-teacher`, `set-role`, `kid-sign-in`, `kid-sign-out`, `device-code`, `two-step-state`, `two-step-whatsapp`, `two-step-app`, `two-step-verify`, `reset-two-step`, `playback-token`, `mux-upload-url`, `mux-webhook`, `start-attempt`, `answer-question`, `submit-attempt`, `get-attempt-review`, `save-progress`, `attachment-url`, `image-url`, `send-notification`, `weekly-report`, `storage-cleanup`, `health`, `content-publish` (the publishing workflow only, docs/CONTENT_PIPELINE.md).
+Payments (docs/adr/0083), added by their work items: `billing-state`, `billing-intent`, `apple-transaction`, `apple-notifications`, `web-checkout`, `web-change-plan`, `web-cancel`, `web-billing-webhook`, `billing-jobs`, `billing-grant`.
 
 Every function checks the caller's role, validates input with zod, returns JSON `{ data }` or `{ error: { code, message } }`, and has Deno tests for the happy path, bad input and the wrong role.
 
