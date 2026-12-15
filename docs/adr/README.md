@@ -87,4 +87,5 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0083](0083-production-follows-main.md) | Production follows main by itself: the server first, then the panel, once the owner has turned it on |
 | [0084](0084-attached-files-open-inside-the-app.md) | Attached files open inside the app, under the screenshot block; PDFs through a bundled pdf.js page |
 | [0085](0085-payments-family-levels.md) | Payments: one family subscription in three levels (Pro 1 to 3 = number of kids), a server free week for the first 3 kids of a family, access from one entitlement table behind `free_period` |
+| [0086](0086-panel-refused-refresh-keeps-the-session.md) | A token refresh that Auth refuses for load (429, 5xx, no answer) keeps the panel's session cookies, is not retried inside the request, and shows a busy page that reloads after Retry-After plus 30 to 90 random seconds; an invalid refresh token still signs out |
 | [0088](0088-panel-one-error-table-and-server-readers.md) | The panel maps database errors through one table, and its server readers (staff member, feature switches) may be imported by routes but not by components |

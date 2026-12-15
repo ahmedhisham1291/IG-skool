@@ -2,21 +2,23 @@
 // Create one per request; never share it.
 
 import 'server-only';
-import { createServerClient } from '@supabase/ssr';
-import { AppError, type Database } from '@ig-skool/shared';
-import { cookies } from 'next/headers';
+import { AppError } from '@ig-skool/shared';
+import { cookies, headers } from 'next/headers';
 
 import { env } from '@/lib/env';
-import { authCookieOptions } from './cookies';
+import { REFRESH_REFUSED_HEADER, createPanelClient, type PanelSupabase } from './client';
 
-export type ServerSupabase = ReturnType<typeof createServerClient<Database>>;
+export type ServerSupabase = PanelSupabase;
 
 export async function createSupabaseServerClient(): Promise<ServerSupabase> {
   if (!env.supabase) throw new AppError('not_configured', 'Supabase is not configured');
   const store = await cookies();
-  return createServerClient<Database>(env.supabase.url, env.supabase.anonKey, {
-    cookieOptions: authCookieOptions,
-    cookies: {
+  // The proxy met a refused refresh in this request (docs/adr/0086): send no refresh of our own.
+  const refused = (await headers()).get(REFRESH_REFUSED_HEADER) === '1';
+  return createPanelClient(
+    env.supabase.url,
+    env.supabase.anonKey,
+    {
       getAll: () => store.getAll(),
       setAll(list) {
         // Server components cannot write cookies; the proxy refreshes the session for them.
@@ -28,5 +30,6 @@ export async function createSupabaseServerClient(): Promise<ServerSupabase> {
         }
       },
     },
-  });
+    refused,
+  );
 }
