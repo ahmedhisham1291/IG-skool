@@ -60,6 +60,9 @@ Key fields, all optional except `value`:
   to the whole number). The fraction must be proper (`mixed.ts`); `1 3/5` is never 13/5. A whole
   number before an improper fraction (`1 7/5`) is not a number, while a space that groups digits in
   threes stays a thousands space (`1 000/3` is 1000/3). A mixed number is shown back with its space.
+  `1 200/300` is read as 1 2/3: a space before three digits is a thousands space only when the
+  fraction after it is improper. A vulgar-fraction character after a whole number is a mixed number
+  too: `2½`, `2 ½` and `-1¾` are `2 1/2`, `2 1/2` and `-1 3/4` (W111, `mixed.ts`).
 
 Numbers may be written `0.4`, `.4`, `-0.4`, `−0.4`, `1,200`, `1 200`, `1.2e3`, `1.2 × 10^3`, `1.2×10³`
 or `1.2 \times 10^{3}`.
@@ -106,6 +109,10 @@ What counts as the same:
   (minus the whole number). Only at the start, after a sign, `*`, `(` or a separator, with a proper
   fraction and no power after it. It stays apart from `13/5`, from `8/5` (nothing is evaluated)
   and from `1+3/5`. A number before an improper fraction (`1 7/5`) is kept apart from `17/5` too;
+- a vulgar fraction after a whole number, with or without a space: `1½` and `1 ½` give `1 1/2`,
+  never 1 × ½, so `1½` does not match `1/2` and `2⅓` does not match `2/3`; `3½x` reads as `3 1/2x`
+  (3½ times x). Alone, `½` is `(1/2)`; after decimals (`2.5½`) it stays a factor. The characters are
+  `½ ⅓ ⅔ ¼ ¾ ⅕ ⅖ ⅗ ⅘ ⅙ ⅚ ⅛ ⅜ ⅝ ⅞` (`VULGAR_FRACTIONS` in `mixed.ts`);
 - capital and small letters, unless `case_sensitive` is true.
 
 Equations, coordinates and ratios keep their order: `x = 3` is not `3 = x`. Text that cannot be read

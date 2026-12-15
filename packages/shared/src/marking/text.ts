@@ -1,6 +1,7 @@
 // Text clean-up shared by the numeric and exact parsers.
 
 import { toAsciiDigits } from '../digits.ts';
+import { spellVulgarFractions } from './mixed.ts';
 
 const SUPERSCRIPTS: Record<string, string> = {
   '⁰': '0',
@@ -17,30 +18,12 @@ const SUPERSCRIPTS: Record<string, string> = {
   '⁺': '+',
 };
 
-const VULGAR_FRACTIONS: Record<string, string> = {
-  '½': '1/2',
-  '⅓': '1/3',
-  '⅔': '2/3',
-  '¼': '1/4',
-  '¾': '3/4',
-  '⅕': '1/5',
-  '⅖': '2/5',
-  '⅗': '3/5',
-  '⅘': '4/5',
-  '⅙': '1/6',
-  '⅚': '5/6',
-  '⅛': '1/8',
-  '⅜': '3/8',
-  '⅝': '5/8',
-  '⅞': '7/8',
-};
-
 /**
  * Common clean-up: strips `$` delimiters and LaTeX spacing, turns `\pm` and `+/-` into `±`,
  * and `+-` into `±` where it opens an expression (`+-8`, `x = +-8`; `3+-2` stays `3 + (-2)`),
  * so `+-8` is never read as `-8`; turns dashes into `-`,
  * multiplication signs into `*`, division signs into `/`, `**` into `^`, superscripts
- * into `^(...)` and vulgar fractions into `(a/b)`. Arabic-Indic digits become 0-9, the Arabic
+ * into `^(...)` and vulgar fractions into `(a/b)`, or ` a/b` after a whole number (mixed.ts). Arabic-Indic digits become 0-9, the Arabic
  * decimal separator `٫` a point and the Arabic thousands separator `٬` a comma.
  */
 export function cleanMathText(input: string): string {
@@ -62,7 +45,7 @@ export function cleanMathText(input: string): string {
     const digits = [...m].map((c) => SUPERSCRIPTS[c] ?? '').join('');
     return `^(${digits})`;
   });
-  s = s.replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g, (m) => `(${VULGAR_FRACTIONS[m] ?? m})`);
+  s = spellVulgarFractions(s);
   s = s.replace(/\s+/g, ' ').trim();
   return s;
 }
