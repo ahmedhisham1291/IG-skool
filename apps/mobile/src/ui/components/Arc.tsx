@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
-import { formatPercent } from '@/lib/format';
+import { formatPercent, wholePercent } from '@/lib/format';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { colors, motion, type ColorToken } from '../theme';
 import { arcPath, clampProgress, easeOut, pointAt } from './arcGeometry';
@@ -15,6 +15,8 @@ export interface ArcProps {
   accessibilityLabel: string;
   /** Spoken value; a percentage when left out. */
   accessibilityValueText?: string;
+  /** The value as a whole number from 0 to 100, for a value with a mark of its own. */
+  accessibilityValueNow?: number;
   size?: number;
   tone?: ArcTone;
   /** On an ink surface the track is a faint white line. */
@@ -54,6 +56,7 @@ export function Arc({
   progress,
   accessibilityLabel,
   accessibilityValueText,
+  accessibilityValueNow,
   size = 56,
   tone = 'brass',
   onInk = false,
@@ -83,7 +86,7 @@ export function Arc({
       accessibilityValue={{
         min: 0,
         max: 100,
-        now: Math.round(target * 100),
+        now: accessibilityValueNow ?? wholePercent(target * 100),
         text: accessibilityValueText ?? formatPercent(target * 100),
       }}
     >

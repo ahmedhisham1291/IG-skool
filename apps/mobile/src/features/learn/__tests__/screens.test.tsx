@@ -276,6 +276,6 @@ describe('LessonRow', () => {
     const almost = { ...lesson, state: 'in_progress' as const, lastPositionS: 0, watchedPct: 89.6 };
     await render(<LessonRow lesson={almost} index={0} onOpen={jest.fn()} last />);
     const arc = screen.getByRole('progressbar', { name: strings.learn.continue.arc });
-    expect(arc.props.accessibilityValue).toMatchObject({ text: '89%' });
+    expect(arc.props.accessibilityValue).toMatchObject({ now: 89, text: '89%' });
   });
 });

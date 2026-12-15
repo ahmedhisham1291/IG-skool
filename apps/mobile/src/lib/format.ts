@@ -26,14 +26,24 @@ function wholeBelow(pct: number, marks: readonly number[]): number {
   return passed === undefined ? whole : passed - 1;
 }
 
-/** A whole percentage: 86.5 reads "87%"; 99.6 reads "99%", never full marks before they are reached. */
-export function formatPercent(pct: number): string {
-  return `${wholeBelow(pct, [100])}%`;
+/** A percentage as a whole number: 86.5 is 87; 99.6 is 99, never full marks before they are reached. */
+export function wholePercent(pct: number): number {
+  return wholeBelow(pct, [100]);
 }
 
-/** How much of a video was watched: as formatPercent, and 89.6 reads "89%", not the 90% that completes it. */
+/** A watched share as a whole number: as wholePercent, and 89.6 is 89, not the 90 that completes it. */
+export function wholeWatched(pct: number): number {
+  return wholeBelow(pct, [COMPLETION_WATCHED_PCT, 100]);
+}
+
+/** A whole percentage: "87%". */
+export function formatPercent(pct: number): string {
+  return `${wholePercent(pct)}%`;
+}
+
+/** How much of a video was watched: "89%" at 89.6. */
 export function formatWatched(pct: number): string {
-  return `${wholeBelow(pct, [COMPLETION_WATCHED_PCT, 100])}%`;
+  return `${wholeWatched(pct)}%`;
 }
 
 /** A length in minutes for time limits: "20 min". */

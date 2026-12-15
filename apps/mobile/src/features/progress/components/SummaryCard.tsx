@@ -1,6 +1,6 @@
 // The ink card that leads "My progress": the average grade inside the arc, and lessons done.
 import { StyleSheet, View } from 'react-native';
-import { formatPercent } from '@/lib/format';
+import { formatPercent, wholePercent } from '@/lib/format';
 import { strings } from '@/strings';
 import { Arc, Card, Text, space } from '@/ui';
 import type { Summary } from '../model/summary';
@@ -20,7 +20,7 @@ export function SummaryCard({ summary }: { summary: Summary }) {
           accessibilityValueText={grade === null ? words.noGrade : formatPercent(grade)}
         >
           <Text variant="numeral" tone="onInk" tabular maxFontSizeMultiplier={1.2}>
-            {grade === null ? '–' : Math.round(grade)}
+            {grade === null ? '–' : wholePercent(grade)}
           </Text>
           <Text variant="caption" tone="onInkMuted" maxFontSizeMultiplier={1.2}>
             {grade === null ? words.noGrade : words.averageGrade}
