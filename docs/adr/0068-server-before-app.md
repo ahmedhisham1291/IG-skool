@@ -41,5 +41,12 @@ environment" deployed all functions, by hand; "Publish lessons" deployed three.
   "Run it again").
 - A change of `packages/shared/src` that is app-only still waits for the test deploy (about two
   minutes) and needs a production deploy before a production release: cheap and on the safe side.
+  One generated file is excepted (W110): `packages/shared/src/labs/slugs.generated.ts`, the
+  apps' list of bundled labs, which no function or SQL reads (lab slugs are checked by pattern),
+  so a lesson merge that adds a lab does not count as a server change. Nothing else is excepted.
+- Each look reads the deploy runs once, unfiltered, and answers "deployed" and "still running"
+  from that one read; after a running deploy finishes it looks again three times, 5 seconds
+  apart, before "behind" (W110: two reads disagreed on d2e50ee). Test still waits at most 15
+  minutes and production still refuses at once.
 - A server change that removes or renames a field the app sends must wait until no phone runs
   the old app.
