@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(29);
+  expect(LAB_SLUGS).toHaveLength(30);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -1385,6 +1385,52 @@ test('surface area lab: prism, pyramid, cylinder and practice', async ({ page })
   await page.fill('#answer', '168');
   await page.click('#check');
   await expect(page.locator('#feedback')).toHaveText('Correct: 48 + 120 = 168 cm².');
+  await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('representing data lab: bar or pie, two sets, choose, misleading and practice', async ({
+  page,
+}) => {
+  const lab = await openLab(page, 'y8-16-9-representing-data');
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).click();
+  await expect(page.locator('#metrics')).toContainText('40 ÷ 120 × 360° = 120°');
+  for (let i = 0; i < 5; i += 1) await click('Raise the bar');
+  await expect(page.locator('#metrics')).toContainText('45 ÷ 125 × 360° = 129.6°');
+  await click('Pie chart');
+  await expect(page.locator('#draw .sector')).toHaveCount(5);
+  expect(await smallTargets(page)).toEqual([]);
+
+  await page.getByRole('tab', { name: /Two sets/ }).click();
+  await click('Percentages');
+  await expect(page.locator('#metrics')).toContainText('12 ÷ 30 × 100%');
+  await expect(page.locator('#metrics')).toContainText('35%');
+
+  await page.getByRole('tab', { name: /Choose/ }).click();
+  await click('Pie chart');
+  await expect(page.locator('#metrics')).toContainText('Best fit');
+  await click('Next question');
+  await click('Pie chart');
+  await expect(page.locator('#metrics')).toContainText('Poor fit');
+
+  await page.getByRole('tab', { name: /Misleading/ }).click();
+  await page.locator('#start').fill('80');
+  await expect(page.locator('#metrics')).toContainText('3 times as tall');
+  await expect(page.locator('#metrics')).toContainText('1.10 times as many');
+  await click('Pictures');
+  await expect(page.locator('#metrics')).toContainText('4 times as big');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.click('#next');
+  await page.fill('#answer', '20');
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'That is the number of students. The angle is a share of 360°.',
+  );
+  await page.fill('#answer', '100');
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText('Correct: 20 ÷ 72 × 360° = 20 × 5° = 100°.');
   await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);

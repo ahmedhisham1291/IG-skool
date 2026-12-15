@@ -1,0 +1,2031 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Representing data lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --tile: #e8f1fa;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      .grab:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 640px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn[aria-pressed='true'] {
+        border-color: var(--brass);
+        background: #fbf6ec;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        margin-bottom: 8px;
+      }
+      #stage {
+        display: block;
+        width: 100%;
+        max-width: 520px;
+        height: auto;
+        margin: 0 auto;
+        font-family: var(--read);
+      }
+      .grab {
+        touch-action: none;
+        cursor: ns-resize;
+      }
+      .metric.good {
+        border-color: var(--success);
+        background: var(--success-soft);
+      }
+      .metric.bad {
+        border-color: var(--danger);
+        background: var(--danger-soft);
+      }
+      .nudge {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .nudge .what {
+        flex: 1 1 140px;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .hintline {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .field {
+        margin: 14px 0;
+      }
+      .field label,
+      .flabel {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .field output {
+        font-variant-numeric: tabular-nums;
+      }
+      .rowc {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .rowc input[type='range'] {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        background: transparent;
+        -webkit-appearance: none;
+        appearance: none;
+        touch-action: pan-y;
+      }
+      input[type='range']::-webkit-slider-runnable-track {
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+      }
+      input[type='range']::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 28px;
+        height: 28px;
+        margin-top: -12px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      input[type='range']::-moz-range-track {
+        height: 4px;
+        background: var(--line);
+      }
+      input[type='range']::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 12px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .metric .k {
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 30px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      .metric .f {
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--muted);
+      }
+      .metric.key {
+        border-color: var(--brass);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .answer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .answer input {
+        flex: 1 1 120px;
+        min-width: 0;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        font: inherit;
+        font-size: 18px;
+      }
+      .feedback {
+        min-height: 22px;
+        margin-top: 12px;
+        padding: 0;
+        border-radius: 14px;
+      }
+      .feedback.ok {
+        background: var(--success-soft);
+        color: var(--success);
+        padding: 10px 12px;
+      }
+      .feedback.no {
+        background: var(--danger-soft);
+        color: var(--danger);
+        padding: 10px 12px;
+      }
+      .feedback.hint {
+        background: #fbf6ec;
+        color: var(--brass-deep);
+        padding: 10px 12px;
+      }
+      .progress {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .terms {
+        margin-top: 16px;
+      }
+      .terms ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .terms li {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .terms li:last-child {
+        border-bottom: 0;
+      }
+      .terms .fm {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      i {
+        font-style: italic;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Representing data<small>Year 8, lesson 16.9</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Choose the chart that answers the question</h1>
+      <p class="intro">
+        Drag the tops of the bars and watch the chart redraw from the numbers. Compare a bar chart
+        with a pie chart, show two classes in three ways, pick the best chart for a question, and
+        find out how a graph can tell the truth in a misleading way.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="pie" aria-selected="true">
+          <span class="n">Step 1</span>Bar or pie
+        </button>
+        <button class="tab" role="tab" data-tab="two" aria-selected="false">
+          <span class="n">Step 2</span>Two sets
+        </button>
+        <button class="tab" role="tab" data-tab="choose" aria-selected="false">
+          <span class="n">Step 3</span>Choose
+        </button>
+        <button class="tab" role="tab" data-tab="trick" aria-selected="false">
+          <span class="n">Step 4</span>Misleading
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Chart">
+          <div class="stage-head">
+            <span id="stage-title">Club choices</span
+            ><span id="stage-note">Drawn from the data</span>
+          </div>
+          <svg id="stage" viewBox="0 0 400 320" role="img" aria-labelledby="stage-desc">
+            <desc id="stage-desc">A chart drawn from the data.</desc>
+            <g id="draw"></g>
+          </svg>
+          <p class="hintline" id="instruction" aria-live="polite"></p>
+          <div class="nudge" id="nudge">
+            <span class="what" id="nudge-what">Football: 40</span>
+            <button type="button" class="btn" id="vminus" aria-label="Lower the bar">−</button>
+            <button type="button" class="btn" id="vplus" aria-label="Raise the bar">+</button>
+          </div>
+        </section>
+
+        <section class="card deck" aria-label="Controls">
+          <div data-panel="pie">
+            <h2>One set of data, two charts</h2>
+            <p>
+              A bar chart shows each number; a pie chart shows each part of the whole. Each sector
+              is frequency ÷ total × 360°.
+            </p>
+            <div class="chips" role="group" aria-label="Chart">
+              <button type="button" class="btn v1" data-v="bar" aria-pressed="true">
+                Bar chart
+              </button>
+              <button type="button" class="btn v1" data-v="pie" aria-pressed="false">
+                Pie chart
+              </button>
+            </div>
+            <div
+              class="chips"
+              role="group"
+              aria-label="Choose a club"
+              id="club-chips"
+              style="margin-top: 8px"
+            ></div>
+          </div>
+          <div data-panel="two" hidden>
+            <h2>Two classes</h2>
+            <p>
+              8A and 8B say how they come to school. The classes are different sizes, so compare
+              numbers and proportions.
+            </p>
+            <div class="chips" role="group" aria-label="Chart for two sets">
+              <button type="button" class="btn v2" data-v="dual" aria-pressed="true">Dual</button>
+              <button type="button" class="btn v2" data-v="compound" aria-pressed="false">
+                Compound
+              </button>
+              <button type="button" class="btn v2" data-v="percent" aria-pressed="false">
+                Percentages
+              </button>
+            </div>
+          </div>
+          <div data-panel="choose" hidden>
+            <h2 id="purpose-text"></h2>
+            <p id="purpose-data" class="hintline"></p>
+            <div class="chips charts" role="group" aria-label="Choose a chart"></div>
+            <div class="actions">
+              <button type="button" class="btn" id="next-purpose">Next question</button>
+            </div>
+          </div>
+          <div data-panel="trick" hidden>
+            <h2>True numbers, false picture</h2>
+            <div class="chips" role="group" aria-label="Choose a trick">
+              <button type="button" class="btn v4" data-v="axis" aria-pressed="true">
+                Axis start
+              </button>
+              <button type="button" class="btn v4" data-v="scale" aria-pressed="false">
+                Uneven scale
+              </button>
+              <button type="button" class="btn v4" data-v="picture" aria-pressed="false">
+                Pictures
+              </button>
+            </div>
+            <div class="field" id="start-field">
+              <label for="start">Vertical axis starts at <output id="start-out">0</output></label>
+              <input type="range" id="start" min="0" max="80" step="5" value="0" />
+            </div>
+            <div class="field" id="scale-field" hidden>
+              <span class="flabel">Scale on the axis</span>
+              <div class="chips" role="group" aria-label="Scale on the axis">
+                <button type="button" class="btn v5" data-v="uneven" aria-pressed="true">
+                  Uneven
+                </button>
+                <button type="button" class="btn v5" data-v="even" aria-pressed="false">
+                  Even
+                </button>
+              </div>
+            </div>
+            <div class="field" id="pic-field" hidden>
+              <label for="pic">Sales grow by <output id="pic-out">2</output> times</label>
+              <input type="range" id="pic" min="1" max="3" step="0.5" value="2" />
+              <div class="chips" role="group" aria-label="How to draw the picture">
+                <button type="button" class="btn v6" data-v="both" aria-pressed="true">
+                  Taller and wider
+                </button>
+                <button type="button" class="btn v6" data-v="fair" aria-pressed="false">
+                  Taller only
+                </button>
+              </div>
+            </div>
+          </div>
+          <div data-panel="practice" hidden>
+            <div class="progress">
+              <span id="ch-title">Challenge 1 of 6</span><span id="done-count">0 of 6 done</span>
+            </div>
+            <h2 id="ch-text"></h2>
+            <div class="answer" id="answer-row">
+              <input
+                id="answer"
+                inputmode="decimal"
+                autocomplete="off"
+                aria-label="Your answer"
+                placeholder="Your answer"
+              />
+              <span id="answer-unit"></span>
+            </div>
+            <div class="chips charts" role="group" aria-label="Choose a chart" id="ch-charts"></div>
+            <div class="field" id="ch-start-field">
+              <label for="ch-start"
+                >Vertical axis starts at <output id="ch-start-out">0</output></label
+              >
+              <input type="range" id="ch-start" min="0" max="65" step="5" value="0" />
+            </div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+            <p class="feedback" id="feedback" aria-live="polite"></p>
+          </div>
+          <div class="metrics" id="metrics" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="card terms" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <span>Categorical: names or labels</span><span class="fm">bar chart, pie chart</span>
+          </li>
+          <li>
+            <span>Discrete: counted values</span><span class="fm">bar chart, stem-and-leaf</span>
+          </li>
+          <li>
+            <span>Continuous: measured, grouped</span
+            ><span class="fm">frequency diagram, bars touch</span>
+          </li>
+          <li><span>Pie chart sector</span><span class="fm">frequency ÷ total × 360°</span></li>
+          <li><span>Change over time</span><span class="fm">line graph</span></li>
+          <li>
+            <span>Two groups, category by category</span><span class="fm">dual bar chart</span>
+          </li>
+          <li><span>Totals and how they split</span><span class="fm">compound bar chart</span></li>
+          <li>
+            <span>Proportions of groups of different sizes</span
+            ><span class="fm">part ÷ total × 100%</span>
+          </li>
+          <li>
+            <span>Axis not from zero: the taller bar looks</span
+            ><span class="fm">(larger − start) ÷ (smaller − start)</span>
+          </li>
+          <li>
+            <span>Picture k times taller and wider</span
+            ><span class="fm">k × k times the area</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var C = {
+          ink: '#0f2542',
+          muted: '#51607a',
+          line: '#dce2ea',
+          brass: '#c9a35b',
+          brassDeep: '#8a6a24',
+          sky: '#1c6fb7',
+          success: '#0e7a5b',
+          danger: '#c23b3b',
+          tile: '#e8f1fa',
+        };
+        var FILL = ['#e8f1fa', '#e3f6ef', '#f6ebd3', '#fbeaea', '#eef0f4'];
+        var STROKE = [C.sky, C.success, C.brassDeep, C.danger, C.muted];
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var draw = $('draw');
+        var svg = $('stage');
+        var X0 = 62;
+        var X1 = 388;
+        var Y0 = 262;
+        var TOP = 40;
+
+        // ---- data (invented) ----
+        var CLUBS = ['Chess', 'Drama', 'Football', 'Robotics', 'Art'];
+        var MODES = ['Walk', 'Bus', 'Car'];
+        var MONTHS = 'JFMAMJJASOND'.split('');
+        var TEMPS = [24, 26, 30, 35, 39, 41, 42, 41, 39, 35, 29, 25];
+        var TIMES = { bounds: [30, 35, 40, 45, 50, 55], freq: [4, 9, 11, 6, 2] };
+        var MARKS = [
+          12, 15, 18, 21, 23, 24, 26, 27, 28, 31, 32, 33, 33, 35, 36, 38, 41, 42, 45, 47,
+        ];
+        var TREES = [10, 20, 50, 100];
+        var A0 = [12, 10, 8];
+        var B0 = [14, 16, 10];
+
+        var S = {};
+        function defaults() {
+          S = {
+            tab: 'pie',
+            clubs: [15, 25, 40, 10, 30],
+            sel: 2,
+            v1: 'bar',
+            a: [12, 10, 8],
+            b: [14, 16, 10],
+            sel2: 1,
+            v2: 'dual',
+            p: 0,
+            pick: '',
+            v4: 'axis',
+            start: 0,
+            v5: 'uneven',
+            k: 2,
+            v6: 'both',
+            ch: 0,
+            chPick: '',
+            chStart: 0,
+          };
+        }
+        defaults();
+        var done = {};
+        var CUR = { inv: null, bars: 0, set: null };
+
+        // ---- numbers ----
+        function sum(l) {
+          return l.reduce(function (x, y) {
+            return x + y;
+          }, 0);
+        }
+        function r1(v) {
+          return Math.round(v * 10) / 10;
+        }
+        function fmt(v) {
+          return String(r1(v));
+        }
+        function gcd(x, y) {
+          return y ? gcd(y, x % y) : x;
+        }
+        function frac(n, d) {
+          if (!d) return '–';
+          var g = gcd(n, d) || 1;
+          return n / g + '/' + d / g;
+        }
+        function f1(v) {
+          return (Math.round(v * 10) / 10).toFixed(1);
+        }
+
+        // ---- drawing parts ----
+        function txt(x, y, t, col, size, anchor, extra) {
+          return (
+            '<text x="' +
+            f1(x) +
+            '" y="' +
+            f1(y) +
+            '" fill="' +
+            (col || C.ink) +
+            '" font-size="' +
+            (size || 12) +
+            '" text-anchor="' +
+            (anchor || 'middle') +
+            '" dominant-baseline="central"' +
+            (extra || '') +
+            '>' +
+            t +
+            '</text>'
+          );
+        }
+        function seg(x1, y1, x2, y2, col, w, dash) {
+          return (
+            '<line x1="' +
+            f1(x1) +
+            '" y1="' +
+            f1(y1) +
+            '" x2="' +
+            f1(x2) +
+            '" y2="' +
+            f1(y2) +
+            '" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '"' +
+            (dash ? ' stroke-dasharray="' + dash + '"' : '') +
+            '/>'
+          );
+        }
+        function box(x, y, w, h, fill, stroke, sw, extra) {
+          return (
+            '<rect x="' +
+            f1(x) +
+            '" y="' +
+            f1(y) +
+            '" width="' +
+            f1(Math.max(0, w)) +
+            '" height="' +
+            f1(Math.max(0, h)) +
+            '" fill="' +
+            fill +
+            '" stroke="' +
+            stroke +
+            '" stroke-width="' +
+            (sw || 1.5) +
+            '"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function bg() {
+          return '<rect width="400" height="320" fill="#ffffff"/>';
+        }
+        // A vertical axis: ticks are [value, position] pairs, so an uneven scale can be drawn as it is.
+        function axisFrom(ticks, label) {
+          var s = '';
+          ticks.forEach(function (t) {
+            if (t[1] < Y0) s += seg(X0, t[1], X1, t[1], C.line, 1);
+            s +=
+              seg(X0 - 4, t[1], X0, t[1], C.muted, 1) + txt(X0 - 8, t[1], t[0], C.muted, 13, 'end');
+          });
+          s += seg(X0, Y0, X0, TOP - 8, C.ink, 1.5) + seg(X0, Y0, X1, Y0, C.ink, 1.5);
+          if (label)
+            s += txt(
+              14,
+              (Y0 + TOP) / 2,
+              label,
+              C.muted,
+              13,
+              'middle',
+              ' transform="rotate(-90 14 ' + f1((Y0 + TOP) / 2) + ')"',
+            );
+          return s;
+        }
+        // An even axis from vmin to vmax: Y(v) is the position of v, and inv(y) the value at y.
+        function evenAxis(vmin, vmax, step, label) {
+          var k = (Y0 - TOP) / (vmax - vmin);
+          var Y = function (v) {
+            return Y0 - (v - vmin) * k;
+          };
+          var ticks = [[vmin, Y0]];
+          var first = Math.ceil((vmin + 0.001) / step) * step;
+          for (var v = first; v <= vmax + 1e-9; v += step) ticks.push([v, Y(v)]);
+          return {
+            s: axisFrom(ticks, label),
+            Y: Y,
+            inv: function (y) {
+              return vmin + (Y0 - y) / k;
+            },
+          };
+        }
+        function slots(n) {
+          return (X1 - X0) / n;
+        }
+        // Bars whose tops sit at their values on the axis A. o: names, fills, strokes, sel, drag, small.
+        function bars(values, A, o) {
+          var n = values.length;
+          var w = slots(n);
+          var s = '';
+          var base = A.Y(o.min || 0);
+          values.forEach(function (v, i) {
+            var x = X0 + i * w + w * (o.touch ? 0 : 0.2);
+            var bw = o.touch ? w : w * 0.6;
+            var top = A.Y(Math.max(v, o.min || 0));
+            var on = o.sel === i;
+            s += box(
+              x,
+              top,
+              bw,
+              base - top,
+              o.fills[i % o.fills.length],
+              o.strokes[i % o.strokes.length],
+              on ? 3 : 1.5,
+              ' class="bar" data-v="' + v + '" data-top="' + f1(top) + '"',
+            );
+            if (o.values !== false)
+              s += txt(x + bw / 2, top - (on && o.drag ? 20 : 10), String(v), C.ink, 13);
+            if (o.names) s += txt(x + bw / 2, Y0 + 14, o.names[i], C.ink, o.small ? 12 : 13);
+            if (o.drag) {
+              if (on)
+                s +=
+                  '<circle cx="' +
+                  f1(x + bw / 2) +
+                  '" cy="' +
+                  f1(top) +
+                  '" r="7" fill="#ffffff" stroke="' +
+                  C.brassDeep +
+                  '" stroke-width="3"/>';
+              s +=
+                '<rect class="grab" data-i="' +
+                i +
+                '" x="' +
+                f1(X0 + i * w) +
+                '" y="' +
+                TOP +
+                '" width="' +
+                f1(w) +
+                '" height="' +
+                (Y0 - TOP) +
+                '" fill="transparent"/>';
+            }
+          });
+          return s;
+        }
+        function polar(cx, cy, r, deg) {
+          var a = (deg * Math.PI) / 180;
+          return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+        }
+        // A pie chart: each sector is value ÷ total × 360°, clockwise from the top.
+        function pie(names, values, cx, cy, r, o) {
+          o = o || {};
+          var total = sum(values);
+          var s = '';
+          var a = 0;
+          var labels = '';
+          values.forEach(function (v, i) {
+            if (!v) return;
+            var ang = (v / total) * 360;
+            var fill = o.fills ? o.fills[i] : FILL[i % 5];
+            if (ang >= 359.999) {
+              s +=
+                '<circle cx="' +
+                cx +
+                '" cy="' +
+                cy +
+                '" r="' +
+                r +
+                '" fill="' +
+                fill +
+                '" stroke="' +
+                C.ink +
+                '" stroke-width="1.5" class="sector" data-angle="360"/>';
+            } else {
+              var p1 = polar(cx, cy, r, a);
+              var p2 = polar(cx, cy, r, a + ang);
+              s +=
+                '<path class="sector" data-angle="' +
+                fmt(ang) +
+                '" d="M' +
+                cx +
+                ' ' +
+                cy +
+                ' L' +
+                f1(p1[0]) +
+                ' ' +
+                f1(p1[1]) +
+                ' A' +
+                r +
+                ' ' +
+                r +
+                ' 0 ' +
+                (ang > 180 ? 1 : 0) +
+                ' 1 ' +
+                f1(p2[0]) +
+                ' ' +
+                f1(p2[1]) +
+                ' Z" fill="' +
+                fill +
+                '" stroke="' +
+                C.ink +
+                '" stroke-width="' +
+                (o.sel === i ? 3 : 1.5) +
+                '" stroke-linejoin="round"/>';
+            }
+            var mid = a + ang / 2;
+            var inside = ang >= 40;
+            var q = polar(cx, cy, inside ? r * 0.6 : r + 12, mid);
+            var side = inside
+              ? 'middle'
+              : Math.sin((mid * Math.PI) / 180) > 0.2
+                ? 'start'
+                : Math.sin((mid * Math.PI) / 180) < -0.2
+                  ? 'end'
+                  : 'middle';
+            labels += txt(q[0], q[1] - 8, names[i], C.ink, 13, side);
+            if (!o.hideAngles) labels += txt(q[0], q[1] + 8, fmt(ang) + '°', C.muted, 13, side);
+            a += ang;
+          });
+          return s + labels;
+        }
+        function key(names, fills, strokes, y) {
+          var s = '';
+          var x = X0;
+          names.forEach(function (n, i) {
+            s +=
+              box(x, y - 6, 12, 12, fills[i], strokes[i], 1.5) +
+              txt(x + 17, y, n, C.ink, 13, 'start');
+            x += 28 + n.length * 8;
+          });
+          return s;
+        }
+        function wrap(t, n) {
+          var out = [''];
+          t.split(' ').forEach(function (w) {
+            var last = out.length - 1;
+            if (out[last] && (out[last] + ' ' + w).length > n) out.push(w);
+            else out[last] = out[last] ? out[last] + ' ' + w : w;
+          });
+          return out;
+        }
+        function message(t1, t2, calm) {
+          var lines = wrap(t2, 44);
+          var s =
+            bg() +
+            '<rect x="30" y="100" width="340" height="' +
+            (70 + lines.length * 18) +
+            '" rx="14" fill="' +
+            (calm ? C.tile : '#fbeaea') +
+            '" stroke="' +
+            (calm ? C.sky : C.danger) +
+            '" stroke-width="1.5"/>';
+          s += txt(200, 130, t1, calm ? C.ink : C.danger, 14, 'middle', ' font-weight="600"');
+          lines.forEach(function (l, i) {
+            s += txt(200, 160 + i * 18, l, C.ink, 14);
+          });
+          return s;
+        }
+
+        // ---- charts ----
+        function clubBars(values, sel, drag) {
+          var vmax = Math.max(50, Math.ceil(Math.max.apply(null, values) / 10) * 10);
+          var A = evenAxis(0, vmax, 10, 'Number of students');
+          CUR.inv = drag ? A.inv : null;
+          CUR.max = 50;
+          return (
+            bg() +
+            A.s +
+            bars(values, A, { names: CLUBS, fills: FILL, strokes: STROKE, sel: sel, drag: drag })
+          );
+        }
+        function clubPie(values, sel) {
+          CUR.inv = null;
+          return bg() + pie(CLUBS, values, 200, 160, 112, { sel: sel });
+        }
+        function dual(a, b, sel, drag) {
+          var A = evenAxis(0, 20, 5, 'Number of students');
+          CUR.inv = drag ? A.inv : null;
+          CUR.max = 20;
+          var vals = [];
+          a.forEach(function (v, i) {
+            vals.push(v, b[i]);
+          });
+          var s =
+            bg() +
+            A.s +
+            bars(vals, A, {
+              fills: ['#ffffff', C.tile],
+              strokes: [C.ink, C.sky],
+              sel: sel,
+              drag: drag,
+            });
+          var w = slots(6);
+          MODES.forEach(function (m, i) {
+            s += txt(X0 + (2 * i + 1) * w, Y0 + 14, m, C.ink, 13);
+          });
+          return s + key(['8A', '8B'], ['#ffffff', C.tile], [C.ink, C.sky], 300);
+        }
+        function compound(a, b, percent) {
+          var ta = sum(a);
+          var tb = sum(b);
+          var vmax = percent ? 100 : Math.max(40, Math.ceil(Math.max(ta, tb) / 10) * 10);
+          var A = evenAxis(
+            0,
+            vmax,
+            percent ? 20 : 10,
+            percent ? 'Percentage of the class' : 'Number of students',
+          );
+          CUR.inv = null;
+          var s = bg() + A.s;
+          [a, b].forEach(function (cls, j) {
+            var t = sum(cls);
+            var x = X0 + 50 + j * 150;
+            var acc = 0;
+            cls.forEach(function (v, i) {
+              var val = percent ? (t ? (v / t) * 100 : 0) : v;
+              var yb = A.Y(acc);
+              var yt = A.Y(acc + val);
+              s += box(
+                x,
+                yt,
+                80,
+                yb - yt,
+                FILL[[0, 2, 1][i]],
+                STROKE[[0, 2, 1][i]],
+                1.5,
+                ' class="part" data-v="' + fmt(val) + '"',
+              );
+              if (yb - yt > 16)
+                s += txt(x + 40, (yt + yb) / 2, percent ? fmt(val) + '%' : String(v), C.ink, 13);
+              acc += val;
+            });
+            if (!percent) s += txt(x + 40, A.Y(acc) - 10, 'total ' + t, C.muted, 13);
+            s += txt(x + 40, Y0 + 14, j ? '8B' : '8A', C.ink, 14);
+          });
+          return (
+            s + key(MODES, [FILL[0], FILL[2], FILL[1]], [STROKE[0], STROKE[2], STROKE[1]], 300)
+          );
+        }
+        function lineGraph(names, values, vmax, step, label) {
+          var A = evenAxis(0, vmax, step, label);
+          var w = slots(values.length);
+          var pts = values.map(function (v, i) {
+            return [X0 + (i + 0.5) * w, A.Y(v)];
+          });
+          var s =
+            bg() +
+            A.s +
+            '<polyline points="' +
+            pts
+              .map(function (p) {
+                return f1(p[0]) + ',' + f1(p[1]);
+              })
+              .join(' ') +
+            '" fill="none" stroke="' +
+            C.sky +
+            '" stroke-width="2.5" stroke-linejoin="round"/>';
+          pts.forEach(function (p, i) {
+            s +=
+              '<circle class="pt" data-v="' +
+              values[i] +
+              '" cx="' +
+              f1(p[0]) +
+              '" cy="' +
+              f1(p[1]) +
+              '" r="3.5" fill="' +
+              C.ink +
+              '"/>';
+            s += txt(p[0], Y0 + 14, names[i], C.muted, 14);
+          });
+          return s;
+        }
+        // Grouped continuous data: the bars touch, and the scale along the bottom is a number line.
+        function freq(bounds, f, label, xlabel) {
+          var vmax = Math.ceil(Math.max.apply(null, f) / 5) * 5 + 2;
+          var A = evenAxis(0, vmax, vmax > 12 ? 4 : 2, label);
+          var s = bg() + A.s;
+          var w = (X1 - X0 - 20) / f.length;
+          f.forEach(function (v, i) {
+            var x = X0 + 10 + i * w;
+            s += box(
+              x,
+              A.Y(v),
+              w,
+              Y0 - A.Y(v),
+              C.tile,
+              C.sky,
+              1.5,
+              ' class="bar" data-v="' + v + '"',
+            );
+            s += txt(x + w / 2, A.Y(v) - 10, String(v), C.ink, 13);
+          });
+          bounds.forEach(function (b, i) {
+            var x = X0 + 10 + i * w;
+            s += seg(x, Y0, x, Y0 + 4, C.muted, 1) + txt(x, Y0 + 14, String(b), C.muted, 14);
+          });
+          return s + txt((X0 + X1) / 2, Y0 + 32, xlabel, C.muted, 13);
+        }
+        function stemLeaf(values) {
+          var rows = {};
+          values.forEach(function (v) {
+            var st = Math.floor(v / 10);
+            (rows[st] = rows[st] || []).push(v % 10);
+          });
+          var s =
+            bg() +
+            txt(200, 40, 'Quiz marks of 20 students', C.ink, 13, 'middle', ' font-weight="600"');
+          var stems = Object.keys(rows)
+            .map(Number)
+            .sort(function (x, y) {
+              return x - y;
+            });
+          s += seg(150, 60, 150, 70 + stems.length * 34, C.ink, 1.5);
+          stems.forEach(function (st, i) {
+            var y = 82 + i * 34;
+            s += txt(138, y, String(st), C.ink, 16, 'end');
+            rows[st].sort().forEach(function (l, j) {
+              s += txt(166 + j * 20, y, String(l), C.ink, 16);
+            });
+          });
+          return (
+            s + txt(200, 82 + stems.length * 34 + 16, 'Key: 2 | 3 means 23 marks', C.muted, 13)
+          );
+        }
+
+        // ---- step 3: questions, charts and verdicts ----
+        var CHARTS = [
+          ['bar', 'Bar chart'],
+          ['pie', 'Pie chart'],
+          ['line', 'Line graph'],
+          ['dual', 'Dual bar chart'],
+          ['compound', 'Compound bar chart'],
+          ['freq', 'Frequency diagram'],
+          ['stem', 'Stem-and-leaf'],
+        ];
+        var PURPOSES = [
+          {
+            q: 'Show what fraction of the 120 students chose each club.',
+            data: 'Club choices: categorical data, one group.',
+            type: 'Categorical',
+            v: {
+              bar: [
+                'ok',
+                'Each number is easy to read, but the fractions of the whole are harder to see.',
+              ],
+              pie: ['best', 'Each sector shows a club’s share of all 120 students.'],
+              line: [
+                'poor',
+                'The clubs have no order, so the lines between the points mean nothing.',
+              ],
+              dual: ['poor', 'There is only one group, so nothing to put side by side.'],
+              compound: [
+                'poor',
+                'There is only one group; a pie chart shows one whole more clearly.',
+              ],
+              freq: [
+                'poor',
+                'Clubs are names, not measurements, so there are no groups of values.',
+              ],
+              stem: ['poor', 'Club names are not numbers, so they have no stems and leaves.'],
+            },
+          },
+          {
+            q: 'Show how the noon temperature in Aswan changes through the year.',
+            data: 'Temperature each month: a value that changes over time.',
+            type: 'Continuous, in time order',
+            v: {
+              bar: ['ok', 'You can compare the months, but a line shows the rise and fall better.'],
+              pie: [
+                'poor',
+                'The months are not parts of a whole: adding temperatures means nothing.',
+              ],
+              line: [
+                'best',
+                'The months are in order, and the slope shows how fast it warms and cools.',
+              ],
+              dual: ['poor', 'There is only one set of data.'],
+              compound: ['poor', 'Temperatures are not parts of a total.'],
+              freq: ['poor', 'Grouping the temperatures loses the month each one belongs to.'],
+              stem: ['poor', 'It keeps the values but loses the months they belong to.'],
+            },
+          },
+          {
+            q: 'Show how the 200 m times of 32 students are spread.',
+            data: 'Times in seconds, grouped: continuous data.',
+            type: 'Continuous, grouped',
+            v: {
+              bar: ['poor', 'Times are continuous: the groups meet, so the bars should touch.'],
+              pie: [
+                'ok',
+                'It shows the share in each group, but not how the times spread along the scale.',
+              ],
+              line: [
+                'poor',
+                'The groups are not points in time; a line graph is for change over time.',
+              ],
+              dual: ['poor', 'There is only one group of runners.'],
+              compound: ['poor', 'There is only one group; the parts are better side by side.'],
+              freq: [
+                'best',
+                'The bars touch because the groups meet, and the shape shows the spread.',
+              ],
+              stem: ['poor', 'The times are already grouped, so the single values are lost.'],
+            },
+          },
+          {
+            q: 'Compare how 8A and 8B travel to school, one way of travel at a time.',
+            data: 'Two classes: 8A has 30 students and 8B has 40.',
+            type: 'Categorical, two groups',
+            v: {
+              bar: ['poor', 'A single bar chart shows only one class.'],
+              pie: ['ok', 'Two pie charts compare proportions, but not the numbers side by side.'],
+              line: ['poor', 'Walk, bus and car have no order in time.'],
+              dual: ['best', 'An 8A bar and an 8B bar stand side by side for each way of travel.'],
+              compound: ['ok', 'It shows each class’s total, but the parts are harder to compare.'],
+              freq: ['poor', 'Ways of travel are names, not measurements.'],
+              stem: ['poor', 'Ways of travel are not numbers.'],
+            },
+          },
+          {
+            q: 'Show every quiz mark of 20 students and the shape of the marks.',
+            data: 'Marks out of 50: discrete data, every value wanted.',
+            type: 'Discrete, every value',
+            v: {
+              bar: ['poor', 'There are too many different marks to give each one a bar.'],
+              pie: ['poor', 'Twenty marks are not parts of a whole, and the values are lost.'],
+              line: ['poor', 'The marks are not in time order.'],
+              dual: ['poor', 'There is only one group of students.'],
+              compound: ['poor', 'The marks are not parts of a total.'],
+              freq: ['ok', 'Grouping shows the shape, but the single marks are lost.'],
+              stem: ['best', 'It keeps every mark, and the rows of leaves show the shape.'],
+            },
+          },
+        ];
+        var GRADE = { best: 'Best fit', ok: 'Works, not the best', poor: 'Poor fit' };
+        function purposeChart(p, chart) {
+          var P = PURPOSES[p];
+          CUR.inv = null;
+          if (!chart)
+            return message('Choose a chart', 'Pick one of the charts to see it drawn.', true);
+          if (p === 0) {
+            if (chart === 'bar') return clubBars(S.clubs, -1, false);
+            if (chart === 'pie') return clubPie(S.clubs, -1);
+            if (chart === 'line') return lineGraph(CLUBS, S.clubs, 50, 10, 'Number of students');
+          }
+          if (p === 1) {
+            if (chart === 'line') return lineGraph(MONTHS, TEMPS, 50, 10, 'Temperature (°C)');
+            if (chart === 'bar') {
+              var A = evenAxis(0, 50, 10, 'Temperature (°C)');
+              return (
+                bg() +
+                A.s +
+                bars(TEMPS, A, {
+                  names: MONTHS,
+                  fills: [C.tile],
+                  strokes: [C.sky],
+                  values: false,
+                  small: true,
+                })
+              );
+            }
+          }
+          if (p === 2) {
+            var names = TIMES.freq.map(function (v, i) {
+              return TIMES.bounds[i] + '–' + TIMES.bounds[i + 1];
+            });
+            if (chart === 'freq')
+              return freq(TIMES.bounds, TIMES.freq, 'Number of students', 'Time t (seconds)');
+            if (chart === 'bar') {
+              var B = evenAxis(0, 12, 2, 'Number of students');
+              return (
+                bg() +
+                B.s +
+                bars(TIMES.freq, B, { names: names, fills: [C.tile], strokes: [C.sky] })
+              );
+            }
+            if (chart === 'pie') return bg() + pie(names, TIMES.freq, 200, 160, 112);
+          }
+          if (p === 3) {
+            if (chart === 'dual') return dual(S.a, S.b, -1, false);
+            if (chart === 'compound') return compound(S.a, S.b, false);
+            if (chart === 'pie')
+              return (
+                bg() +
+                pie(MODES, S.a, 105, 150, 72) +
+                pie(MODES, S.b, 295, 150, 72) +
+                txt(105, 272, '8A, 30 students', C.ink, 14) +
+                txt(295, 272, '8B, 40 students', C.ink, 14)
+              );
+          }
+          if (p === 4) {
+            if (chart === 'stem') return stemLeaf(MARKS);
+            if (chart === 'freq') {
+              var f = [0, 0, 0, 0, 0];
+              MARKS.forEach(function (m) {
+                f[Math.floor(m / 10)] += 1;
+              });
+              return freq([0, 10, 20, 30, 40, 50], f, 'Number of students', 'Mark');
+            }
+          }
+          return message(GRADE[P.v[chart][0]], P.v[chart][1]);
+        }
+
+        // ---- step 4 ----
+        function axisTicks(start, vmax) {
+          var range = vmax - start;
+          var step = range <= 25 ? 5 : range <= 60 ? 10 : 20;
+          return step;
+        }
+        function axisView(values, names, start, vmax) {
+          var A = evenAxis(start, vmax, axisTicks(start, vmax), 'Cups sold');
+          CUR.inv = null;
+          var s = bg() + A.s;
+          var w = slots(2);
+          values.forEach(function (v, i) {
+            var x = X0 + i * w + w * 0.25;
+            var top = A.Y(v);
+            s += box(
+              x,
+              top,
+              w * 0.5,
+              Y0 - top,
+              start ? '#fbeaea' : C.tile,
+              start ? C.danger : C.sky,
+              1.5,
+              ' class="bar" data-v="' + v + '" data-top="' + f1(top) + '"',
+            );
+            s +=
+              txt(x + w * 0.25, top - 10, String(v), C.ink, 13) +
+              txt(x + w * 0.25, Y0 + 14, names[i], C.ink, 14);
+          });
+          if (start)
+            s += txt(X1, TOP - 18, 'The axis starts at ' + start + ', not 0', C.danger, 13, 'end');
+          return s;
+        }
+        var UNEVEN = [0, 10, 20, 50, 100];
+        function unevenY(v) {
+          var gap = (Y0 - TOP) / 4;
+          for (var i = 1; i < UNEVEN.length; i++) {
+            if (v <= UNEVEN[i])
+              return Y0 - gap * (i - 1 + (v - UNEVEN[i - 1]) / (UNEVEN[i] - UNEVEN[i - 1]));
+          }
+          return TOP;
+        }
+        function scaleView(uneven) {
+          var A = uneven
+            ? {
+                s: axisFrom(
+                  UNEVEN.map(function (v) {
+                    return [v, unevenY(v)];
+                  }),
+                  'Trees planted',
+                ),
+                Y: unevenY,
+              }
+            : evenAxis(0, 100, 20, 'Trees planted');
+          var names = TREES.map(function (v, i) {
+            return 'Week ' + (i + 1);
+          });
+          return (
+            bg() +
+            A.s +
+            bars(TREES, A, {
+              names: names,
+              fills: [uneven ? '#fbeaea' : C.tile],
+              strokes: [uneven ? C.danger : C.sky],
+            })
+          );
+        }
+        function carton(x, base, w, h, fill, stroke) {
+          var roof = h * 0.18;
+          return (
+            box(x, base - h + roof, w, h - roof, fill, stroke, 1.5) +
+            '<path d="M' +
+            f1(x) +
+            ' ' +
+            f1(base - h + roof) +
+            ' L' +
+            f1(x + w / 2) +
+            ' ' +
+            f1(base - h) +
+            ' L' +
+            f1(x + w) +
+            ' ' +
+            f1(base - h + roof) +
+            '" fill="' +
+            fill +
+            '" stroke="' +
+            stroke +
+            '" stroke-width="1.5" stroke-linejoin="round"/>'
+          );
+        }
+        function pictureView(k, both) {
+          var w = 36;
+          var h = 54;
+          var base = 250;
+          var W = both ? w * k : w;
+          var s = bg() + seg(30, base, 380, base, C.line, 1);
+          s +=
+            carton(80, base, w, h, C.tile, C.sky) + txt(98, base + 16, '1000 bottles', C.ink, 14);
+          s +=
+            '<g class="pic" data-w="' +
+            f1(W) +
+            '" data-h="' +
+            f1(h * k) +
+            '">' +
+            carton(200, base, W, h * k, '#fbeaea', C.danger) +
+            '</g>';
+          s += txt(200 + W / 2, base + 16, k * 1000 + ' bottles', C.ink, 14);
+          return s;
+        }
+
+        // ---- cards ----
+        function cards(list) {
+          $('metrics').innerHTML = list
+            .map(function (c) {
+              return (
+                '<div class="metric' +
+                (c[3] ? ' ' + c[3] : '') +
+                '"><div class="k">' +
+                c[0] +
+                '</div><div class="v">' +
+                c[1] +
+                '</div><div class="f">' +
+                c[2] +
+                '</div></div>'
+              );
+            })
+            .join('');
+        }
+        function pieCards(values, i) {
+          var t = sum(values);
+          var ang = t ? (values[i] / t) * 360 : 0;
+          return [
+            ['Total', String(t), 'add all the frequencies'],
+            [CLUBS[i], String(values[i]), 'students'],
+            [
+              CLUBS[i] + ' sector',
+              fmt(ang) + '°',
+              values[i] + ' ÷ ' + t + ' × 360° = ' + fmt(ang) + '°',
+              'key',
+            ],
+            [
+              'Fraction of the whole',
+              frac(values[i], t),
+              t ? 'each student is ' + fmt(360 / t) + '°' : '',
+            ],
+          ];
+        }
+        function pct(n, d) {
+          return d ? fmt((n / d) * 100) : '0';
+        }
+        function twoCards() {
+          var c = S.sel2 >> 1;
+          var ta = sum(S.a);
+          var tb = sum(S.b);
+          var m = MODES[c];
+          return [
+            ['8A ' + m.toLowerCase(), String(S.a[c]), 'of ' + ta + ' students'],
+            ['8B ' + m.toLowerCase(), String(S.b[c]), 'of ' + tb + ' students'],
+            [
+              '8A ' + m.toLowerCase() + ' share',
+              pct(S.a[c], ta) + '%',
+              S.a[c] + ' ÷ ' + ta + ' × 100%',
+              'key',
+            ],
+            [
+              '8B ' + m.toLowerCase() + ' share',
+              pct(S.b[c], tb) + '%',
+              S.b[c] + ' ÷ ' + tb + ' × 100%',
+              'key',
+            ],
+          ];
+        }
+        function axisCards(values, start) {
+          var a = values[0];
+          var b = values[1];
+          var looks = (b - start) / (a - start);
+          return [
+            [
+              'Looks',
+              fmt(looks) + ' times as tall',
+              '(' + b + ' − ' + start + ') ÷ (' + a + ' − ' + start + ')',
+              start ? 'bad' : '',
+            ],
+            ['Really', (b / a).toFixed(2) + ' times as many', b + ' ÷ ' + a, 'good'],
+          ];
+        }
+
+        // ---- practice ----
+        var CH = [
+          {
+            kind: 'bars',
+            text: 'Drag the bars so that the Football sector of a pie chart would be exactly 90°.',
+            hint: '90° is a quarter of 360°. So Football must be a quarter of the total: the other clubs together must be 3 times Football.',
+            test: function () {
+              var t = sum(S.clubs);
+              return t > 0 && S.clubs[2] * 4 === t;
+            },
+            ok: function () {
+              return 'Yes: ' + S.clubs[2] + ' ÷ ' + sum(S.clubs) + ' × 360° = 90°.';
+            },
+            no: function () {
+              var t = sum(S.clubs);
+              return (
+                'Not yet: Football is ' +
+                S.clubs[2] +
+                ' ÷ ' +
+                t +
+                ' × 360° = ' +
+                fmt(t ? (S.clubs[2] / t) * 360 : 0) +
+                '°.'
+              );
+            },
+          },
+          {
+            kind: 'num',
+            text: 'In a pie chart of 72 students, 20 chose drama. What angle is the drama sector?',
+            unit: '°',
+            ans: 100,
+            hint: 'Share 360° between 72 students: each student is 5°. Then multiply by 20.',
+            wrong: {
+              20: 'That is the number of students. The angle is a share of 360°.',
+              5: 'That is the angle for one student. Now multiply by 20.',
+              260: 'That is the rest of the circle, not drama.',
+            },
+            ok: 'Correct: 20 ÷ 72 × 360° = 20 × 5° = 100°.',
+          },
+          {
+            kind: 'chart',
+            text: 'Which chart best shows how the noon temperature in Aswan changes through the year? Choose it, then check.',
+            p: 1,
+            ans: 'line',
+            hint: 'The months come in order: the question is about change over time.',
+          },
+          {
+            kind: 'axis',
+            text: 'Move the axis start so that the guava bar looks exactly 3 times as tall as the mango bar.',
+            values: [66, 78],
+            ans: 60,
+            hint: 'Above the start k the bars are 78 − k and 66 − k. Solve 78 − k = 3 × (66 − k).',
+          },
+          {
+            kind: 'num',
+            text: 'School A has 200 students and School B has 300. Both pie charts have a 72° sector for walking. How many more students walk at School B?',
+            unit: 'students',
+            ans: 20,
+            hint: '72° is 72 ÷ 360 = one fifth of each pie. Find one fifth of each school.',
+            wrong: {
+              0: 'The sectors are the same size, but the pies stand for different totals.',
+              40: 'That is School A: one fifth of 200. Now find School B and subtract.',
+              60: 'That is School B: one fifth of 300. Now subtract School A.',
+            },
+            ok: 'Correct: one fifth of 300 is 60, one fifth of 200 is 40, and 60 − 40 = 20.',
+          },
+          {
+            kind: 'mode',
+            text: '8A has 30 students and 8B has 40. Show the proportion of each class that walks, so that the classes can be compared fairly.',
+            ans: 'percent',
+            hint: 'The classes are different sizes. Which chart makes every class the same height, 100%?',
+          },
+        ];
+        var MODE_CHIPS = [
+          ['dual', 'Dual'],
+          ['compound', 'Compound'],
+          ['percent', 'Percentages'],
+        ];
+        function report() {
+          var n = Object.keys(done).length;
+          $('done-count').textContent = n + ' of 6 done';
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: n, total: 6 }),
+            );
+          }
+        }
+        function feedback(cls, t) {
+          var e = $('feedback');
+          e.className = 'feedback' + (cls ? ' ' + cls : '');
+          e.textContent = t;
+        }
+        function chips(box, list, current, cls) {
+          box.innerHTML = list
+            .map(function (c) {
+              return (
+                '<button type="button" class="btn ' +
+                cls +
+                '" data-v="' +
+                c[0] +
+                '" aria-pressed="' +
+                (c[0] === current) +
+                '">' +
+                c[1] +
+                '</button>'
+              );
+            })
+            .join('');
+        }
+        function loadChallenge(i) {
+          S.ch = i;
+          var c = CH[i];
+          S.chPick = '';
+          S.chStart = 0;
+          if (c.kind === 'bars') {
+            S.clubs = [15, 25, 40, 10, 30];
+            S.sel = 2;
+          }
+          $('ch-title').textContent = 'Challenge ' + (i + 1) + ' of 6';
+          $('ch-text').textContent = c.text;
+          $('answer-row').hidden = c.kind !== 'num';
+          $('answer-unit').textContent = c.unit || '';
+          $('answer').value = '';
+          $('ch-start-field').hidden = c.kind !== 'axis';
+          $('ch-start').value = '0';
+          $('ch-start-out').textContent = '0';
+          var box = $('ch-charts');
+          box.hidden = c.kind !== 'chart' && c.kind !== 'mode';
+          if (c.kind === 'chart') chips(box, CHARTS, '', 'cpick');
+          if (c.kind === 'mode') chips(box, MODE_CHIPS, '', 'cpick');
+          feedback('', '');
+          render();
+        }
+        function check() {
+          var c = CH[S.ch];
+          var right;
+          var msg;
+          if (c.kind === 'num') {
+            var v = parseFloat($('answer').value.replace(/[^0-9.\-]/g, ''));
+            if (isNaN(v)) {
+              feedback('no', 'Type a number first.');
+              return;
+            }
+            right = v === c.ans;
+            msg = right ? c.ok : c.wrong[v] || 'Try again. Use the hint if you need it.';
+          } else if (c.kind === 'bars') {
+            right = c.test();
+            msg = right ? c.ok() : c.no();
+          } else if (c.kind === 'chart') {
+            if (!S.chPick) {
+              feedback('no', 'Choose a chart first.');
+              return;
+            }
+            var g = PURPOSES[c.p].v[S.chPick];
+            right = S.chPick === c.ans;
+            msg = (right ? 'Yes: ' : GRADE[g[0]] + ': ') + g[1];
+          } else if (c.kind === 'axis') {
+            var k = S.chStart;
+            var looks = (c.values[1] - k) / (c.values[0] - k);
+            right = k === c.ans;
+            msg = right
+              ? 'Yes: (78 − 60) ÷ (66 − 60) = 18 ÷ 6 = 3, though 78 ÷ 66 is only about 1.2.'
+              : 'Not yet: with the axis from ' +
+                k +
+                ' the guava bar looks ' +
+                fmt(looks) +
+                ' times as tall.';
+          } else {
+            if (!S.chPick) {
+              feedback('no', 'Choose a chart first.');
+              return;
+            }
+            right = S.chPick === 'percent';
+            msg = right
+              ? 'Yes: every bar is 100%, so 40% of 8A and 35% of 8B can be compared fairly.'
+              : S.chPick === 'dual'
+                ? 'Not yet: 14 walkers in 8B look more than 12 in 8A, but 8B is a bigger class.'
+                : 'Not yet: the bars have different totals, so the walk parts are not fair to compare.';
+          }
+          feedback(right ? 'ok' : 'no', msg);
+          if (right && !done[S.ch]) {
+            done[S.ch] = true;
+            report();
+          }
+        }
+
+        // ---- render ----
+        function setNudge(show, what) {
+          $('nudge').hidden = !show;
+          if (show) $('nudge-what').textContent = what;
+        }
+        function render() {
+          var t = S.tab;
+          var s = '';
+          var title = '';
+          var tip = '';
+          CUR.inv = null;
+          CUR.set = null;
+          setNudge(false);
+          if (t === 'pie') {
+            title = 'Club choices of Year 8';
+            s = S.v1 === 'bar' ? clubBars(S.clubs, S.sel, true) : clubPie(S.clubs, S.sel);
+            CUR.set = clubSet;
+            tip =
+              S.v1 === 'bar'
+                ? 'Drag the top of a bar, or use − and +.'
+                : 'Use − and + to change the chosen club. Each sector is redrawn from the numbers.';
+            setNudge(true, CLUBS[S.sel] + ': ' + S.clubs[S.sel]);
+            cards(pieCards(S.clubs, S.sel));
+          } else if (t === 'two') {
+            title = 'How 8A and 8B travel to school';
+            if (S.v2 === 'dual') {
+              s = dual(S.a, S.b, S.sel2, true);
+              CUR.set = twoSet;
+              setNudge(
+                true,
+                (S.sel2 % 2 ? '8B ' : '8A ') +
+                  MODES[S.sel2 >> 1].toLowerCase() +
+                  ': ' +
+                  (S.sel2 % 2 ? S.b : S.a)[S.sel2 >> 1],
+              );
+              tip = 'Drag the top of a bar. Then switch to compound or percentages.';
+            } else {
+              s = compound(S.a, S.b, S.v2 === 'percent');
+              tip =
+                S.v2 === 'percent'
+                  ? 'Each bar is 100%: the parts are proportions.'
+                  : 'Each whole bar is a class total.';
+            }
+            cards(twoCards());
+          } else if (t === 'choose') {
+            var P = PURPOSES[S.p];
+            title = 'Question ' + (S.p + 1) + ' of 5';
+            $('purpose-text').textContent = P.q;
+            $('purpose-data').textContent = P.data;
+            s = purposeChart(S.p, S.pick);
+            tip = 'Choose a chart. The card says how well it fits the question.';
+            var list = [['Kind of data', P.type, 'from the question']];
+            if (S.pick) {
+              var g = P.v[S.pick];
+              list.push([
+                GRADE[g[0]],
+                CHARTS.filter(function (c) {
+                  return c[0] === S.pick;
+                })[0][1],
+                g[1],
+                g[0] === 'best' ? 'good' : g[0] === 'poor' ? 'bad' : 'key',
+              ]);
+            }
+            cards(list);
+          } else if (t === 'trick') {
+            $('start-field').hidden = S.v4 !== 'axis';
+            $('scale-field').hidden = S.v4 !== 'scale';
+            $('pic-field').hidden = S.v4 !== 'picture';
+            if (S.v4 === 'axis') {
+              title = 'Cups of juice sold';
+              s = axisView([84, 92], ['Mango', 'Guava'], S.start, 100);
+              tip = 'Move the axis start. The numbers stay true; the picture changes.';
+              cards(axisCards([84, 92], S.start));
+            } else if (S.v4 === 'scale') {
+              title = 'Trees planted by the school';
+              var un = S.v5 === 'uneven';
+              s = scaleView(un);
+              tip = un
+                ? 'Equal gaps on the axis stand for steps of 10, 10, 30 and 50.'
+                : 'Equal gaps stand for equal steps of 20.';
+              var h1 = Y0 - (un ? unevenY(10) : Y0 - 10 * ((Y0 - TOP) / 100));
+              var h4 = Y0 - (un ? unevenY(100) : Y0 - 100 * ((Y0 - TOP) / 100));
+              cards([
+                ['Week 4 ÷ Week 1', '10 times', '100 ÷ 10', 'good'],
+                [
+                  'Bar heights',
+                  fmt(h4 / h1) + ' times as tall',
+                  un ? 'uneven scale' : 'even scale',
+                  un ? 'bad' : 'good',
+                ],
+              ]);
+            } else {
+              title = 'Bottles of juice sold';
+              var both = S.v6 === 'both';
+              s = pictureView(S.k, both);
+              tip = both
+                ? 'The second carton is ' + S.k + ' times as tall and ' + S.k + ' times as wide.'
+                : 'The second carton is only taller: its area grows like the sales.';
+              cards([
+                ['Sales', S.k + ' times as many', S.k * 1000 + ' ÷ 1000', 'good'],
+                [
+                  'Picture area',
+                  fmt(both ? S.k * S.k : S.k) + ' times as big',
+                  both ? S.k + ' × ' + S.k : S.k + ' × 1',
+                  both && S.k > 1 ? 'bad' : 'good',
+                ],
+              ]);
+            }
+          } else {
+            var c = CH[S.ch];
+            title = 'Practice';
+            if (c.kind === 'bars') {
+              s = clubBars(S.clubs, S.sel, true);
+              CUR.set = clubSet;
+              setNudge(true, CLUBS[S.sel] + ': ' + S.clubs[S.sel]);
+              tip = 'Drag the bars, or choose a bar and use − and +.';
+              cards([
+                ['Total', String(sum(S.clubs)), 'all clubs'],
+                ['Football', String(S.clubs[2]), 'students'],
+              ]);
+            } else if (c.kind === 'num' && S.ch === 1) {
+              s = bg() + pie(['Drama', 'Other'], [20, 52], 200, 160, 112, { hideAngles: true });
+              tip = 'The picture shows the question.';
+              cards([['Students', '72', 'in the survey']]);
+            } else if (c.kind === 'num') {
+              s =
+                bg() +
+                pie(['Walk', 'Other'], [1, 4], 105, 150, 72, { hideAngles: true }) +
+                pie(['Walk', 'Other'], [1, 4], 295, 150, 72, { hideAngles: true });
+              s +=
+                txt(105, 250, 'School A, 200', C.ink, 14) +
+                txt(295, 250, 'School B, 300', C.ink, 14);
+              tip = 'Equal sectors: 72° in each pie.';
+              cards([['Walking sector', '72°', 'in both pie charts']]);
+            } else if (c.kind === 'chart') {
+              s = purposeChart(c.p, S.chPick);
+              tip = 'Choose a chart, then check.';
+              cards([]);
+            } else if (c.kind === 'axis') {
+              s = axisView(c.values, ['Mango', 'Guava'], S.chStart, 80);
+              tip = 'Move the axis start with the slider.';
+              cards(axisCards(c.values, S.chStart).slice(0, 1));
+            } else {
+              s =
+                S.chPick === 'dual'
+                  ? dual(A0, B0, -1, false)
+                  : S.chPick
+                    ? compound(A0, B0, S.chPick === 'percent')
+                    : message('Choose a chart', 'Pick one of the three charts.', true);
+              tip = 'Choose a chart, then check.';
+              cards([]);
+            }
+          }
+          draw.innerHTML = s;
+          $('stage-title').textContent = title;
+          $('instruction').textContent = tip;
+        }
+        function clubSet(i, v) {
+          S.sel = i;
+          if (v !== undefined) S.clubs[i] = Math.max(0, Math.min(50, v));
+        }
+        function twoSet(i, v) {
+          S.sel2 = i;
+          if (v === undefined) return;
+          var l = i % 2 ? S.b : S.a;
+          l[i >> 1] = Math.max(0, Math.min(20, v));
+        }
+        function current() {
+          return S.tab === 'two' ? (S.sel2 % 2 ? S.b : S.a)[S.sel2 >> 1] : S.clubs[S.sel];
+        }
+
+        // ---- events ----
+        function setTab(t) {
+          S.tab = t;
+          document.querySelectorAll('.tab').forEach(function (b) {
+            b.setAttribute('aria-selected', String(b.dataset.tab === t));
+          });
+          document.querySelectorAll('[data-panel]').forEach(function (p) {
+            p.hidden = p.dataset.panel !== t;
+          });
+          if (t === 'practice') loadChallenge(S.ch);
+          else render();
+        }
+        document.querySelectorAll('.tab').forEach(function (b) {
+          b.addEventListener('click', function () {
+            setTab(b.dataset.tab);
+          });
+        });
+        function group(cls, key) {
+          document.querySelectorAll('.' + cls).forEach(function (b) {
+            b.addEventListener('click', function () {
+              S[key] = b.dataset.v;
+              document.querySelectorAll('.' + cls).forEach(function (o) {
+                o.setAttribute('aria-pressed', String(o === b));
+              });
+              render();
+            });
+          });
+        }
+        group('v1', 'v1');
+        group('v2', 'v2');
+        group('v4', 'v4');
+        group('v5', 'v5');
+        group('v6', 'v6');
+        chips(
+          $('club-chips'),
+          CLUBS.map(function (c, i) {
+            return [String(i), c];
+          }),
+          '2',
+          'club',
+        );
+        document.querySelectorAll('.club').forEach(function (b) {
+          b.addEventListener('click', function () {
+            S.sel = Number(b.dataset.v);
+            syncClubs();
+            render();
+          });
+        });
+        function syncClubs() {
+          document.querySelectorAll('.club').forEach(function (o) {
+            o.setAttribute('aria-pressed', String(Number(o.dataset.v) === S.sel));
+          });
+        }
+        var chooseBox = document.querySelector('[data-panel="choose"] .charts');
+        chips(chooseBox, CHARTS, '', 'pick3');
+        chooseBox.addEventListener('click', function (e) {
+          var b = e.target.closest('button');
+          if (!b) return;
+          S.pick = b.dataset.v;
+          chips(chooseBox, CHARTS, S.pick, 'pick3');
+          render();
+        });
+        $('next-purpose').addEventListener('click', function () {
+          S.p = (S.p + 1) % PURPOSES.length;
+          S.pick = '';
+          chips(chooseBox, CHARTS, '', 'pick3');
+          render();
+        });
+        $('ch-charts').addEventListener('click', function (e) {
+          var b = e.target.closest('button');
+          if (!b) return;
+          S.chPick = b.dataset.v;
+          chips($('ch-charts'), CH[S.ch].kind === 'chart' ? CHARTS : MODE_CHIPS, S.chPick, 'cpick');
+          render();
+        });
+        $('start').addEventListener('input', function (e) {
+          S.start = Number(e.target.value);
+          $('start-out').textContent = String(S.start);
+          render();
+        });
+        $('ch-start').addEventListener('input', function (e) {
+          S.chStart = Number(e.target.value);
+          $('ch-start-out').textContent = String(S.chStart);
+          render();
+        });
+        $('pic').addEventListener('input', function (e) {
+          S.k = Number(e.target.value);
+          $('pic-out').textContent = String(S.k);
+          render();
+        });
+        function nudge(d) {
+          if (!CUR.set) return;
+          CUR.set(S.tab === 'two' ? S.sel2 : S.sel, current() + d);
+          render();
+        }
+        $('vminus').addEventListener('click', function () {
+          nudge(-1);
+        });
+        $('vplus').addEventListener('click', function () {
+          nudge(1);
+        });
+        $('check').addEventListener('click', check);
+        $('answer').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') check();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback('hint', CH[S.ch].hint);
+        });
+        $('next').addEventListener('click', function () {
+          loadChallenge((S.ch + 1) % CH.length);
+        });
+        $('reset').addEventListener('click', function () {
+          var keep = S.tab;
+          var ch = S.ch;
+          defaults();
+          S.ch = ch;
+          [
+            ['v1', 'bar'],
+            ['v2', 'dual'],
+            ['v4', 'axis'],
+            ['v5', 'uneven'],
+            ['v6', 'both'],
+          ].forEach(function (g) {
+            document.querySelectorAll('.' + g[0]).forEach(function (o) {
+              o.setAttribute('aria-pressed', String(o.dataset.v === g[1]));
+            });
+          });
+          $('start').value = '0';
+          $('start-out').textContent = '0';
+          $('pic').value = '2';
+          $('pic-out').textContent = '2';
+          chips(chooseBox, CHARTS, '', 'pick3');
+          syncClubs();
+          setTab(keep);
+        });
+
+        // dragging a bar: its value snaps to a whole number, so its top sits exactly on the axis
+        var dragging = -1;
+        function toSvg(e) {
+          var m = svg.getScreenCTM();
+          if (!m) return null;
+          var p = svg.createSVGPoint();
+          p.x = e.clientX;
+          p.y = e.clientY;
+          return p.matrixTransform(m.inverse());
+        }
+        svg.addEventListener('pointerdown', function (e) {
+          var g = e.target.closest && e.target.closest('.grab');
+          if (!g || !CUR.inv || !CUR.set) return;
+          dragging = Number(g.dataset.i);
+          svg.setPointerCapture(e.pointerId);
+          e.preventDefault();
+          move(e);
+        });
+        function move(e) {
+          if (dragging < 0 || !CUR.inv) return;
+          var p = toSvg(e);
+          if (!p) return;
+          CUR.set(dragging, Math.round(CUR.inv(p.y)));
+          if (S.tab === 'pie') syncClubs();
+          render();
+        }
+        svg.addEventListener('pointermove', move);
+        function stop(e) {
+          if (dragging < 0) return;
+          dragging = -1;
+          if (svg.hasPointerCapture(e.pointerId)) svg.releasePointerCapture(e.pointerId);
+        }
+        svg.addEventListener('pointerup', stop);
+        svg.addEventListener('pointercancel', stop);
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
