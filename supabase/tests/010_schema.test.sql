@@ -14,7 +14,8 @@ select tables_are('public', array[
   'whatsapp_steps', 'totp_steps', 'verified_sessions', 'panel_sessions',
   'content_sources', 'content_publish_tokens', 'content_narration_sources',
   'content_unit_tests',
-  'plans', 'subscriptions', 'entitlements', 'app_settings', 'audit_log'
+  'plans', 'subscriptions', 'entitlements', 'family_billing', 'trial_memory', 'billing_intents',
+  'billing_events', 'app_settings', 'audit_log'
 ], 'public has exactly the tables of the data model');
 
 select views_are('public', array[

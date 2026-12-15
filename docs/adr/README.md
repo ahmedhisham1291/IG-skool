@@ -86,3 +86,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0082](0082-feature-switches-in-the-panel.md) | Feature switches are set in the panel's Settings, and notifications and the weekly email have one (shares its number with the record above) |
 | [0083](0083-production-follows-main.md) | Production follows main by itself: the server first, then the panel, once the owner has turned it on |
 | [0084](0084-attached-files-open-inside-the-app.md) | Attached files open inside the app, under the screenshot block; PDFs through a bundled pdf.js page |
+| [0085](0085-payments-family-levels.md) | Payments: one family subscription in three levels (Pro 1 to 3 = number of kids), a server free week for the first 3 kids of a family, access from one entitlement table behind `free_period` |
