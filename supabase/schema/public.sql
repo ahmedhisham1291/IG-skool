@@ -940,6 +940,11 @@ begin
        or (v #>> '{}')::numeric <> trunc((v #>> '{}')::numeric) then
       raise exception 'exam.default_max_attempts must be a whole number from 1 to 10' using errcode = '23514';
     end if;
+  elsif new.key = 'family.max_kids' then
+    if jsonb_typeof(v) <> 'number' or (v #>> '{}')::numeric not between 1 and 8
+       or (v #>> '{}')::numeric <> trunc((v #>> '{}')::numeric) then
+      raise exception 'family.max_kids must be a whole number from 1 to 8' using errcode = '23514';
+    end if;
   elsif new.key = 'consent.guardian' then
     if jsonb_typeof(v) <> 'object'
        or jsonb_typeof(v -> 'version') is distinct from 'string'
@@ -1032,8 +1037,7 @@ CREATE OR REPLACE FUNCTION "public"."check_family_kid_limit"() RETURNS "trigger"
     SET "search_path" TO ''
     AS $$
 declare
-  -- MAX_KIDS_PER_FAMILY in packages/shared; create-kid's tests check that both agree.
-  v_max constant integer := 8;
+  v_max integer := public.family_max_kids();
 begin
   if new.role <> 'kid' or new.parent_id is null then
     return new;
@@ -1671,6 +1675,70 @@ $$;
 ALTER FUNCTION "public"."exam_key_revealed"("p_exam" "uuid", "p_question" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."family_billing_state"("p_parent" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'free_period', coalesce((select s.value = 'true'::jsonb from public.app_settings s where s.key = 'free_period'), false),
+    'max_kids', public.family_max_kids(),
+    'trials_used', coalesce((select f.trials_used from public.family_billing f where f.parent_id = p_parent), 0),
+    'subscription', (
+      select jsonb_build_object(
+        'level', pl.level, 'billing_interval', pl.billing_interval, 'provider', s.provider,
+        'status', s.status, 'current_period_end', s.current_period_end,
+        'grace_ends_at', s.grace_ends_at, 'pending_level', pp.level, 'auto_renew', s.auto_renew)
+      from public.subscriptions s
+      join public.plans pl on pl.id = s.plan_id
+      left join public.plans pp on pp.id = s.pending_plan_id
+      where s.parent_id = p_parent and s.status in ('active', 'in_grace', 'billing_retry')
+      limit 1
+    ),
+    'kids', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'id', k.id, 'first_name', k.display_name, 'created_at', k.created_at,
+        'free_until', (select max(e.ends_at) from public.entitlements e where e.user_id = k.id and e.kind = 'trial'),
+        'access', coalesce((
+          select e.kind from public.entitlements e
+          where e.user_id = k.id and e.subject_id is null and e.starts_at <= now()
+            and (e.ends_at is null or e.ends_at > now())
+          order by case e.kind when 'grant' then 0 when 'pro' then 1 else 2 end
+          limit 1), 'none'),
+        'access_ends_at', (
+          select case when bool_or(e.ends_at is null) then null else max(e.ends_at) end
+          from public.entitlements e
+          where e.user_id = k.id and e.subject_id is null and e.starts_at <= now()
+            and (e.ends_at is null or e.ends_at > now()))
+      ) order by k.created_at, k.id)
+      from public.profiles k
+      where k.parent_id = p_parent and k.role = 'kid'
+    ), '[]'::jsonb)
+  )
+  where exists (select 1 from public.profiles p where p.id = p_parent and p.role = 'parent')
+$$;
+
+
+ALTER FUNCTION "public"."family_billing_state"("p_parent" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."family_billing_state"("p_parent" "uuid") IS 'A family''s billing facts for billing-state and create-kid (adr 0085). Null for a non-parent. Service role only.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."family_max_kids"() RETURNS integer
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(
+    (select (s.value #>> '{}')::integer from public.app_settings s
+     where s.key = 'family.max_kids' and jsonb_typeof(s.value) = 'number'),
+    8)
+$$;
+
+
+ALTER FUNCTION "public"."family_max_kids"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."find_kid_code"("p_hash" "text") RETURNS TABLE("code_id" "uuid", "kid_id" "uuid", "kid_first_name" "text", "parent_id" "uuid")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -1686,6 +1754,45 @@ $$;
 
 
 ALTER FUNCTION "public"."find_kid_code"("p_hash" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[] DEFAULT '{}'::"text"[]) RETURNS timestamp with time zone
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_used smallint;
+  v_until timestamptz := now() + interval '7 days';
+begin
+  if not exists (
+    select 1 from public.profiles k
+    join public.profiles p on p.id = k.parent_id and p.role = 'parent'
+    where k.id = p_kid and k.role = 'kid' and k.parent_id = p_parent
+  ) then
+    raise exception 'not a kid of this parent' using errcode = '22023';
+  end if;
+  insert into public.family_billing (parent_id, trials_used)
+  values (p_parent, coalesce((
+    select max(m.used) from public.trial_memory m
+    where m.hash = any(coalesce(p_memory, '{}')) and m.expires_at > now()), 0))
+  on conflict (parent_id) do nothing;
+  select f.trials_used into v_used from public.family_billing f where f.parent_id = p_parent for update;
+  if v_used >= 3 or exists (select 1 from public.entitlements e where e.user_id = p_kid and e.kind = 'trial') then
+    return null;
+  end if;
+  update public.family_billing set trials_used = v_used + 1 where parent_id = p_parent;
+  insert into public.entitlements (user_id, subject_id, source, kind, starts_at, ends_at)
+  values (p_kid, null, 'free_week', 'trial', now(), v_until);
+  return v_until;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[]) IS 'create-kid: the kid''s free week while the family has used fewer than 3 (adr 0085). Service role only.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."guard_call"("p_user" "uuid", "p_session" "uuid", "p_roles" "public"."app_role"[], "p_allow_weak" boolean, "p_key" "text", "p_limits" "jsonb") RETURNS "jsonb"
@@ -3163,6 +3270,37 @@ $$;
 
 
 ALTER FUNCTION "public"."release_rate_limit"("p_key" "text", "p_window_s" integer) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."remember_family_trials"("p_parent" "uuid", "p_memory" "text"[]) RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  v_used smallint := coalesce((select f.trials_used from public.family_billing f where f.parent_id = p_parent), 0);
+  v_count integer := 0;
+begin
+  delete from public.trial_memory m where m.expires_at <= now();
+  if v_used = 0 then
+    return 0;
+  end if;
+  insert into public.trial_memory (hash, used, expires_at)
+  select distinct h, v_used, now() + interval '12 months'
+  from unnest(coalesce(p_memory, '{}')) as h
+  where h ~ '^[0-9a-f]{64}$'
+  on conflict (hash) do update
+    set used = greatest(public.trial_memory.used, excluded.used), expires_at = excluded.expires_at;
+  get diagnostics v_count = row_count;
+  return v_count;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."remember_family_trials"("p_parent" "uuid", "p_memory" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."remember_family_trials"("p_parent" "uuid", "p_memory" "text"[]) IS 'delete-family: keeps the family''s free weeks used under keyed hashes for 12 months (adr 0085). Service role only.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."remember_hidden_content"() RETURNS "trigger"
@@ -6929,8 +7067,23 @@ GRANT ALL ON FUNCTION "public"."exam_key_revealed"("p_exam" "uuid", "p_question"
 
 
 
+REVOKE ALL ON FUNCTION "public"."family_billing_state"("p_parent" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."family_billing_state"("p_parent" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."family_max_kids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."family_max_kids"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."find_kid_code"("p_hash" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."find_kid_code"("p_hash" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[]) TO "service_role";
 
 
 
@@ -7239,6 +7392,11 @@ GRANT ALL ON FUNCTION "public"."register_push_token"("p_token" "text", "p_platfo
 
 REVOKE ALL ON FUNCTION "public"."release_rate_limit"("p_key" "text", "p_window_s" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."release_rate_limit"("p_key" "text", "p_window_s" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."remember_family_trials"("p_parent" "uuid", "p_memory" "text"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."remember_family_trials"("p_parent" "uuid", "p_memory" "text"[]) TO "service_role";
 
 
 

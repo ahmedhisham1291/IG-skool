@@ -157,6 +157,11 @@ export interface AuthAdmin {
   updateUser(id: string, patch: { appMetadata: Record<string, string> }): Promise<void>;
   deleteUser(id: string): Promise<void>;
   getEmail(id: string): Promise<string | null>;
+  /** The email and the Apple or Google identities of a user (the free-week memory, adr 0085). */
+  getSignInFacts(id: string): Promise<{
+    email: string | null;
+    identities: { provider: string; subject: string }[];
+  }>;
   /**
    * The account that has this email, if any: its role and whether the email is confirmed
    * (invite_target() in SQL). invite-teacher asks before inviting.

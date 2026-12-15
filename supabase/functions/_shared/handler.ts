@@ -10,6 +10,7 @@ import type { StepStore } from './step_ports.ts';
 import { AppError, toErrorBody } from '@ig-skool/shared';
 import { bearerToken, type Caller, type GuardRule, guardCall } from './guard.ts';
 import type { LearningStore } from './learning_ports.ts';
+import type { BillingStore } from './billing_ports.ts';
 import type { AuthAdmin, SessionMinter, Store, VerifyToken } from './ports.ts';
 import type { Limit } from './rate_limit.ts';
 import { parseInput } from './validate.ts';
@@ -38,6 +39,10 @@ export interface Deps {
   secondStep: SecondStepDeps;
   /** Assessments, attempts and progress (W11). */
   learning: LearningStore;
+  /** Free weeks and family billing facts (adr 0085). */
+  billing: BillingStore;
+  /** HMAC key of the free-week memory; null while TRIAL_MEMORY_KEY is not set (feature off). */
+  trialMemoryKey: Promise<CryptoKey> | null;
   auth: AuthAdmin;
   verifyToken: VerifyToken;
   /** Creates and ends sessions from the server (kid-sign-in). */

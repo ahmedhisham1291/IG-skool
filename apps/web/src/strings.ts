@@ -24,6 +24,7 @@ export const strings = {
     code_locked: 'Too many wrong tries. Ask for a new code.',
     last_step: 'Keep at least one second step. Add another one before removing this one.',
     unit_test_locked: 'Finish all the lessons in this unit to open the test.',
+    upgrade_required: 'Adding another child needs the next plan level. Move up in Plans first.',
     phone_unsupported: 'We cannot send WhatsApp codes to this country yet. Try another number.',
     rate_limited: 'Too many tries. Wait a few minutes and try again.',
     captcha_failed: 'We could not check that you are not a robot. Try again.',

@@ -6,6 +6,8 @@ import { loadEnv } from './env.ts';
 import { createLogger, reporterFromEnv } from './monitoring.ts';
 import type { Deps, Logger } from './handler.ts';
 import { SupabaseLearningStore } from './supabase_learning.ts';
+import { SupabaseBillingStore } from './supabase_billing.ts';
+import { importTrialMemoryKey } from './trial_memory.ts';
 import { SupabaseSessionMinter } from './supabase_sessions.ts';
 import { importStepKey } from './step_crypto.ts';
 import { SupabaseStepStore } from './supabase_steps.ts';
@@ -41,6 +43,8 @@ export function liveDeps(): Deps {
       review: env.secondStep.review,
     },
     learning: new SupabaseLearningStore(db),
+    billing: new SupabaseBillingStore(db),
+    trialMemoryKey: env.trialMemoryKey ? importTrialMemoryKey(env.trialMemoryKey) : null,
     auth: new SupabaseAuthAdmin(db),
     verifyToken: tokenVerifier(db),
     sessions: new SupabaseSessionMinter(

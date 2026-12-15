@@ -1,9 +1,13 @@
 // The kid's outline: the progress functions of W13 (docs/adr/0008) and the public free-period
-// switch. RLS and the functions decide what the kid may see; this only reads it.
+// switch. RLS and the functions decide what the kid may see; this only reads it. While the free
+// period is on, nothing else is asked; once it is off (payments, docs/adr/0085), billing-state
+// says whether the kid's lessons are open or the kid should ask the parent.
 
 import {
+  type KidBillingState,
   PROGRESS_RPC,
   accessFactsFrom,
+  billingStateResponse,
   canOpenLesson,
   lessonProgressRow,
   sectionProgressRow,
@@ -12,11 +16,22 @@ import {
 } from '@ig-skool/shared';
 import { z } from 'zod';
 import { db, parseResult } from '@/lib/db';
+import { callFunction } from '@/lib/functions';
 import { buildOutline, type Outline } from '../model/outline';
 
+/** The kid's own answer of billing-state; null for any other role. */
+async function fetchKidBilling(): Promise<KidBillingState | null> {
+  const state = await callFunction(
+    'billing-state',
+    {},
+    { parse: (data) => billingStateResponse.parse(data) },
+  );
+  return state.role === 'kid' ? state : null;
+}
+
 /**
- * Whether lessons show as open, through the one access helper of @ig-skool/shared: today the
- * public `free_period` key of app_settings (plans are unused).
+ * Whether lessons show as open, through the one access helper of @ig-skool/shared: the public
+ * `free_period` key of app_settings, and only when it is off the kid's billing-state.
  */
 export async function fetchLessonsOpen(): Promise<boolean> {
   const result = await db()
@@ -25,7 +40,8 @@ export async function fetchLessonsOpen(): Promise<boolean> {
     .eq('key', 'free_period')
     .maybeSingle();
   const row = parseResult(z.object({ value: z.unknown() }).nullable(), result, 'free period');
-  return canOpenLesson(accessFactsFrom(row?.value));
+  if (canOpenLesson(accessFactsFrom(row?.value))) return true;
+  return canOpenLesson(accessFactsFrom(row?.value, await fetchKidBilling()));
 }
 
 export async function fetchOutline(kidId: string): Promise<Outline> {
