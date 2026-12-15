@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Functions lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      svg:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 17px;
+        line-height: 24px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      i {
+        font-family: var(--read);
+      }
+      .chain {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px 6px;
+        font-family: var(--font);
+        font-size: 20px;
+        line-height: 28px;
+        min-height: 44px;
+        margin: 0 0 4px;
+      }
+      .chain .op {
+        border: 1px solid var(--ink);
+        border-radius: 10px;
+        padding: 2px 10px;
+      }
+      .chain .arr {
+        color: var(--muted);
+      }
+      .chain .out {
+        color: var(--success);
+        font-weight: 500;
+      }
+      .chain.back .op {
+        border-color: var(--sky-deep);
+        color: var(--sky-deep);
+      }
+      .fn {
+        text-align: center;
+        font-family: var(--font);
+        font-size: 18px;
+        color: var(--brass-deep);
+        margin: 0 0 4px;
+      }
+      #plot {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .xbar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .xbar output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 96px;
+        text-align: center;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 8px;
+        margin: 16px 0 0;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        background: var(--surface);
+        min-width: 0;
+      }
+      .metric .k {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 24px;
+        line-height: 32px;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric.formula .v {
+        font-size: 18px;
+        line-height: 28px;
+      }
+      .metric.in .v {
+        color: var(--ink);
+      }
+      .metric.out .v {
+        color: var(--brass-deep);
+      }
+      .metric.ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .table {
+        grid-column: 1 / -1;
+        overflow: hidden;
+      }
+      .table table {
+        border-collapse: collapse;
+        width: 100%;
+        font-family: var(--font);
+        font-size: 18px;
+        text-align: center;
+        table-layout: fixed;
+      }
+      .table td,
+      .table th {
+        border: 1px solid var(--line);
+        padding: 4px 2px;
+        font-weight: 400;
+      }
+      .table th {
+        color: var(--muted);
+        width: 15%;
+      }
+      .table td.cur {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .row .lab {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .row output {
+        font-family: var(--font);
+        font-size: 20px;
+        min-width: 40px;
+        text-align: center;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .opts {
+        display: grid;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .opts .btn {
+        text-align: left;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        min-height: 22px;
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .prompt {
+        margin: 12px 0;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Functions<small>Year 8, lesson 9.4</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Function machines</h1>
+      <p class="intro">
+        A function turns each input into one output. The top number line holds the inputs and the
+        bottom one the outputs; the arrow joins an input to its output. Drag the point along the
+        line to change the number and watch the machine work.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="machine" aria-selected="true">
+          <span class="n">Step 1</span>Machine
+        </button>
+        <button class="tab" role="tab" data-tab="back" aria-selected="false">
+          <span class="n">Step 2</span>Backwards
+        </button>
+        <button class="tab" role="tab" data-tab="table" aria-selected="false">
+          <span class="n">Step 3</span>Table
+        </button>
+        <button class="tab" role="tab" data-tab="forms" aria-selected="false">
+          <span class="n">Step 4</span>More forms
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing">
+          <div class="chain" id="chain" aria-live="polite"></div>
+          <p class="fn" id="eq"></p>
+          <svg
+            id="plot"
+            viewBox="0 0 640 400"
+            role="slider"
+            tabindex="0"
+            aria-label="Drag along a number line or use the arrow keys"
+            aria-valuemin="0"
+            aria-valuemax="10"
+            aria-valuenow="2"
+          ></svg>
+          <div class="xbar">
+            <button type="button" class="btn" id="xdown" aria-label="Decrease input">−</button>
+            <output id="xval" aria-live="polite">x = 2</output>
+            <button type="button" class="btn" id="xup" aria-label="Increase input">+</button>
+          </div>
+          <p class="hintline" id="hintline"></p>
+          <div class="metrics" id="metrics" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="machine">
+            <h2>Build a machine</h2>
+            <p>Set the two operations and their order. Then drag the input on the top line.</p>
+            <div class="row">
+              <span class="lab">Multiply by</span>
+              <button type="button" class="btn" id="mdown" aria-label="Decrease multiplier">
+                −
+              </button>
+              <output id="mval">3</output>
+              <button type="button" class="btn" id="mup" aria-label="Increase multiplier">+</button>
+            </div>
+            <div class="row">
+              <span class="lab">Add (a negative number subtracts)</span>
+              <button type="button" class="btn" id="cdown" aria-label="Decrease number added">
+                −
+              </button>
+              <output id="cval">1</output>
+              <button type="button" class="btn" id="cup" aria-label="Increase number added">
+                +
+              </button>
+            </div>
+            <div class="chips" role="group" aria-label="Order of the operations">
+              <button type="button" class="btn chosen" id="mulFirst" aria-pressed="true">
+                Multiply first
+              </button>
+              <button type="button" class="btn" id="addFirst" aria-pressed="false">
+                Add first
+              </button>
+            </div>
+          </div>
+          <div data-panel="back" hidden>
+            <h2>Run it backwards</h2>
+            <p>
+              Now drag the <b>output</b> on the bottom line. To find the input, undo each step with
+              its inverse, the last step first.
+            </p>
+          </div>
+          <div data-panel="table" hidden>
+            <h2>Table and mapping diagram</h2>
+            <p>
+              Each arrow joins an input to its output. Look at the outputs: when the input goes up
+              by 1, they go up by the multiplier. Drag to pick an input.
+            </p>
+          </div>
+          <div data-panel="forms" hidden>
+            <h2>More forms</h2>
+            <p>The way a function is written shows the order of its steps.</p>
+            <div class="chips" role="group" aria-label="Choose a function">
+              <button type="button" class="btn chosen" data-form="0" aria-pressed="true">
+                y = 2(x + 3)
+              </button>
+              <button type="button" class="btn" data-form="1" aria-pressed="false">
+                y = x ÷ 2 − 1
+              </button>
+              <button type="button" class="btn" data-form="2" aria-pressed="false">y = x²</button>
+            </div>
+          </div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count">0 of 6 done</span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+            <h3 id="ptitle"></h3>
+            <p class="prompt" id="pprompt"></p>
+            <div class="opts" id="popts"></div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+          </div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Function</b
+            ><span class="f">A rule that turns each input into exactly one output</span>
+          </li>
+          <li>
+            <b>Function machine</b
+            ><span class="f">A chain of operations, done in order: × 3 then + 1</span>
+          </li>
+          <li>
+            <b>Two ways to write it</b
+            ><span class="f"><i>y</i> = 3<i>x</i> + 1, or <i>x</i> → 3<i>x</i> + 1</span>
+          </li>
+          <li>
+            <b>Brackets first</b
+            ><span class="f"
+              ><i>y</i> = 3(<i>x</i> + 1) adds first; <i>y</i> = <i>x</i> ÷ 2 − 1 divides
+              first</span
+            >
+          </li>
+          <li>
+            <b>Mapping diagram</b><span class="f">An arrow from each input to its output</span>
+          </li>
+          <li>
+            <b>From a table</b
+            ><span class="f"
+              >Rise in the outputs for each 1 on the input = the multiplier; then compare with the
+              multiples</span
+            >
+          </li>
+          <li>
+            <b>From two pairs</b
+            ><span class="f">Multiplier = rise in the outputs ÷ rise in the inputs</span>
+          </li>
+          <li>
+            <b>Inverse function</b
+            ><span class="f"
+              >Undo the steps, the last first: <i>x</i> → 4<i>x</i> − 3 has the inverse <i>x</i> →
+              (<i>x</i> + 3) ÷ 4</span
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var NS = 'http://www.w3.org/2000/svg';
+        var X = '<i>x</i>';
+        var Y = '<i>y</i>';
+        var MINUS = '−';
+        var TOTAL = 6;
+        var VW = 640;
+        var L = 60;
+        var R = 580;
+        var YT = 110;
+        var YB = 300;
+
+        function num(n) {
+          var r = Math.round(n * 100) / 100;
+          return (r < 0 ? MINUS : '') + String(Math.abs(r));
+        }
+        function br(n) {
+          return n < 0 ? '(' + num(n) + ')' : num(n);
+        }
+        function signed(c) {
+          return (c < 0 ? ' ' + MINUS + ' ' : ' + ') + num(Math.abs(c));
+        }
+
+        /* ---- Functions. A machine is a list of steps; each step has a label, a rule and its
+           inverse. ---- */
+        function mul(m) {
+          return {
+            op: '× ' + m,
+            f: function (v) {
+              return v * m;
+            },
+            inv: '÷ ' + m,
+            g: function (v) {
+              return v / m;
+            },
+            say: function (v) {
+              return br(v) + ' × ' + m;
+            },
+            unsay: function (v) {
+              return br(v) + ' ÷ ' + m;
+            },
+          };
+        }
+        function add(c) {
+          var neg = c < 0;
+          var a = Math.abs(c);
+          return {
+            op: (neg ? MINUS + ' ' : '+ ') + a,
+            f: function (v) {
+              return v + c;
+            },
+            inv: (neg ? '+ ' : MINUS + ' ') + a,
+            g: function (v) {
+              return v - c;
+            },
+            say: function (v) {
+              return br(v) + (neg ? ' ' + MINUS + ' ' : ' + ') + a;
+            },
+            unsay: function (v) {
+              return br(v) + (neg ? ' + ' : ' ' + MINUS + ' ') + a;
+            },
+          };
+        }
+        function half() {
+          var s = mul(2);
+          s.op = '÷ 2';
+          s.inv = '× 2';
+          s.f = function (v) {
+            return v / 2;
+          };
+          s.g = function (v) {
+            return v * 2;
+          };
+          s.say = function (v) {
+            return br(v) + ' ÷ 2';
+          };
+          s.unsay = function (v) {
+            return br(v) + ' × 2';
+          };
+          return s;
+        }
+        function square() {
+          return {
+            op: 'square',
+            f: function (v) {
+              return v * v;
+            },
+            say: function (v) {
+              return br(v) + '²';
+            },
+          };
+        }
+        function run(steps, x) {
+          var vals = [x];
+          steps.forEach(function (s) {
+            vals.push(s.f(vals[vals.length - 1]));
+          });
+          return vals;
+        }
+        function linearText(m, c, addFirst) {
+          var mx = m === 1 ? X : m + X;
+          if (c === 0) return mx;
+          if (addFirst) return (m === 1 ? '' : m) + '(' + X + signed(c) + ')';
+          return mx + signed(c);
+        }
+        function inverseText(m, c, addFirst) {
+          if (addFirst) {
+            var d = m === 1 ? X : X + ' ÷ ' + m;
+            return c === 0 ? d : d + signed(-c);
+          }
+          var top = c === 0 ? X : '(' + X + signed(-c) + ')';
+          if (c !== 0 && m === 1) top = X + signed(-c);
+          return m === 1 ? top : top + ' ÷ ' + m;
+        }
+        function machineSteps(m, c, addFirst) {
+          var s = [];
+          if (addFirst) {
+            if (c !== 0) s.push(add(c));
+            if (m !== 1) s.push(mul(m));
+          } else {
+            if (m !== 1) s.push(mul(m));
+            if (c !== 0) s.push(add(c));
+          }
+          return s;
+        }
+
+        var FORMS = [
+          { steps: [add(3), mul(2)], text: '2(' + X + ' + 3)', lo: -6, hi: 6 },
+          { steps: [half(), add(-1)], text: X + ' ÷ 2 ' + MINUS + ' 1', lo: -6, hi: 6 },
+          { steps: [square()], text: X + '²', lo: -6, hi: 6 },
+        ];
+
+        /* ---- Practice challenges ---- */
+        var CH = [
+          {
+            title: 'Find the input',
+            prompt:
+              'The machine multiplies by 4, then subtracts 3. Drag the input until the output is 25.',
+            m: 4,
+            c: -3,
+            addFirst: false,
+            lo: 0,
+            hi: 10,
+            target: 25,
+            hint: 'Undo the last step first: 25 + 3 = 28. Then undo × 4: 28 ÷ 4.',
+          },
+          {
+            title: 'Order matters',
+            prompt:
+              'The machine adds 5, then multiplies by 2. Which output does it give for the input 6?',
+            m: 2,
+            c: 5,
+            addFirst: true,
+            show: [0, 1, 2],
+            options: ['22', '17', '16', '11'],
+            right: 0,
+            hint: 'Add first: 6 + 5. Then multiply the whole result by 2.',
+          },
+          {
+            title: 'Function from a table',
+            prompt:
+              'The inputs 1, 2, 3, 4 give the outputs 5, 8, 11, 14. The arrows show them. Which function is it?',
+            m: 3,
+            c: 2,
+            addFirst: false,
+            show: [1, 2, 3, 4],
+            options: ['y = 3x + 2', 'y = 3x + 5', 'y = x + 4', 'y = 2x + 3'],
+            right: 0,
+            hint: 'The outputs go up by 3, so start with 3x: 3, 6, 9, 12. How much more is each output?',
+          },
+          {
+            title: 'Divide first',
+            prompt: 'The function is y = x ÷ 2 − 1. Drag the input until the output is 4.',
+            form: 1,
+            lo: 0,
+            hi: 12,
+            target: 4,
+            hint: 'Undo − 1 first: 4 + 1 = 5. Then undo ÷ 2: 5 × 2.',
+          },
+          {
+            title: 'Two pairs',
+            prompt:
+              'A linear function maps 1 to 6 and 3 to 16. The arrows show them. Which function is it?',
+            m: 5,
+            c: 1,
+            addFirst: false,
+            show: [1, 3],
+            options: ['y = 5x + 1', 'y = 10x − 4', 'y = 5x + 6', 'y = 2x + 4'],
+            right: 0,
+            hint: 'The input goes up by 2 and the output by 10, so each 1 adds 10 ÷ 2.',
+          },
+          {
+            title: 'The inverse',
+            prompt: 'Which function is the inverse of y = 3x − 6?',
+            m: 3,
+            c: -6,
+            addFirst: false,
+            show: [2, 3, 4, 5],
+            options: ['x → (x + 6) ÷ 3', 'x → x ÷ 3 + 6', 'x → (x − 6) ÷ 3', 'x → 3x + 6'],
+            right: 0,
+            hint: 'The machine is × 3 then − 6. Undo the − 6 first, then the × 3.',
+          },
+        ];
+
+        function fresh() {
+          return {
+            tab: 'machine',
+            m: 3,
+            c: 1,
+            addFirst: false,
+            x: 2,
+            back: 3,
+            tx: 2,
+            form: 0,
+            fx: 2,
+            p: { i: 0, x: 0, choice: -1, done: [false, false, false, false, false, false] },
+          };
+        }
+        var S = fresh();
+
+        /* ---- What the stage shows for the current tab ---- */
+        function current() {
+          var t = S.tab;
+          if (t === 'forms') {
+            var F = FORMS[S.form];
+            return { steps: F.steps, text: F.text, lo: F.lo, hi: F.hi, key: 'fx' };
+          }
+          if (t === 'practice') {
+            var ch = CH[S.p.i];
+            if (ch.form !== undefined) {
+              var G = FORMS[ch.form];
+              return { steps: G.steps, text: G.text, lo: ch.lo, hi: ch.hi, key: 'px', ch: ch };
+            }
+            return {
+              steps: machineSteps(ch.m, ch.c, ch.addFirst),
+              text: linearText(ch.m, ch.c, ch.addFirst),
+              lo: ch.lo === undefined ? 0 : ch.lo,
+              hi: ch.hi === undefined ? 6 : ch.hi,
+              key: 'px',
+              ch: ch,
+            };
+          }
+          return {
+            steps: machineSteps(S.m, S.c, S.addFirst),
+            text: linearText(S.m, S.c, S.addFirst),
+            lo: 0,
+            hi: t === 'table' ? 5 : 10,
+            key: t === 'table' ? 'tx' : 'x',
+          };
+        }
+        function getX() {
+          var cur = current();
+          if (cur.key === 'px') return S.p.x;
+          return S[cur.key];
+        }
+        function outOf(cur, x) {
+          var v = run(cur.steps, x);
+          return v[v.length - 1];
+        }
+
+        /* A tick step that keeps at most about 11 labels on a line. */
+        function niceStep(span) {
+          var steps = [1, 2, 5, 10, 20, 25, 50];
+          for (var i = 0; i < steps.length; i += 1) if (span / steps[i] <= 10) return steps[i];
+          return 100;
+        }
+        function scaleFor(values) {
+          var lo = Math.min.apply(null, values);
+          var hi = Math.max.apply(null, values);
+          var step = niceStep(Math.max(1, hi - lo));
+          lo = Math.floor(lo / step) * step;
+          hi = Math.ceil(hi / step) * step;
+          if (hi === lo) hi = lo + step;
+          return {
+            lo: lo,
+            hi: hi,
+            step: step,
+            at: function (v) {
+              return L + ((v - lo) / (hi - lo)) * (R - L);
+            },
+          };
+        }
+
+        /* ---- Drawing ---- */
+        function el(tag, attrs, parent) {
+          var e = document.createElementNS(NS, tag);
+          Object.keys(attrs).forEach(function (k) {
+            e.setAttribute(k, attrs[k]);
+          });
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+        function label(parent, x, y, s, o) {
+          var t = el(
+            'text',
+            {
+              x: x,
+              y: y,
+              'font-size': (o && o.size) || 18,
+              'text-anchor': (o && o.anchor) || 'middle',
+              fill: (o && o.color) || '#51607a',
+              'font-family': 'Jost, Inter, sans-serif',
+            },
+            parent,
+          );
+          t.textContent = s;
+          return t;
+        }
+        function axis(svg, y, sc, name) {
+          el(
+            'line',
+            { x1: L - 20, y1: y, x2: R + 20, y2: y, stroke: '#0f2542', 'stroke-width': 2 },
+            svg,
+          );
+          for (var v = sc.lo; v <= sc.hi + 1e-9; v += sc.step) {
+            var px = sc.at(v);
+            el(
+              'line',
+              { x1: px, y1: y - 7, x2: px, y2: y + 7, stroke: '#0f2542', 'stroke-width': 1.5 },
+              svg,
+            );
+            label(svg, px, y === YT ? y - 24 : y + 36, num(v), { size: 22 });
+          }
+          label(svg, 8, y === YT ? 30 : 390, name, { anchor: 'start', size: 20 });
+        }
+        function arrowLine(svg, x1, y1, x2, y2, color, width, dash) {
+          var len = Math.hypot(x2 - x1, y2 - y1);
+          var ux = (x2 - x1) / len;
+          var uy = (y2 - y1) / len;
+          var sx = x1 + ux * 12;
+          var sy = y1 + uy * 12;
+          var ex = x2 - ux * 12;
+          var ey = y2 - uy * 12;
+          var a = {
+            x1: sx,
+            y1: sy,
+            x2: ex,
+            y2: ey,
+            stroke: color,
+            'stroke-width': width,
+            'stroke-linecap': 'round',
+          };
+          if (dash) a['stroke-dasharray'] = dash;
+          el('line', a, svg);
+          var ang = Math.atan2(ey - sy, ex - sx);
+          var h = 12;
+          var p = function (d) {
+            return ex + h * Math.cos(ang + d) + ' ' + (ey + h * Math.sin(ang + d));
+          };
+          el(
+            'path',
+            {
+              d: 'M' + p(Math.PI * 0.8) + ' L' + ex + ' ' + ey + ' L' + p(-Math.PI * 0.8),
+              stroke: color,
+              'stroke-width': width,
+              fill: 'none',
+              'stroke-linecap': 'round',
+              'stroke-linejoin': 'round',
+            },
+            svg,
+          );
+        }
+        function dot(svg, x, y, color, r) {
+          el('circle', { cx: x, cy: y, r: r || 6, fill: color }, svg);
+        }
+        function handle(svg, x, y) {
+          el(
+            'circle',
+            {
+              cx: x,
+              cy: y,
+              r: 16,
+              fill: '#ffffff',
+              stroke: '#c9a35b',
+              'stroke-width': 3,
+              id: 'handle',
+            },
+            svg,
+          );
+          dot(svg, x, y, '#0f2542', 6);
+        }
+
+        var lastScales = null;
+        function draw() {
+          var cur = current();
+          var svg = $('plot');
+          while (svg.firstChild) svg.removeChild(svg.firstChild);
+          var ins = [];
+          for (var i = cur.lo; i <= cur.hi; i += 1) ins.push(i);
+          var outs = ins.map(function (v) {
+            return outOf(cur, v);
+          });
+          var inSc = scaleFor([cur.lo, cur.hi]);
+          var outSc = scaleFor(outs);
+          lastScales = { inSc: inSc, outSc: outSc, cur: cur, ins: ins, outs: outs };
+          axis(svg, YT, inSc, 'inputs x');
+          axis(svg, YB, outSc, 'outputs y');
+          var x = getX();
+          var y = outOf(cur, x);
+          var t = S.tab;
+          var ch = cur.ch;
+          if (t === 'table') {
+            ins.forEach(function (v, k) {
+              var on = v === x;
+              arrowLine(
+                svg,
+                inSc.at(v),
+                YT,
+                outSc.at(outs[k]),
+                YB,
+                on ? '#0e7a5b' : '#1c6fb7',
+                on ? 3 : 2,
+              );
+              dot(svg, outSc.at(outs[k]), YB, '#8a6a24', 6);
+              if (!on) dot(svg, inSc.at(v), YT, '#0f2542', 6);
+            });
+            handle(svg, inSc.at(x), YT);
+          } else if (t === 'practice' && ch && ch.show) {
+            ch.show.forEach(function (v) {
+              var o = outOf(cur, v);
+              arrowLine(svg, inSc.at(v), YT, outSc.at(o), YB, '#1c6fb7', 2);
+              dot(svg, inSc.at(v), YT, '#0f2542', 6);
+              dot(svg, outSc.at(o), YB, '#8a6a24', 6);
+            });
+          } else if (t === 'back') {
+            arrowLine(svg, outSc.at(y), YB, inSc.at(x), YT, '#1c6fb7', 3);
+            dot(svg, inSc.at(x), YT, '#0e7a5b', 8);
+            handle(svg, outSc.at(y), YB);
+          } else {
+            if (t === 'forms' && S.form === 2 && x !== 0) {
+              arrowLine(svg, inSc.at(-x), YT, outSc.at(y), YB, '#8a6a24', 2, '6 6');
+              dot(svg, inSc.at(-x), YT, '#8a6a24', 6);
+            }
+            arrowLine(svg, inSc.at(x), YT, outSc.at(y), YB, '#1c6fb7', 3);
+            dot(svg, outSc.at(y), YB, '#0e7a5b', 8);
+            handle(svg, inSc.at(x), YT);
+          }
+          var p = $('plot');
+          p.setAttribute('aria-valuemin', t === 'back' ? String(outs[0]) : String(cur.lo));
+          p.setAttribute(
+            'aria-valuemax',
+            t === 'back' ? String(outs[outs.length - 1]) : String(cur.hi),
+          );
+          p.setAttribute('aria-valuenow', String(t === 'back' ? y : x));
+          renderText(cur, x, y);
+        }
+
+        /* ---- Chain, function, readout and measurement cards ---- */
+        function metric(k, v, f, cls) {
+          return (
+            '<div class="metric ' +
+            (cls || '') +
+            '"><div class="k">' +
+            k +
+            '</div><div class="v">' +
+            v +
+            '</div><div class="f">' +
+            f +
+            '</div></div>'
+          );
+        }
+        function chainHtml(steps, vals, back) {
+          var h = '';
+          if (back) {
+            h += '<span>' + num(vals[vals.length - 1]) + '</span>';
+            for (var j = steps.length - 1; j >= 0; j -= 1) {
+              h += '<span class="arr">→</span><span class="op">' + steps[j].inv + '</span>';
+              h += '<span class="arr">→</span><span' + (j === 0 ? ' class="out"' : '') + '>';
+              h += num(vals[j]) + '</span>';
+            }
+            return h;
+          }
+          h += '<span>' + num(vals[0]) + '</span>';
+          steps.forEach(function (s, i) {
+            h += '<span class="arr">→</span><span class="op">' + s.op + '</span>';
+            h += '<span class="arr">→</span><span' + (i === steps.length - 1 ? ' class="out"' : '');
+            h += '>' + num(vals[i + 1]) + '</span>';
+          });
+          return h;
+        }
+        function hidden(cur) {
+          return S.tab === 'practice' && cur.ch && cur.ch.options;
+        }
+        function renderText(cur, x, y) {
+          var t = S.tab;
+          var vals = run(cur.steps, x);
+          var chain = $('chain');
+          chain.classList.toggle('back', t === 'back');
+          var xv = $('xval');
+          var mx = '';
+          if (hidden(cur)) {
+            chain.innerHTML = cur.ch.show
+              .map(function (v) {
+                return num(v) + ' → ' + num(outOf(cur, v));
+              })
+              .join(', ');
+            if (S.p.i === 1)
+              chain.innerHTML =
+                '<span class="op">+ 5</span><span class="arr">then</span><span class="op">× 2</span>';
+            $('eq').innerHTML = S.p.i === 5 ? Y + ' = 3' + X + ' ' + MINUS + ' 6' : '';
+            if (S.p.i === 1) $('eq').innerHTML = 'The arrows show the inputs 0, 1 and 2.';
+            xv.textContent = '';
+            $('metrics').innerHTML = '';
+            $('hintline').textContent = 'Choose an answer, then press Check.';
+            setBar(false);
+            return;
+          }
+          setBar(true);
+          chain.innerHTML = chainHtml(cur.steps, vals, t === 'back');
+          var fn = Y + ' = ' + cur.text + '&nbsp;&nbsp; or &nbsp;&nbsp;' + X + ' → ' + cur.text;
+          if (t === 'practice') fn = Y + ' = ' + cur.text;
+          $('eq').innerHTML = fn;
+          if (t === 'back') {
+            xv.textContent = 'y = ' + num(y);
+            mx += metric('Output', num(y), 'drag it on the bottom line', 'out');
+            var v = y;
+            for (var j = cur.steps.length - 1; j >= 0; j -= 1) {
+              var s = cur.steps[j];
+              var w = s.g(v);
+              mx += metric(
+                'Undo ' + s.op,
+                num(w),
+                s.unsay(v) + ' = ' + num(w),
+                j === 0 ? 'ok' : '',
+              );
+              v = w;
+            }
+            mx += metric(
+              'Inverse function',
+              X + ' → ' + inverseText(S.m, S.c, S.addFirst),
+              'undoes the machine',
+              'in formula',
+            );
+            $('hintline').textContent = 'Undo the last step first.';
+          } else {
+            xv.textContent = 'x = ' + num(x);
+            mx += metric('Input', num(x), 'drag it on the top line', 'in');
+            cur.steps.forEach(function (s, i) {
+              var last = i === cur.steps.length - 1;
+              mx += metric(
+                last ? 'Output' : 'After ' + s.op,
+                num(vals[i + 1]),
+                s.say(vals[i]) + ' = ' + num(vals[i + 1]),
+                last ? 'out' : '',
+              );
+            });
+            if (cur.steps.length === 0) mx += metric('Output', num(y), 'the input itself', 'out');
+            if (t === 'table') mx += tableHtml(cur, x);
+            if (t === 'forms' && S.form === 2 && x !== 0) {
+              mx += metric('Same output from', num(-x), br(-x) + '² = ' + num(y) + ' too', 'out');
+            }
+            if (t === 'practice') {
+              mx += metric('Target output', num(cur.ch.target), 'make the output equal this', '');
+            }
+            $('hintline').textContent =
+              t === 'table'
+                ? 'The highlighted arrow and column are the input you picked.'
+                : 'Drag the point on the top line, or use the buttons.';
+          }
+          $('metrics').innerHTML = mx;
+        }
+        function tableHtml(cur, x) {
+          var ins = lastScales.ins;
+          var outs = lastScales.outs;
+          var rx = '<tr><th scope="row">' + X + '</th>';
+          var ry = '<tr><th scope="row">' + Y + '</th>';
+          ins.forEach(function (v, k) {
+            var c = v === x ? ' class="cur"' : '';
+            rx += '<td' + c + '>' + num(v) + '</td>';
+            ry += '<td' + c + '>' + num(outs[k]) + '</td>';
+          });
+          var rise = outs[1] - outs[0];
+          return (
+            '<div class="metric table"><div class="k">Table of values</div><table>' +
+            rx +
+            '</tr>' +
+            ry +
+            '</tr></table></div>' +
+            metric('Outputs go up by', num(rise), 'each time the input goes up by 1', 'out') +
+            metric('Output for 0', num(outs[0]), Y + ' = ' + num(rise) + X + ' + this number', '')
+          );
+        }
+        function setBar(on) {
+          $('xdown').hidden = !on;
+          $('xup').hidden = !on;
+          var back = S.tab === 'back';
+          $('xdown').setAttribute('aria-label', back ? 'Decrease output' : 'Decrease input');
+          $('xup').setAttribute('aria-label', back ? 'Increase output' : 'Increase input');
+        }
+
+        /* ---- Changing the value ---- */
+        function setX(v) {
+          var cur = current();
+          var n = Math.max(cur.lo, Math.min(cur.hi, Math.round(v)));
+          if (cur.key === 'px') S.p.x = n;
+          else S[cur.key] = n;
+          if (S.tab === 'practice') feedback('', '');
+          draw();
+        }
+        function step(d) {
+          if (S.tab === 'back') {
+            setX(S.x + d);
+            return;
+          }
+          setX(getX() + d);
+        }
+
+        /* ---- Practice ---- */
+        function doneCount() {
+          return S.p.done.filter(Boolean).length;
+        }
+        function renderPractice() {
+          var ch = CH[S.p.i];
+          var pick = $('pick');
+          pick.innerHTML = '';
+          CH.forEach(function (c, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn' + (i === S.p.i ? ' chosen' : '') + (S.p.done[i] ? ' done' : '');
+            b.textContent = String(i + 1);
+            b.setAttribute('aria-label', 'Challenge ' + (i + 1) + (S.p.done[i] ? ', done' : ''));
+            b.setAttribute('aria-pressed', i === S.p.i ? 'true' : 'false');
+            b.addEventListener('click', function () {
+              openChallenge(i);
+            });
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done';
+          $('ptitle').textContent = ch.title;
+          $('pprompt').textContent = ch.prompt;
+          var opts = $('popts');
+          opts.innerHTML = '';
+          if (ch.options) {
+            ch.options.forEach(function (o, k) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'btn' + (S.p.choice === k ? ' chosen' : '');
+              b.textContent = o.replace(/-/g, MINUS);
+              b.setAttribute('aria-pressed', S.p.choice === k ? 'true' : 'false');
+              b.addEventListener('click', function () {
+                S.p.choice = k;
+                feedback('', '');
+                renderPractice();
+              });
+              opts.appendChild(b);
+            });
+          }
+        }
+        function openChallenge(i) {
+          S.p.i = i;
+          S.p.choice = -1;
+          var ch = CH[i];
+          S.p.x = ch.lo === undefined ? 0 : ch.lo;
+          feedback('', '');
+          renderPractice();
+          draw();
+        }
+        function report() {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
+            );
+          }
+        }
+        function check() {
+          var ch = CH[S.p.i];
+          var cur = current();
+          var good = false;
+          var msg = '';
+          if (ch.options) {
+            if (S.p.choice < 0) {
+              feedback('Choose an answer first.', '');
+              return;
+            }
+            good = S.p.choice === ch.right;
+            msg = good
+              ? 'Yes: ' + ch.options[ch.right].replace(/-/g, MINUS) + '.'
+              : 'Not yet. Try again, or press Hint.';
+          } else {
+            var y = outOf(cur, S.p.x);
+            good = y === ch.target;
+            msg = good
+              ? 'Yes: the input ' + num(S.p.x) + ' gives the output ' + num(y) + '.'
+              : 'Not yet: the input ' +
+                num(S.p.x) +
+                ' gives ' +
+                num(y) +
+                ', not ' +
+                num(ch.target) +
+                '.';
+          }
+          feedback(msg, good ? 'good' : 'bad');
+          if (good && !S.p.done[S.p.i]) {
+            S.p.done[S.p.i] = true;
+            report();
+            renderPractice();
+          }
+        }
+        function feedback(text, cls) {
+          var f = $('feedback');
+          f.textContent = text;
+          f.className = 'feedback' + (cls ? ' ' + cls : '');
+        }
+
+        /* ---- Machine controls ---- */
+        function setMachine() {
+          S.m = Math.max(1, Math.min(5, S.m));
+          S.c = Math.max(-5, Math.min(5, S.c));
+          $('mval').textContent = String(S.m);
+          $('cval').textContent = num(S.c);
+          $('mdown').disabled = S.m <= 1;
+          $('mup').disabled = S.m >= 5;
+          $('cdown').disabled = S.c <= -5;
+          $('cup').disabled = S.c >= 5;
+          [
+            ['mulFirst', !S.addFirst],
+            ['addFirst', S.addFirst],
+          ].forEach(function (p) {
+            $(p[0]).classList.toggle('chosen', p[1]);
+            $(p[0]).setAttribute('aria-pressed', p[1] ? 'true' : 'false');
+          });
+          draw();
+        }
+        [
+          ['mdown', 'm', -1],
+          ['mup', 'm', 1],
+          ['cdown', 'c', -1],
+          ['cup', 'c', 1],
+        ].forEach(function (b) {
+          $(b[0]).addEventListener('click', function () {
+            S[b[1]] += b[2];
+            setMachine();
+          });
+        });
+        $('mulFirst').addEventListener('click', function () {
+          S.addFirst = false;
+          setMachine();
+        });
+        $('addFirst').addEventListener('click', function () {
+          S.addFirst = true;
+          setMachine();
+        });
+        document.querySelectorAll('[data-form]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            S.form = Number(b.dataset.form);
+            document.querySelectorAll('[data-form]').forEach(function (o) {
+              o.classList.toggle('chosen', o === b);
+              o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+            });
+            draw();
+          });
+        });
+
+        /* ---- Tabs, input and reset ---- */
+        function showTab(tab) {
+          S.tab = tab;
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-panel]').forEach(function (p) {
+            p.hidden = p.dataset.panel !== tab;
+          });
+          feedback('', '');
+          if (tab === 'practice') renderPractice();
+          draw();
+        }
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            showTab(t.dataset.tab);
+          });
+        });
+        $('xdown').addEventListener('click', function () {
+          step(-1);
+        });
+        $('xup').addEventListener('click', function () {
+          step(1);
+        });
+        $('check').addEventListener('click', check);
+        $('hint').addEventListener('click', function () {
+          feedback(CH[S.p.i].hint.replace(/-/g, MINUS), '');
+        });
+        $('next').addEventListener('click', function () {
+          openChallenge((S.p.i + 1) % CH.length);
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.p.done;
+          var tab = S.tab;
+          S = fresh();
+          S.p.done = done;
+          setMachine();
+          showTab(tab);
+        });
+
+        var plot = $('plot');
+        var dragging = false;
+        function fromPointer(e) {
+          var r = plot.getBoundingClientRect();
+          var vx = ((e.clientX - r.left) / r.width) * VW;
+          var sc = lastScales;
+          if (!sc || hidden(sc.cur)) return;
+          if (S.tab === 'back') {
+            var target = sc.outSc.lo + ((vx - L) / (R - L)) * (sc.outSc.hi - sc.outSc.lo);
+            var best = 0;
+            sc.outs.forEach(function (o, k) {
+              if (Math.abs(o - target) < Math.abs(sc.outs[best] - target)) best = k;
+            });
+            setX(sc.ins[best]);
+            return;
+          }
+          setX(sc.inSc.lo + ((vx - L) / (R - L)) * (sc.inSc.hi - sc.inSc.lo));
+        }
+        plot.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          if (plot.setPointerCapture) plot.setPointerCapture(e.pointerId);
+          fromPointer(e);
+        });
+        plot.addEventListener('pointermove', function (e) {
+          if (dragging) fromPointer(e);
+        });
+        ['pointerup', 'pointercancel'].forEach(function (n) {
+          plot.addEventListener(n, function () {
+            dragging = false;
+          });
+        });
+        plot.addEventListener('keydown', function (e) {
+          var k = e.key;
+          if (k === 'ArrowRight' || k === 'ArrowUp') step(1);
+          else if (k === 'ArrowLeft' || k === 'ArrowDown') step(-1);
+          else return;
+          e.preventDefault();
+        });
+
+        setMachine();
+        showTab('machine');
+      })();
+    </script>
+  </body>
+</html>
