@@ -538,11 +538,11 @@
       </div>
     </header>
     <main>
-      <h1>Divide, spot the repeat, turn it back</h1>
+      <h1>Divide, spot the repeat, build from unit fractions</h1>
       <p class="intro">
         Drag the brass point to choose a fraction and divide it one digit at a time. Watch the
-        remainders: when one comes back, the digits repeat for ever. Then order recurring decimals
-        and turn them back into fractions.
+        remainders: when one comes back, the digits repeat for ever. Then build new decimals from
+        unit fractions and put recurring decimals in order.
       </p>
 
       <div class="tabs" role="tablist" aria-label="Lab steps">
@@ -558,8 +558,8 @@
         <button class="tab" role="tab" id="tab-order" data-tab="order" aria-selected="false">
           <span class="n">Step 4</span>Order
         </button>
-        <button class="tab" role="tab" id="tab-back" data-tab="back" aria-selected="false">
-          <span class="n">Step 5</span>To a fraction
+        <button class="tab" role="tab" id="tab-unit" data-tab="unit" aria-selected="false">
+          <span class="n">Step 5</span>Unit fractions
         </button>
         <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
           <span class="n">Try it</span>Practice
@@ -648,46 +648,13 @@
           </div>
 
           <!-- Step 5 -->
-          <div data-panel="back" hidden>
-            <h2>Back to a fraction</h2>
+          <div data-panel="unit" hidden>
+            <h2>Build from a unit fraction</h2>
             <p>
-              Make a recurring decimal. Then drag the brass grip left to multiply by 10 each time,
-              until the recurring parts line up. Subtract, and x is a fraction.
+              A unit fraction has a top of 1. Choose the bottom, then raise the top: the fraction is
+              that many times the unit fraction. Check whether the result terminates or recurs.
             </p>
-            <div class="chips" id="len-chips" role="group" aria-label="Digits that recur"></div>
-            <div class="stepper">
-              <span class="flabel">Whole part <output id="w-out">0</output></span>
-              <button type="button" class="sbtn" id="wdown" aria-label="Decrease the whole part">
-                −
-              </button>
-              <button type="button" class="sbtn" id="wup" aria-label="Increase the whole part">
-                +
-              </button>
-            </div>
-            <div class="stepper">
-              <span class="flabel">First digit <output id="a-out">1</output></span>
-              <button type="button" class="sbtn" id="adown" aria-label="Decrease the first digit">
-                −
-              </button>
-              <button type="button" class="sbtn" id="aup" aria-label="Increase the first digit">
-                +
-              </button>
-            </div>
-            <div class="stepper" id="b-row">
-              <span class="flabel">Second digit <output id="b-out">5</output></span>
-              <button type="button" class="sbtn" id="bdown" aria-label="Decrease the second digit">
-                −
-              </button>
-              <button type="button" class="sbtn" id="bup" aria-label="Increase the second digit">
-                +
-              </button>
-            </div>
-            <div class="stepper">
-              <span class="flabel">Multiply x by <output id="s-out">1</output></span>
-              <button type="button" class="sbtn" id="sdown" aria-label="Divide by 10">−</button>
-              <button type="button" class="sbtn" id="sup" aria-label="Multiply by 10">+</button>
-            </div>
-            <p class="work lines" id="backWork" aria-live="polite"></p>
+            <p class="work lines" id="unitWork" aria-live="polite"></p>
           </div>
 
           <!-- Practice -->
@@ -753,8 +720,6 @@
         var CX = 200; // the remainder circle of step 2
         var CY = 150;
         var CR = 104;
-        var PX = 200; // the decimal point of step 5
-        var CW = 22;
         var reduced =
           window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -796,11 +761,6 @@
           k: 1,
           set: 'one',
           zoom: 0,
-          w: 0,
-          len: 2,
-          a: 1,
-          b: 5,
-          s: 0,
         };
         var state = copy(DEFAULTS);
 
@@ -1416,135 +1376,37 @@
           return true;
         }
 
-        // ---------- step 5: back to a fraction ----------
-        function backModel() {
-          var block = state.len === 1 ? String(state.a) : String(state.a) + String(state.b);
-          var frac = '';
-          while (frac.length < 24) frac += block;
-          var whole = String(state.w);
-          var p = Math.pow(10, state.s);
-          var topInt = String(Number(whole + frac.slice(0, state.s)));
-          var topFrac = frac.slice(state.s);
-          var match = true;
-          for (var i = 0; i < 7; i += 1) if (topFrac[i] !== frac[i]) match = false;
-          var den = Math.pow(10, state.len) - 1;
-          var num = state.w * den + Number(block);
-          var g0 = gcd(num, den);
-          return {
-            block: block,
-            frac: frac,
-            whole: whole,
-            p: p,
-            topInt: topInt,
-            topFrac: topFrac,
-            match: match,
-            diff: Number(topInt) - state.w,
-            simple: num / g0 + '/' + den / g0,
-          };
-        }
-        function rowDigits(intPart, fracPart, y, colours, parent) {
-          for (var i = 0; i < intPart.length; i += 1)
-            label(
-              intPart[intPart.length - 1 - i],
-              PX - CW * 0.6 - i * CW,
-              y,
-              { size: 20, jost: true },
-              parent,
-            );
-          label('.', PX, y, { size: 20, jost: true }, parent);
-          for (var j = 0; j < 7; j += 1)
-            label(
-              fracPart[j],
-              PX + CW * 0.6 + j * CW,
-              y,
-              { size: 20, jost: true, color: colours[j] || '#0F2542' },
-              parent,
-            );
-          label('…', PX + CW * 0.6 + 7 * CW, y, { size: 20, jost: true }, parent);
-          return PX - CW * 0.6 - (intPart.length - 1) * CW - CW;
-        }
-        function viewBack(g, hideResult) {
-          var m = backModel();
-          var yTop = 100;
-          var yBot = 150;
-          var colours = [];
-          for (var i = 0; i < 7; i += 1)
-            colours.push(
-              state.s === 0 ? '#0F2542' : m.topFrac[i] === m.frac[i] ? '#0E7A5B' : '#C23B3B',
-            );
-          var topLeft = rowDigits(m.topInt, m.topFrac, yTop, colours, g);
-          var botLeft = rowDigits(m.whole, m.frac, yBot, [], g);
-          var left = Math.min(topLeft, botLeft);
+        // ---------- step 5: build from a unit fraction ----------
+        function viewUnit(g, hideResult) {
+          var n = state.n;
+          var d = state.d;
+          label('1/' + d + ' =', 200, 46, { size: 16, color: '#51607A' }, g);
+          var p1 = dotParts(expand(1, d));
+          var s1 = Math.min(22, 360 / (p1.text.length * 0.62));
+          drawDec(p1.text, p1.dots, 200, 86, { size: s1, color: '#1C6FB7' }, g);
+          arrowLine(200, 104, 200, 150, '#C9A35B', g);
+          label('× ' + n, 236, 134, { size: 18, jost: true, color: '#8A6A24' }, g);
           label(
-            (state.s === 0 ? '' : m.p) + 'x =',
-            left - 4,
-            yTop,
-            { size: 18, anchor: 'end', jost: true },
+            n + '/' + d + ' = ' + n + ' × 1/' + d + ' =',
+            200,
+            178,
+            { size: 16, color: '#51607A' },
             g,
           );
-          label('x =', left - 4, yBot, { size: 18, anchor: 'end', jost: true }, g);
-          if (state.s > 0 && m.match) {
-            svg(
-              'rect',
-              {
-                x: PX + 5,
-                y: yTop - 24,
-                width: 7 * CW - 2,
-                height: yBot - yTop + 34,
-                rx: 8,
-                fill: 'none',
-                stroke: '#0E7A5B',
-                'stroke-width': 2,
-              },
-              g,
-            );
-            svg(
-              'line',
-              {
-                x1: 40,
-                y1: yBot + 18,
-                x2: 380,
-                y2: yBot + 18,
-                stroke: '#0F2542',
-                'stroke-width': 1.5,
-              },
-              g,
-            );
-            label('−', 30, (yTop + yBot) / 2 + 6, { size: 22, color: '#51607A' }, g);
-            label(m.p - 1 + 'x = ' + m.diff, PX, yBot + 52, { size: 22, jost: true }, g);
-            if (!hideResult)
-              label(
-                'x = ' + m.diff + '/' + (m.p - 1) + ' = ' + m.simple,
-                PX,
-                yBot + 96,
-                { size: 22, jost: true, color: '#1C6FB7' },
-                g,
-              );
-          } else if (state.s > 0) {
-            label(
-              'The digits after the point do not line up yet.',
-              PX,
-              yBot + 52,
-              { size: 14, color: '#C23B3B' },
-              g,
-            );
-          } else {
-            label(
-              'Drag the grip left: each step multiplies by 10.',
-              PX,
-              yBot + 52,
-              { size: 14, color: '#51607A' },
-              g,
-            );
+          var e = expand(n, d);
+          if (hideResult) {
+            label('?', 200, 218, { size: 22, jost: true }, g);
+            return;
           }
-          var gx = PX - CW * 0.6 - (m.topInt.length - 1) * CW;
-          handle(
+          var p2 = dotParts(e);
+          var s2 = Math.min(22, 360 / (p2.text.length * 0.62));
+          drawDec(p2.text, p2.dots, 200, 218, { size: s2, color: '#0F2542' }, g);
+          label(
+            e.start < 0 ? 'terminates' : 'recurs',
+            200,
+            262,
+            { size: 16, color: e.start < 0 ? '#0E7A5B' : '#8A6A24' },
             g,
-            gx,
-            yTop - 44,
-            'shift',
-            'Grip: drag left to multiply x by 10',
-            'x times ' + m.p,
           );
         }
 
@@ -1572,16 +1434,10 @@
           state.k = 1;
           render();
         }
-        function setS(s) {
-          var next = Math.max(0, Math.min(3, s));
-          if (next === state.s) return;
-          state.s = next;
-          render();
-        }
         $('stage').addEventListener('pointerdown', function (e) {
           var h = e.target.closest ? e.target.closest('.handle') : null;
           if (!h) return;
-          drag = { kind: h.getAttribute('data-drag'), x: stagePoint(e).x, s: state.s };
+          drag = { kind: h.getAttribute('data-drag') };
           try {
             $('stage').setPointerCapture(e.pointerId);
           } catch (err) {
@@ -1597,7 +1453,7 @@
             var deg = (Math.atan2(p.y - CY, p.x - CX) * 180) / Math.PI + 90;
             var r = Math.round((((deg % 360) + 360) % 360) / (360 / state.d)) % state.d;
             if (r !== 0) setN(r);
-          } else if (drag.kind === 'shift') setS(drag.s + Math.round((drag.x - p.x) / CW));
+          }
         });
         function endDrag(e) {
           if (!drag) return;
@@ -1624,8 +1480,7 @@
           var step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key] || 0;
           if (!step) return;
           e.preventDefault();
-          if (kind === 'shift') setS(state.s - step);
-          else setN(state.n + step);
+          setN(state.n + step);
         });
         function pickTile(dd) {
           state.d = dd;
@@ -1668,36 +1523,6 @@
         $('zoomOut').addEventListener('click', function () {
           state.zoom = Math.max(0, state.zoom - 1);
           render();
-        });
-        function digitStep(key, by, lo, hi) {
-          return function () {
-            state[key] = Math.max(lo, Math.min(hi, state[key] + by));
-            fixBlock();
-            render();
-          };
-        }
-        // A block of all 9s is a whole number and a block of all 0s is not recurring: skip them.
-        function fixBlock() {
-          var digits = state.len === 1 ? [state.a] : [state.a, state.b];
-          var all = function (v) {
-            return digits.every(function (x) {
-              return x === v;
-            });
-          };
-          if (all(9)) state.a = 8;
-          if (all(0)) state.a = 1;
-        }
-        $('wdown').addEventListener('click', digitStep('w', -1, 0, 3));
-        $('wup').addEventListener('click', digitStep('w', 1, 0, 3));
-        $('adown').addEventListener('click', digitStep('a', -1, 0, 9));
-        $('aup').addEventListener('click', digitStep('a', 1, 0, 9));
-        $('bdown').addEventListener('click', digitStep('b', -1, 0, 9));
-        $('bup').addEventListener('click', digitStep('b', 1, 0, 9));
-        $('sdown').addEventListener('click', function () {
-          setS(state.s - 1);
-        });
-        $('sup').addEventListener('click', function () {
-          setS(state.s + 1);
         });
         $('reset').addEventListener('click', function () {
           var tab = state.tab;
@@ -1742,40 +1567,30 @@
           });
           $('set-chips').appendChild(b);
         });
-        [
-          [1, 'One digit'],
-          [2, 'Two digits'],
-        ].forEach(function (opt) {
-          var b = el('button', 'pick', [opt[1]]);
-          b.type = 'button';
-          b.dataset.value = String(opt[0]);
-          b.addEventListener('click', function () {
-            state.len = opt[0];
-            state.s = 0;
-            fixBlock();
-            render();
-          });
-          $('len-chips').appendChild(b);
-        });
 
         // ---------- words and rules ----------
         var REFS = [
-          ['Terminating decimal', 'remainder 0: 3/8 = 0.375', 'divide'],
+          ['Terminating decimal', 'remainder 0: 7/8 = 0.875', 'divide'],
           ['Recurring decimal', 'a remainder comes back', 'cycle'],
           ['Dot notation', 'dots on the first and last digit', 'divide'],
           ['Terminates?', 'simplest form, bottom only 2s and 5s', 'denom'],
           ['Ordering', 'same number of places, compare from the left', 'order'],
-          ['One digit recurs', '10x − x = 9x', 'back'],
-          ['Two digits recur', '100x − x = 99x', 'back'],
+          ['Unit fraction', 'top 1: 3/11 = 3 × 1/11 = 0.2727…', 'unit'],
+          ['Ninths', '1/9 = 0.111…, so 9/9 = 0.999… = 1', 'unit'],
         ];
         REFS.forEach(function (ref) {
           var b = el('button', 'ref', [el('b', '', [ref[0]]), el('span', '', [ref[1]])]);
           b.type = 'button';
           b.setAttribute('aria-label', ref[0] + ': ' + ref[1] + '. Show it on the stage');
           b.addEventListener('click', function () {
-            if (ref[0] === 'One digit recurs') state.len = 1;
-            if (ref[0] === 'Two digits recur') state.len = 2;
-            fixBlock();
+            if (ref[0] === 'Unit fraction') {
+              state.d = 11;
+              state.n = 3;
+            }
+            if (ref[0] === 'Ninths') {
+              state.d = 9;
+              state.n = 8;
+            }
             goTab(ref[2]);
             $('stage').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
           });
@@ -1792,21 +1607,21 @@
         }
         var LARGEST = [
           { id: 'a', html: decHTML('0.54', [2, 3]), words: '0.5454…, which is less than 0.5500.' },
+          { id: 'b', html: decHTML('0.5', [2]), words: '' },
+          { id: 'c', html: decHTML('0.54', [3]), words: '0.5444…, which is less than 0.5500.' },
           {
-            id: 'b',
+            id: 'd',
             html: '0.55',
             words: '0.5500. Write the others to 4 places too: 0.5555… is larger.',
           },
-          { id: 'c', html: decHTML('0.54', [3]), words: '0.5444…, which is less than 0.5500.' },
-          { id: 'd', html: decHTML('0.5', [2]), words: '' },
         ];
         var CH = [
           {
             kind: 'set',
             tab: 'divide',
             prompt:
-              'Make a fraction equal to 0.625. Drag the brass point and change the bottom number.',
-            hint: '0.625 is 625 thousandths. Try the bottom 8: which eighth is it?',
+              'Make a fraction equal to 0.875. Drag the brass point and change the bottom number.',
+            hint: '0.875 is 875 thousandths. Try the bottom 8: which eighth is it?',
             hide: ['m-2', 'm-3'],
             setup: function () {
               state.n = 3;
@@ -1815,10 +1630,10 @@
             },
             test: function () {
               var v = state.n / state.d;
-              if (state.n * 8 === 5 * state.d)
+              if (state.n * 8 === 7 * state.d)
                 return {
                   ok: true,
-                  text: 'Correct: ' + state.n + '/' + state.d + ' = 5/8 = 5 ÷ 8 = 0.625.',
+                  text: 'Correct: ' + state.n + '/' + state.d + ' = 7/8 = 7 ÷ 8 = 0.875.',
                 };
               return {
                 ok: false,
@@ -1829,7 +1644,7 @@
                   ' = ' +
                   longText(expand(state.n, state.d), 4) +
                   '. Make it ' +
-                  (v < 0.625 ? 'bigger.' : 'smaller.'),
+                  (v < 0.875 ? 'bigger.' : 'smaller.'),
               };
             },
           },
@@ -1933,25 +1748,22 @@
             hint: 'Write each one to 4 decimal places, then compare from the left.',
             hide: 'all',
             options: LARGEST,
-            ans: 'd',
+            ans: 'b',
             done: 'Correct: 0.5555… is larger than 0.5500, 0.5454… and 0.5444….',
           },
           {
             kind: 'fraction',
-            tab: 'back',
+            tab: 'unit',
             promptHTML:
-              'Write ' +
+              'Which fraction with the bottom 11 is ' +
               decHTML('0.27', [2, 3]) +
-              ' as a fraction in its simplest form. The stage can help.',
-            hint: 'Two digits recur, so multiply by 100. Then 99x = 27. Simplify 27/99.',
-            hide: ['m-4'],
-            hideResult: true,
+              '? Give it in its simplest form. The stage starts at 1/11.',
+            hint: '1/11 = 0.0909…, and each group 09 is nine hundredths. Which multiple of 09 is 27?',
+            hide: ['m-1', 'm-2', 'm-3', 'm-4'],
+            fixedD: true,
             setup: function () {
-              state.len = 2;
-              state.a = 2;
-              state.b = 7;
-              state.w = 0;
-              state.s = 0;
+              state.n = 1;
+              state.d = 11;
             },
           },
         ];
@@ -2013,7 +1825,10 @@
           if (q === 0) return { ok: false, text: 'The bottom of a fraction cannot be 0.' };
           if (p * 11 === 3 * q) {
             if (p === 3)
-              return { ok: true, text: 'Correct: 100x − x = 99x = 27, so x = 27/99 = 3/11.' };
+              return {
+                ok: true,
+                text: 'Correct: 3 × 1/11 = 3 × 0.0909… = 0.2727…, so it is 3/11.',
+              };
             return {
               ok: false,
               text:
@@ -2023,9 +1838,12 @@
             };
           }
           if (p * 100 === 27 * q)
-            return { ok: false, text: 'That is 0.27 exactly, which stops. Use 100x − x = 99x.' };
-          if (p * 90 === 27 * q || p * 9 === 27 * q)
-            return { ok: false, text: 'Two digits recur, so multiply by 100 and divide by 99.' };
+            return { ok: false, text: 'That is 0.27 exactly, which stops. Build it from 1/11.' };
+          if (p * 9 === 27 * q || p * 30 === 9 * q)
+            return {
+              ok: false,
+              text: 'That one recurs differently. Build it from 1/11 = 0.0909….',
+            };
           return { ok: false, text: 'Not yet. Try the hint.' };
         }
         function check() {
@@ -2131,7 +1949,7 @@
           cycle: 'The remainder circle',
           denom: 'Which bottoms give a stop?',
           order: 'Zoom in to order',
-          back: 'Line up the recurring parts',
+          unit: 'Multiply a unit fraction',
         };
         var INSTRUCTIONS = {
           divide:
@@ -2139,7 +1957,7 @@
           cycle: 'Drag the brass start round the circle. Follow the arrows: 0 means stop.',
           denom: 'Tap a square to choose the bottom. Green: 1 over it stops. Red: it repeats.',
           order: 'Zoom in until the points stand apart, then read their order from left to right.',
-          back: 'Drag the brass grip left. When the coloured digits all turn green, subtract.',
+          unit: 'Change the bottom to pick a unit fraction, then the top to multiply it.',
           practice: 'Use the stage and the controls, then tap Check.',
         };
         function metric(id, k, v, f, html) {
@@ -2201,36 +2019,6 @@
             );
           });
         }
-        function backMetrics(hide4) {
-          var m = backModel();
-          var p = dotParts({ whole: state.w, digits: m.block.split('').map(Number), start: 0 });
-          metric(
-            'm-1',
-            'x',
-            decHTML(p.text, p.dots),
-            m.whole + '.' + m.frac.slice(0, 8) + '…',
-            'v',
-          );
-          metric(
-            'm-2',
-            (state.s === 0 ? '' : m.p) + 'x',
-            m.topInt + '.' + m.topFrac.slice(0, 4) + '…',
-            'the point moves ' + state.s + (state.s === 1 ? ' place' : ' places'),
-          );
-          var ok = state.s > 0 && m.match;
-          metric(
-            'm-3',
-            'Subtract',
-            ok ? m.p - 1 + 'x = ' + m.diff : '—',
-            ok ? 'the recurring parts cancel' : 'line the parts up first',
-          );
-          metric(
-            'm-4',
-            'Fraction',
-            ok && !hide4 ? m.simple : '?',
-            ok ? 'x = ' + m.diff + '/' + (m.p - 1) + ', simplified' : 'x = ? / ?',
-          );
-        }
         function renderMetrics(view, ch) {
           var solved = ps.fb && ps.fb.ok;
           if (view === 'order') {
@@ -2239,8 +2027,7 @@
                 metric(id, LARGEST[i].html, '?', 'write it to 4 places', 'k');
               });
             } else orderMetrics(SETS[state.set].items, false);
-          } else if (view === 'back') backMetrics(ch && !solved && ch.hide.indexOf('m-4') >= 0);
-          else fractionMetrics();
+          } else fractionMetrics();
           ['m-1', 'm-2', 'm-3', 'm-4'].forEach(function (id) {
             var hide = ch && !solved && (ch.hide === 'all' || ch.hide.indexOf(id) >= 0);
             if (hide && view !== 'order') {
@@ -2255,11 +2042,11 @@
           $('d-out').textContent = String(d);
           $('ndown').disabled = state.n <= 1;
           $('nup').disabled = state.n >= d - 1;
-          $('ddown').disabled = d <= D_MIN;
-          $('dup').disabled = d >= D_MAX;
+          $('ddown').disabled = d <= D_MIN || Boolean(ch && ch.fixedD);
+          $('dup').disabled = d >= D_MAX || Boolean(ch && ch.fixedD);
           var showFraction = ch
-            ? ch.kind === 'set' && ch.tab === 'divide'
-            : view !== 'order' && view !== 'back';
+            ? (ch.kind === 'set' && ch.tab === 'divide') || ch.tab === 'unit'
+            : view !== 'order';
           $('fraction-field').hidden = !showFraction;
           var e = expand(state.n, d);
           var lines = [];
@@ -2346,41 +2133,24 @@
           Array.prototype.forEach.call(document.querySelectorAll('#set-chips .pick'), function (b) {
             b.setAttribute('aria-pressed', b.dataset.value === state.set ? 'true' : 'false');
           });
-          Array.prototype.forEach.call(document.querySelectorAll('#len-chips .pick'), function (b) {
-            b.setAttribute(
-              'aria-pressed',
-              b.dataset.value === String(state.len) ? 'true' : 'false',
-            );
-          });
-          $('b-row').hidden = state.len === 1;
-          $('w-out').textContent = String(state.w);
-          $('a-out').textContent = String(state.a);
-          $('b-out').textContent = String(state.b);
-          $('s-out').textContent = String(Math.pow(10, state.s));
-          $('sdown').disabled = state.s <= 0;
-          $('sup').disabled = state.s >= 3;
-          var m = backModel();
-          $('backWork').textContent =
-            state.s === 0
-              ? 'x = ' + m.whole + '.' + m.frac.slice(0, 8) + '… Multiply it by 10, 100 or 1000.'
-              : m.match
-                ? m.p +
-                  'x − x = ' +
-                  (m.p - 1) +
-                  'x = ' +
-                  m.diff +
-                  (state.tab === 'practice'
-                    ? '.'
-                    : ', so x = ' + m.diff + '/' + (m.p - 1) + ' = ' + m.simple + '.')
-                : 'Times ' +
-                  m.p +
-                  ' moves the point ' +
-                  state.s +
-                  (state.s === 1 ? ' place' : ' places') +
-                  '. The block has ' +
-                  state.len +
-                  (state.len === 1 ? ' digit' : ' digits') +
-                  ': the parts do not match.';
+          var u = expand(state.n, d);
+          $('unitWork').textContent =
+            '1/' +
+            d +
+            ' = ' +
+            longText(expand(1, d), 8) +
+            '\n' +
+            state.n +
+            '/' +
+            d +
+            ' = ' +
+            state.n +
+            ' × 1/' +
+            d +
+            ' = ' +
+            (ch && ch.tab === 'unit' && !(ps.fb && ps.fb.ok) ? '?' : longText(u, 8)) +
+            '\n' +
+            (u.start < 0 ? 'It terminates.' : 'It recurs: ' + dotWords(u) + '.');
         }
         function dotWordsItem(it) {
           if (!it.dots.length) return it.text;
@@ -2431,8 +2201,8 @@
             var w = ch ? [0.5, 0.6] : orderWin();
             side = 'from ' + w[0] + ' to ' + w[1];
           } else {
-            viewBack(g, ch && ch.hideResult && !(ps.fb && ps.fb.ok));
-            side = 'decimal points lined up';
+            viewUnit(g, ch && ch.tab === 'unit' && !(ps.fb && ps.fb.ok));
+            side = 'a unit fraction, times ' + state.n;
           }
           if (keep) {
             var again = stage.querySelector('[data-drag="' + keep + '"]');

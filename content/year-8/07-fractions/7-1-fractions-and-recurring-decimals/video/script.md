@@ -1,15 +1,18 @@
 # Fractions and recurring decimals: video script
 
 - **Lesson:** Year 8, Unit 7 Fractions, lesson 7.1 Fractions and recurring decimals
-- **Target length:** about 4 minutes 50 seconds (8 scenes, 290 seconds, about 3 700 narrated characters at about 145 words a minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+- **Target length:** about 4 minutes 40 seconds (8 scenes, about 3 750 narrated characters at about 145 words a minute)
+- **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, model eleven_v4), about 145 words a minute
 - **Learning objectives:**
-  - Write a fraction as a decimal by dividing the numerator by the denominator.
+  - Write a fraction as a decimal with equivalent fractions or by division (a written method).
   - Tell terminating decimals from recurring decimals by watching the remainders.
   - Write recurring decimals in dot notation.
-  - Decide from the prime factors of the denominator whether a fraction terminates.
-  - Order fractions and decimals, recurring ones included.
-  - Turn a recurring decimal with one or two recurring digits into a fraction.
+  - Build the decimal of a fraction from a unit fraction you know, and decide from it whether the fraction terminates or recurs.
+  - Decide from the denominator of a fraction in its simplest form whether it terminates.
+  - Explain why a calculator shows a rounded last digit, and why zero point nine recurring equals one.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). A mystery in the first ten seconds (the calculator says two thirds ends in a seven: who is right, Khaled or Menna?), paid off in scene 5 (it rounded) and again in scene 7 (zero point nine recurring is exactly one). Everyday Egyptian examples: a pizza shared by three friends, a microbus ride to school. Running gag: Khaled trusts the calculator and his first glance completely, and promises to wash the dishes if he is wrong; he ends up washing them. Every number, definition and method is exact; the humour never changes the maths.
+- **Characters (all invented):** Khaled and his sister Menna. They appear in no other lesson.
+- **Book check:** the core follows the two book sections the lesson covers (Year 8 "Fractions and recurring decimals", Year 9 "Fractions and recurring decimals"): equivalent fractions and division, terminating and recurring decimals, dot notation, unit fractions, deducing from a unit fraction, simplest form first, the calculator's rounded last digit, and zero point nine recurring equals one. Turning a recurring decimal into a fraction with algebra is in neither book; it is only an extra in the notes.
 - **Pronunciation:** no notes.
 
 ## Style notes for the animator
@@ -18,191 +21,137 @@
   answer on top in `skyDeep` and the carried remainders small in `brassDeep`.
 - Titles in Jost 500, maths in KaTeX, labels in Inter. Sentence case. Dot notation is KaTeX
   `\dot{}` over the first and last digit of the block.
-- Motion 260 ms ease-out for moves, 180 ms for fades. One brass arc at the very end closes over
-  600 ms.
 - x and y below are the centre of an item in canvas pixels. Nothing small sits in the corner
-  zones (x < 520 or x > 1400, with y < 200 or y > 780).
+  zones (x < 520 or x > 1400, with y < 200 or y > 780). Every step that goes with words appears
+  when they are said (`s.said`).
+
+---
 
 ## Scene 1: Hook
 
 **Narration:**
-"Ziad shares one kilogram of basbousa between three cousins. He divides one by three on a
-calculator. The screen fills with threes, and they never stop. Then he tries four cousins. One
-divided by four is zero point two five, and it stops. Why does one division stop, while the other
-goes on for ever? Today we turn fractions into decimals, and find out."
+Three friends share one pizza, so each friend gets one third. Khaled types one divided by three, and the screen fills up with threes. Then he works out two thirds, and the last digit is a seven! Khaled says the calculator is never wrong, so two thirds ends in a seven. His sister Menna says it simply ran out of room. By the end of this video, you will know who is right.
 
 **On screen:**
-1. 0.0 s: two calculator screens, white rounded boxes at (700, 400) and (1220, 400), 440 × 130.
-2. "divides one by three": "1 ÷ 3" above the left screen at (700, 290).
-3. "fills with threes": "0.3333333333" in the left screen, Jost 50.
-4. "tries four cousins": "1 ÷ 4" above the right screen at (1220, 290).
-5. "zero point two five": "0.25" in the right screen.
-6. "Why does one division stop": the question at (960, 620), Inter 44.
-7. "Today we turn fractions": the title "Fractions and recurring decimals" at (960, 140), Jost 60.
+1. 0.0 s: Title "Fractions and recurring decimals" at (960, 150), Jost 52. A pizza: circle radius 170 at (600, 580), `brassDeep` outline on `surface`.
+2. "each friend gets one third": three cuts from the centre at −90°, 30° and 150° are drawn; "1/3 each" at (600, 340).
+3. "types one divided by three": "1 ÷ 3" at (1260, 270) and a display box (600 × 120) at (1260, 370). "fills up with threes": "0.3333333333" in it, Jost 60.
+4. "works out two thirds": "2 ÷ 3" at (1260, 490), a second display at (1260, 590), "0.666666666"; "the last digit is a seven": the last digit "7" appears and is ringed in `danger`.
+5. "never wrong": "Khaled: never wrong" in `muted` at (1060, 730), left-aligned; "ran out of room": "Menna: out of room" in `skyDeep` at (1060, 790). "who is right": a brass question mark pops at (1660, 480).
 
 **Duration:** 30 s
+
+---
 
 ## Scene 2: A fraction is a division
 
 **Narration:**
-"A fraction is a division. Three eighths means three divided by eight. Write three as three point
-zero zero zero, and divide. Eight into three goes zero times. So write zero point, and carry the
-three. Eight into thirty goes three, remainder six. Eight into sixty goes seven, remainder four.
-Eight into forty goes five, remainder zero. The remainder is zero, so the division stops. Three
-eighths is zero point three seven five. This is a terminating decimal."
+A fraction is a division, so seven eighths means seven divided by eight. Seven twenty-fifths is quicker: the equivalent fraction is twenty-eight hundredths, or zero point two eight. For eighths, use short division on seven point zero zero zero. Eight into seventy goes eight times, with a remainder of six. Eight into sixty goes seven, remainder four, and eight into forty goes five exactly. The remainder is zero, so seven eighths is zero point eight seven five. A decimal that comes to an end is a terminating decimal.
 
 **On screen:**
-1. 0.0 s: the heading "A fraction is a division" at (960, 120); the division "8 ) 3" with its
-   bracket, the 3 at (740, 520).
-2. "three divided by eight": "3/8 = 3 ÷ 8" at (960, 250).
-3. "three point zero zero zero": the point and three zeros join the 3.
-4. "So write zero point": "0." on top; a small `brassDeep` 3 carried in front of the first zero.
-5. "Eight into thirty", "Eight into sixty", "Eight into forty": each line of the list at x = 1180
-   starts with its words; the digit of the answer (3, 7, 5) appears on top at "goes three", "goes
-   seven", "goes five", and the remainder is carried at "remainder six", "remainder four".
-6. "the division stops": "remainder 0: it stops" in `success` at (900, 690).
-7. "Three eighths is" and "zero point three seven five": "3/8 = 0.375" at (960, 820), in two parts.
-8. "terminating decimal": the words "terminating decimal" in `success` at (960, 910).
+1. 0.0 s: Heading "A fraction is a division" at (960, 120), Jost 56. A short division bracket: 8 into 7 at (720, 600).
+2. "so seven eighths means": "7/8 =" at (960, 230); "seven divided by eight": "7 ÷ 8".
+3. "Seven twenty-fifths is quicker": "7/25 =", then "28/100 =" and "0.28" at (960, 350), each part when said.
+4. "seven point zero zero zero": the dividend ".000"; then "0." on top and the carried 7.
+5. The lines "70 ÷ 8 = 8 r 6", "60 ÷ 8 = 7 r 4", "40 ÷ 8 = 5 r 0" at x = 1180 (left), y = 520, 600, 680, each part when said, with each digit on top and each carry.
+6. "so seven eighths is": "7/8 = 0.875" at (960, 800), the decimal at its words; "is a terminating decimal": "terminating decimal" in `success` at (960, 900).
 
-**Duration:** 40 s
+**Duration:** 46 s
+
+---
 
 ## Scene 3: When the division never ends
 
 **Narration:**
-"Now try five elevenths. Eleven into fifty goes four, remainder six. Eleven into sixty goes five,
-remainder five. But we have seen remainder five before! So the same steps happen again. Four,
-five, four, five, for ever. Five elevenths is zero point four five four five, and so on. This is a
-recurring decimal. When we divide by eleven, the remainder can only be zero to ten. So sooner or
-later, it stops, or it repeats."
+Now divide one by three, just as Khaled did. Three into ten goes three times, with a remainder of one. Then three into ten again, and the remainder is one again. The same remainder came back, so the same step repeats for ever. One third is zero point three three three, without end. That is a recurring decimal, where a digit or a group of digits repeats for ever.
 
 **On screen:**
-1. 0.0 s: the heading "When the division never ends" at (960, 120); the division "11 ) 5.0000"
-   with its bracket and "0." on top, the carried 5 in front of the first zero.
-2. "Eleven into fifty", "Eleven into sixty": the lines "50 ÷ 11 = 4 r 6" and "60 ÷ 11 = 5 r 5"
-   at x = 1180, each part at its words; the digits 4 and 5 on top at "goes four", "goes five", the
-   remainders 6 and 5 carried at "remainder six", "remainder five".
-3. "remainder five before": `brass` rings round both carried 5s.
-4. "Four, five, four, five": the next digits 4 and 5 and their remainders appear.
-5. "Five elevenths is", "zero point four five four five": "5/11 = 0.454545…" at (960, 660), in
-   two parts.
-6. "recurring decimal": the words in `brassDeep` at (960, 760).
-7. "only be zero to ten": "remainders when dividing by 11: 0 to 10" at (960, 880).
+1. 0.0 s: Heading "When the division never ends" at (960, 120). Short division of 1.0000 by 3 at (620, 440), the "0." on top and the first carried 1.
+2. "Three into ten goes": "10 ÷ 3 = 3 r 1" at (1180, 360), each part and the digit on top when said; "three into ten again": the second line and digit.
+3. "same remainder came back": the first and the latest carried 1 ringed; "step repeats for ever": the next two digits and carry.
+4. "One third is": "1/3 = 0.333…" at (960, 640); "That is a recurring decimal": "recurring decimal" in `brassDeep` at (960, 740); "a group of digits": "a digit or a group of digits repeats for ever" in `muted` at (960, 830).
 
-**Duration:** 38 s
+**Duration:** 40 s
+
+---
 
 ## Scene 4: Dot notation
 
 **Narration:**
-"We write a recurring decimal with dot notation. Put a dot over the first and the last digit of
-the block that repeats. Zero point seven seven seven, and so on, is zero point seven, with a dot
-over the seven. Zero point four five four five has dots over the four and the five. One sixth is
-zero point one six six six. Only the six repeats, so only the six gets a dot. Be careful! A dot in
-the wrong place makes a different number."
+In dot notation, put a dot over the first and last digit that repeat. One third is zero point three, with a dot over the three. Three elevenths is zero point two seven two seven, so the two and the seven get dots. One sixth is zero point one six six six, so only the six gets a dot. Two sevenths repeats a block of six digits, so dots go over the two and the four.
 
 **On screen:**
-1. 0.0 s: the heading "Dot notation" at (960, 120).
-2. "Put a dot over the first": "dots on the first and last digit of the block" at (960, 210).
-3. Three rows at y = 350, 480 and 610: the long decimal on the left (right edge at x = 900),
-   "=" at 960, the dot form on the left edge at x = 1020. Each long form when it is said, and each
-   dot form at "with a dot over the seven", "dots over the four and the five", "only the six gets
-   a dot".
-4. "A dot in the wrong place": a warning in `danger` at (960, 740): 0.4 with a dot on the 5
-   only is 0.4555…, not 0.4545….
-
-**Duration:** 34 s
-
-## Scene 5: Which fractions terminate?
-
-**Narration:**
-"Can you tell without dividing? Yes! First, simplify the fraction. Then write the denominator in
-prime factors. If the only primes are two and five, the decimal terminates. Any other prime, and
-it recurs. Seven fortieths. Forty is two times two times two times five. Only twos and fives, so
-it terminates. Five twelfths. Twelve is two times two times three. That three means it recurs.
-Why twos and fives? Because ten is two times five."
-
-**On screen:**
-1. 0.0 s: the heading "Will it terminate?" at (960, 120).
-2. "simplify the fraction", "write the denominator", "If the only primes": three numbered steps
-   in a list at x = 560, y = 240, 306 and 372.
-3. "Seven fortieths", "Forty is", "two times two times two times five": "7/40" and
-   "40 = 2 × 2 × 2 × 5" on a row at y = 500; at "so it terminates" the word "terminates" in
-   `success` at x = 1300.
-4. "Five twelfths", "Twelve is", "two times two times three": the same for 5/12 at y = 630; at
-   "That three means" a `danger` ring round the 3 and the word "recurs".
-5. "Because ten is": "10 = 2 × 5" at (960, 770).
-
-**Duration:** 36 s
-
-## Scene 6: Ordering
-
-**Narration:**
-"Let's put four numbers in order. Write each one to four decimal places. Zero point six recurring
-is zero point six six six six. Zero point six six is zero point six six zero zero. Five eighths is
-zero point six two five zero. Zero point six five recurring is zero point six five six five. Now
-compare from the left. In the hundredths, the two is smallest. So five eighths comes first. Next
-comes zero point six five recurring. Then zero point six six. And zero point six recurring is the
-largest."
-
-**On screen:**
-1. 0.0 s: the heading "Put them in order" at (960, 120); the four numbers 0.6 recurring, 0.66,
-   5/8 and 0.65 recurring (in dot notation) at y = 260, x = 660, 860, 1060 and 1260.
-2. Each four-place form under its number at y = 360 as it is said.
-3. "compare from the left": a number line from 0.62 to 0.67 at y = 600, x = 560 to 1360, with a
-   point at the true place of each number.
-4. "the two is smallest": a `brass` ring round the 2 of 0.6250.
-5. The order "5/8 < 0.65 recurring < 0.66 < 0.6 recurring" (in dot notation) at (960, 820), each
-   part when it is said.
+1. 0.0 s: Heading "Dot notation" at (960, 120).
+2. "put a dot over the first": "A dot over the first and last digit that repeat" at (960, 220), Inter 40.
+3. Four rows, each when said: the long form right-aligned at x = 900, "=" at 960, the dot form left-aligned at 1020 in `skyDeep`: 1/3 = 0.333… = 0.3̇ (y 340); 3/11 = 0.2727… = 0.2̇7̇ (y 470); 1/6 = 0.1666… = 0.16̇ (y 600); 2/7 = 0.285714 285714… = 0.2̇85714̇ (y 740).
+4. "only the six gets a dot": the 0.16̇ pulses and "only the 6 repeats" in `muted` appears at (1300, 600).
 
 **Duration:** 38 s
 
-## Scene 7: Back to a fraction
+---
+
+## Scene 5: Build from a unit fraction
 
 **Narration:**
-"Every recurring decimal is a fraction. Let x be zero point five recurring. Multiply by ten. Ten x
-is five point five five five. Now subtract x. The recurring parts cancel, so nine x equals five.
-So x is five ninths. When two digits recur, multiply by one hundred. Let x be zero point one
-eight recurring. One hundred x is eighteen point one eight one eight. Subtract x again, and
-ninety-nine x equals eighteen. So x is eighteen over ninety-nine. That simplifies to two
-elevenths."
+A unit fraction has a numerator of one, like one sixteenth or one eleventh. One sixteenth is zero point zero six two five, which terminates. So three sixteenths is three times that: zero point one eight seven five. One eleventh is zero point zero nine recurring, so three elevenths is zero point two seven recurring. Khaled's two thirds is two times zero point three recurring, which is zero point six recurring. His screen only has room for ten digits, so it rounds the last six up to seven. Sorry Khaled, it rounded, so Menna wins round one.
 
 **On screen:**
-1. 0.0 s: the heading "From a recurring decimal to a fraction" at (960, 120); the labels "one
-   digit: times 10" at (760, 220) and "two digits: times 100" at (1240, 220).
-2. Left column, x = 560: "x = 0.555…", "10x = 5.555…", a line, "9x = 5", "x = 5/9", each when said; "10x = 5.555…" is drawn above "x = 0.555…" (y 320 and 410) so the line under them reads 10x − x.
-3. Right column, x = 1030: "x = 0.181818…", "100x = 18.181818…", a line, "99x = 18",
-   "x = 18/99 = 2/11", each when said; "100x = …" above "x = …", as on the left.
+1. 0.0 s: Heading "Build from a unit fraction" at (960, 120). "A unit fraction has": "A unit fraction has a numerator of 1" at (960, 215).
+2. "One sixteenth is": "1/16 = 0.0625" at (700, 330); "So three sixteenths is": "3/16 = 3 × 0.0625" at (700, 440), "= 0.1875" when said; "terminating" in `success` at (700, 530).
+3. "One eleventh is": "1/11 = 0.0̇9̇" at (1240, 330); "so three elevenths is": "3/11 = 3 × 0.0̇9̇" at (1240, 440), "= 0.2̇7̇" when said; "recurring" in `brassDeep` at (1240, 530).
+4. "two times zero point three recurring": "2/3 = 2 × 0.3̇" at (960, 650), "= 0.6̇" when said.
+5. "only has room for ten digits": a display "0.6666666667" at (900, 790); "rounds the last six up to seven": the 7 ringed in `danger` and "rounded" at (1240, 790). "Menna wins round one": "Menna 1, Khaled 0" in `skyDeep` at (960, 905).
 
-**Duration:** 42 s
+**Duration:** 46 s
 
-## Scene 8: Summary and your turn
+---
+
+## Scene 6: Which fractions terminate?
 
 **Narration:**
-"Let's sum up. A fraction is a division. If the remainder reaches zero, the decimal terminates.
-If a remainder comes back, it recurs. Use dots over the first and last digits of the block. Only
-twos and fives in the denominator, and it terminates. To order numbers, write them to the same
-number of places. And to turn a recurring decimal into a fraction: multiply, subtract, and
-simplify. Your turn: write zero point four recurring as a fraction. Then check it in the quiz."
+Can you tell without dividing, by looking at the denominator? First write the fraction in its simplest form, then write the denominator in prime factors. If the only primes are two and five, it terminates, and any other prime means it recurs. This works because decimals are built from tens, and ten is two times five. Khaled spots a three in twelve, and promises to wash the dishes if three twelfths terminates. But three twelfths simplifies to one quarter, which is zero point two five. It terminates, so Khaled is washing the dishes tonight.
 
 **On screen:**
-1. 0.0 s: the heading "Summary" at (960, 120).
-2. A list down the left at x = 560, one line as each is said.
-3. "Your turn": a `brass`-bordered card at (900, 880): "Your turn: write 0.4 recurring (with a
-   dot) as a fraction."
-4. "check it in the quiz": a thin `brass` arc closes once (600 ms) at (1360, 880). The answer is
-   not shown (4/9; the same question is in the quiz, `p11-four-recurring-fraction`).
+1. 0.0 s: Heading "Will it terminate?" at (960, 120).
+2. Three steps at x = 560 (left), y = 230, 296, 362, Inter 36, each when said: "1. Write the fraction in its simplest form." "2. Write the denominator in prime factors." "3. Only 2s and 5s: it terminates. Any other prime: it recurs."
+3. "ten is two times five": "10 = 2 × 5" in `skyDeep` at (960, 470).
+4. "Khaled spots a three": "3/12" at (960, 590); "three in twelve": ": 12 = 2² × 3", the 3 ringed in `danger`. "promises to wash the dishes": "Khaled: it recurs, or I wash the dishes" in `muted` at (960, 685).
+5. "But three twelfths simplifies": "3/12 =", "1/4 =", "0.25" at (960, 790), each part when said; "Khaled is washing the dishes": "terminates: Khaled washes the dishes" in `success` at (960, 895).
 
-**Duration:** 32 s
+**Duration:** 46 s
 
-## Timing check
+---
 
-| Scene | Seconds |
-| ----- | ------- |
-| 1     | 30      |
-| 2     | 40      |
-| 3     | 38      |
-| 4     | 34      |
-| 5     | 36      |
-| 6     | 38      |
-| 7     | 42      |
-| 8     | 32      |
-| Total | 290     |
+## Scene 7: Zero point nine recurring
+
+**Narration:**
+Now for Menna's favourite puzzle, about the ninths. One ninth is zero point one recurring, two ninths is zero point two recurring, and so on. Eight ninths is zero point eight recurring, so nine ninths must be zero point nine recurring. But nine ninths is exactly one, so zero point nine recurring equals one. With the pizza, one third plus two thirds is one whole. In decimals, zero point three recurring plus zero point six recurring makes zero point nine recurring, which is exactly one.
+
+**On screen:**
+1. 0.0 s: Heading "Zero point nine recurring" at (960, 120).
+2. Rows 1/9 = 0.1̇ to 8/9 = 0.8̇ in two columns (1/9 to 4/9 at x = 720, 5/9 to 8/9 at x = 1200; y = 250, 340, 430, 520): the first two when said, 3/9 to 7/9 at "and so on", 8/9 at "Eight ninths is".
+3. "so nine ninths must be": "9/9 = 0.9̇" in `brassDeep` at (960, 640); "zero point nine recurring equals one": "= 1" in `success`.
+4. "With the pizza": the rows fade; "1/3 + 2/3 = 1" at (960, 300), the 1 at "is one whole"; "0.3̇ + 0.6̇ =" at (960, 430), "0.9̇" at "makes zero point nine recurring" and "= 1" at "which is exactly one".
+
+**Duration:** 40 s
+
+---
+
+## Scene 8: Recap and your turn
+
+**Narration:**
+To recap, a remainder of zero means the decimal terminates, and a remainder that comes back means it recurs. Use dot notation, build from unit fractions, and check the denominator. Your challenge: Menna's microbus ride to school takes twenty-five minutes. As a fraction of an hour, is it a terminating or a recurring decimal? Pause the video and try it yourself. Twenty-five sixtieths simplifies to five twelfths, and twelve is two squared times three. Three is not a two or a five, so it recurs: zero point four one six, with the six recurring. Well done, you are ready for the quiz.
+
+**On screen:**
+1. 0.0 s: Heading "Recap" at (960, 120).
+2. Four recap rows at x = 566 (left), y = 240, 312, 384, 456, Inter 34, each with a brass dot, each when said.
+3. "Your challenge": the rows fade; a card (900 × 190) at (960, 325): "Challenge: a microbus ride of 25 minutes." and, at "As a fraction of an hour", "As a fraction of an hour: terminating or recurring?".
+4. "Pause the video": a small brass arc is drawn at the card's top right (1360 to 1400, 210 to 250).
+5. "Twenty-five sixtieths": "25/60 = 5/12" at (960, 530); "twelve is two squared": "12 = 2² × 3" at (960, 640), the 3 ringed at "Three is not a two"; "so it recurs": "5/12 = 0.416̇" at (960, 760), the decimal at its words; "with the six recurring": "recurring: only the 6 repeats" in `brassDeep` at (960, 860).
+
+**Duration:** 50 s
+
+---
+
+**Total:** 30 + 46 + 40 + 38 + 46 + 46 + 40 + 50 = 336 s planned; the voice reads faster than the plan
+(lesson 1.1: 336 s planned, 316.6 s recorded).

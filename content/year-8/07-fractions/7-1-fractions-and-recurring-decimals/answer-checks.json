@@ -8,8 +8,8 @@
     "wrong": ["2.2", "0.9", "0.29", "4.5"]
   },
   "p03-five-eighths": {
-    "right": ["0.625", ".625"],
-    "wrong": ["1.6", "0.58", "0.6", "6.25"]
+    "right": ["0.4375", ".4375"],
+    "wrong": ["2.2857", "0.44", "0.716", "4.375"]
   },
   "p04-which-recurs": {
     "right": ["c"],
@@ -76,8 +76,8 @@
     "wrong": ["7/10", "9/7", "0.7", "77/99"]
   },
   "e07-thirteen-25ths": {
-    "right": ["0.52", ".52"],
-    "wrong": ["0.13", "1.92", "0.5", "5.2"]
+    "right": ["0.68", ".68"],
+    "wrong": ["0.17", "1.47", "0.7", "6.8"]
   },
   "e08-sixth-dot": {
     "right": ["b"],
@@ -100,8 +100,8 @@
     "wrong": ["a", "b", "d"]
   },
   "e13-eleven-twelfths-2dp": {
-    "right": ["0.92", ".92"],
-    "wrong": ["0.91", "0.917", "0.9", "1.09"]
+    "right": ["0.87", ".87"],
+    "wrong": ["0.86", "0.867", "0.9", "1.15"]
   },
   "e14-one-point-five-recurring": {
     "right": ["14/9", "\\frac{14}{9}", "x = 14/9"],
@@ -117,7 +117,7 @@
   },
   "e17-block-of-two-sevenths": {
     "right": ["6", "6 digits"],
-    "wrong": ["2", "7", "3", "5"]
+    "wrong": ["2", "7", "4", "5"]
   },
   "e18-order-four": {
     "right": ["D, B, A, C", "D,B,A,C", "d, b, a, c"],
@@ -128,12 +128,12 @@
     "wrong": ["234/99", "236/99", "36/99", "4/11", "24/11"]
   },
   "e20-find-the-mistake": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   },
   "e21-add-recurring": {
-    "right": ["26/33", "\\frac{26}{33}", "x = 26/33"],
-    "wrong": ["78/99", "3/4", "8/20", "48/99"]
+    "right": ["20/33", "\\frac{20}{33}", "x = 20/33"],
+    "wrong": ["60/99", "4/14", "3/5", "0.6", "2/7"]
   },
   "s01-seventeen-twentieths": {
     "right": ["0.85", ".85"],
@@ -158,5 +158,41 @@
   "s06-three-point-27-recurring": {
     "right": ["36/11", "\\frac{36}{11}", "x = 36/11"],
     "wrong": ["324/99", "3/11", "327/99", "33/11"]
+  },
+  "p14-build-from-sixteenth": {
+    "right": ["0.3125", ".3125"],
+    "wrong": ["0.03125", "3.125", "0.0625", "0.5"]
+  },
+  "p15-nine-recurring-claim": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "p16-calculator-last-digit": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "p17-minutes-fraction": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "e22-sevens-statement": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "e23-improper-eighths": {
+    "right": ["2.375"],
+    "wrong": ["0.421", "2.38", "19.8", "2.3", "2.0375"]
+  },
+  "e24-twelfths-build": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "e25-minutes-recurring": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "s07-thirty-seconds": {
+    "right": ["0.09375", ".09375"],
+    "wrong": ["0.9375", "10.667", "0.0937", "0.094"]
   }
 }

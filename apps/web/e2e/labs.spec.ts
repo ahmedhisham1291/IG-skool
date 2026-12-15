@@ -754,7 +754,7 @@ test('data collection lab: types, tally, boxes, classes and practice', async ({ 
   expect(lab.problems).toEqual([]);
 });
 
-test('recurring decimals lab: divide, remainders, denominators, order, back and practice', async ({
+test('recurring decimals lab: divide, remainders, denominators, order, unit fractions and practice', async ({
   page,
 }) => {
   const lab = await openLab(page, 'y8-7-1-fractions-and-recurring-decimals');
@@ -783,18 +783,18 @@ test('recurring decimals lab: divide, remainders, denominators, order, back and 
     'Smallest first: 2/9, 0.23, 0.23 with 23 recurring, 0.23 with 3 recurring.',
   );
 
-  await page.getByRole('tab', { name: /To a fraction/ }).click();
-  await page.click('#sup');
-  await expect(page.locator('#m-3 .v')).toHaveText('—');
-  await page.click('#sup');
-  await expect(page.locator('#m-4 .v')).toHaveText('5/33');
+  await page.getByRole('tab', { name: /Unit fractions/ }).click();
+  await expect(page.locator('#unitWork')).toContainText('It recurs: 0.416 with 6 recurring.');
+  await page.getByRole('button', { name: 'Increase the numerator' }).click();
+  await expect(page.locator('#unitWork')).toContainText('6/12 = 6 × 1/12 = 0.5');
+  await expect(page.locator('#unitWork')).toContainText('It terminates.');
 
   await page.getByRole('tab', { name: /Practice/ }).click();
   await page.getByRole('button', { name: 'Challenge 6' }).click();
   for (const [answer, reply] of [
     ['27/99', 'That is equal to the answer, but simplify it: divide the top and bottom by 9.'],
     ['x', 'Type a fraction, for example 4/9.'],
-    ['3/11', 'Correct: 100x − x = 99x = 27, so x = 27/99 = 3/11.'],
+    ['3/11', 'Correct: 3 × 1/11 = 3 × 0.0909… = 0.2727…, so it is 3/11.'],
   ] as const) {
     await page.fill('#answerInput', answer);
     await page.click('#check');
