@@ -1302,7 +1302,7 @@ test('enlargement lab: rays, lengths, centre, smaller, area and practice', async
   expect(lab.problems).toEqual([]);
 });
 
-test('interpreting graphs lab: journey, two journeys, conversion, filling and practice', async ({
+test('interpreting graphs lab: journey, two journeys, conversion, two prices, filling and practice', async ({
   page,
 }) => {
   const lab = await openLab(page, 'y8-11-4-interpreting-graphs');
@@ -1328,6 +1328,20 @@ test('interpreting graphs lab: journey, two journeys, conversion, filling and pr
   await expect(page.locator('#eq')).toHaveText('30 °C is 86 °F');
   await click('Start from degrees Fahrenheit');
   await expect(page.locator('#eq')).toHaveText('140 °F is 60 °C');
+
+  await page.getByRole('tab', { name: /Two prices/ }).click();
+  await expect(page.locator('#eq')).toHaveText('Shop B: C = 15h');
+  await expect(page.locator('#metrics')).toContainText('same cost at 4 hours, 60 pounds');
+  await page.locator('#up').click();
+  await expect(page.locator('#eq')).toHaveText('Shop B: C = 15h + 5');
+  await expect(page.locator('#metrics')).toContainText('same cost at 3 hours, 50 pounds');
+  await click("Move shop B's charge per hour");
+  await page.locator('#down').click();
+  await page.locator('#down').click();
+  await page.locator('#down').click();
+  await page.locator('#down').click();
+  await page.locator('#down').click();
+  await expect(page.locator('#metrics')).toContainText('parallel: they never cross');
 
   await page.getByRole('tab', { name: /Filling/ }).click();
   await expect(page.locator('#eq')).toHaveText('Wide, then narrow: 4 s, depth 1');

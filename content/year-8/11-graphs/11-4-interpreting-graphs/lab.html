@@ -402,8 +402,11 @@
         <button class="tab" role="tab" id="tab-conv" data-tab="conv" aria-selected="false">
           <span class="n">Step 3</span>Conversion
         </button>
+        <button class="tab" role="tab" id="tab-cost" data-tab="cost" aria-selected="false">
+          <span class="n">Step 4</span>Two prices
+        </button>
         <button class="tab" role="tab" id="tab-fill" data-tab="fill" aria-selected="false">
-          <span class="n">Step 4</span>Filling
+          <span class="n">Step 5</span>Filling
         </button>
         <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
           <span class="n">Try it</span>Practice
@@ -444,7 +447,7 @@
           <div data-panel="two" hidden>
             <h2>Two journeys</h2>
             <p>
-              Hana (gold) walks 5 km in 60 minutes. Move when the blue traveller sets off and when
+              Hoda (gold) walks 5 km in 60 minutes. Move when the blue traveller sets off and when
               they arrive. Where the lines cross, both are in the same place at the same time.
             </p>
           </div>
@@ -454,6 +457,14 @@
               The line changes °C into °F. Go up from °C to the line, then across; or start from °F,
               go across, then down. The line starts at (0, 32), not (0, 0), so you cannot just
               double. With a rounded factor, such as 1 kg ≈ 2.2 lb, every reading is approximate.
+            </p>
+          </div>
+          <div data-panel="cost" hidden>
+            <h2>Two prices</h2>
+            <p>
+              Shop A (gold) hires bikes for 20 pounds plus 10 pounds an hour. Move shop B's fixed
+              charge (the y-intercept) and its charge per hour (the gradient). Where the lines
+              cross, both shops cost the same.
             </p>
           </div>
           <div data-panel="fill" hidden>
@@ -497,6 +508,10 @@
           <li>
             <b>Conversion graph</b
             ><span class="f">°F = 1.8 × °C + 32; a rounded factor gives approximate readings</span>
+          </li>
+          <li>
+            <b>Cost graph</b
+            ><span class="f">y-intercept: the fixed charge; gradient: the charge per hour</span>
           </li>
           <li>
             <b>Filling</b
@@ -584,6 +599,20 @@
             w: 368,
             h: 300,
           },
+          cost: {
+            x0: 0,
+            x1: 6,
+            xs: 0.5,
+            xl: 1,
+            y0: 0,
+            y1: 120,
+            ys: 10,
+            yl: 20,
+            l: 44,
+            t: 42,
+            w: 368,
+            h: 300,
+          },
           fill: {
             x0: 0,
             x1: 10,
@@ -604,6 +633,7 @@
           trip: ['time (minutes)', 'distance from home (km)'],
           two: ['time (minutes)', 'distance from school (km)'],
           conv: ['°C', '°F'],
+          cost: ['time (hours)', 'cost (pounds)'],
           fill: ['time (s)', 'depth'],
         };
         var G = GRIDS.trip;
@@ -721,6 +751,7 @@
             },
             two: { s: 10, e: 30, sel: 'e' },
             conv: { from: 'c', c: 25, f: 140 },
+            cost: { f: 0, r: 15, sel: 'f' },
             fill: { kind: 'two', t: 4 },
             pr: {
               i: 0,
@@ -937,7 +968,7 @@
             ' km/h, the steepest line.';
         }
 
-        /* ---- Two journeys: Hana d = t / 12; the blue traveller goes 5 km from s to e minutes ---- */
+        /* ---- Two journeys: Hoda d = t / 12; the blue traveller goes 5 km from s to e minutes ---- */
         function drawTwo(svg) {
           var T = S.two;
           polyline(
@@ -948,7 +979,7 @@
             ],
             C.brassDeep,
             3,
-            'hana',
+            'hoda',
           );
           polyline(
             svg,
@@ -975,7 +1006,7 @@
             'Blue sets off at ' + num(T.s) + ' min, arrives at ' + num(T.e) + ' min';
           var exact = meet && Math.abs(meet[0] * 100 - Math.round(meet[0] * 100)) < 1e-6;
           $('metrics').innerHTML =
-            metric('right', 'Hana', '5 km/h', '5 km ÷ 60 min × 60') +
+            metric('right', 'Hoda', '5 km/h', '5 km ÷ 60 min × 60') +
             metric('left', 'Blue', num(speed) + ' km/h', '5 km ÷ ' + num(run) + ' min × 60') +
             metric(
               meet ? 'ok wide' : 'wide',
@@ -995,7 +1026,80 @@
               ? 'Blue is faster: its line is steeper.'
               : speed === 5
                 ? 'Same speed: the lines are parallel.'
-                : 'Hana is faster: her line is steeper.';
+                : 'Hoda is faster: her line is steeper.';
+        }
+
+        /* ---- Two prices: shop A C = 10h + 20; shop B C = r h + f ---- */
+        function drawCost(svg) {
+          var K = S.cost;
+          var b = function (h) {
+            return K.r * h + K.f;
+          };
+          polyline(
+            svg,
+            [
+              [0, 20],
+              [6, 80],
+            ],
+            C.brassDeep,
+            3,
+            'shopa',
+          );
+          polyline(
+            svg,
+            [
+              [0, b(0)],
+              [6, b(6)],
+            ],
+            C.sky,
+            3,
+            'shopb',
+          );
+          handle(svg, [0, K.f], 'fixed', K.sel === 'f');
+          handle(svg, [6, b(6)], 'per hour', K.sel === 'r');
+          var meet = null;
+          if (K.r !== 10) {
+            var h = (K.f - 20) / (10 - K.r);
+            if (h >= 0 && h <= 6) meet = [h, 10 * h + 20];
+          }
+          if (meet) dot(svg, meet, C.ink, 6);
+          var rule = 'C = ' + num(K.r) + 'h' + (K.f ? ' + ' + num(K.f) : '');
+          $('eq').textContent = 'Shop B: ' + rule;
+          var exact = meet && Math.abs(meet[0] * 100 - Math.round(meet[0] * 100)) < 1e-6;
+          $('metrics').innerHTML =
+            metric('right', 'Shop A: C =', '10h + 20', 'fixed 20, then 10 an hour') +
+            metric(
+              'left',
+              'Shop B: C =',
+              rule.slice(4),
+              'fixed ' + num(K.f) + ', then ' + num(K.r) + ' an hour',
+            ) +
+            metric(
+              meet ? 'ok wide' : 'wide',
+              'Where the lines cross',
+              meet
+                ? 'same cost at ' +
+                    (exact ? '' : '≈ ') +
+                    num(meet[0]) +
+                    ' hours, ' +
+                    num(meet[1]) +
+                    ' pounds'
+                : K.r === 10 && K.f !== 20
+                  ? 'parallel: they never cross'
+                  : K.r === 10
+                    ? 'the same line'
+                    : 'they do not cross between 0 and 6 hours',
+              meet ? 'both shops cost the same' : 'one shop is cheaper all the way',
+            );
+          var a3 = 50;
+          var b3 = b(3);
+          $('hintline').textContent =
+            'For 3 hours: shop A ' +
+            num(a3) +
+            ' pounds, shop B ' +
+            num(b3) +
+            ' pounds. ' +
+            (a3 < b3 ? 'A is cheaper.' : a3 > b3 ? 'B is cheaper.' : 'The same.');
         }
 
         /* ---- Conversion: F = 1.8 C + 32 ---- */
@@ -1239,6 +1343,11 @@
               ['c', 'From °C', 'Start from degrees Celsius'],
               ['f', 'From °F', 'Start from degrees Fahrenheit'],
             ];
+          if (S.tab === 'cost')
+            return [
+              ['f', 'Fixed charge', "Move shop B's fixed charge"],
+              ['r', 'Per hour', "Move shop B's charge per hour"],
+            ];
           return [
             ['cyl', 'Cylinder', 'Cylinder'],
             ['two', 'Wide, then narrow', 'Wide, then narrow'],
@@ -1250,6 +1359,7 @@
           if (S.tab === 'practice') return 'p' + S.pr.sel === key;
           if (S.tab === 'two') return S.two.sel === key;
           if (S.tab === 'conv') return S.conv.from === key;
+          if (S.tab === 'cost') return S.cost.sel === key;
           return S.fill.kind === key;
         }
         function choose(key) {
@@ -1257,6 +1367,7 @@
           else if (S.tab === 'practice') S.pr.sel = Number(key.slice(1));
           else if (S.tab === 'two') S.two.sel = key;
           else if (S.tab === 'conv') S.conv.from = key;
+          else if (S.tab === 'cost') S.cost.sel = key;
           else S.fill.kind = key;
           draw();
         }
@@ -1308,6 +1419,11 @@
             if (pick) K.from = Math.abs(px(x) - px(0)) * 2 < Math.abs(py(y) - py(0)) ? 'f' : 'c';
             if (K.from === 'c') K.c = clamp(snap(x, 5), 0, 100);
             else K.f = clamp(snap(y, 10), 40, 210);
+          } else if (S.tab === 'cost') {
+            var Q = S.cost;
+            if (pick) Q.sel = px(x) - px(0) < px(6) - px(x) ? 'f' : 'r';
+            if (Q.sel === 'f') Q.f = clamp(snap(y, 5), 0, 60);
+            else Q.r = clamp(snap((y - Q.f) / 6, 1), 1, 15);
           } else {
             S.fill.t = clamp(snap(x, 0.5), 0, 10);
           }
@@ -1327,6 +1443,10 @@
             var K = S.conv;
             if (K.from === 'c') K.c = clamp(K.c + (dx || dy) * 5, 0, 100);
             else K.f = clamp(K.f + (dy || dx) * 10, 40, 210);
+          } else if (S.tab === 'cost') {
+            var Q = S.cost;
+            if (Q.sel === 'f') Q.f = clamp(Q.f + (dy || dx) * 5, 0, 60);
+            else Q.r = clamp(Q.r + (dy || dx), 1, 15);
           } else {
             S.fill.t = clamp(S.fill.t + (dx || dy) * 0.5, 0, 10);
           }
@@ -1345,7 +1465,7 @@
               ? ['Less time', 'Less time', 'More time', 'More time']
               : S.tab === 'two' || (S.tab === 'conv' && S.conv.from === 'c')
                 ? ['Move left', 'Move left', 'Move right', 'Move right']
-                : S.tab === 'conv'
+                : S.tab === 'conv' || S.tab === 'cost'
                   ? ['Move down', 'Move down', 'Move up', 'Move up']
                   : ['Move left', 'Move down', 'Move up', 'Move right'];
           ['left', 'down', 'up', 'right'].forEach(function (id, i) {
@@ -1354,6 +1474,7 @@
           if (S.tab === 'trip') drawTrip(svg);
           else if (S.tab === 'two') drawTwo(svg);
           else if (S.tab === 'conv') drawConv(svg);
+          else if (S.tab === 'cost') drawCost(svg);
           else if (S.tab === 'fill') drawFill(svg);
           else drawPractice(svg);
           if (S.tab === 'trip' || S.tab === 'practice') {
@@ -1367,6 +1488,11 @@
           else if (S.tab === 'conv')
             $('pos').textContent =
               S.conv.from === 'c' ? num(S.conv.c) + ' °C' : num(S.conv.f) + ' °F';
+          else if (S.tab === 'cost')
+            $('pos').textContent =
+              S.cost.sel === 'f'
+                ? 'Fixed ' + num(S.cost.f) + ' pounds'
+                : num(S.cost.r) + ' pounds an hour';
           else $('pos').textContent = num(S.fill.t) + ' s';
         }
 
