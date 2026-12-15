@@ -1,7 +1,8 @@
 // What may stand around the number of a numeric answer (W120, docs/adr/README.md "Named numeric
 // answers"). Always: one name and `=` before it (`x = 4`, `θ = 60`, `gradient = 2`, `SF = 3`).
 // Only when the key asks for it with `kind`: the words of a position (`8th`, `position 8`,
-// `22nd term`) or of a multiplier (`×3`, `x3`, `scale factor 3`, `3 times`).
+// `22nd term`) or of a multiplier (`×3`, `x3`, `scale factor 3`, `3 times`, `3x`). A bearing key
+// (W134) reads no extra words; `hasThreeFigures` checks its form.
 
 import type { NumericKey } from './schemas.ts';
 
@@ -51,12 +52,28 @@ function readPosition(text: string): string {
 
 const MULTIPLIER_WORDS = /^(?:(?:scale factor|sf|enlargement)(?: of| is)? ?)?(?:[×xX*] ?|times )?/i;
 
-/** `×3`, `x3`, `* 3`, `scale factor 3`, `3 times`, `×1/3` → the number as typed after the words. */
+/** A sign after the number, as in `3x` or `3 ×` ("3 times bigger"), W134. */
+const TRAILING_SIGN = / ?[×xX]$/;
+
+/**
+ * `×3`, `x3`, `* 3`, `scale factor 3`, `3 times`, `3x`, `×1/3` → the number as typed after the
+ * words. A sign is read on one side only: `×3x` is refused.
+ */
 function readMultiplier(text: string): string {
   const s = text.replace(/\s+/g, ' ').trim();
-  let rest = s.slice((MULTIPLIER_WORDS.exec(s)?.[0] ?? '').length);
+  const lead = MULTIPLIER_WORDS.exec(s)?.[0] ?? '';
+  let rest = s.slice(lead.length);
   if (rest.toLowerCase().endsWith(' times')) rest = rest.slice(0, -' times'.length).trim();
+  else if (!/[×xX*]/.test(lead) && TRAILING_SIGN.test(rest)) rest = rest.replace(TRAILING_SIGN, '');
   return rest !== s && /\d/.test(rest) && !/[×xX*]/.test(rest) ? rest : text;
+}
+
+/**
+ * True when a number is written as a three-figure bearing: three digits before any decimal point
+ * (`045`, `270`, `007.5`). `45` and `0045` are not (W134, docs/adr/0081).
+ */
+export function hasThreeFigures(number: string): boolean {
+  return /^\d{3}(?:\.\d+)?$/.test(number.replace(/\s+/g, ''));
 }
 
 /** The text of a numeric answer with its name, and the words its key's `kind` allows, removed. */

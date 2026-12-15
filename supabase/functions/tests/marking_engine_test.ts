@@ -30,6 +30,13 @@ Deno.test('marks each question type under Deno', () => {
   );
 });
 
+Deno.test('asks for three figures under a bearing key (W134)', () => {
+  const question = { type: 'numeric', marks: 1 } as const;
+  const key = { value: 45, kind: 'bearing', units: ['°'] };
+  assert.equal(mark(question, key, { text: '045°' }).feedback, 'correct');
+  assert.equal(mark(question, key, { text: '45' }).feedback, 'wrong_form');
+});
+
 Deno.test('refuses a malformed key', () => {
   assert.throws(
     () => mark({ type: 'numeric', marks: 1 }, { value: 'x' }, { text: '1' }),

@@ -108,6 +108,10 @@ describe('kind: multiplier', () => {
     'k = 3',
     '3 times',
     'times 3',
+    '3x',
+    '3 x',
+    '3×',
+    '3X',
   ])('accepts %s', (text) => expect(feedback(key, text)).toBe('correct'));
   it('reads a fraction after the sign when the key allows fractions', () => {
     const third = {
@@ -119,14 +123,45 @@ describe('kind: multiplier', () => {
     expect(feedback(third, '×1/3')).toBe('correct');
     expect(feedback(third, 'k = 1/3')).toBe('correct');
   });
-  it.each(['×4', '3x', '-3 times', 'x'])('refuses %s', (text) =>
+  it.each(['×4', '4x', '×3x', 'x3x', '3xx', '-3 times', 'x', '3 x 3'])('refuses %s', (text) =>
     expect(feedback(key, text)).not.toBe('correct'),
   );
   it('without kind the words are not read: "10 times" is not a difference of 10', () => {
     expect(feedback({ value: 10 }, '10 times')).not.toBe('correct');
     expect(feedback({ value: 3 }, '×3')).not.toBe('correct');
+    expect(feedback({ value: 3 }, '3x')).not.toBe('correct');
   });
   it('refuses an unknown kind in the key', () => {
     expect(() => mark(numeric, { value: 3, kind: 'count' }, { text: '3' })).toThrow();
+  });
+});
+
+describe('kind: bearing (W134)', () => {
+  const key = { value: 45, kind: 'bearing', units: ['°', 'degrees', 'deg', 'degree'] };
+  it.each(['045', '045°', '045 °', '045º', '045 degrees', '045.0', 'bearing = 045'])(
+    'accepts %s',
+    (text) => expect(feedback(key, text)).toBe('correct'),
+  );
+  it.each(['45', '45°', '45 degrees', '0045', '45.0', '+045'])(
+    'marks %s as the right value in the wrong form',
+    (text) => expect(feedback(key, text)).toBe('wrong_form'),
+  );
+  it('marks a wrong value as incorrect, whatever its form', () => {
+    expect(feedback(key, '046')).toBe('incorrect');
+    expect(feedback(key, '315')).toBe('incorrect');
+  });
+  it('leaves a bearing of 100 or more as it was', () => {
+    const southWest = { value: 225, kind: 'bearing', units: ['°'] };
+    expect(feedback(southWest, '225')).toBe('correct');
+    expect(feedback(southWest, '225°')).toBe('correct');
+    expect(feedback(southWest, '0225')).toBe('wrong_form');
+  });
+  it('without kind 45 and 045 are the same number, as before', () => {
+    expect(feedback({ value: 45 }, '45')).toBe('correct');
+    expect(feedback({ value: 45 }, '045')).toBe('correct');
+  });
+  it('refuses a bearing key outside 0 up to 360', () => {
+    expect(() => mark(numeric, { value: 360, kind: 'bearing' }, { text: '360' })).toThrow();
+    expect(() => mark(numeric, { value: -10, kind: 'bearing' }, { text: '350' })).toThrow();
   });
 });
