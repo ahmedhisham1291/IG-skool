@@ -2,7 +2,7 @@
 
 This folder holds the complete lesson 11.4 "Interpreting graphs" of Year 8, Unit 11 Graphs, with
 the Year 9 part taught in the same lesson: `pack.json` is the lesson pack (notes with 8 worked
-examples, 37 questions with worked solutions, a 13-question practice quiz and an 18-question exam
+examples, 38 questions with worked solutions, a 13-question practice quiz and a 19-question exam
 of other questions, 30 marks, 30 minutes and 2 attempts, and 6 spare questions for the end-of-unit
 test); `diagrams/` holds the 8 SVG pictures the notes use (a journey with a stop, two journeys on
 one grid, a Celsius to Fahrenheit conversion graph, three containers filling, a graph drawn from a

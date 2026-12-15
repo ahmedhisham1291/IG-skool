@@ -148,12 +148,12 @@ lessonVideo([
       anchor: 'left',
       color: 'success',
     }).show(s.said('is eighteen kilometres per hour'));
-    s.math('\\text{back: } 6 \\div 25 \\times 60 = 14.4 \\text{ km/h}', {
+    s.text('back: 25 min, less steep, slower', {
       x: 940,
       y: 770,
       size: 36,
       anchor: 'left',
-    }).show(s.said('Coming back takes'));
+    }).show(s.said('so that part is less steep'));
   },
 
   // Scene 3: Two journeys. Hana: d = t / 12; Youssef: d = (t - 10) / 4; they meet at (15, 1.25).

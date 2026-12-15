@@ -140,9 +140,14 @@ lessonVideo([
       }),
     );
     ys.show(s.said('First make the table'));
-    s.text('smallest $-8$, largest $10$', { x: 1150, y: 410, size: 34, anchor: 'left' }).show(
-      s.said('The smallest output'),
-    );
+    const range = s.math(['\\text{smallest } {-8},', '\\; \\text{largest } 10'], {
+      x: 1150,
+      y: 410,
+      size: 34,
+      anchor: 'left',
+    });
+    range.part(0).show(s.said('The smallest output'));
+    range.part(1).show(s.said('The largest is ten'));
     s.text('$10 - (-8) = 18$ units', { x: 1150, y: 470, size: 34, anchor: 'left' }).show(
       s.said('That is eighteen units'),
     );

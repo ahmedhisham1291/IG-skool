@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Gradient and intercept",
     "summary": "Find the gradient of a straight line as rise over run, read the gradient and y-intercept from y = mx + c, sketch lines and spot parallel ones. Then find the equation of a line from two points, rearrange equations such as 2x + 3y = 6, and read a gradient as a rate.",
-    "notes_md": "## Getting started\n\nThe school in Heliopolis is building two ramps at its gates.\nRamp A rises $1$ m over a flat distance of $12$ m.\nRamp B rises $2$ m over a flat distance of $8$ m.\nWhich ramp is steeper? Ramp A climbs $\\frac{1}{12}$ of a metre for every metre across, and\nramp B climbs $\\frac{2}{8} = \\frac{1}{4}$ of a metre. Ramp B is steeper.\n\nHow much a line climbs for each step across is its **gradient**. In this lesson you find the\ngradient of a straight line, read it from an equation, and use it to draw lines and write their\nequations.\n\nWarm up first.\n\n1. Work out $12 \\div 4$.\n2. Work out $-10 \\div 5$.\n3. Simplify $\\frac{6}{8}$.\n4. Find $y$ when $x = 0$ and $y = 4x - 9$.\n\n**Answers**\n\n1. $3$\n2. $-2$\n3. $\\frac{3}{4}$\n4. $y = 4 \\times 0 - 9 = -9$\n\n## Key words\n\n- **Gradient** — how steep a straight line is: how far it goes up for each $1$ across.\n- **Run** — the distance across, from left to right, between two points on a line.\n- **Rise** — the distance up between the same two points. When the line goes down, the rise is negative.\n- **Positive gradient** — the line goes up from left to right.\n- **Negative gradient** — the line goes down from left to right.\n- **$y$-intercept** — the point where a line crosses the $y$-axis. Its $x$-coordinate is $0$.\n- **Parallel lines** — lines that go in the same direction and never meet.\n- **Rate of change** — how fast one quantity changes for each $1$ of another, such as litres per minute.\n\n## The idea\n\n### 1. Gradient is rise over run\n\nPick two points on the line. Go across from the left point to below (or above) the right point:\nthat is the **run**. Then go up or down to the right point: that is the **rise**.\n\n$$\\text{gradient} = \\frac{\\text{rise}}{\\text{run}}$$\n\n![A grid with the line through A at 1, 2 and B at 5, 8. A right-angled triangle under the line: the run goes across 4 from A, the rise goes up 6 to B. Gradient 6 over 4 is 1.5.](diagrams/rise-over-run.png)\n\nFrom $A(1, 2)$ to $B(5, 8)$: the run is $5 - 1 = 4$ and the rise is $8 - 2 = 6$.\nThe gradient is $\\frac{6}{4} = \\frac{3}{2} = 1.5$. The line goes up $1.5$ for every $1$ across.\n\nAny two points of a straight line give the same gradient, so choose points that sit exactly on\ncrossings of the grid.\n\n### 2. Positive and negative gradients\n\n- A line that goes **up** from left to right has a **positive** gradient.\n- A line that goes **down** from left to right has a **negative** gradient: the rise is negative.\n- A flat line, such as $y = 3$, has a gradient of $0$: it does not rise at all.\n\n![Two grids. Left: a line going up through 0, 1 and 4, 3, with run 4 and rise 2, gradient one half. Right: a line going down through 0, 4 and 2, 0, with run 2 and rise negative 4, gradient negative 2.](diagrams/positive-and-negative.png)\n\nFrom $(0, 4)$ to $(2, 0)$: the run is $2$, the rise is $0 - 4 = -4$, so the gradient is\n$\\frac{-4}{2} = -2$. Always go across from left to right; the sign of the rise then tells you\nuphill or downhill.\n\n### 3. The $y$-intercept and $y = mx + c$\n\nEvery straight line that is not upright can be written as\n\n$$y = mx + c$$\n\n- $m$ is the **gradient**: the number in front of $x$.\n- $c$ is where the line crosses the $y$-axis: the $y$-intercept is $(0, c)$, because $x = 0$ gives $y = c$.\n\n![The line y equals 3x minus 2 on a grid. It crosses the y-axis at 0, negative 2. From there, steps of 1 across and 3 up reach 1, 1 and then 2, 4.](diagrams/intercept-and-gradient.png)\n\nRead $m$ and $c$ with their signs, and write the equation as $y = mx + c$ first.\n\n- $y = 3x - 2$: $m = 3$ and $c = -2$.\n- $y = 7 - 4x$ is $y = -4x + 7$: $m = -4$ and $c = 7$.\n- $y = \\frac{1}{2}x$: $m = \\frac{1}{2}$ and $c = 0$, so the line goes through the origin.\n- $y = 5$: $m = 0$ and $c = 5$.\n\n### 4. Sketching a line from $m$ and $c$\n\n1. Mark the $y$-intercept $(0, c)$.\n2. From there, use the gradient as steps: for $m = -\\frac{1}{2}$, go $2$ across and $1$ down.\n3. Repeat the step, then rule the line through the points.\n\n![The line y equals negative one half x plus 3. It starts at 0, 3 on the y-axis. Steps of 2 across and 1 down reach 2, 2, then 4, 1, then 6, 0.](diagrams/sketch-from-m-and-c.png)\n\nFor $y = -\\frac{1}{2}x + 3$: start at $(0, 3)$, then reach $(2, 2)$, $(4, 1)$ and $(6, 0)$.\nCheck one point: $-\\frac{1}{2} \\times 4 + 3 = -2 + 3 = 1$.\n\n### 5. Parallel lines have the same gradient\n\nLines with the same gradient go in the same direction, so they never meet: they are\n**parallel**. Lines with different gradients meet somewhere.\n\n![Three parallel lines: y equals one half x plus 3, y equals one half x, and y equals one half x minus 2. Each has the same step of 2 across and 1 up.](diagrams/parallel-lines.png)\n\n$y = \\frac{1}{2}x + 3$, $y = \\frac{1}{2}x$ and $y = \\frac{1}{2}x - 2$ all have $m = \\frac{1}{2}$.\nOnly $c$ is different, so each line is the others moved up or down.\n\n### 6. The equation of a line from two points\n\nTo find the equation of the line through two points:\n\n1. Work out the gradient: $m = \\frac{\\text{rise}}{\\text{run}} = \\frac{y_2 - y_1}{x_2 - x_1}$.\n2. Put $m$ and one of the points into $y = mx + c$ and solve for $c$.\n3. Write $y = mx + c$, and check it with the other point.\n\n![The line through P at 1, 5 and Q at 4, negative 1. The run is 3 and the rise is negative 6, so the gradient is negative 2. The line crosses the y-axis at 0, 7: y equals negative 2x plus 7.](diagrams/equation-from-two-points.png)\n\nFor $P(1, 5)$ and $Q(4, -1)$: $m = \\frac{-1 - 5}{4 - 1} = \\frac{-6}{3} = -2$.\nThen $5 = -2 \\times 1 + c$, so $c = 7$. The line is $y = -2x + 7$.\nCheck with $Q$: $-2 \\times 4 + 7 = -1$. Right.\n\nFrom a graph you can do the same: read the $y$-intercept where the line crosses the $y$-axis, and\nfind the gradient from a triangle between two clear points.\n\n### 7. Rearranging to read the gradient\n\nWhen the equation is not in the form $y = mx + c$, rearrange it first.\n\nFor $2x + 3y = 6$:\n\n1. Subtract $2x$ from both sides: $3y = -2x + 6$.\n2. Divide every term by $3$: $y = -\\frac{2}{3}x + 2$.\n\nSo the gradient is $-\\frac{2}{3}$ and the $y$-intercept is $(0, 2)$. The gradient is not $2$:\nthe $2$ in front of $x$ was on the same side as $y$.\n\n### 8. Gradient as a rate\n\nIn a real-life graph, the gradient is a **rate of change**: how much the quantity up the side\nchanges for each $1$ of the quantity along the bottom. Its units are the two units joined by \"per\".\n\n![Water in a tank against time. The line starts at 20 litres and passes 50 litres at 2 minutes and 110 litres at 6 minutes: a rise of 60 litres over 4 minutes, 15 litres per minute.](diagrams/rate-graph.png)\n\nA tank holds $20$ litres when a tap is opened, and fills along a straight line.\nFrom $2$ minutes to $6$ minutes the water goes from $50$ to $110$ litres:\n$\\frac{110 - 50}{6 - 2} = \\frac{60}{4} = 15$ litres per minute. That is the gradient.\nThe $y$-intercept, $20$ litres, is the water at the start. The equation is $V = 15t + 20$.\n\nRead the numbers on the axes, not the squares: here one square up is $10$ litres and one square\nacross is $1$ minute.\n\n## Worked examples\n\n### Example 1: gradient from two points\n\n**Question:** A line passes through $(1, 3)$ and $(5, 5)$. Find its gradient.\n\n**Method:** The run is $5 - 1 = 4$. The rise is $5 - 3 = 2$.\n\n$$\\text{gradient} = \\frac{2}{4} = \\frac{1}{2}$$\n\n**Answer:** the gradient is $\\frac{1}{2}$, or $0.5$.\n\n### Example 2: a negative gradient\n\n**Question:** A line passes through $(-2, 5)$ and $(1, -1)$. Find its gradient.\n\n**Method:** Go from the left point to the right point.\nThe run is $1 - (-2) = 3$. The rise is $-1 - 5 = -6$. The line goes down.\n\n$$\\text{gradient} = \\frac{-6}{3} = -2$$\n\n**Answer:** the gradient is $-2$.\n\n### Example 3: reading $m$ and $c$\n\n**Question:** Write the gradient and the $y$-intercept of $y = 4x - 7$ and of $y = 6 - x$.\n\n**Method:** $y = 4x - 7$ is already $y = mx + c$, with $m = 4$ and $c = -7$.\n$y = 6 - x$ is $y = -1x + 6$, so $m = -1$ and $c = 6$.\n\n**Answer:** $y = 4x - 7$ has gradient $4$ and $y$-intercept $(0, -7)$;\n$y = 6 - x$ has gradient $-1$ and $y$-intercept $(0, 6)$.\n\n### Example 4: sketching from $m$ and $c$\n\n**Question:** Sketch the line $y = \\frac{2}{3}x - 1$.\n\n**Method:** Mark the $y$-intercept $(0, -1)$. The gradient $\\frac{2}{3}$ means $3$ across and $2$ up.\nFrom $(0, -1)$ that reaches $(3, 1)$, and then $(6, 3)$. Rule the line through the three points.\n\n**Answer:** a line going up from left to right through $(0, -1)$, $(3, 1)$ and $(6, 3)$.\n\n### Example 5: parallel lines\n\n**Question:** Write the equation of the line that is parallel to $y = -2x + 1$ and crosses the\n$y$-axis at $(0, 4)$.\n\n**Method:** Parallel lines have the same gradient, so $m = -2$. The intercept gives $c = 4$.\n\n**Answer:** $y = -2x + 4$.\n\n### Example 6: the equation from two points\n\n**Question:** Find the equation of the line through $(2, 3)$ and $(6, 11)$.\n\n**Method:** $m = \\frac{11 - 3}{6 - 2} = \\frac{8}{4} = 2$.\nPut $(2, 3)$ into $y = 2x + c$: $3 = 2 \\times 2 + c$, so $3 = 4 + c$ and $c = -1$.\nCheck with $(6, 11)$: $2 \\times 6 - 1 = 11$. Right.\n\n**Answer:** $y = 2x - 1$.\n\n### Example 7: rearranging first\n\n**Question:** Find the gradient and the $y$-intercept of $5x - 2y = 8$.\n\n**Method:** Subtract $5x$ from both sides: $-2y = -5x + 8$.\nDivide every term by $-2$: $y = \\frac{5}{2}x - 4$.\n\n**Answer:** the gradient is $\\frac{5}{2} = 2.5$ and the $y$-intercept is $(0, -4)$.\n\n### Example 8: a rate from a graph\n\n**Question:** Nour charges her phone. The graph of the battery level against time is a straight\nline from $20\\%$ at $0$ minutes to $80\\%$ at $40$ minutes. Find the gradient and say what it means.\nWhen will the battery reach $95\\%$?\n\n**Method:** $\\text{gradient} = \\frac{80 - 20}{40 - 0} = \\frac{60}{40} = 1.5$.\nThe battery gains $1.5$ percent per minute, and it started at $20\\%$.\nSo $B = 1.5t + 20$. For $95\\%$: $1.5t + 20 = 95$, so $1.5t = 75$ and $t = 50$.\n\n**Answer:** $1.5$ percent per minute; the battery reaches $95\\%$ after $50$ minutes.\n\n## Common mistakes\n\n- **Run over rise.** The gradient is $\\frac{\\text{rise}}{\\text{run}}$, up over across.\n  Through $(0, 0)$ and $(2, 6)$ the gradient is $3$, not $\\frac{1}{3}$.\n- **Losing the minus sign.** A line that goes down from left to right has a negative gradient.\n  Subtract in the same order on top and below: $\\frac{y_2 - y_1}{x_2 - x_1}$.\n- **Mixing up $m$ and $c$.** In $y = 5 - 2x$ the gradient is $-2$, not $5$. Write it as\n  $y = -2x + 5$ first.\n- **Reading the gradient before rearranging.** In $2x + 3y = 6$ the gradient is not $2$.\n  Make $y$ the subject, and divide every term.\n- **Counting squares on different scales.** On a real-life graph, use the numbers on the axes.\n\n## Check yourself\n\n1. Find the gradient of the line through $(0, 2)$ and $(3, 11)$.\n2. Write the gradient and the $y$-intercept of $y = 8 - 3x$.\n3. Write the equation of the line parallel to $y = 4x - 1$ through $(0, 6)$.\n4. Find the equation of the line through $(1, 1)$ and $(3, 7)$.\n5. Find the gradient of $x + 2y = 10$.\n\n**Answers**\n\n1. $\\frac{11 - 2}{3 - 0} = \\frac{9}{3} = 3$\n2. $m = -3$; $y$-intercept $(0, 8)$\n3. $y = 4x + 6$\n4. $m = \\frac{6}{2} = 3$; $1 = 3 + c$, so $c = -2$: $y = 3x - 2$\n5. $2y = -x + 10$, so $y = -\\frac{1}{2}x + 5$: the gradient is $-\\frac{1}{2}$\n\n## Summary\n\n- Gradient $= \\frac{\\text{rise}}{\\text{run}}$, going across from left to right.\n- Uphill lines have a positive gradient, downhill lines a negative one, flat lines $0$.\n- In $y = mx + c$, $m$ is the gradient and $(0, c)$ is the $y$-intercept.\n- To sketch, mark $(0, c)$, then step with the gradient.\n- Parallel lines have the same gradient.\n- From two points: find $m$, then put one point in to find $c$.\n- Rearrange to $y = mx + c$ before you read the gradient.\n- On a real-life graph the gradient is a rate, such as litres per minute.\n"
+    "notes_md": "## Getting started\n\nThe school in Heliopolis is building two ramps at its gates.\nRamp A rises $1$ m over a flat distance of $12$ m.\nRamp B rises $2$ m over a flat distance of $8$ m.\nWhich ramp is steeper? Ramp A climbs $\\frac{1}{12}$ of a metre for every metre across, and\nramp B climbs $\\frac{2}{8} = \\frac{1}{4}$ of a metre. Ramp B is steeper.\n\nHow much a line climbs for each step across is its **gradient**. In this lesson you find the\ngradient of a straight line, read it from an equation, and use it to draw lines and write their\nequations.\n\nWarm up first.\n\n1. Work out $12 \\div 4$.\n2. Work out $-10 \\div 5$.\n3. Simplify $\\frac{6}{8}$.\n4. Find $y$ when $x = 0$ and $y = 4x - 9$.\n\n**Answers**\n\n1. $3$\n2. $-2$\n3. $\\frac{3}{4}$\n4. $y = 4 \\times 0 - 9 = -9$\n\n## Key words\n\n- **Gradient** — how steep a straight line is: how far it goes up for each $1$ across.\n- **Run** — the distance across, from left to right, between two points on a line.\n- **Rise** — the distance up between the same two points. When the line goes down, the rise is negative.\n- **Positive gradient** — the line goes up from left to right.\n- **Negative gradient** — the line goes down from left to right.\n- **$y$-intercept** — the point where a line crosses the $y$-axis. Its $x$-coordinate is $0$.\n- **Parallel lines** — lines that go in the same direction and never meet.\n- **Rate of change** — how fast one quantity changes for each $1$ of another, such as litres per minute.\n\n## The idea\n\n### 1. Gradient is rise over run\n\nPick two points on the line. Go across from the left point to below (or above) the right point:\nthat is the **run**. Then go up or down to the right point: that is the **rise**.\n\n$$\\text{gradient} = \\frac{\\text{rise}}{\\text{run}}$$\n\n![A grid with the line through A at 1, 2 and B at 5, 8. A right-angled triangle under the line: the run goes across 4 from A, the rise goes up 6 to B. Gradient 6 over 4 is 1.5.](diagrams/rise-over-run.png)\n\nFrom $A(1, 2)$ to $B(5, 8)$: the run is $5 - 1 = 4$ and the rise is $8 - 2 = 6$.\nThe gradient is $\\frac{6}{4} = \\frac{3}{2} = 1.5$. The line goes up $1.5$ for every $1$ across.\n\nAny two points of a straight line give the same gradient, so choose points that sit exactly on\ncrossings of the grid.\n\n### 2. Positive and negative gradients\n\n- A line that goes **up** from left to right has a **positive** gradient.\n- A line that goes **down** from left to right has a **negative** gradient: the rise is negative.\n- A flat line, such as $y = 3$, has a gradient of $0$: it does not rise at all.\n\n![Two grids. Left: a line going up through 0, 1 and 4, 3, with run 4 and rise 2, gradient one half. Right: a line going down through 0, 4 and 2, 0, with run 2 and rise negative 4, gradient negative 2.](diagrams/positive-and-negative.png)\n\nFrom $(0, 4)$ to $(2, 0)$: the run is $2$, the rise is $0 - 4 = -4$, so the gradient is\n$\\frac{-4}{2} = -2$. Always go across from left to right; the sign of the rise then tells you\nuphill or downhill.\n\n### 3. The $y$-intercept and $y = mx + c$\n\nEvery straight line that is not vertical can be written as\n\n$$y = mx + c$$\n\n- $m$ is the **gradient**: the number in front of $x$.\n- $c$ is where the line crosses the $y$-axis: the $y$-intercept is $(0, c)$, because $x = 0$ gives $y = c$.\n\n![The line y equals 3x minus 2 on a grid. It crosses the y-axis at 0, negative 2. From there, steps of 1 across and 3 up reach 1, 1 and then 2, 4.](diagrams/intercept-and-gradient.png)\n\nRead $m$ and $c$ with their signs, and write the equation as $y = mx + c$ first.\n\n- $y = 3x - 2$: $m = 3$ and $c = -2$.\n- $y = 7 - 4x$ is $y = -4x + 7$: $m = -4$ and $c = 7$.\n- $y = \\frac{1}{2}x$: $m = \\frac{1}{2}$ and $c = 0$, so the line goes through the origin.\n- $y = 5$: $m = 0$ and $c = 5$.\n\n### 4. Sketching a line from $m$ and $c$\n\n1. Mark the $y$-intercept $(0, c)$.\n2. From there, use the gradient as steps: for $m = -\\frac{1}{2}$, go $2$ across and $1$ down.\n3. Repeat the step, then rule the line through the points.\n\n![The line y equals negative one half x plus 3. It starts at 0, 3 on the y-axis. Steps of 2 across and 1 down reach 2, 2, then 4, 1, then 6, 0.](diagrams/sketch-from-m-and-c.png)\n\nFor $y = -\\frac{1}{2}x + 3$: start at $(0, 3)$, then reach $(2, 2)$, $(4, 1)$ and $(6, 0)$.\nCheck one point: $-\\frac{1}{2} \\times 4 + 3 = -2 + 3 = 1$.\n\n### 5. Parallel lines have the same gradient\n\nLines with the same gradient go in the same direction, so they never meet: they are\n**parallel**. Lines with different gradients meet somewhere.\n\n![Three parallel lines: y equals one half x plus 3, y equals one half x, and y equals one half x minus 2. Each has the same step of 2 across and 1 up.](diagrams/parallel-lines.png)\n\n$y = \\frac{1}{2}x + 3$, $y = \\frac{1}{2}x$ and $y = \\frac{1}{2}x - 2$ all have $m = \\frac{1}{2}$.\nOnly $c$ is different, so each line is the others moved up or down.\n\n### 6. The equation of a line from two points\n\nTo find the equation of the line through two points:\n\n1. Work out the gradient: $m = \\frac{\\text{rise}}{\\text{run}} = \\frac{y_2 - y_1}{x_2 - x_1}$.\n2. Put $m$ and one of the points into $y = mx + c$ and solve for $c$.\n3. Write $y = mx + c$, and check it with the other point.\n\n![The line through P at 1, 5 and Q at 4, negative 1. The run is 3 and the rise is negative 6, so the gradient is negative 2. The line crosses the y-axis at 0, 7: y equals negative 2x plus 7.](diagrams/equation-from-two-points.png)\n\nFor $P(1, 5)$ and $Q(4, -1)$: $m = \\frac{-1 - 5}{4 - 1} = \\frac{-6}{3} = -2$.\nThen $5 = -2 \\times 1 + c$, so $c = 7$. The line is $y = -2x + 7$.\nCheck with $Q$: $-2 \\times 4 + 7 = -1$. Right.\n\nFrom a graph you can do the same: read the $y$-intercept where the line crosses the $y$-axis, and\nfind the gradient from a triangle between two clear points.\n\n### 7. Rearranging to read the gradient\n\nWhen the equation is not in the form $y = mx + c$, rearrange it first.\n\nFor $2x + 3y = 6$:\n\n1. Subtract $2x$ from both sides: $3y = -2x + 6$.\n2. Divide every term by $3$: $y = -\\frac{2}{3}x + 2$.\n\nSo the gradient is $-\\frac{2}{3}$ and the $y$-intercept is $(0, 2)$. The gradient is not $2$:\nthe $2$ in front of $x$ was on the same side as $y$.\n\n### 8. Gradient as a rate\n\nIn a real-life graph, the gradient is a **rate of change**: how much the quantity up the side\nchanges for each $1$ of the quantity along the bottom. Its units are the two units joined by \"per\".\n\n![Water in a tank against time. The line starts at 20 litres and passes 50 litres at 2 minutes and 110 litres at 6 minutes: a rise of 60 litres over 4 minutes, 15 litres per minute.](diagrams/rate-graph.png)\n\nA tank holds $20$ litres when a tap is opened, and fills along a straight line.\nFrom $2$ minutes to $6$ minutes the water goes from $50$ to $110$ litres:\n$\\frac{110 - 50}{6 - 2} = \\frac{60}{4} = 15$ litres per minute. That is the gradient.\nThe $y$-intercept, $20$ litres, is the water at the start. The equation is $V = 15t + 20$.\n\nRead the numbers on the axes, not the squares: here one square up is $10$ litres and one square\nacross is $1$ minute.\n\n## Worked examples\n\n### Example 1: gradient from two points\n\n**Question:** A line passes through $(1, 3)$ and $(5, 5)$. Find its gradient.\n\n**Method:** The run is $5 - 1 = 4$. The rise is $5 - 3 = 2$.\n\n$$\\text{gradient} = \\frac{2}{4} = \\frac{1}{2}$$\n\n**Answer:** the gradient is $\\frac{1}{2}$, or $0.5$.\n\n### Example 2: a negative gradient\n\n**Question:** A line passes through $(-2, 5)$ and $(1, -1)$. Find its gradient.\n\n**Method:** Go from the left point to the right point.\nThe run is $1 - (-2) = 3$. The rise is $-1 - 5 = -6$. The line goes down.\n\n$$\\text{gradient} = \\frac{-6}{3} = -2$$\n\n**Answer:** the gradient is $-2$.\n\n### Example 3: reading $m$ and $c$\n\n**Question:** Write the gradient and the $y$-intercept of $y = 4x - 7$ and of $y = 6 - x$.\n\n**Method:** $y = 4x - 7$ is already $y = mx + c$, with $m = 4$ and $c = -7$.\n$y = 6 - x$ is $y = -1x + 6$, so $m = -1$ and $c = 6$.\n\n**Answer:** $y = 4x - 7$ has gradient $4$ and $y$-intercept $(0, -7)$;\n$y = 6 - x$ has gradient $-1$ and $y$-intercept $(0, 6)$.\n\n### Example 4: sketching from $m$ and $c$\n\n**Question:** Sketch the line $y = \\frac{2}{3}x - 1$.\n\n**Method:** Mark the $y$-intercept $(0, -1)$. The gradient $\\frac{2}{3}$ means $3$ across and $2$ up.\nFrom $(0, -1)$ that reaches $(3, 1)$, and then $(6, 3)$. Rule the line through the three points.\n\n**Answer:** a line going up from left to right through $(0, -1)$, $(3, 1)$ and $(6, 3)$.\n\n### Example 5: parallel lines\n\n**Question:** Write the equation of the line that is parallel to $y = -2x + 1$ and crosses the\n$y$-axis at $(0, 4)$.\n\n**Method:** Parallel lines have the same gradient, so $m = -2$. The intercept gives $c = 4$.\n\n**Answer:** $y = -2x + 4$.\n\n### Example 6: the equation from two points\n\n**Question:** Find the equation of the line through $(2, 3)$ and $(6, 11)$.\n\n**Method:** $m = \\frac{11 - 3}{6 - 2} = \\frac{8}{4} = 2$.\nPut $(2, 3)$ into $y = 2x + c$: $3 = 2 \\times 2 + c$, so $3 = 4 + c$ and $c = -1$.\nCheck with $(6, 11)$: $2 \\times 6 - 1 = 11$. Right.\n\n**Answer:** $y = 2x - 1$.\n\n### Example 7: rearranging first\n\n**Question:** Find the gradient and the $y$-intercept of $5x - 2y = 8$.\n\n**Method:** Subtract $5x$ from both sides: $-2y = -5x + 8$.\nDivide every term by $-2$: $y = \\frac{5}{2}x - 4$.\n\n**Answer:** the gradient is $\\frac{5}{2} = 2.5$ and the $y$-intercept is $(0, -4)$.\n\n### Example 8: a rate from a graph\n\n**Question:** Nour charges her phone. The graph of the battery level against time is a straight\nline from $20\\%$ at $0$ minutes to $80\\%$ at $40$ minutes. Find the gradient and say what it means.\nWhen will the battery reach $95\\%$?\n\n**Method:** $\\text{gradient} = \\frac{80 - 20}{40 - 0} = \\frac{60}{40} = 1.5$.\nThe battery gains $1.5$ percent per minute, and it started at $20\\%$.\nSo $B = 1.5t + 20$. For $95\\%$: $1.5t + 20 = 95$, so $1.5t = 75$ and $t = 50$.\n\n**Answer:** $1.5$ percent per minute; the battery reaches $95\\%$ after $50$ minutes.\n\n## Common mistakes\n\n- **Run over rise.** The gradient is $\\frac{\\text{rise}}{\\text{run}}$, up over across.\n  Through $(0, 0)$ and $(2, 6)$ the gradient is $3$, not $\\frac{1}{3}$.\n- **Losing the minus sign.** A line that goes down from left to right has a negative gradient.\n  Subtract in the same order on top and below: $\\frac{y_2 - y_1}{x_2 - x_1}$.\n- **Mixing up $m$ and $c$.** In $y = 5 - 2x$ the gradient is $-2$, not $5$. Write it as\n  $y = -2x + 5$ first.\n- **Reading the gradient before rearranging.** In $2x + 3y = 6$ the gradient is not $2$.\n  Make $y$ the subject, and divide every term.\n- **Counting squares on different scales.** On a real-life graph, use the numbers on the axes.\n\n## Check yourself\n\n1. Find the gradient of the line through $(0, 2)$ and $(3, 11)$.\n2. Write the gradient and the $y$-intercept of $y = 8 - 3x$.\n3. Write the equation of the line parallel to $y = 4x - 1$ through $(0, 6)$.\n4. Find the equation of the line through $(1, 1)$ and $(3, 7)$.\n5. Find the gradient of $x + 2y = 10$.\n\n**Answers**\n\n1. $\\frac{11 - 2}{3 - 0} = \\frac{9}{3} = 3$\n2. $m = -3$; $y$-intercept $(0, 8)$\n3. $y = 4x + 6$\n4. $m = \\frac{6}{2} = 3$; $1 = 3 + c$, so $c = -2$: $y = 3x - 2$\n5. $2y = -x + 10$, so $y = -\\frac{1}{2}x + 5$: the gradient is $-\\frac{1}{2}$\n\n## Summary\n\n- Gradient $= \\frac{\\text{rise}}{\\text{run}}$, going across from left to right.\n- Uphill lines have a positive gradient, downhill lines a negative one, flat lines $0$.\n- In $y = mx + c$, $m$ is the gradient and $(0, c)$ is the $y$-intercept.\n- To sketch, mark $(0, c)$, then step with the gradient.\n- Parallel lines have the same gradient.\n- From two points: find $m$, then put one point in to find $c$.\n- Rearrange to $y = mx + c$ before you read the gradient.\n- On a real-life graph the gradient is a rate, such as litres per minute.\n"
   },
   "questions": [
     {
@@ -12,7 +12,8 @@
       "type": "numeric",
       "stem_md": "A straight line passes through $(1, 2)$ and $(3, 8)$. Work out its gradient.",
       "answer_key": {
-        "value": 3
+        "value": 3,
+        "allow_fraction": true
       },
       "solution_md": "The run is $3 - 1 = 2$ and the rise is $8 - 2 = 6$. Gradient $= \\frac{6}{2} = 3$. The answer $\\frac{1}{3}$ divides the run by the rise: it is upside down.",
       "marks": 1,
@@ -66,7 +67,7 @@
       "type": "exact",
       "stem_md": "Write the coordinates of the $y$-intercept of $y = 4x + 9$.",
       "answer_key": {
-        "accepted": ["(0, 9)"]
+        "accepted": ["(0, 9)", "0, 9"]
       },
       "solution_md": "The line crosses the $y$-axis where $x = 0$: $y = 4 \\times 0 + 9 = 9$. The $y$-intercept is $(0, 9)$. Writing $(9, 0)$ puts the numbers the wrong way round: that point is on the $x$-axis.",
       "marks": 1,
@@ -120,7 +121,8 @@
       "type": "numeric",
       "stem_md": "A straight line passes through $(0, 6)$ and $(3, 0)$. Work out its gradient.",
       "answer_key": {
-        "value": -2
+        "value": -2,
+        "allow_fraction": true
       },
       "solution_md": "Go from $(0, 6)$ to $(3, 0)$: the run is $3 - 0 = 3$ and the rise is $0 - 6 = -6$. Gradient $= \\frac{-6}{3} = -2$. The line goes down, so $2$ (without the sign) is wrong.",
       "marks": 1,
@@ -241,7 +243,8 @@
       "type": "numeric",
       "stem_md": "A straight line passes through $(2, 1)$ and $(6, 9)$. Work out its gradient.",
       "answer_key": {
-        "value": 2
+        "value": 2,
+        "allow_fraction": true
       },
       "solution_md": "The run is $6 - 2 = 4$ and the rise is $9 - 1 = 8$. Gradient $= \\frac{8}{4} = 2$. The answer $\\frac{1}{2}$ is the run over the rise.",
       "marks": 1,
@@ -283,7 +286,7 @@
       "type": "exact",
       "stem_md": "Where does the line $y = 3x - 8$ cross the $y$-axis? Write the coordinates.",
       "answer_key": {
-        "accepted": ["(0, -8)", "(0, −8)"]
+        "accepted": ["(0, -8)", "(0, −8)", "0, -8", "0, −8"]
       },
       "solution_md": "On the $y$-axis $x = 0$, so $y = 3 \\times 0 - 8 = -8$. The point is $(0, -8)$. The point $(-8, 0)$ is on the $x$-axis.",
       "marks": 1,
@@ -307,10 +310,11 @@
       "type": "numeric",
       "stem_md": "A straight line passes through $(-1, 7)$ and $(2, -2)$. Work out its gradient.",
       "answer_key": {
-        "value": -3
+        "value": -3,
+        "allow_fraction": true
       },
       "solution_md": "The run is $2 - (-1) = 3$. The rise is $-2 - 7 = -9$. Gradient $= \\frac{-9}{3} = -3$. The line goes down from left to right, so the gradient is negative; $3$ loses the sign, and a run of $1$ comes from forgetting that $2 - (-1) = 3$.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "gradient"]
     },
@@ -357,6 +361,19 @@
       "tags": ["level-1", "fluency", "gradient"]
     },
     {
+      "ref": "gi36-gradient-fraction-first",
+      "type": "numeric",
+      "stem_md": "What is the gradient of the line $y = 4 - \\frac{2}{5}x$? Give your answer as a fraction or a decimal.",
+      "answer_key": {
+        "value": -0.4,
+        "allow_fraction": true
+      },
+      "solution_md": "Write it as $y = -\\frac{2}{5}x + 4$. The gradient is the number in front of $x$, with its sign: $m = -\\frac{2}{5} = -0.4$. The $4$ is the $y$-intercept, and $\\frac{2}{5}$ loses the minus sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading m and c", "gradient"]
+    },
+    {
       "ref": "gi27-point-on-sketch",
       "type": "mcq",
       "stem_md": "Which of these points lies on the line $y = -\\frac{1}{2}x + 3$?",
@@ -382,7 +399,7 @@
         "correct": "a"
       },
       "solution_md": "Start at the $y$-intercept $(0, 3)$. The gradient $-\\frac{1}{2}$ means $2$ across and $1$ down, which reaches $(2, 2)$. Check: $-\\frac{1}{2} \\times 2 + 3 = 2$. For $(2, 4)$ the step went up; at $x = -2$ the line is at $4$, and at $x = 4$ it is at $1$.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "sketching", "gradient"]
     },
@@ -437,7 +454,7 @@
         "correct": "b"
       },
       "solution_md": "Divide every term by $2$: $y = 3x + \\frac{5}{2}$, so the gradient is $3$. The parallel line also has gradient $3$: $y = 3x - 4$. The line $y = 6x + 1$ uses the $6$ before dividing.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-2", "rearranging", "parallel lines", "gradient"]
     },
@@ -474,6 +491,19 @@
       "tags": ["level-2", "context", "rate of change", "gradient"]
     },
     {
+      "ref": "gi37-rise-from-gradient",
+      "type": "numeric",
+      "stem_md": "A straight line has gradient $\\frac{3}{4}$. From a point on the line you go $8$ units to the right. How many units up must you go to get back onto the line?",
+      "answer_key": {
+        "value": 6,
+        "units": ["units", "unit", "squares", "square"]
+      },
+      "solution_md": "A gradient of $\\frac{3}{4}$ means $3$ up for every $4$ across. $8$ across is $2 \\times 4$ across, so you go $2 \\times 3 = 6$ units up. Check: $\\frac{6}{8} = \\frac{3}{4}$. The answer $\\frac{32}{3}$ divides $8$ by $\\frac{3}{4}$, the wrong way round, and $2$ is only the number of steps of $4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "gradient"]
+    },
+    {
       "ref": "gi33-find-mistake",
       "type": "mcq",
       "stem_md": "Karim finds the gradient of the line through $(2, 9)$ and $(5, 3)$. He writes: rise $= 9 - 3 = 6$, run $= 5 - 2 = 3$, gradient $= 2$. What is wrong?",
@@ -499,7 +529,7 @@
         "correct": "a"
       },
       "solution_md": "Going from $(2, 9)$ to $(5, 3)$, the run is $5 - 2 = 3$ and the rise is $3 - 9 = -6$. Karim worked out $9 - 3$, the other way round, so he lost the sign. The line goes down, and the gradient is $\\frac{-6}{3} = -2$.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "reasoning", "gradient"]
     },
@@ -529,11 +559,24 @@
       "tags": ["level-3", "context", "rate of change", "problem solving"]
     },
     {
+      "ref": "gi38-find-k-from-gradient",
+      "type": "numeric",
+      "stem_md": "The straight line through $(1, 5)$ and $(k, 17)$ has gradient $4$. Find $k$.",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "The rise is $17 - 5 = 12$. Gradient $= \\frac{\\text{rise}}{\\text{run}}$, so $4 = \\frac{12}{\\text{run}}$ and the run is $12 \\div 4 = 3$. Go $3$ across from $x = 1$: $k = 1 + 3 = 4$. Check: $\\frac{17 - 5}{4 - 1} = \\frac{12}{3} = 4$. The answer $3$ is the run, not $k$, and $48$ multiplies the rise by the gradient.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "gradient"]
+    },
+    {
       "ref": "gi40-spare-gradient",
       "type": "numeric",
       "stem_md": "A straight line passes through $(-3, -1)$ and $(1, 7)$. Work out its gradient.",
       "answer_key": {
-        "value": 2
+        "value": 2,
+        "allow_fraction": true
       },
       "solution_md": "The run is $1 - (-3) = 4$ and the rise is $7 - (-1) = 8$. Gradient $= \\frac{8}{4} = 2$. The answer $\\frac{1}{2}$ is the run over the rise.",
       "marks": 1,
@@ -628,7 +671,7 @@
         "correct": "b"
       },
       "solution_md": "Divide every term of $2y = x + 3$ by $2$: $y = \\frac{1}{2}x + \\frac{3}{2}$. Its gradient is $\\frac{1}{2}$, and the first line has gradient $2$, so they are not parallel: they meet. The second line crosses the $y$-axis at $\\frac{3}{2}$, not $3$.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "parallel lines", "rearranging"]
     }
@@ -704,6 +747,9 @@
         "ref": "gi26-zero-gradient"
       },
       {
+        "ref": "gi36-gradient-fraction-first"
+      },
+      {
         "ref": "gi27-point-on-sketch"
       },
       {
@@ -722,6 +768,9 @@
         "ref": "gi32-rate-tank"
       },
       {
+        "ref": "gi37-rise-from-gradient"
+      },
+      {
         "ref": "gi33-find-mistake"
       },
       {
@@ -729,6 +778,9 @@
       },
       {
         "ref": "gi35-rate-battery"
+      },
+      {
+        "ref": "gi38-find-k-from-gradient"
       }
     ]
   }
