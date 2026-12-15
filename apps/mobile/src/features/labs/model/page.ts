@@ -96,26 +96,43 @@ function withLastStyle(html: string): string {
 }
 
 /**
- * The page with the policy as the first thing in its <head>, before any of its own code, the
- * app's viewport in place of the page's, and the no-zoom style after the page's own styles.
+ * The page with the policy as the very first thing the parser sees, before any byte the lab
+ * wrote: a `<head>` in a comment or a script string, or a script before the head, cannot run
+ * ahead of it. The lab's own doctype, `<html ...>` and `<head ...>` that follow are parse
+ * errors the HTML parser ignores (its `<html>` attributes, such as `lang`, still apply), so its
+ * head content stays in this head. Then the app's viewport in place of the page's, and the
+ * no-zoom style after the page's own styles.
  */
 export function withLabPolicy(html: string): string {
-  const page = withLabViewport(html);
-  const head = /<head(\s[^>]*)?>/i.exec(page);
-  if (head) {
-    const at = head.index + head[0].length;
-    return withLastStyle(`${page.slice(0, at)}${META}${page.slice(at)}`);
-  }
-  return `<!doctype html><head>${META}${LAST}</head>${page.replace(/^\s*<!doctype html>/i, '')}`;
+  const page = withLabViewport(html).replace(/^\uFEFF?\s*<!doctype html\s*>/i, '');
+  return withLastStyle(`<!doctype html><head>${META}${page}`);
 }
 
 /**
- * Whether the WebView may load a URL. The page itself loads once (as about:blank, or as a data
- * URL on some Android versions); after that only jumps inside it (about:blank#...) are allowed.
- * Every other navigation, link, window or redirect is refused, and never handed to the system.
+ * Whether the WebView may load a URL, for one page. The page itself loads once (iOS asks with
+ * about:blank, some Android versions with a data URL, others do not ask), and only before its
+ * load has started; after that only jumps inside it (about:blank#...) are allowed. Every other
+ * URL, a second about:blank or data URL included, is refused, even while the page is parsing,
+ * and never handed to the system.
  */
-export function allowLabNavigation(url: string, loaded: boolean): boolean {
-  if (url.startsWith('about:blank#')) return true;
-  if (loaded) return false;
-  return url === 'about:blank' || url.startsWith('data:text/html');
+export interface LabNavigation {
+  allow: (url: string) => boolean;
+  /** The page's load has started (or ended): from now on only jumps inside it. */
+  started: () => void;
+}
+
+export function labNavigation(): LabNavigation {
+  let firstLoadUsed = false;
+  return {
+    allow(url) {
+      if (url.startsWith('about:blank#')) return true;
+      if (firstLoadUsed) return false;
+      if (url !== 'about:blank' && !url.startsWith('data:text/html')) return false;
+      firstLoadUsed = true;
+      return true;
+    },
+    started() {
+      firstLoadUsed = true;
+    },
+  };
 }

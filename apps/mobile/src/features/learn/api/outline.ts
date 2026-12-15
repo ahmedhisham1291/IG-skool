@@ -1,7 +1,9 @@
 // The kid's outline: the progress functions of W13 (docs/adr/0008) and the public free-period
 // switch. RLS and the functions decide what the kid may see; this only reads it. While the free
 // period is on, nothing else is asked; once it is off (payments, docs/adr/0085), billing-state
-// says whether the kid's lessons are open or the kid should ask the parent.
+// says whether the kid's lessons are open or the kid should ask the parent. billing-state answers
+// a parent or a kid only, so it is asked for the signed-in kid's own outline only; a teacher
+// looking at a kid sees the lessons as open, and the server decides what they may read.
 
 import {
   type KidBillingState,
@@ -44,14 +46,15 @@ export async function fetchLessonsOpen(): Promise<boolean> {
   return canOpenLesson(accessFactsFrom(row?.value, await fetchKidBilling()));
 }
 
-export async function fetchOutline(kidId: string): Promise<Outline> {
+/** `own` is true when `kidId` is the signed-in user, the kid reading their own outline. */
+export async function fetchOutline(kidId: string, own: boolean): Promise<Outline> {
   const client = db();
   const [subjects, sections, lessons, unitTests, open] = await Promise.all([
     client.rpc(PROGRESS_RPC.kidSubjects, { p_kid: kidId }),
     client.rpc(PROGRESS_RPC.kidSections, { p_kid: kidId }),
     client.rpc(PROGRESS_RPC.kidLessons, { p_kid: kidId }),
     client.rpc(PROGRESS_RPC.kidUnitTests, { p_kid: kidId }),
-    fetchLessonsOpen(),
+    own ? fetchLessonsOpen() : true,
   ]);
   return buildOutline({
     subjects: parseResult(z.array(subjectProgressRow), subjects, 'subject progress'),

@@ -1,10 +1,11 @@
 // Payments (docs/adr/0085): a kid whose lessons are locked is told to ask the parent. The kid's
 // screens never show a price, a plan or a purchase control, and while the free period is on
 // nothing changes: billing-state is not even asked.
+import { AppError } from '@ig-skool/shared';
 import { render, screen } from '@testing-library/react-native';
 import { callFunction } from '@/lib/functions';
 import { strings } from '@/strings';
-import { fetchLessonsOpen } from '../api/outline';
+import { fetchLessonsOpen, fetchOutline } from '../api/outline';
 import { sampleOutline } from '../model/samples';
 import { LearnView } from '../screens/LearnScreen';
 
@@ -20,6 +21,7 @@ jest.mock('@/lib/db', () => ({
         }),
       }),
     }),
+    rpc: () => Promise.resolve({ data: [], error: null }),
   }),
 }));
 
@@ -52,6 +54,29 @@ describe('lessons open for a kid', () => {
       Promise.resolve(parse({ role: 'kid', access: 'open', ends_at: '2026-12-22T10:00:00Z' })),
     );
     await expect(fetchLessonsOpen()).resolves.toBe(true);
+    expect(billing).toHaveBeenCalledWith('billing-state', {}, expect.anything());
+  });
+});
+
+describe('the outline with the free period off', () => {
+  beforeEach(() => {
+    mockFreePeriod = false;
+    // billing-state answers a parent or a kid only: a teacher gets forbidden.
+    billing.mockRejectedValue(new AppError('forbidden'));
+  });
+
+  it("a teacher's view of a kid does not ask billing-state, and resolves", async () => {
+    await expect(fetchOutline('a kid of the class', false)).resolves.toMatchObject({
+      open: true,
+    });
+    expect(billing).not.toHaveBeenCalled();
+  });
+
+  it("the kid's own outline still asks billing-state", async () => {
+    billing.mockImplementation((_n, _b, { parse }) =>
+      Promise.resolve(parse({ role: 'kid', access: 'ask_parent', ends_at: null })),
+    );
+    await expect(fetchOutline('the kid', true)).resolves.toMatchObject({ open: false });
     expect(billing).toHaveBeenCalledWith('billing-state', {}, expect.anything());
   });
 });

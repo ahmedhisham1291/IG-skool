@@ -39,11 +39,24 @@ nonce-based policy with no inline script.
   `labs`, and removing labs means deleting its folder, its route and its line in `src/slots.ts`.
   The WebView keeps the system text size (no fixed `textZoom`), as every screen respects the
   device font size. The WebView gets the page as an HTML string (no file, no
-  URL), with a `<meta>` Content-Security-Policy inserted first in its head: `default-src 'none';
+  URL), with a `<meta>` Content-Security-Policy as the first thing the parser sees (`<!doctype
+  html><head><meta ...>` before any byte of the lab, review of 15 December: a `<head>` found by a
+  pattern could sit in a comment or a script string, after a script of the lab; the lab's own
+  doctype, `<html>` and `<head>` that follow are parse errors the parser ignores, `<html lang>`
+  still applies, and all 31 labs of that day parse to the same document as before):
+  `default-src 'none';
   script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri
   'none'; form-action 'none'`. File access, DOM storage, windows, link previews, cookies and the
-  cache are off. `onShouldStartLoadWithRequest` allows the page's own first load and jumps inside it
-  (`about:blank#...`) only. `originWhitelist` is `['*']` on purpose: react-native-webview hands
+  cache are off. `onShouldStartLoadWithRequest` allows the page's own first load once
+  (`about:blank`, or a `data:text/html` URL on some Android versions), and only before the load
+  has started (`onLoadStart`; Android does not ask for the first load, iOS asks before it
+  starts), then jumps inside it (`about:blank#...`) only: a script running while the page parses
+  cannot send the WebView to a `data:` page without the policy. `labs.mjs --check` also refuses
+  a lab that does not open with its doctype, `<html>` and `<head>`, any navigation (`location`,
+  `window.open`, `document.write`) or network API in its scripts and `on...=` handlers (not its
+  visible text or other attributes, so content agents get no false alarm), a `<meta
+  http-equiv="refresh">`, and `javascript:` or `data:` links and form targets: a first line
+  before the phone. `originWhitelist` is `['*']` on purpose: react-native-webview hands
   any URL outside that list to the system (`Linking.openURL`, so a browser or the phone app) before
   our check runs, so a "minimal" list would let a lab open the browser; with `*` every URL reaches
   our check and is refused there. Messages are read with `parseLabMessage` (zod, strict object,

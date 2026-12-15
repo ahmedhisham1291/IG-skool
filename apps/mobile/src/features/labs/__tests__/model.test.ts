@@ -3,14 +3,15 @@ import {
   LAB_NO_ZOOM_CSS,
   LAB_PAGE_CSP,
   LAB_VIEWPORT,
-  allowLabNavigation,
   hasLab,
+  labNavigation,
   labPage,
   labTitle,
   withLabPolicy,
 } from '../model/page';
 
 const SLUG = 'y8-1-3-square-cube-roots';
+const POLICY_META = `<meta http-equiv="Content-Security-Policy" content="${LAB_PAGE_CSP}">`;
 
 describe('the bundled labs', () => {
   it('carries every lab the shared list names, and nothing else', () => {
@@ -42,6 +43,25 @@ describe('withLabPolicy', () => {
     expect(fonts).toBeGreaterThan(page.indexOf('http-equiv="Content-Security-Policy"'));
     expect(page).toContain("font-family:'Inter'");
     expect(page).toContain('src:url(data:font/woff2;base64,');
+  });
+
+  it.each([...LAB_SLUGS])('%s gets the policy before any byte of its own', (slug) => {
+    const page = withLabPolicy(labPage(slug) ?? '');
+    expect(page.startsWith(`<!doctype html><head>${POLICY_META}`)).toBe(true);
+    // The lab's own doctype is not repeated; its <html lang> and <head> follow the policy.
+    expect(page.match(/<!doctype/gi)).toHaveLength(1);
+    expect(page.indexOf('<html lang="en">')).toBeGreaterThan(POLICY_META.length);
+  });
+
+  it.each([
+    '<!doctype html><!-- <head> --><script>window.early = 1</script><html><head></head></html>',
+    '<!doctype html><script>var s = "<head>";</script><html><head></head></html>',
+    '<script>window.early = 1</script><!doctype html><html><head></head></html>',
+    '<!doctype html><html><HEAD data-x="<head>"><script>1</script></head></html>',
+  ])('puts the policy before a script that comes before the real head: %s', (source) => {
+    const page = withLabPolicy(source);
+    expect(page.startsWith(`<!doctype html><head>${POLICY_META}`)).toBe(true);
+    expect(page.indexOf(POLICY_META)).toBeLessThan(page.indexOf('<script'));
   });
 
   it('adds a head when the page has none', () => {
@@ -106,16 +126,32 @@ describe('no zoom in a lab', () => {
   });
 });
 
-describe('allowLabNavigation', () => {
-  it('loads the page itself once', () => {
-    expect(allowLabNavigation('about:blank', false)).toBe(true);
-    expect(allowLabNavigation('data:text/html;charset=utf-8,x', false)).toBe(true);
-    expect(allowLabNavigation('about:blank', true)).toBe(false);
-    expect(allowLabNavigation('data:text/html,<p>other page</p>', true)).toBe(false);
+describe('labNavigation', () => {
+  it.each(['about:blank', 'data:text/html;charset=utf-8,x'])(
+    'loads the page itself once, as %s',
+    (first) => {
+      const navigation = labNavigation();
+      expect(navigation.allow(first)).toBe(true);
+      // A script that runs while the page is still parsing cannot load another page.
+      expect(navigation.allow('data:text/html,<p>other page</p>')).toBe(false);
+      expect(navigation.allow('data:text/html;base64,PHA+eDwvcD4=')).toBe(false);
+      expect(navigation.allow('about:blank')).toBe(false);
+    },
+  );
+
+  it('allows no first load once the page has started, where the first load is not asked', () => {
+    const navigation = labNavigation();
+    navigation.started();
+    expect(navigation.allow('data:text/html,<p>other page</p>')).toBe(false);
+    expect(navigation.allow('about:blank')).toBe(false);
   });
 
   it('allows jumps inside the page', () => {
-    expect(allowLabNavigation('about:blank#step-2', true)).toBe(true);
+    const navigation = labNavigation();
+    expect(navigation.allow('about:blank#step-1')).toBe(true);
+    expect(navigation.allow('about:blank')).toBe(true);
+    navigation.started();
+    expect(navigation.allow('about:blank#step-2')).toBe(true);
   });
 
   it.each([
@@ -126,8 +162,12 @@ describe('allowLabNavigation', () => {
     'mailto:a@example.com',
     'intent://x',
     'javascript:alert(1)',
+    'data:image/svg+xml,<svg/>',
+    'about:srcdoc',
   ])('refuses %s', (url) => {
-    expect(allowLabNavigation(url, false)).toBe(false);
-    expect(allowLabNavigation(url, true)).toBe(false);
+    const navigation = labNavigation();
+    expect(navigation.allow(url)).toBe(false);
+    expect(navigation.allow('about:blank')).toBe(true);
+    expect(navigation.allow(url)).toBe(false);
   });
 });

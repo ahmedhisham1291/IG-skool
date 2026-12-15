@@ -10,9 +10,63 @@ test('a self-contained page passes', () => {
   assert.deepEqual(labProblems(ok), []);
   // An SVG namespace is a name, not a request.
   assert.deepEqual(
-    labProblems(`<script>document.createElementNS('http://www.w3.org/2000/svg','g')</script>`),
+    labProblems(
+      `<!doctype html><html><head><script>document.createElementNS('http://www.w3.org/2000/svg','g')</script></head></html>`,
+    ),
     [],
   );
+  // White space, a BOM, attributes and any case around the opening are fine.
+  assert.deepEqual(
+    labProblems(
+      '\uFEFF<!DOCTYPE html>\n<html lang="en">\n  <HEAD>\n<title>t</title></head></html>',
+    ),
+    [],
+  );
+  // Reading the location, comparing it, or a word in the text is not a navigation.
+  const reads = [
+    '<script>const here = location.hash; if (location.hash === "#a") show();</script>',
+    '<script>const onLocation = (location) => location.x;</script>',
+    '<p>Mark the location of the point. Fetch (bring) a ruler and open (unfold) the map.</p>',
+  ];
+  for (const body of reads) {
+    assert.deepEqual(labProblems(ok.replace('<style>', `${body}<style>`)), [], body);
+  }
+});
+
+test('a lab opens with its head, before any code of its own', () => {
+  const bad = [
+    '<html><head></head></html>',
+    '<!doctype html><head></head>',
+    '<!doctype html><!-- <head> --><html><head></head></html>',
+    '<!doctype html><script>1</script><html><head></head></html>',
+    '<!doctype html><html><p>x</p><head></head></html>',
+    '<p>x</p>',
+  ];
+  for (const html of bad) {
+    assert.match(labProblems(html).join(), /does not open with <!doctype html>/, html);
+  }
+});
+
+test('navigation and network APIs are refused, each with its own message', () => {
+  const bad = [
+    ['location = "https://example.com"', /assignment to location/],
+    ["window.location.href='data:text/html,x'", /assignment to location/],
+    ['location.assign(u)', /location\.assign/],
+    ['document.location.replace(u)', /location\.replace/],
+    ['window.open(u)', /window\.open/],
+    ['document.write("<p>x</p>")', /document\.write/],
+    ['document.writeln(page)', /document\.write/],
+    ['new XMLHttpRequest()', /network or worker API/],
+    ['new WebSocket(u)', /network or worker API/],
+    ['new EventSource(u)', /network or worker API/],
+    ['navigator.sendBeacon(u, d)', /network or worker API/],
+    ['fetch(base + path)', /network or worker API/],
+    ['new Worker(u)', /network or worker API/],
+  ];
+  for (const [code, why] of bad) {
+    const problems = labProblems(ok.replace('<script>1</script>', `<script>${code}</script>`));
+    assert.match(problems.join(), why, code);
+  }
 });
 
 test('network links, outside scripts, eval and size are refused', () => {
@@ -67,4 +121,38 @@ test('the generated pages carry the fonts once', () => {
   const pages = files['apps/web/src/features/labs/model/pages.generated.ts'];
   assert.match(pages, /export const LAB_FONT_CSS = "@font-face\{font-family:'Jost'\}";/);
   assert.equal(pages.split('@font-face').length, 2);
+});
+
+test('only code that runs is read for navigation and network APIs', () => {
+  const fine = [
+    '<div data-location="here" data-href="x">x</div>',
+    '<p>The location = (2, 3)</p>',
+    '<script>const pos = {}; pos.location = 3; state.location = pos.location;</script>',
+    '<p>Now we fetch (collect) the counters.</p>',
+    '<!-- fetch(x) and window.open(y) -->',
+    '<p title="window.open()">Never call "window.open()" here.</p>',
+    '<svg><image href="data:image/png;base64,AAAA" /></svg>',
+  ];
+  for (const body of fine) {
+    assert.deepEqual(labProblems(ok.replace('<body>', `<body>${body}`)), [], body);
+  }
+});
+
+test('navigation through the page globals, handlers and markup is refused', () => {
+  const bad = [
+    ['<script>self.location.href = u</script>', /assignment to location in a script/],
+    ['<script>top.location = u</script>', /assignment to location/],
+    ['<script>globalThis.location.assign(u)</script>', /location\.assign/],
+    ['<script>fetch(u) // fetch( in a comment is read too</script>', /network or worker API/],
+    [`<button onclick="location='x'">Go</button>`, /an on\.\.\.= handler/],
+    [`<button onclick='window.open("x")'>Go</button>`, /window\.open/],
+    ['<meta http-equiv="refresh" content="0;url=x">', /meta http-equiv="refresh"/],
+    ['<a href="javascript:void(0)">x</a>', /starts with (data|javascript):/],
+    ['<form action="data:text/html,x"></form>', /starts with (data|javascript):/],
+    ["<button formaction='javascript:go()'>x</button>", /starts with (data|javascript):/],
+    ['<a href=data:text/html,x>x</a>', /starts with (data|javascript):/],
+  ];
+  for (const [body, why] of bad) {
+    assert.match(labProblems(ok.replace('<body>', `<body>${body}`)).join(), why, body);
+  }
 });

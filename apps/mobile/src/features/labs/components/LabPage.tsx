@@ -2,12 +2,12 @@
 // (model/page.ts); the WebView may not navigate, open windows, read files or store data, and the
 // only message it reads is a checked `lab-progress`. Nothing in it zooms (docs/adr/0082).
 import { parseLabMessage, type LabProgress } from '@ig-skool/shared';
-import { useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import type { ShouldStartLoadRequest } from 'react-native-webview/lib/WebViewTypes';
 import { colors } from '@/ui';
-import { allowLabNavigation, withLabPolicy } from '../model/page';
+import { labNavigation, withLabPolicy } from '../model/page';
 
 export interface LabPageProps {
   html: string;
@@ -20,22 +20,24 @@ export interface LabPageProps {
 /**
  * Every URL reaches our own check: react-native-webview hands a URL outside `originWhitelist` to
  * the system (a browser, the phone app), so the list lets everything through to
- * `allowLabNavigation`, which refuses all but the page itself.
+ * `labNavigation`, which refuses all but the page's own first load and jumps inside it.
  */
 const PASS_TO_OUR_CHECK = ['*'];
 
 export function LabPage({ html, title, onProgress, onLoaded, onFailed }: LabPageProps) {
-  const source = useMemo(() => ({ html: withLabPolicy(html) }), [html]);
-  const loaded = useRef(false);
+  // One navigation gate per page, so a new page gets its own first load.
+  const { source, navigation } = useMemo(
+    () => ({ source: { html: withLabPolicy(html) }, navigation: labNavigation() }),
+    [html],
+  );
 
-  const allowLoad = (request: ShouldStartLoadRequest) =>
-    allowLabNavigation(request.url, loaded.current);
+  const allowLoad = (request: ShouldStartLoadRequest) => navigation.allow(request.url);
   const onMessage = (event: WebViewMessageEvent) => {
     const progress = parseLabMessage(event.nativeEvent.data);
     if (progress) onProgress(progress);
   };
   const onLoadEnd = () => {
-    loaded.current = true;
+    navigation.started();
     onLoaded();
   };
 
@@ -44,6 +46,7 @@ export function LabPage({ html, title, onProgress, onLoaded, onFailed }: LabPage
       source={source}
       originWhitelist={PASS_TO_OUR_CHECK}
       onShouldStartLoadWithRequest={allowLoad}
+      onLoadStart={navigation.started}
       onMessage={onMessage}
       onLoadEnd={onLoadEnd}
       onError={onFailed}
