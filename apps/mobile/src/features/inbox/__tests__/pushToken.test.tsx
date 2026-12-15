@@ -3,12 +3,15 @@
 // before the switches have been read (docs/adr/0082).
 import { render, waitFor } from '@testing-library/react-native';
 import type { FeatureName } from '@ig-skool/shared';
+import { logger } from '@/lib/logger';
 import { runBeforeSignOut } from '@/lib/signOutTasks';
 import { PushHost } from '../screens/PushHost';
 
 const TOKEN = 'one phone push token';
 const switches = { read: false, on: true };
 const mockCalls: string[] = [];
+/** The server refuses a call without a session, as after a sign-out. */
+const mockSession = { live: true };
 
 jest.mock('@/lib/featureSwitches', () => ({
   // The default (on) until read, as the real hook answers.
@@ -27,6 +30,7 @@ jest.mock('../api/inbox', () => ({
     mockCalls.push(`register ${token}`);
   },
   unregisterToken: async (token: string) => {
+    if (!mockSession.live) throw new Error('no session');
     mockCalls.push(`unregister ${token}`);
   },
 }));
@@ -47,6 +51,7 @@ jest.mock('@tanstack/react-query', () => ({
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 beforeEach(async () => {
+  mockSession.live = true;
   await runBeforeSignOut();
   mockCalls.length = 0;
   switches.read = false;
@@ -70,13 +75,8 @@ describe('the push token', () => {
     switches.on = true;
     await view.rerender(<PushHost role="kid" />);
     await waitFor(() =>
-      // Off: removed with the host. Sign-out: removed again, as at every sign-out.
-      expect(mockCalls).toEqual([
-        `register ${TOKEN}`,
-        `unregister ${TOKEN}`,
-        `unregister ${TOKEN}`,
-        `register ${TOKEN}`,
-      ]),
+      // Off: removed with the host. Sign-out: already removed, nothing registered since.
+      expect(mockCalls).toEqual([`register ${TOKEN}`, `unregister ${TOKEN}`, `register ${TOKEN}`]),
     );
   });
 
@@ -94,5 +94,19 @@ describe('the push token', () => {
     await waitFor(() => expect(mockCalls).toEqual([`register ${TOKEN}`]));
     await view.unmount();
     await waitFor(() => expect(mockCalls).toEqual([`register ${TOKEN}`, `unregister ${TOKEN}`]));
+  });
+
+  it('is not removed a second time, and logs nothing, when the host unmounts after a sign-out', async () => {
+    const errors = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+    switches.read = true;
+    const view = await render(<PushHost role="parent" />);
+    await waitFor(() => expect(mockCalls).toEqual([`register ${TOKEN}`]));
+    await runBeforeSignOut();
+    mockSession.live = false;
+    await view.unmount();
+    await flush();
+    expect(mockCalls).toEqual([`register ${TOKEN}`, `unregister ${TOKEN}`]);
+    expect(errors).not.toHaveBeenCalled();
+    errors.mockRestore();
   });
 });

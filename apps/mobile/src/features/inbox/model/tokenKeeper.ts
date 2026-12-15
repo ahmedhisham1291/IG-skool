@@ -7,14 +7,21 @@ export interface TokenDeps {
   getToken: () => Promise<string>;
   register: (token: string, platform: 'ios' | 'android') => Promise<void>;
   unregister: (token: string) => Promise<void>;
+  /** How long a release waits for a registration in flight; 1500 ms when left out. */
+  waitMs?: number;
 }
+
+/** Half of the 3-second budget of a sign-out (lib/signOutTasks), so the removal itself still has
+ * time after a registration that hangs. */
+export const RELEASE_WAIT_MS = 1500;
 
 export interface TokenKeeper {
   /** Registers this phone's token unless it is already registered in this run. */
   sync: (options?: { force?: boolean }) => Promise<void>;
-  /** Removes this device's token: after a registration still in flight, and even when this run
-   * registered none (the switch was off), since the server keeps it under the person it last
-   * registered for. */
+  /** Removes this device's token: after a registration still in flight (waited for at most
+   * `waitMs`), and even when this run registered none (the switch was off), since the server keeps
+   * it under the person it last registered for. Once removed, a second release with nothing
+   * registered since asks the server nothing: after a sign-out there is no session to ask with. */
   release: () => Promise<void>;
   current: () => string | null;
 }
@@ -22,14 +29,34 @@ export interface TokenKeeper {
 export function createTokenKeeper(deps: TokenDeps): TokenKeeper {
   let current: string | null = null;
   let running: Promise<void> | null = null;
+  /** True after a removal the server accepted, until the next registration. */
+  let released = false;
+  /** Counts releases: a registration that ends after a release keeps nothing. */
+  let releases = 0;
 
   async function register(force: boolean): Promise<void> {
     const platform = deps.platform;
     if (!platform) return;
     const token = await deps.getToken();
     if (token === current && !force) return;
+    const seen = releases;
     await deps.register(token, platform);
+    if (seen !== releases) return;
     current = token;
+    released = false;
+  }
+
+  /** Waits for a registration in flight, at most `waitMs`, and never fails. */
+  function settled(): Promise<void> {
+    if (!running) return Promise.resolve();
+    const done = running.catch(() => undefined);
+    return new Promise((resolve) => {
+      const timer = setTimeout(resolve, deps.waitMs ?? RELEASE_WAIT_MS);
+      void done.then(() => {
+        clearTimeout(timer);
+        resolve();
+      });
+    });
   }
 
   /** The device's token, or null without push or when it cannot be read. */
@@ -52,10 +79,13 @@ export function createTokenKeeper(deps: TokenDeps): TokenKeeper {
       return next;
     },
     async release() {
-      await (running ?? Promise.resolve()).catch(() => undefined);
-      const token = current ?? (await deviceToken());
+      await settled();
+      releases += 1;
+      const token = current ?? (released ? null : await deviceToken());
       current = null;
-      if (token) await deps.unregister(token);
+      if (!token) return;
+      await deps.unregister(token);
+      released = true;
     },
     current: () => current,
   };

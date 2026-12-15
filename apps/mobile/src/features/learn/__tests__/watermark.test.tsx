@@ -2,6 +2,7 @@ import {
   WATERMARK_CAPTION_BAND,
   WATERMARK_CORNERS,
   WATERMARK_MOVE_MS,
+  usernameSchema,
   type WatermarkCorner,
 } from '@ig-skool/shared';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
@@ -223,5 +224,38 @@ describe('Watermark', () => {
     expect(before.left).toBeGreaterThanOrEqual(WATERMARK_INSET - EPS);
     await act(async () => jest.advanceTimersByTime(WATERMARK_MOVE_MS * 3));
     expect(placed()).toEqual(before);
+  });
+
+  it('keeps the widest allowed username inside the smallest mini player, at the floor', async () => {
+    // 30 m: the longest username the rule allows, of Inter's widest lowercase letter. Drawn here
+    // at 1 em a letter, wider than Inter's m, and cut at the width the text is given, as a phone
+    // draws it.
+    const worst = 'm'.repeat(30);
+    expect(usernameSchema.parse(worst)).toBe(worst);
+    await render(<Watermark text={worst} corner="topRight" moving={false} />);
+    const frame = { width: MINI_MIN, height: miniHeight(MINI_MIN) };
+    const picture = pictureBox(frame);
+    const text = () =>
+      StyleSheet.flatten(screen.getByTestId('video-watermark', hidden).props.style);
+    const drawnWidth = () => {
+      const natural = worst.length * (text().fontSize as number);
+      const bound = text().maxWidth as number | undefined;
+      return bound === undefined ? natural : Math.min(natural, bound);
+    };
+    await fireEvent(screen.getByTestId('video-watermark-layer', hidden), 'layout', {
+      nativeEvent: { layout: frame },
+    });
+    for (let i = 0; i < 4; i += 1) {
+      await fireEvent(screen.getByTestId('video-watermark', hidden), 'layout', {
+        nativeEvent: { layout: { width: drawnWidth(), height: 14 } },
+      });
+    }
+    expect(text().fontSize).toBeGreaterThanOrEqual(WATERMARK_FONT_SIZE);
+    const at = placed();
+    expect(at.left).toBeGreaterThanOrEqual(picture.left + WATERMARK_INSET - EPS);
+    expect(at.left + drawnWidth()).toBeLessThanOrEqual(
+      picture.left + picture.width - WATERMARK_INSET + EPS,
+    );
+    expect(screen.getByTestId('video-watermark', hidden).props.ellipsizeMode).toBe('middle');
   });
 });

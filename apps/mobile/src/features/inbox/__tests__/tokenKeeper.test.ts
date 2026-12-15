@@ -132,4 +132,65 @@ describe('push token keeper', () => {
     await expect(keeper.release()).resolves.toBeUndefined();
     expect(d.calls).toEqual([]);
   });
+
+  it('asks the server once: a second release with nothing registered since does nothing', async () => {
+    const d = deps();
+    const keeper = createTokenKeeper(d.value);
+    await keeper.sync();
+    await keeper.release();
+    await keeper.release();
+    expect(d.calls).toEqual([
+      'register ExpoPushToken[first] ios',
+      'unregister ExpoPushToken[first]',
+    ]);
+    await keeper.sync();
+    await keeper.release();
+    expect(d.calls.slice(2)).toEqual([
+      'register ExpoPushToken[first] ios',
+      'unregister ExpoPushToken[first]',
+    ]);
+  });
+
+  it('tries the removal again at the next release when the last one failed', async () => {
+    let fail = true;
+    const d = deps();
+    const unregister = d.value.unregister;
+    d.value.unregister = async (t) => {
+      if (fail) throw new Error('offline');
+      await unregister(t);
+    };
+    const keeper = createTokenKeeper(d.value);
+    await expect(keeper.release()).rejects.toThrow('offline');
+    fail = false;
+    await keeper.release();
+    expect(d.calls).toEqual(['unregister ExpoPushToken[first]']);
+  });
+
+  it('waits a bounded time for a registration that hangs, and keeps nothing it ends with', async () => {
+    jest.useFakeTimers();
+    try {
+      let finish: () => void = () => undefined;
+      const d = deps();
+      const register = d.value.register;
+      d.value.register = (t, platform) =>
+        new Promise<void>((resolve) => {
+          finish = () => void register(t, platform).then(resolve);
+        });
+      const keeper = createTokenKeeper({ ...d.value, waitMs: 1000 });
+      const syncing = keeper.sync();
+      await jest.advanceTimersByTimeAsync(0);
+      let done = false;
+      const releasing = keeper.release().then(() => (done = true));
+      await jest.advanceTimersByTimeAsync(999);
+      expect(done).toBe(false);
+      await jest.advanceTimersByTimeAsync(1);
+      await releasing;
+      expect(d.calls).toEqual(['unregister ExpoPushToken[first]']);
+      finish();
+      await syncing;
+      expect(keeper.current()).toBeNull();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
 });

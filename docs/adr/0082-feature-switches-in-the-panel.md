@@ -35,7 +35,9 @@ a cron job.
   registration, no handling of taps; the host starts only after the switches have been read, and
   a token registered before the switch went off is removed when the host stops, and the phone
   asks the server to remove it before every sign-out, which works while the session is still
-  valid), and the push row of the notification settings. While
+  valid; once the server has removed it, a later release with nothing registered since asks
+  nothing, so the host stopping after a sign-out logs no refusal, and a release waits at most 1.5
+  seconds for a registration in flight, half of the sign-out's 3 seconds), and the push row of the notification settings. While
   `weekly_email` is off the parents' weekly email row is hidden. A section with no row left is not
   shown. Each person's own `notification_prefs` are kept as they are.
 

@@ -24,6 +24,11 @@ export const MAX_PDF_PAGES = 10_000;
  * retry. Each progress message starts the wait again, and each retry waits once longer. */
 export const PDF_DRAW_LIMIT_MS = 60_000;
 
+/** The longest the viewer waits for a drawing in all, progress or not, before the same error and
+ * retry; each retry waits once longer. The bytes are already on the phone, so this covers only
+ * reading and laying out a file of at most 20 MB on a slow phone, with room to spare. */
+export const PDF_TOTAL_LIMIT_MS = 10 * 60_000;
+
 /** The page says how far it got after reading the file, then every this many pages. */
 export const PDF_PROGRESS_EVERY = 25;
 
