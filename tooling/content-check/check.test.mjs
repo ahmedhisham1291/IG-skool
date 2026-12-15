@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import {
   assessmentProblems,
   captionProblems,
+  htmlText,
   markdownProblems,
   mathStyle,
   packTexts,
@@ -175,11 +176,7 @@ test('a single-choice question worth more than 1 mark is a warning only', () => 
 test('the phone unescapes the same backslash escapes as the web (W121)', async () => {
   const { parseInline, ESCAPABLE } = await import('../../apps/mobile/src/ui/math/markdown.ts');
   const { renderMathMarkdown } = await import('../../apps/web/src/ui/math-markdown-render.ts');
-  const entities = { '&quot;': '"', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&#39;': "'" };
-  const webText = (md) =>
-    renderMathMarkdown(md, true)
-      .replace(/<[^>]*>/g, '')
-      .replace(/&(?:quot|amp|lt|gt|#39);/g, (e) => entities[e]);
+  const webText = (md) => htmlText(renderMathMarkdown(md, true), '');
   const phoneText = (md) =>
     parseInline(md)
       .map((n) => n.v ?? '')
@@ -191,4 +188,12 @@ test('the phone unescapes the same backslash escapes as the web (W121)', async (
     assert.equal(ESCAPABLE.includes(c), !/[A-Za-z0-9]/.test(c), c);
   }
   assert.equal(phoneText('He said \\"no\\".'), 'He said "no".');
+});
+
+test('htmlText drops tags and maths by a scan and decodes entities once', () => {
+  assert.equal(htmlText('<p>a <b>b</b></p>', ''), 'a b');
+  assert.equal(htmlText('x<math><mi>y</mi></math>z', ' '), 'x z');
+  assert.equal(htmlText('&amp;lt;script&amp;gt;', ''), '&lt;script&gt;');
+  assert.equal(htmlText('<scr<script>ipt>', ''), 'ipt>');
+  assert.equal(htmlText('2 < 3', ''), '2 < 3');
 });

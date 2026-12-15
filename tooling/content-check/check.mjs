@@ -135,16 +135,41 @@ function webMaths(html) {
   return found;
 }
 
+const ENTITIES = { '&quot;': '"', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&#39;': "'" };
+
+/**
+ * The text the web panel shows from its own rendered HTML: a scan, character by character, that
+ * drops every tag and every `<math>…</math>` element (each becomes `gap`), then decodes the five
+ * entities the renderer writes, in one pass so `&amp;lt;` stays `&lt;`. An unclosed `<` is text.
+ */
+export function htmlText(html, gap = ' ') {
+  let out = '';
+  let i = 0;
+  while (i < html.length) {
+    if (html[i] !== '<') {
+      out += html[i];
+      i += 1;
+      continue;
+    }
+    const mathEnd = html.startsWith('<math', i) ? html.indexOf('</math>', i) : -1;
+    const end = mathEnd >= 0 ? mathEnd + '</math>'.length : html.indexOf('>', i) + 1;
+    if (end <= 0) {
+      out += html.slice(i);
+      break;
+    }
+    out += gap;
+    i = end;
+  }
+  return out.replace(/&(?:quot|amp|lt|gt|#39);/g, (e) => ENTITIES[e]);
+}
+
 /** The problems of one Markdown text, and the maths fragments in it. */
 export function markdownProblems(md) {
   const problems = [];
   const fragments = [];
   const html = renderMathMarkdown(md);
   if (html.includes('math-error')) problems.push('the web panel cannot render a formula');
-  const webText = html
-    .replace(/<math[\s\S]*?<\/math>/g, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&');
+  const webText = htmlText(html);
   if (webText.includes('$')) problems.push('the web panel shows a `$` as text');
   if (/\*\*/.test(webText)) problems.push('the web panel shows `**` as text');
 
