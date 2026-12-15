@@ -23,6 +23,11 @@ export class SupabaseBillingStore implements BillingStore {
     return typeof until === 'string' ? until : null;
   }
 
+  async recomputeFamily(parentId: string): Promise<number> {
+    const res = await this.db.rpc('recompute_family_access', { parent: parentId });
+    return Number(check(res, 'recompute_family_access') ?? 0);
+  }
+
   async rememberTrials(parentId: string, memory: string[]): Promise<number> {
     const res = await this.db.rpc('remember_family_trials', {
       p_parent: parentId,

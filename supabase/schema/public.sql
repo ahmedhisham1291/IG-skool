@@ -1785,6 +1785,7 @@ begin
   ) then
     raise exception 'not a kid of this parent' using errcode = '22023';
   end if;
+  perform 1 from public.profiles p where p.id = p_parent for update;
   insert into public.family_billing (parent_id, trials_used)
   values (p_parent, coalesce((
     select max(m.used) from public.trial_memory m
@@ -1792,11 +1793,13 @@ begin
   on conflict (parent_id) do nothing;
   select f.trials_used into v_used from public.family_billing f where f.parent_id = p_parent for update;
   if v_used >= 3 or exists (select 1 from public.entitlements e where e.user_id = p_kid and e.kind = 'trial') then
-    return null;
+    v_until := null;
+  else
+    update public.family_billing set trials_used = v_used + 1 where parent_id = p_parent;
+    insert into public.entitlements (user_id, subject_id, source, kind, starts_at, ends_at)
+    values (p_kid, null, 'free_week', 'trial', now(), v_until);
   end if;
-  update public.family_billing set trials_used = v_used + 1 where parent_id = p_parent;
-  insert into public.entitlements (user_id, subject_id, source, kind, starts_at, ends_at)
-  values (p_kid, null, 'free_week', 'trial', now(), v_until);
+  perform public.recompute_family_access(p_parent);
   return v_until;
 end;
 $$;
@@ -1805,7 +1808,7 @@ $$;
 ALTER FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[]) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[]) IS 'create-kid: the kid''s free week while the family has used fewer than 3 (adr 0085). Service role only.';
+COMMENT ON FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[]) IS 'create-kid: the kid''s free week while the family has used fewer than 3, then the family''s paid places (adr 0085). Service role only.';
 
 
 
@@ -3090,6 +3093,12 @@ begin
   if not found then
     raise exception 'not a parent' using errcode = '22023';
   end if;
+  -- The family's kids in a fixed order, after the parent: a kid deletion under way finishes
+  -- first (and the kid is then gone), or waits until this recompute has committed.
+  perform 1 from public.profiles k
+  where k.parent_id = recompute_family_access.parent and k.role = 'kid'
+  order by k.id
+  for key share;
 
   select pl.level, pp.level, s.current_period_end,
     case when s.status = 'cancelled' then s.current_period_end
