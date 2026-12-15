@@ -1,7 +1,7 @@
 # 3D shapes: video script
 
 - **Lesson:** Year 8, Unit 8 Shapes and symmetry, lesson 8.4 3D shapes
-- **Target length:** 4 to 5 minutes (8 scenes, about 3 800 narrated characters at about 145 words a minute)
+- **Target length:** 4 to 5 minutes (8 scenes, 3 793 narrated characters); the recording of 15 Dec 2026 is 249.0 s, 254.6 s with seven 0.5 s silences added at the scene breaks (4 min 15 s)
 - **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, model eleven_v4)
 - **Learning objectives:**
   - Count the faces, edges and vertices of a solid, the hidden ones too, and use faces plus vertices minus edges equals two for solids with flat faces and no holes.
@@ -19,7 +19,7 @@
 ## Scene 1: Hook: Hoda's riddle
 
 **Narration:**
-Hoda sends her brother Mostafa a riddle about one thing in their kitchen. She draws it three times, to a scale of one to five. From above, it is a circle. From the front, it is a rectangle two centimetres wide and three centimetres tall. From the side, it is the same rectangle again. Mostafa answers in one second, very sure: it is a pizza! By the end of this video, you will know what it really is.
+Hoda sends her brother Mostafa a riddle about one thing in their kitchen. She draws it three times, to a scale of one to five. From above, it is a circle, and from the front, it is a rectangle two centimetres wide and three centimetres tall. From the side, it is the same rectangle again. Mostafa answers in one second, very sure: it is a pizza! By the end of this video, you will know what it really is.
 
 **On screen:**
 1. 0.0 s: the title "3D shapes" at (960, 150), Jost 64 px; "Hoda's riddle: one thing in the kitchen" in `muted` at (960, 230).
@@ -52,7 +52,7 @@ First, the parts of a solid: a face is a flat surface, an edge is where two face
 ## Scene 3: A pattern: F + V − E = 2
 
 **Narration:**
-Now let's count some other solids, and look for a pattern. A triangular prism has five faces, six vertices and nine edges. A tetrahedron, which is a triangular-based pyramid, has four faces, four vertices and six edges. Add the faces and the vertices, and you get two more than the edges each time. As a formula, faces plus vertices minus edges equals two. It works for solids with flat faces and no holes, so use it to check your counting.
+Now count some other solids, and look for a pattern. A triangular prism has five faces, six vertices and nine edges. A tetrahedron, which is a triangular-based pyramid, has four faces, four vertices and six edges. Add the faces and the vertices, and you get two more than the edges each time. As a formula, faces plus vertices minus edges equals two. It works for solids with flat faces and no holes, so use it to check your counting.
 
 **On screen:**
 1. 0.0 s: a table head "solid, faces F, vertices V, edges E, F + V" at y = 260, and the cube row (6, 8, 12) at y = 360.
@@ -68,7 +68,7 @@ Now let's count some other solids, and look for a pattern. A triangular prism ha
 ## Scene 4: Curved surfaces
 
 **Narration:**
-What about solids with curved surfaces? A cylinder has two flat faces, the circles at its ends. Its side is a curved surface, and a curved surface is not a face. Mostafa counts it anyway, and he tells everyone that a tin has three faces. A cone has one flat face, and a sphere has no flat faces at all. The formula is only for solids whose faces are all flat, so do not use it for a cylinder, a cone or a sphere.
+Now for solids with curved surfaces: a cylinder has two flat faces, the circles at its ends. Its side is a curved surface, and a curved surface is not a face. Mostafa counts it anyway, and tells everyone that a tin has three faces. A cone has one flat face, and a sphere has no flat faces at all. The formula is only for solids whose faces are all flat, so not for a cylinder, a cone or a sphere.
 
 **On screen:**
 1. 0.0 s: a cylinder (a tin) at (480, 470).
@@ -99,7 +99,7 @@ Next, we draw a solid from three directions. Here is a solid made of four cubes:
 ## Scene 6: Drawing to scale, and the riddle solved
 
 **Narration:**
-Real objects don't fit on the page, so we draw the views to scale. A scale of one to five means one centimetre on the drawing stands for five centimetres in real life, so divide every real length by five. A juice crate is forty centimetres long, thirty wide and twenty-five high. Its plan is eight centimetres by six, and its front view is eight by five. Back to the riddle: Hoda's rectangle is two centimetres wide and three tall, so the real thing is ten centimetres across and fifteen tall. It is the tea tin! Mostafa's pizza would be fifteen centimetres thick, and that is not a pizza, that is a tower.
+Real objects don't fit on the page, so we draw the views to scale. A scale of one to five means one centimetre on the drawing stands for five centimetres in real life, so divide every real length by five. A juice crate is forty centimetres long, thirty wide and twenty-five high. Its plan is eight centimetres by six, and its front view is eight by five. Back to the riddle: Hoda's rectangle is two centimetres wide and three tall, so the real thing is ten centimetres across and fifteen tall, and it is the tea tin! Mostafa's pizza would be fifteen centimetres thick, and that is not a pizza, that is a tower.
 
 **On screen:**
 1. 0.0 s: the heading "Drawing to scale" at (960, 150).
@@ -133,7 +133,7 @@ Last, a flat shape has lines of symmetry, but a solid has planes of symmetry. A 
 ## Scene 8: A shortcut for prisms, and your turn
 
 **Narration:**
-Here is a shortcut for a prism whose ends are regular polygons, as long as it is not a cube. Count the lines of symmetry of the end, then add one for the plane across the middle. Your challenge is a prism with regular seven-sided ends. How many planes of symmetry does it have? Pause the video and work it out. A regular seven-sided shape has seven lines of symmetry, and one more plane cuts across the middle, so the answer is eight. Now try the lab, and please, nobody order a pizza from Mostafa.
+Here is a shortcut for a prism whose ends are regular polygons, as long as it is not a cube. Count the lines of symmetry of the end, then add one for the plane across the middle. Your challenge is a prism with regular seven-sided ends. How many planes of symmetry does it have? Pause the video and work it out on paper. A regular seven-sided shape has seven lines of symmetry, and one more plane cuts across the middle, so the answer is eight. Now try the lab, and please, nobody order a pizza from Mostafa.
 
 **On screen:**
 1. 0.0 s: "Prism with regular polygon ends (not a cube)" at (960, 170).
