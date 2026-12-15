@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
     />
-    <title>Inequalities lab</title>
+    <title>Inequalities: part 1 lab</title>
     <style>
       :root {
         --ink: #0f2542;
@@ -250,44 +250,6 @@
       .metric.good .v {
         color: var(--success);
       }
-      .metric.flip {
-        border-color: var(--danger);
-        background: var(--danger-soft);
-      }
-      .metric.flip .v {
-        color: var(--danger);
-      }
-      .steps {
-        list-style: none;
-        margin: 0 0 12px;
-        padding: 0;
-      }
-      .steps li {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 4px 12px;
-        padding: 8px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .steps .m {
-        font-family: var(--font);
-        font-size: 22px;
-        line-height: 30px;
-      }
-      .steps .why {
-        font-size: 13px;
-        line-height: 18px;
-        color: var(--muted);
-        align-self: center;
-      }
-      .steps li.rev .why {
-        color: var(--danger);
-        font-weight: 600;
-      }
-      .steps li.ans .m {
-        color: var(--success);
-      }
       .explain {
         color: var(--muted);
       }
@@ -392,17 +354,15 @@
       </div>
     </header>
     <main>
-      <h1>Inequalities</h1>
+      <h1>Inequalities: part 1</h1>
       <p class="intro">
-        Drag the circles along the number line, or use the buttons. Watch the inequality and its
-        solutions change. Then solve inequalities and try the six challenges.
+        Drag the circles along the number line, or use the buttons. Watch the inequality, the
+        integers that fit and the kind of interval change. Then try the six challenges.
       </p>
       <div class="tabs" role="tablist" aria-label="Lab steps">
         <button class="tab" role="tab" id="tab-signs" aria-selected="true">1 Signs</button>
         <button class="tab" role="tab" id="tab-ints" aria-selected="false">2 Integers</button>
-        <button class="tab" role="tab" id="tab-solve" aria-selected="false">3 Solve</button>
-        <button class="tab" role="tab" id="tab-flip" aria-selected="false">4 Reverse</button>
-        <button class="tab" role="tab" id="tab-practice" aria-selected="false">5 Practice</button>
+        <button class="tab" role="tab" id="tab-practice" aria-selected="false">3 Practice</button>
       </div>
       <div class="layout">
         <section class="card" aria-label="Number line">
@@ -433,16 +393,19 @@
           <li>
             <div class="t">a &lt; x ≤ b</div>
             <div class="d">
-              Two-sided: one piece of line between a and b. Do the same to all three parts.
+              Two-sided: one piece of line between a and b. Read it from the letter: x is greater
+              than a and less than or equal to b.
             </div>
           </li>
           <li>
-            <div class="t">2x + 1 &lt; 7 → 2x &lt; 6 → x &lt; 3</div>
-            <div class="d">Solve like an equation: do the same to both sides.</div>
+            <div class="t">a ≤ x ≤ b and a &lt; x &lt; b</div>
+            <div class="d">
+              Closed interval: both ends included. Open interval: neither end included.
+            </div>
           </li>
           <li>
-            <div class="t">−2x &gt; 6 → x &lt; −3</div>
-            <div class="d">Multiply or divide by a negative number: reverse the sign.</div>
+            <div class="t">x &gt; a and x ≤ b → a &lt; x ≤ b</div>
+            <div class="d">Join two inequalities where their lines overlap.</div>
           </li>
         </ul>
       </section>
@@ -474,21 +437,6 @@
 
         function n(v) {
           return v < 0 ? '−' + -v : String(v);
-        }
-        function gcd(a, b) {
-          return b ? gcd(b, a % b) : Math.abs(a);
-        }
-        function frac(p, q) {
-          if (q < 0) {
-            p = -p;
-            q = -q;
-          }
-          var g = gcd(p, q);
-          p /= g;
-          q /= g;
-          if (q === 1) return n(p);
-          if (q === 2 || q === 4 || q === 5) return n(p / q);
-          return (p < 0 ? '−' : '') + Math.abs(p) + '/' + q;
         }
         function clamp(v) {
           return Math.max(MIN, Math.min(MAX, v));
@@ -926,6 +874,11 @@
         }
 
         // ---- step 2: integers ----
+        function kindOf(s) {
+          if (s.loClosed && s.hiClosed) return 'closed interval: both ends included';
+          if (!s.loClosed && !s.hiClosed) return 'open interval: neither end included';
+          return 'one end included: neither open nor closed';
+        }
         var ints = { lo: -2, loClosed: false, hi: 3, hiClosed: true };
         function renderInts() {
           var s = ints;
@@ -958,7 +911,7 @@
           var list = intsTwo(s);
           var met = h('div', 'metrics');
           met.append(
-            metric('Inequality', twoText(s), 'two-sided: a lower and an upper end'),
+            metric('Inequality', twoText(s), kindOf(s)),
             metric(
               'Integers',
               list.length ? list.map(n).join(', ') : 'none',
@@ -977,224 +930,7 @@
           );
         }
 
-        // ---- step 3: solve ax + b (op) c ----
-        var solve = { a: 2, b: 1, op: '<', c: 7 };
-        var OPS = ['<', '≤', '>', '≥'];
-        var REV = { '<': '>', '>': '<', '≤': '≥', '≥': '≤' };
-        function lin(a, b) {
-          var s = a === 1 ? 'x' : a === -1 ? '−x' : n(a) + 'x';
-          if (b > 0) s += ' + ' + b;
-          if (b < 0) s += ' − ' + -b;
-          return s;
-        }
-        function sub1(a, b, v) {
-          var pv = v < 0 ? '(' + n(v) + ')' : n(v);
-          var t = a === 1 ? n(v) : a === -1 ? '−' + pv : n(a) + ' × ' + pv;
-          if (b > 0) t += ' + ' + b;
-          if (b < 0) t += ' − ' + -b;
-          return t;
-        }
-        function solved(s) {
-          var op = s.a < 0 ? REV[s.op] : s.op;
-          return { op: op, p: s.c - s.b, q: s.a, v: (s.c - s.b) / s.a };
-        }
-        function renderSolve() {
-          var s = solve;
-          handles = [];
-          var r = solved(s);
-          var shown = {
-            a: Math.round(clamp(r.v)),
-            closed: r.op === '≤' || r.op === '≥',
-            dir: r.op === '>' || r.op === '≥' ? 'right' : 'left',
-          };
-          stage.innerHTML = '';
-          axis(130, Number.isInteger(r.v) ? [r.v] : []);
-          var x = xOf(clamp(r.v));
-          var right = shown.dir === 'right';
-          arrowLine(x + (right ? 13 : -13), right ? X2 + 24 : X1 - 24, 92, C.sky, true);
-          guide(x, 104, 122, C.sky);
-          ring(x, 92, shown.closed, C.sky);
-          var answer = 'x ' + r.op + ' ' + frac(r.p, r.q);
-          title.textContent = lin(s.a, s.b) + ' ' + s.op + ' ' + n(s.c);
-          sub.textContent = 'Change a, b, the sign and c. The answer is drawn on the line.';
-          [
-            ['a', 'a'],
-            ['b', 'b'],
-            ['c', 'c'],
-          ].forEach(function (p) {
-            var key = p[0];
-            var g = h('div', 'group');
-            g.appendChild(h('span', 'glabel', key + ' = ' + n(s[key])));
-            g.appendChild(
-              button(
-                '−',
-                'Decrease ' + key,
-                function () {
-                  s[key] -= 1;
-                  if (key === 'a' && s.a === 0) s.a = -1;
-                  s[key] = Math.max(key === 'a' ? -5 : -9, s[key]);
-                  render();
-                },
-                'icon',
-              ),
-            );
-            g.appendChild(
-              button(
-                '+',
-                'Increase ' + key,
-                function () {
-                  s[key] += 1;
-                  if (key === 'a' && s.a === 0) s.a = 1;
-                  s[key] = Math.min(key === 'a' ? 5 : 9, s[key]);
-                  render();
-                },
-                'icon',
-              ),
-            );
-            controls.appendChild(g);
-          });
-          controls.appendChild(
-            button('Sign ' + s.op, 'Change the sign', function () {
-              s.op = OPS[(OPS.indexOf(s.op) + 1) % 4];
-              render();
-            }),
-          );
-          var steps = h('ol', 'steps');
-          steps.setAttribute('aria-label', 'Steps');
-          function step(m, why, cls) {
-            var li = h('li', cls || '');
-            li.append(h('span', 'm', m), h('span', 'why', why));
-            steps.appendChild(li);
-          }
-          step(lin(s.a, s.b) + ' ' + s.op + ' ' + n(s.c), 'start');
-          if (s.b !== 0)
-            step(
-              lin(s.a, 0) + ' ' + s.op + ' ' + n(s.c - s.b),
-              s.b > 0 ? 'subtract ' + s.b + ' from both sides' : 'add ' + -s.b + ' to both sides',
-            );
-          if (s.a !== 1)
-            step(
-              answer,
-              s.a < 0
-                ? 'divide by ' + n(s.a) + ': reverse the sign'
-                : 'divide both sides by ' + s.a,
-              s.a < 0 ? 'rev ans' : 'ans',
-            );
-          else steps.lastChild.className = 'ans';
-          var last = steps.lastChild.querySelector('.m');
-          last.id = 'solveAnswer';
-          var tv = right ? Math.floor(r.v) + 1 : Math.ceil(r.v) - 1;
-          var lhs = s.a * tv + s.b;
-          var met = h('div', 'metrics');
-          met.append(
-            metric(
-              'Sign',
-              s.a < 0 ? 'reversed' : 'kept',
-              s.a < 0 ? 'divided by a negative number' : 'divided by a positive number',
-              s.a < 0 ? 'flip' : '',
-            ),
-            metric(
-              'Check x = ' + n(tv),
-              n(lhs) + ' ' + s.op + ' ' + n(s.c),
-              sub1(s.a, s.b, tv) + ' = ' + n(lhs) + ', true',
-              'good',
-            ),
-          );
-          if (Math.abs(r.v) > MAX)
-            sub.textContent = 'The boundary is off this number line; the arrow shows its side.';
-          deck.append(h('h2', '', 'Solving'), steps, met);
-        }
-
-        // ---- step 4: reverse ----
-        var flip = { p: 2, q: 5 };
-        function renderFlip() {
-          var s = flip;
-          handles = [
-            {
-              y: 60,
-              get: function () {
-                return s.p;
-              },
-              set: function (v) {
-                s.p = v;
-              },
-            },
-            {
-              y: 60,
-              get: function () {
-                return s.q;
-              },
-              set: function (v) {
-                s.q = v;
-              },
-            },
-          ];
-          stage.innerHTML = '';
-          axis(48, [s.p, s.q]);
-          axis(140, [-s.p, -s.q]);
-          var rel = s.p < s.q ? '<' : s.p > s.q ? '>' : '=';
-          var relN = s.p < s.q ? '>' : s.p > s.q ? '<' : '=';
-          el('circle', { cx: xOf(s.p), cy: 48, r: 10, fill: C.sky }, stage);
-          el('circle', { cx: xOf(s.q), cy: 48, r: 10, fill: C.brassDeep }, stage);
-          el('circle', { cx: xOf(-s.p), cy: 140, r: 10, fill: C.sky }, stage);
-          el('circle', { cx: xOf(-s.q), cy: 140, r: 10, fill: C.brassDeep }, stage);
-          title.textContent =
-            n(s.p) + ' ' + rel + ' ' + n(s.q) + '   →   ' + n(-s.p) + ' ' + relN + ' ' + n(-s.q);
-          sub.textContent = 'Top: p (blue) and q (brass). Bottom: both multiplied by −1.';
-          [
-            ['p', 'p'],
-            ['q', 'q'],
-          ].forEach(function (pp) {
-            var key = pp[0];
-            var g = h('div', 'group');
-            g.appendChild(h('span', 'glabel', key + ' = ' + n(s[key])));
-            g.appendChild(
-              button(
-                '−',
-                'Move ' + key + ' left',
-                function () {
-                  s[key] = clamp(s[key] - 1);
-                  render();
-                },
-                'icon',
-              ),
-            );
-            g.appendChild(
-              button(
-                '+',
-                'Move ' + key + ' right',
-                function () {
-                  s[key] = clamp(s[key] + 1);
-                  render();
-                },
-                'icon',
-              ),
-            );
-            controls.appendChild(g);
-          });
-          var met = h('div', 'metrics');
-          met.append(
-            metric('Before', n(s.p) + ' ' + rel + ' ' + n(s.q), 'p ' + rel + ' q'),
-            metric(
-              'Times −1',
-              n(-s.p) + ' ' + relN + ' ' + n(-s.q),
-              '−p ' + relN + ' −q',
-              rel === '=' ? '' : 'flip',
-            ),
-            metric('Order', rel === '=' ? 'same point' : 'swapped', 'the line is mirrored at 0'),
-          );
-          deck.append(
-            h('h2', '', 'Why the sign reverses'),
-            met,
-            h(
-              'p',
-              'explain',
-              'Multiplying by −1 mirrors every number about 0, so the smaller number becomes the bigger one. Dividing by a negative number does the same.',
-            ),
-          );
-        }
-
-        // ---- step 5: practice ----
+        // ---- step 3: practice ----
         var CH = [
           {
             kind: 'one',
@@ -1204,9 +940,9 @@
           },
           {
             kind: 'one',
-            prompt: 'Show x ≥ −4 on the number line.',
+            prompt: 'Show "x is at least −4" on the number line.',
             t: { a: -4, closed: true, dir: 'right' },
-            hint: '≥ includes −4, so the circle is closed.',
+            hint: '"At least" means ≥, so −4 is included and the circle is closed.',
           },
           {
             kind: 'two',
@@ -1215,24 +951,22 @@
             hint: 'Closed at −1 because of ≤, open at 4 because of <.',
           },
           {
-            kind: 'one',
-            prompt: 'Solve 3x − 4 ≥ 8, then show the answer.',
-            t: { a: 4, closed: true, dir: 'right' },
-            hint: 'Add 4: 3x ≥ 12. Then divide by 3.',
-            rule: '',
-          },
-          {
-            kind: 'one',
-            prompt: 'Solve −2x > 6, then show the answer.',
-            t: { a: -3, closed: false, dir: 'left' },
-            hint: 'Divide both sides by −2, and remember what that does to the sign.',
-            rule: 'Dividing by −2 reverses the sign.',
+            kind: 'two',
+            prompt: 'Show 5 > x ≥ −2 on the number line.',
+            t: { lo: -2, loClosed: true, hi: 5, hiClosed: false },
+            hint: 'Read it from the letter: x is less than 5 and at least −2.',
           },
           {
             kind: 'two',
-            prompt: 'Solve −5 ≤ 2x + 1 < 7, then show the answer.',
-            t: { lo: -3, loClosed: true, hi: 3, hiClosed: false },
-            hint: 'Subtract 1 from all three parts, then divide all three by 2.',
+            prompt: 'Join x > −3 and x ≤ 2, then show the result.',
+            t: { lo: -3, loClosed: false, hi: 2, hiClosed: true },
+            hint: 'The values that fit both are where the two lines overlap: from −3 to 2.',
+          },
+          {
+            kind: 'two',
+            prompt: 'Show the open interval whose integers are −2, −1, 0, 1, 2 and 3.',
+            t: { lo: -3, loClosed: false, hi: 4, hiClosed: false },
+            hint: 'An open interval leaves both ends out, so put the circles one step outside the list.',
           },
         ];
         var practice = {
@@ -1262,8 +996,6 @@
             var shown = oneText(s);
             ok = s.a === t.a && s.closed === t.closed && s.dir === t.dir;
             if (ok) msg = 'Correct: ' + oneText(t) + '.';
-            else if (s.a === t.a && s.closed === t.closed && ch.rule)
-              msg = 'Not yet. You showed ' + shown + '. ' + ch.rule;
             else if (s.a !== t.a)
               msg = 'Not yet. You showed ' + shown + '. Check the boundary value.';
             else if (s.closed !== t.closed)
@@ -1397,8 +1129,6 @@
         var STEPS = {
           signs: renderSigns,
           ints: renderInts,
-          solve: renderSolve,
-          flip: renderFlip,
           practice: renderPractice,
         };
         var current = 'signs';

@@ -1,401 +1,249 @@
-/* Scenes for "Inequalities" (Year 8, lesson 2.12). One function per scene of script.md; cue
- * times are the script's seconds, and a step that goes with words takes its time from them
- * (s.said), so it appears when the voice says them. Rendered by tooling/lesson-video. */
+/* Scenes for "Inequalities: part 1" (Year 8, lesson 2.12). One function per scene of script.md;
+ * a step that goes with words takes its time from them (s.said), so it appears when the voice
+ * says them. Rendered by tooling/lesson-video. */
 /* global lessonVideo */
 
-// A circle above a number line: open (white inside) or closed (filled).
+// A circle at the end of a range: closed (filled) when the end is included, open when not.
 const ring = (s, x, y, closed, o = {}) =>
-  s.circle(x, y, 18, {
+  s.circle(x, y, 17, {
     color: 'skyDeep',
     fill: closed ? 'skyDeep' : 'surface',
     width: 6,
     ...o,
   });
-
-// The ray from a circle to the end of the line, with its arrow head.
-const ray = (s, x, y, toX, o = {}) =>
-  s.arrow(`M ${x + (toX > x ? 22 : -22)} ${y} L ${toX} ${y}`, {
-    color: 'skyDeep',
-    width: 7,
-    head: 20,
-    ...o,
-  });
+// A thick line from a circle at x to toX; with an arrow head when the values go on for ever.
+const span = (s, x, y, toX, head, o = {}) => {
+  const d = `M ${x + (toX > x ? 21 : -21)} ${y} L ${toX + (toX > x ? -21 : 21) * (head ? 0 : 1)} ${y}`;
+  return head
+    ? s.arrow(d, { color: 'skyDeep', width: 7, head: 20, ...o })
+    : s.path(d, { color: 'skyDeep', width: 7, ...o });
+};
+const line = (s, tex, x, y, t, o = {}) => s.math(tex, { x, y, size: 52, ...o }).show(t);
 
 lessonVideo([
   // Scene 1: Hook
   (s) => {
-    s.text('Inequalities', { x: 960, y: 110, font: 'jost', size: 64 }).show(0);
-    const base = 760;
-    const people = [
-      ['Salma', 128, 720, 'is one hundred and twenty-eight'],
-      ['Adam', 130, 960, 'Adam is exactly'],
-      ['Farida', 141, 1200, 'Farida is one hundred'],
-    ];
-    const all = s.group();
-    s.line(600, base, 1320, base, { parent: all, width: 3 }).show(0);
-    const sign = s.said('riders must be at least');
-    // Bars to scale from the ground: 3.4 px for each centimetre.
-    const top = (h) => base - h * 3.4;
-    s.dashed(600, top(130), 1320, top(130), sign, 0.6, { parent: all, color: 'brass', width: 4 });
-    s.text('at least 130 cm', {
-      parent: all,
-      x: 1340,
-      y: top(130),
-      anchor: 'left',
-      size: 36,
-      color: 'brassDeep',
-    }).show(sign + 0.4);
-    const ride = s.said('Adam and Farida can');
-    people.forEach(([name, h, x, words], i) => {
-      const at = s.said(words);
-      s.rect(x - 50, top(h), 100, base - top(h), {
-        parent: all,
-        radius: 12,
-        color: 'ink',
-        fill: 'tile',
-        width: 3,
-      }).show(at, 0.4);
-      s.text(`${name}, ${h} cm`, { parent: all, x, y: base + 40, size: 30 }).show(at);
-      if (i === 0) {
-        s.text('no', { parent: all, x, y: base + 90, size: 34, color: 'danger' }).show(
-          s.said('but Salma cannot'),
-        );
-      } else {
-        s.text('yes', { parent: all, x, y: base + 90, size: 34, color: 'success' }).show(ride);
-      }
-    });
-    const range = s.said('It is a whole range');
-    all.hide(range - 0.5, 0.4);
-    const nl = s.numberLine({ x1: 600, x2: 1320, y: 560, min: 110, max: 150, step: 10 });
-    nl.group.show(range, 0.4);
-    ring(s, nl.xOf(130), 480, true).show(range + 0.6);
-    ray(s, nl.xOf(130), 480, 1420).draw(range + 0.9, 0.6);
-    s.text('heights of 130 cm and more', { x: 960, y: 720, size: 40, color: 'muted' }).show(
-      range + 1.2,
+    s.text('Inequalities: part 1', { x: 960, y: 110, font: 'jost', size: 60 }).show(0);
+    s.line(760, 170, 1160, 170, { color: 'brass', width: 3 }).draw(0.3, 0.6, 'out');
+    s.box({ x: 960, y: 380, w: 900, h: 250, radius: 28, color: 'line', stroke: 2 }).show(0);
+    s.text('Nile Cup', { x: 960, y: 320, font: 'jost', size: 52 }).show(0);
+    s.text('Level: at least 15 and less than 30', { x: 960, y: 420, size: 40 }).show(
+      s.said('at least fifteen and less than thirty'),
     );
-    s.text('write, draw, solve', {
-      x: 960,
-      y: 840,
-      size: 56,
-      font: 'jost',
-    }).show(s.said('Today we learn'));
-  },
-
-  // Scene 2: The four signs
-  (s) => {
-    s.text('The four signs', { x: 960, y: 140, font: 'jost', size: 56 }).show(0);
-    const rows = [
-      ['<', 'less than', 'x < 4', 'x is less than four'],
-      ['>', 'greater than', 'x > 4', 'x is greater than four'],
-      ['\\le', 'less than or equal to', 'x \\le 4', 'x is less than or equal to'],
-      ['\\ge', 'greater than or equal to', 'x \\ge 4', 'x is greater than or equal to four'],
-    ];
-    const open = s.said('The open side of each sign');
-    const hint = s.math('5 > 2', { x: 960, y: 520, size: 120 }).show(open);
-    const faces = s
-      .text('open side faces the bigger number', {
-        x: 960,
-        y: 640,
-        size: 40,
-        color: 'muted',
-      })
-      .show(open + 0.6);
-    const first = s.said('x is less than four');
-    hint.hide(first - 0.4, 0.3);
-    faces.hide(first - 0.4, 0.3);
-    rows.forEach(([sign, words, ex, said], i) => {
-      const y = 270 + i * 130;
-      const at = s.said(said);
-      s.math(sign, { x: 600, y, size: 88 }).show(at);
-      s.text(words, { x: 690, y, anchor: 'left', size: 40 }).show(at);
-      s.math(ex, { x: 1300, y, size: 64, color: 'skyDeep' }).show(at + 0.3);
-      if (i) s.line(560, y - 65, 1540, y - 65, { color: 'line', width: 2 }).show(at);
-    });
-    s.text('at most 4', { x: 1400, y: 530, size: 30, color: 'muted', anchor: 'left' }).show(
-      s.said('We say x is at most four'),
+    s.text('Lina: level 15', { x: 700, y: 620, font: 'jost', size: 40 }).show(
+      s.said('His sister Lina'),
     );
-    s.text('at least 4', { x: 1400, y: 660, size: 30, color: 'muted', anchor: 'left' }).show(
-      s.said('We say x is at least four'),
-    );
-    const slide = s.said('So the slide rule is');
-    const rule = s.math('h \\ge 130', { x: 960, y: 820, size: 80 }).show(slide + 0.6);
-    s.boxAround(rule, { color: 'brass', pad: 20, radius: 20 }).draw(slide + 1, 0.6);
-  },
-
-  // Scene 3: Number lines
-  (s) => {
-    const a = s.numberLine({ x1: 600, x2: 1360, y: 400, min: -4, max: 5 });
-    const b = s.numberLine({ x1: 600, x2: 1360, y: 720, min: -4, max: 5 });
-    a.group.show(0, 0.4);
-    const one = s.said('Take x is greater than negative one');
-    s.math('x > -1', { x: 600, y: 250, size: 64, anchor: 'left' }).show(one);
-    const circle = s.said('Draw an open circle');
-    ring(s, a.xOf(-1), 330, false).show(circle);
-    s.text('open: not included', {
-      x: 1360,
-      y: 250,
-      size: 36,
-      color: 'muted',
-      anchor: 'right',
-    }).show(s.said('Open means negative one'));
-    ray(s, a.xOf(-1), 330, 1420).draw(s.said('Then draw an arrow'), 0.8);
-    const three = s.said('Now take x is less than');
-    b.group.show(three, 0.4);
-    s.math('x \\le 3', { x: 600, y: 570, size: 64, anchor: 'left' }).show(three);
-    const closed = s.said('This time the circle is closed');
-    ring(s, b.xOf(3), 650, true).show(closed);
-    s.text('closed: included', { x: 1360, y: 570, size: 36, color: 'muted', anchor: 'right' }).show(
-      s.said('because three is included'),
-    );
-    ray(s, b.xOf(3), 650, 540).draw(s.said('And the arrow points'), 0.8);
-  },
-
-  // Scene 4: Integers and solving
-  (s) => {
-    const partA = s.group();
-    s.math('-2 < n \\le 3', { parent: partA, x: 960, y: 230, size: 72 }).show(0);
-    const nl = s.numberLine({ parent: partA, x1: 600, x2: 1360, y: 480, min: -4, max: 5 });
-    const notIn = s.said('Negative two is not included');
-    ring(s, nl.xOf(-2), 410, false, { parent: partA }).show(notIn);
-    const isIn = s.said('Three is included');
-    ring(s, nl.xOf(3), 410, true, { parent: partA }).show(isIn);
-    s.line(nl.xOf(-2) + 22, 410, nl.xOf(3) - 22, 410, {
-      parent: partA,
-      color: 'skyDeep',
-      width: 7,
-    }).draw(isIn + 0.4, 0.5);
-    const list = s.said('The integers are');
-    [-1, 0, 1, 2, 3].forEach((v, i) =>
-      s.dot(nl.xOf(v), 480, { parent: partA, r: 13, color: 'brassDeep' }).pop(list + 0.4 + i * 0.5),
-    );
-    s.math('-1, \\ 0, \\ 1, \\ 2, \\ 3', { parent: partA, x: 960, y: 650, size: 64 }).show(
-      list + 0.4,
-    );
-    s.text('five integers', { parent: partA, x: 960, y: 750, size: 44, color: 'brassDeep' }).show(
-      s.said('Five integers'),
-    );
-    const solve = s.said("Now let's solve one.");
-    partA.hide(solve - 0.4, 0.4);
-    const lines = [
-      ['3x + 5 < 26', null, 'Three x plus five'],
-      ['3x < 21', 'subtract 5 from both sides', 'Three x is less than twenty-one'],
-      ['x < 7', 'divide both sides by 3', 'x is less than seven'],
-    ];
-    lines.forEach(([m, why, said], i) => {
-      const y = 300 + i * 170;
-      const at = s.said(said);
-      s.math(m, { x: 900, y, size: 80, anchor: 'right', color: i === 2 ? 'success' : 'ink' }).show(
-        at,
-      );
-      if (why) s.text(why, { x: 980, y, size: 38, color: 'muted', anchor: 'left' }).show(at);
-    });
-    s.text('a range, not one number', { x: 960, y: 820, size: 40, color: 'skyDeep' }).show(
-      s.said('The answer is still a range'),
+    const sure = s.said('Tarek is sure');
+    s.text('Tarek: level 30', { x: 1220, y: 620, font: 'jost', size: 40 }).show(sure);
+    s.text('"I\'m in!"', { x: 1220, y: 690, size: 36, color: 'danger' }).show(sure + 0.5);
+    s.text('?', { x: 960, y: 830, font: 'jost', size: 110, color: 'brassDeep' }).show(
+      s.said('who can play'),
+      0.4,
     );
   },
 
-  // Scene 5: Two-sided inequalities
+  // Scene 2: Four signs
   (s) => {
-    const rows = [
-      ['-5 <', '3x + 1', '\\le 10', 'Here is a two-sided'],
-      ['-6 <', '3x', '\\le 9', 'Negative six is less than'],
-      ['-2 <', 'x', '\\le 3', 'Negative two is less than x'],
+    const signs = [
+      ['<', 'less than', 'The first means is less than'],
+      ['>', 'greater than', 'the second means is greater than'],
+      ['≤', 'less than or equal to', 'they mean less than or equal to'],
+      ['≥', 'greater than or equal to', 'and greater than or equal to'],
     ];
-    const notes = [null, 'Subtract one from every part', 'Divide every part by three'];
-    const labels = [null, 'subtract 1 from all three parts', 'divide all three parts by 3'];
-    rows.forEach(([l, m, r, said], i) => {
-      const y = 220 + i * 170;
-      const at = i === 0 ? 0 : s.said(said);
-      const c = i === 2 ? 'success' : 'ink';
-      s.math(l, { x: 640, y, size: 72, color: c }).show(at);
-      s.math(m, { x: 860, y, size: 72, color: c }).show(at);
-      s.math(r, { x: 1080, y, size: 72, color: c }).show(at);
-      if (i) {
-        const t = s.said(notes[i]);
-        [640, 860, 1080].forEach((x) =>
-          s
-            .arrow(`M ${x} ${y - 125} L ${x} ${y - 55}`, { color: 'skyDeep', width: 3, head: 12 })
-            .draw(t, 0.4),
-        );
-        s.text(labels[i], { x: 1180, y: y - 85, size: 32, color: 'skyDeep', anchor: 'left' }).show(
-          t,
-        );
-      }
+    signs.forEach(([sign, words, said], i) => {
+      const x = 390 + i * 380;
+      s.box({ x, y: 360, w: 300, h: 180, radius: 20, color: 'line', stroke: 2 }).show(0);
+      s.text(sign, { x, y: 360, font: 'jost', size: 96 }).show(0);
+      s.text(words, { x, y: 490, size: 30 }).show(s.said(said));
     });
-    s.text('three parts', { x: 1180, y: 220, size: 36, color: 'muted', anchor: 'left' }).show(
-      s.said('It has three parts'),
+    s.math('\\text{at least } 15:\\ L \\ge 15', { x: 640, y: 610, size: 44 }).show(
+      s.said('So at least fifteen means'),
     );
-    const piece = s.said('On the number line');
-    const nl = s.numberLine({ x1: 600, x2: 1320, y: 760, min: -4, max: 5 });
-    nl.group.show(piece, 0.4);
-    ring(s, nl.xOf(-2), 690, false).show(s.said('from an open circle'));
-    ring(s, nl.xOf(3), 690, true).show(s.said('to a closed circle'));
-    s.line(nl.xOf(-2) + 22, 690, nl.xOf(3) - 22, 690, { color: 'skyDeep', width: 7 }).draw(
-      s.said('to a closed circle') + 0.3,
-      0.5,
+    s.math('\\text{at most } 15:\\ L \\le 15', { x: 1280, y: 610, size: 44 }).show(
+      s.said('at most fifteen means'),
     );
+    line(s, 'x > 7:', 700, 740, s.said('And x greater than seven'), { size: 48 });
+    [
+      ['7.1', 880, 'like seven point one'],
+      ['9', 1010, 'nine'],
+      ['1000', 1150, 'or a thousand'],
+    ].forEach(([v, x, said]) => line(s, v, x, 740, s.said(said), { size: 48, color: 'success' }));
   },
 
-  // Scene 6: Letters on both sides
+  // Scene 3: Circles on a number line
   (s) => {
-    const steps = [
-      ['7x - 4 \\ge 3x + 12', null, null],
-      ['4x - 4 \\ge 12', 'take 3x from both sides', 'That leaves four x'],
-      ['4x \\ge 16', 'add 4 to both sides', 'Four x is greater than'],
-      ['x \\ge 4', 'divide both sides by 4', 'x is greater than or equal to four'],
-    ];
-    steps.forEach(([m, why, said], i) => {
-      const y = 240 + i * 150;
-      const at = i === 0 ? 0 : s.said(said);
-      s.math(m, { x: 1000, y, size: 72, anchor: 'right', color: i === 3 ? 'success' : 'ink' }).show(
-        at,
-      );
-      if (why) s.text(why, { x: 1080, y, size: 36, color: 'muted', anchor: 'left' }).show(at);
-    });
-    s.text('x on both sides', { x: 1080, y: 240, size: 36, color: 'skyDeep', anchor: 'left' }).show(
-      s.said('What if x is on both sides?'),
+    const top = s.numberLine({ x1: 560, x2: 1360, y: 400, min: -5, max: 5 });
+    const bot = s.numberLine({ x1: 560, x2: 1360, y: 700, min: -5, max: 5 });
+    top.group.show(0);
+    bot.group.show(0);
+    line(s, 'x \\ge -2', 300, 340, 0, { size: 48 });
+    line(s, 'x < 3', 300, 640, 0, { size: 48 });
+    ring(s, top.xOf(-2), 340, true).show(s.said('put a closed circle on negative two'));
+    span(s, top.xOf(-2), 340, 1430, true).draw(s.said('draw a line to the right'), 0.7);
+    ring(s, bot.xOf(3), 640, false).show(s.said('put an open circle on three'));
+    span(s, bot.xOf(3), 640, 490, true).draw(s.said('draw the arrow to the left'), 0.7);
+    const rule = s.said('Closed circles go with');
+    s.text('closed circle: ≤ and ≥', { x: 760, y: 880, size: 36 }).show(rule);
+    s.text('open circle: < and >', { x: 1180, y: 880, size: 36 }).show(rule + 0.8);
+  },
+
+  // Scene 4: Two-sided inequalities and intervals
+  (s) => {
+    const nl = s.numberLine({ x1: 560, x2: 1360, y: 470, min: 10, max: 35, step: 5 });
+    nl.group.show(0);
+    line(s, '15 \\le L < 30', 960, 220, s.said('the rule becomes fifteen'), { size: 60 });
+    const lo = s.said('a closed circle on fifteen');
+    ring(s, nl.xOf(15), 410, true).show(lo);
+    span(s, nl.xOf(15), 410, nl.xOf(30), false).draw(lo + 0.3, 0.6);
+    ring(s, nl.xOf(30), 410, false).show(s.said('an open circle on thirty'));
+    s.text('Lina ✓', { x: nl.xOf(15), y: 580, size: 34, color: 'success' }).show(
+      s.said('So Lina, on level fifteen'),
     );
-    s.text('take away the smaller number of x', {
+    s.text('Tarek ✗', { x: nl.xOf(30), y: 580, size: 34, color: 'danger' }).show(
+      s.said('Tarek, on level thirty, is out'),
+    );
+    s.math('-2 \\le x \\le 3:\\ \\text{closed interval}', { x: 960, y: 690, size: 42 }).show(
+      s.said('If both ends are included'),
+    );
+    s.math('-2 < x < 3:\\ \\text{open interval}', { x: 960, y: 775, size: 42 }).show(
+      s.said('if neither end is'),
+    );
+    s.math('15 \\le L < 30:\\ \\text{neither}', {
       x: 960,
       y: 860,
-      size: 40,
-      color: 'skyDeep',
-    }).show(s.said('Taking away the smaller number'));
+      size: 42,
+      color: 'brassDeep',
+    }).show(s.said('neither open nor closed'));
   },
 
-  // Scene 7: Dividing by a negative
+  // Scene 5: Integers between the ends
   (s) => {
-    const partA = s.group();
-    const a = s.numberLine({ parent: partA, x1: 580, x2: 1340, y: 330, min: -6, max: 6 });
-    const b = s.numberLine({ parent: partA, x1: 580, x2: 1340, y: 650, min: -6, max: 6 });
-    a.group.show(0, 0.4);
-    const truth = s.said('Two is less than five');
-    s.math('2 < 5', { parent: partA, x: 960, y: 200, size: 72 }).show(truth);
-    s.dot(a.xOf(2), 330, { parent: partA, r: 16, color: 'skyDeep' }).pop(truth);
-    s.dot(a.xOf(5), 330, { parent: partA, r: 16, color: 'brassDeep' }).pop(truth + 0.4);
-    const times = s.said('Now multiply both sides');
-    s.text('multiply both sides by −1', {
-      parent: partA,
-      x: 960,
-      y: 470,
-      size: 38,
+    line(s, '-3.5 < x \\le 2', 960, 220, 0, { size: 60 });
+    const nl = s.numberLine({ x1: 560, x2: 1360, y: 480, min: -5, max: 3 });
+    nl.group.show(0);
+    ring(s, nl.xOf(-3.5), 420, false).show(0);
+    span(s, nl.xOf(-3.5), 420, nl.xOf(2), false).show(0);
+    ring(s, nl.xOf(2), 420, true).show(0);
+    s.circle(nl.xOf(-4), 480, 30, { color: 'danger', width: 4 }).show(
+      s.said('Negative four is to the left'),
+    );
+    const dot = (v, t) => s.dot(nl.xOf(v), 480, { color: 'brassDeep', r: 12 }).show(t);
+    dot(-3, s.said('so the smallest integer is negative three'));
+    dot(2, s.said('so the largest integer is two'));
+    const list = s.said('That gives six integers');
+    [-2, -1, 0, 1].forEach((v, i) => dot(v, list + i * 0.2));
+    s.math('-3,\\ -2,\\ -1,\\ 0,\\ 1,\\ 2', { x: 960, y: 650, size: 48 }).show(list);
+    s.text('six integers', { x: 960, y: 730, size: 36, color: 'success' }).show(list + 0.6);
+    const wrong = s.math('\\text{Tarek: } {-4},\\ {-3},\\ \\ldots', {
+      x: 820,
+      y: 850,
+      size: 42,
       color: 'danger',
-    }).show(times);
-    const get = s.said('You get negative two');
-    b.group.show(get, 0.4);
-    s.dot(b.xOf(-2), 650, { parent: partA, r: 16, color: 'skyDeep' }).pop(get + 0.3);
-    s.dot(b.xOf(-5), 650, { parent: partA, r: 16, color: 'brassDeep' }).pop(get + 0.8);
-    const big = s.said('so it is bigger');
-    const swapped = s
-      .math(['-2', '>', '-5'], {
-        parent: partA,
-        x: 960,
-        y: 800,
-        size: 72,
-        colors: [null, 'danger', null],
-      })
-      .show(big);
-    s.text('the order has swapped', {
-      parent: partA,
-      x: 960,
-      y: 560,
-      size: 36,
-      color: 'muted',
-    }).show(s.said('The order has swapped'));
-    const rule = s.said('So when you multiply or divide');
-    const box = s.text('$\\times$ or $\\div$ by a negative: reverse the sign', {
-      parent: partA,
-      x: 960,
-      y: 800,
-      size: 48,
     });
-    swapped.hide(rule, 0.3);
-    box.show(rule + 0.3);
-    partA.hide(s.said('Try eleven minus two x') - 0.4, 0.4);
-    const lines = [
-      ['11 - 2x > 5', null, 'Try eleven minus two x'],
-      ['-2x > -6', 'subtract 11', 'Negative two x is greater'],
-      ['x < 3', 'divide by −2: reverse the sign', 'x is less than three'],
-    ];
-    lines.forEach(([m, why, said], i) => {
-      const y = 320 + i * 170;
-      const at = s.said(said);
-      s.math(m, { x: 900, y, size: 80, anchor: 'right', color: i === 2 ? 'success' : 'ink' }).show(
-        at,
-      );
-      if (why)
-        s.text(why, {
-          x: 980,
-          y,
-          size: 38,
-          color: i === 2 ? 'danger' : 'muted',
-          anchor: 'left',
-        }).show(at);
-    });
+    wrong.show(s.said('Tarek started his list'));
+    s.text('✗ not included', { x: 1180, y: 850, size: 34, color: 'danger' }).show(
+      s.said('grabbing an end'),
+    );
   },
 
-  // Scene 8: Context and recap
+  // Scene 6: Equivalent inequalities
   (s) => {
-    const ctx = s.group();
-    s.text('Nour: 250 pounds', { parent: ctx, x: 960, y: 220, font: 'jost', size: 56 }).show(0);
-    s.text('bag 35 pounds, notebooks 15 pounds each', {
-      parent: ctx,
-      x: 960,
-      y: 320,
-      size: 40,
-      color: 'muted',
-    }).show(s.said('A bag costs'));
-    s.math('35 + 15n \\le 250', { parent: ctx, x: 960, y: 450, size: 72 }).show(
-      s.said('So thirty-five plus'),
+    line(s, 'x > 4', 560, 230, s.said('Start with x greater than four'));
+    s.text('+3 on both sides', { x: 560, y: 300, size: 30, color: 'muted' }).show(
+      s.said('add three to both sides'),
     );
-    s.math('n \\le 14.3...', { parent: ctx, x: 960, y: 580, size: 72 }).show(
-      s.said('That gives n'),
+    line(s, 'x + 3 > 7', 560, 365, s.said('to get x plus three'));
+    s.text('×2 on both sides', { x: 560, y: 435, size: 30, color: 'muted' }).show(
+      s.said('multiply both sides by two'),
     );
-    s.text('14 notebooks', {
-      parent: ctx,
-      x: 960,
-      y: 720,
-      font: 'jost',
-      size: 64,
-      color: 'success',
-    }).show(s.said('She can buy fourteen'));
-    const recap = s.said("Let's recap");
-    ctx.hide(recap - 0.4, 0.4);
+    line(s, '2x > 8', 560, 500, s.said('to get two x'));
+    const same = s.said('All three have exactly the same solutions');
+    const nl = s.numberLine({ x1: 260, x2: 860, y: 700, min: 0, max: 8 });
+    nl.group.show(same, 0.4);
+    ring(s, nl.xOf(4), 640, false).show(same + 0.3);
+    span(s, nl.xOf(4), 640, 920, true).draw(same + 0.5, 0.6);
+    s.text('same solutions', { x: 560, y: 575, size: 34, color: 'success' }).show(same);
+    line(s, '15 \\le L < 30', 1380, 300, s.said('read a rule from right to left'));
+    s.text('turn both signs round', { x: 1380, y: 380, size: 30, color: 'muted' }).show(
+      s.said('if you turn both signs round'),
+    );
+    const rule = s.said('Thirty is greater than L');
+    line(s, '30 > L \\ge 15', 1380, 460, rule);
+    s.text('the same rule', { x: 1380, y: 540, size: 34, color: 'success' }).show(
+      s.said('is still the Nile Cup rule'),
+    );
+  },
+
+  // Scene 7: Joining two inequalities
+  (s) => {
+    const nl = s.numberLine({ x1: 560, x2: 1360, y: 640, min: -5, max: 8 });
+    nl.group.show(0);
+    const one = s.group();
+    s.math('p > -1 \\text{ and } p \\le 6', { parent: one, x: 960, y: 200, size: 52 });
+    one.show(0);
+    const turn = s.math('-1 < p', { x: 960, y: 290, size: 52 });
+    turn.show(s.said('Write the first one as negative one is less than p'));
+    const both = s.said('Negative one is less than p, which');
+    turn.hide(both - 0.3, 0.3);
+    const joined = s.math('-1 < p \\le 6', { x: 960, y: 290, size: 52, color: 'success' });
+    joined.show(both);
+    const arrows = s.group();
+    ring(s, nl.xOf(-1), 460, false, { parent: arrows });
+    span(s, nl.xOf(-1), 460, 1430, true, { parent: arrows });
+    ring(s, nl.xOf(6), 530, true, { parent: arrows });
+    span(s, nl.xOf(6), 530, 490, true, { parent: arrows });
+    arrows.show(s.said('like p greater than negative one'), 0.5);
+    const over = s.said('where the two arrows overlap');
+    const overlap = s.line(nl.xOf(-1), 590, nl.xOf(6), 590, { color: 'success', width: 9 });
+    overlap.draw(over, 0.6);
+    const apart = s.said('But p less than negative three');
+    [one, arrows, overlap, joined].forEach((it) => it.hide(apart - 0.4, 0.3));
+    line(s, 'p < -3 \\text{ and } p > 5', 960, 200, apart);
+    const two = s.group();
+    ring(s, nl.xOf(-3), 500, false, { parent: two });
+    span(s, nl.xOf(-3), 500, 490, true, { parent: two });
+    ring(s, nl.xOf(5), 500, false, { parent: two });
+    span(s, nl.xOf(5), 500, 1430, true, { parent: two });
+    two.show(apart + 0.5, 0.4);
+    s.text('no number fits both', { x: 960, y: 780, size: 38, color: 'danger' }).show(
+      s.said('the two arrows never meet'),
+    );
+  },
+
+  // Scene 8: Recap and your turn
+  (s) => {
     const list = s.group();
-    const rows = [
-      ['Open circle: $<$ and $>$', 'Open circles for less'],
-      ['Closed circle: $\\le$ and $\\ge$', 'Closed circles when equal'],
-      ['Do the same to every part', 'Do the same to every part'],
-      ['$\\times$ or $\\div$ by a negative: reverse the sign', 'And reverse the sign'],
-    ];
-    rows.forEach(([t, said], i) => {
-      const y = 260 + i * 120;
-      const at = s.said(said);
-      s.text(t, { parent: list, x: 560, y, anchor: 'left', size: 44 }).show(at);
-      s.line(560, y + 58, 1360, y + 58, {
-        parent: list,
-        color: 'line',
-        width: 2,
-        layer: 'under',
-      }).draw(at, 0.5);
+    [
+      ['Open circle: < and >. Closed circle: ≤ and ≥', 'To recap'],
+      ['Listing integers: check whether each end is included', 'Before you list integers'],
+    ].forEach(([t, words], i) => {
+      const at = s.said(words);
+      const y = 280 + i * 120;
+      s.dot(474, y, { parent: list, color: 'brass', r: 7 }).show(at, 0.3);
+      s.text(t, { parent: list, x: 500, y, anchor: 'left', size: 38 }).show(at, 0.3);
     });
-    const turn = s.said('Now your turn');
-    list.hide(turn - 0.3, 0.4);
+    const turn = s.said('Now it is your turn');
+    list.hide(turn - 0.4, 0.3);
     const card = s.group();
-    s.box({ parent: card, x: 960, y: 500, w: 1000, h: 220, radius: 20, color: 'brass', stroke: 3 });
-    s.text('Your turn: solve $3 - 2x \\le 11$', {
+    s.box({ parent: card, x: 960, y: 300, w: 1000, h: 180, radius: 28, color: 'line', stroke: 2 });
+    s.math('\\text{Join } x \\ge -1.5 \\text{ and } x < 4.', {
       parent: card,
       x: 960,
-      y: 500,
-      font: 'jost',
-      size: 60,
+      y: 270,
+      size: 44,
     });
-    card.show(turn, 0.3);
-    const pauseAt = s.said('Pause the video');
-    const pause = s.group();
-    s.line(1352, 700, 1352, 740, { parent: pause, color: 'muted', width: 6 });
-    s.line(1372, 700, 1372, 740, { parent: pause, color: 'muted', width: 6 });
-    pause.show(pauseAt, 0.3);
-    s.compassArc(1362, 720, 40, pauseAt, 0.6);
+    s.text('List the integers.', { parent: card, x: 960, y: 335, size: 36 });
+    card.show(turn, 0.4);
+    s.compassArc(960, 460, 30, s.said('Pause the video'), 0.6);
+    line(s, '-1.5 \\le x < 4', 960, 580, s.said('The answer is'));
+    line(s, '-1,\\ 0,\\ 1,\\ 2,\\ 3', 960, 670, s.said('so the integers are'), {
+      color: 'success',
+    });
+    s.text('Tarek: level 30, next cup, 10 seconds', {
+      x: 960,
+      y: 770,
+      size: 34,
+      color: 'muted',
+    }).show(s.said('And Tarek was put'));
   },
 ]);
