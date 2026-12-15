@@ -1,17 +1,20 @@
 // A lesson's lab, full screen: a close control, the lab's title and "x of N done", then the
 // bundled page. Loading, failed and missing states; progress stays in this session only.
+// The X is the way out: the route has no back swipe, and Android back asks first (docs/adr/0082).
 import type { LabProgress } from '@ig-skool/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { PackageX } from 'lucide-react-native';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { strings } from '@/strings';
 import {
   Arc,
+  Button,
   EmptyState,
   ErrorState,
   HeaderButton,
+  Sheet,
   Skeleton,
   SkeletonGroup,
   Text,
@@ -20,6 +23,7 @@ import {
   space,
 } from '@/ui';
 import { LabPage } from '../components/LabPage';
+import { useLabBack } from '../hooks/useLabBack';
 import { useLabProgress, useLabProgressStore } from '../hooks/useLabProgress';
 import { labPage, labTitle } from '../model/page';
 
@@ -37,9 +41,13 @@ export interface LabViewProps {
   onFailed: () => void;
   /** Changes to start the page afresh after a failure. */
   attempt?: number;
+  /** Android back was pressed: ask before leaving. */
+  leaving?: boolean;
+  onStay?: () => void;
 }
 
 const words = strings.labs;
+const noop = () => undefined;
 
 function LabHeader({
   title,
@@ -82,6 +90,7 @@ export function LabView(props: LabViewProps) {
   const { html, status, progress, onClose, onRetry } = props;
   const insets = useSafeAreaInsets();
   const title = (html && labTitle(html)) ?? words.title;
+  const stay = props.onStay ?? noop;
   return (
     <View style={[styles.root, { paddingTop: insets.top }]} testID="lab-screen">
       <LabHeader
@@ -130,6 +139,17 @@ export function LabView(props: LabViewProps) {
           </View>
         ) : null}
       </View>
+      <Sheet
+        visible={props.leaving === true}
+        onClose={stay}
+        title={words.leave.title}
+        description={words.leave.body}
+      >
+        <View style={styles.actions}>
+          <Button label={words.leave.stay} onPress={stay} />
+          <Button label={words.leave.confirm} variant="secondary" onPress={onClose} />
+        </View>
+      </Sheet>
     </View>
   );
 }
@@ -143,6 +163,9 @@ export function LabScreen() {
   const report = useLabProgressStore((state) => state.report);
   const [status, setStatus] = useState<LabStatus>('loading');
   const [attempt, setAttempt] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+  const ask = useCallback(() => setLeaving(true), []);
+  useLabBack(ask);
 
   return (
     <LabView
@@ -150,7 +173,13 @@ export function LabScreen() {
       status={status}
       progress={progress}
       attempt={attempt}
-      onClose={() => (router.canGoBack() ? router.back() : router.replace('/kid'))}
+      leaving={leaving}
+      onStay={() => setLeaving(false)}
+      onClose={() => {
+        setLeaving(false);
+        if (router.canGoBack()) router.back();
+        else router.replace('/kid');
+      }}
       onRetry={() => {
         setStatus('loading');
         setAttempt((n) => n + 1);
@@ -174,6 +203,7 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.line,
   },
   titles: { flex: 1 },
+  actions: { gap: space(3) },
   body: { flex: 1 },
   state: { flex: 1, justifyContent: 'center', paddingHorizontal: layout.screenPadding },
   loading: {

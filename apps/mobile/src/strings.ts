@@ -491,6 +491,13 @@ export const strings = {
     notStarted: 'Not started',
     sessionNote: 'Your lab progress is kept until you close the app.',
     close: 'Close the lab',
+    // Android back asks first; the X closes at once (docs/adr/0082).
+    leave: {
+      title: 'Leave the lab?',
+      body: 'What you changed on this page is not kept, but your lab progress is.',
+      confirm: 'Leave the lab',
+      stay: 'Keep working',
+    },
     loading: 'Loading the lab',
     failed: 'The lab stopped. Try again to start it fresh.',
     missing: {

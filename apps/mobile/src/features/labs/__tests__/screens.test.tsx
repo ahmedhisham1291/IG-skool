@@ -57,6 +57,30 @@ describe('LabPage', () => {
     expect(allow({ url: 'about:blank#top' })).toBe(true);
   });
 
+  it('does not zoom, stretch or bounce on either platform', async () => {
+    await render(
+      <LabPage
+        html={html}
+        title="Lab"
+        onProgress={jest.fn()}
+        onLoaded={jest.fn()}
+        onFailed={jest.fn()}
+      />,
+    );
+    const web = screen.getByTestId('webview');
+    expect(web.props.source.html).toContain('user-scalable=no');
+    expect(web.props.source.html).toContain('touch-action:pan-x pan-y!important');
+    // Android: no pinch zoom and no zoom buttons; no overscroll glow or stretch.
+    expect(web.props.setBuiltInZoomControls).toBe(false);
+    expect(web.props.setDisplayZoomControls).toBe(false);
+    expect(web.props.overScrollMode).toBe('never');
+    // iOS: no rubber band, and no back and forward swipe inside the page.
+    expect(web.props.bounces).toBe(false);
+    expect(web.props.allowsBackForwardNavigationGestures).toBe(false);
+    // The device text size is left as it is.
+    expect(web.props.textZoom).toBeUndefined();
+  });
+
   it('reads only lab-progress messages', async () => {
     const onProgress = jest.fn();
     await render(
@@ -106,6 +130,18 @@ describe('LabView', () => {
     await render(<LabView {...p} />);
     expect(screen.getByText(words.notStarted)).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: words.close }));
+    expect(p.onClose).toHaveBeenCalled();
+  });
+
+  it('asks before leaving when Android back was pressed', async () => {
+    const onStay = jest.fn();
+    const p = props({ leaving: true, onStay });
+    await render(<LabView {...p} />);
+    expect(screen.getByText(words.leave.title)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: words.leave.stay }));
+    expect(onStay).toHaveBeenCalled();
+    expect(p.onClose).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByRole('button', { name: words.leave.confirm }));
     expect(p.onClose).toHaveBeenCalled();
   });
 
