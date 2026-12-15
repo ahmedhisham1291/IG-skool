@@ -43,7 +43,8 @@
       "stem_md": "Write the compass direction south-west as a three-figure bearing, in degrees.",
       "answer_key": {
         "value": 225,
-        "units": ["°", "degrees", "deg", "degree"]
+        "units": ["°", "degrees", "deg", "degree"],
+        "kind": "bearing"
       },
       "solution_md": "South is $180^\\circ$ and west is $270^\\circ$. South-west is halfway between them: $180^\\circ + 45^\\circ = 225^\\circ$. $135^\\circ$ is south-east, which is halfway between east and south.",
       "marks": 1,
@@ -250,7 +251,8 @@
       "stem_md": "Write the compass direction south-east as a three-figure bearing, in degrees.",
       "answer_key": {
         "value": 135,
-        "units": ["°", "degrees", "deg", "degree"]
+        "units": ["°", "degrees", "deg", "degree"],
+        "kind": "bearing"
       },
       "solution_md": "East is $090^\\circ$ and south is $180^\\circ$. South-east is halfway between them: $90^\\circ + 45^\\circ = 135^\\circ$. $225^\\circ$ is south-west, and $045^\\circ$ is north-east.",
       "marks": 1,
@@ -584,10 +586,11 @@
     {
       "ref": "s01-north-east",
       "type": "numeric",
-      "stem_md": "Write the compass direction north-east as a bearing, in degrees.",
+      "stem_md": "Write the compass direction north-east as a three-figure bearing, in degrees.",
       "answer_key": {
         "value": 45,
-        "units": ["°", "degrees", "deg", "degree"]
+        "units": ["°", "degrees", "deg", "degree"],
+        "kind": "bearing"
       },
       "solution_md": "North-east is halfway between north, $000^\\circ$, and east, $090^\\circ$: $45^\\circ$, written with three figures as $045^\\circ$. $315^\\circ$ is north-west.",
       "marks": 1,
