@@ -30,8 +30,9 @@ function token(expiresAt: number): string {
 
 const user = { id: STAFF, aud: 'authenticated', role: 'authenticated', email: 'a@example.com' };
 
-function sessionCookie(): string {
-  const expiresAt = Math.floor(Date.now() / 1000) - 600;
+/** The kept session; its access token expired 10 minutes ago unless `expiresInS` says otherwise. */
+function sessionCookie(expiresInS = -600): string {
+  const expiresAt = Math.floor(Date.now() / 1000) + expiresInS;
   const session = {
     access_token: token(expiresAt),
     token_type: 'bearer',
@@ -84,11 +85,15 @@ const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
 const calls = (part: string) =>
   fetchMock.mock.calls.filter(([input]) => String(input).includes(part)).length;
 
-function request(path: string): NextRequest {
+function request(path: string, expiresInS?: number, headers: Record<string, string> = {}) {
   return new NextRequest(new URL(path, 'https://panel.test'), {
-    headers: { cookie: sessionCookie() },
+    headers: { ...headers, cookie: sessionCookie(expiresInS) },
   });
 }
+
+const FORWARDED = 'x-middleware-request-x-igs-refresh-refused';
+const metaRefresh = async (response: Response) =>
+  /http-equiv="refresh" content="(\d+)"/.exec(await response.text())?.[1];
 
 /** Whether the response removes the session cookie in the browser. */
 function removesSession(response: Response): boolean {
@@ -105,20 +110,50 @@ beforeEach(() => {
 afterEach(() => {
   globalThis.fetch = realFetch;
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 describe('a token refresh refused for load on the panel', () => {
   it.each([
-    ['with Retry-After', { 'retry-after': '120' }],
-    ['without Retry-After', {}],
-  ])('keeps the session cookies on a 429 %s and answers busy once', async (_name, headers) => {
-    refreshAnswer = () => json(429, { message: 'too many requests' }, headers);
-    const response = await guardRequest(request('/admin/content'), {});
-    expect(calls('grant_type=refresh_token')).toBe(1);
+    ['with Retry-After', { 'retry-after': '120' }, 0, '150'],
+    ['with Retry-After', { 'retry-after': '120' }, 0.9999, '210'],
+    ['with a long Retry-After', { 'retry-after': '3600' }, 0, '330'],
+    ['without Retry-After', {}, 0, '30'],
+    ['without Retry-After', {}, 0.9999, '90'],
+  ])(
+    'keeps the session cookies on a 429 %s and answers busy once (random %s)',
+    async (_name, headers, random, delay) => {
+      vi.spyOn(Math, 'random').mockReturnValue(random);
+      refreshAnswer = () => json(429, { message: 'too many requests' }, headers);
+      const response = await guardRequest(request('/admin/content'), {});
+      expect(calls('grant_type=refresh_token')).toBe(1);
+      expect(removesSession(response)).toBe(false);
+      expect(response.headers.get('location')).toBeNull();
+      expect(response.status).toBe(503);
+      expect(response.headers.get('retry-after')).toBe(delay);
+      expect(await metaRefresh(response)).toBe(delay);
+      expect(calls('/rest/v1/')).toBe(0);
+    },
+  );
+
+  it('tells the page a refresh was refused while the access token still works', async () => {
+    refreshAnswer = () => json(429, { message: 'too many requests' });
+    const response = await guardRequest(request('/admin/content', 30), {});
+    expect(response.status).toBe(200);
     expect(removesSession(response)).toBe(false);
-    expect(response.headers.get('location')).toBeNull();
-    expect(response.status).toBe(503);
-    expect(calls('/rest/v1/')).toBe(0);
+    expect(response.headers.get(FORWARDED)).toBe('1');
+  });
+
+  it('never passes on the header when a browser sends it', async () => {
+    const response = await guardRequest(
+      request('/admin/content', undefined, { 'x-igs-refresh-refused': '1' }),
+      {},
+    );
+    expect(response.status).toBe(200);
+    expect(response.headers.get(FORWARDED)).toBeNull();
+    expect(response.headers.get('x-middleware-override-headers')).not.toContain(
+      'x-igs-refresh-refused',
+    );
   });
 
   it('answers a 5xx the same way, without retrying inside the request', async () => {

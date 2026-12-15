@@ -4,12 +4,14 @@
 // The panel's server renews every staff session from one address, and Auth limits refreshes per
 // address. auth-js 2.120 removes the session when the refresh grant answers 429 once the access
 // token has expired, and @supabase/ssr then clears the session cookies; it retries a 5xx or a
-// request that got no answer with sleeps for up to about 25 seconds inside the request. Here the
-// refresh grant is sent once per client: a 429, a 5xx or no answer becomes one refusal that auth-js
-// does not retry, and the removal of the session that auth-js makes for it never reaches the
-// cookies. For this request the client has no user (no data is read with a stale token); the
-// guard shows "busy" and the next request tries again with the same cookies. A refresh token Auth
-// refuses as invalid (400) passes through and ends the session as before.
+// request that got no answer with sleeps for up to about 25 seconds inside the request. Here a
+// client sends the refresh grant at most once: a 429, a 5xx or no answer becomes one refusal that
+// auth-js does not retry, and the removal of the session that auth-js makes right after it never
+// reaches the cookies. For that request the client has no user (no data is read with a stale
+// token); the guard shows "busy" and a later request tries again with the same cookies. When the
+// proxy met a refusal but the access token still works, it tells the page's clients with a request
+// header, and they send no refresh of their own. A refresh token Auth refuses as invalid (400)
+// passes through and ends the session as before.
 
 import { createServerClient, type CookieMethodsServer } from '@supabase/ssr';
 import type { Database } from '@ig-skool/shared';
@@ -21,16 +23,34 @@ export type PanelSupabase = ReturnType<typeof createServerClient<Database>>;
 type SignOut = PanelSupabase['auth']['signOut'];
 type Cookies = Required<Pick<CookieMethodsServer, 'getAll' | 'setAll'>>;
 
+/**
+ * The request header by which the proxy tells the page's clients that this request met a refused
+ * refresh. The proxy removes it from every incoming request, so a browser cannot set it.
+ */
+export const REFRESH_REFUSED_HEADER = 'x-igs-refresh-refused';
+
+export interface Refusal {
+  /** Auth's Retry-After in seconds, when it gave one. */
+  retryAfterS: number | null;
+}
+
 interface Watch {
-  refused: boolean;
+  refusal: Refusal | null;
+  /** auth-js may remove the session next, because of the refusal; set until another request. */
+  removalFollows: boolean;
   signingOut: boolean;
 }
 
 const watches = new WeakMap<object, Watch>();
 
-/** Whether this client met a refresh that Auth refused for load or did not answer. */
-export function refreshRefused(client: object): boolean {
-  return watches.get(client)?.refused === true;
+/** The refusal this client met (Auth refused the refresh for load or did not answer), or null. */
+export function refreshRefusal(client: object): Refusal | null {
+  return watches.get(client)?.refusal ?? null;
+}
+
+function retryAfterS(header: string | null): number | null {
+  const value = header?.trim() ?? '';
+  return /^\d+$/.test(value) ? Number(value) : null;
 }
 
 function urlOf(input: RequestInfo | URL): string {
@@ -56,42 +76,63 @@ function refusal(): Response {
 }
 
 function watchedFetch(watch: Watch): typeof fetch {
-  const refuse = (reason: string): Response => {
-    watch.refused = true;
+  const refuse = (reason: string, retryAfter: number | null): Response => {
+    watch.refusal = { retryAfterS: retryAfter };
+    watch.removalFollows = true;
     logger.error('Auth refused a token refresh', { reason });
     return refusal();
   };
   return async (input, init) => {
-    if (!isRefreshGrant(input, init)) return fetch(input, init);
+    if (!isRefreshGrant(input, init)) {
+      // A removal after any other request is not the one that follows a refusal.
+      watch.removalFollows = false;
+      return fetch(input, init);
+    }
+    if (watch.refusal) {
+      // Refused earlier in this request (or the proxy said so): no second refresh, no new log.
+      watch.removalFollows = true;
+      return refusal();
+    }
     let response: Response;
     try {
       response = await fetch(input, init);
     } catch {
-      return refuse('no_answer');
+      return refuse('no_answer', null);
     }
     if (response.status === 429 || response.status >= 500) {
       await response.body?.cancel();
-      return refuse(`status_${response.status}`);
+      return refuse(`status_${response.status}`, retryAfterS(response.headers.get('retry-after')));
     }
-    if (response.ok) watch.refused = false;
     return response;
   };
 }
 
 /**
  * A client whose session cookies survive a refused refresh. An explicit sign-out (local or
- * everywhere) still removes them, as it does today.
+ * everywhere) still removes them, as it does today. `refused` starts the client as one that met a
+ * refusal already: it sends no refresh at all.
  */
-export function createPanelClient(url: string, anonKey: string, cookies: Cookies): PanelSupabase {
-  const watch: Watch = { refused: false, signingOut: false };
+export function createPanelClient(
+  url: string,
+  anonKey: string,
+  cookies: Cookies,
+  refused = false,
+): PanelSupabase {
+  const watch: Watch = {
+    refusal: refused ? { retryAfterS: null } : null,
+    removalFollows: false,
+    signingOut: false,
+  };
   const client = createServerClient<Database>(url, anonKey, {
     cookieOptions: authCookieOptions,
     global: { fetch: watchedFetch(watch) },
     cookies: {
       getAll: cookies.getAll,
       setAll(list, headers) {
-        const keep = watch.refused && !watch.signingOut;
-        // A removal is written with an empty value; it follows a refusal only from auth-js.
+        // A removal is written with an empty value. Only the one auth-js makes right after a
+        // refusal is dropped; an explicit sign-out and any later removal go through.
+        const keep = watch.removalFollows && !watch.signingOut;
+        watch.removalFollows = false;
         return cookies.setAll(keep ? list.filter((cookie) => cookie.value !== '') : list, headers);
       },
     },

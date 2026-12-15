@@ -14,10 +14,11 @@ What auth-js does for the other faults: a 5xx answer or a request that gets no a
 
 `src/lib/supabase/client.ts` (`createPanelClient`) is the one client factory of the panel's server; the proxy client and `createSupabaseServerClient` (server components, server actions, route handlers) both use it.
 
-- The refresh grant (`POST /auth/v1/token?grant_type=refresh_token`) goes out once. A 429, a 5xx or no answer becomes one refusal: auth-js gets a 429 of ours, which it does not retry or wait on. The client notes the refusal (`refreshRefused(client)`), and the log line carries the event and `status_429`, `status_503` or `no_answer`.
-- After a refusal, the cookie removal that auth-js makes for it is not written. For that request the client has no user, so nothing is read with a stale token.
+- Each client sends the refresh grant (`POST /auth/v1/token?grant_type=refresh_token`) at most once. A 429, a 5xx or no answer becomes one refusal: auth-js gets a 429 of ours, which it does not retry or wait on. The client notes the refusal and Auth's Retry-After in seconds (`refreshRefusal(client)`), and the log line carries the event and `status_429`, `status_503` or `no_answer`. Every other call to Auth (password sign-in, the emailed code, the user lookup) keeps its real answer.
+- Only the cookie removal that auth-js makes right after the refusal is dropped; any request in between ends that window. For that request the client has no user, so nothing is read with a stale token.
 - An explicit sign-out (`local` or `global`) still removes the cookies; `others` does not touch this browser's.
-- The route guard answers a request that meets a refusal with a short 503 page ("Busy right now", `strings.pages.busy`) with Retry-After 10, which reloads itself after 10 seconds and has a "Try again" link. It never redirects, so there is no loop with the sign-in page. The cookies are unchanged, and the next request refreshes with them.
+- In the 90 seconds before the access token expires, auth-js keeps the session after a refusal and the page renders. The proxy then sets the request header `x-igs-refresh-refused: 1` for the page, and the page's clients send no refresh of their own. The proxy removes that header from every incoming request, so a browser cannot set it.
+- The route guard answers a request that has no user because of a refusal with a short 503 page ("Busy right now", `strings.pages.busy`) that has no script and a "Try again" link. It reloads itself after a delay, and `Retry-After` carries the same delay: Auth's Retry-After, cut to 5 minutes, plus a random 30 to 90 seconds (`busyDelayS`). It never redirects, so there is no loop with the sign-in page. The cookies are unchanged, and a later request refreshes with them.
 - `getCurrentStaff` throws `AppError('internal')` in the same state, so a page shows its error state and an action its error, never the sign-in page.
 
 A refresh token that Auth refuses as invalid (400: revoked, reused, expired) passes through and ends the session as before. The idle rule (docs/adr/0049) and the second step (`panel_access()`, `strong_session()`) are unchanged: they need a user token, and a refused request does not get that far.
@@ -26,8 +27,13 @@ A refresh token that Auth refuses as invalid (400: revoked, reused, expired) pas
 
 - Answering a 429 like a 5xx: the session would be kept, but the request would sleep for up to 25 seconds and repeat the refusal seven times.
 - Waiting for Retry-After inside the request: the page would hang for minutes.
-- Remembering pauses between requests, as the phone does: the panel may run on several instances, and a busy page that reloads after 10 seconds already spaces the refreshes of each open tab.
+- A fixed, short reload: each reload is a new refresh, so a few waiting tabs would use the whole per-address budget (150 in 5 minutes until the raised limit is set, O-9) and nobody would get through. The random 30 to 90 seconds on top of Retry-After keeps each waiting tab to one or two refreshes a minute, and the tabs do not come back together.
+- Remembering pauses between requests, as the phone does: the panel may run on several instances. The delay lives in the busy page instead.
 
 ## Consequences
 
-During an overload, a staff member sees the busy page for about 10 seconds at a time instead of being signed out. The busy page is plain HTML from the proxy, not a screen of the gallery. A refresh that hangs without an answer still holds the request until the platform's own time-out.
+During an overload, a staff member sees the busy page for 30 seconds to a few minutes instead of being signed out. Background tabs reload as well, but only at that pace. Some things are left as they are:
+
+- Signing out is not possible while the busy page shows, because the sign-out request gets the busy page too. The cookies stay until a refresh succeeds or the idle limit ends the session.
+- The busy page is plain HTML from the proxy, not a screen of the gallery.
+- A refresh that hangs without an answer still holds the request until the platform's own time-out.

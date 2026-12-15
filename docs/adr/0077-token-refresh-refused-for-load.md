@@ -32,4 +32,4 @@ A dead session still ends as today: a refresh token Auth refuses, a kid session 
 
 ## Consequences
 
-The first start after a refusal waits about 25 seconds (auth-js's retries) before the retry state shows, as an offline start does. A request that should go out as nobody while someone is signed in is refused on the phone: a new feature that needs that must sign out first. The web panel refreshes staff sessions from its own server with `@supabase/ssr` and still loses a session on a 429; the raised limit covers it.
+The first start after a refusal waits about 25 seconds (auth-js's retries) before the retry state shows, as an offline start does. A request that should go out as nobody while someone is signed in is refused on the phone: a new feature that needs that must sign out first. The web panel refreshes staff sessions from its own server with `@supabase/ssr`; how it keeps a session on a 429 is in docs/adr/0086.

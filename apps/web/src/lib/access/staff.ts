@@ -5,7 +5,7 @@ import 'server-only';
 import { AppError } from '@ig-skool/shared';
 import { cache } from 'react';
 
-import { refreshRefused } from '@/lib/supabase/client';
+import { refreshRefusal } from '@/lib/supabase/client';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { isStaffRole, type StaffRole } from './routes';
 
@@ -25,7 +25,7 @@ export const getCurrentStaff = cache(async (): Promise<Staff | null> => {
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
-  if (!claims?.sub && refreshRefused(supabase)) {
+  if (!claims?.sub && refreshRefusal(supabase)) {
     throw new AppError('internal', 'The session could not be renewed');
   }
   if (!claims?.sub) return null;

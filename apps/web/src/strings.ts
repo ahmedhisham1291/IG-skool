@@ -1465,7 +1465,7 @@ export const strings = {
     },
     busy: {
       title: 'Busy right now',
-      body: 'We are busy right now. You are still signed in: this page tries again in a moment.',
+      body: 'We are busy right now. You are still signed in: this page tries again by itself shortly.',
       retry: 'Try again',
     },
   },

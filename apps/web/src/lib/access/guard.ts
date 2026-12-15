@@ -6,9 +6,9 @@ import { isRole } from '@ig-skool/shared';
 import { NextResponse, type NextRequest } from 'next/server';
 
 import { logger } from '@/lib/logger';
-import { refreshRefused } from '@/lib/supabase/client';
+import { REFRESH_REFUSED_HEADER, refreshRefusal } from '@/lib/supabase/client';
 import { createSupabaseProxyClient, type ProxySupabase } from '@/lib/supabase/proxy';
-import { busyResponse } from './busy';
+import { busyDelayS, busyResponse } from './busy';
 import { decideAccess, type SessionState } from './decide';
 
 function isPrefetch(request: NextRequest): boolean {
@@ -59,9 +59,10 @@ export async function guardRequest(
   const client = createSupabaseProxyClient(request);
   const session = client ? await readSession(client.supabase, request) : null;
   // Auth refused to renew the session for load (docs/adr/0086): the person stays signed in with
-  // the same cookies, nothing is read for them, and the next request tries again.
-  if (!session && client && refreshRefused(client.supabase)) {
-    return client.applyTo(busyResponse(forwardHeaders['x-nonce']));
+  // the same cookies, nothing is read for them, and a later request tries again.
+  const refusal = client ? refreshRefusal(client.supabase) : null;
+  if (!session && client && refusal) {
+    return client.applyTo(busyResponse(forwardHeaders['x-nonce'], busyDelayS(refusal.retryAfterS)));
   }
   const { pathname, search } = request.nextUrl;
   const decision = decideAccess(pathname, search, session);
@@ -76,6 +77,9 @@ export async function guardRequest(
   } else {
     const headers = new Headers(request.headers);
     for (const [key, value] of Object.entries(forwardHeaders)) headers.set(key, value);
+    // Only the proxy says whether this request met a refused refresh; never the browser.
+    headers.delete(REFRESH_REFUSED_HEADER);
+    if (refusal) headers.set(REFRESH_REFUSED_HEADER, '1');
     response = NextResponse.next({ request: { headers } });
   }
   if (client) client.applyTo(response);
