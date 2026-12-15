@@ -521,24 +521,26 @@
     },
     {
       "ref": "e12-coordinate-bisector",
-      "type": "exact",
-      "stem_md": "$A$ is $(2, 1)$ and $B$ is $(8, 1)$. Write the equation of the perpendicular bisector of $AB$.",
+      "type": "numeric",
+      "stem_md": "$AOD$ is a straight line and $B$ is a point above it. $OC$ is the bisector of angle $AOB$, and angle $AOC = 38^\\circ$. What is angle $BOD$, in degrees?",
       "answer_key": {
-        "accepted": ["x=5"]
+        "value": 104,
+        "units": ["°", "degrees", "deg", "degree"]
       },
-      "solution_md": "$AB$ is horizontal, so its perpendicular bisector is vertical. It passes through the midpoint $\\left(\\frac{2 + 8}{2}, 1\\right) = (5, 1)$. A vertical line through $x = 5$ has equation $x = 5$. $y = 1$ is the line $AB$ itself.",
+      "solution_md": "$OC$ cuts angle $AOB$ into two equal angles, so angle $AOB = 2 \\times 38 = 76^\\circ$. Angles on a straight line add up to $180^\\circ$, so angle $BOD = 180 - 76 = 104^\\circ$. The answer $142^\\circ$ uses $38^\\circ$ as the whole of angle $AOB$, and $76^\\circ$ stops before the last step.",
       "marks": 2,
       "calculator": false,
-      "tags": ["constructions", "perpendicular bisector", "level-2", "reasoning"]
+      "tags": ["constructions", "angle bisector", "level-2", "multi-step"]
     },
     {
       "ref": "e13-foot-coordinate",
       "type": "numeric",
-      "stem_md": "$P$ is above the $x$-axis. An arc centred at $P$ cuts the $x$-axis at $(-1, 0)$ and $(9, 0)$. The perpendicular from $P$ meets the $x$-axis at $F$. What is the $x$-coordinate of $F$?",
+      "stem_md": "You construct the perpendicular from $P$ to a line. The arc centred at $P$ has radius $6$ cm and cuts the line at $A$ and $B$. The perpendicular meets the line at $F$, and $AF = 3.5$ cm. What is the perimeter of triangle $PAB$, in cm?",
       "answer_key": {
-        "value": 4
+        "value": 19,
+        "units": ["cm", "centimetres", "centimeters"]
       },
-      "solution_md": "$PA = PB$, so $F$ is the midpoint of $AB$. The midpoint of $-1$ and $9$ is $(-1 + 9) \\div 2 = 4$. $5$ is half the distance $AB$, not the coordinate.",
+      "solution_md": "$PA$ and $PB$ are radii of the same arc, so $PA = PB = 6$ cm. $F$ is the midpoint of $AB$, so $AB = 2 \\times 3.5 = 7$ cm. Perimeter $= 6 + 6 + 7 = 19$ cm. The answer $15.5$ cm uses $AF$ for the whole of $AB$.",
       "marks": 2,
       "calculator": false,
       "tags": ["constructions", "perpendicular from a point", "level-2", "multi-step"]
@@ -635,16 +637,17 @@
     {
       "ref": "e19-find-b",
       "type": "numeric",
-      "stem_md": "$P$ is the point $(4, 7)$. An arc centred at $P$ cuts the $x$-axis at $A(-2, 0)$ and at $B$. What is the $x$-coordinate of $B$?",
+      "stem_md": "Karim wants to construct the perpendicular bisector of a segment $AB$. His compasses are set to $4$ cm, and he must not change the width. $AB$ is a whole number of centimetres. What is the longest that $AB$ can be, so that the arcs from $A$ and $B$ cross at two points?",
       "answer_key": {
-        "value": 10
+        "value": 7,
+        "units": ["cm", "centimetres", "centimeters"]
       },
-      "solution_md": "The perpendicular from $P$ to the $x$-axis is vertical, so it meets the axis at $F(4, 0)$. $PA = PB$, so $F$ is the midpoint of $AB$. $A$ is $6$ to the left of $4$, so $B$ is $6$ to the right: $4 + 6 = 10$. $2$ reflects $A$ in the $y$-axis instead of in the line $x = 4$.",
+      "solution_md": "The compass width must be **more than** half of $AB$. So half of $AB$ is less than $4$ cm, and $AB$ is less than $8$ cm. The longest whole number below $8$ is $7$, so $AB = 7$ cm. At $AB = 8$ cm the width is exactly half, and the arcs only touch at the midpoint, so there is no line to draw.",
       "marks": 2,
       "calculator": false,
       "tags": [
         "constructions",
-        "perpendicular from a point",
+        "perpendicular bisector",
         "level-3",
         "problem solving",
         "multi-step"
@@ -653,7 +656,7 @@
     {
       "ref": "s01-bisect-47",
       "type": "numeric",
-      "stem_md": "Angle $LMN = 47^\\circ$. You construct its bisector. What size is each new angle, in degrees?",
+      "stem_md": "Angle $LMN = 47^\\circ$. You construct its bisector. What size is each new angle, in degrees? Give your answer as a decimal.",
       "answer_key": {
         "value": 23.5,
         "units": ["°", "degrees", "deg", "degree"]
@@ -695,15 +698,16 @@
     },
     {
       "ref": "s03-vertical-segment",
-      "type": "exact",
-      "stem_md": "$A$ is $(1, 2)$ and $B$ is $(1, 10)$. Write the equation of the perpendicular bisector of $AB$.",
+      "type": "numeric",
+      "stem_md": "$OC$ is the bisector of angle $AOB$. Then $OD$ is the bisector of angle $AOC$. Angle $AOD = 17^\\circ$. What is angle $AOB$, in degrees?",
       "answer_key": {
-        "accepted": ["y=6"]
+        "value": 68,
+        "units": ["°", "degrees", "deg", "degree"]
       },
-      "solution_md": "$AB$ is vertical, so its perpendicular bisector is horizontal, through the midpoint $(1, 6)$. Its equation is $y = 6$. $x = 1$ is the line $AB$ itself.",
+      "solution_md": "$OD$ cuts angle $AOC$ in half, so angle $AOC = 2 \\times 17 = 34^\\circ$. $OC$ cuts angle $AOB$ in half, so angle $AOB = 2 \\times 34 = 68^\\circ$. The answer $34^\\circ$ doubles only once.",
       "marks": 2,
       "calculator": false,
-      "tags": ["constructions", "perpendicular bisector", "level-2", "reasoning"]
+      "tags": ["constructions", "angle bisector", "level-2", "multi-step"]
     },
     {
       "ref": "s04-isosceles-arcs",
