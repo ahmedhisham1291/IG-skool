@@ -37,6 +37,16 @@ export function featureSwitchesQuery(userId: string, enabled: boolean) {
   } as const;
 }
 
+/**
+ * Whether a feature switch is on by a successful read: false until the switches have been read
+ * and while the read fails. For a feature that must not start on the default (push tokens).
+ */
+export function useFeatureConfirmed(name: FeatureName): boolean {
+  const userId = useCurrentUserId() ?? '';
+  const switches = useQuery(featureSwitchesQuery(userId, userId !== ''));
+  return switches.data !== undefined && isFeatureOn(switches.data, name);
+}
+
 /** Whether a feature switch is on; the default until read. */
 export function useFeature(name: FeatureName): boolean {
   const userId = useCurrentUserId() ?? '';
