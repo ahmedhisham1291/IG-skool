@@ -10,9 +10,63 @@ test('a self-contained page passes', () => {
   assert.deepEqual(labProblems(ok), []);
   // An SVG namespace is a name, not a request.
   assert.deepEqual(
-    labProblems(`<script>document.createElementNS('http://www.w3.org/2000/svg','g')</script>`),
+    labProblems(
+      `<!doctype html><html><head><script>document.createElementNS('http://www.w3.org/2000/svg','g')</script></head></html>`,
+    ),
     [],
   );
+  // White space, a BOM, attributes and any case around the opening are fine.
+  assert.deepEqual(
+    labProblems(
+      '\uFEFF<!DOCTYPE html>\n<html lang="en">\n  <HEAD>\n<title>t</title></head></html>',
+    ),
+    [],
+  );
+  // Reading the location, comparing it, or a word in the text is not a navigation.
+  const reads = [
+    '<script>const here = location.hash; if (location.hash === "#a") show();</script>',
+    '<script>const onLocation = (location) => location.x;</script>',
+    '<p>Mark the location of the point. Fetch (bring) a ruler and open (unfold) the map.</p>',
+  ];
+  for (const body of reads) {
+    assert.deepEqual(labProblems(ok.replace('<style>', `${body}<style>`)), [], body);
+  }
+});
+
+test('a lab opens with its head, before any code of its own', () => {
+  const bad = [
+    '<html><head></head></html>',
+    '<!doctype html><head></head>',
+    '<!doctype html><!-- <head> --><html><head></head></html>',
+    '<!doctype html><script>1</script><html><head></head></html>',
+    '<!doctype html><html><p>x</p><head></head></html>',
+    '<p>x</p>',
+  ];
+  for (const html of bad) {
+    assert.match(labProblems(html).join(), /does not open with <!doctype html>/, html);
+  }
+});
+
+test('navigation and network APIs are refused, each with its own message', () => {
+  const bad = [
+    ['location = "https://example.com"', /assignment to location/],
+    ["window.location.href='data:text/html,x'", /assignment to location/],
+    ['location.assign(u)', /location\.assign/],
+    ['document.location.replace(u)', /location\.replace/],
+    ['window.open(u)', /window\.open/],
+    ['document.write("<p>x</p>")', /document\.write/],
+    ['document.writeln(page)', /document\.write/],
+    ['new XMLHttpRequest()', /network or worker API/],
+    ['new WebSocket(u)', /network or worker API/],
+    ['new EventSource(u)', /network or worker API/],
+    ['navigator.sendBeacon(u, d)', /network or worker API/],
+    ['fetch(base + path)', /network or worker API/],
+    ['new Worker(u)', /network or worker API/],
+  ];
+  for (const [code, why] of bad) {
+    const problems = labProblems(ok.replace('<script>1</script>', `<script>${code}</script>`));
+    assert.match(problems.join(), why, code);
+  }
 });
 
 test('network links, outside scripts, eval and size are refused', () => {

@@ -52,9 +52,27 @@ describe('LabPage', () => {
     const allow = web.props.onShouldStartLoadWithRequest;
     expect(allow({ url: 'about:blank' })).toBe(true);
     expect(allow({ url: 'https://example.com' })).toBe(false);
+    // Before the load has ended, a script cannot send the WebView to a page without the policy.
+    expect(allow({ url: 'data:text/html,<script>1</script>' })).toBe(false);
     await act(() => web.props.onLoadEnd());
     expect(allow({ url: 'about:blank' })).toBe(false);
     expect(allow({ url: 'about:blank#top' })).toBe(true);
+  });
+
+  it('refuses a data page once the load has started, where the first load is not asked', async () => {
+    await render(
+      <LabPage
+        html={html}
+        title="Lab"
+        onProgress={jest.fn()}
+        onLoaded={jest.fn()}
+        onFailed={jest.fn()}
+      />,
+    );
+    const web = screen.getByTestId('webview');
+    await act(() => web.props.onLoadStart());
+    expect(web.props.onShouldStartLoadWithRequest({ url: 'data:text/html,x' })).toBe(false);
+    expect(web.props.onShouldStartLoadWithRequest({ url: 'about:blank#top' })).toBe(true);
   });
 
   it('does not zoom, stretch or bounce on either platform', async () => {

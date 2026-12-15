@@ -27,13 +27,42 @@ const RULES = [
   { re: /\bfetch\s*\(\s*["'`]?\s*(?:https?:)?\/\//i, why: 'a fetch( to the network' },
   { re: /\bimport\s*(?:\(\s*)?["'`]\s*(?:https?:)?\/\//i, why: 'an import from the network' },
   { re: /@import\s+(?:url\()?\s*["']?\s*(?:https?:)?\/\//i, why: 'a CSS @import from the network' },
+  // A lab never leaves its page: the app refuses every navigation but a jump inside it.
+  {
+    re: /\blocation\s*(?:\.\s*(?:href|protocol|host|hostname|port|pathname|search)\s*)?=(?![=>])/,
+    why: 'an assignment to location (a lab stays on its page; name a variable something else)',
+  },
+  {
+    re: /\blocation\s*\.\s*(?:assign|replace)\s*\(/,
+    why: 'location.assign( or location.replace( (a lab stays on its page)',
+  },
+  { re: /\bwindow\s*\.\s*open\s*\(/, why: 'window.open( (a lab opens no windows)' },
+  {
+    re: /\bdocument\s*\.\s*write(?:ln)?\s*\(/,
+    why: 'document.write( (build the page with DOM methods such as createElement)',
+  },
+  {
+    re: /\b(?:XMLHttpRequest|WebSocket|EventSource|sendBeacon|RTCPeerConnection|importScripts|SharedWorker)\b|\bnew\s+Worker\s*\(|\bfetch\s*\(/,
+    why: 'a network or worker API (fetch, XMLHttpRequest, WebSocket, EventSource, sendBeacon, RTCPeerConnection, workers): a lab works offline',
+  },
 ];
+
+/**
+ * The page must open with its doctype, `<html ...>` and `<head ...>`, with nothing but white
+ * space between them: no comment, script or text before the head.
+ */
+const OPENING = /^\uFEFF?\s*<!doctype html\s*>\s*<html(?:\s[^<>]*)?>\s*<head(?:\s[^<>]*)?>/i;
 
 /** The problems of one lab file, empty when it is fine. */
 export function labProblems(html) {
   const problems = [];
   const bytes = Buffer.byteLength(html, 'utf8');
   if (bytes > LAB_MAX_BYTES) problems.push(`is ${bytes} bytes, over ${LAB_MAX_BYTES}`);
+  if (!OPENING.test(html)) {
+    problems.push(
+      'does not open with <!doctype html>, <html ...> and <head>, with nothing but white space between them',
+    );
+  }
   for (const rule of RULES) if (rule.re.test(html)) problems.push(`has ${rule.why}`);
   return problems;
 }

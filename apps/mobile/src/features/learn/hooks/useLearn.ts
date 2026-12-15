@@ -11,7 +11,7 @@ export function useOutline(kid?: string) {
   const kidId = kid ?? me ?? '';
   return useQuery({
     queryKey: learnKeys.outline(kidId),
-    queryFn: () => fetchOutline(kidId),
+    queryFn: () => fetchOutline(kidId, kidId === me),
     enabled: kidId !== '',
   });
 }
