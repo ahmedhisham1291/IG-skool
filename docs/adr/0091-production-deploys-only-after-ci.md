@@ -76,6 +76,22 @@ December). Review finding C-W1.
   green CI on a head that contains `main`. `--include-all` is rejected: it would apply an
   older-named migration after newer ones on a database with real families, in an order no CI
   build has run (a function redefined in it would silently undo the newer definition).
+- **Merged migrations are never edited.** A hosted database that applied a migration's name skips
+  that name on every later `db push`, so an edit, a deletion or a rename of a merged migration
+  would leave the test server and production different from the repository (and from the schema
+  snapshot CI checks) without a word. The same guard fails a head where a migration that `main`
+  holds has other content (white space included), is missing, or is back under a new name, and
+  says to restore it and write a new migration. What `main` holds is read from its last 50
+  commits (the step fetches them), each file at the first content seen there, not from the tip
+  alone: on a push to `main` the tip is the commit itself, and the run of the commit that brought
+  an edit may have been cancelled by a newer merge, so every later run on `main` stays red until
+  the edit is reverted (production deploys only a commit whose CI passed). A branch behind `main`
+  lacks newer migrations: a missing file that sorts after every migration of the branch counts as
+  not yet there (only on the tip of `main` itself is every missing file a deletion), so a branch
+  that deletes the newest migrations of `main` and adds none slips through; `db push` then stops
+  loudly on the remote versions it cannot find. The one allowed rename is the fix described
+  under "Migration order": a migration that reached `main` sorting before one `main` already held
+  (the deploys refused it, no hosted database holds it) may be renamed or deleted.
 
 ## Consequences
 

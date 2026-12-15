@@ -37,9 +37,11 @@ jobs:
       - run: pnpm lint
       # A new migration must sort after the newest one on main: the deploys refuse one that does
       # not, while the db job below stays green (docs/OPERATIONS.md, "Deploying server code").
+      # A merged migration is never edited, deleted or renamed: `db push` would skip the edit. The
+      # last 50 commits of main tell what main holds, also on main itself (docs/adr/0091).
       - name: New migrations sort after main
         run: |
-          git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+          git fetch --no-tags --depth=50 origin +refs/heads/main:refs/remotes/origin/main
           node --test tooling/migration-order/check.test.mjs
           node tooling/migration-order/check.mjs
       # Scripts and workflows that only run by hand (W45): shell syntax and shellcheck, actionlint
