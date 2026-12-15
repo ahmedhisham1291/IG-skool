@@ -11,10 +11,15 @@ export const FEATURE_DEFAULTS = {
   attachments: true,
   teacher_mode: true,
   mini_player: true,
+  notifications: true,
+  weekly_email: true,
 } as const satisfies Record<string, boolean>;
 
 export type FeatureName = keyof typeof FEATURE_DEFAULTS;
 export type FeatureSwitches = Readonly<Record<FeatureName, boolean>>;
+
+/** Every switch name, in the order of the registry (the panel lists them in this order). */
+export const FEATURE_NAMES = Object.keys(FEATURE_DEFAULTS) as FeatureName[];
 
 const PREFIX = 'feature.';
 

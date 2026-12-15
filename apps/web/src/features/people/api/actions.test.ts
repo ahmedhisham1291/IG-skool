@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { FEATURE_DEFAULTS } from '@ig-skool/shared';
 import { FunctionsHttpError } from '@supabase/supabase-js';
 
 import type { Staff } from '@/lib/access';
@@ -59,6 +60,7 @@ describe('admin-only actions and reads', () => {
       expect(
         await settings.saveSettings({
           free_period: false,
+          features: { ...FEATURE_DEFAULTS },
           exam_time_limit_s: 1200,
           exam_max_attempts: 2,
           guardian_consent: { version: 'v1', text: 'Words' },

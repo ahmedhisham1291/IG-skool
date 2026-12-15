@@ -1,6 +1,7 @@
 // The real NotifyStore on supabase-js with the service role. The weekly numbers come from the
 // W13 views (v_lesson_progress, v_attempt_history; docs/adr/0008), aggregated per kid in SQL by
 // weekly_kid_summary().
+import { type AppSettingRow, featureKey, isFeatureOn, readFeatureSwitches } from '@ig-skool/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type {
   EventContext,
@@ -9,6 +10,7 @@ import type {
   NewNotification,
   NotificationEvent,
   NotifyStore,
+  NotifySwitch,
   PushTicketRow,
   PushTokenRow,
   Recipient,
@@ -271,5 +273,11 @@ export class SupabaseNotifyStore implements NotifyStore {
       .maybeSingle();
     const row = check(res, 'app_settings.weekly') as { value: unknown } | null;
     return typeof row?.value === 'number' ? row.value : null;
+  }
+
+  async featureOn(name: NotifySwitch): Promise<boolean> {
+    const res = await this.db.from('app_settings').select('key, value').eq('key', featureKey(name));
+    const rows = (check(res, 'app_settings.feature') ?? []) as AppSettingRow[];
+    return isFeatureOn(readFeatureSwitches(rows), name);
   }
 }

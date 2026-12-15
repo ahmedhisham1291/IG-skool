@@ -2,6 +2,7 @@
 // same shapes when a value is written (check_app_setting); the apps parse what they read here.
 import { z } from 'zod';
 
+import { FEATURE_NAMES, type FeatureName } from '../features.ts';
 import { MAX_ATTEMPTS_MAX, TIME_LIMIT_MAX_S, TIME_LIMIT_MIN_S } from '../lesson-pack/pack.ts';
 
 export const SETTING_KEYS = {
@@ -24,9 +25,18 @@ export type GuardianConsent = z.infer<typeof guardianConsentSchema>;
 export const examTimeLimitSchema = z.number().int().min(TIME_LIMIT_MIN_S).max(TIME_LIMIT_MAX_S);
 export const examMaxAttemptsSchema = z.number().int().min(1).max(MAX_ATTEMPTS_MAX);
 
+/** Every feature switch as true or false; an unknown switch is refused. */
+export const featureSwitchesSchema = z.strictObject(
+  Object.fromEntries(FEATURE_NAMES.map((name) => [name, z.boolean()])) as Record<
+    FeatureName,
+    z.ZodBoolean
+  >,
+);
+
 /** Everything the settings page edits, as stored. */
 export const adminSettingsSchema = z.strictObject({
   free_period: z.boolean(),
+  features: featureSwitchesSchema,
   exam_time_limit_s: examTimeLimitSchema,
   exam_max_attempts: examMaxAttemptsSchema,
   guardian_consent: guardianConsentSchema,

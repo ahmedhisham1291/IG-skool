@@ -192,3 +192,31 @@ Deno.test(
     assert.equal(env.email.sent.length, 2);
   },
 );
+
+Deno.test(
+  'weekly-report: with the weekly_email switch off, nothing is sent or recorded',
+  async () => {
+    const env = notifySetup({ now: SUNDAY_EVENING });
+    withNumbers(env);
+    env.notify.switchedOff.add('weekly_email');
+    const result = await run(env, { force: true });
+    assert.equal(result.status, 'switched_off');
+    assert.equal(result.sent, 0);
+    assert.equal(env.email.sent.length, 0);
+    assert.equal(env.notify.weekly.size, 0, 'no parent is marked as sent');
+
+    env.notify.switchedOff.delete('weekly_email');
+    const again = await run(env);
+    assert.equal(again.status, 'done');
+    assert.equal(again.sent, 2, 'turned on again, the same week is still sent');
+  },
+);
+
+Deno.test('weekly-report: the notifications switch does not stop the weekly email', async () => {
+  const env = notifySetup({ now: SUNDAY_EVENING });
+  withNumbers(env);
+  env.notify.switchedOff.add('notifications');
+  const result = await run(env);
+  assert.equal(result.status, 'done');
+  assert.equal(result.sent, 2);
+});

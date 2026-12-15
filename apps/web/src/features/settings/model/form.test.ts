@@ -1,3 +1,4 @@
+import { FEATURE_DEFAULTS } from '@ig-skool/shared';
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_SETTINGS, rowsFromSettings, settingsFromRows } from '../api/rows';
@@ -5,6 +6,7 @@ import { fromForm, settingsFormSchema, toForm } from './form';
 
 const settings = {
   free_period: false,
+  features: { ...FEATURE_DEFAULTS, notifications: false },
   exam_time_limit_s: 1500,
   exam_max_attempts: 3,
   guardian_consent: { version: 'v2', text: 'I agree.' },
@@ -14,6 +16,7 @@ describe('settings form', () => {
   it('goes to the form and back unchanged', () => {
     expect(toForm(settings)).toEqual({
       freePeriod: false,
+      features: { ...FEATURE_DEFAULTS, notifications: false },
       minutes: '25',
       attempts: '3',
       version: 'v2',

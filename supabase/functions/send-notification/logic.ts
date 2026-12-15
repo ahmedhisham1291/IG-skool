@@ -1,7 +1,8 @@
 // send-notification: called by pg_cron every minute while there is work. It claims the pending
 // notification events (raised by triggers, see supabase/migrations/*_notifications.sql), writes
 // one inbox row per recipient, pushes the new rows through Expo to users whose push preference
-// is on, then reads the receipts of pushes older than 15 minutes and removes dead tokens.
+// is on, then reads the receipts of pushes older than 15 minutes and removes dead tokens. While the
+// `feature.notifications` switch is off, events are claimed and closed without an inbox row or push.
 import type { z } from 'zod';
 import type {
   NotificationEvent,
@@ -155,9 +156,15 @@ export const spec: ScheduledSpec<typeof input, Stats> = {
       receipts_checked: 0,
       tokens_removed: 0,
     };
+    // Read before the claim: while the switch is off, claimed events are closed unsent, so turning
+    // it on again does not release a burst of old news.
+    const on = await deps.notify.featureOn('notifications');
     const events = await deps.notify.claimEvents(body.max_events ?? DEFAULT_MAX_EVENTS);
     stats.events = events.length;
-    for (const event of events) await processEvent(deps, event, stats);
+    for (const event of events) {
+      if (on) await processEvent(deps, event, stats);
+      else await deps.notify.finishEvent(event.id, null, true);
+    }
     if (deps.push) await checkReceipts(deps, deps.push, stats);
     await deps.notify.pruneEvents(new Date(deps.now().getTime() - EVENT_RETENTION_MS));
     return stats;

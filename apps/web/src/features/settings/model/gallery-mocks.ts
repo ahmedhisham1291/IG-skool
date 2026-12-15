@@ -4,6 +4,14 @@ import type { AdminSettings } from '@ig-skool/shared';
 
 export const mockSettings: AdminSettings = {
   free_period: true,
+  features: {
+    whatsapp_codes: false,
+    attachments: true,
+    teacher_mode: true,
+    mini_player: true,
+    notifications: true,
+    weekly_email: true,
+  },
   exam_time_limit_s: 1800,
   exam_max_attempts: 2,
   guardian_consent: {

@@ -39,6 +39,9 @@ export const spec: ScheduledSpec<typeof input, Result> = {
     const week = weekEnding(now);
     const result: Result = { status: 'done', week_ending: week, sent: 0, failed: 0, more: false };
     if (!deps.email) return { ...result, status: 'email_off' };
+    // The `feature.weekly_email` switch: off sends nothing and records nothing, so no week is lost.
+    if (!(await deps.notify.featureOn('weekly_email')))
+      return { ...result, status: 'switched_off' };
     if (!body.force && !inReportWindow(now)) return { ...result, status: 'outside_window' };
 
     const setting = await deps.notify.weeklyBatchSize();

@@ -1313,7 +1313,8 @@ export const strings = {
     },
   },
 
-  // Settings: free period, exam defaults and the guardian consent, for admins (features/settings).
+  // Settings: free period, feature switches, exam defaults and the guardian consent, for admins
+  // (features/settings).
   settings: {
     title: 'Settings',
     description:
@@ -1322,6 +1323,39 @@ export const strings = {
       title: 'Access',
       freePeriod: 'Free period',
       freePeriodHint: 'While on, every published lesson is open to every student.',
+    },
+    features: {
+      title: 'Features',
+      description:
+        'Turn a feature off when it misbehaves. The apps pick up a change within 10 minutes.',
+      switches: {
+        whatsapp_codes: {
+          label: 'WhatsApp codes',
+          hint: 'When off, WhatsApp codes are not offered as the second sign-in step.',
+        },
+        attachments: {
+          label: 'Files',
+          hint: 'When off, the phone app hides the files of lessons, classes and students.',
+        },
+        teacher_mode: {
+          label: 'Teaching in the phone app',
+          hint: 'When off, teachers see no class list in the phone app.',
+        },
+        mini_player: {
+          label: 'Small video window',
+          hint: 'When off, a lesson video no longer shrinks into a small window.',
+        },
+        notifications: {
+          label: 'Notifications',
+          hint: 'When off, no pushes or inbox messages are sent, and messages waiting now are dropped.',
+        },
+        weekly_email: {
+          label: 'Weekly email',
+          hint: 'When off, parents get no weekly progress email, and the phone hides its setting.',
+        },
+      },
+      whatsappWarning:
+        'Careful: while WhatsApp codes are off, a parent or staff member whose only second step is WhatsApp cannot sign in.',
     },
     exams: {
       title: 'Exam defaults',

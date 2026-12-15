@@ -77,6 +77,9 @@ export interface KidWeekData {
   exam_pcts_week: number[];
 }
 
+/** The feature switches the scheduled notification functions obey. */
+export type NotifySwitch = 'notifications' | 'weekly_email';
+
 export interface NotifyStore {
   /** claim_notification_events() in SQL. */
   claimEvents(limit: number): Promise<NotificationEvent[]>;
@@ -110,4 +113,6 @@ export interface NotifyStore {
   kidWeek(kidIds: string[], since: Date, until: Date): Promise<KidWeekData[]>;
   /** app_settings `weekly_report.batch_size`: parents per run; null when unset. */
   weeklyBatchSize(): Promise<number | null>;
+  /** The `feature.<name>` switch of app_settings; default on (FEATURE_DEFAULTS). */
+  featureOn(name: NotifySwitch): Promise<boolean>;
 }

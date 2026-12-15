@@ -1,7 +1,8 @@
 'use server';
 
-// Saves the settings page. Admins only: RLS refuses everyone else, check_app_setting() checks
-// each value, and a trigger writes every change to audit_log.
+// Saves the settings page, feature switches included. Admins only: staffClient refuses everyone
+// else, so does RLS, check_app_setting() checks each value, and a trigger writes every change to
+// audit_log. An unknown switch fails the strict schema.
 
 import { adminSettingsSchema, consentNeedsNewVersion, type AdminSettings } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';

@@ -13,6 +13,8 @@ export interface NotificationSettingsViewProps {
   permission: PushPermission;
   prefs: ViewState<NotificationPrefs>;
   showWeeklyEmail: boolean;
+  /** False while the `notifications` feature switch is off: no push row. Default true. */
+  showPush?: boolean;
   onPush: (value: boolean) => void;
   onWeeklyEmail: (value: boolean) => void;
   onOpenSettings: () => void;
@@ -68,28 +70,30 @@ function Body(props: NotificationSettingsViewProps) {
   return (
     <View>
       {props.error ? <Notice tone="danger" message={props.error} /> : null}
-      <SettingRow
-        title={words.push}
-        subtitle={subtitle}
-        control={
-          setting.kind === 'blocked' ? (
-            <Button
-              label={strings.inbox.push.openSettings}
-              variant="text"
-              onPress={props.onOpenSettings}
-              accessibilityHint={subtitle}
-            />
-          ) : (
-            <Switch
-              value={setting.kind === 'on' || (setting.kind === 'unsupported' && wanted)}
-              onChange={props.onPush}
-              accessibilityLabel={words.push}
-              accessibilityHint={subtitle}
-            />
-          )
-        }
-        last={!props.showWeeklyEmail}
-      />
+      {props.showPush === false ? null : (
+        <SettingRow
+          title={words.push}
+          subtitle={subtitle}
+          control={
+            setting.kind === 'blocked' ? (
+              <Button
+                label={strings.inbox.push.openSettings}
+                variant="text"
+                onPress={props.onOpenSettings}
+                accessibilityHint={subtitle}
+              />
+            ) : (
+              <Switch
+                value={setting.kind === 'on' || (setting.kind === 'unsupported' && wanted)}
+                onChange={props.onPush}
+                accessibilityLabel={words.push}
+                accessibilityHint={subtitle}
+              />
+            )
+          }
+          last={!props.showWeeklyEmail}
+        />
+      )}
       {props.showWeeklyEmail ? (
         <SettingRow
           title={words.weeklyEmail}

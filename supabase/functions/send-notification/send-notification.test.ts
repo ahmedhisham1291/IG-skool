@@ -254,3 +254,42 @@ Deno.test('send-notification: a kid sign-in tells the parent only, by first name
   assert.deepEqual(row?.data, { kid_id: IDS.kid1 });
   assert.doesNotMatch(JSON.stringify(row), /kid_one/, 'no username');
 });
+
+Deno.test(
+  'send-notification: with the notifications switch off, nothing is sent and the queue is closed',
+  async () => {
+    const env = notifySetup();
+    withTokens(env);
+    env.notify.switchedOff.add('notifications');
+    env.notify.addEvent('lesson_published', N.lesson1);
+    env.notify.addEvent('exam_result', N.examKid3);
+    const stats = await run(env);
+    assert.equal(stats.events, 2);
+    assert.equal(stats.notifications, 0);
+    assert.equal(stats.pushes_sent, 0);
+    assert.equal(env.notify.notifications.length, 0, 'no inbox rows');
+    assert.equal(env.push.sent.length, 0, 'no pushes');
+    assert.ok(env.notify.events.every((e) => e.processed && e.error === null));
+
+    // Turned on again: the closed events are not sent later in a burst; new ones are.
+    env.notify.switchedOff.delete('notifications');
+    const later = await run(env);
+    assert.equal(later.events, 0);
+    assert.equal(env.push.sent.length, 0);
+    env.notify.addEvent('exam_result', N.examKid1);
+    const next = await run(env);
+    assert.equal(next.events, 1);
+    assert.ok(env.notify.notifications.length > 0);
+    assert.ok(env.push.sent.length > 0);
+  },
+);
+
+Deno.test('send-notification: the weekly_email switch does not stop notifications', async () => {
+  const env = notifySetup();
+  withTokens(env);
+  env.notify.switchedOff.add('weekly_email');
+  env.notify.addEvent('lesson_published', N.lesson1);
+  const stats = await run(env);
+  assert.equal(stats.notifications, 3);
+  assert.equal(env.push.sent.length, 3);
+});
