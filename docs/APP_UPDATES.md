@@ -33,7 +33,8 @@ the latest successful run of "Deploy test server" (or "Test environment") for te
 without the access token deployed nothing). The server holds a commit's server code when the
 newest commit that touched each server path is in the deployed commit's history (no file lists,
 so any number of lesson merges in between is fine). If server files (`supabase/functions/`,
-`supabase/migrations/`, `packages/shared/src/`) changed after it, the run stops with what to run.
+`supabase/migrations/`, `packages/shared/src/`, `supabase/config.jsonc`) changed after it, the run
+stops with what to run.
 A test run waits, up to 15 minutes, only while a "Deploy test server" run is queued or in progress.
 A production app run never waits; "Publish lessons to production" and the "Production panel" check
 (docs/adr/0083) wait only while a "Production environment" run on `main` is queued, waiting for

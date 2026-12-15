@@ -19,11 +19,18 @@
 // 2: GitHub could not be read (never reported as "behind").
 // GitHub calls per check: one runs list per deploy workflow (it answers both "deployed" and
 // "still running", so the two can never disagree), one jobs answer per run looked at (usually
-// one), three commits-by-path, one commit per newest packages/shared/src commit looked at
+// one), four commits-by-path, one commit per newest packages/shared/src commit looked at
 // (usually one or two), and up to three compares per deployed commit.
 
-/** Paths whose change the server must carry before an app or a lesson that may depend on it. */
-export const SERVER_PATHS = ['supabase/functions', 'supabase/migrations', 'packages/shared/src'];
+/** Paths whose change the server must carry before an app or a lesson that may depend on it.
+ * supabase/config.jsonc counts: the function deploy reads each function's verify_jwt and import
+ * map from it. */
+export const SERVER_PATHS = [
+  'supabase/functions',
+  'supabase/migrations',
+  'packages/shared/src',
+  'supabase/config.jsonc',
+];
 
 /** Generated files under a server path that no server code reads: the lab list is for the apps
  * and the editor's picker (the server checks a lab slug by pattern only). A commit that changes

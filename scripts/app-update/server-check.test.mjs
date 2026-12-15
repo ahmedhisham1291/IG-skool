@@ -33,10 +33,11 @@ const lessons = Array.from({ length: 300 }, (_, i) => ({
 }));
 const touched = (sha) => (sha ? [{ sha }] : []);
 // Server commits seen from a commit: the newest commit that touched each server path.
-const byPath = (sha, functions, migrations, shared) => ({
+const byPath = (sha, functions, migrations, shared, config = null) => ({
   [`/commits?sha=${sha}&path=supabase/functions&per_page=1`]: touched(functions),
   [`/commits?sha=${sha}&path=supabase/migrations&per_page=1`]: touched(migrations),
   [`/commits?sha=${sha}&path=packages/shared/src&per_page=20`]: touched(shared),
+  [`/commits?sha=${sha}&path=supabase/config.jsonc&per_page=1`]: touched(config),
   ...(shared ? { [`/commits/${shared}`]: sharedFile } : {}),
 });
 
@@ -149,8 +150,8 @@ test('hundreds of lesson files after the deployed commit are not server changes'
   );
   assert.equal(r.code, 0, r.out);
   assert.match(r.out, /server-check.current test deployed dep/);
-  // two run lists, two jobs answers, three commits-by-path, one commit, three compares
-  assert.equal(r.calls.length, 11);
+  // two run lists, two jobs answers, four commits-by-path, one commit, three compares
+  assert.equal(r.calls.length, 12);
 });
 
 test('a server change after the deployed commit is behind, and named', async () => {
@@ -172,6 +173,23 @@ test('a server change after the deployed commit is behind, and named', async () 
   assert.equal(r.code, 1);
   assert.match(r.out, /production server runs commit dep/);
   assert.match(r.out, /f2/);
+});
+
+test('a change to supabase/config.jsonc alone is a server change: the deploy applies it', async () => {
+  // functions deploy reads each function's verify_jwt and import map from that file.
+  const r = await run(
+    ['test'],
+    { HEAD_SHA: 'head', WAIT_S: '0' },
+    {
+      ...deployedAt('dep'),
+      ...byPath('head', 'f1', 'm1', null, 'c2'),
+      '/compare/f1...dep': { status: 'ahead' },
+      '/compare/m1...dep': { status: 'ahead' },
+      '/compare/c2...dep': { status: 'behind' },
+    },
+  );
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /c2/);
 });
 
 test('test waits while a deploy runs, then finds the server current', async () => {
