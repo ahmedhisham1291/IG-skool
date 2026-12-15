@@ -1,178 +1,143 @@
 # Plotting graphs: video script
 
-- **Lesson:** Year 8, Unit 11 Graphs, lesson 11.2 Plotting graphs (with the Year 9 part: equations
-  that need rearranging, the two-intercept method, real-life cost and conversion graphs)
-- **Target length:** about 4 minutes 54 seconds (8 scenes, 294 seconds, about 690 words at about
-  145 words a minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+- **Lesson:** Year 8, Unit 11 Graphs, lesson 11.2 Plotting graphs (with the Year 9 part: functions
+  such as ax + by = c, families of lines, and simple curves y = x² + c)
+- **Target length:** about 4 minutes 20 seconds (8 scenes)
+- **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, eleven_v4), about 145 words a minute
 - **Learning objectives:**
-  - Choose a scale with equal, easy steps so that every point of a table fits the grid.
-  - Plot straight-line graphs with negative inputs and fractional coefficients, and read off values.
-  - Draw horizontal lines y = k and vertical lines x = k.
-  - Plot lines such as 3x + 2y = 12 from their two intercepts and check with a third point.
-  - Draw and read real-life cost and conversion graphs over a sensible range.
-- **Pronunciation:** none needed. The letters x, y and h are read as letters.
+  - Complete a table of values for a function and choose a scale so that every point fits.
+  - Plot the points and join them: a ruled straight line for a linear function.
+  - Find where a line crosses the axes, and check a point with the function.
+  - Draw and read a real-life graph; see the fixed charge where the line meets the cost axis.
+  - Draw a line such as 3x + 4y = 24 from its two intercepts, with a third point as a check.
+  - See that x + y = c gives a family of parallel lines.
+  - Plot a simple curve such as y = x² − 5 from a table and join the points with a smooth curve.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). Hook: Jomana
+  bets her brother Moaz that one graph today cannot be drawn with his new ruler; the curve wins in
+  scene 7. Running gag: Moaz wants to rule everything.
+- **Characters (all invented):** Moaz and his sister Jomana.
+- **Pronunciation:** none needed.
 
-## Style notes for the animator
+**Canvas:** 1920 × 1080, background `paper`. Grids are drawn from their functions: every point is
+placed at its coordinates and every line runs between two points worked out from its rule. Grid
+lines `line`, axes `ink`, lines `skyDeep`, points `ink`, the curve `brassDeep`. Numbers on the axes
+sit outside the grid. Corner zones kept clear. One brass arc at the very end.
 
-- Canvas 1920 × 1080, background `paper`. Every grid point is placed at its coordinates through
-  the grid's own mapping, and every line runs between two points worked out from its equation, so
-  each point lies exactly on its line. Grid lines `line`, axes `ink`, lines `skyDeep` or
-  `brassDeep`, points `ink`.
-- Numbers on the axes sit outside the grid, under the bottom edge and left of the left edge.
-- Titles in Jost 500, body in Inter. Wrong in `danger`, right in `success`.
-- Motion 260 ms ease-out for moves, 180 ms for fades. One brass arc at the very end.
-- Keep the corner zones clear (x below 520 or above 1400, with y below 200 or above 780).
+---
 
 ## Scene 1: Hook
 
 **Narration:**
-"Hana wants to draw the graph of y equals three x minus two. Her inputs go from negative two to
-four. Her outputs go from negative eight up to ten. But her grid has only ten squares up the side.
-With one unit a square, three of her points fall off the grid. She needs a better scale. Today you
-will choose scales, plot lines with fractions and negatives, and draw graphs from real life."
+Moaz has a brand new metal ruler, and he wants to use it on every graph he ever draws. His sister Jomana bets him that one graph in today's lesson cannot be drawn with a ruler. Moaz laughs and says that every graph is a straight line. By the end of this video, you will know which graph wins the bet, and why.
 
 **On screen:**
+1. 0.0 s: title "Plotting graphs" at (960, 130); a ruler (a long box with tick marks) at (960, 400).
+2. "cannot be drawn with a ruler": "Jomana: one graph needs no ruler".
+3. "every graph is a straight line": "Moaz: every graph is straight" in `muted`.
+4. "you will know which graph": a large brass "?".
 
-1. 0.0 s: the title "Plotting graphs" at (960, 120); a grid from x = −3 to 5 and y = −5 to 5, one unit a square (52 px squares, origin at (756, 460)), with its numbers.
-2. With "y equals three x minus two": "y = 3x − 2" at (1120, 260) in `skyDeep`. With "Her inputs go from" and "Her outputs go from": "x from −2 to 4" and "y from −8 to 10" under it. With "only ten squares": "10 squares up" in `muted`.
-3. With "With one unit a square": the four points that fit, (−1, −5), (0, −2), (1, 1) and (2, 4), and the line between them.
-4. With "three of her points fall off": `danger` arrows leaving the grid at x = 3 and 4 (up) and x = −2 (down); "3 points fall off" in `danger`.
-5. With "She needs a better scale": "A better scale" at (1120, 630).
+**Duration:** 24 s
 
-**Duration:** 32 s
+---
 
-## Scene 2: Choosing a scale
+## Scene 2: A table and a scale
 
 **Narration:**
-"First make the table. The smallest output is negative eight. The largest is ten. That is eighteen
-units from bottom to top. Ten squares at one unit a square is not enough. Try two units a square.
-Now the axis runs from negative ten to ten, and every point fits. Keep the steps equal, and choose
-easy steps, like one, two, five or ten. Number the grid lines, not the spaces. Now plot the points,
-and rule the line."
+Jomana starts with y equals six x minus two, for x from negative two to three. When x is negative two, y is six times negative two, minus two, which is negative fourteen. The other outputs are negative eight, negative two, four, ten and sixteen. The outputs go from negative fourteen up to sixteen, which is too tall for one unit a square. So she lets each square on the y axis stand for five units. Now every point fits on the grid, and all six points lie on one straight line.
 
 **On screen:**
+1. 0.0 s: "y = 6x − 2" and a table with the inputs −2 to 3.
+2. Each output appears when it is said; "6 × (−2) − 2 = −14" with the first.
+3. "each square on the y axis": the grid, x from −2 to 3, y from −15 to 20 in fives.
+4. "every point fits": the six points; "one straight line": the line through them.
 
-1. 0.0 s: a grid from x = −3 to 5 and y = −10 to 10 with 2 units a square (56 px squares); its numbers appear with "Try two units a square". The table's x row (−2 to 4) at (1160, 250).
-2. With "First make the table": the outputs −8, −5, −2, 1, 4, 7, 10 in `skyDeep`.
-3. With "The smallest output": "smallest −8, largest 10". With "That is eighteen units": "10 − (−8) = 18 units". With "is not enough": "1 a square: 10 units only" in `danger`.
-4. With "Try two units a square": "2 a square: −10 to 10" in `success` and the axis numbers. With "Keep the steps equal": "Easy, equal steps: 1, 2, 5, 10".
-5. With "Now plot the points": the seven points; with "rule the line": the line from (−8/3, −10) to (4, 10).
+**Duration:** 36 s
+
+---
+
+## Scene 3: A line that goes down
+
+**Narration:**
+Next is y equals three minus two x, where the outputs go down as x goes up. Moaz rules the line in one go, and this time his ruler is right. The line crosses the y axis at three, because that is where x is zero. It crosses the x axis where y is zero, so three minus two x is zero, and x is one and a half. Is the point five, negative seven on the line? Three minus two times five makes negative seven, so yes, the point is on the line.
+
+**On screen:**
+1. 0.0 s: grid x from −1 to 5, y from −7 to 5; "y = 3 − 2x".
+2. "Moaz rules the line": the line from (−1, 5) to (5, −7).
+3. "crosses the y axis at three": the point (0, 3). "x is one and a half": the point (1.5, 0).
+4. "Is the point five, negative seven": (5, −7); "so yes": the working in `success`.
 
 **Duration:** 34 s
 
-## Scene 3: Fractions and negative inputs
+---
+
+## Scene 4: A graph from real life
 
 **Narration:**
-"Now take y equals a half x, minus one. Choose even inputs, so the outputs are whole numbers. When
-x is negative four, half of negative four is negative two. Take away one, and y is negative three.
-When x is negative two, y is negative two. When x is zero, y is negative one. When x is two, y is
-zero. When x is four, y is one. Rule the line. Now read off a value. Go up from three to the line,
-then across. y is one half, halfway up a square."
+Jomana hires a bouncy castle for a birthday party in the garden. It costs forty-five pounds for delivery, plus fifteen pounds for every hour. So the cost is c equals fifteen h plus forty-five. On the graph, the line starts at forty-five on the cost axis, not at zero. That starting value shows the fixed delivery charge. Three hours cost ninety pounds, so Moaz says that six hours must cost one hundred and eighty. The graph shows one hundred and thirty-five pounds, because the delivery is paid only once.
 
 **On screen:**
+1. 0.0 s: grid h from 0 to 8, c from 0 to 180 in steps of 30; axis labels "hours" and "pounds".
+2. "c equals fifteen h plus forty-five": the rule; the line from (0, 45) to (8, 165).
+3. "starts at forty-five": (0, 45) marked, "fixed charge".
+4. "Three hours cost ninety": a dashed reading at h = 3; "one hundred and eighty": "Moaz: 180" in `danger`; "one hundred and thirty-five": the reading at h = 6 in `success`.
 
-1. 0.0 s: a grid from x = −5 to 5 and y = −4 to 3 (60 px squares); "y = ½x − 1" at (1260, 250).
-2. With "Choose even inputs": the inputs −4, −2, 0, 2, 4 in a table at (1260, 340).
-3. With each "y is ...": its output in the table and its point on the grid; with "y is negative three" also "½ × (−4) − 1 = −3" in `muted`.
-4. With "Rule the line": the line from (−5, −3.5) to (5, 1.5).
-5. With "Go up from three": a `brassDeep` dashed path up from x = 3 to (3, 0.5) and across; with "y is one half": "x = 3 gives y = 0.5".
+**Duration:** 38 s
 
-**Duration:** 40 s
+---
 
-## Scene 4: Horizontal and vertical lines
+## Scene 5: Two intercepts
 
 **Narration:**
-"Look at these points. Negative four, three. One, three. And four, three. Every one has the y
-coordinate three. They lie on a horizontal line. Its equation is y equals three. Now these points.
-Negative two, negative one. And negative two, zero. Each has the x coordinate negative two. They
-lie on a vertical line, x equals negative two. The two lines meet at negative two, three. So y
-equals a number goes across. And x equals a number goes up and down."
+Some functions look like three x plus four y equals twenty-four. Jomana finds where the line crosses each axis. When x is zero, four y equals twenty-four, so y is six. When y is zero, three x equals twenty-four, so x is eight. She plots zero, six and eight, zero, and Moaz happily joins them with his ruler. A third point checks the line: four, three works, because twelve plus twelve makes twenty-four.
 
 **On screen:**
+1. 0.0 s: grid x from 0 to 9, y from 0 to 7; "3x + 4y = 24".
+2. "When x is zero": "x = 0: 4y = 24, y = 6", the point (0, 6). "When y is zero": "y = 0: 3x = 24, x = 8", the point (8, 0).
+3. "joins them with his ruler": the line.
+4. "A third point checks": (4, 3) in `success` and "12 + 12 = 24".
 
-1. 0.0 s: a grid from x = −5 to 5 and y = −3 to 5 (56 px squares); "Points:" at (1220, 250).
-2. With "Negative four, three", "One, three" and "And four, three": each point and its coordinates.
-3. With "They lie on a horizontal line": the line y = 3 across the grid in `brassDeep`; with "Its equation is": "y = 3".
-4. With "Negative two, negative one" and "And negative two, zero": those points; with "They lie on a vertical line": the line x = −2 in `skyDeep`; with "x equals negative two": "x = −2".
-5. With "The two lines meet": the point (−2, 3) in `success` and "They meet at (−2, 3)". With "So y equals a number": "y = k: across. x = k: up and down."
+**Duration:** 30 s
 
-**Duration:** 35 s
+---
 
-## Scene 5: The two-intercept method
+## Scene 6: A family of lines
 
 **Narration:**
-"This equation does not start with y equals. Three x plus two y equals twelve. Find where it
-crosses the axes. On the y axis, x is zero. So two y equals twelve, and y is six. The point is
-zero, six. On the x axis, y is zero. So three x equals twelve, and x is four. The point is four,
-zero. Plot the two points and rule the line. Then check with a third point. Try two, three. Three
-times two, plus two times three, is twelve. It fits."
+Now draw three lines on one grid: x plus y equals six, x plus y equals three, and x plus y equals zero. All three lines slope down at the same steepness, so they are parallel. Each line crosses both axes at its own number, first six, then three, then zero at the origin. So x plus y equals c gives a family of parallel lines, one for every value of c.
 
 **On screen:**
+1. 0.0 s: grid x from −3 to 7, y from −3 to 7.
+2. Each line drawn as it is said, with its label.
+3. "they are parallel": the lines pulse.
+4. "gives a family of parallel lines": "x + y = c: parallel lines".
 
-1. 0.0 s: a grid from x = −1 to 6 and y = −1 to 7 (64 px squares).
-2. With "Three x plus two y equals twelve": "3x + 2y = 12" at (1130, 240).
-3. With "On the y axis, x is zero", "So two y equals twelve" and "and y is six": "x = 0: 2y = 12, y = 6" part by part; with "The point is zero, six": "(0, 6)" and the point.
-4. The same for "y = 0: 3x = 12, x = 4" and the point (4, 0).
-5. With "rule the line": the line through both points, from (−2/3, 7) to (14/3, −1). With "Try two, three": the point (2, 3) in `success`; with "Three times two": "3 × 2 + 2 × 3" and with "It fits": "= 12".
+**Duration:** 28 s
 
-**Duration:** 39 s
+---
 
-## Scene 6: A real-life cost graph
+## Scene 7: A curve
 
 **Narration:**
-"A felucca on the Nile costs forty pounds to book, plus sixty pounds an hour. So the cost is sixty
-h plus forty. Choose a sensible range. Time cannot be negative, so start at zero. Up to five hours
-is realistic. The cost goes up to three hundred and forty pounds, so use fifty pounds a square.
-Label each axis with what it measures. Then plot the points and rule the line. How much do two and
-a half hours cost? Go up to the line, then across. One hundred and ninety pounds."
+Here is the graph that wins the bet: y equals x squared minus five. Squaring a negative number gives a positive number, so when x is negative three, y is nine minus five, which is four. For x from negative three to three, the outputs are four, negative one, negative four, negative five, negative four, negative one and four. Moaz joins the points with his ruler and gets a zigzag with sharp corners. The points lie on a curve, so draw one smooth curve through them by hand. The lowest point is zero, negative five, and the two sides match like a mirror, so Jomana wins the bet.
 
 **On screen:**
+1. 0.0 s: "y = x² − 5"; grid x from −3 to 3, y from −6 to 5.
+2. "nine minus five": "(−3)² − 5 = 4". The points appear as the outputs are said.
+3. "gets a zigzag": straight pieces in `danger`. "draw one smooth curve": the curve in `brassDeep`; the zigzag fades.
+4. "The lowest point": (0, −5) marked. "Jomana wins the bet": "Jomana wins" in `success`.
 
-1. 0.0 s: grid lines for h from 0 to 5 and C from 0 to 350 (72 px squares, 50 pounds a square); the numbers appear with "so use fifty pounds a square".
-2. With "forty pounds to book" and "plus sixty pounds an hour": the two charges at (1120, 250); with "So the cost is": "C = 60h + 40".
-3. With "Time cannot be negative", "Up to five hours" and "fifty pounds a square": the three choices in `muted`.
-4. With "Label each axis": "Time (hours)" under the grid and "Cost (pounds)" above it.
-5. With "Then plot the points": the points for h = 0 to 5; with "rule the line": the line from (0, 40) to (5, 340).
-6. With "Go up to the line": a `brassDeep` dashed path from 2.5 hours up to (2.5, 190) and across; with "One hundred and ninety pounds": "2.5 hours: 190 pounds" and "60 × 2.5 + 40 = 190".
+**Duration:** 42 s
 
-**Duration:** 39 s
+---
 
-## Scene 7: Conversion graphs
+## Scene 8: Your turn, and summary
 
 **Narration:**
-"A conversion graph changes one unit into another. Fifty miles is about eighty kilometres. And zero miles
-is zero kilometres. So the graph is a straight line through zero, zero. What is twenty-five miles?
-Go up to the line, then across. Forty kilometres. What is sixty kilometres? Go across to the line,
-then down. Thirty-seven and a half miles. Notice that some lines are steeper than others. In the
-next lesson, you will read the steepness straight from the equation."
+Now it is your turn with a quick question about intercepts. Where does five x plus two y equals twenty cross the two axes? Pause the video now and work out both points. When x is zero, y is ten, and when y is zero, x is four. To sum up, make a table and choose a scale that fits every point. Use a ruler for a straight line, and draw a smooth curve for points like y equals x squared plus c. And Moaz, keep your ruler for the straight lines.
 
 **On screen:**
-
-1. 0.0 s: a grid from 0 to 50 miles (5 a square) and 0 to 80 km (10 a square), 50 px squares; "Miles" and "Kilometres" on the axes.
-2. With "Fifty miles is about eighty kilometres": the point (50, 80) and "50 miles ≈ 80 km"; with "zero miles is zero kilometres": the point (0, 0).
-3. With "So the graph is a straight line": the line from (0, 0) to (50, 80).
-4. With "Go up to the line, then across": a `brassDeep` dashed path from 25 miles to (25, 40); with "Forty kilometres": "25 miles → 40 km".
-5. With "Go across to the line, then down": a `success` dashed path from 60 km to (37.5, 60); with "and a half miles": "60 km → 37.5 miles".
-6. With "some lines are steeper": "Next lesson: steepness"; then "read from the equation".
+1. 0.0 s: "Your turn"; "5x + 2y = 20".
+2. "Pause the video" in `brassDeep`. "y is ten": "(0, 10)"; "x is four": "(4, 0)".
+3. "To sum up": the summary lines as said; the brass arc at the end.
 
 **Duration:** 34 s
-
-## Scene 8: Watch out, and summary
-
-**Narration:**
-"Watch out for three mistakes. Keep the steps on each axis equal. Do not mix up the lines: y equals
-three goes across, and x equals three goes up and down. And when x is zero, you find the point on
-the y axis. To sum up. Make the table first, then choose a scale that fits. y equals a number is
-horizontal, and x equals a number is vertical. Use the two intercepts for lines like three x plus
-two y equals twelve. And in real life, choose a sensible range and label the axes."
-
-**On screen:**
-
-1. 0.0 s: "Watch out" at (960, 150).
-2. With "Keep the steps", "Do not mix up the lines" and "And when x is zero": the three mistakes, one under the other, from y = 290.
-3. With "To sum up": the mistakes fade; "Summary" at (960, 150).
-4. With each summary sentence: its line, from y = 270.
-5. With "label the axes": one thin brass arc closes under the summary.
-
-**Duration:** 41 s

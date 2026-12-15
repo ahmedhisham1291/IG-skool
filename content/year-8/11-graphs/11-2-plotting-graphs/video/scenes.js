@@ -67,437 +67,321 @@ const dashedPath = (s, g, pts, t, dur, o = {}) =>
     });
   });
 const neg = (n) => String(n).replace('-', '−');
-const threeXMinusTwo = (x) => 3 * x - 2;
-const halfXMinusOne = (x) => x / 2 - 1;
+const sixXMinusTwo = (x) => 6 * x - 2;
+const threeMinusTwoX = (x) => 3 - 2 * x;
+const bouncy = (h) => 15 * h + 45;
+const xSqMinusFive = (x) => x * x - 5;
 
 lessonVideo([
   // Scene 1: Hook
   (s) => {
-    s.text('Plotting graphs', { x: 960, y: 120, font: 'jost', size: 56 }).show(0, 0.4);
-    const g = grid(s, { L: 600, T: 200, u: 52, x0: -3, x1: 5, y0: -5, y1: 5 });
-    s.math('y = 3x - 2', { x: 1120, y: 260, size: 52, anchor: 'left', color: 'skyDeep' }).show(
-      s.said('y equals three x minus two'),
+    s.text('Plotting graphs', { x: 960, y: 130, font: 'jost', size: 56 }).show(0, 0.4);
+    const ruler = s.group();
+    s.rect(560, 340, 800, 100, { parent: ruler, width: 3, radius: 10, fill: 'surface' });
+    for (let i = 1; i < 20; i++)
+      s.line(560 + i * 40, 340, 560 + i * 40, i % 5 === 0 ? 392 : 372, {
+        parent: ruler,
+        width: 2,
+      });
+    ruler.show(0, 0.4);
+    s.text('Jomana: one graph needs no ruler', { x: 960, y: 530, size: 40, color: 'skyDeep' }).show(
+      s.said('cannot be drawn with a ruler'),
     );
-    s.text('$x$ from $-2$ to $4$', { x: 1120, y: 340, size: 36, anchor: 'left' }).show(
-      s.said('Her inputs go from'),
+    s.text('Moaz: every graph is straight', { x: 960, y: 600, size: 40, color: 'muted' }).show(
+      s.said('every graph is a straight line'),
     );
-    s.text('$y$ from $-8$ to $10$', { x: 1120, y: 400, size: 36, anchor: 'left' }).show(
-      s.said('Her outputs go from'),
-    );
-    s.text('10 squares up', { x: 1120, y: 470, size: 36, anchor: 'left', color: 'muted' }).show(
-      s.said('only ten squares up the side'),
-    );
-    const off = s.said('With one unit a square');
-    [-1, 0, 1, 2].forEach((x) => pt(s, g, x, threeXMinusTwo(x)).pop(off));
-    fnLine(s, g, threeXMinusTwo, -1, 7 / 3).draw(off, 0.8);
-    const lost = s.said('three of her points fall off');
-    [3, 4].forEach((x) =>
-      s
-        .arrow(`M ${g(x, 4.2)[0]} ${g(x, 4.2)[1]} L ${g(x, 5)[0]} ${g(x, 5)[1] - 30}`, {
-          color: 'danger',
-          width: 4,
-        })
-        .draw(lost, 0.4),
-    );
-    s.arrow(`M ${g(-2, -3.4)[0]} ${g(-2, -3.4)[1]} L ${g(-2, -5)[0]} ${g(-2, -5)[1]}`, {
-      color: 'danger',
-      width: 4,
-    }).draw(lost, 0.4);
-    s.text('3 points fall off', {
-      x: 1120,
-      y: 550,
-      size: 36,
-      anchor: 'left',
-      color: 'danger',
-    }).show(lost);
-    s.text('A better scale', { x: 1120, y: 630, size: 40, anchor: 'left', font: 'jost' }).show(
-      s.said('She needs a better scale'),
+    s.text('?', { x: 960, y: 720, font: 'jost', size: 80, color: 'brassDeep' }).pop(
+      s.said('you will know which graph'),
     );
   },
 
-  // Scene 2: Choosing a scale
+  // Scene 2: A table and a scale
   (s) => {
-    const g = grid(
-      s,
-      { L: 600, T: 180, u: 56, x0: -3, x1: 5, y0: -10, y1: 10, ys: 2 },
-      s.said('Try two units a square'),
-    );
-    const xs = [-2, -1, 0, 1, 2, 3, 4];
-    const cx = (i) => 1230 + i * 62;
+    s.math('y = 6x - 2', { x: 460, y: 240, size: 60 }).show(0, 0.4);
+    const xs = [-2, -1, 0, 1, 2, 3];
+    const cx = (i) => 270 + i * 76;
     const table = s.group();
-    s.text('$x$', { parent: table, x: 1160, y: 250, size: 36 });
-    s.text('$y$', { parent: table, x: 1160, y: 320, size: 36 });
-    xs.forEach((x, i) => s.text(neg(x), { parent: table, x: cx(i), y: 250, size: 32 }));
+    s.text('$x$', { parent: table, x: 190, y: 340, size: 38 });
+    s.text('$y$', { parent: table, x: 190, y: 410, size: 38 });
+    s.line(160, 375, 720, 375, { parent: table, width: 2 });
+    xs.forEach((x, i) => s.text(neg(x), { parent: table, x: cx(i), y: 340, size: 36 }));
     table.show(0, 0.4);
-    const ys = s.group();
+    const words = [
+      'which is negative fourteen',
+      'are negative eight',
+      ['negative two', 4],
+      'four, ten',
+      'ten and sixteen',
+      'and sixteen',
+    ];
+    const at = words.map((w) => (Array.isArray(w) ? s.said(w[0], w[1]) : s.said(w)));
     xs.forEach((x, i) =>
-      s.text(neg(threeXMinusTwo(x)), {
-        parent: ys,
-        x: cx(i),
-        y: 320,
-        size: 32,
-        color: 'skyDeep',
-      }),
+      s.text(neg(sixXMinusTwo(x)), { x: cx(i), y: 410, size: 36, color: 'skyDeep' }).show(at[i]),
     );
-    ys.show(s.said('First make the table'));
-    const range = s.math(['\\text{smallest } {-8},', '\\; \\text{largest } 10'], {
+    const w = s.math(['6 \\times (-2) - 2', '= -14'], { x: 460, y: 510, size: 44 });
+    w.part(0).show(s.said('y is six times negative two'));
+    w.part(1).show(at[0]);
+    const scale = s.said('each square on the y axis');
+    const g = grid(s, { L: 900, T: 170, u: 85, x0: -2, x1: 3, y0: -15, y1: 20, ys: 5 }, scale);
+    s.text('1 square = 5 units up the side', {
+      x: 460,
+      y: 610,
+      size: 34,
+      color: 'brassDeep',
+    }).show(scale);
+    const fits = s.said('every point fits');
+    xs.forEach((x, i) => pt(s, g, x, sixXMinusTwo(x)).pop(fits + i * 0.2));
+    fnLine(s, g, sixXMinusTwo, -2, 3).draw(s.said('one straight line'), 1);
+  },
+
+  // Scene 3: A line that goes down
+  (s) => {
+    const g = grid(s, { L: 700, T: 130, u: 55, x0: -1, x1: 5, y0: -7, y1: 5 });
+    s.math('y = 3 - 2x', { x: 1150, y: 260, size: 56, anchor: 'left', color: 'skyDeep' }).show(
+      0,
+      0.4,
+    );
+    fnLine(s, g, threeMinusTwoX, -1, 5).draw(s.said('Moaz rules the line'), 1);
+    const yAt = s.said('crosses the y axis at three');
+    pt(s, g, 0, 3, { color: 'brassDeep' }).pop(yAt);
+    s.text('crosses the $y$-axis at $(0, 3)$', { x: 1150, y: 360, size: 34, anchor: 'left' }).show(
+      yAt,
+    );
+    const xAt = s.said('x is one and a half');
+    pt(s, g, 1.5, 0, { color: 'brassDeep' }).pop(xAt);
+    s.text('crosses the $x$-axis at $(1.5, 0)$', {
       x: 1150,
-      y: 410,
+      y: 430,
       size: 34,
       anchor: 'left',
-    });
-    range.part(0).show(s.said('The smallest output'));
-    range.part(1).show(s.said('The largest is ten'));
-    s.text('$10 - (-8) = 18$ units', { x: 1150, y: 470, size: 34, anchor: 'left' }).show(
-      s.said('That is eighteen units'),
-    );
-    s.text('1 a square: 10 units only', {
-      x: 1150,
-      y: 530,
-      size: 34,
-      anchor: 'left',
-      color: 'danger',
-    }).show(s.said('is not enough'));
-    s.text('2 a square: $-10$ to $10$', {
+    }).show(xAt);
+    const ask = s.said('Is the point five, negative seven');
+    pt(s, g, 5, -7).pop(ask);
+    s.text('Is $(5, -7)$ on the line?', { x: 1150, y: 520, size: 34, anchor: 'left' }).show(ask);
+    s.math('3 - 2 \\times 5 = -7', {
       x: 1150,
       y: 590,
+      size: 44,
+      anchor: 'left',
+      color: 'success',
+    }).show(s.said('Three minus two times five'));
+    s.text('yes, on the line', {
+      x: 1150,
+      y: 660,
       size: 34,
       anchor: 'left',
       color: 'success',
-    }).show(s.said('Try two units a square'));
-    s.text('Easy, equal steps: 1, 2, 5, 10', {
-      x: 1150,
-      y: 650,
-      size: 34,
-      anchor: 'left',
-      color: 'muted',
-    }).show(s.said('Keep the steps equal'));
-    const plot = s.said('Now plot the points');
-    xs.forEach((x, i) => pt(s, g, x, threeXMinusTwo(x)).pop(plot + i * 0.2));
-    fnLine(s, g, threeXMinusTwo, -8 / 3, 4).draw(s.said('rule the line'), 1);
+    }).show(s.said('so yes'));
   },
 
-  // Scene 3: Fractions and negative inputs
+  // Scene 4: A graph from real life
   (s) => {
-    const g = grid(s, { L: 560, T: 220, u: 60, x0: -5, x1: 5, y0: -4, y1: 3 });
-    s.math('y = \\tfrac{1}{2}x - 1', { x: 1260, y: 250, size: 52, anchor: 'left' }).show(0, 0.3);
-    const xs = [-4, -2, 0, 2, 4];
-    const cx = (i) => 1320 + i * 80;
-    const table = s.group();
-    s.text('$x$', { parent: table, x: 1260, y: 340, size: 36 });
-    s.text('$y$', { parent: table, x: 1260, y: 410, size: 36 });
-    xs.forEach((x, i) => s.text(neg(x), { parent: table, x: cx(i), y: 340, size: 32 }));
-    table.show(s.said('Choose even inputs'));
-    const said = [
-      'y is negative three',
-      'y is negative two',
-      'y is negative one',
-      'y is zero',
-      'x is four, y is one',
-    ];
-    xs.forEach((x, i) => {
-      const at = s.said(said[i]);
-      s.text(neg(halfXMinusOne(x)), { x: cx(i), y: 410, size: 32, color: 'skyDeep' }).show(at);
-      pt(s, g, x, halfXMinusOne(x)).pop(at);
-    });
-    s.math('\\tfrac{1}{2} \\times (-4) - 1 = -3', {
-      x: 1260,
-      y: 490,
-      size: 40,
+    const g = grid(s, { L: 620, T: 220, u: 75, x0: 0, x1: 8, y0: 0, y1: 180, ys: 30 });
+    s.text('hours', { x: 1250, y: 704, size: 30, color: 'muted', anchor: 'left' }).show(0, 0.4);
+    s.text('pounds', { x: 620, y: 186, size: 30, color: 'muted' }).show(0, 0.4);
+    const rule = s.said('c equals fifteen h plus forty-five');
+    s.math('c = 15h + 45', { x: 1300, y: 260, size: 52, anchor: 'left' }).show(rule);
+    fnLine(s, g, bouncy, 0, 8).draw(rule, 1);
+    const start = s.said('starts at forty-five');
+    pt(s, g, 0, 45, { color: 'brassDeep' }).pop(start);
+    s.text('fixed charge: 45 pounds', {
+      x: 1300,
+      y: 330,
+      size: 34,
       anchor: 'left',
-      color: 'muted',
-    }).show(s.said('y is negative three'));
-    fnLine(s, g, halfXMinusOne, -5, 5).draw(s.said('Rule the line'), 1);
-    const up = s.said('Go up from three');
-    s.dot(g(3, 0)[0], g(3, 0)[1], { r: 9, color: 'brassDeep' }).pop(up);
+      color: 'brassDeep',
+    }).show(s.said('shows the fixed delivery charge'));
+    const three = s.said('Three hours cost ninety');
     dashedPath(
       s,
       g,
       [
         [3, 0],
-        [3, 0.5],
-        [0, 0.5],
+        [3, 90],
+        [0, 90],
       ],
-      up,
-      1.2,
-      { color: 'brassDeep' },
+      three,
+      1,
     );
-    pt(s, g, 3, halfXMinusOne(3), { color: 'brassDeep' }).pop(up + 0.6);
-    s.text('$x = 3$ gives $y = 0.5$', {
-      x: 1260,
-      y: 580,
-      size: 36,
-      anchor: 'left',
-      color: 'brassDeep',
-    }).show(s.said('y is one half'));
-  },
-
-  // Scene 4: Horizontal and vertical lines
-  (s) => {
-    const g = grid(s, { L: 560, T: 220, u: 56, x0: -5, x1: 5, y0: -3, y1: 5 });
-    const h = () => 3;
-    s.text('Points:', { x: 1220, y: 250, size: 36, anchor: 'left', color: 'muted' }).show(0, 0.3);
-    [
-      [-4, 'Negative four, three', '(−4, 3)'],
-      [1, 'One, three', '(1, 3)'],
-      [4, 'And four, three', '(4, 3)'],
-    ].forEach(([x, words, label], i) => {
-      const at = s.said(words);
-      pt(s, g, x, 3).pop(at);
-      s.text(label, { x: 1220 + i * 130, y: 310, size: 32, anchor: 'left' }).show(at);
-    });
-    fnLine(s, g, h, -5, 5, { color: 'brassDeep' }).draw(s.said('They lie on a horizontal line'), 1);
-    s.math('y = 3', { x: 1220, y: 390, size: 52, anchor: 'left', color: 'brassDeep' }).show(
-      s.said('Its equation is'),
-    );
-    [
-      [-1, 'Negative two, negative one', '(−2, −1)'],
-      [0, 'And negative two, zero', '(−2, 0)'],
-    ].forEach(([y, words, label], i) => {
-      const at = s.said(words);
-      pt(s, g, -2, y).pop(at);
-      s.text(label, { x: 1220 + i * 170, y: 480, size: 32, anchor: 'left' }).show(at);
-    });
-    const v = s.said('They lie on a vertical line');
-    s.line(g(-2, -3)[0], g(-2, -3)[1], g(-2, 5)[0], g(-2, 5)[1], {
-      color: 'skyDeep',
-      width: 5,
-      layer: 'under',
-    }).draw(v, 1);
-    s.math('x = -2', { x: 1220, y: 560, size: 52, anchor: 'left', color: 'skyDeep' }).show(
-      s.said('x equals negative two'),
-    );
-    const meet = s.said('The two lines meet');
-    pt(s, g, -2, 3, { color: 'success', r: 13 }).pop(meet);
-    s.text('They meet at $(-2, 3)$', {
-      x: 1220,
-      y: 640,
-      size: 36,
-      anchor: 'left',
-      color: 'success',
-    }).show(meet);
-    s.text('$y = k$: across.  $x = k$: up and down.', {
-      x: 1220,
-      y: 720,
-      size: 32,
-      anchor: 'left',
-      color: 'muted',
-    }).show(s.said('So y equals a number'));
-  },
-
-  // Scene 5: The two-intercept method
-  (s) => {
-    const g = grid(s, { L: 600, T: 190, u: 64, x0: -1, x1: 6, y0: -1, y1: 7 });
-    const f = (x) => (12 - 3 * x) / 2;
-    s.math('3x + 2y = 12', { x: 1130, y: 240, size: 56, anchor: 'left' }).show(
-      s.said('Three x plus two y equals twelve'),
-    );
-    const a = s.math(['x = 0:', '\\; 2y = 12,', '\\; y = 6'], {
-      x: 1130,
-      y: 340,
-      size: 40,
-      anchor: 'left',
-    });
-    a.part(0).show(s.said('On the y axis, x is zero'));
-    a.part(1).show(s.said('So two y equals twelve'));
-    a.part(2).show(s.said('and y is six'));
-    s.text('$(0, 6)$', { x: 1130, y: 400, size: 36, anchor: 'left', color: 'brassDeep' }).show(
-      s.said('The point is zero, six'),
-    );
-    pt(s, g, 0, 6, { color: 'brassDeep' }).pop(s.said('The point is zero, six'));
-    const b = s.math(['y = 0:', '\\; 3x = 12,', '\\; x = 4'], {
-      x: 1130,
-      y: 480,
-      size: 40,
-      anchor: 'left',
-    });
-    b.part(0).show(s.said('On the x axis, y is zero'));
-    b.part(1).show(s.said('So three x equals twelve'));
-    b.part(2).show(s.said('and x is four'));
-    s.text('$(4, 0)$', { x: 1130, y: 540, size: 36, anchor: 'left', color: 'brassDeep' }).show(
-      s.said('The point is four, zero'),
-    );
-    pt(s, g, 4, 0, { color: 'brassDeep' }).pop(s.said('The point is four, zero'));
-    fnLine(s, g, f, -2 / 3, 14 / 3).draw(s.said('rule the line'), 1);
-    pt(s, g, 2, f(2), { color: 'success' }).pop(s.said('Try two, three'));
-    const c = s.math(['3 \\times 2 + 2 \\times 3', '= 12'], {
-      x: 1130,
-      y: 630,
-      size: 40,
-      anchor: 'left',
-      color: 'success',
-    });
-    c.part(0).show(s.said('Three times two'));
-    c.part(1).show(s.said('It fits'));
-  },
-
-  // Scene 6: A real-life cost graph
-  (s) => {
-    const cost = (h) => 60 * h + 40;
-    const g = grid(
-      s,
-      { L: 660, T: 200, u: 72, x0: 0, x1: 5, y0: 0, y1: 350, ys: 50 },
-      s.said('so use fifty pounds a square'),
-    );
-    s.text('40 pounds to book', { x: 1120, y: 250, size: 34, anchor: 'left' }).show(
-      s.said('forty pounds to book'),
-    );
-    s.text('+ 60 pounds an hour', { x: 1120, y: 305, size: 34, anchor: 'left' }).show(
-      s.said('plus sixty pounds an hour'),
-    );
-    s.math('C = 60h + 40', { x: 1120, y: 380, size: 48, anchor: 'left', color: 'skyDeep' }).show(
-      s.said('So the cost is'),
-    );
-    s.text('No negative time: start at 0', {
-      x: 1120,
-      y: 460,
-      size: 32,
-      anchor: 'left',
-      color: 'muted',
-    }).show(s.said('Time cannot be negative'));
-    s.text('$h$ from 0 to 5', { x: 1120, y: 515, size: 32, anchor: 'left', color: 'muted' }).show(
-      s.said('Up to five hours'),
-    );
-    s.text('50 pounds a square', {
-      x: 1120,
-      y: 570,
-      size: 32,
-      anchor: 'left',
-      color: 'muted',
-    }).show(s.said('so use fifty pounds a square'));
-    const lab = s.said('Label each axis');
-    s.text('Time (hours)', { x: 840, y: 790, size: 30, color: 'ink' }).show(lab);
-    s.text('Cost (pounds)', { x: 660, y: 160, size: 30, anchor: 'left', color: 'ink' }).show(lab);
-    const plot = s.said('Then plot the points');
-    [0, 1, 2, 3, 4, 5].forEach((h, i) => pt(s, g, h, cost(h)).pop(plot + i * 0.15));
-    fnLine(s, g, cost, 0, 5).draw(s.said('rule the line'), 1);
-    const up = s.said('Go up to the line');
-    dashedPath(
-      s,
-      g,
-      [
-        [2.5, 0],
-        [2.5, 190],
-        [0, 190],
-      ],
-      up,
-      1.4,
-      { color: 'brassDeep' },
-    );
-    pt(s, g, 2.5, cost(2.5), { color: 'brassDeep' }).pop(up + 0.7);
-    const ans = s.said('One hundred and ninety pounds');
-    s.text('2.5 hours: 190 pounds', {
-      x: 1120,
-      y: 650,
-      size: 36,
-      anchor: 'left',
-      color: 'brassDeep',
-    }).show(ans);
-    s.math('60 \\times 2.5 + 40 = 190', {
-      x: 1120,
-      y: 710,
+    s.text('3 hours: 90 pounds', { x: 1300, y: 420, size: 34, anchor: 'left' }).show(three + 1);
+    s.text('Moaz: 6 hours = 180?', {
+      x: 1300,
+      y: 490,
       size: 34,
       anchor: 'left',
-      color: 'muted',
-    }).show(ans + 0.5);
-  },
-
-  // Scene 7: Conversion graphs
-  (s) => {
-    const km = (m) => 1.6 * m;
-    const g = grid(s, { L: 620, T: 210, u: 50, x0: 0, x1: 50, xs: 5, y0: 0, y1: 80, ys: 10 });
-    s.text('Miles', { x: 870, y: 700, size: 30 }).show(0, 0.3);
-    s.text('Kilometres', { x: 620, y: 170, size: 30, anchor: 'left' }).show(0, 0.3);
-    const fifty = s.said('Fifty miles is about eighty kilometres');
-    pt(s, g, 50, 80).pop(fifty);
-    s.text('50 miles ≈ 80 km', { x: 1220, y: 260, size: 36, anchor: 'left' }).show(fifty);
-    const zero = s.said('zero miles is zero kilometres');
-    pt(s, g, 0, 0).pop(zero);
-    s.text('0 miles = 0 km', { x: 1220, y: 320, size: 36, anchor: 'left' }).show(zero);
-    fnLine(s, g, km, 0, 50).draw(s.said('So the graph is a straight line'), 1);
-    const up = s.said('Go up to the line, then across');
+      color: 'danger',
+    }).show(s.said('must cost one hundred and eighty'));
+    const six = s.said('The graph shows');
     dashedPath(
       s,
       g,
       [
-        [25, 0],
-        [25, 40],
-        [0, 40],
+        [6, 0],
+        [6, 135],
+        [0, 135],
       ],
-      up,
-      1.4,
-      { color: 'brassDeep' },
-    );
-    pt(s, g, 25, km(25), { color: 'brassDeep' }).pop(up + 0.7);
-    s.text('25 miles → 40 km', {
-      x: 1220,
-      y: 410,
-      size: 36,
-      anchor: 'left',
-      color: 'brassDeep',
-    }).show(s.said('Forty kilometres'));
-    const across = s.said('Go across to the line, then down');
-    dashedPath(
-      s,
-      g,
-      [
-        [0, 60],
-        [37.5, 60],
-        [37.5, 0],
-      ],
-      across,
-      1.4,
+      six,
+      1,
       { color: 'success' },
     );
-    pt(s, g, 37.5, km(37.5), { color: 'success' }).pop(across + 0.7);
-    s.text('60 km → 37.5 miles', {
-      x: 1220,
-      y: 480,
-      size: 36,
-      anchor: 'left',
-      color: 'success',
-    }).show(s.said('and a half miles'));
-    s.text('Next lesson: steepness', {
-      x: 1220,
-      y: 590,
+    s.text('graph: 6 hours = 135', {
+      x: 1300,
+      y: 560,
       size: 34,
       anchor: 'left',
-      font: 'jost',
-    }).show(s.said('some lines are steeper'));
-    s.text('read from the equation', {
-      x: 1220,
-      y: 645,
-      size: 32,
-      anchor: 'left',
-      color: 'muted',
-    }).show(s.said('read the steepness straight from the equation'));
+      color: 'success',
+    }).show(s.said('one hundred and thirty-five pounds'));
   },
 
-  // Scene 8: Watch out, and summary
+  // Scene 5: Two intercepts
   (s) => {
-    const head = s.text('Watch out', { x: 960, y: 150, font: 'jost', size: 52 }).show(0, 0.3);
-    const watch = s.group();
-    [
-      ['Keep the steps', 'Equal steps: $0, 2, 4, 6$, never $0, 1, 2, 4$'],
-      ['Do not mix up the lines', '$y = 3$ goes across; $x = 3$ goes up and down'],
-      ['And when x is zero', '$x = 0$ gives the point on the $y$-axis'],
-    ].forEach(([words, t], i) =>
-      s
-        .text(t, { parent: watch, x: 360, y: 290 + i * 130, anchor: 'left', size: 40 })
-        .show(s.said(words)),
+    const f = (x) => (24 - 3 * x) / 4;
+    const g = grid(s, { L: 620, T: 200, u: 70, x0: 0, x1: 9, y0: 0, y1: 7 });
+    s.math('3x + 4y = 24', { x: 1330, y: 230, size: 52, anchor: 'left' }).show(
+      s.said('three x plus four y equals twenty-four'),
     );
-    const sum = s.said('To sum up');
-    watch.hide(sum - 0.4, 0.4);
-    head.hide(sum - 0.4, 0.4);
-    s.text('Summary', { x: 960, y: 150, font: 'jost', size: 52 }).show(sum);
-    [
-      ['Make the table first', 'Table first, then a scale that fits.'],
-      ['y equals a number is horizontal', '$y = k$ is horizontal; $x = k$ is vertical.'],
-      ['Use the two intercepts', 'For $3x + 2y = 12$: put $x = 0$, then $y = 0$.'],
-      ['choose a sensible range', 'Real life: a sensible range, labelled axes.'],
-    ].forEach(([words, t], i) =>
-      s.text(t, { x: 400, y: 270 + i * 100, anchor: 'left', size: 40 }).show(s.said(words)),
+    const a = s.math(['x = 0\\colon', '4y = 24,', 'y = 6'], {
+      x: 1330,
+      y: 330,
+      size: 40,
+      anchor: 'left',
+    });
+    a.part(0).show(s.said('When x is zero'));
+    a.part(1).show(s.said('four y equals twenty-four'));
+    a.part(2).show(s.said('so y is six'));
+    pt(s, g, 0, 6).pop(s.said('so y is six'));
+    const b = s.math(['y = 0\\colon', '3x = 24,', 'x = 8'], {
+      x: 1330,
+      y: 410,
+      size: 40,
+      anchor: 'left',
+    });
+    b.part(0).show(s.said('When y is zero'));
+    b.part(1).show(s.said('three x equals twenty-four'));
+    b.part(2).show(s.said('so x is eight'));
+    pt(s, g, 8, 0).pop(s.said('so x is eight'));
+    fnLine(s, g, f, 0, 8).draw(s.said('joins them with his ruler'), 1);
+    const chk = s.said('A third point checks');
+    pt(s, g, 4, 3, { color: 'success' }).pop(chk);
+    const c = s.math(['(4, 3)\\colon', '12 + 12 = 24'], {
+      x: 1330,
+      y: 520,
+      size: 40,
+      anchor: 'left',
+      color: 'success',
+    });
+    c.part(0).show(s.said('four, three works'));
+    c.part(1).show(s.said('twelve plus twelve'));
+  },
+
+  // Scene 6: A family of lines
+  (s) => {
+    const g = grid(s, { L: 640, T: 180, u: 58, x0: -3, x1: 7, y0: -3, y1: 7 });
+    const lines = [
+      [6, -1, 7, 'x plus y equals six', 'brassDeep'],
+      [3, -3, 6, 'x plus y equals three', 'skyDeep'],
+      [0, -3, 3, 'and x plus y equals zero', 'success'],
+    ];
+    lines.forEach(([c, a, b, words, color], i) => {
+      const at = s.said(words);
+      fnLine(s, g, (x) => c - x, a, b, { color }).draw(at, 0.8);
+      s.math(`x + y = ${c}`, { x: 1330, y: 300 + i * 80, size: 44, anchor: 'left', color }).show(
+        at,
+      );
+    });
+    s.text('same steepness: parallel', { x: 1330, y: 560, size: 34, anchor: 'left' }).show(
+      s.said('so they are parallel'),
     );
-    s.compassArc(960, 760, 40, s.said('label the axes'), 0.8);
+    s.text('$x + y = c$: a family of parallel lines', {
+      x: 1330,
+      y: 640,
+      size: 34,
+      anchor: 'left',
+      color: 'brassDeep',
+    }).show(s.said('gives a family of parallel lines'));
+  },
+
+  // Scene 7: A curve
+  (s) => {
+    const g = grid(s, { L: 700, T: 170, u: 55, x0: -3, x1: 3, y0: -6, y1: 5 });
+    s.math('y = x^2 - 5', { x: 1150, y: 230, size: 56, anchor: 'left', color: 'brassDeep' }).show(
+      s.said('y equals x squared minus five'),
+    );
+    const w = s.math(['(-3)^2 - 5', '= 9 - 5', '= 4'], {
+      x: 1150,
+      y: 320,
+      size: 44,
+      anchor: 'left',
+    });
+    w.part(0).show(s.said('when x is negative three'));
+    w.part(1).show(s.said('y is nine minus five'));
+    w.part(2).show(s.said('which is four'));
+    const xs = [-3, -2, -1, 0, 1, 2, 3];
+    const outs = s.said('the outputs are');
+    xs.forEach((x, i) => pt(s, g, x, xSqMinusFive(x)).pop(outs + 0.4 * i));
+    const zig = s.path('M ' + xs.map((x) => g(x, xSqMinusFive(x)).join(' ')).join(' L '), {
+      color: 'danger',
+      width: 4,
+      layer: 'under',
+    });
+    const zz = s.said('gets a zigzag');
+    zig.draw(zz, 1);
+    s.text('ruler: sharp corners', {
+      x: 1150,
+      y: 420,
+      size: 34,
+      anchor: 'left',
+      color: 'danger',
+    }).show(zz);
+    const smooth = s.said('draw one smooth curve');
+    zig.hide(smooth, 0.5);
+    const pts = [];
+    for (let k = 0; k <= 60; k++) pts.push(g(-3 + k * 0.1, xSqMinusFive(-3 + k * 0.1)).join(' '));
+    s.path('M ' + pts.join(' L '), { color: 'brassDeep', width: 5, layer: 'under' }).draw(
+      smooth,
+      1.5,
+    );
+    s.text('smooth curve, by hand', {
+      x: 1150,
+      y: 490,
+      size: 34,
+      anchor: 'left',
+      color: 'brassDeep',
+    }).show(smooth);
+    const low = s.said('The lowest point is');
+    s.text('lowest point $(0, -5)$', { x: 1150, y: 560, size: 34, anchor: 'left' }).show(low);
+    pt(s, g, 0, -5, { color: 'brassDeep', r: 14 }).pop(low);
+    s.text('Jomana wins', {
+      x: 1150,
+      y: 650,
+      size: 44,
+      font: 'jost',
+      anchor: 'left',
+      color: 'success',
+    }).show(s.said('so Jomana wins the bet'));
+  },
+
+  // Scene 8: Your turn, and summary
+  (s) => {
+    s.text('Your turn', { x: 960, y: 140, font: 'jost', size: 52 }).show(0, 0.4);
+    s.math('5x + 2y = 20', { x: 960, y: 250, size: 64 }).show(
+      s.said('five x plus two y equals twenty'),
+    );
+    s.text('Where does it cross the axes?', { x: 960, y: 330, size: 36 }).show(
+      s.said('cross the two axes'),
+    );
+    s.text('Pause the video', { x: 960, y: 400, size: 38, color: 'brassDeep', font: 'jost' }).show(
+      s.said('Pause the video'),
+    );
+    s.math('(0, 10)', { x: 820, y: 480, size: 48, color: 'success' }).show(s.said('y is ten'));
+    s.math('(4, 0)', { x: 1100, y: 480, size: 48, color: 'success' }).show(s.said('x is four'));
+    [
+      ['To sum up', 'Make a table; choose a scale that fits every point.'],
+      ['Use a ruler for a straight line', 'A straight line: use a ruler.'],
+      ['draw a smooth curve', 'Points like $y = x^2 + c$: one smooth curve.'],
+    ].forEach(([words, t], i) =>
+      s.text(t, { x: 960, y: 580 + i * 64, size: 36 }).show(s.said(words)),
+    );
+    s.compassArc(960, 775, 24, s.said('keep your ruler'), 0.8);
   },
 ]);
