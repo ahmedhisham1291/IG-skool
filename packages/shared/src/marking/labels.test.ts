@@ -1,0 +1,132 @@
+// W120: a numeric answer typed with its name (`x = 4`), and the opt-in words of `kind`.
+import { describe, expect, it } from 'vitest';
+
+import { mark } from './mark.ts';
+
+const numeric = { type: 'numeric', marks: 1 } as const;
+const exact = { type: 'exact', marks: 1 } as const;
+
+function feedback(key: object, text: string, question: object = numeric): string {
+  return mark(question, key, { text }).feedback;
+}
+
+describe('a name and = before a numeric answer (review notes, 15 Dec)', () => {
+  it.each([
+    [4, 'x = 4'],
+    [11, 'x=11'],
+    [-5, 'y = -5'],
+    [-5, 'y = −5'],
+    [40, 'k = 40'],
+    [25, 'n = 25'],
+    [2, 'm = 2'],
+    [-1.5, 'm = -1.5'],
+    [-5, 'c = -5'],
+    [40, 't = 40'],
+    [4, 'h = 4'],
+    [63, 'V = 63'],
+    [60, 'θ = 60'],
+    [2, 'gradient = 2'],
+    [3, 'SF = 3'],
+    [3, 'scale factor = 3'],
+    [4, 'y-intercept = 4'],
+    [7, 'x_1 = 7'],
+    [7, 'x₁ = 7'],
+  ])('%d: %s', (value, text) => expect(feedback({ value }, text)).toBe('correct'));
+
+  it('reads the unit after the name', () => {
+    expect(feedback({ value: 63, units: ['cm^3'] }, 'V = 63 cm³')).toBe('correct');
+    expect(feedback({ value: 63, units: ['cm^3'] }, 'V = 63 cm²')).toBe('wrong_unit');
+  });
+
+  it('a wrong value with a name is incorrect, not right', () => {
+    expect(feedback({ value: 4 }, 'x = 5')).toBe('incorrect');
+    expect(feedback({ value: 4 }, 'x = -4')).toBe('incorrect');
+  });
+
+  it('keeps precision rules after the name', () => {
+    expect(feedback({ value: 12.566, sig_figs: 3 }, 'A = 12.6')).toBe('correct');
+    expect(feedback({ value: 12.566, sig_figs: 3 }, 'A = 12.57')).toBe('precision');
+  });
+
+  it.each([
+    '2x = 4',
+    'x + 1 = 4',
+    'x² = 4',
+    'x2 = 4',
+    'x = y = 4',
+    'x =',
+    '= 4',
+    '4 = x',
+    'x = 2 + 2',
+    'x = 4 or x = -4',
+  ])('does not read %s', (text) => expect(feedback({ value: 4 }, text)).not.toBe('correct'));
+
+  it('leaves exact answers as they were: x = 3 is an equation there', () => {
+    expect(feedback({ accepted: ['3'] }, 'x = 3', exact)).toBe('incorrect');
+    expect(feedback({ accepted: ['x = 3'] }, 'x = 3', exact)).toBe('correct');
+    expect(feedback({ accepted: ['x = 3'] }, '3', exact)).toBe('incorrect');
+    expect(feedback({ accepted: ['2x+1'] }, 'y = 2x+1', exact)).toBe('incorrect');
+  });
+});
+
+describe('kind: position', () => {
+  const key = { value: 8, kind: 'position' };
+  it.each([
+    '8',
+    '8th',
+    'the 8th',
+    '8th term',
+    'position 8',
+    'pattern 8',
+    'term 8',
+    'n = 8',
+    '8 th',
+  ])('accepts %s', (text) => expect(feedback(key, text)).toBe('correct'));
+  it.each(['22nd', '22nd term', 'pattern 22'])('accepts %s for 22', (text) =>
+    expect(feedback({ value: 22, kind: 'position' }, text)).toBe('correct'),
+  );
+  it.each(['8nd', '9th', 'position 9', '8.5th', 'not 8', 'about 8'])('refuses %s', (text) =>
+    expect(feedback(key, text)).not.toBe('correct'),
+  );
+  it('without kind the words are not read: 8th may mean one eighth', () => {
+    expect(feedback({ value: 8 }, '8th')).not.toBe('correct');
+    expect(feedback({ value: 8 }, 'position 8')).not.toBe('correct');
+  });
+});
+
+describe('kind: multiplier', () => {
+  const key = { value: 3, kind: 'multiplier' };
+  it.each([
+    '3',
+    '×3',
+    'x3',
+    'X 3',
+    '*3',
+    'scale factor 3',
+    'scale factor of 3',
+    'SF = 3',
+    'k = 3',
+    '3 times',
+    'times 3',
+  ])('accepts %s', (text) => expect(feedback(key, text)).toBe('correct'));
+  it('reads a fraction after the sign when the key allows fractions', () => {
+    const third = {
+      value: 1 / 3,
+      tolerance: { abs: 0.001 },
+      allow_fraction: true,
+      kind: 'multiplier',
+    };
+    expect(feedback(third, '×1/3')).toBe('correct');
+    expect(feedback(third, 'k = 1/3')).toBe('correct');
+  });
+  it.each(['×4', '3x', '-3 times', 'x'])('refuses %s', (text) =>
+    expect(feedback(key, text)).not.toBe('correct'),
+  );
+  it('without kind the words are not read: "10 times" is not a difference of 10', () => {
+    expect(feedback({ value: 10 }, '10 times')).not.toBe('correct');
+    expect(feedback({ value: 3 }, '×3')).not.toBe('correct');
+  });
+  it('refuses an unknown kind in the key', () => {
+    expect(() => mark(numeric, { value: 3, kind: 'count' }, { text: '3' })).toThrow();
+  });
+});

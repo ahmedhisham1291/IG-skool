@@ -1,0 +1,206 @@
+// One canonical spelling per unit (W120, docs/adr/README.md "Unit spellings"). A typed unit and
+// every unit a key lists are both written in this form before they are compared, so a key that
+// lists `cm^2` accepts `square centimetres`, `sq. cm` and `cm squared`, and still refuses `cm`
+// and `cm^3`. A unit that is not in the table keeps its old spelling with a plain plural rule.
+
+/** Units of length: the only ones that may be squared or cubed. Each alias maps to its symbol. */
+const LENGTHS: Record<string, string> = {
+  mm: 'mm',
+  millimetre: 'mm',
+  millimeter: 'mm',
+  cm: 'cm',
+  centimetre: 'cm',
+  centimeter: 'cm',
+  m: 'm',
+  metre: 'm',
+  meter: 'm',
+  km: 'km',
+  kilometre: 'km',
+  kilometer: 'km',
+  mi: 'mi',
+  mile: 'mi',
+  in: 'in',
+  inch: 'in',
+  ft: 'ft',
+  foot: 'ft',
+  feet: 'ft',
+  unit: 'unit',
+};
+
+/** Other units, by singular alias. Plurals are found by `singular`. */
+const OTHERS: Record<string, string> = {
+  s: 's',
+  sec: 's',
+  second: 's',
+  min: 'min',
+  minute: 'min',
+  h: 'h',
+  hr: 'h',
+  hour: 'h',
+  yr: 'year',
+  g: 'g',
+  gram: 'g',
+  gramme: 'g',
+  kg: 'kg',
+  kilogram: 'kg',
+  kilogramme: 'kg',
+  kilo: 'kg',
+  mg: 'mg',
+  milligram: 'mg',
+  l: 'l',
+  litre: 'l',
+  liter: 'l',
+  ml: 'ml',
+  millilitre: 'ml',
+  milliliter: 'ml',
+  lb: 'lb',
+};
+
+/** Whole spellings that are one unit, checked before anything is split. */
+const WHOLE: Record<string, string> = {
+  '%': '%',
+  percent: '%',
+  'per cent': '%',
+  kmh: 'km/h',
+  kph: 'km/h',
+  kmph: 'km/h',
+  mph: 'mi/h',
+  // A cubic centimetre, as written on syringes and engines; it cannot mean anything else.
+  cc: 'cm^3',
+  le: 'egp',
+  'le.': 'egp',
+  egp: 'egp',
+  'e£': 'egp',
+  'egyptian pound': 'egp',
+  'egyptian pounds': 'egp',
+};
+
+const DEGREE_WORDS = new Set(['°', 'deg', 'degs', 'degree', 'degrees']);
+const SCALES: Record<string, string> = {
+  c: '°c',
+  celsius: '°c',
+  centigrade: '°c',
+  f: '°f',
+  fahrenheit: '°f',
+};
+
+const IRREGULAR: Record<string, string> = {
+  children: 'child',
+  people: 'person',
+  vertices: 'vertex',
+  feet: 'foot',
+};
+
+/** The singular of a word: `pounds` → `pound`, `boxes` → `box`, `cms` → `cm`. */
+export function singular(word: string): string {
+  const irregular = IRREGULAR[word];
+  if (irregular !== undefined) return irregular;
+  if (word.length < 3 || !word.endsWith('s') || word.endsWith('ss')) return word;
+  if (word.endsWith('ies') && word.length > 4) return `${word.slice(0, -3)}y`;
+  if (/(?:ch|sh|ss|x|z)es$/.test(word)) return word.slice(0, -2);
+  return word.slice(0, -1);
+}
+
+/**
+ * Lower case, `º` and `˚` as `°`, no dot between letters or words (`sq. cm`, `L.E`; a dot that
+ * ends the text stays, so `12 cm.` is not read as a unit), no braces or
+ * backslashes, `^(2)` as `^2`, single spaces.
+ */
+function tidy(input: string): string {
+  return input
+    .toLowerCase()
+    .replace(/[º˚]/g, '°')
+    .replace(/(\p{L})\.(?=[\p{L} ])/gu, '$1')
+    .replace(/[{}\\]/g, '')
+    .replace(/\^\((\d)\)/g, '^$1')
+    .replace(/\(|\)/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function base(word: string): string | undefined {
+  return LENGTHS[word] ?? OTHERS[word] ?? LENGTHS[singular(word)] ?? OTHERS[singular(word)];
+}
+
+function lengthBase(word: string): string | undefined {
+  return LENGTHS[word] ?? LENGTHS[singular(word)];
+}
+
+/** `square cm`, `sq cm`, `sqcm`, `cm squared`, `cm sq`, `cm^2`, `cm2`, and the same cubed. */
+function powered(t: string): string | undefined {
+  const forms: Array<[RegExp, string]> = [
+    [/^(?:square|sq) (.+)$/, '2'],
+    [/^(?:cubic|cu) (.+)$/, '3'],
+    [/^(.+?) ?(?:squared|sq|\^2|2)$/, '2'],
+    [/^(.+?) ?(?:cubed|\^3|3)$/, '3'],
+    [/^sq(\p{L}+)$/u, '2'],
+    [/^cu(\p{L}+)$/u, '3'],
+  ];
+  for (const [re, power] of forms) {
+    const m = re.exec(t);
+    const length = m ? lengthBase(m[1] as string) : undefined;
+    if (length !== undefined) return `${length}^${power}`;
+  }
+  return undefined;
+}
+
+/** `°`, `degrees`, `°C`, `degrees Celsius`, `C`, `fahrenheit`. */
+function degrees(t: string): string | undefined {
+  if (DEGREE_WORDS.has(t)) return '°';
+  const scale = SCALES[t];
+  if (scale !== undefined) return scale;
+  const space = t.startsWith('°') ? 1 : t.indexOf(' ');
+  if (space <= 0) return undefined;
+  const head = t.slice(0, space).trim();
+  const tail = t.slice(space).trim();
+  return DEGREE_WORDS.has(head) ? SCALES[tail] : undefined;
+}
+
+/** One unit with no `per`: a power of a length, a degree, a table unit or an unknown word. */
+function simple(t: string): string {
+  const whole = WHOLE[t];
+  if (whole !== undefined) return whole;
+  const found = degrees(t) ?? (t.includes(' ') ? undefined : base(t)) ?? powered(t);
+  if (found !== undefined) return found;
+  return t
+    .split(' ')
+    .map(singular)
+    .join('')
+    .replace(/(\p{L})(\d)/gu, '$1^$2');
+}
+
+/** Splits `km per hour`, `km/h` and `km an hour` into their two sides, or null. */
+function rate(t: string): [string, string] | null {
+  for (const sep of ['/', ' per ', ' an ']) {
+    const at = t.indexOf(sep);
+    if (at > 0 && at + sep.length < t.length)
+      return [t.slice(0, at).trim(), t.slice(at + sep.length).trim()];
+  }
+  return null;
+}
+
+/**
+ * The canonical spelling of a unit (`square centimetres` → `cm^2`, `km per hour` → `km/h`,
+ * `degrees` → `°`, `pupils` → `pupil`). Input should already be through `cleanMathText`.
+ */
+export function canonicalUnit(cleaned: string): string {
+  const t = tidy(cleaned);
+  if (t === '') return '';
+  const whole = WHOLE[t];
+  if (whole !== undefined) return whole;
+  const sides = rate(t);
+  if (sides) return `${simple(sides[0])}/${simple(sides[1])}`;
+  return simple(t).replace(/ /g, '');
+}
+
+/**
+ * The canonical units a key accepts. A key in degrees Celsius or Fahrenheit also accepts a bare
+ * degree (`30°`, `30 degrees`): the scale is the one the key asks for. The reverse is not true.
+ */
+export function acceptedUnits(canonicalKeyUnits: readonly string[]): Set<string> {
+  const accepted = new Set(canonicalKeyUnits);
+  for (const unit of canonicalKeyUnits) {
+    if (unit.includes('°c') || unit.includes('°f')) accepted.add(unit.replace(/°[cf]/g, '°'));
+  }
+  return accepted;
+}

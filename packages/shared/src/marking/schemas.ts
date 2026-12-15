@@ -60,6 +60,9 @@ export const mcqKeySchema = z.strictObject({
   correct: optionId,
 });
 
+/** What a numeric answer counts, when its words may stand around the number (labels.ts). */
+export const NUMBER_KINDS = ['position', 'multiplier'] as const;
+
 const unitList = z.array(z.string().trim().min(1).max(20)).min(1);
 
 /**
@@ -70,6 +73,8 @@ const unitList = z.array(z.string().trim().min(1).max(20)).min(1);
  * - `units`: accepted spellings of the unit, such as `["cm^2"]`; `cm2`, `cm²` and `CM^2` match too.
  *   With `unit_required` an answer without a unit is wrong; otherwise the unit may be left out.
  * - `allow_fraction`: accept `2/5` for 0.4. Off by default, so "write as a decimal" means a decimal.
+ * - `kind`: `position` also reads `8th`, `position 8`, `22nd term`; `multiplier` also reads `×3`,
+ *   `x3`, `scale factor 3`, `3 times` (labels.ts). A name and `=` (`x = 4`) is always read.
  */
 export const numericKeySchema = z
   .strictObject({
@@ -85,6 +90,7 @@ export const numericKeySchema = z
     units: unitList.optional(),
     unit_required: z.boolean().optional(),
     allow_fraction: z.boolean().optional(),
+    kind: z.enum(NUMBER_KINDS).optional(),
   })
   .refine((k) => !(k.sig_figs !== undefined && k.decimal_places !== undefined), {
     message: 'Use sig_figs or decimal_places, not both',

@@ -2,6 +2,7 @@
 
 import { toAsciiDigits } from '../digits.ts';
 import { spellVulgarFractions } from './mixed.ts';
+import { acceptedUnits, canonicalUnit } from './units.ts';
 
 const SUPERSCRIPTS: Record<string, string> = {
   '⁰': '0',
@@ -51,18 +52,13 @@ export function cleanMathText(input: string): string {
 }
 
 /**
- * Normalises a unit so that spellings of the same unit compare equal:
- * `cm²`, `cm^2`, `cm2`, `CM ^ 2` and `\text{cm}^2` all become `cm^2`.
+ * The canonical spelling of a unit, so that spellings of the same unit compare equal (units.ts):
+ * `cm²`, `cm^2`, `cm2`, `\text{cm}^2`, `square centimetres`, `sq. cm` and `cm squared` all
+ * become `cm^2`; `km per hour` and `kmph` become `km/h`; `degrees` becomes `°`.
  */
 export function normaliseUnit(input: string): string {
   if (input.trim() === '$') return '$';
-  let s = unwrapTextCommands(input);
-  s = cleanMathText(s).toLowerCase();
-  s = s.replace(/[\s{}()]/g, '');
-  s = s.replace(/\\/g, '');
-  s = s.replace(/^(?:deg|degs|degree|degrees)$/, '°');
-  s = s.replace(/([a-z])(\d)/g, '$1^$2');
-  return s;
+  return canonicalUnit(cleanMathText(unwrapTextCommands(input)));
 }
 
 const TEXT_COMMANDS = ['\\text', '\\mathrm', '\\rm'];
@@ -111,7 +107,7 @@ export function splitTrailingUnit(
   text: string,
   units: readonly string[],
 ): { rest: string; unit: string | null } {
-  const wanted = new Set(units.map(normaliseUnit));
+  const wanted = acceptedUnits(units.map(normaliseUnit));
   const trimmed = text.trim();
   for (let start = Math.max(1, trimmed.length - MAX_UNIT_TEXT); start < trimmed.length; start++) {
     const candidate = normaliseUnit(trimmed.slice(start));
