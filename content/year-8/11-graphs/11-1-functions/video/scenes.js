@@ -1,365 +1,298 @@
 /* Scenes for "Functions" (Year 8, lesson 11.1). One function per scene of script.md; a step that
  * goes with words takes its time from them (s.said), so it appears when the voice says them.
- * Every point and line on a grid is placed from its coordinates through the grid's own mapping,
- * so each point sits exactly on its line. Rendered by tooling/lesson-video. */
+ * The booking fee is brassDeep and the hourly charge skyDeep in every scene. Rendered by
+ * tooling/lesson-video. */
 /* global lessonVideo */
 
-// A coordinate grid shown from 0 s. Returns g(x, y): the canvas position of the point (x, y).
-// The numbers sit outside the grid (under the bottom edge, left of the left edge).
-const grid = (s, { L, T, u, x0, x1, y0, y1, ystep = 1 }) => {
-  const g = (x, y) => [L + (x - x0) * u, T + (y1 - y) * u];
-  const all = s.group();
-  for (let x = x0; x <= x1; x++) {
-    const ink = x === 0;
-    s.line(g(x, y0)[0], g(x, y0)[1], g(x, y1)[0], g(x, y1)[1], {
-      parent: all,
-      color: ink ? 'ink' : 'line',
-      width: ink ? 3 : 2,
-      layer: 'under',
-    });
-    s.text(String(x).replace('-', '−'), {
-      parent: all,
-      x: g(x, y0)[0],
-      y: g(x, y0)[1] + 34,
-      size: 28,
-      color: 'muted',
-    });
-  }
-  for (let y = y0; y <= y1; y++) {
-    const ink = y === 0;
-    s.line(g(x0, y)[0], g(x0, y)[1], g(x1, y)[0], g(x1, y)[1], {
-      parent: all,
-      color: ink ? 'ink' : 'line',
-      width: ink ? 3 : 2,
-      layer: 'under',
-    });
-    if (y % ystep === 0)
-      s.text(String(y).replace('-', '−'), {
-        parent: all,
-        x: L - 18,
-        y: g(x0, y)[1],
-        size: 28,
-        color: 'muted',
-        anchor: 'right',
-      });
-  }
-  s.text('$x$', { parent: all, x: g(x1, y0)[0] + 34, y: g(x1, y0)[1] + 34, size: 32 });
-  s.text('$y$', { parent: all, x: g(0, y1)[0], y: T - 34, size: 32 });
-  all.show(0, 0.4);
-  return g;
-};
-// The line of the function f between the inputs a and b, its ends worked out from f.
-const fnLine = (s, g, f, a, b, o = {}) =>
-  s.line(g(a, f(a))[0], g(a, f(a))[1], g(b, f(b))[0], g(b, f(b))[1], {
-    color: 'skyDeep',
-    width: 5,
-    ...o,
-  });
-// A point of f at the input x.
-const fnDot = (s, g, f, x, o = {}) => s.dot(g(x, f(x))[0], g(x, f(x))[1], { r: 11, ...o });
-// A dashed path through the given grid points, drawn leg by leg from cue t over dur seconds.
-const dashedPath = (s, g, pts, t, dur, o = {}) =>
-  pts.slice(1).forEach((p, i) => {
-    const [a, b] = [g(...pts[i]), g(...p)];
-    s.dashed(a[0], a[1], b[0], b[1], t + (dur * i) / (pts.length - 1), dur / (pts.length - 1), {
-      color: 'muted',
-      ...o,
-    });
-  });
-const neg = (n) => String(n).replace('-', '−');
+// A booking-fee block (60) or an hour block (120).
+const fee = (s, x, y, o = {}) =>
+  s.block('60', x, y, { w: 120, h: 84, color: 'brassDeep', size: 40, ...o });
+const hour = (s, x, y, o = {}) =>
+  s.block('120', x, y, { w: 120, h: 84, color: 'skyDeep', size: 40, ...o });
 
-const twoXPlusOne = (x) => 2 * x + 1;
-const plotGrid = (s) => grid(s, { L: 600, T: 150, u: 58, x0: -3, x1: 3, y0: -4, y1: 7 });
+// A strike-through line over an item, drawn from cue t.
+const strike = (s, item, t) => {
+  const b = s.bounds(item);
+  return s
+    .line(b.cx - b.w / 2 - 8, b.cy, b.cx + b.w / 2 + 8, b.cy, {
+      color: 'danger',
+      width: 5,
+      allow: 'a strike-through over what it marks wrong',
+    })
+    .draw(t, 0.4);
+};
 
 lessonVideo([
   // Scene 1: Hook
   (s) => {
     s.text('Functions', { x: 960, y: 130, font: 'jost', size: 56 }).show(0, 0.4);
-    s.text('10 pounds to start', { x: 960, y: 260, size: 40 }).show(s.said('ten pounds to start'));
-    s.text('+ 3 pounds a km', { x: 960, y: 320, size: 40 }).show(
-      s.said('three pounds for every kilometre'),
+    const pitch = s.group();
+    s.rect(600, 230, 720, 300, { parent: pitch, width: 3, radius: 12, fill: 'surface' });
+    s.line(960, 230, 960, 530, { parent: pitch, width: 2 });
+    s.circle(960, 380, 60, { parent: pitch, width: 2 });
+    pitch.show(0, 0.4);
+    s.text('Booking fee: 60 pounds', { x: 960, y: 610, size: 40, color: 'brassDeep' }).show(
+      s.said('a booking fee of sixty pounds'),
     );
-    const trip = s.said('a four kilometre trip');
-    s.block('4 km', 560, 480, { w: 200, h: 110, color: 'skyDeep', size: 48, math: false }).pop(
-      trip,
+    s.text('+ 120 pounds an hour', { x: 960, y: 680, size: 40, color: 'skyDeep' }).show(
+      s.said('one hundred and twenty pounds for every hour'),
     );
-    s.block('\\times 3,\\; \\text{then} + 10', 960, 480, { w: 380, h: 130, size: 44 }).pop(
-      trip + 0.4,
+    s.block('420 pounds', 1590, 380, { w: 280, h: 130, size: 44, math: false }).pop(
+      s.said('four hundred and twenty pounds in a jar'),
     );
-    const out = s.said('That is twenty-two pounds');
-    s.arrow('M 670 480 L 760 480', { width: 4 }).draw(out - 0.6, 0.4);
-    s.arrow('M 1160 480 L 1230 480', { width: 4 }).draw(out, 0.4);
-    s.block('22 pounds', 1360, 480, {
-      w: 230,
-      h: 110,
-      color: 'brassDeep',
-      size: 44,
-      math: false,
-    }).pop(out);
-    const io = s.said('The distance goes in');
-    s.text('input', { x: 560, y: 580, size: 34, color: 'skyDeep' }).show(io);
-    s.text('output', { x: 1360, y: 580, size: 34, color: 'brassDeep' }).show(
-      s.said('the cost comes out'),
+    s.text('in the jar', { x: 1590, y: 490, size: 30, color: 'muted' }).show(
+      s.said('four hundred and twenty pounds in a jar'),
     );
-    s.text('function', { x: 960, y: 385, size: 34, color: 'muted' }).show(
-      s.said('called a function'),
+    s.text('Fares: 2 hours', { x: 330, y: 380, size: 36, color: 'muted' }).show(
+      s.said('only pays for two hours'),
     );
-    s.math('y = 3x + 10', { x: 960, y: 720, size: 80 }).show(s.said('We write it'));
-  },
-
-  // Scene 2: A table of values
-  (s) => {
-    s.math('y = 2x + 1', { x: 960, y: 170, size: 72 }).show(0, 0.3);
-    s.text('$\\times 2$, then $+ 1$', { x: 960, y: 260, size: 40, color: 'muted' }).show(
-      s.said('multiply the input by two'),
-    );
-    const xs = [-2, -1, 0, 1, 2];
-    const cx = (i) => 720 + i * 160;
-    const table = s.group();
-    s.rect(480, 330, 960, 220, { parent: table, width: 3, radius: 16 });
-    s.line(480, 440, 1440, 440, { parent: table, width: 2 });
-    s.line(640, 330, 640, 550, { parent: table, width: 2 });
-    for (let i = 1; i < 5; i++)
-      s.line(640 + i * 160, 330, 640 + i * 160, 550, { parent: table, color: 'line', width: 2 });
-    s.text('$x$', { parent: table, x: 560, y: 385, size: 44 });
-    s.text('$y$', { parent: table, x: 560, y: 495, size: 44 });
-    xs.forEach((x, i) => s.text(neg(x), { parent: table, x: cx(i), y: 385, size: 44 }));
-    table.show(0, 0.4);
-    const outs = [
-      'the output is negative three',
-      'Two times negative one, plus one, is negative one',
-      'y is one',
-      'y is three',
-      'y is five',
-    ];
-    xs.forEach((x, i) =>
-      s
-        .text(neg(twoXPlusOne(x)), { x: cx(i), y: 495, size: 44, color: 'skyDeep' })
-        .show(s.said(outs[i])),
-    );
-    const w1 = s.math(['2 \\times', '(-2)', '+ 1', '= -3'], { x: 960, y: 660, size: 56 });
-    w1.part(0).show(s.said('Two times negative two'));
-    w1.part(1).show(s.said('Two times negative two'));
-    w1.part(2).show(s.said('Add one'));
-    w1.part(3).show(s.said('the output is negative three'));
-    const w2 = s.math(['2 \\times', '(-1)', '+ 1 = -1'], { x: 960, y: 760, size: 56 });
-    const two = s.said('Two times negative one');
-    w2.part(0).show(two);
-    w2.part(1).show(two);
-    w2.part(2).show(s.said('plus one, is negative one'));
-    const br = s.said('The brackets keep');
-    w1.part(1).color(br, 'brassDeep');
-    w2.part(1).color(br, 'brassDeep');
-  },
-
-  // Scene 3: Plot the points
-  (s) => {
-    const g = plotGrid(s);
-    s.text('Plot the points', { x: 1340, y: 240, font: 'jost', size: 44 }).show(0, 0.3);
-    const first = s.said('the first point is');
-    s.text('(−2, −3)', { x: 1150, y: 330, size: 40, anchor: 'left' }).show(first);
-    dashedPath(
-      s,
-      g,
-      [
-        [0, 0],
-        [-2, 0],
-        [-2, -3],
-      ],
-      s.said('Go across to negative two'),
-      1.6,
-    );
-    fnDot(s, g, twoXPlusOne, -2).pop(s.said('down to negative three'));
-    const rest = [
-      [-1, 'negative one, negative one', '(−1, −1)'],
-      [0, 'Then zero, one', '(0, 1)'],
-      [1, 'Then one, three', '(1, 3)'],
-      [2, 'two, five', '(2, 5)'],
-    ];
-    rest.forEach(([x, words, label], i) => {
-      const at = s.said(words);
-      fnDot(s, g, twoXPlusOne, x).pop(at);
-      s.text(label, { x: 1150, y: 400 + i * 70, size: 40, anchor: 'left' }).show(at);
-    });
-    fnLine(s, g, twoXPlusOne, -2.5, 3, { layer: 'under' }).draw(
-      s.said('Join them with a ruler'),
-      1.6,
-    );
-    s.math('y = 2x + 1', { x: 1150, y: 720, size: 56, color: 'skyDeep', anchor: 'left' }).show(
-      s.said('This line is the graph'),
+    s.text('?', { x: 960, y: 760, font: 'jost', size: 80, color: 'brassDeep' }).pop(
+      s.said('you will know exactly'),
     );
   },
 
-  // Scene 4: Read the graph
+  // Scene 2: Writing a function
   (s) => {
-    const g = plotGrid(s);
-    fnLine(s, g, twoXPlusOne, -2.5, 3, { layer: 'under' }).show(0, 0.4);
-    s.text('Read the graph', { x: 1340, y: 240, font: 'jost', size: 44 }).show(0, 0.3);
-    const inAt = s.said('Take the input one and a half');
-    s.dot(g(1.5, 0)[0], g(1.5, 0)[1], { r: 9, color: 'brassDeep' }).pop(inAt);
-    dashedPath(
-      s,
-      g,
-      [
-        [1.5, 0],
-        [1.5, 4],
-        [0, 4],
-      ],
-      s.said('Go up to the line'),
-      1.4,
-      { color: 'brassDeep' },
+    s.text('Write a function', { x: 960, y: 140, font: 'jost', size: 52 }).show(0, 0.4);
+    const one = s.said('One hour costs');
+    s.text('1 hour', { x: 300, y: 300, size: 36, anchor: 'left' }).show(one);
+    hour(s, 760, 300).pop(one);
+    fee(s, 620, 300).pop(s.said('plus sixty'));
+    s.math('= 180', { x: 860, y: 300, size: 48, anchor: 'left' }).show(
+      s.said('which makes one hundred and eighty pounds'),
     );
-    fnDot(s, g, twoXPlusOne, 1.5, { color: 'brassDeep' }).pop(s.said('Go up to the line') + 0.7);
-    s.text('input 1.5 → output 4', { x: 1150, y: 360, size: 40, anchor: 'left' }).show(
-      s.said('The output is four'),
+    const two = s.said('Two hours cost');
+    s.text('2 hours', { x: 300, y: 430, size: 36, anchor: 'left' }).show(two);
+    hour(s, 760, 430).pop(two + 0.4);
+    hour(s, 900, 430).pop(two + 0.8);
+    const fee2 = fee(s, 620, 430).pop(s.said('plus sixty', 2));
+    s.math('= 300', { x: 1000, y: 430, size: 48, anchor: 'left' }).show(
+      s.said('which makes three hundred pounds'),
     );
-    s.math('2 \\times 1.5 + 1 = 4', {
-      x: 1150,
-      y: 430,
-      size: 40,
+    s.text('paid once', { x: 620, y: 510, size: 28, color: 'brassDeep' }).show(
+      s.said('paid only once'),
+    );
+    fee2.pulse(s.said('paid only once'));
+    s.text('$h$ = number of hours,  $c$ = cost in pounds', {
+      x: 960,
+      y: 580,
+      size: 36,
       color: 'muted',
-      anchor: 'left',
-    }).show(s.said('Check'));
-    dashedPath(
-      s,
-      g,
+    }).show(s.said('Let h be the number of hours'));
+    s.math(['c =', '120', 'h +', '60'], {
+      x: 960,
+      y: 670,
+      size: 80,
+      gap: 0.12,
+      colors: [null, 'skyDeep', null, 'brassDeep'],
+    }).show(s.said('Then c equals'));
+    s.text('120: the charge for each hour', { x: 660, y: 755, size: 30, color: 'skyDeep' }).show(
+      s.said('is the charge for each hour'),
+    );
+    s.text('60: the fixed booking fee', { x: 1260, y: 755, size: 30, color: 'brassDeep' }).show(
+      s.said('the sixty is the fixed booking fee'),
+    );
+  },
+
+  // Scene 3: Using the function, and Fares doubles
+  (s) => {
+    s.math('c = 120h + 60', { x: 960, y: 140, size: 56 }).show(0, 0.4);
+    s.text('Fares', { x: 600, y: 240, font: 'jost', size: 40, color: 'muted' }).show(0, 0.4);
+    s.text('Shahd', { x: 1320, y: 240, font: 'jost', size: 40, color: 'muted' }).show(0, 0.4);
+    const says = s.said('so he says two hours cost');
+    s.math(['2 \\times 180', '= 360'], { x: 600, y: 320, size: 48 }).show(says);
+    fee(s, 400, 440).pop(says);
+    hour(s, 530, 440).pop(says);
+    const fee2 = fee(s, 670, 440).pop(says + 0.4);
+    hour(s, 800, 440).pop(says + 0.4);
+    const twice = s.said('pays the booking fee twice');
+    fee2.color(twice, 'danger');
+    s.cross(fee2, twice + 0.3);
+    const right = s.said('The function gives three hundred');
+    s.math(['c = 120 \\times 2 + 60', '= 300'], {
+      x: 1320,
+      y: 320,
+      size: 48,
+      colors: [null, 'success'],
+    }).show(right);
+    fee(s, 1190, 440).pop(right);
+    hour(s, 1320, 440).pop(right);
+    hour(s, 1450, 440).pop(right);
+    s.text('With a fixed charge, doubling the hours does not double the cost.', {
+      x: 960,
+      y: 560,
+      size: 36,
+    }).show(s.said('doubling the hours does not double the cost'));
+    const half = s.math(['c = 120 \\times 1.5', '+ 60', '= 180 + 60', '= 240'], {
+      x: 960,
+      y: 690,
+      size: 52,
+    });
+    half.part(0).show(s.said('For one and a half hours'));
+    half.part(1).show(s.said('one hundred and twenty times one and a half'));
+    half.part(2).show(s.said('is one hundred and eighty'));
+    half.part(3).show(s.said('the cost is two hundred and forty pounds'));
+  },
+
+  // Scene 4: A function that goes down
+  (s) => {
+    s.text('A function that goes down', { x: 960, y: 140, font: 'jost', size: 52 }).show(0, 0.4);
+    const bat = s.group();
+    s.rect(330, 300, 220, 400, { parent: bat, width: 4, radius: 20 });
+    s.rect(400, 274, 80, 26, { parent: bat, width: 4, radius: 6 });
+    bat.show(0, 0.4);
+    // Fill levels: inner height 380 for 100 percent, from the bottom at y = 690.
+    const level = (pct) =>
+      s.rect(340, 690 - 3.8 * pct, 200, 3.8 * pct, {
+        fill: 'successSoft',
+        stroke: null,
+        layer: 'under',
+      });
+    const start = s.said('his battery starts at');
+    const l84 = level(84).show(start);
+    const p84 = s.text('84%', { x: 440, y: 500, font: 'jost', size: 44 }).show(start);
+    s.math('b = 84 - 12t', { x: 1180, y: 260, size: 64 }).show(
+      s.said('b equals eighty-four minus twelve t'),
+    );
+    const head = s.group();
+    s.text('$t$ (hours)', { parent: head, x: 1000, y: 360, size: 36, color: 'muted' });
+    s.text('$b$ (percent)', { parent: head, x: 1300, y: 360, size: 36, color: 'muted' });
+    s.line(860, 395, 1460, 395, { parent: head, width: 2 });
+    head.show(s.said('After t hours'));
+    const row = (t, b, y, words, bWords, color) => {
+      s.text(String(t), { x: 1000, y, size: 40 }).show(s.said(words));
+      const at = s.said(bWords);
+      s.text(b, { x: 1300, y, size: 40, color }).show(at);
+      return at;
+    };
+    const two = row(2, '60', 440, 'After two hours', 'which is sixty percent', 'ink');
+    const l60 = level(60).show(s.said('which is sixty percent'));
+    l84.hide(s.said('which is sixty percent'));
+    const p60 = s
+      .text('60%', { x: 440, y: 500, font: 'jost', size: 44 })
+      .show(s.said('which is sixty percent'));
+    p84.hide(two);
+    const seven = row(7, '0', 520, 'After seven hours', 'down to zero', 'ink');
+    l60.hide(seven);
+    p60.hide(seven);
+    s.text('0%', { x: 440, y: 500, font: 'jost', size: 44, color: 'danger' }).show(seven);
+    row(9, '−24', 600, 'Fares tries nine hours', 'negative twenty-four percent', 'danger');
+    s.text('owes him battery?', { x: 1300, y: 660, size: 30, color: 'danger' }).show(
+      s.said('his phone owes him battery'),
+    );
+    s.text('Makes sense: $t$ from 0 to 7', { x: 1160, y: 740, size: 40, color: 'success' }).show(
+      s.said('t only makes sense'),
+    );
+  },
+
+  // Scene 5: Two unknowns
+  (s) => {
+    s.text('Two unknowns', { x: 960, y: 140, font: 'jost', size: 52 }).show(0, 0.4);
+    s.block('water: 5 pounds', 640, 260, { w: 340, h: 84, size: 36, math: false }).pop(
+      s.said('Water costs five pounds a bottle'),
+    );
+    s.block('juice: 15 pounds', 1280, 260, { w: 340, h: 84, size: 36, math: false }).pop(
+      s.said('juice costs fifteen pounds'),
+    );
+    const fn = s.said('With w waters and j juices');
+    s.text('$w$ waters, $j$ juices', { x: 960, y: 360, size: 36, color: 'muted' }).show(fn);
+    s.math('5w + 15j = 60', { x: 960, y: 450, size: 80 }).show(
+      s.said('five w plus fifteen j equals sixty'),
+    );
+    const pair = s.math(['w = 3,\\; j = 3\\colon', '15 + 45 = 60'], { x: 780, y: 570, size: 48 });
+    pair.part(0).show(s.said('three waters and three juices'));
+    pair.part(1).show(s.said('Fifteen plus forty-five makes sixty'));
+    s.text('works', { x: 1240, y: 570, size: 40, color: 'success', anchor: 'left' }).show(
+      s.said('so that pair works'),
+    );
+    const five = s.math(['w = 5\\colon', '15j = 35'], { x: 780, y: 680, size: 48 });
+    five.part(0).show(s.said('with five waters'));
+    five.part(1).show(s.said('the juices would cost thirty-five pounds'));
+    const no = s.said('That is not a multiple of fifteen');
+    strike(s, five.part(1), no);
+    s.text('$w$ cannot be 5', { x: 1240, y: 680, size: 40, color: 'danger', anchor: 'left' }).show(
+      s.said('so w cannot be five'),
+    );
+  },
+
+  // Scene 6: Working backwards
+  (s) => {
+    s.text('Work backwards', { x: 960, y: 140, font: 'jost', size: 52 }).show(0, 0.4);
+    s.block('420 pounds', 1590, 320, { w: 280, h: 130, size: 44, math: false }).pop(0, 0.4);
+    s.math('120h + 60 = 420', { x: 760, y: 290, size: 60 }).show(
+      s.said('One hundred and twenty h, plus sixty, equals four hundred and twenty'),
+    );
+    s.text('take 60 from both sides', { x: 760, y: 360, size: 30, color: 'muted' }).show(
+      s.said('Take away the booking fee'),
+    );
+    s.math('120h = 360', { x: 760, y: 430, size: 60 }).show(
+      s.said('one hundred and twenty h equals three hundred and sixty'),
+    );
+    s.text('divide both sides by 120', { x: 760, y: 500, size: 30, color: 'muted' }).show(
+      s.said('Divide by one hundred and twenty'),
+    );
+    const h = s.math('h = 3', { x: 760, y: 570, size: 64, color: 'success' });
+    const at = s.said('h equals three');
+    h.show(at);
+    s.boxAround(h).draw(at + 0.3, 0.5);
+    s.math('120 \\times 3 + 60 = 420', { x: 760, y: 690, size: 48, color: 'muted' }).show(
+      s.said('Check'),
+    );
+    const win = s.said('So they get three whole hours');
+    s.text('3 hours', { x: 1590, y: 450, size: 44, color: 'success', font: 'jost' }).show(win);
+    const f = s.text('Fares: 2 hours', { x: 1590, y: 530, size: 32, color: 'muted' }).show(win);
+    strike(s, f, s.said('Fares is happy to be wrong'));
+  },
+
+  // Scene 7: Your turn
+  (s) => {
+    s.text('Your turn', { x: 960, y: 140, font: 'jost', size: 52 }).show(0, 0.4);
+    s.text('Bus: 900 pounds', { x: 700, y: 250, size: 40, color: 'brassDeep' }).show(
+      s.said('nine hundred pounds for the bus'),
+    );
+    s.text('+ 50 pounds a student', { x: 1220, y: 250, size: 40, color: 'skyDeep' }).show(
+      s.said('fifty pounds for each student'),
+    );
+    s.text('1. Write a function for the cost $c$ of $s$ students.', {
+      x: 960,
+      y: 340,
+      size: 36,
+    }).show(s.said('Write a function for the cost c'));
+    s.text('2. How many students can go for 2400 pounds?', { x: 960, y: 410, size: 36 }).show(
+      s.said('Then find how many students'),
+    );
+    s.text('Pause the video', { x: 960, y: 490, size: 40, color: 'brassDeep', font: 'jost' }).show(
+      s.said('Pause the video'),
+    );
+    s.math('c = 50s + 900', { x: 960, y: 575, size: 56, color: 'success' }).show(
+      s.said('The function is'),
+    );
+    const w = s.math(['50s = 2400 - 900', '= 1500'], { x: 960, y: 655, size: 48 });
+    w.part(0).show(s.said('Take nine hundred from two thousand four hundred'));
+    w.part(1).show(s.said('fifty s equals one thousand five hundred'));
+    const ans = s.math('s = 30', { x: 960, y: 735, size: 52, color: 'success' });
+    const at = s.said('thirty students can go');
+    ans.show(at);
+    s.boxAround(ans).draw(at + 0.3, 0.5);
+  },
+
+  // Scene 8: Summary
+  (s) => {
+    s.text('Summary', { x: 960, y: 140, font: 'jost', size: 52 }).show(0, 0.4);
+    [
       [
-        [0, 6],
-        [2.5, 6],
-        [2.5, 0],
+        'A function shows how one quantity',
+        'A function shows how one quantity depends on another.',
       ],
-      s.said('Go across from six'),
-      1.4,
-      { color: 'success' },
-    );
-    fnDot(s, g, twoXPlusOne, 2.5, { color: 'success' }).pop(s.said('Go across from six') + 0.6);
-    s.text('output 6 → input 2.5', { x: 1150, y: 560, size: 40, anchor: 'left' }).show(
-      s.said('The input is two and a half'),
-    );
-  },
-
-  // Scene 5: Points in a straight line
-  (s) => {
-    const f = (x) => 3 - x;
-    const g = grid(s, { L: 600, T: 240, u: 80, x0: -1, x1: 5, y0: -2, y1: 4 });
-    s.math('y = 3 - x', { x: 1340, y: 260, size: 56, anchor: 'left' }).show(0, 0.3);
-    const plotted = s.said('She plotted her points');
-    [0, 1, 3, 4].forEach((x) => fnDot(s, g, f, x).pop(plotted));
-    const wrong = s.dot(g(2, 2)[0], g(2, 2)[1], { r: 11 }).pop(plotted);
-    s.text('Her outputs: 3, 2, 2, 0, −1', { x: 1340, y: 360, size: 36, anchor: 'left' }).show(
-      plotted,
-    );
-    const out = s.said('One point is out of line');
-    fnLine(s, g, f, -1, 5, { layer: 'under' }).draw(out, 1.2);
-    wrong.color(out + 0.8, 'danger', 0.3, 'fill');
-    s.math('3 - 2 = 1', { x: 1340, y: 520, size: 52, color: 'success', anchor: 'left' }).show(
-      s.said('Three minus two is one'),
-    );
-    const fix = s.said('Fix the value');
-    wrong.move(fix, { y: g(2, 1)[1] }, 0.8);
-    wrong.color(fix + 0.8, 'success', 0.3, 'fill');
-  },
-
-  // Scene 6: Other forms
-  (s) => {
-    s.text('Make $y$ the subject', { x: 960, y: 150, font: 'jost', size: 48 }).show(0, 0.3);
-    s.line(960, 240, 960, 760, { color: 'line', width: 2 }).draw(0, 0.4);
-    s.math('x + y = 6', { x: 620, y: 300, size: 64 }).show(s.said('Take x plus y equals six'));
-    s.text('$- x$ on both sides', { x: 620, y: 400, size: 38, color: 'muted' }).show(
-      s.said('Subtract x from both sides'),
-    );
-    s.math('y = 6 - x', { x: 620, y: 500, size: 64, color: 'success' }).show(
-      s.said('Now y equals six minus x'),
-    );
-    s.math('2y = x + 4', { x: 1300, y: 300, size: 64 }).show(s.said('Two y equals x plus four'));
-    s.text('$\\div 2$ every term', { x: 1300, y: 400, size: 38, color: 'muted' }).show(
-      s.said('Divide every term by two'),
-    );
-    s.math('y = \\tfrac{1}{2}x + 2', { x: 1300, y: 500, size: 64, color: 'success' }).show(
-      s.said('So y equals a half x'),
-    );
-    const even = s.said('Choose even inputs');
-    const rows = s.group();
-    s.text('$x$', { parent: rows, x: 1100, y: 620, size: 40 });
-    s.text('$y$', { parent: rows, x: 1100, y: 700, size: 40 });
-    s.line(1060, 660, 1560, 660, { parent: rows, width: 2 });
-    [-4, 0, 4].forEach((x, i) =>
-      s.text(neg(x), { parent: rows, x: 1230 + i * 130, y: 620, size: 40 }),
-    );
-    rows.show(even);
-    [
-      [-4, 'y is zero'],
-      [0, 'y is two'],
-      [4, 'y is four'],
-    ].forEach(([x, words], i) =>
-      s
-        .text(neg(x / 2 + 2), { x: 1230 + i * 130, y: 700, size: 40, color: 'skyDeep' })
-        .show(s.said(words)),
-    );
-  },
-
-  // Scene 7: On the line? Solve with a graph
-  (s) => {
-    s.text('On the line?', { x: 620, y: 180, font: 'jost', size: 48 }).show(0, 0.3);
-    s.math('x + y = 6', { x: 620, y: 270, size: 56 }).show(0, 0.3);
-    s.math('(4, 2):\\; 4 + 2 = 6', { x: 620, y: 360, size: 48 }).show(s.said('Four plus two'));
-    s.text('on the line', { x: 620, y: 420, size: 36, color: 'success' }).show(
-      s.said('Yes, it is on the line'),
-    );
-    s.math('(3, 5):\\; 3 + 5 = 8', { x: 620, y: 500, size: 48 }).show(s.said('Three plus five'));
-    s.text('not on the line', { x: 620, y: 560, size: 36, color: 'danger' }).show(
-      s.said('So it is not'),
-    );
-    const solve = s.said('A graph can also solve');
-    const g = grid(s, { L: 1060, T: 180, u: 60, x0: -1, x1: 4, y0: -1, y1: 9 });
-    s.math('2x + 1 = 7', { x: 620, y: 660, size: 56 }).show(solve);
-    fnLine(s, g, twoXPlusOne, -1, 4, { layer: 'under' }).draw(s.said('use the graph'), 1);
-    const seven = () => 7;
-    fnLine(s, g, seven, -1, 4, { color: 'brassDeep', width: 4, layer: 'under' }).draw(
-      s.said('Find seven'),
-      0.8,
-    );
-    fnDot(s, g, twoXPlusOne, 3, { color: 'success' }).pop(s.said('Go across to the line'));
-    dashedPath(
-      s,
-      g,
-      [
-        [3, 7],
-        [3, 0],
-      ],
-      s.said('then down'),
-      0.8,
-      { color: 'success' },
-    );
-    s.math('x = 3', { x: 620, y: 750, size: 60, color: 'success' }).show(s.said('x equals three'));
-  },
-
-  // Scene 8: Watch out, and summary
-  (s) => {
-    const head = s.text('Watch out', { x: 960, y: 150, font: 'jost', size: 52 }).show(0, 0.3);
-    const watch = s.group();
-    [
-      ['Use brackets', 'Negative input: $2 \\times (-3) + 1 = -5$'],
-      ['Write the input first', 'Input first: $x = 1,\\, y = 4$ is $(1, 4)$'],
-      ['divide every term', 'Divide every term: $2y = x + 4$ gives $y = \\tfrac{1}{2}x + 2$'],
+      ['Choose letters that fit', 'Choose letters that fit: $c$ for cost, $h$ for hours.'],
+      ['A number times the letter', 'Number times the letter: the amount for each unit.'],
+      ['a number added on', 'Number added on: a fixed charge, paid once.'],
+      ['To work backwards', 'Work backwards: take away the fixed amount, then divide.'],
+      ['Check which values make sense', 'Check which values make sense.'],
+      ['two unknowns', 'Two unknowns: $5w + 15j = 60$.'],
     ].forEach(([words, t], i) =>
-      s
-        .text(t, { parent: watch, x: 360, y: 290 + i * 130, anchor: 'left', size: 40 })
-        .show(s.said(words)),
+      s.text(t, { x: 330, y: 240 + i * 72, anchor: 'left', size: 36 }).show(s.said(words)),
     );
-    const sum = s.said('To sum up');
-    watch.hide(sum - 0.4, 0.4);
-    head.hide(sum - 0.4, 0.4);
-    s.text('Summary', { x: 960, y: 150, font: 'jost', size: 52 }).show(sum);
-    [
-      ['A function turns', 'A function turns each input into one output.'],
-      ['A table of values gives', 'A table of values gives you points.'],
-      ['The points of a linear function', 'The points lie on a straight line.'],
-      ['Read the graph', 'Read the graph from input to output, or back.'],
-      ['And rearrange other forms', 'Rearrange other forms: make $y$ the subject.'],
-    ].forEach(([words, t], i) =>
-      s.text(t, { x: 400, y: 260 + i * 95, anchor: 'left', size: 40 }).show(s.said(words)),
-    );
-    s.compassArc(960, 790, 40, s.said('make y the subject first'), 0.8);
+    s.compassArc(960, 760, 30, s.said('never double a fixed charge'), 0.8);
   },
 ]);
