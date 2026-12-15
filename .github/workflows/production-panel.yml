@@ -2,8 +2,10 @@
 # production project `ig-skool` on every merge to main, and its "Deployment Checks" setting holds
 # each build back from https://ig-skool.vercel.app until the GitHub check named by this job's
 # `name` has passed on that commit. This job passes once the production server holds the
-# commit's server code: at once for a merge without server changes, after "Production
-# environment" (started by the same merge) has deployed it otherwise. Read only: it changes
+# commit's server code: at once for a merge without server changes, otherwise after CI has passed
+# on the commit and "Production environment" (started by "Production follows CI") has deployed
+# it (docs/adr/0091). A commit whose CI failed or was cancelled stays held: red here, its build
+# unpublished, and a later merge's build carries its code once that deploy is done. Read only: it changes
 # nothing anywhere. Green with a notice while automatic production deploys are off (the
 # repository variable PRODUCTION_PANEL_URL is not set). The test panel `ig-skool-test` has no
 # such check and is not affected.
@@ -30,7 +32,7 @@ jobs:
     name: Production server holds this commit
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 140
     steps:
       - name: Are automatic deploys on
         id: gate
@@ -48,18 +50,28 @@ jobs:
         if: steps.gate.outputs.on == 'true'
         with:
           node-version-file: .nvmrc
-      # Waits (up to 45 minutes) only while a "Production environment" run on main is queued,
-      # waiting for approval or deploying. The first look is quiet and repeated once a minute
-      # later: the deploy run that this same merge starts may not be listed yet.
+      # At once when the server already holds the commit. Otherwise it waits (up to 80 minutes)
+      # for CI of the commit, since no deploy starts before CI has passed, then (up to 45
+      # minutes) while "Production follows CI" or a "Production environment" run on main is
+      # queued, waiting or running. That look is quiet and repeated once a minute later: the
+      # run started after CI may not be listed yet.
       - name: Wait for the production server
         if: steps.gate.outputs.on == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.sha }}
+          CI_WAIT_S: '4800'
           WAIT_S: '2700'
         run: |
           code=0
-          REPORT=quiet node scripts/app-update/server-check.mjs production || code=$?
+          REPORT=quiet WAIT_S=0 node scripts/app-update/server-check.mjs production || code=$?
+          if [ "$code" = 1 ]; then
+            ci=0
+            REPORT=quiet node scripts/app-update/production-follows-ci.mjs ci || ci=$?
+            if [ "$ci" = 2 ]; then exit 2; fi
+            code=0
+            REPORT=quiet node scripts/app-update/server-check.mjs production || code=$?
+          fi
           if [ "$code" = 1 ]; then
             sleep 60
             code=0

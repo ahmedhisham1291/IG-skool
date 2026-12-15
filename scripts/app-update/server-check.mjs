@@ -9,17 +9,18 @@
 // Usage (GH_TOKEN, GITHUB_REPOSITORY, HEAD_SHA):
 //   node server-check.mjs test|production         does that server hold HEAD_SHA's server code?
 //     It waits up to WAIT_S seconds (default 900 for test, 0 for production), but only while
-//     the target's automatic deploy ("Deploy test server", or "Production environment" started
-//     by a merge, docs/adr/0083) has a run on main queued, waiting or in progress; when such a
-//     run finishes it looks again SETTLE_TRIES times SETTLE_S seconds apart before it answers
-//     "behind" (GitHub's lists catch up late). Otherwise it answers at once.
+//     the target's automatic deploy ("Deploy test server"; on production "Production follows
+//     CI" or the "Production environment" run it starts, docs/adr/0083, 0091) has a run on main
+//     queued, waiting or in progress; when such a run finishes it looks again SETTLE_TRIES
+//     times SETTLE_S seconds apart before it answers "behind" (GitHub's lists catch up late).
+//     Otherwise it answers at once.
 //   node server-check.mjs deployable test|production   may HEAD_SHA's server code go on it, that
 //     is: does the server not already hold server code newer than HEAD_SHA's?
 // Exit 0: yes; 1: no (one line says what to run; REPORT=quiet prints plain lines only);
 // 2: GitHub could not be read (never reported as "behind").
-// GitHub calls per check: one runs list per deploy workflow (it answers both "deployed" and
-// "still running", so the two can never disagree), one jobs answer per run looked at (usually
-// one), four commits-by-path, one commit per newest packages/shared/src commit looked at
+// GitHub calls per check: one runs list per deploy workflow, and one for "Production follows
+// CI" on production (a list answers both "deployed" and "still running", so the two can never
+// disagree), one jobs answer per run looked at (usually one), four commits-by-path, one commit per newest packages/shared/src commit looked at
 // (usually one or two), and up to three compares per deployed commit.
 
 /** Paths whose change the server must carry before an app or a lesson that may depend on it.
@@ -52,10 +53,12 @@ export const DEPLOY_STEPS = {
   'production-environment.yml': 'Deploy to the production project',
 };
 
-/** The workflow of each target whose queued or running run means a deploy is coming. */
+/** The workflows of each target whose queued or running run means a deploy is coming. On
+ * production a deploy starts only once CI has passed: "Production follows CI" decides, then
+ * starts "Production environment" (docs/adr/0091). */
 export const AUTO_DEPLOYER = {
-  test: 'deploy-test-server.yml',
-  production: 'production-environment.yml',
+  test: ['deploy-test-server.yml'],
+  production: ['production-follows-ci.yml', 'production-environment.yml'],
 };
 
 const PENDING = new Set(['queued', 'in_progress', 'waiting', 'pending', 'requested']);
@@ -87,12 +90,13 @@ export function changesServer(commit) {
  * deploy step ran; a green run without the access token did not), and whether a run of the
  * target's automatic deploy is still queued, waiting or in progress. Two separate reads could disagree: a run that
  * finished between them was neither deployed nor running. */
-async function deployState(gh, target) {
+export async function deployState(gh, target) {
   const shas = [];
   let pending = false;
-  for (const file of DEPLOYERS[target]) {
+  for (const file of new Set([...AUTO_DEPLOYER[target], ...DEPLOYERS[target]])) {
     const runs = await gh(`/actions/workflows/${file}/runs?branch=main&per_page=30`);
-    if (file === AUTO_DEPLOYER[target]) pending = isPending(runs);
+    if (AUTO_DEPLOYER[target].includes(file)) pending ||= isPending(runs);
+    if (!DEPLOYERS[target].includes(file)) continue;
     for (const run of runs.workflow_runs ?? []) {
       if (run.status !== 'completed' || run.conclusion !== 'success') continue;
       if (deployedBy(await gh(`/actions/runs/${run.id}/jobs`), DEPLOY_STEPS[file])) {
@@ -128,8 +132,8 @@ async function serverCommits(gh, sha) {
   return [...found];
 }
 
-/** The server commits of `of` that are not in the history of `at`. */
-async function missingIn(gh, at, commits) {
+/** The commits of `commits` that are not in the history of `at`. */
+export async function missingIn(gh, at, commits) {
   const missing = [];
   for (const c of commits) {
     if (c === at) continue;
@@ -244,7 +248,8 @@ function behind(io, env, target, result) {
   return 1;
 }
 
-async function gh(path) {
+/** One GitHub REST read of this repository (GH_TOKEN, GITHUB_REPOSITORY). */
+export async function gh(path) {
   const headers = { accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28' };
   if (process.env.GH_TOKEN) headers.authorization = `Bearer ${process.env.GH_TOKEN}`;
   const res = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}${path}`, {

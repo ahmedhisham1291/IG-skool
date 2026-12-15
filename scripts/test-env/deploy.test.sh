@@ -31,4 +31,10 @@ check 'refuses when the server runs newer server code, changing nothing' bash -c
 # GitHub unreadable: a warning, and the deploy goes on (test only; production refuses).
 unread=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 DRY_SERVER_STATE=unreadable bash scripts/test-env/deploy.sh 2>&1) && code=0 || code=$?
 check 'deploys with a warning when GitHub cannot be read' bash -c '[ "$1" = 0 ] && grep -q "warning" <<<"$2" && grep -q "db push" <<<"$2"' _ "$code" "$unread"
+# A failed function deploy after the migrations: one more try, then a red run that says the
+# database is already updated.
+once=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 DRY_FUNCTIONS_FAIL=once bash scripts/test-env/deploy.sh 2>&1) && code=0 || code=$?
+check 'tries the function deploy once more' bash -c '[ "$1" = 0 ] && grep -q "functions retry" <<<"$2" && grep -q "supabase functions deploy" <<<"$2"' _ "$code" "$once"
+always=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 DRY_FUNCTIONS_FAIL=always bash scripts/test-env/deploy.sh 2>&1) && code=0 || code=$?
+check 'stops after the second failure and says the database is updated' bash -c '[ "$1" != 0 ] && [ "$(grep -c "function deploy failed" <<<"$2")" = 2 ] && grep -q "database is already updated" <<<"$2"' _ "$code" "$always"
 [ "$failures" = 0 ] || { echo "$failures check(s) failed"; exit 1; }

@@ -1,6 +1,6 @@
 # 0083 Production follows main by itself: the server first, then the panel
 
-- Status: accepted
+- Status: accepted (amended by 0091: a merge reaches production only after CI passed for it)
 - Date: 2026-12-15
 - Amends: 0060, 0068, 0075
 

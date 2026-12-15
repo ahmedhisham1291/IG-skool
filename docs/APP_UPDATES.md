@@ -19,8 +19,8 @@ accept the app before it and the app after it. Functions refuse unknown fields (
 so an app that sends a new field needs a server that already knows it:
 
 1. the server change merges and is deployed (test: "Deploy test server", by itself; production:
-   "Production environment", by itself once its one-time steps are done, docs/adr/0083, by hand
-   before that);
+   "Production environment", by itself once its one-time steps are done and CI has passed,
+   docs/adr/0083 and 0091, by hand before that);
 2. only then the app update or build that uses it goes out.
 
 A server change that removes or renames something the app sends waits until every phone has the
@@ -37,8 +37,9 @@ so any number of lesson merges in between is fine). If server files (`supabase/f
 stops with what to run.
 A test run waits, up to 15 minutes, only while a "Deploy test server" run is queued or in progress.
 A production app run never waits; "Publish lessons to production" and the "Production panel" check
-(docs/adr/0083) wait only while a "Production environment" run on `main` is queued, waiting for
-approval or deploying.
+(docs/adr/0083) wait only while a "Production environment" or "Production follows CI" run on
+`main` is queued, waiting for approval or deploying (docs/adr/0091); the panel check first waits
+for CI of its commit, since no production deploy starts before CI has passed.
 Each look reads every deploy run once, so "deployed" and "still running" come from the same answer
 (two reads once missed a deploy that finished between them: "App update" on d2e50ee, W110); and
 when a running deploy has finished, it looks three more times, 5 seconds apart, before it says

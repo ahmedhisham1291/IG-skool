@@ -55,7 +55,7 @@ The aim: a feature can be added, changed or removed without touching the others,
 - Environment variables are read in one validated `env.ts` per app and one for the functions. A missing variable turns its feature off there, not in scattered checks.
 - Feature switches are `app_settings` keys named `feature.<name>`, read through one typed helper. A feature that is off shows no entry point.
 - One error shape end to end: a typed `AppError` with a `code`. User messages come from `strings.ts` by code; unknown errors go to the logger.
-- Migrations are small and forward-only; a merged migration is never edited. A table change comes with its RLS policies and pgTAP tests in the same pull request.
+- Migrations are small and forward-only; a merged migration is never edited. A new migration's name must sort after every migration on `origin/main` when it is merged. A table change comes with its RLS policies and pgTAP tests in the same pull request.
 - Keep files under about 300 lines and functions to one job. No `any`, no dead or commented-out code, no copy-paste between features: lift shared code to `src/lib`, `src/ui` or `packages/shared`.
 - A choice that later readers will ask about gets a short record in `docs/adr/`.
 

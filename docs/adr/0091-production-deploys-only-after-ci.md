@@ -1,0 +1,90 @@
+# 0091 Production deploys a commit only after CI passed for it
+
+- Status: accepted
+- Date: 2026-12-15
+- Amends: 0083 (and 0075, 0068 where they name the merge run)
+
+## Context
+
+Under 0083 a merge to `main` that touched server paths started "Production environment", whose
+deploy job needed only the switch (`PRODUCTION_PANEL_URL`). Nothing waited for CI: a commit whose
+CI failed, was cancelled or never ran went to production, migrations first. `main` is not
+protected (the REST merge accepts a pull request with red checks), the owner's one-time steps
+remove the required reviewers, and CI on `main` keeps one waiting run that the next merge
+replaces, so many merged commits end with a cancelled CI run (five in a row on the morning of 15
+December). Review finding C-W1.
+
+## Decision
+
+- **CI first, for the exact commit.** "Production environment" loses its `push` trigger and
+  keeps only the run by hand (`workflow_dispatch`, typed word). Its first job, "CI passed for this
+  commit", runs outside the `production` environment with no secret and waits for the CI workflow
+  of `github.sha` on `main` (`scripts/app-update/production-follows-ci.mjs ci`): it goes on only
+  when a CI run of that commit succeeded, and refuses at once when CI failed or was cancelled,
+  after 10 minutes when no CI run is listed, after 80 minutes while CI still runs. The deploy job
+  `needs` it.
+- **A follower decides when.** The new workflow "Production follows CI" runs on `workflow_run` of
+  CI (completed, branch `main`, push events of this repository). With the switch unset it ends
+  green within seconds with the notice of 0083 and reads nothing more. Otherwise the script's
+  `decide` mode starts "Production environment" (a `workflow_dispatch` with the switch's value as
+  `panel_url`; the workflow token may start that event) only when CI succeeded, the CI's commit is
+  still the newest on `main`, and production lacks a change under the old trigger paths
+  (`DEPLOY_PATHS`: the last production deploy does not contain the newest commit of each path).
+  A CI that failed on the newest commit while a server change waits makes the follower red.
+- **Cancelled CI.** When a newer merge replaces a commit's CI, that commit is not deployed; the
+  first later commit whose CI succeeds is, because the follower compares with what production
+  last deployed, not with what the one commit changed. A later commit that changes no server file
+  therefore still carries the earlier server change.
+- **Runs by hand also need a green CI.** The typed word is not a review of the code, and a run by
+  hand applies the same migrations to the same database; anyone who can merge can start one. At a
+  quiet time the newest commit's CI is either green or still running (a run is only cancelled by
+  a newer merge), so the rule costs a wait, not a dead end. A hand run while CI is red refuses
+  with a line saying to start again once CI is green.
+- **Why a follower and a dispatch, not a push trigger that waits or a `workflow_run` deploy.**
+  `server-check.mjs` counts a deploy by the run's `head_sha` and the success of the step "Deploy
+  to the production project", reading the 30 newest runs of the deploy workflow. A run on every
+  merge (a push trigger without paths, or `workflow_run` on the deploy workflow itself) would fill
+  that list with runs that deployed nothing, pushing the last real deploy out of sight and costing
+  one jobs read per run. A `workflow_run` run's own `github.sha` is the tip of `main`, not the CI
+  run's commit, which would mislabel the deploy. With the dispatch, the deploy workflow's runs stay
+  deploys, each run deploys its own `head_sha`, and its CI job checks that very commit again (a
+  merge between the decision and the dispatch only makes the run wait for the newer commit's CI).
+- **The panel.** "Production panel" answers at once when the server already holds the commit;
+  otherwise it waits for CI of its commit (no deploy starts before), then, as before, while a
+  "Production follows CI" or "Production environment" run on `main` is queued or running
+  (`AUTO_DEPLOYER.production` lists both). Timeout 140 minutes. A commit whose CI failed or was
+  cancelled is red there, its build stays unpublished, and a newer merge's check (which cancels
+  the older one) publishes the panel once its server is deployed: never red for ever, never ahead
+  of the server.
+- **Concurrency stays.** "Production environment": one run at a time, never cancelled in the
+  middle, the newest waiting run replaces an older waiting one; the CI wait runs in a job outside
+  the environment. Re-running an old run still cannot put older server code back: its CI job
+  passes for its old commit, then `configure.sh` refuses older server code (0075). Re-running an
+  old follower run reads the current tip and deploys nothing for an older commit.
+- **Function deploy after the migrations (finding C-W4).** `push_schema` applies the migrations
+  and then deploys the functions; when the function deploy fails, production runs the new schema
+  with the old functions. The deploy is safe to repeat, so it is tried once more after 30 seconds;
+  a second failure stops the run with a hint that the database is already updated and a new run
+  is needed soon (the owner's guide says the same).
+- **Migration order.** `supabase db push` (without `--include-all`) refuses a migration whose
+  name sorts before the newest one applied, while CI builds a fresh database in name order. The
+  CI `checks` job now fails a branch whose new migrations sort before the newest migration on
+  `origin/main` (`tooling/migration-order`). It cannot see a migration that lands on `main` after
+  the branch's last CI run; the owner's ruleset with "Require branches to be up to date"
+  (docs/PRODUCTION_ENVIRONMENT.md, one-time step 4) closes that, since every merge then needs a
+  green CI on a head that contains `main`. `--include-all` is rejected: it would apply an
+  older-named migration after newer ones on a database with real families, in an order no CI
+  build has run (a function redefined in it would silently undo the newer definition).
+
+## Consequences
+
+- With automatic deploys on, every merged database change reaches production with no person
+  approving it; CI on that exact commit is the only gate. Without the owner's ruleset on `main`
+  a pull request can still be merged with red checks; its CI then runs again on `main` and
+  production waits for it, but anything the tests do not catch goes out. A backup or
+  point-in-time recovery must be on before the switch is set.
+- A server change reaches production about one CI run (around 30 minutes, more while CI runs
+  queue) after its merge, not minutes; the panel waits that long too.
+- Merging this record's pull request starts no "Production environment" run; with the switch
+  unset, the "Production follows CI" run after its CI ends green with the notice.
+- The follower holds `actions: write` (to start the deploy workflow), the only write it has.

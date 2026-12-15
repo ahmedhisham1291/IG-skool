@@ -1,0 +1,62 @@
+# Production follows main, but only through a passed CI (docs/adr/0083, 0091). Runs each time a
+# CI run on main ends, whatever its result. While the repository variable PRODUCTION_PANEL_URL is
+# not set (automatic production deploys off), it ends green within seconds with a notice and
+# reads nothing more. Otherwise scripts/app-update/production-follows-ci.mjs decides: when CI
+# passed on the newest commit of main and production lacks a server change (including one whose
+# own CI was cancelled by a newer merge), it starts "Production environment" on main, which
+# checks CI for its own commit again and deploys. When CI failed on the newest commit and holds a
+# server change back, this run is red. It holds no production secret and runs main's own code,
+# never the code of the CI run it follows.
+name: Production follows CI
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  decide:
+    name: Did CI pass for the newest commit
+    if: github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write # starts "Production environment" (workflow_dispatch) and reads the runs
+    steps:
+      - name: Are automatic deploys on
+        id: gate
+        env:
+          AUTO_PANEL_URL: ${{ vars.PRODUCTION_PANEL_URL }}
+        run: |
+          if [ -n "$AUTO_PANEL_URL" ]; then echo "on=true" >>"$GITHUB_OUTPUT"; exit 0; fi
+          echo "::notice title=Production follows CI::Automatic production deploys are off: the repository variable PRODUCTION_PANEL_URL is not set, so nothing was deployed (docs/PRODUCTION_ENVIRONMENT.md, \"One-time steps for automatic deploys\")."
+          echo "Nothing deployed: automatic production deploys are off until the repository variable PRODUCTION_PANEL_URL is set (docs/PRODUCTION_ENVIRONMENT.md, \"One-time steps for automatic deploys\")." >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: steps.gate.outputs.on == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        if: steps.gate.outputs.on == 'true'
+        with:
+          node-version-file: .nvmrc
+      - name: Decide
+        id: decide
+        if: steps.gate.outputs.on == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_SHA: ${{ github.event.workflow_run.head_sha }}
+          CI_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: node scripts/app-update/production-follows-ci.mjs decide
+      # A run started with the workflow's token is one of the two events that token may start.
+      # The started run deploys the newest commit of main and checks its CI again first.
+      - name: Start the production deploy
+        if: steps.decide.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PANEL_URL: ${{ vars.PRODUCTION_PANEL_URL }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/production-environment.yml/dispatches" -f ref=main -f 'inputs[confirm]=production' -f "inputs[panel_url]=$PANEL_URL" >/dev/null
