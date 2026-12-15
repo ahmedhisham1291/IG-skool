@@ -14,7 +14,7 @@ the notes use (a solution set on a number line, why a negative number reverses t
 steps of a two-sided inequality), each with its PNG. `lab.html` is a self-contained interactive lab
 (Solve, where the student changes the numbers and the sign and sees each step and the solution set;
 Reverse; then 6 practice challenges that report progress to the app). `video/script.md` is the plan
-for a narrated animation in 8 scenes, about 4 minutes, in the "lively lessons" style: Eyad has
+for a narrated animation in 8 scenes, about 4 minutes 11 seconds with the recording, in the "lively lessons" style: Eyad has
 2000 MB of phone data, must keep at least 500 MB for maps, and wants to watch 120 MB football
 clips.
 
