@@ -393,8 +393,8 @@
       <p class="intro">
         A division asks how many times the divisor fits into the dividend. Drag the handles on the
         number line and the graph, and watch the answer change. You will see why we can make the
-        divisor a whole number first, and why dividing by a number less than 1 gives a bigger
-        answer.
+        divisor a whole number first, and why dividing a positive number by a number between 0 and 1
+        gives a bigger answer.
       </p>
 
       <div class="tabs" role="tablist" aria-label="Lab steps">
@@ -1328,7 +1328,7 @@
             answer: '50',
             wrong: {
               5: 'That multiplies 3.5 by 10 but 0.07 by 100. Multiply both by 100: 350 ÷ 7.',
-              0.5: 'Dividing by a number less than 1 gives an answer bigger than 3.5.',
+              0.5: 'Dividing 3.5 by a number between 0 and 1 gives an answer bigger than 3.5.',
               500: 'Check: 500 × 0.07 = 35, not 3.5.',
             },
             right: 'Correct: 3.5 ÷ 0.07 = 350 ÷ 7 = 50.',
@@ -1336,7 +1336,7 @@
           {
             mode: 'size',
             prompt: 'Move P so that 6 ÷ divisor = 15.',
-            hint: 'The answer 15 is bigger than 6, so the divisor is less than 1. Work out 6 ÷ 15.',
+            hint: 'The answer 15 is bigger than 6, so the divisor is between 0 and 1. Work out 6 ÷ 15.',
             setup: { n: 6, x: 200 },
             nudges: [['x', 'The divisor', 10]],
             check: function () {
@@ -1568,7 +1568,7 @@
         var INSTR = {
           fit: 'Drag the brass handle to change the divisor and the navy handle to change the dividend.',
           scale: 'Choose × 10 or × 100. The picture stays the same, so the answer stays the same.',
-          size: 'Drag P along the curve. Left of the dashed line at 1, the answer is bigger than the dividend.',
+          size: 'Drag P along the curve. Left of the dashed line at 1, the answer is bigger than the positive dividend.',
           facts:
             'Move the points. The answer moves by the same number of places as the dividend, and the other way for the divisor.',
         };
