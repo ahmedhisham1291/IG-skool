@@ -1,0 +1,1630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Surface area lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --tile: #e8f1fa;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 640px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn[aria-pressed='true'] {
+        border-color: var(--brass);
+        background: #fbf6ec;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        margin-bottom: 8px;
+      }
+      #stage {
+        display: block;
+        width: 100%;
+        max-width: 520px;
+        height: auto;
+        margin: 0 auto;
+        font-family: var(--read);
+      }
+      .handle {
+        touch-action: none;
+        cursor: grab;
+      }
+      .handle:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      .views {
+        margin-bottom: 8px;
+      }
+      .hintline {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .field {
+        margin: 14px 0;
+      }
+      .field label,
+      .flabel {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .field output {
+        font-variant-numeric: tabular-nums;
+      }
+      .rowc {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .rowc input[type='range'] {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        background: transparent;
+        -webkit-appearance: none;
+        appearance: none;
+        touch-action: pan-y;
+      }
+      input[type='range']::-webkit-slider-runnable-track {
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+      }
+      input[type='range']::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 28px;
+        height: 28px;
+        margin-top: -12px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      input[type='range']::-moz-range-track {
+        height: 4px;
+        background: var(--line);
+      }
+      input[type='range']::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 12px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .metric .k {
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 30px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      .metric .f {
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--muted);
+      }
+      .metric.key {
+        border-color: var(--brass);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .answer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .answer input {
+        flex: 1 1 120px;
+        min-width: 0;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        font: inherit;
+        font-size: 18px;
+      }
+      .feedback {
+        min-height: 22px;
+        margin-top: 12px;
+        padding: 0;
+        border-radius: 14px;
+      }
+      .feedback.ok {
+        background: var(--success-soft);
+        color: var(--success);
+        padding: 10px 12px;
+      }
+      .feedback.no {
+        background: var(--danger-soft);
+        color: var(--danger);
+        padding: 10px 12px;
+      }
+      .feedback.hint {
+        background: #fbf6ec;
+        color: var(--brass-deep);
+        padding: 10px 12px;
+      }
+      .progress {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .terms {
+        margin-top: 16px;
+      }
+      .terms ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .terms li {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .terms li:last-child {
+        border-bottom: 0;
+      }
+      .terms .fm {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      i {
+        font-style: italic;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Surface area<small>Year 8, lesson 15.5</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Unfold it, add the faces</h1>
+      <p class="intro">
+        Drag the brass points to change the solid and watch its net change. The surface area is the
+        total area of every face of the net. Switch to the solid to see the same shape folded up.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="prism" aria-selected="true">
+          <span class="n">Step 1</span>Prism
+        </button>
+        <button class="tab" role="tab" data-tab="pyramid" aria-selected="false">
+          <span class="n">Step 2</span>Pyramid
+        </button>
+        <button class="tab" role="tab" data-tab="cylinder" aria-selected="false">
+          <span class="n">Step 3</span>Cylinder
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing">
+          <div class="stage-head">
+            <span id="stage-title">Net of a triangular prism</span>
+            <span id="stage-side">1 square = 1 cm</span>
+          </div>
+          <div class="chips views" role="group" aria-label="Show the net or the solid">
+            <button type="button" class="btn view" data-view="net" aria-pressed="true">Net</button>
+            <button type="button" class="btn view" data-view="solid" aria-pressed="false">
+              Solid
+            </button>
+          </div>
+          <svg id="stage" viewBox="0 0 400 400" role="img" aria-labelledby="stage-desc">
+            <desc id="stage-desc">The net of a solid on a centimetre grid.</desc>
+            <g id="draw"></g>
+            <g
+              class="handle"
+              id="h1"
+              tabindex="0"
+              role="slider"
+              aria-label="Drag point"
+              aria-valuemin="1"
+              aria-valuemax="12"
+              aria-valuenow="8"
+            >
+              <circle r="28" fill="transparent"></circle>
+              <circle r="11" fill="#ffffff" stroke="#8a6a24" stroke-width="3"></circle>
+              <circle r="4" fill="#c9a35b"></circle>
+            </g>
+            <g
+              class="handle"
+              id="h2"
+              tabindex="0"
+              role="slider"
+              aria-label="Drag point"
+              aria-valuemin="1"
+              aria-valuemax="12"
+              aria-valuenow="6"
+            >
+              <circle r="28" fill="transparent"></circle>
+              <circle r="11" fill="#ffffff" stroke="#1c6fb7" stroke-width="3"></circle>
+              <circle r="4" fill="#1c6fb7"></circle>
+            </g>
+          </svg>
+          <p class="hintline" id="instruction" aria-live="polite"></p>
+        </section>
+
+        <section class="card deck" aria-label="Controls">
+          <div data-panel="prism">
+            <h2>Triangular prism: 2 triangles and 3 rectangles</h2>
+            <p>
+              Each rectangle is one side of the triangle times the length. Together they are the
+              perimeter of the triangle times the length.
+            </p>
+            <div class="chips" role="group" aria-label="Choose the triangle">
+              <button type="button" class="btn tri" data-tri="0" aria-pressed="true">
+                3, 4, 5
+              </button>
+              <button type="button" class="btn tri" data-tri="1" aria-pressed="false">
+                5, 5, 6
+              </button>
+              <button type="button" class="btn tri" data-tri="2" aria-pressed="false">
+                6, 8, 10
+              </button>
+              <button type="button" class="btn tri" data-tri="3" aria-pressed="false">
+                5, 5, 8
+              </button>
+            </div>
+            <div class="field">
+              <label for="len">Length of the prism <output id="len-out">8 cm</output></label>
+              <input type="range" id="len" min="2" max="12" step="0.5" value="8" />
+            </div>
+          </div>
+          <div data-panel="pyramid" hidden>
+            <h2>Pyramid: the base and the triangles</h2>
+            <p>
+              Each sloping triangle has the slant height as its height. The vertical height is
+              inside the pyramid and is not used for the faces.
+            </p>
+            <div class="chips" role="group" aria-label="Choose the base">
+              <button type="button" class="btn base" data-base="4" aria-pressed="true">
+                Square base
+              </button>
+              <button type="button" class="btn base" data-base="3" aria-pressed="false">
+                Triangle base
+              </button>
+            </div>
+            <div class="field">
+              <label for="side">Side of the base <output id="side-out">6 cm</output></label>
+              <input type="range" id="side" min="2" max="8" step="0.5" value="6" />
+            </div>
+            <div class="field">
+              <label for="slant">Slant height <output id="slant-out">5 cm</output></label>
+              <input type="range" id="slant" min="2" max="8" step="0.5" value="5" />
+            </div>
+          </div>
+          <div data-panel="cylinder" hidden>
+            <h2>Cylinder: 2 circles and a rectangle</h2>
+            <p>
+              The rectangle wraps once round the circle, so its width is the circumference,
+              2π<i>r</i>.
+            </p>
+            <div class="chips" role="group" aria-label="Choose the ends">
+              <button type="button" class="btn ends" data-ends="2" aria-pressed="true">
+                Closed
+              </button>
+              <button type="button" class="btn ends" data-ends="1" aria-pressed="false">
+                No lid
+              </button>
+              <button type="button" class="btn ends" data-ends="0" aria-pressed="false">
+                No ends
+              </button>
+            </div>
+            <div class="field">
+              <label for="rad">Radius <i>r</i> <output id="rad-out">3 cm</output></label>
+              <input type="range" id="rad" min="1" max="4" step="0.5" value="3" />
+            </div>
+            <div class="field">
+              <label for="ht">Height <i>h</i> <output id="ht-out">8 cm</output></label>
+              <input type="range" id="ht" min="2" max="10" step="0.5" value="8" />
+            </div>
+          </div>
+          <div data-panel="practice" hidden>
+            <div class="progress">
+              <span id="ch-title">Challenge 1 of 6</span><span id="done-count">0 of 6 done</span>
+            </div>
+            <h2 id="ch-text"></h2>
+            <div class="answer" id="answer-row">
+              <input
+                id="answer"
+                inputmode="decimal"
+                autocomplete="off"
+                aria-label="Your answer"
+                placeholder="Your answer"
+              />
+              <span>cm²</span>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+            <p class="feedback" id="feedback" aria-live="polite"></p>
+          </div>
+          <div class="metrics" id="metrics" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="card terms" aria-label="Words and formulas">
+        <h2>Words and formulas</h2>
+        <ul>
+          <li><span>Surface area: all the faces added</span><span class="fm">cm²</span></li>
+          <li>
+            <span>Triangular prism</span><span class="fm">2 triangles + perimeter × length</span>
+          </li>
+          <li>
+            <span>Square-based pyramid</span
+            ><span class="fm">base + 4 × ½ × side × slant height</span>
+          </li>
+          <li>
+            <span>Triangle-based pyramid</span
+            ><span class="fm">base triangle + 3 sloping faces</span>
+          </li>
+          <li>
+            <span>Cylinder, closed</span><span class="fm">2π<i>r</i>² + 2π<i>rh</i></span>
+          </li>
+          <li>
+            <span>Cylinder, no lid</span><span class="fm">π<i>r</i>² + 2π<i>rh</i></span>
+          </li>
+          <li>
+            <span>Width of the rectangle in the net</span><span class="fm">2π<i>r</i></span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var PI = Math.PI;
+        var C = {
+          ink: '#0f2542',
+          muted: '#51607a',
+          line: '#dce2ea',
+          brass: '#c9a35b',
+          brassDeep: '#8a6a24',
+          sky: '#1c6fb7',
+          tile: '#e8f1fa',
+        };
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var draw = $('draw');
+        var svg = $('stage');
+        var H1 = $('h1');
+        var H2 = $('h2');
+        var U = { prism: 13, pyramid: 14, cylinder: 13 };
+        // Triangle ends: corners [x, y] in cm, base from the first corner to the second.
+        var TRIS = [
+          {
+            pts: [
+              [0, 0],
+              [4, 0],
+              [0, 3],
+            ],
+            name: '3, 4, 5',
+          },
+          {
+            pts: [
+              [0, 0],
+              [6, 0],
+              [3, 4],
+            ],
+            name: '5, 5, 6',
+          },
+          {
+            pts: [
+              [0, 0],
+              [8, 0],
+              [0, 6],
+            ],
+            name: '6, 8, 10',
+          },
+          {
+            pts: [
+              [0, 0],
+              [8, 0],
+              [4, 3],
+            ],
+            name: '5, 5, 8',
+          },
+        ];
+        var S = {};
+        function defaults() {
+          S = {
+            tab: 'prism',
+            view: 'net',
+            tri: 0,
+            L: 8,
+            n: 4,
+            a: 6,
+            l: 5,
+            r: 3,
+            h: 8,
+            ends: 2,
+            ch: 0,
+          };
+        }
+        defaults();
+        var done = {};
+
+        function f(x, dp) {
+          return String(Math.round(x * Math.pow(10, dp)) / Math.pow(10, dp));
+        }
+        function d1(x) {
+          return x.toFixed(1);
+        }
+        function cm(x) {
+          return f(x, 2) + ' cm';
+        }
+        function cm2(x) {
+          return f(x, 2) + ' cm²';
+        }
+        function pis(k) {
+          return (k === 1 ? '' : f(k, 2)) + 'π';
+        }
+        function dist(p, q) {
+          return Math.sqrt((p[0] - q[0]) * (p[0] - q[0]) + (p[1] - q[1]) * (p[1] - q[1]));
+        }
+        function P(p) {
+          return f(p[0], 1) + ' ' + f(p[1], 1);
+        }
+        function poly(pts, fill, stroke, sw) {
+          return (
+            '<path d="M ' +
+            pts.map(P).join(' L ') +
+            ' Z" fill="' +
+            fill +
+            '" stroke="' +
+            (stroke || C.ink) +
+            '" stroke-width="' +
+            (sw || 2) +
+            '" stroke-linejoin="round"/>'
+          );
+        }
+        function seg(p, q, col, sw, dash) {
+          return (
+            '<line x1="' +
+            f(p[0], 1) +
+            '" y1="' +
+            f(p[1], 1) +
+            '" x2="' +
+            f(q[0], 1) +
+            '" y2="' +
+            f(q[1], 1) +
+            '" stroke="' +
+            col +
+            '" stroke-width="' +
+            sw +
+            '"' +
+            (dash ? ' stroke-dasharray="' + dash + '"' : '') +
+            '/>'
+          );
+        }
+        function txt(x, y, t, col, size, anchor) {
+          return (
+            '<text x="' +
+            f(x, 1) +
+            '" y="' +
+            f(y, 1) +
+            '" fill="' +
+            (col || C.ink) +
+            '" font-size="' +
+            (size || 14) +
+            '" text-anchor="' +
+            (anchor || 'middle') +
+            '" paint-order="stroke" stroke="#ffffff" stroke-width="4">' +
+            t +
+            '</text>'
+          );
+        }
+        function grid(u) {
+          var s = '<rect width="400" height="400" fill="#ffffff"/>';
+          var off = 200 % u;
+          for (var i = off; i <= 400; i += u) {
+            s += seg([i, 0], [i, 400], C.line, 0.6) + seg([0, i], [400, i], C.line, 0.6);
+          }
+          return s;
+        }
+        function handle(el, p, label, now, max) {
+          el.style.display = p ? '' : 'none';
+          el.setAttribute('tabindex', p ? '0' : '-1');
+          if (!p) return;
+          el.setAttribute('transform', 'translate(' + P(p) + ')');
+          el.setAttribute('aria-label', label);
+          el.setAttribute('aria-valuenow', String(now));
+          el.setAttribute('aria-valuemax', String(max));
+        }
+
+        // ---- 3D: an orthographic view, turned by yaw and tilted by pitch ----
+        function view(yawDeg, pitchDeg) {
+          var a = (yawDeg * PI) / 180;
+          var p = (pitchDeg * PI) / 180;
+          var ca = Math.cos(a);
+          var sa = Math.sin(a);
+          var cp = Math.cos(p);
+          var sp = Math.sin(p);
+          return {
+            proj: function (v) {
+              var x1 = v[0] * ca + v[2] * sa;
+              var z1 = -v[0] * sa + v[2] * ca;
+              return [x1, v[1] * cp - z1 * sp];
+            },
+            eye: [-cp * sa, sp, cp * ca],
+            cp: cp,
+            sp: sp,
+          };
+        }
+        function solidSvg(verts, faces, V, u, cx, cy, shade) {
+          var c = [0, 0, 0];
+          verts.forEach(function (v) {
+            for (var k = 0; k < 3; k++) c[k] += v[k] / verts.length;
+          });
+          var s = '';
+          var seen = {};
+          var Pp = verts.map(function (v) {
+            var q = V.proj(v);
+            return [q[0], q[1]];
+          });
+          var mx = [1e9, -1e9, 1e9, -1e9];
+          Pp.forEach(function (q) {
+            mx = [
+              Math.min(mx[0], q[0]),
+              Math.max(mx[1], q[0]),
+              Math.min(mx[2], q[1]),
+              Math.max(mx[3], q[1]),
+            ];
+          });
+          var ox = cx - (u * (mx[0] + mx[1])) / 2;
+          var oy = cy + (u * (mx[2] + mx[3])) / 2;
+          var S2 = Pp.map(function (q) {
+            return [ox + u * q[0], oy - u * q[1]];
+          });
+          faces.forEach(function (fc, fi) {
+            var A = verts[fc[0]];
+            var B = verts[fc[1]];
+            var D = verts[fc[2]];
+            var e1 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]];
+            var e2 = [D[0] - A[0], D[1] - A[1], D[2] - A[2]];
+            var nrm = [
+              e1[1] * e2[2] - e1[2] * e2[1],
+              e1[2] * e2[0] - e1[0] * e2[2],
+              e1[0] * e2[1] - e1[1] * e2[0],
+            ];
+            var m = [0, 0, 0];
+            fc.forEach(function (i) {
+              for (var k = 0; k < 3; k++) m[k] += verts[i][k] / fc.length;
+            });
+            var out = (m[0] - c[0]) * nrm[0] + (m[1] - c[1]) * nrm[1] + (m[2] - c[2]) * nrm[2];
+            var dir = nrm[0] * V.eye[0] + nrm[1] * V.eye[1] + nrm[2] * V.eye[2];
+            if (out < 0) dir = -dir;
+            if (dir > 1e-9) {
+              s += poly(
+                fc.map(function (i) {
+                  return S2[i];
+                }),
+                shade(fi),
+              );
+              fc.forEach(function (i, k) {
+                var j = fc[(k + 1) % fc.length];
+                seen[Math.min(i, j) + '-' + Math.max(i, j)] = true;
+              });
+            }
+          });
+          faces.forEach(function (fc) {
+            fc.forEach(function (i, k) {
+              var j = fc[(k + 1) % fc.length];
+              var key = Math.min(i, j) + '-' + Math.max(i, j);
+              if (!seen[key]) {
+                seen[key] = true;
+                s += seg(S2[i], S2[j], C.muted, 1.5, '5 5');
+              }
+            });
+          });
+          return { svg: s, P: S2 };
+        }
+
+        // ---- prism ----
+        function triInfo(t) {
+          var p = TRIS[t].pts;
+          return {
+            p: p,
+            base: p[1][0],
+            ht: p[2][1],
+            left: dist(p[0], p[2]),
+            right: dist(p[1], p[2]),
+            per: p[1][0] + dist(p[0], p[2]) + dist(p[1], p[2]),
+          };
+        }
+        function prismNet(t, L, drag) {
+          var T = triInfo(t);
+          var u = U.prism;
+          var s = grid(u);
+          var x0 = 200 - (T.per * u) / 2;
+          var top = 20 + 6 * u;
+          var bot = top + L * u;
+          var xs = [x0, x0 + T.left * u, x0 + (T.left + T.base) * u, x0 + T.per * u];
+          var widths = [T.left, T.base, T.right];
+          for (var i = 0; i < 3; i++) {
+            s += poly(
+              [
+                [xs[i], top],
+                [xs[i + 1], top],
+                [xs[i + 1], bot],
+                [xs[i], bot],
+              ],
+              '#ffffff',
+            );
+          }
+          var ax = xs[1] + T.p[2][0] * u;
+          s += poly(
+            [
+              [xs[1], top],
+              [xs[2], top],
+              [ax, top - T.ht * u],
+            ],
+            C.tile,
+          );
+          s += poly(
+            [
+              [xs[1], bot],
+              [xs[2], bot],
+              [ax, bot + T.ht * u],
+            ],
+            C.tile,
+          );
+          for (var k = 0; k < 3; k++) {
+            s += txt(
+              (xs[k] + xs[k + 1]) / 2,
+              (top + bot) / 2 + 5,
+              f(widths[k], 2) + ' × ' + f(L, 1),
+              C.ink,
+              13,
+            );
+          }
+          s += txt(xs[3] + 6, (top + bot) / 2 - 18, f(L, 1) + ' cm', C.brassDeep, 13, 'start');
+          draw.innerHTML = s;
+          handle(H1, drag ? [xs[3], bot] : null, 'Length ' + f(L, 1) + ' centimetres', L, 12);
+          handle(H2, null);
+        }
+        function prismSolid(t, L) {
+          var T = triInfo(t);
+          var V = view(35, 32);
+          var v = [];
+          T.p.forEach(function (q) {
+            v.push([q[0], q[1], 0]);
+          });
+          T.p.forEach(function (q) {
+            v.push([q[0], q[1], -L]);
+          });
+          var faces = [
+            [0, 1, 2],
+            [3, 4, 5],
+            [0, 1, 4, 3],
+            [1, 2, 5, 4],
+            [2, 0, 3, 5],
+          ];
+          var r = solidSvg(v, faces, V, 1.5 * U.prism, 200, 200, function (i) {
+            return i === 0 ? C.tile : '#ffffff';
+          });
+          var s = '<rect width="400" height="400" fill="#ffffff"/>' + r.svg;
+          var m = [(r.P[0][0] + r.P[1][0]) / 2, (r.P[0][1] + r.P[1][1]) / 2];
+          s += txt(m[0], m[1] + 22, f(T.base, 2) + ' cm', C.sky, 14);
+          var n = [(r.P[0][0] + r.P[3][0]) / 2, (r.P[0][1] + r.P[3][1]) / 2];
+          s += txt(n[0] - 8, n[1] + 20, f(L, 1) + ' cm', C.brassDeep, 14, 'end');
+          draw.innerHTML = s;
+          handle(H1, null);
+          handle(H2, null);
+        }
+        function prismCards(t, L) {
+          var T = triInfo(t);
+          var tri = 0.5 * T.base * T.ht;
+          cards([
+            ['Two triangles', cm2(2 * tri), '2 × ½ × ' + T.base + ' × ' + T.ht],
+            [
+              'Three rectangles',
+              cm2(T.per * L),
+              'perimeter ' + f(T.per, 2) + ' × length ' + f(L, 1),
+            ],
+            ['Faces', '5', '2 triangles, 3 rectangles'],
+            ['Surface area', cm2(2 * tri + T.per * L), 'triangles + rectangles', true],
+          ]);
+        }
+
+        // ---- pyramid ----
+        function pyr(n, a, l) {
+          var ri = a / (2 * Math.tan(PI / n));
+          var R = a / (2 * Math.sin(PI / n));
+          return { ri: ri, R: R, H: Math.sqrt(Math.max(0, l * l - ri * ri)) };
+        }
+        function minSlant(n, a) {
+          return Math.ceil((pyr(n, a, 0).ri + 1) * 2) / 2;
+        }
+        function baseHeight(a) {
+          return Math.round(((a * Math.sqrt(3)) / 2) * 10) / 10;
+        }
+        function pyrArea(n, a, l) {
+          var base = n === 4 ? a * a : 0.5 * a * baseHeight(a);
+          return { base: base, face: 0.5 * a * l, total: base + n * 0.5 * a * l };
+        }
+        function pyramidNet(n, a, l, dragA, dragL) {
+          var u = U.pyramid;
+          var g = pyr(n, a, l);
+          var cx = 200;
+          var cy = 200;
+          var s = grid(u);
+          var B = [];
+          for (var k = 0; k < n; k++) {
+            var t = n === 4 ? (45 + 90 * k) * (PI / 180) : (60 + 120 * k) * (PI / 180);
+            B.push([cx + g.R * u * Math.cos(t), cy + g.R * u * Math.sin(t)]);
+          }
+          var tips = [];
+          for (var j = 0; j < n; j++) {
+            var p = B[j];
+            var q = B[(j + 1) % n];
+            var m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+            var dx = m[0] - cx;
+            var dy = m[1] - cy;
+            var dl = Math.sqrt(dx * dx + dy * dy);
+            var tip = [m[0] + (dx / dl) * l * u, m[1] + (dy / dl) * l * u];
+            tips.push([m, tip]);
+            s += poly([p, q, tip], '#ffffff');
+          }
+          s += poly(B, C.tile);
+          // the triangle on the right: its slant height, dashed brass
+          var right = tips.filter(function (t2) {
+            return t2[1][0] > cx + 1 && Math.abs(t2[1][1] - cy) < 0.5;
+          })[0];
+          s += seg(right[0], right[1], C.brassDeep, 2, '5 4');
+          s += txt((right[0][0] + right[1][0]) / 2, cy - 8, f(l, 1) + ' cm', C.brassDeep, 13);
+          s += txt(cx, cy + 5, f(a, 1) + ' cm', C.sky, 13);
+          draw.innerHTML = s;
+          var corner = B[0];
+          handle(H1, dragL ? right[1] : null, 'Slant height ' + f(l, 1) + ' centimetres', l, 8);
+          handle(H2, dragA ? corner : null, 'Side of the base ' + f(a, 1) + ' centimetres', a, 8);
+        }
+        function pyramidSolid(n, a, l) {
+          var g = pyr(n, a, l);
+          var V = view(-30, 24);
+          var v = [];
+          for (var k = 0; k < n; k++) {
+            var t = -PI / 2 - PI / n + (2 * PI * k) / n;
+            v.push([g.R * Math.cos(t), 0, -g.R * Math.sin(t)]);
+          }
+          v.push([0, g.H, 0]);
+          var faces = [[]];
+          for (var j = 0; j < n; j++) {
+            faces[0].push(j);
+            faces.push([j, (j + 1) % n, n]);
+          }
+          var r = solidSvg(v, faces, V, 1.5 * U.pyramid, 200, 200, function () {
+            return '#ffffff';
+          });
+          var s = '<rect width="400" height="400" fill="#ffffff"/>' + r.svg;
+          // slant height on the front face: apex to the middle of the front edge
+          var u = 1.5 * U.pyramid;
+          var pa = r.P[n];
+          var front = V.proj([0, 0, g.ri]);
+          var apex3 = V.proj([0, g.H, 0]);
+          var fx = pa[0] + u * (front[0] - apex3[0]);
+          var fy = pa[1] - u * (front[1] - apex3[1]);
+          s += seg(pa, [fx, fy], C.brassDeep, 2.5);
+          var base3 = V.proj([0, 0, 0]);
+          s += seg(
+            pa,
+            [pa[0] + u * (base3[0] - apex3[0]), pa[1] - u * (base3[1] - apex3[1])],
+            C.muted,
+            1.5,
+            '5 5',
+          );
+          s += txt(200, 380, 'brass: slant height ' + f(l, 1) + ' cm', C.brassDeep, 14);
+          draw.innerHTML = s;
+          handle(H1, null);
+          handle(H2, null);
+        }
+        function pyramidCards(n, a, l) {
+          var A = pyrArea(n, a, l);
+          var bt =
+            n === 4
+              ? [cm2(A.base), f(a, 1) + ' × ' + f(a, 1)]
+              : [cm2(A.base), '½ × ' + f(a, 1) + ' × ' + d1(baseHeight(a)) + ' (height of base)'];
+          cards([
+            ['Base', bt[0], bt[1]],
+            ['Each sloping face', cm2(A.face), '½ × ' + f(a, 1) + ' × ' + f(l, 1) + ' (slant)'],
+            ['Faces', String(n + 1), n === 4 ? '1 square, 4 triangles' : '4 triangles'],
+            ['Surface area', cm2(A.total), 'base + ' + n + ' × ' + f(A.face, 2), true],
+          ]);
+        }
+
+        // ---- cylinder ----
+        function cylNet(r, h, ends, dragR, dragH) {
+          var u = r > 4 ? 11 : U.cylinder;
+          var s = grid(u);
+          var W = 2 * PI * r * u;
+          var top = 20 + 2 * Math.max(r, 4) * u;
+          if (!dragH) {
+            var tall = h * u + (ends === 2 ? 2 * r * u : 0) + (ends >= 1 ? 2 * r * u : 0);
+            top = 200 - tall / 2 + (ends === 2 ? 2 * r * u : 0);
+          }
+          var left = 200 - W / 2;
+          var bot = top + h * u;
+          s += poly(
+            [
+              [left, top],
+              [left + W, top],
+              [left + W, bot],
+              [left, bot],
+            ],
+            '#ffffff',
+          );
+          var circ = function (cy) {
+            return (
+              '<circle cx="200" cy="' +
+              f(cy, 1) +
+              '" r="' +
+              f(r * u, 1) +
+              '" fill="' +
+              C.tile +
+              '" stroke="' +
+              C.ink +
+              '" stroke-width="2"/>'
+            );
+          };
+          if (ends === 2) s += circ(top - r * u);
+          if (ends >= 1) s += circ(bot + r * u);
+          var ay = bot - 12;
+          s += seg([left + 4, ay], [left + W - 4, ay], C.brassDeep, 1.5);
+          s += txt(
+            200,
+            ay - 7,
+            'width 2πr = ' + pis(2 * r) + ' ≈ ' + d1(2 * PI * r) + ' cm',
+            C.brassDeep,
+            13,
+          );
+          s +=
+            left >= 50
+              ? txt(left - 6, (top + bot) / 2 + 5, f(h, 1) + ' cm', C.sky, 13, 'end')
+              : txt(left + 6, top + 18, 'h = ' + f(h, 1) + ' cm', C.sky, 13, 'start');
+          draw.innerHTML = s;
+          handle(
+            H1,
+            dragR ? [left + W, (top + bot) / 2] : null,
+            'Radius ' + f(r, 1) + ' centimetres',
+            r,
+            4,
+          );
+          handle(H2, dragH ? [left, bot] : null, 'Height ' + f(h, 1) + ' centimetres', h, 10);
+        }
+        function cylSolid(r, h, ends) {
+          var u = 1.5 * U.cylinder;
+          var V = view(0, 22);
+          var rx = r * u;
+          var ry = r * V.sp * u;
+          var Hh = h * V.cp * u;
+          var by = 200 + Hh / 2;
+          var ty = 200 - Hh / 2;
+          var s = '<rect width="400" height="400" fill="#ffffff"/>';
+          s +=
+            '<path d="M ' +
+            P([200 - rx, ty]) +
+            ' L ' +
+            P([200 - rx, by]) +
+            ' A ' +
+            f(rx, 1) +
+            ' ' +
+            f(ry, 1) +
+            ' 0 0 0 ' +
+            P([200 + rx, by]) +
+            ' L ' +
+            P([200 + rx, ty]) +
+            '" fill="#ffffff" stroke="' +
+            C.ink +
+            '" stroke-width="2"/>';
+          s +=
+            '<path d="M ' +
+            P([200 - rx, by]) +
+            ' A ' +
+            f(rx, 1) +
+            ' ' +
+            f(ry, 1) +
+            ' 0 0 1 ' +
+            P([200 + rx, by]) +
+            '" fill="none" stroke="' +
+            C.muted +
+            '" stroke-width="1.5" stroke-dasharray="5 5"/>';
+          s +=
+            '<ellipse cx="200" cy="' +
+            f(ty, 1) +
+            '" rx="' +
+            f(rx, 1) +
+            '" ry="' +
+            f(ry, 1) +
+            '" fill="' +
+            (ends === 2 ? C.tile : '#ffffff') +
+            '" stroke="' +
+            C.ink +
+            '" stroke-width="2"/>';
+          s += seg([200, ty], [200 + rx, ty], C.brassDeep, 2.5);
+          s += txt(200 + rx / 2, ty - ry - 8, 'r = ' + f(r, 1) + ' cm', C.brassDeep, 14);
+          s += txt(200 + rx + 10, 205, 'h = ' + f(h, 1) + ' cm', C.sky, 14, 'start');
+          if (ends < 2)
+            s += txt(200, 386, ends === 1 ? 'no lid' : 'no ends: open at both ends', C.muted, 14);
+          draw.innerHTML = s;
+          handle(H1, null);
+          handle(H2, null);
+        }
+        function cylCards(r, h, ends) {
+          var circles = ends * r * r;
+          var curved = 2 * r * h;
+          var total = circles + curved;
+          cards([
+            [
+              ends === 1 ? 'One circle' : ends === 2 ? 'Two circles' : 'Circles',
+              ends ? pis(circles) : 'none',
+              ends === 2 ? '2πr²' : ends === 1 ? 'πr²' : 'open at both ends',
+            ],
+            ['Curved surface', pis(curved), '2πr × h = ' + pis(2 * r) + ' × ' + f(h, 1)],
+            ['Rectangle width', cm(2 * PI * r), '2πr, once round'],
+            [
+              'Surface area',
+              pis(total) + ' ≈ ' + cm2(PI * total),
+              ends === 2 ? '2πr² + 2πrh' : ends === 1 ? 'πr² + 2πrh' : '2πrh',
+              true,
+            ],
+          ]);
+        }
+
+        function cards(list) {
+          $('metrics').innerHTML = list
+            .map(function (c) {
+              return (
+                '<div class="metric' +
+                (c[3] ? ' key' : '') +
+                '"><div class="k">' +
+                c[0] +
+                '</div><div class="v">' +
+                c[1] +
+                '</div><div class="f">' +
+                c[2] +
+                '</div></div>'
+              );
+            })
+            .join('');
+        }
+
+        // ---- practice ----
+        var CH = [
+          {
+            text: 'The prism has 6, 8, 10 triangle ends and is 5 cm long. Work out its surface area.',
+            kind: 'prism',
+            tri: 2,
+            L: 5,
+            ans: 168,
+            hint: 'Two triangles: 2 × ½ × 8 × 6. Rectangles: (6 + 8 + 10) × 5.',
+            wrong: {
+              144: 'That has only one triangle end. A prism has two.',
+              216: 'Each triangle is half of 8 × 6, not all of it.',
+              120: 'That is the rectangles only. Add the two triangle ends.',
+            },
+            ok: 'Correct: 48 + 120 = 168 cm².',
+          },
+          {
+            text: 'The prism has 3, 4, 5 triangle ends. Drag the point until its surface area is 132 cm².',
+            kind: 'prism',
+            tri: 0,
+            L: 4,
+            drag: 'L',
+            hint: 'The two ends make 12 cm². The rest, 120, is 12 × length.',
+            test: function () {
+              return S.L === 10;
+            },
+            ok: 'Yes: 12 + 12 × 10 = 132 cm², with length 10 cm.',
+            no: function () {
+              return 'Not yet: the surface area is ' + cm2(12 + 12 * S.L) + '.';
+            },
+          },
+          {
+            text: 'A square-based pyramid has base side 8 cm and slant height 7 cm. Work out its surface area.',
+            kind: 'pyramid',
+            n: 4,
+            a: 8,
+            l: 7,
+            ans: 176,
+            hint: 'Base 8 × 8. Each triangle ½ × 8 × 7. There are four triangles.',
+            wrong: {
+              112: 'That is the four triangles. Add the square base.',
+              288: 'Each triangle is half of 8 × 7.',
+              92: 'That has one triangle. A square-based pyramid has four.',
+            },
+            ok: 'Correct: 64 + 4 × 28 = 176 cm².',
+          },
+          {
+            text: 'The base side is 6 cm. Drag the brass point to change the slant height until the surface area is 96 cm².',
+            kind: 'pyramid',
+            n: 4,
+            a: 6,
+            l: 7,
+            drag: 'l',
+            hint: 'The base is 36 cm², so the four triangles make 60. Each is 15 = ½ × 6 × slant.',
+            test: function () {
+              return S.l === 5;
+            },
+            ok: 'Yes: 36 + 4 × ½ × 6 × 5 = 96 cm².',
+            no: function () {
+              return 'Not yet: the surface area is ' + cm2(pyrArea(4, 6, S.l).total) + '.';
+            },
+          },
+          {
+            text: 'A closed cylinder has radius 5 cm and height 7 cm. Work out its surface area, correct to 1 decimal place.',
+            kind: 'cylinder',
+            r: 5,
+            h: 7,
+            ends: 2,
+            ans: 377,
+            hint: 'Two circles: 2 × π × 5². Curved surface: 2 × π × 5 × 7. Add, then use π.',
+            wrong: {
+              298.5: 'That has one circle. A closed cylinder has two.',
+              219.9: 'That is the curved surface only. Add the two circles.',
+              267: 'The curved surface is 2πrh: do not forget the 2.',
+            },
+            ok: 'Correct: 50π + 70π = 120π = 376.99…, so 377.0 cm².',
+          },
+          {
+            text: 'A cup with no lid has radius 3 cm and height 10 cm. Work out its outside surface area, correct to 1 decimal place.',
+            kind: 'cylinder',
+            r: 3,
+            h: 10,
+            ends: 1,
+            ans: 216.8,
+            hint: 'One circle: π × 3². Curved surface: 2 × π × 3 × 10.',
+            wrong: {
+              245: 'A cup has no lid, so there is only one circle.',
+              188.5: 'That is the curved surface only. Add the bottom.',
+            },
+            ok: 'Correct: 9π + 60π = 69π = 216.77…, so 216.8 cm².',
+          },
+        ];
+        function report() {
+          var n = Object.keys(done).length;
+          $('done-count').textContent = n + ' of 6 done';
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: n, total: 6 }),
+            );
+          }
+        }
+        function feedback(cls, t) {
+          var e = $('feedback');
+          e.className = 'feedback' + (cls ? ' ' + cls : '');
+          e.textContent = t;
+        }
+        function loadChallenge(i) {
+          S.ch = i;
+          var c = CH[i];
+          if (c.kind === 'prism') {
+            S.tri = c.tri;
+            S.L = c.L;
+          } else if (c.kind === 'pyramid') {
+            S.n = c.n;
+            S.a = c.a;
+            S.l = c.l;
+          } else {
+            S.r = c.r;
+            S.h = c.h;
+            S.ends = c.ends;
+          }
+          $('ch-title').textContent = 'Challenge ' + (i + 1) + ' of 6';
+          $('ch-text').textContent = c.text;
+          $('answer-row').hidden = !!c.drag;
+          $('answer').value = '';
+          feedback('', '');
+          if (c.drag) S.view = 'net';
+          render();
+        }
+        function check() {
+          var c = CH[S.ch];
+          var right;
+          var msg;
+          if (c.drag) {
+            right = c.test();
+            msg = right ? c.ok : c.no();
+          } else {
+            var raw = $('answer')
+              .value.replace(/[^0-9.,]/g, '')
+              .replace(',', '.');
+            var v = parseFloat(raw);
+            if (isNaN(v)) {
+              feedback('no', 'Type a number first.');
+              return;
+            }
+            right = Math.abs(v - c.ans) <= 0.05;
+            if (right) msg = c.ok;
+            else {
+              msg = 'Try again.';
+              Object.keys(c.wrong).forEach(function (k) {
+                if (Math.abs(v - Number(k)) <= 0.05) msg = c.wrong[k];
+              });
+            }
+          }
+          feedback(right ? 'ok' : 'no', msg);
+          if (right && !done[S.ch]) {
+            done[S.ch] = true;
+            report();
+          }
+        }
+
+        // ---- render ----
+        var NAMES = { prism: 'triangular prism', pyramid: 'pyramid', cylinder: 'cylinder' };
+        function render() {
+          var t = S.tab;
+          var c = t === 'practice' ? CH[S.ch] : null;
+          var kind = c ? c.kind : t;
+          var net = S.view === 'net';
+          document.querySelectorAll('.view').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b.dataset.view === S.view));
+          });
+          $('stage-title').textContent = (net ? 'Net of a ' : 'A ') + NAMES[kind];
+          $('stage-side').textContent = net
+            ? '1 square = 1 cm'
+            : 'drawn to scale, seen at an angle';
+          $('stage-desc').textContent =
+            (net ? 'The net of a ' : 'A drawing of a ') + NAMES[kind] + ', drawn to scale.';
+          var dragL = !c || c.drag === 'L';
+          var dragl = !c || c.drag === 'l';
+          var dragA = !c;
+          if (kind === 'prism') {
+            if (net) prismNet(S.tri, S.L, dragL);
+            else prismSolid(S.tri, S.L);
+          } else if (kind === 'pyramid') {
+            if (net) pyramidNet(S.n, S.a, S.l, dragA, dragl);
+            else pyramidSolid(S.n, S.a, S.l);
+          } else if (net) cylNet(S.r, S.h, S.ends, !c, !c);
+          else cylSolid(S.r, S.h, S.ends);
+          if (c) {
+            if (c.drag === 'L')
+              cards([
+                ['Length', cm(S.L), 'drag to change'],
+                ['Surface area', '?', 'make it 132 cm²', true],
+              ]);
+            else if (c.drag === 'l')
+              cards([
+                ['Slant height', cm(S.l), 'drag to change'],
+                ['Surface area', '?', 'make it 96 cm²', true],
+              ]);
+            else
+              cards([
+                [
+                  'Given',
+                  kind === 'cylinder'
+                    ? 'r = ' + S.r + ', h = ' + S.h
+                    : kind === 'pyramid'
+                      ? 'side ' + S.a + ', slant ' + S.l
+                      : TRIS[S.tri].name + ', length ' + S.L,
+                  'all in cm',
+                ],
+              ]);
+            $('instruction').textContent = c.drag
+              ? 'Drag the brass point.'
+              : 'The picture shows the solid in the question.';
+            return;
+          }
+          var tips = {
+            prism: 'Drag the brass point to change the length.',
+            pyramid: 'Drag a point: brass changes the slant height, blue the side of the base.',
+            cylinder: 'Drag a point: brass changes the radius, blue the height.',
+          };
+          $('instruction').textContent = net
+            ? tips[t]
+            : 'The same solid, folded up. Hidden edges are dashed.';
+          if (t === 'prism') {
+            $('len').value = String(S.L);
+            $('len-out').textContent = f(S.L, 1) + ' cm';
+            prismCards(S.tri, S.L);
+          } else if (t === 'pyramid') {
+            $('side').value = String(S.a);
+            $('slant').value = String(S.l);
+            $('side-out').textContent = f(S.a, 1) + ' cm';
+            $('slant-out').textContent = f(S.l, 1) + ' cm';
+            pyramidCards(S.n, S.a, S.l);
+          } else {
+            $('rad').value = String(S.r);
+            $('ht').value = String(S.h);
+            $('rad-out').textContent = f(S.r, 1) + ' cm';
+            $('ht-out').textContent = f(S.h, 1) + ' cm';
+            cylCards(S.r, S.h, S.ends);
+          }
+        }
+
+        // ---- setters ----
+        function half(v, lo, hi) {
+          return Math.min(hi, Math.max(lo, Math.round(v * 2) / 2));
+        }
+        function setL(v) {
+          S.L = half(v, 2, 12);
+          render();
+        }
+        function setA(v) {
+          S.a = half(v, 2, 8);
+          S.l = Math.max(S.l, minSlant(S.n, S.a));
+          render();
+        }
+        function setSl(v) {
+          S.l = half(Math.max(v, minSlant(S.n, S.a)), 2, 8);
+          render();
+        }
+        function setR(v) {
+          S.r = half(v, 1, 4);
+          render();
+        }
+        function setH(v) {
+          S.h = half(v, 2, 10);
+          render();
+        }
+
+        // ---- events ----
+        function setTab(t) {
+          S.tab = t;
+          document.querySelectorAll('.tab').forEach(function (b) {
+            b.setAttribute('aria-selected', String(b.dataset.tab === t));
+          });
+          document.querySelectorAll('[data-panel]').forEach(function (p) {
+            p.hidden = p.dataset.panel !== t;
+          });
+          if (t === 'practice') loadChallenge(S.ch);
+          else render();
+        }
+        document.querySelectorAll('.tab').forEach(function (b) {
+          b.addEventListener('click', function () {
+            setTab(b.dataset.tab);
+          });
+        });
+        document.querySelectorAll('.view').forEach(function (b) {
+          b.addEventListener('click', function () {
+            S.view = b.dataset.view;
+            render();
+          });
+        });
+        function chips(cls, key, attr) {
+          document.querySelectorAll('.' + cls).forEach(function (b) {
+            b.addEventListener('click', function () {
+              S[key] = Number(b.dataset[attr]);
+              document.querySelectorAll('.' + cls).forEach(function (o) {
+                o.setAttribute('aria-pressed', String(o === b));
+              });
+              if (key === 'n') S.l = Math.max(S.l, minSlant(S.n, S.a));
+              render();
+            });
+          });
+        }
+        chips('tri', 'tri', 'tri');
+        chips('base', 'n', 'base');
+        chips('ends', 'ends', 'ends');
+        function onRange(id, fn) {
+          $(id).addEventListener('input', function (e) {
+            fn(Number(e.target.value));
+          });
+        }
+        onRange('len', setL);
+        onRange('side', setA);
+        onRange('slant', setSl);
+        onRange('rad', setR);
+        onRange('ht', setH);
+        $('check').addEventListener('click', check);
+        $('answer').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') check();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback('hint', CH[S.ch].hint);
+        });
+        $('next').addEventListener('click', function () {
+          loadChallenge((S.ch + 1) % CH.length);
+        });
+        function pressDefaults() {
+          [
+            ['tri', '0'],
+            ['base', '4'],
+            ['ends', '2'],
+          ].forEach(function (p) {
+            document.querySelectorAll('.' + p[0]).forEach(function (o) {
+              o.setAttribute('aria-pressed', String(o.dataset[p[0]] === p[1]));
+            });
+          });
+        }
+        $('reset').addEventListener('click', function () {
+          var keep = S.tab;
+          var ch = S.ch;
+          defaults();
+          S.ch = ch;
+          pressDefaults();
+          setTab(keep);
+        });
+
+        // dragging
+        var dragging = null;
+        function toSvg(e) {
+          var m = svg.getScreenCTM();
+          if (!m) return null;
+          var p = svg.createSVGPoint();
+          p.x = e.clientX;
+          p.y = e.clientY;
+          return p.matrixTransform(m.inverse());
+        }
+        function kindNow() {
+          return S.tab === 'practice' ? CH[S.ch].kind : S.tab;
+        }
+        function dragTo(which, p) {
+          var k = kindNow();
+          if (k === 'prism') setL((p.y - (20 + 6 * U.prism)) / U.prism);
+          else if (k === 'pyramid') {
+            var u = U.pyramid;
+            if (which === 'h1') setSl((p.x - 200) / u - pyr(S.n, S.a, S.l).ri);
+            else {
+              var d = Math.sqrt((p.x - 200) * (p.x - 200) + (p.y - 200) * (p.y - 200)) / u;
+              setA(d / (1 / (2 * Math.sin(PI / S.n))));
+            }
+          } else {
+            var uc = U.cylinder;
+            if (which === 'h1') setR((p.x - 200) / (PI * uc));
+            else setH((p.y - (20 + 8 * uc)) / uc);
+          }
+        }
+        [H1, H2].forEach(function (el) {
+          el.addEventListener('pointerdown', function (e) {
+            dragging = el.id;
+            svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          el.addEventListener('keydown', function (e) {
+            var d =
+              e.key === 'ArrowRight' || e.key === 'ArrowUp'
+                ? 0.5
+                : e.key === 'ArrowLeft' || e.key === 'ArrowDown'
+                  ? -0.5
+                  : 0;
+            if (!d) return;
+            e.preventDefault();
+            var k = kindNow();
+            if (k === 'prism') setL(S.L + d);
+            else if (k === 'pyramid') {
+              if (el.id === 'h1') setSl(S.l + d);
+              else setA(S.a + d);
+            } else if (el.id === 'h1') setR(S.r + d);
+            else setH(S.h + d);
+          });
+        });
+        svg.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          var p = toSvg(e);
+          if (p) dragTo(dragging, p);
+        });
+        function stop(e) {
+          if (!dragging) return;
+          dragging = null;
+          if (svg.hasPointerCapture(e.pointerId)) svg.releasePointerCapture(e.pointerId);
+        }
+        svg.addEventListener('pointerup', stop);
+        svg.addEventListener('pointercancel', stop);
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
