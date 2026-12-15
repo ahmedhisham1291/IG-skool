@@ -34,6 +34,7 @@ export function lessonContent(
   lead: ReactNode,
   pinned: ReactNode,
   children: ReactNode,
+  onPinnedHeight?: (height: number) => void,
 ): { nodes: ReactNode[]; pinnedAt: number | null } {
   const nodes: ReactNode[] = [];
   if (lead) {
@@ -46,7 +47,12 @@ export function lessonContent(
   const pinnedAt = pinned ? nodes.length : null;
   if (pinned) {
     nodes.push(
-      <View key="pinned" style={styles.pinned} testID="lesson-parts-row">
+      <View
+        key="pinned"
+        style={styles.pinned}
+        onLayout={onPinnedHeight && ((e) => onPinnedHeight(e.nativeEvent.layout.height))}
+        testID="lesson-parts-row"
+      >
         <View style={styles.pinnedColumn}>{pinned}</View>
       </View>,
     );
@@ -63,7 +69,7 @@ export function LessonLayout(props: LessonLayoutProps) {
   const { onBack, context, top, lead, pinned, children, testID, floating } = props;
   const insets = useSafeAreaInsets();
   const bottomPad = insets.bottom + space(8);
-  const { nodes, pinnedAt } = lessonContent(lead, pinned, children);
+  const { nodes, pinnedAt } = lessonContent(lead, pinned, children, floating?.onPinnedHeight);
   return (
     <View style={styles.root} testID={testID}>
       <StatusBar style="light" />

@@ -73,7 +73,7 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0070](0070-unit-test-locked-until-lessons-done.md) | An end-of-unit test stays locked for a kid until every published lesson of its unit is completed; start-attempt refuses with `unit_test_locked`, an open attempt may finish |
 | [0071](0071-video-progress-kept-until-saved.md) | Video progress the server has not confirmed is kept on the phone under the kid and sent again; a save that fails after the lesson closed is not lost |
 | [0072](0072-editors-follow-fresh-page-data.md) | Panel editors take fresh page data when they hold no edits; a new item's page resets when shown |
-| [0073](0073-in-app-mini-player.md) | The lesson video shrinks into an in-app window while the kid reads the lesson's page; system picture-in-picture stays off; exams and unit tests pause and close it; the row of lesson parts stays pinned |
+| [0073](0073-in-app-mini-player.md) | The lesson video shrinks into an in-app window while the kid reads the lesson's page; system picture-in-picture stays off; exams and unit tests pause and close it; the row of lesson parts stays pinned; the kid can move and resize the window (W130) |
 | [0074](0074-hiding-is-remembered.md) | Hiding is remembered: a unit test, a lesson published by hand, a section or a subject that staff hid stays hidden through publishing runs until its content changes |
 | [0075](0075-one-route-for-server-code.md) | One route for server code: publish runs check the server instead of deploying, and a deploy refuses to put older server code back |
 | [0076](0076-panel-reads-one-pass.md) | The class grid is one row per kid (`class_progress_by_kid`); panel reads filter before they page |

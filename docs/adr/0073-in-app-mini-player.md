@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-12-14
-- Work item: W90
+- Work item: W90; moving and resizing added by W130 (2026-12-15)
 
 ## Context
 
@@ -20,6 +20,19 @@ The lesson page had the video pinned under the header and its parts (Notes, Quiz
 - System picture-in-picture stays off: `allowsPictureInPicture={false}` on every view and `supportsPictureInPicture: false` in the config plugin, and a test holds both.
 - The row of the lesson's parts stays pinned at the top of the content (a sticky header of the scroll, paper with a hairline under it) while the notes scroll; the mini window sits at the bottom and never covers it.
 
+## Moving and resizing (W130)
+
+The owner asked: "The picture in picture need to be updated as the kid can change the size and also move it in any part of the screen".
+
+- Move: a finger on the picture drags the window anywhere. It follows the finger freely and, when let go, settles fully inside the allowed area with a 180 ms ease (at once with Reduce Motion): the content area under the header, a 16-point margin from the safe area and below the pinned row of lesson parts. A finger that moved no more than 8 points is a tap and brings the video back into the page, as before; nothing after a drag, a pinch or a resize is a tap.
+- Resize: a pinch with two fingers around the window's centre, and a handle in the top left corner for one finger (a quiet corner bracket inside the window's rounded corner, an ink band with a white line, on a 44-point target), which grows the window from its bottom right corner, so the default window grows into the screen. The size runs from 160 points (its height still holds the two 44-point controls and the username) to the area's width less the margins, always 16:9; a window that no longer fits where it is moves back inside.
+- No double tap. Telling a double tap from a tap means waiting about 300 ms before every single tap, and the first tap already scrolls the page back to the video, so the second would land on the page. The handle, the pinch and the screen reader's size actions cover it.
+- Screen reader: the picture is a button ("Back to the video") with actions to move the window to each corner; the handle is adjustable ("Size of the small video", 0 to 100), one step a quarter of the range.
+- The place is kept for the session in a small Zustand store (`hooks/miniPlacementStore.ts`), never on the server, as a width and shares of the free room across and down, so a window in a corner stays in that corner when the screen turns or an iPad window changes size; it is re-clamped to the new area on every layout. A new app start begins at the default, bottom right and about half the width.
+- The touches use the plain responder props of React Native, not PanResponder or react-native-gesture-handler (not a dependency of the app; adding it would change the native fingerprint). The picture is the touch surface; play, pause and close are pressables drawn above it, and the surface never asks to take a touch away from them, so tapping them never starts a drag. While a finger is down the window's place and width are animated values set directly (`hooks/useMiniWindow.ts`, rules in `model/miniPlace.ts` and `model/miniGesture.ts`): no React render per move. The width is a layout property, which the native driver cannot animate, so the window's place, width and its fade in all run on the JavaScript driver (one style, one driver).
+- The username stays over the picture and keeps clear of the controls and the handle at whatever size the window is, from its own measured size; it ignores touches. Everything else above holds: one player and one view, never remounted; the screenshot and recording block; captions; progress; closing for exams, unit tests, the quiz, leaving and the background; system picture-in-picture off; `feature.mini_player`.
+- Known limit: the window may be placed just below the pinned row's place at the top of the content. In the short stretch of scroll before the row has reached the top, a window put at the very top can overlap it until the page scrolls on.
+
 ## Options considered
 
 - System picture-in-picture: declined by the owner, for the reasons above.
@@ -28,4 +41,4 @@ The lesson page had the video pinned under the header and its parts (Notes, Quiz
 
 ## Consequences
 
-JavaScript only: no new native module, dependency or config change, so it ships as an app update (docs/adr/0064). With the switch on, the video scrolls with the page instead of staying pinned; with it off, the page is as before. Nothing of this is tried on a real phone yet.
+JavaScript only: no new native module, dependency or config change, so it ships as an app update (docs/adr/0064); W130 keeps to the same. With the switch on, the video scrolls with the page instead of staying pinned; with it off, the page is as before. Nothing of this is tried on a real phone yet.

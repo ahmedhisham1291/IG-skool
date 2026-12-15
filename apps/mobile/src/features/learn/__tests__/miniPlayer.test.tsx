@@ -4,17 +4,19 @@ import type { PlaybackTokenResponse } from '@ig-skool/shared';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { useEffect } from 'react';
-import { AppState, Text } from 'react-native';
+import { AppState, StyleSheet, Text } from 'react-native';
 import { useSessionStore } from '@/lib/session';
 import { strings } from '@/strings';
 import { LessonLayout, lessonContent } from '../components/LessonLayout';
 import { LessonVideo } from '../components/LessonVideo';
+import { useMiniPlacementStore } from '../hooks/miniPlacementStore';
 import { useMiniPlayer } from '../hooks/useMiniPlayer';
 import {
   MINI_CONTROL,
   miniContentPad,
   miniControlBoxes,
-  miniFrame,
+  miniDefaultWidth,
+  miniHeight,
   miniShows,
   nextTopHidden,
 } from '../model/miniPlayer';
@@ -103,6 +105,24 @@ function token(): PlaybackTokenResponse {
   };
 }
 
+type At = [number, number];
+type Node = Parameters<typeof fireEvent>[0];
+function touchEvent(points: At[]) {
+  const touches = points.map(([pageX, pageY]) => ({ pageX, pageY }));
+  return { nativeEvent: { touches, pageX: points[0]?.[0] ?? 0, pageY: points[0]?.[1] ?? 0 } };
+}
+
+/** A finger (or two) put down, moved through the steps and lifted, through the responder props. */
+async function gesture(node: Node, steps: At[][]) {
+  await fireEvent(node, 'responderGrant', touchEvent(steps[0] ?? [[0, 0]]));
+  for (const step of steps.slice(1)) await fireEvent(node, 'responderMove', touchEvent(step));
+  await fireEvent(node, 'responderRelease', touchEvent([]));
+}
+
+async function tap(node: Node) {
+  await gesture(node, [[[100, 600]], [[103, 602]]]);
+}
+
 const noop = () => undefined;
 /** The page's scroll ref, handed out after render so a test can stand in for the scroll view. */
 const handle: { scrollRef: { current: unknown } | null } = { scrollRef: null };
@@ -152,23 +172,18 @@ describe('mini player rules', () => {
     expect(miniShows({ ...on, dismissed: true })).toBe(false);
   });
 
-  it('is 16:9, about half the width, inside the safe area, with room for its controls', () => {
-    const frame = miniFrame(
-      { width: 390, height: 844 },
-      { top: 47, right: 0, bottom: 34, left: 0 },
-    );
-    expect(frame.width).toBe(187);
-    expect(frame.height).toBe(Math.round((187 * 9) / 16));
-    expect(frame.bottom).toBe(34 + 16);
-    expect(frame.right).toBe(16);
-    expect(
-      miniFrame({ width: 1024, height: 768 }, { top: 0, right: 0, bottom: 0, left: 0 }).width,
-    ).toBe(280);
+  it('starts about half the width, 16:9, with room for its controls and the handle', () => {
+    const width = miniDefaultWidth({ width: 390, height: 844 });
+    expect(width).toBe(187);
+    expect(miniDefaultWidth({ width: 1024, height: 768 })).toBe(280);
+    const frame = { left: 0, top: 0, width, height: miniHeight(width) };
+    expect(frame.height).toBeCloseTo((187 * 9) / 16);
     expect(frame.height).toBeGreaterThanOrEqual(2 * MINI_CONTROL);
     expect(miniContentPad(frame)).toBe(frame.height + 16);
-    const [close, toggle] = miniControlBoxes(frame);
+    const [close, toggle, handle] = miniControlBoxes(frame);
     expect(close).toMatchObject({ left: frame.width - 44, top: 0, width: 44, height: 44 });
     expect(toggle).toMatchObject({ left: 0, top: frame.height - 44, width: 44, height: 44 });
+    expect(handle).toMatchObject({ left: 0, top: 0, width: 12, height: 12 });
   });
 });
 
@@ -230,6 +245,7 @@ describe('mini player on the lesson page', () => {
       return { remove: noop } as ReturnType<typeof AppState.addEventListener>;
     });
     mockVideo.mounts = 0;
+    useMiniPlacementStore.setState({ placement: null });
     client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   });
 
@@ -255,7 +271,33 @@ describe('mini player on the lesson page', () => {
     await fireEvent(screen.getByTestId('lesson-top'), 'layout', {
       nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 300 } },
     });
+    await area(390, 700);
+    await fireEvent(screen.getByTestId('lesson-parts-row'), 'layout', {
+      nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 60 } },
+    });
     return view;
+  }
+
+  async function area(width: number, height: number) {
+    await fireEvent(screen.getByTestId('lesson-area'), 'layout', {
+      nativeEvent: { layout: { x: 0, y: 0, width, height } },
+    });
+  }
+
+  /** The window's place and width as drawn: left, top, width. */
+  function drawn() {
+    const style = StyleSheet.flatten(screen.getByTestId('mini-player').props.style) as {
+      width: number;
+      transform: { translateX?: number; translateY?: number }[];
+    };
+    const [x, y] = style.transform;
+    return { left: x?.translateX ?? NaN, top: y?.translateY ?? NaN, width: style.width };
+  }
+
+  async function floatWindow() {
+    await show();
+    await startPlaying();
+    await scroll(250);
   }
 
   async function scroll(y: number) {
@@ -316,7 +358,7 @@ describe('mini player on the lesson page', () => {
     await scroll(250);
     const scrollTo = jest.fn();
     if (handle.scrollRef) handle.scrollRef.current = { scrollTo };
-    await fireEvent.press(screen.getByLabelText('Back to the video'));
+    await tap(screen.getByTestId('mini-surface'));
     expect(scrollTo).toHaveBeenCalledWith({ y: 0, animated: true });
   });
 
@@ -373,6 +415,181 @@ describe('mini player on the lesson page', () => {
     expect(screen.getByTestId('mini-player')).toBeTruthy();
     expect(mockSaveProgress).toHaveBeenCalled();
     expect(mockSaveProgress.mock.calls.at(-1)?.[0]).toMatchObject({ position_s: 60 });
+  });
+
+  // W130: the kid moves and resizes the window. The area is 390 by 700 with no safe-area insets
+  // and a pinned row 60 tall: the window may sit from 16 to 374 across and from 76 to 684 down.
+  it('starts small in the bottom right corner, below the pinned row and inside the area', async () => {
+    await floatWindow();
+    const at = drawn();
+    expect(at.width).toBe(187);
+    expect(at.left).toBeCloseTo(374 - 187);
+    expect(at.top).toBeCloseTo(684 - (187 * 9) / 16);
+  });
+
+  it('follows a drag and stays where it is dropped, without a tap', async () => {
+    await floatWindow();
+    const scrollTo = jest.fn();
+    if (handle.scrollRef) handle.scrollRef.current = { scrollTo };
+    const start = drawn();
+    const surface = screen.getByTestId('mini-surface');
+    await fireEvent(surface, 'responderGrant', touchEvent([[300, 600]]));
+    await fireEvent(surface, 'responderMove', touchEvent([[250, 500]]));
+    // Mid-drag the window follows the finger, with no new render of the page.
+    expect(drawn().left).toBeCloseTo(start.left - 50);
+    expect(drawn().top).toBeCloseTo(start.top - 100);
+    await fireEvent(surface, 'responderMove', touchEvent([[200, 400]]));
+    await fireEvent(surface, 'responderRelease', touchEvent([]));
+    await act(async () => jest.advanceTimersByTime(500));
+    expect(drawn().left).toBeCloseTo(start.left - 100);
+    expect(drawn().top).toBeCloseTo(start.top - 200);
+    expect(scrollTo).not.toHaveBeenCalled();
+    expect(useMiniPlacementStore.getState().placement).not.toBeNull();
+  });
+
+  it('settles back inside when dropped partly outside or over the pinned row', async () => {
+    await floatWindow();
+    await gesture(screen.getByTestId('mini-surface'), [[[300, 600]], [[600, 1200]]]);
+    await act(async () => jest.advanceTimersByTime(500));
+    expect(drawn().left).toBeCloseTo(374 - 187);
+    expect(drawn().top).toBeCloseTo(684 - (187 * 9) / 16);
+    await gesture(screen.getByTestId('mini-surface'), [[[300, 600]], [[-400, -900]]]);
+    await act(async () => jest.advanceTimersByTime(500));
+    expect(drawn().left).toBeCloseTo(16);
+    expect(drawn().top).toBeCloseTo(76);
+  });
+
+  it('a press on play, pause or close never starts a drag', async () => {
+    await floatWindow();
+    const surface = screen.getByTestId('mini-surface');
+    // Nothing takes a touch away from the controls drawn over the picture.
+    expect(surface.props.onStartShouldSetResponderCapture).toBeUndefined();
+    expect(surface.props.onMoveShouldSetResponderCapture).toBeUndefined();
+    expect(surface.props.onMoveShouldSetResponder).toBeUndefined();
+    const before = drawn();
+    await fireEvent.press(screen.getByTestId('mini-toggle'));
+    expect(pause).toHaveBeenCalled();
+    expect(drawn()).toEqual(before);
+    expect(useMiniPlacementStore.getState().placement).toBeNull();
+  });
+
+  it('grows from the bottom right corner by its handle and by a pinch, always 16:9', async () => {
+    await floatWindow();
+    const start = drawn();
+    const corner = { right: start.left + start.width, bottom: start.top + (start.width * 9) / 16 };
+    await gesture(screen.getByTestId('mini-resize'), [[[190, 580]], [[150, 560]], [[110, 560]]]);
+    const grown = drawn();
+    expect(grown.width).toBeCloseTo(start.width + 80);
+    expect(grown.left + grown.width).toBeCloseTo(corner.right);
+    expect(grown.top + (grown.width * 9) / 16).toBeCloseTo(corner.bottom);
+    // A pinch to twice the spread doubles the width, up to the largest that fits.
+    await gesture(screen.getByTestId('mini-surface'), [
+      [[250, 640]],
+      [
+        [250, 640],
+        [300, 640],
+      ],
+      [
+        [250, 640],
+        [400, 640],
+      ],
+    ]);
+    expect(drawn().width).toBe(358);
+    expect(drawn().left).toBeCloseTo(16);
+    expect(useMiniPlacementStore.getState().placement?.width).toBe(358);
+    // Pinched in hard, it stops at the smallest size.
+    await gesture(screen.getByTestId('mini-surface'), [
+      [[100, 600]],
+      [
+        [100, 600],
+        [300, 600],
+      ],
+      [
+        [100, 600],
+        [101, 600],
+      ],
+    ]);
+    expect(drawn().width).toBe(160);
+  });
+
+  it('moves and resizes from the screen reader', async () => {
+    await floatWindow();
+    const surface = screen.getByTestId('mini-surface');
+    const resize = screen.getByLabelText('Size of the small video');
+    expect(resize.props.accessibilityRole).toBe('adjustable');
+    expect(resize.props.accessibilityValue).toEqual({ min: 0, max: 100, now: 14 });
+    const action = (node: Node, actionName: string) =>
+      fireEvent(node, 'accessibilityAction', { nativeEvent: { actionName } });
+    await action(surface, 'topLeft');
+    await act(async () => jest.advanceTimersByTime(500));
+    expect(drawn().left).toBeCloseTo(16);
+    expect(drawn().top).toBeCloseTo(76);
+    await action(resize, 'increment');
+    expect(drawn().width).toBeGreaterThan(187);
+    expect(screen.getByLabelText('Size of the small video').props.accessibilityValue.now).toBe(39);
+    await action(resize, 'decrement');
+    await action(resize, 'decrement');
+    expect(drawn().width).toBe(160);
+    await action(surface, 'bottomRight');
+    await act(async () => jest.advanceTimersByTime(500));
+    expect(drawn().left).toBeCloseTo(374 - 160);
+    const scrollTo = jest.fn();
+    if (handle.scrollRef) handle.scrollRef.current = { scrollTo };
+    await action(surface, 'activate');
+    expect(scrollTo).toHaveBeenCalledWith({ y: 0, animated: true });
+  });
+
+  it('keeps its place for the session and re-clamps when the screen changes size', async () => {
+    await floatWindow();
+    await gesture(screen.getByTestId('mini-surface'), [[[300, 600]], [[-400, -900]]]);
+    await act(async () => jest.advanceTimersByTime(500));
+    await scroll(100);
+    expect(screen.queryByTestId('mini-player')).toBeNull();
+    await scroll(250);
+    expect(drawn().left).toBeCloseTo(16);
+    expect(drawn().top).toBeCloseTo(76);
+    await gesture(screen.getByTestId('mini-resize'), [[[20, 80]], [[-400, 80]]]);
+    expect(drawn().width).toBe(358);
+    // Turned to a narrower window (split view): smaller, still inside, still in its corner.
+    await area(300, 700);
+    expect(drawn().width).toBe(268);
+    expect(drawn().left + drawn().width).toBeLessThanOrEqual(284 + 0.5);
+    expect(drawn().top).toBeGreaterThanOrEqual(76 - 0.5);
+  });
+
+  it('keeps the username in the window at every size, clear of the controls', async () => {
+    await floatWindow();
+    await gesture(screen.getByTestId('mini-resize'), [[[20, 80]], [[-400, 80]]]);
+    const layer = within(screen.getByTestId('mini-player')).getByTestId('video-watermark-layer', {
+      includeHiddenElements: true,
+    });
+    expect(layer.props.pointerEvents).toBe('none');
+    await fireEvent(layer, 'layout', {
+      nativeEvent: { layout: { x: 0, y: 0, width: 358, height: (358 * 9) / 16 } },
+    });
+    expect(
+      within(screen.getByTestId('mini-player')).getByTestId('video-watermark', {
+        includeHiddenElements: true,
+      }).props.children,
+    ).toBe('omar.k');
+  });
+
+  it('many moves and resizes make no new view, player or listener', async () => {
+    await floatWindow();
+    const mounts = mockVideo.mounts;
+    const listeners = liveListeners();
+    for (let i = 0; i < 20; i += 1) {
+      await gesture(screen.getByTestId('mini-surface'), [[[200, 500]], [[150 + i, 300]]]);
+      await gesture(screen.getByTestId('mini-resize'), [[[50, 300]], [[40 - i, 300]]]);
+    }
+    await act(async () => jest.advanceTimersByTime(500));
+    expect(screen.getAllByTestId('video-view')).toHaveLength(1);
+    expect(mockVideo.mounts).toBe(mounts);
+    expect(mounts).toBe(1);
+    expect(liveListeners()).toBe(listeners);
+    for (const node of screen.getAllByTestId('video-view')) {
+      expect(node.props.allowsPictureInPicture).toBe(false);
+    }
   });
 
   it('scrolling back and forth makes no new view, player or listener', async () => {

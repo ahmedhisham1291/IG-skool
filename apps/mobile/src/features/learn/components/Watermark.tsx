@@ -28,8 +28,9 @@ export interface WatermarkProps {
   /** Starting corner; random when left out. The gallery fixes it. */
   corner?: WatermarkCorner;
   moving?: boolean;
-  /** Areas over the picture the name must not cover, in the frame's points (a close button). */
-  avoid?: readonly Box[];
+  /** Areas over the picture the name must not cover, in the frame's points (a close button), or
+   * a rule that gives them for the frame's size as measured (a window the kid resizes). */
+  avoid?: readonly Box[] | ((frame: Size) => readonly Box[]);
   /** 0 to 1; the tests fix it. */
   random?: () => number;
 }
@@ -95,7 +96,8 @@ export function Watermark({
   const fontSize = size * k;
   const lineHeight = WATERMARK_LINE_HEIGHT * watermarkScale(fontScale) * k;
   const label = { width: full.width * k, height: lineHeight };
-  const allowed = allowedCorners(picture, label, avoid);
+  const areas = typeof avoid === 'function' ? avoid(frame) : avoid;
+  const allowed = allowedCorners(picture, label, areas);
   const corner = useCorner(first, moving, random, allowed.length ? allowed : WATERMARK_CORNERS);
   const box = cornerBox(corner, picture, label);
 
