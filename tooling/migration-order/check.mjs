@@ -39,9 +39,10 @@ export function earlyMigrations(here, onMain) {
 /**
  * The merged migrations that changed here. `here` maps each file to its content id; `history`
  * holds the same maps for main's commits, oldest first, and a file counts with the first content
- * seen. A file of main missing here is deleted (renamed, when a new file here has its content),
- * except on a checkout that may be behind main (`headIsMainTip` false) when it sorts after every
- * migration here: then it landed on main later. One exception: a migration that reached main
+ * seen. A file of main missing here is renamed when a new file here has its content, else
+ * missing, except on a checkout that may be behind main (`headIsMainTip` false) when it sorts
+ * after every file here that main also holds (the branch's own new files do not count): then it
+ * landed on main after the branch was cut. One exception: a migration that reached main
  * sorting before a migration main already held may be renamed or deleted, since the deploys
  * refused it and no hosted database holds it (docs/OPERATIONS.md, "Migration order").
  */
@@ -60,9 +61,13 @@ export function changedMigrations(here, history, { headIsMainTip }) {
     newestBefore = files.map(version).sort().at(-1);
   }
   const files = Object.keys(here).filter(isMigration);
-  const newestHere = files.map(version).sort().at(-1);
+  const newestHere = files
+    .filter((f) => merged.has(f))
+    .map(version)
+    .sort()
+    .at(-1);
   const edited = [];
-  const deleted = [];
+  const missing = [];
   const renamed = [];
   for (const file of [...merged.keys()].sort()) {
     const id = merged.get(file);
@@ -71,12 +76,13 @@ export function changedMigrations(here, history, { headIsMainTip }) {
       continue;
     }
     if (misordered.has(file)) continue;
-    if (!headIsMainTip && (newestHere === undefined || version(file) > newestHere)) continue;
     const to = files.find((f) => !merged.has(f) && here[f] === id);
-    if (to === undefined) deleted.push(file);
-    else renamed.push({ from: file, to });
+    if (to !== undefined) renamed.push({ from: file, to });
+    else if (headIsMainTip || (newestHere !== undefined && version(file) <= newestHere)) {
+      missing.push(file);
+    }
   }
-  return { edited, deleted, renamed };
+  return { edited, missing, renamed };
 }
 
 /** Git's id of a file's content (as `git hash-object`), so files on disk compare with main's. */
@@ -127,7 +133,7 @@ if (process.argv[1] === import.meta.filename) {
     Object.keys(here),
     Object.keys(main.history.at(-1) ?? {}),
   );
-  const { edited, deleted, renamed } = changedMigrations(here, main.history, main);
+  const { edited, missing, renamed } = changedMigrations(here, main.history, main);
   const fix =
     'The hosted databases have applied it under that name, so `db push` would skip the change without a word: restore the file exactly as on main and write the change as a new migration.';
   const lines = [
@@ -140,7 +146,10 @@ if (process.argv[1] === import.meta.filename) {
     ),
     ...errors('Merged migration edited', [
       ...edited.map((file) => `${DIR}/${file} is on main with other content. ${fix}`),
-      ...deleted.map((file) => `${DIR}/${file} is on main and was deleted here. ${fix}`),
+      ...missing.map(
+        (file) =>
+          `${DIR}/${file} is on main and missing here. If this branch is behind main, rebase it on origin/main. If the file was deleted here, restore it exactly as on main and write the change as a new migration: the hosted databases have applied it under that name.`,
+      ),
       ...renamed.map(
         ({ from, to }) => `${DIR}/${from} is on main and was renamed here to ${to}. ${fix}`,
       ),

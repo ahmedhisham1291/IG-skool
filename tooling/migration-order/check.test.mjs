@@ -111,7 +111,7 @@ test('a white-space-only edit of a merged migration fails too', () => {
 });
 
 test('a branch that deletes a merged migration fails', () => {
-  refused(branch({ [A]: null }), `${DIR}/${A} is on main and was deleted here`);
+  refused(branch({ [A]: null }), `${DIR}/${A} is on main and missing here`);
 });
 
 test('a branch that renames a merged migration fails, and names both files', () => {
@@ -148,6 +148,32 @@ test('a branch without a migration change passes, also when main has moved on', 
   passes(r.root);
 });
 
+test('a branch behind main with its own later migration passes', () => {
+  // Cut before main gained C; the branch adds D, which sorts after C.
+  const r = repo(BASE, { '20261215200000_c.sql': 'create table c ();\n' });
+  r.git('checkout', '-q', '-b', 'topic', 'HEAD~1');
+  r.commit({ '20261215210000_d.sql': 'create table d ();\n' });
+  passes(r.root);
+  // But a deletion of a merged migration that is not main's newest is still refused there.
+  r.commit({ [A]: null });
+  refused(r.root, `${DIR}/${A} is on main and missing here`, 'rebase it on origin/main');
+});
+
+test('a branch behind main by more than the fetched history passes', () => {
+  const r = repo(BASE, { '20261215200000_c.sql': 'create table c ();\n' });
+  r.git('checkout', '-q', '-b', 'topic', 'HEAD~1');
+  r.commit({ '20261215210000_d.sql': 'create table d ();\n' });
+  // As in CI: main and the branch fetched one commit deep, so main's history is its tip alone.
+  const clone = mkdtempSync(join(tmpdir(), 'migration-order-'));
+  roots.push(clone);
+  const git = (...args) =>
+    execFileSync('git', args, { cwd: clone, encoding: 'utf8', stdio: 'pipe' });
+  git('clone', '-q', '--depth=1', '--branch', 'main', `file://${r.root}`, '.');
+  git('fetch', '-q', '--depth=1', 'origin', 'topic');
+  git('checkout', '-q', 'FETCH_HEAD');
+  passes(clone);
+});
+
 test('on main, a merged edit fails on every later run until it is reverted', () => {
   const edit = { [B]: 'create table b (x int);\n' };
   const later = { '20261215130000_c.sql': 'create table c ();\n' };
@@ -156,7 +182,7 @@ test('on main, a merged edit fails on every later run until it is reverted', () 
   refused(repo(BASE, edit, later).root, B);
   passes(repo(BASE, edit, { [B]: BASE[B] }, later).root);
   // On main nothing is behind: a deleted newest migration is a deletion.
-  refused(repo(BASE, { [B]: null }).root, `${DIR}/${B} is on main and was deleted here`);
+  refused(repo(BASE, { [B]: null }).root, `${DIR}/${B} is on main and missing here`);
   passes(repo(BASE, later).root);
 });
 
@@ -165,13 +191,13 @@ test('changedMigrations reads each file at its first content on main', () => {
   const here = { [A]: '3', [B]: '2', 'README.md': '9' };
   assert.deepEqual(check.changedMigrations(here, history, { headIsMainTip: true }), {
     edited: [A],
-    deleted: [],
+    missing: [],
     renamed: [],
   });
   // A file of main after every migration here is not deleted on a branch that may be behind.
   assert.deepEqual(check.changedMigrations({ [A]: '1' }, history, { headIsMainTip: false }), {
     edited: [],
-    deleted: [],
+    missing: [],
     renamed: [],
   });
   assert.equal(check.blobId(Buffer.from('create table a ();\n')).length, 40);
