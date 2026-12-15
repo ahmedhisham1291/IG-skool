@@ -1,4 +1,4 @@
-import { ROUTES } from '@/lib/access';
+import { ROUTES } from '@/lib/access/routes';
 import { strings } from '@/strings';
 import { Notice, type NoticeTone } from '@/ui/notice';
 import { AuthFrame, AuthHeading } from '../components/auth-frame';

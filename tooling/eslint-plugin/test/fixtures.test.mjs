@@ -24,6 +24,8 @@ const EXPECTED = {
   'web/src/app/page.tsx': ['dataAccess', 'featureInternals'],
   'web/src/lib/session.ts': ['otherApp'],
   'web/src/features/home/components/Card.tsx': [],
+  'web/src/features/home/screens/StaffScreen.tsx': ['serverData', 'serverData', 'serverData'],
+  'web/src/app/staff/page.tsx': [],
   'shared/src/leak.ts': ['escape', 'platform'],
 };
 

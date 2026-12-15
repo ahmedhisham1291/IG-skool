@@ -15,16 +15,19 @@ const plugin = {
 
 /**
  * Flat config for an app.
- * @param {{ root: string, routesDir: string }} options `root` is the app folder
- *   (pass `import.meta.dirname`), `routesDir` the router folder relative to it.
+ * @param {{ root: string, routesDir: string, dataModules?: string[], serverModules?: string[] }}
+ *   options `root` is the app folder (pass `import.meta.dirname`), `routesDir` the router folder
+ *   relative to it, `dataModules` extra data-access modules, `serverModules` server readers.
  */
-function app({ root, routesDir, dataModules = [] }) {
+function app({ root, routesDir, dataModules = [], serverModules = [] }) {
   return [
     {
       name: '@ig-skool/app-boundaries',
       files: SOURCE_FILES,
       plugins: { '@ig-skool': plugin },
-      rules: { '@ig-skool/app-boundaries': ['error', { root, routesDir, dataModules }] },
+      rules: {
+        '@ig-skool/app-boundaries': ['error', { root, routesDir, dataModules, serverModules }],
+      },
     },
   ];
 }

@@ -1,4 +1,4 @@
-import { ROUTES } from '@/lib/access';
+import { ROUTES } from '@/lib/access/routes';
 import { AuthFrame } from '../components/auth-frame';
 import { ResetFlow, type ResetActions, type ResetStep } from '../components/reset-flow';
 import type { AuthFailure } from '../model/failures';

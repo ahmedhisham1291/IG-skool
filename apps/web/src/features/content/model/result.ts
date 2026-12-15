@@ -2,6 +2,7 @@
 
 import type { ErrorCode } from '@ig-skool/shared';
 
+import { fromDbError, type DbErrorLike } from '@/lib/results';
 import { strings } from '@/strings';
 
 /** What a database error maps to in every content call. */
@@ -18,28 +19,13 @@ export const failed = (failure: ContentFailure): { ok: false; failure: ContentFa
   failure,
 });
 
-/** The parts of a PostgREST error we read. */
-export interface DbErrorLike {
-  code?: string | undefined;
-}
-
-const BY_CODE: Record<string, DbFailure> = {
-  '23505': 'slug_taken',
-  '23514': 'bad_request',
-  // A row another depends on, or a parent that went away meanwhile. A delete reads it through
-  // removeFailureFrom, which says what it means there.
-  '23503': 'conflict',
-  '22P02': 'bad_request',
-  '22023': 'bad_request',
-  PT409: 'conflict',
-  '42501': 'forbidden',
-  PGRST116: 'not_found',
-  PGRST301: 'unauthenticated',
-  PGRST303: 'unauthenticated',
-};
-
+/**
+ * A database error through the panel's one table (src/lib/results.ts). The one narrower meaning:
+ * 23505 in content is always a subject's web address already taken (subjects.slug is the only
+ * unique column the content actions write). An unknown code is logged and answers `internal`.
+ */
 export function failureFrom(error: DbErrorLike): DbFailure {
-  return (error.code && BY_CODE[error.code]) || 'internal';
+  return error.code === '23505' ? 'slug_taken' : fromDbError('content', error).code;
 }
 
 /**

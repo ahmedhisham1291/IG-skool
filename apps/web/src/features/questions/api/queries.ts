@@ -5,6 +5,7 @@ import 'server-only';
 import type { QuestionType } from '@ig-skool/shared';
 
 import { readAllRows } from '@/lib/data/all-rows';
+import { fromDbError } from '@/lib/results';
 
 import type { AssessmentKind } from '../model/assessment-form';
 import { PAGE_SIZE, likePattern, stemPreview, type QuestionFilters } from '../model/filters';
@@ -17,7 +18,7 @@ import type {
   QuestionPage,
   SectionOption,
 } from '../model/types';
-import { IMAGE_BUCKET, editorClient, fromDbError } from './client';
+import { IMAGE_BUCKET, editorClient } from './client';
 
 const LIST_COLUMNS = 'id, type, stem_md, tags, marks, created_at';
 

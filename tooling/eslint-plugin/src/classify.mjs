@@ -105,3 +105,13 @@ export function isDataModulePath(rel, dataModules = DEFAULT_DATA_MODULES) {
   const bare = stripExt(rel).replace(/\/index$/, '');
   return dataModules.some((m) => bare === m || bare.startsWith(`${m}/`));
 }
+
+/**
+ * Whether a path is one of an app's server readers: modules that read data with their own client
+ * and hand back plain values (the panel's signed-in staff member, its feature switches). Each is
+ * named exactly, without its extension; a folder's index is named by the folder.
+ */
+export function isServerModulePath(rel, serverModules = []) {
+  const bare = stripExt(rel).replace(/\/index$/, '');
+  return serverModules.includes(bare);
+}

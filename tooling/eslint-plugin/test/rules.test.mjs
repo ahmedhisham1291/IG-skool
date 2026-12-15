@@ -110,6 +110,52 @@ tester.run('app-boundaries', plugin.rules['app-boundaries'], {
   ],
 });
 
+// Server readers (G-8): routes, entry files, src/lib and a feature's api/ may call them; nothing
+// below a route may. Each is named exactly, so the plain modules beside them stay open.
+const WEB = '/repo/apps/web';
+const webOptions = [
+  {
+    root: WEB,
+    routesDir: 'src/app',
+    serverModules: ['src/lib/access', 'src/lib/access/staff', 'src/lib/feature-switches'],
+  },
+];
+const wOk = (rel, code) => ({ filename: `${WEB}/${rel}`, code, options: webOptions });
+const wBad = (rel, code) => ({
+  filename: `${WEB}/${rel}`,
+  code,
+  options: webOptions,
+  errors: [{ messageId: 'serverData' }],
+});
+
+tester.run('app-boundaries server readers', plugin.rules['app-boundaries'], {
+  valid: [
+    wOk('src/app/page.tsx', "import { getCurrentStaff } from '@/lib/access';"),
+    wOk('src/app/page.tsx', "import { featureOn } from '@/lib/feature-switches';"),
+    wOk('src/proxy.ts', "import { guardRequest } from '@/lib/access';"),
+    wOk('src/lib/data/staff-client.ts', "import { getCurrentStaff } from '@/lib/access';"),
+    wOk('src/features/a/api/q.ts', "import { getCurrentStaff } from '@/lib/access/staff';"),
+    wOk('src/features/a/screens/S.tsx', "import { ROUTES } from '@/lib/access/routes';"),
+    wOk(
+      'src/features/a/screens/S.tsx',
+      "import { featureLabel } from '@/lib/feature-switches-ui';",
+    ),
+  ],
+  invalid: [
+    wBad('src/features/a/screens/S.tsx', "import { ROUTES } from '@/lib/access';"),
+    wBad(
+      'src/features/a/components/C.tsx',
+      "import { getCurrentStaff } from '@/lib/access/staff';",
+    ),
+    wBad('src/features/a/hooks/h.ts', "import { featureOn } from '@/lib/feature-switches';"),
+    wBad('src/features/a/model/m.ts', "import { featureOn } from '../../../lib/feature-switches';"),
+    wBad('src/ui/Bar.tsx', "import { getCurrentStaff } from '@/lib/access/index';"),
+    wBad('src/features/a/screens/S.tsx', "export { getCurrentStaff } from '@/lib/access';"),
+    wBad('src/features/a/components/C.tsx', "export * from '@/lib/feature-switches';"),
+    wBad('src/features/a/hooks/h.ts', "const m = await import('@/lib/feature-switches');"),
+  ],
+});
+
 const SHARED = '/repo/packages/shared';
 const sharedOptions = [{ root: SHARED }];
 const sOk = (rel, code) => ({ filename: `${SHARED}/${rel}`, code, options: sharedOptions });
