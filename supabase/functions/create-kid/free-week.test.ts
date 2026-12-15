@@ -141,3 +141,20 @@ Deno.test('create-kid: the family.max_kids setting starts at MAX_KIDS_PER_FAMILY
   assert.match(sql, new RegExp(`'family.max_kids', '${MAX_KIDS}'::jsonb`));
   assert.match(sql, new RegExp(`^\\s+${MAX_KIDS}\\)$`, 'm'));
 });
+
+Deno.test('create-kid: a new kid of a paying family gets its paid place at once', async () => {
+  const env = setup();
+  env.world.settings.set('free_period', false);
+  env.billing.trialsUsed.set(IDS.parent2, 3);
+  env.billing.subscriptions.set(IDS.parent2, {
+    level: 2,
+    provider: 'mock',
+    periodEnd: '2027-01-01T00:00:00Z',
+  });
+  const res = await add(env, 'parent2:aal2', 'sara_a');
+  assert.equal(res.status, 200);
+  const id = (res.body.data?.kid as { id: string }).id;
+  assert.equal(env.billing.entitlements.find((e) => e.kidId === id)?.kind, 'pro');
+  const facts = await env.billing.familyFacts(IDS.parent2);
+  assert.equal(facts?.kids.find((k) => k.id === id)?.access, 'pro');
+});
