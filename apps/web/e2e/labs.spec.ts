@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(28);
+  expect(LAB_SLUGS).toHaveLength(29);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -1347,6 +1347,45 @@ test('volume of prisms lab: triangular, litres, any prism, missing length and pr
   await click('Check');
   await expect(page.locator('#feedback')).toHaveText('Correct: 4 × 6 = 24 cm³.');
   await expect(page.locator('#count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('surface area lab: prism, pyramid, cylinder and practice', async ({ page }) => {
+  const lab = await openLab(
+    page,
+    'y8-15-5-calculating-the-surface-area-of-triangular-prisms-pyramids-and-cylinders',
+  );
+  await expect(page.locator('#metrics')).toContainText('108 cm²');
+  await page.locator('#h1').focus();
+  for (let i = 0; i < 4; i += 1) await page.keyboard.press('ArrowUp');
+  await expect(page.locator('#len-out')).toHaveText('10 cm');
+  await expect(page.locator('#metrics')).toContainText('132 cm²');
+
+  await page.getByRole('tab', { name: /Pyramid/ }).click();
+  await expect(page.locator('#metrics')).toContainText('96 cm²');
+  await page.getByRole('button', { name: 'Triangle base' }).click();
+  await expect(page.locator('#metrics')).toContainText('60.6 cm²');
+
+  await page.getByRole('tab', { name: /Cylinder/ }).click();
+  await expect(page.locator('#metrics')).toContainText('66π ≈ 207.35 cm²');
+  await page.getByRole('button', { name: 'No lid' }).click();
+  await expect(page.locator('#metrics')).toContainText('57π ≈ 179.07 cm²');
+  await touchDrag(page, '#ht', 0.5, 0.99);
+  await expect(page.locator('#ht-out')).toHaveText('10 cm');
+  await page.getByRole('button', { name: 'Solid' }).click();
+  await expect(page.locator('#stage-title')).toHaveText('A cylinder');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.fill('#answer', '144');
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'That has only one triangle end. A prism has two.',
+  );
+  await page.fill('#answer', '168');
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText('Correct: 48 + 120 = 168 cm².');
+  await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });
