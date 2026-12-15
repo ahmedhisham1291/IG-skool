@@ -27,25 +27,106 @@ const RULES = [
   { re: /\bfetch\s*\(\s*["'`]?\s*(?:https?:)?\/\//i, why: 'a fetch( to the network' },
   { re: /\bimport\s*(?:\(\s*)?["'`]\s*(?:https?:)?\/\//i, why: 'an import from the network' },
   { re: /@import\s+(?:url\()?\s*["']?\s*(?:https?:)?\/\//i, why: 'a CSS @import from the network' },
-  // A lab never leaves its page: the app refuses every navigation but a jump inside it.
+];
+
+/** `location` itself, or as a property of the page's globals; never `pos.location`. */
+const LOCATION = String.raw`(?:\b(?:window|self|top|parent|document|globalThis)\s*\.\s*|(?<![\w$.-]))location`;
+const IN_CODE = 'in a script or an on...= handler (comments and strings in scripts are read too)';
+
+/**
+ * What the lab's code (its <script> contents and on...= handlers) may not do: a lab never leaves
+ * its page, as the app refuses every navigation but a jump inside it, and never asks the network.
+ */
+const CODE_RULES = [
   {
-    re: /\blocation\s*(?:\.\s*(?:href|protocol|host|hostname|port|pathname|search)\s*)?=(?![=>])/,
-    why: 'an assignment to location (a lab stays on its page; name a variable something else)',
+    re: new RegExp(
+      String.raw`${LOCATION}\s*(?:\.\s*(?:href|protocol|host|hostname|port|pathname|search)\s*)?=(?![=>])`,
+    ),
+    why: `an assignment to location ${IN_CODE}: a lab stays on its page; a variable of its own needs another name`,
   },
   {
-    re: /\blocation\s*\.\s*(?:assign|replace)\s*\(/,
-    why: 'location.assign( or location.replace( (a lab stays on its page)',
+    re: new RegExp(String.raw`${LOCATION}\s*\.\s*(?:assign|replace)\s*\(`),
+    why: `location.assign( or location.replace( ${IN_CODE}: a lab stays on its page`,
   },
-  { re: /\bwindow\s*\.\s*open\s*\(/, why: 'window.open( (a lab opens no windows)' },
+  {
+    re: /\b(?:window|self|top|parent|globalThis)\s*\.\s*open\s*\(/,
+    why: `window.open( ${IN_CODE}: a lab opens no windows`,
+  },
   {
     re: /\bdocument\s*\.\s*write(?:ln)?\s*\(/,
-    why: 'document.write( (build the page with DOM methods such as createElement)',
+    why: `document.write( ${IN_CODE}: build the page with DOM methods such as createElement`,
   },
   {
-    re: /\b(?:XMLHttpRequest|WebSocket|EventSource|sendBeacon|RTCPeerConnection|importScripts|SharedWorker)\b|\bnew\s+Worker\s*\(|\bfetch\s*\(/,
-    why: 'a network or worker API (fetch, XMLHttpRequest, WebSocket, EventSource, sendBeacon, RTCPeerConnection, workers): a lab works offline',
+    re: /\b(?:XMLHttpRequest|WebSocket|EventSource|sendBeacon|RTCPeerConnection|importScripts|SharedWorker)\b|\bnew\s+Worker\s*\(|(?:\b(?:window|self|globalThis)\s*\.\s*|(?<![\w$.-]))fetch\s*\(/,
+    why: `a network or worker API ${IN_CODE} (fetch, XMLHttpRequest, WebSocket, EventSource, sendBeacon, RTCPeerConnection, workers): a lab works offline`,
   },
 ];
+
+/** What a tag of the lab's markup (outside scripts and HTML comments) may not carry. */
+const LEAVES = 'a lab stays on its page; use a button with a handler in the script';
+const TAG_RULES = [
+  {
+    tag: /^<meta\s/i,
+    re: /\shttp-equiv\s*=\s*["']?refresh/i,
+    why: 'a <meta http-equiv="refresh">: a lab stays on its page',
+  },
+  {
+    re: /\s(?:href|action|formaction)\s*=\s*["']?\s*javascript:/i,
+    why: `an href, action or formaction that starts with javascript: (${LEAVES})`,
+  },
+  {
+    re: /\s(?:action|formaction)\s*=\s*["']?\s*data:/i,
+    why: `an action or formaction that starts with data: (${LEAVES})`,
+  },
+  {
+    // A picture as data (an SVG <image href="data:...">) is fine; a link to a data page is not.
+    tag: /^<(?:a|area)\s/i,
+    re: /\shref\s*=\s*["']?\s*data:/i,
+    why: `a link whose href starts with data: (${LEAVES})`,
+  },
+];
+
+/**
+ * The lab split where code runs: the contents of its <script> elements and of its on...=
+ * attributes, and the tags of the markup around them (outside scripts and HTML comments). A
+ * plain scan, linear in the length of the page.
+ */
+export function labParts(html) {
+  const lower = html.toLowerCase();
+  const code = [];
+  let markup = '';
+  let at = 0;
+  while (at < html.length) {
+    const script = lower.indexOf('<script', at);
+    const comment = lower.indexOf('<!--', at);
+    if (script < 0 && comment < 0) {
+      markup += html.slice(at);
+      break;
+    }
+    if (comment >= 0 && (script < 0 || comment < script)) {
+      markup += html.slice(at, comment);
+      const end = lower.indexOf('-->', comment + 4);
+      at = end < 0 ? html.length : end + 3;
+      continue;
+    }
+    const open = lower.indexOf('>', script);
+    if (open < 0) {
+      markup += html.slice(at);
+      break;
+    }
+    markup += html.slice(at, open + 1);
+    const close = lower.indexOf('</script', open + 1);
+    code.push(html.slice(open + 1, close < 0 ? html.length : close));
+    at = close < 0 ? html.length : close;
+  }
+  const tags = markup.match(/<[a-z][^<>]*>/gi) ?? [];
+  for (const tag of tags) {
+    for (const handler of tag.matchAll(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s"'>]+)/gi)) {
+      code.push(handler[1]);
+    }
+  }
+  return { code: code.join('\n'), tags };
+}
 
 /**
  * The page must open with its doctype, `<html ...>` and `<head ...>`, with nothing but white
@@ -64,6 +145,12 @@ export function labProblems(html) {
     );
   }
   for (const rule of RULES) if (rule.re.test(html)) problems.push(`has ${rule.why}`);
+  const { code, tags } = labParts(html);
+  for (const rule of CODE_RULES) if (rule.re.test(code)) problems.push(`has ${rule.why}`);
+  for (const rule of TAG_RULES) {
+    const hit = tags.some((tag) => (!rule.tag || rule.tag.test(tag)) && rule.re.test(tag));
+    if (hit) problems.push(`has ${rule.why}`);
+  }
   return problems;
 }
 

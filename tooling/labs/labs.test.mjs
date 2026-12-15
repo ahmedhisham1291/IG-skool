@@ -122,3 +122,37 @@ test('the generated pages carry the fonts once', () => {
   assert.match(pages, /export const LAB_FONT_CSS = "@font-face\{font-family:'Jost'\}";/);
   assert.equal(pages.split('@font-face').length, 2);
 });
+
+test('only code that runs is read for navigation and network APIs', () => {
+  const fine = [
+    '<div data-location="here" data-href="x">x</div>',
+    '<p>The location = (2, 3)</p>',
+    '<script>const pos = {}; pos.location = 3; state.location = pos.location;</script>',
+    '<p>Now we fetch (collect) the counters.</p>',
+    '<!-- fetch(x) and window.open(y) -->',
+    '<p title="window.open()">Never call "window.open()" here.</p>',
+    '<svg><image href="data:image/png;base64,AAAA" /></svg>',
+  ];
+  for (const body of fine) {
+    assert.deepEqual(labProblems(ok.replace('<body>', `<body>${body}`)), [], body);
+  }
+});
+
+test('navigation through the page globals, handlers and markup is refused', () => {
+  const bad = [
+    ['<script>self.location.href = u</script>', /assignment to location in a script/],
+    ['<script>top.location = u</script>', /assignment to location/],
+    ['<script>globalThis.location.assign(u)</script>', /location\.assign/],
+    ['<script>fetch(u) // fetch( in a comment is read too</script>', /network or worker API/],
+    [`<button onclick="location='x'">Go</button>`, /an on\.\.\.= handler/],
+    [`<button onclick='window.open("x")'>Go</button>`, /window\.open/],
+    ['<meta http-equiv="refresh" content="0;url=x">', /meta http-equiv="refresh"/],
+    ['<a href="javascript:void(0)">x</a>', /starts with (data|javascript):/],
+    ['<form action="data:text/html,x"></form>', /starts with (data|javascript):/],
+    ["<button formaction='javascript:go()'>x</button>", /starts with (data|javascript):/],
+    ['<a href=data:text/html,x>x</a>', /starts with (data|javascript):/],
+  ];
+  for (const [body, why] of bad) {
+    assert.match(labProblems(ok.replace('<body>', `<body>${body}`)).join(), why, body);
+  }
+});

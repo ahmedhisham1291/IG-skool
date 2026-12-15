@@ -52,8 +52,11 @@ nonce-based policy with no inline script.
   has started (`onLoadStart`; Android does not ask for the first load, iOS asks before it
   starts), then jumps inside it (`about:blank#...`) only: a script running while the page parses
   cannot send the WebView to a `data:` page without the policy. `labs.mjs --check` also refuses
-  a lab that does not open with its doctype, `<html>` and `<head>`, and any navigation
-  (`location`, `window.open`, `document.write`) or network API, a first line before the phone. `originWhitelist` is `['*']` on purpose: react-native-webview hands
+  a lab that does not open with its doctype, `<html>` and `<head>`, any navigation (`location`,
+  `window.open`, `document.write`) or network API in its scripts and `on...=` handlers (not its
+  visible text or other attributes, so content agents get no false alarm), a `<meta
+  http-equiv="refresh">`, and `javascript:` or `data:` links and form targets: a first line
+  before the phone. `originWhitelist` is `['*']` on purpose: react-native-webview hands
   any URL outside that list to the system (`Linking.openURL`, so a browser or the phone app) before
   our check runs, so a "minimal" list would let a lab open the browser; with `*` every URL reaches
   our check and is refused there. Messages are read with `parseLabMessage` (zod, strict object,
