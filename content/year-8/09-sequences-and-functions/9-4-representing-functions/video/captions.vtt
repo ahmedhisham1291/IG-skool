@@ -1,369 +1,265 @@
 WEBVTT
 
 1
-00:00:00.300 --> 00:00:04.006
-Yara has a phone game with a secret rule.
+00:00:00.300 --> 00:00:05.351
+Hagar is sending her cousin Bassel the start time of the school felucca trip,
 
 2
-00:00:04.006 --> 00:00:07.781
-She types two, and the game answers seven.
+00:00:05.351 --> 00:00:07.565
+written in her secret code.
 
 3
-00:00:07.781 --> 00:00:11.347
-She types five, and it answers sixteen.
+00:00:07.565 --> 00:00:10.743
+Her code machine multiplies the time by two,
 
 4
-00:00:11.347 --> 00:00:15.052
-She types ten, and it answers thirty-one.
+00:00:10.743 --> 00:00:14.262
+then adds five, and the message says twenty-three.
 
 5
-00:00:15.052 --> 00:00:17.430
-Can you find the rule?
+00:00:14.262 --> 00:00:19.200
+Bassel decodes it in two seconds and says the trip starts at half past six.
 
 6
-00:00:17.430 --> 00:00:20.925
-A rule like this is called a function.
+00:00:19.200 --> 00:00:23.400
+Is he right, or is he about to wait on the Corniche for hours?
 
 7
-00:00:20.925 --> 00:00:25.400
-Each number you put in gives exactly one number out.
+00:00:24.300 --> 00:00:26.775
+Hagar's code is a function:
 
 8
-00:00:26.300 --> 00:00:29.264
-Here is the rule as a machine.
+00:00:26.775 --> 00:00:31.853
+a rule that turns every input number into exactly one output number.
 
 9
-00:00:29.264 --> 00:00:32.793
-It multiplies by three, then adds one.
+00:00:31.853 --> 00:00:36.170
+Her machine has two steps, so it is a two-step function,
 
 10
-00:00:32.793 --> 00:00:34.487
-Put in five.
+00:00:36.170 --> 00:00:40.169
+and a machine with one step is a one-step function.
 
 11
-00:00:34.487 --> 00:00:37.310
-Five times three is fifteen.
+00:00:40.169 --> 00:00:45.691
+Put in four, and four times two is eight, then eight plus five is thirteen.
 
 12
-00:00:37.310 --> 00:00:40.133
-Fifteen plus one is sixteen.
+00:00:45.691 --> 00:00:49.245
+Now follow the letter x through the machine,
 
 13
-00:00:40.133 --> 00:00:43.662
-Follow a letter x through the machine.
+00:00:49.245 --> 00:00:52.736
+and it becomes two x, then two x plus five.
 
 14
-00:00:43.662 --> 00:00:47.473
-It becomes three x, then three x plus one.
+00:00:52.736 --> 00:00:57.751
+Call the output y, and write the equation y equals two x plus five.
 
 15
-00:00:47.473 --> 00:00:51.002
-So we write y equals three x plus one.
+00:00:57.751 --> 00:01:03.400
+Two x plus five equals y is also correct, but we usually start with y equals.
 
 16
-00:00:51.002 --> 00:00:55.096
-Or, with an arrow, x maps to three x plus one.
+00:01:04.300 --> 00:01:10.045
+Put several inputs through, and keep the results in a table of values.
 
 17
-00:00:55.096 --> 00:00:57.213
-The order matters.
+00:01:10.045 --> 00:01:16.631
+The inputs zero, one, two and three give the outputs five, seven, nine and eleven.
 
 18
-00:00:57.213 --> 00:01:00.883
-Add one first and five becomes eighteen.
+00:01:16.631 --> 00:01:21.955
+A mapping diagram shows the same function with two number lines,
 
 19
-00:01:00.883 --> 00:01:05.400
-That machine is three times the bracket, x plus one.
+00:01:21.955 --> 00:01:25.808
+one for the inputs and one for the outputs.
 
 20
-00:01:06.300 --> 00:01:09.145
-Now the game answers twenty-two.
+00:01:25.808 --> 00:01:29.451
+An arrow joins each input to its output,
 
 21
-00:01:09.145 --> 00:01:11.149
-What did Yara type?
+00:01:29.451 --> 00:01:33.375
+so zero maps to five, and one maps to seven.
 
 22
-00:01:11.149 --> 00:01:13.606
-Run the machine backwards.
+00:01:33.375 --> 00:01:39.400
+Notice that each time the input goes up by one, the output goes up by two.
 
 23
-00:01:13.606 --> 00:01:16.451
-Undo each step with its inverse.
+00:01:40.300 --> 00:01:45.659
+Now decode the message twenty-three by running the machine backwards.
 
 24
-00:01:16.451 --> 00:01:19.102
-And undo the last step first.
+00:01:45.659 --> 00:01:50.819
+Use the inverse of each step, and always undo the last step first.
 
 25
-00:01:19.102 --> 00:01:22.594
-The last step added one, so take one away.
+00:01:50.819 --> 00:01:57.171
+The last step added five, so subtract five, and twenty-three minus five is eighteen.
 
 26
-00:01:22.594 --> 00:01:25.632
-Twenty-two minus one is twenty-one.
+00:01:57.171 --> 00:02:02.529
+Then undo times two by dividing, and eighteen divided by two is nine.
 
 27
-00:01:25.632 --> 00:01:27.831
-Then undo times three.
+00:02:02.529 --> 00:02:05.440
+The trip starts at nine o'clock,
 
 28
-00:01:27.831 --> 00:01:30.999
-Twenty-one divided by three is seven.
+00:02:05.440 --> 00:02:10.138
+and nine times two plus five is twenty-three, so it checks.
 
 29
-00:01:30.999 --> 00:01:32.809
-She typed seven.
+00:02:10.138 --> 00:02:13.776
+Bassel divided first and subtracted second,
 
 30
-00:01:32.809 --> 00:01:33.973
-Check.
+00:02:13.776 --> 00:02:19.400
+so he waited on the Corniche with the fishermen for two and a half hours!
 
 31
-00:01:33.973 --> 00:01:37.400
-Seven times three plus one is twenty-two.
+00:02:20.300 --> 00:02:26.419
+Hagar writes the whole decoder as one equation, called the reverse equation.
 
 32
-00:01:38.300 --> 00:01:40.919
-We can also draw a function.
+00:02:26.419 --> 00:02:31.635
+Start with the output y, subtract five, and then divide by two.
 
 33
-00:01:40.919 --> 00:01:45.700
-Put the inputs on one number line and the outputs on another.
+00:02:31.635 --> 00:02:35.181
+So x equals y minus five, all over two,
 
 34
-00:01:45.700 --> 00:01:49.367
-Draw an arrow from each input to its output.
+00:02:35.181 --> 00:02:39.214
+which is the equation of the inverse function.
 
 35
-00:01:49.367 --> 00:01:51.266
-Zero goes to one.
+00:02:39.214 --> 00:02:44.499
+For the message thirty-one, thirty-one minus five is twenty-six,
 
 36
-00:01:51.266 --> 00:01:53.165
-One goes to four.
+00:02:44.499 --> 00:02:48.254
+and twenty-six divided by two is thirteen.
 
 37
-00:01:53.165 --> 00:01:55.130
-Two goes to seven.
+00:02:48.254 --> 00:02:53.400
+Check it forwards: thirteen times two plus five is thirty-one.
 
 38
-00:01:55.130 --> 00:01:57.094
-Three goes to ten.
+00:02:54.300 --> 00:02:59.839
+Next week Hagar changes her code, and Bassel only sees a table of values.
 
 39
-00:01:57.094 --> 00:01:59.321
-Four goes to thirteen.
+00:02:59.839 --> 00:03:05.965
+One gives three, two gives ten, three gives seventeen, and four gives twenty-four.
 
 40
-00:01:59.321 --> 00:02:01.809
-This is a mapping diagram.
+00:03:05.965 --> 00:03:10.787
+The outputs go up by seven each time the input goes up by one,
 
 41
-00:02:01.809 --> 00:02:05.214
-The same pairs fit in a table of values.
+00:03:10.787 --> 00:03:13.003
+so start with seven x.
 
 42
-00:02:05.214 --> 00:02:07.310
-Look at the outputs.
+00:03:13.003 --> 00:03:17.630
+Seven x gives seven, fourteen, twenty-one and twenty-eight,
 
 43
-00:02:07.310 --> 00:02:10.060
-They go up by three each time.
+00:03:17.630 --> 00:03:20.367
+and every output is four less.
 
 44
-00:02:10.060 --> 00:02:13.400
-Three is the number x is multiplied by.
+00:03:20.367 --> 00:03:24.472
+So the new function is y equals seven x minus four.
 
 45
-00:02:14.300 --> 00:02:17.321
-Here is a table with a hidden rule.
+00:03:24.472 --> 00:03:28.969
+Bassel guessed seven x plus three, from the first output,
 
 46
-00:02:17.321 --> 00:02:20.664
-The inputs are one, two, three and four.
+00:03:28.969 --> 00:03:33.400
+but that turns one into ten and fails on the first line.
 
 47
-00:02:20.664 --> 00:02:24.586
-The outputs are two, seven, twelve and seventeen.
+00:03:34.300 --> 00:03:37.955
+The order of the steps changes the function.
 
 48
-00:02:24.586 --> 00:02:27.029
-The outputs go up by five.
+00:03:37.955 --> 00:03:41.153
+Add five first, then multiply by two,
 
 49
-00:02:27.029 --> 00:02:29.150
-So start with five x.
+00:03:41.153 --> 00:03:45.591
+and you get y equals two times the bracket, x plus five.
 
 50
-00:02:29.150 --> 00:02:32.686
-Five x gives five, ten, fifteen and twenty.
+00:03:45.591 --> 00:03:50.878
+With powers, square then add four gives y equals x squared plus four,
 
 51
-00:02:32.686 --> 00:02:35.129
-Each output is three less.
+00:03:50.878 --> 00:03:53.228
+so three gives thirteen.
 
 52
-00:02:35.129 --> 00:02:37.893
-So y equals five x minus three.
+00:03:53.228 --> 00:03:57.470
+Add four first, then square, and you get the bracket,
 
 53
-00:02:37.893 --> 00:02:39.693
-Check with four.
+00:03:57.470 --> 00:04:01.647
+x plus four, all squared, so three gives forty-nine.
 
 54
-00:02:39.693 --> 00:02:43.550
-Five fours are twenty, minus three is seventeen.
+00:04:01.647 --> 00:04:05.955
+Backwards from x squared plus four equals twenty-nine,
 
 55
-00:02:43.550 --> 00:02:46.443
-Do not just add the first output.
+00:04:05.955 --> 00:04:09.284
+subtract four first to get twenty-five.
 
 56
-00:02:46.443 --> 00:02:49.400
-Y equals five x plus two is wrong.
+00:04:09.284 --> 00:04:13.983
+Five squared and negative five squared are both twenty-five,
 
 57
-00:02:50.300 --> 00:02:54.378
-The way a function is written tells you the order.
+00:04:13.983 --> 00:04:19.400
+so two inputs give the same output, unless the inputs must be positive.
 
 58
-00:02:54.378 --> 00:02:58.128
-Y equals two times the bracket, x plus three.
+00:04:20.300 --> 00:04:24.987
+To sum up, a function turns every input into exactly one output.
 
 59
-00:02:58.128 --> 00:03:00.496
-The bracket comes first.
+00:04:24.987 --> 00:04:27.824
+Run its machine forwards in order,
 
 60
-00:03:00.496 --> 00:03:05.101
-Four plus three is seven, and seven times two is fourteen.
+00:04:27.824 --> 00:04:32.388
+and backwards with inverse steps, undoing the last step first.
 
 61
-00:03:05.101 --> 00:03:07.929
-Y equals x over two, minus one.
+00:04:32.388 --> 00:04:37.013
+Show it as an equation, a table of values or a mapping diagram.
 
 62
-00:03:07.929 --> 00:03:09.574
-Divide first.
+00:04:37.013 --> 00:04:42.255
+Now it is your turn, so pause the video and decode the reply from Bassel.
 
 63
-00:03:09.574 --> 00:03:12.994
-Ten over two is five, minus one is four.
+00:04:42.255 --> 00:04:46.264
+His machine multiplies by three, then subtracts four,
 
 64
-00:03:12.994 --> 00:03:15.296
-And y equals x squared.
+00:04:46.264 --> 00:04:49.101
+and his message says thirty-eight.
 
 65
-00:03:15.296 --> 00:03:17.533
-Three squared is nine.
+00:04:49.101 --> 00:04:53.788
+Add four to get forty-two, then divide by three to get fourteen.
 
 66
-00:03:17.533 --> 00:03:20.625
-Negative three squared is nine too.
-
-67
-00:03:20.625 --> 00:03:23.782
-Two inputs can give the same output.
-
-68
-00:03:23.782 --> 00:03:27.400
-But each input still gives just one output.
-
-69
-00:03:28.300 --> 00:03:33.091
-A linear function takes two to eleven, and five to twenty.
-
-70
-00:03:33.091 --> 00:03:35.760
-The input goes up by three.
-
-71
-00:03:35.760 --> 00:03:38.429
-The output goes up by nine.
-
-72
-00:03:38.429 --> 00:03:41.714
-So each one on the input adds three.
-
-73
-00:03:41.714 --> 00:03:46.162
-Three times two is six, and eleven minus six is five.
-
-74
-00:03:46.162 --> 00:03:49.036
-So y equals three x plus five.
-
-75
-00:03:49.036 --> 00:03:50.953
-Now the inverse.
-
-76
-00:03:50.953 --> 00:03:53.211
-It undoes a function.
-
-77
-00:03:53.211 --> 00:03:56.291
-Take y equals four x minus three.
-
-78
-00:03:56.291 --> 00:04:00.123
-The machine is times four, then minus three.
-
-79
-00:04:00.123 --> 00:04:04.161
-The inverse is plus three, then divide by four.
-
-80
-00:04:04.161 --> 00:04:07.788
-So x maps to x plus three, all over four.
-
-81
-00:04:07.788 --> 00:04:13.400
-Five goes to seventeen, and the inverse brings seventeen back to five.
-
-82
-00:04:14.300 --> 00:04:16.546
-Watch out for two mistakes.
-
-83
-00:04:16.546 --> 00:04:20.290
-To run a machine backwards, undo the last step first.
-
-84
-00:04:20.290 --> 00:04:22.075
-And keep the order.
-
-85
-00:04:22.075 --> 00:04:26.222
-Three x plus one is not three times the bracket, x plus one.
-
-86
-00:04:26.222 --> 00:04:27.489
-To sum up.
-
-87
-00:04:27.489 --> 00:04:30.714
-A function turns each input into one output.
-
-88
-00:04:30.714 --> 00:04:34.515
-Run it forwards in order, and backwards with inverses.
-
-89
-00:04:34.515 --> 00:04:37.625
-Show it with a mapping diagram or a table.
-
-90
-00:04:37.625 --> 00:04:40.965
-Find the multiplier from how the outputs rise.
-
-91
-00:04:40.965 --> 00:04:42.463
-Now your turn.
-
-92
-00:04:42.463 --> 00:04:45.400
-Pause the video and find this function.
+00:04:53.788 --> 00:04:59.400
+Bassel is bringing fourteen sandwiches, and this time he will be there at nine.
