@@ -11,10 +11,26 @@ import {
   type AuthoredQuestion,
   type AuthoredQuestionInput,
   type McqOption,
+  type NumericKey,
   type QuestionType,
 } from '@ig-skool/shared';
 
 export type Precision = 'none' | 'sig_figs' | 'decimal_places';
+
+/** What a numeric answer counts (`kind` of the key); '' for a plain number. */
+export type NumberKind = '' | NonNullable<NumericKey['kind']>;
+
+/** The choices of the form's kind field, in the order shown. */
+export const NUMBER_KINDS: readonly NumberKind[] = ['', 'position', 'multiplier', 'bearing'];
+
+/**
+ * Fields of a stored answer key that the form does not show, such as a relative tolerance. They
+ * are written back unchanged when the question is saved with the same type (W134).
+ */
+export interface KeptKeyFields {
+  type: QuestionType;
+  fields: Record<string, unknown>;
+}
 
 export interface QuestionFormValues {
   type: QuestionType;
@@ -34,6 +50,8 @@ export interface QuestionFormValues {
   caseSensitive: boolean;
   units: string;
   unitRequired: boolean;
+  kind: NumberKind;
+  keptKey: KeptKeyFields | null;
 }
 
 export type QuestionField =
@@ -75,6 +93,8 @@ export function emptyQuestionValues(type: QuestionType = 'mcq'): QuestionFormVal
     caseSensitive: false,
     units: '',
     unitRequired: false,
+    kind: '',
+    keptKey: null,
   };
 }
 
@@ -99,7 +119,16 @@ function unitFields(values: QuestionFormValues) {
   return { units, ...(values.unitRequired ? { unit_required: true } : {}) };
 }
 
+/** The kept fields of the stored key, when the question still has the type it was stored with. */
+function keptFields(values: QuestionFormValues): Record<string, unknown> {
+  return values.keptKey?.type === values.type ? values.keptKey.fields : {};
+}
+
 function answerKey(values: QuestionFormValues): unknown {
+  return { ...keptFields(values), ...shownKey(values) };
+}
+
+function shownKey(values: QuestionFormValues): Record<string, unknown> {
   switch (values.type) {
     case 'mcq':
       return { correct: values.correct };
@@ -111,6 +140,7 @@ function answerKey(values: QuestionFormValues): unknown {
         ...(values.precision !== 'none' ? { [values.precision]: amount ?? Number.NaN } : {}),
         ...(tolerance !== undefined ? { tolerance: { abs: tolerance } } : {}),
         ...(values.allowFraction ? { allow_fraction: true } : {}),
+        ...(values.kind ? { kind: values.kind } : {}),
         ...unitFields(values),
       };
     }
@@ -202,6 +232,7 @@ export function toFormValues(question: {
     const key = numericKeySchema.safeParse(question.answer_key);
     if (!key.success) return values;
     const k = key.data;
+    const absTolerance = k.tolerance && 'abs' in k.tolerance;
     const precision: Precision =
       k.sig_figs !== undefined
         ? 'sig_figs'
@@ -217,6 +248,8 @@ export function toFormValues(question: {
       allowFraction: k.allow_fraction ?? false,
       units: (k.units ?? []).join(', '),
       unitRequired: k.unit_required ?? false,
+      kind: k.kind ?? '',
+      keptKey: keep('numeric', k, absTolerance ? [...NUMERIC_SHOWN, 'tolerance'] : NUMERIC_SHOWN),
     };
   }
   const key = exactKeySchema.safeParse(question.answer_key);
@@ -227,7 +260,25 @@ export function toFormValues(question: {
     caseSensitive: key.data.case_sensitive ?? false,
     units: (key.data.units ?? []).join(', '),
     unitRequired: key.data.unit_required ?? false,
+    keptKey: keep('exact', key.data, EXACT_SHOWN),
   };
+}
+
+/** Key fields the form shows, by type; a tolerance is shown only when it is absolute. */
+const NUMERIC_SHOWN = [
+  'value',
+  'sig_figs',
+  'decimal_places',
+  'allow_fraction',
+  'kind',
+  'units',
+  'unit_required',
+];
+const EXACT_SHOWN = ['accepted', 'case_sensitive', 'units', 'unit_required'];
+
+function keep(type: QuestionType, key: object, shown: readonly string[]): KeptKeyFields | null {
+  const fields = Object.fromEntries(Object.entries(key).filter(([name]) => !shown.includes(name)));
+  return Object.keys(fields).length > 0 ? { type, fields } : null;
 }
 
 /** The next free option id, or null when there are eight options. */

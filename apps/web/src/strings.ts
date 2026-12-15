@@ -588,6 +588,14 @@ export const strings = {
       toleranceHint:
         'Optional. Accept answers this far from the value, such as 0.01. Needed when the value is rounded and fractions are allowed.',
       allowFraction: 'Accept a fraction for this value',
+      kind: 'The answer is',
+      kindHint: 'Decides which words around the number are read.',
+      kinds: {
+        '': 'A number',
+        position: 'A position, such as 8th or term 8',
+        multiplier: 'A multiplier, such as ×3 or 3 times',
+        bearing: 'A three-figure bearing, such as 045',
+      },
       accepted: 'Accepted answers',
       acceptedHint:
         'One per line. Spaces, order of terms, π and pi, √ and sqrt are matched for you.',

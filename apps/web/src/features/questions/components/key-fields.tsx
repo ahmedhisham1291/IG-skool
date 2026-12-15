@@ -7,7 +7,12 @@ import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { Field, FieldMessage, Input, TextField } from '@/ui/field';
-import { nextOptionId, type QuestionField, type QuestionFormValues } from '../model/question-form';
+import {
+  nextOptionId,
+  NUMBER_KINDS,
+  type QuestionField,
+  type QuestionFormValues,
+} from '../model/question-form';
 import { CheckRow, Select, TextArea } from './controls';
 
 type Form = UseFormReturn<QuestionFormValues>;
@@ -150,6 +155,17 @@ function NumericFields({ form }: { form: Form }) {
         {...form.register('tolerance')}
       />
       <CheckRow label={t.allowFraction} {...form.register('allowFraction')} />
+      <Field label={t.kind} hint={t.kindHint}>
+        {(control) => (
+          <Select {...control} {...form.register('kind')}>
+            {NUMBER_KINDS.map((kind) => (
+              <option key={kind} value={kind}>
+                {t.kinds[kind]}
+              </option>
+            ))}
+          </Select>
+        )}
+      </Field>
       <UnitFields form={form} />
     </div>
   );

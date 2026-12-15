@@ -88,6 +88,8 @@ export const mockMcqValues: QuestionFormValues = {
   caseSensitive: false,
   units: '',
   unitRequired: false,
+  kind: '',
+  keptKey: null,
 };
 
 export const mockNumericValues: QuestionFormValues = {
