@@ -111,7 +111,7 @@ Now turn the formula round to find a height. A cooking pot with a radius of ten 
 ## Scene 7: Back to the juice shop
 
 **Narration:**
-Back at the juice shop, the tall cup has a radius of three centimetres and a height of twelve. Its volume is pi times nine times twelve, which is one hundred and eight pi. The wide cup has a radius of six and a height of three. Its volume is pi times thirty-six times three, which is also one hundred and eight pi. They hold exactly the same, about three hundred and thirty-nine millilitres each! Doubling the radius makes the circle four times bigger, so the wide cup needs only a quarter of the height.
+The tall cup at the juice shop has a radius of three centimetres and a height of twelve. Its volume is pi times nine times twelve, which is one hundred and eight pi. The wide cup has a radius of six and a height of three. Its volume is pi times thirty-six times three, which is also one hundred and eight pi. They hold exactly the same, about three hundred and thirty-nine millilitres each! Doubling the radius makes the circle four times bigger, so the wide cup needs only a quarter of the height.
 
 **On screen:**
 1. 0.0 s: the two cups of scene 1 with "r = 3 cm, h = 12 cm" and "r = 6 cm, h = 3 cm".
@@ -127,11 +127,11 @@ Back at the juice shop, the tall cup has a radius of three centimetres and a hei
 ## Scene 8: Recap and your turn
 
 **Narration:**
-To recap, the volume of a cylinder is the area of its circle times its height, pi r squared h. Halve the diameter to get the radius, and use one unit for every length. Here is your challenge: a round cake tin has a diameter of twenty centimetres and a height of eight. Will it hold two litres of cake mix? Pause the video now and work it out. The radius is ten, so the volume is pi times one hundred times eight, which is eight hundred pi. That is about two thousand five hundred and thirteen cubic centimetres, or two and a half litres. So yes, it fits, and you are ready for the quiz.
+To recap, the volume of a cylinder is the area of its circle times its height, pi r squared h. Halve the diameter to get the radius, and use one unit for every length. Your challenge is a round cake tin with a diameter of twenty centimetres and a height of eight. Will it hold two litres of cake mix? Pause the video now and work it out for yourself. The radius is ten, so the volume is pi times one hundred times eight, which is eight hundred pi. That is about two thousand five hundred and thirteen cubic centimetres, or two and a half litres. So yes, it fits, and you are ready for the quiz.
 
 **On screen:**
 1. Recap rows at x = 240, as said: "V = πr²h" and "radius = diameter ÷ 2; one unit for every length".
-2. "Here is your challenge": the rows fade; a card: "A cake tin: diameter 20 cm, height 8 cm. Will 2 litres of mix fit?"
+2. "Your challenge is": the rows fade; a card: "A cake tin: diameter 20 cm, height 8 cm. Will 2 litres of mix fit?"
 3. "Pause the video": a brass arc closes at the card's top right.
 4. "The radius is ten": "r = 10 cm"; "V = π × 10² × 8", then "= 800π"; "≈ 2513 cm³ ≈ 2.5 litres"; "it fits" with a `success` tick.
 

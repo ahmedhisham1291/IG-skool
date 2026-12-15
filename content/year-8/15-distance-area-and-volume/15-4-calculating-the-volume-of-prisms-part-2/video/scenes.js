@@ -259,7 +259,7 @@ lessonVideo([
     const cups = CUPS.map((k) => cylinder(s, k.cx, 640, k.r, k.h, 36));
     cups.forEach((c) => c.g.show(0, 0.4));
     s.text('r = 3 cm, h = 12 cm', { x: 780, y: 300, size: 34, anchor: 'left' }).show(
-      s.said('radius of three centimetres'),
+      s.said('of three centimetres and a height'),
     );
     s.text('r = 6 cm, h = 3 cm', { x: 1280, y: 420, size: 34 }).show(s.said('radius of six'));
     said2(
@@ -295,7 +295,7 @@ lessonVideo([
       s.dot(214, y, { parent: list, color: 'brass', r: 7 }).show(at, 0.3);
       s.text(t, { parent: list, x: 240, y, anchor: 'left', size: 40 }).show(at, 0.3);
     });
-    const turn = s.said('Here is your challenge');
+    const turn = s.said('Your challenge is');
     list.hide(turn - 0.4, 0.3);
     const card = s.group();
     s.box({ parent: card, x: 960, y: 300, w: 1320, h: 200, radius: 28, color: 'line', stroke: 2 });
