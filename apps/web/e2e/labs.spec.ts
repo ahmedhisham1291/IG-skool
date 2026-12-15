@@ -917,8 +917,18 @@ test('sequences lab: rules, patterns, differences, position rule and practice', 
     await click('Check');
     await expect(page.locator('#feedback')).toHaveText(reply);
   }
-  await expect(page.locator('#doneCount')).toHaveText('1 of 6 done');
-  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  await expect(page.locator('#doneCount')).toHaveText('1 of 8 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":8}']);
+  await click('Challenge 8');
+  for (const [answer, reply] of [
+    ['2.125', 'You undid the steps in the wrong order. Undo "add 1" first, then halve.'],
+    ['3', 'Correct: 31 − 1 = 30 and 30 ÷ 2 = 15, then 7, then 3. Check: 3, 7, 15, 31.'],
+  ] as const) {
+    await page.fill('#answer', answer);
+    await click('Check');
+    await expect(page.locator('#feedback')).toHaveText(reply);
+  }
+  await expect(page.locator('#doneCount')).toHaveText('2 of 8 done');
   expect(lab.problems).toEqual([]);
 });
 

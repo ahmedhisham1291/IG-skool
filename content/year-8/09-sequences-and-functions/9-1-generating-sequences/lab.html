@@ -684,7 +684,7 @@
             <p id="challengeText" class="ctext"></p>
             <div class="field" id="answerField" hidden>
               <label class="flabel" for="answer">Your answer</label>
-              <input id="answer" type="text" inputmode="numeric" autocomplete="off" />
+              <input id="answer" type="text" inputmode="decimal" autocomplete="off" />
             </div>
             <div class="actions">
               <button type="button" class="btn primary" id="check">Check</button>
@@ -860,6 +860,13 @@
             a: 3,
             b: -1,
             typed: 35,
+            whole: true,
+            ok: 'Correct: 3 × 12 − 1 = 36 − 1 = 35.',
+            wrongs: {
+              36: 'That is 3 × 12. Now subtract 1.',
+              311: 'Do not write 3 and 12 side by side: 3n means 3 × n.',
+            },
+            nudge: 'Not yet. Put n = 12 into 3n − 1.',
             text: 'The rule is term = 3n − 1. The stage shows positions 1 to 10. What is the 12th term?',
             hint: 'Put n = 12: work out 3 × 12 first, then subtract 1.',
           },
@@ -869,6 +876,35 @@
             text: 'Continue 3, 4, 7, 12, 19, … Drag the brass point to the 6th term.',
             hint: 'Write the differences: 1, 3, 5, 7. What comes next?',
             answer: 28,
+          },
+          {
+            tab: 'typed',
+            seq: [5, null, null],
+            rule: '−2, ×3',
+            typed: 21,
+            ok: 'Correct: (5 − 2) × 3 = 9, then (9 − 2) × 3 = 21.',
+            wrongs: {
+              37: 'That multiplies first: 5 × 3 − 2 = 13, then 37. Subtract 2 first.',
+              9: 'That is the 2nd term: (5 − 2) × 3 = 9. Use the rule once more.',
+            },
+            nudge: 'Not yet. Subtract 2, then multiply by 3, and do it twice.',
+            text: 'The first term is 5 and the term-to-term rule is "subtract 2, then multiply by 3". What is the 3rd term?',
+            hint: 'Do the two steps in the order they are written: subtract 2 first, then multiply by 3.',
+          },
+          {
+            tab: 'typed',
+            seq: [null, null, null, 31],
+            rule: '×2, +1',
+            typed: 3,
+            ok: 'Correct: 31 − 1 = 30 and 30 ÷ 2 = 15, then 7, then 3. Check: 3, 7, 15, 31.',
+            wrongs: {
+              2.125: 'You undid the steps in the wrong order. Undo "add 1" first, then halve.',
+              15: 'That is the 3rd term. Keep working backwards.',
+              7: 'That is the 2nd term. Work backwards once more.',
+            },
+            nudge: 'Not yet. Use inverse operations: subtract 1, then divide by 2, three times.',
+            text: 'The term-to-term rule is "multiply by 2, then add 1". The 4th term is 31. What is the 1st term?',
+            hint: 'Undo the last step first: subtract 1, then divide by 2.',
           },
         ];
         var START = function () {
@@ -1666,6 +1702,23 @@
           $('stageName').textContent = 'Missing term';
           $('instruction').textContent = 'Drag the brass point up or down.';
         }
+        // A typed challenge: the known terms on the stage, the unknown ones as question marks.
+        function viewTyped(c) {
+          var known = c.seq.filter(function (v) {
+            return v !== null;
+          });
+          var g = graph(c.seq.length, known, [0]);
+          plot(g, c.seq);
+          handle(0, null);
+          handle(1, null);
+          strip(c.seq, c.rule, c.seq.length, c.seq.indexOf(null));
+          cards([
+            ['Rule', c.rule, 'two steps, in this order'],
+            ['Known', known.map(fmt).join(', '), 'type your answer below'],
+          ]);
+          $('stageName').textContent = 'Use the rule';
+          $('instruction').textContent = 'Work it out, then type your answer.';
+        }
         function setGuess(v, g) {
           v = clamp(v, g.sc.lo, g.sc.hi);
           if (v === state.guess) return;
@@ -1868,12 +1921,15 @@
             return [false, 'Not yet: this triangle has ' + dots + ' dots. You need 28.'];
           }
           var raw = $('answer').value.trim().replace('−', '-');
-          if (!/^-?\d+$/.test(raw)) return [false, 'Type a whole number, for example 20.'];
+          if (c.whole && !/^-?\d+$/.test(raw))
+            return [false, 'Type a whole number, for example 20.'];
+          if (!c.whole && !/^-?\d+(\.\d+)?$/.test(raw))
+            return [false, 'Type a number, for example 20 or 2.5.'];
           var v = Number(raw);
-          if (v === c.typed) return [true, 'Correct: 3 × 12 − 1 = 36 − 1 = 35.'];
-          if (v === 36) return [false, 'That is 3 × 12. Now subtract 1.'];
-          if (v === 311) return [false, 'Do not write 3 and 12 side by side: 3n means 3 × n.'];
-          return [false, 'Not yet. Put n = 12 into 3n − 1.'];
+          if (v === c.typed) return [true, c.ok];
+          if (Object.prototype.hasOwnProperty.call(c.wrongs, String(v)))
+            return [false, c.wrongs[String(v)]];
+          return [false, c.nudge];
         }
         $('check').addEventListener('click', function () {
           var r = verdict();
@@ -1967,6 +2023,7 @@
           else if (view === 'pattern') viewPattern();
           else if (view === 'grow') viewGrow();
           else if (view === 'position') viewPosition();
+          else if (view === 'typed') viewTyped(challenge());
           else viewMissing(challenge());
           if (state.tab === 'practice') renderPractice();
         }
