@@ -11,6 +11,8 @@ import { AppError, toErrorBody } from '@ig-skool/shared';
 import { bearerToken, type Caller, type GuardRule, guardCall } from './guard.ts';
 import type { LearningStore } from './learning_ports.ts';
 import type { BillingStore } from './billing_ports.ts';
+import type { WebBillingStore } from './web_billing_ports.ts';
+import type { WebPayments } from './web_payment.ts';
 import type { AuthAdmin, SessionMinter, Store, VerifyToken } from './ports.ts';
 import type { Limit } from './rate_limit.ts';
 import { parseInput } from './validate.ts';
@@ -41,6 +43,10 @@ export interface Deps {
   learning: LearningStore;
   /** Free weeks and family billing facts (adr 0085). */
   billing: BillingStore;
+  /** Plans, intents, subscriptions and payments of the web route (adr 0085). */
+  webBilling: WebBillingStore;
+  /** The web payment provider; null while WEB_PAYMENT_PROVIDER is not set up (feature off). */
+  webPayments: WebPayments | null;
   /** HMAC key of the free-week memory; null while TRIAL_MEMORY_KEY is not set (feature off). */
   trialMemoryKey: Promise<CryptoKey> | null;
   auth: AuthAdmin;

@@ -4324,6 +4324,306 @@ $$;
 ALTER FUNCTION "public"."use_totp_step"("p_user" "uuid", "p_step" bigint) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."web_billing_apply"("p_provider" "text", "p_event_id" "text", "p_environment" "text", "p_txn" "jsonb") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_status text := p_txn ->> 'status';
+  v_intent uuid := (p_txn ->> 'merchant_ref')::uuid;
+  v_parent uuid;
+  v_result text;
+begin
+  if p_provider not in ('paymob', 'mock') or p_environment not in ('production', 'sandbox')
+     or coalesce(v_status, '') not in ('succeeded', 'failed', 'refunded')
+     or p_txn ->> 'ref' is null or (p_txn ->> 'occurred_at')::timestamptz is null
+     or coalesce((p_txn ->> 'amount_cents')::integer, 0) <= 0 then
+    raise exception 'not a web payment transaction' using errcode = '22023';
+  end if;
+  insert into public.billing_events (provider, event_id, kind)
+  values (p_provider, p_event_id, 'web.' || v_status)
+  on conflict do nothing;
+  if not found then
+    return 'duplicate';
+  end if;
+
+  if v_intent is not null then
+    select i.parent_id into v_parent from public.billing_intents i
+    where i.id = v_intent and i.provider = p_provider;
+  else
+    select s.parent_id into v_parent from public.subscriptions s
+    where s.provider = p_provider and s.provider_ref = p_txn ->> 'subscription_ref';
+  end if;
+
+  if v_parent is null then
+    v_result := 'unknown';
+  elsif p_txn ->> 'environment' is distinct from p_environment then
+    v_result := 'ignored';
+  else
+    -- The family lock that create-kid and recompute_family_access() take: one change at a time.
+    perform 1 from public.profiles p where p.id = v_parent for update;
+    if v_status = 'refunded' then
+      v_result := public.web_billing_refunded(p_provider, v_parent, p_txn);
+    elsif exists (select 1 from public.billing_payments b
+                  where b.provider = p_provider and b.provider_txn_ref = p_txn ->> 'ref') then
+      v_result := 'duplicate';
+    elsif v_status = 'failed' then
+      v_result := public.web_billing_failed(p_provider, p_txn);
+    elsif v_intent is not null then
+      v_result := public.web_billing_paid_intent(p_provider, p_environment, p_txn);
+    else
+      v_result := public.web_billing_renewed(p_provider, p_txn);
+    end if;
+    if v_result = 'applied' then
+      perform public.recompute_family_access(v_parent);
+    end if;
+  end if;
+
+  insert into public.audit_log (actor_id, action, entity, entity_id, data)
+  values (null, 'billing.web_event', 'billing_events', p_event_id, jsonb_build_object(
+    'provider', p_provider, 'status', v_status, 'result', v_result, 'txn', p_txn ->> 'ref',
+    'amount_cents', (p_txn ->> 'amount_cents')::integer, 'currency', p_txn ->> 'currency',
+    'parent_id', v_parent));
+  return v_result;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."web_billing_apply"("p_provider" "text", "p_event_id" "text", "p_environment" "text", "p_txn" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."web_billing_apply"("p_provider" "text", "p_event_id" "text", "p_environment" "text", "p_txn" "jsonb") IS 'Applies one web provider transaction once per event and per transaction (adr 0085). Service role only.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."web_billing_failed"("p_provider" "text", "p_txn" "jsonb") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_at timestamptz := (p_txn ->> 'occurred_at')::timestamptz;
+  v_sub public.subscriptions;
+begin
+  if p_txn ->> 'merchant_ref' is not null then
+    return 'ignored';
+  end if;
+  select * into v_sub from public.subscriptions s
+  where s.provider = p_provider and s.provider_ref = p_txn ->> 'subscription_ref' for update;
+  if v_sub.status not in ('active', 'in_grace', 'billing_retry') or v_at < v_sub.last_event_at then
+    return 'ignored';
+  end if;
+  update public.subscriptions s
+  set status = 'in_grace', grace_ends_at = coalesce(s.grace_ends_at, s.current_period_end + interval '16 days'),
+    last_event_at = v_at
+  where s.id = v_sub.id;
+  return 'applied';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."web_billing_failed"("p_provider" "text", "p_txn" "jsonb") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."web_billing_interval"("p_plan" "uuid") RETURNS interval
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case pl.billing_interval when 'year' then interval '1 year' else interval '1 month' end
+  from public.plans pl where pl.id = p_plan
+$$;
+
+
+ALTER FUNCTION "public"."web_billing_interval"("p_plan" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."web_billing_paid_intent"("p_provider" "text", "p_environment" "text", "p_txn" "jsonb") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_at timestamptz := (p_txn ->> 'occurred_at')::timestamptz;
+  v_sub_ref text := p_txn ->> 'subscription_ref';
+  v_intent public.billing_intents;
+  v_plan public.plans;
+  v_sub_id uuid;
+  v_status text;
+begin
+  select * into v_intent from public.billing_intents i where i.id = (p_txn ->> 'merchant_ref')::uuid for update;
+  select * into v_plan from public.plans pl where pl.id = v_intent.plan_id;
+  if v_intent.used_at is not null
+     or v_intent.amount_cents is distinct from (p_txn ->> 'amount_cents')::integer
+     or v_plan.currency is distinct from (p_txn ->> 'currency') then
+    return 'mismatch';
+  end if;
+
+  if v_intent.kind = 'new' then
+    if v_sub_ref is null or exists (
+      select 1 from public.subscriptions s where s.provider = p_provider and s.provider_ref = v_sub_ref) then
+      return 'mismatch';
+    end if;
+    -- A second live Pro (a race between two checkouts) is kept as 'duplicate' for the parent to cancel.
+    v_status := case when exists (
+      select 1 from public.subscriptions s
+      where s.parent_id = v_intent.parent_id and s.status in ('active', 'in_grace', 'billing_retry'))
+      then 'duplicate' else 'active' end;
+    insert into public.subscriptions
+      (parent_id, plan_id, status, provider, provider_ref, environment, current_period_end, auto_renew, last_event_at)
+    values (v_intent.parent_id, v_plan.id, v_status, p_provider, v_sub_ref, p_environment,
+      v_at + public.web_billing_interval(v_plan.id), true, v_at)
+    returning id into v_sub_id;
+  else
+    select s.id into v_sub_id from public.subscriptions s
+    where s.id = v_intent.subscription_id and s.parent_id = v_intent.parent_id
+      and s.status in ('active', 'in_grace', 'billing_retry')
+      and (v_sub_ref is null or s.provider_ref = v_sub_ref)
+    for update;
+    if v_sub_id is null then
+      return 'mismatch';
+    end if;
+    update public.subscriptions s
+    set plan_id = v_plan.id, pending_plan_id = null, last_event_at = greatest(s.last_event_at, v_at)
+    where s.id = v_sub_id;
+  end if;
+
+  update public.billing_intents set used_at = now() where id = v_intent.id;
+  insert into public.billing_payments
+    (parent_id, subscription_id, plan_id, provider, provider_txn_ref, kind, amount_cents, currency, paid_at)
+  values (v_intent.parent_id, v_sub_id, v_plan.id, p_provider, p_txn ->> 'ref',
+    case v_intent.kind when 'new' then 'first' else 'upgrade' end,
+    (p_txn ->> 'amount_cents')::integer, p_txn ->> 'currency', v_at);
+  return 'applied';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."web_billing_paid_intent"("p_provider" "text", "p_environment" "text", "p_txn" "jsonb") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."web_billing_refunded"("p_provider" "text", "p_parent" "uuid", "p_txn" "jsonb") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_at timestamptz := (p_txn ->> 'occurred_at')::timestamptz;
+  v_pay public.billing_payments;
+  v_intent public.billing_intents;
+  v_sub_id uuid;
+begin
+  select * into v_pay from public.billing_payments b
+  where b.provider = p_provider and b.provider_txn_ref = p_txn ->> 'ref' for update;
+  if found then
+    if v_pay.refunded_at is not null then
+      return 'duplicate';
+    end if;
+    update public.billing_payments set refunded_at = v_at where id = v_pay.id;
+    v_sub_id := v_pay.subscription_id;
+  else
+    if p_txn ->> 'merchant_ref' is not null then
+      select * into v_intent from public.billing_intents i where i.id = (p_txn ->> 'merchant_ref')::uuid for update;
+      update public.billing_intents set used_at = coalesce(used_at, now()) where id = v_intent.id;
+      v_sub_id := v_intent.subscription_id;
+    else
+      select s.id into v_sub_id from public.subscriptions s
+      where s.provider = p_provider and s.provider_ref = p_txn ->> 'subscription_ref';
+    end if;
+    insert into public.billing_payments
+      (parent_id, subscription_id, plan_id, provider, provider_txn_ref, kind, amount_cents, currency, paid_at, refunded_at)
+    values (p_parent, v_sub_id,
+      coalesce(v_intent.plan_id, (select s.plan_id from public.subscriptions s where s.id = v_sub_id)),
+      p_provider, p_txn ->> 'ref',
+      case when v_intent.id is null then 'renewal' when v_intent.kind = 'new' then 'first' else 'upgrade' end,
+      (p_txn ->> 'amount_cents')::integer, p_txn ->> 'currency', v_at, v_at);
+  end if;
+  update public.subscriptions s
+  set status = 'refunded', auto_renew = false, pending_plan_id = null, last_event_at = greatest(s.last_event_at, v_at)
+  where s.id = v_sub_id and s.status <> 'refunded';
+  return 'applied';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."web_billing_refunded"("p_provider" "text", "p_parent" "uuid", "p_txn" "jsonb") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."web_billing_renewed"("p_provider" "text", "p_txn" "jsonb") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_at timestamptz := (p_txn ->> 'occurred_at')::timestamptz;
+  v_sub public.subscriptions;
+  v_plan public.plans;
+begin
+  select * into v_sub from public.subscriptions s
+  where s.provider = p_provider and s.provider_ref = p_txn ->> 'subscription_ref' for update;
+  if v_sub.status not in ('active', 'in_grace', 'billing_retry') then
+    return 'ignored';
+  end if;
+  select * into v_plan from public.plans pl where pl.id = coalesce(v_sub.pending_plan_id, v_sub.plan_id);
+  if v_plan.price_cents <> (p_txn ->> 'amount_cents')::integer or v_plan.currency <> (p_txn ->> 'currency') then
+    return 'mismatch';
+  end if;
+  update public.subscriptions s
+  set plan_id = v_plan.id, pending_plan_id = null, status = 'active', grace_ends_at = null,
+    current_period_end = greatest(coalesce(s.current_period_end, v_at), v_at) + public.web_billing_interval(v_plan.id),
+    last_event_at = greatest(s.last_event_at, v_at)
+  where s.id = v_sub.id;
+  insert into public.billing_payments
+    (parent_id, subscription_id, plan_id, provider, provider_txn_ref, kind, amount_cents, currency, paid_at)
+  values (v_sub.parent_id, v_sub.id, v_plan.id, p_provider, p_txn ->> 'ref', 'renewal',
+    (p_txn ->> 'amount_cents')::integer, p_txn ->> 'currency', v_at);
+  return 'applied';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."web_billing_renewed"("p_provider" "text", "p_txn" "jsonb") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."web_billing_schedule"("p_parent" "uuid", "p_subscription" "uuid", "p_action" "text", "p_plan" "uuid") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_sub public.subscriptions;
+begin
+  perform 1 from public.profiles p where p.id = p_parent and p.role = 'parent' for update;
+  if not found then
+    raise exception 'not a parent' using errcode = '22023';
+  end if;
+  select * into v_sub from public.subscriptions s
+  where s.id = p_subscription and s.parent_id = p_parent and s.provider in ('paymob', 'mock')
+  for update;
+  if not found then
+    raise exception 'not this family''s web subscription' using errcode = '22023';
+  end if;
+  if v_sub.status not in ('active', 'in_grace', 'billing_retry') then
+    return 'conflict';
+  end if;
+  if p_action = 'pending' then
+    if not exists (select 1 from public.plans pl where pl.id = p_plan and pl.level is not null) then
+      raise exception 'not a Pro plan' using errcode = '22023';
+    end if;
+    update public.subscriptions set pending_plan_id = nullif(p_plan, v_sub.plan_id) where id = v_sub.id;
+  elsif p_action = 'cancel' then
+    update public.subscriptions set status = 'cancelled', auto_renew = false, pending_plan_id = null
+    where id = v_sub.id;
+  else
+    raise exception 'unknown action' using errcode = '22023';
+  end if;
+  perform public.recompute_family_access(p_parent);
+  return 'applied';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."web_billing_schedule"("p_parent" "uuid", "p_subscription" "uuid", "p_action" "text", "p_plan" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."web_billing_schedule"("p_parent" "uuid", "p_subscription" "uuid", "p_action" "text", "p_plan" "uuid") IS 'A web plan change at renewal, or a cancel at the period end, for the family''s own subscription (adr 0085). Service role only.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_since" timestamp with time zone, "p_until" timestamp with time zone) RETURNS TABLE("kid_id" "uuid", "lessons_total" integer, "lessons_completed" integer, "avg_grade_pct" numeric, "lessons_completed_week" integer, "exam_pcts_week" numeric[])
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -4574,12 +4874,49 @@ CREATE TABLE IF NOT EXISTS "public"."billing_intents" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "expires_at" timestamp with time zone NOT NULL,
     "used_at" timestamp with time zone,
+    "kind" "text" DEFAULT 'new'::"text" NOT NULL,
+    "amount_cents" integer,
+    "subscription_id" "uuid",
+    CONSTRAINT "billing_intents_amount_cents_check" CHECK (("amount_cents" > 0)),
+    CONSTRAINT "billing_intents_kind_check" CHECK (("kind" = ANY (ARRAY['new'::"text", 'upgrade'::"text"]))),
     CONSTRAINT "billing_intents_provider_check" CHECK (("provider" = ANY (ARRAY['apple'::"text", 'paymob'::"text", 'google'::"text", 'mock'::"text"]))),
-    CONSTRAINT "billing_intents_short" CHECK (("expires_at" <= ("created_at" + '01:00:00'::interval)))
+    CONSTRAINT "billing_intents_short" CHECK (("expires_at" <= ("created_at" + '01:00:00'::interval))),
+    CONSTRAINT "billing_intents_upgrade_names_subscription" CHECK ((("kind" = 'upgrade'::"text") = ("subscription_id" IS NOT NULL)))
 );
 
 
 ALTER TABLE "public"."billing_intents" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."billing_intents"."amount_cents" IS 'The amount the charge must have: the plan price, or the prorated difference of an upgrade.';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."billing_payments" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "parent_id" "uuid" NOT NULL,
+    "subscription_id" "uuid",
+    "plan_id" "uuid" NOT NULL,
+    "provider" "text" NOT NULL,
+    "provider_txn_ref" "text" NOT NULL,
+    "kind" "text" NOT NULL,
+    "amount_cents" integer NOT NULL,
+    "currency" character(3) NOT NULL,
+    "paid_at" timestamp with time zone NOT NULL,
+    "refunded_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "billing_payments_amount_cents_check" CHECK (("amount_cents" > 0)),
+    CONSTRAINT "billing_payments_kind_check" CHECK (("kind" = ANY (ARRAY['first'::"text", 'renewal'::"text", 'upgrade'::"text"]))),
+    CONSTRAINT "billing_payments_provider_check" CHECK (("provider" = ANY (ARRAY['paymob'::"text", 'mock'::"text"]))),
+    CONSTRAINT "billing_payments_provider_txn_ref_check" CHECK ((("char_length"("provider_txn_ref") >= 1) AND ("char_length"("provider_txn_ref") <= 200)))
+);
+
+
+ALTER TABLE "public"."billing_payments" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."billing_payments" IS 'Web payments (adr 0085): one row per provider transaction, kept for receipts and refunds. No card data.';
+
 
 
 CREATE TABLE IF NOT EXISTS "public"."class_members" (
@@ -5196,6 +5533,16 @@ ALTER TABLE ONLY "public"."billing_intents"
 
 
 
+ALTER TABLE ONLY "public"."billing_payments"
+    ADD CONSTRAINT "billing_payments_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."billing_payments"
+    ADD CONSTRAINT "billing_payments_provider_txn_key" UNIQUE ("provider", "provider_txn_ref");
+
+
+
 ALTER TABLE ONLY "public"."class_members"
     ADD CONSTRAINT "class_members_pkey" PRIMARY KEY ("class_id", "kid_id");
 
@@ -5498,6 +5845,22 @@ CREATE INDEX "billing_intents_parent_idx" ON "public"."billing_intents" USING "b
 
 
 CREATE INDEX "billing_intents_plan_idx" ON "public"."billing_intents" USING "btree" ("plan_id");
+
+
+
+CREATE INDEX "billing_intents_subscription_idx" ON "public"."billing_intents" USING "btree" ("subscription_id");
+
+
+
+CREATE INDEX "billing_payments_parent_idx" ON "public"."billing_payments" USING "btree" ("parent_id");
+
+
+
+CREATE INDEX "billing_payments_plan_idx" ON "public"."billing_payments" USING "btree" ("plan_id");
+
+
+
+CREATE INDEX "billing_payments_subscription_idx" ON "public"."billing_payments" USING "btree" ("subscription_id");
 
 
 
@@ -5943,6 +6306,26 @@ ALTER TABLE ONLY "public"."billing_intents"
 
 
 
+ALTER TABLE ONLY "public"."billing_intents"
+    ADD CONSTRAINT "billing_intents_subscription_id_fkey" FOREIGN KEY ("subscription_id") REFERENCES "public"."subscriptions"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."billing_payments"
+    ADD CONSTRAINT "billing_payments_parent_id_fkey" FOREIGN KEY ("parent_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."billing_payments"
+    ADD CONSTRAINT "billing_payments_plan_id_fkey" FOREIGN KEY ("plan_id") REFERENCES "public"."plans"("id") ON DELETE RESTRICT;
+
+
+
+ALTER TABLE ONLY "public"."billing_payments"
+    ADD CONSTRAINT "billing_payments_subscription_id_fkey" FOREIGN KEY ("subscription_id") REFERENCES "public"."subscriptions"("id") ON DELETE SET NULL;
+
+
+
 ALTER TABLE ONLY "public"."class_members"
     ADD CONSTRAINT "class_members_class_id_fkey" FOREIGN KEY ("class_id") REFERENCES "public"."classes"("id") ON DELETE CASCADE;
 
@@ -6230,6 +6613,13 @@ ALTER TABLE "public"."billing_events" ENABLE ROW LEVEL SECURITY;
 
 
 ALTER TABLE "public"."billing_intents" ENABLE ROW LEVEL SECURITY;
+
+
+ALTER TABLE "public"."billing_payments" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "billing_payments: parent and admin read" ON "public"."billing_payments" FOR SELECT TO "authenticated" USING ((("parent_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "public"."is_admin"() AS "is_admin")));
+
 
 
 ALTER TABLE "public"."class_members" ENABLE ROW LEVEL SECURITY;
@@ -6558,6 +6948,10 @@ CREATE POLICY "strong_session" ON "public"."billing_events" AS RESTRICTIVE TO "a
 
 
 CREATE POLICY "strong_session" ON "public"."billing_intents" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."billing_payments" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -7596,6 +7990,41 @@ GRANT ALL ON FUNCTION "public"."use_totp_step"("p_user" "uuid", "p_step" bigint)
 
 
 
+REVOKE ALL ON FUNCTION "public"."web_billing_apply"("p_provider" "text", "p_event_id" "text", "p_environment" "text", "p_txn" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."web_billing_apply"("p_provider" "text", "p_event_id" "text", "p_environment" "text", "p_txn" "jsonb") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."web_billing_failed"("p_provider" "text", "p_txn" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."web_billing_failed"("p_provider" "text", "p_txn" "jsonb") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."web_billing_interval"("p_plan" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."web_billing_interval"("p_plan" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."web_billing_paid_intent"("p_provider" "text", "p_environment" "text", "p_txn" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."web_billing_paid_intent"("p_provider" "text", "p_environment" "text", "p_txn" "jsonb") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."web_billing_refunded"("p_provider" "text", "p_parent" "uuid", "p_txn" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."web_billing_refunded"("p_provider" "text", "p_parent" "uuid", "p_txn" "jsonb") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."web_billing_renewed"("p_provider" "text", "p_txn" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."web_billing_renewed"("p_provider" "text", "p_txn" "jsonb") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."web_billing_schedule"("p_parent" "uuid", "p_subscription" "uuid", "p_action" "text", "p_plan" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."web_billing_schedule"("p_parent" "uuid", "p_subscription" "uuid", "p_action" "text", "p_plan" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_since" timestamp with time zone, "p_until" timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_since" timestamp with time zone, "p_until" timestamp with time zone) TO "service_role";
 
@@ -7701,6 +8130,11 @@ GRANT ALL ON TABLE "public"."billing_events" TO "service_role";
 
 
 GRANT ALL ON TABLE "public"."billing_intents" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."billing_payments" TO "service_role";
+GRANT SELECT ON TABLE "public"."billing_payments" TO "authenticated";
 
 
 
