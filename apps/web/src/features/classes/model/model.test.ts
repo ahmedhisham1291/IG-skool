@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { classCsv, csvCell, csvFileName, toCsv } from './csv';
 import { average, buildClassGrid, filterGrid, sortKids } from './grid';
-import { formatPct, formatScore } from './format';
+import { formatPct, formatScore, formatWatchedPct } from './format';
 import { classFormSchema, searchSchema } from './schemas';
 
 const SUBJECT = '00000000-0000-4000-8000-0000000000a0';
@@ -169,6 +169,10 @@ describe('format and schemas', () => {
   it('formats percentages and scores', () => {
     expect(formatPct(82.46)).toBe('82%');
     expect(formatPct(null)).toBe('—');
+    expect(formatPct(99.5)).toBe('99%');
+    expect(formatPct(100)).toBe('100%');
+    expect(formatWatchedPct(89.6)).toBe('89%');
+    expect(formatWatchedPct(null)).toBe('—');
     expect(formatScore(7.25, 10)).toBe('7.3 of 10');
   });
 

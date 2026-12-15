@@ -1,6 +1,11 @@
 'use client';
 
-import type { AttemptHistoryRow, LessonProgressRow, UnitTestProgressRow } from '@ig-skool/shared';
+import {
+  wholePercent,
+  type AttemptHistoryRow,
+  type LessonProgressRow,
+  type UnitTestProgressRow,
+} from '@ig-skool/shared';
 import { ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 import * as React from 'react';
@@ -13,7 +18,7 @@ import { EmptyState } from '@/ui/empty-state';
 import { LocalTime } from '@/ui/local-time';
 import { PageHeader } from '@/ui/page-header';
 import { Stat, StatRow } from '../components/stat';
-import { formatPct, formatScore } from '../model/format';
+import { formatPct, formatScore, formatWatchedPct } from '../model/format';
 import { kidLabel } from '../model/names';
 import { CLASS_ROUTES } from '../model/routes';
 import type { KidDetail } from '../model/types';
@@ -43,7 +48,7 @@ const lessonColumns = lessonColumn.columns([
   lessonColumn.accessor('watched_pct', {
     header: k.colWatched,
     meta: { numeric: true, shrink: true },
-    cell: (info) => formatPct(info.getValue()),
+    cell: (info) => formatWatchedPct(info.getValue()),
   }),
   lessonColumn.accessor('best_quiz_pct', {
     header: k.colQuiz,
@@ -185,12 +190,12 @@ function KidScreen({ detail }: { detail: KidDetail }) {
         <Stat
           label={t.summary.completed}
           value={completed}
-          arcLabel={t.summary.completedLabel(Math.round(completed ?? 0))}
+          arcLabel={t.summary.completedLabel(wholePercent(completed ?? 0))}
         />
         <Stat
           label={t.summary.grade}
           value={grade}
-          arcLabel={t.summary.gradeLabel(Math.round(grade ?? 0))}
+          arcLabel={t.summary.gradeLabel(wholePercent(grade ?? 0))}
           emptyText={t.summary.noGrade}
         />
       </StatRow>

@@ -1,3 +1,4 @@
+import { wholePercent } from '@ig-skool/shared';
 import { strings } from '@/strings';
 import { Arc } from '@/ui/arc';
 import type { UsageSummary } from '../model/types';
@@ -42,7 +43,7 @@ function UsageSummaryCard({ summary }: { summary: UsageSummary }) {
           <dd className="flex items-center justify-between gap-4">
             <span className="flex flex-col gap-1">
               <span className="text-ink type-numeral">
-                {grade === null ? '–' : `${Math.round(grade)}%`}
+                {grade === null ? '–' : `${wholePercent(grade)}%`}
               </span>
               <span className="text-text-muted type-caption">
                 {grade === null ? t.noGrade : t.gradeHint}

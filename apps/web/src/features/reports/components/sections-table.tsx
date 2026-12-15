@@ -1,5 +1,6 @@
 'use client';
 
+import { wholePercent } from '@ig-skool/shared';
 import { PATH_SEPARATOR, pathText } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Arc } from '@/ui/arc';
@@ -38,7 +39,7 @@ const columns = col.columns([
       if (pct === null) return <span className="text-text-muted">–</span>;
       return (
         <span className="inline-flex items-center justify-end gap-3">
-          {Math.round(pct)}%
+          {wholePercent(pct)}%
           <Arc value={pct / 100} size={24} decorative />
         </span>
       );

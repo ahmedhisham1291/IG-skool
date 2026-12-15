@@ -1,6 +1,6 @@
 // Cairo time for the weekly report, and the text of the email. Egypt moves its clock in summer,
 // so the window is computed in Africa/Cairo, never as a fixed UTC hour.
-import type { KidWeekSummary } from '@ig-skool/shared';
+import { type KidWeekSummary, wholePercent } from '@ig-skool/shared';
 import type { KidRef, KidWeekData } from '../_shared/notify_ports.ts';
 
 export const REPORT_TIME_ZONE = 'Africa/Cairo';
@@ -57,20 +57,18 @@ function longDate(isoDate: string): string {
   }).format(new Date(`${isoDate}T00:00:00Z`));
 }
 
-function round(value: number | null): number | null {
-  return value === null ? null : Math.round(value);
-}
-
 export function summariseKid(kid: KidRef, data: KidWeekData | undefined): KidWeekSummary {
   const exams = data?.exam_pcts_week ?? [];
   return {
     first_name: kid.first_name?.trim() || 'Your child',
     lessons_completed_week: data?.lessons_completed_week ?? 0,
     exams_submitted_week: exams.length,
-    avg_exam_pct_week: exams.length ? round(exams.reduce((a, b) => a + b, 0) / exams.length) : null,
+    avg_exam_pct_week: exams.length
+      ? wholePercent(exams.reduce((a, b) => a + b, 0) / exams.length)
+      : null,
     lessons_completed_total: data?.lessons_completed ?? 0,
     lessons_total: data?.lessons_total ?? 0,
-    avg_grade_pct: round(data?.avg_grade_pct ?? null),
+    avg_grade_pct: wholePercent(data?.avg_grade_pct ?? null),
   };
 }
 

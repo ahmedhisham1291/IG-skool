@@ -1,3 +1,4 @@
+import { wholePercent } from '@ig-skool/shared';
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
@@ -64,7 +65,7 @@ function Arc({
   const centre = size / 2;
   const circumference = 2 * Math.PI * radius;
   const end = arcEnd(progress, radius, centre);
-  const percent = Math.round(progress * 100);
+  const percent = wholePercent(progress * 100);
 
   return (
     <div
