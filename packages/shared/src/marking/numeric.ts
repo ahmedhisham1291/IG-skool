@@ -8,7 +8,7 @@ import {
   roundToSigFigs,
 } from './numbers.ts';
 import type { ParsedNumber } from './numbers.ts';
-import { readNumberText } from './labels.ts';
+import { hasThreeFigures, readNumberText } from './labels.ts';
 import { MAX_ANSWER_LENGTH, type NumericKey } from './schemas.ts';
 import { cleanMathText, splitLeadingUnit, splitTrailingUnit } from './text.ts';
 import { TOO_LONG, type Verdict } from './verdict.ts';
@@ -41,6 +41,8 @@ export function markNumeric(key: NumericKey, text: string): Verdict {
   const normalised = unit ? `${written} ${unit}` : written;
   const valueFeedback = checkValue(key, parsed);
   if (valueFeedback !== 'correct') return { correct: false, feedback: valueFeedback, normalised };
+  if (key.kind === 'bearing' && !hasThreeFigures(rest))
+    return { correct: false, feedback: 'wrong_form', normalised };
   if (key.unit_required && unit === null)
     return { correct: false, feedback: 'missing_unit', normalised };
   return { correct: true, feedback: 'correct', normalised };

@@ -30,6 +30,11 @@ describe('keyedNumberText', () => {
     expect(keyedNumberText({ value: 1234, sig_figs: 2 })).toBe('1200');
     expect(keyedNumberText({ value: -8 })).toBe('-8');
   });
+  it('writes a bearing with three figures (W134)', () => {
+    expect(keyedNumberText({ value: 45, kind: 'bearing' })).toBe('045');
+    expect(keyedNumberText({ value: 7.5, kind: 'bearing', decimal_places: 1 })).toBe('007.5');
+    expect(keyedNumberText({ value: 225, kind: 'bearing' })).toBe('225');
+  });
 });
 
 describe('checkPackKeys', () => {

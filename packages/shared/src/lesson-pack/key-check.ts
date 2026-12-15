@@ -30,8 +30,16 @@ function isCorrect(question: PackQuestion, typed: string): boolean {
   return mark(question, question.answer_key, answer).isCorrect;
 }
 
-/** The keyed value written as a pupil would type it, at the precision the key asks for. */
+/**
+ * The keyed value written as a pupil would type it, at the precision the key asks for, and with
+ * three figures for a bearing (`045`).
+ */
 export function keyedNumberText(key: NumericKey): string {
+  const text = precisionText(key);
+  return key.kind === 'bearing' ? text.replace(/^\d+/, (whole) => whole.padStart(3, '0')) : text;
+}
+
+function precisionText(key: NumericKey): string {
   if (key.decimal_places !== undefined) return key.value.toFixed(key.decimal_places);
   if (key.sig_figs !== undefined) {
     const text = key.value.toPrecision(key.sig_figs);

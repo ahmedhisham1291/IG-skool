@@ -52,6 +52,25 @@ Every reading is added next to the text as typed, so nothing that was right beco
 every `right`/`wrong` line of every `answer-checks.json` on main (5,582 lines) one outcome changed:
 `-4 and 3` for `product-and-sum` (key `-4, 3`), now right and moved to the right list.
 
+## Addendum (W134, 2026-12-15): three-figure bearings and `3x`
+
+Lesson 14.1 asks for three-figure bearings, but the engine read `045` and `45` as the same number,
+so `s01` had to drop "three-figure" from its stem. A key may now say `"kind": "bearing"`: the
+answer must have exactly three digits before any decimal point (`045`, `045°`, `045 degrees`,
+`007.5`). The right value in another form (`45`, `45°`, `0045`) is `wrong_form` ("Right value,
+wrong form"), so the pupil learns the value was right and the writing was not. A unit or a name
+(`bearing = 045`) is read as for any numeric key. The key's value must be from 0 up to 360, and
+the lesson-pack key check writes it with three figures. It is opt-in: a key without it is marked
+as before. Other forms (a format field, `digits: 3`) were set aside: bearings are the one case in
+the course, and a named kind says why the rule is there.
+
+`"kind": "multiplier"` now also reads a sign after the number (`3x`, `3 ×`): pupils type "3x
+bigger". A sign on both sides (`×3x`) is refused, and without `kind` `3x` is still not 3.
+
+Over every `right`/`wrong` line of every `answer-checks.json` on main (5,960 lines), old and new
+engine give the same feedback: no key used `bearing` before, and no listed line for a multiplier
+key ended in `x`.
+
 ## What the engine cannot know
 
 A name is never checked against the question: `x = 4` is read as `4` whatever the stem asked for.
