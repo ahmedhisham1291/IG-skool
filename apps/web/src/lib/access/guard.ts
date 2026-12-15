@@ -10,6 +10,7 @@ import { REFRESH_REFUSED_HEADER, refreshRefusal } from '@/lib/supabase/client';
 import { createSupabaseProxyClient, type ProxySupabase } from '@/lib/supabase/proxy';
 import { busyDelayS, busyResponse } from './busy';
 import { decideAccess, type SessionState } from './decide';
+import { isSignOutRequest, signOutResponse } from './sign-out';
 
 function isPrefetch(request: NextRequest): boolean {
   const h = request.headers;
@@ -56,6 +57,8 @@ export async function guardRequest(
   request: NextRequest,
   forwardHeaders: Record<string, string>,
 ): Promise<NextResponse> {
+  // Signing out needs no session and never waits on Auth, so it works on the busy page too.
+  if (isSignOutRequest(request)) return signOutResponse(request);
   const client = createSupabaseProxyClient(request);
   const session = client ? await readSession(client.supabase, request) : null;
   // Auth refused to renew the session for load (docs/adr/0086): the person stays signed in with

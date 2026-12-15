@@ -11,7 +11,7 @@ export default defineConfig([
   // Layers and feature boundaries (docs/ARCHITECTURE.md). Routes live in src/app/.
   // Server readers (G-8): they read Supabase with their own client and hand back plain values,
   // so routes may call them and pass the result down; components, screens and hooks may not.
-  // The access index re-exports the signed-in staff member and the proxy's guard.
+  // The access index re-exports the signed-in staff member; the proxy imports access/guard itself.
   igSkool.configs.app({
     root: import.meta.dirname,
     routesDir: 'src/app',

@@ -3,7 +3,9 @@
 
 import { NextResponse } from 'next/server';
 
+import { STATIC_SECURITY_HEADERS } from '@/lib/security-headers';
 import { strings } from '@/strings';
+import { ROUTES } from './routes';
 
 /** The random spread of the reload, in seconds, so waiting tabs do not refresh together. */
 export const BUSY_SPREAD_MIN_S = 30;
@@ -36,14 +38,14 @@ export function busyResponse(nonce: string | undefined, delayS: number): NextRes
     `<meta http-equiv="refresh" content="${delayS}">`,
     `<title>${escape(t.title)}</title>${style}</head>`,
     `<body><main><h1>${escape(t.title)}</h1><p>${escape(t.body)}</p>`,
-    `<p><a href="">${escape(t.retry)}</a></p></main></body></html>`,
+    `<p><a href="">${escape(t.retry)}</a></p>`,
+    `<form method="post" action="${ROUTES.signOut}"><button type="submit">${escape(t.signOut)}</button></form>`,
+    '</main></body></html>',
   ].join('');
-  return new NextResponse(html, {
-    status: 503,
-    headers: {
-      'content-type': 'text/html; charset=utf-8',
-      'cache-control': 'private, no-store',
-      'retry-after': String(delayS),
-    },
-  });
+  // The proxy answers this page itself: it carries the panel's headers for every page too.
+  const headers = new Headers(STATIC_SECURITY_HEADERS.map(({ key, value }) => [key, value]));
+  headers.set('content-type', 'text/html; charset=utf-8');
+  headers.set('cache-control', 'private, no-store');
+  headers.set('retry-after', String(delayS));
+  return new NextResponse(html, { status: 503, headers });
 }

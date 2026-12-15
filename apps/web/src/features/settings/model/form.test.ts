@@ -22,7 +22,13 @@ describe('settings form', () => {
       version: 'v2',
       text: 'I agree.',
     });
-    expect(fromForm(toForm(settings))).toEqual(settings);
+    expect(fromForm(toForm(settings), settings)).toEqual(settings);
+  });
+
+  it('keeps a stored limit that is not whole minutes while the form still shows it', () => {
+    const odd = { ...settings, exam_time_limit_s: 1830 };
+    expect(fromForm(toForm(odd), odd)).toEqual(odd);
+    expect(fromForm({ ...toForm(odd), minutes: '30' }, odd).exam_time_limit_s).toBe(1800);
   });
 
   it('refuses limits outside the exam rules', () => {
@@ -37,7 +43,7 @@ describe('settings form', () => {
 
   it('reads limits typed with Arabic-Indic digits', () => {
     const typed = settingsFormSchema.parse({ ...toForm(settings), minutes: '٢٥', attempts: '۳' });
-    expect(fromForm(typed)).toEqual(settings);
+    expect(fromForm(typed, DEFAULT_SETTINGS)).toEqual(settings);
   });
 });
 

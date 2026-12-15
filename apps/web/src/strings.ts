@@ -1422,6 +1422,8 @@ export const strings = {
     errored: 'The video could not be processed. Upload it again.',
     uploadFailed: 'The upload stopped. Check your connection and upload again.',
     replacing: 'The current video keeps playing until the new one is ready.',
+    replacementPending:
+      'A new video is already on its way, and the current one keeps playing until it is ready. Choosing a file starts the replacement over.',
     replacementFailed: 'The new video could not be processed. The current one still plays.',
     notConfigured:
       'Video upload is not set up yet. An admin adds the Mux keys (see docs/SETUP.md).',
@@ -1469,8 +1471,9 @@ export const strings = {
     },
     busy: {
       title: 'Busy right now',
-      body: 'We are busy right now. You are still signed in: this page tries again by itself shortly.',
+      body: 'We are busy right now. You are still signed in: this page tries again by itself within seven minutes.',
       retry: 'Try again',
+      signOut: 'Sign out',
     },
   },
 

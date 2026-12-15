@@ -13,6 +13,7 @@ vi.mock('@/lib/env', () => ({
 }));
 
 const { guardRequest } = await import('./guard');
+const { SIGN_OUT_WAIT_MS } = await import('./sign-out');
 
 const COOKIE = 'sb-project-auth-token';
 const STAFF = '10000000-0000-4000-8000-000000000001';
@@ -85,8 +86,14 @@ const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
 const calls = (part: string) =>
   fetchMock.mock.calls.filter(([input]) => String(input).includes(part)).length;
 
-function request(path: string, expiresInS?: number, headers: Record<string, string> = {}) {
+function request(
+  path: string,
+  expiresInS?: number,
+  headers: Record<string, string> = {},
+  method = 'GET',
+) {
   return new NextRequest(new URL(path, 'https://panel.test'), {
+    method,
     headers: { ...headers, cookie: sessionCookie(expiresInS) },
   });
 }
@@ -194,5 +201,36 @@ describe('a token refresh refused for load on the panel', () => {
     expect(response.headers.get('location')).toBe(
       'https://panel.test/sign-in?next=%2Fadmin%2Fcontent',
     );
+  });
+});
+
+describe('signing out of the panel', () => {
+  const signedOut = 'https://panel.test/sign-in?reason=signed_out';
+
+  it('works while Auth refuses the refresh: the cookies go and the sign-in page follows', async () => {
+    refreshAnswer = () => json(429, { message: 'too many requests' });
+    const response = await guardRequest(request('/sign-out', undefined, {}, 'POST'), {});
+    expect(response.status).toBe(303);
+    expect(response.headers.get('location')).toBe(signedOut);
+    expect(removesSession(response)).toBe(true);
+    expect(calls('grant_type=refresh_token')).toBe(1);
+  });
+
+  it('does not wait on a refresh that hangs', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    refreshAnswer = () => new Promise<Response>(() => {});
+    const answer = guardRequest(request('/sign-out', undefined, {}, 'POST'), {});
+    await vi.advanceTimersByTimeAsync(SIGN_OUT_WAIT_MS);
+    const response = await answer;
+    expect(response.headers.get('location')).toBe(signedOut);
+    expect(removesSession(response)).toBe(true);
+  });
+
+  it('tells Auth when Auth answers, and reads nothing else', async () => {
+    const response = await guardRequest(request('/sign-out', 3600, {}, 'POST'), {});
+    expect(response.headers.get('location')).toBe(signedOut);
+    expect(removesSession(response)).toBe(true);
+    expect(calls('/auth/v1/logout')).toBe(1);
+    expect(calls('/rpc/panel_access')).toBe(0);
   });
 });

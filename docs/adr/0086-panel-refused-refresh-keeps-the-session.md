@@ -34,6 +34,11 @@ A refresh token that Auth refuses as invalid (400: revoked, reused, expired) pas
 
 During an overload, a staff member sees the busy page for 30 seconds to a few minutes instead of being signed out. Background tabs reload as well, but only at that pace. Some things are left as they are:
 
-- Signing out is not possible while the busy page shows, because the sign-out request gets the busy page too. The cookies stay until a refresh succeeds or the idle limit ends the session.
 - The busy page is plain HTML from the proxy, not a screen of the gallery.
-- A refresh that hangs without an answer still holds the request until the platform's own time-out.
+
+## Later changes (review of 15 December night)
+
+- **Signing out works on the busy page.** The page has a plain form that posts to `/sign-out`, which the proxy answers itself before it reads any session (`src/lib/access/sign-out.ts`): it tries Auth's own sign-out once (while Auth refuses, auth-js removes the session without a call), waits for it at most 3 seconds, then removes every session cookie this browser sent and answers 303 to `/sign-in?reason=signed_out`. Only a POST signs out, so a link or a prefetch cannot; the cookies are `sameSite=lax`, so another site's form reaches no session. The panel holds no service key and the access token has expired by the time the busy page shows, so nothing else on the server can be told without Auth; the panel session row (docs/adr/0049) is no longer touched and ends the session for REST and the functions 30 minutes later, and a later sign-in starts a new one. The panel's own sign-out buttons stay server actions: while Auth refuses, every page shows the busy page, which offers this sign-out.
+- **A refresh has a time limit of its own**: 5 seconds (`REFRESH_TIME_LIMIT_MS`), then the request is aborted and counts as a refusal (`time_limit`), never as a sign-out.
+- **Retry-After is read in both forms**, seconds or an HTTP date (IMF-fixdate); a date in the past counts as 0, anything else as missing.
+- **The busy page says the wait can take up to seven minutes** (5 minutes of Retry-After at most, plus 90 seconds), and carries the panel's security headers of every page (`STATIC_SECURITY_HEADERS`, the list next.config uses), as the proxy answers it itself.

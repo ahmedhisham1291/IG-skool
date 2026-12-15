@@ -13,6 +13,7 @@ export function isStaffRole(role: unknown): role is StaffRole {
 export const ROUTES = {
   root: '/',
   signIn: '/sign-in',
+  signOut: '/sign-out',
   resetPassword: '/sign-in/reset',
   verify: '/sign-in/verify',
   setup: '/sign-in/setup',

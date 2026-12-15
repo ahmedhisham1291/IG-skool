@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { busyDelayS, busyResponse } from './busy';
+import { STATIC_SECURITY_HEADERS } from '@/lib/security-headers';
+import { strings } from '@/strings';
+import { BUSY_RETRY_AFTER_CAP_S, BUSY_SPREAD_MAX_S, busyDelayS, busyResponse } from './busy';
 
 describe('busyDelayS', () => {
   it('spreads the reload over 30 to 90 seconds', () => {
@@ -27,6 +29,23 @@ describe('busyResponse', () => {
     expect(html).toContain('<style nonce="sample nonce">');
     expect(html).toContain('<a href="">');
     expect(html).not.toContain('<script');
+  });
+
+  it('offers a sign-out that needs no script', async () => {
+    const html = await busyResponse(undefined, 30).text();
+    expect(html).toContain('<form method="post" action="/sign-out"><button type="submit">');
+  });
+
+  it('carries the security headers of every panel page', () => {
+    const response = busyResponse(undefined, 30);
+    for (const { key, value } of STATIC_SECURITY_HEADERS) {
+      expect(response.headers.get(key)).toBe(value);
+    }
+  });
+
+  it('says how long the wait can be', () => {
+    expect(strings.pages.busy.body).toContain('within seven minutes');
+    expect(BUSY_RETRY_AFTER_CAP_S + BUSY_SPREAD_MAX_S).toBeLessThanOrEqual(7 * 60);
   });
 
   it('has no style without a nonce', async () => {
