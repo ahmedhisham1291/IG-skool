@@ -134,6 +134,12 @@ describe('Arc', () => {
     const arc = screen.getByRole('progressbar', { name: 'Lesson progress' });
     expect(arc.props.accessibilityValue).toMatchObject({ now: 100, text: '100%' });
   });
+
+  it('never speaks a full arc before it is full', async () => {
+    await render(<Arc progress={0.996} accessibilityLabel="Lesson progress" />);
+    const arc = screen.getByRole('progressbar', { name: 'Lesson progress' });
+    expect(arc.props.accessibilityValue).toMatchObject({ text: '99%' });
+  });
 });
 
 describe('Row', () => {

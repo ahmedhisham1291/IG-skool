@@ -3,6 +3,7 @@ import { isAppError } from '@ig-skool/shared';
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { userMessage } from '@/lib/errors';
+import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
 import {
   Arc,
@@ -20,7 +21,7 @@ import {
 } from '@/ui';
 import { useAttemptReview } from '../hooks/useAttempts';
 import { leave } from '../hooks/useLeave';
-import { gradeShare, percentLabel, summarise, type ResultSummary } from '../model/results';
+import { gradeShare, summarise, type ResultSummary } from '../model/results';
 import { assessmentRoutes } from '../model/routes';
 
 const words = strings.assessments.results;
@@ -43,7 +44,7 @@ export function ResultsView({
   onDone,
   animate = true,
 }: ResultsViewProps) {
-  const percent = percentLabel(summary.percent);
+  const percent = summary.percent === null ? '–' : formatPercent(summary.percent);
   return (
     <Screen
       testID="results"

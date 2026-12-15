@@ -45,8 +45,3 @@ export function filterReview(questions: ReviewQuestion[], filter: ReviewFilter):
 export function gradeShare(summary: ResultSummary): number {
   return summary.percent === null ? 0 : Math.min(1, Math.max(0, summary.percent / 100));
 }
-
-/** "86%": whole percent for the arc, rounded down so 89.5 never shows as 90. */
-export function percentLabel(percent: number | null): string {
-  return percent === null ? '–' : `${Math.floor(percent)}%`;
-}

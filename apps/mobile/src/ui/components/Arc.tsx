@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
+import { formatPercent } from '@/lib/format';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { colors, motion, type ColorToken } from '../theme';
 import { arcPath, clampProgress, easeOut, pointAt } from './arcGeometry';
@@ -83,7 +84,7 @@ export function Arc({
         min: 0,
         max: 100,
         now: Math.round(target * 100),
-        text: accessibilityValueText ?? `${Math.round(target * 100)}%`,
+        text: accessibilityValueText ?? formatPercent(target * 100),
       }}
     >
       <Svg width={size} height={size}>

@@ -2,7 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
-import { findSection } from '../model/outline';
+import { LessonRow } from '../components/OutlineRows';
+import { findLesson, findSection } from '../model/outline';
 import { sampleId, sampleLesson, sampleOutline, sampleUnitTestRow } from '../model/samples';
 import { LearnView } from '../screens/LearnScreen';
 import { LessonView, type LessonViewProps } from '../screens/LessonScreen';
@@ -266,5 +267,15 @@ describe('LessonView', () => {
     await render(<LessonView {...props} />);
     await fireEvent.press(screen.getByRole('button', { name: words.backToLearn }));
     expect(props.onBack).toHaveBeenCalled();
+  });
+});
+
+describe('LessonRow', () => {
+  it('speaks the watched share by the same rule it shows: 89.6 is not yet 90', async () => {
+    const lesson = findLesson(sampleOutline(), sampleId(104))!.lesson;
+    const almost = { ...lesson, state: 'in_progress' as const, lastPositionS: 0, watchedPct: 89.6 };
+    await render(<LessonRow lesson={almost} index={0} onOpen={jest.fn()} last />);
+    const arc = screen.getByRole('progressbar', { name: strings.learn.continue.arc });
+    expect(arc.props.accessibilityValue).toMatchObject({ text: '89%' });
   });
 });
