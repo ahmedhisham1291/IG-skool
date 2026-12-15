@@ -2889,6 +2889,8 @@ declare
   v_section uuid;
   v_subject uuid;
 begin
+  select l.status, l.section_id into v_status, v_section
+  from public.lessons l where l.id = p_lesson_id for update;
   select s.* into v_source from public.content_sources s where s.lesson_id = p_lesson_id for update;
   if not found then
     raise exception 'content source not found' using errcode = 'P0002';
@@ -2896,8 +2898,6 @@ begin
   if v_source.pack_hash is null then
     raise exception 'the import of this lesson has not finished' using errcode = '55000';
   end if;
-  select l.status, l.section_id into v_status, v_section
-  from public.lessons l where l.id = p_lesson_id for update;
 
   if v_status = 'draft'
     and v_source.published_pack_hash is not null
@@ -2941,7 +2941,8 @@ declare
   v_waiting integer;
 begin
   select a.section_id, a.published into v_section, v_published from public.assessments a
-  where a.id = p_assessment_id and a.kind = 'exam' and a.lesson_id is null;
+  where a.id = p_assessment_id and a.kind = 'exam' and a.lesson_id is null
+  for update;
   if v_section is null then
     raise exception 'not a unit test' using errcode = 'P0002';
   end if;

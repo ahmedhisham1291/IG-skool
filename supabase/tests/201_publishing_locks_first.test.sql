@@ -21,13 +21,13 @@ select ok(split_part(pg_temp.src('publish_unit_test'), 'for update', 1)
     ~ 'from public\.assessments a\s+where[^;]*$',
   'publish_unit_test locks the assessment before anything else, in the statement that reads it');
 select ok(split_part(pg_temp.src('publish_unit_test'), 'for update', 1)
-    !~ 'public\.content_unit_tests',
+    !~ 'from public\.content_unit_tests',
   'and reads content_unit_tests only after that lock');
 select ok(split_part(pg_temp.src('publish_content_lesson'), 'for update', 1)
     ~ 'from public\.lessons l where l\.id = p_lesson_id\s*$',
   'publish_content_lesson locks the lesson before anything else');
 select ok(split_part(pg_temp.src('publish_content_lesson'), 'for update', 1)
-    !~ 'public\.content_sources',
+    !~ 'from public\.content_sources',
   'and reads content_sources only after that lock');
 
 -- Their answers ------------------------------------------------------------------------------------
