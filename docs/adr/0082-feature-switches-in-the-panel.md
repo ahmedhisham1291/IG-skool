@@ -1,4 +1,4 @@
-# 0081 Feature switches are set in the panel, and notifications and the weekly email have one
+# 0082 Feature switches are set in the panel, and notifications and the weekly email have one
 
 - Status: accepted
 - Date: 2026-12-15
