@@ -20,10 +20,11 @@ import { z } from 'zod';
 
 import { storeLessonImage } from '@/lib/data/lesson-images';
 import { logger } from '@/lib/logger';
+import { fromDbError } from '@/lib/results';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { matchPackPictures, PACK_FILES_MAX, type PackPicture } from '../model/pack-pictures';
 import type { ActionResult } from '../model/types';
-import { editorClient, fromDbError } from './client';
+import { editorClient } from './client';
 
 type Imported = { lessonId: string; title: string };
 

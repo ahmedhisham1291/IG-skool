@@ -52,7 +52,7 @@ Imports point one way. A file may import from its own layer or a lower one, neve
 
 Inside a feature the same idea holds: `model` < `api` < `hooks` < `components` < `screens` < `index.ts`. A file inside a feature never imports its own `index.ts` (that makes a cycle).
 
-Data access: `@supabase/*`, the data-access modules and the global `fetch` are allowed only in `src/lib/` and in a feature's `api/`. Everything else gets data through hooks (the phone) or as props (the web). The data-access modules are `src/lib/supabase*` and everything in `src/lib/data/` in both apps, plus the ones an app names in its ESLint config (`dataModules`: the phone's `src/lib/db.ts` and `src/lib/functions.ts`). A new wrapper that hands out a client goes in `src/lib/data/` (W37).
+Data access: `@supabase/*`, the data-access modules and the global `fetch` are allowed only in `src/lib/` and in a feature's `api/`. Everything else gets data through hooks (the phone) or as props (the web). The data-access modules are `src/lib/supabase*` and everything in `src/lib/data/` in both apps, plus the ones an app names in its ESLint config (`dataModules`: the phone's `src/lib/db.ts` and `src/lib/functions.ts`). A new wrapper that hands out a client goes in `src/lib/data/` (W37). The panel's server readers, which read with their own client and return plain values (the signed-in staff member, the feature switches), are listed as `serverModules`: routes may import them as well, components, screens and hooks may not (ADR 0088).
 
 Apps never import each other, never reach into `packages/shared/src/...` (import `@ig-skool/shared`), and never leave their folder with `../..`.
 

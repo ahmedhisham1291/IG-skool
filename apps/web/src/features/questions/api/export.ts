@@ -4,8 +4,9 @@ import 'server-only';
 import { AppError, type QuestionType } from '@ig-skool/shared';
 import { z } from 'zod';
 
+import { fromDbError } from '@/lib/results';
 import { buildLessonPack, packFileName, type ExportAssessment } from '../model/pack-export';
-import { editorClient, fromDbError } from './client';
+import { editorClient } from './client';
 
 export async function exportLessonPack(
   lessonId: string,
