@@ -32,6 +32,14 @@ describe('refresh pauses', () => {
     expect(refreshPauseMs(1, 24 * 3_600_000, () => 0)).toBe(RETRY_AFTER_CAP_MS);
   });
 
+  it('spreads the phones that one Retry-After holds back, as it spreads the others', () => {
+    expect(refreshPauseMs(1, 300_000, () => 1)).toBe(300_000 + REFRESH_PAUSE_BASE_MS / 2);
+    expect(refreshPauseMs(1, 300_000, () => 0.5)).toBe(300_000 + REFRESH_PAUSE_BASE_MS / 4);
+    expect(refreshPauseMs(1, 24 * 3_600_000, () => 1)).toBe(
+      RETRY_AFTER_CAP_MS + REFRESH_PAUSE_BASE_MS / 2,
+    );
+  });
+
   it('knows the refresh grant', () => {
     expect(isRefreshGrant(REFRESH, { method: 'POST' })).toBe(true);
     expect(
@@ -96,5 +104,17 @@ describe('signedInGuard', () => {
     await signedInGuard(next, options(true))(REFRESH, { method: 'POST' });
     await signedInGuard(next, options(false))(`${URL_BASE}/functions/v1/kid-sign-in`, {});
     expect(next).toHaveBeenCalledTimes(3);
+  });
+
+  it('knows the project address however its host is written', async () => {
+    const anon = { headers: { Authorization: 'Bearer sample publishable value' } };
+    const upper = signedInGuard(next, { ...options(true), url: 'https://Project.EXAMPLE/' });
+    await expect(upper(`${URL_BASE}/rest/v1/rpc/strong_session`, anon)).rejects.toThrow();
+    const lower = signedInGuard(next, options(true));
+    await expect(
+      lower('https://PROJECT.example:443/functions/v1/save-progress', {}),
+    ).rejects.toThrow();
+    await lower('https://elsewhere.example/rest/v1/profiles', anon);
+    expect(next).toHaveBeenCalledTimes(1);
   });
 });
