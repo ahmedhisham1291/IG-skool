@@ -7,7 +7,7 @@ export const privacyPolicy: LegalDocument = {
   title: 'Privacy policy',
   summary:
     'What IG Skool collects about parents, children and teachers, why, who helps us run the service, and how to delete it.',
-  version: '2026-12-14',
+  version: '2026-12-15',
   sections: [
     {
       id: 'about',
@@ -59,7 +59,10 @@ export const privacyPolicy: LegalDocument = {
           'From teachers and staff: name, email address, second sign-in step, classes, and a record of important actions (such as changing a role) for security.',
         ),
         p(
-          'From everyone, technical data: the IP address and basic request details are processed when the app talks to our servers, to protect sign-in against abuse (rate limits and a bot check) and to deliver video. If the app or the panel fails, an error report with the app version, the device type and the operating system is sent to us so that we can fix it.',
+          'From everyone, technical data: the IP address and basic request details are processed when the app talks to our servers, to protect sign-in against abuse (rate limits and a bot check) and to deliver video. If the app or the panel fails, an error report with the app version, the device type and the operating system is sent to our error-report service (Sentry) so that we can fix it.',
+        ),
+        p(
+          'From the phone app, performance and crash data: the app sends Expo Observe, a service of Expo, how long the app takes to start and to show its screens, and a report when the app crashes, with the app version, the device model, the operating system version and a random identifier for that installation of the app. It receives no names, usernames, email addresses or account identifiers, and it does not record the app’s network requests. We use it only to find and fix slow screens and crashes.',
         ),
         p(
           'We do not collect location, contacts, photos, the microphone or an advertising identifier. The app blocks screenshots and screen recording to protect the lessons; nothing is recorded by us.',
@@ -71,7 +74,8 @@ export const privacyPolicy: LegalDocument = {
       heading: 'What we do not do',
       blocks: [
         list(
-          'No advertising, and no advertising or analytics trackers from other companies.',
+          'No advertising, and no advertising or behavioural tracking: we do not follow anyone across other apps or websites or build profiles for marketing.',
+          'The only outside service that measures how the app runs is Expo Observe, for the performance and crash data described above.',
           'We do not sell personal data or share it for marketing.',
           'No public profiles and no messages between users.',
         ),
@@ -111,12 +115,13 @@ export const privacyPolicy: LegalDocument = {
           'Supabase: database, sign-in, file storage and server functions.',
           'Mux: lesson video streaming. It receives the IP address and playback requests; we do not use its viewer analytics.',
           'Twilio, with WhatsApp (Meta): the second-step sign-in codes for adults, sent to and checked for a WhatsApp number, if that option is used. Twilio receives the phone number.',
-          'Cloudflare Turnstile: the bot check on sign-up, sign-in and code requests.',
-          'Resend: emails such as the weekly progress report and teacher invitations.',
-          'Expo: push notifications and app updates. Apple and Google deliver the notifications to phones.',
+          'Cloudflare Turnstile: the bot check on sign-up, sign-in and code requests. It receives the IP address and browser and device signals.',
+          'Resend: emails such as the weekly progress report and teacher invitations. It receives the email address and the text of each email; the weekly report names each child by first name, with their grades.',
+          'Expo: push notifications, building the app and app updates. For notifications it receives the push token and the title and text of each notification, and Apple and Google deliver them to phones. For updates it receives the phone’s request: the IP address and the app version.',
+          'Expo Observe (Expo): start-up and screen times and crash reports of the phone app, with a random installation identifier and no names or account identifiers.',
           'Sentry: error reports.',
           'Apple and Google: sign-in with their accounts, if you choose it.',
-          'The company that hosts the web panel: hosting of the web panel.',
+          'Vercel: hosting of the web panel. It receives the requests to the panel, with the IP address and the sign-in cookies.',
         ),
         p(
           'These providers may store and process data outside your country, in the countries where they run their services.',
