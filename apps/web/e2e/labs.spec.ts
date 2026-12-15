@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(24);
+  expect(LAB_SLUGS).toHaveLength(25);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -1154,6 +1154,39 @@ test('gradient and intercept lab: rise and run, y = mx + c, parallel, two points
   await click('Check');
   await expect(page.locator('#feedback')).toHaveText('Yes: y = 3x − 2 has gradient 3.');
   await expect(page.locator('#count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('bearings lab: bearing, compass, back bearing, two legs and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-14-1-bearings');
+  for (let i = 0; i < 5; i += 1) await page.getByRole('button', { name: 'Turn clockwise' }).click();
+  await expect(page.locator('#bearing-out')).toHaveText('070°');
+  await expect(page.locator('#metrics')).toContainText('Anticlockwise from north290°');
+  await expect(page.locator('#metrics')).toContainText('Bearing of A from B250°');
+
+  await page.getByRole('tab', { name: /Compass/ }).click();
+  await page.getByRole('button', { name: 'SW', exact: true }).click();
+  await expect(page.locator('#metrics')).toContainText('Bearing225°');
+
+  await page.getByRole('tab', { name: /Back/ }).click();
+  await page.getByRole('button', { name: 'Co-interior angles' }).click();
+  await expect(page.locator('#metrics')).toContainText('70° + 110°');
+
+  await page.getByRole('tab', { name: /Two legs/ }).click();
+  await expect(page.locator('#metrics')).toContainText('Angle ABC80°');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await page.click('#next');
+  await page.fill('#answer', '110');
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'That turns anticlockwise. Bearings turn clockwise from north.',
+  );
+  await page.fill('#answer', '250');
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText('Correct: 360° − 110° = 250°.');
+  await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });

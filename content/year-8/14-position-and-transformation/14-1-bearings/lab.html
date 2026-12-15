@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Bearings lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --tile: #e8f1fa;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      #handle:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 640px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn[aria-pressed='true'] {
+        border-color: var(--brass);
+        background: #fbf6ec;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        margin-bottom: 8px;
+      }
+      #stage {
+        display: block;
+        width: 100%;
+        max-width: 520px;
+        height: auto;
+        margin: 0 auto;
+        font-family: var(--read);
+      }
+      #handle {
+        touch-action: none;
+        cursor: grab;
+      }
+      .hintline {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .field {
+        margin: 14px 0;
+      }
+      .field label,
+      .flabel {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .field output {
+        font-variant-numeric: tabular-nums;
+      }
+      .rowc {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .rowc input[type='range'] {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        background: transparent;
+        -webkit-appearance: none;
+        appearance: none;
+        touch-action: pan-y;
+      }
+      input[type='range']::-webkit-slider-runnable-track {
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+      }
+      input[type='range']::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 28px;
+        height: 28px;
+        margin-top: -12px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      input[type='range']::-moz-range-track {
+        height: 4px;
+        background: var(--line);
+      }
+      input[type='range']::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 12px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .metric .k {
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 30px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      .metric .f {
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--muted);
+      }
+      .metric.key {
+        border-color: var(--brass);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .answer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .answer input {
+        flex: 1 1 120px;
+        min-width: 0;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        font: inherit;
+        font-size: 18px;
+      }
+      .feedback {
+        min-height: 22px;
+        margin-top: 12px;
+        padding: 0;
+        border-radius: 14px;
+      }
+      .feedback.ok {
+        background: var(--success-soft);
+        color: var(--success);
+        padding: 10px 12px;
+      }
+      .feedback.no {
+        background: var(--danger-soft);
+        color: var(--danger);
+        padding: 10px 12px;
+      }
+      .feedback.hint {
+        background: #fbf6ec;
+        color: var(--brass-deep);
+        padding: 10px 12px;
+      }
+      .progress {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .terms {
+        margin-top: 16px;
+      }
+      .terms ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .terms li {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .terms li:last-child {
+        border-bottom: 0;
+      }
+      .terms .fm {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      i {
+        font-style: italic;
+      }
+      .chips.compass {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(44px, 1fr));
+        max-width: 260px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Bearings<small>Year 8, lesson 14.1</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Clockwise from north</h1>
+      <p class="intro">
+        Drag the brass point B round A. The bearing of B from A is the angle you turn clockwise from
+        the north line at A until you face B. Then find the way back, and follow a journey with two
+        legs.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="measure" aria-selected="true">
+          <span class="n">Step 1</span>Bearing
+        </button>
+        <button class="tab" role="tab" data-tab="compass" aria-selected="false">
+          <span class="n">Step 2</span>Compass
+        </button>
+        <button class="tab" role="tab" data-tab="back" aria-selected="false">
+          <span class="n">Step 3</span>Back
+        </button>
+        <button class="tab" role="tab" data-tab="legs" aria-selected="false">
+          <span class="n">Step 4</span>Two legs
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing">
+          <div class="stage-head">
+            <span id="stage-title">Bearing of B from A</span>
+            <span>North is straight up</span>
+          </div>
+          <svg id="stage" viewBox="0 0 400 400" role="img" aria-labelledby="stage-desc">
+            <desc id="stage-desc">A point A with a north line and a point B.</desc>
+            <g id="draw"></g>
+            <g
+              id="handle"
+              tabindex="0"
+              role="slider"
+              aria-label="Drag point B"
+              aria-valuemin="0"
+              aria-valuemax="359"
+              aria-valuenow="65"
+            >
+              <circle r="28" fill="transparent"></circle>
+              <circle r="11" fill="#ffffff" stroke="#8a6a24" stroke-width="3"></circle>
+              <circle r="4" fill="#c9a35b"></circle>
+            </g>
+          </svg>
+          <p class="hintline" id="instruction" aria-live="polite"></p>
+        </section>
+
+        <section class="card deck" aria-label="Controls">
+          <div data-panel="measure">
+            <h2>Measure a bearing</h2>
+            <p>
+              Stand at A and face north. Turn clockwise until you face B. Write the angle with three
+              figures.
+            </p>
+          </div>
+          <div data-panel="compass" hidden>
+            <h2>Compass points</h2>
+            <p>Each main point is 90° from the next; the points between are halfway, 45°.</p>
+            <div class="chips compass" role="group" aria-label="Choose a compass point">
+              <button type="button" class="btn cp" data-b="315" aria-pressed="false">NW</button>
+              <button type="button" class="btn cp" data-b="0" aria-pressed="false">N</button>
+              <button type="button" class="btn cp" data-b="45" aria-pressed="true">NE</button>
+              <button type="button" class="btn cp" data-b="270" aria-pressed="false">W</button>
+              <span aria-hidden="true"></span>
+              <button type="button" class="btn cp" data-b="90" aria-pressed="false">E</button>
+              <button type="button" class="btn cp" data-b="225" aria-pressed="false">SW</button>
+              <button type="button" class="btn cp" data-b="180" aria-pressed="false">S</button>
+              <button type="button" class="btn cp" data-b="135" aria-pressed="false">SE</button>
+            </div>
+          </div>
+          <div data-panel="back" hidden>
+            <h2>The way back</h2>
+            <p>
+              From B, face the opposite way: half a turn. The north lines at A and B are parallel,
+              so co-interior angles add up to 180°.
+            </p>
+            <div class="chips" role="group" aria-label="Choose the angles to show">
+              <button type="button" class="btn show" data-show="bearings" aria-pressed="true">
+                Bearings
+              </button>
+              <button type="button" class="btn show" data-show="facts" aria-pressed="false">
+                Co-interior angles
+              </button>
+            </div>
+          </div>
+          <div data-panel="legs" hidden>
+            <h2>A journey in two legs</h2>
+            <p>
+              Walk from A to B, then from B to C. The angle at B is the difference between the
+              bearing back to A and the bearing on to C.
+            </p>
+            <div class="field">
+              <label for="leg1">First leg, A to B <output id="leg1-out">060°</output></label>
+              <input type="range" id="leg1" min="0" max="359" step="1" value="60" />
+            </div>
+            <p class="hintline">Drag C, or use the second slider, for the second leg.</p>
+          </div>
+          <div data-panel="practice" hidden>
+            <div class="progress">
+              <span id="ch-title">Challenge 1 of 6</span><span id="done-count">0 of 6 done</span>
+            </div>
+            <h2 id="ch-text"></h2>
+            <div class="answer" id="answer-row">
+              <input
+                id="answer"
+                inputmode="decimal"
+                autocomplete="off"
+                aria-label="Your answer"
+                placeholder="Your answer"
+              />
+              <span>°</span>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+            <p class="feedback" id="feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="field" id="bearing-field">
+            <label for="bearing"
+              ><span id="bearing-name">Bearing of B from A</span>
+              <output id="bearing-out">065°</output></label
+            >
+            <div class="rowc">
+              <button type="button" class="btn" id="bminus" aria-label="Turn anticlockwise">
+                −
+              </button>
+              <input type="range" id="bearing" min="0" max="359" step="1" value="65" />
+              <button type="button" class="btn" id="bplus" aria-label="Turn clockwise">+</button>
+            </div>
+          </div>
+          <div class="metrics" id="metrics" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="card terms" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <span>Bearing: clockwise from north, three figures</span
+            ><span class="fm">000° to 360°</span>
+          </li>
+          <li><span>N, NE, E, SE</span><span class="fm">000°, 045°, 090°, 135°</span></li>
+          <li><span>S, SW, W, NW</span><span class="fm">180°, 225°, 270°, 315°</span></li>
+          <li>
+            <span>Anticlockwise angle a from north</span><span class="fm">bearing = 360° − a</span>
+          </li>
+          <li><span>Back bearing</span><span class="fm">bearing ± 180°</span></li>
+          <li>
+            <span>Parallel north lines: co-interior</span><span class="fm">add up to 180°</span>
+          </li>
+          <li><span>Parallel north lines: alternate</span><span class="fm">equal</span></li>
+          <li><span>Angle at the turn B</span><span class="fm">(A from B) − (C from B)</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var PI = Math.PI;
+        var C = {
+          ink: '#0f2542',
+          muted: '#51607a',
+          line: '#dce2ea',
+          brass: '#c9a35b',
+          brassDeep: '#8a6a24',
+          sky: '#1c6fb7',
+          tile: '#e8f1fa',
+        };
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var draw = $('draw');
+        var handle = $('handle');
+        var svg = $('stage');
+        var A = [200, 200];
+
+        var S = {};
+        function defaults() {
+          S = { tab: 'measure', b: 65, d: 140, cp: 45, show: 'bearings', l1: 60, l2: 160, ch: 0 };
+        }
+        defaults();
+        var done = {};
+
+        // ---- geometry: every point comes from a bearing and a distance ----
+        function norm(b) {
+          return ((Math.round(b) % 360) + 360) % 360;
+        }
+        function three(b) {
+          var s = String(norm(b));
+          while (s.length < 3) s = '0' + s;
+          return s + '°';
+        }
+        function at(p, dist, b) {
+          var a = (b * PI) / 180;
+          return [p[0] + dist * Math.sin(a), p[1] - dist * Math.cos(a)];
+        }
+        function bearingOf(p, q) {
+          return ((Math.atan2(q[0] - p[0], -(q[1] - p[1])) * 180) / PI + 360) % 360;
+        }
+        function back(b) {
+          return b < 180 ? b + 180 : b - 180;
+        }
+        function between(b1, b2) {
+          var d = Math.abs(norm(b1) - norm(b2));
+          return d > 180 ? 360 - d : d;
+        }
+        function f1(v) {
+          return v.toFixed(1);
+        }
+
+        // ---- drawing parts ----
+        function grid() {
+          var s = '<rect width="400" height="400" fill="#ffffff"/>';
+          for (var i = 0; i <= 400; i += 25) {
+            s +=
+              '<line x1="' +
+              i +
+              '" y1="0" x2="' +
+              i +
+              '" y2="400" stroke="' +
+              C.line +
+              '" stroke-width="0.6"/>';
+            s +=
+              '<line x1="0" y1="' +
+              i +
+              '" x2="400" y2="' +
+              i +
+              '" stroke="' +
+              C.line +
+              '" stroke-width="0.6"/>';
+          }
+          return s;
+        }
+        function txt(p, t, col, size, anchor) {
+          return (
+            '<text x="' +
+            f1(p[0]) +
+            '" y="' +
+            f1(p[1]) +
+            '" fill="' +
+            (col || C.ink) +
+            '" font-size="' +
+            (size || 15) +
+            '" font-weight="600" text-anchor="' +
+            (anchor || 'middle') +
+            '" dominant-baseline="central" paint-order="stroke" stroke="#ffffff" stroke-width="4">' +
+            t +
+            '</text>'
+          );
+        }
+        function seg(p, q, col, w, dash) {
+          return (
+            '<line x1="' +
+            f1(p[0]) +
+            '" y1="' +
+            f1(p[1]) +
+            '" x2="' +
+            f1(q[0]) +
+            '" y2="' +
+            f1(q[1]) +
+            '" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round"' +
+            (dash ? ' stroke-dasharray="' + dash + '"' : '') +
+            '/>'
+          );
+        }
+        // A north line: straight up from p (same x), so it is truly vertical, with its arrow tip at the top.
+        function north(p, len) {
+          var top = [p[0], p[1] - len];
+          var l = at(top, 9, 180 - 28);
+          var r = at(top, 9, 180 + 28);
+          return (
+            seg(p, top, C.muted, 2) +
+            '<path d="M' +
+            f1(l[0]) +
+            ' ' +
+            f1(l[1]) +
+            ' L' +
+            f1(top[0]) +
+            ' ' +
+            f1(top[1]) +
+            ' L' +
+            f1(r[0]) +
+            ' ' +
+            f1(r[1]) +
+            '" fill="none" stroke="' +
+            C.muted +
+            '" stroke-width="2" stroke-linejoin="round"/>' +
+            txt([top[0], top[1] - 12], 'N', C.muted, 14)
+          );
+        }
+        // An arc of radius r round p, clockwise from bearing b1 to bearing b2.
+        function arc(p, r, b1, b2, col, w) {
+          var sweep = (((b2 - b1) % 360) + 360) % 360;
+          if (sweep === 0) return '';
+          var s = at(p, r, b1);
+          var e = at(p, r, b2);
+          return (
+            '<path d="M' +
+            f1(s[0]) +
+            ' ' +
+            f1(s[1]) +
+            ' A' +
+            r +
+            ' ' +
+            r +
+            ' 0 ' +
+            (sweep > 180 ? 1 : 0) +
+            ' 1 ' +
+            f1(e[0]) +
+            ' ' +
+            f1(e[1]) +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            (w || 2.5) +
+            '" stroke-linecap="round"/>'
+          );
+        }
+        function arcLabel(p, r, b1, b2, t, col) {
+          var sweep = (((b2 - b1) % 360) + 360) % 360;
+          return txt(at(p, sweep < 40 ? r + 14 : r, b1 + sweep / 2), t, col, 14);
+        }
+        function dot(p, name, off, col) {
+          return (
+            '<circle cx="' +
+            f1(p[0]) +
+            '" cy="' +
+            f1(p[1]) +
+            '" r="5" fill="' +
+            (col || C.ink) +
+            '"/>' +
+            (name
+              ? txt(
+                  [p[0] + off[0], p[1] + off[1]],
+                  '<tspan font-style="italic">' + name + '</tspan>',
+                  C.ink,
+                  17,
+                )
+              : '')
+          );
+        }
+        function arrowTo(p, q, col) {
+          var b = bearingOf(p, q);
+          var l = at(q, 11, b + 180 - 26);
+          var r = at(q, 11, b + 180 + 26);
+          return (
+            seg(p, q, col || C.ink, 3) +
+            '<path d="M' +
+            f1(l[0]) +
+            ' ' +
+            f1(l[1]) +
+            ' L' +
+            f1(q[0]) +
+            ' ' +
+            f1(q[1]) +
+            ' L' +
+            f1(r[0]) +
+            ' ' +
+            f1(r[1]) +
+            '" fill="none" stroke="' +
+            (col || C.ink) +
+            '" stroke-width="3" stroke-linejoin="round"/>'
+          );
+        }
+        // A point's name sits away from the lines through it: opposite the bisector of the gap.
+        function gapMiddle(list) {
+          var bs = list.map(norm).sort(function (x, y) {
+            return x - y;
+          });
+          var best = 0;
+          var mid = 0;
+          for (var i = 0; i < bs.length; i++) {
+            var next = i + 1 < bs.length ? bs[i + 1] : bs[0] + 360;
+            if (next - bs[i] > best) {
+              best = next - bs[i];
+              mid = bs[i] + best / 2;
+            }
+          }
+          return mid;
+        }
+        function nameOff(b) {
+          return at([0, 0], 24, b);
+        }
+        function setHandle(p, show, label, now) {
+          handle.style.display = show ? '' : 'none';
+          handle.setAttribute('transform', 'translate(' + f1(p[0]) + ' ' + f1(p[1]) + ')');
+          handle.setAttribute('aria-label', label || 'Drag point B');
+          handle.setAttribute('aria-valuenow', String(now));
+          handle.setAttribute('tabindex', show ? '0' : '-1');
+        }
+
+        // ---- views ----
+        // opts: arc (show the clockwise arc), label (show its number), anti (show the anticlockwise angle)
+        function bearingView(b, opts) {
+          var B = at(A, S.d, b);
+          var s = grid() + north(A, 150);
+          if (opts.anti) {
+            s += arc(A, 36, b, 360, C.sky, 3);
+            s += arcLabel(A, 56, b, 360, 360 - b + '°', C.sky);
+          }
+          if (opts.arc) {
+            s += arc(A, opts.anti ? 22 : 40, 0, b, C.brass, 3);
+            if (opts.label) s += arcLabel(A, 62, 0, b, three(b), C.brassDeep);
+          }
+          s += seg(A, B, C.ink, 3);
+          s += dot(A, 'A', nameOff(b + 180 + (b % 180 < 20 || b % 180 > 160 ? 60 : 0)));
+          s += dot(B, 'B', nameOff(b));
+          draw.innerHTML = s;
+          setHandle(B, opts.drag, 'Point B, bearing ' + three(b), norm(b));
+        }
+        function compassView(b, hide) {
+          var s = grid() + north(A, 138);
+          var names = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+          for (var k = 0; k < 8; k++) {
+            var e = at(A, 130, 45 * k);
+            if (k === 0) continue; // north is the north line itself, with its N
+            s += seg(A, e, C.line, 2);
+            s += txt(at(A, 150, 45 * k), names[k], C.muted, 14);
+          }
+          var B = at(A, 130, b);
+          s += arc(A, 40, 0, b, C.brass, 3);
+          if (!hide) s += arcLabel(A, 62, 0, b, three(b), C.brassDeep);
+          s += seg(A, B, C.ink, 3) + dot(A, 'A', nameOff(b + 180 + 22)) + dot(B, '', [0, 0]);
+          draw.innerHTML = s;
+          setHandle(B, false, 'Point B', norm(b));
+        }
+        function backView(b, show, drag, hideBack) {
+          var P = [200, 200];
+          var Q = at(P, S.d, b);
+          var bb = back(b);
+          var s = grid() + north(P, 120) + north(Q, Math.min(80, Q[1] - 26));
+          if (show === 'facts') {
+            // co-interior angles: at A from north the short way to AB, at B from north the short way to BA
+            var east = b < 180;
+            var aAng = east ? b : 360 - b;
+            s += east ? arc(P, 34, 0, b, C.sky, 3) : arc(P, 34, b, 360, C.sky, 3);
+            s += east
+              ? arcLabel(P, 54, 0, b, aAng + '°', C.sky)
+              : arcLabel(P, 54, b, 360, aAng + '°', C.sky);
+            s += east ? arc(Q, 30, bb, 360, C.brassDeep, 3) : arc(Q, 30, 0, bb, C.brassDeep, 3);
+            s += east
+              ? arcLabel(Q, 50, bb, 360, 180 - aAng + '°', C.brassDeep)
+              : arcLabel(Q, 50, 0, bb, 180 - aAng + '°', C.brassDeep);
+          } else {
+            s += arc(P, 36, 0, b, C.brass, 3) + arcLabel(P, 58, 0, b, three(b), C.brassDeep);
+            if (!hideBack)
+              s += arc(Q, 26, 0, bb, C.sky, 3) + arcLabel(Q, 46, 0, bb, three(bb), C.sky);
+          }
+          s += seg(P, Q, C.ink, 3);
+          s += dot(P, 'A', nameOff(b + 180 + 40)) + dot(Q, 'B', nameOff(b + 40));
+          draw.innerHTML = s;
+          setHandle(Q, drag, 'Point B, bearing of B from A ' + three(b), norm(b));
+        }
+        // The turning point B stays in the middle; A is 130 back along the first leg and C is
+        // 110 on along the second, so both legs keep their true bearings.
+        function legsPts(l1, l2) {
+          var q = [200, 215];
+          return [at(q, 130, back(l1)), q, at(q, 110, l2)];
+        }
+        function legsView(l1, l2, drag, hideAngle) {
+          var pts = legsPts(l1, l2);
+          var P = pts[0];
+          var Q = pts[1];
+          var R = pts[2];
+          var s = grid() + north(P, Math.min(70, P[1] - 26)) + north(Q, Math.min(70, Q[1] - 26));
+          s += arc(P, 30, 0, l1, C.brass, 3) + arcLabel(P, 50, 0, l1, three(l1), C.brassDeep);
+          s += arc(Q, 38, 0, l2, C.brass, 3) + arcLabel(Q, 58, 0, l2, three(l2), C.brassDeep);
+          var bb = back(l1);
+          var ang = between(bb, l2);
+          // the angle ABC, inside the path: the short way between the bearings of A and of C from B
+          var d = (((bb - l2) % 360) + 360) % 360;
+          var from = d <= 180 ? l2 : bb;
+          if (!hideAngle && ang > 0 && ang < 180) {
+            s += arc(Q, 22, from, from + ang, C.sky, 3);
+          }
+          s += arrowTo(P, Q) + arrowTo(Q, R);
+          // each name goes in the widest gap between the lines that meet at its point
+          s += dot(P, 'A', nameOff(gapMiddle([0, l1])));
+          s += dot(Q, 'B', nameOff(gapMiddle([0, bb, l2])));
+          s += dot(R, 'C', nameOff(l2));
+          draw.innerHTML = s;
+          setHandle(R, drag, 'Point C, second leg bearing ' + three(l2), norm(l2));
+        }
+
+        // ---- cards ----
+        function cards(list) {
+          $('metrics').innerHTML = list
+            .map(function (c) {
+              return (
+                '<div class="metric' +
+                (c[3] ? ' key' : '') +
+                '"><div class="k">' +
+                c[0] +
+                '</div><div class="v">' +
+                c[1] +
+                '</div><div class="f">' +
+                c[2] +
+                '</div></div>'
+              );
+            })
+            .join('');
+        }
+        var NAMES = [
+          'north',
+          'north-east',
+          'east',
+          'south-east',
+          'south',
+          'south-west',
+          'west',
+          'north-west',
+        ];
+        function direction(b) {
+          b = norm(b);
+          if (b % 45 === 0) return NAMES[b / 45];
+          var k = Math.floor(b / 45);
+          return 'between ' + NAMES[k] + ' and ' + NAMES[(k + 1) % 8];
+        }
+
+        // ---- practice ----
+        var CH = [
+          {
+            text: 'Drag B so that the bearing of B from A is 135°.',
+            view: 'measure',
+            drag: true,
+            hint: '135° is halfway between east, 090°, and south, 180°: south-east.',
+            test: function () {
+              return norm(S.b) === 135;
+            },
+            ok: 'Yes: 135° clockwise from north is south-east.',
+            no: function () {
+              return 'Not yet: the bearing is ' + three(S.b) + '.';
+            },
+          },
+          {
+            text: 'The line AB is 110° anticlockwise from north. What is the bearing of B from A?',
+            view: 'anti',
+            b: 250,
+            ans: 250,
+            hint: 'A bearing turns clockwise. Clockwise all the way round is 360° less 110°.',
+            wrong: {
+              110: 'That turns anticlockwise. Bearings turn clockwise from north.',
+              70: 'That is 180° − 110°. Use 360° − 110°.',
+            },
+            ok: 'Correct: 360° − 110° = 250°.',
+          },
+          {
+            text: 'Write south-west as a three-figure bearing.',
+            view: 'compass',
+            b: 225,
+            ans: 225,
+            hint: 'South is 180°, west is 270°. South-west is halfway between.',
+            wrong: {
+              135: 'That is south-east. South-west is past south.',
+              315: 'That is north-west.',
+              45: 'That is north-east.',
+            },
+            ok: 'Correct: 180° + 45° = 225°.',
+          },
+          {
+            text: 'The bearing of B from A is 072°. What is the bearing of A from B?',
+            view: 'back',
+            b: 72,
+            ans: 252,
+            hint: 'Face the opposite way: half a turn. 72° is less than 180°, so add 180°.',
+            wrong: {
+              288: 'That is 360° − 72°. The way back is half a turn: add 180°.',
+              108: 'That is 180° − 72°, the co-interior angle, not the bearing.',
+            },
+            ok: 'Correct: 72° + 180° = 252°.',
+          },
+          {
+            text: 'Drag B so that the bearing of A from B is 300°.',
+            view: 'back',
+            drag: true,
+            hint: 'The bearing of B from A is the back bearing of 300°: 300° − 180°.',
+            test: function () {
+              return norm(S.b) === 120;
+            },
+            ok: 'Yes: B is on 120° from A, and 120° + 180° = 300°.',
+            no: function () {
+              return 'Not yet: the bearing of A from B is ' + three(back(norm(S.b))) + '.';
+            },
+          },
+          {
+            text: 'A walk goes from A on 040° to B, then on 150° to C. Find the angle ABC.',
+            view: 'legs',
+            l1: 40,
+            l2: 150,
+            ans: 70,
+            hint: 'At B, the bearing back to A is 040° + 180° = 220°. Then subtract 150°.',
+            wrong: {
+              110: 'That is 150° − 40°, the turn at B. Use the bearing back to A, 220°.',
+              220: 'That is the bearing of A from B. Now subtract 150°.',
+            },
+            ok: 'Correct: 220° − 150° = 70°.',
+          },
+        ];
+        function report() {
+          var n = Object.keys(done).length;
+          $('done-count').textContent = n + ' of 6 done';
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: n, total: 6 }),
+            );
+          }
+        }
+        function feedback(cls, t) {
+          var e = $('feedback');
+          e.className = 'feedback' + (cls ? ' ' + cls : '');
+          e.textContent = t;
+        }
+        function loadChallenge(i) {
+          S.ch = i;
+          var c = CH[i];
+          if (c.drag) S.b = c.view === 'back' ? 30 : 65;
+          $('ch-title').textContent = 'Challenge ' + (i + 1) + ' of 6';
+          $('ch-text').textContent = c.text;
+          $('answer-row').hidden = !!c.drag;
+          $('answer').value = '';
+          feedback('', '');
+          render();
+        }
+        function check() {
+          var c = CH[S.ch];
+          var right;
+          var msg;
+          if (c.drag) {
+            right = c.test();
+            msg = right ? c.ok : c.no();
+          } else {
+            var v = parseFloat($('answer').value.replace(/[^0-9.]/g, ''));
+            if (isNaN(v)) {
+              feedback('no', 'Type a number first.');
+              return;
+            }
+            right = v === c.ans;
+            msg = right ? c.ok : c.wrong[v] || 'Try again.';
+          }
+          feedback(right ? 'ok' : 'no', msg);
+          if (right && !done[S.ch]) {
+            done[S.ch] = true;
+            report();
+          }
+        }
+
+        // ---- render ----
+        var TITLES = {
+          measure: 'Bearing of B from A',
+          compass: 'Compass points',
+          back: 'There and back',
+          legs: 'Two legs',
+          practice: 'Practice',
+        };
+        var TIPS = {
+          measure: 'Drag the brass point B round A, or use the slider.',
+          compass: 'Choose a compass point to see its bearing.',
+          back: 'Drag B. Brass: the bearing of B from A. Blue: the bearing of A from B.',
+          legs: 'Drag C to change the second leg. Blue arc: the angle ABC.',
+        };
+        function render() {
+          var t = S.tab;
+          var c = CH[S.ch];
+          var showB =
+            t === 'measure' || t === 'back' || t === 'legs' || (t === 'practice' && c.drag);
+          $('bearing-field').hidden = !showB;
+          $('bearing-name').textContent =
+            t === 'legs' ? 'Second leg, B to C' : 'Bearing of B from A';
+          var bv = t === 'legs' ? S.l2 : norm(S.b);
+          $('bearing').value = String(bv);
+          $('bearing-out').textContent = three(bv);
+          $('stage-title').textContent = TITLES[t];
+          $('instruction').textContent =
+            t === 'practice'
+              ? c.drag
+                ? 'Drag the brass point, or use the slider.'
+                : 'The picture shows the question.'
+              : TIPS[t];
+          if (t === 'measure') {
+            var b = norm(S.b);
+            bearingView(b, { arc: true, label: true, drag: true });
+            cards([
+              ['Bearing of B from A', three(b), 'clockwise from north', true],
+              ['Anticlockwise from north', (b === 0 ? 0 : 360 - b) + '°', '360° − bearing'],
+              ['Direction', direction(b), 'compass points every 45°'],
+              [
+                'Bearing of A from B',
+                three(back(b)),
+                back(b) > b ? 'bearing + 180°' : 'bearing − 180°',
+              ],
+            ]);
+          } else if (t === 'compass') {
+            compassView(S.cp, false);
+            cards([
+              ['Compass point', direction(S.cp), 'N, E, S, W are 90° apart'],
+              ['Bearing', three(S.cp), '45° × ' + S.cp / 45 + ' = ' + S.cp + '°', true],
+            ]);
+          } else if (t === 'back') {
+            var b2 = norm(S.b);
+            var bb = back(b2);
+            var aAng = b2 < 180 ? b2 : 360 - b2;
+            backView(b2, S.show, true, false);
+            cards([
+              ['Bearing of B from A', three(b2), 'clockwise at A'],
+              [
+                'Bearing of A from B',
+                three(bb),
+                b2 < 180 ? three(b2) + ' + 180°' : three(b2) + ' − 180°',
+                true,
+              ],
+              ['Co-interior angles', aAng + '° + ' + (180 - aAng) + '°', 'add up to 180°'],
+              ['Alternate angles', aAng + '° and ' + aAng + '°', 'south at B and BA'],
+            ]);
+          } else if (t === 'legs') {
+            var bk = back(S.l1);
+            var ang = between(bk, S.l2);
+            legsView(S.l1, S.l2, true, false);
+            $('leg1').value = String(S.l1);
+            $('leg1-out').textContent = three(S.l1);
+            cards([
+              [
+                'Bearing of A from B',
+                three(bk),
+                three(S.l1) + (S.l1 < 180 ? ' + 180°' : ' − 180°'),
+              ],
+              ['Bearing of C from B', three(S.l2), 'the second leg'],
+              ['Difference', Math.abs(bk - S.l2) + '°', 'bigger − smaller'],
+              [
+                'Angle ABC',
+                ang + '°',
+                Math.abs(bk - S.l2) > 180 ? '360° − difference' : 'the difference',
+                true,
+              ],
+            ]);
+          } else {
+            if (c.view === 'measure') {
+              bearingView(norm(S.b), { arc: true, label: false, drag: true });
+              cards([['Bearing of B from A', three(S.b), 'drag to change']]);
+            } else if (c.view === 'anti') {
+              bearingView(c.b, { anti: true });
+              cards([['Anticlockwise from north', '110°', 'given']]);
+            } else if (c.view === 'compass') {
+              compassView(c.b, true);
+              cards([['Direction', 'south-west', 'given']]);
+            } else if (c.view === 'back') {
+              if (c.drag) {
+                backView(norm(S.b), 'bearings', true, true);
+                cards([['Bearing of B from A', three(S.b), 'drag to change']]);
+              } else {
+                backView(c.b, 'bearings', false, true);
+                cards([['Bearing of B from A', three(c.b), 'given']]);
+              }
+            } else {
+              legsView(c.l1, c.l2, false, true);
+              cards([
+                ['First leg', three(c.l1), 'A to B'],
+                ['Second leg', three(c.l2), 'B to C'],
+              ]);
+            }
+          }
+        }
+
+        // ---- events ----
+        function setTab(t) {
+          S.tab = t;
+          document.querySelectorAll('.tab').forEach(function (b) {
+            b.setAttribute('aria-selected', String(b.dataset.tab === t));
+          });
+          document.querySelectorAll('[data-panel]').forEach(function (p) {
+            p.hidden = p.dataset.panel !== t;
+          });
+          if (t === 'practice') loadChallenge(S.ch);
+          else render();
+        }
+        document.querySelectorAll('.tab').forEach(function (b) {
+          b.addEventListener('click', function () {
+            setTab(b.dataset.tab);
+          });
+        });
+        function setB(v) {
+          if (S.tab === 'legs') S.l2 = norm(v);
+          else S.b = norm(v);
+          render();
+        }
+        $('bearing').addEventListener('input', function (e) {
+          setB(Number(e.target.value));
+        });
+        $('bminus').addEventListener('click', function () {
+          setB((S.tab === 'legs' ? S.l2 : S.b) - 1);
+        });
+        $('bplus').addEventListener('click', function () {
+          setB((S.tab === 'legs' ? S.l2 : S.b) + 1);
+        });
+        $('leg1').addEventListener('input', function (e) {
+          S.l1 = norm(Number(e.target.value));
+          render();
+        });
+        document.querySelectorAll('.cp').forEach(function (b) {
+          b.addEventListener('click', function () {
+            S.cp = Number(b.dataset.b);
+            document.querySelectorAll('.cp').forEach(function (o) {
+              o.setAttribute('aria-pressed', String(o === b));
+            });
+            render();
+          });
+        });
+        document.querySelectorAll('.show').forEach(function (b) {
+          b.addEventListener('click', function () {
+            S.show = b.dataset.show;
+            document.querySelectorAll('.show').forEach(function (o) {
+              o.setAttribute('aria-pressed', String(o === b));
+            });
+            render();
+          });
+        });
+        $('check').addEventListener('click', check);
+        $('answer').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') check();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback('hint', CH[S.ch].hint);
+        });
+        $('next').addEventListener('click', function () {
+          loadChallenge((S.ch + 1) % CH.length);
+        });
+        $('reset').addEventListener('click', function () {
+          var keep = S.tab;
+          defaults();
+          document.querySelectorAll('.cp').forEach(function (o) {
+            o.setAttribute('aria-pressed', String(o.dataset.b === '45'));
+          });
+          document.querySelectorAll('.show').forEach(function (o) {
+            o.setAttribute('aria-pressed', String(o.dataset.show === 'bearings'));
+          });
+          setTab(keep);
+        });
+
+        // dragging: the bearing snaps to a whole degree, so the point sits exactly on its bearing
+        var dragging = false;
+        function toSvg(e) {
+          var m = svg.getScreenCTM();
+          if (!m) return null;
+          var p = svg.createSVGPoint();
+          p.x = e.clientX;
+          p.y = e.clientY;
+          return p.matrixTransform(m.inverse());
+        }
+        function dragTo(p) {
+          if (S.tab === 'legs') {
+            setB(bearingOf(legsPts(S.l1, S.l2)[1], [p.x, p.y]));
+            return;
+          }
+          var dx = p.x - 200;
+          var dy = p.y - 200;
+          S.d = Math.min(170, Math.max(60, Math.sqrt(dx * dx + dy * dy)));
+          setB(bearingOf(A, [p.x, p.y]));
+        }
+        handle.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          svg.setPointerCapture(e.pointerId);
+          e.preventDefault();
+        });
+        svg.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          var p = toSvg(e);
+          if (p) dragTo(p);
+        });
+        function stop(e) {
+          if (!dragging) return;
+          dragging = false;
+          if (svg.hasPointerCapture(e.pointerId)) svg.releasePointerCapture(e.pointerId);
+        }
+        svg.addEventListener('pointerup', stop);
+        svg.addEventListener('pointercancel', stop);
+        handle.addEventListener('keydown', function (e) {
+          var d =
+            e.key === 'ArrowRight' || e.key === 'ArrowUp'
+              ? 1
+              : e.key === 'ArrowLeft' || e.key === 'ArrowDown'
+                ? -1
+                : 0;
+          if (!d) return;
+          e.preventDefault();
+          setB((S.tab === 'legs' ? S.l2 : S.b) + d);
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
