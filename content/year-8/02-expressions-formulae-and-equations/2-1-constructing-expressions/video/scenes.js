@@ -83,15 +83,23 @@ lessonVideo([
 
   // Scene 4: Brackets and the order of operations
   (s) => {
-    const machines = (y, a, b, color, first, second) => {
+    const machines = (y, a, b, color, first, second, boxA = first + 0.2) => {
       s.math('n', { x: 300, y, size: 72 }).show(first);
       s.arrow(`M 340 ${y} L 440 ${y}`, { width: 3, color: 'muted' }).draw(first, 0.3);
-      s.box({ x: 560, y, w: 200, h: 110, color, label: a, size: 60 }).show(first + 0.2);
+      s.box({ x: 560, y, w: 200, h: 110, color, label: a, size: 60 }).show(boxA);
       s.arrow(`M 680 ${y} L 780 ${y}`, { width: 3, color: 'muted' }).draw(second, 0.3);
       s.box({ x: 900, y, w: 200, h: 110, color, label: b, size: 60 }).show(second + 0.2);
       s.arrow(`M 1020 ${y} L 1150 ${y}`, { width: 3, color: 'muted' }).draw(second + 0.5, 0.3);
     };
-    machines(260, '+ 7', '\\times 3', 'ink', 0, s.said('then multiply by three'));
+    machines(
+      260,
+      '+ 7',
+      '\\times 3',
+      'ink',
+      0,
+      s.said('then multiply by three'),
+      s.said('Add seven'),
+    );
     s.math('3(n + 7)', { x: 1420, y: 260, size: 80, color: 'brassDeep' }).show(
       s.said('open bracket'),
     );
@@ -176,7 +184,7 @@ lessonVideo([
     );
     const sides = s.said('A square of side x');
     [
-      ['3x', 480, 770],
+      ['3x', 480, 752],
       ['x', 760, 640],
       ['2x', 560, 520],
       ['x', 435, 480],
@@ -289,10 +297,10 @@ lessonVideo([
     s.text('Write its perimeter.', { parent: card, x: 960, y: 600, size: 44, color: 'muted' });
     card.show(s.said('A rectangle is two x'), 0.3);
     const pause = s.group();
-    s.line(1752, 104, 1752, 136, { parent: pause, color: 'muted', width: 5 });
-    s.line(1768, 104, 1768, 136, { parent: pause, color: 'muted', width: 5 });
+    s.line(948, 765, 948, 805, { parent: pause, color: 'muted', width: 6 });
+    s.line(972, 765, 972, 805, { parent: pause, color: 'muted', width: 6 });
     const pauseAt = s.said('Pause the video');
     pause.show(pauseAt, 0.3);
-    s.compassArc(1760, 120, 34, pauseAt, 0.6);
+    s.compassArc(960, 785, 44, pauseAt, 0.6);
   },
 ]);

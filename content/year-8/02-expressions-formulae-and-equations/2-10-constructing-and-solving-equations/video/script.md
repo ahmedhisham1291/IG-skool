@@ -31,7 +31,7 @@ pounds in all. How much is one notebook? You might guess the answer. But when pr
 guessing gets slow. Today we turn stories like this into equations, and solve them step by step."
 
 **On screen:**
-1. 0.0 s: the title "Solving equations" at (960, 130), Jost 52 px.
+1. 0.0 s: the title "Constructing and solving equations" at (960, 130), Jost 52 px.
 2. With "three notebooks": three `sky-deep` blocks marked "?" at y = 440.
 3. With "a pen for five pounds": a block "5" at (1240, 440) with the word "pen" under it.
 4. With "He pays twenty pounds": "total: 20 pounds" at (960, 600).

@@ -27,7 +27,10 @@ const units = (s, n, cx, y, perRow, o = {}) => {
 lessonVideo([
   // Scene 1: Hook
   (s) => {
-    s.text('Solving equations', { x: 960, y: 130, font: 'jost', size: 52 }).show(0, 0.4);
+    s.text('Constructing and solving equations', { x: 960, y: 130, font: 'jost', size: 52 }).show(
+      0,
+      0.4,
+    );
     const books = s.said('three notebooks');
     [720, 840, 960].forEach((x, i) =>
       s.block('?', x, 440, { color: 'skyDeep' }).pop(books + i * 0.2),
