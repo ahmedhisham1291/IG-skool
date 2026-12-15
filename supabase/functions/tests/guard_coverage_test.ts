@@ -2,7 +2,8 @@
 // folder with an index.ts is a deployed function; each must be built by one of the shared frames:
 //   createHandler          user calls: session, role, strength, rate limit, strict input
 //   createScheduledHandler pg_cron calls: the cron secret, strict input
-//   createWebhookHandler   mux-webhook only: the signature and timestamp before anything is read
+//   createWebhookHandler   mux-webhook and web-billing-webhook: the signature and timestamp
+//                          before anything is read
 //   createHealthHandler    health only: public for an uptime monitor, GET or HEAD, no input (W21)
 //   createPublicHandler    kid-sign-in only: no session (the code is the key), strict input, and
 //                          Turnstile and the per-address and per-device limits in its logic
@@ -13,11 +14,14 @@ import type { z } from 'zod';
 import type { FunctionSpec } from '../_shared/handler.ts';
 
 const SCHEDULED = new Set(['send-notification', 'weekly-report', 'storage-cleanup']);
-const WEBHOOKS = new Set(['mux-webhook']);
+const WEBHOOKS = new Set(['mux-webhook', 'web-billing-webhook']);
 const PUBLIC = new Set(['health']);
 const CODE_SIGN_IN = new Set(['kid-sign-in']);
 const PIPELINE = new Set(['content-publish']);
-/** Functions that send a message, create an account or check a code (CLAUDE.md, rate limits). */
+/**
+ * Functions that send a message, create an account, check a code or move money (CLAUDE.md, rate
+ * limits).
+ */
 const SENSITIVE = [
   'create-kid',
   'invite-teacher',
@@ -31,6 +35,10 @@ const SENSITIVE = [
   'set-role',
   'delete-kid',
   'delete-family',
+  'billing-intent',
+  'web-checkout',
+  'web-change-plan',
+  'web-cancel',
 ];
 
 const root = new URL('../', import.meta.url);

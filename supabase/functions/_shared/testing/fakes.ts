@@ -12,6 +12,8 @@ import { FakeSteps, STRONG_SESSION } from './fake_steps.ts';
 import { importStepKey, sealSecret } from '../step_crypto.ts';
 import { FakeLearning } from './fake_learning.ts';
 import { FakeBilling } from './fake_billing.ts';
+import { FakeWebBilling } from './fake_web_billing.ts';
+import { MockWebPaymentProvider } from '../web_payment_mock.ts';
 import { importTrialMemoryKey } from '../trial_memory.ts';
 import type {
   AuditEntry,
@@ -70,6 +72,9 @@ const PARENT1_TOTP_SEALED = await sealSecret(
 );
 /** TRIAL_MEMORY_KEY of the tests: 32 bytes of plain words, not a real key. */
 export const TEST_TRIAL_MEMORY_KEY_B64 = btoa('a fixed memory key for the tests');
+/** The mock provider's webhook key in the tests: a phrase, not a secret. */
+export const MOCK_PROVIDER_SECRET = 'the mock provider signs with this phrase';
+export const PANEL_ORIGIN = 'https://panel.example.test';
 export const KID1_SESSION = '30000000-0000-4000-8000-000000000001';
 export const KID1_DEVICE = 'device-kid1-registered-0001';
 /** What kid_sessions holds for KID1_DEVICE. */
@@ -422,6 +427,9 @@ export interface TestEnv {
   steps: FakeSteps;
   learning: FakeLearning;
   billing: FakeBilling;
+  webBilling: FakeWebBilling;
+  /** The mock provider; set as deps.webPayments only with `webPayments: true`. */
+  provider: MockWebPaymentProvider;
   deps: Deps;
   whatsapp: MockCodeSender;
   email: MockEmailSender;
@@ -440,6 +448,8 @@ export function setup(
     review?: { email: string; code: string };
     /** Sets TRIAL_MEMORY_KEY. */
     trialMemory?: boolean;
+    /** Sets up the web payment route with the mock provider. */
+    webPayments?: boolean;
   } = {},
 ): TestEnv {
   const world = new FakeWorld();
@@ -460,6 +470,8 @@ export function setup(
   });
   const learning = new FakeLearning(() => new Date(world.clock));
   const billing = new FakeBilling(world);
+  const webBilling = new FakeWebBilling(world);
+  const provider = new MockWebPaymentProvider(MOCK_PROVIDER_SECRET, () => new Date(world.clock));
   const whatsapp = new MockCodeSender('246810');
   const email = new MockEmailSender();
   const captcha = new MockCaptchaVerifier();
@@ -475,6 +487,10 @@ export function setup(
     },
     learning,
     billing,
+    webBilling,
+    webPayments: options.webPayments
+      ? { provider, environment: 'sandbox', returnOrigin: PANEL_ORIGIN }
+      : null,
     trialMemoryKey:
       options.trialMemory === true ? importTrialMemoryKey(TEST_TRIAL_MEMORY_KEY_B64) : null,
     auth: world,
@@ -488,7 +504,20 @@ export function setup(
     now: () => new Date(world.clock),
     log: { error: (event, data) => errors.push({ event, data }) },
   };
-  return { world, steps, learning, billing, deps, whatsapp, email, captcha, sessions, errors };
+  return {
+    world,
+    steps,
+    learning,
+    billing,
+    webBilling,
+    provider,
+    deps,
+    whatsapp,
+    email,
+    captcha,
+    sessions,
+    errors,
+  };
 }
 
 export interface Answer {

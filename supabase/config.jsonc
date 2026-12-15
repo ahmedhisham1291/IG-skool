@@ -505,6 +505,7 @@
   "functions": {
     "answer-question": { "import_map": "./functions/deno.json" },
     "attachment-url": { "import_map": "./functions/deno.json" },
+    "billing-intent": { "import_map": "./functions/deno.json" },
     "billing-state": { "import_map": "./functions/deno.json" },
     "content-publish": { "import_map": "./functions/deno.json", "verify_jwt": false },
     "create-kid": { "import_map": "./functions/deno.json" },
@@ -535,6 +536,12 @@
     "two-step-verify": { "import_map": "./functions/deno.json" },
     "two-step-whatsapp": { "import_map": "./functions/deno.json" },
     "update-kid": { "import_map": "./functions/deno.json" },
+    "web-cancel": { "import_map": "./functions/deno.json" },
+    "web-change-plan": { "import_map": "./functions/deno.json" },
+    "web-checkout": { "import_map": "./functions/deno.json" },
+    // web-billing-webhook is called by the payment provider, which signs its requests; the
+    // function verifies the signature and the signed time itself (adr 0085).
+    "web-billing-webhook": { "import_map": "./functions/deno.json", "verify_jwt": false },
     "weekly-report": { "import_map": "./functions/deno.json", "verify_jwt": false },
   },
 

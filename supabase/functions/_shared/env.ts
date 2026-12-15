@@ -94,8 +94,24 @@ export interface FunctionsEnv {
    * families (adr 0085). Null: nothing is remembered or looked up; everything else runs.
    */
   trialMemoryKey: string | null;
+  /**
+   * The web payment route (adr 0085): WEB_PAYMENT_PROVIDER with its variables. Null while unset
+   * or incomplete: billing-intent (web), web-checkout, web-change-plan, web-cancel and
+   * web-billing-webhook then answer not_configured.
+   */
+  webPayment: WebPaymentEnv | null;
   /** Problems to log at start-up by event name (never values). */
   warnings: string[];
+}
+
+/** Only the mock provider exists until the Paymob adapter is built (stage P3). */
+export interface WebPaymentEnv {
+  provider: 'mock';
+  /** WEB_PAYMENT_MOCK_SECRET: the key the mock signs its webhooks with. */
+  mockSecret: string;
+  /** WEB_PAYMENT_RETURN_ORIGIN: the web panel, the only place a checkout returns to. */
+  returnOrigin: string;
+  environment: 'sandbox';
 }
 
 /** The local stack and CI reach Auth through Kong or the loopback address, never over https. */
@@ -150,6 +166,41 @@ function parseSecondStep(
   }
   if (!key && !twilio && !mockCode) warnings.push('env.no_second_step_available');
   return { key, countryCodes, review, mockCode };
+}
+
+function originOf(value: string | undefined): string | null {
+  const raw = presentValue(value)?.trim();
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * WEB_PAYMENT_PROVIDER: `mock` on the local stack only, never on a hosted project; `paymob` is
+ * refused until its adapter exists. Anything missing turns the web route off.
+ */
+function webPaymentEnv(
+  raw: Record<string, string | undefined>,
+  supabaseUrl: string,
+  warnings: string[],
+): WebPaymentEnv | null {
+  const provider = presentValue(raw.WEB_PAYMENT_PROVIDER)?.trim();
+  if (!provider) return null;
+  if (provider !== 'mock') {
+    warnings.push('env.web_payment_provider_unavailable');
+    return null;
+  }
+  const mockSecret = presentValue(raw.WEB_PAYMENT_MOCK_SECRET);
+  const returnOrigin = originOf(raw.WEB_PAYMENT_RETURN_ORIGIN);
+  if (!isLocalStack(supabaseUrl) || !mockSecret || !returnOrigin) {
+    warnings.push('env.web_payment_mock_refused');
+    return null;
+  }
+  return { provider: 'mock', mockSecret, returnOrigin, environment: 'sandbox' };
 }
 
 function trialMemoryKey(
@@ -213,6 +264,7 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
   return {
     secondStep,
     trialMemoryKey: trialMemoryKey(raw, warnings),
+    webPayment: webPaymentEnv(raw, result.data.SUPABASE_URL, warnings),
     warnings,
     supabaseUrl: result.data.SUPABASE_URL,
     anonKey: result.data.SUPABASE_ANON_KEY,

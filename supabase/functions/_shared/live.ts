@@ -8,6 +8,10 @@ import type { Deps, Logger } from './handler.ts';
 import { SupabaseLearningStore } from './supabase_learning.ts';
 import { SupabaseBillingStore } from './supabase_billing.ts';
 import { importTrialMemoryKey } from './trial_memory.ts';
+import { SupabaseWebBillingStore } from './supabase_web_billing.ts';
+import type { WebPaymentEnv } from './env.ts';
+import type { WebPayments } from './web_payment.ts';
+import { MockWebPaymentProvider } from './web_payment_mock.ts';
 import { SupabaseSessionMinter } from './supabase_sessions.ts';
 import { importStepKey } from './step_crypto.ts';
 import { SupabaseStepStore } from './supabase_steps.ts';
@@ -19,6 +23,16 @@ import {
 } from './supabase_ports.ts';
 
 let cached: Deps | null = null;
+
+/** The web payment provider chosen by WEB_PAYMENT_PROVIDER; null while the route is off. */
+export function webPaymentsFromEnv(env: WebPaymentEnv | null): WebPayments | null {
+  if (!env) return null;
+  return {
+    provider: new MockWebPaymentProvider(env.mockSecret, () => new Date()),
+    environment: env.environment,
+    returnOrigin: env.returnOrigin,
+  };
+}
 let logger: Logger | null = null;
 
 /** The server log, plus Sentry when SENTRY_DSN is set. */
@@ -44,6 +58,8 @@ export function liveDeps(): Deps {
     },
     learning: new SupabaseLearningStore(db),
     billing: new SupabaseBillingStore(db),
+    webBilling: new SupabaseWebBillingStore(db),
+    webPayments: webPaymentsFromEnv(env.webPayment),
     trialMemoryKey: env.trialMemoryKey ? importTrialMemoryKey(env.trialMemoryKey) : null,
     auth: new SupabaseAuthAdmin(db),
     verifyToken: tokenVerifier(db),

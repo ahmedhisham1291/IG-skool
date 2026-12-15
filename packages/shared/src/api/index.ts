@@ -15,6 +15,7 @@ export * from './solutions.ts';
 export * from './exam-attempts.ts';
 export * from './access.ts';
 export * from './billing.ts';
+export * from './web-billing.ts';
 export * from './content-publish.ts';
 export { contentUnitKeySchema, UNIT_STATE_MAX, unitTestState } from './content-publish-units.ts';
 export type { UnitTestState } from './content-publish-units.ts';
