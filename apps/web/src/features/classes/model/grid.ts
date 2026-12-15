@@ -53,11 +53,14 @@ export interface GridFilters {
   query: string;
 }
 
-/** The mean of the numbers that exist, to one decimal; null when there are none. */
+/**
+ * The mean of the numbers that exist, unrounded, so that the screens read it by the one rule
+ * (docs/adr/0099) and the CSV rounds its own copy; null when there are none.
+ */
 export function average(values: ReadonlyArray<number | null>): number | null {
   const present = values.filter((v): v is number => v !== null && Number.isFinite(v));
   if (present.length === 0) return null;
-  return Math.round((present.reduce((a, b) => a + b, 0) / present.length) * 10) / 10;
+  return present.reduce((a, b) => a + b, 0) / present.length;
 }
 
 function lessonsInOrder(rows: readonly LessonProgressRow[]): GridLesson[] {

@@ -1,5 +1,6 @@
 'use client';
 
+import { wholePercent } from '@ig-skool/shared';
 import { ChevronLeft, Download, Paperclip } from 'lucide-react';
 import Link from 'next/link';
 import * as React from 'react';
@@ -89,12 +90,12 @@ function ClassScreen({ progress, attachmentsOn }: ClassScreenProps) {
         <Stat
           label={t.summary.completed}
           value={grid.averages.completedPct}
-          arcLabel={t.summary.completedLabel(Math.round(grid.averages.completedPct ?? 0))}
+          arcLabel={t.summary.completedLabel(wholePercent(grid.averages.completedPct ?? 0))}
         />
         <Stat
           label={t.summary.grade}
           value={grid.averages.gradePct}
-          arcLabel={t.summary.gradeLabel(Math.round(grid.averages.gradePct ?? 0))}
+          arcLabel={t.summary.gradeLabel(wholePercent(grid.averages.gradePct ?? 0))}
           emptyText={t.summary.noGrade}
         />
       </StatRow>

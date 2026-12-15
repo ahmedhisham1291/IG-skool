@@ -1,3 +1,4 @@
+import { wholePercent } from '@ig-skool/shared';
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 
@@ -45,13 +46,13 @@ function TeacherClassesScreen({ state }: { state: TeacherClassesState }) {
                 <Figure
                   value={c.avgCompletedPct}
                   label={t.summary.completed}
-                  arcLabel={t.summary.completedLabel(Math.round(c.avgCompletedPct ?? 0))}
+                  arcLabel={t.summary.completedLabel(wholePercent(c.avgCompletedPct ?? 0))}
                   arc
                 />
                 <Figure
                   value={c.avgGradePct}
                   label={t.summary.grade}
-                  arcLabel={t.summary.gradeLabel(Math.round(c.avgGradePct ?? 0))}
+                  arcLabel={t.summary.gradeLabel(wholePercent(c.avgGradePct ?? 0))}
                 />
                 <ChevronRight
                   className="size-5 shrink-0 text-text-muted"

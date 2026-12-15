@@ -1,5 +1,6 @@
 'use client';
 
+import { wholePercent } from '@ig-skool/shared';
 import { strings } from '@/strings';
 import { dataTableColumns, DataTable } from '@/ui/data-table';
 import { MathMarkdown } from '@/ui/math-markdown';
@@ -26,7 +27,7 @@ const columns = col.columns([
   col.accessor('wrongPct', {
     header: t.wrongPctCol,
     meta: { numeric: true, shrink: true },
-    cell: ({ getValue }) => `${Math.round(getValue())}%`,
+    cell: ({ getValue }) => `${wholePercent(getValue())}%`,
   }),
 ]);
 

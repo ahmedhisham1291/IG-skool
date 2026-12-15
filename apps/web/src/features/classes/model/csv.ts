@@ -5,6 +5,9 @@ import { csvFileName as fileName, toCsv } from '@/lib/csv';
 import { strings } from '@/strings';
 import type { ClassGrid } from './grid';
 
+/** A class average as the file writes it: to one decimal. */
+const tenth = (value: number | null) => (value === null ? null : Math.round(value * 10) / 10);
+
 export { csvCell, toCsv } from '@/lib/csv';
 
 /** One row per kid, then the class averages. Percentages as numbers, times in UTC (ISO 8601). */
@@ -38,12 +41,12 @@ export function classCsv(grid: ClassGrid): string {
   const averages = [
     t.classAverage,
     null,
-    grid.averages.completedPct,
-    grid.averages.gradePct,
+    tenth(grid.averages.completedPct),
+    tenth(grid.averages.gradePct),
     null,
     ...grid.lessons.flatMap((l) => {
       const a = grid.averages.lessons[l.id];
-      return [a?.completedPct ?? null, null, a?.examPct ?? null];
+      return [tenth(a?.completedPct ?? null), null, tenth(a?.examPct ?? null)];
     }),
   ];
   return toCsv([header, ...kids, averages]);

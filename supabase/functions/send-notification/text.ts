@@ -1,6 +1,6 @@
 // The text of each notification. Parents read a kid's first name and numbers, never a username;
 // lesson and exam titles are content. Data holds ids only.
-import type { NotificationData } from '@ig-skool/shared';
+import { type NotificationData, wholePercent } from '@ig-skool/shared';
 import type {
   EventContext,
   NewNotification,
@@ -11,7 +11,7 @@ import type {
 /** A whole-number percentage, or null when there is no score. */
 export function percent(score: number | null, max: number | null): number | null {
   if (score === null || max === null || max <= 0) return null;
-  return Math.round((100 * score) / max);
+  return wholePercent((100 * score) / max);
 }
 
 function quoted(title: string): string {
