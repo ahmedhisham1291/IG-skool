@@ -1,10 +1,24 @@
 # Puts main on the PRODUCTION project: migrations, Edge Functions, function secrets, strict auth
 # settings, the keys of the outside services, the admin (docs/PRODUCTION_ENVIRONMENT.md,
-# docs/adr/0060). Started by hand only, from main, after typing "production". Its secrets live in
-# the GitHub environment "production", which the test workflows never name. No demo content.
+# docs/adr/0060). Started two ways, from main only: by hand, after typing "production"; and by
+# itself after a merge that changes server code (docs/adr/0083), once the repository variable
+# PRODUCTION_PANEL_URL is set (the owner's last one-time step). Until then the merge run stops at
+# its gate, green with a notice, and deploys nothing (scripts/app-update/server-check.mjs does
+# not count it). Its secrets live in the GitHub environment "production", which the test
+# workflows never name. No demo content.
 name: Production environment
 
 on:
+  # The paths of "Deploy test server", with this side's script and workflow.
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - 'packages/shared/**'
+      - 'tooling/functions-deploy/**'
+      - 'scripts/lib/hosted.sh'
+      - 'scripts/prod-env/configure.sh'
+      - '.github/workflows/production-environment.yml'
   workflow_dispatch:
     inputs:
       confirm:
@@ -23,13 +37,35 @@ on:
 permissions:
   contents: read
 
+# One run at a time, never cancelled in the middle. A newer run waits; the newest waiting one
+# replaces an older waiting one (GitHub's rule), which is safe: it carries the older one's code.
 concurrency:
   group: production-environment
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Outside the environment, so a merge before the set-up neither waits for an approval nor reads
+  # a production secret. A run by hand always goes on.
+  gate:
+    name: Are automatic deploys on
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      on: ${{ steps.switch.outputs.on }}
+    steps:
+      - name: Read the switch
+        id: switch
+        env:
+          EVENT: ${{ github.event_name }}
+          AUTO_PANEL_URL: ${{ vars.PRODUCTION_PANEL_URL }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ] || [ -n "$AUTO_PANEL_URL" ]; then echo "on=true" >>"$GITHUB_OUTPUT"; exit 0; fi
+          echo "::notice title=Production environment::Automatic production deploys are off: the repository variable PRODUCTION_PANEL_URL is not set, so nothing was deployed (docs/PRODUCTION_ENVIRONMENT.md, \"One-time steps for automatic deploys\")."
+          echo "Nothing deployed: automatic production deploys are off until the repository variable PRODUCTION_PANEL_URL is set (docs/PRODUCTION_ENVIRONMENT.md, \"One-time steps for automatic deploys\")." >>"$GITHUB_STEP_SUMMARY"
+  deploy:
+    needs: gate
+    if: github.ref == 'refs/heads/main' && needs.gate.outputs.on == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: production
@@ -58,8 +94,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DEPLOY_COMMIT: ${{ github.sha }}
-          CONFIRM: ${{ inputs.confirm }}
-          PANEL_URL: ${{ inputs.panel_url }}
+          # A merge run: the switch is the confirmation, and its value is the panel address.
+          CONFIRM: ${{ github.event_name == 'push' && 'production' || inputs.confirm }}
+          PANEL_URL: ${{ github.event_name == 'push' && vars.PRODUCTION_PANEL_URL || inputs.panel_url }}
           ADMIN_EMAIL: ${{ inputs.admin_email }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_PRODUCTION_ACCESS_TOKEN }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_PRODUCTION_DB_PASSWORD }}

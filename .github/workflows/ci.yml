@@ -52,7 +52,7 @@ jobs:
           "$RUNNER_TEMP/actionlint" .github/workflows/test-environment.yml .github/workflows/publish-lessons.yml \
             .github/workflows/production-environment.yml .github/workflows/publish-lessons-production.yml \
             .github/workflows/app-update.yml .github/workflows/app-build.yml \
-            .github/workflows/deploy-test-server.yml
+            .github/workflows/deploy-test-server.yml .github/workflows/production-panel.yml
           "$RUNNER_TEMP/actionlint" -shellcheck=
           DRY_RUN=1 PANEL_URL=https://panel.example.com ADMIN_EMAIL=admin@example.com \
             bash scripts/test-env/configure.sh

@@ -21,7 +21,8 @@ environment" deployed all functions, by hand; "Publish lessons" deployed three.
   checks the server; production refuses a server behind the commit, and test deploys its three
   functions only as a fallback when the server runs nothing newer than this commit.
 - **Production stays by hand** ("Production environment"), run before a production app release
-  when server code changed.
+  when server code changed. (Changed by 0083: once the owner's one-time steps are done, a merge
+  that changes server code starts "Production environment" by itself; by hand remains possible.)
 - **Release order.** Functions keep refusing unknown fields (a security rule). Instead an app
   update or build checks that the target server already carries every server change of the
   commit it sends: the server's commit is the head of the latest successful run of its deploy
@@ -38,7 +39,8 @@ environment" deployed all functions, by hand; "Publish lessons" deployed three.
   code the server already runs, so a re-run of an old run cannot put old code back.
 - The production web panel is not part of this order: Vercel deploys it on every merge to `main`
   while the production server waits for "Production environment" (docs/PRODUCTION_ENVIRONMENT.md,
-  "Run it again").
+  "Run it again"). Since 0083 a Vercel Deployment Check holds each production panel build until
+  the production server holds its commit's server code.
 - A change of `packages/shared/src` that is app-only still waits for the test deploy (about two
   minutes) and needs a production deploy before a production release: cheap and on the safe side.
   One generated file is excepted (W110): `packages/shared/src/labs/slugs.generated.ts`, the

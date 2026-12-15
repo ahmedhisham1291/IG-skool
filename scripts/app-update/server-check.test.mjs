@@ -316,6 +316,54 @@ test('production refuses at once, even while a test deploy runs', async () => {
   assert.equal(r.sleeps, 0);
 });
 
+// docs/adr/0083: a merge starts "Production environment" by itself, and "Production panel" asks
+// with WAIT_S whether the production server holds its commit, so it waits for that deploy.
+test('production waits for its own deploy when asked; a run of the gate alone is no deploy', async () => {
+  const PROD = DEPLOY_STEPS['production-environment.yml'];
+  const prodJobs = { jobs: [{ steps: [{ name: PROD, conclusion: 'success' }] }] };
+  // The deploy of head waits for approval on the first look and is done on the second.
+  let lists = 0;
+  let r = await run(
+    ['production'],
+    { HEAD_SHA: 'head', WAIT_S: '2700' },
+    {
+      [LIST('production-environment.yml')]: () =>
+        ++lists === 1
+          ? runs({ id: 8, status: 'waiting' }, done(7, 'dep'))
+          : runs(done(8, 'head'), done(7, 'dep')),
+      '/actions/runs/7/jobs': prodJobs,
+      '/actions/runs/8/jobs': prodJobs,
+      ...byPath('head', 'head', null, null),
+      '/compare/head...dep': { status: 'behind' },
+    },
+  );
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /server-check.current production deployed head/);
+  assert.equal(r.sleeps, 1);
+  // A run of the gate alone (automatic deploys off, docs/adr/0083) deployed nothing.
+  r = await run(
+    ['production'],
+    { HEAD_SHA: 'head', WAIT_S: '2700' },
+    {
+      [LIST('production-environment.yml')]: runs(done(8, 'head'), done(7, 'dep')),
+      '/actions/runs/8/jobs': {
+        jobs: [
+          {
+            name: 'Are automatic deploys on',
+            steps: [{ name: 'Read the switch', conclusion: 'success' }],
+          },
+          { name: 'deploy', conclusion: 'skipped', steps: [] },
+        ],
+      },
+      '/actions/runs/7/jobs': prodJobs,
+      ...byPath('head', 'head', null, null),
+      '/compare/head...dep': { status: 'behind' },
+    },
+  );
+  assert.equal(r.code, 1, r.out);
+  assert.equal(r.sleeps, 0);
+});
+
 test('only the generated lab list is not server code', () => {
   const lab = (...names) => ({ files: names.map((filename) => ({ filename })) });
   const slugs = 'packages/shared/src/labs/slugs.generated.ts';

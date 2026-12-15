@@ -31,7 +31,9 @@ use, which none of the test tooling may change by accident.
    settings.
 3. **Typed confirmation, never on push.** Both production workflows are `workflow_dispatch` only,
    run only from `main`, and stop unless the `confirm` input is the word `production`. A merge
-   publishes lessons to the test project only.
+   publishes lessons to the test project only. (Amended by 0083: once the owner sets the
+   repository variable `PRODUCTION_PANEL_URL`, a merge that changes server code also starts
+   "Production environment"; lessons and app releases to production stay by hand.)
 4. **One shared script library.** `scripts/lib/hosted.sh` holds what both environments do the same
    way (Management API, migrations, functions, generated secrets, templates, the admin);
    `scripts/test-env/configure.sh` and `scripts/prod-env/configure.sh` hold only their

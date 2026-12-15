@@ -88,4 +88,7 @@ may go out. The night review of 14 December found four ways the record and the s
 - A deploy run now reads GitHub's API: on test a read error is a warning, on production a refusal.
 - The production panel still follows `main` through Vercel before its server. That is written
   down for the owner (docs/PRODUCTION_ENVIRONMENT.md, "Run it again"); whether to gate it is the
-  owner's decision, not this record's.
+  owner's decision, not this record's. (The owner decided: 0083 deploys the production server
+  after each server merge and holds the panel until its server code is there. The refusals above
+  apply unchanged to those runs; production runs by hand are no longer the only route, and
+  "Publish lessons to production" now waits while a production deploy is running, as test does.)
