@@ -78,3 +78,12 @@ describe('guardRequest and the idle sign-out', () => {
     expect(response.headers.get('location')).toBe('https://panel.test/sign-in?reason=idle');
   });
 });
+
+describe('how the proxy reaches the guard', () => {
+  it('imports it directly, and the access index does not carry it (docs/adr/0088)', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const read = (path: string) => readFile(new URL(path, import.meta.url), 'utf8');
+    expect(await read('../../proxy.ts')).toContain("from '@/lib/access/guard'");
+    expect(await read('./index.ts')).not.toContain('guardRequest');
+  });
+});

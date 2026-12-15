@@ -42,22 +42,31 @@ export const settingsFormSchema = z.object({
 });
 export type SettingsForm = z.infer<typeof settingsFormSchema>;
 
+const minutesOf = (limitS: number) => String(Math.round(limitS / 60));
+
 export function toForm(settings: AdminSettings): SettingsForm {
   return {
     freePeriod: settings.free_period,
     features: { ...settings.features },
-    minutes: String(Math.round(settings.exam_time_limit_s / 60)),
+    minutes: minutesOf(settings.exam_time_limit_s),
     attempts: String(settings.exam_max_attempts),
     version: settings.guardian_consent.version,
     text: settings.guardian_consent.text,
   };
 }
 
-export function fromForm(form: SettingsForm): AdminSettings {
+/**
+ * The settings the form says, against `base`, what it was filled from: minutes it still shows as
+ * loaded keep the stored seconds, so a limit that is not whole minutes (possible only through SQL)
+ * is not counted as a change.
+ */
+export function fromForm(form: SettingsForm, base: AdminSettings): AdminSettings {
+  const minutes = form.minutes.trim();
   return {
     free_period: form.freePeriod,
     features: { ...form.features },
-    exam_time_limit_s: Number(form.minutes.trim()) * 60,
+    exam_time_limit_s:
+      minutes === minutesOf(base.exam_time_limit_s) ? base.exam_time_limit_s : Number(minutes) * 60,
     exam_max_attempts: Number(form.attempts.trim()),
     guardian_consent: { version: form.version.trim(), text: form.text.trim() },
   };

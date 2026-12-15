@@ -75,11 +75,14 @@ function StatusLine({ view, upload }: { view: VideoView; upload: UploadState }) 
   if (upload.kind === 'cancelled')
     return <p className="text-text-muted type-body">{t.cancelled}</p>;
   if (view.replacement === 'errored') return <Notice tone="error">{t.replacementFailed}</Notice>;
-  if (
-    view.replacement === 'processing' ||
-    ((upload.kind === 'sent' || upload.kind === 'sending') && upload.replacing)
-  ) {
+  if ((upload.kind === 'sent' || upload.kind === 'sending') && upload.replacing) {
     return <Notice tone="info">{t.replacing}</Notice>;
+  }
+  // Sent from elsewhere or abandoned (the server is not told): a new file starts it over.
+  if (view.replacement === 'processing') {
+    // This page is starting one of its own over it.
+    if (upload.kind === 'starting') return <Notice tone="info">{t.replacing}</Notice>;
+    return <Notice tone="info">{t.replacementPending}</Notice>;
   }
   const line =
     upload.kind === 'sent' && view.phase !== 'ready'
@@ -163,7 +166,7 @@ function VideoPanel({
           accept="video/*"
           inputLabel={t.fileLabel}
           loading={upload.state.kind === 'starting'}
-          disabled={busy || view.replacement === 'processing'}
+          disabled={busy}
           onFile={pick}
           block
         >

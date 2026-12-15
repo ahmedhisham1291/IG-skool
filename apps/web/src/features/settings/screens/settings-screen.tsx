@@ -57,7 +57,7 @@ function SettingsScreen({ settings, save }: { settings: AdminSettings; save: Sav
       form.setError('version', { message: t.consent.newVersionNeeded });
       return;
     }
-    const result = await run({ loaded: saved, wanted: fromForm(values) });
+    const result = await run({ loaded: saved, wanted: fromForm(values, saved) });
     if (!result) return;
     // Another admin changed a setting this page changed too.
     setStale(!result.ok && result.code === 'conflict');

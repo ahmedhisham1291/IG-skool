@@ -118,7 +118,7 @@ describe('VideoPanel', () => {
     expect(await screen.findByText(t.cancelled)).toBeTruthy();
   });
 
-  it('says the current video keeps playing while a replacement is prepared', () => {
+  it('keeps Replace available while a replacement sent elsewhere or abandoned is pending', () => {
     wrap(
       <VideoPanel
         lessonId={lessonId}
@@ -126,8 +126,56 @@ describe('VideoPanel', () => {
         actions={actionsMock()}
       />,
     );
-    expect(screen.getByText(t.replacing)).toBeTruthy();
+    expect(screen.getByText(t.replacementPending)).toBeTruthy();
+    expect(screen.getByRole('button', { name: t.replace })).toHaveProperty('disabled', false);
+  });
+
+  it('says this page is replacing while it starts its upload over a pending one', async () => {
+    const actions = actionsMock({ startUpload: vi.fn(() => new Promise<never>(() => {})) });
+    wrap(
+      <VideoPanel
+        lessonId={lessonId}
+        initial={{ ...ready, next_status: 'uploading' }}
+        actions={actions}
+      />,
+    );
+    choose(t.fileLabel, video);
+    expect(await screen.findByText(t.replacing)).toBeTruthy();
+    expect(screen.queryByText(t.replacementPending)).toBeNull();
+  });
+
+  it('starts a pending replacement over, with Replace off only while this page sends', async () => {
+    let finish: () => void = () => {};
+    const uploadFile = vi.fn<UploadFile>(
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    const actions = actionsMock({
+      startUpload: vi.fn(async () => ({
+        ok: true as const,
+        data: { uploadUrl: 'https://upload.example/two', replacing: true },
+      })),
+    });
+    wrap(
+      <VideoPanel
+        lessonId={lessonId}
+        initial={{ ...ready, next_status: 'uploading' }}
+        actions={actions}
+        uploadFile={uploadFile}
+      />,
+    );
+    choose(t.fileLabel, video);
+    await waitFor(() => expect(uploadFile).toHaveBeenCalled());
+    expect(actions.startUpload).toHaveBeenCalledWith(lessonId);
     expect(screen.getByRole('button', { name: t.replace })).toHaveProperty('disabled', true);
+    expect(screen.getByText(t.replacing)).toBeTruthy();
+    finish();
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: t.replace })).toHaveProperty('disabled', false),
+    );
+    expect(screen.getByText(t.replacing)).toBeTruthy();
   });
 
   it('adds a .vtt and refuses other files before sending', async () => {
