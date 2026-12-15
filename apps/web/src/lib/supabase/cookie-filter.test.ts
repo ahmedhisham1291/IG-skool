@@ -122,4 +122,32 @@ describe('a refresh that hangs', () => {
       reason: 'time_limit',
     });
   });
+
+  it('is given up as well when the answer starts but its body stalls', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const stalled = new ReadableStream<Uint8Array>({ start: () => {} });
+    globalThis.fetch = vi.fn(async () => new Response(stalled, { status: 200 }));
+    const supabase = client();
+    const answer = refresh();
+    await vi.advanceTimersByTimeAsync(REFRESH_TIME_LIMIT_MS);
+    expect((await answer).status).toBe(429);
+    expect(refreshRefusal(supabase)).toEqual({ retryAfterS: null });
+  });
+
+  it('waits for a slow refresh until just before the platform would cut the request', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    globalThis.fetch = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          setTimeout(() => resolve(new Response('{}', { status: 200 })), 60_000);
+        }),
+    );
+    const supabase = client();
+    const answer = refresh();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect((await answer).status).toBe(200);
+    expect(refreshRefusal(supabase)).toBeNull();
+    expect(REFRESH_TIME_LIMIT_MS).toBeGreaterThanOrEqual(280_000);
+    expect(REFRESH_TIME_LIMIT_MS).toBeLessThan(300_000);
+  });
 });

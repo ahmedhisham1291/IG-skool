@@ -130,6 +130,20 @@ describe('VideoPanel', () => {
     expect(screen.getByRole('button', { name: t.replace })).toHaveProperty('disabled', false);
   });
 
+  it('says this page is replacing while it starts its upload over a pending one', async () => {
+    const actions = actionsMock({ startUpload: vi.fn(() => new Promise<never>(() => {})) });
+    wrap(
+      <VideoPanel
+        lessonId={lessonId}
+        initial={{ ...ready, next_status: 'uploading' }}
+        actions={actions}
+      />,
+    );
+    choose(t.fileLabel, video);
+    expect(await screen.findByText(t.replacing)).toBeTruthy();
+    expect(screen.queryByText(t.replacementPending)).toBeNull();
+  });
+
   it('starts a pending replacement over, with Replace off only while this page sends', async () => {
     let finish: () => void = () => {};
     const uploadFile = vi.fn<UploadFile>(

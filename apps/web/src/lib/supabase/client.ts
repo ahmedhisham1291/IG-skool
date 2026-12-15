@@ -5,9 +5,10 @@
 // address. auth-js 2.120 removes the session when the refresh grant answers 429 once the access
 // token has expired, and @supabase/ssr then clears the session cookies; it retries a 5xx or a
 // request that got no answer with sleeps for up to about 25 seconds inside the request. Here a
-// client sends the refresh grant at most once: a 429, a 5xx or no answer (none within 5 seconds
-// counts as none) becomes one refusal that auth-js does not retry, and the removal of the session that auth-js makes right after it never
-// reaches the cookies. For that request the client has no user (no data is read with a stale
+// client sends the refresh grant at most once: a 429, a 5xx or no answer (none before the
+// platform would cut the request counts as none) becomes one refusal that auth-js does not
+// retry, and the removal of the session that auth-js makes right after it never reaches the
+// cookies. For that request the client has no user (no data is read with a stale
 // token); the guard shows "busy" and a later request tries again with the same cookies. When the
 // proxy met a refusal but the access token still works, it tells the page's clients with a request
 // header, and they send no refresh of their own. A refresh token Auth refuses as invalid (400)
@@ -48,8 +49,14 @@ export function refreshRefusal(client: object): Refusal | null {
   return watches.get(client)?.refusal ?? null;
 }
 
-/** How long a refresh may take before it counts as no answer (a refusal, never a sign-out). */
-export const REFRESH_TIME_LIMIT_MS = 5000;
+/**
+ * How long a refresh may take before it counts as no answer, so the proxy shows "busy" in place
+ * of a request the platform cuts. Vercel runs the Next.js proxy as a Node.js function on Fluid
+ * compute, whose longest run is 300 seconds (the default on every plan and the most on Hobby; the
+ * project sets none): this leaves 15 seconds to write the answer. A refresh Auth completes after
+ * the limit has used the refresh token up (docs/adr/0086), so the limit must not cut earlier.
+ */
+export const REFRESH_TIME_LIMIT_MS = 285_000;
 
 /** An HTTP date as servers send it (IMF-fixdate), such as "Sun, 06 Nov 1994 08:49:37 GMT". */
 const HTTP_DATE = /^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT$/;
@@ -62,7 +69,13 @@ export function retryAfterS(header: string | null, now = Date.now()): number | n
   return Number.isNaN(at) ? null : Math.max(0, Math.ceil((at - now) / 1000));
 }
 
-/** The refresh grant, given up after the time limit (the request is aborted too). */
+/** Answers that carry no body. */
+const NO_BODY = new Set([101, 204, 205, 304]);
+
+/**
+ * The refresh grant, given up after the time limit (the request is aborted too). The body is
+ * read within the limit as well, so one that stalls cannot hold the request either.
+ */
 async function fetchWithin(input: RequestInfo | URL, init?: RequestInit): Promise<Response | null> {
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -75,8 +88,19 @@ async function fetchWithin(input: RequestInfo | URL, init?: RequestInit): Promis
   const signal = init?.signal
     ? AbortSignal.any([init.signal, controller.signal])
     : controller.signal;
+  const answer = (async () => {
+    const response = await fetch(input, { ...init, signal });
+    const body = await response.arrayBuffer();
+    return new Response(NO_BODY.has(response.status) ? null : body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: response.headers,
+    });
+  })();
+  // Aborted after the limit won: that late failure is expected, not unhandled.
+  answer.catch(() => undefined);
   try {
-    return await Promise.race([fetch(input, { ...init, signal }), limit]);
+    return await Promise.race([answer, limit]);
   } finally {
     clearTimeout(timer);
   }

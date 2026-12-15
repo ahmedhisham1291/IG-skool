@@ -80,6 +80,8 @@ function StatusLine({ view, upload }: { view: VideoView; upload: UploadState }) 
   }
   // Sent from elsewhere or abandoned (the server is not told): a new file starts it over.
   if (view.replacement === 'processing') {
+    // This page is starting one of its own over it.
+    if (upload.kind === 'starting') return <Notice tone="info">{t.replacing}</Notice>;
     return <Notice tone="info">{t.replacementPending}</Notice>;
   }
   const line =

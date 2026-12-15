@@ -24,4 +24,4 @@
 
 An admin whose page is out of date can still save the keys nobody else changed. One who changes a key someone else changed is told and keeps the edits.
 
-A stored exam time limit that is not a whole number of minutes (possible only through SQL) shows rounded on the page. The form keeps the stored seconds while it still shows those minutes (`fromForm(form, base)`), so a save does not count it as this admin's change; typing other minutes writes them as before (review of 15 December night).
+A stored exam time limit that is not a whole number of minutes (possible only through SQL) shows rounded on the page. The form keeps the stored seconds while it still shows those minutes (`fromForm(form, base)`), so a save does not count it as this admin's change; typing other minutes writes them as before (review of 15 December night). The page shows such a limit rounded (1830 seconds as 30), so an admin who wants exactly 30 minutes saves another number first, then 30.
