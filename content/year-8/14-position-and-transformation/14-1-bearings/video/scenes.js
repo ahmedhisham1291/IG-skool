@@ -154,12 +154,12 @@ lessonVideo([
       s.said('Clockwise, the turn'),
       1.2,
     );
-    const diff = s.math(['360^\\circ - 60^\\circ', '= 300^\\circ'], { x: 620, y: 880, size: 52 });
+    const diff = s.math(['360^\\circ - 60^\\circ', '= 300^\\circ'], { x: 620, y: 740, size: 52 });
     diff.part(0).show(s.said('Three hundred and sixty minus sixty'));
     const three = s.said('sixty is three hundred');
     diff.part(1).show(three);
     label(s, arcMid(P, 105, 0, 300), '300°', { size: 36, color: 'brassDeep' }).show(three);
-    const sum = s.math(['180^\\circ + 30^\\circ', '= 210^\\circ'], { x: 1300, y: 880, size: 52 });
+    const sum = s.math(['180^\\circ + 30^\\circ', '= 210^\\circ'], { x: 1620, y: 560, size: 52 });
     sum.part(0).show(s.said('think one hundred and eighty plus thirty'));
     sum.part(1).show(s.said('think one hundred and eighty plus thirty') + 1.5);
     s.line(Q[0], Q[1], Q[0], Q[1] + 330, { color: 'muted', width: 3, dash: '12 10' }).draw(
@@ -170,7 +170,7 @@ lessonVideo([
     ray(s, Q, 210, 340).draw(past, 0.6);
     s.path(arcD(Q, 130, 180, 210), { color: 'skyDeep', width: 6 }).draw(past + 0.5, 0.5);
     label(s, arcMid(Q, 180, 180, 210), '30°', { color: 'skyDeep' }).show(past + 0.8);
-    s.text('between 180° and 270°', { x: 1300, y: 950, size: 32, color: 'muted' }).show(
+    s.text('between 180° and 270°', { x: 1620, y: 640, size: 32, color: 'muted' }).show(
       s.said('points south-west'),
     );
   },
