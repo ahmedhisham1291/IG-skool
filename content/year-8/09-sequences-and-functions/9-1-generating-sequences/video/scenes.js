@@ -395,12 +395,11 @@ lessonVideo([
       const idx = i === 2 ? 3 : i;
       term(s, 3 * ns[idx] + 2, xs[idx], 600).show(at + 1.2);
     });
-    const at11 = s.said('No list needed');
-    term(s, 11, xs[2], 600).show(at11);
-    work[2].hide(at11 + 0.6, 0.3);
+    work[2].hide(s.said('No list needed') + 0.6, 0.3);
     const up = s.said('go up by three');
     hop(s, xs[0], xs[1], 656, '+3', { dir: 1 }).show(up);
     hop(s, xs[1], xs[2], 656, '+3', { dir: 1 }).show(up + 0.4);
+    term(s, 11, xs[2], 600).show(up + 0.8);
   },
 
   // Scene 8: Common mistakes and summary

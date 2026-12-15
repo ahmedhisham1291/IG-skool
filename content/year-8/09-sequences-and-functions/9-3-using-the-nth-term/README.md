@@ -2,8 +2,8 @@
 
 This folder holds the complete lesson 9.3 "Using the nth term" of Year 8, Unit 9 Sequences and
 functions, which also covers the matching Year 9 topic in the same lesson: `pack.json` is the
-lesson pack (notes with 7 worked examples, 38 questions with worked solutions, a 13-question
-practice quiz and a 19-question exam of other questions, 30 marks, 30 minutes and 2 attempts, and
+lesson pack (notes with 7 worked examples, 39 questions with worked solutions, a 13-question
+practice quiz and a 20-question exam of other questions, 30 marks, 30 minutes and 2 attempts, and
 6 spare questions for the end-of-unit test); `diagrams/` holds the 6 SVG pictures the notes use
 (position to term, the nth term from the common difference, is it a term on a number line, a
 decreasing sequence, a tile pattern, and the square sequences); `lab.html` is a self-contained
