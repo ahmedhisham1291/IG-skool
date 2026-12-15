@@ -1225,50 +1225,17 @@
             },
           },
           {
-            kind: 'choice',
+            kind: 'index',
+            base: 3,
             expr: function () {
-              return [pow(-2, 5)];
+              return [el('span', 'pow', ['(', pow(3, 2), ')', el('sup', '', ['4'])])];
             },
-            prompt: 'Work it out.',
-            choices: [
-              {
-                id: '32',
-                node: function () {
-                  return el('span', '', ['32']);
-                },
-              },
-              {
-                id: '-32',
-                node: function () {
-                  return el('span', '', [MINUS + '32']);
-                },
-              },
-              {
-                id: '-10',
-                node: function () {
-                  return el('span', '', [MINUS + '10']);
-                },
-              },
-              {
-                id: '10',
-                node: function () {
-                  return el('span', '', ['10']);
-                },
-              },
-            ],
-            ans: '-32',
-            hint:
-              'Write five factors of ' + MINUS + '2. Is the number of negative signs odd or even?',
+            prompt: 'Write it as one power. Set the index of the answer.',
+            ans: { idx: 8 },
+            hint: 'It means four lots of 3 squared multiplied together. How many threes is that?',
             wrong: {
-              32: 'The size is right, but the index 5 is odd, so the answer is negative.',
-              '-10':
-                'That multiplies the base by the index. Multiply ' +
-                MINUS +
-                '2 by itself five times.',
-              10:
-                'That multiplies the base by the index. Multiply ' +
-                MINUS +
-                '2 by itself five times.',
+              6: 'That adds the indices. For a power of a power, multiply them.',
+              2: 'That subtracts. For a power of a power, multiply the indices.',
             },
           },
         ];
@@ -1476,13 +1443,12 @@
                 ? 'Correct: 9 ' + MINUS + ' 4 = 5.'
                 : ps.i === 0
                   ? 'Correct: 4 + 3 = 7.'
-                  : 'Correct: 1 + 5 + 2 = 8.';
+                  : ps.i === 5
+                    ? 'Correct: 2 × 4 = 8, so (3²)⁴ = 3⁸.'
+                    : 'Correct: 1 + 5 + 2 = 8.';
           }
           if (ok && ch.kind === 'choice') {
-            text =
-              ps.i === 4
-                ? 'Correct: the law gives 9 to the power 0, and that is 1.'
-                : 'Correct: an odd index gives a negative answer.';
+            text = 'Correct: the law gives 9 to the power 0, and that is 1.';
           }
           ps.fb = { ok: ok, text: text };
           if (ok && !ps.done[ps.i]) {
