@@ -111,12 +111,8 @@ lessonVideo([
     }).show(s.said('looks three times as tall'));
     const axisWords = s.said('numbers on the axis');
     A.labels.forEach((l) => l.color(axisWords, 'brassDeep'));
-    s.text('84', { parent: g, x: 865, y: A.Y(84) - 32, size: 34 }).show(
-      s.said('Mango sold eighty-four'),
-    );
-    s.text('92', { parent: g, x: 1085, y: A.Y(92) - 32, size: 34 }).show(
-      s.said('guava sold ninety-two'),
-    );
+    s.text('84', { parent: g, x: 865, y: A.Y(84) - 32, size: 34 }).show(s.said('eighty-four cups'));
+    s.text('92', { parent: g, x: 1085, y: A.Y(92) - 32, size: 34 }).show(s.said('ninety-two'));
     const truth = s.text('True numbers, false picture', {
       x: 960,
       y: 830,
@@ -250,9 +246,7 @@ lessonVideo([
       bar(s, A, 0, x, 72, v, { fill: fills[i], color: lines[i] });
       s.text(names[i], { x: x + 36, y: 700, size: 26 });
     });
-    s.text('40', { x: 290 + 2 * 124 + 36, y: A.Y(40) - 30, size: 32 }).show(
-      s.said('Football has forty'),
-    );
+    s.text('40', { x: 290 + 2 * 124 + 36, y: A.Y(40) - 30, size: 32 }).show(s.said('has forty'));
     const pieAt = s.said('The pie chart shows');
     const sectors = pie(s, 1380, 470, 200, vals, fills);
     sectors.forEach((p, i) => {
@@ -279,7 +273,12 @@ lessonVideo([
       size: 46,
     }).show(s.said('Each angle is the frequency'));
     const third = s.math(
-      ['\\frac{40}{120} = \\frac{1}{3}', ',\\quad \\frac{1}{3} \\times 360^\\circ =', '120^\\circ'],
+      [
+        '\\frac{40}{120}',
+        '= \\frac{1}{3}',
+        ',\\quad \\frac{1}{3} \\times 360^\\circ =',
+        '120^\\circ',
+      ],
       {
         x: 960,
         y: 960,
@@ -287,9 +286,10 @@ lessonVideo([
       },
     );
     third.part(0).show(s.said('forty out of one hundred and twenty'));
-    third.part(1).show(s.said('One third of three hundred and sixty'));
+    third.part(1).show(s.said('is one third'));
+    third.part(2).show(s.said('One third of three hundred and sixty'));
     const said120 = s.said('is one hundred and twenty degrees');
-    third.part(2).show(said120);
+    third.part(3).show(said120);
     s.text('120°', {
       ...inSector,
       x: sectors[2].label[0],
@@ -333,12 +333,17 @@ lessonVideo([
       s.said('Fourteen students in eight B'),
     );
     s.text('12', { x: 355, y: A.Y(12) - 28, size: 30 }).show(s.said('only twelve'));
-    s.math('\\frac{12}{30} = 40\\%', { x: 700, y: 850, size: 48 }).show(
-      s.said('Twelve out of thirty'),
-    );
-    s.math('\\frac{14}{40} = 35\\%', { x: 1220, y: 850, size: 48, color: 'skyDeep' }).show(
-      s.said('Fourteen out of forty'),
-    );
+    const pa = s.math(['\\frac{12}{30}', '= 40\\%'], { x: 700, y: 850, size: 48 });
+    pa.part(0).show(s.said('Twelve out of thirty'));
+    pa.part(1).show(s.said('is forty percent'));
+    const pb = s.math(['\\frac{14}{40}', '= 35\\%'], {
+      x: 1220,
+      y: 850,
+      size: 48,
+      color: 'skyDeep',
+    });
+    pb.part(0).show(s.said('Fourteen out of forty'));
+    pb.part(1).show(s.said('is thirty-five percent'));
     const pc = s.said('A compound bar chart in percentages');
     const h = s.group();
     const P = axis(s, {
@@ -417,7 +422,7 @@ lessonVideo([
     s.text('Mango 84', { parent: g, x: 1240, y: 720, size: 28 });
     s.text('Guava 92', { parent: g, x: 1460, y: 720, size: 28 });
     g.show(from80, 0.4);
-    const twelve = s.said('The guava bar is twelve');
+    const twelve = s.said('twelve units');
     s.line(1550, R.Y(80), 1550, R.Y(92), { color: 'brass', width: 4 }).draw(twelve, 0.5);
     s.text('12', {
       x: 1580,
@@ -426,7 +431,7 @@ lessonVideo([
       size: 32,
       color: 'brassDeep',
     }).show(twelve + 0.3);
-    const four = s.said('the mango bar is only four');
+    const four = s.said('only four');
     s.line(1335, R.Y(80), 1335, R.Y(84), { color: 'brass', width: 4 }).draw(four, 0.4);
     s.text('4', {
       x: 1352,
@@ -435,13 +440,15 @@ lessonVideo([
       size: 32,
       color: 'brassDeep',
     }).show(four + 0.3);
-    const line = s.math(['12 \\div 4 = 3', '\\qquad 92 \\div 84 \\approx 1.1'], {
+    const line = s.math(['12 \\div 4', '= 3', '\\qquad 92 \\div 84', '\\approx 1.1'], {
       x: 960,
       y: 820,
       size: 48,
     });
     line.part(0).show(s.said('Twelve divided by four is three'));
-    line.part(1).show(s.said('ninety-two divided by eighty-four'));
+    line.part(1).show(s.said('four is three'));
+    line.part(2).show(s.said('ninety-two divided by eighty-four'));
+    line.part(3).show(s.said('only about one point one'));
     s.text('Read the numbers on the axis, not the size of the bars', {
       x: 960,
       y: 920,
@@ -493,7 +500,9 @@ lessonVideo([
     const four = s.said('Two times two is four');
     s.line(970, 460, 970, 640, { color: 'danger', width: 2, dash: '8 6' }).show(four);
     s.line(910, 550, 1030, 550, { color: 'danger', width: 2, dash: '8 6' }).show(four);
-    s.math('2 \\times 2 = 4', { x: 930, y: 760, size: 44, color: 'danger' }).show(four + 0.3);
+    const twoByTwo = s.math(['2 \\times 2', '= 4'], { x: 930, y: 760, size: 44, color: 'danger' });
+    twoByTwo.part(0).show(four);
+    twoByTwo.part(1).show(s.said('two is four'));
     // A chart with no title, labels or units
     const bare = s.said('And a chart with no title');
     const n = s.group();
