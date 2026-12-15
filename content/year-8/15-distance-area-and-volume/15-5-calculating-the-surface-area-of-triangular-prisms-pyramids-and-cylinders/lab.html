@@ -491,8 +491,9 @@
           <div data-panel="pyramid" hidden>
             <h2>Pyramid: the base and the triangles</h2>
             <p>
-              Each sloping triangle has the slant height as its height. The vertical height is
-              inside the pyramid and is not used for the faces.
+              Each sloping triangle uses its own perpendicular height (the slant height), up the
+              middle of the face. The vertical height is inside the pyramid and is not used for the
+              faces.
             </p>
             <div class="chips" role="group" aria-label="Choose the base">
               <button type="button" class="btn base" data-base="4" aria-pressed="true">
@@ -507,7 +508,7 @@
               <input type="range" id="side" min="2" max="8" step="0.5" value="6" />
             </div>
             <div class="field">
-              <label for="slant">Slant height <output id="slant-out">5 cm</output></label>
+              <label for="slant">Height of each face <output id="slant-out">5 cm</output></label>
               <input type="range" id="slant" min="2" max="8" step="0.5" value="5" />
             </div>
           </div>
@@ -572,7 +573,7 @@
           </li>
           <li>
             <span>Square-based pyramid</span
-            ><span class="fm">base + 4 × ½ × side × slant height</span>
+            ><span class="fm">base + 4 × ½ × side × height of face</span>
           </li>
           <li>
             <span>Triangle-based pyramid</span
@@ -998,7 +999,7 @@
           s += txt(cx, cy + 5, f(a, 1) + ' cm', C.sky, 13);
           draw.innerHTML = s;
           var corner = B[0];
-          handle(H1, dragL ? right[1] : null, 'Slant height ' + f(l, 1) + ' centimetres', l, 8);
+          handle(H1, dragL ? right[1] : null, 'Height of face ' + f(l, 1) + ' centimetres', l, 8);
           handle(H2, dragA ? corner : null, 'Side of the base ' + f(a, 1) + ' centimetres', a, 8);
         }
         function pyramidSolid(n, a, l) {
@@ -1035,7 +1036,7 @@
             1.5,
             '5 5',
           );
-          s += txt(200, 380, 'brass: slant height ' + f(l, 1) + ' cm', C.brassDeep, 14);
+          s += txt(200, 380, 'brass: height of face ' + f(l, 1) + ' cm', C.brassDeep, 14);
           draw.innerHTML = s;
           handle(H1, null);
           handle(H2, null);
@@ -1048,7 +1049,11 @@
               : [cm2(A.base), '½ × ' + f(a, 1) + ' × ' + d1(baseHeight(a)) + ' (height of base)'];
           cards([
             ['Base', bt[0], bt[1]],
-            ['Each sloping face', cm2(A.face), '½ × ' + f(a, 1) + ' × ' + f(l, 1) + ' (slant)'],
+            [
+              'Each sloping face',
+              cm2(A.face),
+              '½ × ' + f(a, 1) + ' × ' + f(l, 1) + ' (face height)',
+            ],
             ['Faces', String(n + 1), n === 4 ? '1 square, 4 triangles' : '4 triangles'],
             ['Surface area', cm2(A.total), 'base + ' + n + ' × ' + f(A.face, 2), true],
           ]);
@@ -1242,7 +1247,7 @@
             },
           },
           {
-            text: 'A square-based pyramid has base side 8 cm and slant height 7 cm. Work out its surface area.',
+            text: 'A square-based pyramid has base side 8 cm, and each triangular face has a perpendicular height of 7 cm. Work out its surface area.',
             kind: 'pyramid',
             n: 4,
             a: 8,
@@ -1257,13 +1262,13 @@
             ok: 'Correct: 64 + 4 × 28 = 176 cm².',
           },
           {
-            text: 'The base side is 6 cm. Drag the brass point to change the slant height until the surface area is 96 cm².',
+            text: 'The base side is 6 cm. Drag the brass point to change the height of each triangular face until the surface area is 96 cm².',
             kind: 'pyramid',
             n: 4,
             a: 6,
             l: 7,
             drag: 'l',
-            hint: 'The base is 36 cm², so the four triangles make 60. Each is 15 = ½ × 6 × slant.',
+            hint: 'The base is 36 cm², so the four triangles make 60. Each is 15 = ½ × 6 × height.',
             test: function () {
               return S.l === 5;
             },
@@ -1410,7 +1415,7 @@
               ]);
             else if (c.drag === 'l')
               cards([
-                ['Slant height', cm(S.l), 'drag to change'],
+                ['Height of face', cm(S.l), 'drag to change'],
                 ['Surface area', '?', 'make it 96 cm²', true],
               ]);
             else
@@ -1420,7 +1425,7 @@
                   kind === 'cylinder'
                     ? 'r = ' + S.r + ', h = ' + S.h
                     : kind === 'pyramid'
-                      ? 'side ' + S.a + ', slant ' + S.l
+                      ? 'side ' + S.a + ', face height ' + S.l
                       : TRIS[S.tri].name + ', length ' + S.L,
                   'all in cm',
                 ],
@@ -1432,7 +1437,8 @@
           }
           var tips = {
             prism: 'Drag the brass point to change the length.',
-            pyramid: 'Drag a point: brass changes the slant height, blue the side of the base.',
+            pyramid:
+              'Drag a point: brass changes the height of each face, blue the side of the base.',
             cylinder: 'Drag a point: brass changes the radius, blue the height.',
           };
           $('instruction').textContent = net
