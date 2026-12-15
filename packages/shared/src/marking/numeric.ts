@@ -8,6 +8,7 @@ import {
   roundToSigFigs,
 } from './numbers.ts';
 import type { ParsedNumber } from './numbers.ts';
+import { toAsciiDigits } from '../digits.ts';
 import { hasThreeFigures, readNumberText } from './labels.ts';
 import { MAX_ANSWER_LENGTH, type NumericKey } from './schemas.ts';
 import { cleanMathText, dropFinalFullStop, splitLeadingUnit, splitTrailingUnit } from './text.ts';
@@ -16,7 +17,8 @@ import { TOO_LONG, type Verdict } from './verdict.ts';
 export function markNumeric(key: NumericKey, text: string): Verdict {
   if (text.trim() === '') return { correct: false, feedback: 'no_answer', normalised: null };
   if (text.trim().length > MAX_ANSWER_LENGTH) return TOO_LONG;
-  const trimmed = dropFinalFullStop(text.trim(), false);
+  // Arabic-Indic and Persian digits become 0-9 before the readers of a key's `kind` see them.
+  const trimmed = toAsciiDigits(dropFinalFullStop(text.trim(), false));
 
   const units = key.units ?? [];
   const number = readNumberText(key, trimmed);

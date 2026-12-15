@@ -103,6 +103,28 @@ right answer became wrong. Every wrong answer that became right (22,786) is righ
 once its digits, commas, dashes and quotes are cleaned, its final full stop dropped by the rule
 above or the name of its ± pair repeated; none in a numeric answer after a whole number.
 
+## Addendum (review of 15 December, night): the words of a kind in Arabic digits
+
+The readers of a key's `kind` (`labels.ts`: position, multiplier, and the three-figure check of a
+bearing) ran on the typed text before `cleanMathText`, and their `\d` matches 0-9 only, so `٢٢٥`
+for a bearing of 225, `٣x` for a multiplier of 3 and `٨th` for a position of 8 were marked wrong.
+`markNumeric` now turns Arabic-Indic and Persian digits into 0-9 with `toAsciiDigits` (the one
+digits helper, `packages/shared/src/digits.ts`) before any reader sees the text, so a new kind is
+covered too. Only digits are turned there: the Arabic decimal separator `٫` is still read by
+`cleanMathText` alone, so a bearing typed `٠٠٧٫٥` stays `wrong_form` (no bearing key under
+content/ has decimals). Every other `\d` in the marking folder runs on text from `cleanMathText`.
+
+A bearing may end in the full stop of a sentence (`225.`, `045.`), as every numeric answer may:
+the point kept after a whole number now counts as a three-figure form. `45.` is still `wrong_form`.
+
+Over every pair built from content/ (each `right` and `wrong` line, each key's own answer, every
+numeric key in Arabic-Indic digits, and for each key with a kind about 15 typed forms in ASCII,
+Arabic-Indic and Persian digits): 14,233 pairs, engine and content before and after. No right answer
+became wrong. The 646 that became right: forms in Arabic-Indic or Persian digits of the 29 keys
+that already had a kind (543), a bearing with a final stop (3), and forms of the four lesson keys
+changed with this fix (100): two "how many times" questions given `kind: multiplier` and two
+equation keys given their bare fraction forms.
+
 ## What the engine cannot know
 
 A name is never checked against the question: `x = 4` is read as `4` whatever the stem asked for.

@@ -70,10 +70,11 @@ function readMultiplier(text: string): string {
 
 /**
  * True when a number is written as a three-figure bearing: three digits before any decimal point
- * (`045`, `270`, `007.5`). `45` and `0045` are not (W134, docs/adr/0081).
+ * (`045`, `270`, `007.5`, and `225.` with the full stop that ends a sentence). `45`, `45.` and
+ * `0045` are not (W134, docs/adr/0081).
  */
 export function hasThreeFigures(number: string): boolean {
-  return /^\d{3}(?:\.\d+)?$/.test(number.replace(/\s+/g, ''));
+  return /^\d{3}(?:\.\d*)?$/.test(number.replace(/\s+/g, ''));
 }
 
 /** The text of a numeric answer with its name, and the words its key's `kind` allows, removed. */
