@@ -45,11 +45,9 @@ export function isPlusMinusKey(accepted: readonly string[], normalise: Normalise
   return accepted.some((form) => normalise(form).includes('±'));
 }
 
-/** True when an accepted form is a list and no form has brackets (coordinates have them). */
+/** True when an accepted form is a list (`,` or `،`) and no form has brackets (coordinates have them). */
 export function isPlainListKey(accepted: readonly string[]): boolean {
-  return (
-    accepted.some((form) => form.includes(',')) && !accepted.some((form) => /[([{]/.test(form))
-  );
+  return accepted.some((form) => /[,،]/.test(form)) && !accepted.some((form) => /[([{]/.test(form));
 }
 
 /**

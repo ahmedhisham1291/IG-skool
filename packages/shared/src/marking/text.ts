@@ -26,12 +26,13 @@ const SUPERSCRIPTS: Record<string, string> = {
  * multiplication signs into `*`, division signs into `/`, `**` into `^`, superscripts
  * into `^(...)` and vulgar fractions into `(a/b)`, or ` a/b` after a whole number (mixed.ts). Arabic-Indic digits become 0-9, the Arabic
  * decimal separator `٫` a point, the Arabic thousands separator `٬` and the Arabic comma `،` a
- * comma; the curly quotes `’` and `‘` (iOS types them for `'`) and the prime `′` become `'`.
+ * comma; the curly quotes `’` and `‘` (iOS types them for `'`) and the prime `′` become `'`, and
+ * the double prime `″` becomes `''`.
  */
 export function cleanMathText(input: string): string {
   let s = toAsciiDigits(input.normalize('NFC'));
   s = s.replace(/\u066b/g, '.').replace(/[\u066c\u060c]/g, ',');
-  s = s.replace(/[’‘′]/g, "'");
+  s = s.replace(/[’‘′]/g, "'").replace(/″/g, "''");
   s = s.replace(/\$/g, '');
   s = s.replace(/\\[,;:! ]/g, ' ');
   s = s.replace(/\\(?:left|right)(?![a-zA-Z])/g, '');
@@ -55,16 +56,32 @@ export function cleanMathText(input: string): string {
 
 /**
  * Drops one full stop that ends the answer as a sentence: `37.7.`, `12 cm.`, `(1, 5).`. The
- * text before it must not end in a point (`11, 13, 15...` keeps its dots). After a
- * whole number the point is kept unless `afterWholeNumber` is set, since in a numeric answer `50.`
- * is 50 to 2 significant figures; exact answers set it, as they ignore precision (`7.` is `7`).
+ * text before it must not end in a point (`11, 13, 15...` keeps its dots). After a whole number
+ * (`50.`, `٥٠.`, `5,000.`, `L.E 50.`, `10³.`) the point is kept unless `afterWholeNumber` is set,
+ * since in a numeric answer `50.` is 50 to 2 significant figures; exact answers set it, as they
+ * ignore precision (`7.` is `7`).
  */
 export function dropFinalFullStop(text: string, afterWholeNumber: boolean): string {
   if (!text.endsWith('.')) return text;
   const before = text.slice(0, -1).trimEnd();
   if (before === '' || before.endsWith('.')) return text;
-  if (afterWholeNumber || !/\d$/.test(before) || /[.٫]/.test(before)) return before;
-  return text;
+  return afterWholeNumber || !endsInWholeNumber(before) ? before : text;
+}
+
+const SUPERSCRIPT_DIGITS = new Set('⁰¹²³⁴⁵⁶⁷⁸⁹');
+
+/**
+ * True when the last number of the text is whole: it ends in a run of digits of any script with
+ * no point inside that run. A power in superscripts after it (`10³`) belongs to the number; after
+ * a letter (`cm²`) it is a unit. A scan from the end, linear.
+ */
+function endsInWholeNumber(text: string): boolean {
+  let end = text.length;
+  while (end > 0 && SUPERSCRIPT_DIGITS.has(text[end - 1] as string)) end--;
+  let start = end;
+  while (start > 0 && /[\p{Nd}.٫]/u.test(text[start - 1] as string)) start--;
+  const run = text.slice(start, end);
+  return /\p{Nd}$/u.test(run) && !/[.٫]/.test(run);
 }
 
 /**

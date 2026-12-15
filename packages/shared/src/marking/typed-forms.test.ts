@@ -46,6 +46,16 @@ describe('M-1: answers that are not read as maths are cleaned like the rest', ()
   ])('%j refuses %s', (accepted, text) => expect(exactRight({ accepted }, text)).toBe(false));
 });
 
+describe('M-1: a key written with the Arabic comma', () => {
+  it('is a plain list that reads and', () => {
+    expect(exactRight({ accepted: ['2، 3، 5، 7'] }, '2, 3, 5 and 7')).toBe(true);
+    expect(exactRight({ accepted: ['2، 3، 5، 7'] }, '2, 3, 5 or 7')).toBe(false);
+  });
+  it('reads 1،234 in a numeric answer as 1,234 is read', () => {
+    expect(mark(numeric, { value: 1234 }, { text: '1،234' }).isCorrect).toBe(true);
+  });
+});
+
 describe('M-2: a name on one item of a ± pair names both', () => {
   const key = { accepted: ['x = ±13', '13 or -13'] };
 
@@ -93,6 +103,43 @@ describe('M-3: a full stop at the end', () => {
     expect(numericResult({ value: 5, decimal_places: 1 }, '5.0.').correct).toBe(true);
   });
 
+  // A point after the last whole number of the text is a decimal point in any digits, after a
+  // unit or a label, after a thousands separator and after a power: the verdict of main stays.
+  it.each([
+    [{ value: 50, sig_figs: 1 }, '٥٠.', 'precision'],
+    [{ value: 50, sig_figs: 1 }, '۵۰.', 'precision'],
+    [{ value: 50, sig_figs: 1 }, 'x = ٥٠.', 'precision'],
+    [{ value: 50, sig_figs: 1 }, '٥٠ .', 'invalid'],
+    [{ value: 5000, sig_figs: 1 }, '٥٬٠٠٠.', 'precision'],
+    [{ value: 500, sig_figs: 1 }, '٥٠٠.', 'precision'],
+    [{ value: 500, sig_figs: 2 }, '٥٠٠.', 'precision'],
+    [{ value: -50, sig_figs: 1 }, '−٥٠.', 'precision'],
+    [{ value: 50, units: ['L.E'], sig_figs: 1 }, 'L.E 50.', 'precision'],
+    [{ value: 50, units: ['cm'], sig_figs: 1 }, 'cm 50.', 'precision'],
+    [{ value: 50, sig_figs: 1 }, 'L = 50.', 'precision'],
+    [{ value: 5000, sig_figs: 1 }, '5,000.', 'precision'],
+    [{ value: 5000, sig_figs: 1 }, '5 000.', 'precision'],
+    [{ value: 5000, sig_figs: 1 }, '5٬000.', 'precision'],
+    [{ value: 5000, sig_figs: 1 }, '5×10³.', 'invalid'],
+    [{ value: 5000, sig_figs: 1 }, '5×10^3.', 'invalid'],
+    [{ value: 5000, sig_figs: 1 }, '5e3.', 'wrong_unit'],
+    [{ value: -50, sig_figs: 1 }, '-50.', 'precision'],
+    [{ value: 37.7, decimal_places: 1 }, '37,7.', 'invalid'],
+    [{ value: 1.5, allow_fraction: true }, '1 1/2.', 'invalid'],
+    [{ value: 0.75, allow_fraction: true }, '3/4.', 'invalid'],
+  ])('numeric %j keeps the point in %s (%s)', (key, text, feedback) =>
+    expect(numericResult(key, text)).toEqual({ correct: false, feedback }),
+  );
+
+  it.each([
+    [{ value: 37.7, decimal_places: 1 }, '٣٧٫٧.'],
+    [{ value: 0.45 }, '٠٫٤٥.'],
+    [{ value: 50, units: ['L.E.'], sig_figs: 1 }, '50 L.E.'],
+    [{ value: 50, sig_figs: 2 }, '٥٠.'],
+  ])('numeric %j accepts %s', (key, text) =>
+    expect(numericResult(key, text)).toEqual({ correct: true, feedback: 'correct' }),
+  );
+
   it.each([
     [{ value: 12, units: ['cm'] }, '12 cm..'],
     [{ value: 12, units: ['cm'] }, '12 cm.5'],
@@ -126,6 +173,11 @@ describe('M-4: apostrophes and primes are one sign', () => {
   it.each(['A’(6,2)', 'A‘(6,2)', "A'(6,2)", 'A′(6,2)', 'a’ (6, 2)'])('accepts %s', (text) =>
     expect(exactRight(key, text)).toBe(true),
   );
+  it('a double prime is two apostrophes', () => {
+    expect(exactRight({ accepted: ["A''(6,2)"] }, 'A″(6,2)')).toBe(true);
+    expect(exactRight({ accepted: ["A''(6,2)"] }, 'A’’(6,2)')).toBe(true);
+    expect(exactRight({ accepted: ["A'(6,2)"] }, 'A″(6,2)')).toBe(false);
+  });
   it('a key with one spelling takes the others', () => {
     expect(exactRight({ accepted: ["A'(6,2)"] }, 'A′(6,2)')).toBe(true);
     expect(exactRight({ accepted: ['A′(6,2)'] }, 'A’(6,2)')).toBe(true);
