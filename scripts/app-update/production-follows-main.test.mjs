@@ -46,7 +46,8 @@ test('a merge that changes server code starts the production deploy, as it start
 
 test('before the owner sets the switch, a merge run deploys nothing and needs no approval', () => {
   const gate = job(deploy, 'gate');
-  assert.doesNotMatch(gate, /^ +environment:|secrets\./m);
+  assert.doesNotMatch(gate, /^ +environment:/m);
+  assert.doesNotMatch(gate, /secrets\./);
   assert.match(gate, /AUTO_PANEL_URL: \$\{\{ vars\.PRODUCTION_PANEL_URL \}\}/);
   assert.match(gate, /\[ "\$EVENT" = workflow_dispatch \] \|\| \[ -n "\$AUTO_PANEL_URL" \]/);
   assert.match(gate, /::notice title=Production environment::/);
@@ -81,7 +82,8 @@ test('the production panel goes live only when its server holds the commit', () 
   const server = job(panel, 'server');
   // The check name the owner picks in Vercel (docs/PRODUCTION_ENVIRONMENT.md).
   assert.match(server, /name: Production server holds this commit\n/);
-  assert.doesNotMatch(panel, /^ +environment:|secrets\.|: write/m);
+  assert.doesNotMatch(panel, /^ +environment:/m);
+  assert.doesNotMatch(panel, /secrets\.|: write/);
   assert.match(server, /WAIT_S: '2700'/);
   assert.match(server, /node scripts\/app-update\/server-check\.mjs production/);
   assert.match(server, /if \[ -n "\$AUTO_PANEL_URL" \]/);
