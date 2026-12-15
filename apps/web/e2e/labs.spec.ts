@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(26);
+  expect(LAB_SLUGS).toHaveLength(27);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -1248,6 +1248,59 @@ test('enlargement lab: rays, lengths, centre, smaller, area and practice', async
     await expect(page.locator('#feedback')).toHaveText(reply);
   }
   await expect(page.locator('#doneCount')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('interpreting graphs lab: journey, two journeys, conversion, filling and practice', async ({
+  page,
+}) => {
+  const lab = await openLab(page, 'y8-11-4-interpreting-graphs');
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).click();
+  await expect(page.locator('#metrics')).toContainText('18 km/h');
+  await expect(page.locator('#metrics')).toContainText('14.4 km/h');
+  await click('Move down');
+  await expect(page.locator('#pos')).toHaveText('P1 (20, 5.5)');
+  await expect(page.locator('#metrics')).toContainText('16.5 km/h');
+  await click('Move point 2');
+  await expect(page.locator('#pos')).toHaveText('P2 (35, 6)');
+  await touchDrag(page, '#plot', 0.5, 0.6);
+  await expect(page.locator('#metrics')).toContainText('Part 3');
+
+  await page.getByRole('tab', { name: /Two journeys/ }).click();
+  await expect(page.locator('#metrics')).toContainText('passes at 15 min, 1.25 km');
+  await page.locator('#right').click();
+  await expect(page.locator('#metrics')).toContainText('passes at ≈ 17.14 min');
+
+  await page.getByRole('tab', { name: /Conversion/ }).click();
+  await expect(page.locator('#eq')).toHaveText('25 °C is 77 °F');
+  await page.locator('#right').click();
+  await expect(page.locator('#eq')).toHaveText('30 °C is 86 °F');
+  await click('Start from degrees Fahrenheit');
+  await expect(page.locator('#eq')).toHaveText('140 °F is 60 °C');
+
+  await page.getByRole('tab', { name: /Filling/ }).click();
+  await expect(page.locator('#eq')).toHaveText('Wide, then narrow: 4 s, depth 1');
+  await click('Cone');
+  await expect(page.locator('#eq')).toHaveText('Cone: 4 s, depth 2.95');
+  expect(await smallTargets(page)).toEqual([]);
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'Not yet. Point 1 is at (10, 1). Read that part of the story again.',
+  );
+  for (const name of ['Move right', 'Move right', 'Move up', 'Move up']) await click(name);
+  await click('Move point 2');
+  for (const name of ['Move up', 'Move up']) await click(name);
+  await click('Move point 3');
+  await click('Move left');
+  for (let i = 0; i < 4; i += 1) await click('Move up');
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'Yes: the corners (20, 2), (30, 2), (45, 3) tell the story.',
+  );
+  await expect(page.locator('#count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });

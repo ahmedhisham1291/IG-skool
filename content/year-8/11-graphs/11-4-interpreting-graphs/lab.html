@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Interpreting graphs lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      svg:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 17px;
+        line-height: 24px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 40px;
+        text-align: center;
+        margin: 0 0 4px;
+        min-height: 44px;
+      }
+      .eqline i,
+      .metric i,
+      .opt i,
+      .feedback i,
+      .ref i,
+      .prompt i {
+        font-family: var(--read);
+      }
+      #plot {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 8px;
+        margin: 16px 0 0;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        background: var(--surface);
+        min-width: 0;
+      }
+      .metric .k {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 34px;
+      }
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric.left .v {
+        color: var(--sky-deep);
+      }
+      .metric.right .v {
+        color: var(--brass-deep);
+      }
+      .metric.ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        min-height: 22px;
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .prompt {
+        margin: 12px 0;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      #plot {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .pad {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .pad output {
+        font-family: var(--font);
+        font-size: 20px;
+        min-width: 96px;
+        text-align: center;
+      }
+      .pad .btn {
+        min-width: 48px;
+        text-align: center;
+      }
+      .pad.mc output {
+        order: -1;
+        flex-basis: 100%;
+      }
+      .metric.wide {
+        grid-column: 1 / -1;
+      }
+      .chips.centre {
+        justify-content: center;
+        margin: 8px 0 0;
+      }
+      .fr {
+        display: inline-flex;
+        flex-direction: column;
+        vertical-align: middle;
+        text-align: center;
+        font-size: 0.72em;
+        line-height: 1.15;
+        margin: 0 1px;
+      }
+      .fr > span + span {
+        border-top: 1px solid currentColor;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Interpreting graphs<small>Year 8, lesson 11.4</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Graphs that tell a story</h1>
+      <p class="intro">
+        A real-life graph tells a story: where someone is, how fast they go, how a container fills.
+        Drag the points on the graph, or use the buttons under it, and watch the story and the
+        numbers change.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-trip" data-tab="trip" aria-selected="true">
+          <span class="n">Step 1</span>Journey
+        </button>
+        <button class="tab" role="tab" id="tab-two" data-tab="two" aria-selected="false">
+          <span class="n">Step 2</span>Two journeys
+        </button>
+        <button class="tab" role="tab" id="tab-conv" data-tab="conv" aria-selected="false">
+          <span class="n">Step 3</span>Conversion
+        </button>
+        <button class="tab" role="tab" id="tab-fill" data-tab="fill" aria-selected="false">
+          <span class="n">Step 4</span>Filling
+        </button>
+        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            id="plot"
+            viewBox="0 0 432 400"
+            role="application"
+            tabindex="0"
+            aria-label="Graph: drag a point to move it, or use the arrow keys"
+          ></svg>
+          <div class="chips centre" id="which" role="group" aria-label="Choose what to move"></div>
+          <div class="pad" id="pad" role="group" aria-label="Move">
+            <button type="button" class="btn" id="left" aria-label="Move left">←</button>
+            <button type="button" class="btn" id="down" aria-label="Move down">↓</button>
+            <output id="pos" aria-live="polite"></output>
+            <button type="button" class="btn" id="up" aria-label="Move up">↑</button>
+            <button type="button" class="btn" id="right" aria-label="Move right">→</button>
+          </div>
+          <p class="hintline" id="hintline"></p>
+          <div class="metrics" id="metrics" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="trip">
+            <h2>Reading a journey</h2>
+            <p>
+              Time goes across and the distance from home goes up. Going up is moving away, flat is
+              stopped, going down is coming back. Move the corners of the journey and watch the
+              speed of each part: the steeper the part, the faster.
+            </p>
+          </div>
+          <div data-panel="two" hidden>
+            <h2>Two journeys</h2>
+            <p>
+              Hana (gold) walks 5 km in 60 minutes. Move when the blue traveller sets off and when
+              they arrive. Where the lines cross, both are in the same place at the same time.
+            </p>
+          </div>
+          <div data-panel="conv" hidden>
+            <h2>A conversion graph</h2>
+            <p>
+              The line changes °C into °F. Go up from °C to the line, then across; or start from °F,
+              go across, then down. The line starts at (0, 32), not (0, 0), so you cannot just
+              double. With a rounded factor, such as 1 kg ≈ 2.2 lb, every reading is approximate.
+            </p>
+          </div>
+          <div data-panel="fill" hidden>
+            <h2>Filling a container</h2>
+            <p>
+              The same steady tap fills three containers that hold the same amount. They are drawn
+              to scale. Pick one and move the time: narrow parts fill steeply, wide parts gently.
+            </p>
+          </div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count">0 of 6 done</span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+            <h3 id="ptitle"></h3>
+            <p class="prompt" id="pprompt"></p>
+            <p class="hintline">Move points 1, 2 and 3 to draw the story, then press Check.</p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hint">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+          </div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Distance-time graph</b
+            ><span class="f">up: moving away; flat: stopped; down: coming back</span>
+          </li>
+          <li>
+            <b>Speed</b
+            ><span class="f">distance ÷ time; km in minutes ÷ minutes × 60 gives km/h</span>
+          </li>
+          <li>
+            <b>Two journeys</b
+            ><span class="f">the steeper line is faster; where lines cross, they meet</span>
+          </li>
+          <li>
+            <b>Conversion graph</b
+            ><span class="f">°F = 1.8 × °C + 32; a rounded factor gives approximate readings</span>
+          </li>
+          <li>
+            <b>Filling</b
+            ><span class="f">narrow part: steep; wide part: gentle; cone: a curve</span>
+          </li>
+          <li>
+            <b>Rate of change</b
+            ><span class="f">the gradient, in up units per across unit: km/h, pounds per item</span>
+          </li>
+          <li>
+            <b>Linear or not</b
+            ><span class="f">straight line: steady rate; curve: the rate changes</span>
+          </li>
+          <li>
+            <b>Misleading graphs</b
+            ><span class="f">check where the axes start and what one square is worth</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var MINUS = '−';
+        var TOTAL = 6;
+        var VW = 432;
+        var VH = 400;
+        var C = {
+          ink: '#0f2542',
+          muted: '#51607a',
+          line: '#dce2ea',
+          brass: '#c9a35b',
+          brassDeep: '#8a6a24',
+          sky: '#1c6fb7',
+          success: '#0e7a5b',
+          danger: '#c23b3b',
+          tile: '#e8f1fa',
+        };
+        /* Each step has its own grid: x0..x1 across in steps of xs (numbers every xl), y0..y1 up
+           in steps of ys (numbers every yl), drawn in the box from (l, t), w by h pixels. */
+        var GRIDS = {
+          trip: {
+            x0: 0,
+            x1: 60,
+            xs: 5,
+            xl: 10,
+            y0: 0,
+            y1: 6,
+            ys: 0.5,
+            yl: 1,
+            l: 40,
+            t: 42,
+            w: 372,
+            h: 300,
+          },
+          two: {
+            x0: 0,
+            x1: 60,
+            xs: 5,
+            xl: 10,
+            y0: 0,
+            y1: 6,
+            ys: 0.5,
+            yl: 1,
+            l: 40,
+            t: 42,
+            w: 372,
+            h: 300,
+          },
+          conv: {
+            x0: 0,
+            x1: 100,
+            xs: 10,
+            xl: 20,
+            y0: 0,
+            y1: 220,
+            ys: 20,
+            yl: 40,
+            l: 44,
+            t: 42,
+            w: 368,
+            h: 300,
+          },
+          fill: {
+            x0: 0,
+            x1: 10,
+            xs: 1,
+            xl: 2,
+            y0: 0,
+            y1: 4,
+            ys: 0.5,
+            yl: 1,
+            l: 240,
+            t: 150,
+            w: 176,
+            h: 160,
+          },
+        };
+        GRIDS.practice = GRIDS.trip;
+        var NAMES = {
+          trip: ['time (minutes)', 'distance from home (km)'],
+          two: ['time (minutes)', 'distance from school (km)'],
+          conv: ['°C', '°F'],
+          fill: ['time (s)', 'depth'],
+        };
+        var G = GRIDS.trip;
+
+        function num(n) {
+          var r = Math.round(n * 100) / 100;
+          return (r < 0 ? MINUS : '') + String(Math.abs(r));
+        }
+        function pt(p) {
+          return '(' + num(p[0]) + ', ' + num(p[1]) + ')';
+        }
+        function px(x) {
+          return G.l + ((x - G.x0) / (G.x1 - G.x0)) * G.w;
+        }
+        function py(y) {
+          return G.t + ((G.y1 - y) / (G.y1 - G.y0)) * G.h;
+        }
+        function clamp(v, lo, hi) {
+          return Math.max(lo, Math.min(hi, v));
+        }
+        function snap(v, step) {
+          return Math.round(v / step) * step;
+        }
+        /* The speed of a part in km/h, from its distance in km and its time in minutes. */
+        function kmh(d, mins) {
+          return (Math.abs(d) / mins) * 60;
+        }
+
+        /* ---- Practice: each journey starts at (0, 0) and has three more corners ---- */
+        var CH = [
+          {
+            title: 'Walk, stop, walk on',
+            prompt:
+              'Walk 2 km away from home in 20 minutes, stop for 10 minutes, then walk 1 km further in 15 minutes.',
+            target: [
+              [20, 2],
+              [30, 2],
+              [45, 3],
+            ],
+            hint: 'Point 1 is (20, 2). The stop keeps the distance: (30, 2). Then 15 minutes more and 1 km more: (45, 3).',
+          },
+          {
+            title: 'Out and home',
+            prompt:
+              'Cycle away from home at 12 km/h for 15 minutes, stop for 15 minutes, then ride home, arriving at 50 minutes.',
+            target: [
+              [15, 3],
+              [30, 3],
+              [50, 0],
+            ],
+            hint: '15 minutes is a quarter of an hour, and 12 ÷ 4 = 3 km: point 1 is (15, 3).',
+          },
+          {
+            title: 'There and back',
+            prompt:
+              'Walk away at 8 km/h for 30 minutes, come straight back at 12 km/h, then stay at home until 60 minutes.',
+            target: [
+              [30, 4],
+              [50, 0],
+              [60, 0],
+            ],
+            hint: 'Half an hour at 8 km/h is 4 km. Coming back 4 km at 12 km/h takes a third of an hour, 20 minutes.',
+          },
+          {
+            title: 'Speeds in km/h',
+            prompt:
+              'Run 3 km at 9 km/h, rest for 5 minutes, then walk back 1.5 km towards home at 6 km/h.',
+            target: [
+              [20, 3],
+              [25, 3],
+              [40, 1.5],
+            ],
+            hint: '3 km at 9 km/h takes 3 ÷ 9 of an hour, 20 minutes. 1.5 km at 6 km/h takes a quarter of an hour.',
+          },
+          {
+            title: 'A bus',
+            prompt:
+              'A bus goes 6 km in 15 minutes, waits 5 minutes at a station, then goes back 3 km at 18 km/h.',
+            target: [
+              [15, 6],
+              [20, 6],
+              [30, 3],
+            ],
+            hint: '3 km at 18 km/h takes 3 ÷ 18 of an hour, which is 10 minutes.',
+          },
+          {
+            title: 'Slow, then fast',
+            prompt:
+              'Walk 1 km at 4 km/h, take a taxi 4 km further at 24 km/h, then stay there until 40 minutes.',
+            target: [
+              [15, 1],
+              [25, 5],
+              [40, 5],
+            ],
+            hint: '1 km at 4 km/h takes 15 minutes. 4 km at 24 km/h takes 4 ÷ 24 of an hour, 10 minutes.',
+          },
+        ];
+        var START = [
+          [10, 1],
+          [30, 1],
+          [50, 1],
+        ];
+
+        var S;
+        function fresh() {
+          return {
+            tab: 'trip',
+            trip: {
+              p: [
+                [20, 6],
+                [35, 6],
+                [60, 0],
+              ],
+              sel: 0,
+            },
+            two: { s: 10, e: 30, sel: 'e' },
+            conv: { from: 'c', c: 25, f: 140 },
+            fill: { kind: 'two', t: 4 },
+            pr: {
+              i: 0,
+              p: START.map(copy),
+              sel: 0,
+              done: [false, false, false, false, false, false],
+            },
+          };
+        }
+        function copy(p) {
+          return p.slice();
+        }
+        S = fresh();
+
+        /* ---- Drawing ---- */
+        var NS = 'http://www.w3.org/2000/svg';
+        function sv(parent, tag, attrs, text) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (text !== undefined) e.textContent = text;
+          parent.appendChild(e);
+          return e;
+        }
+        var LAB = {
+          'font-family': 'Inter',
+          stroke: '#ffffff',
+          'stroke-width': 3,
+          'paint-order': 'stroke',
+        };
+        function txt(svg, x, y, t, o) {
+          return sv(svg, 'text', Object.assign({ x: x, y: y, 'font-size': 13 }, LAB, o || {}), t);
+        }
+        function near(v, step) {
+          return Math.abs(v / step - Math.round(v / step)) < 1e-9;
+        }
+        function grid(svg, names) {
+          var i, v;
+          var nx = Math.round((G.x1 - G.x0) / G.xs);
+          var ny = Math.round((G.y1 - G.y0) / G.ys);
+          for (i = 0; i <= nx; i += 1) {
+            v = G.x0 + i * G.xs;
+            sv(svg, 'line', {
+              x1: px(v),
+              y1: py(G.y0),
+              x2: px(v),
+              y2: py(G.y1),
+              stroke: i === 0 ? C.ink : C.line,
+              'stroke-width': i === 0 ? 1.5 : 1,
+            });
+            if (near(v - G.x0, G.xl) && i > 0)
+              txt(svg, px(v), py(G.y0) + 16, num(v), { 'text-anchor': 'middle', fill: C.muted });
+          }
+          for (i = 0; i <= ny; i += 1) {
+            v = G.y0 + i * G.ys;
+            sv(svg, 'line', {
+              x1: px(G.x0),
+              y1: py(v),
+              x2: px(G.x1),
+              y2: py(v),
+              stroke: i === 0 ? C.ink : C.line,
+              'stroke-width': i === 0 ? 1.5 : 1,
+            });
+            if (near(v - G.y0, G.yl) && i > 0)
+              txt(svg, G.l - 6, py(v) + 4, num(v), { 'text-anchor': 'end', fill: C.muted });
+          }
+          txt(svg, (px(G.x0) + px(G.x1)) / 2, py(G.y0) + 34, names[0], {
+            'text-anchor': 'middle',
+            fill: C.ink,
+          });
+          txt(svg, G.l - 6, py(G.y0) + 16, '0', { 'text-anchor': 'end', fill: C.muted });
+          txt(svg, px(G.x0), G.t - 18, names[1], { fill: C.ink });
+        }
+        function polyline(svg, pts, colour, width, id) {
+          return sv(svg, 'path', {
+            d: pts
+              .map(function (p, i) {
+                return (i ? 'L ' : 'M ') + px(p[0]) + ' ' + py(p[1]);
+              })
+              .join(' '),
+            fill: 'none',
+            stroke: colour,
+            'stroke-width': width || 3,
+            'stroke-linejoin': 'round',
+            'stroke-linecap': 'round',
+            id: id || '',
+          });
+        }
+        function dashed(svg, a, b, colour) {
+          sv(svg, 'line', {
+            x1: px(a[0]),
+            y1: py(a[1]),
+            x2: px(b[0]),
+            y2: py(b[1]),
+            stroke: colour,
+            'stroke-width': 2,
+            'stroke-dasharray': '6 5',
+          });
+        }
+        function dot(svg, p, colour, r) {
+          return sv(svg, 'circle', {
+            cx: px(p[0]),
+            cy: py(p[1]),
+            r: r || 5,
+            fill: colour,
+            'data-x': p[0],
+            'data-y': p[1],
+            class: 'dot',
+          });
+        }
+        function handle(svg, p, name, chosen) {
+          sv(svg, 'circle', {
+            cx: px(p[0]),
+            cy: py(p[1]),
+            r: 14,
+            fill: C.brass,
+            'fill-opacity': 0.25,
+            stroke: C.brassDeep,
+            'stroke-width': chosen ? 3.5 : 1.5,
+          });
+          dot(svg, p, C.ink, 5);
+          if (name) {
+            var west = p[0] >= G.x1 - (G.x1 - G.x0) / 8;
+            txt(
+              svg,
+              px(p[0]) + (west ? -16 : 16),
+              py(p[1]) + (py(p[1]) < G.t + 30 ? 26 : -12),
+              name,
+              {
+                'font-family': 'Jost',
+                'font-size': 16,
+                fill: C.ink,
+                'text-anchor': west ? 'end' : 'start',
+              },
+            );
+          }
+        }
+        function metric(cls, k, v, f) {
+          return (
+            '<div class="metric ' +
+            cls +
+            '"><div class="k">' +
+            k +
+            '</div><div class="v">' +
+            v +
+            '</div><div class="f">' +
+            f +
+            '</div></div>'
+          );
+        }
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          f.textContent = text;
+        }
+
+        /* ---- A journey: what each part shows, and its speed ---- */
+        function parts(p) {
+          var all = [[0, 0]].concat(p);
+          var out = [];
+          for (var i = 1; i < all.length; i += 1) {
+            var a = all[i - 1];
+            var b = all[i];
+            var mins = b[0] - a[0];
+            var d = b[1] - a[1];
+            var kind = d > 0 ? 'moving away' : d < 0 ? 'coming back' : 'stopped';
+            out.push({ a: a, b: b, mins: mins, d: d, kind: kind });
+          }
+          return out;
+        }
+        function partCard(q, n) {
+          if (q.mins === 0)
+            return metric('', 'Part ' + n, '—', 'no time passes: move a point across');
+          if (q.d === 0)
+            return metric('', 'Part ' + n + ': stopped', '0 km/h', num(q.mins) + ' min, flat');
+          return metric(
+            q.d > 0 ? 'left' : 'right',
+            'Part ' + n + ': ' + q.kind,
+            num(kmh(q.d, q.mins)) + ' km/h',
+            num(Math.abs(q.d)) + ' km ÷ ' + num(q.mins) + ' min × 60',
+          );
+        }
+        function drawJourney(svg, J, colour) {
+          var all = [[0, 0]].concat(J.p);
+          polyline(svg, all, colour, 3, 'trip');
+          dot(svg, [0, 0], C.ink, 5);
+          J.p.forEach(function (p, i) {
+            handle(svg, p, String(i + 1), J.sel === i);
+          });
+          return parts(J.p);
+        }
+        function drawTrip(svg) {
+          var ps = drawJourney(svg, S.trip, C.sky);
+          $('eq').textContent = 'Corners ' + S.trip.p.map(pt).join(', ');
+          $('metrics').innerHTML = ps
+            .map(function (q, i) {
+              return partCard(q, i + 1);
+            })
+            .join('');
+          var moving = ps.filter(function (q) {
+            return q.d !== 0 && q.mins > 0;
+          });
+          if (!moving.length) {
+            $('hintline').textContent = 'Nothing moves: every part is flat.';
+            return;
+          }
+          var best = moving.reduce(function (m, q) {
+            return kmh(q.d, q.mins) > kmh(m.d, m.mins) ? q : m;
+          });
+          $('hintline').textContent =
+            'Fastest part: ' +
+            best.kind +
+            ' at ' +
+            num(kmh(best.d, best.mins)) +
+            ' km/h, the steepest line.';
+        }
+
+        /* ---- Two journeys: Hana d = t / 12; the blue traveller goes 5 km from s to e minutes ---- */
+        function drawTwo(svg) {
+          var T = S.two;
+          polyline(
+            svg,
+            [
+              [0, 0],
+              [60, 5],
+            ],
+            C.brassDeep,
+            3,
+            'hana',
+          );
+          polyline(
+            svg,
+            [
+              [T.s, 0],
+              [T.e, 5],
+              [60, 5],
+            ],
+            C.sky,
+            3,
+            'blue',
+          );
+          handle(svg, [T.s, 0], 'set off', T.sel === 's');
+          handle(svg, [T.e, 5], 'arrive', T.sel === 'e');
+          var run = T.e - T.s;
+          var speed = kmh(5, run);
+          var meet = null;
+          if (run < 60 && T.s > 0) {
+            var t = (60 * T.s) / (60 - run);
+            if (t >= T.s && t <= T.e) meet = [t, t / 12];
+          } else if (T.s === 0) meet = [0, 0];
+          if (meet) dot(svg, meet, C.ink, 6);
+          $('eq').textContent =
+            'Blue sets off at ' + num(T.s) + ' min, arrives at ' + num(T.e) + ' min';
+          var exact = meet && Math.abs(meet[0] * 100 - Math.round(meet[0] * 100)) < 1e-6;
+          $('metrics').innerHTML =
+            metric('right', 'Hana', '5 km/h', '5 km ÷ 60 min × 60') +
+            metric('left', 'Blue', num(speed) + ' km/h', '5 km ÷ ' + num(run) + ' min × 60') +
+            metric(
+              meet ? 'ok wide' : 'wide',
+              'Where the lines cross',
+              meet
+                ? 'passes at ' +
+                    (exact ? '' : '≈ ') +
+                    num(meet[0]) +
+                    ' min, ' +
+                    num(meet[1]) +
+                    ' km'
+                : 'they do not meet',
+              meet ? 'same place, same time' : 'blue is not faster, or never catches up',
+            );
+          $('hintline').textContent =
+            speed > 5
+              ? 'Blue is faster: its line is steeper.'
+              : speed === 5
+                ? 'Same speed: the lines are parallel.'
+                : 'Hana is faster: her line is steeper.';
+        }
+
+        /* ---- Conversion: F = 1.8 C + 32 ---- */
+        function F(c) {
+          return 1.8 * c + 32;
+        }
+        function drawConv(svg) {
+          var K = S.conv;
+          polyline(
+            svg,
+            [
+              [0, F(0)],
+              [100, F(100)],
+            ],
+            C.sky,
+            3,
+            'convline',
+          );
+          var c = K.from === 'c' ? K.c : (K.f - 32) / 1.8;
+          var f = K.from === 'c' ? F(K.c) : K.f;
+          var on = [c, f];
+          if (K.from === 'c') {
+            dashed(svg, [c, 0], on, C.brassDeep);
+            dashed(svg, on, [0, f], C.brassDeep);
+            handle(svg, [c, 0], '', true);
+          } else {
+            dashed(svg, [0, f], on, C.success);
+            dashed(svg, on, [c, 0], C.success);
+            handle(svg, [0, f], '', true);
+          }
+          dot(svg, on, C.ink, 5);
+          dot(svg, [0, 32], C.brassDeep, 5);
+          var exact = Math.abs(c * 10 - Math.round(c * 10)) < 1e-6;
+          var cText = (exact ? '' : '≈ ') + num(Math.round(c * 10) / 10) + ' °C';
+          $('eq').textContent =
+            K.from === 'c' ? num(c) + ' °C is ' + num(f) + ' °F' : num(f) + ' °F is ' + cText;
+          $('metrics').innerHTML =
+            metric('left', 'Celsius', cText, K.from === 'c' ? 'go up to the line' : 'then down') +
+            metric(
+              'right',
+              'Fahrenheit',
+              num(f) + ' °F',
+              K.from === 'c' ? 'then across' : 'go across',
+            ) +
+            metric(
+              'wide',
+              'The rule of the line',
+              '°F = 1.8 × °C + 32',
+              '1.8 × ' +
+                num(Math.round(c * 10) / 10) +
+                ' + 32' +
+                (exact ? ' = ' + num(f) : ' ≈ ' + num(f)),
+            );
+          var dbl = K.from === 'c' && c > 0 ? 2 * c : null;
+          $('hintline').textContent = dbl
+            ? 'Doubling ' +
+              num(c) +
+              ' °C gives ' +
+              num(F(dbl)) +
+              ' °F, not ' +
+              num(2 * f) +
+              ': the line starts at (0, 32).'
+            : 'The line starts at (0, 32): 0 °C is 32 °F.';
+        }
+
+        /* ---- Filling: each container holds 10π cubic units and the tap gives π a second ---- */
+        var RC = Math.sqrt(2.5);
+        var K2 = Math.sqrt(30 / 64);
+        var TANKS = {
+          cyl: {
+            name: 'Cylinder',
+            depth: function (t) {
+              return (Math.PI * t) / (Math.PI * RC * RC);
+            },
+            rate: function () {
+              return 0.4;
+            },
+            wall: [
+              [-RC, 4],
+              [-RC, 0],
+              [RC, 0],
+              [RC, 4],
+            ],
+            water: function (h) {
+              return [
+                [-RC, 0],
+                [-RC, h],
+                [RC, h],
+                [RC, 0],
+              ];
+            },
+          },
+          two: {
+            name: 'Wide, then narrow',
+            depth: function (t) {
+              return t <= 8 ? t / 4 : 2 + (t - 8);
+            },
+            rate: function (t) {
+              return t < 8 ? 0.25 : 1;
+            },
+            wall: [
+              [-1, 4],
+              [-1, 2],
+              [-2, 2],
+              [-2, 0],
+              [2, 0],
+              [2, 2],
+              [1, 2],
+              [1, 4],
+            ],
+            water: function (h) {
+              if (h <= 2)
+                return [
+                  [-2, 0],
+                  [-2, h],
+                  [2, h],
+                  [2, 0],
+                ];
+              return [
+                [-2, 0],
+                [-2, 2],
+                [-1, 2],
+                [-1, h],
+                [1, h],
+                [1, 2],
+                [2, 2],
+                [2, 0],
+              ];
+            },
+          },
+          cone: {
+            name: 'Cone',
+            depth: function (t) {
+              return Math.cbrt((3 * t) / (K2 * K2));
+            },
+            rate: function (t) {
+              return t > 0 ? Math.cbrt((3 * t) / (K2 * K2)) / (3 * t) : null;
+            },
+            wall: [
+              [-4 * K2, 4],
+              [0, 0],
+              [4 * K2, 4],
+            ],
+            water: function (h) {
+              return [
+                [0, 0],
+                [-K2 * h, h],
+                [K2 * h, h],
+              ];
+            },
+          },
+        };
+        /* The container is drawn to scale, 40 px to one unit across and up, the same 40 px as one
+           unit of depth on the graph, with its base on the graph's 0 line: the water level and
+           the point on the graph are at the same height. */
+        function tankPath(pts, cx) {
+          return pts
+            .map(function (p, i) {
+              return (i ? 'L ' : 'M ') + (cx + p[0] * 40) + ' ' + py(p[1]);
+            })
+            .join(' ');
+        }
+        function drawFill(svg) {
+          var F2 = S.fill;
+          var tank = TANKS[F2.kind];
+          var t = F2.t;
+          var h = tank.depth(t);
+          var cx = 112;
+          sv(svg, 'path', { d: tankPath(tank.water(h), cx) + ' Z', fill: C.tile, stroke: 'none' });
+          sv(svg, 'line', {
+            x1: cx,
+            y1: py(h),
+            x2: px(t),
+            y2: py(h),
+            stroke: C.sky,
+            'stroke-width': 1,
+            'stroke-dasharray': '3 4',
+          });
+          sv(svg, 'path', {
+            d: tankPath(tank.wall, cx),
+            fill: 'none',
+            stroke: C.ink,
+            'stroke-width': 2.5,
+            'stroke-linejoin': 'round',
+          });
+          var curve = [];
+          for (var i = 0; i <= 100; i += 1) curve.push([i / 10, tank.depth(i / 10)]);
+          polyline(svg, curve, C.sky, 3, 'fillcurve');
+          dashed(svg, [t, 0], [t, h], C.brassDeep);
+          handle(svg, [t, h], '', true);
+          txt(svg, cx, py(0) + 34, tank.name, { 'text-anchor': 'middle', fill: C.ink });
+          var r = tank.rate(t);
+          $('eq').textContent = tank.name + ': ' + num(t) + ' s, depth ' + num(h);
+          $('metrics').innerHTML =
+            metric('left', 'Time', num(t) + ' s', 'water in: π × ' + num(t)) +
+            metric('right', 'Depth', num(h), 'of 4 units') +
+            metric(
+              'wide',
+              'Rising at',
+              r === null ? '—' : num(r) + ' units/s',
+              F2.kind === 'cone'
+                ? 'less and less: the cone gets wider'
+                : F2.kind === 'two'
+                  ? 'faster in the narrow part'
+                  : 'steady: same width all the way',
+            );
+          $('hintline').textContent =
+            F2.kind === 'cyl'
+              ? 'Same width all the way up: a straight line.'
+              : F2.kind === 'two'
+                ? 'Wide part gentle, narrow part steep: two straight parts.'
+                : 'Narrow at first, then wider and wider: a curve that gets less steep.';
+        }
+
+        function drawPractice(svg) {
+          var ps = drawJourney(svg, S.pr, C.sky);
+          $('eq').textContent = 'Challenge ' + (S.pr.i + 1);
+          $('metrics').innerHTML = ps
+            .map(function (q, i) {
+              return partCard(q, i + 1);
+            })
+            .join('');
+          $('hintline').textContent = '';
+        }
+
+        /* ---- What moves ---- */
+        function chips() {
+          if (S.tab === 'trip' || S.tab === 'practice')
+            return [
+              ['p0', 'Point 1', 'Move point 1'],
+              ['p1', 'Point 2', 'Move point 2'],
+              ['p2', 'Point 3', 'Move point 3'],
+            ];
+          if (S.tab === 'two')
+            return [
+              ['s', 'Set off', 'Move the time blue sets off'],
+              ['e', 'Arrive', 'Move the time blue arrives'],
+            ];
+          if (S.tab === 'conv')
+            return [
+              ['c', 'From °C', 'Start from degrees Celsius'],
+              ['f', 'From °F', 'Start from degrees Fahrenheit'],
+            ];
+          return [
+            ['cyl', 'Cylinder', 'Cylinder'],
+            ['two', 'Wide, then narrow', 'Wide, then narrow'],
+            ['cone', 'Cone', 'Cone'],
+          ];
+        }
+        function chosen(key) {
+          if (S.tab === 'trip') return 'p' + S.trip.sel === key;
+          if (S.tab === 'practice') return 'p' + S.pr.sel === key;
+          if (S.tab === 'two') return S.two.sel === key;
+          if (S.tab === 'conv') return S.conv.from === key;
+          return S.fill.kind === key;
+        }
+        function choose(key) {
+          if (S.tab === 'trip') S.trip.sel = Number(key.slice(1));
+          else if (S.tab === 'practice') S.pr.sel = Number(key.slice(1));
+          else if (S.tab === 'two') S.two.sel = key;
+          else if (S.tab === 'conv') S.conv.from = key;
+          else S.fill.kind = key;
+          draw();
+        }
+        function renderChips() {
+          var box = $('which');
+          box.textContent = '';
+          chips().forEach(function (c) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn' + (chosen(c[0]) ? ' chosen' : '');
+            b.textContent = c[1];
+            b.setAttribute('aria-label', c[2]);
+            b.setAttribute('aria-pressed', chosen(c[0]) ? 'true' : 'false');
+            b.addEventListener('click', function () {
+              choose(c[0]);
+            });
+            box.appendChild(b);
+          });
+        }
+        /* Moves the chosen corner of a journey; time never runs backwards between corners. */
+        function setCorner(J, i, x, y) {
+          var lo = i === 0 ? 0 : J.p[i - 1][0];
+          var hi = i === 2 ? 60 : J.p[i + 1][0];
+          J.p[i] = [clamp(snap(x, 5), lo, hi), clamp(snap(y, 0.5), 0, 6)];
+        }
+        function moveTo(x, y, pick) {
+          var J = S.tab === 'trip' ? S.trip : S.tab === 'practice' ? S.pr : null;
+          if (J) {
+            if (pick) {
+              var best = 0;
+              var bd = Infinity;
+              J.p.forEach(function (p, i) {
+                var d = Math.hypot(px(p[0]) - px(x), py(p[1]) - py(y));
+                if (d < bd) {
+                  bd = d;
+                  best = i;
+                }
+              });
+              J.sel = best;
+            }
+            setCorner(J, J.sel, x, y);
+          } else if (S.tab === 'two') {
+            var T = S.two;
+            if (pick) T.sel = Math.abs(py(y) - py(0)) < Math.abs(py(y) - py(5)) ? 's' : 'e';
+            if (T.sel === 's') T.s = clamp(snap(x, 5), 0, T.e - 5);
+            else T.e = clamp(snap(x, 5), T.s + 5, 60);
+          } else if (S.tab === 'conv') {
+            var K = S.conv;
+            if (pick) K.from = Math.abs(px(x) - px(0)) * 2 < Math.abs(py(y) - py(0)) ? 'f' : 'c';
+            if (K.from === 'c') K.c = clamp(snap(x, 5), 0, 100);
+            else K.f = clamp(snap(y, 10), 40, 210);
+          } else {
+            S.fill.t = clamp(snap(x, 0.5), 0, 10);
+          }
+          draw();
+        }
+        function nudge(dx, dy) {
+          if (S.tab === 'trip' || S.tab === 'practice') {
+            var J = S.tab === 'trip' ? S.trip : S.pr;
+            var p = J.p[J.sel];
+            setCorner(J, J.sel, p[0] + dx * 5, p[1] + dy * 0.5);
+          } else if (S.tab === 'two') {
+            var T = S.two;
+            var d = (dx || dy) * 5;
+            if (T.sel === 's') T.s = clamp(T.s + d, 0, T.e - 5);
+            else T.e = clamp(T.e + d, T.s + 5, 60);
+          } else if (S.tab === 'conv') {
+            var K = S.conv;
+            if (K.from === 'c') K.c = clamp(K.c + (dx || dy) * 5, 0, 100);
+            else K.f = clamp(K.f + (dy || dx) * 10, 40, 210);
+          } else {
+            S.fill.t = clamp(S.fill.t + (dx || dy) * 0.5, 0, 10);
+          }
+          draw();
+        }
+
+        function draw() {
+          G = GRIDS[S.tab];
+          var svg = $('plot');
+          svg.textContent = '';
+          sv(svg, 'rect', { x: 0, y: 0, width: VW, height: VH, fill: '#ffffff' });
+          grid(svg, NAMES[S.tab === 'practice' ? 'trip' : S.tab]);
+          renderChips();
+          var labels =
+            S.tab === 'fill'
+              ? ['Less time', 'Less time', 'More time', 'More time']
+              : S.tab === 'two' || (S.tab === 'conv' && S.conv.from === 'c')
+                ? ['Move left', 'Move left', 'Move right', 'Move right']
+                : S.tab === 'conv'
+                  ? ['Move down', 'Move down', 'Move up', 'Move up']
+                  : ['Move left', 'Move down', 'Move up', 'Move right'];
+          ['left', 'down', 'up', 'right'].forEach(function (id, i) {
+            $(id).setAttribute('aria-label', labels[i]);
+          });
+          if (S.tab === 'trip') drawTrip(svg);
+          else if (S.tab === 'two') drawTwo(svg);
+          else if (S.tab === 'conv') drawConv(svg);
+          else if (S.tab === 'fill') drawFill(svg);
+          else drawPractice(svg);
+          if (S.tab === 'trip' || S.tab === 'practice') {
+            var J = S.tab === 'trip' ? S.trip : S.pr;
+            $('pos').textContent = 'P' + (J.sel + 1) + ' ' + pt(J.p[J.sel]);
+          } else if (S.tab === 'two')
+            $('pos').textContent =
+              S.two.sel === 's'
+                ? 'Sets off ' + num(S.two.s) + ' min'
+                : 'Arrives ' + num(S.two.e) + ' min';
+          else if (S.tab === 'conv')
+            $('pos').textContent =
+              S.conv.from === 'c' ? num(S.conv.c) + ' °C' : num(S.conv.f) + ' °F';
+          else $('pos').textContent = num(S.fill.t) + ' s';
+        }
+
+        /* ---- Practice ---- */
+        function doneCount() {
+          return S.pr.done.filter(Boolean).length;
+        }
+        function renderPractice() {
+          var ch = CH[S.pr.i];
+          var pick = $('pick');
+          pick.textContent = '';
+          CH.forEach(function (_, n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn' + (n === S.pr.i ? ' chosen' : '');
+            b.setAttribute('aria-label', 'Challenge ' + (n + 1) + (S.pr.done[n] ? ', done' : ''));
+            b.setAttribute('aria-pressed', n === S.pr.i ? 'true' : 'false');
+            b.textContent = (S.pr.done[n] ? '✓ ' : '') + (n + 1);
+            b.addEventListener('click', function () {
+              openChallenge(n);
+            });
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done';
+          $('ptitle').textContent = 'Challenge ' + (S.pr.i + 1) + ': ' + ch.title;
+          $('pprompt').textContent = ch.prompt;
+        }
+        function openChallenge(n) {
+          S.pr.i = n;
+          S.pr.p = START.map(copy);
+          S.pr.sel = 0;
+          feedback('', '');
+          renderPractice();
+          draw();
+        }
+        function check() {
+          var ch = CH[S.pr.i];
+          for (var i = 0; i < 3; i += 1) {
+            var p = S.pr.p[i];
+            var q = ch.target[i];
+            if (p[0] !== q[0] || p[1] !== q[1])
+              return feedback(
+                'Not yet. Point ' +
+                  (i + 1) +
+                  ' is at ' +
+                  pt(p) +
+                  '. Read that part of the story again.',
+                'bad',
+              );
+          }
+          feedback('Yes: the corners ' + S.pr.p.map(pt).join(', ') + ' tell the story.', 'good');
+          if (!S.pr.done[S.pr.i]) {
+            S.pr.done[S.pr.i] = true;
+            if (window.ReactNativeWebView) {
+              window.ReactNativeWebView.postMessage(
+                JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
+              );
+            }
+            renderPractice();
+          }
+        }
+        $('check').addEventListener('click', check);
+        $('hint').addEventListener('click', function () {
+          feedback(CH[S.pr.i].hint, '');
+        });
+        $('next').addEventListener('click', function () {
+          openChallenge((S.pr.i + 1) % CH.length);
+        });
+
+        /* ---- Tabs, input and reset ---- */
+        function showTab(tab) {
+          S.tab = tab;
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-panel]').forEach(function (p) {
+            p.hidden = p.dataset.panel !== tab;
+          });
+          feedback('', '');
+          if (tab === 'practice') renderPractice();
+          draw();
+        }
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            showTab(t.dataset.tab);
+          });
+        });
+        $('left').addEventListener('click', function () {
+          nudge(-1, 0);
+        });
+        $('right').addEventListener('click', function () {
+          nudge(1, 0);
+        });
+        $('up').addEventListener('click', function () {
+          nudge(0, 1);
+        });
+        $('down').addEventListener('click', function () {
+          nudge(0, -1);
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.pr.done;
+          var tab = S.tab;
+          var i = S.pr.i;
+          S = fresh();
+          S.pr.done = done;
+          S.pr.i = i;
+          showTab(tab);
+        });
+
+        var plot = $('plot');
+        var dragging = false;
+        function fromPointer(e, pick) {
+          var r = plot.getBoundingClientRect();
+          var vx = ((e.clientX - r.left) / r.width) * VW;
+          var vy = ((e.clientY - r.top) / r.height) * VH;
+          moveTo(
+            G.x0 + ((vx - G.l) / G.w) * (G.x1 - G.x0),
+            G.y1 - ((vy - G.t) / G.h) * (G.y1 - G.y0),
+            pick,
+          );
+        }
+        plot.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          if (plot.setPointerCapture) plot.setPointerCapture(e.pointerId);
+          fromPointer(e, true);
+        });
+        plot.addEventListener('pointermove', function (e) {
+          if (dragging) fromPointer(e, false);
+        });
+        ['pointerup', 'pointercancel'].forEach(function (n) {
+          plot.addEventListener(n, function () {
+            dragging = false;
+          });
+        });
+        plot.addEventListener('keydown', function (e) {
+          var k = e.key;
+          if (k === 'ArrowRight') nudge(1, 0);
+          else if (k === 'ArrowLeft') nudge(-1, 0);
+          else if (k === 'ArrowUp') nudge(0, 1);
+          else if (k === 'ArrowDown') nudge(0, -1);
+          else return;
+          e.preventDefault();
+        });
+
+        showTab('trip');
+      })();
+    </script>
+  </body>
+</html>
