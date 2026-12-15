@@ -89,8 +89,8 @@ eleven, which is thirty-three. The other gives twelve plus seven, which is ninet
 answers, so the brackets matter."
 
 **On screen:**
-1. 0.0 s: "n" at (300, 260), arrows to two machines "+ 7" and "× 3" (boxes 200 × 110).
-2. "Add seven": the first machine; "multiply by three": the second.
+1. 0.0 s: "n" at (300, 260) and its first arrow.
+2. "Add seven": the first machine "+ 7"; "multiply by three": the second machine "× 3" (boxes 200 × 110).
 3. "open bracket": "3(n + 7)" at (1420, 260) in `brass-deep`.
 4. "Multiply n by three": the second row at y = 470 with machines "× 3" then "+ 7".
 5. "That is three n plus seven": "3n + 7" at (1420, 470) in `sky-deep`.
@@ -178,7 +178,7 @@ its perimeter. Pause the video and try it."
    "Area: length × width".
 3. "Now your turn": the list fades; a `brass`-bordered card at (960, 540):
    "Your turn: a rectangle $(2x + 1)$ by $x$. Write its perimeter."
-4. "Pause the video": a pause icon at the top right with the brass arc. The answer ($6x + 2$) is
+4. "Pause the video": a pause icon under the card at (960, 785) with the brass arc. The answer ($6x + 2$) is
    not shown.
 
 **Duration:** 30 s

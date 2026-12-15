@@ -184,7 +184,7 @@
     {
       "ref": "q11-rectangle-perimeter",
       "type": "exact",
-      "stem_md": "A rectangle is $x$ cm long and $4$ cm wide. Write an expression for its perimeter in cm.",
+      "stem_md": "A rectangle is $x$ cm long and $4$ cm wide. Write an expression for its perimeter in cm. Simplify your answer.",
       "answer_key": {
         "accepted": ["2x+8", "2(x+4)"],
         "units": ["cm"]
@@ -236,9 +236,9 @@
       "type": "exact",
       "stem_md": "Write an expression for: $m$ divided by $6$, then subtract $2$.",
       "answer_key": {
-        "accepted": ["m/6-2"]
+        "accepted": ["m/6-2", "(m-12)/6"]
       },
-      "solution_md": "First divide: $\\frac{m}{6}$. Then subtract $2$: $\\frac{m}{6} - 2$. Writing $\\frac{m - 2}{6}$ subtracts first.",
+      "solution_md": "First divide: $\\frac{m}{6}$. Then subtract $2$: $\\frac{m}{6} - 2$, which can also be written $\\frac{m - 12}{6}$. Writing $\\frac{m - 2}{6}$ subtracts first.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "words to expressions", "expressions"]
@@ -448,7 +448,8 @@
       "type": "exact",
       "stem_md": "Hana is $h$ years old. Her brother is $3$ years older than Hana. Their mother is three times as old as Hana's brother. Write an expression for the mother's age in years.",
       "answer_key": {
-        "accepted": ["3(h+3)", "3h+9"]
+        "accepted": ["3(h+3)", "3h+9"],
+        "units": ["years", "years old"]
       },
       "solution_md": "The brother is $h + 3$ years old. The mother is three times that, so the whole of $h + 3$ is multiplied: $3(h + 3)$, which is the same as $3h + 9$. Writing $3h + 3$ multiplies only Hana's age.",
       "marks": 2,
@@ -458,7 +459,7 @@
     {
       "ref": "e16-cut-corner-perimeter",
       "type": "exact",
-      "stem_md": "A rectangle is $5x$ cm long and $3x$ cm wide. A square of side $x$ cm is cut from one corner, leaving an L-shape. Write an expression for the perimeter of the L-shape in cm.",
+      "stem_md": "A rectangle is $5x$ cm long and $3x$ cm wide. A square of side $x$ cm is cut from one corner, leaving an L-shape. Write an expression for the perimeter of the L-shape in cm. Simplify your answer.",
       "answer_key": {
         "accepted": ["16x"],
         "units": ["cm"]
@@ -484,7 +485,7 @@
     {
       "ref": "e18-cube-surface",
       "type": "exact",
-      "stem_md": "A cube has edges of length $2y$ cm. Write an expression for its total surface area in cm$^2$. Simplify your answer.",
+      "stem_md": "A cube has $6$ square faces, and its edges are $2y$ cm long. Write an expression for its total surface area in cm$^2$. Simplify your answer.",
       "answer_key": {
         "accepted": ["24y^2"],
         "units": ["cm^2"]
@@ -521,12 +522,12 @@
     {
       "ref": "s03-rectangle-perimeter",
       "type": "exact",
-      "stem_md": "A rectangle is $(2n + 1)$ cm long and $n$ cm wide. Write an expression for its perimeter in cm. Simplify your answer.",
+      "stem_md": "A rectangle is $(3n + 2)$ cm long and $n$ cm wide. Write an expression for its perimeter in cm. Simplify your answer.",
       "answer_key": {
-        "accepted": ["6n+2", "2(3n+1)"],
+        "accepted": ["8n+4", "4(2n+1)", "2(4n+2)"],
         "units": ["cm"]
       },
-      "solution_md": "Add the four sides: $(2n + 1) + n + (2n + 1) + n$. The $n$ terms: $6n$. The numbers: $2$. Perimeter: $6n + 2$ cm. $3n + 1$ is only half the way round.",
+      "solution_md": "Add the four sides: $(3n + 2) + n + (3n + 2) + n$. The $n$ terms: $3n + n + 3n + n = 8n$. The numbers: $2 + 2 = 4$. Perimeter: $8n + 4$ cm, which can also be written $4(2n + 1)$. $4n + 2$ is only half the way round.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "perimeter", "expressions"]
@@ -569,7 +570,7 @@
         "correct": "c"
       },
       "solution_md": "Line 1 is right: $2x^2 + x^2 = 3x^2$ and $3x - x = 2x$. Line 2 is wrong: $3x^2$ and $2x$ are unlike terms, so they cannot be added. The answer is $3x^2 + 2x$.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "reasoning", "like terms", "powers", "expressions"]
     },

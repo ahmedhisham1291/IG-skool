@@ -44,7 +44,7 @@
     "wrong": ["2(r+9)", "r+9", "11r", "r^2+9"]
   },
   "e02-divide-then-subtract": {
-    "right": ["\\frac{m}{6}-2", "m÷6-2", "-2+m/6"],
+    "right": ["\\frac{m}{6}-2", "m÷6-2", "-2+m/6", "(m-12)/6", "\\frac{m-12}{6}"],
     "wrong": ["(m-2)/6", "6/m-2", "6m-2", "m/6+2"]
   },
   "e04-collect-with-number": {
@@ -84,7 +84,7 @@
     "wrong": ["5a^3", "2a^3+3a^2+a", "2a^3+2a^2+9a", "2a^3+2a^2"]
   },
   "e15-ages": {
-    "right": ["3(h + 3)", "(h+3)×3", "3h + 9", "9+3h"],
+    "right": ["3(h + 3)", "(h+3)×3", "3h + 9", "9+3h", "3h+9 years", "3(h+3) years old"],
     "wrong": ["3h+3", "h+9", "3h", "h+6"]
   },
   "e16-cut-corner-perimeter": {
@@ -108,8 +108,8 @@
     "wrong": ["2y", "3y", "14y"]
   },
   "s03-rectangle-perimeter": {
-    "right": ["6n + 2", "2+6n"],
-    "wrong": ["3n+1", "6n+1", "8n", "2n^2+n"]
+    "right": ["8n + 4", "4+8n", "4(2n+1)", "8n+4 cm"],
+    "wrong": ["4n+2", "8n+2", "8n", "3n^2+2n", "6n+2"]
   },
   "s04-value-with-square": {
     "right": ["40"],

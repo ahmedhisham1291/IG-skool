@@ -72,7 +72,7 @@
       "type": "exact",
       "stem_md": "List the integers $n$ such that $-3 \\le n < 1$. Write them from smallest to largest, separated by commas.",
       "answer_key": {
-        "accepted": ["-3,-2,-1,0", "−3,−2,−1,0", "0,-1,-2,-3", "0,−1,−2,−3"]
+        "accepted": ["-3,-2,-1,0", "−3,−2,−1,0"]
       },
       "solution_md": "$-3$ is included because of the $\\le$ sign. $1$ is not included because of the $<$ sign, so stop at $0$. The integers are $-3, -2, -1, 0$. Do not leave out $0$: it is an integer.",
       "marks": 1,
@@ -96,7 +96,20 @@
       "type": "exact",
       "stem_md": "Solve $5x \\le 35$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
       "answer_key": {
-        "accepted": ["x<=7", "x≤7", "x\\le7", "x\\leq7", "7>=x", "7≥x", "7\\gex", "7\\geqx"]
+        "accepted": [
+          "x<=7",
+          "x≤7",
+          "x\\le7",
+          "x\\leq7",
+          "7>=x",
+          "7≥x",
+          "7\\gex",
+          "7\\geqx",
+          "x=<7",
+          "x⩽7",
+          "7=>x",
+          "7⩾x"
+        ]
       },
       "solution_md": "Divide both sides by $5$. $5$ is positive, so the sign stays: $x \\le 7$. The answer keeps the $\\le$ sign; $x = 7$ is only one of the solutions.",
       "marks": 1,
@@ -220,7 +233,23 @@
           "4\\gex>-2",
           "4\\gex>−2",
           "4\\geqx>-2",
-          "4\\geqx>−2"
+          "4\\geqx>−2",
+          "-2<x=<4",
+          "−2<x=<4",
+          "-2<x⩽4",
+          "−2<x⩽4",
+          "4=>x>-2",
+          "4=>x>−2",
+          "4⩾x>-2",
+          "4⩾x>−2",
+          "x>-2 and x<=4",
+          "x<=4 and x>-2",
+          "x>−2 and x<=4",
+          "x>-2 and x≤4",
+          "x<=4 and x>−2",
+          "x>−2 and x≤4",
+          "x≤4 and x>-2",
+          "x≤4 and x>−2"
         ]
       },
       "solution_md": "Subtract $5$ from all three parts: $-4 < 2x \\le 8$. Divide all three parts by $2$: $-2 < x \\le 4$. Each part must change: subtracting $5$ from the middle only gives a wrong answer.",
@@ -261,13 +290,58 @@
           "-4\\lex",
           "−4\\lex",
           "-4\\leqx",
-          "−4\\leqx"
+          "−4\\leqx",
+          "x=>-4",
+          "x=>−4",
+          "x⩾-4",
+          "x⩾−4",
+          "-4=<x",
+          "−4=<x",
+          "-4⩽x",
+          "−4⩽x"
         ]
       },
       "solution_md": "Subtract $3$ from both sides: $-2x \\le 8$. Divide by $-2$ and reverse the sign: $x \\ge -4$. Check with $x = 0$: $3 - 0 = 3$ and $3 \\le 11$ is true, and $0 \\ge -4$. The answer $x \\le -4$ forgets to reverse the sign.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "inequalities", "negative"]
+    },
+    {
+      "ref": "iq15-subtract-nine",
+      "type": "exact",
+      "stem_md": "Solve $x + 9 \\ge 5$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "x>=-4",
+          "x>=−4",
+          "x≥-4",
+          "x≥−4",
+          "x\\ge-4",
+          "x\\ge−4",
+          "x\\geq-4",
+          "x\\geq−4",
+          "-4<=x",
+          "−4<=x",
+          "-4≤x",
+          "−4≤x",
+          "-4\\lex",
+          "−4\\lex",
+          "-4\\leqx",
+          "−4\\leqx",
+          "x=>-4",
+          "x=>−4",
+          "x⩾-4",
+          "x⩾−4",
+          "-4=<x",
+          "−4=<x",
+          "-4⩽x",
+          "−4⩽x"
+        ]
+      },
+      "solution_md": "Subtract $9$ from both sides: $x \\ge 5 - 9$, so $x \\ge -4$. Subtract, because $9$ was added to $x$. Adding $9$ instead gives $x \\ge 14$, which is wrong: $x = 0$ gives $0 + 9 = 9$, and $9 \\ge 5$ is true, but $0$ is not at least $14$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "solving"]
     },
     {
       "ref": "iq14-find-mistake",
@@ -364,7 +438,7 @@
       "type": "exact",
       "stem_md": "List the integers $n$ such that $-2 \\le n < 3$. Write them from smallest to largest, separated by commas.",
       "answer_key": {
-        "accepted": ["-2,-1,0,1,2", "−2,−1,0,1,2", "2,1,0,-1,-2", "2,1,0,−1,−2"]
+        "accepted": ["-2,-1,0,1,2", "−2,−1,0,1,2"]
       },
       "solution_md": "$-2$ is included ($\\le$) and $3$ is not ($<$), so the list goes from $-2$ up to $2$: $-2, -1, 0, 1, 2$. Writing $3$ at the end is a common mistake: the $<$ sign leaves it out.",
       "marks": 1,
@@ -376,7 +450,20 @@
       "type": "exact",
       "stem_md": "Solve $x - 6 \\le 2$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
       "answer_key": {
-        "accepted": ["x<=8", "x≤8", "x\\le8", "x\\leq8", "8>=x", "8≥x", "8\\gex", "8\\geqx"]
+        "accepted": [
+          "x<=8",
+          "x≤8",
+          "x\\le8",
+          "x\\leq8",
+          "8>=x",
+          "8≥x",
+          "8\\gex",
+          "8\\geqx",
+          "x=<8",
+          "x⩽8",
+          "8=>x",
+          "8⩾x"
+        ]
       },
       "solution_md": "Add $6$ to both sides: $x \\le 8$. Subtracting $6$ instead gives $x \\le -4$, which is wrong: $x = 0$ gives $-6 \\le 2$, true, but $0$ is not at most $-4$.",
       "marks": 1,
@@ -412,7 +499,20 @@
       "type": "exact",
       "stem_md": "Solve $\\frac{x}{2} - 1 \\ge 3$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
       "answer_key": {
-        "accepted": ["x>=8", "x≥8", "x\\ge8", "x\\geq8", "8<=x", "8≤x", "8\\lex", "8\\leqx"]
+        "accepted": [
+          "x>=8",
+          "x≥8",
+          "x\\ge8",
+          "x\\geq8",
+          "8<=x",
+          "8≤x",
+          "8\\lex",
+          "8\\leqx",
+          "x=>8",
+          "x⩾8",
+          "8=<x",
+          "8⩽x"
+        ]
       },
       "solution_md": "Add $1$ to both sides: $\\frac{x}{2} \\ge 4$. Multiply both sides by $2$: $x \\ge 8$. Dividing by $2$ instead of multiplying gives $x \\ge 2$, which is wrong.",
       "marks": 2,
@@ -452,7 +552,15 @@
           "-4\\lex",
           "−4\\lex",
           "-4\\leqx",
-          "−4\\leqx"
+          "−4\\leqx",
+          "x=>-4",
+          "x=>−4",
+          "x⩾-4",
+          "x⩾−4",
+          "-4=<x",
+          "−4=<x",
+          "-4⩽x",
+          "−4⩽x"
         ]
       },
       "solution_md": "Subtract $2$ from both sides: $-5x \\le 20$. Divide by $-5$ and reverse the sign: $x \\ge -4$. Check: $x = 0$ gives $2 \\le 22$, true, and $0 \\ge -4$. The answer $x \\le -4$ forgets to reverse the sign.",
@@ -481,7 +589,23 @@
           "3>x\\ge-2",
           "3>x\\ge−2",
           "3>x\\geq-2",
-          "3>x\\geq−2"
+          "3>x\\geq−2",
+          "-2=<x<3",
+          "−2=<x<3",
+          "-2⩽x<3",
+          "−2⩽x<3",
+          "3>x=>-2",
+          "3>x=>−2",
+          "3>x⩾-2",
+          "3>x⩾−2",
+          "x>=-2 and x<3",
+          "x<3 and x>=-2",
+          "x>=−2 and x<3",
+          "x≥-2 and x<3",
+          "x<3 and x>=−2",
+          "x≥−2 and x<3",
+          "x<3 and x≥-2",
+          "x<3 and x≥−2"
         ]
       },
       "solution_md": "Add $1$ to all three parts: $-6 \\le 3x < 9$. Divide all three parts by $3$: $-2 \\le x < 3$. The signs stay the same, because $3$ is positive.",
@@ -494,7 +618,20 @@
       "type": "exact",
       "stem_md": "Solve $8x - 3 \\ge 5x + 9$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
       "answer_key": {
-        "accepted": ["x>=4", "x≥4", "x\\ge4", "x\\geq4", "4<=x", "4≤x", "4\\lex", "4\\leqx"]
+        "accepted": [
+          "x>=4",
+          "x≥4",
+          "x\\ge4",
+          "x\\geq4",
+          "4<=x",
+          "4≤x",
+          "4\\lex",
+          "4\\leqx",
+          "x=>4",
+          "x⩾4",
+          "4=<x",
+          "4⩽x"
+        ]
       },
       "solution_md": "Subtract $5x$ from both sides: $3x - 3 \\ge 9$. Add $3$: $3x \\ge 12$. Divide by $3$: $x \\ge 4$. Adding $5x$ instead of subtracting it leaves $x$ on both sides.",
       "marks": 2,
@@ -516,29 +653,29 @@
     {
       "ref": "ie13-lift-inequality",
       "type": "mcq",
-      "stem_md": "A lift can carry at most $600$ kg. Karim weighs $80$ kg and goes up with $b$ boxes of $35$ kg each. Which inequality must be true?",
+      "stem_md": "A lift can carry at most $600$ kg. Karim weighs $80$ kg and goes up with $b$ boxes of $40$ kg each. Which inequality shows the lift's rule?",
       "options": [
         {
           "id": "a",
-          "text_md": "$80 + 35b \\le 600$"
+          "text_md": "$80 + 40b \\le 600$"
         },
         {
           "id": "b",
-          "text_md": "$80 + 35b < 600$"
+          "text_md": "$80 + 40b < 600$"
         },
         {
           "id": "c",
-          "text_md": "$80 + 35b \\ge 600$"
+          "text_md": "$80 + 40b \\ge 600$"
         },
         {
           "id": "d",
-          "text_md": "$80b + 35 \\le 600$"
+          "text_md": "$80b + 40 \\le 600$"
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "The total mass is $80 + 35b$ kg. \"At most $600$\" means $600$ or less, so $80 + 35b \\le 600$. Option b leaves out exactly $600$ kg, option c says at least $600$, and option d puts $80$ kg on each box.",
+      "solution_md": "The total mass is $80 + 40b$ kg. \"At most $600$\" means $600$ or less, so $80 + 40b \\le 600$. Option b leaves out exactly $600$ kg, which the lift can carry: with $13$ boxes the total is $80 + 520 = 600$ kg. Option c says at least $600$, and option d puts $80$ kg on each box.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "context", "inequalities", "forming"]
@@ -644,7 +781,15 @@
           "-4\\lex",
           "−4\\lex",
           "-4\\leqx",
-          "−4\\leqx"
+          "−4\\leqx",
+          "x=>-4",
+          "x=>−4",
+          "x⩾-4",
+          "x⩾−4",
+          "-4=<x",
+          "−4=<x",
+          "-4⩽x",
+          "−4⩽x"
         ]
       },
       "solution_md": "Divide both sides by $6$. $6$ is positive, so the sign stays: $x \\ge -4$. The $-24$ on the right does not reverse the sign; only multiplying or dividing by a negative number does. So $x \\le -4$ is wrong.",
@@ -657,7 +802,16 @@
       "type": "exact",
       "stem_md": "Solve $-9 < 2x - 3 < 5$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
       "answer_key": {
-        "accepted": ["-3<x<4", "−3<x<4", "4>x>-3", "4>x>−3"]
+        "accepted": [
+          "-3<x<4",
+          "−3<x<4",
+          "4>x>-3",
+          "4>x>−3",
+          "x>-3 and x<4",
+          "x<4 and x>-3",
+          "x>−3 and x<4",
+          "x<4 and x>−3"
+        ]
       },
       "solution_md": "Add $3$ to all three parts: $-6 < 2x < 8$. Divide all three parts by $2$: $-3 < x < 4$.",
       "marks": 2,
@@ -694,7 +848,20 @@
       "type": "exact",
       "stem_md": "Solve $10 - 3x \\ge 2x - 15$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
       "answer_key": {
-        "accepted": ["x<=5", "x≤5", "x\\le5", "x\\leq5", "5>=x", "5≥x", "5\\gex", "5\\geqx"]
+        "accepted": [
+          "x<=5",
+          "x≤5",
+          "x\\le5",
+          "x\\leq5",
+          "5>=x",
+          "5≥x",
+          "5\\gex",
+          "5\\geqx",
+          "x=<5",
+          "x⩽5",
+          "5=>x",
+          "5⩾x"
+        ]
       },
       "solution_md": "Subtract $2x$ from both sides: $10 - 5x \\ge -15$. Subtract $10$: $-5x \\ge -25$. Divide by $-5$ and reverse the sign: $x \\le 5$. Another way: add $3x$ to get $10 \\ge 5x - 15$, then $25 \\ge 5x$, so $5 \\ge x$.",
       "marks": 2,
@@ -743,6 +910,9 @@
       },
       {
         "ref": "iq13-your-turn"
+      },
+      {
+        "ref": "iq15-subtract-nine"
       },
       {
         "ref": "iq14-find-mistake"
