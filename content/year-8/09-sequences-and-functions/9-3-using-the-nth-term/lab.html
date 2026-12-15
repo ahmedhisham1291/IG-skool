@@ -558,12 +558,6 @@
           if (c === 0) return m;
           return `${m} ${c < 0 ? '−' : '+'} ${Math.abs(c)}`;
         }
-        const SQ = {
-          sq: ['n²', (n) => n * n],
-          sq1: ['n² + 1', (n) => n * n + 1],
-          dsq: ['2n²', (n) => 2 * n * n],
-        };
-
         // ---------- state ----------
         const S = {
           tab: 'rule',
@@ -571,9 +565,8 @@
           d: 4,
           n: 10,
           T: 27,
-          mode: 'tiles',
           k: 3,
-          prac: { i: 0, done: [false, false, false, false, false, false], pick: -1 },
+          prac: { i: 0, done: [false, false, false, false, false, false], pick: -1, order: [] },
         };
         const c = () => S.a - S.d;
         const term = (n) => S.d * n + c();
@@ -581,7 +574,7 @@
           ['rule', '1 Position to term'],
           ['find', '2 Find the nth term'],
           ['test', '3 Is it a term?'],
-          ['more', '4 Patterns and squares'],
+          ['more', '4 Patterns'],
           ['prac', '5 Practice'],
         ];
 
@@ -666,18 +659,6 @@
             out.push(`<circle class="hot" cx="${X(S.n)}" cy="${Y(term(S.n))}" r="8"/>`);
           return out.join('');
         }
-        function viewSquares() {
-          range = [0, 80, 10];
-          grid();
-          const f = SQ[S.mode][1];
-          const out = [trend(f)];
-          for (let n = 1; n <= 6; n += 1) {
-            out.push(dot(n, f(n)));
-            if (inside(f(n)) && S.tab !== 'prac')
-              out.push(lbl(X(n) - 8, Y(f(n)) - 10, String(f(n)), 'end'));
-          }
-          return out.join('');
-        }
         function viewTiles() {
           $('gridLayer').innerHTML = '';
           const k = S.k;
@@ -750,27 +731,10 @@
             );
             return list;
           }
-          if (S.mode === 'tiles')
-            return [
-              ['White tiles', String(S.k), 'pattern number n'],
-              ['Border tiles', String(S.border), `2n + 6 = 2 × ${S.k} + 6`],
-              ['Sequence', '8, 10, 12, 14, …', 'difference 2'],
-            ];
-          const [name, f] = SQ[S.mode];
-          const t = [1, 2, 3, 4, 5].map(f);
-          const d1 = t.slice(1).map((v, i) => v - t[i]);
           return [
-            ['nth term', name, 'not linear'],
-            ['Terms', t.join(', ') + ', …', 'n = 1 to 5'],
-            ['Differences', d1.join(', '), 'they change: a curve, not a line'],
-            [
-              'Differences of those',
-              d1
-                .slice(1)
-                .map((v, i) => v - d1[i])
-                .join(', '),
-              'the same each time',
-            ],
+            ['White tiles', String(S.k), 'pattern number n'],
+            ['Border tiles', String(S.border), `2n + 6 = 2 × ${S.k} + 6`],
+            ['Sequence', '8, 10, 12, 14, …', 'difference 2'],
           ];
         }
 
@@ -794,24 +758,24 @@
             drag: true,
             setup: () => Object.assign(S, { a: 1, d: 1, n: 1 }),
             hide: ['Sequence'],
-            ask: 'Drag the two white points so that the sequence is 5, 8, 11, … Then press Check.',
-            check: () => S.a === 5 && S.d === 3,
-            ok: () => 'Yes: first term 5, difference 3. The nth term is 3n + 2.',
+            ask: 'Drag the two white points so that the sequence is 6, 9, 12, … Then press Check.',
+            check: () => S.a === 6 && S.d === 3,
+            ok: () => 'Yes: first term 6, difference 3. The nth term is 3n + 3.',
             bad: () =>
               `Not yet: your sequence starts ${neg(term(1))}, ${neg(term(2))}, ${neg(term(3))}.`,
-            hint: 'Term 1 is 5, so drag the first point to 5. Term 2 is 8.',
+            hint: 'Term 1 is 6, so drag the first point to 6. Term 2 is 9.',
           },
           {
             tab: 'find',
-            setup: () => Object.assign(S, { a: 2, d: 7 }),
+            setup: () => Object.assign(S, { a: 1, d: 7 }),
             hide: ['Adjustment', 'nth term'],
-            ask: 'The sequence 2, 9, 16, 23, … has nth term 7n + c. What is c?',
-            answer: -5,
+            ask: 'The sequence 1, 8, 15, 22, … has nth term 7n + c. What is c?',
+            answer: -6,
             wrong: {
-              2: '2 is the first term. The adjustment is the first term minus the difference.',
-              5: 'Check the sign: 2 − 7 is below zero.',
+              1: '1 is the first term. The adjustment is the first term minus the difference.',
+              6: 'Check the sign: 1 − 7 is below zero.',
             },
-            ok: 'Correct: c = 2 − 7 = −5, so the nth term is 7n − 5.',
+            ok: 'Correct: c = 1 − 7 = −6, so the nth term is 7n − 6.',
             hint: 'Compare with 7n: 7, 14, 21, 28. How far is each term from 7n?',
           },
           {
@@ -842,17 +806,17 @@
           },
           {
             tab: 'more',
-            setup: () => Object.assign(S, { mode: 'dsq' }),
-            hide: ['Terms'],
-            ask: 'The nth term is 2n². What is the 4th term?',
-            answer: 32,
+            setup: () => Object.assign(S, { k: 1 }),
+            hide: [],
+            ask: 'Pattern n uses 2n + 6 border tiles. Which pattern uses 30 border tiles?',
+            answer: 12,
             wrong: {
-              64: 'That is (2 × 4)². Square 4 first, then double.',
-              16: 'That is 4². Now double it.',
-              8: 'That is 2 × 4. Square 4 first.',
+              66: 'That is how many border tiles pattern 30 uses. Solve 2n + 6 = 30 instead.',
+              15: 'That is 30 ÷ 2. Take the 6 away first.',
+              24: 'That is 2n. Now divide by 2.',
             },
-            ok: 'Correct: 4² = 16 and 2 × 16 = 32.',
-            hint: 'Square the position first, then multiply by 2.',
+            ok: 'Correct: 2n + 6 = 30, so 2n = 24 and n = 12. Pattern 12.',
+            hint: 'Solve 2n + 6 = 30: take 6 away from both sides, then divide by 2.',
           },
         ];
 
@@ -861,15 +825,14 @@
           rule: 'Each dot is a term. The rule d × n + c gives the term at any position, even one past the graph: move the slider to choose a position.',
           find: 'The hollow dots are d × n, a times table. The brass gaps are all the same: that gap is the adjustment, first term − d.',
           test: 'The dashed line is the number. Where it meets the line of the sequence gives n. A whole n means the number is a term.',
-          more: 'In a pattern, the nth term counts the shapes in pattern n. The square sequences curve: their differences change.',
+          more: 'In a pattern, the nth term counts the shapes in pattern n. Each pattern adds the same number of tiles, so the sequence is linear.',
         };
         const modeOf = () => (S.tab === 'prac' ? CH[S.prac.i].tab : S.tab);
         function render() {
           const m = modeOf();
           const prac = S.tab === 'prac';
           const ch = prac ? CH[S.prac.i] : null;
-          $('drawLayer').innerHTML =
-            m === 'more' ? (S.mode === 'tiles' ? viewTiles() : viewSquares()) : viewLinear(m, ch);
+          $('drawLayer').innerHTML = m === 'more' ? viewTiles() : viewLinear(m, ch);
           placeHandles();
           let list = metricsFor(m);
           if (ch && ch.hide) list = list.filter((x) => !ch.hide.includes(x[0]));
@@ -995,17 +958,7 @@
           if (m === 'test' && !prac)
             h = '<h2>Choose a number</h2>' + slider('s-T', 'The number', -10, 50, S.T);
           if (m === 'more' && !prac) {
-            h =
-              '<h2>Pattern or rule</h2><div class="row modes" role="group" aria-label="What to show">';
-            for (const [id, name] of [
-              ['tiles', 'Tile pattern'],
-              ['sq', 'n²'],
-              ['sq1', 'n² + 1'],
-              ['dsq', '2n²'],
-            ])
-              h += `<button class="btn" type="button" data-mode="${id}" aria-pressed="${S.mode === id}">${name}</button>`;
-            h += '</div>';
-            if (S.mode === 'tiles') h += slider('s-k', 'Pattern number n', 1, 8, S.k);
+            h = '<h2>Tile pattern</h2>' + slider('s-k', 'Pattern number n', 1, 8, S.k);
           }
           box.hidden = !h;
           box.innerHTML = h;
@@ -1020,12 +973,6 @@
           bind('s-n', 'n');
           bind('s-T', 'T');
           bind('s-k', 'k');
-          for (const b of box.querySelectorAll('[data-mode]'))
-            b.addEventListener('click', () => {
-              S.mode = b.dataset.mode;
-              controls();
-              render();
-            });
         }
         function syncControls() {
           for (const [id, key] of [
@@ -1055,13 +1002,16 @@
           h += `</div><p class="ask" style="margin-top:12px">${ch.ask}</p>`;
           if (ch.answer !== undefined)
             h += `<div class="answer"><label for="ans">Answer</label><input id="ans" type="text" inputmode="text" autocomplete="off" aria-label="Your answer"/></div>`;
-          if (ch.options)
-            h += `<div class="options" role="group" aria-label="Choices">${ch.options
+          if (ch.options) {
+            if (S.prac.order.length !== ch.options.length)
+              S.prac.order = shuffled(ch.options.length);
+            h += `<div class="options" role="group" aria-label="Choices">${S.prac.order
               .map(
-                (o, i) =>
-                  `<button class="btn" type="button" data-opt="${i}" aria-pressed="false">${o}</button>`,
+                (i) =>
+                  `<button class="btn" type="button" data-opt="${i}" aria-pressed="false">${ch.options[i]}</button>`,
               )
               .join('')}</div>`;
+          }
           h += `<div class="row" style="margin-top:12px"><button class="btn primary" type="button" id="check">Check</button><button class="btn" type="button" id="hint">Hint</button><button class="btn" type="button" id="nextch">Next</button></div>`;
           h += `<p class="msg" id="feedback" aria-live="polite" style="margin-top:12px" hidden></p>`;
           h += `<p class="msg" id="hinttext" style="margin-top:8px;color:var(--muted)" hidden>${ch.hint}</p>`;
@@ -1093,8 +1043,23 @@
           fb.className = 'msg ' + (good ? 'good' : 'bad');
           fb.textContent = text;
         }
+        // The choices of a challenge in a new order each time it opens.
+        function shuffled(k) {
+          const a = Array.from({ length: k }, (_, i) => i);
+          for (let i = k - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+          }
+          return a;
+        }
+        // A number, also when typed as "n = 12", "pattern 12", "the 12th" or "12 tiles".
         function readNumber(s) {
-          const t = s.replace(/[−–]/g, '-').replace(/\s+/g, '');
+          const t = s
+            .toLowerCase()
+            .replace(/[−–]/g, '-')
+            .replace(/^\s*(n\s*=|the\s+)?\s*(pattern|term|position)?\s*/, '')
+            .replace(/(st|nd|rd|th)?\s*(border\s+)?(tiles?|terms?)?\s*$/, '')
+            .replace(/\s+/g, '');
           return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : null;
         }
         function check() {
@@ -1137,6 +1102,7 @@
         function openChallenge(i) {
           S.prac.i = i;
           S.prac.pick = -1;
+          S.prac.order = CH[i].options ? shuffled(CH[i].options.length) : [];
           CH[i].setup();
           controls();
           practice();

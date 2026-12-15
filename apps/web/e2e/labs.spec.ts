@@ -962,7 +962,7 @@ test('sequences lab: rules, patterns, differences, position rule and practice', 
   expect(lab.problems).toEqual([]);
 });
 
-test('nth term lab: rule, difference, is it a term, squares and practice', async ({ page }) => {
+test('nth term lab: rule, difference, is it a term, patterns and practice', async ({ page }) => {
   const lab = await openLab(page, 'y8-9-3-using-the-nth-term');
   await expect(page.locator('#metrics')).toContainText('nth term4n − 1');
   await expect(page.locator('#metrics')).toContainText('Term 1039');
@@ -979,11 +979,9 @@ test('nth term lab: rule, difference, is it a term, squares and practice', async
   await page.locator('#s-T').fill('30');
   await expect(page.locator('#metrics')).toContainText('n is not a whole number');
 
-  await page.getByRole('tab', { name: /Patterns and squares/ }).click();
+  await page.getByRole('tab', { name: /Patterns/ }).click();
   await page.locator('#s-k').fill('5');
   await expect(page.locator('#metrics')).toContainText('Border tiles16');
-  await page.getByRole('button', { name: '2n²' }).click();
-  await expect(page.locator('#metrics')).toContainText('Terms2, 8, 18, 32, 50');
 
   await page.getByRole('tab', { name: /Practice/ }).click();
   for (const [answer, reply] of [

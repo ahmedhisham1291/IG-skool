@@ -55,14 +55,6 @@
     "right": ["41", "41 sticks", "41 matchsticks"],
     "wrong": ["40", "46", "14"]
   },
-  "q11-n-squared-plus-one": {
-    "right": ["37"],
-    "wrong": ["13", "36", "49"]
-  },
-  "q12-two-n-squared": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
-  },
   "q13-same-position": {
     "right": ["5", "5th", "position 5", "the 5th", "5th term", "n = 5"],
     "wrong": ["20", "-5", "2.5", "5st", "20th", "position 20"]
@@ -82,10 +74,6 @@
   "e04-which-nth-term": {
     "right": ["a"],
     "wrong": ["b", "c", "d"]
-  },
-  "e05-square-plus-five": {
-    "right": ["21"],
-    "wrong": ["13", "81", "16"]
   },
   "e06-position-to-term": {
     "right": ["c"],
@@ -123,26 +111,6 @@
     "right": ["103"],
     "wrong": ["11", "94", "100"]
   },
-  "e15-recognise-square": {
-    "right": [
-      "n^2+3",
-      "n² + 3",
-      "n**2+3",
-      "3 + n^2",
-      "term = n^2 + 3",
-      "T = n^2 + 3",
-      "nth term = n^2 + 3",
-      "n×n + 3",
-      "n*n+3",
-      "nn+3",
-      "term = n×n + 3"
-    ],
-    "wrong": ["n+3", "2n+3", "n^2+4", "3n+1"]
-  },
-  "e16-not-linear": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
-  },
   "e17-omar": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
@@ -171,10 +139,6 @@
     "right": ["c"],
     "wrong": ["a", "b", "d"]
   },
-  "s05-two-n-squared-gap": {
-    "right": ["22"],
-    "wrong": ["44", "2", "72"]
-  },
   "s06-two-terms": {
     "right": ["102"],
     "wrong": ["97", "107", "402"]
@@ -182,5 +146,44 @@
   "e20-hany-mistake": {
     "right": ["-16", "−16"],
     "wrong": ["38", "16", "-19", "-13"]
+  },
+  "q14-quarter-n-term": {
+    "right": ["6.5", "6 1/2", "13/2", "6½"],
+    "wrong": ["2.75", "11", "6.25"]
+  },
+  "q15-decimal-nth-term": {
+    "right": ["0.6n+1.8", "0.6n + 1.8", "1.8 + 0.6n", "term = 0.6n + 1.8", ".6n+1.8"],
+    "wrong": ["0.6n + 2.4", "6n + 1.8", "n + 0.6"]
+  },
+  "q16-which-goes-down": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "q17-compare-cards": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "e21-decimal-term": {
+    "right": ["5.4"],
+    "wrong": ["3.84", "5", "2.8"]
+  },
+  "e22-fraction-nth-term": {
+    "right": [
+      "3/4n + 1/2",
+      "0.75n+0.5",
+      "3n/4 + 1/2",
+      "(3/4)n + 1/2",
+      "1/2 + 3/4n",
+      "T = 0.75n + 0.5"
+    ],
+    "wrong": ["3/4n + 1 1/4", "0.75n + 1.25", "n + 3/4", "3n + 1/2"]
+  },
+  "e23-why-not": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "s07-half-down": {
+    "right": ["7 1/2 - 1/2n", "7.5 - 0.5n", "7.5 - n/2", "-0.5n + 7.5", "15/2 - 1/2n"],
+    "wrong": ["7 - 1/2n", "6.5 - 0.5n", "0.5n + 6.5"]
   }
 }
