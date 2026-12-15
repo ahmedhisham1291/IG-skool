@@ -3032,6 +3032,8 @@ export type Database = {
       dispatch_notifications_if_due: { Args: Record<PropertyKey, never>; Returns: number };
       end_session: { Args: { p_session: string; p_user: string }; Returns: undefined };
       exam_key_revealed: { Args: { p_exam: string; p_question?: string }; Returns: boolean };
+      family_billing_state: { Args: { p_parent: string }; Returns: Json };
+      family_max_kids: { Args: Record<PropertyKey, never>; Returns: number };
       find_kid_code: {
         Args: { p_hash: string };
         Returns: {
@@ -3040,6 +3042,10 @@ export type Database = {
           kid_id: string;
           parent_id: string;
         }[];
+      };
+      grant_free_week: {
+        Args: { p_kid: string; p_memory?: string[]; p_parent: string };
+        Returns: string;
       };
       guard_call: {
         Args: {
@@ -3344,6 +3350,7 @@ export type Database = {
         Returns: undefined;
       };
       release_rate_limit: { Args: { p_key: string; p_window_s: number }; Returns: undefined };
+      remember_family_trials: { Args: { p_memory: string[]; p_parent: string }; Returns: number };
       remove_second_step: { Args: { p_method: string; p_user: string }; Returns: boolean };
       reorder_content: {
         Args: { p_ids: string[]; p_kind: string; p_parent?: string };
