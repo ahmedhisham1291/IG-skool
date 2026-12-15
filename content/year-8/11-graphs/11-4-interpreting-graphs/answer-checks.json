@@ -150,5 +150,60 @@
   "ig39-faster-rider": {
     "right": ["18", "18 minutes", "18 min"],
     "wrong": ["30", "24", "48", "12"]
+  },
+  "ig46-fixed-charge-read": {
+    "right": ["15", "15 pounds", "15 LE", "15 EGP"],
+    "wrong": ["75", "60", "0", "18.75"]
+  },
+  "ig47-charge-per-km": {
+    "right": ["4", "4 pounds", "4 LE"],
+    "wrong": ["5.67", "12", "5", "17"]
+  },
+  "ig48-speed-time-flat": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ig49-equation-origin": {
+    "right": ["d = 6.5t", "d=6.5t", "6.5t", "d = 6.5 × t", "d=13t/2", "d = 6.5*t"],
+    "wrong": ["d = 40t", "d = 260t", "6.5", "d = 0.15t", "t = 6.5d", "d = 6.5"]
+  },
+  "ig53-candle-rate": {
+    "right": ["2", "2 cm", "2cm", "2 centimetres"],
+    "wrong": ["2.8", "10", "4.8", "-2"]
+  },
+  "ig51-same-cost": {
+    "right": ["6", "6 sessions"],
+    "wrong": ["4", "2.4", "60", "10"]
+  },
+  "ig52-speed-time-story": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ig55-clock-time": {
+    "right": ["09:15", "9:15", "0915", "9.15", "09:15 am"],
+    "wrong": ["08:50", "09:40", "8:50", "25", "10:05"]
+  },
+  "ig54-cooler-equation": {
+    "right": [
+      "w = 20 - 2.5t",
+      "w=20-2.5t",
+      "w = -2.5t + 20",
+      "20 - 2.5t",
+      "w = 20 − 2.5t",
+      "w = 20 - 5t/2"
+    ],
+    "wrong": ["w = 20 + 2.5t", "w = 20 - 7.5t", "w = 12.5 - 2.5t", "w = 2.5t", "w = 20 - 2.5"]
+  },
+  "ig50-diesel-empty": {
+    "right": ["10", "10 hours", "10 h", "10 hrs"],
+    "wrong": ["8.5", "6.67", "15", "600", "4"]
+  },
+  "ig56-when-at-speed": {
+    "right": ["45", "45 s", "45 seconds"],
+    "wrong": ["6", "3", "9", "48"]
+  },
+  "ig57-exchange-rate": {
+    "right": ["3600", "3 600", "3,600", "3600 pounds", "3600 EGP"],
+    "wrong": ["50", "2160", "1500", "360"]
   }
 }

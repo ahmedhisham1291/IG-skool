@@ -1,18 +1,20 @@
 /* Scenes for "Interpreting graphs" (Year 8, lesson 11.4). One function per scene of script.md;
  * a step that goes with words takes its time from them (s.said), so it appears when the voice says
- * them. Every graph is drawn through its grid's own mapping from coordinates: the corners of each
- * journey, each crossing point and each reading are placed from their numbers, and each curve is
- * worked out from its rule. The containers of scene 5 are drawn to scale and hold the same volume.
- * Rendered by tooling/lesson-video. */
+ * them. Every graph is drawn through its grid's own mapping from coordinates: each corner of a
+ * line, each crossing point and each reading is placed from its numbers.
+ * Rahma's ride (0, 0), (20, 4), (60, 4), (90, 0) in minutes after 14:00 and km; Bassel (10, 0) to
+ * (25, 4), 16 km/h. Shop A C = 10h + 20, shop B C = 15h, crossing (4, 60). Tank w = 600 − 50t.
+ * Train (0, 0), (20, 20), (50, 20), (60, 0) in s and m/s. Rendered by tooling/lesson-video. */
 /* global lessonVideo */
 
 const neg = (n) => String(n).replace('-', '−');
-// A grid shown from 0 s: x0..x1 across in steps of xs (numbers every xl), y0..y1 up in steps of
-// ys (numbers every yl), drawn in the box from (L, T), w by h pixels. Returns g(x, y).
+// A grid shown from 0 s: x0..x1 across in steps of xs (numbers every xl, written by xfmt), y0..y1
+// up in steps of ys (numbers every yl), drawn in the box from (L, T), w by h pixels. Returns g(x, y).
 const grid = (s, o) => {
   const { L, T, w, h, x0, x1, xs, y0, y1, ys } = o;
   const xl = o.xl ?? xs;
   const yl = o.yl ?? ys;
+  const fmt = o.xfmt ?? neg;
   const g = (x, y) => [L + ((x - x0) / (x1 - x0)) * w, T + ((y1 - y) / (y1 - y0)) * h];
   const all = s.group();
   const faint = 'the faint grid runs behind the lines and labels drawn on it';
@@ -26,12 +28,12 @@ const grid = (s, o) => {
       layer: 'under',
       allow: ink ? null : faint,
     });
-    if (Math.abs(Math.round((x - x0) / xl) * xl - (x - x0)) < 1e-9 && !(o.skipX0 && i === 0))
-      s.text(neg(x), {
+    if (Math.abs(Math.round((x - x0) / xl) * xl - (x - x0)) < 1e-9)
+      s.text(fmt(x), {
         parent: all,
         x: g(x, y0)[0],
         y: g(x, y0)[1] + 34,
-        size: o.num ?? 28,
+        size: 28,
         color: 'muted',
       });
   }
@@ -50,13 +52,13 @@ const grid = (s, o) => {
         parent: all,
         x: L - 18,
         y: g(x0, y)[1],
-        size: o.num ?? 28,
+        size: 28,
         color: 'muted',
         anchor: 'right',
       });
   }
   if (o.xname) o.xItem = s.text(o.xname, { x: L + w / 2, y: T + h + 76, size: 28 });
-  if (o.yname) o.yItem = s.text(o.yname, { x: L, y: T - 36, size: 28, anchor: 'left' });
+  if (o.yname) o.yItem = s.text(o.yname, { x: L, y: T - 40, size: 28, anchor: 'left' });
   all.show(0, 0.4);
   return g;
 };
@@ -65,466 +67,421 @@ const pathOf = (g, pts) =>
   pts.map((p, i) => `${i ? 'L' : 'M'} ${g(...p)[0]} ${g(...p)[1]}`).join(' ');
 const plot = (s, g, pts, o = {}) =>
   s.path(pathOf(g, pts), { color: 'skyDeep', width: 6, layer: 'under', ...o });
-// A curve y = f(x) from a to b, sampled finely through g.
-const curve = (s, g, f, a, b, o = {}) => {
-  const pts = [];
-  for (let i = 0; i <= 120; i++) pts.push([a + ((b - a) * i) / 120, f(a + ((b - a) * i) / 120)]);
-  return plot(s, g, pts, o);
-};
 const pt = (s, g, x, y, o = {}) => s.dot(g(x, y)[0], g(x, y)[1], { r: 11, ...o });
-const JOURNEY = [
+const label = (s, t, x, y, o = {}) => s.text(t, { x, y, size: 36, anchor: 'left', ...o });
+// A line struck through an item that is wrong.
+const strike = (s, item, t) => {
+  const b = s.bounds(item);
+  return s
+    .line(b.cx - b.w / 2 - 8, b.cy, b.cx + b.w / 2 + 8, b.cy, {
+      color: 'danger',
+      width: 5,
+      allow: 'a strike-through over the claim it marks wrong',
+    })
+    .draw(t, 0.4);
+};
+
+// Rahma's ride, minutes after 14:00 and km from home.
+const RIDE = [
   [0, 0],
-  [20, 6],
-  [35, 6],
-  [60, 0],
+  [20, 4],
+  [60, 4],
+  [90, 0],
 ];
+const clock = (m) => `${14 + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+const rideGrid = (s) =>
+  grid(s, {
+    L: 220,
+    T: 250,
+    w: 720,
+    h: 420,
+    x0: 0,
+    x1: 100,
+    xs: 10,
+    xl: 20,
+    xfmt: clock,
+    y0: 0,
+    y1: 5,
+    ys: 1,
+  });
+const costGrid = (s) =>
+  grid(s, {
+    L: 240,
+    T: 250,
+    w: 660,
+    h: 420,
+    x0: 0,
+    x1: 6,
+    xs: 1,
+    y0: 0,
+    y1: 100,
+    ys: 10,
+    yl: 20,
+    xname: 'time (hours)',
+    yname: 'cost (pounds)',
+  });
+const shopA = (h) => 10 * h + 20;
+const shopB = (h) => 15 * h;
 
 lessonVideo([
   // Scene 1: Hook
   (s) => {
     s.text('Interpreting graphs', { x: 960, y: 130, font: 'jost', size: 56 }).show(0, 0.4);
-    const o = { L: 560, T: 240, w: 720, h: 420, x0: 0, x1: 60, xs: 5, xl: 10, y0: 0, y1: 7, ys: 1 };
-    o.xname = 'time (minutes)';
-    o.yname = 'distance from home (km)';
-    const g = grid(s, o);
-    o.xItem.show(s.said('Time goes across'));
-    o.yItem.show(s.said('distance from home goes up'));
-    plot(s, g, JOURNEY).draw(s.said('His phone draws'), 2);
-    pt(s, g, 10, 3, { color: 'brassDeep' }).pop(s.said('when he moved'));
-    pt(s, g, 27.5, 6, { color: 'brassDeep' }).pop(s.said('when he stopped'));
-    pt(s, g, 47.5, 3, { color: 'brassDeep' }).pop(s.said('when he turned round'));
+    const card = (x, lines, at) => {
+      const c = s.group();
+      s.box({ parent: c, x, y: 400, w: 480, h: 230, radius: 20, color: 'line', stroke: 2 });
+      lines.forEach((t, i) =>
+        s.text(t, {
+          parent: c,
+          x,
+          y: 330 + i * 70,
+          size: i ? 34 : 40,
+          font: i ? 'inter' : 'jost',
+        }),
+      );
+      c.show(at, 0.4);
+    };
+    card(680, ['Shop A', '20 pounds to start', '+ 10 pounds an hour'], s.said('Shop A charges'));
+    card(
+      1240,
+      ['Shop B', 'no starting charge', '15 pounds an hour'],
+      s.said('Shop B has no starting charge'),
+    );
+    s.text('Bassel: “no starting charge is always cheaper!”', {
+      x: 960,
+      y: 620,
+      size: 36,
+      color: 'muted',
+    }).show(s.said('Bassel is completely sure'));
+    s.text('?', { x: 960, y: 720, font: 'jost', size: 84, color: 'brassDeep' }).pop(
+      s.said('one graph will tell you'),
+    );
   },
 
-  // Scene 2: Reading a journey. Speeds: 6 km in 20 min is 18 km/h; 6 km in 25 min is 14.4 km/h.
+  // Scene 2: A graph with several parts.
   (s) => {
-    const g = grid(s, {
-      L: 220,
-      T: 250,
-      w: 600,
-      h: 420,
-      x0: 0,
-      x1: 60,
-      xs: 5,
-      xl: 10,
-      y0: 0,
-      y1: 7,
-      ys: 1,
-      xname: 'time (minutes)',
-      yname: 'distance from home (km)',
-    });
-    plot(s, g, JOURNEY).show(0, 0.4);
-    JOURNEY.forEach((p) => pt(s, g, ...p).show(0, 0.4));
-    const away = s.said('moving away');
-    plot(s, g, JOURNEY.slice(0, 2), { color: 'brassDeep', width: 8 }).draw(away, 1);
-    s.text('up: moving away', { x: 940, y: 280, size: 36, anchor: 'left' }).show(away);
-    s.text('6 km in 20 min', { x: 1340, y: 280, size: 32, anchor: 'left', color: 'muted' }).show(
-      s.said('six kilometres in twenty minutes'),
+    const g = rideGrid(s);
+    const start = s.said('a graph with several parts');
+    plot(s, g, RIDE).draw(start, 1.6);
+    s.text('time', { x: 580, y: 746, size: 28 }).show(s.said('Time goes across'));
+    s.text('distance from home (km)', { x: 220, y: 210, size: 28, anchor: 'left' }).show(
+      s.said('her distance from home goes up'),
     );
+    const away = s.said('rides four kilometres in twenty minutes');
+    plot(s, g, RIDE.slice(0, 2), { color: 'brassDeep', width: 8 }).draw(away, 0.8);
+    label(s, 'up: moving away, 4 km in 20 min', 1000, 290).show(away);
     const flat = s.said('Then the line is flat');
-    plot(s, g, JOURNEY.slice(1, 3), { color: 'brassDeep', width: 8 }).draw(flat, 0.8);
-    s.text('flat: stopped', { x: 940, y: 360, size: 36, anchor: 'left' }).show(flat);
-    s.text('15 min', { x: 1180, y: 360, size: 32, anchor: 'left', color: 'muted' }).show(
-      s.said('for fifteen minutes'),
-    );
+    plot(s, g, RIDE.slice(1, 3), { color: 'brassDeep', width: 8 }).draw(flat, 0.8);
+    label(s, 'flat: stopped', 1000, 400).show(flat);
+    label(s, '40 min', 1250, 400, { color: 'muted' }).show(s.said('forty minutes'));
     const down = s.said('The last part goes down');
-    plot(s, g, JOURNEY.slice(2), { color: 'brassDeep', width: 8 }).draw(down, 1);
-    s.text('down: coming back', { x: 940, y: 440, size: 36, anchor: 'left' }).show(down);
-    s.math('\\text{speed} = \\dfrac{\\text{distance}}{\\text{time}}', {
-      x: 940,
-      y: 540,
-      size: 40,
-      anchor: 'left',
-    }).show(s.said('Speed is distance divided by time'));
-    s.math('20 \\text{ min} = \\tfrac{1}{3} \\text{ hour}', {
-      x: 940,
-      y: 630,
-      size: 40,
-      anchor: 'left',
-    }).show(s.said('one third of an hour'));
-    s.math('6 \\div \\tfrac{1}{3} = 18 \\text{ km/h}', {
-      x: 940,
-      y: 700,
-      size: 40,
-      anchor: 'left',
-      color: 'success',
-    }).show(s.said('is eighteen kilometres per hour'));
-    s.text('back: 25 min, less steep, slower', {
-      x: 940,
-      y: 770,
+    plot(s, g, RIDE.slice(2), { color: 'brassDeep', width: 8 }).draw(down, 0.8);
+    label(s, 'down: coming back', 1000, 510).show(down);
+    label(s, 'home at 15:30', 1400, 510, { color: 'muted' }).show(s.said('fifteen thirty'));
+    label(s, 'down ≠ downhill', 1000, 620, { color: 'danger' }).show(s.said('not riding downhill'));
+  },
+
+  // Scene 3: Speed is the gradient. 4 km in 20 min = 12 km/h; back 4 km in 30 min = 8 km/h;
+  // Bassel 4 km in 15 min = 16 km/h, meeting Rahma where she is stopped, at (25, 4) = 14:25.
+  (s) => {
+    const g = rideGrid(s);
+    s.text('time', { x: 580, y: 746, size: 28 }).show(0, 0.4);
+    plot(s, g, RIDE).show(0, 0.4);
+    s.text('distance from home (km)', { x: 220, y: 210, size: 28, anchor: 'left' }).show(0, 0.4);
+    s.math('\\text{speed} = \\text{gradient} = \\text{distance} \\div \\text{time}', {
+      x: 1000,
+      y: 280,
       size: 36,
       anchor: 'left',
-    }).show(s.said('so that part is less steep'));
-  },
-
-  // Scene 3: Two journeys. Hana: d = t / 12; Youssef: d = (t - 10) / 4; they meet at (15, 1.25).
-  (s) => {
-    const g = grid(s, {
-      L: 220,
-      T: 250,
-      w: 640,
-      h: 420,
-      x0: 0,
-      x1: 40,
-      xs: 5,
-      y0: 0,
-      y1: 3.5,
-      ys: 0.5,
-      xname: 'time (minutes)',
-      yname: 'distance from school (km)',
+    }).show(s.said('the gradient is the speed'));
+    const out = s.math(['4 \\text{ km in } \\tfrac{1}{3} \\text{ hour}', '= 12 \\text{ km/h}'], {
+      x: 1000,
+      y: 360,
+      size: 36,
+      anchor: 'left',
     });
-    const hana = s.said('Hana walks');
+    out.part(0).show(s.said('a third of an hour'));
+    out.part(1).show(s.said('is twelve kilometres per hour'));
+    const back = s.math(
+      ['\\text{back: } 4 \\text{ km in } \\tfrac{1}{2} \\text{ hour}', '= 8 \\text{ km/h}'],
+      {
+        x: 1000,
+        y: 440,
+        size: 36,
+        anchor: 'left',
+      },
+    );
+    back.part(0).show(s.said('four kilometres in half an hour'));
+    back.part(1).show(s.said('is eight kilometres per hour'));
     plot(
       s,
       g,
       [
-        [0, 0],
-        [36, 3],
+        [10, 0],
+        [25, 4],
+      ],
+      { color: 'brassDeep', width: 6 },
+    ).draw(s.said('Bassel leaves ten minutes'), 1);
+    label(s, 'Bassel: 16 km/h', 1000, 520, { color: 'brassDeep' }).show(
+      s.said('sixteen kilometres per hour'),
+    );
+    const claim = label(s, 'higher = faster?', 1000, 600, { color: 'muted' });
+    claim.show(s.said('Her line is higher'));
+    strike(s, claim, s.said('Wrong again'));
+    label(s, 'steeper = faster', 1340, 600, { color: 'success' }).show(
+      s.said('faster means steeper'),
+    );
+    pt(s, g, 25, 4, { color: 'success' }).pop(s.said('Where the lines cross'));
+    label(s, 'Bassel catches up at 14:25', 1000, 680, { color: 'success' }).show(
+      s.said('fourteen twenty-five'),
+    );
+  },
+
+  // Scene 4: The fixed charge and the rate, shop A: C = 10h + 20.
+  (s) => {
+    const g = costGrid(s);
+    plot(
+      s,
+      g,
+      [
+        [0, shopA(0)],
+        [6, shopA(6)],
       ],
       { color: 'brassDeep' },
-    ).draw(hana, 1.5);
-    s.text('Hana: 3 km in 36 min = 5 km/h', {
-      x: 960,
-      y: 300,
-      size: 34,
-      anchor: 'left',
-      color: 'brassDeep',
-    }).show(s.said('which is five kilometres per hour'));
-    const you = s.said('Youssef leaves');
-    plot(s, g, [
-      [10, 0],
-      [22, 3],
-    ]).draw(you, 1.2);
-    s.text('Youssef: 3 km in 12 min = 15 km/h', {
-      x: 960,
-      y: 380,
-      size: 34,
-      anchor: 'left',
+    ).draw(s.said('the cost graph for shop A'), 1);
+    const fixed = s.said('already twenty pounds');
+    pt(s, g, 0, 20, { color: 'brassDeep' }).pop(fixed);
+    label(s, 'fixed charge = 20 pounds', 1080, 300).show(fixed);
+    label(s, '= y-intercept', 1080, 360, { color: 'muted' }).show(
+      s.said('which is the y-intercept'),
+    );
+    const step = s.said('Each extra hour adds ten pounds');
+    s.line(g(2, 40)[0], g(2, 40)[1], g(3, 40)[0], g(3, 40)[1], { color: 'ink', width: 3 }).draw(
+      step,
+      0.4,
+    );
+    s.line(g(3, 40)[0], g(3, 40)[1], g(3, 50)[0], g(3, 50)[1], { color: 'ink', width: 3 }).draw(
+      step + 0.4,
+      0.3,
+    );
+    s.text('+10', { x: g(3, 45)[0] + 46, y: g(3, 45)[1] + 4, size: 30 }).show(step + 0.6);
+    label(s, 'gradient = 10 pounds per hour', 1080, 450).show(
+      s.said('the gradient is ten pounds per hour'),
+    );
+    s.math('C = 10h + 20', { x: 1080, y: 540, size: 44, anchor: 'left' }).show(
+      s.said('The rule is'),
+    );
+    s.math('y = mx + c', { x: 1480, y: 540, size: 36, anchor: 'left', color: 'muted' }).show(
+      s.said('y equals m x plus c'),
+    );
+    const up = s.said('go up from three');
+    s.dashed(g(3, 0)[0], g(3, 0)[1], g(3, 50)[0], g(3, 50)[1] + 12, up, 0.6, { color: 'skyDeep' });
+    s.dashed(g(3, 50)[0] - 12, g(3, 50)[1], g(0, 50)[0], g(0, 50)[1], up + 0.7, 0.6, {
       color: 'skyDeep',
-    }).show(s.said('which is fifteen kilometres per hour'));
-    const cross = s.said('Where the lines cross');
-    pt(s, g, 15, 1.25, { r: 13 }).pop(cross);
-    s.dashed(g(15, 1.25)[0], g(15, 1.25)[1] + 16, g(15, 0)[0], g(15, 0)[1], cross, 0.8, {
-      color: 'muted',
     });
-    const at = s.said('at fifteen minutes');
-    s.text('(15, 1.25)', {
-      x: g(15, 1.25)[0] - 24,
-      y: g(15, 1.25)[1] - 36,
-      size: 30,
-      anchor: 'right',
-    }).show(at);
-    s.text('passes at 15 min, 1.25 km', { x: 960, y: 500, size: 34, anchor: 'left' }).show(at);
-    s.text('36 − 22 = 14 min earlier', {
-      x: 960,
-      y: 600,
-      size: 34,
-      anchor: 'left',
-      color: 'success',
-    }).show(s.said('fourteen minutes before'));
-  },
-
-  // Scene 4: Conversion graphs. The line is F = 1.8 C + 32: (25, 77), (60, 140), (0, 32).
-  (s) => {
-    const F = (c) => 1.8 * c + 32;
-    const g = grid(s, {
-      L: 260,
-      T: 230,
-      w: 600,
-      h: 440,
-      x0: 0,
-      x1: 100,
-      xs: 10,
-      xl: 20,
-      y0: 0,
-      y1: 220,
-      ys: 20,
-      yl: 40,
-      xname: 'temperature (°C)',
-      yname: 'temperature (°F)',
-    });
-    plot(s, g, [
-      [0, F(0)],
-      [100, F(100)],
-    ]).show(0, 0.4);
-    const up = s.said('go up to the line');
-    s.dashed(g(25, 0)[0], g(25, 0)[1], g(25, F(25))[0], g(25, F(25))[1], up, 0.6);
-    s.dashed(g(25, F(25))[0], g(25, F(25))[1], g(0, F(25))[0], g(0, F(25))[1], up + 0.7, 0.6);
-    s.text('25 °C → 77 °F', { x: 1000, y: 300, size: 36, anchor: 'left', color: 'brassDeep' }).show(
-      s.said('That is seventy'),
-    );
-    const across = s.said('goes across');
-    s.dashed(g(0, 140)[0], g(0, 140)[1], g(60, 140)[0], g(60, 140)[1], across, 0.7, {
-      color: 'success',
-    });
-    s.dashed(g(60, 140)[0], g(60, 140)[1], g(60, 0)[0], g(60, 0)[1], across + 0.8, 0.7, {
-      color: 'success',
-    });
-    s.text('140 °F → 60 °C', { x: 1000, y: 380, size: 36, anchor: 'left', color: 'success' }).show(
-      s.said('to sixty degrees Celsius'),
-    );
-    pt(s, g, 0, 32, { color: 'brassDeep', r: 13 }).pop(s.said('Look where the line starts'));
-    s.text('0 °C = 32 °F: not (0, 0)', {
-      x: 1000,
-      y: 480,
-      size: 36,
-      anchor: 'left',
-      color: 'danger',
-    }).show(s.said('is thirty-two degrees Fahrenheit'));
-    s.text('1 kg ≈ 2.2 lb', { x: 1000, y: 580, size: 36, anchor: 'left' }).show(
-      s.said('about two point two'),
-    );
-    s.text('approximate', { x: 1000, y: 650, size: 36, anchor: 'left', color: 'brassDeep' }).show(
-      s.said('so say about'),
+    label(s, '3 hours: 50 pounds', 1080, 630, { color: 'success' }).show(
+      s.said('which gives fifty pounds'),
     );
   },
 
-  // Scene 5: Containers filling. Each holds 10 pi cubic units and fills in 10 s from a tap of
-  // pi a second. Cylinder: radius root 2.5, height 4. Wide then narrow: radius 2 for 2 units, then
-  // radius 1 for 2 units. Cone, point down: radius k h with k squared = 30 / 64, height 4.
+  // Scene 5: Where two lines cross. 10h + 20 = 15h at h = 4, C = 60; at 5 hours 70 and 75.
   (s) => {
-    s.text('Same tap, same volume', { x: 960, y: 150, font: 'jost', size: 48 }).show(0, 0.4);
-    const rc = Math.sqrt(2.5);
-    const k = Math.sqrt(30 / 64);
-    const depth = {
-      cyl: (t) => (Math.PI * t) / (Math.PI * rc * rc),
-      two: (t) => (t <= 8 ? t / 4 : 2 + (t - 8)),
-      cone: (t) => Math.cbrt((3 * t) / (k * k)),
-    };
-    const wall = {
-      cyl: [
-        [-rc, 4],
-        [-rc, 0],
-        [rc, 0],
-        [rc, 4],
+    const g = costGrid(s);
+    plot(
+      s,
+      g,
+      [
+        [0, shopA(0)],
+        [6, shopA(6)],
       ],
-      two: [
-        [-1, 4],
-        [-1, 2],
-        [-2, 2],
-        [-2, 0],
-        [2, 0],
-        [2, 2],
-        [1, 2],
-        [1, 4],
-      ],
-      cone: [
-        [-4 * k, 4],
-        [0, 0],
-        [4 * k, 4],
-      ],
-    };
-    const cols = [
-      { key: 'cyl', cx: 600, note: 'straight', cue: 'In the cylinder' },
-      {
-        key: 'two',
-        cx: 940,
-        note: 'two straight parts',
-        cue: 'So the graph has two straight parts',
-      },
-      { key: 'cone', cx: 1260, note: 'a curve', cue: 'That gives a curve' },
-    ];
-    for (const c of cols) {
-      const d = wall[c.key]
-        .map(([r, h], i) => `${i ? 'L' : 'M'} ${c.cx + r * 40} ${420 - h * 40}`)
-        .join(' ');
-      s.path(d, { fill: 'tile', width: 4 }).show(0, 0.4);
-      const g = grid(s, {
-        L: c.cx - 110,
-        T: 500,
-        w: 220,
-        h: 200,
-        x0: 0,
-        x1: 10,
-        xs: 2,
-        xl: 10,
-        y0: 0,
-        y1: 4,
-        ys: 1,
-        yl: 4,
-      });
-      const t = s.said(c.cue);
-      curve(s, g, depth[c.key], 0, 10).draw(t, 1.5);
-      s.text(c.note, { x: c.cx, y: 790, size: 32, color: 'skyDeep' }).show(t);
-    }
-    s.text('depth (up) against time (across)', { x: 960, y: 220, size: 30, color: 'muted' }).show(
+      { color: 'brassDeep' },
+    ).show(0, 0.4);
+    s.text('A', { x: g(6, 80)[0] + 30, y: g(6, 80)[1] + 14, size: 32, color: 'brassDeep' }).show(
       0,
       0.4,
     );
-    s.text('narrow is steep, wide is gentle', { x: 960, y: 860, size: 36, color: 'success' }).show(
-      s.said('Narrow means steep'),
-    );
-  },
-
-  // Scene 6: A graph from a story. Corners (0, 0), (20, 1.5), (30, 1.5), (45, 7.5).
-  (s) => {
-    const g = grid(s, {
-      L: 220,
-      T: 250,
-      w: 600,
-      h: 400,
-      x0: 0,
-      x1: 50,
-      xs: 5,
-      xl: 10,
-      y0: 0,
-      y1: 8,
-      ys: 1,
-      xname: 'time (minutes)',
-      yname: 'distance from home (km)',
-    });
-    pt(s, g, 0, 0).show(0, 0.4);
-    const walk = s.said('That gives the point twenty');
+    const addB = s.said('Now add shop B');
     plot(s, g, [
       [0, 0],
-      [20, 1.5],
-    ]).draw(walk, 0.8);
-    pt(s, g, 20, 1.5).pop(walk + 0.8);
-    s.text('walk: (20, 1.5)', { x: 960, y: 300, size: 36, anchor: 'left' }).show(walk);
-    const wait = s.said('so the next point');
-    plot(s, g, [
-      [20, 1.5],
-      [30, 1.5],
-    ]).draw(wait, 0.6);
-    pt(s, g, 30, 1.5).pop(wait + 0.6);
-    s.text('wait: (30, 1.5)', { x: 960, y: 380, size: 36, anchor: 'left' }).show(wait);
-    const bus = s.said('That gives forty-five');
-    plot(s, g, [
-      [30, 1.5],
-      [45, 7.5],
-    ]).draw(bus, 0.8);
-    pt(s, g, 45, 7.5).pop(bus + 0.8);
-    s.text('bus: (45, 7.5)', { x: 960, y: 460, size: 36, anchor: 'left' }).show(bus);
-    const grad = s.said('The gradient of the bus part');
-    s.line(g(30, 1.5)[0], g(30, 1.5)[1], g(45, 1.5)[0], g(45, 1.5)[1], {
-      color: 'skyDeep',
-      width: 4,
-      dash: '12 10',
-    }).draw(grad, 0.6);
-    s.line(g(45, 1.5)[0], g(45, 1.5)[1], g(45, 7.5)[0], g(45, 7.5)[1], {
-      color: 'brassDeep',
-      width: 4,
-      dash: '12 10',
-    }).draw(grad + 0.6, 0.6);
-    s.text('15 min', {
-      x: g(37.5, 1.5)[0],
-      y: g(37.5, 1.5)[1] + 34,
-      size: 28,
-      color: 'skyDeep',
-    }).show(grad);
-    s.text('6 km', {
-      x: g(45, 4.5)[0] + 20,
-      y: g(45, 4.5)[1],
-      size: 28,
-      color: 'brassDeep',
-      anchor: 'left',
-    }).show(grad + 0.6);
-    s.math('6 \\div 15 \\times 60 = 24 \\text{ km/h}', {
-      x: 960,
-      y: 570,
-      size: 42,
-      anchor: 'left',
-      color: 'success',
-    }).show(s.said('is twenty-four kilometres per hour'));
-    s.text('rate = up units per across unit', { x: 960, y: 660, size: 34, anchor: 'left' }).show(
-      s.said('units up, per the units across'),
+      [6, shopB(6)],
+    ]).draw(addB, 1);
+    s.text('B', { x: g(6, 90)[0] + 30, y: g(6, 90)[1] - 10, size: 32, color: 'skyDeep' }).show(
+      addB + 1,
     );
+    const cross = s.said('The lines cross');
+    pt(s, g, 4, 60, { color: 'success' }).pop(cross);
+    s.dashed(g(4, 60)[0], g(4, 60)[1] + 14, g(4, 0)[0], g(4, 0)[1], cross + 0.3, 0.6, {
+      color: 'success',
+    });
+    s.dashed(g(4, 60)[0] - 14, g(4, 60)[1], g(0, 60)[0], g(0, 60)[1], cross + 0.6, 0.6, {
+      color: 'success',
+    });
+    label(s, 'same cost: 4 hours, 60 pounds', 1080, 300, { color: 'success' }).show(
+      s.said('both shops cost the same'),
+    );
+    s.math('20 + 4 \\times 10 = 60', { x: 1080, y: 380, size: 36, anchor: 'left' }).show(
+      s.said('Check it with the rules'),
+    );
+    s.math('4 \\times 15 = 60', { x: 1480, y: 380, size: 36, anchor: 'left' }).show(
+      s.said('four fifteens are sixty'),
+    );
+    label(s, 'under 4 hours: B is cheaper', 1080, 470).show(s.said('B is cheaper'));
+    label(s, 'over 4 hours: A is cheaper', 1080, 550).show(s.said('A is cheaper'));
+    const five = s.said('seventy-five at B');
+    pt(s, g, 5, 70, { color: 'brassDeep', r: 9 }).pop(five - 1);
+    pt(s, g, 5, 75, { color: 'skyDeep', r: 9 }).pop(five);
+    label(s, '5 hours: A 70, B 75', 1080, 630).show(five);
+    label(s, 'Bassel: half right', 1080, 710, { color: 'muted' }).show(s.said('only half right'));
   },
 
-  // Scene 7: The cooling curve T = 20 + 70 x 2^(-t/10), and the same prices on two axes.
+  // Scene 6: A rate that goes down. w = 600 − 50t: 400 left after 4 hours, empty after 12.
   (s) => {
-    const T = (t) => 20 + 70 * Math.pow(2, -t / 10);
     const g = grid(s, {
-      L: 200,
-      T: 260,
-      w: 400,
+      L: 240,
+      T: 250,
+      w: 720,
+      h: 420,
+      x0: 0,
+      x1: 12,
+      xs: 1,
+      xl: 2,
+      y0: 0,
+      y1: 700,
+      ys: 100,
+      xname: 'time (hours)',
+      yname: 'water in the tank (litres)',
+    });
+    const w = (t) => 600 - 50 * t;
+    pt(s, g, 0, 600).pop(s.said('holds six hundred litres'));
+    const four = s.said('four hundred litres in four hours');
+    plot(s, g, [
+      [0, 600],
+      [4, w(4)],
+    ]).draw(four, 0.8);
+    pt(s, g, 4, 400).pop(four + 0.8);
+    const fall = s.said('The line falls two hundred');
+    s.line(g(0, 600)[0], g(0, 600)[1], g(4, 600)[0], g(4, 600)[1], { color: 'ink', width: 3 }).draw(
+      fall,
+      0.4,
+    );
+    s.line(g(4, 600)[0], g(4, 600)[1], g(4, 400)[0], g(4, 400)[1] - 12, {
+      color: 'ink',
+      width: 3,
+    }).draw(fall + 0.4, 0.4);
+    s.text('4 hours', { x: g(2, 600)[0], y: g(2, 600)[1] - 30, size: 28 }).show(fall + 0.4);
+    s.text('−200', { x: g(4, 500)[0] + 20, y: g(4, 500)[1], size: 28, anchor: 'left' }).show(
+      fall + 0.8,
+    );
+    s.math('\\text{gradient} = -200 \\div 4 = -50', {
+      x: 1080,
+      y: 300,
+      size: 36,
+      anchor: 'left',
+    }).show(s.said('the gradient is negative fifty'));
+    label(s, 'falls 50 litres per hour', 1080, 380).show(s.said('fifty litres every hour'));
+    s.math('w = 600 - 50t', { x: 1080, y: 470, size: 44, anchor: 'left' }).show(
+      s.said('The equation is'),
+    );
+    const div = s.said('Six hundred divided by fifty is twelve');
+    plot(
+      s,
+      g,
+      [
+        [4, w(4)],
+        [12, w(12)],
+      ],
+      { dash: '14 12' },
+    ).draw(div, 1);
+    s.math('600 \\div 50 = 12', { x: 1080, y: 560, size: 36, anchor: 'left' }).show(div);
+    const empty = s.said('empty after twelve hours');
+    pt(s, g, 12, 0, { color: 'success' }).pop(empty);
+    label(s, 'empty after 12 hours', 1080, 640, { color: 'success' }).show(empty);
+  },
+
+  // Scene 7: Speed-time graphs. Speed up 0 to 20 m/s in 20 s, steady 30 s, slow to 0 in 10 s.
+  (s) => {
+    const o = {
+      L: 220,
+      T: 250,
+      w: 660,
       h: 400,
       x0: 0,
-      x1: 40,
-      xs: 5,
-      xl: 10,
+      x1: 60,
+      xs: 10,
       y0: 0,
-      y1: 100,
-      ys: 10,
-      yl: 20,
-      xname: 'time (minutes)',
-      yname: 'temperature (°C)',
-    });
-    s.line(g(0, 20)[0], g(0, 20)[1], g(40, 20)[0], g(40, 20)[1], {
-      color: 'muted',
-      width: 3,
-      dash: '10 8',
-      layer: 'under',
-    }).show(0, 0.4);
-    const tea = s.said('This cup of tea');
-    curve(s, g, T, 0, 40).draw(tea, 1.5);
-    [0, 10, 20].forEach((t, i) => pt(s, g, t, T(t)).pop(tea + 0.5 * i));
-    s.text('−35', {
-      x: g(10, 72.5)[0] + 24,
-      y: g(10, 72.5)[1],
-      size: 30,
-      color: 'brassDeep',
-      anchor: 'left',
-    }).show(s.said('thirty-five degrees'));
-    s.text('−17.5', {
-      x: g(20, 46.25)[0] + 24,
-      y: g(20, 46.25)[1],
-      size: 30,
-      color: 'brassDeep',
-      anchor: 'left',
-    }).show(s.said('seventeen and a half'));
-    const two = s.said('These two graphs');
-    const prices = [40, 41, 42, 44];
-    const box = (L, y0, y1, ys) =>
-      grid(s, {
-        L,
-        T: 300,
-        w: 240,
-        h: 320,
-        x0: 0,
-        x1: 4,
-        xs: 1,
-        y0,
-        y1,
-        ys,
-        skipX0: true,
-        xname: 'month',
-        yname: 'price (pounds)',
-      });
-    const gA = box(800, 0, 50, 10);
-    const gB = box(1140, 40, 45, 1);
-    [gA, gB].forEach((gg) => {
-      plot(
-        s,
-        gg,
-        prices.map((p, i) => [i + 1, p]),
-      ).draw(two, 1);
-      prices.forEach((p, i) => pt(s, gg, i + 1, p, { r: 9 }).pop(two + 0.3 * i));
-    });
-    s.text('a small rise', { x: 920, y: 750, size: 32, color: 'success' }).show(
-      s.said('looks huge'),
+      y1: 25,
+      ys: 5,
+      xname: 'time (seconds)',
+      yname: 'speed (m/s)',
+    };
+    const g = grid(s, o);
+    s.text('speed-time graph', { x: 960, y: 150, font: 'jost', size: 44 }).show(
+      s.said('This speed-time graph shows'),
     );
-    s.text('looks huge', { x: 1260, y: 750, size: 32, color: 'danger' }).show(s.said('looks huge'));
-    s.text('steeper = faster, not higher', {
-      x: 960,
-      y: 830,
-      size: 38,
-      font: 'jost',
-    }).show(s.said('the steeper line'));
+    const rise = s.said('rises steadily');
+    plot(s, g, [
+      [0, 0],
+      [20, 20],
+    ]).draw(rise, 0.8);
+    label(s, 'speeding up steadily', 1040, 290).show(rise);
+    const flat = s.said('Then the line is flat');
+    plot(s, g, [
+      [20, 20],
+      [50, 20],
+    ]).draw(flat, 0.8);
+    const claim = label(s, 'Bassel: “stopped!”', 1040, 370, { color: 'muted' });
+    claim.show(s.said('the train has stopped'));
+    strike(s, claim, s.said('quite a trick'));
+    label(s, 'flat: steady speed, 20 m/s', 1040, 450, { color: 'success' }).show(
+      s.said('flat here means a steady speed'),
+    );
+    const slow = s.said('slows down to a stop');
+    plot(s, g, [
+      [50, 20],
+      [60, 0],
+    ]).draw(slow, 0.6);
+    label(s, 'slowing down to a stop', 1040, 530).show(slow);
+    s.ringAround(o.yItem, { pad: 10 }).draw(s.said('read the labels'), 0.5);
+    label(s, 'read the axis labels first', 1040, 630, { color: 'brassDeep', font: 'jost' }).show(
+      s.said('read the labels'),
+    );
   },
 
-  // Scene 8: Summary
+  // Scene 8: Summary and your turn. Shop C 30 + 5h = 15h at h = 3: 45 pounds each.
   (s) => {
     s.text('Summary', { x: 960, y: 150, font: 'jost', size: 52 }).show(0, 0.3);
+    const list = s.group();
     [
-      ['up is moving away', 'Up: moving away. Flat: stopped. Down: coming back.'],
-      ['The steeper the line', 'Steeper means faster. Speed = distance ÷ time.'],
-      ['Read conversion graphs', 'Conversion graphs: up and across. Rounded factor: "about".'],
-      ['Narrow containers fill', 'Narrow containers fill steeply, wide ones gently.'],
-      ['A gradient is a rate', 'A gradient is a rate: km per hour, pounds per item.'],
-      ['always check the axes', 'Check where the axes start before you believe a graph.'],
-    ].forEach(([words, t], i) =>
-      s.text(t, { x: 400, y: 270 + i * 85, anchor: 'left', size: 38 }).show(s.said(words)),
+      ['distance-time graph: gradient = speed', 'on a distance-time graph the gradient'],
+      ['cost graph: y-intercept = fixed charge, gradient = cost per hour', 'on a cost graph'],
+      ['two lines cross: the two amounts are equal', 'Where two lines cross'],
+    ].forEach(([t, words], i) => {
+      const at = s.said(words);
+      s.dot(300, 250 + i * 80, { parent: list, color: 'brass', r: 7 }).show(at, 0.3);
+      s.text(t, { parent: list, x: 330, y: 250 + i * 80, anchor: 'left', size: 34 }).show(at, 0.3);
+    });
+    const turn = s.said('Here is your turn');
+    const card = s.group();
+    s.box({ parent: card, x: 960, y: 540, w: 1300, h: 150, radius: 28, color: 'line', stroke: 2 });
+    s.text('Your turn: shop C charges 30 pounds to start and 5 pounds an hour.', {
+      parent: card,
+      x: 960,
+      y: 510,
+      size: 34,
+    });
+    s.text('After how many hours do shops C and B cost the same?', {
+      parent: card,
+      x: 960,
+      y: 570,
+      size: 34,
+    });
+    card.show(turn, 0.4);
+    s.compassArc(1660, 540, 30, s.said('Pause the video'), 0.6);
+    s.math('30 + 5h = 15h', { x: 700, y: 680, size: 44 }).show(s.said('B costs ten pounds more'));
+    s.math('30 = 10h', { x: 1100, y: 680, size: 44 }).show(s.said('makes up the thirty pounds'));
+    s.math('h = 3', { x: 700, y: 750, size: 44, color: 'success' }).show(s.said('in three hours'));
+    s.text('45 pounds each', { x: 1100, y: 750, size: 40, color: 'success', font: 'jost' }).show(
+      s.said('forty-five pounds'),
     );
-    s.compassArc(960, 800, 40, s.said('before you believe a graph') + 1, 0.8);
   },
 ]);

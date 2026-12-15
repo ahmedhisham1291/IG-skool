@@ -1,204 +1,163 @@
 # Interpreting graphs: video script
 
-- **Lesson:** Year 8, Unit 11 Graphs, lesson 11.4 Interpreting graphs (with the Year 9 part:
-  drawing a graph from a story, a gradient as a rate with units, straight and curved graphs in
-  context, misleading readings)
-- **Target length:** about 4 minutes 50 seconds (8 scenes, 290 seconds, about 700 words at about
-  145 words a minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+- **Lesson:** Year 8, Unit 11 Graphs, lesson 11.4 Interpreting graphs, with the matching Year 9
+  section taught in the same lesson (straight-line graphs as rates, their equations, and using
+  them to predict)
+- **Target length:** 4 to 5 minutes (8 scenes, about 3 800 narrated characters)
+- **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, model eleven_v4)
 - **Learning objectives:**
-  - Read a distance-time graph: moving away, stopped, coming back.
-  - Find a speed from the slope of a distance-time graph, in km per hour, and compare two
-    journeys on one grid.
-  - Read conversion graphs both ways, and say "about" when the factor is rounded.
-  - Match the shape of a container to the graph of its depth as it fills.
-  - Draw a graph from a story, read a gradient as a rate with its units, tell straight and
-    curved graphs apart in context, and spot misleading readings.
-- **Pronunciation:** none needed.
+  - Read a graph with several parts: moving away, stopped, coming back, with times on a 24-hour
+    clock.
+  - Find a speed as the gradient of a distance-time graph; compare two journeys and say what a
+    crossing point means.
+  - On a cost graph, read the fixed charge as the y-intercept and the charge per hour as the
+    gradient; write the rule; find where two lines give the same cost.
+  - Read a falling straight line as a steady rate of decrease, write its equation and find when
+    it reaches zero.
+  - Tell a speed-time graph from a distance-time graph by reading the axis labels first.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). The hook is a
+  real choice on the Nile corniche: two bike-hire shops, one with a starting charge and one
+  without. Bassel is sure the shop with no starting charge is always cheaper; the crossing point
+  of the two cost lines settles it in scene 5, and the "Your turn" adds a third shop. Running
+  gag: Bassel reads every graph in one glance and the graph always wins (he reads "higher" as
+  "faster", and a flat line on a speed-time graph as "stopped"). Curved graphs (a changing rate) are taught in the notes. Every number is exact; the
+  humour never changes the maths.
+- **Characters (all invented):** Rahma and her brother Bassel. They appear in no other lesson.
+- **Pronunciation:** none needed. Clock times are spoken as "fourteen hundred", "fourteen
+  twenty-five", "fifteen thirty".
 
 ## Style notes for the animator
 
-- Canvas 1920 × 1080, background `paper`. Every graph is drawn through its own mapping from
-  coordinates to the canvas: each corner of a journey, each crossing point and each reading is
-  placed from its numbers, the conversion line from °F = 1.8 × °C + 32, the cooling curve from
-  20 + 70 × 2^(−t/10), and the depth curves from the volumes of the containers. The three
-  containers of scene 5 are drawn to scale and each holds the same volume.
-- Grid lines `line`, axes `ink`, journey and graph lines `skyDeep`, a second journey `brassDeep`,
-  readings dashed in `brass`. Numbers on the axes sit outside the grid.
-- Titles in Jost 500, body in Inter. Right answers in `success`, warnings in `danger`.
-- Motion 260 ms ease-out for moves, 180 ms for fades. One brass arc at the very end.
+- Canvas 1920 × 1080, background `paper`. Every graph is drawn through its grid's own mapping
+  from coordinates to the canvas: each corner of a line, each crossing point and each reading is
+  placed from its numbers. Rahma's ride: (0, 0), (20, 4), (60, 4), (90, 0) in minutes after
+  14:00 and km. Bassel: (10, 0) to (25, 4). Shop A: C = 10h + 20; shop B: C = 15h. Tank:
+  w = 600 − 50t. Train: (0, 0), (20, 20), (50, 20), (60, 0) in seconds and m/s.
+- Grid lines `line`, axes `ink`, the first line `skyDeep`, a second line `brassDeep`, readings
+  dashed. Numbers on the axes sit outside the grid.
+- Titles in Jost 500, body in Inter. Right answers in `success`, mistakes in `danger`.
+- One brass arc at the very end, the only decoration.
 - Keep the corner zones clear (x below 520 or above 1400, with y below 200 or above 780).
 
 ## Scene 1: Hook
 
 **Narration:**
-"Karim rides his bike from home to a friend's house in Maadi, and then rides back. His phone draws
-a graph of the trip. Time goes across. His distance from home goes up. Without one word, this graph
-tells you when he moved, how fast he went, when he stopped and when he turned round. Today we read
-graphs like this one, and then we draw our own."
+Rahma and her brother Bassel want to hire bikes on the Nile corniche this afternoon. Shop A charges twenty pounds to start, and then ten pounds for every hour. Shop B has no starting charge, but every hour costs fifteen pounds. Bassel is completely sure that no starting charge is always cheaper. By the end of this video, one graph will tell you exactly when to choose each shop.
 
 **On screen:**
-1. 0.0 s: the title "Interpreting graphs" at (960, 130), Jost 56 px; an empty grid, time 0 to 60
-   minutes across and distance 0 to 7 km up (left edge 560, top 240, 12 px a minute, 60 px a km).
-2. With "His phone draws": the journey line through (0, 0), (20, 6), (35, 6) and (60, 0) draws on.
-3. With "Time goes across": "time (minutes)" under the grid. With "distance from home goes up":
-   "distance from home (km)" above it.
-4. With "when he moved", "when he stopped" and "when he turned round": a dot on each part.
+1. 0.0 s: the title "Interpreting graphs" at (960, 130), Jost 56 px.
+2. With "Shop A charges": a card at (680, 400): "Shop A", "20 pounds to start", "+ 10 pounds an hour".
+3. With "Shop B has no starting charge": a card at (1240, 400): "Shop B", "no starting charge", "15 pounds an hour".
+4. With "Bassel is completely sure": "Bassel: “no starting charge is always cheaper!”" at (960, 620) in muted.
+5. With "one graph will tell you": a brass question mark pops at (960, 720).
 
 **Duration:** 30 s
 
-## Scene 2: Reading a journey
+## Scene 2: A graph with several parts
 
 **Narration:**
-"Read the graph one part at a time. The first part goes up, so Karim is moving away from home. He
-rides six kilometres in twenty minutes. Then the line is flat. His distance from home does not
-change, so he has stopped, for fifteen minutes. The last part goes down. He is coming back, and he
-is home at sixty minutes. Going down does not mean riding downhill. How fast was he going out?
-Speed is distance divided by time. Twenty minutes is one third of an hour. Six divided by one third
-is eighteen kilometres per hour. Coming back takes twenty-five minutes, so that part is less steep,
-and slower."
+First, a graph with several parts, drawn by Rahma's phone on a bike ride. Time goes across on a twenty-four hour clock, and her distance from home goes up. She leaves at fourteen hundred and rides four kilometres in twenty minutes. Then the line is flat for forty minutes, because she has stopped to watch the feluccas. The last part goes down, so she is coming back, and she is home at fifteen thirty. Going down means getting closer to home, not riding downhill.
 
 **On screen:**
-1. 0.0 s: the journey grid on the left (left edge 220, top 250, 10 px a minute, 60 px a km) with
-   the journey line.
-2. With "moving away": part A brightens and "up: moving away" at (940, 280). With "six
-   kilometres in twenty minutes": "6 km in 20 min" under it.
-3. With "Then the line is flat": "flat: stopped" at (940, 380); with "fifteen minutes": "15 min".
-4. With "The last part goes down": "down: coming back" at (940, 480).
-5. With "Speed is distance": speed = distance ÷ time at (940, 580). With "one third of an hour":
-   20 min = 1/3 h. With "is eighteen": 6 ÷ 1/3 = 18 km/h in success.
-6. With "twenty-five minutes": "back: 6 ÷ 25 × 60 = 14.4 km/h".
+1. 0.0 s: a grid, time 14:00 to 15:40 across (labels every 20 minutes) and 0 to 5 km up (left edge 220, top 250, 7.2 px a minute, 84 px a km).
+2. With "a graph with several parts": Rahma's line through (0, 0), (20, 4), (60, 4), (90, 0) draws on.
+3. With "Time goes across": "time" under the grid; with "her distance from home goes up": "distance from home (km)" above it.
+4. With "rides four kilometres in twenty minutes": the first part brightens; "up: moving away, 4 km in 20 min" at (1000, 290).
+5. With "Then the line is flat": the second part brightens; "flat: stopped" at (1000, 400); with "forty minutes": "40 min".
+6. With "The last part goes down": the third part brightens; "down: coming back" at (1000, 510); with "fifteen thirty": "home at 15:30" at (1400, 510).
+7. With "not riding downhill": "down ≠ downhill" in danger at (1000, 620).
 
-**Duration:** 46 s
+**Duration:** 42 s
 
-## Scene 3: Two journeys
+## Scene 3: Speed is the gradient
 
 **Narration:**
-"Now two journeys on one grid. Hana walks three kilometres from school to the library. She takes
-thirty-six minutes, which is five kilometres per hour. Youssef leaves ten minutes later and cycles.
-He takes only twelve minutes, which is fifteen kilometres per hour. His line is steeper, because he
-is faster. Where the lines cross, they are in the same place at the same time. Youssef passes Hana
-at fifteen minutes, one and a quarter kilometres from school. He gets there fourteen minutes before
-her."
+On a distance-time graph, the gradient is the speed. Four kilometres in twenty minutes, a third of an hour, is twelve kilometres per hour. Coming back, four kilometres in half an hour is eight kilometres per hour, so that line is less steep. Bassel leaves ten minutes after Rahma and rides at sixteen kilometres per hour. Her line is higher, so Bassel moans that she is faster. Wrong again, Bassel, because faster means steeper, not higher. Where the lines cross, they are in the same place at the same time, so he catches her at fourteen twenty-five.
 
 **On screen:**
-1. 0.0 s: a grid, time 0 to 40 minutes and distance from school 0 to 3.5 km (left edge 220, top
-   250, 16 px a minute, 120 px a km).
-2. With "Hana walks": her line from (0, 0) to (36, 3) in brassDeep; with "five kilometres per hour":
-   "Hana: 3 km in 36 min = 5 km/h" at (980, 300).
-3. With "Youssef leaves": his line from (10, 0) to (22, 3) in skyDeep; with "fifteen kilometres per
-   hour": "Youssef: 3 km in 12 min = 15 km/h" at (980, 380).
-4. With "Where the lines cross": a dot at (15, 1.25) and a dashed line down to the time axis; with
-   "at fifteen minutes": "(15, 1.25)" by the dot and "passes at 15 min, 1.25 km" at (980, 500).
-5. With "fourteen minutes before": "36 − 22 = 14 min" in success at (980, 600).
+1. 0.0 s: the grid and Rahma's line of scene 2.
+2. With "the gradient is the speed": "speed = gradient = distance ÷ time" at (1000, 280).
+3. With "a third of an hour": "4 km in ⅓ hour"; with "is twelve kilometres per hour": "= 12 km/h", at (1000, 360).
+4. With "four kilometres in half an hour": "back: 4 km in ½ hour"; with "is eight kilometres per hour": "= 8 km/h", at (1000, 440).
+5. With "Bassel leaves ten minutes": his line from (10, 0) to (25, 4) draws on in brassDeep; with "sixteen kilometres per hour": "Bassel: 16 km/h" at (1000, 520).
+6. With "Her line is higher": "higher = faster?" at (1000, 600) in muted; with "Wrong again": struck through in danger; with "faster means steeper": "steeper = faster" in success at (1340, 600).
+7. With "Where the lines cross": a success dot at (25, 4); with "fourteen twenty-five": "Bassel catches up at 14:25" at (1000, 680).
 
-**Duration:** 36 s
+**Duration:** 48 s
 
-## Scene 4: Conversion graphs
+## Scene 4: The fixed charge and the rate
 
 **Narration:**
-"A conversion graph changes one unit into another. This one changes degrees Celsius into degrees
-Fahrenheit. For twenty-five degrees Celsius, go up to the line, then across. That is seventy-seven
-degrees Fahrenheit. To go the other way, start on the other axis. One hundred and forty degrees
-Fahrenheit goes across, then down, to sixty degrees Celsius. Look where the line starts. Zero
-degrees Celsius is thirty-two degrees Fahrenheit, so you cannot just double. Some graphs use a
-rounded number, such as one kilogram is about two point two pounds of weight. Then every reading is
-approximate, so say about."
+Back to the bikes, with the cost graph for shop A, hours across and pounds up. At zero hours the cost is already twenty pounds, the fixed charge, which is the y-intercept. Each extra hour adds ten pounds, so the gradient is ten pounds per hour. The rule is cost equals ten times the hours plus twenty, just like y equals m x plus c. For three hours, go up from three to the line and then across, which gives fifty pounds.
 
 **On screen:**
-1. 0.0 s: a grid, 0 to 100 °C across and 0 to 220 °F up (left edge 260, top 230, 6 px a degree
-   Celsius, 2 px a degree Fahrenheit), the line from (0, 32) to (100, 212).
-2. With "go up to the line": a dashed line up from 25 to the line, then across; with
-   "seventy-seven": "25 °C → 77 °F" at (1000, 300).
-3. With "goes across": a dashed line across from 140 to the line, then down; with "to
-   sixty degrees": "140 °F → 60 °C" at (1000, 380).
-4. With "Look where the line starts": a brass dot at (0, 32); with "thirty-two degrees": "0 °C =
-   32 °F: not (0, 0)" at (1000, 480) in danger.
-5. With "about two point two": "1 kg ≈ 2.2 lb" at (1000, 580); with "say about": "approximate"
-   in brassDeep.
-
-**Duration:** 41 s
-
-## Scene 5: Containers filling
-
-**Narration:**
-"Water runs from a steady tap into three containers, each holding the same amount. In the cylinder
-the water rises at a steady rate, so the graph is a straight line. The second container is wide at
-the bottom and narrow at the top. The water rises slowly in the wide part, then quickly in the
-narrow part. So the graph has two straight parts, and the second is steeper. The cone is narrow at
-the bottom and wider and wider. The water rises fast at first, then more and more slowly. That gives
-a curve. Narrow means steep, and wide means gentle."
-
-**On screen:**
-1. 0.0 s: "Same tap, same volume" at (960, 150); three containers drawn to scale (40 px a unit,
-   bottoms at y = 420): a cylinder at x = 600, a wide cylinder under a narrow one at x = 940, a
-   cone with its point down at x = 1260; under each an empty depth-time grid (0 to 10 s, depth 0 to
-   4).
-2. With "In the cylinder": its straight line draws on; "straight" under it.
-3. With "two straight parts": the two-part line draws on; "two straight parts" under it.
-4. With "That gives a curve": the curve draws on; "a curve" under it.
-5. With "Narrow means steep": "narrow is steep, wide is gentle" at (960, 860).
+1. 0.0 s: a grid, hours 0 to 6 across and cost 0 to 100 pounds up (left edge 240, top 250, 110 px an hour, 4.2 px a pound).
+2. With "the cost graph for shop A": the line of C = 10h + 20 from (0, 20) to (6, 80) draws on in brassDeep.
+3. With "already twenty pounds": a dot at (0, 20) and "fixed charge = 20 pounds" at (1080, 300); with "which is the y-intercept": "= y-intercept" under it.
+4. With "Each extra hour adds ten pounds": a step from (2, 40) across to (3, 40) and up to (3, 50), "+10"; with "the gradient is ten pounds per hour": "gradient = 10 pounds per hour" at (1080, 450).
+5. With "The rule is": "C = 10h + 20" at (1080, 540); with "y equals m x plus c": "y = mx + c" beside it in muted.
+6. With "go up from three": a dashed reading up from (3, 0) to the line and across to (0, 50); with "which gives fifty pounds": "3 hours: 50 pounds" in success at (1080, 630).
 
 **Duration:** 38 s
 
-## Scene 6: A graph from a story, and rates
+## Scene 5: Where two lines cross
 
 **Narration:**
-"Now let us draw a graph from a story. Mona walks one and a half kilometres to a bus stop in twenty
-minutes. That gives the point twenty, one and a half. She waits ten minutes. The time goes on, but
-the distance stays the same, so the next point is thirty, one and a half. Then the bus takes her
-six kilometres in fifteen minutes. That gives forty-five, seven and a half. The gradient of the bus
-part is a rate. Six kilometres in fifteen minutes is twenty-four kilometres per hour. A rate is the
-units up, per the units across, like pounds per notebook."
+Now add shop B, whose line starts at zero and is steeper, at fifteen pounds per hour. The lines cross at four hours and sixty pounds, where both shops cost the same. Check it with the rules, twenty plus four tens is sixty, and four fifteens are sixty too. For less than four hours, B's line is lower, so B is cheaper. For more than four hours A is cheaper, and five hours cost seventy pounds at A but seventy-five at B. So Bassel is only half right, which for Bassel is a good day.
 
 **On screen:**
-1. 0.0 s: a grid, time 0 to 50 minutes and distance 0 to 8 km (left edge 220, top 250, 12 px a
-   minute, 50 px a km), a dot at (0, 0).
-2. With "That gives the point twenty": the line to (20, 1.5) and the label; "walk: (20, 1.5)" at
-   (960, 300).
-3. With "so the next point": the flat line to (30, 1.5); "wait: (30, 1.5)" at (960, 380).
-4. With "That gives forty-five": the line to (45, 7.5); "bus: (45, 7.5)" at (960, 460).
-5. With "The gradient of the bus part": the run of 15 min and the rise of 6 km, both from points of
-   the line; with "is twenty-four": 6 ÷ 15 × 60 = 24 km/h in success at (960, 560).
-6. With "units up, per the units across": "rate = up units per across unit" at (960, 660).
+1. 0.0 s: the grid and shop A's line of scene 4, labelled "A".
+2. With "Now add shop B": the line of C = 15h from (0, 0) to (6, 90) draws on in skyDeep, labelled "B".
+3. With "The lines cross": a success dot at (4, 60) and dashed lines to both axes; with "both shops cost the same": "same cost: 4 hours, 60 pounds" at (1080, 300).
+4. With "Check it with the rules": "20 + 4 × 10 = 60" at (1080, 380); with "four fifteens are sixty": "4 × 15 = 60" beside it.
+5. With "B is cheaper": "under 4 hours: B is cheaper" at (1080, 470); with "A is cheaper": "over 4 hours: A is cheaper" at (1080, 550).
+6. With "seventy-five at B": dots at (5, 70) and (5, 75) and "5 hours: A 70, B 75" at (1080, 630); with "only half right": "Bassel: half right" in muted at (1080, 710).
 
 **Duration:** 40 s
 
-## Scene 7: Straight or curved, and misleading graphs
+## Scene 6: A rate that goes down
 
 **Narration:**
-"A straight line means a steady rate. A curve means the rate changes. This cup of tea cools by
-thirty-five degrees in the first ten minutes, but only seventeen and a half in the next ten. The
-curve gets less steep, so the tea cools more slowly. Now be careful. These two graphs show the same
-prices, from forty to forty-four pounds. On the right, the axis starts at forty, so a small rise
-looks huge. Always check where the axes start. And on a distance-time graph, the steeper line is the
-faster one, not the higher one."
+A falling straight line shows a steady rate of decrease. Their roof tank holds six hundred litres, and during a water cut it drains steadily to four hundred litres in four hours. The line falls two hundred in four hours, so the gradient is negative fifty, and the water drops fifty litres every hour. The equation is w equals six hundred minus fifty t. Six hundred divided by fifty is twelve, so the tank is empty after twelve hours.
 
 **On screen:**
-1. 0.0 s: a grid on the left, time 0 to 40 minutes and temperature 0 to 100 °C (left edge 200, top
-   260, 10 px a minute, 4 px a degree), the room line at 20 °C.
-2. With "This cup of tea": the cooling curve draws on, with dots at (0, 90), (10, 55), (20, 37.5).
-3. With "thirty-five degrees": the drop "−35" by the first 10 minutes; with "seventeen and a half":
-   "−17.5" by the next 10.
-4. 0.0 s: two small grids on the right, months 1 to 4 across, the left price axis from 0 and the
-   right one from 40. With "These two graphs": the prices 40, 41, 42 and 44 drawn on both.
-5. With "looks huge": "looks huge" in danger under the right grid and "a small rise" in success
-   under the left.
-6. With "the steeper line": "steeper = faster, not higher" at (960, 830).
+1. 0.0 s: a grid, hours 0 to 12 across and water 0 to 700 litres up (left edge 240, top 250, 60 px an hour, 0.6 px a litre).
+2. With "holds six hundred litres": a dot at (0, 600); with "four hundred litres in four hours": the line to (4, 400) and a dot there.
+3. With "The line falls two hundred": a step from (0, 600) across to (4, 600) and down to (4, 400), "4 hours" and "−200"; with "the gradient is negative fifty": "gradient = −200 ÷ 4 = −50" at (1080, 300).
+4. With "fifty litres every hour": "falls 50 litres per hour" at (1080, 380).
+5. With "The equation is": "w = 600 − 50t" at (1080, 470).
+6. With "Six hundred divided by fifty is twelve": the line goes on to (12, 0) and "600 ÷ 50 = 12" at (1080, 560); with "empty after twelve hours": a success dot at (12, 0) and "empty after 12 hours" at (1080, 640).
 
-**Duration:** 34 s
+**Duration:** 38 s
 
-## Scene 8: Summary
+## Scene 7: Speed-time graphs
 
 **Narration:**
-"To sum up. On a distance-time graph, up is moving away, flat is stopped, and down is coming back.
-The steeper the line, the faster. Read conversion graphs up and across, and say about when the
-factor is rounded. Narrow containers fill steeply. A gradient is a rate, with units like kilometres
-per hour. And always check the axes before you believe a graph."
+Careful, because not every graph is a distance-time graph. This speed-time graph shows a metro train between two stations. Its speed rises steadily to twenty metres per second in twenty seconds. Then the line is flat for thirty seconds, and Bassel announces that the train has stopped. A train stopped at twenty metres per second would be quite a trick, because flat here means a steady speed. Then it slows down to a stop in ten seconds. So always read the labels on the axes first of all.
+
+**On screen:**
+1. 0.0 s: a grid, time 0 to 60 seconds across and speed 0 to 25 m/s up (left edge 220, top 250, 11 px a second, 16 px a metre per second), "speed (m/s)" above it and "time (seconds)" under it.
+2. With "This speed-time graph shows": "speed-time graph" at (960, 150).
+3. With "rises steadily": the line from (0, 0) to (20, 20); "speeding up steadily" at (1040, 290).
+4. With "Then the line is flat": the line on to (50, 20); with "the train has stopped": "Bassel: “stopped!”" at (1040, 370) in muted; with "quite a trick": struck through in danger; with "flat here means a steady speed": "flat: steady speed, 20 m/s" in success at (1040, 450).
+5. With "slows down to a stop": the line on to (60, 0); "slowing down to a stop" at (1040, 530).
+6. With "read the labels": the label "speed (m/s)" is ringed and "read the axis labels first" at (1040, 630).
+
+**Duration:** 46 s
+
+## Scene 8: Summary and your turn
+
+**Narration:**
+To sum up, on a distance-time graph the gradient is the speed, and on a cost graph the y-intercept is the fixed charge and the gradient is the cost per hour. Where two lines cross, the two amounts are equal. Here is your turn, with shop C, which charges thirty pounds to start and five pounds an hour. After how many hours do shops C and B cost the same? Pause the video now and work it out for yourself. B costs ten pounds more each hour, which makes up the thirty pounds in three hours, so both cost forty-five pounds. And Bassel has finally started reading the labels first.
 
 **On screen:**
 1. 0.0 s: "Summary" at (960, 150).
-2. Five lines from y = 270 at x = 400, each with its words.
-3. One second after "before you believe a graph": the brass arc at (960, 790).
+2. Three rows at x = 330, y = 250, 330, 410, each with a brass dot, each as it is said: "distance-time graph: gradient = speed", "cost graph: y-intercept = fixed charge, gradient = cost per hour", "two lines cross: the two amounts are equal".
+3. With "Here is your turn": a card at (960, 540): "Your turn: shop C charges 30 pounds to start and 5 pounds an hour. After how many hours do shops C and B cost the same?"
+4. With "Pause the video": a brass arc closes at (1660, 540).
+5. With "B costs ten pounds more": "30 + 5h = 15h" at (700, 680); with "makes up the thirty pounds": "30 = 10h" at (1100, 680); with "in three hours": "h = 3" in success at (700, 750); with "forty-five pounds": "45 pounds each" in success at (1100, 750).
 
-**Duration:** 26 s
+**Duration:** 48 s
+
+**Total:** 30 + 42 + 48 + 38 + 40 + 38 + 46 + 48 = 330 s planned; the voice reads faster than the
+plan, so the video is expected at 4 to 5 minutes.
