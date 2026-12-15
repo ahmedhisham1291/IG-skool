@@ -1,198 +1,149 @@
-# Constructing expressions: video script
+# Video script: Constructing expressions
 
-- **Lesson:** Year 8, Unit 2 Expressions, formulae and equations, lesson 2.1 Constructing expressions
-- **Target length:** about 4 minutes 30 seconds (8 scenes, 260 seconds planned, about 670 words, which is about 275 seconds at 145 words a minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+- **Lesson:** Year 8, Unit 2 Expressions, formulae and equations, lesson 2.1 (with the matching Year 9 section on constructing expressions)
+- **Target length:** about 4 minutes 30 seconds (8 scenes)
+- **Voice:** "Sattar", warm explainer, about 145 words a minute
 - **Learning objectives:**
-  - Name the parts of an expression: term, variable, coefficient and constant.
-  - Write expressions from words, using brackets when a step must come first.
-  - Use the order of operations to see what an expression means.
-  - Collect like terms, including terms with powers such as $x^2$ and $x^3$.
-  - Build expressions with several unknowns and for the perimeter and area of shapes.
-- **Pronunciation:** none needed. Single letters are spoken as letters ("four p", "two q").
+  - Use a letter for an unknown number, and name the parts of an expression: term, variable, coefficient, constant.
+  - Write expressions from words and situations, with brackets when a step comes first, and with fractions of a number.
+  - Tell equivalent expressions and linear expressions; use powers and roots in expressions.
+  - Write expressions in terms of several letters, and for the perimeter and area of a rectangle; check an expression by substituting a value.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). A mystery in the first ten seconds (a "think of a number" trick on the school-trip bus that always ends in five), answered in scene 7. One running gag: Adham tries ever bigger numbers to beat the trick, and the answer is always five. He also makes the classic mistake (halving only the ten) and gets two thousand and five. Every number, definition and method is exact; the humour never changes the maths.
+- **Characters (all invented):** Jana and her cousin Adham.
+- **Pronunciation:** none needed. Single letters are spoken as letters ("two n", "three s").
 
-## Style notes for the animator
+**Canvas:** 1920 × 1080, background `paper`. Text `ink`, Jost for numbers and titles, Inter for words, KaTeX for maths. Coefficients `brassDeep`, the letter `skyDeep`, a mistake `danger`, a right answer `success`. Bars: an `n` bar is a `tile` box with `skyDeep` border (300 px long), a number block a `surface` box with `brassDeep` border. Every step that goes with words appears when they are said (`s.said`). Corners are kept free of small content (the moving username).
 
-- Canvas 1920 × 1080, background `paper`. Text and lines `ink`. Maths in KaTeX, titles and
-  numbers in Jost, words in Inter. Sentence case.
-- Accents: coefficients `brass-deep`, variables and a second group of terms `sky-deep`, mistakes
-  `danger`, a corrected answer `success`. Shapes are drawn with a 3 px `ink` line on a `tile` fill.
-- Motion 260 ms ease-out for moves, 180 ms for fades. Nothing loops. One brass arc at the very end
-  closes over 600 ms.
-- x and y below are the centre of an item in canvas pixels. Nothing small sits in the corner zones.
+---
 
 ## Scene 1: Hook
 
 **Narration:**
-"Salma sells bracelets at a stall in Khan el-Khalili. Every bracelet has the same price, but we do
-not know it yet. So we call it b. Four bracelets cost four b. Add a gift bag for three pounds, and
-the total is four b plus three. That is an expression. It works for any price at all. Today we
-build expressions like this from words, from shapes, and from real situations."
+On the school trip bus to Alexandria, Jana says she can read minds. Think of a number, she tells her cousin Adham. Double it. Add ten. Halve the answer. Now take away the number you first thought of. Your answer is five! Adham picked seventeen. He got five. He tries one thousand. Five again. Is Jana magic? By the end of this video, you will know her secret.
 
 **On screen:**
-1. 0.0 s: the title "Constructing expressions" at (960, 240), Jost 72 px; four `brass` rings
-   (radius 54, 6 px) at y = 440, from x = 660 to 1260.
-2. "So we call it b": the label "b pounds each" under the rings at y = 540, `sky-deep`.
-3. "Four bracelets cost": "4b" at (960, 660), KaTeX 96 px.
-4. "Add a gift bag": "+ 3" joins it, so the line reads "4b + 3".
-5. "That is an expression": a hairline box draws round "4b + 3".
-6. "Today we build": three words appear at y = 810 in the middle: "words", "shapes",
-   "situations", `muted`.
+1. 0.0 s: title "Constructing expressions" at (960, 140), Jost 60 px, brass underline.
+2. "Think of a number": the four steps appear one under the other at x = 330 (y = 330 to 690), each as it is said: "Double it", "Add 10", "Halve it", "Take away your number".
+3. "Adham picked seventeen": a chain at x = 1010 to 1610 beside the steps: 17, 34, 44, 22, 5 (the 5 in `success`).
+4. "He tries one thousand": a second chain 1000, 2000, 2010, 1005, 5 at x = 1250 to 1650.
+5. "Is Jana magic": a large brass question mark at (960, 860).
 
 **Duration:** 30 s
 
-## Scene 2: The parts of an expression
+---
+
+## Scene 2: A letter for the unknown
 
 **Narration:**
-"Look at three a plus five b minus two. Each part is a term, so this expression has three terms.
-In the term three a, the letter a is the variable. It stands for a number we do not know. The
-three in front is the coefficient. Three a means three times a. The last term has no letter. It is
-called a constant. And notice the sign. The minus belongs to the term after it."
+Jana does not know Adham's number. So she calls it n. A letter for an unknown number is a variable. Double it. Two times n is written two n. Add ten. Now we have two n plus ten. That is an expression. It has two terms, two n and ten. The two in two n is the coefficient. The ten has no letter, so it is a constant. An expression has no equals sign, so you cannot solve it. Its value changes when n changes.
 
 **On screen:**
-1. 0.0 s: "3a + 5b − 2" at (960, 440), KaTeX 120 px, in four parts.
-2. "Each part is a term": a `brass` bracket draws under each of the three terms, with "term"
-   under each at y = 640.
-3. "the letter a is the variable": the a turns `sky-deep`; label "variable" at (1000, 230).
-4. "The three in front": the 3 turns `brass-deep`; label "coefficient" at (640, 230).
-5. "Three a means": "3a = 3 × a" at (960, 740), 64 px.
-6. "It is called a constant": label "constant" at (1300, 230).
-7. "The minus belongs": a `danger` ring round "− 2".
+1. 0.0 s: a box with "?" at (960, 330), label "Adham's number" under it.
+2. "she calls it n": the "?" becomes "n" in `skyDeep`; "variable" label at (1180, 330).
+3. "Two times n": "2 × n = 2n" at (960, 520). "Now we have": "2n + 10" at (960, 700), 96 px, in two parts.
+4. "two terms": braces under 2n and 10, "term" under each.
+5. "coefficient": the 2 turns `brassDeep`, label "coefficient" at (600, 600). "constant": label "constant" at (1300, 600).
+6. "no equals sign": "No = sign: nothing to solve" at (960, 920), `muted`.
 
-**Duration:** 30 s
+**Duration:** 34 s
 
-## Scene 3: From words to an expression
+---
+
+## Scene 3: Order and brackets
 
 **Narration:**
-"Now let us turn words into maths. Nine more than d is d plus nine. Four less than d is d minus
-four. Careful here. Start with d, then take four away. Four minus d would be a different number. D
-multiplied by six is six d. We write the number first, with no times sign. And d divided by eight
-is written as a fraction, d over eight. Read the words one step at a time."
+Order matters. Double, then add ten, gives two n plus ten. Add ten first, then double, and you need brackets. Two, then the bracket n plus ten. Try n equals three. Two n plus ten is sixteen. Two times thirteen is twenty-six. Different answers! Expressions follow the order of operations. Brackets first, then indices. Then divide and multiply. Then add and subtract. Brackets show what must happen first.
 
 **On screen:**
-1. 0.0 s: heading "Words into maths" at (960, 140), Jost 56 px.
-2. Four rows, words at x = 360 (left), maths at x = 1180 (left), at y = 280, 420, 560 and 700.
-   Each row's words appear when said; each row's maths when its answer is said.
-3. "Four minus d would be": "≠ 4 − d" in `danger` to the right of row 2.
-4. "with no times sign": a `brass` ring round "6d".
-
-**Duration:** 30 s
-
-## Scene 4: Brackets and the order of operations
-
-**Narration:**
-"Think of a number, n. Add seven, then multiply by three. The adding happens first, so it goes in
-brackets. Three, open bracket, n plus seven, close bracket. Now do the steps the other way round.
-Multiply n by three, then add seven. That is three n plus seven. No brackets are needed, because
-multiplying comes first anyway. Test both with n equals four. With brackets, we get three times
-eleven, which is thirty-three. The other gives twelve plus seven, which is nineteen. Different
-answers, so the brackets matter."
-
-**On screen:**
-1. 0.0 s: "n" at (300, 260) and its first arrow.
-2. "Add seven": the first machine "+ 7"; "multiply by three": the second machine "× 3" (boxes 200 × 110).
-3. "open bracket": "3(n + 7)" at (1420, 260) in `brass-deep`.
-4. "Multiply n by three": the second row at y = 470 with machines "× 3" then "+ 7".
-5. "That is three n plus seven": "3n + 7" at (1420, 470) in `sky-deep`.
-6. "Test both": "n = 4" at (960, 610); "which is thirty-three": "3(4 + 7) = 3 × 11 = 33" at y = 690;
-   "which is nineteen": "3 × 4 + 7 = 12 + 7 = 19" at y = 770.
+1. 0.0 s: two number machines, one above the other: n → ×2 → +10 at y = 300, and n → +10 → ×2 at y = 560.
+2. "two n plus ten": "2n + 10" at the end of the top machine. "you need brackets": "2(n + 10)" at the end of the lower one.
+3. "n equals three": a 3 enters both machines; the values 6, 16 (top) and 13, 26 (lower) appear as they are said.
+4. "Different answers": 16 and 26 ringed in `danger`.
+5. "order of operations": the four steps "Brackets", "Indices", "Divide and multiply", "Add and subtract" as a row at y = 830, each as said.
 
 **Duration:** 36 s
 
-## Scene 5: Collecting like terms
+---
+
+## Scene 4: Halving and fractions
 
 **Narration:**
-"Now simplify seven p plus two q minus three p plus five q. Like terms have exactly the same
-letters. Collect the p terms. Seven p minus three p is four p. Collect the q terms. Two q plus
-five q is seven q. The answer is four p plus seven q. We cannot go further. P and q are unlike
-terms, so four p plus seven q is not eleven p q."
+Next, Jana halves the answer. She halves all of two n plus ten. As a fraction, that is two n plus ten, all over two. Adham writes two n plus ten divided by two. But divide comes before add. So he only halved the ten! His version is two n plus five. With his one thousand, that is two thousand and five. Wrong. Halving the whole thing gives n plus five. These two are equivalent expressions. They are equal for every value of n. A half of n is n over two, or one half n.
 
 **On screen:**
-1. 0.0 s: "7p + 2q − 3p + 5q" at (960, 240), KaTeX 100 px, in four parts.
-2. "Collect the p terms": a `brass` underline under "7p" and "− 3p"; "7p − 3p = 4p" at (600, 440).
-3. "Collect the q terms": the q terms turn `sky-deep`; "2q + 5q = 7q" at (1320, 440).
-4. "The answer is": "= 4p + 7q" at (960, 600) in a hairline box.
-5. "is not eleven": "≠ 11pq" in `danger` at (960, 740) with a cross.
-
-**Duration:** 28 s
-
-## Scene 6: Several unknowns, perimeter and area
-
-**Narration:**
-"Real problems often have more than one unknown. Give each unknown its own letter. Here is an
-L-shape. A square of side x sits on a rectangle three x long and x high. To find the perimeter,
-walk round and add every side. Three x, plus x, plus two x, plus x, plus x, plus two x. Collect
-the like terms. The perimeter is ten x. For the area, add the two parts. The square is x squared.
-The rectangle is three x times x, which is three x squared. Together, that makes four x squared."
-
-**On screen:**
-1. 0.0 s: heading "Perimeter and area" at (960, 140).
-2. "Here is an L-shape": the L-shape drawn at the left (160 px for x): corner (240, 720), a
-   rectangle 480 × 160 with a square 160 × 160 on its left end, on a `tile` fill.
-3. "A square of side x": side labels appear: 3x, x, 2x, x, x, 2x.
-4. "walk round": the sum "3x + x + 2x + x + x + 2x" writes in at (1300, 330), 60 px.
-5. "The perimeter is ten x": "= 10x" at (1300, 430), `brass-deep`, boxed.
-6. "The square is x squared": "x²" inside the square; "The rectangle is three x": "3x²" inside it.
-7. "which is three x squared": "x² + 3x²" at (1300, 580); "Together": "= 4x²" at (1300, 710),
-   boxed.
+1. 0.0 s: the bar for 2n + 10: two `n` bars and a 10 block in one row at y = 330.
+2. "all over two": "(2n + 10)/2" as a fraction at (500, 560).
+3. "Adham writes": "2n + 10 ÷ 2" at (1400, 560); "only halved the ten": the 10 block alone splits, a `danger` "= 2n + 5" and "2005" appear as said.
+4. "Halving the whole thing": the whole bar splits into two equal rows of n and 5; "= n + 5" in `success` beside the fraction.
+5. "equivalent": "(2n + 10)/2 ≡ n + 5" wording "equivalent: equal for every n" at (960, 830).
+6. "A half of n": "n/2 = ½n" at (960, 940).
 
 **Duration:** 38 s
 
-## Scene 7: Powers, and a common mistake
+---
+
+## Scene 5: Linear or not
 
 **Narration:**
-"Let us look at powers. X times x is x squared. X times x times x is x cubed. But x plus x is two
-x. That is not the same as x squared. When x is five, two x is ten, but x squared is twenty-five.
-So x squared and x are unlike terms. Now simplify five x squared plus four x minus two x squared
-minus x. The x squared terms give three x squared. The x terms give three x. The answer is three
-x squared plus three x. A common mistake is to write six x cubed. Never add unlike terms."
+Some expressions are linear. In two n plus ten, or n over three, the letter is only multiplied or divided by a number. But n times n is n squared. The letter is multiplied by itself, so n squared is not linear. Neither is n cubed, or the square root of n, plus five. Careful! N plus n is two n, not n squared. Try n equals five. Two n is ten. N squared is twenty-five.
 
 **On screen:**
-1. 0.0 s: heading "Powers in expressions" at (960, 140).
-2. "X times x is": "x × x = x²" at (660, 300); "X times x times x": "x × x × x = x³" at (1260, 300).
-3. "But x plus x": "x + x = 2x" at (960, 440); "That is not the same": "2x ≠ x²" in `danger`
-   at (960, 540).
-4. "When x is five": "x = 5: 2x = 10, x² = 25" at (960, 660).
-5. "Now simplify": everything above fades; "5x² + 4x − 2x² − x" at (960, 260), 88 px.
-6. "The x squared terms": "5x² − 2x² = 3x²" at (960, 400); "The x terms": "4x − x = 3x" at
-   (960, 510).
-7. "The answer is three": "= 3x² + 3x" at (960, 640) in a `success` box.
-8. "A common mistake": "6x³" in `danger` at (1250, 760) with a cross.
+1. 0.0 s: two headings: "Linear" at (520, 200) and "Not linear" at (1400, 200).
+2. "two n plus ten, or n over three": "2n + 10" and "n/3" under "Linear".
+3. "n squared": "n × n = n²" under "Not linear"; "n cubed": "n³"; "square root": "√n + 5".
+4. "N plus n is two n": two n bars side by side at y = 700 (length 2n), beside a square of side n (area n²).
+5. "Try n equals five": the bars read 5 + 5 = 10; the square fills with 5 × 5 = 25 small tiles.
 
-**Duration:** 38 s
+**Duration:** 32 s
 
-## Scene 8: Summary and your turn
+---
+
+## Scene 6: Several letters and shapes
 
 **Narration:**
-"Let us sum up. An expression is made of terms, and the number in front is the coefficient. Turn
-words into maths one step at a time. Use brackets when adding must happen before multiplying.
-Collect like terms, with the same letters and the same powers. Perimeter adds every side. Area
-multiplies length by width. Now your turn. A rectangle is two x plus one long and x wide. Write
-its perimeter. Pause the video and try it."
+On the trip, a sandwich costs s pounds and a juice costs j pounds. Three sandwiches and two juices cost three s plus two j. That expression is in terms of s and j. Now a class photo. It is a rectangle, x plus four centimetres by three x centimetres. The perimeter adds all four sides. Collect like terms to get eight x plus eight. The area is three x times the bracket. Multiply each term inside to get three x squared plus twelve x. Check with x equals five. The sides are nine and fifteen. The perimeter is forty-eight. And eight times five, plus eight, is forty-eight too.
 
 **On screen:**
-1. 0.0 s: heading "Summary" at (960, 160).
-2. Six hairline rows at x = 560 (left), one per sentence, at y = 270 to 720:
-   "Terms; coefficient in front", "Words into maths, step by step", "Brackets: that step first",
-   "Like terms: same letters, same powers", "Perimeter: add every side",
-   "Area: length × width".
-3. "Now your turn": the list fades; a `brass`-bordered card at (960, 540):
-   "Your turn: a rectangle $(2x + 1)$ by $x$. Write its perimeter."
-4. "Pause the video": a pause icon under the card at (960, 785) with the brass arc. The answer ($6x + 2$) is
-   not shown.
+1. 0.0 s: "sandwich: s pounds" and "juice: j pounds" at (520, 220) and (1400, 220).
+2. "three s plus two j": "3s + 2j" at (960, 330); "in terms of s and j" in `muted` under it.
+3. "a class photo": the costs fade; a rectangle 480 × 240 at (560, 690), sides labelled "x + 4" (bottom) and "3x" (left).
+4. "The perimeter adds": "P = (x + 4) + 3x + (x + 4) + 3x" at (1330, 520); "eight x plus eight": "= 8x + 8".
+5. "The area is": "A = 3x(x + 4)" at (1330, 680); "three x squared plus twelve x": "= 3x² + 12x".
+6. "Check with x equals five": "x = 5: 9 by 15, P = 48 ✓, 8 × 5 + 8 = 48 ✓" at (1330, 860).
 
-**Duration:** 30 s
+**Duration:** 46 s
 
-## Timing check
+---
 
-- Scene 1: 30 s
-- Scene 2: 30 s
-- Scene 3: 30 s
-- Scene 4: 36 s
-- Scene 5: 28 s
-- Scene 6: 38 s
-- Scene 7: 38 s
-- Scene 8: 30 s
-- Total: 260 s
+## Scene 7: Jana's secret
 
-Planned 260 s; the 670 narrated words take about 275 s (4 minutes 35 seconds) at 145 words a minute. The recording sets the real length.
+**Narration:**
+Back on the bus. Jana's trick in algebra. Start with n. Double it and add ten, two n plus ten. Halve it, n plus five. Take away the number you thought of. That is n plus five, minus n. The n cancels out. Five is left, for every number! Adham tries one million anyway. Still five. Now you can do the trick too. Add twenty instead of ten, and the answer is always ten.
+
+**On screen:**
+1. 0.0 s: the four steps of scene 1 in a column at x = 330.
+2. Each step as said: "n", "2n + 10", "n + 5", "n + 5 − n" at x = 900, with the bars beside them at x = 1250.
+3. "The n cancels out": the n bar is crossed out; "= 5" in `success`.
+4. "one million": "1 000 000 → 5" in `muted` at (960, 870).
+5. "Add twenty": "(2n + 20)/2 − n = 10" at (960, 960).
+
+**Duration:** 32 s
+
+---
+
+## Scene 8: Recap and your turn
+
+**Narration:**
+To recap. A letter stands for an unknown number. Use brackets when a step must come first. Equivalent expressions are equal for every value. Your turn. Adham thinks of a number x. Write one third of x, plus six. Then write x plus six, all divided by three. Find both when x is nine. Pause the video. Ready? x over three, plus six, is nine. x plus six, over three, is five. Same steps, different order, different answers. Now try the quiz.
+
+**On screen:**
+1. Three recap rows at x = 240, y = 220, 340, 460, Inter 36 px, each with a brass dot, each as said.
+2. "Your turn": the rows fade; a card at (960, 330): the two descriptions and "x = 9".
+3. "Pause the video": a brass arc closes under the card at (960, 520).
+4. "x over three, plus six": "x/3 + 6 = 3 + 6 = 9" at (960, 640); "x plus six, over three": "(x + 6)/3 = 15/3 = 5" at (960, 760), each `success` as said.
+
+**Duration:** 34 s
+
+---
+
+**Total:** 30 + 34 + 36 + 38 + 32 + 46 + 32 + 34 = 282 seconds planned (about 4 minutes 42 seconds).
