@@ -15,7 +15,7 @@ select tables_are('public', array[
   'content_sources', 'content_publish_tokens', 'content_narration_sources',
   'content_unit_tests',
   'plans', 'subscriptions', 'entitlements', 'family_billing', 'trial_memory', 'billing_intents',
-  'billing_events', 'app_settings', 'audit_log'
+  'billing_events', 'billing_payments', 'app_settings', 'audit_log'
 ], 'public has exactly the tables of the data model');
 
 select views_are('public', array[
