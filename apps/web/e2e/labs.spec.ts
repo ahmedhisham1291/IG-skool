@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(19);
+  expect(LAB_SLUGS).toHaveLength(20);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -925,6 +925,43 @@ test('sequences lab: rules, patterns, differences, position rule and practice', 
     await expect(page.locator('#feedback')).toHaveText(reply);
   }
   await expect(page.locator('#doneCount')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('nth term lab: rule, difference, is it a term, squares and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-9-3-using-the-nth-term');
+  await expect(page.locator('#metrics')).toContainText('nth term4n − 1');
+  await expect(page.locator('#metrics')).toContainText('Term 1039');
+  await page.getByRole('button', { name: /^Term 2/ }).focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('#metrics')).toContainText('nth term3n');
+  await page.getByRole('button', { name: /^Term 1/ }).focus();
+  await page.keyboard.press('ArrowUp');
+  await expect(page.locator('#metrics')).toContainText('nth term2n + 2');
+
+  await page.getByRole('tab', { name: /Is it a term/ }).click();
+  await page.locator('#s-T').fill('27');
+  await expect(page.locator('#metrics')).toContainText('Yes, term 7');
+  await page.locator('#s-T').fill('30');
+  await expect(page.locator('#metrics')).toContainText('n is not a whole number');
+
+  await page.getByRole('tab', { name: /Patterns and squares/ }).click();
+  await page.locator('#s-k').fill('5');
+  await expect(page.locator('#metrics')).toContainText('Border tiles16');
+  await page.getByRole('button', { name: '2n²' }).click();
+  await expect(page.locator('#metrics')).toContainText('Terms2, 8, 18, 32, 50');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  for (const [answer, reply] of [
+    ['40', 'That is 4 × 10. Now subtract 1.'],
+    ['39', 'Correct: 4 × 10 − 1 = 39.'],
+  ] as const) {
+    await page.fill('#ans', answer);
+    await page.getByRole('button', { name: 'Check' }).click();
+    await expect(page.locator('#feedback')).toHaveText(reply);
+  }
+  await expect(page.locator('#counter')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });
