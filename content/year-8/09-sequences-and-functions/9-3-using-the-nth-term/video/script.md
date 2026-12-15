@@ -1,167 +1,152 @@
-# Using the nth term: video script
+# Using the nth term: part 1, video script
 
-- **Lesson:** Year 8, Unit 9 Sequences and functions, lesson 9.3 Using the nth term
-- **Target length:** about 4 minutes 40 seconds (8 scenes, about 280 seconds, about 680 words at about 145 words a minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+- **Lesson:** Year 8, Unit 9 Sequences and functions, lesson 9.3 Using the nth term: part 1
+- **Target length:** about 4 minutes 30 seconds (8 scenes, about 3 700 narrated characters)
+- **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, model eleven_v4), about 145 words a
+  minute
 - **Learning objectives:**
-  - Use a position-to-term rule, and find any term of a sequence from its nth term.
-  - Find the nth term of a linear sequence from its common difference.
-  - Decide whether a number is a term of a sequence.
-  - Find the nth term of a decreasing sequence and of a sequence from a pattern.
-  - Generate and recognise simple non-linear sequences: n squared, n squared plus one and two n squared.
-- **Pronunciation:** "nth" is written "enth" in the narration so that the voice says it as one
-  word. The letter n on its own is read "n" (en).
+  - Write a position-to-term rule as an nth term expression, such as 4n − 3.
+  - Use an nth term to find any term, including nth terms with fractions and decimals.
+  - Find the nth term of a linear sequence from a table: the difference times n, then adjust.
+  - Find the nth term of a sequence that goes down: the number in front of n is negative.
+  - Decide whether a number is a term: its position must be a positive whole number.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). The hook in the
+  first ten seconds: Zeina's ticket for the school trip bus to Alexandria says seat 38; the left
+  window seats are 1, 5, 9, 13, …; is she by the window? Answered in scene 7 (no: 38 is not a
+  term of 4n − 3 or of 4n, but Fares's seat 37 is the left window seat of row 10). Running gag:
+  Fares writes every list out by hand and is still writing when the bus arrives. Fares makes the
+  classic mistakes: n + 6 for "add 6", and 3n + 37 for a sequence that goes down (a bus that gets
+  emptier as people get on). Every number and method is exact.
+- **Characters (all invented):** Zeina and her classmate Fares.
+- **Pronunciation:** none needed.
 
 ## Style notes for the animator
 
-- Canvas 1920 × 1080, background `paper`. Terms sit in white boxes with an `ink` hairline;
-  `d × n` values in `tile` boxes with a `sky-deep` line; adjustments and answers in `brass-deep`.
-- Titles in Jost 56 at (960, 96). Maths in KaTeX, 52 to 64 px. Notes in Inter 36, `muted`.
-- Every number on screen is computed from its rule in `scenes.js`: a term box shows
-  `d × n + c` for its position, tile counts are counted from the drawn tiles, and square
-  arrays have n rows of n dots.
-- One brass arc at the very end.
+- Canvas 1920 × 1080, background `paper`. Terms sit in `surface` boxes with an `ink` border;
+  tables have a row of positions n and a row of terms. Comparison rows (6n, −3n) are `skyDeep`;
+  the adjustment is `brassDeep`.
+- Titles and numbers in Jost, words in Inter, maths in KaTeX. Sentence case.
+- Nothing small in the four corner zones of section 9 of the content brief.
+- Every step that goes with words appears when they are said (`s.said`). x and y are centres in
+  canvas pixels.
 
 ## Scene 1: Hook
 
 **Narration:**
-"The school hall in Alexandria is ready for the end of year show. Row one has seven seats. Each
-row has four more seats than the row in front. So the rows have seven, eleven, fifteen and
-nineteen seats, and so on. How many seats are in row fifty? You could add four, again and again.
-That is forty-nine additions. Today we learn a rule that jumps straight to any row."
+"Zeina's ticket for the school trip to Alexandria says seat thirty-eight. On this bus, the window seats on the left are one, five, nine, thirteen, and so on. So is Zeina sitting by the window or not? Her classmate Fares starts writing the whole list on his hand, but Zeina answers before the bus even leaves."
 
 **On screen:**
-1. 0.0 s: title "Seats in the school hall" at (960, 96).
-2. "Row one has seven seats": row 1, seven seats as small rounded boxes centred on x = 960 at y = 300, with "7 seats" at x = 1440.
-3. "eleven", "fifteen", "nineteen": rows 2, 3 and 4 at y = 380, 460 and 540 with 11, 15 and 19 seats.
-4. "How many seats are in row fifty?": "Row 50: ? seats" at (960, 660).
-5. "That is forty-nine additions": "+4 +4 +4 … forty-nine times" at (960, 760), `muted`.
-6. "Today we learn a rule": "A rule that jumps straight to any row" in `brass-deep` at (960, 880).
+1. 0.0 s: title "Using the nth term" at (960, 130); a ticket card "School trip: Alexandria" at (960, 300).
+2. "says seat thirty-eight": "Seat 38" on the ticket in `brassDeep`.
+3. "window seats on the left": boxes 1, 5, 9, 13, … at y = 520, x = 660 to 1260.
+4. "by the window or not": a large "?" at (960, 660).
+5. "Fares starts writing": "Fares: 1, 5, 9, 13, 17, 21, …" at (720, 760), `muted`.
+6. "Zeina answers before": "Zeina: no list needed" at (1260, 760).
 
-**Duration:** 30 s
+**Duration:** 25 s
 
-## Scene 2: From position to term
+## Scene 2: The nth term
 
 **Narration:**
-"Put the positions in one row, and the terms under them. Position one gives seven. Position two
-gives eleven. The terms go up in fours, so try four times the position. Four times one is four,
-and seven is three more. Four times two is eight, and eleven is three more. So each term is four
-times its position, plus three. This is a position to term rule. With n for the position, we
-write it as four n plus three. This is the enth term. For row fifty, four times fifty is two
-hundred. Plus three makes two hundred and three seats."
+"With four seats in a row, the left window seats are seat one in row one and seat five in row two. The position-to-term rule says the term equals four times the position number, minus three. Replace the words position number with the letter n, and you get the nth term, four n minus three. Four times n is written as four n, and to find any term, you substitute its position for n. The first term is four times one minus three, which is one. The tenth term is four times ten minus three, which is thirty-seven."
 
 **On screen:**
-1. 0.0 s: title; row label "Position" and boxes 1, 2, 3, 4 at y = 300, x = 760 to 1240.
-2. "Position one gives seven", "Position two gives eleven": term boxes 7 and 11 at y = 460; "go up in fours": 15 and 19.
-3. "Four times one is four": a `tile` box 4 under the 7 with "+3"; "Four times two is eight": 8 under the 11 with "+3".
-4. "four times its position, plus three": "term = 4 × position + 3" at (960, 700).
-5. "four n plus three": "4n + 3"; "This is the enth term": the words "nth term =" before it.
-6. "four times fifty": "4 × 50 + 3"; "two hundred and three seats": "= 203" in `brass-deep` at (960, 860).
-
-**Duration:** 46 s
-
-## Scene 3: Any term from the nth term
-
-**Narration:**
-"Now take a different rule, four n minus one. To find any term, put its position in place of n.
-For the first term, four times one, minus one, is three. For the second term, four times two,
-minus one, is seven. The tenth term is forty, minus one, which is thirty-nine. And the hundredth
-term is four hundred, minus one. That is three hundred and ninety-nine. No counting needed."
-
-**On screen:**
-1. 0.0 s: title; "nth term = 4n − 1" at (960, 230).
-2. Four lines at x = 620 (left), y = 360, 470, 580 and 690: "n = 1: 4 × 1 − 1" then "= 3" at "is three"; "n = 2" then "= 7" at "is seven"; "n = 10" then "= 39" at "thirty-nine"; "n = 100" then "= 399" at "three hundred and ninety-nine".
-3. "No counting needed": "No counting needed" at (960, 840), `muted`.
-
-**Duration:** 30 s
-
-## Scene 4: Finding the nth term
-
-**Narration:**
-"How do we find the enth term ourselves? Take five, eight, eleven, fourteen. First, find the
-common difference. The terms go up by three. So compare the sequence with the three times
-table. Three n gives three, six, nine and twelve. Each term is two more than three n. So the
-enth term is three n plus two. Check the fourth term. Three times four, plus two, is fourteen.
-In short, the adjustment is the first term minus the difference. Five minus three is two."
-
-**On screen:**
-1. 0.0 s: title; term boxes 5, 8, 11, 14 at y = 300, x = 720 to 1200.
-2. "go up by three": "+3" hops over the boxes.
-3. "Three n gives": `tile` boxes 3, 6, 9, 12 at y = 560; "two more than three n": brass arrows up with "+2".
-4. "three n plus two": "nth term = 3n + 2" at (960, 720).
-5. "Check the fourth term": "3 × 4 + 2 = 14" at (960, 820), with "= 14" at "is fourteen".
-6. "Five minus three is two": "adjustment = 5 − 3 = 2" at (960, 900), `brass-deep`.
-
-**Duration:** 36 s
-
-## Scene 5: Is it a term?
-
-**Narration:**
-"Is sixty-five a term of three n plus two? Set the rule equal to sixty-five, and solve. Take
-away two, and three n is sixty-three. Divide by three, and n is twenty-one. That is a whole
-number, so yes. Sixty-five is the twenty-first term. What about ninety? Three n is eighty-eight,
-and n is about twenty-nine point three. That is not a whole number. There is no position
-twenty-nine point three, so ninety is not a term."
-
-**On screen:**
-1. 0.0 s: title; two columns headed "65?" at x = 700 and "90?" at x = 1220, y = 230.
-2. Left: "3n + 2 = 65" at "Set the rule equal"; "3n = 63" at "three n is sixty-three"; "n = 21" at "n is twenty-one"; a green "21st term" at "Sixty-five is the twenty-first term".
-3. Right: "3n + 2 = 90" at "What about ninety?"; "3n = 88" at "eighty-eight"; "n = 29.33…" at "twenty-nine point three"; a red "not a term" at "so ninety is not a term".
-4. A number line at y = 700 from 56 to 95 with the terms of 3n + 2 marked, a ring at 65 and a brass mark at 90 between 89 and 92.
-
-**Duration:** 36 s
-
-## Scene 6: Going down, and patterns
-
-**Narration:**
-"Some sequences go down. Take thirty-one, twenty-seven, twenty-three, nineteen. The difference
-is negative four. So compare with negative four n, which gives negative four, negative eight and
-negative twelve. Each term is thirty-five more. So the enth term is thirty-five minus four n.
-Patterns work the same way. Here, pattern n is a row of n white tiles with a border all round.
-The border uses eight tiles, then ten, then twelve. The difference is two, so the enth term is
-two n plus six. You can see why. There are n tiles on top, n below, and three at each end."
-
-**On screen:**
-1. 0.0 s: title "Going down, and patterns"; term boxes 31, 27, 23, 19 at y = 260, x = 660 to 1080.
-2. "negative four": "−4" hops; "compare with negative four n": `tile` boxes −4, −8, −12, −16 at y = 380; "thirty-five more": "+35" note at x = 1200.
-3. "thirty-five minus four n": "nth term = 35 − 4n" at (1460, 320), left of the corner zone.
-4. "Patterns work the same way": the top part fades; patterns 1, 2 and 3 of tiles appear at y = 560 to 660, each tile 40 px, counts "8", "10", "12" under them at "eight tiles", "ten", "twelve".
-5. "two n plus six": "nth term = 2n + 6" at (960, 800). "n tiles on top": the top row of pattern 3 rings in `sky-deep`; "three at each end": the end columns ring in `brass-deep`.
+1. 0.0 s: title "The nth term" at (960, 130).
+2. "With four seats in a row": four seat boxes for row 1 (1, 2, 3, 4) and row 2 (5, 6, 7, 8) at x = 660 to 1260, y = 250 and 340; the left window seats 1 and 5 in `brassDeep`.
+3. "position-to-term rule": "term = 4 × position number − 3" at (960, 480).
+4. "Replace the words": "nth term = 4n − 3" at (960, 570), brass underline.
+5. "with no times sign": "4 × n is written 4n" at (960, 650), `muted`.
+6. "The first term": "n = 1: 4 × 1 − 3 = 1" at (960, 760); "The tenth term": "n = 10: 4 × 10 − 3 = 37" at (960, 850).
 
 **Duration:** 44 s
 
-## Scene 7: Square sequences
+## Scene 3: Finding the nth term
 
 **Narration:**
-"Not every sequence is linear. The square numbers are one, four, nine and sixteen. Their enth
-term is n squared. The differences are three, five and seven. They change, so the sequence is
-not linear. Add one to each square, and n squared plus one gives two, five, ten and seventeen.
-Two n squared means square first, then double. It gives two, eight, eighteen and thirty-two.
-To spot one, compare the terms with the square numbers."
+"Now go the other way: find the nth term of five, eleven, seventeen, twenty-three. Put the positions and the terms in a table. The terms go up by six each time, so add a row for six n: six, twelve, eighteen, twenty-four. Every term is one less than six n, so the nth term is six n minus one. Fares had a quicker idea and wrote n plus six, because you add six each time. His rule gives seven, eight, nine, so Zeina gives him a long look: the difference goes in front of n."
 
 **On screen:**
-1. 0.0 s: title "Square sequences"; four square arrays of 1, 4, 9 and 16 dots at x = 700, 880, 1080, 1300, y = 300.
-2. "The square numbers are": 1, 4, 9, 16 under them at y = 420 and "n²" at x = 560.
-3. "The differences are": "+3", "+5", "+7" between them at y = 480; "They change": "not linear" in `brass-deep`.
-4. "n squared plus one gives": row "n² + 1: 2, 5, 10, 17" at y = 600.
-5. "Two n squared means": row "2n²: 2, 8, 18, 32" at y = 720.
-6. "compare the terms with the square numbers": a hairline box round the square-number row.
+1. 0.0 s: title "Finding the nth term" at (960, 130); a table with "Position n" 1 to 4 at y = 260.
+2. "the terms in the row below": "Term" 5, 11, 17, 23 at y = 360; "+6" hops above at "go up by six".
+3. "add a row for six n": "6n" 6, 12, 18, 24 at y = 460 in `skyDeep`.
+4. "one less than six n": "−1" under each column in `brassDeep`; "nth term = 6n − 1" at (960, 600).
+5. "wrote n plus six": "Fares: n + 6 → 7, 8, 9, …" at (960, 810) in `danger`, struck through at "long look"; "The difference goes in front of n: 6n" at (960, 890) in `success`.
 
-**Duration:** 32 s
+**Duration:** 46 s
 
-## Scene 8: Watch out
+## Scene 4: Fractions and decimals
 
 **Narration:**
-"Watch out for three mistakes. First, adding four each time does not make n plus four. The
-difference goes in front of n. Second, the adjustment is not the first term. It is the first
-term minus the difference. Third, a number is a term only when n is a whole number. So remember.
-The enth term takes you from any position straight to its term. Now open the lab, and try it
-yourself."
+"An nth term can have fractions in it: one half n plus three gives three and a half, four, four and a half, and so on. Now find the nth term of one point nine, two point three, two point seven, three point one. The difference is zero point four, so compare each term with zero point four n. Every term is one point five more than zero point four n. So the nth term is zero point four n plus one point five."
 
 **On screen:**
-1. 0.0 s: title "Watch out".
-2. Three numbered lines at y = 260, 370 and 480, each at its words: "Add 4 each time → 4n + …, not n + 4", "Adjustment = first term − difference", "A term needs a whole-number n".
-3. "The enth term takes you": "Any position → its term, in one step" in Jost 48 at (960, 660) in a hairline box.
-4. "try it yourself": the brass arc closes at (960, 860).
+1. 0.0 s: title "Fractions and decimals" at (960, 130).
+2. "For one half n plus three": "nth term $\tfrac12 n + 3$" at (960, 240); boxes 3½, 4, 4½, … at y = 340, each when said.
+3. "Now find the nth term": table "Term" 1.9, 2.3, 2.7, 3.1 at y = 520 with positions above at y = 450.
+4. "compare each term with zero point four n": "0.4n" 0.4, 0.8, 1.2, 1.6 at y = 620 in `skyDeep`.
+5. "one point five more": "+1.5" under each column in `brassDeep`; "nth term = 0.4n + 1.5" at (960, 820).
 
-**Duration:** 28 s
+**Duration:** 38 s
+
+## Scene 5: Sequences that go down
+
+**Narration:**
+"At the first stop the bus has forty free seats, then thirty-seven, thirty-four and thirty-one, as three friends get on at each stop. The terms go down by three, so compare them with negative three n. That gives negative three, negative six, negative nine, and every term is forty-three more. The nth term is forty-three minus three n. Fares wrote three n plus thirty-seven, which gives forty, forty-three, forty-six: a bus that gets emptier as people get on! When the terms go down, the number in front of n must be negative."
+
+**On screen:**
+1. 0.0 s: title "Sequences that go down" at (960, 130); table "Stop n" 1 to 4 at y = 260.
+2. "forty free seats": "Free seats" 40, 37, 34, 31 at y = 360; "−3" hops at "three more friends".
+3. "compare them with negative three n": "−3n" −3, −6, −9, −12 at y = 460 in `skyDeep`.
+4. "forty-three more": "+43" under each column in `brassDeep`; "nth term = 43 − 3n" at (960, 600).
+5. "Fares wrote": "Fares: 3n + 37 → 40, 43, 46" at (960, 770) in `danger`; struck through at "gets emptier".
+6. "must be negative": "Going down: negative number in front of n" at (960, 840) in `success`.
+
+**Duration:** 42 s
+
+## Scene 6: Is it a term?
+
+**Narration:**
+"Is thirty-eight a term of four n minus three? Fares writes out terms until he reaches it or passes it, which takes ages. Zeina makes an equation instead: four n minus three equals thirty-eight. Adding three gives four n equals forty-one, so n is ten point two five. A position must be a positive whole number, like one, two or three, and no bus has a row ten point two five. So thirty-eight is not a term, and seat thirty-eight is not a left window seat."
+
+**On screen:**
+1. 0.0 s: title "Is it a term?" at (960, 130).
+2. "Fares writes out terms": a long list "1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 41, …" at (960, 260) in `muted`.
+3. "Zeina makes an equation": "4n − 3 = 38" at (960, 400); "adds three": "4n = 41"; "ten point two five": "n = 10.25" at y = 480 and 560.
+4. "positive whole number": "Positions: 1, 2, 3, 4, …" at (960, 680) in `success`.
+5. "not a term": "38 is not a term" at (960, 820) in `danger`, with a ring around 10.25.
+
+**Duration:** 40 s
+
+## Scene 7: Back to the bus
+
+**Narration:**
+"The window seats on the right are four, eight, twelve and so on, so their nth term is four n. Four n equals thirty-eight gives n equals nine point five, so that is not a window seat either, and Zeina is in an aisle seat. Then she looks at the ticket of Fares: seat thirty-seven. Four n minus three equals thirty-seven gives four n equals forty, so n is ten, a positive whole number. Seat thirty-seven is the left window seat in row ten! Fares, still busy with his list, happily swaps seats with Zeina, and finishes it just as the bus reaches Alexandria."
+
+**On screen:**
+1. 0.0 s: title "Back to the bus" at (960, 130); "Left window: 4n − 3" at (600, 250); "Right window: 4n" at (1320, 250).
+2. "Four n equals thirty-eight": "4n = 38, n = 9.5" at (1320, 340); "Seat 38: aisle" at (960, 440).
+3. "the ticket of Fares": "Fares: seat 37" at (960, 520).
+4. "gives four n equals forty": "4n − 3 = 37, 4n = 40, n = 10" at (960, 630), the 10 in `success`.
+5. "left window seat in row ten": a row of four seats 37, 38, 39, 40 at y = 760, seat 37 ringed.
+6. "happily swaps": "Zeina: window seat" at (960, 880).
+
+**Duration:** 44 s
+
+## Scene 8: Recap and your turn
+
+**Narration:**
+"To recap, substitute the position for n to find any term. To find the nth term, put the difference in front of n, then adjust. A number is a term only when n comes out as a positive whole number. Here is your challenge, so pause the video and try it. Find the nth term of one, seven, thirteen, nineteen, and say whether one hundred and fifteen is a term. The difference is six, and six n minus five fits every term. Six n minus five equals one hundred and fifteen gives six n equals one hundred and twenty, so n is twenty. Yes, it is the twentieth term, with no list needed."
+
+**On screen:**
+1. Three recap rows at x = 240, y = 230, 340, 450, each with a brass dot, each when said.
+2. "Here is your challenge": the rows fade; a card at (960, 330) with the challenge; "pause the video": a brass arc closes at (1560, 260).
+3. "The difference is six": "nth term = 6n − 5" at (960, 560).
+4. "gives six n equals": "6n − 5 = 115, 6n = 120, n = 20" at (960, 680).
+5. "it is the twentieth term": "115 is the 20th term" at (960, 820) in `success` with a tick.
+
+**Duration:** 46 s
+
+---
+
+**Total:** 25 + 44 + 46 + 38 + 42 + 40 + 44 + 46 = 325 s planned; the voice reads faster than the
+plan (about 4 minutes 30 seconds expected).
