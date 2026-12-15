@@ -12,8 +12,8 @@ and 2 attempts, and 6 spare questions for the end-of-unit test. `diagrams/` hold
 pictures the notes use (the four signs, open and closed circles, intervals, integer solutions, and
 joining two inequalities), each with its PNG. `lab.html` is a self-contained interactive lab (Signs
 and Integers on a number line the student drags, then 6 practice challenges that report progress
-to the app). `video/script.md` is the plan for a narrated animation in 8 scenes, about 4 minutes 40
-seconds, in the "lively lessons" style: Tarek is at level thirty of a phone game and sure he can
+to the app). `video/script.md` is the plan for a narrated animation in 8 scenes, about 4 minutes 13
+seconds with the recording, in the "lively lessons" style: Tarek is at level thirty of a phone game and sure he can
 enter a tournament for "at least fifteen and less than thirty".
 
 Typed answers that are inequalities are marked by the exact-answer engine against every accepted
