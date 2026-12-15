@@ -44,7 +44,8 @@ async function pageAnswer(numPages: number) {
   // The page's script reads these as globals; here they are the parameters of one function.
   const run = new Function(...Object.keys(page), VIEWER_SCRIPT);
   run(...Object.values(page));
-  for (let i = 0; i < 50 && sent.length === 0; i += 1) await new Promise((r) => setTimeout(r, 0));
+  for (let i = 0; i < 200 && !sent.some((m) => !m.includes('progress')); i += 1)
+    await new Promise((r) => setTimeout(r, 0));
   return sent.map(parsePdfPageMessage);
 }
 
@@ -53,8 +54,43 @@ describe('the page cap', () => {
     await expect(pageAnswer(MAX_PDF_PAGES + 1)).resolves.toEqual([{ type: 'failed' }]);
   });
 
-  it('shows a document at the cap and below it', async () => {
-    await expect(pageAnswer(2)).resolves.toEqual([{ type: 'shown', pages: 2 }]);
+  it('shows a document below the cap, saying first that it was read', async () => {
+    await expect(pageAnswer(2)).resolves.toEqual([
+      { type: 'progress', pages: 0 },
+      { type: 'shown', pages: 2 },
+    ]);
+  });
+
+  it('says how far it got while it reads a long document', async () => {
+    await expect(pageAnswer(60)).resolves.toEqual([
+      { type: 'progress', pages: 0 },
+      { type: 'progress', pages: 25 },
+      { type: 'progress', pages: 50 },
+      { type: 'shown', pages: 60 },
+    ]);
+  });
+});
+
+describe('progress messages', () => {
+  it('are read only in their exact shape and range', () => {
+    expect(parsePdfPageMessage('{"type":"progress","pages":25}')).toEqual({
+      type: 'progress',
+      pages: 25,
+    });
+    expect(parsePdfPageMessage('{"type":"progress","pages":0}')).toEqual({
+      type: 'progress',
+      pages: 0,
+    });
+    for (const data of [
+      '{"type":"progress"}',
+      '{"type":"progress","pages":-1}',
+      '{"type":"progress","pages":2.5}',
+      '{"type":"progress","pages":"25"}',
+      `{"type":"progress","pages":${MAX_PDF_PAGES + 1}}`,
+      `{"type":"progress","pages":25,"pad":"${'x'.repeat(40)}"}`,
+    ]) {
+      expect(parsePdfPageMessage(data)).toBeNull();
+    }
   });
 });
 
@@ -82,6 +118,53 @@ describe('the drawing time limit', () => {
     expect(screen.getByText(strings.attachments.openFailed)).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: strings.kit.errorState.retry }));
     expect(screen.getByTestId('pdf-view')).toBeTruthy();
+  });
+
+  it('waits longer after each retry, so a slow file opens in the end', async () => {
+    await render(
+      <FileViewerView
+        title="Worksheet"
+        state={{ status: 'ready', data: { kind: 'pdf', base64: 'JVBERi0x' } }}
+        onClose={jest.fn()}
+        onRetry={jest.fn()}
+      />,
+    );
+    await act(async () => {
+      jest.advanceTimersByTime(PDF_DRAW_LIMIT_MS);
+    });
+    await fireEvent.press(screen.getByRole('button', { name: strings.kit.errorState.retry }));
+    await act(async () => {
+      jest.advanceTimersByTime(PDF_DRAW_LIMIT_MS * 2 - 1);
+    });
+    expect(screen.queryByText(strings.attachments.openFailed)).toBeNull();
+    await act(async () => {
+      jest.advanceTimersByTime(1);
+    });
+    expect(screen.getByText(strings.attachments.openFailed)).toBeTruthy();
+  });
+
+  it('starts the wait again on every progress message from the page', async () => {
+    await render(
+      <FileViewerView
+        title="Worksheet"
+        state={{ status: 'ready', data: { kind: 'pdf', base64: 'JVBERi0x' } }}
+        onClose={jest.fn()}
+        onRetry={jest.fn()}
+      />,
+    );
+    for (const pages of [0, 25, 50]) {
+      await act(async () => {
+        jest.advanceTimersByTime(PDF_DRAW_LIMIT_MS - 1);
+      });
+      await fireEvent(screen.getByTestId('pdf-view'), 'message', {
+        nativeEvent: { data: `{"type":"progress","pages":${pages}}` },
+      });
+    }
+    expect(screen.queryByText(strings.attachments.openFailed)).toBeNull();
+    await act(async () => {
+      jest.advanceTimersByTime(PDF_DRAW_LIMIT_MS);
+    });
+    expect(screen.getByText(strings.attachments.openFailed)).toBeTruthy();
   });
 
   it('keeps a drawn PDF once the page answers', async () => {

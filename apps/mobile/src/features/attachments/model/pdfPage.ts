@@ -20,12 +20,17 @@ const BASE64 = /^[A-Za-z0-9+/]+={0,2}$/;
 /** The most pages the page lays out; a longer document answers `failed`, as the app reads it. */
 export const MAX_PDF_PAGES = 10_000;
 
-/** How long the viewer waits for the page's answer before it shows the error and its retry. */
+/** How long the viewer waits for any message of the page before it shows the error and its
+ * retry. Each progress message starts the wait again, and each retry waits once longer. */
 export const PDF_DRAW_LIMIT_MS = 60_000;
+
+/** The page says how far it got after reading the file, then every this many pages. */
+export const PDF_PROGRESS_EVERY = 25;
 
 /**
  * The page's own script. It reads the bytes from the data block, draws the pages, and answers
- * `shown` with the page count or `failed` (also above MAX_PDF_PAGES).
+ * `progress` once the file is read and every PDF_PROGRESS_EVERY pages, then `shown` with the page
+ * count, or `failed` (also above MAX_PDF_PAGES).
  */
 export const VIEWER_SCRIPT =
   '(function(){var lib=globalThis.pdfjsLib,root=document.getElementById("pages");' +
@@ -40,17 +45,19 @@ export const VIEWER_SCRIPT =
   'async function show(b){try{var doc=await lib.getDocument({data:bytes(b),isEvalSupported:false,' +
   'useSystemFonts:true,enableXfa:false,useWasm:false,useWorkerFetch:false,disableAutoFetch:true}).promise;' +
   `if(doc.numPages>${MAX_PDF_PAGES}){send({type:"failed"});return;}` +
+  'send({type:"progress",pages:0});' +
   'var all=[],seen=new IntersectionObserver(function(es){es.forEach(function(e){' +
   'var h=all[e.target.dataset.i];if(e.isIntersecting)draw(h);else clear(h);});},{rootMargin:"150% 0px"});' +
   'for(var i=1;i<=doc.numPages;i++){var p=await doc.getPage(i),base=p.getViewport({scale:1}),' +
   'el=document.createElement("div");el.className="page";el.dataset.i=String(i-1);' +
   'el.style.aspectRatio=base.width+" / "+base.height;root.appendChild(el);' +
-  'all.push({page:p,base:base,el:el,drawn:false,task:null});seen.observe(el);}' +
+  'all.push({page:p,base:base,el:el,drawn:false,task:null});seen.observe(el);' +
+  `if(i%${PDF_PROGRESS_EVERY}===0&&i<doc.numPages)send({type:"progress",pages:i});}` +
   'send({type:"shown",pages:doc.numPages});}catch(e){send({type:"failed"});}}' +
   'var f=document.getElementById("file");show(f.textContent);f.remove();})();';
 
 /** sha256 of VIEWER_SCRIPT, base64. A test recomputes it and the two pdf.js hashes. */
-export const VIEWER_SCRIPT_SHA256 = 'vfmHMBsuuN/OEK9rJSbmDmAPsYglGGJq6b6SyCSy62M=';
+export const VIEWER_SCRIPT_SHA256 = 've40zg6F7COGyWVKpyLJa3SYHpIjxcbch5fYChV9Hdg=';
 
 /** Only the three scripts, by hash; canvases, decoded images and fonts from memory. */
 export const PDF_PAGE_CSP = [
@@ -90,9 +97,19 @@ export function buildPdfPage(base64: string): string | null {
   );
 }
 
-export type PdfPageMessage = { type: 'shown'; pages: number } | { type: 'failed' };
+export type PdfPageMessage =
+  { type: 'shown'; pages: number } | { type: 'progress'; pages: number } | { type: 'failed' };
 
-/** Reads a message from the page. Anything but the two well-formed messages is ignored. */
+function pageCount(value: unknown, min: number): number | null {
+  return typeof value === 'number' &&
+    Number.isInteger(value) &&
+    value >= min &&
+    value <= MAX_PDF_PAGES
+    ? value
+    : null;
+}
+
+/** Reads a message from the page. Anything but the three well-formed messages is ignored. */
 export function parsePdfPageMessage(data: unknown): PdfPageMessage | null {
   if (typeof data !== 'string' || data.length > 64) return null;
   let value: unknown;
@@ -104,9 +121,11 @@ export function parsePdfPageMessage(data: unknown): PdfPageMessage | null {
   if (typeof value !== 'object' || value === null) return null;
   const message = value as { type?: unknown; pages?: unknown };
   if (message.type === 'failed') return { type: 'failed' };
+  if (message.type === 'progress') {
+    const pages = Object.keys(message).length === 2 ? pageCount(message.pages, 0) : null;
+    return pages === null ? null : { type: 'progress', pages };
+  }
   if (message.type !== 'shown') return null;
-  const { pages } = message;
-  if (typeof pages !== 'number' || !Number.isInteger(pages) || pages < 1 || pages > MAX_PDF_PAGES)
-    return null;
-  return { type: 'shown', pages };
+  const pages = pageCount(message.pages, 1);
+  return pages === null ? null : { type: 'shown', pages };
 }

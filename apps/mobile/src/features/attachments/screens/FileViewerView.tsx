@@ -43,17 +43,21 @@ function Loading() {
 
 /**
  * The PDF page; Retry after a failed drawing starts a new page with the same bytes. A page that
- * does not answer within PDF_DRAW_LIMIT_MS counts as failed, so the skeleton never stays for ever.
+ * sends nothing for PDF_DRAW_LIMIT_MS counts as failed, so the skeleton never stays for ever; each
+ * progress message starts the wait again, and each retry waits once longer, so a file that is
+ * only slow opens in the end.
  */
 function Pdf({ title, base64 }: { title: string; base64: string }) {
   const [drawing, setDrawing] = useState<Drawing>({ status: 'drawing' });
   const [attempt, setAttempt] = useState(0);
+  const [heard, setHeard] = useState(0);
   const waiting = drawing.status === 'drawing';
   useEffect(() => {
     if (!waiting) return undefined;
-    const timer = setTimeout(() => setDrawing({ status: 'failed' }), PDF_DRAW_LIMIT_MS);
+    const limit = PDF_DRAW_LIMIT_MS * (attempt + 1);
+    const timer = setTimeout(() => setDrawing({ status: 'failed' }), limit);
     return () => clearTimeout(timer);
-  }, [waiting, attempt]);
+  }, [waiting, attempt, heard]);
   if (drawing.status === 'failed') {
     const retry = () => {
       setDrawing({ status: 'drawing' });
@@ -78,6 +82,7 @@ function Pdf({ title, base64 }: { title: string; base64: string }) {
           base64={base64}
           label={words.pdf(title)}
           onShown={(pages) => setDrawing({ status: 'shown', pages })}
+          onProgress={() => setHeard((n) => n + 1)}
           onFailed={() => setDrawing({ status: 'failed' })}
         />
         {drawing.status === 'drawing' ? (

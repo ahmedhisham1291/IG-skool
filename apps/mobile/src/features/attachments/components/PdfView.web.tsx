@@ -11,7 +11,7 @@ export type { PdfViewProps };
 const BRIDGE =
   '<script>window.ReactNativeWebView={postMessage:function(m){parent.postMessage(m,"*");}};</script>';
 
-export function PdfView({ base64, label, onShown, onFailed }: PdfViewProps) {
+export function PdfView({ base64, label, onShown, onProgress, onFailed }: PdfViewProps) {
   const frame = useRef<{ contentWindow: Window | null } | null>(null);
   const srcDoc = useMemo(
     () => buildPdfPage(base64)?.replace('<head>', `<head>${BRIDGE}`) ?? null,
@@ -27,11 +27,12 @@ export function PdfView({ base64, label, onShown, onFailed }: PdfViewProps) {
       if (event.source !== frame.current?.contentWindow) return;
       const message = parsePdfPageMessage(event.data);
       if (message?.type === 'shown') onShown(message.pages);
+      else if (message?.type === 'progress') onProgress();
       else if (message?.type === 'failed') onFailed();
     };
     window.addEventListener('message', listen);
     return () => window.removeEventListener('message', listen);
-  }, [srcDoc, onShown, onFailed]);
+  }, [srcDoc, onShown, onProgress, onFailed]);
   if (srcDoc === null) return null;
 
   return (

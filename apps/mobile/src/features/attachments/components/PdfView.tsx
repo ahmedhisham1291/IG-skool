@@ -1,7 +1,7 @@
 // A PDF drawn inside the app by the bundled page (docs/adr/0084). The WebView loads that one page,
 // built with the file's bytes, and nothing else: navigation, windows, file access, caching and
-// link previews are refused, and the only messages read are the page's checked `shown` and
-// `failed`.
+// link previews are refused, and the only messages read are the page's checked `shown`,
+// `progress` and `failed`.
 import { useEffect, useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
@@ -15,6 +15,8 @@ export interface PdfViewProps {
   /** What the file is, for screen readers. */
   label: string;
   onShown: (pages: number) => void;
+  /** The page is still reading the file: it is slow, not stuck. */
+  onProgress: () => void;
   onFailed: () => void;
 }
 
@@ -26,7 +28,7 @@ export function allowPdfLoad(request: Pick<ShouldStartLoadRequest, 'url'>): bool
   return request.url === 'about:blank' || request.url.startsWith('data:text/html');
 }
 
-export function PdfView({ base64, label, onShown, onFailed }: PdfViewProps) {
+export function PdfView({ base64, label, onShown, onProgress, onFailed }: PdfViewProps) {
   const html = useMemo(() => buildPdfPage(base64), [base64]);
   useEffect(() => {
     if (html === null) onFailed();
@@ -36,6 +38,7 @@ export function PdfView({ base64, label, onShown, onFailed }: PdfViewProps) {
   const onMessage = (event: WebViewMessageEvent) => {
     const message = parsePdfPageMessage(event.nativeEvent.data);
     if (message?.type === 'shown') onShown(message.pages);
+    else if (message?.type === 'progress') onProgress();
     else if (message?.type === 'failed') onFailed();
   };
 
