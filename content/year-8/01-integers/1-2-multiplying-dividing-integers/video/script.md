@@ -1,152 +1,149 @@
-# Multiplying and dividing integers: video script
+# Video script: Multiplying and dividing integers
 
 - **Lesson:** Year 8, Unit 1 Integers, lesson 1.2
-- **Target length:** about 4 minutes 10 seconds (8 scenes, 250 seconds)
-- **Voice:** "Sattar", warm explainer, about 140 words a minute
+- **Target length:** about 4 minutes 20 seconds (8 scenes, 262 seconds planned)
+- **Voice:** "Sattar", warm explainer, about 145 words a minute
 - **Learning objectives:**
-  - Estimate, multiply and divide integers, and recognise the sign rules as generalisations.
-  - Use the order of operations, including brackets, with negative numbers.
-  - Understand that natural numbers sit inside the integers, which sit inside the rational numbers.
+  - Investigate with sequences why a negative integer times a negative integer is positive, and make a conjecture.
+  - Multiply and divide any two integers with the sign rules, using division as the inverse of multiplication.
+  - Use the order of operations (brackets, indices, then multiplication and division, then addition and subtraction) with negative numbers, and estimate by rounding.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). A mystery in the first ten seconds (what did Yassin's phone battery show three hours ago?), answered in scene 5 with negative times negative. Everyday Egyptian examples: a phone battery, a class quiz with minus points, a football goal difference, a multiplication pyramid. Running gag: Yassin is always sure, and his answers keep making things happen that cannot happen (a phone that charges itself, a losing team on plus seven). Every number, definition and method is exact; the humour never changes the maths.
+- **Characters (all invented):** Yassin and his sister Jana. They appear in no other lesson of Unit 1.
+- **Pronunciation:** none needed.
 
-**Canvas and tokens.** 1920 × 1080, background `paper`. Text in `ink`, labels in Jost (titles and numbers) and Inter (captions). Colours by token: `ink`, `line`, `text-muted`, `brass` (one highlight per scene), `sky-deep` (jumps), `success` (positive results), `danger` (negative results). The number line, when shown, runs from x = 160 to x = 1760 at y = 620, from −15 to 15 (about 53 px per unit), ticks every 1, labels every 5 in `text-muted`. Every element fades in over 260 ms unless stated. No looping motion.
+**Canvas:** 1920 × 1080, background `paper`. Text `ink`, Jost 500 for numbers and titles, Inter 400 for labels. Negative results `danger`, positive results `success`, jumps and highlights `skyDeep`, one brass accent per scene. Positions are (x, y) from the top left. Every step that goes with words appears when they are said (`s.said`). Corners are kept free of small content (the moving username).
 
 ---
 
 ## Scene 1: Hook
 
 **Narration:**
-"Here is a question that puzzles a lot of people. Three times negative four is negative twelve. That feels fine. But why is negative three times negative four equal to positive twelve? Two negatives make a positive... but why? In this lesson you will not just learn the rule. You will see where it comes from, so you can trust it."
+Here's a puzzle. Yassin's phone battery drops four percent every hour. At noon it shows forty percent. What did it show three hours ago? Yassin is sure. Three hours ago is negative three. Negative three times negative four is negative twelve. So, twenty-eight percent! His sister Jana smiles. So your phone charges itself while you play? By the end of this video, you will fix Yassin's maths.
 
 **On screen:**
+1. 0.0 s: Title "Multiplying and dividing integers" at (960, 140), Jost 56, with a brass underline; a phone (rounded box 220 × 380) at (700, 500).
+2. "At noon it shows": "40%" inside the phone, "noon" under it, and a battery bar 40% full.
+3. "drops four percent": "−4% every hour" in `danger` at (1100, 300), left-aligned.
+4. "three hours ago": "3 hours ago: ?"; "Yassin is sure": "Yassin:" in `muted`.
+5. "Negative three times": "(−3) × (−4) = −12" at (1100, 520); "twenty-eight percent": "40 − 12 = 28%".
+6. "charges itself": "Jana: it charged itself?" in `skyDeep`; "fix Yassin's maths": a `danger` ring round "−12".
 
-1. 0.0 s: Title card, centred: "Multiplying and dividing integers" (Jost 72, `ink`), with "Year 8, Integers" below (Inter 32, `text-muted`). Fades out at 3.0 s.
-2. 3.5 s: Centred at y = 380, the equation "3 × (−4) = −12" writes in left to right (Jost 96); "−12" in `danger`.
-3. 8.0 s: Below it at y = 560, "(−3) × (−4) = ?" writes in; the "?" pulses once (scale 1 → 1.15 → 1) in `brass`.
-4. 14.0 s: The "?" is replaced by "12" in `success`, then a large "why?" (Jost 64, `text-muted`) fades in to its right at x = 1450.
-5. 19.0 s: Everything fades out.
-
-**Duration:** 26 seconds
+**Duration:** 27 seconds
 
 ---
 
-## Scene 2: Multiplying is repeated jumping
+## Scene 2: A pattern with subtraction
 
 **Narration:**
-"Start with something you already know. Three times four means three jumps of four. Start at zero, jump right, four, eight, twelve. Now three times negative four. That is three jumps of negative four, so each jump goes left: negative four, negative eight, negative twelve. A positive times a negative is negative."
+First, a warm-up. Look at this sequence. Five minus two is three. Five minus one is four. Five minus zero is five. We subtract one less each time, so the answer goes up by one. Keep the pattern going. Five minus negative one is six. Five minus negative two is seven. Subtracting negative two is the same as adding two. Patterns like this help us investigate. Now let's use it on multiplying.
 
 **On screen:**
+1. 0.0 s: Heading "A sequence" at (960, 140); a number line from 0 to 8 at y = 760 (x = 600 to 1320).
+2. Each line of the sequence at x = 560, rows 90 px apart from y = 260, its answer when said; a brass dot moves along the number line to each answer.
+3. "goes up by one": "answer: +1 each time" in `skyDeep` at (1100, 350).
+4. "the same as adding two": "5 − (−2) = 5 + 2" at (1100, 530), brass underline.
 
-1. 0.0 s: Number line draws from left to right over 800 ms (`ink`, 3 px). A filled `ink` dot at 0.
-2. 3.0 s: Caption top-left (x = 160, y = 200): "3 × 4" (Jost 64).
-3. 4.5 s: Three `sky-deep` arcs (4 px, height 120 px above the line) draw one after another, 600 ms each, from 0 to 4, 4 to 8, 8 to 12, each ending with an arrowhead. The numbers "4", "8", "12" pop above each landing point as it is reached.
-4. 9.0 s: A `brass` dot settles on 12. Caption becomes "3 × 4 = 12", with "12" in `success`.
-5. 12.0 s: Second caption below the line at (160, 900): "3 × (−4)". Three `sky-deep` arcs draw below the line, from 0 to −4, −4 to −8, −8 to −12, 600 ms each, with "−4", "−8", "−12" labels.
-6. 17.0 s: A `brass` dot settles on −12 (the dot on 12 turns `ink`). Caption: "3 × (−4) = −12", "−12" in `danger`.
-7. 20.0 s: Banner at the bottom (y = 1000, Inter 36): "positive × negative = negative".
-
-**Duration:** 24 seconds
+**Duration:** 27 seconds
 
 ---
 
-## Scene 3: A negative multiplier turns you around
+## Scene 3: A positive times a negative
 
 **Narration:**
-"What if the first number is negative? Negative three times four. A negative multiplier means: turn around first. You still make three jumps of four, but each one now points the other way. So you land on negative twelve again. And negative three times negative four? Three jumps of negative four would go left, but you turn around, so they go right. You land on positive twelve."
+Multiplying by a positive whole number is repeated adding. Three times negative four is three lots of negative four. Negative four, negative eight, negative twelve. So three times negative four is negative twelve. That's three hours of Yassin's phone: twelve percent gone. The order of the two numbers does not matter. Negative four times three is also negative twelve. A positive times a negative is negative.
 
 **On screen:**
-
-1. 0.0 s: Clear the arcs from scene 2; keep the number line.
-2. 1.0 s: Caption "(−3) × 4" top-left. Three dashed `line` arcs appear above the line from 0 to 12 (the jumps before turning), all at once.
-3. 5.0 s: A small curved "turn around" arrow icon (`brass`, 48 px) at 0 rotates 180° over 600 ms.
-4. 6.0 s: Three solid `sky-deep` arcs draw from 0 to −4, −8, −12 (600 ms each). `brass` dot on −12. Caption: "(−3) × 4 = −12", "−12" in `danger`.
-5. 13.0 s: Clear arcs. Caption: "(−3) × (−4)". Dashed `line` arcs appear going left from 0 to −12.
-6. 17.0 s: The turn-around icon rotates again. Solid `sky-deep` arcs draw right: 0 to 4, 8, 12. `brass` dot on 12. Caption: "(−3) × (−4) = 12", "12" in `success`.
+1. 0.0 s: A number line from −14 to 2 at y = 600 (x = 400 to 1520), labels every 2.
+2. "three lots of negative four": "3 × (−4)" at (960, 220).
+3. Three `skyDeep` jumps above the line, 0 to −4, −4 to −8, −8 to −12, each with its label when said.
+4. "is negative twelve": "= −12" in `danger`; "twelve percent gone": "3 hours: −12%" in `muted` at (960, 820).
+5. "Negative four times three": "(−4) × 3 = −12" at (960, 310).
+6. "A positive times a negative": "positive × negative = negative" at (960, 920).
 
 **Duration:** 28 seconds
 
 ---
 
-## Scene 4: The pattern proves it
+## Scene 4: Negative times negative, by a sequence
 
 **Narration:**
-"Here is a second way to see it, with a pattern. Three times negative two is negative six. Two times negative two, negative four. One times negative two, negative two. Zero times negative two, zero. Each time, the answer goes up by two. So the pattern must carry on: negative one times negative two is two, and negative two times negative two is four. A negative times a negative is positive. The pattern leaves no other choice."
+Now the big question. What is a negative times a negative? Let's investigate with a sequence. Negative four times two is negative eight. Negative four times one is negative four. Negative four times zero is zero. We multiply by one less each time, and the answer goes up by four. Keep going. Negative four times negative one is four. Negative four times negative two is eight. Negative four times negative three is twelve. That suggests a conjecture. A negative times a negative is positive. Test it with your own sequence.
 
 **On screen:**
+1. 0.0 s: Heading "(−4) × ?" at (960, 130); a vertical number line at x = 1250 from −8 (y = 760) to 12 (y = 190), labels every 4.
+2. Six rows at x = 560, from y = 230, 92 px apart: "(−4) × 2 = −8" down to "(−4) × (−3) = 12", each answer when said; a brass dot climbs the vertical line to each answer.
+3. "goes up by four": "+4 each time" in `skyDeep` at (1520, 480).
+4. "a conjecture": a card at (960, 900): "Conjecture: negative × negative = positive".
 
-1. 0.0 s: Number line fades out. A table appears centred (x = 560 to 1360), header row "Calculation | Answer" in `text-muted`, rows 72 px tall with `line` hairlines.
-2. 2.0 s onwards: Rows write in one by one, about 2.5 s apart, in time with the narration: "3 × (−2) = −6", "2 × (−2) = −4", "1 × (−2) = −2", "0 × (−2) = 0". Negative answers in `danger`.
-3. 13.0 s: To the right of the answers, small "+2" labels (`text-muted`, Inter 28) appear between each pair of rows, with a thin upward arrow from bottom to top of the column.
-4. 17.0 s: Two new rows appear with a faint `brass` outline round both: "(−1) × (−2) = ?", "(−2) × (−2) = ?".
-5. 19.0 s: The "?" values become "2" and "4" in `success`, with "+2" labels continuing.
-6. 24.0 s: A banner below the table: "negative × negative = positive".
-
-**Duration:** 32 seconds
+**Duration:** 36 seconds
 
 ---
 
-## Scene 5: The sign rules, division and many factors
+## Scene 5: Back to the battery, and the sign rules
 
 **Narration:**
-"Put it together. Same signs give a positive answer. Different signs give a negative answer. Division follows the same rules, because division undoes multiplication. Negative four times negative three is twelve, so twelve divided by negative three is negative four. With many factors, count the negatives. Each one flips the sign. Negative two, times three, times negative one, times negative five. Three negatives is odd, so the answer is negative thirty."
+Back to Yassin's phone. The battery changes by negative four every hour. Three hours ago is a time of negative three hours. So, compared with noon, the change is negative four times negative three. That's positive twelve. Forty plus twelve is fifty-two percent. Sorry, Yassin. Phones don't charge themselves while you play. So here are the rules. Same signs give a positive answer. Different signs give a negative answer.
 
 **On screen:**
+1. 0.0 s: Bars of the battery against time at x = 600, 800, 1000, 1200 (−3 h, −2 h, −1 h, noon), base y = 760, 8 px per percent; only the noon bar (40%) at first.
+2. "changes by negative four": "−4% per hour" at (1320, 300). "a time of negative three hours": "time: −3 hours"; the −1 h and −2 h bars rise.
+3. "negative four times negative three": "(−4) × (−3)", then "= +12" when said.
+4. "Forty plus twelve": "40 + 12", then "= 52%" with the −3 h bar.
+5. "Sorry, Yassin": "not 28%" in `danger`.
+6. "here are the rules": the chart goes; "Same signs: positive" in `success` and "Different signs: negative" in `danger`, each when said.
 
-1. 0.0 s: Table fades out. A 2 × 2 sign grid appears at the left half (x = 200 to 800, y = 260 to 740), headings "positive" and "negative" along the top and the side in `text-muted`. Cells fill in order: top-left "positive" (`success` text on `success-soft`), top-right "negative" (`danger` on `danger-soft`), bottom-left "negative", bottom-right "positive".
-2. 6.0 s: Under the grid: "Same signs: positive" (`success`) and "Different signs: negative" (`danger`).
-3. 10.0 s: Right half (x = 1000 to 1760): "(−4) × (−3) = 12" writes in, then an arrow curls down to "12 ÷ (−3) = −4".
-4. 18.0 s: Grid and division fade. A row of four factor tiles appears centred at y = 400: "−2", "3", "−1", "−5" (Jost 64, tiles 160 × 120, radius 20, `ink` border for negatives, `line` border for positives), with "×" signs between.
-5. 21.0 s: Under each tile, a sign pill appears in turn as the narration counts: "negative", "negative", "positive", "negative" (pills `danger-soft`/`success-soft`). Each negative tile flashes a `brass` outline for 300 ms as it flips the sign.
-6. 27.0 s: Caption at y = 620: "3 negative factors: odd". Result line at y = 720: "(−2) × 3 × (−1) × (−5) = −30", "−30" in `danger`.
-
-**Duration:** 32 seconds
+**Duration:** 29 seconds
 
 ---
 
-## Scene 6: Worked examples
+## Scene 6: Dividing, the inverse
 
 **Narration:**
-"Let's try three examples. First, negative fifty-six divided by seven. Fifty-six divided by seven is eight, and the signs are different, so the answer is negative eight. Second, a missing number. Something times negative six equals forty-two. Use the inverse: forty-two divided by negative six is negative seven. Check it: negative seven times negative six is forty-two. Third, the order of operations. Negative three plus four times negative five. Multiply first: four times negative five is negative twenty. Then negative three plus negative twenty is negative twenty-three. Last, a quick estimate: negative forty-nine times twenty-one is about negative fifty times twenty, which is negative one thousand."
+Division is the inverse of multiplication. It undoes it. Negative four times negative three is twelve. So twelve divided by negative three is negative four. And twelve divided by negative four is negative three. The same sign rules work. Negative seventy-two divided by negative eight is nine. The inverse also finds a missing number. If x divided by negative six is seven, then x is seven times negative six. That's negative forty-two.
 
 **On screen:**
-
-1. 0.0 s: Heading top-left "Example 1" (Jost 48). Centred: "−56 ÷ 7". Below, step lines write in: "56 ÷ 7 = 8", "different signs → negative", "= −8" (`danger`, boxed with a `brass` hairline).
-2. 11.0 s: Clear. "Example 2". Centred: "□ × (−6) = 42". The box glows `brass`. Lines: "□ = 42 ÷ (−6) = −7", then "check: (−7) × (−6) = 42" with a `success` tick.
-3. 24.0 s: Clear. "Example 3". Centred: "−3 + 4 × (−5)". The part "4 × (−5)" gets a `sky-deep` underline, then collapses into "−20" (300 ms morph). Next line: "−3 + (−20) = −23", answer in `danger`.
-4. 36.0 s: Clear. "Estimate". "(−49) × 21 ≈ (−50) × 20 = −1000", the "≈" in `brass`.
-
-**Duration:** 44 seconds
-
----
-
-## Scene 7: A common mistake, and where integers live
-
-**Narration:**
-"A common mistake: two negatives make a positive, so negative two times negative three times negative four must be positive. Not so. There are three negative factors, an odd number, so the answer is negative twenty-four. And remember: not every division of integers gives an integer. Negative nine divided by twelve is negative three quarters. That is a rational number. Natural numbers sit inside the integers, and the integers sit inside the rational numbers."
-
-**On screen:**
-
-1. 0.0 s: A speech bubble left (x = 200, y = 300, `line` border): "(−2) × (−3) × (−4) is positive". A `danger` cross appears beside it at 5.0 s.
-2. 7.0 s: Under it: "3 negative factors: odd → negative", then "(−2) × (−3) × (−4) = −24" with "−24" in `danger`.
-3. 15.0 s: Clear. "(−9) ÷ 12 = −3/4" centred at y = 260, fraction set vertically.
-4. 20.0 s: Three nested rounded rectangles draw from the inside out, centred at (960, 700): "Natural numbers" (`brass` border, containing 1, 2, 3), then "Integers" (`sky-deep` border, adding −1, −5), then "Rational numbers" (`ink` border, adding −3/4 and 2.5). The "−3/4" flies from the top line into the outer ring.
+1. 0.0 s: Heading "Division undoes multiplication" at (960, 140).
+2. "(−4) × (−3) = 12" at (960, 270); two arrows down to "12 ÷ (−3) = −4" at (640, 410) and "12 ÷ (−4) = −3" at (1280, 410), answers when said.
+3. "(−72) ÷ (−8) = 9" at (960, 560), "9" when said; "same signs: positive" in `success`.
+4. "x ÷ (−6) = 7" at (960, 720); "x = 7 × (−6)" then "= −42" at (960, 830).
 
 **Duration:** 30 seconds
 
 ---
 
-## Scene 8: Recap and your turn
+## Scene 7: Order of operations and estimates
 
 **Narration:**
-"So, to recap. Multiplying is repeated jumping, and a negative multiplier turns you around. Same signs give a positive answer, different signs give a negative one, for multiplying and for dividing. With many factors, count the negatives: even is positive, odd is negative. Now your turn. Work out negative three, times two, times negative one, times negative two, times negative one. Pause the video, try it, then check your answer in the quiz."
+The order of operations still holds. Brackets, then indices, then multiply and divide, then add and subtract. In Jana's class quiz, a right answer scores three. A wrong answer scores negative two. Jana gets four right and five wrong. Four times three, plus five times negative two. Multiply first. Twelve plus negative ten is two. Negative five, in brackets, squared is twenty-five. To estimate, round to the nearest whole number. Negative six point nine times four point two is about negative seven times four. That's negative twenty-eight.
 
 **On screen:**
+1. 0.0 s: Heading "Order of operations" at (960, 140).
+2. "Brackets", "Indices", "× and ÷", "+ and −" in a row at y = 250, each when said.
+3. "right: +3" and "wrong: −2" at y = 370; "Jana: 4 right, 5 wrong" at y = 430.
+4. "4 × 3 + 5 × (−2)", then "= 12 + (−10)", then "= 2" at y = 530.
+5. "(−5)² = 25" at y = 650, "25" when said.
+6. "(−6.9) × 4.2 ≈ (−7) × 4 = −28" at y = 780, each part when said; "nearest whole number" in `muted`.
 
-1. 0.0 s: Heading "Recap" top-left. Three bullet lines write in one by one at x = 200: "Negative multiplier: turn around", "Same signs +, different signs −", "Count the negatives: even +, odd −".
-2. 18.0 s: Clear. Centred, "Your turn" (Jost 48, `text-muted`) and below it "(−3) × 2 × (−1) × (−2) × (−1) = ?" (Jost 80). A thin `brass` arc around a pause icon draws once over 600 ms, its dot settling at the end.
-3. 30.0 s: Hold to the end; no answer is shown. (For the editor: the answer is 12, four negative factors; the same question is in the quiz, `your-turn-five-factors`.)
-
-**Duration:** 34 seconds
+**Duration:** 37 seconds
 
 ---
 
-**Total:** 26 + 24 + 28 + 32 + 32 + 44 + 30 + 34 = 250 seconds (4 minutes 10 seconds).
+## Scene 8: A common mistake, and your turn
+
+**Narration:**
+One last mistake. Last week, Yassin's football team had a goal difference of negative three. This week, negative four. Yassin cheers. Two negatives make a positive. We're on plus seven! Not quite. That rule is for multiplying and dividing. Negative three plus negative four is negative seven. Your challenge. In a multiplication pyramid, each block is the product of the two below it. The bottom row is negative two, negative three and four. What is on top? Pause the video and try it. Ready? Negative two times negative three is six. Negative three times four is negative twelve. Six times negative twelve is negative seventy-two. Well done. Now try the quiz.
+
+**On screen:**
+1. 0.0 s: Heading "Goal difference" at (960, 140).
+2. "Last week −3" and "This week −4" cards at (700, 290) and (1220, 290).
+3. "We're on plus seven": "−3 + (−4) = +7 ?" at (960, 450), struck through in `danger` at "Not quite".
+4. "That rule is for": "two negatives make a positive: only for × and ÷" in `muted`; "−3 + (−4) = −7" in `success`.
+5. "Your challenge": a pyramid: bottom blocks −2, −3, 4 at y = 720, empty blocks above; "Each block = the product of the two below it" at y = 300.
+6. "Pause the video": a brass arc closes at (1450, 300).
+7. The blocks fill when said: 6, −12, then −72 at the top in `danger`.
+
+**Duration:** 48 seconds
+
+---
+
+**Total:** 27 + 27 + 28 + 36 + 29 + 30 + 37 + 48 = 262 seconds planned (about 4 minutes 22 seconds).

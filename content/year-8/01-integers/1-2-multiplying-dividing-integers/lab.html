@@ -412,15 +412,6 @@
         gap: 8px;
         margin-top: 12px;
       }
-      .sets {
-        display: grid;
-        gap: 8px;
-      }
-      .set-btn {
-        text-align: left;
-        min-height: 52px;
-        width: 100%;
-      }
       .counter {
         font-size: 15px;
         font-weight: 500;
@@ -1070,7 +1061,7 @@
                   br(st.a) +
                     ' × ' +
                     br(st.b) +
-                    ' = 15. Turn around, then jump left: you end up on the right.',
+                    ' = 15. Jumps of a negative number go left; the negative multiplier turns them round, so you land on the right.',
                 ];
               };
               return makeJumpMachine(st).root;
@@ -1109,41 +1100,12 @@
             explain: '(−36) ÷ (−4) = 9 and 2 × (−5) = −10, so 9 − (−10) = 19.',
           },
           {
-            title: 'Where does −7 belong?',
-            prompt: 'Tap every set that −7 belongs to, then press Check.',
-            hint: '−7 is a whole number, so it is an integer. Every integer can be written as a fraction, −7/1. Natural numbers are the counting numbers 1, 2, 3, …',
-            build: function (ctx) {
-              var picked = { natural: false, integer: false, rational: false };
-              var list = el('div', { className: 'sets' });
-              [
-                ['natural', 'Natural numbers'],
-                ['integer', 'Integers'],
-                ['rational', 'Rational numbers'],
-              ].forEach(function (s) {
-                var b = el('button', {
-                  className: 'btn set-btn',
-                  type: 'button',
-                  'aria-pressed': 'false',
-                  text: s[1],
-                });
-                b.addEventListener('click', function () {
-                  picked[s[0]] = !picked[s[0]];
-                  b.setAttribute('aria-pressed', picked[s[0]] ? 'true' : 'false');
-                });
-                list.appendChild(b);
-              });
-              ctx.check = function () {
-                if (picked.natural)
-                  return [false, '−7 is negative, so it is not a natural number.'];
-                if (!picked.integer || !picked.rational)
-                  return [false, 'Not yet: −7 belongs to more than one set.'];
-                return [
-                  true,
-                  '−7 is an integer and a rational number (−7 = −7/1), but not a natural number.',
-                ];
-              };
-              return list;
-            },
+            title: 'Multiplication pyramid',
+            prompt:
+              'Each block is the product of the two blocks below it. The bottom row is −5, 2, −3. What is the top block?',
+            hint: 'Work out the middle row first: (−5) × 2 and 2 × (−3). Then multiply those two answers.',
+            answer: 60,
+            explain: 'Middle row: (−5) × 2 = −10 and 2 × (−3) = −6. Top: (−10) × (−6) = 60.',
           },
         ];
 
