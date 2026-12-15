@@ -12,7 +12,7 @@
       "type": "exact",
       "stem_md": "The point $A(3, 1)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of $A^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(6,2)", "6,2"]
+        "accepted": ["(6,2)", "6,2", "A'(6,2)", "A′(6,2)", "A'=(6,2)", "A′=(6,2)"]
       },
       "solution_md": "From $(0, 0)$ to $A$ is $3$ right and $1$ up. Times $2$: $6$ right and $2$ up, so $A^{\\prime}$ is $(6, 2)$. Adding $2$ to each coordinate would give $(5, 3)$, which is wrong: an enlargement multiplies.",
       "marks": 1,
@@ -64,25 +64,25 @@
       "options": [
         {
           "id": "a",
-          "text_md": "a"
+          "text_md": "On the ray from $O$ through $P$, $k$ times as far from $O$ as $P$ is"
         },
         {
           "id": "b",
-          "text_md": "b"
+          "text_md": "On the ray from $O$ through $P$, $k$ squares further from $O$ than $P$ is"
         },
         {
           "id": "c",
-          "text_md": "c"
+          "text_md": "On the ray from $O$ through $P$, $k$ times as far beyond $P$ as $P$ is from $O$"
         },
         {
           "id": "d",
-          "text_md": "d"
+          "text_md": "At $k$ times the coordinates of $P$, wherever the centre $O$ is"
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "Each image vertex is on the ray from the centre through the object vertex, and its distance **from the centre** is multiplied by $k$. Adding $k$ squares is the mistake of adding instead of multiplying, and the distance is measured from $O$, not from $P$.",
+      "solution_md": "Each image vertex is on the ray from the centre through the object vertex, and its distance **from the centre** is multiplied by $k$. Adding $k$ squares is the mistake of adding instead of multiplying, and the distance is measured from $O$, not from $P$. Multiplying the coordinates of $P$ works only when the centre is $(0, 0)$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "rays", "enlargement"]
@@ -92,7 +92,7 @@
       "type": "exact",
       "stem_md": "The point $P(2, 3)$ is enlarged with scale factor $3$, centre $(1, 2)$. Write the coordinates of $P^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(4,5)", "4,5"]
+        "accepted": ["(4,5)", "4,5", "P'(4,5)", "P′(4,5)", "P'=(4,5)", "P′=(4,5)"]
       },
       "solution_md": "From $(1, 2)$ to $P$ is $1$ right and $1$ up. Times $3$: $3$ right and $3$ up. From the centre that reaches $(1 + 3, 2 + 3) = (4, 5)$. Multiplying the coordinates of $P$ gives $(6, 9)$, which is wrong because the centre is not $(0, 0)$.",
       "marks": 1,
@@ -117,7 +117,7 @@
       "type": "exact",
       "stem_md": "The point $B(6, 9)$ is enlarged with scale factor $\\frac{1}{3}$, centre $(0, 0)$. Write the coordinates of $B^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(2,3)", "2,3"]
+        "accepted": ["(2,3)", "2,3", "B'(2,3)", "B′(2,3)", "B'=(2,3)", "B′=(2,3)"]
       },
       "solution_md": "From $(0, 0)$ to $B$ is $6$ right and $9$ up. A third of that is $2$ right and $3$ up, so $B^{\\prime}$ is $(2, 3)$. Multiplying by $3$ gives $(18, 27)$, which is wrong: the scale factor is $\\frac{1}{3}$.",
       "marks": 1,
@@ -131,19 +131,19 @@
       "options": [
         {
           "id": "a",
-          "text_md": "a"
+          "text_md": "Every length is halved, and so is the area"
         },
         {
           "id": "b",
-          "text_md": "b"
+          "text_md": "Every length is halved"
         },
         {
           "id": "c",
-          "text_md": "c"
+          "text_md": "Every length is $\\frac{1}{2}$ cm shorter"
         },
         {
           "id": "d",
-          "text_md": "d"
+          "text_md": "Every length and every angle is halved"
         }
       ],
       "answer_key": {
@@ -187,25 +187,25 @@
       "options": [
         {
           "id": "a",
-          "text_md": "a"
+          "text_md": "An enlargement with scale factor $3$, centre $(0, 0)$"
         },
         {
           "id": "b",
-          "text_md": "b"
+          "text_md": "An enlargement with scale factor $3$, centre $(1, 1)$"
         },
         {
           "id": "c",
-          "text_md": "c"
+          "text_md": "An enlargement with scale factor $\\frac{1}{3}$, centre $(1, 1)$"
         },
         {
           "id": "d",
-          "text_md": "d"
+          "text_md": "An enlargement with scale factor $2$, centre $(0, 0)$"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The side from $(2, 2)$ to $(3, 2)$ is $1$ long and its image from $(4, 4)$ to $(7, 4)$ is $3$ long, so the scale factor is $3$. Lines through corresponding vertices meet at $(1, 1)$. Check: $(2, 2)$ is $1$ right and $1$ up from $(1, 1)$; times $3$ is $3$ right and $3$ up, which reaches $(4, 4)$. Centre $(0, 0)$ would send $(2, 2)$ to $(6, 6)$, and $\\frac{1}{3}$ would make the image smaller.",
+      "solution_md": "The side from $(2, 2)$ to $(3, 2)$ is $1$ long and its image from $(4, 4)$ to $(7, 4)$ is $3$ long, so the scale factor is $3$. Lines through corresponding vertices meet at $(1, 1)$. Check: $(2, 2)$ is $1$ right and $1$ up from $(1, 1)$; times $3$ is $3$ right and $3$ up, which reaches $(4, 4)$. Centre $(0, 0)$ would send $(2, 2)$ to $(6, 6)$, and $\\frac{1}{3}$ would make the image smaller. Scale factor $2$ comes from the coordinates $4 \\div 2$, not from a length, and sends $(3, 2)$ to $(6, 4)$, not $(7, 4)$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "describe", "enlargement"]
@@ -239,7 +239,7 @@
       "type": "exact",
       "stem_md": "The point $A(4, 3)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of $A^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(8,6)", "8,6"]
+        "accepted": ["(8,6)", "8,6", "A'(8,6)", "A′(8,6)", "A'=(8,6)", "A′=(8,6)"]
       },
       "solution_md": "From $(0, 0)$ to $A$ is $4$ right and $3$ up. Times $2$: $8$ right and $6$ up, so $A^{\\prime}$ is $(8, 6)$. Adding $2$ gives $(6, 5)$, which is wrong.",
       "marks": 1,
@@ -303,19 +303,19 @@
       "options": [
         {
           "id": "a",
-          "text_md": "a"
+          "text_md": "The direction and the distance of the move"
         },
         {
           "id": "b",
-          "text_md": "b"
+          "text_md": "The angle of turn and the centre of turn"
         },
         {
           "id": "c",
-          "text_md": "c"
+          "text_md": "The scale factor and the centre of enlargement"
         },
         {
           "id": "d",
-          "text_md": "d"
+          "text_md": "The side lengths of the object and of the image"
         }
       ],
       "answer_key": {
@@ -344,19 +344,19 @@
       "type": "exact",
       "stem_md": "The point $B(4, 4)$ is enlarged with scale factor $3$, centre $(3, 2)$. Write the coordinates of $B^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(6,8)", "6,8"]
+        "accepted": ["(6,8)", "6,8", "B'(6,8)", "B′(6,8)", "B'=(6,8)", "B′=(6,8)"]
       },
       "solution_md": "From $(3, 2)$ to $B$ is $1$ right and $2$ up. Times $3$: $3$ right and $6$ up. From the centre: $(3 + 3, 2 + 6) = (6, 8)$. Multiplying the coordinates gives $(12, 12)$, and counting from $B$ instead of the centre gives $(7, 10)$; both are wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "coordinates", "multi-step", "enlargement"]
+      "tags": ["level-2", "reasoning", "coordinates", "multi-step", "enlargement"]
     },
     {
       "ref": "e09-vertex-c",
       "type": "exact",
       "stem_md": "Triangle $ABC$ has vertices $A(2, 1)$, $B(3, 1)$ and $C(2, 3)$. It is enlarged with scale factor $3$, centre $(1, 1)$. Write the coordinates of $C^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(4,7)", "4,7"]
+        "accepted": ["(4,7)", "4,7", "C'(4,7)", "C′(4,7)", "C'=(4,7)", "C′=(4,7)"]
       },
       "solution_md": "From $(1, 1)$ to $C$ is $1$ right and $2$ up. Times $3$: $3$ right and $6$ up. From the centre: $(1 + 3, 1 + 6) = (4, 7)$. Multiplying the coordinates of $C$ gives $(6, 9)$, which is wrong because the centre is not $(0, 0)$.",
       "marks": 2,
@@ -426,26 +426,26 @@
       "options": [
         {
           "id": "a",
-          "text_md": "a"
+          "text_md": "An enlargement with scale factor $2$, centre $(0, 0)$"
         },
         {
           "id": "b",
-          "text_md": "b"
+          "text_md": "An enlargement with scale factor $2$, centre $(1, 1)$"
         },
         {
           "id": "c",
-          "text_md": "c"
+          "text_md": "An enlargement with scale factor $3$, centre $(1, 1)$"
         },
         {
           "id": "d",
-          "text_md": "d"
+          "text_md": "An enlargement with scale factor $\\frac{1}{2}$, centre $(1, 1)$"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
       "solution_md": "$AC$ is $2$ long and $A^{\\prime}C^{\\prime}$ is $4$ long, so the scale factor is $2$. $A$ has not moved, so the centre is on the shape, at $A(1, 1)$: a point on the centre stays where it is. Check: $B$ is $1$ right of $(1, 1)$; doubled it is $2$ right, $(3, 1)$. Centre $(0, 0)$ would move $A$ to $(2, 2)$, scale factor $3$ would send $B$ to $(4, 1)$, and $\\frac{1}{2}$ would make the image smaller.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "describe", "centre on the shape", "enlargement"]
     },
@@ -456,19 +456,19 @@
       "options": [
         {
           "id": "a",
-          "text_md": "a"
+          "text_md": "Every length and every angle is multiplied by $3$"
         },
         {
           "id": "b",
-          "text_md": "b"
+          "text_md": "Every length is multiplied by $3$ and every angle stays the same"
         },
         {
           "id": "c",
-          "text_md": "c"
+          "text_md": "Every length is multiplied by $3$ and the perimeter by $9$"
         },
         {
           "id": "d",
-          "text_md": "d"
+          "text_md": "Every length is multiplied by $3$ and the area by $3$"
         }
       ],
       "answer_key": {
@@ -543,6 +543,19 @@
       "tags": ["level-3", "problem solving", "lengths", "enlargement"]
     },
     {
+      "ref": "e20-perimeter-half",
+      "type": "numeric",
+      "stem_md": "A triangle has a perimeter of $26$ cm. It is enlarged with scale factor $\\frac{1}{2}$. Find the perimeter of the image.",
+      "answer_key": {
+        "value": 13,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Every side is multiplied by $\\frac{1}{2}$, so the perimeter is multiplied by $\\frac{1}{2}$ too: $26 \\times \\frac{1}{2} = 13$ cm. Multiplying by $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$ gives $6.5$, which is the rule for area, and doubling to $52$ cm forgets that a scale factor less than $1$ makes the image smaller.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "perimeter", "fractional scale factor", "enlargement"]
+    },
+    {
       "ref": "s01-origin-k2",
       "type": "exact",
       "stem_md": "The point $(5, 2)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of its image.",
@@ -557,7 +570,7 @@
     {
       "ref": "s02-k-third",
       "type": "exact",
-      "stem_md": "A side of $12$ cm becomes $4$ cm in an enlargement. What is the scale factor? Give your answer as a fraction.",
+      "stem_md": "A side of $12$ cm becomes $4$ cm in an enlargement. What is the scale factor? Give your answer as a fraction in its simplest form.",
       "answer_key": {
         "accepted": ["1/3"]
       },
@@ -585,26 +598,26 @@
       "options": [
         {
           "id": "a",
-          "text_md": "a"
+          "text_md": "$(0, 0)$"
         },
         {
           "id": "b",
-          "text_md": "b"
+          "text_md": "$(1, 2)$"
         },
         {
           "id": "c",
-          "text_md": "c"
+          "text_md": "$(2, 1)$"
         },
         {
           "id": "d",
-          "text_md": "d"
+          "text_md": "$(4, 5)$"
         }
       ],
       "answer_key": {
         "correct": "c"
       },
       "solution_md": "Test each point: from $(2, 1)$ to $P$ is $1$ right and $2$ up; times $3$ is $3$ right and $6$ up, which reaches $(5, 7)$. From $(0, 0)$, times $3$ reaches $(9, 9)$; from $(1, 2)$ it reaches $(7, 5)$; and $(4, 5)$, halfway between $P$ and $P^{\\prime}$, sends $P$ to $(1, -1)$.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "find the centre", "enlargement"]
     },
@@ -628,25 +641,25 @@
       "options": [
         {
           "id": "a",
-          "text_md": "a"
+          "text_md": "Karim is right: the area is multiplied by $2$"
         },
         {
           "id": "b",
-          "text_md": "b"
+          "text_md": "Karim is wrong: the area is multiplied by $4$"
         },
         {
           "id": "c",
-          "text_md": "c"
+          "text_md": "Karim is wrong: the area is multiplied by $8$"
         },
         {
           "id": "d",
-          "text_md": "d"
+          "text_md": "Karim is right for squares, but not for other shapes"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Length and width are both doubled, so the area is multiplied by $2 \\times 2 = 2^2 = 4$, for every shape. A $1$ by $1$ square becomes $2$ by $2$, area $4$.",
+      "solution_md": "Length and width are both doubled, so the area is multiplied by $2 \\times 2 = 2^2 = 4$, for every shape. A $1$ by $1$ square becomes $2$ by $2$, area $4$. Karim is wrong, and it is the same for every shape, not only squares; multiplying by $2^3 = 8$ is the rule for volume, not area.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "area", "explain", "enlargement"]
@@ -724,6 +737,9 @@
       },
       {
         "ref": "e07-perimeter-k2"
+      },
+      {
+        "ref": "e20-perimeter-half"
       },
       {
         "ref": "e08-centre-3-2"
