@@ -111,7 +111,8 @@ server_check() { # test|production: does that server hold this commit's server c
       *) return 1 ;;
     esac
   fi
-  # Test waits only while a "Deploy test server" run is queued or in progress.
+  # Test waits only while a "Deploy test server" run is queued or in progress (and looks three
+  # more times, 5 seconds apart, after it finished).
   HEAD_SHA="${GITHUB_SHA:-$(git rev-parse HEAD)}" WAIT_S=900 REPORT=quiet node scripts/app-update/server-check.mjs "$@"
 }
 say() { # notice|warning text

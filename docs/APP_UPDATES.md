@@ -34,6 +34,12 @@ newest commit that touched each server path is in the deployed commit's history 
 so any number of lesson merges in between is fine). If server files (`supabase/functions/`,
 `supabase/migrations/`, `packages/shared/src/`) changed after it, the run stops with what to run.
 A test run waits, up to 15 minutes, only while a "Deploy test server" run is queued or in progress.
+Each look reads every deploy run once, so "deployed" and "still running" come from the same answer
+(two reads once missed a deploy that finished between them: "App update" on d2e50ee, W110); and
+when a running deploy has finished, it looks three more times, 5 seconds apart, before it says
+"behind" (`server-check.settling`), because GitHub lists a finished run a few seconds late. The
+generated lab list `packages/shared/src/labs/slugs.generated.ts` is not server code (the server
+checks lab slugs by pattern only), so a lesson merge that adds a lab does not wait for a deploy.
 When GitHub cannot be read the run stops and says so: start it again.
 
 ## What the workflows do
