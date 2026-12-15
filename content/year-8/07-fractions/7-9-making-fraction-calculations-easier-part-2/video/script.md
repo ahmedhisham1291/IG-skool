@@ -1,7 +1,7 @@
 # Making fraction calculations easier, part 2: video script
 
 - **Lesson:** Year 8, Unit 7 Fractions, lesson 7.9 Making fraction calculations easier: part 2
-- **Target length:** 4 to 5 minutes (8 scenes, about 3 570 narrated characters at about 145 words a minute)
+- **Target length:** 4 to 5 minutes planned (8 scenes, 3 566 narrated characters); the recording of 15 Dec 2026 is 230.7 s, a video of 235.5 s (3 min 56 s) with five scene-break silences
 - **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, model eleven_v4), about 145 words a minute
 - **Learning objectives:**
   - Change a decimal into a fraction (or a fraction into a decimal) to make a calculation easier.

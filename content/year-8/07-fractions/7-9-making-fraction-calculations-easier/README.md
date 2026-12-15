@@ -9,7 +9,7 @@ whole, twenty squares with three quarters shaded for the distributive law, cance
 multiplying, an estimate on a number line, and the four questions for choosing a strategy).
 `lab.html` is a self-contained interactive lab (Make wholes, Common factor, Cancel first and
 Estimate, then 6 practice challenges that report progress to the app). `video/script.md` is the plan
-for a narrated animation in 8 scenes (3 604 narrated characters): Marwan races his sister Reem's
+for a narrated animation in 8 scenes (3 623 narrated characters): Marwan races his sister Reem's
 calculator with mental fraction tricks. Part 2, with decimals, is the next lesson
 (`7-9-making-fraction-calculations-easier-part-2`).
 

@@ -1,7 +1,7 @@
 # Making fraction calculations easier, part 1: video script
 
 - **Lesson:** Year 8, Unit 7 Fractions, lesson 7.9 Making fraction calculations easier: part 1
-- **Target length:** 4 to 5 minutes (8 scenes, about 3 600 narrated characters at about 145 words a minute)
+- **Target length:** 4 to 5 minutes planned (8 scenes, 3 623 narrated characters); the recording of 15 Dec 2026 is 230.8 s, a video of 232.9 s (3 min 53 s)
 - **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, model eleven_v4), about 145 words a minute
 - **Learning objectives:**
   - Add and subtract fractions mentally: change one denominator when it is a multiple of the other, or multiply across.
@@ -69,7 +69,7 @@ When neither denominator is a multiple of the other, use a shortcut. Take two th
 ## Scene 4: Dividing a whole number by a fraction
 
 **Narration:**
-Next, dividing a whole number by a fraction. Reem has nine metres of ribbon, and each Eid bow needs three fifths of a metre. To find how many bows she can make, work out nine divided by three fifths. Multiply nine by the denominator, five, to get forty-five. Then divide by the numerator, three, to get fifteen bows. Marwan multiplied nine by three fifths instead, and got five point four bows. Nobody wants four tenths of a bow on their gift.
+Next comes the trick for dividing a whole number by a fraction. Reem has nine metres of ribbon, and each Eid bow needs three fifths of a metre. To find how many bows she can make, work out nine divided by three fifths. Multiply nine by the denominator, five, to get forty-five. Then divide by the numerator, three, to get fifteen bows. Marwan multiplied nine by three fifths instead, and got five point four bows. Nobody wants four tenths of a bow on their gift.
 
 **On screen:**
 1. 0.0 s: Heading at (960, 120). A ribbon 9 m long drawn to scale (x = 360 to 1560, 1 m = 133⅓ px) at y = 330, with metre marks 0 to 9.
