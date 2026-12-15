@@ -13,6 +13,7 @@ import { useMiniPlacementStore } from '../hooks/miniPlacementStore';
 import { useMiniPlayer } from '../hooks/useMiniPlayer';
 import {
   MINI_CONTROL,
+  followFactor,
   miniContentPad,
   miniControlBoxes,
   miniDefaultWidth,
@@ -172,6 +173,11 @@ describe('mini player rules', () => {
     expect(miniShows({ ...on, dismissed: true })).toBe(false);
   });
 
+  it('follows the scroll in the page and stays put as the window', () => {
+    expect(followFactor(false)).toBe(-1);
+    expect(followFactor(true)).toBe(0);
+  });
+
   it('starts about half the width, 16:9, with room for its controls and the handle', () => {
     const width = miniDefaultWidth({ width: 390, height: 844 });
     expect(width).toBe(187);
@@ -314,6 +320,27 @@ describe('mini player on the lesson page', () => {
     player.playing = true;
     await emit('playingChange', { isPlaying: true });
   }
+
+  // On iOS a transform the native driver has set is never set again from React, so the view that
+  // becomes the window must never carry the scroll's transform (docs/adr/0073, W132).
+  it('keeps the scroll transform on its own view, apart from the window and its place', async () => {
+    await show();
+    const follower = () => screen.getByTestId('lesson-follower');
+    const transformOf = (id: string) =>
+      (StyleSheet.flatten(screen.getByTestId(id).props.style) as { transform?: unknown[] })
+        .transform;
+    expect(transformOf('lesson-follower')).toHaveLength(1);
+    expect(transformOf('lesson-top')).toBeUndefined();
+    expect(within(follower()).getByTestId('lesson-top')).toBeTruthy();
+    await startPlaying();
+    await scroll(250);
+    expect(transformOf('lesson-follower')).toHaveLength(1);
+    expect(within(follower()).getByTestId('mini-player')).toBeTruthy();
+    expect(transformOf('mini-player')).toHaveLength(2);
+    expect(follower().props.pointerEvents).toBe('box-none');
+    await scroll(100);
+    expect(transformOf('lesson-top')).toBeUndefined();
+  });
 
   it('does not float a video that has not started', async () => {
     await show();

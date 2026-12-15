@@ -17,6 +17,14 @@ export function nextTopHidden(hidden: boolean, scrollY: number, topHeight: numbe
   return hidden;
 }
 
+/** How the top follows the scroll on the native thread: it moves up by the offset while it sits
+ * in the page, and stays put while it is the window (the window has its own place). On iOS a
+ * transform the native driver has set is never set again from React, so the scroll's transform
+ * sits on its own view and is switched with this factor, never removed (docs/adr/0073). */
+export function followFactor(floating: boolean): number {
+  return floating ? 0 : -1;
+}
+
 export interface MiniState {
   /** The `feature.mini_player` switch. */
   enabled: boolean;
