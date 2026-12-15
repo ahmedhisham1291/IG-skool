@@ -12,7 +12,9 @@ export interface TokenDeps {
 export interface TokenKeeper {
   /** Registers this phone's token unless it is already registered in this run. */
   sync: (options?: { force?: boolean }) => Promise<void>;
-  /** Removes the registered token (before sign-out). */
+  /** Removes this device's token: after a registration still in flight, and even when this run
+   * registered none (the switch was off), since the server keeps it under the person it last
+   * registered for. */
   release: () => Promise<void>;
   current: () => string | null;
 }
@@ -30,6 +32,16 @@ export function createTokenKeeper(deps: TokenDeps): TokenKeeper {
     current = token;
   }
 
+  /** The device's token, or null without push or when it cannot be read. */
+  async function deviceToken(): Promise<string | null> {
+    if (!deps.platform) return null;
+    try {
+      return await deps.getToken();
+    } catch {
+      return null;
+    }
+  }
+
   return {
     sync(options) {
       // One registration at a time: a token change during a sync waits for it.
@@ -40,7 +52,8 @@ export function createTokenKeeper(deps: TokenDeps): TokenKeeper {
       return next;
     },
     async release() {
-      const token = current;
+      await (running ?? Promise.resolve()).catch(() => undefined);
+      const token = current ?? (await deviceToken());
       current = null;
       if (token) await deps.unregister(token);
     },

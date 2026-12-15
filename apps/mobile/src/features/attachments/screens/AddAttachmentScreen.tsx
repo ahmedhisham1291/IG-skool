@@ -5,9 +5,9 @@ import { idParam } from '@/lib/routeParams';
 import { toViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { toast } from '@/ui';
-import { pickFile } from '../api/device';
 import { useAttachOptions } from '../hooks/useAttachOptions';
 import { addErrorMessage, useAddAttachment } from '../hooks/useAttachments';
+import { usePickedFile } from '../hooks/usePickedFile';
 import type { AttachTarget, AttachValues } from '../model/form';
 import { AddAttachmentView } from './AddAttachmentView';
 
@@ -32,13 +32,14 @@ export function AddAttachmentScreen() {
   const params = useLocalSearchParams<{ lesson?: string; class?: string; kid?: string }>();
   const { lessons, classes } = useAttachOptions();
   const add = useAddAttachment();
+  const pick = usePickedFile();
   const back = () => (router.canGoBack() ? router.back() : router.replace('/teacher'));
   return (
     <AddAttachmentView
       lessons={toViewState(lessons)}
       classes={toViewState(classes)}
       initial={startValues(params)}
-      onPick={pickFile}
+      onPick={pick}
       onSubmit={(request) =>
         add.mutate(request, {
           onSuccess: () => {

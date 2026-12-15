@@ -9,6 +9,7 @@ import { PushHost, useInboxTabOptions } from '../screens/PushHost';
 const switches: Record<string, boolean> = {};
 jest.mock('@/lib/featureSwitches', () => ({
   useFeature: (name: FeatureName) => switches[name] ?? true,
+  useFeatureConfirmed: (name: FeatureName) => switches[name] ?? true,
 }));
 
 const unreadEnabled: boolean[] = [];

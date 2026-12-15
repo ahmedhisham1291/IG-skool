@@ -2,7 +2,7 @@
 // in its loading, error and ready states. A PDF is drawn by the bundled page and shows a still
 // skeleton until its pages are drawn; an image is shown in the app's own image view. There is no
 // share, save or "open in" control anywhere (docs/adr/0084). Plain props, for the gallery.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ViewState } from '@/lib/viewState';
@@ -19,6 +19,7 @@ import {
   space,
 } from '@/ui';
 import { PdfView } from '../components/PdfView';
+import { PDF_DRAW_LIMIT_MS } from '../model/pdfPage';
 import type { OpenedFile } from '../model/viewer';
 
 const words = strings.attachments.viewer;
@@ -40,10 +41,23 @@ function Loading() {
   );
 }
 
-/** The PDF page; Retry after a failed drawing starts a new page with the same bytes. */
+/**
+ * The PDF page; Retry after a failed drawing starts a new page with the same bytes. A page that
+ * sends nothing for PDF_DRAW_LIMIT_MS counts as failed, so the skeleton never stays for ever; each
+ * progress message starts the wait again, and each retry waits once longer, so a file that is
+ * only slow opens in the end.
+ */
 function Pdf({ title, base64 }: { title: string; base64: string }) {
   const [drawing, setDrawing] = useState<Drawing>({ status: 'drawing' });
   const [attempt, setAttempt] = useState(0);
+  const [heard, setHeard] = useState(0);
+  const waiting = drawing.status === 'drawing';
+  useEffect(() => {
+    if (!waiting) return undefined;
+    const limit = PDF_DRAW_LIMIT_MS * (attempt + 1);
+    const timer = setTimeout(() => setDrawing({ status: 'failed' }), limit);
+    return () => clearTimeout(timer);
+  }, [waiting, attempt, heard]);
   if (drawing.status === 'failed') {
     const retry = () => {
       setDrawing({ status: 'drawing' });
@@ -68,6 +82,7 @@ function Pdf({ title, base64 }: { title: string; base64: string }) {
           base64={base64}
           label={words.pdf(title)}
           onShown={(pages) => setDrawing({ status: 'shown', pages })}
+          onProgress={() => setHeard((n) => n + 1)}
           onFailed={() => setDrawing({ status: 'failed' })}
         />
         {drawing.status === 'drawing' ? (

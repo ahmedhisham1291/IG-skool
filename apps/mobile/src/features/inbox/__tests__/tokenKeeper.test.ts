@@ -28,7 +28,6 @@ describe('push token keeper', () => {
     await keeper.sync({ force: true });
     expect(keeper.current()).toBe('ExpoPushToken[second]');
     await keeper.release();
-    await keeper.release();
     expect(d.calls).toEqual([
       'register ExpoPushToken[first] ios',
       'register ExpoPushToken[second] ios',
@@ -89,5 +88,48 @@ describe('push token keeper', () => {
       'start ExpoPushToken[first]',
       'end ExpoPushToken[first]',
     ]);
+  });
+
+  it('waits for a registration still in flight before it removes the token', async () => {
+    let finish: () => void = () => undefined;
+    const d = deps();
+    const register = d.value.register;
+    d.value.register = (t, platform) =>
+      new Promise<void>((resolve) => {
+        finish = () => void register(t, platform).then(resolve);
+      });
+    const keeper = createTokenKeeper(d.value);
+    const syncing = keeper.sync();
+    await new Promise((r) => setTimeout(r, 0));
+    const releasing = keeper.release();
+    finish();
+    await syncing;
+    await releasing;
+    expect(d.calls).toEqual([
+      'register ExpoPushToken[first] ios',
+      'unregister ExpoPushToken[first]',
+    ]);
+    expect(keeper.current()).toBeNull();
+    d.value.register = register;
+    await keeper.sync();
+    expect(d.calls.at(-1)).toBe('register ExpoPushToken[first] ios');
+  });
+
+  it('removes the device token at sign-out even when this run registered nothing', async () => {
+    const d = deps();
+    const keeper = createTokenKeeper(d.value);
+    await keeper.release();
+    expect(d.calls).toEqual(['unregister ExpoPushToken[first]']);
+  });
+
+  it('signs out quietly when the device token cannot be read', async () => {
+    const d = deps({
+      getToken: async () => {
+        throw new Error('no permission');
+      },
+    });
+    const keeper = createTokenKeeper(d.value);
+    await expect(keeper.release()).resolves.toBeUndefined();
+    expect(d.calls).toEqual([]);
   });
 });

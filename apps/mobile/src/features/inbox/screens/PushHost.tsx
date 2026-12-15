@@ -1,10 +1,10 @@
 // Mounted once in each role's layout: keeps the push token registered, opens tapped pushes,
 // refreshes the inbox when the app comes back, and offers push at a good moment. Nothing of it
-// runs while the `notifications` feature switch is off.
+// runs while the `notifications` feature switch is off, nor before the switches have been read.
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
-import { useFeature } from '@/lib/featureSwitches';
+import { useFeature, useFeatureConfirmed } from '@/lib/featureSwitches';
 import { strings } from '@/strings';
 import { colors, fonts } from '@/ui';
 import { inboxKeys } from '../api/keys';
@@ -17,7 +17,7 @@ import { usePushToken } from '../hooks/usePushToken';
 import type { InboxRole } from '../model/types';
 
 export function PushHost({ role }: { role: InboxRole }) {
-  return useFeature('notifications') ? <ActivePushHost role={role} /> : null;
+  return useFeatureConfirmed('notifications') ? <ActivePushHost role={role} /> : null;
 }
 
 function ActivePushHost({ role }: { role: InboxRole }) {

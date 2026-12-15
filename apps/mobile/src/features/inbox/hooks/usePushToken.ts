@@ -1,5 +1,7 @@
-// Keeps this phone's push token registered while push is allowed, and removes it before
-// sign-out (lib/signOutTasks).
+// Keeps this phone's push token registered while push is allowed. The token is removed when the
+// host stops (the `notifications` switch going off, or the layout closing) and before every
+// sign-out, whatever the switch says: the sign-out task is added once, for the life of the app,
+// so a host that is not mounted cannot leave a token behind for the next person (lib/signOutTasks).
 import { toAppError } from '@ig-skool/shared';
 import { useEffect } from 'react';
 import { logger } from '@/lib/logger';
@@ -20,8 +22,10 @@ function logFailure(where: string) {
     logger.error('Push token failed', { where, reason: toAppError(error).code });
 }
 
+onBeforeSignOut(() => keeper.release());
+
 export function usePushToken(granted: boolean): void {
-  useEffect(() => onBeforeSignOut(() => keeper.release()), []);
+  useEffect(() => () => void keeper.release().catch(logFailure('release')), []);
   useEffect(() => {
     if (!granted) return;
     keeper.sync().catch(logFailure('register'));

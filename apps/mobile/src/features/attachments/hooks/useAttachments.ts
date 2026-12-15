@@ -16,7 +16,7 @@ import {
   removeAttachment,
   type AttachmentFilter,
 } from '../api/attachments';
-import { openInBrowser } from '../api/device';
+import { discardPickedFile, openInBrowser } from '../api/device';
 import { attachmentKeys } from '../api/keys';
 import {
   checkFileBytes,
@@ -116,7 +116,8 @@ export function useRemoveAttachment(onDone: () => void) {
   });
 }
 
-/** Checks a picked file again on its bytes, then adds it; or adds a link. */
+/** Checks a picked file again on its bytes, then adds it; or adds a link. The picker's copy of
+ * the file is deleted once it was sent; after a failure it stays, so Add can try again. */
 export async function sendAttachment(request: AttachRequest): Promise<Attachment> {
   if (request.mode === 'link') return addLink(request.scope, request.url, request.note);
   const check = checkPickedFile(request.file);
@@ -124,7 +125,13 @@ export async function sendAttachment(request: AttachRequest): Promise<Attachment
   const bytes = await readPickedFile(request.file.uri);
   const problem = checkFileBytes(bytes, check.type);
   if (problem) throw new DetailedError(problem);
-  return addFile(request.scope, { name: check.name, type: check.type, bytes }, request.note);
+  const added = await addFile(
+    request.scope,
+    { name: check.name, type: check.type, bytes },
+    request.note,
+  );
+  discardPickedFile(request.file.uri);
+  return added;
 }
 
 /** Adds a file or a link; every list is read again afterwards. */
