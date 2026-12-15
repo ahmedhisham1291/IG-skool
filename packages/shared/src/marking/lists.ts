@@ -8,7 +8,7 @@ type Normalise = (text: string) => string;
 
 const WORD_SEPARATOR = /^\s(?:or|and)\s/i;
 
-/** The text split at `,`, `;`, ` or ` and ` and ` outside brackets. A plain scan, linear. */
+/** The text split at `,`, `،`, `;`, ` or ` and ` and ` outside brackets. A plain scan, linear. */
 function splitItems(text: string): string[] {
   const parts: string[] = [];
   let depth = 0;
@@ -17,7 +17,7 @@ function splitItems(text: string): string[] {
     const c = text[i] as string;
     if ('([{'.includes(c)) depth++;
     else if (')]}'.includes(c)) depth = Math.max(0, depth - 1);
-    else if (depth === 0 && (c === ',' || c === ';')) {
+    else if (depth === 0 && (c === ',' || c === ';' || c === '،')) {
       parts.push(text.slice(start, i));
       start = i + 1;
     } else if (depth === 0 && /\s/.test(c)) {
@@ -45,17 +45,16 @@ export function isPlusMinusKey(accepted: readonly string[], normalise: Normalise
   return accepted.some((form) => normalise(form).includes('±'));
 }
 
-/** True when an accepted form is a list and no form has brackets (coordinates have them). */
+/** True when an accepted form is a list (`,` or `،`) and no form has brackets (coordinates have them). */
 export function isPlainListKey(accepted: readonly string[]): boolean {
-  return (
-    accepted.some((form) => form.includes(',')) && !accepted.some((form) => /[([{]/.test(form))
-  );
+  return accepted.some((form) => /[,،]/.test(form)) && !accepted.some((form) => /[([{]/.test(form));
 }
 
 /**
  * `8 or -8`, `x = -8 and x = 8`, `8, -8` → `±8` and `±(8)`, or `x = ±8` and `x = ±(8)`: two
- * items, the same name (or none) on both, values of opposite sign. Both spellings are given
- * because `±2√3` reads as `(±2)√3` and `±(2+x)` needs its brackets. Empty when not such a pair.
+ * items, the same name on both, on one only (`x = 8 or -8`: the bare item takes it) or on none,
+ * values of opposite sign. Both spellings are given because `±2√3` reads as `(±2)√3` and `±(2+x)`
+ * needs its brackets. Empty when not such a pair.
  */
 export function readPlusMinus(text: string, normalise: Normalise): string[] {
   const items = splitItems(text);
@@ -64,17 +63,33 @@ export function readPlusMinus(text: string, normalise: Normalise): string[] {
     { name: string; value: string },
     { name: string; value: string },
   ];
-  if (a.name.toLowerCase() !== b.name.toLowerCase()) return [];
+  if (a.name !== '' && b.name !== '' && a.name.toLowerCase() !== b.name.toLowerCase()) return [];
   const na = normalise(a.value);
   const nb = normalise(b.value);
   if (normalise(`-(${a.value})`) !== nb) return [];
   const positive = na.startsWith('-') ? b.value : a.value;
-  const name = a.name ? `${a.name} = ` : '';
+  const label = a.name || b.name;
+  const name = label ? `${label} = ` : '';
   return [`${name}±${positive}`, `${name}±(${positive})`];
 }
 
-/** `2, 3, 5 and 7` and `2, 3, 5, and 7` → `2, 3, 5, 7`. */
+/**
+ * `2, 3, 5 and 7`, `2, 3, 5, and 7` and `2، 3، 5 and 7` → `2, 3, 5, 7`: a word `and` with
+ * spaces on both sides becomes a comma, and a comma just before it goes. A scan over the words,
+ * linear in the length of the text.
+ */
 export function readAndList(text: string): string | null {
   if (!/\sand\s/i.test(text)) return null;
-  return text.replace(/,?\s+and\s+/gi, ', ');
+  const parts = text.split(/(\s+)/);
+  let out = parts[0] as string;
+  for (let i = 1; i + 1 < parts.length; i += 2) {
+    const word = parts[i + 1] as string;
+    if (word.toLowerCase() === 'and' && i + 2 < parts.length) {
+      out = `${out.replace(/[,،]$/, '')}, ${parts[i + 3] ?? ''}`;
+      i += 2;
+    } else {
+      out += `${parts[i] as string}${word}`;
+    }
+  }
+  return out;
 }

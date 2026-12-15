@@ -103,8 +103,8 @@ export function singular(word: string): string {
 
 /**
  * Lower case, `º` and `˚` as `°`, no dot between letters or words (`sq. cm`, `L.E`; a dot that
- * ends the text stays, so `12 cm.` is not read as a unit), no braces or
- * backslashes, `^(2)` as `^2`, single spaces.
+ * ends the text stays, so `L.E.` is `le.`; a full stop after an answer is dropped before, in
+ * `dropFinalFullStop`), no braces or backslashes, `^(2)` as `^2`, single spaces.
  */
 function tidy(input: string): string {
   return input

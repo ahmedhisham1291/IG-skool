@@ -38,3 +38,5 @@ exact answers, units, lists and expressions read it as they read `1 1/2`. Before
 2 × 1/3 and matched a key `2/3`, and `1½` matched `1/2`. Alone, `½` stays `(1/2)`; after decimals
 (`2.5½`) it stays a factor. `3½x` is `3 1/2x`, that is (3½)·x, kept apart from `7/2x` as `3 1/2x` is.
 `2½²` is not read as maths (as `2 1/2^2` is not). No answer check under content/ changed outcome.
+Since the review of 15 December this also holds where an exact answer is not read as maths: a
+coordinate `(2½, 3)` goes through the same clean-up and is `(2 1/2, 3)` (0081).

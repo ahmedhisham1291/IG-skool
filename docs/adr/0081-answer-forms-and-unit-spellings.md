@@ -71,6 +71,38 @@ Over every `right`/`wrong` line of every `answer-checks.json` on main (5,960 lin
 engine give the same feedback: no key used `bearing` before, and no listed line for a multiplier
 key ended in `x`.
 
+## Addendum (review of 15 December): forms that phones type
+
+The standing review found right answers marked wrong in forms that phone keyboards type:
+
+- Text that is not read as maths (every coordinate key, every inequality key, some lists) fell back
+  to lower-cased text without spaces and skipped `cleanMathText`, so `(١,٥)`, `x>–4` and `(2½, 3)`
+  were wrong. The fallback now runs `cleanMathText` first; keys go through the same function.
+- `cleanMathText` reads the Arabic comma `،` as `,` (also where `lists.ts` splits a list, and in a
+  key that is a plain list), and the curly quotes `’` `‘` (iOS types them for `'`) and the prime
+  `′` as `'`, the double prime `″` as `''`. The Arabic comma follows every rule of the comma, on
+  purpose: in a numeric answer `1،234` is 1234, as `1,234` is.
+- A ± pair with a name on one item (`x = 13 or -13`, `x = 13, -13`) is read as `x = ±13`: the bare
+  item takes the name. Two different names (`x = 13 or y = -13`) are still refused.
+- One full stop at the end is dropped. The unit test of W94 refused `12 cm.` only as an example
+  of characters after a unit; no maths needs that dot, and the unit table still sees `L.E.` whole.
+  A numeric answer keeps a point after a whole number, since `50.` is 50 to 2 significant figures
+  and `5.` to 1: when the text ends in a run of digits of any script (`٥٠.`, `۵۰.`) with no point
+  inside that run, whatever comes before it (`5,000.`, `L.E 50.`, `x = 50.`), or in a power after
+  such a run (`5×10³.`), the point stays. After a decimal (`37.7.`, `٣٧٫٧.`), a unit (`12 cm.`,
+  `12 cm².`) or a bracket it is dropped. Exact answers ignore
+  precision (`7.0` is `7`), so they drop it after a whole number too (`x = 7.`). A text ending in
+  `..` or `...` keeps its dots (`11, 13, 15, ...`).
+
+Every question under content/ was marked against its own accepted forms and answer checks, the
+stated answers of the other questions of its lesson, mutations of each (Arabic-Indic and Persian
+digits, `،`, dashes, quotes, a final `.`, units and labels with a point, thousands separators, a
+renamed ± pair) and random strings; each numeric key also with 1, 2 and 3 significant figures and
+with the units `L.E`, `L.E.` and `sq. cm`: 551,044 pairs, with the engine before and after. No
+right answer became wrong. Every wrong answer that became right (22,786) is right in the old engine
+once its digits, commas, dashes and quotes are cleaned, its final full stop dropped by the rule
+above or the name of its ± pair repeated; none in a numeric answer after a whole number.
+
 ## What the engine cannot know
 
 A name is never checked against the question: `x = 4` is read as `4` whatever the stem asked for.

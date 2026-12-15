@@ -81,7 +81,9 @@ Key fields, all optional except `value`:
   too: `2½`, `2 ½` and `-1¾` are `2 1/2`, `2 1/2` and `-1 3/4` (W111, `mixed.ts`).
 
 Numbers may be written `0.4`, `.4`, `-0.4`, `−0.4`, `1,200`, `1 200`, `1.2e3`, `1.2 × 10^3`, `1.2×10³`
-or `1.2 \times 10^{3}`.
+or `1.2 \times 10^{3}`. One full stop at the end is dropped after a decimal, a unit or a bracket
+(`37.7.`, `12 cm.`, `40%.`); after a whole number it stays a decimal point, so `50.` is still 50 to
+2 significant figures (`dropFinalFullStop` in `text.ts`).
 
 ```ts
 const q = { type: 'numeric', marks: 2 };
@@ -129,14 +131,20 @@ What counts as the same:
   never 1 × ½, so `1½` does not match `1/2` and `2⅓` does not match `2/3`; `3½x` reads as `3 1/2x`
   (3½ times x). Alone, `½` is `(1/2)`; after decimals (`2.5½`) it stays a factor. The characters are
   `½ ⅓ ⅔ ¼ ¾ ⅕ ⅖ ⅗ ⅘ ⅙ ⅚ ⅛ ⅜ ⅝ ⅞` (`VULGAR_FRACTIONS` in `mixed.ts`);
-- capital and small letters, unless `case_sensitive` is true.
+- capital and small letters, unless `case_sensitive` is true;
+- Arabic-Indic digits and 0-9, the Arabic comma `،` and `,`, every dash and `-`, and `’`, `‘`, `′`
+  and `'` (`A’(6,2)` is `A'(6,2)`);
+- one full stop at the end (`x = 7.`, `(1, 5).`); `...` stays.
 
 Equations, coordinates and ratios keep their order: `x = 3` is not `3 = x`. Text that cannot be read
-as maths is compared as lower-case text without spaces. A numeric answer's `x = …` is read as its
+as maths (coordinates, inequalities) goes through the same clean-up (`cleanMathText`: digits,
+dashes, `،`, primes, vulgar fractions) and is then compared as lower-case text without spaces, so
+`(١,٥)` and `(1،5)` are `(1,5)`, `x>–4` is `x>-4` and `(2½, 3)` is `(2 1/2, 3)`. A numeric answer's `x = …` is read as its
 number; an exact answer's is not.
 
 Two values in words (`lists.ts`, W120): when an accepted form holds `±`, `8 or -8`, `-8 and 8`,
-`8, -8`, `x = 8 or x = -8` and `x=8 and x=-8` are read as `±8` (or `x = ±8`). When an accepted form
+`8, -8`, `x = 8 or x = -8`, `x=8 and x=-8` and `x = 8 or -8` (a name on one item names both) are
+read as `±8` (or `x = ±8`); `x = 8 or y = -8` is not. When an accepted form
 is a comma list and none has brackets, `and` is read as a comma (`2, 3, 5 and 7`), order kept;
 `or` is not. Coordinate keys are not read this way.
 
