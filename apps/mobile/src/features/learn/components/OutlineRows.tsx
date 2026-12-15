@@ -1,6 +1,6 @@
 // Rows of the outline: a section with its share of lessons done, and a lesson with its state.
 import { StyleSheet, View } from 'react-native';
-import { formatClock, formatPercent } from '@/lib/format';
+import { formatClock, formatPercent, formatWatched, wholeWatched } from '@/lib/format';
 import { strings } from '@/strings';
 import { Arc, Badge, Row, Text, space } from '@/ui';
 import type { OutlineLesson, OutlineSection } from '../model/outline';
@@ -58,7 +58,7 @@ export function lessonLine(lesson: OutlineLesson): string {
     case 'in_progress':
       return lesson.lastPositionS > 0
         ? words.resumeAt(formatClock(lesson.lastPositionS))
-        : words.watched(formatPercent(lesson.watchedPct));
+        : words.watched(formatWatched(lesson.watchedPct));
     default:
       return words.notStarted;
   }
@@ -72,6 +72,8 @@ function LessonMark({ lesson }: { lesson: OutlineLesson }) {
       progress={lesson.watchedPct / 100}
       size={32}
       accessibilityLabel={strings.learn.continue.arc}
+      accessibilityValueNow={wholeWatched(lesson.watchedPct)}
+      accessibilityValueText={formatWatched(lesson.watchedPct)}
     />
   );
 }

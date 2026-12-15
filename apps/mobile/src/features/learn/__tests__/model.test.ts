@@ -101,6 +101,12 @@ describe('lesson rows', () => {
     const locked = findLesson(sampleOutline(false), sampleId(100))!.lesson;
     expect(lessonLine(locked)).toBe(strings.learn.lockedLesson);
   });
+
+  it('never shows the video mark before the server counts it as reached', () => {
+    const lesson = findLesson(sampleOutline(), sampleId(104))!.lesson;
+    const almost = { ...lesson, state: 'in_progress' as const, lastPositionS: 0, watchedPct: 89.6 };
+    expect(lessonLine(almost)).toBe(strings.learn.lesson.watched('89%'));
+  });
 });
 
 describe('playback', () => {

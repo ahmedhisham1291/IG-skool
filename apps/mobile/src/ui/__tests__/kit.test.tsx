@@ -134,6 +134,25 @@ describe('Arc', () => {
     const arc = screen.getByRole('progressbar', { name: 'Lesson progress' });
     expect(arc.props.accessibilityValue).toMatchObject({ now: 100, text: '100%' });
   });
+
+  it('never speaks a full arc before it is full', async () => {
+    await render(<Arc progress={0.996} accessibilityLabel="Lesson progress" />);
+    const arc = screen.getByRole('progressbar', { name: 'Lesson progress' });
+    expect(arc.props.accessibilityValue).toMatchObject({ now: 99, text: '99%' });
+  });
+
+  it('takes the spoken number from the caller when the value has a mark of its own', async () => {
+    await render(
+      <Arc
+        progress={0.896}
+        accessibilityLabel="Video"
+        accessibilityValueNow={89}
+        accessibilityValueText="89%"
+      />,
+    );
+    const arc = screen.getByRole('progressbar', { name: 'Video' });
+    expect(arc.props.accessibilityValue).toMatchObject({ now: 89, text: '89%' });
+  });
 });
 
 describe('Row', () => {

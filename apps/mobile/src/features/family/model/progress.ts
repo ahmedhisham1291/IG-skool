@@ -1,6 +1,6 @@
 // Words and order for the kid page: sections and lessons, from the W13 rows.
 import type { LessonProgressRow, SectionProgressRow, UnitTestProgressRow } from '@ig-skool/shared';
-import { formatDay, formatPercent } from '@/lib/format';
+import { formatDay, formatPercent, formatWatched } from '@/lib/format';
 import { strings } from '@/strings';
 
 const words = strings.family;
@@ -21,7 +21,7 @@ export function lessonStatus(row: LessonProgressRow): string {
     return words.lesson.completed(formatDay(row.completed_at));
   }
   if (row.status === 'not_started') return words.lesson.notStarted;
-  return words.lesson.watched(formatPercent(row.watched_pct));
+  return words.lesson.watched(formatWatched(row.watched_pct));
 }
 
 /** The grade at the end of a lesson row, or nothing. */

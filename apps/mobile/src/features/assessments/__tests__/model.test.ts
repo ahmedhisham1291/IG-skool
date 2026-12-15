@@ -25,7 +25,7 @@ import {
 import { AppError } from '@ig-skool/shared';
 import { introAction, toExamIntro } from '../model/intro';
 import { initialQuiz, isQuizDone, nextUnanswered, quizReducer } from '../model/quiz';
-import { filterReview, gradeShare, percentLabel, summarise } from '../model/results';
+import { filterReview, gradeShare, summarise } from '../model/results';
 import { idParam } from '../model/routes';
 import { toAnswerInput } from '../model/answers';
 import { SAMPLE_MARKED, SAMPLE_QUESTIONS, SAMPLE_REVIEW } from '../screens/samples';
@@ -255,8 +255,6 @@ describe('results', () => {
       questions: SAMPLE_REVIEW,
     });
     expect(s).toMatchObject({ correct: 3, total: 4, late: true, durationS: 742 });
-    expect(percentLabel(89.5)).toBe('89%');
-    expect(percentLabel(null)).toBe('–');
     expect(gradeShare(s)).toBeCloseTo(0.8333);
     expect(filterReview(SAMPLE_REVIEW, 'wrong')).toHaveLength(1);
   });

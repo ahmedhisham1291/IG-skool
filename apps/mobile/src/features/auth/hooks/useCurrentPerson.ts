@@ -7,4 +7,3 @@ export function useCurrentName(): string | null {
 
 // Infrastructure that other features also read: it lives in src/lib (W37).
 export { useCurrentUserId } from '@/lib/session';
-export { useFeature } from '@/lib/featureSwitches';

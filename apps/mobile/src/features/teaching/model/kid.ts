@@ -1,6 +1,6 @@
 // How a lesson reads on the teacher's page of one kid. Pure.
 import type { OutlineLesson } from '@/features/learn';
-import { formatPercent } from '@/lib/format';
+import { formatPercent, formatWatched } from '@/lib/format';
 import { strings } from '@/strings';
 
 export type KidTab = 'lessons' | 'attempts' | 'files';
@@ -13,7 +13,7 @@ export function kidLessonLine(lesson: OutlineLesson): string {
     lesson.completedAt !== null
       ? words.done
       : lesson.watchedPct > 0
-        ? words.watched(formatPercent(lesson.watchedPct))
+        ? words.watched(formatWatched(lesson.watchedPct))
         : words.notStarted;
   return lesson.bestQuizPct === null
     ? state

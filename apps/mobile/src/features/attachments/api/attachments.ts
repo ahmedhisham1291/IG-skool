@@ -13,7 +13,7 @@ import {
   MAX_ATTACHMENT_BYTES,
 } from '@ig-skool/shared';
 import { z } from 'zod';
-import { db, functionParser, parseResult } from '@/lib/db';
+import { db, functionParser, parseResult, parseWholeList } from '@/lib/db';
 import { DetailedError } from '@/lib/errors';
 import { callFunction } from '@/lib/functions';
 import type { AttachScope } from '../model/form';
@@ -22,27 +22,27 @@ import { listedAttachment, type ListedAttachment } from '../model/listed';
 const FUNCTION = 'attachment-url';
 
 const COLUMNS = `${ATTACHMENT_COLUMNS}, lesson:lessons(title)`;
-const rows = z.array(listedAttachment);
 
+// Each list is counted and read whole: one cut at the API's row cap fails (docs/adr/0079).
 export type AttachmentFilter = { lessonId: string } | { kidId: string } | { classId: string };
 
 /** The attachments of one lesson that the caller may read: RLS picks the kid's or parent's. */
 async function lessonAttachments(lessonId: string): Promise<ListedAttachment[]> {
   const result = await db()
     .from('attachments')
-    .select(COLUMNS)
+    .select(COLUMNS, { count: 'exact' })
     .eq('lesson_id', lessonId)
     .order('created_at', { ascending: false });
-  return parseResult(rows, result, 'lesson attachments');
+  return parseWholeList(listedAttachment, result, 'lesson attachments');
 }
 
 async function classAttachments(classId: string): Promise<ListedAttachment[]> {
   const result = await db()
     .from('attachments')
-    .select(COLUMNS)
+    .select(COLUMNS, { count: 'exact' })
     .eq('class_id', classId)
     .order('created_at', { ascending: false });
-  return parseResult(rows, result, 'class attachments');
+  return parseWholeList(listedAttachment, result, 'class attachments');
 }
 
 /** What was sent to one kid: to them by name, or to a class they are in. */
@@ -57,10 +57,10 @@ async function kidAttachments(kidId: string): Promise<ListedAttachment[]> {
       : `kid_id.eq.${ids}`;
   const result = await client
     .from('attachments')
-    .select(COLUMNS)
+    .select(COLUMNS, { count: 'exact' })
     .or(filter)
     .order('created_at', { ascending: false });
-  return parseResult(rows, result, 'kid attachments');
+  return parseWholeList(listedAttachment, result, 'kid attachments');
 }
 
 export function fetchAttachments(filter: AttachmentFilter): Promise<ListedAttachment[]> {

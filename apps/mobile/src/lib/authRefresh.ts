@@ -51,8 +51,9 @@ export function retryAfterMs(header: string | null, now: number): number | null 
 
 /**
  * The pause after `refusals` refusals in a row: a random time between half and all of
- * min(cap, base * 2^(refusals - 1)), so phones refused together come back spread out, and never
- * shorter than the Retry-After Auth gave.
+ * min(cap, base * 2^(refusals - 1)), so phones refused together come back spread out. When Auth
+ * asks for a longer wait with Retry-After, the pause is that wait plus the same random spread, so
+ * the phones behind one address do not all come back in the same second either.
  */
 export function refreshPauseMs(
   refusals: number,
@@ -63,8 +64,10 @@ export function refreshPauseMs(
     REFRESH_PAUSE_CAP_MS,
     REFRESH_PAUSE_BASE_MS * 2 ** Math.max(0, refusals - 1),
   );
-  const jittered = Math.floor(ceiling / 2 + (random() * ceiling) / 2);
-  return Math.max(jittered, Math.min(retryAfter ?? 0, RETRY_AFTER_CAP_MS));
+  const spread = (random() * ceiling) / 2;
+  const asked = Math.min(retryAfter ?? 0, RETRY_AFTER_CAP_MS);
+  const jittered = Math.floor(ceiling / 2 + spread);
+  return jittered >= asked ? jittered : Math.floor(asked + spread);
 }
 
 export interface Clock {
@@ -112,12 +115,26 @@ export interface SignedInGuardOptions {
   signedIn: () => boolean;
 }
 
+/** An address as its normalised origin (host in lower case, no default port) and its path. */
+function place(address: string): { origin: string; path: string } | null {
+  try {
+    const url = new URL(address);
+    return { origin: url.origin, path: url.pathname };
+  } catch {
+    return null;
+  }
+}
+
 /** Wraps `next` so that, while someone is signed in, no request goes out as nobody. */
 export function signedInGuard(next: Fetch, options: SignedInGuardOptions): Fetch {
-  const base = options.url.replace(/\/+$/, '');
+  const base = place(options.url);
+  const basePath = base?.path.replace(/\/+$/, '') ?? '';
   return (input, init) => {
-    const url = urlOf(input);
-    const ours = USER_PATHS.some((path) => url.startsWith(base + path));
+    const target = place(urlOf(input));
+    const ours =
+      base !== null &&
+      target?.origin === base.origin &&
+      USER_PATHS.some((path) => target.path.startsWith(basePath + path));
     if (ours && options.signedIn()) {
       const auth = new Headers(init?.headers).get('authorization');
       if (!auth || auth === `Bearer ${options.anonKey}`) return Promise.reject(notSent());

@@ -11,16 +11,15 @@ import { VerifyWhatsappView } from './VerifyWhatsappScreen';
 import { WebOnlyView } from './WebOnlyScreen';
 import { WelcomeView } from './WelcomeScreen';
 import { Splash } from '../components/Splash';
-import { maskPhone } from '../model/phone';
 import {
   SAMPLE_EMAIL,
+  SAMPLE_MASKED_PHONE,
   SAMPLE_PASSPHRASE,
   SAMPLE_SETUP_KEY,
   SAMPLE_SHORT_PASSWORD,
 } from '../model/samples';
 
 const noop = () => undefined;
-const SAMPLE_PHONE = maskPhone('+201001234821');
 
 /** A made-up QR-like pattern: the gallery never shows a real secret. */
 function sampleQr(): string {
@@ -70,7 +69,7 @@ const whatsapp = {
 const twoStep = {
   methods: ['whatsapp', 'app'] as const,
   onMethodChange: noop,
-  maskedPhone: SAMPLE_PHONE,
+  maskedPhone: SAMPLE_MASKED_PHONE,
   onSend: noop,
   sending: false,
   resendIn: 0,
@@ -226,7 +225,7 @@ export const authGallery: GalleryEntry[] = [
     render: () => (
       <VerifyWhatsappView
         {...whatsapp}
-        sentTo={SAMPLE_PHONE}
+        sentTo={SAMPLE_MASKED_PHONE}
         error="That code has expired or was already used. Ask for a new one."
       />
     ),

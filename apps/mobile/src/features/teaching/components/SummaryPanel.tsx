@@ -1,6 +1,6 @@
 // The ink card that leads a teacher screen: the average grade inside the arc, then two numbers.
 import { StyleSheet, View } from 'react-native';
-import { formatPercent } from '@/lib/format';
+import { formatPercent, wholePercent } from '@/lib/format';
 import { strings } from '@/strings';
 import { Arc, Card, Text, space } from '@/ui';
 
@@ -23,7 +23,7 @@ export function SummaryPanel({ gradePct, stats }: { gradePct: number | null; sta
           accessibilityValueText={gradePct === null ? words.noGrade : formatPercent(gradePct)}
         >
           <Text variant="numeral" tone="onInk" tabular maxFontSizeMultiplier={1.2}>
-            {gradePct === null ? '–' : Math.round(gradePct)}
+            {gradePct === null ? '–' : wholePercent(gradePct)}
           </Text>
           <Text variant="caption" tone="onInkMuted" maxFontSizeMultiplier={1.2}>
             {gradePct === null ? words.noGrade : words.averageGrade}

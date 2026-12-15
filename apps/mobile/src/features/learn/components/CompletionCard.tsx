@@ -3,7 +3,7 @@
 import { COMPLETION_WATCHED_PCT } from '@ig-skool/shared';
 import { Circle, CircleCheck } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import { formatPercent } from '@/lib/format';
+import { formatPercent, formatWatched } from '@/lib/format';
 import { strings } from '@/strings';
 import { Arc, Card, Icon, Text, space } from '@/ui';
 import type { CompletionSteps } from '../model/lesson';
@@ -59,7 +59,7 @@ export function CompletionCard({ steps, gradePct, celebrate = false }: Completio
             steps.video.done
               ? words.videoDone
               : words.video(
-                  formatPercent(steps.video.watchedPct),
+                  formatWatched(steps.video.watchedPct),
                   formatPercent(COMPLETION_WATCHED_PCT),
                 )
           }

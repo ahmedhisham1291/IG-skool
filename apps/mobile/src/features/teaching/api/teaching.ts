@@ -13,6 +13,7 @@ import {
 const classRow = z.object({ id: z.uuid(), name: z.string() });
 const memberRow = z.object({ class_id: z.uuid(), kid_id: z.uuid() });
 
+/** The teacher's classes; the members and the kids are counted and read whole (docs/adr/0079). */
 export async function fetchClassList(teacherId: string, now = new Date()): Promise<ClassList> {
   const client = db();
   const classes = parseResult(
@@ -24,17 +25,17 @@ export async function fetchClassList(teacherId: string, now = new Date()): Promi
   const [members, kids] = await Promise.all([
     client
       .from('class_members')
-      .select('class_id, kid_id')
+      .select('class_id, kid_id', { count: 'exact' })
       .in(
         'class_id',
         classes.map((c) => c.id),
       ),
-    client.rpc(PROGRESS_RPC.kidsSummary, {}),
+    client.rpc(PROGRESS_RPC.kidsSummary, {}, { count: 'exact' }),
   ]);
   return buildClassList(
     classes,
-    parseResult(z.array(memberRow), members, 'class members'),
-    parseResult(z.array(kidSummaryRow), kids, 'kids summary'),
+    parseWholeList(memberRow, members, 'class members'),
+    parseWholeList(kidSummaryRow, kids, 'kids summary'),
     now,
   );
 }

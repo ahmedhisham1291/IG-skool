@@ -1,18 +1,14 @@
 // Security screen states for the development gallery (W24), with mock data only.
 import type { GalleryEntry } from '@/ui';
 import { strings } from '@/strings';
-import { maskPhone } from '../model/phone';
-import { SAMPLE_PASSPHRASE } from '../model/samples';
+import { SAMPLE_MASKED_PHONE, SAMPLE_PASSPHRASE } from '../model/samples';
 import type { Method } from '../model/security';
 import { SecurityView, type SecurityViewProps } from './SecurityScreen';
 
 const noop = () => undefined;
 const g = 'Security';
 const totp: Method = { kind: 'totp', maskedPhone: null };
-const whatsapp: Method = {
-  kind: 'whatsapp',
-  maskedPhone: maskPhone('+201001234821'),
-};
+const whatsapp: Method = { kind: 'whatsapp', maskedPhone: SAMPLE_MASKED_PHONE };
 
 const base: SecurityViewProps = {
   methods: { status: 'ready', methods: [totp, whatsapp] },

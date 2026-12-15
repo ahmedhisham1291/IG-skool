@@ -3,7 +3,8 @@ import { strings } from '@/strings';
 import { EMPTY_EXAM } from '../model/exam';
 import { ExamView, type ExamViewProps } from '../screens/ExamView';
 import { QuizView, type QuizViewProps } from '../screens/QuizScreen';
-import { SAMPLE_MARKED, SAMPLE_QUESTIONS } from '../screens/samples';
+import { ResultsView } from '../screens/ResultsScreen';
+import { SAMPLE_MARKED, SAMPLE_QUESTIONS, SAMPLE_SUMMARY } from '../screens/samples';
 
 const words = strings.assessments;
 const first = SAMPLE_QUESTIONS[0];
@@ -134,5 +135,28 @@ describe('ExamView', () => {
     expect(screen.getByText(words.exam.confirmUnanswered(4))).toBeTruthy();
     await fireEvent.press(screen.getAllByRole('button', { name: words.exam.submit }).at(-1)!);
     expect(props.onSubmit).toHaveBeenCalled();
+  });
+});
+
+describe('the results screen', () => {
+  const show = (percent: number | null) =>
+    render(
+      <ResultsView
+        title="Exam"
+        summary={{ ...SAMPLE_SUMMARY, percent }}
+        onReview={jest.fn()}
+        onDone={jest.fn()}
+        animate={false}
+      />,
+    );
+
+  it('shows a grade as every other screen does: 20 of 30 reads 67%', async () => {
+    await show((20 / 30) * 100);
+    expect(screen.getByText('67%')).toBeTruthy();
+  });
+
+  it('shows a dash while there is no score', async () => {
+    await show(null);
+    expect(screen.getByText('–')).toBeTruthy();
   });
 });
