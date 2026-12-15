@@ -8,16 +8,16 @@
     "wrong": ["34", "11", "30"]
   },
   "fn03-input-from-output": {
-    "right": ["9"],
-    "wrong": ["51", "6.5", "14"]
+    "right": ["7", "x = 7", "x=7"],
+    "wrong": ["4.75", "127", "8.5", "34"]
   },
   "fn04-table-of-values": {
     "right": ["a"],
     "wrong": ["b", "c", "d"]
   },
   "fn05-mapping-notation": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
   },
   "fn06-write-function": {
     "right": ["y = 6x + 1", "y=6x+1", "y = 1 + 6x", "6x + 1"],
@@ -32,12 +32,12 @@
     "wrong": ["y = 3x + 7", "y = x + 6", "y = 3x", "y = 4x + 3"]
   },
   "fn09-bracket-form": {
-    "right": ["14"],
-    "wrong": ["11", "9", "24"]
+    "right": ["20", "y = 20"],
+    "wrong": ["14", "11", "24"]
   },
   "fn10-halve-then-subtract": {
-    "right": ["8"],
-    "wrong": ["8.5", "10", "17"]
+    "right": ["4", "y = 4"],
+    "wrong": ["16", "6", "48"]
   },
   "fn11-square-negative": {
     "right": ["36"],
@@ -105,16 +105,15 @@
   },
   "fn34-write-inverse": {
     "right": [
-      "(x+4)/5",
-      "(x + 4)/5",
-      "y = (x+4)/5",
-      "\\frac{x+4}{5}",
-      "x/5 + 4/5",
-      "x/5 + 0.8",
-      "0.2x + 0.8",
-      "0.2x+0.8"
+      "x = (y + 4)/5",
+      "x=(y+4)/5",
+      "(y+4)/5",
+      "x = y/5 + 4/5",
+      "x = 0.2y + 0.8",
+      "x = (y+4)÷5",
+      "x = \\frac{y+4}{5}"
     ],
-    "wrong": ["x/5 + 4", "(x - 4)/5", "5x + 4", "(x-4)/5", "x+4/5"]
+    "wrong": ["x = y/5 + 4", "x = (y - 4)/5", "x = 5y + 4", "x = (x + 4)/5", "x = y + 4/5"]
   },
   "fn35-order-matters": {
     "right": ["8"],
@@ -149,11 +148,71 @@
     "wrong": ["12", "114", "11.33"]
   },
   "fn54-inverse-fraction": {
-    "right": ["4(x-3)", "4x - 12", "4(x - 3)", "y = 4x - 12"],
-    "wrong": ["4x - 3", "4(x + 3)", "(x - 3)/4", "4x + 12"]
+    "right": ["x = 4(y - 3)", "x=4(y-3)", "x = 4y - 12", "4(y-3)", "x = (y-3)×4"],
+    "wrong": ["x = 4y - 3", "x = 4(y + 3)", "x = y/4 - 3", "x = 4(x - 3)"]
   },
   "fn55-two-pairs-negative": {
     "right": ["y = 5x - 2", "y=5x-2", "5x-2", "y = -2 + 5x"],
     "wrong": ["y = 10x - 17", "y = 5x + 2", "y = 4x - 3", "y = 5x - 7"]
+  },
+  "fn14-square-table": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "fn15-square-backwards": {
+    "right": ["8", "x = 8", "x=8"],
+    "wrong": ["-8", "64", "7.6", "29"]
+  },
+  "fn16-fraction-input": {
+    "right": ["5", "y = 5", "5.0", "10/2"],
+    "wrong": ["3.5", "4.5", "6", "1.5"]
+  },
+  "fn17-one-step-table": {
+    "right": ["y = 4x", "y=4x", "4x", "y = 4 × x", "y = x × 4"],
+    "wrong": ["y = x + 6", "y = x + 12", "y = 4x + 2", "y = 4", "x = 4y"]
+  },
+  "fn18-who-is-right": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "fn60-cube-negative": {
+    "right": ["-10", "−10", "y = -10"],
+    "wrong": ["6", "-8", "10", "-6"]
+  },
+  "fn61-multiply-then-square": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "fn62-double-square-backwards": {
+    "right": ["6", "x = 6", "x=6"],
+    "wrong": ["-6", "36", "12", "18"]
+  },
+  "fn63-square-reverse-equation": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "fn64-rises-and-a-pair": {
+    "right": [
+      "y = x/2 + 7",
+      "y=x/2+7",
+      "y = 0.5x + 7",
+      "y = 1/2x + 7",
+      "y = ½x + 7",
+      "y = 7 + x/2",
+      "x/2 + 7"
+    ],
+    "wrong": ["y = 2x + 1", "y = 0.5x + 9", "y = 3x - 3", "y = x/2 + 9", "y = 2x + 7"]
+  },
+  "fn65-negative-output": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "fn66-cube-backwards": {
+    "right": ["3", "x = 3", "x=3"],
+    "wrong": ["27", "9", "-3", "26"]
+  },
+  "fn67-square-plus-or-minus": {
+    "right": ["5, -3", "x = 5 or x = -3", "5 and -3", "-3, 5", "x=5, x=-3", "5 or −3"],
+    "wrong": ["5, -5", "5", "3, -5", "17, -15", "-5, 3"]
   }
 }

@@ -1,189 +1,158 @@
 # Representing functions: video script
 
 - **Lesson:** Year 8, Unit 9 Sequences and functions, lesson 9.4 Representing functions (with the
-  Year 9 extension: more forms, a function from two pairs and the inverse of a two-step function)
-- **Target length:** about 4 minutes 40 seconds (8 scenes, 280 seconds, about 680 words at about
-  145 words a minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+  Year 9 part: function machines that use powers)
+- **Target length:** about 4 minutes 30 seconds (8 scenes, about 3 750 narrated characters)
+- **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, model eleven_v4), about 145 words a
+  minute
 - **Learning objectives:**
-  - Find outputs from inputs with a function machine of one or two operations.
-  - Find an input from an output by undoing the operations, the last one first.
-  - Show a function as a mapping diagram and as a table of values.
-  - Write a function as y equals three x plus one, or x maps to three x plus one.
-  - Find a linear function from a table of values or from two input and output pairs.
-  - Use functions in more forms (a bracket, a division, a square) and find the inverse of a
-    two-step function.
+  - Know the words function, function machine, input, output, one-step and two-step function.
+  - Work out outputs with a function machine, and write the function as an equation y = 2x + 5.
+  - Show a function as a table of values and as a mapping diagram.
+  - Work out an input from an output by undoing the steps, the last step first, and write the
+    reverse equation of the inverse function.
+  - Find a function from a table of values: the rise in the outputs, then adjust.
+  - Keep the order of the steps: y = 2(x + 5), y = x² + 4 and y = (x + 4)²; run a square backwards
+    to two inputs, or one when the inputs are positive.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). The hook in the
+  first ten seconds: Hagar sends her cousin Bassel the start time of the school felucca trip in her
+  secret code (times two, then add five): the message is 23. Bassel says half past six. Answered in
+  scene 4 (nine o'clock: Bassel undid the first step first and waited on the Corniche for two and a
+  half hours) and closed in scene 8 (Bassel's own coded reply, and this time he is there at nine).
+  Running gag: Bassel is always fast and always undoes things in the wrong order. Bassel makes the
+  classic mistakes: dividing before subtracting, and taking the first output as the number to add.
+  A bracket is read "two times the bracket, x plus five", never "two lots of". Every number is
+  exact.
+- **Characters (all invented):** Hagar and her cousin Bassel.
 - **Pronunciation:** none needed. The letters x and y are read as letters.
 
 ## Style notes for the animator
 
-- Canvas 1920 × 1080, background `paper`. Operation boxes are rounded rectangles (radius 20) with a
-  `surface` fill and an `ink` stroke; the backwards machine is drawn in `sky-deep`. Numbers and
-  maths in KaTeX, `ink`; outputs in `success` when they are said.
-- Number lines are drawn to scale: each value sits at its true place, and every mapping arrow runs
-  from the exact point of its input to the exact point of its output.
-- Titles in Jost 500, body in Inter. Wrong working in `danger`, right working in `success`.
-- Motion 260 ms ease-out for moves, 180 ms for fades. One brass arc at the very end.
-- Keep the corner zones clear (x below 520 or above 1400, with y below 200 or above 780).
-- Graphs of functions belong to a later lesson; this video draws no graph.
+- Canvas 1920 × 1080, background `paper`. Operation boxes are rounded `surface` boxes with an
+  `ink` stroke; the backwards machine is drawn in `skyDeep`. Outputs in `success` when they are
+  said; Bassel's working in `danger`.
+- Number lines are drawn to scale: each value at its true place, every mapping arrow from the exact
+  point of its input to the exact point of its output.
+- Titles in Jost, words in Inter, maths in KaTeX. Sentence case.
+- Nothing small in the four corner zones (x below 520 or above 1400, with y below 200 or above 780).
+- Every step that goes with words appears when they are said (`s.said`). x and y are centres in
+  canvas pixels.
 
 ## Scene 1: Hook
 
 **Narration:**
-"Yara has a phone game with a secret rule. She types two, and the game answers seven. She types
-five, and it answers sixteen. She types ten, and it answers thirty-one. Can you find the rule? A rule
-like this is called a function. Each number you put in gives exactly one number out."
+"Hagar is sending her cousin Bassel the start time of the school felucca trip, written in her secret code. Her code machine multiplies the time by two, then adds five, and the message says twenty-three. Bassel decodes it in two seconds and says the trip starts at half past six. Is he right, or is he about to wait on the Corniche for hours?"
 
 **On screen:**
-1. 0.0 s: the title "A secret rule" at (960, 150), Jost 52 px, and a phone outline (ink, radius 28)
-   at (960, 470).
-2. With "She types two": "2 → 7" in the phone at y = 380. With "She types five": "5 → 16" at
-   y = 470. With "She types ten": "10 → 31" at y = 560.
-3. With "Can you find the rule": a `brass` "?" at (1240, 470).
-4. With "called a function": the word "function" at (960, 720), Jost 48 px, `skyDeep`. With "exactly
-   one number out": "one input, one output" under it at (960, 790) in `muted`.
+1. 0.0 s: title "The secret code" at (960, 130); a message card at (960, 330) "Trip starts at: ?".
+2. "multiplies the time by two": the machine "× 2" then "+ 5" at y = 520.
+3. "says twenty-three": "23" in the card, `brassDeep`.
+4. "half past six": "Bassel: 6:30" at (960, 700) in `danger`.
+5. "a very long time": a large "?" at (1300, 700).
 
-**Duration:** 26 s
+**Duration:** 24 s
 
 ## Scene 2: A function machine
 
 **Narration:**
-"Here is the rule as a machine. It multiplies by three, then adds one. Put in five. Five times three
-is fifteen. Fifteen plus one is sixteen. Follow a letter x through the machine. It becomes three x,
-then three x plus one. So we write y equals three x plus one. Or, with an arrow, x maps to three x
-plus one. The order matters. Add one first and five becomes eighteen. That machine is three times the bracket, x plus one."
+"Hagar's code is a function: a rule that turns every input number into exactly one output number. Her machine has two steps, so it is a two-step function, and a machine with one step is a one-step function. Put in four, and four times two is eight, then eight plus five is thirteen. Now follow the letter x through the machine, and it becomes two x, then two x plus five. Call the output y, and write the equation y equals two x plus five. Two x plus five equals y is also correct, but we usually start with y equals."
 
 **On screen:**
-1. 0.0 s: two boxes "× 3" at (840, 300) and "+ 1" at (1140, 300), with arrows between, and
-   "input" and "output" labels in `muted`.
-2. With "Put in five": "5" at (600, 300). With "is fifteen": "15" at (990, 300). With "is
-   sixteen": "16" at (1340, 300) in `success`.
-3. With "Follow a letter x": "x" at (600, 440). With "It becomes three x": "3x" at (990, 440). With
-   "then three x plus one": "3x + 1" at (1320, 440).
-4. With "So we write": "y = 3x + 1" at (960, 580). With "with an arrow": "x → 3x + 1" at (960, 670)
-   in `brassDeep`.
-5. With "Add one first": "5 + 1 = 6, 6 × 3 = 18" at (960, 770) in `danger`. With "That machine
-   is": "y = 3(x + 1)" beside it is replaced by the line "3(x + 1) is not 3x + 1".
+1. 0.0 s: title "A function machine" at (960, 130); "input", the boxes "× 2" and "+ 5", "output" at y = 300.
+2. "a rule that turns every input": "function: each input gives exactly one output" at (960, 200), `muted`.
+3. "two-step function": "two-step" under the machine; "one-step function": "one-step: one box" beside it.
+4. "Put in four": 4 → 8 → 13 along the machine at y = 300, 13 in `success` at "is thirteen".
+5. "follow the letter x": x → 2x → 2x + 5 at y = 450.
+6. "write the function as the equation": "y = 2x + 5" at (960, 610), underlined.
+7. "You could also write": "2x + 5 = y" at (960, 720), `muted`; "we usually start with y": "usually y = …" beside it.
 
 **Duration:** 40 s
 
-## Scene 3: Run it backwards
+## Scene 3: Tables and mapping diagrams
 
 **Narration:**
-"Now the game answers twenty-two. What did Yara type? Run the machine backwards. Undo each step with
-its inverse. And undo the last step first. The last step added one, so take one away. Twenty-two
-minus one is twenty-one. Then undo times three. Twenty-one divided by three is seven. She typed
-seven. Check. Seven times three plus one is twenty-two."
+"Put several inputs through, and keep the results in a table of values. The inputs zero, one, two and three give the outputs five, seven, nine and eleven. A mapping diagram shows the same function with two number lines, one for the inputs and one for the outputs. An arrow joins each input to its output, so zero maps to five, and one maps to seven. Notice that each time the input goes up by one, the output goes up by two."
 
 **On screen:**
-1. 0.0 s: the machine "× 3" then "+ 1" across the top at y = 260, the output "22" at (1340, 260).
-2. With "Run the machine backwards": the backwards machine in `skyDeep` at y = 500: "22" at
-   (1340, 500), box "− 1" at (1140, 500), box "÷ 3" at (840, 500), arrows pointing left.
-3. With "Twenty-two minus one is twenty-one": "21" at (990, 500). With "Twenty-one divided by three
-   is seven": "7" at (620, 500) in `success`.
-4. With "Check": "7 × 3 + 1 = 22" at (960, 700) in `muted`.
-
-**Duration:** 32 s
-
-## Scene 4: Mapping diagrams and tables
-
-**Narration:**
-"We can also draw a function. Put the inputs on one number line and the outputs on another. Draw an
-arrow from each input to its output. Zero goes to one. One goes to four. Two goes to seven. Three
-goes to ten. Four goes to thirteen. This is a mapping diagram. The same pairs fit in a table of
-values. Look at the outputs. They go up by three each time. Three is the number x is multiplied by."
-
-**On screen:**
-1. 0.0 s: "y = 3x + 1" at (960, 150). Two number lines from 0 to 14, from x = 600 to x = 1320,
-   inputs at y = 300 and outputs at y = 560, labels in Jost 30 px.
-2. With each "goes to": an arrow (`skyDeep`) from the input's exact point to the output's exact
-   point, with a dot on each end.
-3. With "table of values": a table at y = 690 to 770, inputs 0 to 4 and outputs 1, 4, 7, 10, 13.
-4. With "They go up by three": "+3" marks between the outputs in `brassDeep`.
+1. 0.0 s: "y = 2x + 5" at (960, 130).
+2. "table of values": a table at y = 230 and 300: x 0, 1, 2, 3 and y 5, 7, 9, 11, each output at its words.
+3. "two number lines": input line 0 to 12 at y = 470, output line 0 to 12 at y = 690, both to scale.
+4. "an arrow joins each input": arrows from 0 to 5, 1 to 7, 2 to 9, 3 to 11, each from the exact point to the exact point.
+5. "goes up by two": "+2" between the outputs in the table, `brassDeep`.
 
 **Duration:** 36 s
 
-## Scene 5: Find the function from a table
+## Scene 4: Run it backwards
 
 **Narration:**
-"Here is a table with a hidden rule. The inputs are one, two, three and four. The outputs are two,
-seven, twelve and seventeen. The outputs go up by five. So start with five x. Five x gives five, ten,
-fifteen and twenty. Each output is three less. So y equals five x minus three. Check with four.
-Five fours are twenty, minus three is seventeen. Do not just add the first output. Y equals five x
-plus two is wrong."
+"Now decode the message twenty-three by running the machine backwards. Use the inverse of each step, and always undo the last step first. The last step added five, so subtract five, and twenty-three minus five is eighteen. Then undo times two by dividing, and eighteen divided by two is nine. The trip starts at nine o'clock, and nine times two plus five is twenty-three, so it checks. Bassel divided first and subtracted second, so he waited on the Corniche with the fishermen for two and a half hours!"
 
 **On screen:**
-1. 0.0 s: a table at y = 300 to 420 with x: 1, 2, 3, 4 and y: 2, 7, 12, 17.
-2. With "go up by five": "+5" arcs under the outputs.
-3. With "Five x gives": a row "5x: 5, 10, 15, 20" at y = 560 in `skyDeep`. With "three less": "−3"
-   under each in `success`.
-4. With "So y equals five x minus three": "y = 5x − 3" at (960, 680) in `success`. With "Five
-   fours are twenty": "5 × 4 − 3 = 17" at (960, 760) in `muted`.
-5. With "Do not just add": "y = 5x + 2" with a cross at (1200, 680) in `danger`.
+1. 0.0 s: the machine "× 2" then "+ 5" at y = 250, "?" in, "23" out.
+2. "running the machine backwards": the backwards machine in `skyDeep` at y = 450: "23", "− 5", "÷ 2", arrows to the left.
+3. "is eighteen": "18"; "is nine": "9" in `success`.
+4. "The trip starts at nine": "Trip: 9:00" at (960, 600) in `success`; "so it checks": "9 × 2 + 5 = 23" at (960, 680), `muted`.
+5. "Bassel divided first": "23 ÷ 2 = 11.5, 11.5 − 5 = 6.5" at (960, 800) in `danger`, struck through at "two and a half hours".
 
-**Duration:** 36 s
+**Duration:** 40 s
 
-## Scene 6: More forms
+## Scene 5: The inverse function
 
 **Narration:**
-"The way a function is written tells you the order. Y equals two times the bracket, x plus three. The bracket
-comes first. Four plus three is seven, and seven times two is fourteen. Y equals x over two, minus
-one. Divide first. Ten over two is five, minus one is four. And y equals x squared. Three squared is
-nine. Negative three squared is nine too. Two inputs can give the same output. But each input still
-gives just one output."
+"Hagar writes the whole decoder as one equation, called the reverse equation. Start with the output y, subtract five, and then divide by two. So x equals y minus five, all over two, which is the equation of the inverse function. For the message thirty-one, thirty-one minus five is twenty-six, and twenty-six divided by two is thirteen. Check it forwards: thirteen times two plus five is thirty-one."
 
 **On screen:**
-1. 0.0 s: the three functions in a column at x = 620, y = 300, 480 and 660, left-aligned, in
-   `brassDeep`: "y = 2(x + 3)", "y = x/2 − 1", "y = x²".
-2. With "Four plus three is seven": "4 → 7" at (1100, 300). With "seven times two is fourteen":
-   "→ 14" at (1300, 300) in `success`.
-3. With "Ten over two is five": "10 → 5" at (1100, 480). With "minus one is four": "→ 4" at
-   (1300, 480) in `success`.
-4. With "Three squared is nine": "3 → 9" at (1100, 640). With "Negative three squared": "−3 → 9" at
-   (1100, 720). With "Two inputs can give": a brace from both to "9", and "one output each" in
-   `muted` at (960, 790).
+1. 0.0 s: title "The inverse function" at (960, 130); "y = 2x + 5" at (960, 230).
+2. "Start with the output y": the inverse machine y → "− 5" → "÷ 2" → x at y = 360, `skyDeep`; y − 5 and then (y − 5)/2 under it.
+3. "So x equals": "x = (y − 5)/2" at (960, 530), underlined.
+4. "For the message thirty-one": "y = 31: x = (31 − 5)/2" then "= 13" at "is thirteen" at (960, 680).
+5. "Check it forwards": "13 × 2 + 5 = 31" at (960, 790), `muted`.
 
-**Duration:** 38 s
+**Duration:** 34 s
 
-## Scene 7: Two pairs and the inverse
+## Scene 6: Find the function from a table
 
 **Narration:**
-"A linear function takes two to eleven, and five to twenty. The input goes up by three. The output
-goes up by nine. So each one on the input adds three. Three times two is six, and eleven minus six
-is five. So y equals three x plus five. Now the inverse. It undoes a function. Take y equals four x
-minus three. The machine is times four, then minus three. The inverse is plus three, then divide by
-four. So x maps to x plus three, all over four. Five goes to seventeen, and the inverse brings
-seventeen back to five."
+"Next week Hagar changes her code, and Bassel only sees a table of values. One gives three, two gives ten, three gives seventeen, and four gives twenty-four. The outputs go up by seven each time the input goes up by one, so start with seven x. Seven x gives seven, fourteen, twenty-one and twenty-eight, and every output is four less. So the new function is y equals seven x minus four. Bassel guessed seven x plus three, from the first output, but that turns one into ten and fails on the first line."
 
 **On screen:**
-1. 0.0 s: "2 → 11" at (800, 230) and "5 → 20" at (1120, 230).
-2. With "The input goes up by three": "+3" under the inputs in `skyDeep`. With "The output goes up by
-   nine": "+9" under the outputs in `brassDeep`. With "adds three": "9 ÷ 3 = 3" at (960, 340).
-3. With "eleven minus six is five": "11 − 6 = 5" at (960, 420). With "So y equals three x plus
-   five": "y = 3x + 5" at (960, 500) in `success`.
-4. With "Now the inverse": the top part fades; "y = 4x − 3" at (960, 260). With "The machine is
-   times four": boxes "× 4" then "− 3" at y = 380. With "The inverse is plus three": boxes "+ 3"
-   then "÷ 4" in `skyDeep` at y = 520.
-5. With "So x maps to": "x → (x + 3)/4" at (960, 640) in `success`. With "Five goes to seventeen":
-   "5 → 17 → 5" at (960, 750) in `muted`.
+1. 0.0 s: title "Find the function" at (960, 130); a table "x" 1 to 4 at y = 260.
+2. "One gives three": "y" 3, 10, 17, 24 at y = 360, each at its words; "+7" hops at "go up by seven".
+3. "Seven x gives": "7x" 7, 14, 21, 28 at y = 470 in `skyDeep`; "−4" under each at "four less", `brassDeep`.
+4. "So the new function": "y = 7x − 4" at (960, 670), `success`.
+5. "Bassel guessed": "Bassel: y = 7x + 3, 1 → 10" at (960, 800) in `danger`, struck through at "fails".
+
+**Duration:** 40 s
+
+## Scene 7: Order and powers
+
+**Narration:**
+"The order of the steps changes the function. Add five first, then multiply by two, and you get y equals two times the bracket, x plus five. With powers, square then add four gives y equals x squared plus four, so three gives thirteen. Add four first, then square, and you get the bracket, x plus four, all squared, so three gives forty-nine. Backwards from x squared plus four equals twenty-nine, subtract four first to get twenty-five. Five squared and negative five squared are both twenty-five, so two inputs give the same output, unless the inputs must be positive."
+
+**On screen:**
+1. 0.0 s: title "Order and powers" at (960, 130).
+2. "Add five first": "+ 5 then × 2" and "y = 2(x + 5)" at y = 230.
+3. "Square the input": "square then + 4: y = x² + 4" at y = 340; "3 → 13" at "three gives thirteen".
+4. "Add four first": "+ 4 then square: y = (x + 4)²" at y = 430; "3 → 49" at "forty-nine".
+5. "Going backwards": "x² + 4 = 29, x² = 25" at (960, 570).
+6. "Five squared is": "5² = 25" and "(−5)² = 25" at y = 670; "two inputs": "x = 5 or x = −5" at (960, 770); "inputs are positive": "positive: x = 5" at (960, 850) in `success`.
 
 **Duration:** 46 s
 
-## Scene 8: Mistakes and summary
+## Scene 8: Recap and your turn
 
 **Narration:**
-"Watch out for two mistakes. To run a machine backwards, undo the last step first. And keep the
-order. Three x plus one is not three times the bracket, x plus one. To sum up. A function turns each input into
-one output. Run it forwards in order, and backwards with inverses. Show it with a mapping diagram or
-a table. Find the multiplier from how the outputs rise. Now your turn. Pause the video and find this
-function."
+"To sum up, a function turns every input into exactly one output. Run its machine forwards in order, and backwards with inverse steps, undoing the last step first. Show it as an equation, a table of values or a mapping diagram. Now it is your turn, so pause the video and decode the reply from Bassel. His machine multiplies by three, then subtracts four, and his message says thirty-eight. Add four to get forty-two, then divide by three to get fourteen. Bassel is bringing fourteen sandwiches, and this time he will be there at nine."
 
 **On screen:**
-1. 0.0 s: "Two mistakes" at (960, 220).
-2. With "undo the last step first": "22 → −1 → ÷3 → 7" in `success` at (960, 340). With "And
-   keep the order": "3x + 1 ≠ 3(x + 1)" at (960, 450).
-3. With "To sum up": the mistakes leave; four summary rows appear one by one, each with its words.
-4. With "Now your turn": the list leaves; a `brass`-outlined card "Your turn: 1 → 4, 3 → 14" at the
-   centre. With "Pause the video": a pause sign under the card and the brass arc.
+1. Three recap rows at x = 240, y = 230, 340, 450, each with a brass dot, each when said.
+2. "Now it is your turn": the rows fade; a card at (960, 330) "Your turn: Bassel codes with × 3, then − 4. His message is 38. What did he code?"; "pause the video": a brass arc closes at (1560, 250).
+3. "Add four to get": "38 + 4 = 42"; "divide by three": "42 ÷ 3 = 14" at (960, 560) and (960, 650).
+4. "fourteen sandwiches": "14 sandwiches, at the Nile at 9:00" at (940, 770) in `success` with a tick.
 
-**Duration:** 32 s
+**Duration:** 40 s
+
+---
+
+**Total:** 24 + 40 + 36 + 40 + 34 + 40 + 46 + 40 = 300 s planned; the voice reads faster than the
+plan (about 4 minutes 30 seconds expected).
