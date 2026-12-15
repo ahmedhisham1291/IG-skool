@@ -1,51 +1,154 @@
 {
-  "c01-name-the-line": { "right": ["b"], "wrong": ["a", "c", "d"] },
-  "c02-half-of-twelve": { "right": ["6", "6 cm", "6cm"], "wrong": ["12", "3", "24"] },
-  "c03-bisect-84": { "right": ["42", "42°", "42 degrees"], "wrong": ["84", "21", "168"] },
-  "c04-angle-with-segment": { "right": ["90", "90°", "90 degrees"], "wrong": ["45", "180", "60"] },
-  "c05-compass-width": { "right": ["c"], "wrong": ["a", "b", "d"] },
-  "c06-first-step-angle": { "right": ["a"], "wrong": ["b", "c", "d"] },
-  "c07-equal-distance": { "right": ["7.5", "7.5 cm", "7.50"], "wrong": ["15", "3.75", "7"] },
-  "c08-which-triangle": { "right": ["c"], "wrong": ["a", "b", "d"] },
-  "c09-arc-radius": { "right": ["5", "5 cm"], "wrong": ["6", "8", "13"] },
-  "c10-shortest-distance": { "right": ["b"], "wrong": ["a", "c", "d"] },
-  "c11-at-point-ab": { "right": ["8", "8 cm"], "wrong": ["4", "2", "16"] },
-  "c12-kite-or-rhombus": { "right": ["a"], "wrong": ["b", "c", "d"] },
-  "c13-isosceles-angle": { "right": ["55", "55°", "55 degrees"], "wrong": ["35", "70", "110"] },
-  "c14-arcs-miss": { "right": ["b"], "wrong": ["a", "c", "d"] },
-  "e01-half-fifteen": { "right": ["7.5", "7.5 cm", "7.5cm"], "wrong": ["15", "7", "30"] },
-  "e02-bisect-130": { "right": ["65", "65°", "65 degrees"], "wrong": ["130", "32.5", "260"] },
-  "e03-width-nine": { "right": ["d"], "wrong": ["a", "b", "c"] },
-  "e04-which-perpendicular": { "right": ["a"], "wrong": ["b", "c", "d"] },
-  "e05-equidistant": { "right": ["11", "11 cm"], "wrong": ["5.5", "22", "1.1"] },
-  "e06-cannot-build": { "right": ["c"], "wrong": ["a", "b", "d"] },
-  "e07-arc-from-x": { "right": ["7", "7 cm"], "wrong": ["9", "10", "3.5"] },
-  "e08-first-step-from-point": { "right": ["a"], "wrong": ["b", "c", "d"] },
-  "e09-whole-angle": { "right": ["58", "58°", "58 degrees"], "wrong": ["14.5", "29", "5.8"] },
-  "e10-rhombus-perimeter": { "right": ["24", "24 cm"], "wrong": ["12", "6", "36"] },
-  "e11-isosceles-apex": { "right": ["76", "76°"], "wrong": ["128", "52", "38"] },
+  "c01-name-the-line": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "c02-half-of-twelve": {
+    "right": ["6", "6 cm", "6cm"],
+    "wrong": ["12", "3", "24"]
+  },
+  "c03-bisect-84": {
+    "right": ["42", "42\u00b0", "42 degrees"],
+    "wrong": ["84", "21", "168"]
+  },
+  "c04-angle-with-segment": {
+    "right": ["90", "90\u00b0", "90 degrees"],
+    "wrong": ["45", "180", "60"]
+  },
+  "c05-compass-width": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "c06-first-step-angle": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "c07-equal-distance": {
+    "right": ["7.5", "7.5 cm", "7.50"],
+    "wrong": ["15", "3.75", "7"]
+  },
+  "c08-which-triangle": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "c09-arc-radius": {
+    "right": ["5", "5 cm"],
+    "wrong": ["6", "8", "13"]
+  },
+  "c12-kite-or-rhombus": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "c14-arcs-miss": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "e01-half-fifteen": {
+    "right": ["7.5", "7.5 cm", "7.5cm"],
+    "wrong": ["15", "7", "30"]
+  },
+  "e02-bisect-130": {
+    "right": ["65", "65\u00b0", "65 degrees"],
+    "wrong": ["130", "32.5", "260"]
+  },
+  "e03-width-nine": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "e05-equidistant": {
+    "right": ["11", "11 cm"],
+    "wrong": ["5.5", "22", "1.1"]
+  },
+  "e06-cannot-build": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "e07-arc-from-x": {
+    "right": ["7", "7 cm"],
+    "wrong": ["9", "10", "3.5"]
+  },
+  "e09-whole-angle": {
+    "right": ["58", "58\u00b0", "58 degrees"],
+    "wrong": ["14.5", "29", "5.8"]
+  },
+  "e10-rhombus-perimeter": {
+    "right": ["24", "24 cm"],
+    "wrong": ["12", "6", "36"]
+  },
+  "e11-isosceles-apex": {
+    "right": ["76", "76\u00b0"],
+    "wrong": ["128", "52", "38"]
+  },
   "e12-coordinate-bisector": {
-    "right": ["104", "104°", "104 degrees"],
+    "right": ["104", "104\u00b0", "104 degrees"],
     "wrong": ["142", "76", "38", "52"]
   },
-  "e13-foot-coordinate": { "right": ["19", "19 cm"], "wrong": ["15.5", "12", "13", "22"] },
-  "e14-triangle-qab": { "right": ["16", "16 cm"], "wrong": ["13", "10", "18"] },
-  "e15-largest-side": { "right": ["13", "13 cm"], "wrong": ["14", "4", "5"] },
-  "e16-why-at-point": { "right": ["a"], "wrong": ["b", "c", "d"] },
-  "e17-two-bisectors": { "right": ["90", "90°", "90 degrees"], "wrong": ["180", "35", "55"] },
-  "e18-kite-angle": { "right": ["40", "40°", "40 degrees"], "wrong": ["50", "100", "80"] },
-  "e19-find-b": { "right": ["7", "7 cm"], "wrong": ["8", "4", "2", "9"] },
+  "e15-largest-side": {
+    "right": ["13", "13 cm"],
+    "wrong": ["14", "4", "5"]
+  },
+  "e17-two-bisectors": {
+    "right": ["90", "90\u00b0", "90 degrees"],
+    "wrong": ["180", "35", "55"]
+  },
+  "e19-find-b": {
+    "right": ["7", "7 cm"],
+    "wrong": ["8", "4", "2", "9"]
+  },
   "s01-bisect-47": {
-    "right": ["23.5", "23.5°", "23.5 degrees", "23.50"],
+    "right": ["23.5", "23.5\u00b0", "23.5 degrees", "23.50"],
     "wrong": ["94", "47", "23"]
   },
-  "s02-same-from-arms": { "right": ["b"], "wrong": ["a", "c", "d"] },
+  "s02-same-from-arms": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
   "s03-vertical-segment": {
-    "right": ["68", "68°", "68 degrees"],
+    "right": ["68", "68\u00b0", "68 degrees"],
     "wrong": ["34", "8.5", "51", "17"]
   },
-  "s04-isosceles-arcs": { "right": ["7", "7 cm"], "wrong": ["14", "12", "10"] },
-  "s05-how-many": { "right": ["11"], "wrong": ["13", "12", "10"] },
-  "s06-shortest": { "right": ["d"], "wrong": ["a", "b", "c"] },
-  "s07-changed-width": { "right": ["b"], "wrong": ["a", "c", "d"] }
+  "s04-isosceles-arcs": {
+    "right": ["7", "7 cm"],
+    "wrong": ["14", "12", "10"]
+  },
+  "s05-how-many": {
+    "right": ["11"],
+    "wrong": ["13", "12", "10"]
+  },
+  "s07-changed-width": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "c15-asa-third-angle": {
+    "right": ["65", "65\u00b0", "65 degrees"],
+    "wrong": ["115", "25"]
+  },
+  "c16-sas-equal-sides": {
+    "right": ["60", "60\u00b0"],
+    "wrong": ["120", "30"]
+  },
+  "e20-which-case": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "e21-asa-angle": {
+    "right": ["69", "69\u00b0", "69 degrees"],
+    "wrong": ["111", "21"]
+  },
+  "e22-sas-isosceles": {
+    "right": ["70", "70\u00b0"],
+    "wrong": ["140", "40", "50"]
+  },
+  "e23-not-fixed": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "e24-meeting-point": {
+    "right": ["18", "18 km"],
+    "wrong": ["13", "10", "26"]
+  },
+  "e25-three-bisectors": {
+    "right": ["4.5", "4.5 cm"],
+    "wrong": ["9", "2.25"]
+  }
 }
