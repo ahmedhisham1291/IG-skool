@@ -9,6 +9,8 @@ import {
   mockKidDetail,
   mockTeacherClasses,
 } from '../model/gallery-mocks';
+import { classCsv } from '../model/csv';
+import { average, buildClassGrid } from '../model/grid';
 import type { ClassProgress, KidDetail } from '../model/types';
 import { AttemptReviewScreen } from './attempt-review-screen';
 import { ClassScreen } from './class-screen';
@@ -99,5 +101,51 @@ describe('class pages never show full marks before they are reached', () => {
     );
     expect(screen.getByRole('img', { name: `${strings.classes.review.score} 99%` })).toBeTruthy();
     expectNoFullMarks();
+  });
+});
+
+describe('class averages are read unrounded, as on the phone', () => {
+  // 39 kids at 100 and one at 98: the mean is 99.95. Rounded to a tenth first it was 100.0 and
+  // read "100%" although one kid has not finished; the phone keeps the raw mean and reads 99%.
+  const [row] = mockClassProgress.summary;
+  const progress: ClassProgress = {
+    ...mockClassProgress,
+    lessons: [],
+    summary: Array.from({ length: 40 }, (_, i) => ({
+      ...row!,
+      kid_id: `00000000-0000-4000-8000-${String(900 + i).padStart(12, '0')}`,
+      username: `kid${i}`,
+      display_name: `Kid ${i}`,
+      completed_pct: i === 39 ? 98 : 100,
+      avg_best_exam_pct: i === 39 ? 98 : 100,
+    })),
+  };
+  const mean = average(progress.summary.map((k) => k.completed_pct));
+
+  it('the teacher home reads 99%', () => {
+    const [first] = mockTeacherClasses;
+    render(
+      <TeacherClassesScreen
+        state={{
+          kind: 'ready',
+          classes: [{ ...first!, avgCompletedPct: mean, avgGradePct: mean }],
+        }}
+      />,
+    );
+    expect(screen.getAllByText('99%')).toHaveLength(2);
+    expect(screen.getByRole('img', { name: s.completedLabel(99) })).toBeTruthy();
+    expectNoFullMarks();
+  });
+
+  it('the class page reads 99% in its summary and the grid average', () => {
+    render(<ClassScreen progress={progress} attachmentsOn={false} />);
+    expect(screen.getByRole('img', { name: s.completedLabel(99) })).toBeTruthy();
+    expect(screen.getByRole('img', { name: s.gradeLabel(99) })).toBeTruthy();
+    expect(screen.getAllByText('99%').length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('the CSV still writes the average to one decimal: 100', () => {
+    const lines = classCsv(buildClassGrid(progress)).trimEnd().split('\r\n');
+    expect(lines.at(-1)).toBe('Class average,,100,100,');
   });
 });

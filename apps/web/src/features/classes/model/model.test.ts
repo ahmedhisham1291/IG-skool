@@ -98,8 +98,10 @@ describe('class grid', () => {
   it('averages across kids, ignoring grades that do not exist yet', () => {
     expect(grid.averages.completedPct).toBe(50);
     expect(grid.averages.gradePct).toBe(70);
-    expect(grid.averages.lessons[L1]).toEqual({ completedPct: 66.7, examPct: 75 });
-    expect(grid.averages.lessons[L2]).toEqual({ completedPct: 33.3, examPct: 70 });
+    expect(grid.averages.lessons[L1]?.completedPct).toBeCloseTo(200 / 3, 10);
+    expect(grid.averages.lessons[L1]?.examPct).toBe(75);
+    expect(grid.averages.lessons[L2]?.completedPct).toBeCloseTo(100 / 3, 10);
+    expect(grid.averages.lessons[L2]?.examPct).toBe(70);
     expect(average([null, null])).toBeNull();
   });
 
