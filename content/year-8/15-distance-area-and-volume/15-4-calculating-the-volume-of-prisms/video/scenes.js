@@ -182,10 +182,12 @@ lessonVideo([
     const vol = s.math(['V = 12 \\times 5', '= 60 \\text{ cm}^3'], { x: 1320, y: 450, size: 60 });
     vol.part(0).show(s.said('Twelve times five'));
     vol.part(1).show(s.said('sixty cubic centimetres'));
-    const rule = s.math('V = A \\times l', { x: 1320, y: 640, size: 72 });
+    const rule = s.math('V = A \\times l', { x: 1320, y: 620, size: 72 });
     rule.show(s.said('Volume equals the area'));
-    s.boxAround(rule, { color: 'brass', pad: 28, radius: 20 }).show(s.said('This works for every'));
-    s.text('area of cross-section × length', { x: 1320, y: 760, size: 34, color: 'muted' }).show(
+    s.boxAround(rule, { color: 'brass', pad: 28, radius: 20 }).show(
+      s.said('Volume equals the area'),
+    );
+    s.text('area of cross-section × length', { x: 1320, y: 740, size: 34, color: 'muted' }).show(
       s.said('times the length'),
     );
   },
@@ -416,17 +418,17 @@ lessonVideo([
     });
     pic.show(at, 0.4);
     const work = [
-      ['V = 180 \\text{ cm}^3', 'one hundred and eighty cubic', 450],
+      ['V = 180 \\text{ cm}^3', 'one hundred and eighty cubic', 430],
       [
         'A = \\tfrac{1}{2} \\times 6 \\times 5 = 15 \\text{ cm}^2',
         'fifteen square centimetres',
-        540,
+        515,
       ],
-      ['l = 180 \\div 15', 'So the length is', 630],
-      ['= 12 \\text{ cm}', 'That is twelve centimetres', 710],
+      ['l = 180 \\div 15', 'So the length is', 600],
+      ['= 12 \\text{ cm}', 'That is twelve centimetres', 680],
     ];
     work.forEach(([m, words, y]) => s.math(m, { x: 1380, y, size: 52 }).show(s.said(words)));
-    s.text('check: 15 × 12 = 180', { x: 1380, y: 770, size: 36, color: 'muted' }).show(
+    s.text('check: 15 × 12 = 180', { x: 1380, y: 750, size: 36, color: 'muted' }).show(
       s.said('Check: fifteen times twelve'),
     );
   },

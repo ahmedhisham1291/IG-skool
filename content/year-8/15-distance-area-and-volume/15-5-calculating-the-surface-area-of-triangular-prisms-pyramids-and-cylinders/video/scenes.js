@@ -229,7 +229,7 @@ lessonVideo([
       s.math(t, { x: (net.xs[i] + net.xs[i + 1]) / 2, y: 540, size: 34 }).show(0, 0.4),
     );
     s.math('12', { x: 510, y: 540, size: 34, color: 'brassDeep' }).show(0, 0.4);
-    const tri = s.math(['\\tfrac{1}{2} \\times 8 \\times 6', '= 24', ',\\; 2 \\times 24 = 48'], {
+    const tri = s.math(['\\tfrac{1}{2} \\times 8 \\times 6', '= 24', ',\\; 2 \\times 24', '= 48'], {
       x: 1100,
       y: 280,
       size: 54,
@@ -237,6 +237,7 @@ lessonVideo([
     tri.part(0).show(s.said('Each triangle is a half'));
     tri.part(1).show(s.said('That is twenty-four'));
     tri.part(2).show(s.said('Two triangles make'));
+    tri.part(3).show(s.said('forty-eight'));
     const rec = s.math(
       ['6 \\times 12 + 8 \\times 12 + 10 \\times 12', '= 72 + 96 + 120', '= 288'],
       { x: 1100, y: 420, size: 46 },
@@ -244,14 +245,16 @@ lessonVideo([
     rec.part(0).show(s.said('The rectangles are'));
     rec.part(1).show(s.said('That is seventy-two'));
     rec.part(2).show(s.said('Together'));
-    const per = s.math(['\\text{perimeter } 6 + 8 + 10 = 24', ',\\; 24 \\times 12 = 288'], {
+    const per = s.math(['\\text{perimeter } 6 + 8 + 10', '= 24', ',\\; 24 \\times 12', '= 288'], {
       x: 1100,
       y: 580,
       size: 46,
       color: 'muted',
     });
     per.part(0).show(s.said('A quicker way'));
-    per.part(1).show(s.said('Twenty-four times twelve'));
+    per.part(1).show(s.said('the triangle is twenty-four'));
+    per.part(2).show(s.said('Twenty-four times twelve'));
+    per.part(3).show(s.said('is also two hundred'));
     const sum = s.math(['48 + 288', '= 336 \\text{ cm}^2'], {
       x: 1100,
       y: 760,
@@ -293,7 +296,8 @@ lessonVideo([
       color: 'skyDeep',
     }).show(s.said('Take a base of six'));
     const base = s.math(['\\text{base } 6 \\times 6', '= 36'], { x: 1250, y: 300, size: 54 });
-    base.write(s.said('The base is thirty-six'), 0.4);
+    base.part(0).show(s.said('The base is thirty-six'));
+    base.part(1).show(s.said('thirty-six'));
     const each = s.math(['\\tfrac{1}{2} \\times 6 \\times 5', '= 15'], {
       x: 1250,
       y: 440,
@@ -301,9 +305,9 @@ lessonVideo([
     });
     each.part(0).show(s.said('Each triangle is a half'));
     each.part(1).show(s.said('which is fifteen'));
-    s.math('4 \\times 15 = 60', { x: 1250, y: 580, size: 54 }).show(
-      s.said('Four triangles make sixty'),
-    );
+    const four = s.math(['4 \\times 15', '= 60'], { x: 1250, y: 580, size: 54 });
+    four.part(0).show(s.said('Four triangles make sixty'));
+    four.part(1).show(s.said('sixty'));
     const tot = s.math(['36 + 60', '= 96 \\text{ cm}^2'], {
       x: 1250,
       y: 740,
@@ -353,9 +357,12 @@ lessonVideo([
       bh,
       0.4,
     );
-    s.text('blue: base 10 cm, height 8.7 cm', { x: 440, y: 730, size: 32, color: 'skyDeep' }).show(
-      bh + 0.3,
-    );
+    s.text('blue: base 10 cm, height 8.7 cm', {
+      x: 440,
+      y: 230,
+      size: 32,
+      color: 'skyDeep',
+    }).show(bh + 0.3);
     const ar = s.math(['\\tfrac{1}{2} \\times 10 \\times 8.7', '= 43.5'], {
       x: 1250,
       y: 330,
@@ -369,9 +376,12 @@ lessonVideo([
       sl,
       0.4,
     );
-    s.text('brass: slant height 12 cm', { x: 440, y: 772, size: 32, color: 'brassDeep' }).show(
-      sl + 0.3,
-    );
+    s.text('brass: slant height 12 cm', {
+      x: 440,
+      y: 272,
+      size: 32,
+      color: 'brassDeep',
+    }).show(sl + 0.3);
     const fc = s.math(['\\tfrac{1}{2} \\times 10 \\times 12', '= 60'], {
       x: 1250,
       y: 470,
@@ -379,7 +389,9 @@ lessonVideo([
     });
     fc.part(0).show(s.said('So each one is a half'));
     fc.part(1).show(s.said('which is sixty'));
-    s.math('3 \\times 60 = 180', { x: 1250, y: 610, size: 54 }).show(s.said('Three of them make'));
+    const three = s.math(['3 \\times 60', '= 180'], { x: 1250, y: 610, size: 54 });
+    three.part(0).show(s.said('Three of them make'));
+    three.part(1).show(s.said('one hundred and eighty'));
     const tot = s.math(['43.5 + 180', '= 223.5 \\text{ cm}^2'], {
       x: 1250,
       y: 770,
@@ -475,7 +487,7 @@ lessonVideo([
     s.text('no lid', { x: 400, y: cyl.ty - cyl.ry - 80, size: 34, color: 'danger' }).show(cup);
     const c4 = s.math(['9\\pi + 48\\pi', '= 57\\pi', '\\approx 179.1 \\text{ cm}^2'], {
       x: 1150,
-      y: 760,
+      y: 710,
       size: 56,
       colors: [null, null, 'brassDeep'],
     });

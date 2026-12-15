@@ -246,7 +246,8 @@
       "stem_md": "Change $4500$ cm$^3$ to litres.",
       "answer_key": {
         "value": 4.5,
-        "units": ["litres", "litre", "liters", "liter", "l"]
+        "units": ["litres", "litre", "liters", "liter", "l"],
+        "allow_fraction": true
       },
       "solution_md": "Divide by $1000$: $4500 \\div 1000 = 4.5$ litres. Multiplying by $1000$ makes the number bigger, but a litre is bigger than a cm$^3$, so there are fewer litres.",
       "marks": 1,
@@ -537,12 +538,12 @@
     {
       "ref": "s06-trough-length",
       "type": "numeric",
-      "stem_md": "A trough is a triangular prism. Its cross-section is a triangle $40$ cm across the top and $30$ cm deep. When full it holds $36$ litres. How long is the trough, in cm?",
+      "stem_md": "A trough is a triangular prism. Its cross-section is a triangle $60$ cm across the top and $25$ cm deep. When full it holds $45$ litres. How long is the trough, in cm?",
       "answer_key": {
         "value": 60,
         "units": ["cm", "centimetres", "centimeters"]
       },
-      "solution_md": "$A = \\frac{1}{2} \\times 40 \\times 30 = 600$ cm$^2$. $36$ litres $= 36\\,000$ cm$^3$. $l = 36\\,000 \\div 600 = 60$ cm. Without the $\\frac{1}{2}$ you get $30$.",
+      "solution_md": "$A = \\frac{1}{2} \\times 60 \\times 25 = 750$ cm$^2$. $45$ litres $= 45\\,000$ cm$^3$. $l = 45\\,000 \\div 750 = 60$ cm. Without the $\\frac{1}{2}$ you get $30$, and forgetting to change litres to cm$^3$ gives $0.06$.",
       "marks": 3,
       "calculator": false,
       "tags": ["level-3", "problem solving", "missing length", "litres"]
