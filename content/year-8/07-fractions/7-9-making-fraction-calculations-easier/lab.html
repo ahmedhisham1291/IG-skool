@@ -1,0 +1,1744 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Making fraction calculations easier lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --tile: #e8f1fa;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button,
+      input {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 660px;
+        color: var(--muted);
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin: 16px 0;
+      }
+      .tab {
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      @media (min-width: 800px) {
+        .work {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 12px;
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      .stage-head b {
+        font-family: var(--font);
+        font-weight: 500;
+        font-size: 16px;
+      }
+      .stage-head span {
+        color: var(--muted);
+      }
+      #board {
+        display: block;
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .hint-line {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .steppers {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 4px;
+        min-width: 0;
+      }
+      .stepper span {
+        font-size: 14px;
+        text-align: center;
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper .btn {
+        padding: 6px 10px;
+        border-color: transparent;
+        background: var(--paper);
+      }
+      .explain {
+        color: var(--ink);
+      }
+      .equation {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 30px;
+        margin: 8px 0 12px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      @media (min-width: 800px) {
+        .metrics {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .metric .label {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .value {
+        font-family: var(--font);
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      .metric .formula {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--sky-deep);
+      }
+      .picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .picker .btn {
+        padding: 6px 0;
+        width: 44px;
+      }
+      .picker .btn[aria-current='true'] {
+        border-color: var(--ink);
+      }
+      .picker .btn.done {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .count {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .prompt {
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .answer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 8px 0 12px;
+      }
+      .answer label {
+        font-size: 14px;
+        color: var(--muted);
+        width: 100%;
+      }
+      .answer input {
+        min-height: 44px;
+        width: 160px;
+        max-width: 100%;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        font-size: 18px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        min-height: 22px;
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .hint {
+        margin: 12px 0 0;
+        color: var(--brass-deep);
+      }
+      .ref {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .ref-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      @media (min-width: 640px) {
+        .ref-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 1000px) {
+        .ref-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      .ref-item {
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 14px 16px;
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 20px;
+        min-width: 0;
+      }
+      .ref-item b {
+        display: block;
+        font-family: var(--font);
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .ref-item .f {
+        display: block;
+        color: var(--sky-deep);
+        margin: 4px 0;
+      }
+      .ref-item .go {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .row-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 12px;
+      }
+      .steppers {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .bar .btn {
+        flex: none;
+      }
+      .whole {
+        color: var(--success);
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Making fraction calculations easier
+          <small>Year 8, Unit 7 Fractions: lab</small>
+        </div>
+        <button class="btn" id="reset" type="button" aria-label="Reset the stage">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Shortcuts for fraction sums</h1>
+      <p class="intro">
+        Drag the fraction tiles, the handles and the corners on the stage. Watch the sums, the
+        common factors, the cancelling and the estimate change as you go.
+      </p>
+      <div class="tabs" role="tablist" aria-label="Steps">
+        <button class="tab" role="tab" type="button" data-step="wholes" aria-selected="true">
+          1 Make wholes
+        </button>
+        <button class="tab" role="tab" type="button" data-step="share" aria-selected="false">
+          2 Common factor
+        </button>
+        <button class="tab" role="tab" type="button" data-step="cancel" aria-selected="false">
+          3 Cancel first
+        </button>
+        <button class="tab" role="tab" type="button" data-step="estimate" aria-selected="false">
+          4 Estimate
+        </button>
+        <button class="tab" role="tab" type="button" data-step="practice" aria-selected="false">
+          5 Practice
+        </button>
+      </div>
+      <section class="work">
+        <div class="card" role="tabpanel" aria-label="Drawing stage">
+          <div class="stage-head">
+            <b id="stageTitle">Make wholes</b>
+            <span id="stageNote"></span>
+          </div>
+          <svg id="board" viewBox="0 0 360 360" role="img" aria-label="Drawing stage"></svg>
+          <p class="hint-line" id="stageHelp"></p>
+        </div>
+        <div class="card" id="deck" aria-live="polite"></div>
+      </section>
+      <section class="metrics" id="metrics" aria-label="Live measurements"></section>
+      <section class="ref" aria-labelledby="refTitle">
+        <h2 id="refTitle">Words and rules</h2>
+        <div class="ref-grid" id="ref"></div>
+      </section>
+    </main>
+    <script>
+      (function () {
+        'use strict';
+        var C = {
+          ink: '#0f2542',
+          muted: '#51607a',
+          line: '#dce2ea',
+          tile: '#e8f1fa',
+          sky: '#1c6fb7',
+          success: '#0e7a5b',
+          successSoft: '#e3f6ef',
+          brass: '#c9a35b',
+          brassDeep: '#8a6a24',
+          danger: '#c23b3b',
+          dangerSoft: '#fbeaea',
+          paper: '#f5f7fa',
+        };
+        var SETS = [
+          [
+            [3, 8],
+            [2, 5],
+            [5, 8],
+            [3, 5],
+          ],
+          [
+            [1, 6],
+            [3, 4],
+            [5, 6],
+            [1, 4],
+            [1, 2],
+          ],
+          [
+            [2, 9],
+            [4, 5],
+            [7, 9],
+            [1, 5],
+          ],
+        ];
+        var HEIGHTS = [
+          [3, 4],
+          [2, 3],
+          [5, 6],
+          [2, 5],
+          [3, 5],
+          [7, 8],
+        ];
+        // Number line of the first step: 0 to 3, 100 board units for 1.
+        var NL = { x: 30, y: 250, u: 100 };
+        // Track of the second step: counts 0 to 20, 14 board units each.
+        var TR = { x: 40, y: 318, u: 14, max: 20 };
+        // Unit square of the third step and the grid of the fourth: origin bottom left.
+        var SQ = { x: 30, y: 330, u: 300 };
+        var GR = { x: 40, y: 340, u: 75 };
+
+        function fresh() {
+          return {
+            step: 'wholes',
+            set: 0,
+            order: SETS[0].slice(),
+            h: 0,
+            m: 17,
+            n: 3,
+            a: 5,
+            b: 6,
+            c: 3,
+            d: 10,
+            W: 11,
+            H: 5,
+            ch: 0,
+            solved: [],
+            hint: false,
+            feedback: null,
+            typed: '',
+          };
+        }
+        var state = fresh();
+        var board = document.getElementById('board');
+        var deck = document.getElementById('deck');
+        var metrics = document.getElementById('metrics');
+        var drag = null;
+
+        var CHALLENGES = [
+          {
+            kind: 'drag',
+            view: 'wholes',
+            prompt: 'Drag the tiles so that the first two tiles make exactly 1.',
+            hint: 'Look for two tiles with the same denominator: 3/8 and 5/8, or 2/5 and 3/5.',
+            setup: function () {
+              state.order = SETS[0].slice();
+            },
+            ok: function () {
+              var s = add(state.order[0], state.order[1]);
+              return s[0] === 1 && s[1] === 1;
+            },
+            good: 'Yes: the first two tiles add to 1. Reordering an addition never changes the total.',
+            bad: function () {
+              return (
+                'The first two tiles make ' +
+                fstr(add(state.order[0], state.order[1])) +
+                ', not 1. Try tiles with the same denominator.'
+              );
+            },
+          },
+          {
+            kind: 'type',
+            view: 'wholes',
+            prompt: 'Work out 5/6 + 3/7 + 1/6.',
+            hint: 'Add 5/6 and 1/6 first: they make 1. Then add 3/7.',
+            setup: function () {
+              state.order = [
+                [5, 6],
+                [3, 7],
+                [1, 6],
+              ];
+            },
+            answer: [10, 7],
+            good: 'Correct: 5/6 + 1/6 = 1, and 1 + 3/7 = 1 3/7.',
+            wrongs: [[[9, 19], 'That adds the tops and the bottoms. Add 5/6 and 1/6 first.']],
+          },
+          {
+            kind: 'drag',
+            view: 'share',
+            prompt: 'Show 2/3 × 7 + 2/3 × 5 on the stage. Set the shaded part to 2/3.',
+            hint: 'Use the height buttons for 2/3. Drag the blue handle to 7 and the dark handle to 12.',
+            setup: function () {
+              state.h = 0;
+              state.m = 4;
+              state.n = 4;
+            },
+            ok: function () {
+              return (
+                HEIGHTS[state.h][0] === 2 &&
+                HEIGHTS[state.h][1] === 3 &&
+                state.m === 7 &&
+                state.n === 5
+              );
+            },
+            good: 'Yes: 2/3 × 7 + 2/3 × 5 = 2/3 × 12 = 8.',
+            bad: function () {
+              var hh = HEIGHTS[state.h];
+              if (hh[0] !== 2 || hh[1] !== 3)
+                return 'Set the shaded part of each square to 2/3 first.';
+              return 'You show 2/3 × ' + state.m + ' + 2/3 × ' + state.n + '. Move the handles.';
+            },
+          },
+          {
+            kind: 'type',
+            view: 'share',
+            prompt: 'Work out 3/5 × 11 + 3/5 × 4.',
+            hint: 'Take out 3/5: 3/5 × (11 + 4) = 3/5 × 15.',
+            setup: function () {
+              state.h = 4;
+              state.m = 11;
+              state.n = 4;
+            },
+            answer: [9, 1],
+            good: 'Correct: 3/5 × 15 = 3 × 3 = 9.',
+            wrongs: [[[15, 1], 'That is 11 + 4. Now multiply by 3/5.']],
+          },
+          {
+            kind: 'drag',
+            view: 'cancel',
+            prompt:
+              'The width is in ninths and the height in eighths. Make a rectangle with an area of exactly 1/6.',
+            hint: 'The square holds 9 × 8 = 72 small parts. 1/6 of 72 is 12, so width × height must be 12 parts, like 3 by 4.',
+            setup: function () {
+              state.b = 9;
+              state.d = 8;
+              state.a = 1;
+              state.c = 1;
+            },
+            ok: function () {
+              return state.a * state.c * 6 === 72;
+            },
+            good: 'Yes: the area is 12/72 = 1/6.',
+            bad: function () {
+              return (
+                'The area is ' +
+                state.a * state.c +
+                '/72 = ' +
+                fstr(simp(state.a * state.c, 72)) +
+                '. Aim for 12 small parts.'
+              );
+            },
+          },
+          {
+            kind: 'type',
+            view: 'estimate',
+            prompt: 'Work out 2 1/4 × 1 3/4. Estimate first.',
+            hint: 'Estimate: 2 × 2 = 4. Then 9/4 × 7/4 = 63/16.',
+            setup: function () {
+              state.W = 9;
+              state.H = 7;
+            },
+            answer: [63, 16],
+            good: 'Correct: 63/16 = 3 15/16, close to the estimate 4.',
+            wrongs: [
+              [
+                [35, 16],
+                'That multiplies only the whole parts and the fraction parts. Use improper fractions.',
+              ],
+            ],
+          },
+        ];
+
+        var REF = [
+          [
+            'Commutative law',
+            'a + b = b + a,  a × b = b × a',
+            'Add or multiply in any order.',
+            'wholes',
+          ],
+          [
+            'Associative law',
+            '(a + b) + c = a + (b + c)',
+            'Add the pair that makes a whole first.',
+            'wholes',
+          ],
+          ['Distributive law', 'a × b + a × c = a × (b + c)', 'Take out a common factor.', 'share'],
+          [
+            'Cancelling',
+            '14/15 × 25/28 = 1/3 × 5/2',
+            'Divide a top and a bottom by the same number.',
+            'cancel',
+          ],
+          ['Estimate', '2 3/4 × 1 1/4 ≈ 3 × 1', 'Round each number to check.', 'estimate'],
+          ['Dividing', 'a ÷ c/d = a × d/c', 'Multiply by the reciprocal, then cancel.', 'cancel'],
+        ];
+
+        // ---------- fractions ----------
+        function gcd(x, y) {
+          x = Math.abs(x);
+          y = Math.abs(y);
+          while (y) {
+            var t = y;
+            y = x % y;
+            x = t;
+          }
+          return x || 1;
+        }
+        function simp(n, d) {
+          var g = gcd(n, d);
+          return [n / g, d / g];
+        }
+        function add(p, q) {
+          return simp(p[0] * q[1] + q[0] * p[1], p[1] * q[1]);
+        }
+        function mul(p, q) {
+          return simp(p[0] * q[0], p[1] * q[1]);
+        }
+        function fstr(f) {
+          var s = simp(f[0], f[1]);
+          if (s[1] === 1) return String(s[0]);
+          if (s[0] < s[1]) return s[0] + '/' + s[1];
+          return Math.floor(s[0] / s[1]) + ' ' + (s[0] % s[1]) + '/' + s[1];
+        }
+        function q4(k) {
+          return fstr([k, 4]);
+        }
+        function roundHalfUp(k) {
+          return Math.floor(k / 4 + 0.5);
+        }
+        function esc(s) {
+          return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        }
+        function sumOf(list) {
+          return list.reduce(add, [0, 1]);
+        }
+        function runningTotals(list) {
+          var out = [];
+          var s = [0, 1];
+          list.forEach(function (f) {
+            s = add(s, f);
+            out.push(s);
+          });
+          return out;
+        }
+
+        function challenge() {
+          return CHALLENGES[state.ch];
+        }
+        function view() {
+          return state.step === 'practice' ? challenge().view : state.step;
+        }
+        function practising() {
+          return state.step === 'practice';
+        }
+        function answerHidden() {
+          return practising() && challenge().kind === 'type' && state.solved.indexOf(state.ch) < 0;
+        }
+        function canDrag() {
+          return !(practising() && challenge().kind === 'type');
+        }
+
+        // ---------- the stage ----------
+        function el(tag, attrs, inner) {
+          var s = '<' + tag;
+          Object.keys(attrs).forEach(function (k) {
+            s += ' ' + k + '="' + attrs[k] + '"';
+          });
+          return s + (inner === undefined ? '/>' : '>' + inner + '</' + tag + '>');
+        }
+        function txt(x, y, t, size, fill, anchor) {
+          return el(
+            'text',
+            {
+              x: x,
+              y: y,
+              'font-family': 'Inter, sans-serif',
+              'font-size': size || 13,
+              fill: fill || C.muted,
+              'text-anchor': anchor || 'middle',
+            },
+            esc(t),
+          );
+        }
+        function wholesSvg() {
+          var out = '';
+          var hidden = answerHidden();
+          var colours = {};
+          var palette = [
+            [C.tile, C.sky],
+            [C.successSoft, C.success],
+            [C.paper, C.brassDeep],
+            [C.dangerSoft, C.danger],
+          ];
+          var s = [0, 1];
+          out += el('line', {
+            x1: NL.x - 10,
+            y1: NL.y,
+            x2: NL.x + 3 * NL.u + 10,
+            y2: NL.y,
+            stroke: C.ink,
+            'stroke-width': 1.5,
+          });
+          for (var k = 0; k <= 3; k += 1) {
+            var x = NL.x + k * NL.u;
+            out += el('line', {
+              x1: x,
+              y1: NL.y - 8,
+              x2: x,
+              y2: NL.y + 8,
+              stroke: C.ink,
+              'stroke-width': 1.5,
+            });
+            out += txt(x, NL.y + 26, String(k), 14, C.ink);
+          }
+          state.order.forEach(function (f, i) {
+            var x0 = NL.x + (s[0] / s[1]) * NL.u;
+            var w = (f[0] / f[1]) * NL.u;
+            if (!colours[f[1]])
+              colours[f[1]] = palette[Object.keys(colours).length % palette.length];
+            var cc = colours[f[1]];
+            var lift = drag && drag.kind === 'tile' && drag.i === i ? 8 : 0;
+            out += el('rect', {
+              x: x0,
+              y: 196 - lift,
+              width: w,
+              height: 44,
+              fill: cc[0],
+              stroke: cc[1],
+              'stroke-width': 2,
+            });
+            for (var j = 1; j < f[0]; j += 1)
+              out += el('line', {
+                x1: x0 + (j * NL.u) / f[1],
+                y1: 196 - lift,
+                x2: x0 + (j * NL.u) / f[1],
+                y2: 240 - lift,
+                stroke: cc[1],
+                'stroke-width': 0.8,
+              });
+            out += txt(x0 + w / 2, i % 2 ? 160 : 182, f[0] + '/' + f[1], 13, cc[1]);
+            s = add(s, f);
+            if (!hidden && s[1] === 1) {
+              var xe = NL.x + s[0] * NL.u;
+              out += el('circle', { cx: xe, cy: NL.y, r: 6, fill: C.brass });
+            }
+          });
+          if (!hidden) {
+            var xt = NL.x + (s[0] / s[1]) * NL.u;
+            out += el('path', {
+              d: 'M ' + xt + ' ' + (NL.y + 34) + ' l -6 10 h 12 z',
+              fill: C.brassDeep,
+            });
+            out += txt(Math.min(xt, 300), NL.y + 62, 'total ' + fstr(s), 13, C.brassDeep);
+          }
+          out += txt(
+            30,
+            140,
+            'Tiles laid end to end on a number line, to scale',
+            12,
+            C.muted,
+            'start',
+          );
+          return out;
+        }
+        function shareSvg() {
+          var hh = HEIGHTS[state.h];
+          var out = '';
+          var size = 44;
+          var gap = 10;
+          for (var k = 0; k < state.m + state.n; k += 1) {
+            var row = Math.floor(k / 5);
+            var col = k % 5;
+            var x = 50 + col * (size + gap);
+            var y = 30 + row * (size + gap);
+            var blue = k < state.m;
+            var stroke = blue ? C.sky : C.success;
+            var sh = (hh[0] / hh[1]) * size;
+            out += el('rect', { x: x, y: y, width: size, height: size, fill: '#ffffff' });
+            out += el('rect', {
+              x: x,
+              y: y + size - sh,
+              width: size,
+              height: sh,
+              fill: blue ? C.sky : C.success,
+              'fill-opacity': 0.3,
+            });
+            for (var j = 1; j < hh[1]; j += 1)
+              out += el('line', {
+                x1: x,
+                y1: y + (j * size) / hh[1],
+                x2: x + size,
+                y2: y + (j * size) / hh[1],
+                stroke: C.line,
+                'stroke-width': 1,
+              });
+            out += el('rect', {
+              x: x,
+              y: y,
+              width: size,
+              height: size,
+              fill: 'none',
+              stroke: stroke,
+              'stroke-width': 2,
+            });
+          }
+          var xm = TR.x + state.m * TR.u;
+          var xe = TR.x + (state.m + state.n) * TR.u;
+          out += el('line', {
+            x1: TR.x,
+            y1: TR.y,
+            x2: TR.x + TR.max * TR.u,
+            y2: TR.y,
+            stroke: C.line,
+            'stroke-width': 6,
+            'stroke-linecap': 'round',
+          });
+          out += el('line', {
+            x1: TR.x,
+            y1: TR.y,
+            x2: xm,
+            y2: TR.y,
+            stroke: C.sky,
+            'stroke-width': 6,
+          });
+          out += el('line', {
+            x1: xm,
+            y1: TR.y,
+            x2: xe,
+            y2: TR.y,
+            stroke: C.success,
+            'stroke-width': 6,
+          });
+          for (var t = 0; t <= TR.max; t += 5)
+            out += txt(TR.x + t * TR.u, TR.y + 30, String(t), 12);
+          out += el('circle', { cx: xm, cy: TR.y, r: 22, fill: 'transparent' });
+          out += el('circle', {
+            cx: xm,
+            cy: TR.y,
+            r: 9,
+            fill: C.sky,
+            stroke: '#ffffff',
+            'stroke-width': 3,
+          });
+          out += el('circle', { cx: xe, cy: TR.y, r: 22, fill: 'transparent' });
+          out += el('circle', {
+            cx: xe,
+            cy: TR.y,
+            r: 9,
+            fill: C.ink,
+            stroke: '#ffffff',
+            'stroke-width': 3,
+          });
+          out += txt(320, 290, 'squares', 12, C.muted, 'end');
+          return out;
+        }
+        function gridLines(ox, oy, u, nx, ny, sx, sy, major) {
+          var out = '';
+          for (var i = 0; i <= nx; i += 1) {
+            var x = ox + (i * u) / sx;
+            var mj = major && i % sx === 0;
+            out += el('line', {
+              x1: x,
+              y1: oy,
+              x2: x,
+              y2: oy - (ny * u) / sy,
+              stroke: mj ? '#9aa6b8' : C.line,
+              'stroke-width': mj ? 1.2 : 0.8,
+            });
+          }
+          for (var j = 0; j <= ny; j += 1) {
+            var y = oy - (j * u) / sy;
+            var mj2 = major && j % sy === 0;
+            out += el('line', {
+              x1: ox,
+              y1: y,
+              x2: ox + (nx * u) / sx,
+              y2: y,
+              stroke: mj2 ? '#9aa6b8' : C.line,
+              'stroke-width': mj2 ? 1.2 : 0.8,
+            });
+          }
+          return out;
+        }
+        function cancelSvg() {
+          var w = (state.a / state.b) * SQ.u;
+          var h = (state.c / state.d) * SQ.u;
+          var out = el('rect', { x: SQ.x, y: SQ.y - h, width: w, height: h, fill: C.tile });
+          out += gridLines(SQ.x, SQ.y, SQ.u, state.b, state.d, state.b, state.d, false);
+          out += el('rect', {
+            x: SQ.x,
+            y: SQ.y - SQ.u,
+            width: SQ.u,
+            height: SQ.u,
+            fill: 'none',
+            stroke: C.ink,
+            'stroke-width': 2,
+          });
+          out += el('rect', {
+            x: SQ.x,
+            y: SQ.y - h,
+            width: w,
+            height: h,
+            fill: 'none',
+            stroke: C.sky,
+            'stroke-width': 2.5,
+          });
+          out += txt(SQ.x + SQ.u, SQ.y + 20, '1', 13, C.ink);
+          out += txt(SQ.x - 12, SQ.y - SQ.u + 5, '1', 13, C.ink);
+          out += txt(SQ.x, SQ.y + 20, '0', 13, C.ink);
+          if (canDrag()) out += handle(SQ.x + w, SQ.y - h);
+          return out;
+        }
+        function estimateSvg() {
+          var w = (state.W / 4) * GR.u;
+          var h = (state.H / 4) * GR.u;
+          var out = el('rect', { x: GR.x, y: GR.y - h, width: w, height: h, fill: C.tile });
+          out += gridLines(GR.x, GR.y, GR.u, 16, 16, 4, 4, true);
+          for (var k = 0; k <= 4; k += 1) {
+            out += txt(GR.x + k * GR.u, GR.y + 16, String(k), 12);
+            if (k) out += txt(GR.x - 12, GR.y - k * GR.u + 4, String(k), 12);
+          }
+          var rw = roundHalfUp(state.W);
+          var rh = roundHalfUp(state.H);
+          if (rw && rh)
+            out += el('rect', {
+              x: GR.x,
+              y: GR.y - rh * GR.u,
+              width: rw * GR.u,
+              height: rh * GR.u,
+              fill: 'none',
+              stroke: C.brassDeep,
+              'stroke-width': 2,
+              'stroke-dasharray': '6 5',
+            });
+          out += el('rect', {
+            x: GR.x,
+            y: GR.y - h,
+            width: w,
+            height: h,
+            fill: 'none',
+            stroke: C.sky,
+            'stroke-width': 2.5,
+          });
+          if (canDrag()) out += handle(GR.x + w, GR.y - h);
+          return out;
+        }
+        function handle(x, y) {
+          return (
+            el('circle', { cx: x, cy: y, r: 24, fill: 'transparent' }) +
+            el('circle', { cx: x, cy: y, r: 9, fill: C.ink, stroke: '#ffffff', 'stroke-width': 3 })
+          );
+        }
+        function drawBoard() {
+          var v = view();
+          var hidden = answerHidden();
+          var out = el('rect', { x: 0, y: 0, width: 360, height: 360, fill: '#ffffff' });
+          var label;
+          if (v === 'wholes') {
+            out += wholesSvg();
+            label =
+              'Fraction tiles on a number line from 0 to 3: ' +
+              state.order.map(fstr).join(', ') +
+              (hidden ? '' : '. Total ' + fstr(sumOf(state.order)));
+          } else if (v === 'share') {
+            out += shareSvg();
+            label =
+              state.m +
+              ' blue squares and ' +
+              state.n +
+              ' green squares, each with ' +
+              fstr(HEIGHTS[state.h]) +
+              ' shaded';
+          } else if (v === 'cancel') {
+            out += cancelSvg();
+            label =
+              'A unit square with a rectangle ' +
+              fstr([state.a, state.b]) +
+              ' wide and ' +
+              fstr([state.c, state.d]) +
+              ' high';
+          } else {
+            out += estimateSvg();
+            label =
+              'A rectangle ' +
+              q4(state.W) +
+              ' wide and ' +
+              q4(state.H) +
+              ' high on a grid of quarters, with the rounded rectangle dashed';
+          }
+          board.setAttribute('viewBox', v === 'wholes' ? '0 125 360 200' : '0 0 360 360');
+          board.innerHTML = out;
+          board.setAttribute('aria-label', label);
+        }
+
+        // ---------- dragging ----------
+        function toBoard(ev) {
+          var m = board.getScreenCTM();
+          if (!m) return null;
+          var p = board.createSVGPoint();
+          p.x = ev.clientX;
+          p.y = ev.clientY;
+          return p.matrixTransform(m.inverse());
+        }
+        function clamp(v, lo, hi) {
+          return Math.min(hi, Math.max(lo, v));
+        }
+        function tileAt(x) {
+          var u = (x - NL.x) / NL.u;
+          var s = 0;
+          for (var i = 0; i < state.order.length; i += 1) {
+            s += state.order[i][0] / state.order[i][1];
+            if (u < s) return i;
+          }
+          return state.order.length - 1;
+        }
+        function start(p) {
+          var v = view();
+          if (v === 'wholes') return { kind: 'tile', i: tileAt(p.x) };
+          if (v === 'share') {
+            var k = (p.x - TR.x) / TR.u;
+            return {
+              kind: Math.abs(k - state.m) <= Math.abs(k - state.m - state.n) ? 'split' : 'end',
+            };
+          }
+          return { kind: 'corner' };
+        }
+        function moveTo(p) {
+          var v = view();
+          var before = JSON.stringify([
+            state.order,
+            state.m,
+            state.n,
+            state.a,
+            state.c,
+            state.W,
+            state.H,
+          ]);
+          if (drag.kind === 'tile') {
+            var j = tileAt(p.x);
+            if (j !== drag.i) {
+              var item = state.order.splice(drag.i, 1)[0];
+              state.order.splice(j, 0, item);
+              drag.i = j;
+            }
+          } else if (drag.kind === 'split' || drag.kind === 'end') {
+            var k = Math.round((p.x - TR.x) / TR.u);
+            var end = state.m + state.n;
+            if (drag.kind === 'split') {
+              state.m = clamp(k, 1, end - 1);
+              state.n = end - state.m;
+            } else {
+              state.n = clamp(k, state.m + 1, TR.max) - state.m;
+            }
+          } else if (v === 'cancel') {
+            state.a = clamp(Math.round(((p.x - SQ.x) / SQ.u) * state.b), 1, state.b);
+            state.c = clamp(Math.round(((SQ.y - p.y) / SQ.u) * state.d), 1, state.d);
+          } else {
+            state.W = clamp(Math.round(((p.x - GR.x) / GR.u) * 4), 1, 16);
+            state.H = clamp(Math.round(((GR.y - p.y) / GR.u) * 4), 1, 16);
+          }
+          if (
+            JSON.stringify([state.order, state.m, state.n, state.a, state.c, state.W, state.H]) !==
+            before
+          ) {
+            state.feedback = null;
+            render();
+          }
+        }
+        board.addEventListener('pointerdown', function (ev) {
+          if (!canDrag()) return;
+          var p = toBoard(ev);
+          if (!p) return;
+          drag = start(p);
+          board.setPointerCapture(ev.pointerId);
+          moveTo(p);
+          drawBoard();
+          ev.preventDefault();
+        });
+        board.addEventListener('pointermove', function (ev) {
+          if (!drag) return;
+          var p = toBoard(ev);
+          if (p) moveTo(p);
+        });
+        function stop() {
+          if (!drag) return;
+          drag = null;
+          drawBoard();
+        }
+        board.addEventListener('pointerup', stop);
+        board.addEventListener('pointercancel', stop);
+
+        // ---------- the deck ----------
+        function stepper(label, key, value) {
+          return (
+            '<div class="stepper"><button class="btn" type="button" data-dec="' +
+            key +
+            '" aria-label="Decrease ' +
+            label +
+            '">−</button><span>' +
+            label +
+            ' <b>' +
+            value +
+            '</b></span><button class="btn" type="button" data-inc="' +
+            key +
+            '" aria-label="Increase ' +
+            label +
+            '">+</button></div>'
+          );
+        }
+        function tileButtons() {
+          return (
+            '<div class="tiles">' +
+            state.order
+              .map(function (f, i) {
+                var name = f[0] + '/' + f[1];
+                return (
+                  '<div class="stepper"><button class="btn" type="button" data-move="' +
+                  i +
+                  '" data-by="-1" aria-label="Move ' +
+                  name +
+                  ' left"' +
+                  (i === 0 ? ' disabled' : '') +
+                  '>‹</button><span><b>' +
+                  name +
+                  '</b></span><button class="btn" type="button" data-move="' +
+                  i +
+                  '" data-by="1" aria-label="Move ' +
+                  name +
+                  ' right"' +
+                  (i === state.order.length - 1 ? ' disabled' : '') +
+                  '>›</button></div>'
+                );
+              })
+              .join('') +
+            '</div>'
+          );
+        }
+        function wholesText(hidden) {
+          return (
+            state.order.map(fstr).join(' + ') + ' = ' + (hidden ? '?' : fstr(sumOf(state.order)))
+          );
+        }
+        function shareText(hidden) {
+          var hh = fstr(HEIGHTS[state.h]);
+          var all = mul(HEIGHTS[state.h], [state.m + state.n, 1]);
+          return (
+            hh +
+            ' × ' +
+            state.m +
+            ' + ' +
+            hh +
+            ' × ' +
+            state.n +
+            ' = ' +
+            hh +
+            ' × ' +
+            (state.m + state.n) +
+            ' = ' +
+            (hidden ? '?' : fstr(all))
+          );
+        }
+        function cancelled() {
+          var a = state.a;
+          var b = state.b;
+          var c = state.c;
+          var d = state.d;
+          var g;
+          g = gcd(a, d);
+          a /= g;
+          d /= g;
+          g = gcd(c, b);
+          c /= g;
+          b /= g;
+          g = gcd(a, b);
+          a /= g;
+          b /= g;
+          g = gcd(c, d);
+          c /= g;
+          d /= g;
+          return [a, b, c, d];
+        }
+        function cancelText() {
+          var k = cancelled();
+          return (
+            state.a +
+            '/' +
+            state.b +
+            ' × ' +
+            state.c +
+            '/' +
+            state.d +
+            ' = ' +
+            k[0] +
+            '/' +
+            k[1] +
+            ' × ' +
+            k[2] +
+            '/' +
+            k[3] +
+            ' = ' +
+            fstr(mul([state.a, state.b], [state.c, state.d]))
+          );
+        }
+        function estimateText(hidden) {
+          var exact = [state.W * state.H, 16];
+          return (
+            q4(state.W) +
+            ' × ' +
+            q4(state.H) +
+            ' ≈ ' +
+            roundHalfUp(state.W) +
+            ' × ' +
+            roundHalfUp(state.H) +
+            ' = ' +
+            roundHalfUp(state.W) * roundHalfUp(state.H) +
+            '. Exact: ' +
+            (hidden ? '?' : fstr(exact))
+          );
+        }
+        function deckHtml() {
+          var s = state.step;
+          if (s === 'wholes')
+            return (
+              '<h2>Make wholes</h2><p class="explain">You may add in any order. Drag a tile along the line, or use the arrows. Put tiles that make a whole number next to each other.</p>' +
+              '<p class="equation" id="wholesEq">' +
+              wholesText(false) +
+              '</p>' +
+              tileButtons() +
+              '<div class="row-btns"><button class="btn" type="button" id="newSet">New set of tiles</button></div>' +
+              '<p class="hint-line">A brass dot marks each whole number the running total lands on.</p>'
+            );
+          if (s === 'share')
+            return (
+              '<h2>Common factor</h2><p class="explain">Each square is 1 whole with the same part shaded. Blue squares and green squares share that fraction, so count all the squares first.</p>' +
+              '<p class="equation" id="shareEq">' +
+              shareText(false) +
+              '</p><div class="steppers">' +
+              stepper('shaded part', 'h', fstr(HEIGHTS[state.h])) +
+              stepper('blue squares', 'm', state.m) +
+              stepper('green squares', 'n', state.n) +
+              '</div><p class="hint-line">' +
+              (((state.m + state.n) * HEIGHTS[state.h][0]) % HEIGHTS[state.h][1] === 0
+                ? '<span class="whole">The answer is a whole number.</span>'
+                : 'Try a total of squares that the denominator divides.') +
+              '</p>'
+            );
+          if (s === 'cancel')
+            return (
+              '<h2>Cancel first</h2><p class="explain">The shaded rectangle is ' +
+              fstr([state.a, state.b]) +
+              ' wide and ' +
+              fstr([state.c, state.d]) +
+              ' high, so its area is the product. Cancel a top with a bottom before you multiply.</p>' +
+              '<p class="equation" id="cancelEq">' +
+              cancelText() +
+              '</p><div class="steppers">' +
+              stepper('width denominator', 'b', state.b) +
+              stepper('height denominator', 'd', state.d) +
+              '</div><p class="hint-line">Drag the dark corner. The square is 1 by 1, drawn to scale.</p>'
+            );
+          if (s === 'estimate')
+            return (
+              '<h2>Estimate</h2><p class="explain">The blue rectangle is the exact product. The dashed rectangle rounds each side to the nearest whole number: that is the estimate.</p>' +
+              '<p class="equation" id="estEq">' +
+              estimateText(false) +
+              '</p><div class="steppers">' +
+              stepper('width', 'W', q4(state.W)) +
+              stepper('height', 'H', q4(state.H)) +
+              '</div><p class="hint-line">One small square of the grid is 1/4 by 1/4, so it is 1/16.</p>'
+            );
+          return practiceHtml();
+        }
+        function practiceHtml() {
+          var c = challenge();
+          var picks = CHALLENGES.map(function (_, i) {
+            var done = state.solved.indexOf(i) >= 0;
+            return (
+              '<button class="btn' +
+              (done ? ' done' : '') +
+              '" type="button" data-ch="' +
+              i +
+              '" aria-label="Challenge ' +
+              (i + 1) +
+              (done ? ', done' : '') +
+              '" aria-current="' +
+              (i === state.ch) +
+              '">' +
+              (i + 1) +
+              '</button>'
+            );
+          }).join('');
+          var body = '';
+          if (c.kind === 'type')
+            body =
+              '<div class="answer"><label for="ans">Your answer, like 7/4 or 1 3/4</label><input id="ans" type="text" inputmode="text" autocomplete="off" value="' +
+              esc(state.typed).replace(/"/g, '&quot;') +
+              '" /></div>';
+          else if (c.view === 'share')
+            body =
+              '<div class="steppers">' +
+              stepper('shaded part', 'h', fstr(HEIGHTS[state.h])) +
+              stepper('blue squares', 'm', state.m) +
+              stepper('green squares', 'n', state.n) +
+              '</div>';
+          else if (c.view === 'wholes') body = tileButtons();
+          var fb = state.feedback;
+          return (
+            '<h2>Practice</h2><div class="count" id="count">' +
+            state.solved.length +
+            ' of 6 done</div><div class="picker">' +
+            picks +
+            '</div><p class="prompt" id="prompt">Challenge ' +
+            (state.ch + 1) +
+            ': ' +
+            esc(c.prompt) +
+            '</p>' +
+            body +
+            '<div class="actions"><button class="btn primary" type="button" id="check">Check</button><button class="btn" type="button" id="hintBtn" aria-expanded="' +
+            state.hint +
+            '">Hint</button><button class="btn" type="button" id="next">Next</button></div>' +
+            (state.hint ? '<p class="hint" id="hint">' + esc(c.hint) + '</p>' : '') +
+            '<p class="feedback' +
+            (fb ? (fb.ok ? ' good' : ' bad') : '') +
+            '" id="feedback" role="status">' +
+            (fb ? esc(fb.text) : '') +
+            '</p>'
+          );
+        }
+
+        // ---------- measurements ----------
+        function metric(label, value, formula) {
+          return (
+            '<div class="metric"><div class="label">' +
+            label +
+            '</div><div class="value">' +
+            esc(value) +
+            '</div><div class="formula">' +
+            esc(formula) +
+            '</div></div>'
+          );
+        }
+        function metricsHtml() {
+          var v = view();
+          var hide = answerHidden();
+          if (v === 'wholes') {
+            var run = runningTotals(state.order);
+            var wholes = run.filter(function (f) {
+              return f[1] === 1;
+            });
+            return (
+              metric('Order', state.order.map(fstr).join(' + '), 'commutative law: any order') +
+              metric(
+                'Running totals',
+                hide ? '?' : run.map(fstr).join(', '),
+                'add one tile at a time',
+              ) +
+              metric(
+                'Whole numbers reached',
+                hide ? '?' : wholes.length ? wholes.map(fstr).join(', ') : 'none',
+                'pairs that make 1',
+              ) +
+              metric('Total', hide ? '?' : fstr(sumOf(state.order)), 'the same in every order')
+            );
+          }
+          if (v === 'share') {
+            var hh = HEIGHTS[state.h];
+            return (
+              metric(
+                'Blue part',
+                fstr(hh) + ' × ' + state.m + ' = ' + (hide ? '?' : fstr(mul(hh, [state.m, 1]))),
+                'a × b',
+              ) +
+              metric(
+                'Green part',
+                fstr(hh) + ' × ' + state.n + ' = ' + (hide ? '?' : fstr(mul(hh, [state.n, 1]))),
+                'a × c',
+              ) +
+              metric('Squares', state.m + ' + ' + state.n + ' = ' + (state.m + state.n), 'b + c') +
+              metric(
+                'Total shaded',
+                hide ? '?' : fstr(mul(hh, [state.m + state.n, 1])),
+                'a × (b + c)',
+              )
+            );
+          }
+          if (v === 'cancel') {
+            var k = cancelled();
+            return (
+              metric('Width', fstr([state.a, state.b]), state.a + ' of ' + state.b + ' columns') +
+              metric('Height', fstr([state.c, state.d]), state.c + ' of ' + state.d + ' rows') +
+              metric(
+                'Small parts',
+                state.a * state.c + ' of ' + state.b * state.d,
+                'ac out of bd',
+              ) +
+              metric(
+                'Area',
+                hide ? '?' : fstr(mul([state.a, state.b], [state.c, state.d])),
+                'cancel first: ' + k[0] + '/' + k[1] + ' × ' + k[2] + '/' + k[3],
+              )
+            );
+          }
+          var rw = roundHalfUp(state.W);
+          var rh = roundHalfUp(state.H);
+          return (
+            metric('Width', q4(state.W), 'rounds to ' + rw) +
+            metric('Height', q4(state.H), 'rounds to ' + rh) +
+            metric('Estimate', rw + ' × ' + rh + ' = ' + rw * rh, 'dashed rectangle') +
+            metric(
+              'Exact',
+              hide ? '?' : fstr([state.W * state.H, 16]),
+              state.W + '/4 × ' + state.H + '/4 = ' + state.W * state.H + '/16',
+            )
+          );
+        }
+
+        function render() {
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute(
+              'aria-selected',
+              t.getAttribute('data-step') === state.step ? 'true' : 'false',
+            );
+          });
+          var titles = {
+            wholes: 'Make wholes',
+            share: 'Common factor',
+            cancel: 'Cancel first',
+            estimate: 'Estimate',
+          };
+          var notes = {
+            wholes: 'Number line 0 to 3, to scale',
+            share: 'Each square is 1',
+            cancel: 'One unit square, to scale',
+            estimate: 'Grid of quarters, to scale',
+          };
+          var helps = {
+            wholes: 'Drag a tile left or right along the line to change the order.',
+            share: 'Drag the blue handle or the dark handle along the track.',
+            cancel: 'Drag the dark corner to change the width and the height.',
+            estimate: 'Drag the dark corner. The sides snap to quarters.',
+          };
+          var v = view();
+          document.getElementById('stageTitle').textContent = titles[v];
+          document.getElementById('stageNote').textContent = notes[v];
+          document.getElementById('stageHelp').textContent = canDrag()
+            ? helps[v]
+            : 'Use the picture to work out the answer, then type it.';
+          drawBoard();
+          var focused = document.activeElement && document.activeElement.id;
+          deck.innerHTML = deckHtml();
+          metrics.innerHTML = metricsHtml();
+          if (focused === 'ans') {
+            var inp = document.getElementById('ans');
+            inp.focus();
+            inp.setSelectionRange(inp.value.length, inp.value.length);
+          }
+        }
+
+        function report() {
+          if (window.ReactNativeWebView)
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: state.solved.length, total: 6 }),
+            );
+        }
+        /** A typed whole number, fraction, mixed number or decimal, as [top, bottom]; null if not a number. */
+        function parseAnswer(text) {
+          var t = String(text).trim().replace(/\s+/g, ' ');
+          var m;
+          if ((m = /^(\d+)$/.exec(t))) return [Number(m[1]), 1];
+          if ((m = /^(\d+) ?\/ ?(\d+)$/.exec(t)))
+            return Number(m[2]) ? simp(Number(m[1]), Number(m[2])) : null;
+          if ((m = /^(\d+) (\d+) ?\/ ?(\d+)$/.exec(t)))
+            return Number(m[3])
+              ? simp(Number(m[1]) * Number(m[3]) + Number(m[2]), Number(m[3]))
+              : null;
+          if ((m = /^(\d*)\.(\d+)$/.exec(t))) {
+            var p = Math.pow(10, m[2].length);
+            return simp(Number(m[1] || 0) * p + Number(m[2]), p);
+          }
+          return null;
+        }
+        function same(p, q) {
+          return p[0] * q[1] === q[0] * p[1];
+        }
+        function check() {
+          var c = challenge();
+          var ok;
+          var text;
+          if (c.kind === 'drag') {
+            ok = c.ok();
+            text = ok ? c.good : c.bad();
+          } else {
+            var n = parseAnswer(state.typed);
+            if (n === null) {
+              ok = false;
+              text = 'Type a whole number or a fraction, for example 7/4 or 1 3/4.';
+            } else {
+              ok = same(n, c.answer);
+              text = ok ? c.good : 'Not yet. Try the hint.';
+              (c.wrongs || []).forEach(function (w) {
+                if (!ok && same(n, w[0])) text = w[1];
+              });
+            }
+          }
+          state.feedback = { ok: ok, text: text };
+          if (ok && state.solved.indexOf(state.ch) < 0) {
+            state.solved.push(state.ch);
+            report();
+          }
+          render();
+        }
+        function openChallenge(i) {
+          state.ch = i;
+          state.hint = false;
+          state.feedback = null;
+          state.typed = '';
+          CHALLENGES[i].setup();
+          render();
+        }
+        function bump(key, by) {
+          if (key === 'h') state.h = (state.h + by + HEIGHTS.length) % HEIGHTS.length;
+          else if (key === 'm') state.m = clamp(state.m + by, 1, TR.max - state.n);
+          else if (key === 'n') state.n = clamp(state.n + by, 1, TR.max - state.m);
+          else if (key === 'b') {
+            state.b = clamp(state.b + by, 2, 10);
+            state.a = Math.min(state.a, state.b);
+          } else if (key === 'd') {
+            state.d = clamp(state.d + by, 2, 10);
+            state.c = Math.min(state.c, state.d);
+          } else state[key] = clamp(state[key] + by, 1, 16);
+        }
+        function refocus(label) {
+          var again = deck.querySelector('[aria-label="' + label + '"]');
+          if (again && !again.disabled) again.focus();
+        }
+
+        deck.addEventListener('click', function (ev) {
+          var b = ev.target.closest('button');
+          if (!b) return;
+          var label = b.getAttribute('aria-label');
+          if (b.hasAttribute('data-inc') || b.hasAttribute('data-dec')) {
+            bump(
+              b.getAttribute('data-inc') || b.getAttribute('data-dec'),
+              b.hasAttribute('data-inc') ? 1 : -1,
+            );
+            state.feedback = null;
+            render();
+            return refocus(label);
+          }
+          if (b.hasAttribute('data-move')) {
+            var i = Number(b.getAttribute('data-move'));
+            var j = clamp(i + Number(b.getAttribute('data-by')), 0, state.order.length - 1);
+            var item = state.order.splice(i, 1)[0];
+            state.order.splice(j, 0, item);
+            state.feedback = null;
+            render();
+            return refocus(label);
+          }
+          if (b.id === 'newSet') {
+            state.set = (state.set + 1) % SETS.length;
+            state.order = SETS[state.set].slice();
+            return render();
+          }
+          if (b.hasAttribute('data-ch')) return openChallenge(Number(b.getAttribute('data-ch')));
+          if (b.id === 'check') return check();
+          if (b.id === 'hintBtn') {
+            state.hint = !state.hint;
+            return render();
+          }
+          if (b.id === 'next') return openChallenge((state.ch + 1) % CHALLENGES.length);
+        });
+        deck.addEventListener('input', function (ev) {
+          if (ev.target.id === 'ans') state.typed = ev.target.value;
+        });
+        deck.addEventListener('keydown', function (ev) {
+          if (ev.target.id === 'ans' && ev.key === 'Enter') check();
+        });
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            goTo(t.getAttribute('data-step'));
+          });
+        });
+        function goTo(step) {
+          state.step = step;
+          if (step === 'practice') return openChallenge(state.ch);
+          state.feedback = null;
+          render();
+        }
+        document.getElementById('reset').addEventListener('click', function () {
+          var keep = { step: state.step, ch: state.ch, solved: state.solved };
+          state = fresh();
+          state.step = keep.step;
+          state.ch = keep.ch;
+          state.solved = keep.solved;
+          if (state.step === 'practice') return openChallenge(state.ch);
+          render();
+        });
+        document.getElementById('ref').innerHTML = REF.map(function (r) {
+          return (
+            '<button class="ref-item" type="button" data-go="' +
+            r[3] +
+            '" aria-label="' +
+            r[0] +
+            ': open its step"><b>' +
+            r[0] +
+            '</b><span class="f">' +
+            esc(r[1]) +
+            '</span>' +
+            r[2] +
+            '<span class="go">Step ' +
+            { wholes: 1, share: 2, cancel: 3, estimate: 4 }[r[3]] +
+            '</span></button>'
+          );
+        }).join('');
+        document.getElementById('ref').addEventListener('click', function (ev) {
+          var b = ev.target.closest('button');
+          if (!b) return;
+          goTo(b.getAttribute('data-go'));
+          window.scrollTo(0, 0);
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>
