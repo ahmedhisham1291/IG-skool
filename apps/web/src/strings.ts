@@ -1360,7 +1360,7 @@ export const strings = {
         },
         notifications: {
           label: 'Notifications',
-          hint: 'When off, no pushes or inbox messages are sent, and messages waiting now are dropped.',
+          hint: 'When off, no pushes or inbox messages are sent, and messages waiting now are dropped. This includes the notice to parents that a child signed in on a new device. The phone app hides the inbox.',
         },
         weekly_email: {
           label: 'Weekly email',
