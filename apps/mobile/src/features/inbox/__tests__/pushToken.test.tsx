@@ -70,7 +70,13 @@ describe('the push token', () => {
     switches.on = true;
     await view.rerender(<PushHost role="kid" />);
     await waitFor(() =>
-      expect(mockCalls).toEqual([`register ${TOKEN}`, `unregister ${TOKEN}`, `register ${TOKEN}`]),
+      // Off: removed with the host. Sign-out: removed again, as at every sign-out.
+      expect(mockCalls).toEqual([
+        `register ${TOKEN}`,
+        `unregister ${TOKEN}`,
+        `unregister ${TOKEN}`,
+        `register ${TOKEN}`,
+      ]),
     );
   });
 
