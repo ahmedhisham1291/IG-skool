@@ -357,7 +357,7 @@ function main() {
       for (const p of result.problems) failures.push(`${where} ${field}: ${p}`);
     }
   }
-  for (const w of warnings) console.warn(`warning: ${w}`);
+  for (const w of warnings) console.log(`warning: ${w}`);
   for (const f of failures) console.error(f);
   console.log(
     `content-check: ${texts} texts and ${fragments} maths fragments, ${failures.length} problem(s), ${warnings.length} warning(s)`,
