@@ -160,7 +160,7 @@ try it."
 
 **On screen:**
 1. 0.0 s: the title "Recap" at (960, 110).
-2. 2.0 s onwards: five rows appear one by one at x = 560, y = 240 to 680, each as it is said.
+2. 2.0 s onwards: six rows appear one by one at x = 560, y = 230 to 690, each as it is said.
 3. 27.0 s: the rows fade; a `brass` outlined card "Your turn: 1.5 × 0.06" at (960, 540).
 4. 30.0 s: a pause sign at the top centre and the brass arc closes round it.
 
