@@ -702,26 +702,40 @@
             hint: 'Use brackets: 4 − (−1) = 4 + 1.',
           },
           {
-            title: 'From output to input',
+            title: 'Work backwards',
             prompt:
-              'On ' +
+              'A games room charges a fixed 3 pounds plus 2 pounds an hour: ' +
               Yi +
               ' = 2' +
               X +
-              ' + 3, which input gives the output 9? Put P on the line at that point.',
+              ' + 3 for ' +
+              X +
+              ' hours. Shady has 9 pounds. Put P on the line at the hours he can play.',
             fn: lin(2, 3, Yi + ' = 2' + X + ' + 3'),
             show: true,
             target: [3, 9],
-            hint: 'Go across from y = 9 to the line, then read x. Or solve 2x + 3 = 9.',
+            hint: 'Take away the fixed 3 pounds, then divide by 2. Or go across from y = 9 to the line.',
           },
           {
-            title: 'Rearrange first',
+            title: 'Two unknowns',
             prompt:
-              'Rearrange ' + X + ' + ' + Yi + ' = 5, then plot its point that has ' + X + ' = 4.',
+              'Shady has ' +
+              X +
+              ' pounds and Sherine has ' +
+              Yi +
+              ' pounds, 5 pounds in all: ' +
+              X +
+              ' + ' +
+              Yi +
+              ' = 5. Shady has 4 pounds. Plot the point (' +
+              X +
+              ', ' +
+              Yi +
+              ').',
             fn: lin(-1, 5, Yi + ' = 5 ' + MINUS + ' ' + X),
             show: false,
             target: [4, 1],
-            hint: 'x + y = 5 gives y = 5 − x.',
+            hint: '4 + y = 5, so y = 5 − 4. Or rearrange: y = 5 − x.',
           },
           {
             title: 'Halve every term',
