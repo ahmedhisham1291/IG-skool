@@ -49,297 +49,267 @@ const layOut = (set, cx, cy, t) =>
     const turn = ((o.to - o.deg + 540) % 360) - 180;
     o.item.move(t + i * 0.03, { x: o.x, y: o.y }, 0.9).rotate(t + i * 0.03, turn, 0.9);
   });
+const row = (s, t, x, y, o = {}) => s.text(t, { x, y, anchor: 'left', size: 38, ...o });
+const rad = (d) => (d * Math.PI) / 180;
+const pt = (cx, cy, r, d) => [cx + r * Math.cos(rad(d)), cy + r * Math.sin(rad(d))];
 
 lessonVideo([
   // Scene 1: Hook
   (s) => {
-    const tray = s.circle(960, 540, 250, { width: 4 }).show(0, 0.4);
-    s.text('basbousa', { x: 960, y: 540, size: 40, color: 'muted' }).show(0, 0.4);
-    const across = s.said('thirty-six centimetres across');
-    s.line(710, 830, 1210, 830, { color: 'skyDeep', width: 3 }).draw(across, 0.6);
-    s.text('36 cm', { x: 960, y: 870, size: 36, color: 'skyDeep' }).show(across + 0.3);
-    const ribbon = s.said('a ribbon to go once round');
-    s.circle(960, 540, 272, { color: 'brass', width: 6 }).draw(ribbon, 1.4);
-    const paper = s.said('paper to cover the bottom');
-    s.circle(960, 540, 246, { fill: 'tile', stroke: null, layer: 'under' }).show(paper, 0.6);
-    tray.color(paper, 'ink');
-    s.text('length', { x: 1330, y: 300, size: 40, color: 'brassDeep', font: 'jost' }).show(
-      s.said('The ribbon is a length'),
-    );
-    s.text('area', { x: 960, y: 620, size: 44, color: 'skyDeep', font: 'jost' }).show(
-      s.said('The paper is an area'),
-    );
-    s.text('The area of a circle', { x: 960, y: 140, size: 64, font: 'jost' }).show(
-      s.said('the area of a circle'),
-    );
+    s.text('The area of a circle', { x: 960, y: 130, font: 'jost', size: 60 }).show(0);
+    const [cx, cy, r] = [600, 440, 190];
+    const across = s.said('thirty centimetres across');
+    s.circle(cx, cy, r, { width: 4, fill: 'tile', layer: 'under' }).show(across - 0.6);
+    s.line(cx - r, cy, cx + r, cy, { color: 'skyDeep', width: 4 }).draw(across, 0.5);
+    s.text('30 cm', { x: cx, y: cy + r + 40, size: 34, color: 'skyDeep' }).show(across);
+    const sq = s.said('the square tray has sides');
+    const h = (27 / 30) * r; // the square's half side, to the same scale as the circle
+    s.rect(1300 - h, cy - h, 2 * h, 2 * h, { width: 4, fill: 'tile' }).show(sq);
+    s.text('27 cm', { x: 1300, y: cy + r + 40, size: 34, color: 'skyDeep' }).show(sq + 0.4);
+    s.text('Hazem: round! 30 is bigger than 27', {
+      x: 960,
+      y: 740,
+      font: 'jost',
+      size: 40,
+      color: 'brassDeep',
+    }).show(s.said('Hazem picks the round one'));
+    s.text('Nada: compare the areas', {
+      x: 960,
+      y: 800,
+      font: 'jost',
+      size: 40,
+      color: 'skyDeep',
+    }).show(s.said('what matters is the area'));
+    const q = s
+      .text('Which tray holds more?', { x: 960, y: 880, font: 'jost', size: 48 })
+      .show(s.said('really holds more konafa'));
+    s.underline(q).draw(s.said('you will know for sure'), 0.6);
   },
 
-  // Scene 2: Circumference, a recap
+  // Scene 2: About three squares of side r
   (s) => {
-    s.circle(620, 540, 240, { width: 4 }).show(0, 0.4);
-    s.dot(620, 540, { r: 9 }).show(0, 0.4);
-    const rad = s.said('The radius goes');
-    s.line(620, 540, 790, 370, { color: 'brassDeep', width: 5 }).draw(rad, 0.5);
-    s.text('r', { x: 680, y: 420, size: 44, color: 'brassDeep', font: 'jost' }).show(rad + 0.4);
-    const dia = s.said('The diameter goes');
-    s.line(380, 540, 860, 540, { color: 'skyDeep', width: 5 }).show(dia, 0.2);
-    s.text('d', { x: 470, y: 595, size: 44, color: 'skyDeep', font: 'jost' }).show(dia + 0.3);
-    s.math('d = 2r', { x: 1320, y: 300, size: 60 }).show(s.said('two radii'));
-    s.circle(620, 540, 240, { color: 'brass', width: 5 }).draw(s.said('The circumference is'), 1.2);
-    s.math('C = \\pi d', { x: 1320, y: 420, size: 64 }).show(s.said('It is pi times'));
-    s.math('C = 2\\pi r', { x: 1320, y: 520, size: 64 }).show(s.said('or two pi r'));
-    s.math('\\pi \\approx 3.14', { x: 1320, y: 620, size: 52, color: 'muted' }).show(
-      s.said('Pi is about'),
+    const [cx, cy, r] = [720, 540, 200];
+    s.circle(cx, cy, r, { width: 4, fill: 'tile', layer: 'under' }).show(0);
+    s.text('area: the space inside, in square units', { x: 960, y: 170, size: 36 }).show(
+      s.said('measured in square units'),
     );
-    const tray = s.math(['C = \\pi \\times 36', '\\approx 113 \\text{ cm}'], {
-      x: 1320,
-      y: 750,
-      size: 56,
-      colors: [null, 'brassDeep'],
-    });
-    tray.part(0).show(s.said("For Salma's tray"));
-    tray.part(1).show(s.said('one hundred and thirteen'));
+    const on = s.said('Draw a square on the radius');
+    s.line(cx, cy, cx + r, cy, { color: 'brassDeep', width: 4 }).draw(on, 0.5);
+    s.rect(cx, cy - r, r, r, { color: 'skyDeep', width: 4 }).draw(on + 0.5, 0.8);
+    s.math('r^2', { x: cx + r / 2, y: cy - r / 2, size: 56, color: 'skyDeep' }).show(
+      s.said('its area is r squared'),
+    );
+    const four = s.said('Four of these squares');
+    s.rect(cx - r, cy - r, 2 * r, 2 * r, { color: 'muted', width: 3, dash: '14 10' }).draw(four, 1);
+    row(s, '4 squares: too much', 1080, 400).show(four + 0.6);
+    row(s, '3 squares: not quite enough', 1080, 470).show(s.said('not quite enough'));
+    row(s, 'Area: a little more than 3r²', 1080, 580, {
+      font: 'jost',
+      size: 42,
+      color: 'brassDeep',
+    }).show(s.said('a little more than three times'));
   },
 
   // Scene 3: Slices make a rectangle
   (s) => {
     const R = 170;
-    const eight = slices(s, 8, 960, 330, R, 560);
-    eight.items.forEach((o) => o.item.show(0, 0.4));
-    const lay = s.said('Lay them in a row');
-    layOut(eight, 960, 330, lay);
-    const more = s.said('Cut more slices');
-    eight.items.forEach((o) => o.item.hide(more, 0.4));
-    const many = slices(s, 24, 960, 330, R, 560);
-    many.items.forEach((o) => o.item.show(more + 0.3, 0.4));
-    layOut(many, 960, 330, s.said('Now it really is close'));
-    const tall = s.said('so the height is r');
-    const rx = many.right + 30;
-    s.path(`M ${rx} 560 h 16 v ${many.height.toFixed(1)} h -16`, {
+    const set = slices(s, 16, 960, 330, R, 560);
+    set.items.forEach((o) => o.item.show(0, 0.4));
+    const lay = s.said('Lay the slices in a row');
+    layOut(set, 960, 330, lay);
+    const tall = s.said('Its height is the radius');
+    const rx = set.right + 30;
+    s.path(`M ${rx} 560 h 16 v ${set.height.toFixed(1)} h -16`, {
       color: 'skyDeep',
       width: 4,
-    }).draw(tall - 0.6, 0.5);
+    }).draw(tall, 0.5);
     s.text('r', { x: rx + 60, y: 640, size: 52, color: 'skyDeep', font: 'jost' }).show(tall);
-    const half = s.said('Half the curved edge');
+    const half = s.said('half of the circumference');
     s.path(
-      `M ${many.left.toFixed(1)} 770 v 14 H ${(many.right - (many.right - many.left) / 24).toFixed(1)} v -14`,
+      `M ${set.left.toFixed(1)} 772 v 14 H ${(set.right - (set.right - set.left) / 16).toFixed(1)} v -14`,
       { color: 'brass', width: 4 },
     ).draw(half, 0.6);
-    const wid = s.math(['\\tfrac{1}{2} \\times 2\\pi r', '= \\pi r'], {
-      x: 960,
-      y: 840,
-      size: 52,
-      color: 'brassDeep',
-    });
-    wid.part(0).show(s.said('So the width is half'));
-    wid.part(1).show(s.said('That is pi r'));
-    const area = s.math(['A = \\pi r \\times r', '= \\pi r^2'], { x: 960, y: 960, size: 64 });
-    area.part(0).show(s.said('width times height'));
-    area.part(1).show(s.said('is pi r squared'));
+    s.math(['\\pi r'], { x: 960, y: 830, size: 52, color: 'brassDeep' }).show(
+      s.said('which is pi times r'),
+    );
+    const area = s.math(['A = \\pi r \\times r', '= \\pi r^2'], { x: 960, y: 930, size: 60 });
+    area.part(0).show(s.said('pi times r times r'));
+    area.part(1).show(s.said('which is pi r squared'));
   },
 
-  // Scene 4: Using the formula
+  // Scene 4: The round tray
   (s) => {
-    const law = s.math('A = \\pi r^2', { x: 960, y: 230, size: 88 }).show(0, 0.4);
-    s.boxAround(law, { color: 'line', pad: 22, radius: 20 }).show(0, 0.4);
-    const card = s.group();
-    s.circle(620, 600, 170, { parent: card, width: 4, fill: 'tile' });
-    s.line(620, 600, 790, 600, { parent: card, color: 'brassDeep', width: 4 });
-    s.text('7 cm', { parent: card, x: 705, y: 650, size: 36, color: 'brassDeep' });
-    card.show(s.said('A coaster has radius'), 0.4);
-    const w = s.math(['7^2 = 49'], { x: 1250, y: 420, size: 60 });
-    w.show(s.said('Seven squared'));
-    const a = s.math(['A = 49\\pi \\text{ cm}^2'], { x: 1250, y: 540, size: 60 });
-    a.show(s.said('So the area is forty-nine'));
-    const ex = s
-      .text('exact: in terms of π', { x: 1250, y: 620, size: 32, color: 'muted' })
-      .show(s.said('That is the exact answer'));
-    const dec = s
-      .math('\\approx 153.9 \\text{ cm}^2', { x: 1250, y: 720, size: 60, color: 'brassDeep' })
-      .show(s.said('fifty-three point nine'));
-    const back = s.said('Back to the tray');
-    for (const it of [card, w, a, ex, dec]) it.hide(back - 0.3, 0.3);
-    s.math('d = 36, \\; r = 18', { x: 960, y: 450, size: 64 }).show(s.said('so the radius is'));
-    s.math('18^2 = 324', { x: 960, y: 580, size: 64 }).show(s.said('Eighteen squared'));
-    const fin = s.math(['A = 324\\pi', '\\approx 1018 \\text{ cm}^2'], {
-      x: 960,
-      y: 720,
-      size: 64,
-      colors: [null, 'brassDeep'],
-    });
-    fin.part(0).show(s.said('three hundred and twenty-four') + 0.8);
-    fin.part(1).show(s.said('one thousand and eighteen'));
-  },
-
-  // Scene 5: Working backwards
-  (s) => {
-    s.math('A = \\pi r^2', { x: 960, y: 230, size: 72, color: 'muted' }).show(0, 0.4);
-    s.math('200 = \\pi r^2', { x: 960, y: 360, size: 64 }).show(s.said('A circle has an area'));
-    const d = s.math(['r^2 = 200 \\div \\pi', '\\approx 63.7'], { x: 960, y: 480, size: 64 });
-    d.part(0).show(s.said('Divide by pi'));
-    d.part(1).show(s.said('about sixty-three point seven'));
-    const r = s.math(['r = \\sqrt{63.66\\ldots}', '\\approx 7.98 \\text{ cm}'], {
-      x: 960,
-      y: 610,
-      size: 64,
-      colors: [null, 'brassDeep'],
-    });
-    r.part(0).show(s.said('Then take the square root'));
-    r.part(1).show(s.said('The radius is about'));
-    s.math('\\pi \\times 7.98^2 \\approx 200 \\;\\checkmark', {
-      x: 960,
-      y: 730,
-      size: 52,
+    const law = s.math('A = \\pi r^2', { x: 960, y: 170, size: 80 }).show(0, 0.4);
+    s.boxAround(law, { color: 'line', pad: 20, radius: 20 }).show(0, 0.4);
+    const [cx, cy, r] = [540, 520, 180];
+    s.circle(cx, cy, r, { width: 4, fill: 'tile', layer: 'under' }).show(0);
+    const rr = s.said('so its radius is fifteen');
+    s.line(cx, cy, cx + r, cy, { color: 'brassDeep', width: 4 }).draw(rr, 0.5);
+    s.text('15 cm', { x: cx + r / 2, y: cy - 30, size: 34, color: 'brassDeep' }).show(rr);
+    row(s, 'r = 30 ÷ 2 = 15 cm', 860, 330).show(rr);
+    row(s, 'A = π × 15² = 225π', 860, 400).show(s.said('two hundred and twenty-five pi'));
+    row(s, '= 706.9 cm²', 860, 470).show(s.said('seven hundred and six point nine'));
+    row(s, 'Square: 27 × 27 = 729 cm²', 860, 560).show(
+      s.said('which is seven hundred and twenty-nine'),
+    );
+    row(s, 'The square tray holds more, by about 22 cm²', 860, 650, {
+      size: 36,
       color: 'success',
-    }).show(s.said('Check it'));
-    const c = s.said('From a circumference');
-    const box = s.math('r = C \\div 2\\pi', { x: 960, y: 880, size: 60 }).show(c);
-    s.boxAround(box, { color: 'line', pad: 18, radius: 20 }).show(c);
+      font: 'jost',
+    }).show(s.said('the square tray holds more'));
   },
 
-  // Scene 6: Semicircles and quarter circles
+  // Scene 5: Hazem's two mistakes and an estimate
   (s) => {
-    const semi = s.group();
-    s.path('M 360 640 A 240 240 0 0 1 840 640 Z', { parent: semi, fill: 'tile', width: 3 });
-    s.text('diameter 12 cm', { parent: semi, x: 600, y: 700, size: 36, color: 'muted' });
-    semi.show(0, 0.4);
-    s.math('A = \\tfrac{1}{2}\\pi r^2', { x: 1340, y: 260, size: 60 }).show(
-      s.said('Its area is half'),
+    const m1 = s
+      .text('Hazem: 2 × 15 × π = 94 cm²', {
+        x: 960,
+        y: 220,
+        font: 'jost',
+        size: 44,
+        color: 'danger',
+      })
+      .show(s.said('two times fifteen in place'));
+    s.text('one piece of konafa!', { x: 960, y: 280, size: 32, color: 'muted' }).show(
+      s.said('about one piece'),
     );
-    const a = s.math(['r = 6,\\; \\tfrac{1}{2} \\times 36\\pi', '= 18\\pi'], {
-      x: 1340,
-      y: 380,
-      size: 56,
-      colors: [null, 'brassDeep'],
+    const m2 = s
+      .text('Hazem: (π × 15)² = 2221 cm²', {
+        x: 960,
+        y: 380,
+        font: 'jost',
+        size: 44,
+        color: 'danger',
+      })
+      .show(s.said('Then he squares pi times fifteen'));
+    const fix = s.said('Always square only the radius');
+    s.text('Square only the radius: π × 15² = 706.9 cm²', {
+      x: 960,
+      y: 500,
+      font: 'jost',
+      size: 44,
+      color: 'success',
+    }).show(fix);
+    const est = s.text(['Estimate: π ≈ 3, so 3 × 225', ' = 675 cm²'], {
+      x: 960,
+      y: 640,
+      font: 'jost',
+      size: 44,
     });
-    a.part(0).show(s.said('The radius is six'));
-    a.part(1).show(s.said('That is eighteen pi'));
-    const arc = s.said('The curved arc is half');
-    s.path('M 360 640 A 240 240 0 0 1 840 640', {
-      parent: semi,
-      color: 'brassDeep',
-      width: 8,
-    }).draw(arc, 1);
-    s.math('\\text{arc} = 6\\pi', { x: 1340, y: 500, size: 56, color: 'brassDeep' }).show(
-      arc + 0.6,
-    );
-    const edge = s.said('The straight edge is part');
-    s.line(360, 640, 840, 640, { parent: semi, color: 'skyDeep', width: 8 }).draw(edge, 0.6);
-    const p = s.math(['P = 6\\pi + 12', '\\approx 30.8 \\text{ cm}'], {
-      x: 1340,
-      y: 620,
-      size: 56,
-      colors: [null, 'skyDeep'],
+    est.part(0).show(s.said('An estimate catches both'));
+    const e = s.said('is six hundred and seventy-five');
+    est.part(1).show(e);
+    s.text('706.9 is close; 94 and 2221 are far off', { x: 960, y: 730, size: 36 }).show(e + 0.8);
+    const strike = { color: 'danger', width: 4, allow: 'a strike-through over a wrong line' };
+    [m1, m2].forEach((m, i) => {
+      const b = s.bounds(m);
+      s.line(b.x - 8, b.cy, b.x2 + 8, b.cy, strike).draw(e + 1.4 + i * 0.3, 0.4);
     });
-    p.part(0).show(s.said('The perimeter is six pi'));
-    p.part(1).show(s.said('about thirty point eight'));
-    const q = s.said('A quarter circle');
-    s.path('M 980 960 L 980 820 A 140 140 0 0 1 1120 960 Z', { fill: 'tile', width: 3 }).show(q);
-    s.text('area ¼πr², perimeter: arc + 2r', {
-      x: 1170,
-      y: 900,
-      size: 34,
-      anchor: 'left',
-    }).show(q + 0.4);
   },
 
-  // Scene 7: Shapes made of parts, and a common mistake
+  // Scene 6: Exact answers, values of pi, working backwards
   (s) => {
-    const win = s.group();
-    s.path('M 572 480 A 128 128 0 0 1 828 480 L 828 800 L 572 800 Z', {
-      parent: win,
-      fill: 'tile',
+    row(s, 'Exact: 225π cm²', 360, 250, { font: 'jost', size: 44 }).show(
+      s.said('two hundred and twenty-five pi square'),
+    );
+    row(s, 'Or use the value given, or the π key:', 360, 340).show(s.said('use the value of pi'));
+    const vals = s.said('each give a slightly different');
+    [
+      ['π = 3.14: 706.5 cm²', 0],
+      ['π = 3.142: 706.95 cm²', 0.4],
+      ['π = 22/7: 707.14 cm²', 0.8],
+    ].forEach(([t, d], i) => row(s, t, 420, 410 + i * 55, { size: 34 }).show(vals + d));
+    const back = s.said('To work backwards');
+    row(s, 'Backwards: r = √(A ÷ π)', 360, 640, { font: 'jost', size: 44 }).show(
+      s.said('take the square root'),
+    );
+    void back;
+    row(s, 'Rug: r = √(2 ÷ π) = 0.80 m', 360, 720, { color: 'success' }).show(
+      s.said('nought point eight metres'),
+    );
+  },
+
+  // Scene 7: Semicircles, quarter circles and shapes made of parts
+  (s) => {
+    const [sx, sy, sr] = [560, 560, 200];
+    const [a1, a2] = [pt(sx, sy, sr, 180), pt(sx, sy, sr, 0)];
+    s.path(`M ${a1[0]} ${a1[1]} A ${sr} ${sr} 0 0 1 ${a2[0]} ${a2[1]} Z`, {
       width: 4,
-    });
-    s.line(572, 480, 828, 480, { parent: win, color: 'muted', width: 2, dash: '10 8' });
-    s.text('80 cm', { parent: win, x: 700, y: 840, size: 34 });
-    s.text('100 cm', { parent: win, x: 900, y: 640, size: 34 });
-    win.show(0, 0.4);
-    const rect = s
-      .math('80 \\times 100 = 8000', { x: 1350, y: 360, size: 52 })
-      .show(s.said('The rectangle is eighty'));
-    const r40 = s.said('The semicircle has radius');
-    const rl = s.line(700, 480, 828, 480, { color: 'brassDeep', width: 5 }).draw(r40, 0.4);
-    const rt = s.text('40', { x: 764, y: 440, size: 32, color: 'brassDeep' }).show(r40 + 0.3);
-    const semi = s
-      .math('\\tfrac{1}{2} \\times \\pi \\times 40^2 = 800\\pi', { x: 1350, y: 480, size: 52 })
-      .show(s.said('Half of pi times forty'));
-    const tot = s.math(['8000 + 800\\pi', '\\approx 10\\,513 \\text{ cm}^2'], {
-      x: 1350,
-      y: 610,
-      size: 52,
-      colors: [null, 'brassDeep'],
-    });
-    tot.part(0).show(s.said('Add the parts'));
-    tot.part(1).show(s.said('ten thousand'));
-    const watch = s.said('Watch out for one mistake');
-    for (const it of [win, rect, rl, rt, semi, tot]) it.hide(watch - 0.3, 0.3);
-    const k = s.group();
-    s.box({ parent: k, x: 960, y: 400, w: 1000, h: 260, radius: 20, color: 'line', stroke: 2 });
-    s.text("Karim's working, diameter 10 cm", {
-      parent: k,
-      x: 500,
-      y: 310,
-      anchor: 'left',
-      size: 30,
-      color: 'muted',
-    });
-    const kw = s.math('A = \\pi \\times 10^2 = 100\\pi', { parent: k, x: 960, y: 420, size: 72 });
-    k.show(watch, 0.3);
-    const gets = s.said('He gets one hundred pi');
-    const kb = s.bounds(kw);
-    s.cross({ cx: kb.x2 + 60, cy: kb.cy, w: 36, h: 36 }, gets, { parent: k, r: 18, width: 4 });
-    s.math('r = 5, \\; A = \\pi \\times 5^2 = 25\\pi', {
+      fill: 'tile',
+    }).show(0);
+    s.text('semicircle: ½ × πr²', { x: sx, y: 300, font: 'jost', size: 40 }).show(
+      s.said('half the area of its circle'),
+    );
+    const q = s.said('a quarter circle has a quarter');
+    const [qx, qy, qr] = [1140, 560, 200];
+    s.path(`M ${qx} ${qy} L ${qx} ${qy - qr} A ${qr} ${qr} 0 0 1 ${qx + qr} ${qy} Z`, {
+      width: 4,
+      fill: 'tile',
+    }).show(q);
+    s.text('quarter circle: ¼ × πr²', { x: 1240, y: 300, font: 'jost', size: 40 }).show(q);
+    const e = s.said('radius eight centimetres');
+    s.text('8 cm', { x: qx + qr / 2, y: qy + 36, size: 32, color: 'brassDeep' }).show(e);
+    const w = s.text(['¼ × π × 64', ' = 16π', ' ≈ 50.3 cm²'], {
       x: 960,
       y: 680,
-      size: 64,
-      color: 'success',
-    }).wipe(s.said('But the radius is five'), 0.8);
-    s.text('100π is 4 times 25π', { x: 960, y: 820, size: 40, color: 'danger' }).show(
-      s.said('four times too big'),
-    );
+      font: 'jost',
+      size: 44,
+    });
+    w.part(0).show(s.said('a quarter of pi times sixty-four'));
+    w.part(1).show(s.said('which is sixteen pi'));
+    w.part(2).show(s.said('fifty point three'));
+    s.text('Shapes made of parts: add or take away the areas', {
+      x: 960,
+      y: 790,
+      size: 36,
+      color: 'muted',
+    }).show(s.said('add or take away'));
   },
 
-  // Scene 8: Summary and your turn
+  // Scene 8: Recap and your turn
   (s) => {
-    const list = s.group();
-    const rows = [
-      ['Circumference: $C = \\pi d = 2\\pi r$', 'The circumference is'],
-      ['Area: $A = \\pi r^2$', 'The area is pi'],
-      ['Halve the diameter first', 'Halve the diameter'],
-      ['Backwards: $r = \\sqrt{A \\div \\pi}$', 'To work backwards'],
-      ['Perimeter: arc + straight edges', 'A perimeter includes'],
-    ];
-    s.text('Summary', { parent: list, x: 960, y: 230, size: 56, font: 'jost' }).show(0, 0.4);
-    rows.forEach(([t, words], i) => {
-      const y = 340 + i * 105;
+    const recap = s.group();
+    [
+      ['To recap', 'A = πr²: square the radius first'],
+      ['Halve the diameter', 'Halve the diameter to get r'],
+      ['check your answer with an estimate', 'Check: π ≈ 3'],
+    ].forEach(([words, t], i) => {
       const at = s.said(words);
-      s.text(t, { parent: list, x: 560, y, anchor: 'left', size: 44 }).show(at);
-      s.line(560, y + 50, 1360, y + 50, {
-        parent: list,
+      row(s, t, 300, 260 + i * 120, { parent: recap }).show(at);
+      s.line(300, 312 + i * 120, 1500, 312 + i * 120, {
+        parent: recap,
         color: 'line',
         width: 2,
-        layer: 'under',
       }).draw(at, 0.5);
     });
     const turn = s.said('Now your turn');
-    list.hide(turn - 0.3, 0.4);
+    recap.hide(turn - 0.3, 0.4);
     const card = s.group();
-    s.box({ parent: card, x: 960, y: 460, w: 1240, h: 260, radius: 20, color: 'brass', stroke: 3 });
-    s.text('Your turn: the area of a circle', {
+    s.box({ parent: card, x: 860, y: 300, w: 1040, h: 190, radius: 20, color: 'brass', stroke: 3 });
+    s.text('Your turn: a round mirror, 40 cm across', {
       parent: card,
-      x: 960,
-      y: 410,
+      x: 860,
+      y: 265,
       font: 'jost',
-      size: 56,
+      size: 40,
     });
-    s.text('with diameter 20 cm, in terms of π', { parent: card, x: 960, y: 500, size: 48 });
+    s.text('Its area, in terms of π?', { parent: card, x: 860, y: 335, size: 36 });
     card.show(turn, 0.3);
-    const pauseAt = s.said('Pause the video');
     const pause = s.group();
-    s.line(948, 714, 948, 746, { parent: pause, color: 'muted', width: 5 });
-    s.line(972, 714, 972, 746, { parent: pause, color: 'muted', width: 5 });
-    pause.show(pauseAt, 0.3);
-    s.compassArc(960, 730, 40, pauseAt, 0.6);
+    s.line(1500, 280, 1500, 320, { parent: pause, color: 'muted', width: 6 });
+    s.line(1520, 280, 1520, 320, { parent: pause, color: 'muted', width: 6 });
+    const at = s.said('Pause the video');
+    pause.show(at, 0.3);
+    s.compassArc(1510, 300, 46, at, 0.6);
+    row(s, 'r = 40 ÷ 2 = 20 cm', 560, 500).show(s.said('The radius is twenty'));
+    row(s, 'A = π × 20² = 400π cm²', 560, 580, {
+      font: 'jost',
+      size: 44,
+      color: 'success',
+    }).show(s.said('four hundred pi square centimetres'));
+    row(s, 'Hazem: π × 40² = 1600π, four times too much', 560, 660, {
+      size: 34,
+      color: 'danger',
+    }).show(s.said('Hazem squared the diameter'));
   },
 ]);
