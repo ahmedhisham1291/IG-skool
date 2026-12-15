@@ -455,6 +455,51 @@ caption band.
   3 800 narrated characters, at about 145 words a minute. Aim for 4 to 5 minutes.
 - Enforced: the renderer stops on a scene without a `**Narration:**` or `**Duration:** <n> s`.
 
+### Match the book
+
+The owner's decision (15 Dec 2026), for every lesson. By eye.
+
+Match the book: before writing a lesson, list every idea, term, method and exercise type of the
+book section(s) it covers, both years where they are combined, and show in the README's Coverage
+table where the lesson teaches each. Nothing in the section is left out; a lesson too big for one
+video is split into two lessons. Use the book's terms and conventions. Never copy the book's
+sentences, examples, exercises or figures.
+
+The Coverage table names each idea in your own words with the book's page numbers only, and the
+place that teaches it (video scene, notes step, worked example, quiz or exam). Example:
+`content/year-8/01-integers/1-1-factors-multiples-primes/README.md`.
+
+### Style: lively lessons
+
+Pilot, pending the owner's approval of lesson 1.1 (`content/year-8/01-integers/1-1-factors-multiples-primes`,
+W137). The owner asked for videos that are "more funny, creative, good examples" and said "We have
+to give the kids the correct info. Can't teach them something wrong." Until he approves 1.1, write
+new lessons this way but do not redo other existing lessons. All by eye.
+
+- **Correct first.** Humour never costs accuracy: every fact, definition, method and calculation
+  is exactly right and uses the book's terms (for example "product of prime factors", "index
+  notation", "highest common factor"). Check each one against the learner's book for the year;
+  the books are for checking only, never for copying (section 6).
+- **A hook in the first 10 seconds:** a question, a small mystery or a surprising fact a
+  12-year-old in Cairo or Giza cares about, answered later in the video (1.1: two phones that
+  ping every 18 and every 24 minutes; the answer comes in scene 6).
+- **Real-life examples in place of bare numbers:** football and the league, phone battery and
+  data bundles, koshary and juice prices in pounds, microbus fares, Ramadan and Eid, school trips,
+  video-game scores, the Nile, the pyramids. Invented Egyptian names, varied, boys and girls.
+- **Light humour that comes from the situation:** a character who makes the classic mistake and
+  gets a funny result, or a running gag across scenes (1.1: Karim is always sure of himself, and
+  the phone drawer always wins). Never at anyone's expense, no stereotypes, nothing about religion
+  or politics beyond neutral everyday life (iftar dates, Eid gift bags), no slang that dates, no
+  brand names, no copyrighted characters, songs or quotes.
+- **One visual idea per scene** that makes the maths visible: motion, a reveal or a comparison,
+  not the narration as text (1.1: twelve dates regrouping into equal rows shows the factors of 12;
+  seven dates that only make one row or one column show a prime).
+- **A "Your turn" that feels like a challenge,** with its answer worked through after "Pause the
+  video".
+- **The technical rules do not change:** scene structure, `s.said` timing, results shown when
+  said, corner zones, the layout check, caption and step sync at most 0.3 s, the arc as the only
+  decoration, colours and type from the tokens, 4 to 5 minutes.
+
 ### Rules for lesson videos
 
 | # | Rule | Enforced by |
