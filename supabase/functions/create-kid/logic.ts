@@ -3,7 +3,7 @@
 // stored in `consents`, linked to the new kid; without it no kid is made. Only the current
 // version of `consent.guardian`, read here, is accepted (adr 0033).
 //
-// Payments (adr 0083): the family limit is the `family.max_kids` setting (8 until the switch).
+// Payments (adr 0085): the family limit is the `family.max_kids` setting (8 until the switch).
 // Each of a family's first 3 kids gets a free week, recorded in family_billing, which deleting a
 // kid does not undo. A family on Pro with no free week left must move up first
 // (`upgrade_required`); never while the free period is on.

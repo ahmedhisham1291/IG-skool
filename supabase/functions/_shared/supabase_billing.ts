@@ -1,4 +1,4 @@
-// The real BillingStore (adr 0083): the SQL functions of the free week, with the service role.
+// The real BillingStore (adr 0085): the SQL functions of the free week, with the service role.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { type FamilyBillingFacts, familyBillingFacts } from '@ig-skool/shared';
 import type { BillingStore } from './billing_ports.ts';

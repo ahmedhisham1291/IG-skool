@@ -1,6 +1,6 @@
 // The kid's outline: the progress functions of W13 (docs/adr/0008) and the public free-period
 // switch. RLS and the functions decide what the kid may see; this only reads it. While the free
-// period is on, nothing else is asked; once it is off (payments, docs/adr/0083), billing-state
+// period is on, nothing else is asked; once it is off (payments, docs/adr/0085), billing-state
 // says whether the kid's lessons are open or the kid should ask the parent.
 
 import {

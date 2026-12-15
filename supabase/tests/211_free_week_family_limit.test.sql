@@ -1,4 +1,4 @@
--- W141 (adr 0083): the free week, family.max_kids, the family's billing facts and the free-week
+-- W141 (adr 0085): the free week, family.max_kids, the family's billing facts and the free-week
 -- memory of deleted families. Service role only; nothing locks while free_period is true.
 begin;
 create extension if not exists pgtap with schema extensions;

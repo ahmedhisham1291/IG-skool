@@ -1,6 +1,6 @@
 // What the apps show as open or locked, in one place (W37). The server decides access with
 // can_access_lesson(); this only mirrors it for display. While app_settings.free_period is true
-// every lesson is open. With it false (payments, docs/adr/0083), a kid's lessons are open while
+// every lesson is open. With it false (payments, docs/adr/0085), a kid's lessons are open while
 // billing-state answers `open` for the kid; otherwise the kid sees "ask your parent".
 import type { KidBillingState } from './billing.ts';
 

@@ -10,7 +10,7 @@
 // parent able to try again.
 //
 // Before anything is deleted, the family's free weeks used are kept under keyed hashes of the
-// parent's sign-in identities (trial_memory, 12 months, adr 0083), so a new account of the same
+// parent's sign-in identities (trial_memory, 12 months, adr 0085), so a new account of the same
 // person does not get them again. Off while TRIAL_MEMORY_KEY is not set.
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';

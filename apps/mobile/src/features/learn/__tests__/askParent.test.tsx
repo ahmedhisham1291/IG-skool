@@ -1,4 +1,4 @@
-// Payments (docs/adr/0083): a kid whose lessons are locked is told to ask the parent. The kid's
+// Payments (docs/adr/0085): a kid whose lessons are locked is told to ask the parent. The kid's
 // screens never show a price, a plan or a purchase control, and while the free period is on
 // nothing changes: billing-state is not even asked.
 import { render, screen } from '@testing-library/react-native';

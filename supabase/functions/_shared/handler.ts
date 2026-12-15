@@ -39,7 +39,7 @@ export interface Deps {
   secondStep: SecondStepDeps;
   /** Assessments, attempts and progress (W11). */
   learning: LearningStore;
-  /** Free weeks and family billing facts (adr 0083). */
+  /** Free weeks and family billing facts (adr 0085). */
   billing: BillingStore;
   /** HMAC key of the free-week memory; null while TRIAL_MEMORY_KEY is not set (feature off). */
   trialMemoryKey: Promise<CryptoKey> | null;

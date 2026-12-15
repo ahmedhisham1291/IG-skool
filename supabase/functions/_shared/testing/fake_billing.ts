@@ -1,5 +1,5 @@
 // The BillingStore in memory for the Deno tests, with the rules of the SQL functions
-// family_billing_state(), grant_free_week() and remember_family_trials() (adr 0083).
+// family_billing_state(), grant_free_week() and remember_family_trials() (adr 0085).
 import {
   FREE_WEEK_DAYS,
   FREE_WEEKS_PER_FAMILY,

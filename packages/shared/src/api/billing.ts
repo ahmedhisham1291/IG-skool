@@ -1,4 +1,4 @@
-// Payments (docs/adr/0083): the family rules in one place, for billing-state, create-kid and the
+// Payments (docs/adr/0085): the family rules in one place, for billing-state, create-kid and the
 // apps. Pure: the server decides access with can_access_lesson(); this only reads its facts.
 // While app_settings.free_period is true every answer here is "open" and nothing is required.
 import { z } from 'zod';

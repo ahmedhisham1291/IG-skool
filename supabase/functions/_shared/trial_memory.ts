@@ -1,4 +1,4 @@
-// The free-week memory of deleted families (adr 0083, design 5.5): HMAC-SHA-256 hashes, with
+// The free-week memory of deleted families (adr 0085, design 5.5): HMAC-SHA-256 hashes, with
 // TRIAL_MEMORY_KEY, of a parent's normalised email, Apple or Google account subject and verified
 // WhatsApp number. Only the hashes are stored (trial_memory, 12 months); no raw value is kept.
 // Without the key nothing is hashed, remembered or looked up.

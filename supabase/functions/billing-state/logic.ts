@@ -1,4 +1,4 @@
-// billing-state (adr 0083): read-only. A parent gets the own family's level, route, renewal,
+// billing-state (adr 0085): read-only. A parent gets the own family's level, route, renewal,
 // free weeks left and each kid's access; a kid gets only `open` or `ask_parent` and when its
 // access ends (never a price, a level or a sibling). The family comes from the session, never
 // from the request, which takes no field.

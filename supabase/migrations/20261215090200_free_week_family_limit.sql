@@ -1,4 +1,4 @@
--- W141 (docs/adr/0083): the free week and the family limit. Nothing changes for users while
+-- W141 (docs/adr/0085): the free week and the family limit. Nothing changes for users while
 -- app_settings.free_period is true: the free week is recorded but every lesson is open anyway,
 -- and family.max_kids starts at 8, the limit of today.
 --
@@ -149,7 +149,7 @@ as $$
   where exists (select 1 from public.profiles p where p.id = p_parent and p.role = 'parent')
 $$;
 comment on function public.family_billing_state(uuid) is
-  'A family''s billing facts for billing-state and create-kid (adr 0083). Null for a non-parent. Service role only.';
+  'A family''s billing facts for billing-state and create-kid (adr 0085). Null for a non-parent. Service role only.';
 revoke all on function public.family_billing_state(uuid) from public, anon, authenticated;
 grant execute on function public.family_billing_state(uuid) to service_role;
 
@@ -189,7 +189,7 @@ begin
 end;
 $$;
 comment on function public.grant_free_week(uuid, uuid, text[]) is
-  'create-kid: the kid''s free week while the family has used fewer than 3 (adr 0083). Service role only.';
+  'create-kid: the kid''s free week while the family has used fewer than 3 (adr 0085). Service role only.';
 revoke all on function public.grant_free_week(uuid, uuid, text[]) from public, anon, authenticated;
 grant execute on function public.grant_free_week(uuid, uuid, text[]) to service_role;
 
@@ -221,6 +221,6 @@ begin
 end;
 $$;
 comment on function public.remember_family_trials(uuid, text[]) is
-  'delete-family: keeps the family''s free weeks used under keyed hashes for 12 months (adr 0083). Service role only.';
+  'delete-family: keeps the family''s free weeks used under keyed hashes for 12 months (adr 0085). Service role only.';
 revoke all on function public.remember_family_trials(uuid, text[]) from public, anon, authenticated;
 grant execute on function public.remember_family_trials(uuid, text[]) to service_role;

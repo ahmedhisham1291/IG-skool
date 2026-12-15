@@ -91,7 +91,7 @@ export interface FunctionsEnv {
   secondStep: SecondStepEnv;
   /**
    * TRIAL_MEMORY_KEY, base64 of 32 bytes: the HMAC key of the free-week memory of deleted
-   * families (adr 0083). Null: nothing is remembered or looked up; everything else runs.
+   * families (adr 0085). Null: nothing is remembered or looked up; everything else runs.
    */
   trialMemoryKey: string | null;
   /** Problems to log at start-up by event name (never values). */

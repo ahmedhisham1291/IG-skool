@@ -1,4 +1,4 @@
-// Payments (docs/adr/0083): the data billing-state, create-kid and delete-family need.
+// Payments (docs/adr/0085): the data billing-state, create-kid and delete-family need.
 // `supabase_billing.ts` implements it with the service role; `testing/fake_billing.ts` in memory.
 import type { FamilyBillingFacts } from '@ig-skool/shared';
 
