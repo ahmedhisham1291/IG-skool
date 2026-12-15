@@ -670,6 +670,7 @@
             b: [2, 2],
             m: R(2, 1),
             c: R(-3, 1),
+            aOnC: true,
             hint: 'Put A at (0, −3). Then go 1 across and 2 up for B.',
           },
           {
@@ -1229,6 +1230,15 @@
             if (ch.c) msg += ' and crosses the ' + Yi + '-axis at (0, ' + rHtml(L.c) + ')';
             return feedback(msg + '.', 'bad');
           }
+          if (ch.aOnC && S.pr.a[0] !== 0)
+            return feedback(
+              'Not yet. The line is right, but A is not on the ' +
+                Yi +
+                '-intercept. Move A to where the line crosses the ' +
+                Yi +
+                '-axis.',
+              'bad',
+            );
           feedback('Yes: ' + eqHtml(L.m, L.c) + ' has gradient ' + rHtml(L.m) + '.', 'good');
           if (!S.pr.done[S.pr.i]) {
             S.pr.done[S.pr.i] = true;

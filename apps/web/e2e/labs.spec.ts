@@ -1154,7 +1154,26 @@ test('gradient and intercept lab: rise and run, y = mx + c, parallel, two points
   await click('Check');
   await expect(page.locator('#feedback')).toHaveText('Yes: y = 3x − 2 has gradient 3.');
   await expect(page.locator('#count')).toHaveText('1 of 6 done');
-  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  await click('Challenge 3');
+  await click('Move down');
+  await click('Move A');
+  await click('Move right');
+  await click('Move down');
+  await expect(page.locator('#pos')).toHaveText('A (1, −1)');
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'Not yet. The line is right, but A is not on the y-intercept. Move A to where the line crosses the y-axis.',
+  );
+  await click('Move left');
+  await click('Move down');
+  await click('Move down');
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText('Yes: y = 2x − 3 has gradient 2.');
+  await expect(page.locator('#count')).toHaveText('2 of 6 done');
+  expect(await lab.messages()).toEqual([
+    '{"type":"lab-progress","done":1,"total":6}',
+    '{"type":"lab-progress","done":2,"total":6}',
+  ]);
   expect(lab.problems).toEqual([]);
 });
 
@@ -1386,7 +1405,21 @@ test('surface area lab: prism, pyramid, cylinder and practice', async ({ page })
   await page.click('#check');
   await expect(page.locator('#feedback')).toHaveText('Correct: 48 + 120 = 168 cm².');
   await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
-  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  for (let i = 0; i < 4; i += 1) await page.click('#next');
+  await expect(page.locator('#ch-text')).toContainText('Use the π key on your calculator.');
+  await page.fill('#answer', '376.8 cm2');
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText('Try again.');
+  await page.fill('#answer', '377 cm2');
+  await page.click('#check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'Correct: 50π + 70π = 120π = 376.99…, so 377.0 cm².',
+  );
+  await expect(page.locator('#done-count')).toHaveText('2 of 6 done');
+  expect(await lab.messages()).toEqual([
+    '{"type":"lab-progress","done":1,"total":6}',
+    '{"type":"lab-progress","done":2,"total":6}',
+  ]);
   expect(lab.problems).toEqual([]);
 });
 
