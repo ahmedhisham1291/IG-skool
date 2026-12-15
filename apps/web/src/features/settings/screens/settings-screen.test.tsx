@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { FEATURE_DEFAULTS, type AdminSettings } from '@ig-skool/shared';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { strings } from '@/strings';
@@ -12,8 +13,9 @@ afterEach(() => {
 });
 
 const t = strings.settings;
-const settings = {
+const settings: AdminSettings = {
   free_period: true,
+  features: { ...FEATURE_DEFAULTS },
   exam_time_limit_s: 1200,
   exam_max_attempts: 2,
   guardian_consent: { version: 'v1', text: 'I agree.' },
@@ -75,6 +77,34 @@ describe('SettingsScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: t.save }));
     expect(await screen.findByText(t.consent.versionUsed)).toBeTruthy();
     expect(save).toHaveBeenCalled();
+  });
+
+  it('turns the notifications and the weekly email off with a plain explanation', async () => {
+    const save = setup();
+    const notifications = screen.getByRole('checkbox', {
+      name: new RegExp(t.features.switches.notifications.label),
+    });
+    expect(screen.getByText(t.features.switches.notifications.hint)).toBeTruthy();
+    expect((notifications as HTMLInputElement).checked).toBe(true);
+    fireEvent.click(notifications);
+    fireEvent.click(
+      screen.getByRole('checkbox', { name: new RegExp(t.features.switches.weekly_email.label) }),
+    );
+    fireEvent.click(screen.getByRole('button', { name: t.save }));
+    await waitFor(() =>
+      expect(save).toHaveBeenCalledWith({
+        ...settings,
+        features: { ...settings.features, notifications: false, weekly_email: false },
+      }),
+    );
+  });
+
+  it('shows one switch per feature and warns next to WhatsApp codes', () => {
+    setup();
+    for (const name of Object.keys(FEATURE_DEFAULTS) as (keyof typeof FEATURE_DEFAULTS)[]) {
+      expect(screen.getByText(t.features.switches[name].label)).toBeTruthy();
+    }
+    expect(screen.getByText(t.features.whatsappWarning)).toBeTruthy();
   });
 
   it('refuses an exam limit outside the rules', async () => {

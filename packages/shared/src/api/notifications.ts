@@ -122,7 +122,7 @@ export const weeklyReportRequest = z.strictObject({
   force: z.boolean().optional(),
 });
 export const weeklyReportResponse = z.object({
-  status: z.enum(['done', 'outside_window', 'email_off']),
+  status: z.enum(['done', 'outside_window', 'email_off', 'switched_off']),
   /** The Sunday (Cairo date) the week ends on. */
   week_ending: z.string(),
   sent: z.number().int().min(0),

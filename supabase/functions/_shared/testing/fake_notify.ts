@@ -11,6 +11,7 @@ import type {
   NewNotification,
   NotificationEvent,
   NotifyStore,
+  NotifySwitch,
   PushTicketRow,
   PushTokenRow,
   Recipient,
@@ -277,6 +278,11 @@ export class FakeNotify implements NotifyStore {
   batchSize: number | null = null;
   weeklyBatchSize() {
     return Promise.resolve(this.batchSize);
+  }
+  /** Feature switches stored as off; every other switch reads as on (its default). */
+  switchedOff = new Set<NotifySwitch>();
+  featureOn(name: NotifySwitch) {
+    return Promise.resolve(!this.switchedOff.has(name));
   }
 }
 

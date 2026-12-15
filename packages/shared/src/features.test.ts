@@ -24,6 +24,14 @@ describe('feature switches', () => {
     expect(Object.keys(switches).sort()).toEqual(Object.keys(FEATURE_DEFAULTS).sort());
   });
 
+  it('keeps notifications and the weekly email on by default', () => {
+    expect(FEATURE_DEFAULTS.notifications).toBe(true);
+    expect(FEATURE_DEFAULTS.weekly_email).toBe(true);
+    expect(
+      readFeatureSwitches([{ key: 'feature.notifications', value: false }]).notifications,
+    ).toBe(false);
+  });
+
   it('is off when the switch is off or the service behind it is not configured', () => {
     const switches = readFeatureSwitches([{ key: 'feature.whatsapp_codes', value: true }]);
     expect(isFeatureOn(switches, 'whatsapp_codes')).toBe(true);

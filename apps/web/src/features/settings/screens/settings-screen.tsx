@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { consentNeedsNewVersion, type AdminSettings } from '@ig-skool/shared';
+import { FEATURE_NAMES, consentNeedsNewVersion, type AdminSettings } from '@ig-skool/shared';
 import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
@@ -21,7 +21,7 @@ const networkFailure = () => fail('network');
 const t = strings.settings;
 const FORM_ID = 'settings-form';
 
-/** The free period, the exam defaults and the guardian consent, saved together. */
+/** Access, feature switches, exam defaults and the guardian consent, saved together. */
 function SettingsScreen({ settings, save }: { settings: AdminSettings; save: SaveSettings }) {
   const [saved, setSaved] = React.useState(settings);
   const form = useForm<SettingsForm>({
@@ -75,6 +75,20 @@ function SettingsScreen({ settings, save }: { settings: AdminSettings; save: Sav
             hint={t.access.freePeriodHint}
             {...form.register('freePeriod')}
           />
+        </FormSection>
+        <FormSection title={t.features.title} description={t.features.description}>
+          <div className="flex flex-col gap-2">
+            {FEATURE_NAMES.map((name) => (
+              <React.Fragment key={name}>
+                <CheckRow
+                  label={t.features.switches[name].label}
+                  hint={t.features.switches[name].hint}
+                  {...form.register(`features.${name}`)}
+                />
+                {name === 'whatsapp_codes' ? <Notice>{t.features.whatsappWarning}</Notice> : null}
+              </React.Fragment>
+            ))}
+          </div>
         </FormSection>
         <FormSection title={t.exams.title} description={t.exams.description}>
           <div className="grid gap-6 sm:grid-cols-2">

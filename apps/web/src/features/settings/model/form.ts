@@ -7,6 +7,7 @@ import {
   MAX_ATTEMPTS_MAX,
   TIME_LIMIT_MAX_S,
   TIME_LIMIT_MIN_S,
+  featureSwitchesSchema,
   toAsciiDigits,
   type AdminSettings,
 } from '@ig-skool/shared';
@@ -29,6 +30,7 @@ const whole = (min: number, max: number, message: string) =>
 
 export const settingsFormSchema = z.object({
   freePeriod: z.boolean(),
+  features: featureSwitchesSchema,
   minutes: whole(TIME_LIMIT_MIN_S / 60, TIME_LIMIT_MAX_S / 60, t.exams.minutesError),
   attempts: whole(1, MAX_ATTEMPTS_MAX, t.exams.attemptsError),
   version: z
@@ -43,6 +45,7 @@ export type SettingsForm = z.infer<typeof settingsFormSchema>;
 export function toForm(settings: AdminSettings): SettingsForm {
   return {
     freePeriod: settings.free_period,
+    features: { ...settings.features },
     minutes: String(Math.round(settings.exam_time_limit_s / 60)),
     attempts: String(settings.exam_max_attempts),
     version: settings.guardian_consent.version,
@@ -53,6 +56,7 @@ export function toForm(settings: AdminSettings): SettingsForm {
 export function fromForm(form: SettingsForm): AdminSettings {
   return {
     free_period: form.freePeriod,
+    features: { ...form.features },
     exam_time_limit_s: Number(form.minutes.trim()) * 60,
     exam_max_attempts: Number(form.attempts.trim()),
     guardian_consent: { version: form.version.trim(), text: form.text.trim() },
