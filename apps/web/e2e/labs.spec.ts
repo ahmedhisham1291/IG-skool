@@ -1010,7 +1010,7 @@ test('functions lab: machine, backwards, table, forms and practice', async ({ pa
   await page.getByRole('tab', { name: /Backwards/ }).click();
   await click('Increase output');
   await expect(page.locator('#xval')).toHaveText('y = 21');
-  await expect(page.locator('#metrics')).toContainText('x → x ÷ 3 − 1');
+  await expect(page.locator('#metrics')).toContainText('x = y ÷ 3 − 1');
 
   await page.getByRole('tab', { name: /Table/ }).click();
   await expect(page.locator('#metrics')).toContainText('Outputs go up by3');
@@ -1026,7 +1026,7 @@ test('functions lab: machine, backwards, table, forms and practice', async ({ pa
   await click('Check');
   await expect(page.locator('#feedback')).toHaveText(/^Yes/);
   await click('Challenge 6');
-  await click('x → x ÷ 3 + 6');
+  await click('x = y ÷ 3 + 6');
   await click('Check');
   await expect(page.locator('#feedback')).toHaveText(/^Not yet/);
   await expect(page.locator('#count')).toHaveText('1 of 6 done');
