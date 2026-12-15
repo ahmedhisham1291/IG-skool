@@ -197,6 +197,8 @@ Accepted number forms: `0.4`, `.4`, `-0.4`, `−0.4`, `1,200`, `1 200`, `1.2e3`,
 `1.2×10³`, `1.2 \times 10^{3}`. With `allow_fraction`, a mixed number may be typed `1 3/5` (a whole
 number, a space, a proper fraction), `-1 3/5` (minus all of it) or `1\frac{3}{5}`: each is 8/5,
 never 13/5. `1 7/5` (improper fraction) is not a number; `1 000/3` is still 1000/3.
+`1½`, `1 ½` and `-1¾` are mixed numbers (`1 1/2`, `-1 3/4`) in numeric and exact answers, never
+1 × ½: list `1½` as a wrong answer for a key `1/2` (W111).
 
 **`exact`**: `{ "accepted": ["25pi"], "units"?, "unit_required"?, "case_sensitive"? }`. Each
 accepted form 1 to 200 characters. Nothing is calculated: `25π` and `78.5` differ, and so do

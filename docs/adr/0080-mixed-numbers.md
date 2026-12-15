@@ -32,4 +32,9 @@ they were.
 ## Consequences
 
 No existing content key or answer check changed meaning (checked over every lesson in content/).
-`1½` is still read as before (1 × 1/2 in exact answers); revisit if pupils type it.
+Since W111, a vulgar-fraction character after a whole number is the same mixed number:
+`mixed.ts` spells `1½` and `1 ½` out as `1 1/2` before parsing (in `cleanMathText`), so numeric and
+exact answers, units, lists and expressions read it as they read `1 1/2`. Before, `2⅓` was read as
+2 × 1/3 and matched a key `2/3`, and `1½` matched `1/2`. Alone, `½` stays `(1/2)`; after decimals
+(`2.5½`) it stays a factor. `3½x` is `3 1/2x`, that is (3½)·x, kept apart from `7/2x` as `3 1/2x` is.
+`2½²` is not read as maths (as `2 1/2^2` is not). No answer check under content/ changed outcome.

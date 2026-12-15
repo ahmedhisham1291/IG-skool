@@ -3,6 +3,52 @@
 // Pupils write a mixed number as a whole number, a space and a fraction: `1 3/5` is one and three
 // fifths (8/5), and `-1 3/5` is minus all of it (-8/5). LaTeX writes it `1\frac{3}{5}`. The
 // fraction must be proper (0 < numerator < denominator); `1 3/5` is never read as 13/5.
+// A vulgar-fraction character after a whole number is the same mixed number (W111): `1½` and
+// `1 ½` are `1 1/2`, never 1 × ½; alone, `½` is `(1/2)`.
+
+/** The vulgar-fraction characters the engine reads, as `a/b`. */
+export const VULGAR_FRACTIONS: Readonly<Record<string, string>> = {
+  '½': '1/2',
+  '⅓': '1/3',
+  '⅔': '2/3',
+  '¼': '1/4',
+  '¾': '3/4',
+  '⅕': '1/5',
+  '⅖': '2/5',
+  '⅗': '3/5',
+  '⅘': '4/5',
+  '⅙': '1/6',
+  '⅚': '5/6',
+  '⅛': '1/8',
+  '⅜': '3/8',
+  '⅝': '5/8',
+  '⅞': '7/8',
+};
+
+const VULGAR = '[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]';
+// One digit, any spaces, the character: linear, as only the last digit of a run starts a match
+// that can succeed and the spaces after it are scanned once.
+const AFTER_DIGIT = new RegExp(String.raw`(\d)\s*(${VULGAR})`, 'g');
+const ALONE = new RegExp(VULGAR, 'g');
+
+/** True when the digits that end just before `end` are a whole number, not decimals (`2.5`). */
+function endsWholeNumber(s: string, end: number): boolean {
+  let i = end;
+  while (i > 0 && /\d/.test(s[i - 1] as string)) i--;
+  return s[i - 1] !== '.';
+}
+
+/**
+ * Spells vulgar fractions out for the parsers: after a whole number as the fraction of a mixed
+ * number, `2⅓` → `2 1/3` (read then like `2 1/3` everywhere), and otherwise in brackets,
+ * `½x` → `(1/2)x`. After decimals (`2.5½`) the character stays a factor, as before.
+ */
+export function spellVulgarFractions(s: string): string {
+  const mixed = s.replace(AFTER_DIGIT, (match: string, digit: string, ch: string, at: number) =>
+    endsWholeNumber(s, at + 1) ? `${digit} ${VULGAR_FRACTIONS[ch] ?? ch}` : match,
+  );
+  return mixed.replace(ALONE, (ch) => `(${VULGAR_FRACTIONS[ch] ?? ch})`);
+}
 
 /** `'007'` → `'7'`: the digits without leading zeros, `'0'` when nothing is left. */
 function stripZeros(digits: string): string {
