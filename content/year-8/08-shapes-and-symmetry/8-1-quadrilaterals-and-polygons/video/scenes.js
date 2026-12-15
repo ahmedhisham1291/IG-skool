@@ -525,7 +525,7 @@ lessonVideo([
     s.text('Watch out', { x: 960, y: 140, font: 'jost', size: 56 }).show(0);
     const watch = s.group();
     const rows = [
-      ['A rhombus is not regular', 'A rhombus is not regular: its angles differ.'],
+      ['A rhombus is not regular', 'A rhombus that is not a square is not regular.'],
       ['A square standing', 'A square on its corner is still a square.'],
       ['And the lowest order', 'The lowest order of rotational symmetry is 1.'],
     ];

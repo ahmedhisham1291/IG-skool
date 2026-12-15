@@ -187,7 +187,8 @@ sides and one line of symmetry. What is it?"
 **On screen:**
 1. 0.0 s: the heading "Watch out" at (960, 140).
 2. Three rows at x = 300, y = 300, 420 and 540, each with a small drawing on the right (a rhombus,
-   a square on its corner, "order 1") as the mistake is said.
+   a square on its corner, "order 1") as the mistake is said. The first row reads "A rhombus that is
+   not a square is not regular."
 3. At "So, remember": the rows fade; three summary lines at y = 300, 400 and 500.
 4. At "Now your turn": a `brass`-bordered card at (960, 560) with the question "One pair of
    parallel sides and one line of symmetry: which quadrilateral?".

@@ -366,6 +366,12 @@ lessonVideo([
     const at = s.said('Faces plus vertices minus edges');
     rule.show(at);
     s.boxAround(rule, { color: 'brass', pad: 24, radius: 20 }).show(at + 0.3);
+    s.text('for solids with flat faces and no holes', {
+      x: 960,
+      y: 925,
+      size: 34,
+      color: 'muted',
+    }).show(s.said('It works for every solid'));
   },
 
   // Scene 6: Nets
@@ -585,7 +591,7 @@ lessonVideo([
       if (i < 2) p.fade(s.said(['across its width', 'across its height'][i]) - 0.2, 0.25, 0.3);
     });
     drawSolid(s, cub, 960, 430, 110, { group: pic, fill: 'none' });
-    s.text('Cuboid: 3 planes', { parent: pic, x: 960, y: 700, size: 48 }).show(
+    s.text('Cuboid, 3 different lengths: 3 planes', { parent: pic, x: 960, y: 700, size: 48 }).show(
       s.said('A cuboid has three'),
     );
     s.text('Cube: 9 planes', { parent: pic, x: 960, y: 780, size: 48 }).show(

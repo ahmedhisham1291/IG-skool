@@ -85,7 +85,7 @@ lessonVideo([
     s.line(380, 540, 860, 540, { color: 'skyDeep', width: 5 }).show(dia, 0.2);
     s.text('d', { x: 470, y: 595, size: 44, color: 'skyDeep', font: 'jost' }).show(dia + 0.3);
     s.math('d = 2r', { x: 1320, y: 300, size: 60 }).show(s.said('two radii'));
-    s.circle(620, 540, 256, { color: 'brass', width: 5 }).draw(s.said('The circumference is'), 1.2);
+    s.circle(620, 540, 240, { color: 'brass', width: 5 }).draw(s.said('The circumference is'), 1.2);
     s.math('C = \\pi d', { x: 1320, y: 420, size: 64 }).show(s.said('It is pi times'));
     s.math('C = 2\\pi r', { x: 1320, y: 520, size: 64 }).show(s.said('or two pi r'));
     s.math('\\pi \\approx 3.14', { x: 1320, y: 620, size: 52, color: 'muted' }).show(

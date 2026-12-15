@@ -1,4 +1,8 @@
 {
+  "c01-name-radius": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
   "c02-diameter-from-radius": {
     "right": ["18 cm", "18cm"],
     "wrong": ["4.5", "9", "81"]
@@ -6,6 +10,10 @@
   "c03-radius-from-diameter": {
     "right": ["7.5 cm", "7.50"],
     "wrong": ["30", "15", "7"]
+  },
+  "c04-name-arc": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   },
   "c05-c-from-d-314": {
     "right": ["62.8 cm", "62.80"],
@@ -20,8 +28,12 @@
     "wrong": ["5pi", "25pi", "31.4"]
   },
   "c08-c-from-r-1dp": {
-    "right": ["22.0 cm", "22.0cm"],
-    "wrong": ["22", "11.0", "21.9", "22.00"]
+    "right": ["23.2", "23.2 cm", "23.2cm"],
+    "wrong": ["23.3", "23.24", "11.6", "46.5", "23"]
+  },
+  "c09-ratio": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
   },
   "c10-backwards-d-314": {
     "right": ["10 cm", "10.0"],
@@ -30,6 +42,14 @@
   "c11-semicircle-314": {
     "right": ["30.84 cm"],
     "wrong": ["18.84", "37.68", "49.68", "24.84"]
+  },
+  "c12-mistake-radius": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "e01-name-diameter": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
   },
   "e02-diameter-decimal": {
     "right": ["4.8 m", "4.80"],
@@ -60,12 +80,12 @@
     "wrong": ["15", "295.788", "60"]
   },
   "e09-backwards-r": {
-    "right": ["6.4 m", "6.4m"],
-    "wrong": ["12.7", "6.3", "6.37", "125.7"]
+    "right": ["8.8", "8.8 m", "8.8m"],
+    "wrong": ["17.5", "8.7", "8.75", "4.4", "345.6"]
   },
   "e10-wheel-distance": {
-    "right": ["100.5 m", "100.5m", "100.5 metres"],
-    "wrong": ["10053.1", "201.1", "201.0", "100.6", "100.4"]
+    "right": ["91.1", "91.1 m", "91.1m", "91.1 metres"],
+    "wrong": ["9110.6", "182.2", "91.0", "91.106", "45.6"]
   },
   "e11-semicircle-exact": {
     "right": ["8 + 4π", "4π + 8 cm", "4\\pi+8", "(4π+8)"],
@@ -75,13 +95,33 @@
     "right": ["35.7 cm"],
     "wrong": ["25.7", "15.7", "82.8", "35.8"]
   },
+  "e13-compare-square": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
   "e14-table-guests": {
     "right": ["8 guests", "8 people"],
     "wrong": ["9", "4", "83", "0.08"]
   },
+  "e15-mistake-semicircle": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
   "e16-running-track": {
     "right": ["388 m", "388 metres", "388m"],
     "wrong": ["389", "577", "294", "288", "388.5"]
+  },
+  "e17-radius-from-exact": {
+    "right": ["9", "9 cm"],
+    "wrong": ["18", "36", "4.5", "9pi"]
+  },
+  "e18-three-times": {
+    "right": ["24", "24 cm"],
+    "wrong": ["12", "8", "72", "36"]
+  },
+  "s01-name-circumference": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
   },
   "s02-exact-21": {
     "right": ["21π", "21π m"],
@@ -98,6 +138,10 @@
   "s05-quarter-exact": {
     "right": ["24 + 6π", "6π+24 cm", "6\\pi + 24"],
     "wrong": ["6pi+12", "6pi", "12pi+24", "3pi+24"]
+  },
+  "s06-two-small-circles": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   },
   "s07-wheel-turns": {
     "right": ["5 turns", "5"],
