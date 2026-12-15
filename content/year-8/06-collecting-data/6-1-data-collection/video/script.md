@@ -1,173 +1,164 @@
 # Data collection: video script
 
-- **Lesson:** Year 8, Unit 6 Collecting data, lesson 6.1 Data collection (the Year 8 topic, then its Year 9 extension)
-- **Target length:** about 4 minutes 50 seconds (8 scenes, 290 seconds, about 3547 narrated characters at about 145 words a minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+- **Lesson:** Year 8, Unit 6 Collecting data, lesson 6.1 Data collection
+- **Target length:** about 4 minutes 30 seconds (8 scenes)
+- **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, eleven_v4), about 145 words a minute
 - **Learning objectives:**
-  - Plan a statistical investigation: a clear question, the data needed, primary or secondary data.
-  - Sort data into categorical and numerical, and numerical data into discrete and continuous.
-  - Record data on a data-collection sheet with tallies in fives, and check the total.
-  - Write questions that are not leading or vague, with answer boxes that do not overlap or leave gaps.
-  - Year 9 part: choose a method and the people to ask, and judge whether the data will answer the question.
-  - Year 9 part: group continuous data in classes with correct boundaries, such as 150 ≤ h < 160.
-- **Pronunciation:** no notes needed. "h" is said as the letter.
+  - Turn a claim into a statistical question and a prediction to test, and plan the investigation.
+  - Decide what data are needed and their type: categorical, discrete or continuous; record the
+    factors that may change the results (such as boy or girl).
+  - Choose a method: questionnaire, interview or observation with a data collection sheet; check
+    that a sheet records everything the prediction needs.
+  - Write a question that is not leading or vague, with answer boxes that do not overlap.
+  - Try the method in a small trial and improve it; choose a fair sample.
+  - Group continuous data in classes with a tally, and use the results to make a careful
+    generalisation.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). The hook: Adham
+  claims gamers have the fastest reactions, then misses a falling ruler; the answer comes in
+  scene 7. Running gag: Adham always has an excuse (the ruler was faulty, the ruler is jealous).
+  The classic mistake: overlapping answer boxes, found in the trial when Tamer ticks two boxes.
+- **Characters (all invented):** Adham and his sister Malak, their classmate Tamer.
+- **Data used (invented, checked):** 20 catch distances in cm: 9, 11, 12, 13, 14, 10, 15 (ten or
+  more hours, mean 84 ÷ 7 = 12); 13, 16, 18, 12, 15, 17, 14 (less than five hours, mean
+  105 ÷ 7 = 15); 11, 14, 16, 12, 13, 18 (five to ten hours, mean 14). Classes of width 5:
+  5 ≤ d < 10: 1, 10 ≤ d < 15: 12, 15 ≤ d < 20: 7; total 20.
+- **Pronunciation:** none needed.
 
-## Style notes for the animator
+**Canvas:** 1920 × 1080, background `paper`. Cards are `surface` with a hairline; wrong things
+`danger`, better things `success`. Titles Jost, labels Inter, maths KaTeX. The ruler and the
+number line are drawn to scale (1 cm = 20 px on the ruler, a class of 5 cm = 300 px on the line).
+Nothing small sits in the corner zones (x < 520 or x > 1400, with y < 200 or y > 780).
 
-- Canvas 1920 × 1080, background `paper`. Cards are `surface` with a hairline in the colour of
-  their kind; wrong things are `danger`, better things `success`.
-- Titles in Jost 500, maths in KaTeX, labels in Inter. Sentence case.
-- Number lines are drawn to scale from their values: a class of width 10 cm is 200 px everywhere,
-  an hour of phone use is about 103 px. A filled dot means the end is included, an open dot means
-  it is not. Tally marks are drawn from the frequencies: a group of five is four strokes crossed by a
-  fifth.
-- Nothing small sits in the corner zones (x < 520 or x > 1400, with y < 200 or y > 780).
+---
 
 ## Scene 1: Hook
 
 **Narration:**
-"The pupils of Year eight at a school in Giza want a new snack in their canteen. The head teacher
-says: show me what pupils really want. They need data. Data are facts or numbers, collected to
-answer a question. Today you plan an investigation, record data, write good questions, and group
-measurements into classes."
+Adham says gamers have the fastest reactions in the whole school. His sister Malak holds a ruler above his hand. She lets go. Adham grabs. He catches only air. Adham says the ruler was faulty. Is he right? Guessing will not tell us. Data will. By the end, you will see what the data say.
 
 **On screen:**
-1. 0.0 s: "The school canteen" at (960, 260), Jost 56; three snack cards "Crisps", "Fruit cup", "Cheese pie" at y = 440, x = 640, 960, 1280.
-2. "show me what pupils really want": "Which snack do pupils really want?" at (960, 600), `skyDeep`.
-3. "Data are facts or numbers": "Data: facts or numbers that answer a question" at (960, 700).
-4. "Today you plan": the title "Data collection" at (960, 850), Jost 64.
+1. 0.0 s: Title "Data collection" at (960, 150); a hand line at y = 820 and a ruler (60 × 400 px, cm marks) hanging at (960, 420).
+2. "gamers have the fastest": the claim card "Gamers react fastest!" at (1400, 330).
+3. "She lets go": the ruler falls past the hand and off the bottom of the canvas. "catches only air": a `danger` "missed" beside the hand.
+4. "the ruler was faulty": "Excuse 1: faulty ruler" in `muted` at (1400, 470).
+5. "Data will": "?" in brass at (1400, 620).
 
-**Duration:** 27 s
+**Duration:** 24 s
 
-## Scene 2: Plan an investigation
+---
+
+## Scene 2: A question, a prediction and a plan
 
 **Narration:**
-"Every investigation follows the same plan. First, ask a clear question. Which of three snacks do
-Year eight pupils like best? Next, decide what data you need. Here, each pupil's choice. Then
-collect the data. If you ask the pupils yourself, you collect primary data. If you use data that
-someone else collected, like the canteen's sales records, that is secondary data. Last, record the
-data and answer the question."
+Every investigation starts with a statistical question. Do pupils who play more video games react faster? Next, write a prediction to test. Pupils who play more games catch a falling ruler sooner. A prediction is a statement your data can support, or not. Now plan. Decide what data you need. Choose a method and a sample. Try the method in a small trial. Then collect and record the data.
 
 **On screen:**
-1. 0.0 s: the heading "Plan an investigation" at (960, 140).
-2. Each step card appears in a row at y = 330 (x = 330, 750, 1170, 1590) as it is said, joined by arrows: "1. Ask a question", "2. Decide the data", "3. Collect the data", "4. Record and answer".
-3. "Which of three snacks": "Which snack do Year 8 pupils like best?" at (960, 480), `skyDeep`; "each pupil's choice": "Data needed: each pupil's choice" at (960, 550).
-4. "you collect primary data": the card "Primary data: you collect it yourself" at (600, 690), `skyDeep`.
-5. "that is secondary data": the card "Secondary data: someone else collected it" at (1320, 690), `brassDeep`.
+1. 0.0 s: Title "Plan an investigation" at (960, 140).
+2. "statistical question": card "Question: do pupils who play more games react faster?" at (960, 280).
+3. "write a prediction": card "Prediction: more games, sooner catch" at (960, 420), `skyDeep`.
+4. Five plan cards along y = 640 as each is said: "Data", "Method", "Sample", "Trial", "Collect and record", joined by arrows.
 
-**Duration:** 34 s
+**Duration:** 30 s
 
-## Scene 3: Types of data
+---
+
+## Scene 3: Which data, and what type
 
 **Narration:**
-"Categorical data are words, like a favourite snack or an eye colour. Numerical data are numbers.
-Discrete data are counted, like the number of brothers or goals. Shoe sizes are discrete too,
-because they come in fixed steps. Continuous data are measured, like height, mass or time. A
-height can be any value, such as one hundred and fifty-two point three centimetres. So ask
-yourself: do I count it, or do I measure it?"
+What data does Adham need? First, the hours each pupil spends gaming in a week. Time is measured, so it is continuous data. Next, how far the ruler falls before it is caught, in centimetres. Also measured, so continuous. A shorter distance means a faster catch. He could write fast, medium or slow. That is categorical data, but measuring is more accurate. Boys and girls might differ, so he records boy or girl too. That is categorical. And the number of games each pupil owns? You count it, so it is discrete.
 
 **On screen:**
-1. 0.0 s: the heading "Types of data" and the card "Data" at (960, 270).
-2. "Categorical data are words": a branch to the card "Categorical" at (560, 450), `brassDeep`; "eye colour": "snack, eye colour" under it.
-3. "Numerical data are numbers": a branch to "Numerical" at (1360, 450), `skyDeep`.
-4. "Discrete data are counted": "Discrete: counted" at (1100, 650); "brothers, goals" and, at "Shoe sizes are discrete", "shoe size" under it.
-5. "Continuous data are measured": "Continuous: measured" at (1560, 650); "height, mass, time" under it.
-6. "such as one hundred": h = 152.3 cm at (560, 680), `skyDeep`.
-7. "do I count it": "Count it? Discrete. Measure it? Continuous." at (960, 890), Jost 40.
+1. 0.0 s: Title "Which data?" at (960, 140); three column heads at y = 260: "Continuous" (x 420), "Categorical" (x 960), "Discrete" (x 1500).
+2. "hours each pupil spends": card "Hours of gaming a week" under Continuous.
+3. "how far the ruler falls": card "Catch distance (cm)" under Continuous; a short ruler with a bracket shows the distance.
+4. "fast, medium or slow": card "Fast, medium, slow" under Categorical; "more accurate" points to the distance card.
+5. "boy or girl too": card "Boy or girl" under Categorical.
+6. "the number of games": card "Number of games owned" under Discrete.
 
-**Duration:** 34 s
+**Duration:** 40 s
 
-## Scene 4: Tally charts
+---
+
+## Scene 4: Choose a method and a data collection sheet
 
 **Narration:**
-"Now record the data. A data-collection sheet has a row for each answer, a column for tallies, and
-a column for the frequency. Twenty pupils say how they travel to school. Make one mark for each
-answer, in order. The fifth mark crosses the other four, so you can count in fives. Walk has five
-and one, so six. The bus has five and three, so eight. Car has four, and metro has two. Now check
-the total. Six plus eight plus four plus two is twenty."
+Next, the method. A questionnaire is a set of questions people answer by themselves. In an interview, you ask the questions and write down the answers. For the ruler, you watch and measure. That is an observation, recorded on a data collection sheet. Adham's first sheet has two columns: name and catch. What is missing? The hours of gaming, and boy or girl. Without them, the data cannot test the prediction. And he does not need names at all. Malak adds the missing columns. Adham adds one for excuses.
 
 **On screen:**
-1. 0.0 s: the heading "How do 20 pupils travel to school?", the column heads Way, Tally and Frequency, the rows Walk, Bus, Car, Metro at y = 350, 440, 530, 620, and hairlines between them.
-2. "make one mark for each answer": four tally marks for Walk draw one by one; "The fifth mark crosses": the fifth, `brassDeep`, crosses them; "Walk has five and one": one more mark; "so six": 6 in the frequency column.
-3. "The bus has five and three": a group of five and three marks; "so eight": 8.
-4. "Car has four": four marks and 4; "metro has two": two marks and 2. Every tally has exactly as many marks as its frequency.
-5. "Now check the total": "Total" and 6 + 8 + 4 + 2 at (1010, 730); "is twenty": = 20.
+1. 0.0 s: Title "Choose a method" at (960, 140).
+2. "A questionnaire": card "Questionnaire: they answer" at (420, 290). "an interview": "Interview: you ask and write" at (960, 290). "you watch and measure": "Observation: watch and measure" at (1500, 290).
+3. "Adham's first sheet": a sheet with columns "Name | Catch (cm)" at (960, 560).
+4. "What is missing": a `danger` ring round the sheet; "Missing: hours, boy or girl" below.
+5. "does not need names": the Name column struck through.
+6. "Malak adds": the sheet becomes "Boy or girl | Hours a week | Catch (cm)" with a `success` tick; "adds one for excuses": a faint extra column "Excuses" in `muted`.
 
-**Duration:** 37 s
+**Duration:** 38 s
 
-## Scene 5: Good questions
+---
+
+## Scene 5: A good question, and a trial
 
 **Narration:**
-"A questionnaire needs good questions. You agree that crisps are the best snack, don't you? That
-is a leading question. It pushes people to say yes. Ask instead: which of these snacks do you like
-best? Do you use your phone a lot? That question is vague. A lot means different things to
-different people. Ask for a number of hours, with answer boxes. Zero to two, two to four, four to
-six. Two hours fits in two boxes. And there is no box for more than six. Good boxes do not
-overlap, and the last box says six or more."
+Adham writes his question. You play loads of games, right? That is a leading question. It pushes people to say yes. And loads is vague. Better: How many hours did you play games last week? He gives three boxes: zero to five, five to ten, ten or more. First, he runs a small trial on four classmates. Tamer played exactly five hours. Which box? He ticks two boxes and asks for double points. The boxes overlap! Fix them: less than five, five or more but less than ten, ten or more. That is why you trial first.
 
 **On screen:**
-1. 0.0 s: the heading "Good questions".
-2. "You agree that crisps": the question at (960, 250); "That is a leading question": "Leading: it pushes people to say yes", `danger`; "Ask instead": the better question, `success`.
-3. "Do you use your phone a lot": the question at (960, 445); "That question is vague": the reason, `danger`; "Ask for a number of hours": the better plan, `success`.
-4. 0.0 s: a number line from 0 to 7 hours, to scale, from x = 600 to 1320 at y = 780.
-5. "Zero to two", "two to four", "four to six": red bars with filled dots at both ends, staggered at y = 660 and 700 so that the shared ends at 2 and 4 show.
-6. "Two hours fits in two boxes": a red ring round the two dots at 2; "no box for more than six": a red "?" above 6.5.
-7. "Good boxes do not overlap": the red bars go and green bars appear, each with a filled dot at its start and an open dot at its end; "the last box says six or more": a green arrow from 6 past 7 and "6 or more".
+1. 0.0 s: Title "Write a good question" at (960, 140).
+2. "You play loads of games": the question in `danger` at (960, 270); "leading" and "vague" labels.
+3. "How many hours": the better question in `success` at (960, 380).
+4. "three boxes": a number line 0 to 15 hours (x 360 to 1560, 80 px an hour) at y = 600 with boxes 0–5, 5–10, 10+ drawn as bars above it, the ends at 5 and 10 both filled.
+5. "exactly five hours": a dot at 5 h; both bars light up; "Tamer: 2 ticks?" label. "The boxes overlap": `danger` ring at 5.
+6. "Fix them": the bars redraw: filled dot at the start, open dot at the end; labels "less than 5", "5 or more, less than 10", "10 or more".
+
+**Duration:** 40 s
+
+---
+
+## Scene 6: A sample, and grouping the results
+
+**Narration:**
+Then choose a sample. Asking only his gaming friends is not fair. Malak picks boys and girls from every Year eight class. More ways to choose a sample come in the next lesson. They test twenty pupils. The distances are continuous, so we group them in classes. Five up to ten, ten up to fifteen, and fifteen up to twenty centimetres. Each class includes its lower end but not its upper end. So a catch of exactly fifteen centimetres goes in the third class. Make a tally mark for each pupil, then count. One, twelve and seven. That makes twenty.
+
+**On screen:**
+1. 0.0 s: Title "Sample and record" at (960, 140).
+2. "every Year eight class": a row of class cards "8A", "8B", "8C", "8D" with a boy and girl dot each.
+3. "group them in classes": number line 5 to 20 cm (x 510 to 1410, 60 px a cm) at y = 470, three class bars with a filled start and open end; labels "5 ≤ d < 10", "10 ≤ d < 15", "15 ≤ d < 20".
+4. "exactly fifteen": a brass dot at 15 drops into the third class.
+5. "Make a tally mark": a tally table at y = 640 to 740 fills: 1, 12, 7; "One, twelve and seven" shows the frequencies; "That makes twenty": "Total 20" with a tick.
 
 **Duration:** 42 s
 
-## Scene 6: Choose a method and people
+---
+
+## Scene 7: What the data say
 
 **Narration:**
-"Tarek asks: do Year eight pupils sleep enough on school nights? First, choose a method. A
-questionnaire suits habits and opinions. Observation suits counting, like cars at a gate.
-Measuring suits heights and times. Then choose the people. Tarek plans to ask eight friends from
-his football team, on a Saturday, about the night before. They are not a mix of Year eight pupils,
-and a Friday night is not a school night. A better plan asks pupils from every Year eight class about a school night. Always
-ask: will these data answer my question?"
+Now the results. Pupils who play ten hours or more caught the ruler after twelve centimetres, on average. Pupils who play less than five hours: fifteen centimetres. So in this sample, the prediction seems true. Malak makes a careful generalisation. In our school, pupils who play more games seem to react a little faster. Not every gamer is faster than every non-gamer! Malak plays no games at all. Her catch: nine centimetres. Adham's: eighteen. Adham blames the ruler. Again.
 
 **On screen:**
-1. 0.0 s: the heading "Choose a method and the people".
-2. "Tarek asks": "Do Year 8 pupils sleep enough on school nights?" at (960, 230), `skyDeep`.
-3. "A questionnaire suits", "Observation suits counting", "Measuring suits heights": three method cards at y = 350 with their uses under them.
-4. "Tarek plans to ask": the card "8 friends from one team, about Friday night", `danger` on `dangerSoft`; "They are not a mix": the reasons under it.
-5. "A better plan asks": the card "Pupils from every Year 8 class, about a school night", `success` on `successSoft`.
-6. "will these data answer": "Will these data answer my question?" at (960, 870), Jost 46.
+1. 0.0 s: Title "What the data say" at (960, 140); a horizontal scale 0 to 20 cm at y = 700 (x 460 to 1460, 50 px a cm).
+2. "ten hours or more": bar to 12 cm, label "10 or more hours: mean 12 cm". "less than five hours": bar to 15 cm, label "less than 5 hours: mean 15 cm".
+3. "seems true": `success` "Prediction supported in this sample".
+4. "careful generalisation": card "In our school, more gaming seems to go with slightly faster catches".
+5. "Malak plays no games": dots at 9 (Malak) and 18 (Adham) on the scale. "Adham blames the ruler": "Excuse 2: faulty ruler (again)" in `muted`.
 
-**Duration:** 41 s
+**Duration:** 34 s
 
-## Scene 7: Grouping continuous data
+---
+
+## Scene 8: Recap and your turn
 
 **Narration:**
-"We group continuous data, like heights, into classes. Here is one class. One hundred and fifty is
-less than or equal to h, and h is less than one hundred and sixty. So h is at least one hundred
-and fifty, but less than one hundred and sixty. A height of one hundred and fifty goes in this
-class. A height of one hundred and sixty goes in the next class. The classes have no gaps and no
-overlaps. Twenty heights give the frequencies four, nine, six and one. They add up to twenty."
+To recap. Ask a question and write a prediction. Decide the data and their types. Choose a method and a fair sample. Trial it and improve it. Collect, record, and generalise with care. Your turn. Malak predicts that pupils who sleep longer score higher in a quick quiz. What type of data is hours of sleep? And their quiz scores? Pause the video and decide. Ready? Hours of sleep are measured, so they are continuous. Quiz scores are counted, so they are discrete. Adham predicts the ruler is jealous of him. Nobody can test that. You are ready for the quiz.
 
 **On screen:**
-1. 0.0 s: the heading "Group continuous data" and a number line from 140 to 180 cm, to scale (20 px for 1 cm), from x = 560 to 1360 at y = 620.
-2. "Here is one class": 150 ≤ h < 160 at (960, 270) and its bar from 150 to 160, a filled dot at 150 and an open dot at 160, `brassDeep`.
-3. "So h is at least": "at least 150, but less than 160".
-4. "A height of one hundred and fifty goes": a green dot on the line at 150 and "150: in this class".
-5. "sixty goes in the next class": a blue dot at 160, the bar of 160 ≤ h < 170 and "160: next class" under that dot, a little lower than the green label.
-6. "no gaps and no overlaps": the bars of 140 ≤ h < 150 and 170 ≤ h < 180; the bars are staggered at y = 460 and 520 so that each shared boundary shows a filled and an open dot.
-7. "the frequencies four", "nine", "six and one": the frequencies 4, 9, 6, 1 in cards under the middle of each class; "They add up to twenty": 4 + 9 + 6 + 1 = 20.
+1. 0.0 s: Title "Recap" at (960, 140); five recap rows at x = 420, y = 260 to 620, each when said.
+2. "Your turn": the rows fade; a card "Hours of sleep? Quiz scores?" at (960, 360).
+3. "Pause the video": a brass arc closes at the card's corner.
+4. "measured, so they are continuous": "Hours of sleep: continuous" with a tick. "counted, so they are discrete": "Quiz scores: discrete" with a tick.
+5. "the ruler is jealous": "Not testable" in `muted`.
 
-**Duration:** 39 s
+**Duration:** 46 s
 
-## Scene 8: Summary
+---
 
-**Narration:**
-"Plan first: a clear question, the data you need, then collect and record. Primary data you
-collect yourself. Secondary data someone else collected. Data are categorical, discrete or
-continuous. Tally in fives, and check the total. Ask questions that are not leading or vague, with
-boxes that do not overlap. Choose a method and people that fit the question. And group continuous
-data in classes with clear boundaries. Now try the lab and the quiz."
-
-**On screen:**
-1. 0.0 s: the heading "Summary".
-2. Seven lines appear at x = 480 from y = 250, 80 apart, each as it is said: the plan; primary and secondary; the three types; tally in fives; good questions; a method and people that fit; classes such as 150 ≤ h < 160.
-3. "Now try the lab": "Now try the lab and the quiz" at (960, 860), Jost 48, `brassDeep`.
-
-**Duration:** 36 s
+**Total:** 24 + 30 + 40 + 38 + 40 + 42 + 34 + 46 = 294 seconds planned.
