@@ -28,6 +28,12 @@ export const labsGallery: GalleryEntry[] = [
     render: () => <LabView {...base} progress={{ done: 2, total: 6 }} />,
   },
   {
+    id: 'lab-leave',
+    title: 'Lab: Android back asks first',
+    group: g,
+    render: () => <LabView {...base} progress={{ done: 2, total: 6 }} leaving />,
+  },
+  {
     id: 'lab-loading',
     title: 'Lab: loading',
     group: g,

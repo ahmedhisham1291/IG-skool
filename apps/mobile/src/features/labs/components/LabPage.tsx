@@ -1,6 +1,6 @@
 // A bundled lab in a WebView. The page is the bundled HTML with a strict policy added
 // (model/page.ts); the WebView may not navigate, open windows, read files or store data, and the
-// only message it reads is a checked `lab-progress`.
+// only message it reads is a checked `lab-progress`. Nothing in it zooms (docs/adr/0082).
 import { parseLabMessage, type LabProgress } from '@ig-skool/shared';
 import { useMemo, useRef } from 'react';
 import { StyleSheet } from 'react-native';
@@ -67,6 +67,13 @@ export function LabPage({ html, title, onProgress, onLoaded, onFailed }: LabPage
       dataDetectorTypes="none"
       cacheEnabled={false}
       incognito
+      // No zoom (docs/adr/0082): the page's viewport and style do most of it; Android's own pinch
+      // zoom and its buttons are off, and neither platform stretches or bounces the page, so a
+      // drag that reaches an edge moves nothing. Text size is left as the device sets it.
+      setBuiltInZoomControls={false}
+      setDisplayZoomControls={false}
+      overScrollMode="never"
+      bounces={false}
       accessibilityLabel={title}
       style={styles.web}
       containerStyle={styles.web}

@@ -39,16 +39,74 @@ export const LAB_PAGE_CSP = [
   "form-action 'none'",
 ].join('; ');
 
-const META = `<meta http-equiv="Content-Security-Policy" content="${LAB_PAGE_CSP}">`;
+/**
+ * No zoom inside a lab (docs/adr/0082): kids lost their work to pinch, double-tap and the zoom iOS
+ * makes when a small input gets focus. The app's viewport replaces any the page declares.
+ */
+export const LAB_VIEWPORT =
+  'width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover';
 
-/** The page with the policy as the first thing in its <head>, before any of its own code. */
+const VIEWPORT_META = `<meta name="viewport" content="${LAB_VIEWPORT}">`;
+
+/**
+ * The first in the head, so the page's own inputs and controls still win: a text input the page
+ * left at the browser's small default gets 16px, the size below which iOS zooms on focus.
+ */
+export const LAB_INPUT_FLOOR_CSS =
+  'input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]),select,textarea{font-size:16px}';
+
+/**
+ * The last in the head, and important, so the page cannot undo it: pinch and double tap do not
+ * zoom (pan-x pan-y leaves scrolling; a page's own touch-action: none on a drag area still
+ * applies, the effective value is the intersection), and the text never inflates by itself.
+ */
+export const LAB_NO_ZOOM_CSS =
+  'html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}';
+
+const META = `<meta http-equiv="Content-Security-Policy" content="${LAB_PAGE_CSP}">${VIEWPORT_META}<style>${LAB_INPUT_FLOOR_CSS}</style>`;
+const LAST = `<style>${LAB_NO_ZOOM_CSS}</style>`;
+
+/** True for a <meta ...> tag whose name is viewport, in any case or quoting. */
+function isViewportMeta(tag: string): boolean {
+  return /\bname\s*=\s*["']?viewport\b/i.test(tag);
+}
+
+/**
+ * The page with each of its own viewport tags replaced by the app's. A plain scan, linear in the
+ * length of the page.
+ */
+function withLabViewport(html: string): string {
+  const lower = html.toLowerCase();
+  let out = '';
+  let from = 0;
+  for (;;) {
+    const open = lower.indexOf('<meta', from);
+    const close = open < 0 ? -1 : lower.indexOf('>', open);
+    if (close < 0) return out + html.slice(from);
+    const tag = html.slice(open, close + 1);
+    out += html.slice(from, open) + (isViewportMeta(tag) ? VIEWPORT_META : tag);
+    from = close + 1;
+  }
+}
+
+/** The no-zoom style after everything in the head, or at the end when there is no head end. */
+function withLastStyle(html: string): string {
+  const end = html.toLowerCase().indexOf('</head');
+  return end < 0 ? `${html}${LAST}` : `${html.slice(0, end)}${LAST}${html.slice(end)}`;
+}
+
+/**
+ * The page with the policy as the first thing in its <head>, before any of its own code, the
+ * app's viewport in place of the page's, and the no-zoom style after the page's own styles.
+ */
 export function withLabPolicy(html: string): string {
-  const head = /<head(\s[^>]*)?>/i.exec(html);
+  const page = withLabViewport(html);
+  const head = /<head(\s[^>]*)?>/i.exec(page);
   if (head) {
     const at = head.index + head[0].length;
-    return `${html.slice(0, at)}${META}${html.slice(at)}`;
+    return withLastStyle(`${page.slice(0, at)}${META}${page.slice(at)}`);
   }
-  return `<!doctype html><head>${META}</head>${html.replace(/^\s*<!doctype html>/i, '')}`;
+  return `<!doctype html><head>${META}${LAST}</head>${page.replace(/^\s*<!doctype html>/i, '')}`;
 }
 
 /**
