@@ -4101,6 +4101,7 @@ CREATE OR REPLACE FUNCTION "public"."storage_cleanup_failed"("p_buckets" "text"[
   with failed as (
     insert into public.storage_deletions (bucket, path, failed_at)
     select f.bucket, f.path, clock_timestamp() from unnest(p_buckets, p_paths) as f (bucket, path)
+    where char_length(f.path) between 1 and 400
     on conflict (bucket, path) do update set failed_at = excluded.failed_at
     returning 1
   )

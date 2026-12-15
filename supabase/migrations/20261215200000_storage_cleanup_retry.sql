@@ -34,7 +34,9 @@ $$;
 revoke all on function public.storage_cleanup_batch(integer) from public, anon, authenticated;
 grant execute on function public.storage_cleanup_batch(integer) to service_role;
 
--- Called by storage-cleanup for the files the Storage API did not remove.
+-- Called by storage-cleanup for the files the Storage API did not remove. A name longer than a
+-- queue row may hold (an editor's caption upload can have one) is skipped, never an error: that
+-- file keeps its place and the call still records the others.
 create function public.storage_cleanup_failed(p_buckets text[], p_paths text[])
 returns integer
 language sql
@@ -45,6 +47,7 @@ as $$
   with failed as (
     insert into public.storage_deletions (bucket, path, failed_at)
     select f.bucket, f.path, clock_timestamp() from unnest(p_buckets, p_paths) as f (bucket, path)
+    where char_length(f.path) between 1 and 400
     on conflict (bucket, path) do update set failed_at = excluded.failed_at
     returning 1
   )
