@@ -83,3 +83,6 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0080](0080-mixed-numbers.md) | A mixed number is a whole number, a space (or nothing before `\frac`) and a proper fraction: `1 3/5` is 8/5, never 13/5; a minus applies to all of it |
 | [0081](0081-answer-forms-and-unit-spellings.md) | The engine reads `x = 4` in numeric answers, `8 or -8` for ± keys, `and` in plain lists and every common spelling of a unit (`square cm`, `hrs`, `kmph`, `30°` for °C); position and multiplier words only with `kind` |
 | [0082](0082-lab-no-zoom-close-by-x.md) | A lab does not zoom (the app's viewport and touch-action over every bundled page, no WebView zoom) and closes from its X only: no back swipe on its route, Android back asks first |
+| [0082](0082-feature-switches-in-the-panel.md) | Feature switches are set in the panel's Settings, and notifications and the weekly email have one (shares its number with the record above) |
+| [0083](0083-production-follows-main.md) | Production follows main by itself: the server first, then the panel, once the owner has turned it on |
+| [0084](0084-attached-files-open-inside-the-app.md) | Attached files open inside the app, under the screenshot block; PDFs through a bundled pdf.js page |
