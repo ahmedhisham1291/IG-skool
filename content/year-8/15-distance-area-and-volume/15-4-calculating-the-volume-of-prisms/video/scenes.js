@@ -190,7 +190,7 @@ lessonVideo([
     said2(
       s,
       ['V = 40 \\times 12', '= 480 \\text{ cm}^3'],
-      ['forty centimetre cubes', 'four hundred and eighty'],
+      ['forty small cubes', 'four hundred and eighty'],
       { x: 1420, y: 450 },
     );
     const at = s.said('volume equals the area');

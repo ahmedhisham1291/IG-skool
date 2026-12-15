@@ -36,13 +36,13 @@ Bassel and his sister Tasneem are filling a new flower bed in the corner of the 
 ## Scene 2: Prisms and the cross-section
 
 **Narration:**
-A prism is a solid with the same cross-section all the way along its length. A cuboid is a prism, because every slice across it is the same rectangle. This box of tea bags is eight by five centimetres at its end, an area of forty square centimetres. The box is twelve centimetres long, so it is twelve slices of forty centimetre cubes, four hundred and eighty cubic centimetres. For every prism, volume equals the area of the cross-section times the length.
+A prism is a solid with the same cross-section all the way along its length. A cuboid is a prism, because every slice across it is the same rectangle. This box of tea bags is eight by five centimetres at its end, an area of forty square centimetres. Each slice one centimetre thick holds forty small cubes, and the box is twelve centimetres long, so twelve slices hold four hundred and eighty cubic centimetres. For every prism, volume equals the area of the cross-section times the length.
 
 **On screen:**
 1. 0.0 s: the title "Prisms" at (960, 130).
 2. "A cuboid is a prism": a cuboid 8 by 5 by 12 drawn to scale; "every slice": the end turns `tile`, labels "8 cm" and "5 cm".
 3. "forty square centimetres": "A = 8 × 5", then "= 40 cm²" when said.
-4. "twelve centimetres long": "12 cm" along the length; slice lines drawn along it.
+4. "twelve centimetres long": "12 cm" along the length; "twelve slices": slice lines drawn along it.
 5. "forty times twelve": "V = 40 × 12", then "= 480 cm³" when said.
 6. "Volume equals the area": "V = A × l" in a brass box with "area of cross-section × length" below.
 
@@ -87,7 +87,7 @@ Volume is counted in cubes, so lengths in centimetres give cubic centimetres, an
 ## Scene 5: Compound prisms
 
 **Narration:**
-The rule works whatever the shape of the end. A garden shed has an end shaped like a little house. Split it into a rectangle, four metres by two, which is eight square metres, and a triangle on the same base, one metre high, which is two square metres, ten square metres in all. The shed is five metres long, so its volume is fifty cubic metres. Bassel used the whole outside rectangle, four by three, and said sixty, counting the two empty corners above the walls.
+The rule works whatever the shape of the end. A garden shed has a house-shaped end. Split it into a rectangle, four metres by two, which is eight square metres, and a triangle on the same base, one metre high, which is two square metres, ten square metres in all. The shed is five metres long, so its volume is fifty cubic metres. Bassel used the whole outside rectangle, four by three, and said sixty, counting the two empty corners above the walls.
 
 **On screen:**
 1. 0.0 s: the title "Any prism".
@@ -103,7 +103,7 @@ The rule works whatever the shape of the end. A garden shed has an end shaped li
 ## Scene 6: A missing length
 
 **Narration:**
-When you know the volume and need a length, turn the rule round: length equals volume divided by area. Tasneem's pencil case holds three hundred and sixty cubic centimetres, and its end has an area of eighteen square centimetres. So its length is three hundred and sixty divided by eighteen, which is twenty centimetres. If the triangle's base is six centimetres, its height is two times eighteen, divided by six, which is six centimetres.
+To find a length, turn the rule round: length equals volume divided by area. Tasneem's pencil case holds three hundred and sixty cubic centimetres, and its end has an area of eighteen square centimetres. So its length is three hundred and sixty divided by eighteen, which is twenty centimetres. If the triangle's base is six centimetres, its height is two times eighteen, divided by six, which is six centimetres.
 
 **On screen:**
 1. 0.0 s: the title "A missing length"; "V = A × l" at the top.
