@@ -72,45 +72,86 @@ const rect = (cx, cy, w, h) => [
   [cx - w / 2, cy + h / 2],
 ];
 
+// An angle mark at v between the directions to a and b: n thin arcs (equal angles).
+const angleArc = (s, v, a, b, n = 1, o = {}) => {
+  const ang = (p) => Math.atan2(p[1] - v[1], p[0] - v[0]);
+  let a1 = ang(a);
+  let a2 = ang(b);
+  let d = a2 - a1;
+  while (d <= -Math.PI) d += 2 * Math.PI;
+  while (d > Math.PI) d -= 2 * Math.PI;
+  const parts = [];
+  for (let i = 0; i < n; i++) {
+    const r = 30 + i * 9;
+    const p1 = [v[0] + r * Math.cos(a1), v[1] + r * Math.sin(a1)];
+    const p2 = [v[0] + r * Math.cos(a1 + d), v[1] + r * Math.sin(a1 + d)];
+    parts.push(`M ${p1[0]} ${p1[1]} A ${r} ${r} 0 0 ${d > 0 ? 1 : 0} ${p2[0]} ${p2[1]}`);
+  }
+  return s.path(parts.join(' '), { width: 3, color: 'brassDeep', ...o });
+};
+// Every side of pts gets n ticks.
+const allTicks = (s, pts, n, o) => pts.map((p, i) => ticks(s, p, pts[(i + 1) % pts.length], n, o));
+// The four right-angle marks of a rectangle.
+const corners = (s, P, o) => P.map((v, i) => corner(s, v, P[(i + 3) % 4], P[(i + 1) % 4], 22, o));
+// The lines of symmetry of a regular polygon (vertices V), each a little past the shape.
+const symmetryLines = (s, V, o = {}) => {
+  const n = V.length;
+  const c = centre(V);
+  const ends = [];
+  for (let k = 0; k < n; k++) {
+    const mid = (i) => [
+      (V[i % n][0] + V[(i + 1) % n][0]) / 2,
+      (V[i % n][1] + V[(i + 1) % n][1]) / 2,
+    ];
+    // From a vertex to the opposite vertex (n even) or to the middle of the opposite side (n odd).
+    if (n % 2) ends.push([V[k], mid(k + (n - 1) / 2)]);
+    else if (k < n / 2) ends.push([V[k], V[k + n / 2]], [mid(k), mid(k + n / 2)]);
+  }
+  return ends.map(([a, b]) => {
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+    void c;
+    return s.line(a[0] - u[0] * 22, a[1] - u[1] * 22, b[0] + u[0] * 22, b[1] + u[1] * 22, {
+      color: 'brassDeep',
+      width: 3,
+      dash: '12 9',
+      ...o,
+    });
+  });
+};
+
 lessonVideo([
   // Scene 1: Hook
   (s) => {
     s.text('Quadrilaterals and polygons', { x: 960, y: 130, font: 'jost', size: 60 }).show(0);
-    const tiles = [
-      ['says square', rect(480, 470, 200, 200), 'square?', 480],
-      [
-        'says rhombus',
-        [
-          [840, 350],
-          [925, 470],
-          [840, 590],
-          [755, 470],
-        ],
-        'rhombus?',
-        840,
-      ],
-      [
-        'says kite',
-        [
-          [1200, 360],
-          [1280, 430],
-          [1200, 600],
-          [1120, 430],
-        ],
-        'kite?',
-        1200,
-      ],
-      ['some tiles look', rect(1530, 470, 240, 150), 'rectangle?', 1530],
-    ];
-    tiles.forEach(([words, pts, name, x]) => {
-      const at = s.said(words);
-      shape(s, pts, { fill: 'tile' }).pop(at);
-      s.text(name, { x, y: 660, size: 34, color: 'muted' }).show(at + 0.3);
-    });
+    s.text('Rana', { x: 700, y: 300, font: 'jost', size: 48, color: 'skyDeep' }).show(0);
+    s.text('Tarek', { x: 1220, y: 300, font: 'jost', size: 48, color: 'brassDeep' }).show(0);
+    s.box({
+      x: 960,
+      y: 450,
+      w: 1000,
+      h: 100,
+      label: 'Clue 1: four sides, four right angles',
+      math: false,
+      size: 42,
+      color: 'skyDeep',
+      textColor: 'ink',
+    }).show(s.said("Rana's first clue"));
+    const shout = s.said('Tarek shouts square');
+    const sq = shape(s, rect(960, 650, 150, 150), { fill: 'tile' }).pop(shout);
+    s.text('Tarek: square!', {
+      x: 1080,
+      y: 650,
+      anchor: 'left',
+      font: 'jost',
+      size: 42,
+      color: 'brassDeep',
+    }).show(shout + 0.3);
+    s.cross(sq, s.said('tells him he is wrong'));
     const q = s
-      .text('Rhombus or square? Kite or rhombus?', { x: 960, y: 820, font: 'jost', size: 44 })
-      .show(s.said('How can you tell'));
-    s.underline(q).draw(s.said('the clues that prove'), 0.6);
+      .text('Which clues prove a square?', { x: 960, y: 860, font: 'jost', size: 48 })
+      .show(s.said('which clues prove'));
+    s.underline(q).draw(s.said('a square.') + 0.2, 0.6);
   },
 
   // Scene 2: Naming polygons
@@ -119,478 +160,458 @@ lessonVideo([
     const rows = s.group();
     const names = [
       ['Three sides make', 'triangle'],
-      ['Four make a', 'quadrilateral'],
-      ['the pentagon', 'pentagon'],
-      ['the hexagon', 'hexagon'],
-      ['the heptagon', 'heptagon'],
-      ['the octagon', 'octagon'],
-      ['the nonagon', 'nonagon'],
-      ['the decagon', 'decagon'],
+      ['four make a', 'quadrilateral'],
+      ['pentagon', 'pentagon'],
+      ['hexagon', 'hexagon'],
+      ['heptagon', 'heptagon'],
+      ['octagon', 'octagon'],
+      ['nonagon', 'nonagon'],
+      ['decagon', 'decagon'],
     ];
     names.forEach(([words, name], i) => {
       const n = i + 3;
       const x = [600, 840, 1080, 1320][i % 4];
-      const y = i < 4 ? 290 : 560;
+      const y = i < 4 ? 280 : 540;
       const at = s.said(words);
-      const pts = n === 4 ? rect(x, y, 120, 120) : regular(x, y + (n === 3 ? 12 : 0), 80, n);
+      const pts = n === 4 ? rect(x, y, 120, 120) : regular(x, y + (n === 3 ? 12 : 0), 78, n);
       shape(s, pts, { parent: rows, fill: 'tile' }).pop(at);
-      s.text(name, { parent: rows, x, y: y + 125, size: 32 }).show(at + 0.2);
-      s.text(n + ' sides', { parent: rows, x, y: y + 165, size: 28, color: 'muted' }).show(
+      s.text(name, { parent: rows, x, y: y + 120, size: 30 }).show(at + 0.2);
+      s.text(n + ' sides', { parent: rows, x, y: y + 158, size: 28, color: 'muted' }).show(
         at + 0.2,
       );
     });
+    s.text('11 sides: hendecagon', { parent: rows, x: 760, y: 800, size: 32 }).show(
+      s.said('hendecagon'),
+    );
+    s.text('12 sides: dodecagon', { parent: rows, x: 1160, y: 800, size: 32 }).show(
+      s.said('dodecagon'),
+    );
     const reg = s.said('A polygon is regular');
     rows.hide(reg - 0.4, 0.4);
-    shape(s, regular(680, 440, 140, 6), { fill: 'successSoft', color: 'success' }).show(reg);
-    s.text('regular', { x: 680, y: 640, font: 'jost', size: 40, color: 'success' }).show(reg);
-    const irr = [
-      [1240, 300],
-      [1400, 370],
-      [1370, 560],
-      [1240, 580],
-      [1090, 520],
-      [1120, 360],
-    ];
-    const bad = s.said('the polygon is irregular');
-    shape(s, irr, { fill: 'dangerSoft', color: 'danger' }).show(bad - 0.6);
-    s.text('irregular', { x: 1240, y: 640, font: 'jost', size: 40, color: 'danger' }).show(bad);
-    s.text('Regular: equal sides and equal angles', {
+    s.text('Regular: all sides equal and all angles equal', {
       x: 960,
-      y: 740,
+      y: 250,
       font: 'jost',
-      size: 40,
-    }).show(s.said('all its sides are equal'));
+      size: 42,
+    }).show(reg);
+    const ball = s.said('classic football');
+    shape(s, regular(600, 500, 120, 5), { fill: 'successSoft', color: 'success' }).pop(ball);
+    s.text('regular pentagon', { x: 600, y: 680, size: 30, color: 'success' }).show(ball + 0.2);
+    shape(s, regular(960, 500, 120, 6), { fill: 'successSoft', color: 'success' }).pop(ball + 0.6);
+    s.text('regular hexagon', { x: 960, y: 680, size: 30, color: 'success' }).show(ball + 0.8);
+    const rh = s.said('A rhombus that is not');
+    const R = [
+      [1330, 400],
+      [1430, 500],
+      [1330, 600],
+      [1230, 500],
+    ].map(([x, y], i) => (i % 2 ? [x + (i === 1 ? 40 : -40), y] : [x, y]));
+    shape(s, R, { fill: 'dangerSoft', color: 'danger' }).pop(rh);
+    allTicks(s, R, 1).forEach((t) => t.show(rh + 0.3));
+    s.text('not regular', { x: 1330, y: 680, size: 30, color: 'danger' }).show(
+      s.said('because its angles'),
+    );
   },
 
-  // Scene 3: Marks and the angle sum
+  // Scene 3: Symmetry of regular polygons
   (s) => {
-    const marks = s.group();
-    const P = [
-      [520, 520],
-      [860, 520],
-      [930, 320],
-      [590, 320],
-    ];
-    shape(s, P, { parent: marks }).show(0);
-    const L = [
-      [1200, 300],
-      [1200, 520],
-      [1420, 520],
-    ];
-    s.path(`M ${L[0][0]} ${L[0][1]} L ${L[1][0]} ${L[1][1]} L ${L[2][0]} ${L[2][1]}`, {
-      parent: marks,
-      width: 4,
-    }).show(0);
-    const tk = s.said('small ticks show');
-    ticks(s, P[0], P[1], 1, { parent: marks }).show(tk);
-    ticks(s, P[3], P[2], 1, { parent: marks }).show(tk);
-    ticks(s, P[1], P[2], 2, { parent: marks }).show(tk + 0.3);
-    ticks(s, P[0], P[3], 2, { parent: marks }).show(tk + 0.3);
-    s.text('equal sides', { parent: marks, x: 720, y: 600, size: 34 }).show(tk + 0.5);
-    const ar = s.said('Matching arrows');
-    chevrons(s, P[0], P[1], 1, { parent: marks }).show(ar);
-    chevrons(s, P[3], P[2], 1, { parent: marks }).show(ar);
-    chevrons(s, P[0], P[3], 2, { parent: marks }, 0.78).show(ar + 0.3);
-    chevrons(s, P[1], P[2], 2, { parent: marks }, 0.78).show(ar + 0.3);
-    s.text('parallel sides', { parent: marks, x: 720, y: 660, size: 34, color: 'skyDeep' }).show(
-      ar + 0.5,
-    );
-    const sq = s.said('A small square');
-    corner(s, L[1], L[0], L[2], 36, { parent: marks }).show(sq);
-    s.text('right angle', { parent: marks, x: 1310, y: 600, size: 34 }).show(sq + 0.3);
-
-    const diag = s.said('Now draw a diagonal');
-    marks.hide(diag - 0.4, 0.4);
-    const A = [600, 620];
-    const B = [1180, 680];
-    const C = [1340, 300];
-    const D = [760, 240];
-    const two = s.said('two triangles');
-    s.path(closed([A, B, C]), { fill: 'successSoft', stroke: null }).show(two);
-    s.path(closed([A, C, D]), { fill: 'tile', stroke: null }).show(two + 0.3);
-    shape(s, [A, B, C, D], { fill: 'none' }).show(diag);
-    s.line(A[0], A[1], C[0], C[1], { color: 'brass', width: 4, dash: '16 12' }).draw(
-      diag + 0.5,
-      0.8,
-    );
-    [
-      ['A', 565, 640],
-      ['B', 1210, 715],
-      ['C', 1380, 290],
-      ['D', 735, 205],
-    ].forEach(([t, x, y]) => s.text(t, { x, y, font: 'jost', size: 40 }).show(diag));
-    const deg = s.said('one hundred and eighty');
-    s.text('180°', { x: 1040, y: 540, font: 'jost', size: 44, color: 'success' }).show(deg);
-    s.text('180°', { x: 900, y: 380, font: 'jost', size: 44, color: 'skyDeep' }).show(deg + 0.3);
-    const sum = s.text(['180° + 180°', '= 360°'], { x: 960, y: 860, font: 'jost', size: 56 });
-    sum.part(0).show(s.said('So the four angles'));
-    const total = s.said('three hundred and sixty');
-    sum.part(1).show(total);
-    s.boxAround(sum, { color: 'line', pad: 20, radius: 20 }).show(total + 0.3);
-  },
-
-  // Scene 4: The parallelogram family
-  (s) => {
-    shape(s, [
-      [830, 270],
-      [1050, 270],
-      [1090, 170],
-      [870, 170],
-    ]).show(0);
-    s.text('parallelogram', { x: 960, y: 320, size: 34 }).show(0);
-    const rightAngles = s.said('four right angles');
-    s.arrow('M 880 345 L 700 440').draw(rightAngles, 0.5);
-    s.text('four right angles', { x: 740, y: 360, anchor: 'right', size: 30, color: 'muted' }).show(
-      rightAngles,
-    );
-    const rectangle = s.said('it becomes a rectangle');
-    shape(s, rect(600, 520, 240, 130)).show(rectangle);
-    s.text('rectangle', { x: 600, y: 630, size: 34 }).show(rectangle);
-    const equalSides = s.said('all four sides equal');
-    s.arrow('M 1040 345 L 1220 440').draw(equalSides, 0.5);
-    s.text('four equal sides', { x: 1180, y: 360, anchor: 'left', size: 30, color: 'muted' }).show(
-      equalSides,
-    );
-    const rhombus = s.said('it becomes a rhombus');
-    shape(s, [
-      [1320, 430],
-      [1420, 520],
-      [1320, 610],
-      [1220, 520],
-    ]).show(rhombus);
-    s.text('rhombus', { x: 1320, y: 660, size: 34 }).show(rhombus);
-    const both = s.said('Do both');
-    s.arrow('M 690 665 L 875 740').draw(both, 0.5);
-    s.arrow('M 1230 695 L 1045 745').draw(both, 0.5);
-    const square = shape(s, rect(960, 760, 140, 140)).show(s.said('you get a square'));
-    const name = s.text('square', { x: 960, y: 880, size: 34 }).show(s.said('you get a square'));
-    const every = s.said('every square is a rectangle');
-    square.color(every, 'brass').pulse(every + 0.3, 1.08);
-    s.boxAround([square, name], { pad: 18, radius: 20 }).draw(s.said('most exact name'), 0.6);
-  },
-
-  // Scene 5: Kites, trapeziums and diagonals
-  (s) => {
-    const row = s.group();
-    const K = [
-      [520, 280],
-      [600, 350],
-      [520, 540],
-      [440, 350],
-    ];
-    shape(s, K, { parent: row }).show(0);
-    ticks(s, K[0], K[1], 1, { parent: row }).show(s.said('two pairs of equal sides'));
-    ticks(s, K[3], K[0], 1, { parent: row }).show(s.said('two pairs of equal sides'));
-    ticks(s, K[1], K[2], 2, { parent: row }).show(s.said('each pair sits'));
-    ticks(s, K[2], K[3], 2, { parent: row }).show(s.said('each pair sits'));
-    s.text('kite', { parent: row, x: 520, y: 600, size: 34 }).show(0);
-    const trap = s.said('A trapezium has');
-    const T = [
-      [840, 480],
-      [1080, 480],
-      [1030, 320],
-      [900, 320],
-    ];
-    shape(s, T, { parent: row }).show(trap);
-    chevrons(s, T[0], T[1], 1, { parent: row }).show(trap + 0.8);
-    chevrons(s, T[3], T[2], 1, { parent: row }).show(trap + 0.8);
-    s.text('trapezium', { parent: row, x: 960, y: 600, size: 34 }).show(trap);
-    const iso = s.said('it is an isosceles trapezium');
-    const I = [
-      [1280, 480],
-      [1520, 480],
-      [1460, 320],
-      [1340, 320],
-    ];
-    shape(s, I, { parent: row }).show(iso);
-    chevrons(s, I[0], I[1], 1, { parent: row }).show(iso);
-    chevrons(s, I[3], I[2], 1, { parent: row }).show(iso);
-    ticks(s, I[1], I[2], 1, { parent: row }).show(iso + 0.3);
-    ticks(s, I[3], I[0], 1, { parent: row }).show(iso + 0.3);
-    s.text('isosceles trapezium', { parent: row, x: 1400, y: 600, size: 34 }).show(iso);
-
-    const clues = s.said('The diagonals are');
-    row.hide(clues - 0.4, 0.4);
-    const shapes = [
-      ['In a rectangle', rect(480, 400, 220, 130), ['equal'], false],
-      [
-        'In a rhombus',
-        [
-          [800, 290],
-          [890, 400],
-          [800, 510],
-          [710, 400],
-        ],
-        ['cut in half', 'at right angles'],
-        true,
-      ],
-      [
-        'In a kite',
-        [
-          [1120, 290],
-          [1200, 360],
-          [1120, 520],
-          [1040, 360],
-        ],
-        ['at right angles', 'one cut in half'],
-        true,
-      ],
-      ['In a square', rect(1440, 400, 180, 180), ['all three'], true],
-    ];
-    shapes.forEach(([words, P, caption, right], i) => {
-      const x = [480, 800, 1120, 1440][i];
-      const at = s.said(words);
-      shape(s, P).show(clues);
-      s.line(P[0][0], P[0][1], P[2][0], P[2][1], { color: 'skyDeep', width: 4 }).draw(at, 0.5);
-      s.line(P[1][0], P[1][1], P[3][0], P[3][1], { color: 'skyDeep', width: 4 }).draw(
-        at + 0.3,
-        0.5,
-      );
-      if (right) {
-        const d1 = [P[2][0] - P[0][0], P[2][1] - P[0][1]];
-        const d2 = [P[3][0] - P[1][0], P[3][1] - P[1][1]];
-        const den = d1[0] * d2[1] - d1[1] * d2[0];
-        const t = ((P[1][0] - P[0][0]) * d2[1] - (P[1][1] - P[0][1]) * d2[0]) / den;
-        const X = [P[0][0] + d1[0] * t, P[0][1] + d1[1] * t];
-        corner(s, X, P[0], P[1], 20, { color: 'brassDeep' }).show(at + 0.8);
-      }
-      caption.forEach((c, j) =>
-        s.text(c, { x, y: 600 + j * 45, size: 30 }).show(at + 0.6 + j * 0.8),
-      );
-    });
-  },
-
-  // Scene 6: Symmetry
-  (s) => {
-    const fold = s.group();
-    shape(s, rect(520, 400, 260, 150), { parent: fold }).show(0);
-    const kite = [
-      [960, 280],
-      [1040, 350],
-      [960, 540],
-      [880, 350],
-    ];
-    shape(s, kite, { parent: fold }).show(0);
-    const para = [
-      [1270, 470],
-      [1470, 470],
-      [1530, 330],
-      [1330, 330],
-    ];
-    shape(s, para, { parent: fold }).show(0);
-    const dash = { parent: fold, color: 'brassDeep', width: 4, dash: '14 10' };
-    const two = s.said('A rectangle has two');
-    s.line(520, 290, 520, 510, dash).show(two);
-    s.line(360, 400, 680, 400, dash).show(two + 0.4);
-    s.text('2 lines', { parent: fold, x: 520, y: 600, size: 34 }).show(two + 0.6);
-    const one = s.said('A kite has one');
-    s.line(960, 250, 960, 570, dash).show(one);
-    s.text('1 line', { parent: fold, x: 960, y: 600, size: 34 }).show(one + 0.4);
-    const none = s.said('A parallelogram has none');
-    s.text('no lines', { parent: fold, x: 1400, y: 600, size: 34 }).show(none + 0.4);
-
-    const turn = s.said('Now turn a shape');
-    fold.hide(turn - 0.4, 0.4);
-    const spin = s.group();
-    const P = [
-      [570, 500],
-      [770, 500],
-      [830, 360],
-      [630, 360],
-    ];
-    shape(s, P, { parent: spin, fill: 'tile' }).show(turn);
-    const copy = shape(s, P, { parent: spin, fill: 'none', color: 'brass', dash: '14 10' }).show(
-      turn,
-    );
-    const count = s.said('Count how many times');
-    copy.rotate(count, 180, 1.4).rotate(count + 2.2, 360, 1.4);
-    s.dot(700, 430, { parent: spin, r: 8, color: 'brassDeep' }).show(turn);
-    s.text('order 2', { parent: spin, x: 700, y: 620, font: 'jost', size: 40 }).show(
-      s.said('order is two'),
-    );
-    const K = [
-      [1240, 310],
-      [1320, 380],
-      [1240, 570],
-      [1160, 380],
-    ];
-    shape(s, K, { parent: spin, fill: 'tile', about: [1240, 440] }).show(turn);
-    const kcopy = shape(s, K, {
-      parent: spin,
+    s.text('Symmetry', { x: 960, y: 130, font: 'jost', size: 56 }).show(0);
+    const left = s.group();
+    const V = regular(620, 470, 180, 5);
+    const C = centre(V);
+    shape(s, V, { parent: left, fill: 'tile' }).show(0);
+    const five = s.said('five of them');
+    symmetryLines(s, V, { parent: left }).forEach((l, k) => l.draw(five + k * 0.25, 0.4));
+    s.text('5 lines of symmetry', { parent: left, x: 620, y: 700, size: 32 }).show(five + 1.2);
+    const turn = s.said('Now turn the pentagon');
+    const copy = shape(s, V, {
+      parent: left,
       fill: 'none',
       color: 'brass',
       dash: '14 10',
-      about: [1240, 440],
+      about: C,
     }).show(turn);
-    kcopy.rotate(s.said('A kite fits'), 360, 2.4);
-    s.dot(1240, 440, { parent: spin, r: 8, color: 'brassDeep' }).show(turn);
-    s.text('order 1', { parent: spin, x: 1240, y: 640, font: 'jost', size: 40 }).show(
-      s.said('order is one'),
+    s.dot(C[0], C[1], { parent: left, r: 8, color: 'brassDeep' }).show(turn);
+    const full = s.said('one full turn');
+    [turn + 0.8, turn + 1.6, turn + 2.4, full, full + 0.8].forEach((t, k) =>
+      copy.rotate(t, 72 * (k + 1), 0.6),
     );
-
-    const reg = s.said('A regular polygon has');
-    spin.hide(reg - 0.4, 0.4);
-    const H = regular(960, 430, 190, 6);
-    const hexWords = s.said('A regular hexagon');
-    shape(s, H, { fill: 'tile' }).show(reg);
-    for (let k = 0; k < 3; k++) {
-      const a = H[k];
-      const b = H[k + 3];
-      const u = [(b[0] - a[0]) / 380, (b[1] - a[1]) / 380];
-      s.line(a[0] - u[0] * 24, a[1] - u[1] * 24, b[0] + u[0] * 24, b[1] + u[1] * 24, {
-        color: 'brassDeep',
-        width: 4,
-        dash: '14 10',
-      }).show(hexWords + k * 0.3);
-      const m1 = [(H[k][0] + H[k + 1][0]) / 2, (H[k][1] + H[k + 1][1]) / 2];
-      const m2 = [(H[k + 3][0] + H[(k + 4) % 6][0]) / 2, (H[k + 3][1] + H[(k + 4) % 6][1]) / 2];
-      const L = Math.hypot(m2[0] - m1[0], m2[1] - m1[1]);
-      const w = [(m2[0] - m1[0]) / L, (m2[1] - m1[1]) / L];
-      s.line(m1[0] - w[0] * 24, m1[1] - w[1] * 24, m2[0] + w[0] * 24, m2[1] + w[1] * 24, {
-        color: 'brassDeep',
-        width: 4,
-        dash: '14 10',
-      }).show(hexWords + 0.9 + k * 0.3);
-    }
-    s.text('6 lines, order 6', { x: 960, y: 700, font: 'jost', size: 44 }).show(
-      s.said('six lines'),
+    s.text('order 5', { parent: left, x: 620, y: 755, font: 'jost', size: 36 }).show(
+      s.said('for the pentagon it is five'),
     );
-  },
-
-  // Scene 7: Worked example on a grid
-  (s) => {
-    const g = (x, y) => [560 + x * 100, 860 - y * 100];
-    for (let x = 0; x <= 7; x++) {
-      s.line(g(x, 0)[0], 860, g(x, 5)[0], 360, { color: 'line', width: 2 }).show(0);
-      s.text(String(x), { x: g(x, 0)[0], y: 900, size: 28, color: 'muted' }).show(0);
-    }
-    for (let y = 0; y <= 5; y++) {
-      s.line(560, g(0, y)[1], 1260, g(0, y)[1], { color: 'line', width: 2 }).show(0);
-      if (y) s.text(String(y), { x: 532, y: g(0, y)[1], size: 28, color: 'muted' }).show(0);
-    }
-    s.text('Name the shape', { x: 1600, y: 300, font: 'jost', size: 44 }).show(0);
-    const A = g(1, 1);
-    const B = g(5, 1);
-    const C = g(6, 4);
-    const D = g(2, 4);
-    const fill = s.path(closed([A, B, C, D]), { fill: 'tile', stroke: null });
-    const list = s.group();
-    const pts = [
-      ['Plot A at', A, 'A', [610, 810], 'A(1, 1)'],
-      ['B at five', B, 'B', [1110, 810], 'B(5, 1)'],
-      ['C at six', C, 'C', [1210, 410], 'C(6, 4)'],
-      ['And D at', D, 'D', [710, 410], 'D(2, 4)'],
-    ];
-    pts.forEach(([words, p, name, l, coords], i) => {
-      const at = s.said(words);
-      s.dot(p[0], p[1], { r: 11 }).pop(at);
-      s.text(name, { x: l[0], y: l[1], font: 'jost', size: 40 }).show(at);
-      s.text(coords, { parent: list, x: 1330, y: 400 + i * 70, anchor: 'left', size: 36 }).show(at);
-    });
-    const moves = s.said('Now count the moves');
-    list.hide(moves, 0.3);
-    const side = (p, q) => s.line(p[0], p[1], q[0], q[1], { width: 4 }).draw(moves, 0.8);
-    const AB = side(A, B);
-    const BC = side(B, C);
-    const CD = side(D, C);
-    const DA = side(A, D);
-    const rows = [
-      ['A B goes four', 'AB: 4 right', [AB], 'skyDeep'],
-      ['so does D C', 'DC: 4 right', [CD], 'skyDeep'],
-      ['A D goes one', 'AD: 1 right, 3 up', [DA], 'brassDeep'],
-      ['so does B C', 'BC: 1 right, 3 up', [BC], 'brassDeep'],
-    ];
-    rows.forEach(([words, t, lines, c], i) => {
-      const at = s.said(words);
-      lines.forEach((l) => l.color(at, c));
-      s.text(t, { x: 1330, y: 400 + i * 70, anchor: 'left', size: 34, color: c }).show(at);
-    });
-    const name = s.said('a parallelogram');
-    fill.show(name);
-    const answer = s.text('parallelogram', { x: 1560, y: 680, font: 'jost', size: 44 }).show(name);
-    s.boxAround(answer, { pad: 16, radius: 16 }).draw(name + 0.3, 0.6);
-    const notes = s.text(['no right angle,', 'AD < 4'], {
-      x: 1560,
-      y: 750,
-      size: 28,
-      color: 'muted',
-    });
-    notes.part(0).show(s.said('There is no right angle'));
-    notes.part(1).show(s.said('A D is shorter'));
-    answer.pulse(s.said('Its exact name'), 1.08);
-  },
-
-  // Scene 8: Common mistakes and summary
-  (s) => {
-    s.text('Watch out', { x: 960, y: 140, font: 'jost', size: 56 }).show(0);
-    const watch = s.group();
-    const rows = [
-      ['A rhombus that is not a square', 'A rhombus that is not a square is not regular.'],
-      ['A square standing', 'A square on its corner is still a square.'],
-      ['And the lowest order', 'The lowest order of rotational symmetry is 1.'],
-    ];
-    rows.forEach(([words, t], i) => {
-      s.text(t, { parent: watch, x: 260, y: 300 + i * 120, anchor: 'left', size: 38 }).show(
-        s.said(words),
-      );
-    });
-    shape(
-      s,
-      [
-        [1400, 255],
-        [1470, 300],
-        [1400, 345],
-        [1330, 300],
-      ],
-      { parent: watch, fill: 'tile' },
-    ).show(s.said('A rhombus that is not a square') + 0.4);
-    shape(s, regular(1400, 420, 50, 4), { parent: watch, fill: 'tile' }).show(
-      s.said('A square standing') + 0.4,
-    );
-    s.text('order 1, not 0', {
-      parent: watch,
-      x: 1400,
-      y: 540,
+    const rule = s.said('For every regular polygon');
+    s.text('sides = lines = order', {
+      parent: left,
+      x: 1320,
+      y: 290,
       font: 'jost',
-      size: 38,
+      size: 40,
       color: 'brassDeep',
-    }).show(s.said('not zero'));
+    }).show(rule);
+    const H = regular(1320, 500, 140, 6);
+    shape(s, H, { parent: left, fill: 'tile' }).show(rule + 0.3);
+    const lines = s.said('the number of lines of symmetry');
+    symmetryLines(s, H, { parent: left }).forEach((l, k) => l.draw(lines + k * 0.2, 0.4));
+    s.text('6 sides, 6 lines, order 6', { parent: left, x: 1320, y: 700, size: 32 }).show(
+      s.said('are all the same'),
+    );
+    const tarek = s.said('Tarek says');
+    left.hide(tarek - 0.3, 0.4);
+    const K = [
+      [760, 300],
+      [850, 390],
+      [760, 640],
+      [670, 390],
+    ];
+    shape(s, K, { fill: 'tile', about: [760, 450] }).show(tarek);
+    const kc = shape(s, K, {
+      fill: 'none',
+      color: 'brass',
+      dash: '14 10',
+      about: [760, 450],
+    }).show(tarek);
+    kc.rotate(tarek + 0.6, 360, 2.6);
+    s.dot(760, 450, { r: 8, color: 'brassDeep' }).show(tarek);
+    const zero = s
+      .text('Tarek: order 0?', { x: 1240, y: 400, font: 'jost', size: 46, color: 'danger' })
+      .show(s.said('has order zero'));
+    s.cross(zero, s.said('That last fit'), { r: 60 });
+    s.text('lowest order: 1', {
+      x: 1240,
+      y: 560,
+      font: 'jost',
+      size: 46,
+      color: 'success',
+    }).show(s.said('the lowest order is one'));
+  },
 
-    const recap = s.said('Name a polygon by');
-    watch.hide(recap - 0.5, 0.4);
-    const list = s.group();
+  // Scene 4: Sides, parallel sides and angles
+  (s) => {
+    s.text('Sides and angles', { x: 960, y: 130, font: 'jost', size: 56 }).show(0);
+    const P = [
+      [230, 450],
+      [410, 450],
+      [450, 310],
+      [270, 310],
+    ];
+    const Rc = rect(750, 380, 240, 140);
+    const Rh = [
+      [1170, 300],
+      [1290, 380],
+      [1170, 460],
+      [1050, 380],
+    ];
+    const Sq = rect(1590, 380, 150, 150);
+    const panels = [
+      ['A parallelogram has', 'parallelogram', 330, P],
+      ['A rectangle is', 'rectangle', 750, Rc],
+      ['A rhombus has', 'rhombus', 1170, Rh],
+      ['A square has', 'square', 1590, Sq],
+    ];
+    const at = {};
+    panels.forEach(([words, name, x, pts]) => {
+      at[name] = s.said(words);
+      shape(s, pts, { fill: 'tile' }).show(at[name]);
+      s.text(name, { x, y: 230, font: 'jost', size: 36 }).show(at[name]);
+    });
+    const list = (x, t, rows) =>
+      rows.forEach((r, i) => s.text(r, { x, y: 540 + i * 46, size: 28 }).show(t + i * 1.2));
+    // Parallelogram: both pairs parallel, opposite sides equal, opposite angles equal.
+    const pt = s.said('two pairs of parallel sides');
+    chevrons(s, P[0], P[1], 1).show(pt);
+    chevrons(s, P[3], P[2], 1).show(pt);
+    chevrons(s, P[0], P[3], 2, {}, 0.6).show(pt + 0.3);
+    chevrons(s, P[1], P[2], 2, {}, 0.6).show(pt + 0.3);
+    const ps = s.said('opposite sides equal');
+    ticks(s, P[0], P[1], 1, {}).show(ps);
+    ticks(s, P[3], P[2], 1, {}).show(ps);
+    const pa = s.said('opposite angles equal');
+    angleArc(s, P[0], P[1], P[3], 1).show(pa);
+    angleArc(s, P[2], P[3], P[1], 1).show(pa);
+    angleArc(s, P[1], P[2], P[0], 2).show(pa + 0.3);
+    angleArc(s, P[3], P[0], P[2], 2).show(pa + 0.3);
+    list(330, pt, ['2 pairs of parallel sides', 'opposite sides equal', 'opposite angles equal']);
+    // Rectangle.
+    const ra = at.rectangle;
+    chevrons(s, Rc[0], Rc[1], 1).show(ra + 0.4);
+    chevrons(s, Rc[3], Rc[2], 1).show(ra + 0.4);
+    ticks(s, Rc[0], Rc[1], 1).show(ra + 0.6);
+    ticks(s, Rc[3], Rc[2], 1).show(ra + 0.6);
+    const right = s.said('all right angles');
+    corners(s, Rc).forEach((c) => c.show(right));
+    list(750, ra, ['2 pairs of parallel sides', 'opposite sides equal', 'all angles 90°']);
+    // Rhombus.
+    const rb = at.rhombus;
+    chevrons(s, Rh[0], Rh[1], 1).show(rb + 0.4);
+    chevrons(s, Rh[3], Rh[2], 1).show(rb + 0.4);
+    const four = s.said('all four sides are the same length');
+    allTicks(s, Rh, 1).forEach((t) => t.show(four));
+    list(1170, rb, ['2 pairs of parallel sides', 'all sides equal', 'opposite angles equal']);
+    // Square.
+    const sa = at.square;
+    allTicks(s, Sq, 1).forEach((t) => t.show(sa + 0.4));
+    corners(s, Sq).forEach((c) => c.show(s.said('all four angles are right angles')));
+    list(1590, sa, ['2 pairs of parallel sides', 'all sides equal', 'all angles 90°']);
+  },
+
+  // Scene 5: Kites and trapeziums
+  (s) => {
+    const kite = s.group({ ox: 480, oy: 410 });
+    const K = [
+      [480, 260],
+      [560, 340],
+      [480, 570],
+      [400, 340],
+    ];
+    shape(s, K, { parent: kite, fill: 'tile' }).show(0);
+    const name = s.text('kite', { x: 480, y: 650, font: 'jost', size: 38 }).show(0);
+    const eq = s.said('two pairs of equal sides');
+    ticks(s, K[0], K[1], 1, { parent: kite }).show(eq);
+    ticks(s, K[3], K[0], 1, { parent: kite }).show(eq);
+    ticks(s, K[1], K[2], 2, { parent: kite }).show(eq + 0.4);
+    ticks(s, K[2], K[3], 2, { parent: kite }).show(eq + 0.4);
+    const ang = s.said('one pair of equal angles');
+    angleArc(s, K[1], K[2], K[0], 1, { parent: kite }).show(ang);
+    angleArc(s, K[3], K[0], K[2], 1, { parent: kite }).show(ang);
+    const dia = s.said('a diamond');
+    kite.rotate(dia, 90, 0.8);
+    name.hide(dia, 0.3);
+    const dq = s
+      .text('diamond?', { x: 480, y: 650, font: 'jost', size: 38, color: 'muted' })
+      .show(dia + 0.3);
+    const back = s.said('never changes its name');
+    kite.rotate(back, 0, 0.8);
+    dq.hide(back, 0.3);
+    s.text('still a kite', { x: 480, y: 650, font: 'jost', size: 38, color: 'success' }).show(
+      back + 0.6,
+    );
+    const tr = s.said('A trapezium has');
+    const T = [
+      [840, 500],
+      [1100, 500],
+      [1040, 340],
+      [880, 340],
+    ];
+    shape(s, T, { fill: 'tile' }).show(tr);
+    chevrons(s, T[0], T[1], 1).show(tr + 0.6);
+    chevrons(s, T[3], T[2], 1).show(tr + 0.6);
+    s.text('trapezium', { x: 970, y: 580, font: 'jost', size: 36 }).show(tr);
+    s.text('exactly 1 pair of parallel sides', { x: 970, y: 630, size: 28 }).show(
+      s.said('exactly one pair'),
+    );
+    const iso = s.said('An isosceles trapezium');
+    const I = [
+      [1310, 500],
+      [1570, 500],
+      [1500, 340],
+      [1380, 340],
+    ];
+    shape(s, I, { fill: 'tile' }).show(iso);
+    chevrons(s, I[0], I[1], 1).show(iso + 0.4);
+    chevrons(s, I[3], I[2], 1).show(iso + 0.4);
+    s.text('isosceles trapezium', { x: 1440, y: 580, font: 'jost', size: 36 }).show(iso);
+    const legs = s.said('other two sides equal');
+    ticks(s, I[1], I[2], 1).show(legs);
+    ticks(s, I[3], I[0], 1).show(legs);
+    s.text('other two sides equal', { x: 1440, y: 630, size: 28 }).show(legs);
+    const pairs = s.said('two pairs of equal angles');
+    angleArc(s, I[0], I[1], I[3], 1).show(pairs);
+    angleArc(s, I[1], I[2], I[0], 1).show(pairs);
+    angleArc(s, I[2], I[3], I[1], 2).show(pairs + 0.4);
+    angleArc(s, I[3], I[0], I[2], 2).show(pairs + 0.4);
+    s.text('2 pairs of equal angles', { x: 1440, y: 676, size: 28 }).show(pairs);
+  },
+
+  // Scene 6: The family tree
+  (s) => {
+    const B = (label, x, y, w = 290) => ({
+      x,
+      y,
+      w,
+      item: s.box({ x, y, w, h: 76, label, math: false, size: 38, radius: 14, stroke: 2 }),
+    });
+    const link = (a, b, t) =>
+      s.line(a.x, a.y + 38, b.x, b.y - 38, { color: 'muted', width: 3 }).draw(t, 0.5);
+    const Q = B('Quadrilateral', 960, 220);
+    Q.item.show(0);
+    s.text('the hierarchy (family tree)', { x: 960, y: 120, size: 32, color: 'muted' }).show(
+      s.said('called a hierarchy'),
+    );
+    const tree = s.said('family tree');
+    const Ki = B('Kite', 560, 400, 220);
+    const Pa = B('Parallelogram', 960, 400);
+    const Tr = B('Trapezium', 1360, 400, 250);
+    [Ki, Pa, Tr].forEach((b) => {
+      b.item.show(tree);
+      link(Q, b, tree);
+    });
+    const Re = B('Rectangle', 1160, 590, 250);
+    const rt = s.said('A rectangle is a special');
+    Re.item.show(rt);
+    const pr = link(Pa, Re, rt);
+    const Rh = B('Rhombus', 760, 590, 230);
+    const rh = s.said('A rhombus is a special');
+    Rh.item.show(rh);
+    const pq = link(Pa, Rh, rh);
+    const Sq = B('Square', 960, 780, 220);
+    const both = s.said('A square is both');
+    Sq.item.show(both);
+    const s1 = link(Re, Sq, both);
+    const s2 = link(Rh, Sq, both);
+    const every = s.said('every square is a rectangle');
+    [s1, pr].forEach((l) => l.color(every, 'brass'));
+    [s2, pq].forEach((l) => l.color(every + 1.2, 'brass'));
+    Sq.item.color(every, 'brassDeep');
+    link(Ki, Rh, s.said('also a special kite'));
+    const Is = B('Isosceles trapezium', 1530, 590, 330);
+    const it = s.said('an isosceles trapezium is');
+    Is.item.show(it);
+    link(Tr, Is, it);
+    const up = s.said('It never works upwards');
+    ['Never upwards: most', 'rectangles are not squares'].forEach((t, i) =>
+      s.text(t, { x: 1530, y: 710 + i * 40, size: 28, color: 'danger' }).show(up),
+    );
+    const charts = s.said('Some charts count');
+    ['Some charts put the', 'parallelogram under the', 'trapezium: follow the chart'].forEach(
+      (t, i) => s.text(t, { x: 330, y: 640 + i * 40, size: 28, color: 'muted' }).show(charts),
+    );
+  },
+
+  // Scene 7: Back in the car
+  (s) => {
+    s.box({
+      x: 960,
+      y: 240,
+      w: 860,
+      h: 90,
+      label: 'Clue 1: four sides, four right angles',
+      math: false,
+      size: 38,
+      color: 'skyDeep',
+      textColor: 'ink',
+    }).show(0);
+    s.text('proves: a rectangle', {
+      x: 960,
+      y: 335,
+      font: 'jost',
+      size: 40,
+      color: 'success',
+    }).show(s.said('prove a rectangle'));
+    const might = s.said('The shape might be a square');
+    const L = rect(700, 520, 400, 150);
+    const S = rect(1180, 520, 170, 170);
+    const long = shape(s, L, { fill: 'tile' }).show(might);
+    corners(s, L).forEach((c) => c.show(might + 0.2));
+    shape(s, S, { fill: 'tile' }).show(might + 0.5);
+    corners(s, S).forEach((c) => c.show(might + 0.7));
+    const sheet = s.said('score sheet');
+    long.color(sheet, 'success');
+    s.text("Rana's shape", { x: 700, y: 640, size: 32, color: 'success' }).show(sheet);
+    const second = s.said('needs a second clue');
+    s.box({
+      x: 960,
+      y: 740,
+      w: 640,
+      h: 80,
+      label: 'Clue 2: four equal sides',
+      math: false,
+      size: 36,
+      color: 'skyDeep',
+      textColor: 'ink',
+    }).show(second);
+    allTicks(s, S, 1).forEach((t) => t.show(s.said('all four sides are equal')));
+    const rh = s.said('Four equal sides on their own');
+    const R = [
+      [1560, 430],
+      [1640, 520],
+      [1560, 610],
+      [1480, 520],
+    ];
+    shape(s, R, { fill: 'tile' }).show(rh);
+    allTicks(s, R, 1).forEach((t) => t.show(rh + 0.3));
+    s.text('only a rhombus', { x: 1560, y: 660, size: 30, color: 'muted' }).show(
+      s.said('only prove a rhombus'),
+    );
+    const fin = s
+      .text('Clue 1 + Clue 2: a square', {
+        x: 960,
+        y: 860,
+        font: 'jost',
+        size: 44,
+        color: 'success',
+      })
+      .show(s.said('the most exact name'));
+    s.boxAround(fin, { pad: 14, radius: 14 }).draw(s.said('really prove'), 0.6);
+  },
+
+  // Scene 8: Recap and your turn
+  (s) => {
+    const recap = s.group();
     [
-      ['Name a polygon by', 'Name a polygon by its number of sides.'],
-      ['add up to three hundred', 'The angles of a quadrilateral add up to 360°.'],
-      ['diagonals and symmetry', 'Sides, angles, diagonals, symmetry: the most exact name.'],
+      ['To recap', 'Regular polygon: equal sides and equal angles'],
+      ['as many lines of symmetry', 'n sides: n lines of symmetry, order n'],
+      ['Describe a quadrilateral', 'Quadrilateral: sides, parallel sides, angles'],
+      ['use the family tree', 'Family tree: the most exact name'],
     ].forEach(([words, t], i) => {
       const at = s.said(words);
-      s.text(t, { parent: list, x: 260, y: 300 + i * 110, anchor: 'left', size: 38 }).show(at);
-      s.line(260, 355 + i * 110, 1500, 355 + i * 110, {
-        parent: list,
+      s.text(t, { parent: recap, x: 300, y: 250 + i * 110, anchor: 'left', size: 38 }).show(at);
+      s.line(300, 300 + i * 110, 1500, 300 + i * 110, {
+        parent: recap,
         color: 'line',
         width: 2,
-        layer: 'under',
       }).draw(at, 0.5);
     });
     const turn = s.said('Now your turn');
-    list.hide(turn - 0.3, 0.4);
+    recap.hide(turn - 0.3, 0.4);
     const card = s.group();
-    s.box({ parent: card, x: 960, y: 520, w: 1240, h: 240, radius: 20, color: 'brass', stroke: 3 });
-    s.text('Your turn: one pair of parallel sides and one line of symmetry.', {
+    s.box({ parent: card, x: 960, y: 330, w: 1200, h: 240, radius: 20, color: 'brass', stroke: 3 });
+    s.text("Your turn: Rana's next shape", {
       parent: card,
       x: 960,
-      y: 480,
+      y: 260,
       font: 'jost',
       size: 44,
     });
-    s.text('Which quadrilateral is it?', { parent: card, x: 960, y: 570, font: 'jost', size: 44 });
+    s.text('Clue 1: exactly one pair of parallel sides', {
+      parent: card,
+      x: 960,
+      y: 335,
+      size: 36,
+    });
+    s.text('Clue 2: the other two sides are equal', { parent: card, x: 960, y: 395, size: 36 });
     card.show(turn, 0.3);
+    const shout = s
+      .text('Tarek: square!', { x: 960, y: 520, font: 'jost', size: 42, color: 'brassDeep' })
+      .show(s.said('Tarek shouts square again'));
     const pause = s.group();
-    s.line(950, 800, 950, 836, { parent: pause, color: 'muted', width: 6 });
-    s.line(970, 800, 970, 836, { parent: pause, color: 'muted', width: 6 });
+    s.line(950, 625, 950, 665, { parent: pause, color: 'muted', width: 6 });
+    s.line(970, 625, 970, 665, { parent: pause, color: 'muted', width: 6 });
     const at = s.said('Pause the video');
     pause.show(at, 0.3);
-    s.compassArc(960, 818, 40, at, 0.6);
+    const arc = s.compassArc(960, 645, 46, at, 0.6);
+    const out = s.said('so Tarek is out again');
+    s.cross(shout, out, { r: 40 });
+    const one = s.said('One pair makes a trapezium');
+    pause.hide(one - 0.3, 0.3);
+    arc.group.hide(one - 0.3, 0.3);
+    const I = [
+      [620, 740],
+      [900, 740],
+      [830, 610],
+      [690, 610],
+    ];
+    shape(s, I, { fill: 'tile' }).show(one);
+    chevrons(s, I[0], I[1], 1).show(one + 0.3);
+    chevrons(s, I[3], I[2], 1).show(one + 0.3);
+    const iso = s.said('make it an isosceles trapezium');
+    ticks(s, I[1], I[2], 1).show(iso);
+    ticks(s, I[3], I[0], 1).show(iso);
+    s.text('isosceles trapezium', {
+      x: 1260,
+      y: 675,
+      font: 'jost',
+      size: 46,
+      color: 'success',
+    }).show(iso + 0.4);
   },
 ]);

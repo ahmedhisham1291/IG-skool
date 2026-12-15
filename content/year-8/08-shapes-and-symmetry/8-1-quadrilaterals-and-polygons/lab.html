@@ -739,7 +739,7 @@
             hint: 'Use flat and upright sides so that every angle is a right angle. Then make one pair of sides longer than the other.',
           },
           {
-            text: 'Make a kite.',
+            text: 'Make a kite that is not a rhombus.',
             start: 'square',
             want: 'kite',
             hint: 'Keep AB and AD equal. Move C away from A along the diagonal, so CB and CD stay equal but longer.',
@@ -774,7 +774,7 @@
         var REFS = [
           {
             name: 'Polygon',
-            rule: '3 to 10 sides: triangle to decagon',
+            rule: '3 to 12 sides: triangle to dodecagon',
             def: 'A flat, closed shape with straight sides.',
             poly: 6,
           },
@@ -1787,6 +1787,11 @@
               msg = 'Yes: now it is ' + article(nm) + '. ' + reason(a);
             } else if (!a.ok) {
               msg = 'Not yet: ' + a.status;
+            } else if (ch.want === 'kite' && (nm === 'rhombus' || nm === 'square')) {
+              msg =
+                'Not yet: this is ' +
+                article(nm) +
+                '. It is a special kite, but the challenge asks for a kite that is not a rhombus.';
             } else if (nm === 'square' && (ch.want === 'rectangle' || ch.want === 'rhombus')) {
               msg =
                 'That is a square. Every square is ' +
