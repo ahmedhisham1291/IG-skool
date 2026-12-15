@@ -4,7 +4,7 @@
     "wrong": ["a", "c", "d"]
   },
   "q02-sample-size": {
-    "right": ["25", "25.0"],
+    "right": ["25", "25.0", "25 bottles"],
     "wrong": ["4000", "4025", "3975"]
   },
   "q03-why-sample-matches": {
@@ -40,7 +40,7 @@
     "wrong": ["79", "49", "60"]
   },
   "q11-estimate-walk": {
-    "right": ["144", "144.0"],
+    "right": ["144", "144.0", "144 students"],
     "wrong": ["12", "24", "0.24"]
   },
   "q12-random-start": {
@@ -60,7 +60,7 @@
     "wrong": ["b", "c", "d"]
   },
   "e04-sample-size-sum": {
-    "right": ["35"],
+    "right": ["35", "35 students", "35 people"],
     "wrong": ["15", "20", "300"]
   },
   "e05-find-k": {
@@ -80,7 +80,7 @@
     "wrong": ["a", "c", "d"]
   },
   "e09-ten-percent": {
-    "right": ["36"],
+    "right": ["36", "36 members"],
     "wrong": ["3.6", "10", "350"]
   },
   "e10-random-digits": {
@@ -88,7 +88,7 @@
     "wrong": ["b", "c", "d"]
   },
   "e11-estimate-cats": {
-    "right": ["270", "270.0"],
+    "right": ["270", "270.0", "270 students"],
     "wrong": ["18", "22.5", "15"]
   },
   "e12-last-phone": {
@@ -144,7 +144,7 @@
     "wrong": ["a", "b", "d"]
   },
   "s04-estimate-bus": {
-    "right": ["210", "210.0"],
+    "right": ["210", "210.0", "210 workers"],
     "wrong": ["14", "15", "23.3"]
   },
   "s05-phone-survey": {
@@ -154,5 +154,17 @@
   "s06-find-start": {
     "right": ["13"],
     "wrong": ["-7", "3", "193"]
+  },
+  "e22-percent-step": {
+    "right": ["20"],
+    "wrong": ["38", "152", "5", "0.05", "760"]
+  },
+  "e23-last-from-second": {
+    "right": ["481"],
+    "wrong": ["506", "500", "475", "456"]
+  },
+  "e24-school-size": {
+    "right": ["700", "700 students"],
+    "wrong": ["15.75", "4200", "630", "105"]
   }
 }

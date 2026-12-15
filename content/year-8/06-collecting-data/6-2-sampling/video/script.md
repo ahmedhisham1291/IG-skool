@@ -135,7 +135,7 @@ biased method. We look at bias in more detail in the next lesson."
    columns next to the pitch.
 2. "next to the football pitch": a dashed `skyDeep` box round the 10 dots by the pitch.
 3. "Nine out of ten": "By the pitch: 9 of 10 = 90%".
-4. "in the whole school": "Whole school: 24 of 60 = 40%".
+4. "in the whole school": "Whole yard: 24 of 60 = 40%".
 5. "This sample is biased": the word "Biased" in `danger`.
 6. "does not fix": "Bigger does not fix bias".
 

@@ -42,7 +42,8 @@
       "type": "numeric",
       "stem_md": "A juice company tests $25$ bottles from a batch of $4000$ bottles. What is the sample size?",
       "answer_key": {
-        "value": 25
+        "value": 25,
+        "units": ["bottles"]
       },
       "solution_md": "The sample size is the number of bottles tested: $n = 25$. The $4000$ is the size of the population, the whole batch.",
       "marks": 1,
@@ -165,7 +166,7 @@
         "correct": "b"
       },
       "solution_md": "$38$ is on the list. $71$ is more than $60$: skip it. $05$ is on the list. $38$ again is a repeat: skip it. $60$ is on the list. $92$ is more than $60$: skip it. $17$ is on the list. So the members are $38$, $05$, $60$ and $17$. Keeping $71$ or the second $38$ is the mistake in the other answers.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-2", "multi-step", "sampling", "random numbers"]
     },
@@ -258,7 +259,8 @@
       "type": "numeric",
       "stem_md": "In a random sample of $50$ of the $600$ students at a school, $12$ walk to school. Estimate the number of students in the school who walk to school.",
       "answer_key": {
-        "value": 144
+        "value": 144,
+        "units": ["students", "pupils"]
       },
       "solution_md": "In the sample, $\\frac{12}{50}$ walk. Use the same fraction of the school: $\\frac{12}{50} \\times 600 = 12 \\times 12 = 144$. The answer $12$ is only the sample, not the whole school.",
       "marks": 2,
@@ -268,7 +270,7 @@
     {
       "ref": "q12-random-start",
       "type": "mcq",
-      "stem_md": "Ms Amal has an alphabetical list of $30$ students and wants a systematic sample of $10$. Amir says: \\\"Take every $3$rd name, starting at name $1$.\\\" Hana says: \\\"Choose a random start from $1$ to $3$, then take every $3$rd name.\\\" Which statement is correct?",
+      "stem_md": "Ms Amal has an alphabetical list of $30$ students and wants a systematic sample of $10$. Amir says: \"Take every $3$rd name, starting at name $1$.\" Hana says: \"Choose a random start from $1$ to $3$, then take every $3$rd name.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
@@ -291,7 +293,7 @@
         "correct": "b"
       },
       "solution_md": "With Amir's plan, name $1$ is always chosen and names $2$ and $3$ never are, so the students do not have the same chance. Hana's random start from $1$ to $3$ fixes this. Both plans choose $10$ students, so (d) is wrong too.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "explain", "sampling", "systematic sampling"]
     },
@@ -390,7 +392,8 @@
       "type": "numeric",
       "stem_md": "Samira asks $15$ boys and $20$ girls from her year group about their favourite subject. What is her sample size?",
       "answer_key": {
-        "value": 35
+        "value": 35,
+        "units": ["students", "pupils", "people"]
       },
       "solution_md": "The sample is everyone she asks: $15 + 20 = 35$ students. So $n = 35$.",
       "marks": 1,
@@ -486,7 +489,8 @@
       "type": "numeric",
       "stem_md": "A sports club has $360$ members. The coach wants a sample of $10\\%$ of the members. What sample size should she use?",
       "answer_key": {
-        "value": 36
+        "value": 36,
+        "units": ["members", "people"]
       },
       "solution_md": "$10\\%$ of $360$ is $360 \\div 10 = 36$ members.",
       "marks": 1,
@@ -519,7 +523,7 @@
         "correct": "a"
       },
       "solution_md": "$07$ is on the list. $93$ is more than $90$: skip it. $41$ is on the list. $07$ again is a repeat: skip it. $88$ is on the list. $00$ is not a member: skip it. $56$ is on the list. So the members are $07$, $41$, $88$ and $56$.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-2", "multi-step", "sampling", "random numbers"]
     },
@@ -528,7 +532,8 @@
       "type": "numeric",
       "stem_md": "In a random sample of $80$ of the $1200$ students at a school, $18$ have a pet cat. Estimate how many students in the school have a pet cat.",
       "answer_key": {
-        "value": 270
+        "value": 270,
+        "units": ["students", "pupils"]
       },
       "solution_md": "The fraction in the sample is $\\frac{18}{80}$. For the school: $\\frac{18}{80} \\times 1200 = 18 \\times 15 = 270$. The answer $18$ is the sample only.",
       "marks": 2,
@@ -573,7 +578,7 @@
         "correct": "b"
       },
       "solution_md": "Mariam's sample is ten times bigger, so it is more reliable. Her percentage is $\\frac{46}{200} \\times 100 = 23\\%$. $46\\%$ forgets to divide by $200$, and $26.5\\%$ wrongly gives the small sample the same weight.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-2", "multi-step", "sampling", "sample size"]
     },
@@ -705,14 +710,14 @@
         "correct": "b"
       },
       "solution_md": "$k = 3000 \\div 100 = 30$, so plan (b) is a systematic sample of $100$ spread through the whole list. Monday-morning visitors, volunteers and the newest members are each one kind of member, so those samples are likely to be biased.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "problem solving", "explain", "sampling", "choosing a method"]
     },
     {
       "ref": "e19-find-mistake-k",
       "type": "mcq",
-      "stem_md": "Tamer wants a systematic sample of $30$ tickets from $450$ tickets. He writes: \\\"$k = 30 \\div 450$, so I take every $0.07$th ticket.\\\" Which statement is correct?",
+      "stem_md": "Tamer wants a systematic sample of $30$ tickets from $450$ tickets. He writes: \"$k = 30 \\div 450$, so I take every $0.07$th ticket.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
@@ -735,7 +740,7 @@
         "correct": "b"
       },
       "solution_md": "Tamer divided the wrong way. The step is population size divided by sample size: $450 \\div 30 = 15$, so he takes every $15$th ticket after a random start from $1$ to $15$. That gives $450 \\div 15 = 30$ tickets. Every $30$th ticket would give only $15$ tickets, and a step of $0.07$ or $420$ makes no sense.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "sampling", "systematic sampling"]
     },
@@ -765,7 +770,7 @@
         "correct": "b"
       },
       "solution_md": "Students at a football club are much more likely to say football, so Plan A is biased however many she asks. Plan B is random, so it is more likely to represent the school. Size helps only when the method is fair.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "explain", "sampling", "bias"]
     },
@@ -795,9 +800,46 @@
         "correct": "a"
       },
       "solution_md": "The step $6$ matches the pattern of the trays, so loaf $6$, $12$, $18$, ... are all the hot-wall loaf. The sample shows only one kind of loaf. A random sample, or a step that does not match the pattern, would be better.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "problem solving", "explain", "sampling", "choosing a method"]
+    },
+    {
+      "ref": "e22-percent-step",
+      "type": "numeric",
+      "stem_md": "A school has $760$ students. The head teacher wants a systematic sample of $5\\%$ of the students. What step $k$ should she use?",
+      "answer_key": {
+        "value": 20
+      },
+      "solution_md": "First find the sample size: $5\\%$ of $760$ is $760 \\div 100 \\times 5 = 38$ students. Then $k = \\text{population size} \\div \\text{sample size} = 760 \\div 38 = 20$. So she takes every $20$th student after a random start from $1$ to $20$. The answer $38$ is the sample size, not the step, and $760 \\div 5 = 152$ divides by the percentage instead of finding the sample size first.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "e23-last-from-second",
+      "type": "numeric",
+      "stem_md": "A list has $500$ items, numbered $1$ to $500$. A systematic sample takes every $25$th item after a random start. The second item chosen is item $31$. What is the number of the last item chosen?",
+      "answer_key": {
+        "value": 481
+      },
+      "solution_md": "The start is one step before the second item: $31 - 25 = 6$. The sample size is $500 \\div 25 = 20$ items. The last item is the $20$th, which is the start plus $19$ steps: $6 + 19 \\times 25 = 6 + 475 = 481$. Check: one more step gives $506$, which is past item $500$. Adding $20$ steps to the start, or $19$ steps to item $31$, both give $506$: not on the list.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "e24-school-size",
+      "type": "numeric",
+      "stem_md": "Nadia asks a random sample of $40$ students at her school, and $6$ of them cycle to school. From her sample she estimates that $105$ students in the whole school cycle. How many students are in the school?",
+      "answer_key": {
+        "value": 700,
+        "units": ["students", "pupils"]
+      },
+      "solution_md": "Her estimate is the sample fraction of the school: $\\frac{6}{40}$ of the school is $105$ students. Simplify: $\\frac{6}{40} = \\frac{3}{20}$. If $3$ twentieths are $105$ students, one twentieth is $105 \\div 3 = 35$ students, and the whole school is $35 \\times 20 = 700$ students. Check: $\\frac{6}{40} \\times 700 = 105$. Working out $\\frac{6}{40} \\times 105 = 15.75$ uses the fraction the wrong way round, and $105 \\times 40 = 4200$ forgets the $6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "context", "sampling", "estimate"]
     },
     {
       "ref": "s01-sample-hospital",
@@ -867,7 +909,7 @@
         "correct": "c"
       },
       "solution_md": "$23$ is on the list. $50$ is on the list, as the list goes up to $50$. $77$ is more than $50$: skip it. $09$ is on the list. $23$ again is a repeat: skip it. $41$ is on the list. So the players are $23$, $50$, $09$ and $41$. Skipping $50$ is a common slip.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-2", "multi-step", "sampling", "random numbers"]
     },
@@ -876,7 +918,8 @@
       "type": "numeric",
       "stem_md": "In a random sample of $60$ of the $900$ workers at a factory, $14$ come to work by bus. Estimate how many of the workers come by bus.",
       "answer_key": {
-        "value": 210
+        "value": 210,
+        "units": ["workers", "people"]
       },
       "solution_md": "$\\frac{14}{60} \\times 900 = 14 \\times 15 = 210$ workers.",
       "marks": 2,
@@ -909,7 +952,7 @@
         "correct": "b"
       },
       "solution_md": "Adults who work during the day are out on a Tuesday morning, so the people who answer are mostly those at home. The time chosen makes the sample biased, and a large size does not fix that.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "explain", "sampling", "bias"]
     },
@@ -1034,6 +1077,15 @@
       },
       {
         "ref": "e21-bakery-pattern"
+      },
+      {
+        "ref": "e22-percent-step"
+      },
+      {
+        "ref": "e23-last-from-second"
+      },
+      {
+        "ref": "e24-school-size"
       }
     ]
   }

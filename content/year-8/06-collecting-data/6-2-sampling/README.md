@@ -1,9 +1,9 @@
 # Year 8, lesson 6.2: Sampling
 
 This folder holds the complete lesson 6.2 "Sampling" of Year 8, Unit 6 Collecting data. It teaches
-the Year 8 topic first and then extends it to the Year 9 topic in the same lesson. `pack.json` is
-the lesson pack: notes with 7 worked examples, 39 questions with worked solutions, a 12-question
-practice quiz and a 21-question exam of other questions (30 marks, 30 minutes and 2 attempts), and
+the Year 8 topic first and then extends it in the same lesson. `pack.json` is
+the lesson pack: notes with 7 worked examples, 42 questions with worked solutions, a 12-question
+practice quiz and a 24-question exam of other questions (30 marks, 30 minutes and 2 attempts), and
 6 spare questions for the end-of-unit test. `diagrams/` holds the 5 SVG pictures the notes use
 (population and sample, random numbers, sample size, a biased sample, a systematic sample).
 `lab.html` is a self-contained interactive lab: a school yard of 200 students on a grid, with five

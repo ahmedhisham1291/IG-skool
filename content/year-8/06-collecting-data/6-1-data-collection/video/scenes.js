@@ -254,7 +254,7 @@ lessonVideo([
   // Scene 6: Choose a method and the people
   (s) => {
     s.text('Choose a method and the people', { x: 960, y: 140, font: 'jost', size: 52 }).show(0);
-    s.text('Do Year 9 pupils sleep enough on school nights?', {
+    s.text('Do Year 8 pupils sleep enough on school nights?', {
       x: 960,
       y: 230,
       size: 38,
@@ -274,13 +274,13 @@ lessonVideo([
       color: 'danger',
       fill: 'dangerSoft',
     }).show(s.said('Tarek plans to ask'));
-    s.text('Not a mix of Year 9 pupils, and not a school night', {
+    s.text('Not a mix of Year 8 pupils, and not a school night', {
       x: 960,
       y: 650,
       size: 32,
       color: 'danger',
     }).show(s.said('They are not a mix'));
-    card(s, 'Pupils from every Year 9 class, about a school night', 960, 740, 960, 80, {
+    card(s, 'Pupils from every Year 8 class, about a school night', 960, 740, 960, 80, {
       size: 34,
       color: 'success',
       fill: 'successSoft',
@@ -306,11 +306,11 @@ lessonVideo([
     );
     const in150 = s.said('A height of one hundred and fifty goes');
     s.dot(hx(150), 620, { r: 12, color: 'success' }).pop(in150);
-    s.text('150: in this class', { x: hx(150), y: 730, size: 30, color: 'success' }).show(in150);
+    s.text('150: in this class', { x: hx(150), y: 705, size: 30, color: 'success' }).show(in150);
     const next = s.said('sixty goes in the next class');
     s.dot(hx(160), 620, { r: 12, color: 'skyDeep' }).pop(next);
     bar(s, hx(160), hx(170), 460, 'skyDeep', true).show(next);
-    s.text('160: next class', { x: hx(170) - 20, y: 730, size: 30, color: 'skyDeep' }).show(next);
+    s.text('160: next class', { x: hx(160), y: 750, size: 30, color: 'skyDeep' }).show(next);
     const join = s.said('no gaps and no overlaps');
     bar(s, hx(140), hx(150), 460, 'skyDeep', true).show(join);
     bar(s, hx(170), hx(180), 520, 'skyDeep', true).show(join + 0.3);
