@@ -76,8 +76,9 @@ export function miniContentPad(frame: MiniFrame): number {
  * the bottom left, the resize handle at the top left. The username keeps clear of them. */
 export const MINI_CONTROL = 44;
 
-/** The resize handle's drawn mark in the top left corner. Its 44-point target is larger, but
- * the username (12 points in from the corner) only has to keep clear of the mark. */
+/** The corner the resize handle's mark claims at the top left: its arms run along the edges, no
+ * more than 6 points in. Its 44-point target is larger, but the username (12 points in from the
+ * edges) only has to keep clear of the mark. */
 export const MINI_HANDLE_MARK = 12;
 
 export function miniControlBoxes(size: Size): Box[] {

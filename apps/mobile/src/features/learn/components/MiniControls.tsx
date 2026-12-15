@@ -18,7 +18,7 @@ import { strings } from '@/strings';
 import { Icon, colors, radius } from '@/ui';
 import type { MiniAction, MiniTouch } from '../hooks/useMiniWindow';
 import { CLOSE_RING } from '../model/fullscreen';
-import { MINI_CONTROL, MINI_HANDLE_MARK } from '../model/miniPlayer';
+import { MINI_CONTROL } from '../model/miniPlayer';
 
 export interface MiniControlsProps {
   playing: boolean;
@@ -32,7 +32,9 @@ const DISC = 32;
 const BAND = 4;
 const LINE = 2;
 const INSET = 2;
-const MARK = MINI_HANDLE_MARK - INSET;
+/** The bracket's arms run 18 points along the two edges; they stay within BAND + INSET of the
+ * edges, so the username, 12 points in from both, is clear of them (MINI_HANDLE_MARK). */
+const MARK = 18;
 /** The white line sits in the middle of the ink band. */
 const EDGE = (BAND - LINE) / 2;
 
@@ -171,7 +173,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  // A corner bracket inside the window's rounded corner, within MINI_HANDLE_MARK of the edges.
+  // A corner bracket that follows the window's rounded corner.
   band: {
     marginLeft: INSET,
     marginTop: INSET,
