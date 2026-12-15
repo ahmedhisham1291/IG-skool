@@ -1,19 +1,22 @@
 // Server state of attachments: the lists, opening one, and adding one.
 import { isAppError, type Attachment } from '@ig-skool/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
 import { DetailedError, userMessage } from '@/lib/errors';
+import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { toast } from '@/ui';
 import {
   addFile,
   addLink,
   fetchAttachments,
+  fetchFileBytes,
   fetchOpenLink,
   readPickedFile,
   removeAttachment,
   type AttachmentFilter,
 } from '../api/attachments';
-import { openInBrowser, showInViewer } from '../api/device';
+import { openInBrowser } from '../api/device';
 import { attachmentKeys } from '../api/keys';
 import {
   checkFileBytes,
@@ -23,6 +26,8 @@ import {
   type FileProblem,
 } from '../model/files';
 import type { AttachRequest } from '../model/form';
+import type { ListedAttachment } from '../model/listed';
+import { openedFile, viewableType, type OpenedFile } from '../model/viewer';
 
 export function useAttachments(filter: AttachmentFilter, enabled = true) {
   return useQuery({
@@ -32,23 +37,58 @@ export function useAttachments(filter: AttachmentFilter, enabled = true) {
   });
 }
 
-/** Opens a link in the browser, or a file in the in-app viewer through a fresh signed link. */
-export async function openAttachment(a: Pick<Attachment, 'id' | 'kind' | 'url'>): Promise<void> {
-  if (a.kind === 'link') {
-    const link = safeLink(a.url);
-    if (!link) throw new DetailedError('link');
-    await openInBrowser(link);
-    return;
-  }
-  const url = viewerUrl(await fetchOpenLink(a.id));
-  if (!url) throw new DetailedError('link');
-  await showInViewer(url);
+/** Opens a link in the person's browser, after the shared https check. */
+export async function openLink(a: Pick<Attachment, 'id' | 'url'>): Promise<void> {
+  const link = safeLink(a.url);
+  if (!link) throw new DetailedError('link');
+  await openInBrowser(link);
 }
 
-/** Opening state for a list: which row is opening, and a toast when it fails. */
+/**
+ * The file to show in the in-app viewer: a fresh signed link on every open, then the bytes,
+ * checked against the stated type. Nothing is written to a file (docs/adr/0084).
+ */
+export async function loadFile(a: Pick<Attachment, 'id' | 'content_type'>): Promise<OpenedFile> {
+  const type = viewableType(a.content_type);
+  if (!type) throw new DetailedError('type');
+  const url = viewerUrl(await fetchOpenLink(a.id));
+  if (!url) throw new DetailedError('link');
+  const file = openedFile(await fetchFileBytes(url), type);
+  if (!file) throw new DetailedError('type');
+  return file;
+}
+
+/**
+ * The open file's bytes. Kept while the viewer shows them and dropped from memory as soon as it
+ * closes (no cache time); never read again by themselves while open.
+ */
+export function useOpenedFile(a: Pick<Attachment, 'id' | 'content_type'> | null) {
+  return useQuery({
+    queryKey: attachmentKeys.file(a?.id ?? ''),
+    queryFn: () => loadFile(a ?? { id: '', content_type: null }),
+    enabled: a !== null,
+    gcTime: 0,
+    staleTime: Infinity,
+    retry: false,
+  });
+}
+
+/** The viewer's state, with a file that would not open in the viewer's own words. */
+export function openedFileState(query: ReturnType<typeof useOpenedFile>): ViewState<OpenedFile> {
+  const state = toViewState(query);
+  if (state.status === 'error' && query.error instanceof DetailedError)
+    return { ...state, message: strings.attachments.openFailed };
+  return state;
+}
+
+/**
+ * Opening from a list: a link goes to the browser (a toast when it fails); a file opens in the
+ * in-app viewer, under the app's screenshot block, never in the system browser.
+ */
 export function useOpenAttachment() {
+  const [viewing, setViewing] = useState<ListedAttachment | null>(null);
   const mutation = useMutation({
-    mutationFn: openAttachment,
+    mutationFn: openLink,
     onError: (error) => {
       const message =
         error instanceof DetailedError ? strings.attachments.openFailed : userMessage(error);
@@ -56,8 +96,10 @@ export function useOpenAttachment() {
     },
   });
   return {
-    open: (a: Attachment) => mutation.mutate(a),
+    open: (a: ListedAttachment) => (a.kind === 'link' ? mutation.mutate(a) : setViewing(a)),
     openingId: mutation.isPending ? (mutation.variables?.id ?? null) : null,
+    viewing,
+    close: () => setViewing(null),
   };
 }
 

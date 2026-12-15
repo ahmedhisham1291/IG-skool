@@ -3,18 +3,18 @@ import { DetailedError } from '@/lib/functions';
 import { strings } from '@/strings';
 import * as api from '../api/attachments';
 import * as device from '../api/device';
-import { addErrorMessage, openAttachment, sendAttachment } from '../hooks/useAttachments';
+import { addErrorMessage, loadFile, openLink, sendAttachment } from '../hooks/useAttachments';
 import { CLASS, LESSON, sampleAttachments, samplePdf } from '../model/samples';
 import { startValues } from '../screens/AddAttachmentScreen';
 
 jest.mock('../api/device', () => ({
   pickFile: jest.fn(),
-  showInViewer: jest.fn(() => Promise.resolve()),
   openInBrowser: jest.fn(() => Promise.resolve()),
 }));
 jest.mock('../api/attachments', () => ({
   fetchAttachments: jest.fn(),
   fetchOpenLink: jest.fn(),
+  fetchFileBytes: jest.fn(),
   addLink: jest.fn(),
   addFile: jest.fn(),
   readPickedFile: jest.fn(),
@@ -36,25 +36,43 @@ beforeEach(() => jest.clearAllMocks());
 
 describe('opening', () => {
   it('opens a link in the browser without asking the server', async () => {
-    await openAttachment(link);
+    await openLink(link);
     expect(mocked.device.openInBrowser).toHaveBeenCalledWith('https://www.desmos.com/calculator');
     expect(mocked.api.fetchOpenLink).not.toHaveBeenCalled();
   });
 
   it('refuses a link that is not https', async () => {
-    await expect(openAttachment({ ...link, url: 'javascript:alert(1)' })).rejects.toBeInstanceOf(
+    await expect(openLink({ ...link, url: 'javascript:alert(1)' })).rejects.toBeInstanceOf(
       DetailedError,
     );
     expect(mocked.device.openInBrowser).not.toHaveBeenCalled();
   });
 
-  it('asks for a fresh signed link on every open and shows it in the viewer', async () => {
+  it('asks for a fresh signed link on every load and downloads the file from it', async () => {
     mocked.api.fetchOpenLink.mockResolvedValue('https://x.co/sign/a.pdf?token=t&download=a.pdf');
-    await openAttachment(file);
-    await openAttachment(file);
+    mocked.api.fetchFileBytes.mockResolvedValue(PDF);
+    await loadFile(file);
+    const opened = await loadFile(file);
     expect(mocked.api.fetchOpenLink).toHaveBeenCalledTimes(2);
     expect(mocked.api.fetchOpenLink).toHaveBeenCalledWith(file.id);
-    expect(mocked.device.showInViewer).toHaveBeenCalledWith('https://x.co/sign/a.pdf?token=t');
+    expect(mocked.api.fetchFileBytes).toHaveBeenCalledWith('https://x.co/sign/a.pdf?token=t');
+    expect(opened).toEqual({ kind: 'pdf', base64: 'JVBERi0xLjc=' });
+    expect(mocked.device.openInBrowser).not.toHaveBeenCalled();
+  });
+
+  it('refuses bytes that are not of the stated type', async () => {
+    mocked.api.fetchOpenLink.mockResolvedValue('https://x.co/sign/a.pdf?token=t');
+    mocked.api.fetchFileBytes.mockResolvedValue(PNG);
+    await expect(loadFile(file)).rejects.toBeInstanceOf(DetailedError);
+  });
+
+  it('shows an image from memory, as a data URI', async () => {
+    mocked.api.fetchOpenLink.mockResolvedValue('https://x.co/sign/b.png?token=t');
+    mocked.api.fetchFileBytes.mockResolvedValue(PNG);
+    await expect(loadFile({ id: file.id, content_type: 'image/png' })).resolves.toEqual({
+      kind: 'image',
+      uri: 'data:image/png;base64,iVBORw0KGgo=',
+    });
   });
 });
 

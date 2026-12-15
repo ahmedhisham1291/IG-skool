@@ -1,7 +1,7 @@
 // Attachments in the development gallery, with mock data only. The picker is a stand-in.
 import type { ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
-import { Screen, type GalleryEntry } from '@/ui';
+import { Screen, samplePictureUri, type GalleryEntry } from '@/ui';
 import type { ListedAttachment } from '../model/listed';
 import type { AttachValues } from '../model/form';
 import {
@@ -10,10 +10,13 @@ import {
   sampleAttachments,
   sampleClasses,
   sampleLessons,
+  sampleOpenedPdf,
   samplePdf,
 } from '../model/samples';
+import type { OpenedFile } from '../model/viewer';
 import { AddAttachmentView } from './AddAttachmentView';
 import { AttachmentsView, type RemoveProps } from './AttachmentsView';
+import { FileViewerView } from './FileViewerView';
 
 const noop = () => undefined;
 const g = 'Attachments';
@@ -70,6 +73,10 @@ function form(
       {...extra}
     />
   );
+}
+
+function viewer(title: string, state: ViewState<OpenedFile>) {
+  return <FileViewerView title={title} state={state} onClose={noop} onRetry={noop} />;
 }
 
 export const attachmentsGallery: GalleryEntry[] = [
@@ -151,5 +158,36 @@ export const attachmentsGallery: GalleryEntry[] = [
     title: 'Add a file, no classes',
     group: g,
     render: () => form({}, { classes: { status: 'ready', data: [] } }),
+  },
+  {
+    id: 'file-viewer-pdf',
+    title: 'File viewer, a PDF',
+    group: g,
+    render: () => viewer('Percentages worksheet', { status: 'ready', data: sampleOpenedPdf }),
+  },
+  {
+    id: 'file-viewer-image',
+    title: 'File viewer, an image',
+    group: g,
+    render: () =>
+      viewer('Board notes', { status: 'ready', data: { kind: 'image', uri: samplePictureUri } }),
+  },
+  {
+    id: 'file-viewer-loading',
+    title: 'File viewer, loading',
+    group: g,
+    render: () => viewer('Percentages worksheet', { status: 'loading' }),
+  },
+  {
+    id: 'file-viewer-error',
+    title: 'File viewer, failed',
+    group: g,
+    render: () =>
+      viewer('Percentages worksheet', {
+        status: 'error',
+        message: strings.attachments.openFailed,
+        offline: false,
+        retrying: false,
+      }),
   },
 ];

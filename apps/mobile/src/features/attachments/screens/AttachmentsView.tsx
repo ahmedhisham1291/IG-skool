@@ -1,7 +1,7 @@
 // A list of attachments in its loading, error, empty and ready states. Takes plain props, so the
 // gallery shows every state; the connected lists below wire the hooks to it.
 import { Paperclip } from 'lucide-react-native';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useCurrentUserId } from '@/features/auth';
 import { userMessage } from '@/lib/errors';
@@ -21,6 +21,7 @@ import { attachmentTitle } from '../model/files';
 import type { ListedAttachment } from '../model/listed';
 import { AttachmentRow } from '../components/AttachmentRow';
 import { useAttachments, useOpenAttachment, useRemoveAttachment } from '../hooks/useAttachments';
+import { FileViewer } from './FileViewer';
 
 export interface EmptyCopy {
   title: string;
@@ -38,6 +39,8 @@ export interface AttachmentsViewProps {
   empty: EmptyCopy;
   /** Removal, for teachers: which rows may be removed, and the confirmation. */
   remove?: RemoveProps;
+  /** The in-app viewer of the file being opened, over the list. */
+  viewer?: ReactNode;
 }
 
 export interface RemoveProps {
@@ -112,18 +115,20 @@ export function AttachmentsView(props: AttachmentsViewProps) {
         />
       ))}
       {remove ? <RemoveSheet remove={remove} /> : null}
+      {props.viewer}
     </View>
   );
 }
 
 function useList(filter: Parameters<typeof useAttachments>[0]) {
   const query = useAttachments(filter);
-  const { open, openingId } = useOpenAttachment();
+  const { open, openingId, viewing, close } = useOpenAttachment();
   return {
     state: toViewState(query),
     openingId,
     onOpen: open,
     onRetry: () => void query.refetch(),
+    viewer: <FileViewer attachment={viewing} onClose={close} />,
   };
 }
 
