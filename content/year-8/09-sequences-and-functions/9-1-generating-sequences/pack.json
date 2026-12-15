@@ -393,7 +393,8 @@
       "type": "numeric",
       "stem_md": "Houses are made from matchsticks in a row. Pattern 1 is one house of $6$ matchsticks. Each new house shares a wall with the one before and adds $5$ matchsticks. Which pattern uses $51$ matchsticks? Write the pattern number.",
       "answer_key": {
-        "value": 10
+        "value": 10,
+        "kind": "position"
       },
       "solution_md": "Count on in fives from $6$: $6, 11, 16, 21, 26, 31, 36, 41, 46, 51$. That is the 10th term, so pattern 10. Or: $51 - 6 = 45$ and $45 \\div 5 = 9$ more houses, so $1 + 9 = 10$ houses. $9$ forgets the first house.",
       "marks": 2,
@@ -461,7 +462,7 @@
       "stem_md": "Sequence A has first term $1$ and the rule \\\"multiply by $2$\\\". Sequence B has first term $20$ and the rule \\\"add $10$\\\". At which position is the term of A first bigger than the term of B? Write the position as a number.",
       "answer_key": {
         "value": 8,
-        "units": ["th"]
+        "kind": "position"
       },
       "solution_md": "List both. A: $1, 2, 4, 8, 16, 32, 64, 128$. B: $20, 30, 40, 50, 60, 70, 80, 90$. At position 7, $64$ is still less than $80$. At position 8, $128$ is bigger than $90$. So the answer is position 8.",
       "marks": 3,
@@ -474,7 +475,7 @@
       "stem_md": "Sequence P has the position-to-term rule term $= 3n + 2$. Sequence Q is the triangular numbers $1, 3, 6, 10, \\dots$ At which position is the term of Q first bigger than the term of P? Write the position as a number.",
       "answer_key": {
         "value": 6,
-        "units": ["th"]
+        "kind": "position"
       },
       "solution_md": "P: $5, 8, 11, 14, 17, 20$. Q: $1, 3, 6, 10, 15, 21$. At position 5, $15$ is less than $17$. At position 6, $21$ is bigger than $20$. So the answer is position 6.",
       "marks": 3,
@@ -552,7 +553,8 @@
       "type": "numeric",
       "stem_md": "Squares are made from matchsticks in a row: $4, 7, 10, \\dots$ matchsticks. Which pattern uses $31$ matchsticks? Write the pattern number.",
       "answer_key": {
-        "value": 10
+        "value": 10,
+        "kind": "position"
       },
       "solution_md": "Each new square adds $3$. $31 - 4 = 27$ and $27 \\div 3 = 9$ more squares, so $1 + 9 = 10$ squares: pattern 10. $9$ forgets the first square.",
       "marks": 2,

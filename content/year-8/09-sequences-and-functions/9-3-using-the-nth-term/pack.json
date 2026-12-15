@@ -212,7 +212,7 @@
       "stem_md": "Sequence A has $n$th term $3n + 5$ and sequence B has $n$th term $7n - 15$. In which position do the two sequences have the same term?",
       "answer_key": {
         "value": 5,
-        "units": ["th"]
+        "kind": "position"
       },
       "solution_md": "Set them equal: $3n + 5 = 7n - 15$. Take $3n$ from both sides: $5 = 4n - 15$. Add $15$: $20 = 4n$, so $n = 5$. Check: $3 \\times 5 + 5 = 20$ and $7 \\times 5 - 15 = 20$. The question asks for the position, $5$, not the term, $20$.",
       "marks": 2,
@@ -358,7 +358,7 @@
       "stem_md": "Which term of the sequence with $n$th term $2n + 1$ is $45$? Give its position $n$.",
       "answer_key": {
         "value": 22,
-        "units": ["nd"]
+        "kind": "position"
       },
       "solution_md": "Solve $2n + 1 = 45$: $2n = 44$, so $n = 22$. It is the $22$nd term. $91$ is the $45$th term, which answers a different question.",
       "marks": 1,
@@ -590,7 +590,7 @@
       "stem_md": "The $n$th term of a sequence is $61 - 4n$. Which term is $13$? Give its position $n$.",
       "answer_key": {
         "value": 12,
-        "units": ["th"]
+        "kind": "position"
       },
       "solution_md": "Solve $61 - 4n = 13$: take $13$ from $61$ to get $4n = 48$, so $n = 12$. Check: $61 - 48 = 13$. It is the $12$th term.",
       "marks": 2,
