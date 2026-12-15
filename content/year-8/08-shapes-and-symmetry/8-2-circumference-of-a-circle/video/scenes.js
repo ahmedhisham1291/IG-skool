@@ -24,234 +24,287 @@ const wheel = (s, cx, cy, r, o = {}) => {
   s.dot(cx, cy, { parent: g, r: 6 });
   return g;
 };
+// A row of text, left-aligned at x.
+const row = (s, t, x, y, o = {}) => s.text(t, { x, y, anchor: 'left', size: 38, ...o });
 
 lessonVideo([
   // Scene 1: Hook
   (s) => {
-    s.line(300, 720, 1620, 720, { width: 3, color: 'muted' }).show(0);
-    const w = wheel(s, 560, 560, 160, { spokes: 4, dot: true }).show(0);
-    const turn = s.said('Every time her front wheel');
-    w.move(turn, { x: 1565 }, 4).rotate(turn, 360, 4);
-    s.line(560, 720, 1565, 720, { width: 6, color: 'brass' }).draw(turn, 4);
-    s.text('How far?', { x: 1060, y: 860, font: 'jost', size: 56 }).show(s.said('But how far?'));
-    const ruler = s.said('You cannot hold a straight ruler');
-    s.rect(1265, 378, 600, 22, { color: 'muted', width: 2, radius: 4 }).show(ruler);
-    s.text('Ruler touches the curve at one point', {
-      x: 1565,
-      y: 330,
-      size: 30,
-      color: 'muted',
-    }).show(ruler + 0.4);
-    s.text('The circumference of a circle', { x: 960, y: 240, font: 'jost', size: 64 }).show(
-      s.said('Today we find a rule'),
+    s.text('The circumference of a circle', { x: 960, y: 130, font: 'jost', size: 60 }).show(0);
+    const [cx, cy, r] = [720, 530, 200];
+    s.circle(cx, cy, r, { width: 4, fill: 'tile' }).show(0);
+    s.text("Grandma's table", { x: cx, y: cy + r + 50, size: 32, color: 'muted' }).show(0);
+    row(s, '8 cousins', 1040, 300, { font: 'jost' }).show(s.said('eight cousins'));
+    const across = s.said('one point four metres across');
+    s.line(cx - r, cy, cx + r, cy, { color: 'skyDeep', width: 4 }).draw(across, 0.6);
+    s.text('1.4 m', { x: cx, y: cy - 34, font: 'jost', size: 36, color: 'skyDeep' }).show(
+      across + 0.3,
     );
+    const seat = s.said('sixty centimetres');
+    s.path(arc(cx, cy, r, 245.45, 294.55), { color: 'brass', width: 10 }).draw(seat, 0.6);
+    row(s, '60 cm of edge each', 1040, 370).show(seat);
+    const m = s.said('Marwan works out');
+    row(s, 'Marwan: edge about 2.2 m,', 1040, 460, { color: 'brassDeep' }).show(m);
+    row(s, 'so only 3 people fit', 1040, 510, { color: 'brassDeep' }).show(s.said('only three'));
+    row(s, 'Dina: no way!', 1040, 600, { color: 'skyDeep', font: 'jost' }).show(
+      s.said('does not believe him'),
+    );
+    const q = s
+      .text('How many cousins really fit?', { x: 960, y: 860, font: 'jost', size: 48 })
+      .show(s.said('how many cousins'));
+    s.underline(q).draw(s.said('you will know exactly'), 0.6);
   },
 
-  // Scene 2: Parts of a circle
+  // Scene 2: Parts of a circle, and pi from a string
   (s) => {
-    const [cx, cy, r] = [680, 540, 240];
-    s.text('Parts of a circle', { x: 960, y: 120, font: 'jost', size: 56 }).show(0);
-    const rim = s.circle(cx, cy, r, { width: 4 }).show(0);
-    const list = (y, words, color) =>
-      s.text(words, { x: 1120, y, size: 40, anchor: 'left', color });
-    const centre = s.said('the centre');
-    s.dot(cx, cy, { r: 9 }).pop(centre);
-    list(300, 'centre O', 'ink').show(centre);
-    const radius = s.said('is a radius');
-    const [rx, ry] = pt(cx, cy, r, -45);
-    s.line(cx, cy, rx, ry, { color: 'skyDeep', width: 5 }).draw(radius, 0.5);
-    list(380, 'radius r', 'skyDeep').show(radius);
-    const diameter = s.said('is a diameter');
-    s.line(cx - r, cy, cx + r, cy, { width: 4 }).draw(diameter, 0.6);
-    list(460, 'diameter d', 'ink').show(diameter);
-    s.math('d = 2r', { x: 1460, y: 460, size: 52, color: 'skyDeep' }).show(
-      s.said('two times the radius'),
-    );
-    const chord = s.said('A chord joins');
-    const [ax, ay] = pt(cx, cy, r, 35);
-    const [bx, by] = pt(cx, cy, r, 145);
-    s.line(bx, by, ax, ay, { color: 'success', width: 5 }).draw(chord, 0.5);
-    list(540, 'chord', 'success').show(chord);
-    const arcAt = s.said('An arc is');
-    s.path(arc(cx, cy, r, 195, 250), { color: 'brass', width: 10 }).draw(arcAt, 0.6);
-    list(620, 'arc', 'brassDeep').show(arcAt);
-    const round = s.said('the distance all the way round');
-    rim.color(round, 'brass', 0.4);
-    list(700, 'circumference C', 'brassDeep').show(round);
-  },
-
-  // Scene 3: Rolling a circle
-  (s) => {
-    const [x0, y, r] = [420, 700, 100];
-    const length = 2 * Math.PI * r;
-    s.text('Roll the circle', { x: 960, y: 120, font: 'jost', size: 56 }).show(0);
-    s.line(300, y, 1620, y, { width: 3, color: 'muted' }).show(0);
-    const g = s.group({ ox: x0, oy: y - r }).show(0);
-    s.circle(x0, y - r, r, { parent: g, width: 4 });
-    s.line(x0, y - 2 * r, x0, y, { parent: g, width: 3, color: 'skyDeep' });
-    const dot = s.dot(x0, y, { parent: g, r: 12 });
-    dot.pop(s.said('Put a dot on the edge'));
-    const roll = s.said('roll the circle for one full turn');
-    g.move(roll, { x: x0 + length }, 4).rotate(roll, 360, 4);
-    s.line(x0, y, x0 + length, y, { width: 8, color: 'brass' }).draw(roll, 4);
-    const measure = s.said('measure that line in diameters');
-    for (let n = 0; n <= 3; n += 1)
-      s.line(x0 + n * 2 * r, y + 10, x0 + n * 2 * r, y + 34, { width: 3, color: 'skyDeep' }).show(
-        measure,
-      );
-    ['One diameter', 'two,', 'three,'].forEach((words, i) =>
-      s
-        .text(String(i + 1), { x: x0 + (2 * i + 1) * r, y: 758, size: 36, color: 'skyDeep' })
-        .show(s.said(words)),
-    );
-    const bit = s.said('a little bit more');
-    s.ellipse(x0 + 6 * r + (length - 6 * r) / 2, y, 34, 26, { color: 'brassDeep', width: 3 }).draw(
-      bit,
-      0.5,
-    );
-    s.text('a bit more', { x: x0 + length + 60, y: 758, size: 34, anchor: 'left' }).show(bit);
-    s.math('C \\approx 3d + \\text{a bit}', { x: 960, y: 880, size: 64 }).show(
-      s.said('just over three diameters'),
-    );
-  },
-
-  // Scene 4: Pi, the same for every circle
-  (s) => {
-    const items = [
-      [600, 50, 'coin', '3.16'],
-      [930, 120, 'plate', '3.14'],
-      [1410, 190, 'wheel', '3.14'],
-    ];
-    s.text('Is it true for every circle?', { x: 960, y: 120, font: 'jost', size: 56 }).show(0);
-    s.text('not to scale', { x: 960, y: 200, size: 28, color: 'muted' }).show(0);
-    const divide = s.said('Divide each circumference');
-    const said = [
-      s.said('three point one six'),
-      s.said('three point one four'),
-      s.said('three point one four') + 0.4,
-    ];
-    items.forEach(([x, r, name, ratio], i) => {
-      s.circle(x, 430, r, { color: 'brass', width: 5 }).show(0);
-      s.text(name, { x, y: 690, size: 40 }).show(0);
-      s.line(x - r, 430, x + r, 430, { color: 'skyDeep', width: 4 }).draw(divide + i * 0.3, 0.5);
-      s.math(`C \\div d \\approx ${ratio}`, { x, y: 755, size: 40 }).show(said[i]);
-    });
-    const line = s.math(['C \\div d = \\pi', '\\approx 3.14'], { x: 960, y: 890, size: 72 });
-    line.part(0).show(s.said('We call it pi'));
-    line.part(1).show(s.said('so we use three point one four'));
-  },
-
-  // Scene 5: The formula
-  (s) => {
-    const [cx, cy, r] = [560, 540, 220];
-    s.circle(cx, cy, r, { color: 'brass', width: 5 }).show(0);
-    s.line(cx - r, cy, cx + r, cy, { width: 3 }).show(0);
+    const [cx, cy, r] = [560, 380, 130];
+    s.circle(cx, cy, r, { width: 4, fill: 'tile' }).show(0);
+    s.dot(cx, cy, { r: 7 }).show(0);
+    const parts = s.group();
+    const rad = s.said('The radius goes');
     const [rx, ry] = pt(cx, cy, r, -50);
-    s.line(cx, cy, rx, ry, { color: 'skyDeep', width: 4 }).show(0);
-    s.math('d', { x: 470, y: 580, size: 48 }).show(0);
-    s.math('r', { x: 610, y: 420, size: 48, color: 'skyDeep' }).show(0);
-    const top = s.math(['C = \\pi d', '= 2\\pi r'], { x: 1000, y: 260, size: 72, anchor: 'left' });
-    top.part(0).show(s.said('pi times the diameter'));
-    top.part(1).show(s.said('two pi times the radius'));
-    const at = { x: 1000, size: 56, anchor: 'left' };
-    s.math('d = 8 \\text{ cm}', { ...at, y: 380 }).show(s.said('diameter eight centimetres'));
-    const exact = s.said('eight pi centimetres');
-    s.math('C = 8\\pi \\text{ cm}', { ...at, y: 470 }).show(exact);
-    s.text('exact', { x: 1340, y: 470, size: 36, color: 'success', anchor: 'left' }).show(
-      s.said('That is the exact answer'),
+    s.line(cx, cy, rx, ry, { parent: parts, color: 'success', width: 4 }).draw(rad, 0.5);
+    row(s, 'radius: centre to edge', 900, 300, { parent: parts, color: 'success' }).show(rad);
+    const dia = s.said('the diameter goes');
+    s.line(cx - r, cy, cx + r, cy, { color: 'skyDeep', width: 4 }).draw(dia, 0.5);
+    row(s, 'diameter = 2 × radius', 900, 360, { parent: parts, color: 'skyDeep' }).show(
+      s.said('twice the radius'),
     );
-    s.math('8\\pi = 25.13\\ldots', { ...at, y: 560 }).show(s.said('eight pi is twenty-five'));
-    const dp = s.said('To one decimal place');
-    const last = s.math('C \\approx 25.1 \\text{ cm}', { ...at, y: 660 }).show(dp);
-    s.boxAround(last, { pad: 16, radius: 14 }).show(dp + 0.3);
+    const round = s.said('all the way round');
+    s.circle(cx, cy, r, { color: 'brass', width: 6 }).draw(round, 1);
+    row(s, 'circumference: all the way round', 900, 420, {
+      parent: parts,
+      color: 'brassDeep',
+    }).show(round);
+    const str = s.said('Dina wraps a string');
+    parts.hide(str, 0.3);
+    const d = 2 * r;
+    const x0 = 430;
+    const y0 = 640;
+    s.line(x0, y0, x0 + Math.PI * d, y0, { color: 'brass', width: 6 }).draw(str + 0.6, 1.4);
+    const lay = s.said('three diameters long');
+    for (let k = 0; k < 3; k++) {
+      const a = x0 + k * d;
+      s.line(a + 4, y0 - 30, a + d - 4, y0 - 30, { color: 'skyDeep', width: 4 }).draw(
+        lay + k * 0.4,
+        0.4,
+      );
+      s.text('d', { x: a + d / 2, y: y0 - 62, size: 32, color: 'skyDeep' }).show(lay + k * 0.4);
+    }
+    s.text('3 diameters and a little more', { x: 840, y: 700, size: 32 }).show(lay + 1.2);
+    const more = s.said('With a coin');
+    row(s, 'plate: C ÷ d ≈ 3.14', 900, 300).show(more - 0.8);
+    row(s, 'coin: C ÷ d ≈ 3.14', 900, 360).show(more);
+    row(s, 'bicycle wheel: C ÷ d ≈ 3.14', 900, 420).show(more + 0.8);
+    const all = s
+      .text('Every circle: C ÷ d ≈ 3.14', {
+        x: 960,
+        y: 800,
+        font: 'jost',
+        size: 46,
+        color: 'brassDeep',
+      })
+      .show(s.said('is always about three point one four'));
+    s.boxAround(all, { pad: 14, radius: 14 }).draw(s.said('is always about') + 1, 0.6);
+  },
+
+  // Scene 3: Pi and its approximate values
+  (s) => {
+    s.text('π', { x: 560, y: 440, font: 'jost', size: 240, color: 'brassDeep' }).show(0);
+    s.text('pi', { x: 560, y: 640, size: 40, color: 'muted' }).show(0);
+    row(s, 'π = 3.14159…', 960, 250, { font: 'jost', size: 46 }).show(
+      s.said('three point one four one five nine'),
+    );
+    const ap = s.said('approximate values');
+    row(s, 'Approximate values:', 960, 340, { size: 34, color: 'muted' }).show(ap);
+    const a1 = row(s, '3.14', 960, 410, { font: 'jost' }).show(s.said('like three point one four'));
+    const a2 = row(s, '3.142', 1160, 410, { font: 'jost' }).show(
+      s.said('three point one four two,'),
+    );
+    s.math(['\\frac{22}{7}'], { x: 1390, y: 410, size: 56 }).show(s.said('twenty-two sevenths'));
+    void a1;
+    const close = s.said('is the closest to pi');
+    s.ringAround(a2, { pad: 16 }).draw(close, 0.5);
+    s.text('closest', { x: 1210, y: 490, size: 30, color: 'brassDeep' }).show(close + 0.3);
+    s.box({
+      x: 1180,
+      y: 600,
+      w: 480,
+      h: 80,
+      label: 'π key: 3.141592654',
+      math: false,
+      size: 38,
+    }).show(s.said('pi key is much more accurate'));
+    s.text('Use the value the question gives; if none, use the π key.', {
+      x: 960,
+      y: 800,
+      size: 36,
+    }).show(s.said('Use the value'));
+  },
+
+  // Scene 4: The formula and Grandma's table
+  (s) => {
+    const f = s.math(['C = \\pi d', '= 2\\pi r'], { x: 960, y: 180, size: 64 });
+    f.part(0).show(s.said('equals pi times the diameter'));
+    f.part(1).show(s.said('two times pi times the radius'));
+    const [cx, cy, r] = [560, 560, 170];
+    const tab = s.said("For Grandma's table");
+    s.circle(cx, cy, r, { width: 4, fill: 'tile' }).show(tab);
+    s.line(cx - r, cy, cx + r, cy, { color: 'skyDeep', width: 4 }).show(tab);
+    s.text('1.4 m', { x: cx, y: cy - 30, font: 'jost', size: 34, color: 'skyDeep' }).show(tab);
+    row(s, 'C = π × 1.4', 900, 360).show(s.said('pi times one point four'));
+    row(s, '= 4.398 m', 900, 430).show(s.said('four point three nine eight metres'));
+    row(s, '60 cm = 0.6 m', 900, 500).show(s.said('Sixty centimetres'));
+    row(s, '4.398 ÷ 0.6 = 7.33', 900, 570).show(s.said('seven point three three'));
+    const fit = s.said('So seven cousins fit');
+    row(s, '7 cousins fit', 900, 650, { font: 'jost', size: 44, color: 'success' }).show(fit);
+    const step = (0.6 / (1.4 * Math.PI)) * 360;
+    for (let k = 0; k < 7; k++) {
+      const [x, y] = pt(cx, cy, r, -90 + k * step + step / 2);
+      s.dot(x, y, { r: 13, color: 'brassDeep' }).pop(fit + 0.2 + k * 0.15);
+    }
+    row(s, 'Marwan stands', 900, 730, { size: 32, color: 'muted' }).show(s.said('standing up'));
+  },
+
+  // Scene 5: Marwan's mistake and an estimate
+  (s) => {
+    s.text('Marwan: π × 0.7 = 2.2 m', {
+      x: 960,
+      y: 200,
+      font: 'jost',
+      size: 46,
+      color: 'danger',
+    }).show(s.said('He put the radius'));
+    s.text('the radius in place of the diameter', {
+      x: 960,
+      y: 260,
+      size: 32,
+      color: 'muted',
+    }).show(s.said('into pi times the diameter'));
+    const half = s.said('only half');
+    s.line(560, 380, 1360, 380, { color: 'brass', width: 18 }).draw(half, 0.6);
+    s.text('4.4 m', { x: 1440, y: 380, font: 'jost', size: 36, anchor: 'left' }).show(half);
+    s.line(560, 450, 960, 450, { color: 'danger', width: 18 }).draw(half + 0.6, 0.4);
+    s.text('2.2 m', { x: 1000, y: 450, font: 'jost', size: 36, anchor: 'left' }).show(half + 0.6);
+    const est = s.text(['Estimate: π ≈ 3, so C ≈ 3 × 1.4', ' = 4.2 m'], {
+      x: 960,
+      y: 600,
+      font: 'jost',
+      size: 44,
+    });
+    est.part(0).show(s.said('The circumference is about three times'));
+    est.part(1).show(s.said('is four point two'));
+    s.text('4.4 m: close', { x: 760, y: 720, font: 'jost', size: 40, color: 'success' }).show(
+      s.said('close to that'),
+    );
+    s.text('2.2 m: far off', { x: 1160, y: 720, font: 'jost', size: 40, color: 'danger' }).show(
+      s.said('nowhere near it'),
+    );
   },
 
   // Scene 6: Working backwards
   (s) => {
-    const [cx, cy, r] = [560, 560, 200];
-    s.text('Working backwards', { x: 960, y: 120, font: 'jost', size: 56 }).show(0);
-    s.circle(cx, cy, r, { color: 'brass', width: 6 }).show(0);
-    s.math('C = 44 \\text{ m}', { x: cx, y: 300, size: 48, color: 'brassDeep' }).show(
-      s.said('forty-four metres'),
+    const [cx, cy] = [560, 480];
+    const hoop = s.group({ ox: cx, oy: cy });
+    s.circle(cx, cy, 200, { parent: hoop, color: 'brass', width: 8 });
+    hoop.show(0);
+    s.text('C = 250 cm', { x: cx, y: 730, font: 'jost', size: 38 }).show(
+      s.said('two hundred and fifty centimetres'),
     );
-    const at = { x: 1000, size: 56, anchor: 'left' };
-    s.math('C = \\pi d', { ...at, y: 320 }).show(s.said('Circumference is pi times'));
-    s.math('d = C \\div \\pi', { ...at, y: 410 }).show(s.said('so divide by pi'));
-    const work = s.math(['d = 44 \\div \\pi', '= 14.0 \\text{ m}'], { ...at, y: 500 });
-    work.part(0).show(s.said('Forty-four divided by pi'));
-    const fourteen = s.said('fourteen point zero');
-    work.part(1).show(fourteen);
-    s.line(cx - r, cy, cx + r, cy, { color: 'skyDeep', width: 5 }).draw(fourteen, 0.5);
-    const halve = s.said('Halve it');
-    s.math('r = 14.0 \\div 2 = 7.0 \\text{ m}', { ...at, y: 600 }).show(halve);
-    const [rx, ry] = pt(cx, cy, r, 60);
-    s.line(cx, cy, rx, ry, { color: 'ink', width: 4 }).draw(halve, 0.5);
-    const rule = s.said('Remember');
-    const warn = s.math('C \\div \\pi \\text{ gives the diameter}', { x: 960, y: 880, size: 52 });
-    warn.show(rule);
-    s.boxAround(warn, { pad: 18, radius: 14 }).show(rule);
+    row(s, 'd = C ÷ π', 900, 300, { font: 'jost' }).show(s.said('divide the circumference by pi'));
+    const g = s.said('That gives');
+    s.line(cx - 200, cy, cx + 200, cy, { parent: hoop, color: 'skyDeep', width: 4 }).draw(g, 0.5);
+    row(s, 'd = 250 ÷ π = 79.577…', 900, 370).show(g);
+    row(s, 'd = 79.6 cm (3 s.f.)', 900, 440, { color: 'success' }).show(
+      s.said('three significant figures'),
+    );
+    row(s, 'r = d ÷ 2, or r = C ÷ 2π', 900, 530).show(s.said('For the radius'));
+    const twice = s.said('Marwan halves it twice');
+    row(s, 'Marwan: 79.6 ÷ 2 ÷ 2 = 19.9 cm', 900, 620, { color: 'danger' }).show(twice);
+    hoop.move(twice + 0.6, { scale: 0.25 }, 1);
+    s.text('plate size!', { x: 900, y: 690, anchor: 'left', size: 32, color: 'muted' }).show(
+      s.said('the size of a plate'),
+    );
   },
 
   // Scene 7: Semicircles and quarter circles
   (s) => {
-    const [cx, cy, r] = [560, 600, 260];
-    s.text('Perimeter of part of a circle', { x: 960, y: 120, font: 'jost', size: 56 }).show(0);
-    s.text('not to scale', { x: 960, y: 200, size: 28, color: 'muted' }).show(0);
-    const curve = s.path(arc(cx, cy, r, 180, 360), { width: 5 }).show(0);
-    const edge = s.line(cx - r, cy, cx + r, cy, { width: 5, color: 'line' }).show(0);
-    s.math('d = 10 \\text{ cm}', { x: cx, y: 660, size: 44 }).show(0);
-    const half = s.said('The curved arc is half');
-    curve.color(half, 'brass', 0.4);
-    const at = { x: 1000, size: 52, anchor: 'left' };
-    s.math('\\text{arc} = \\tfrac{1}{2} \\times \\pi \\times 10 = 5\\pi', { ...at, y: 300 }).show(
-      half,
+    const [sx, sy, sr] = [620, 600, 220];
+    s.path(arc(sx, sy, sr, 180, 360), { color: 'brass', width: 6 }).show(0);
+    s.line(sx - sr, sy, sx + sr, sy, { color: 'skyDeep', width: 4 }).show(0);
+    s.text('semicircle', { x: sx, y: sy + 50, size: 32, color: 'muted' }).show(0);
+    s.text('½ × πd + d', { x: sx, y: 270, font: 'jost', size: 44 }).show(
+      s.said('Its perimeter is half'),
     );
-    const add = s.said('Add the straight edge');
-    edge.color(add, 'skyDeep', 0.4);
-    s.math('+\\, 10', { ...at, y: 390 }).show(add);
-    const total = s.math(['P = 5\\pi + 10', '\\approx 25.7 \\text{ cm}'], { ...at, y: 480 });
-    total.part(0).show(s.said('Five pi plus ten'));
-    total.part(1).show(s.said('about twenty-five point seven'));
-    const quarter = s.said('A quarter circle');
-    const [qx, qy, qr] = [1080, 760, 160];
-    s.path(arc(qx, qy, qr, 270, 360), { color: 'brass', width: 5 }).draw(quarter, 0.6);
-    const radii = s.said('Add both radii');
-    s.path(`M ${qx} ${qy - qr} L ${qx} ${qy} L ${qx + qr} ${qy}`, {
-      color: 'skyDeep',
-      width: 5,
-    }).draw(radii, 0.6);
-    s.text('arc + 2 radii', { x: 1290, y: 680, size: 36, anchor: 'left' }).show(radii + 0.3);
-    s.math('r = 6\\!: \\; 3\\pi + 12 \\approx 21.4 \\text{ cm}', {
-      x: 1290,
-      y: 600,
+    const q = s.said('A quarter circle has');
+    const [qx, qy, qr] = [1180, 640, 200];
+    s.path(arc(qx, qy, qr, 270, 360), { color: 'brass', width: 6 }).show(q);
+    s.line(qx, qy, qx + qr, qy, { color: 'skyDeep', width: 4 }).show(q);
+    s.line(qx, qy, qx, qy - qr, { color: 'skyDeep', width: 4 }).show(q);
+    s.text('¼ × 2πr + 2r', { x: 1260, y: 330, font: 'jost', size: 44 }).show(q + 0.3);
+    s.text('quarter circle', { x: qx + 100, y: qy + 50, size: 32, color: 'muted' }).show(q);
+    const e = s.said('diameter eighteen centimetres');
+    s.text('18 cm', { x: sx, y: sy - 34, size: 32, color: 'skyDeep' }).show(e);
+    const w = s.text(['½ × π × 18', ' = 9π'], { x: sx, y: 730, font: 'jost', size: 40 });
+    w.part(0).show(s.said('half of pi times eighteen'));
+    w.part(1).show(s.said('which is nine pi'));
+    const p = s.text(['9π + 18', ' = 46.3 cm'], {
+      x: sx,
+      y: 800,
+      font: 'jost',
       size: 40,
-      anchor: 'left',
-    }).show(s.said('three pi plus twelve'));
+      color: 'success',
+    });
+    p.part(0).show(s.said('nine pi plus eighteen'));
+    p.part(1).show(s.said('forty-six point three'));
   },
 
-  // Scene 8: Summary and your turn
+  // Scene 8: Recap and your turn
   (s) => {
-    s.text('Summary', { x: 960, y: 140, font: 'jost', size: 56 }).show(0);
-    const at = { x: 560, anchor: 'left' };
-    s.math('d = 2r', { ...at, y: 270, size: 52 }).show(s.said('The diameter is two radii'));
-    s.math('C = \\pi d = 2\\pi r', { ...at, y: 360, size: 52 }).show(
-      s.said('The circumference is pi times'),
-    );
-    s.math('\\pi \\approx 3.14', { ...at, y: 450, size: 52 }).show(s.said('Pi is about'));
-    s.text('Exact: in terms of π. Or round at the end.', { ...at, y: 540, size: 40 }).show(
-      s.said('Give an exact answer'),
-    );
-    s.text('Part of a circle: arc + straight edges', { ...at, y: 630, size: 40 }).show(
-      s.said('For part of a circle'),
-    );
-    const turn = s.said('Your turn');
-    const card = s.math('\\text{Your turn: } r = 3.5 \\text{ cm. Find } C.', {
-      x: 900,
-      y: 860,
-      size: 52,
+    const recap = s.group();
+    [
+      ['To recap', 'π = C ÷ d ≈ 3.14'],
+      ['The circumference is pi times', 'C = πd = 2πr'],
+      ['Divide by pi', 'Backwards: d = C ÷ π'],
+      ['add the straight edges', 'Part of a circle: arc + straight edges'],
+    ].forEach(([words, t], i) => {
+      const at = s.said(words);
+      row(s, t, 300, 250 + i * 110, { parent: recap }).show(at);
+      s.line(300, 300 + i * 110, 1500, 300 + i * 110, {
+        parent: recap,
+        color: 'line',
+        width: 2,
+      }).draw(at, 0.5);
     });
-    card.show(turn);
-    s.boxAround(card, { pad: 22, radius: 20, color: 'brass', width: 3 }).show(turn);
-    s.compassArc(1330, 860, 36, s.said('check it in the quiz'), 0.6);
+    const turn = s.said('Now your turn');
+    recap.hide(turn - 0.3, 0.4);
+    const card = s.group();
+    s.box({ parent: card, x: 860, y: 300, w: 1040, h: 190, radius: 20, color: 'brass', stroke: 3 });
+    s.text('Your turn: a semicircle flower bed, 6 m across', {
+      parent: card,
+      x: 860,
+      y: 265,
+      font: 'jost',
+      size: 40,
+    });
+    s.text('Its perimeter, to 1 decimal place?', { parent: card, x: 860, y: 335, size: 36 });
+    card.show(turn, 0.3);
+    const pause = s.group();
+    s.line(1500, 280, 1500, 320, { parent: pause, color: 'muted', width: 6 });
+    s.line(1520, 280, 1520, 320, { parent: pause, color: 'muted', width: 6 });
+    const at = s.said('Pause the video');
+    pause.show(at, 0.3);
+    s.compassArc(1510, 300, 46, at, 0.6);
+    const [fx, fy, fr] = [640, 700, 160];
+    s.path(arc(fx, fy, fr, 180, 360), { color: 'brass', width: 6 }).show(turn);
+    s.line(fx - fr, fy, fx + fr, fy, { color: 'skyDeep', width: 4 }).show(turn);
+    s.text('6 m', { x: fx, y: fy + 40, size: 32, color: 'skyDeep' }).show(turn);
+    row(s, '½ × π × 6 = 3π = 9.42 m', 960, 520).show(s.said('nine point four two'));
+    row(s, '9.42 + 6 = 15.4 m', 960, 600, { font: 'jost', size: 44, color: 'success' }).show(
+      s.said('fifteen point four metres'),
+    );
+    row(s, 'Marwan: 9.4 m (no straight edge)', 960, 680, { size: 34, color: 'danger' }).show(
+      s.said('Marwan forgot'),
+    );
   },
 ]);
