@@ -4918,6 +4918,7 @@ ALTER TABLE "public"."billing_payments" OWNER TO "postgres";
 COMMENT ON TABLE "public"."billing_payments" IS 'Web payments (adr 0085): one row per provider transaction, kept for receipts and refunds. No card data.';
 
 
+
 CREATE TABLE IF NOT EXISTS "public"."class_members" (
     "class_id" "uuid" NOT NULL,
     "kid_id" "uuid" NOT NULL,
