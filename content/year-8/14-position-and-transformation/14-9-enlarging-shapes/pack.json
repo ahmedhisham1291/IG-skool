@@ -1,0 +1,766 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Enlarging shapes",
+    "summary": "Enlarge a shape on a grid from a centre with a whole-number or fractional scale factor, describe an enlargement fully, find the scale factor and the centre, and see how lengths, angles, perimeter and area change.",
+    "notes_md": "## Getting started\n\nNour is making a poster for her school's open day in Alexandria. She draws a small logo on squared\npaper, then wants a copy three times as big for the poster: the same shape, only bigger. If she\njust adds a few squares to every side, the logo looks stretched and wrong. Today we learn how to\nmake an exact bigger (or smaller) copy, and how to describe it. Warm up first.\n\n1. Write the coordinates of the point $3$ right and $2$ up from $(1, 1)$.\n2. Work out $\\frac{1}{2}$ of $10$.\n3. A rectangle is $4$ cm by $3$ cm. Find its perimeter and its area.\n4. Work out $3^2$.\n\n**Answers**\n\n1. $(4, 3)$\n2. $5$\n3. Perimeter $14$ cm, area $12$ cm$^2$\n4. $9$\n\n## Key words\n\n- **Enlargement** — a transformation that changes the size of a shape but not its shape: every\n  length is multiplied by the same number.\n- **Object** — the shape before the transformation.\n- **Image** — the shape after the transformation. Its vertices are written with a dash: $A^{\\prime}$ is\n  the image of $A$ and is read \"A dash\".\n- **Scale factor** — the number every length is multiplied by. We often call it $k$.\n- **Centre of enlargement** — the fixed point the shape is enlarged from. Every distance from the\n  centre is multiplied by the scale factor.\n- **Ray** — a straight line that starts at a point and goes on in one direction.\n- **Corresponding** — in the matching position: $A$ and $A^{\\prime}$ are corresponding vertices, and $AB$\n  and $A^{\\prime}B^{\\prime}$ are corresponding sides.\n- **Similar** — the same shape, but maybe a different size. An object and its image are similar.\n\n## The idea\n\n### 1. Enlarging from a centre\n\nTo enlarge a shape you need two things: a **scale factor** and a **centre of enlargement**.\n\n1. Draw a ray from the centre through each vertex of the object.\n2. Count the moves from the centre to the vertex and multiply them by the scale factor.\n3. Make the new moves from the centre. That point is the image vertex, on the same ray.\n4. Join the image vertices.\n\n![A grid with centre O at 1, 1 and triangle P 2, 2, Q 3, 2, R 2, 3. Dashed rays from O pass through each vertex to the image P dash 3, 3, Q dash 5, 3 and R dash 3, 5, twice as far from O.](diagrams/rays-from-centre.png)\n\nIn the picture the centre is $O(1, 1)$ and the scale factor is $2$.\nFrom $O$ to $Q(3, 2)$ is $2$ right and $1$ up. Twice that is $4$ right and $2$ up, so\n$Q^{\\prime}$ is at $(5, 3)$. In the same way $P^{\\prime}$ is $(3, 3)$ and $R^{\\prime}$ is $(3, 5)$.\nEach image vertex is twice as far from $O$ as its object vertex, on the same ray.\n\n### 2. Lengths multiply, angles stay the same\n\nIn an enlargement with scale factor $k$:\n\n- every length of the image is $k$ times the corresponding length of the object;\n- every angle stays the same;\n- corresponding sides are parallel.\n\nSo the object and its image are **similar**: the same shape, a different size.\n\n![Centre O at 0, 0. Right-angled triangle A 2, 1, B 4, 1, C 2, 2 has sides 2 and 1. Its image with scale factor 2, A dash 4, 2, B dash 8, 2, C dash 4, 4, has sides 4 and 2 and the same right angle.](diagrams/lengths-and-angles.png)\n\nThe scale factor is found from any pair of corresponding sides:\n\n$$\\text{scale factor} = \\frac{\\text{length on the image}}{\\text{length on the object}}$$\n\n### 3. Describing an enlargement fully\n\nTo describe an enlargement fully, write the word **enlargement**, the **scale factor** and the\n**centre**, for example \"an enlargement with scale factor $2$, centre $(2, 1)$\".\n\nTo find the centre from an object and its image, draw a straight line through each pair of\ncorresponding vertices, from the image vertex through the object vertex and on. The lines all\nmeet at the centre of enlargement.\n\n![A grid with triangle 4, 3; 6, 3; 4, 4 and its image 6, 5; 10, 5; 6, 7. Dashed lines through each pair of corresponding vertices meet at the centre 2, 1. The sides 2 and 4 give scale factor 2.](diagrams/find-the-centre.png)\n\nHere the bottom side is $2$ long on the object and $4$ long on the image, so the scale factor is\n$4 \\div 2 = 2$. The three lines meet at $(2, 1)$.\n\n### 4. Scale factors smaller than one\n\nA scale factor between $0$ and $1$ makes the image **smaller**. It is still called an\nenlargement. With scale factor $\\frac{1}{2}$ every distance from the centre is halved, and with\n$\\frac{1}{3}$ it is divided by $3$.\n\n![A grid with centre O at 0, 0. Triangle 4, 2; 8, 2; 4, 6 is enlarged with scale factor one half. Rays from O meet the image 2, 1; 4, 1; 2, 3 halfway to each vertex.](diagrams/scale-factor-half.png)\n\nFrom $O(0, 0)$ to $(8, 2)$ is $8$ right and $2$ up. Half of that is $4$ right and $1$ up, so the\nimage vertex is $(4, 1)$. The image now lies between the centre and the object.\n\n### 5. The centre inside or on the shape\n\nThe centre can be anywhere: outside the shape, inside it or on it. The method does not change.\nMoves from the centre can go left or down; multiply them in the same way.\n\n![A grid with centre 5, 4 inside a square with corners 4, 3; 6, 3; 6, 5; 4, 5. With scale factor 2 the image square has corners 3, 2; 7, 2; 7, 6; 3, 6 around it.](diagrams/centre-inside.png)\n\nFrom the centre $(5, 4)$ to $(4, 3)$ is $1$ left and $1$ down. Twice that is $2$ left and\n$2$ down, so the image vertex is $(3, 2)$.\n\nWhen the centre is on a vertex of the object, that vertex does not move: its distance from the\ncentre is $0$, and $k \\times 0 = 0$.\n\n### 6. Perimeter and area\n\nEvery length is multiplied by $k$, so:\n\n- the **perimeter** is multiplied by $k$;\n- the **area** is multiplied by $k^2$, because the length **and** the width are each\n  multiplied by $k$.\n\n![A 2 by 1 rectangle and its image with scale factor 3, a 6 by 3 rectangle cut into 9 copies of the small one. The perimeter goes from 6 to 18, times 3, and the area from 2 to 18, times 9.](diagrams/perimeter-and-area.png)\n\nWith scale factor $3$ the area is multiplied by $3^2 = 9$. With scale factor $\\frac{1}{2}$ the\narea is multiplied by $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$.\n\n## Worked examples\n\n### Example 1\n\n**Question:** Triangle $ABC$ has vertices $A(2, 2)$, $B(3, 2)$ and $C(2, 4)$. Enlarge it with\nscale factor $3$, centre $(1, 1)$. Write the coordinates of the image.\n\n**Method:** Count the moves from the centre $(1, 1)$ and multiply them by $3$.\n\n- $A$: $1$ right, $1$ up. Times $3$: $3$ right, $3$ up, so $A^{\\prime}$ is $(4, 4)$.\n- $B$: $2$ right, $1$ up. Times $3$: $6$ right, $3$ up, so $B^{\\prime}$ is $(7, 4)$.\n- $C$: $1$ right, $3$ up. Times $3$: $3$ right, $9$ up, so $C^{\\prime}$ is $(4, 10)$.\n\n**Answer:** $A^{\\prime}(4, 4)$, $B^{\\prime}(7, 4)$, $C^{\\prime}(4, 10)$\n\n### Example 2\n\n**Question:** In triangle $PQR$, $PQ = 5$ cm, $QR = 7$ cm and angle $Q$ is $48^\\circ$. The\ntriangle is enlarged with scale factor $4$. Find $P^{\\prime}Q^{\\prime}$, $Q^{\\prime}R^{\\prime}$ and angle $Q^{\\prime}$.\n\n**Method:** Lengths are multiplied by $4$; angles do not change.\n$P^{\\prime}Q^{\\prime} = 5 \\times 4 = 20$ cm and $Q^{\\prime}R^{\\prime} = 7 \\times 4 = 28$ cm.\n\n**Answer:** $P^{\\prime}Q^{\\prime} = 20$ cm, $Q^{\\prime}R^{\\prime} = 28$ cm, angle $Q^{\\prime} = 48^\\circ$\n\n### Example 3\n\n**Question:** Triangle $T$ has vertices $(1, 2)$, $(3, 2)$ and $(1, 3)$. Its image has vertices\n$(3, 4)$, $(9, 4)$ and $(3, 7)$. Describe the enlargement fully.\n\n**Method:**\n\n- The bottom side is $2$ long on the object and $6$ long on the image, so the scale factor is\n  $6 \\div 2 = 3$.\n- Draw lines through $(3, 4)$ and $(1, 2)$, and through $(9, 4)$ and $(3, 2)$. They meet at\n  $(0, 1)$.\n- Check: from $(0, 1)$ to $(1, 2)$ is $1$ right and $1$ up. Times $3$ is $3$ right and $3$ up,\n  which reaches $(3, 4)$.\n\n**Answer:** An enlargement with scale factor $3$, centre $(0, 1)$\n\n### Example 4\n\n**Question:** Enlarge the triangle with vertices $(2, 8)$, $(10, 8)$ and $(2, 4)$ with scale\nfactor $\\frac{1}{2}$, centre $(0, 0)$.\n\n**Method:** Halve the moves from the centre. With the centre at $(0, 0)$ the moves are the\ncoordinates themselves.\n\n- $(2, 8)$ becomes $(1, 4)$.\n- $(10, 8)$ becomes $(5, 4)$.\n- $(2, 4)$ becomes $(1, 2)$.\n\nThe side from $(2, 8)$ to $(10, 8)$ is $8$ long; its image is $4$ long, half as long.\n\n**Answer:** $(1, 4)$, $(5, 4)$, $(1, 2)$\n\n### Example 5\n\n**Question:** A rectangle has vertices $(1, 1)$, $(7, 1)$, $(7, 5)$ and $(1, 5)$. Enlarge it\nwith scale factor $\\frac{1}{2}$, centre $(3, 3)$.\n\n**Method:** The centre is inside the rectangle. Halve each move from $(3, 3)$.\n\n- $(1, 1)$: $2$ left, $2$ down. Half: $1$ left, $1$ down, so $(2, 2)$.\n- $(7, 1)$: $4$ right, $2$ down. Half: $2$ right, $1$ down, so $(5, 2)$.\n- $(7, 5)$: $4$ right, $2$ up. Half: $2$ right, $1$ up, so $(5, 4)$.\n- $(1, 5)$: $2$ left, $2$ up. Half: $1$ left, $1$ up, so $(2, 4)$.\n\n**Answer:** $(2, 2)$, $(5, 2)$, $(5, 4)$, $(2, 4)$\n\n### Example 6\n\n**Question:** A rectangle $3$ cm by $5$ cm is enlarged with scale factor $3$. Find the perimeter\nand the area of the image.\n\n**Method:** The object has perimeter $3 + 5 + 3 + 5 = 16$ cm and area $3 \\times 5 = 15$ cm$^2$.\n\n- Perimeter: $16 \\times 3 = 48$ cm.\n- Area: $15 \\times 3^2 = 15 \\times 9 = 135$ cm$^2$.\n- Check: the image is $9$ cm by $15$ cm, and $9 \\times 15 = 135$.\n\n**Answer:** Perimeter $48$ cm, area $135$ cm$^2$\n\n### Example 7\n\n**Question:** (a) A square of area $144$ cm$^2$ is enlarged with scale factor $\\frac{1}{3}$.\nFind the area of the image. (b) A shape of area $6$ cm$^2$ has an image of area $54$ cm$^2$.\nFind the scale factor.\n\n**Method:**\n\n- (a) Area is multiplied by $\\left(\\frac{1}{3}\\right)^2 = \\frac{1}{9}$, so $144 \\div 9 = 16$\n  cm$^2$. Check: the side $12$ cm becomes $4$ cm, and $4 \\times 4 = 16$.\n- (b) The area is multiplied by $54 \\div 6 = 9$. That is $k^2$, so $k = 3$.\n\n**Answer:** (a) $16$ cm$^2$ (b) $3$\n\n## Common mistakes\n\n1. **Adding instead of multiplying.** Scale factor $2$ does not add $2$ to each length; it\n   doubles each length.\n2. **Multiplying the coordinates when the centre is not $(0, 0)$.** Multiply the moves from the\n   centre, then start again from the centre.\n3. **Counting from the wrong point.** The distance is measured from the centre to the vertex,\n   not from the vertex to its image.\n4. **Multiplying the area by $k$.** Area is multiplied by $k^2$: with scale factor $3$ the area is\n   $9$ times as big, not $3$ times.\n5. **Changing the angles.** Angles stay the same in every enlargement.\n6. **Writing scale factor $2$ for a smaller image.** If the image is half the size, the scale\n   factor is $\\frac{1}{2}$.\n7. **Describing an enlargement without its centre.** A full description needs the scale factor\n   **and** the centre.\n\n## Check yourself\n\n1. Enlarge the point $(2, 1)$ with scale factor $3$, centre $(0, 0)$.\n2. A side of $6$ cm becomes $2$ cm in an enlargement. What is the scale factor?\n3. A shape of area $10$ cm$^2$ is enlarged with scale factor $2$. Find the area of the image.\n\n**Answers**\n\n1. $(6, 3)$\n2. $\\frac{1}{3}$\n3. $40$ cm$^2$\n\n## Summary\n\n- An enlargement needs a scale factor and a centre.\n- Each image vertex is on the ray from the centre through the object vertex, $k$ times as far\n  from the centre.\n- On a grid, multiply the moves from the centre by $k$.\n- Lengths are multiplied by $k$; angles stay the same; the image is similar to the object.\n- Scale factor $=$ image length $\\div$ object length. Lines through corresponding vertices meet\n  at the centre.\n- A scale factor between $0$ and $1$ makes the image smaller.\n- The centre may be outside, inside or on the shape.\n- Perimeter is multiplied by $k$ and area by $k^2$.\n"
+  },
+  "questions": [
+    {
+      "ref": "q01-origin-k2",
+      "type": "exact",
+      "stem_md": "The point $A(3, 1)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of $A^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(6,2)", "6,2"]
+      },
+      "solution_md": "From $(0, 0)$ to $A$ is $3$ right and $1$ up. Times $2$: $6$ right and $2$ up, so $A^{\\prime}$ is $(6, 2)$. Adding $2$ to each coordinate would give $(5, 3)$, which is wrong: an enlargement multiplies.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "q02-k-from-lengths",
+      "type": "numeric",
+      "stem_md": "A side of $4$ cm becomes $12$ cm in an enlargement. What is the scale factor?",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "Scale factor $=$ image length $\\div$ object length $= 12 \\div 4 = 3$. The difference, $12 - 4 = 8$, is not the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale factor", "enlargement"]
+    },
+    {
+      "ref": "q03-length-k4",
+      "type": "numeric",
+      "stem_md": "A triangle has a side of $5$ cm. It is enlarged with scale factor $4$. How long is the image of that side?",
+      "answer_key": {
+        "value": 20,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Every length is multiplied by the scale factor: $5 \\times 4 = 20$ cm. Adding $4$ would give $9$ cm, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "lengths", "enlargement"]
+    },
+    {
+      "ref": "q04-angle-same",
+      "type": "numeric",
+      "stem_md": "One angle of a triangle is $35^\\circ$. The triangle is enlarged with scale factor $3$. What is the size of the corresponding angle in the image?",
+      "answer_key": {
+        "value": 35,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Angles do not change in an enlargement, so the angle is still $35^\\circ$. Only lengths are multiplied: $105^\\circ$ would be wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "angles", "enlargement"]
+    },
+    {
+      "ref": "q05-where-image",
+      "type": "mcq",
+      "stem_md": "A shape is enlarged with scale factor $k$ from a centre $O$. Where is the image of a vertex $P$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "a"
+        },
+        {
+          "id": "b",
+          "text_md": "b"
+        },
+        {
+          "id": "c",
+          "text_md": "c"
+        },
+        {
+          "id": "d",
+          "text_md": "d"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Each image vertex is on the ray from the centre through the object vertex, and its distance **from the centre** is multiplied by $k$. Adding $k$ squares is the mistake of adding instead of multiplying, and the distance is measured from $O$, not from $P$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rays", "enlargement"]
+    },
+    {
+      "ref": "q06-centre-1-2",
+      "type": "exact",
+      "stem_md": "The point $P(2, 3)$ is enlarged with scale factor $3$, centre $(1, 2)$. Write the coordinates of $P^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(4,5)", "4,5"]
+      },
+      "solution_md": "From $(1, 2)$ to $P$ is $1$ right and $1$ up. Times $3$: $3$ right and $3$ up. From the centre that reaches $(1 + 3, 2 + 3) = (4, 5)$. Multiplying the coordinates of $P$ gives $(6, 9)$, which is wrong because the centre is not $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "q07-half-length",
+      "type": "numeric",
+      "stem_md": "A side of $10$ cm is enlarged with scale factor $\\frac{1}{2}$. How long is its image?",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Multiply by the scale factor: $10 \\times \\frac{1}{2} = 5$ cm. A scale factor less than $1$ makes the image smaller, so $20$ cm is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractional scale factor", "enlargement"]
+    },
+    {
+      "ref": "q08-third-origin",
+      "type": "exact",
+      "stem_md": "The point $B(6, 9)$ is enlarged with scale factor $\\frac{1}{3}$, centre $(0, 0)$. Write the coordinates of $B^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(2,3)", "2,3"]
+      },
+      "solution_md": "From $(0, 0)$ to $B$ is $6$ right and $9$ up. A third of that is $2$ right and $3$ up, so $B^{\\prime}$ is $(2, 3)$. Multiplying by $3$ gives $(18, 27)$, which is wrong: the scale factor is $\\frac{1}{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractional scale factor", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "q09-half-meaning",
+      "type": "mcq",
+      "stem_md": "A shape is enlarged with scale factor $\\frac{1}{2}$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "a"
+        },
+        {
+          "id": "b",
+          "text_md": "b"
+        },
+        {
+          "id": "c",
+          "text_md": "c"
+        },
+        {
+          "id": "d",
+          "text_md": "d"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Lengths are multiplied by $\\frac{1}{2}$, so each is halved. Nothing is subtracted, the angles stay the same, and the area is multiplied by $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$, not by $\\frac{1}{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractional scale factor", "enlargement"]
+    },
+    {
+      "ref": "q10-perimeter-k3",
+      "type": "numeric",
+      "stem_md": "A shape has a perimeter of $14$ cm. It is enlarged with scale factor $3$. Find the perimeter of the image.",
+      "answer_key": {
+        "value": 42,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Every side is multiplied by $3$, so the perimeter is multiplied by $3$: $14 \\times 3 = 42$ cm. Multiplying by $3^2 = 9$ is the rule for area, not perimeter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "perimeter", "enlargement"]
+    },
+    {
+      "ref": "q11-area-k2",
+      "type": "numeric",
+      "stem_md": "A shape has an area of $5$ cm$^2$. It is enlarged with scale factor $2$. Find the area of the image.",
+      "answer_key": {
+        "value": 20,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Area is multiplied by $k^2 = 2^2 = 4$: $5 \\times 4 = 20$ cm$^2$. Multiplying by $2$ gives $10$ cm$^2$, which forgets that the length **and** the width are doubled.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area", "enlargement"]
+    },
+    {
+      "ref": "q12-describe",
+      "type": "mcq",
+      "stem_md": "Triangle $T$ has vertices $(2, 2)$, $(3, 2)$ and $(2, 3)$. Its image has vertices $(4, 4)$, $(7, 4)$ and $(4, 7)$. Which describes the enlargement fully?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "a"
+        },
+        {
+          "id": "b",
+          "text_md": "b"
+        },
+        {
+          "id": "c",
+          "text_md": "c"
+        },
+        {
+          "id": "d",
+          "text_md": "d"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The side from $(2, 2)$ to $(3, 2)$ is $1$ long and its image from $(4, 4)$ to $(7, 4)$ is $3$ long, so the scale factor is $3$. Lines through corresponding vertices meet at $(1, 1)$. Check: $(2, 2)$ is $1$ right and $1$ up from $(1, 1)$; times $3$ is $3$ right and $3$ up, which reaches $(4, 4)$. Centre $(0, 0)$ would send $(2, 2)$ to $(6, 6)$, and $\\frac{1}{3}$ would make the image smaller.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "describe", "enlargement"]
+    },
+    {
+      "ref": "q13-centre-inside",
+      "type": "exact",
+      "stem_md": "A square has its centre of enlargement $(4, 4)$ inside it. Its vertex $(3, 5)$ is enlarged with scale factor $2$. Write the coordinates of the image of this vertex.",
+      "answer_key": {
+        "accepted": ["(2,6)", "2,6"]
+      },
+      "solution_md": "From $(4, 4)$ to $(3, 5)$ is $1$ left and $1$ up. Times $2$: $2$ left and $2$ up. From the centre that reaches $(4 - 2, 4 + 2) = (2, 6)$. Doubling the coordinates gives $(6, 10)$, which is wrong because the centre is not $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "q14-find-centre",
+      "type": "exact",
+      "stem_md": "An enlargement with scale factor $2$ maps $P(3, 4)$ to $P^{\\prime}(4, 6)$. Find the centre of enlargement.",
+      "answer_key": {
+        "accepted": ["(2,2)", "2,2"]
+      },
+      "solution_md": "The image is twice as far from the centre as the object, on the same ray, so the move from $P$ to $P^{\\prime}$ equals the move from the centre to $P$. From $P$ to $P^{\\prime}$ is $1$ right and $2$ up, so the centre is $1$ left and $2$ down from $P$: $(2, 2)$. Check: $(2, 2)$ to $P$ is $1$ right, $2$ up; times $2$ is $2$ right, $4$ up, which reaches $(4, 6)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the centre", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "e01-origin-k2",
+      "type": "exact",
+      "stem_md": "The point $A(4, 3)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of $A^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(8,6)", "8,6"]
+      },
+      "solution_md": "From $(0, 0)$ to $A$ is $4$ right and $3$ up. Times $2$: $8$ right and $6$ up, so $A^{\\prime}$ is $(8, 6)$. Adding $2$ gives $(6, 5)$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "e02-k-from-lengths",
+      "type": "numeric",
+      "stem_md": "A side of $3$ cm becomes $15$ cm in an enlargement. What is the scale factor?",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "Scale factor $=$ image length $\\div$ object length $= 15 \\div 3 = 5$. The difference $15 - 3 = 12$ is not the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale factor", "enlargement"]
+    },
+    {
+      "ref": "e03-angle-same",
+      "type": "numeric",
+      "stem_md": "A triangle has an angle of $72^\\circ$. It is enlarged with scale factor $2$. What is the corresponding angle in the image?",
+      "answer_key": {
+        "value": 72,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Angles stay the same in an enlargement: $72^\\circ$. Doubling to $144^\\circ$ is wrong; only lengths change.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "angles", "enlargement"]
+    },
+    {
+      "ref": "e04-third-length",
+      "type": "numeric",
+      "stem_md": "A side of $18$ cm is enlarged with scale factor $\\frac{1}{3}$. How long is its image?",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$18 \\times \\frac{1}{3} = 18 \\div 3 = 6$ cm. A scale factor less than $1$ makes the image smaller, so $54$ cm is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractional scale factor", "enlargement"]
+    },
+    {
+      "ref": "e05-centre-2-1",
+      "type": "exact",
+      "stem_md": "The point $(4, 2)$ is enlarged with scale factor $2$, centre $(2, 1)$. Write the coordinates of its image.",
+      "answer_key": {
+        "accepted": ["(6,3)", "6,3"]
+      },
+      "solution_md": "From $(2, 1)$ to $(4, 2)$ is $2$ right and $1$ up. Times $2$: $4$ right and $2$ up. From the centre: $(2 + 4, 1 + 2) = (6, 3)$. Doubling the coordinates gives $(8, 4)$, which ignores the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "e06-full-description",
+      "type": "mcq",
+      "stem_md": "To describe an enlargement fully, what must you give?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "a"
+        },
+        {
+          "id": "b",
+          "text_md": "b"
+        },
+        {
+          "id": "c",
+          "text_md": "c"
+        },
+        {
+          "id": "d",
+          "text_md": "d"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A full description of an enlargement gives the **scale factor** and the **centre of enlargement**. A direction of a move belongs to a translation and an angle of turn to a rotation; side lengths alone do not say where the image is.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "describe", "enlargement"]
+    },
+    {
+      "ref": "e07-perimeter-k2",
+      "type": "numeric",
+      "stem_md": "A shape has a perimeter of $15$ cm. It is enlarged with scale factor $2$. Find the perimeter of the image.",
+      "answer_key": {
+        "value": 30,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The perimeter is multiplied by the scale factor: $15 \\times 2 = 30$ cm. Multiplying by $2^2 = 4$ is the rule for area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "perimeter", "enlargement"]
+    },
+    {
+      "ref": "e08-centre-3-2",
+      "type": "exact",
+      "stem_md": "The point $B(4, 4)$ is enlarged with scale factor $3$, centre $(3, 2)$. Write the coordinates of $B^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(6,8)", "6,8"]
+      },
+      "solution_md": "From $(3, 2)$ to $B$ is $1$ right and $2$ up. Times $3$: $3$ right and $6$ up. From the centre: $(3 + 3, 2 + 6) = (6, 8)$. Multiplying the coordinates gives $(12, 12)$, and counting from $B$ instead of the centre gives $(7, 10)$; both are wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "e09-vertex-c",
+      "type": "exact",
+      "stem_md": "Triangle $ABC$ has vertices $A(2, 1)$, $B(3, 1)$ and $C(2, 3)$. It is enlarged with scale factor $3$, centre $(1, 1)$. Write the coordinates of $C^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(4,7)", "4,7"]
+      },
+      "solution_md": "From $(1, 1)$ to $C$ is $1$ right and $2$ up. Times $3$: $3$ right and $6$ up. From the centre: $(1 + 3, 1 + 6) = (4, 7)$. Multiplying the coordinates of $C$ gives $(6, 9)$, which is wrong because the centre is not $(0, 0)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "coordinates", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "e10-find-centre",
+      "type": "exact",
+      "stem_md": "An enlargement with scale factor $2$ maps $P(4, 3)$ to $P^{\\prime}(6, 4)$. Find the centre of enlargement.",
+      "answer_key": {
+        "accepted": ["(2,2)", "2,2"]
+      },
+      "solution_md": "With scale factor $2$ the move from the centre to $P$ is repeated from $P$ to reach $P^{\\prime}$. From $P$ to $P^{\\prime}$ is $2$ right and $1$ up, so the centre is $2$ left and $1$ down from $P$: $(2, 2)$. Check: from $(2, 2)$ to $P$ is $2$ right, $1$ up; doubled is $4$ right, $2$ up, which reaches $(6, 4)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the centre", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "e11-k-from-coords",
+      "type": "numeric",
+      "stem_md": "A side of an object goes from $(1, 1)$ to $(3, 1)$. The corresponding side of its image goes from $(2, 2)$ to $(8, 2)$. What is the scale factor?",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "The object side is $3 - 1 = 2$ long. The image side is $8 - 2 = 6$ long. Scale factor $= 6 \\div 2 = 3$. The $4$ you get from $6 - 2$ is a difference, not a scale factor.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scale factor", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "e12-area-k3",
+      "type": "numeric",
+      "stem_md": "A shape has an area of $7$ cm$^2$. It is enlarged with scale factor $3$. Find the area of the image.",
+      "answer_key": {
+        "value": 63,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Area is multiplied by $k^2 = 3^2 = 9$: $7 \\times 9 = 63$ cm$^2$. Multiplying by $3$ gives $21$ cm$^2$, which forgets that both the length and the width are tripled.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "e13-half-centre-2-0",
+      "type": "exact",
+      "stem_md": "The point $(8, 6)$ is enlarged with scale factor $\\frac{1}{2}$, centre $(2, 0)$. Write the coordinates of its image.",
+      "answer_key": {
+        "accepted": ["(5,3)", "5,3"]
+      },
+      "solution_md": "From $(2, 0)$ to $(8, 6)$ is $6$ right and $6$ up. Half of that is $3$ right and $3$ up. From the centre: $(2 + 3, 0 + 3) = (5, 3)$. Halving the coordinates gives $(4, 3)$, which ignores the centre.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "fractional scale factor",
+        "coordinates",
+        "multi-step",
+        "enlargement"
+      ]
+    },
+    {
+      "ref": "e14-centre-on-vertex",
+      "type": "mcq",
+      "stem_md": "Triangle $ABC$ has vertices $A(1, 1)$, $B(2, 1)$ and $C(1, 3)$. Its image has vertices $A^{\\prime}(1, 1)$, $B^{\\prime}(3, 1)$ and $C^{\\prime}(1, 5)$. Which describes the enlargement fully?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "a"
+        },
+        {
+          "id": "b",
+          "text_md": "b"
+        },
+        {
+          "id": "c",
+          "text_md": "c"
+        },
+        {
+          "id": "d",
+          "text_md": "d"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$AC$ is $2$ long and $A^{\\prime}C^{\\prime}$ is $4$ long, so the scale factor is $2$. $A$ has not moved, so the centre is on the shape, at $A(1, 1)$: a point on the centre stays where it is. Check: $B$ is $1$ right of $(1, 1)$; doubled it is $2$ right, $(3, 1)$. Centre $(0, 0)$ would move $A$ to $(2, 2)$, scale factor $3$ would send $B$ to $(4, 1)$, and $\\frac{1}{2}$ would make the image smaller.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "describe", "centre on the shape", "enlargement"]
+    },
+    {
+      "ref": "e15-what-changes",
+      "type": "mcq",
+      "stem_md": "A shape is enlarged with scale factor $3$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "a"
+        },
+        {
+          "id": "b",
+          "text_md": "b"
+        },
+        {
+          "id": "c",
+          "text_md": "c"
+        },
+        {
+          "id": "d",
+          "text_md": "d"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Lengths are multiplied by $3$ and angles stay the same. The perimeter is a length, so it is multiplied by $3$, not $9$; the area is multiplied by $3^2 = 9$, not $3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "lengths", "angles", "enlargement"]
+    },
+    {
+      "ref": "e16-triangle-area-third",
+      "type": "numeric",
+      "stem_md": "A triangle has a base of $9$ cm and a height of $6$ cm. It is enlarged with scale factor $\\frac{1}{3}$. Find the area of the image.",
+      "answer_key": {
+        "value": 3,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "The object has area $\\frac{1}{2} \\times 9 \\times 6 = 27$ cm$^2$. Area is multiplied by $\\left(\\frac{1}{3}\\right)^2 = \\frac{1}{9}$, so the image has area $27 \\div 9 = 3$ cm$^2$. Check: the image has base $3$ cm and height $2$ cm, and $\\frac{1}{2} \\times 3 \\times 2 = 3$. Dividing by $3$ gives $9$ cm$^2$, which forgets to square the scale factor.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "area",
+        "fractional scale factor",
+        "multi-step",
+        "enlargement"
+      ]
+    },
+    {
+      "ref": "e17-k-from-area",
+      "type": "numeric",
+      "stem_md": "A shape has an area of $4$ cm$^2$. After an enlargement its image has an area of $100$ cm$^2$. What is the scale factor?",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "The area is multiplied by $100 \\div 4 = 25$. Area is multiplied by $k^2$, so $k^2 = 25$ and $k = 5$. The answer $25$ forgets that $25$ is the square of the scale factor.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "area", "scale factor", "enlargement"]
+    },
+    {
+      "ref": "e18-find-mistake",
+      "type": "exact",
+      "stem_md": "A rectangle has vertices $(1, 1)$, $(9, 1)$, $(9, 5)$ and $(1, 5)$. It is enlarged with scale factor $\\frac{1}{2}$, centre $(5, 3)$. Laila halves the coordinates and says the image of $(1, 5)$ is $(0.5, 2.5)$. Find the correct image of $(1, 5)$.",
+      "answer_key": {
+        "accepted": ["(3,4)", "3,4"]
+      },
+      "solution_md": "Laila treated the centre as $(0, 0)$. From $(5, 3)$ to $(1, 5)$ is $4$ left and $2$ up. Half of that is $2$ left and $1$ up. From the centre: $(5 - 2, 3 + 1) = (3, 4)$. The centre is inside the rectangle, so the smaller image sits around it.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "find the mistake",
+        "centre inside",
+        "fractional scale factor",
+        "enlargement"
+      ]
+    },
+    {
+      "ref": "e19-two-enlargements",
+      "type": "numeric",
+      "stem_md": "Shape $A$ is enlarged with scale factor $2$ to give shape $B$. Then $B$ is enlarged with scale factor $3$, from the same centre, to give shape $C$. A side of $A$ is $1$ cm long. How long is the corresponding side of $C$?",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The side of $B$ is $1 \\times 2 = 2$ cm, and the side of $C$ is $2 \\times 3 = 6$ cm. The scale factors multiply, so $A$ to $C$ is one enlargement with scale factor $6$. Adding $2 + 3$ gives $5$ cm, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "lengths", "enlargement"]
+    },
+    {
+      "ref": "s01-origin-k2",
+      "type": "exact",
+      "stem_md": "The point $(5, 2)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of its image.",
+      "answer_key": {
+        "accepted": ["(10,4)", "10,4"]
+      },
+      "solution_md": "From $(0, 0)$ the moves are $5$ right and $2$ up. Times $2$: $10$ right and $4$ up, so the image is $(10, 4)$. Adding $2$ gives $(7, 4)$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "s02-k-third",
+      "type": "exact",
+      "stem_md": "A side of $12$ cm becomes $4$ cm in an enlargement. What is the scale factor? Give your answer as a fraction.",
+      "answer_key": {
+        "accepted": ["1/3"]
+      },
+      "solution_md": "Scale factor $=$ image length $\\div$ object length $= 4 \\div 12 = \\frac{1}{3}$. The image is smaller, so the scale factor is less than $1$; $3$ is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractional scale factor", "scale factor", "enlargement"]
+    },
+    {
+      "ref": "s03-centre-2-3",
+      "type": "exact",
+      "stem_md": "The point $(3, 5)$ is enlarged with scale factor $3$, centre $(2, 3)$. Write the coordinates of its image.",
+      "answer_key": {
+        "accepted": ["(5,9)", "5,9"]
+      },
+      "solution_md": "From $(2, 3)$ to $(3, 5)$ is $1$ right and $2$ up. Times $3$: $3$ right and $6$ up. From the centre: $(2 + 3, 3 + 6) = (5, 9)$. Multiplying the coordinates gives $(9, 15)$, which ignores the centre.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "coordinates", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "s04-which-centre",
+      "type": "mcq",
+      "stem_md": "An enlargement with scale factor $3$ maps $P(3, 3)$ to $P^{\\prime}(5, 7)$. Which point is the centre of enlargement?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "a"
+        },
+        {
+          "id": "b",
+          "text_md": "b"
+        },
+        {
+          "id": "c",
+          "text_md": "c"
+        },
+        {
+          "id": "d",
+          "text_md": "d"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Test each point: from $(2, 1)$ to $P$ is $1$ right and $2$ up; times $3$ is $3$ right and $6$ up, which reaches $(5, 7)$. From $(0, 0)$, times $3$ reaches $(9, 9)$; from $(1, 2)$ it reaches $(7, 5)$; and $(4, 5)$, halfway between $P$ and $P^{\\prime}$, sends $P$ to $(1, -1)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the centre", "enlargement"]
+    },
+    {
+      "ref": "s05-original-area",
+      "type": "numeric",
+      "stem_md": "A shape is enlarged with scale factor $\\frac{1}{2}$. The image has an area of $7$ cm$^2$. Find the area of the original shape.",
+      "answer_key": {
+        "value": 28,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Area is multiplied by $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$, so the original area is $4$ times the image: $7 \\times 4 = 28$ cm$^2$. Doubling gives $14$ cm$^2$, which forgets to square.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "area", "fractional scale factor", "enlargement"]
+    },
+    {
+      "ref": "s06-karim-claim",
+      "type": "mcq",
+      "stem_md": "Karim says: \"An enlargement with scale factor $2$ doubles the area of a shape.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "a"
+        },
+        {
+          "id": "b",
+          "text_md": "b"
+        },
+        {
+          "id": "c",
+          "text_md": "c"
+        },
+        {
+          "id": "d",
+          "text_md": "d"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Length and width are both doubled, so the area is multiplied by $2 \\times 2 = 2^2 = 4$, for every shape. A $1$ by $1$ square becomes $2$ by $2$, area $4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "area", "explain", "enlargement"]
+    }
+  ],
+  "quiz": {
+    "title": "Enlarging shapes: practice",
+    "questions": [
+      {
+        "ref": "q01-origin-k2"
+      },
+      {
+        "ref": "q02-k-from-lengths"
+      },
+      {
+        "ref": "q03-length-k4"
+      },
+      {
+        "ref": "q04-angle-same"
+      },
+      {
+        "ref": "q05-where-image"
+      },
+      {
+        "ref": "q06-centre-1-2"
+      },
+      {
+        "ref": "q07-half-length"
+      },
+      {
+        "ref": "q08-third-origin"
+      },
+      {
+        "ref": "q09-half-meaning"
+      },
+      {
+        "ref": "q10-perimeter-k3"
+      },
+      {
+        "ref": "q11-area-k2"
+      },
+      {
+        "ref": "q12-describe"
+      },
+      {
+        "ref": "q13-centre-inside"
+      },
+      {
+        "ref": "q14-find-centre"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Enlarging shapes: exam",
+    "time_limit_s": 1800,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "e01-origin-k2"
+      },
+      {
+        "ref": "e02-k-from-lengths"
+      },
+      {
+        "ref": "e03-angle-same"
+      },
+      {
+        "ref": "e04-third-length"
+      },
+      {
+        "ref": "e05-centre-2-1"
+      },
+      {
+        "ref": "e06-full-description"
+      },
+      {
+        "ref": "e07-perimeter-k2"
+      },
+      {
+        "ref": "e08-centre-3-2"
+      },
+      {
+        "ref": "e09-vertex-c"
+      },
+      {
+        "ref": "e10-find-centre"
+      },
+      {
+        "ref": "e11-k-from-coords"
+      },
+      {
+        "ref": "e12-area-k3"
+      },
+      {
+        "ref": "e13-half-centre-2-0"
+      },
+      {
+        "ref": "e14-centre-on-vertex"
+      },
+      {
+        "ref": "e15-what-changes"
+      },
+      {
+        "ref": "e16-triangle-area-third"
+      },
+      {
+        "ref": "e17-k-from-area"
+      },
+      {
+        "ref": "e18-find-mistake"
+      },
+      {
+        "ref": "e19-two-enlargements"
+      }
+    ]
+  }
+}
