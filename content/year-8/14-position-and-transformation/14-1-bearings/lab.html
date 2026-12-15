@@ -552,6 +552,13 @@
           </li>
           <li><span>Parallel north lines: alternate</span><span class="fm">equal</span></li>
           <li><span>Angle at the turn B</span><span class="fm">(A from B) − (C from B)</span></li>
+          <li>
+            <span>Scale drawing</span
+            ><span class="fm"
+              >real length = drawing length × what 1 cm stands for; a new north line at each
+              turn</span
+            >
+          </li>
         </ul>
       </section>
     </main>
@@ -952,17 +959,17 @@
             ok: 'Correct: 360° − 110° = 250°.',
           },
           {
-            text: 'Write south-west as a three-figure bearing.',
-            view: 'compass',
-            b: 225,
-            ans: 225,
-            hint: 'South is 180°, west is 270°. South-west is halfway between.',
+            text: 'A scale drawing uses 1 cm to represent 50 m. The line from A to B is 7 cm long. How far is B from A in real life, in metres?',
+            view: 'measure',
+            b: 60,
+            ans: 350,
+            hint: 'Each centimetre on the drawing stands for 50 m in real life: multiply.',
             wrong: {
-              135: 'That is south-east. South-west is past south.',
-              315: 'That is north-west.',
-              45: 'That is north-east.',
+              0.14: 'That is 7 ÷ 50. Each centimetre is 50 m, so multiply.',
+              57: 'That is 7 + 50. Each centimetre is 50 m, so multiply.',
+              35: 'Check the place value: 7 × 50 is 350.',
             },
-            ok: 'Correct: 180° + 45° = 225°.',
+            ok: 'Correct: 7 × 50 = 350 m.',
           },
           {
             text: 'The bearing of B from A is 072°. What is the bearing of A from B?',
