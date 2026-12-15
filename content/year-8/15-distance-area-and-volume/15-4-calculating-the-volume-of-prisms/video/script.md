@@ -1,180 +1,151 @@
-# Calculating the volume of prisms: video script
+# Video script: Calculating the volume of prisms: part 1
 
-- **Lesson:** Year 8, Unit 15 Distance, area and volume, lesson 15.4 Calculating the volume of prisms
-- **Target length:** about 4 minutes 45 seconds (8 scenes, 285 seconds, about 690 words at about 145 words a minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+- **Lesson:** Year 8, Unit 15 Distance, area and volume, lesson 15.4 Calculating the volume of prisms: part 1 (prisms; part 2 is the volume of a cylinder)
+- **Target length:** 4 to 5 minutes (8 scenes, about 3 700 narrated characters)
+- **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, model eleven_v4), about 145 words a minute
 - **Learning objectives:**
-  - Find the volume of a triangular prism as the area of its cross-section times its length.
-  - Draw the cross-section of a prism flat, with its base, perpendicular height and right angle.
-  - Use cubic centimetres and cubic metres, and change between cubic centimetres and litres.
-  - Find the volume of any prism, including a trapezium prism and a compound (L-shaped) prism.
-  - Find a missing length from the volume and the area of the cross-section.
-- **Pronunciation:** no notes needed.
+  - Know that a prism has the same cross-section all the way along, and that a cuboid is a prism.
+  - Find the volume of a prism as the area of its cross-section times its length, for triangular and compound cross-sections.
+  - See a right-angled triangular prism as half of a cuboid.
+  - Change every length to one unit before multiplying; use cm³, m³ and litres (1000 cm³ is 1 litre, 1 m³ is 1000 litres).
+  - Find a missing length, or a missing height of the triangle, from the volume.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). A question in the first ten seconds (how many bags of soil for the corner flower bed?), answered in scene 7. Running gag: Bassel's quick answers keep coming out exactly double the truth, because he forgets the half. Every number, definition and method is exact; the humour never changes the maths.
+- **Characters (all invented):** Bassel and his sister Tasneem. They appear in no other lesson except part 2.
+- **Pronunciation:** "nought point four" and "nought point six" are written in words.
 
-## Style notes for the animator
+**Canvas:** 1920 × 1080, background `paper`. Every prism is computed in `scenes.js` from its stated measurements: the cross-section is drawn in its true shape, and the length goes back at 30 degrees at its true size (an oblique parallel projection), so every edge is drawn in proportion to its label. Visible faces `surface`, the cross-section `tile`, edges 3 px `ink`. Perpendicular heights are `brassDeep` dashes with a right-angle mark on a true right angle. Titles Jost, text Inter, maths KaTeX. Every step that goes with words appears when they are said (`s.said`). Corners are kept free of small content (the moving username). x and y are canvas pixels of an item's centre.
 
-- Canvas 1920 × 1080, background `paper`. Every prism is computed in `scenes.js` from its stated
-  measurements: the cross-section is drawn in its true shape, and the length goes back at 30
-  degrees at its true size (an oblique parallel projection), so every edge is drawn in proportion
-  to its label. Visible faces `surface`, the cross-section `tile`, edges 3 px `ink`. Hidden edges
-  are not drawn. Perpendicular heights are `brassDeep` dashes with a right-angle mark that sits on
-  a true right angle.
-- Titles in Jost 500, text in Inter, maths in KaTeX. Sentence case.
-- Motion 260 ms ease-out for moves, 180 ms for fades. Nothing loops. One brass arc at the very end.
-- Corner zones stay free of small text (docs/CONTENT_AGENT_BRIEF.md, section 9).
-- x and y below are canvas pixels of the centre of an item.
+---
 
 ## Scene 1: Hook
 
 **Narration:**
-"A tent at a desert camp in Sinai. A box of chocolate wafers. A concrete step at the school gate.
-They look different, but they share one idea. Each one is a prism. The same shape runs all the way
-through it. Today you will find how much space a prism takes up. That is its volume. You will also
-find how many litres of water a trough can hold."
+Bassel and his sister Tasneem are filling a new flower bed in the corner of the school yard. The soil comes in bags of fifty litres each. Bassel works it out in his head and says they need twenty-four bags. Tasneem knows his quick answers are often exactly double the truth. So how many bags do they really need? By the end of this video, you will know.
 
 **On screen:**
-1. 0.0 s: the title "Volume of prisms" at (960, 150), Jost 72 px.
-2. As each object is named: a tent (a triangular prism) at about (480, 500), a box of wafers (a
-   thinner triangular prism) at about (960, 500), and an L-shaped step at about (1440, 500), each
-   with its name below at y = 720.
-3. "Each one is a prism": the end of each solid turns `tile`.
-4. "That is its volume": "volume: the space inside" at (960, 830), `muted`.
+1. 0.0 s: the title "Volume of prisms" at (960, 140), Jost 64 px, with a brass underline.
+2. "a new flower bed": the corner of the yard seen from above: two walls meeting at a right angle, and the bed, a right-angled triangle, shaded `tile`.
+3. "bags of fifty litres": a soil bag (a rounded box) with "50 litres" on it.
+4. "twenty-four bags": "Bassel: 24 bags" at (1300, 620). "double the truth": "× 2?" in `danger` beside it.
+5. "how many bags": a large `brassDeep` question mark.
 
-**Duration:** 30 s
+**Duration:** 28 s
 
-## Scene 2: Area of the cross-section times the length
+---
+
+## Scene 2: Prisms and the cross-section
 
 **Narration:**
-"Start with a cuboid. A cuboid is a prism too. Look at its end. This is the cross-section, a
-rectangle four centimetres by three. Its area is twelve square centimetres. So a slice one
-centimetre thick holds twelve small cubes. The cuboid is five centimetres long. That makes five
-slices. Twelve times five is sixty cubic centimetres. This works for every prism. Volume equals the
-area of the cross-section, times the length."
+A prism is a solid with the same cross-section all the way along its length. A cuboid is a prism, because every slice across it is the same rectangle. This box of tea bags is eight by five centimetres at its end, an area of forty square centimetres. The box is twelve centimetres long, so it is twelve slices of forty centimetre cubes, four hundred and eighty cubic centimetres. For every prism, volume equals the area of the cross-section times the length.
 
 **On screen:**
-1. 0.0 s: the title "Cross-section × length" at (960, 130); a cuboid 4 by 3 by 5 drawn to scale
-   at the left, about x 220 to 820, y 300 to 720.
-2. "Look at its end": the end turns `tile`; "4 cm" and "3 cm" appear on its edges.
-3. "twelve square centimetres": $A = 4 \times 3 = 12$ cm² at (1300, 330).
-4. "five centimetres long": "5 cm" on the length edge. "five slices": four slice lines draw on.
-5. "Twelve times five": $V = 12 \times 5$, then "= 60 cm³" at "sixty cubic".
-6. "This works for every prism": the rule $V = A \times l$ in a box at (1300, 640).
+1. 0.0 s: the title "Prisms" at (960, 130).
+2. "A cuboid is a prism": a cuboid 8 by 5 by 12 drawn to scale; "every slice": the end turns `tile`, labels "8 cm" and "5 cm".
+3. "forty square centimetres": "A = 8 × 5", then "= 40 cm²" when said.
+4. "twelve centimetres long": "12 cm" along the length; slice lines drawn along it.
+5. "forty times twelve": "V = 40 × 12", then "= 480 cm³" when said.
+6. "Volume equals the area": "V = A × l" in a brass box with "area of cross-section × length" below.
 
-**Duration:** 34 s
+**Duration:** 44 s
+
+---
 
 ## Scene 3: Triangular prisms
 
 **Narration:**
-"Now a triangular prism. Its cross-section is a triangle. Draw it flat, in its true shape. Mark the
-base, eight centimetres. Mark the height, five centimetres, at right angles to the base. A sloping
-side is not the height. The area is a half, times eight, times five. That is twenty square
-centimetres. The prism is four centimetres long. So the volume is twenty times four, which is
-eighty cubic centimetres. Do not forget the half. A triangle is half of a rectangle."
+A wooden doorstop is a triangular prism with a right-angled triangle at its end, six centimetres along the base and four centimetres high. The area is a half, times six, times four, which is twelve square centimetres. The doorstop is ten centimetres long, so its volume is one hundred and twenty cubic centimetres. Two of these doorstops fit together to make a cuboid, six by four by ten, which is two hundred and forty cubic centimetres. Half of that is one hundred and twenty again. Bassel forgot the half and said two hundred and forty, double the truth!
 
 **On screen:**
-1. 0.0 s: the title "Triangular prisms" at (960, 130); a triangular prism (base 8, height 5,
-   length 4, to scale) at the left.
-2. "Draw it flat": the same triangle, larger, drawn flat at the right, about x 1080 to 1560.
-3. "eight centimetres": "8 cm" under the base. "five centimetres": the dashed height draws with a
-   right-angle mark, "5 cm" beside it.
-4. "A sloping side": the left sloping side turns `danger`.
-5. "a half, times eight": $A = \frac{1}{2} \times 8 \times 5$, then "= 20 cm²" when said.
-6. "four centimetres long": "4 cm" on the prism's length edge; $V = 20 \times 4$ and "= 80 cm³"
-   when said.
-7. "half of a rectangle": a dashed rectangle round the flat triangle.
+1. 0.0 s: the title "Triangular prisms" at (960, 130); the doorstop, a prism with a right-angled triangle end (base 6, height 4) and length 10, drawn to scale.
+2. "base of six": "6 cm"; "perpendicular height": the vertical side dashed `brassDeep` with a right-angle mark and "4 cm".
+3. "a half, times six": "A = ½ × 6 × 4", then "= 12 cm²".
+4. "ten centimetres long": "10 cm"; "twelve times ten": "V = 12 × 10", then "= 120 cm³".
+5. "Two of these doorstops": the second doorstop's end, turned over, appears as two dashed lines that complete the 6 by 4 rectangle.
+6. "six by four by ten": "6 × 4 × 10 = 240 cm³"; "Half of that": "240 ÷ 2 = 120 cm³" in `success`.
+7. "Bassel forgot the half": "Bassel: 240" in `danger`.
 
-**Duration:** 38 s
+**Duration:** 46 s
 
-## Scene 4: Cubic units and litres
+---
+
+## Scene 4: Units and litres
 
 **Narration:**
-"Volume is counted in cubes. Lengths in centimetres give cubic centimetres. Lengths in metres give
-cubic metres. Use the same unit for every length. A cube with edges of ten centimetres has a volume
-of ten times ten times ten. That is one thousand cubic centimetres, and it holds exactly one litre.
-So to change cubic centimetres to litres, divide by one thousand. Here is a trough. Its end is a
-triangle, forty centimetres across and thirty deep. The area is six hundred square centimetres. It
-is one hundred and fifty centimetres long. The volume is ninety thousand cubic centimetres. That is
-ninety litres."
+Volume is counted in cubes, so lengths in centimetres give cubic centimetres, and lengths in metres give cubic metres. Change every length to the same unit before you multiply. A cube with edges of ten centimetres holds one thousand cubic centimetres, which is exactly one litre. To change cubic centimetres into litres, divide by one thousand. A one metre cube is a hundred centimetres each way and holds a thousand litres.
 
 **On screen:**
-1. 0.0 s: the title "Cubic units and litres" at (960, 130).
-2. The unit lines "cm → cm³" and "m → m³" at the right as said.
-3. "A cube with edges": a 10 cm cube at the left; $10 \times 10 \times 10 = 1000$ cm³ and
-   "= 1 litre" when said.
-4. "Here is a trough": the cube and lines fade; a trough (a triangular prism with its point
-   down, 40 by 30, 150 long, to scale) appears; its working at the right, each line when said.
+1. 0.0 s: the title "Units and litres".
+2. "Lengths in centimetres": "cm → cm³"; "lengths in metres": "m → m³"; "the same unit": "one unit for every length" in `muted`.
+3. "A cube with edges of ten": a 10 cm cube drawn to scale, labelled; "10 × 10 × 10", then "= 1000 cm³".
+4. "exactly one litre": "= 1 litre"; "divide by one thousand": "cm³ → litres: ÷ 1000".
+5. "A one metre cube": the 10 cm cube and the lines above fade; "1 m = 100 cm"; "a hundred centimetres each way": "100 × 100 × 100 = 1 000 000 cm³"; "holds a thousand litres": "1 m³ = 1000 litres".
 
-**Duration:** 42 s
+**Duration:** 34 s
 
-## Scene 5: Any prism
+---
+
+## Scene 5: Compound prisms
 
 **Narration:**
-"The same rule works for any prism. Here the cross-section is a trapezium. Its parallel sides are
-seven and three centimetres, and they are four centimetres apart. The area is a half, times seven
-plus three, times four. That is twenty square centimetres. The prism is six centimetres long. Twenty
-times six is one hundred and twenty cubic centimetres. Whatever the shape, find the area of the
-cross-section first."
+The rule works whatever the shape of the end. A garden shed has an end shaped like a little house. Split it into a rectangle, four metres by two, which is eight square metres, and a triangle on the same base, one metre high, which is two square metres, ten square metres in all. The shed is five metres long, so its volume is fifty cubic metres. Bassel used the whole outside rectangle, four by three, and said sixty, counting the two empty corners above the walls.
 
 **On screen:**
-1. 0.0 s: the title "Any prism" at (960, 130); a trapezium prism (7, 3, height 4, length 6, to
-   scale) at the left.
-2. The sides and the dashed height with its right-angle mark appear as said.
-3. The working at the right: $A = \frac{1}{2} \times (7 + 3) \times 4$, "= 20 cm²",
-   $V = 20 \times 6$, "= 120 cm³", each when said.
+1. 0.0 s: the title "Any prism".
+2. "A garden shed": the shed, a prism 5 m long with a house-shaped end (rectangle 4 by 2, triangle of height 1), drawn to scale.
+3. "Split it into a rectangle": a dashed line splits rectangle and triangle; at the right, "rectangle: 4 × 2 = 8 m²", "triangle: ½ × 4 × 1 = 2 m²" (with the dashed 1 m height) and "A = 8 + 2 = 10 m²", each result when said.
+4. "five metres long": "5 m"; "V = 10 × 5", then "= 50 m³".
+5. "the whole outside rectangle": a `danger` dashed rectangle around the end; "said sixty": "4 × 3 × 5 = 60" and "Bassel" in `danger`; "the two empty corners": the corners shaded `dangerSoft` and the 60 struck through.
 
-**Duration:** 32 s
+**Duration:** 44 s
 
-## Scene 6: Compound prisms
+---
+
+## Scene 6: A missing length
 
 **Narration:**
-"Some prisms have a compound cross-section, like this L-shaped step. Split the L into two
-rectangles. Rectangle A is six by two, so twelve square centimetres. Rectangle B is two by three, so
-six square centimetres. Add them. The cross-section is eighteen square centimetres. The step is four
-centimetres long, so the volume is seventy-two cubic centimetres. Check another way. The whole
-rectangle, six by five, is thirty. Take away the missing corner, four by three, which is twelve.
-That leaves eighteen again."
+When you know the volume and need a length, turn the rule round: length equals volume divided by area. Tasneem's pencil case holds three hundred and sixty cubic centimetres, and its end has an area of eighteen square centimetres. So its length is three hundred and sixty divided by eighteen, which is twenty centimetres. If the triangle's base is six centimetres, its height is two times eighteen, divided by six, which is six centimetres.
 
 **On screen:**
-1. 0.0 s: the title "Compound prisms" at (960, 130); an L-shaped prism (6 by 5 outside, parts
-   6 by 2 and 2 by 3, length 4, to scale) at the left.
-2. "Split the L": a dashed line splits the end; "A" and "B" appear in the two parts.
-3. The working at the right, each line when said: A: 12, B: 6, total 18 cm², $V = 18 \times 4$,
-   "= 72 cm³".
-4. "Check another way": the working fades; $6 \times 5 - 4 \times 3 = 18$ appears in parts.
+1. 0.0 s: the title "A missing length"; "V = A × l" at the top.
+2. "length equals volume divided by area": "l = V ÷ A".
+3. "Tasneem's pencil case": a triangular prism (end base 6, height 6, length 20) drawn to scale, with "V = 360 cm³" and "A = 18 cm²".
+4. "three hundred and sixty divided by eighteen": "l = 360 ÷ 18", then "= 20 cm".
+5. "the height is two times the area": "h = 2 × A ÷ b"; "two times eighteen, divided by six": "h = 2 × 18 ÷ 6", then "= 6 cm"; the height dashes appear on the end.
 
-**Duration:** 38 s
+**Duration:** 44 s
 
-## Scene 7: A missing length
+---
+
+## Scene 7: Back to the flower bed
 
 **Narration:**
-"Sometimes you know the volume and need the length. Volume equals area times length, so length
-equals volume divided by area. This prism has a volume of one hundred and eighty cubic centimetres.
-Its end is a right-angled triangle, six by five. The area is fifteen square centimetres. So the
-length is one hundred and eighty divided by fifteen. That is twelve centimetres. Check: fifteen
-times twelve is one hundred and eighty."
+The flower bed is a prism standing on its triangle, so its length is the depth of the soil. Its triangle has sides of two metres and one and a half at the right angle. Its area is a half, times two, times one and a half, which is one and a half square metres. The soil is forty centimetres deep, which is nought point four metres. One and a half times nought point four is nought point six cubic metres, which is six hundred litres. Six hundred divided by fifty is twelve bags. Bassel's twenty-four was double the truth once again.
 
 **On screen:**
-1. 0.0 s: the title "A missing length" at (960, 130); $V = A \times l$ at (960, 250).
-2. "so length equals": $l = V \div A$ below it.
-3. "This prism": a triangular prism (6 by 5 right-angled end, length 12, to scale) at the left,
-   with "length = ?" on its length edge.
-4. The working at the right, each line when said, ending "= 12 cm".
+1. 0.0 s: the bed as a prism standing on its triangle end (legs 2 m and 1.5 m, depth 0.4 m), drawn to scale.
+2. "sides of two metres": "2 m" and "1.5 m"; right-angle mark in the corner.
+3. "a half, times two": "A = ½ × 2 × 1.5", then "= 1.5 m²".
+4. "forty centimetres deep": "40 cm = 0.4 m".
+5. "one and a half times nought point four": "V = 1.5 × 0.4", then "= 0.6 m³"; "six hundred litres": "= 600 litres".
+6. "Six hundred divided by fifty": "600 ÷ 50", then "= 12 bags" in `success`; "Bassel said twenty-four": "24 = 2 × 12" in `muted`.
 
-**Duration:** 32 s
+**Duration:** 46 s
 
-## Scene 8: Common mistakes and summary
+---
+
+## Scene 8: Recap and your turn
 
 **Narration:**
-"Watch out for three mistakes. Use the perpendicular height, not a sloping side. Keep the half for
-triangles and trapeziums. And write cubic units for a volume, not square units. So, to sum up. The
-volume of any prism is the area of its cross-section, times its length. One thousand cubic
-centimetres make one litre. For a missing length, divide the volume by the area. Now pause the
-video and try the lab."
+To recap, the volume of a prism is the area of its cross-section times its length, and a triangle needs its half. Here is your challenge: a garden trough is a triangular prism fifty centimetres long, with a triangle end eighty centimetres across the top and thirty deep. How many litres does it hold when full? Pause the video now and work it out. The area is a half, times eighty, times thirty, which is one thousand two hundred square centimetres. Times fifty gives sixty thousand cubic centimetres, or sixty litres. Remember the half, and you are ready for the quiz.
 
 **On screen:**
-1. 0.0 s: the title "Watch out" at (960, 130).
-2. Three lines appear as said, each with a short example.
-3. "So, to sum up": the lines fade; three summary lines appear as said.
-4. "Now pause the video": a card "Your turn: try the lab" at (960, 820) with the brass arc.
+1. Recap rows at x = 240, y = 220 to 580, each with a brass dot, as said.
+2. "Here is your challenge": the rows fade; a card: "Trough: triangle end 80 cm across the top, 30 cm deep; 50 cm long. How many litres?"
+3. "Pause the video": a brass arc closes at the card's top right.
+4. "a half, times eighty": "A = ½ × 80 × 30", then "= 1200 cm²"; "Times fifty": "V = 1200 × 50", then "= 60 000 cm³"; "sixty litres": "= 60 litres" in `success`.
 
-**Duration:** 36 s
+**Duration:** 54 s
+
+---
+
+**Total:** 28 + 44 + 46 + 34 + 44 + 44 + 46 + 54 = 340 seconds planned; the voice reads faster than the plan, so the video should come out at about 4 to 5 minutes.
