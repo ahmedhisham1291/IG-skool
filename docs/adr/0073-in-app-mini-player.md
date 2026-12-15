@@ -33,6 +33,14 @@ The owner asked: "The picture in picture need to be updated as the kid can chang
 - The username stays over the picture and keeps clear of the controls and the handle at whatever size the window is, from its own measured size; it ignores touches. Everything else above holds: one player and one view, never remounted; the screenshot and recording block; captions; progress; closing for exams, unit tests, the quiz, leaving and the background; system picture-in-picture off; `feature.mini_player`.
 - Known limit: the window may be placed just below the pinned row's place at the top of the content. In the short stretch of scroll before the row has reached the top, a window put at the very top can overlap it until the page scrolls on.
 
+## The window never showed on iOS (W132, 2026-12-15)
+
+The owner reported from an iPhone (TestFlight build 6, New Architecture) that the window never worked. Cause, found in React Native 0.88's own sources: the container followed the scroll with a transform on the native driver, and in mini mode the same view was given a transform on the JavaScript driver. On iOS with the New Architecture, once the native driver has set a view's `transform`, the view remembers that the key is managed by Animated (`RCTViewComponentView`, `_propKeysManagedByAnimated_DO_NOT_USE_THIS_IS_BROKEN`) and ignores every later `transform` from React until the view is recycled; `restoreDefaultValues` does nothing under Fabric. So the window kept the last scroll transform, at least two thirds of the top's height above the area, where `overflow: hidden` clipped it out of sight, and a drag could not move it. The tests run in Jest, which has no native driver, so they could not see it.
+
+- Two views, one driver each. The outer view covers the content area (`pointerEvents="box-none"`, so the page still takes touches) and carries the only native transform, `translateY = scrollY × factor`; it never loses it. The factor is -1 while the top sits in the page and 0 while the window shows (`followFactor` in `model/miniPlayer.ts`), set as a native value, so the native driver itself puts the outer view back at the area's origin. The inner view is the top in the page and the window: its place, width and fade stay on the JavaScript driver, and the native driver never touches it.
+- `collapsable={false}` on the views around the video, so the New Architecture never flattens one of them away when the style changes and the `VideoView` is never moved to another native parent.
+- A test holds the rule: the view that becomes the window carries no scroll transform, and the follower keeps its one transform in both modes.
+
 ## Options considered
 
 - System picture-in-picture: declined by the owner, for the reasons above.

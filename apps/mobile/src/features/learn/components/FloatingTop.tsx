@@ -5,11 +5,15 @@
 // only its animated place and width change. A hairline, radius by size and the one elevation for
 // floating layers (docs/DESIGN.md). The view is never moved to another parent, so it is never
 // remounted and the video does not restart.
-import { useEffect, useState, type ReactNode } from 'react';
+// Two views, one driver each: the outer one follows the scroll on the native driver and keeps
+// that transform for good (on iOS React never sets a transform again once the native driver has
+// set it), switched off by a factor while the window shows; the inner one is the window, with its
+// place, width and fade on the JavaScript driver (docs/adr/0073, W132).
+import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import { colors, elevation, layout, motion, radius } from '@/ui';
 import type { FloatingTop } from '../hooks/useMiniPlayer';
-import { miniContentPad } from '../model/miniPlayer';
+import { followFactor, miniContentPad } from '../model/miniPlayer';
 
 export interface FloatingBodyProps {
   floating: FloatingTop;
@@ -31,9 +35,14 @@ export function FloatingBody({
   pinnedAt,
 }: FloatingBodyProps) {
   const { scrollY, scrollRef, onScroll, topHeight, onTopHeight, mini, motion: place } = floating;
-  const [follow] = useState(() => Animated.multiply(scrollY, -1));
+  const [factor] = useState(() => new Animated.Value(followFactor(false)));
+  const [follow] = useState(() => Animated.multiply(scrollY, factor));
   const [opacity] = useState(() => new Animated.Value(1));
   const shown = mini !== null;
+
+  useLayoutEffect(() => {
+    factor.setValue(followFactor(shown));
+  }, [shown, factor]);
 
   useEffect(() => {
     if (!shown) {
@@ -71,22 +80,32 @@ export function FloatingBody({
         {children}
       </Animated.ScrollView>
       <Animated.View
-        style={
-          mini
-            ? [
-                styles.mini,
-                {
-                  width: place.width,
-                  opacity,
-                  transform: [{ translateX: place.left }, { translateY: place.top }],
-                },
-              ]
-            : [styles.inline, { transform: [{ translateY: follow }] }]
-        }
-        onLayout={mini ? undefined : (e) => onTopHeight(e.nativeEvent.layout.height)}
-        testID={mini ? 'mini-player' : 'lesson-top'}
+        style={[styles.follower, { transform: [{ translateY: follow }] }]}
+        pointerEvents="box-none"
+        collapsable={false}
+        testID="lesson-follower"
       >
-        <View style={mini ? styles.clip : styles.open}>{top}</View>
+        <Animated.View
+          style={
+            mini
+              ? [
+                  styles.mini,
+                  {
+                    width: place.width,
+                    opacity,
+                    transform: [{ translateX: place.left }, { translateY: place.top }],
+                  },
+                ]
+              : styles.inline
+          }
+          onLayout={mini ? undefined : (e) => onTopHeight(e.nativeEvent.layout.height)}
+          collapsable={false}
+          testID={mini ? 'mini-player' : 'lesson-top'}
+        >
+          <View style={mini ? styles.clip : styles.open} collapsable={false}>
+            {top}
+          </View>
+        </Animated.View>
       </Animated.View>
     </View>
   );
@@ -96,7 +115,9 @@ const styles = StyleSheet.create({
   area: { flex: 1, overflow: 'hidden' },
   flex: { flex: 1 },
   room: { backgroundColor: colors.ink },
-  inline: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: colors.ink },
+  // Covers the area and lets touches through to the page, except on the video or the window.
+  follower: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+  inline: { backgroundColor: colors.ink },
   mini: {
     position: 'absolute',
     left: 0,
