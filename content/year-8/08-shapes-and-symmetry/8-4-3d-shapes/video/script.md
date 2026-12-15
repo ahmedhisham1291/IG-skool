@@ -104,8 +104,7 @@ and an apex. A sphere has just one curved surface."
 "Now try this. Add the faces and the vertices, then take away the edges. For the cube, six plus
 eight minus twelve is two. For the triangular prism, five plus six minus nine is two. For the
 square-based pyramid, five plus five minus eight is two again. This pattern is a famous formula.
-Faces plus vertices minus edges equals two. It works for every solid with flat faces,
-so use it to check your counting."
+Faces plus vertices minus edges equals two. It works for every solid with flat faces and no holes, so use it to check your counting."
 
 **On screen:**
 1. 0.0 s: the heading $F + V - E$ at (960, 220).
@@ -155,8 +154,7 @@ one above the other."
 ## Scene 8: Symmetry and summary
 
 **Narration:**
-"Last, symmetry. A plane of symmetry cuts a solid into two halves that are mirror images. A cuboid
-has three. One cuts across its length. One cuts across its width. And one cuts across its height.
+"Last, symmetry. A plane of symmetry cuts a solid into two halves that are mirror images. A cuboid with three different lengths has three. One cuts across its length. One cuts across its width. And one cuts across its height.
 A cube has nine. So, to sum up. Count faces, edges and vertices in groups. Use the rules for
 prisms and pyramids, and check with faces plus vertices minus edges equals two. Now pause the
 video, and try the lab."

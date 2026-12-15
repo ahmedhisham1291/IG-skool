@@ -95,7 +95,7 @@ zero."
 ## Scene 4: The equation y = mx + c
 
 **Narration:**
-"Every straight line that is not upright can be written as y equals m x plus c. The m is the
+"Every straight line that is not vertical can be written as y equals m x plus c. The m is the
 gradient. The c tells you where the line crosses the y-axis. That point is the y-intercept. Take y
 equals three x minus two. The gradient is three. And the line crosses the y-axis at zero, negative
 two. Careful with y equals seven minus four x. Write it as y equals negative four x plus seven. Now

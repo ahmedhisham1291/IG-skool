@@ -188,7 +188,7 @@ side. When the centre is not the origin, do not multiply the coordinates. Multip
 the centre. And the area is multiplied by the scale factor squared, not by the scale factor. To sum
 up. Choose a centre and a scale factor. Multiply every move from the centre. Lengths change, and
 angles stay the same. Now your turn. Enlarge the point three, one by scale factor two, centre one,
-one. Pause the video and try it."
+one. Pause the video and try it. The answer is the point five, one."
 
 **On screen:**
 1. 0.0 s: the heading "Watch out" at (960, 130).
@@ -200,5 +200,8 @@ one. Pause the video and try it."
 4. At "Now your turn": the rows fade; a card "Your turn: enlarge (3, 1), scale factor 2,
    centre (1, 1)." at (960, 500).
 5. At "Pause the video": a pause sign at (960, 760) and the brass arc closing round it.
+6. At "The answer is": the pause sign fades and "Answer: (5, 1)" in `success` takes its place at
+   (960, 760). Check: the move from (1, 1) to (3, 1) is (2, 0); times 2 is (4, 0); (1, 1) + (4, 0)
+   = (5, 1).
 
-**Duration:** 30 seconds
+**Duration:** 33 seconds

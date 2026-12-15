@@ -592,7 +592,7 @@ lessonVideo([
     });
     drawSolid(s, cub, 960, 430, 110, { group: pic, fill: 'none' });
     s.text('Cuboid, 3 different lengths: 3 planes', { parent: pic, x: 960, y: 700, size: 48 }).show(
-      s.said('A cuboid has three'),
+      s.said('A cuboid with three different lengths'),
     );
     s.text('Cube: 9 planes', { parent: pic, x: 960, y: 780, size: 48 }).show(
       s.said('A cube has nine'),

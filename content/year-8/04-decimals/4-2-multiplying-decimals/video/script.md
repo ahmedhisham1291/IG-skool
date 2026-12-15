@@ -6,7 +6,7 @@
 - **Learning objectives:**
   - Multiply a decimal by a decimal without a calculator, using a whole-number product and place value.
   - Estimate first to check where the decimal point goes.
-  - Explain why multiplying by a number between zero and one makes a number smaller.
+  - Explain why multiplying a positive number by a number between zero and one makes it smaller.
   - Use one known product to find related products, and multiply decimals with more digits.
 - **Pronunciation:** decimals are read digit by digit after the point ("three point one two");
   "zero point" is used, never "nought" or "oh".
@@ -82,8 +82,7 @@ plus zero point one two, makes three point one two."
 **Narration:**
 "Always estimate first. Round each number to a whole number. Two point four is about two, and one
 point three is about one. Two times one is two. So which answer fits? Zero point three one two is
-too small. Thirty-one point two is far too big. Three point one two is close to two, so it is
-right. Back to the mangoes. Two point five times eight is about twenty. Twenty-five times
+too small. Thirty-one point two is far too big. Three point one two is the only answer near two, so it is right. Back to the mangoes. Two point five times eight is about twenty. Twenty-five times
 eighty-four is two thousand one hundred. Two decimal places give twenty-one pounds."
 
 **On screen:**
@@ -101,7 +100,7 @@ eighty-four is two thousand one hundred. Two decimal places give twenty-one poun
 **Narration:**
 "Here is a bar six units long. Six times one is six, the same length. Six times one point five is
 nine, so the bar grows. Now six times zero point five. That is half of six, which is three. The
-bar shrinks. Multiplying by a number between zero and one makes a number smaller. So multiplying
+bar shrinks. Multiplying a positive number by a number between zero and one makes it smaller. So multiplying
 does not always make things bigger."
 
 **On screen:**
@@ -109,7 +108,7 @@ does not always make things bigger."
 2. 2.0 s: an `ink` bar from x = 560 to 1200 at y = 340 (640 px for 6, to scale), "6 × 1 = 6".
 3. 7.0 s: a longer `tile` bar to x = 1520 at y = 540 (960 px for 9), "6 × 1.5 = 9".
 4. 12.0 s: a short `successSoft` bar to x = 880 at y = 740 (320 px for 3), "6 × 0.5 = 3".
-5. 18.0 s: the rule "between 0 and 1: smaller" in a box at (960, 880).
+5. 18.0 s: the rule "Positive number × (between 0 and 1): smaller" in a box at (960, 880).
 
 **Duration:** 27 s
 
@@ -154,7 +153,7 @@ is thirty. Place the point first. Zero point three zero is zero point three."
 **Narration:**
 "Let us recap. Leave out the points and multiply the whole numbers. Count the decimal places in
 both numbers together. Place the point, then drop any end zeros. Estimate first to check.
-Multiplying by a number between zero and one makes it smaller. And one known product gives many
+Multiplying a positive number by a number between zero and one makes it smaller. And one known product gives many
 related ones. Now your turn. Work out one point five times zero point zero six. Pause the video and
 try it."
 
