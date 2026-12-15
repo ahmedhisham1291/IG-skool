@@ -1,21 +1,45 @@
-// The mini player in the development gallery (docs/adr/0073): the lesson page scrolled down its
-// notes, the row of lesson parts pinned at the top, and the video in the bottom right corner, once over a light frame of the video and
-// once over a dark one. The username keeps clear of the two controls.
+// The mini player in the development gallery (docs/adr/0073, W130): the lesson page scrolled down
+// its notes, the row of lesson parts pinned at the top, and the video in the bottom right corner,
+// once over a light frame of the video and once over a dark one; then made large, and moved to
+// the top left below the pinned row. The username keeps clear of the controls and the handle.
 import { useEffect, useRef, useState } from 'react';
 import { Animated, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { Text, colors, layout, palette, space, type GalleryEntry } from '@/ui';
 import { MiniControls } from '../components/MiniControls';
 import { VideoFrame } from '../components/VideoFrame';
 import { Watermark } from '../components/Watermark';
-import { miniControlBoxes, miniFrame } from '../model/miniPlayer';
+import type { MiniTouch } from '../hooks/useMiniWindow';
+import {
+  defaultPlacement,
+  miniBounds,
+  miniLimits,
+  placeFrame,
+  sizePercent,
+  type MiniPlacement,
+} from '../model/miniPlace';
+import { miniControlBoxes, type MiniFrame } from '../model/miniPlayer';
 import { findLesson } from '../model/outline';
 import { sampleId, sampleLesson, sampleOutline } from '../model/samples';
 import { LessonView } from './LessonScreen';
 
 const g = 'Learn';
 const noop = () => undefined;
-/** The gallery's window: 390 by 844, its safe area drawn by the page around it. */
-const FRAME = miniFrame({ width: 390, height: 844 }, { top: 0, right: 0, bottom: 0, left: 0 });
+/** The gallery's window is 390 by 844, its safe area drawn by the page around it: the content
+ * area under the header is about 390 by 792, and the pinned row about 68 points tall. */
+const AREA = { width: 390, height: 792 };
+const BOUNDS = miniBounds(AREA, { top: 0, right: 0, bottom: 0, left: 0 }, 68);
+const SMALL = defaultPlacement(AREA);
+const LARGE: MiniPlacement = { width: miniLimits(BOUNDS).max, x: 1, y: 1 };
+const TOP_LEFT: MiniPlacement = { ...SMALL, x: 0, y: 0 };
+
+function stillTouch(frame: MiniFrame): MiniTouch {
+  return {
+    surface: {},
+    handle: {},
+    act: noop,
+    sizePercent: sizePercent(frame.width, miniLimits(BOUNDS)),
+  };
+}
 
 /** Far enough down that the row of lesson parts is pinned and the notes pass under it. */
 const SCROLLED = 360;
@@ -29,7 +53,7 @@ const notes = [
   'Write the ratio in its simplest form before you share: divide both parts by their highest common factor.',
 ].join('\n\n');
 
-function MiniStill({ ground }: { ground: string }) {
+function MiniStill({ ground, frame }: { ground: string; frame: MiniFrame }) {
   return (
     <VideoFrame>
       <View style={[styles.picture, { backgroundColor: ground }]}>
@@ -39,15 +63,21 @@ function MiniStill({ ground }: { ground: string }) {
         </Text>
         <View style={styles.rule} />
       </View>
-      <MiniControls playing onToggle={noop} onExpand={noop} onClose={noop} />
-      <Watermark text="omar.k" corner="topLeft" moving={false} avoid={miniControlBoxes(FRAME)} />
+      <MiniControls playing onToggle={noop} onClose={noop} touch={stillTouch(frame)} />
+      <Watermark text="omar.k" corner="topLeft" moving={false} avoid={miniControlBoxes} />
     </VideoFrame>
   );
 }
 
-function Page({ ground }: { ground: string }) {
+function Page({ ground, placement = SMALL }: { ground: string; placement?: MiniPlacement }) {
+  const frame = placeFrame(placement, BOUNDS);
   const scrollRef = useRef<ScrollViewInstance | null>(null);
   const [scrollY] = useState(() => new Animated.Value(SCROLLED));
+  const [motion] = useState(() => ({
+    left: new Animated.Value(frame.left),
+    top: new Animated.Value(frame.top),
+    width: new Animated.Value(frame.width),
+  }));
   useEffect(() => {
     const timer = setTimeout(
       () => scrollRef.current?.scrollTo({ y: SCROLLED, animated: false }),
@@ -60,7 +90,7 @@ function Page({ ground }: { ground: string }) {
       state={{ status: 'ready', data: { ...sampleLesson, notesMd: notes } }}
       stats={findLesson(sampleOutline(), sampleId(103))?.lesson ?? null}
       context="Number"
-      video={<MiniStill ground={ground} />}
+      video={<MiniStill ground={ground} frame={frame} />}
       tab="notes"
       onTab={noop}
       onBack={noop}
@@ -73,7 +103,10 @@ function Page({ ground }: { ground: string }) {
         onScroll: noop,
         topHeight: 0,
         onTopHeight: noop,
-        mini: FRAME,
+        mini: frame,
+        motion,
+        onArea: noop,
+        onPinnedHeight: noop,
       }}
     />
   );
@@ -91,6 +124,30 @@ export const miniPlayerGallery: GalleryEntry[] = [
     title: 'Lesson, mini player scrolled down the notes, dark video frame',
     group: g,
     render: () => <Page ground={palette.inkDeep} />,
+  },
+  {
+    id: 'lesson-mini-player-large-light',
+    title: 'Lesson, mini player made large, light video frame',
+    group: g,
+    render: () => <Page ground={palette.paper} placement={LARGE} />,
+  },
+  {
+    id: 'lesson-mini-player-large-dark',
+    title: 'Lesson, mini player made large, dark video frame',
+    group: g,
+    render: () => <Page ground={palette.inkDeep} placement={LARGE} />,
+  },
+  {
+    id: 'lesson-mini-player-top-left-light',
+    title: 'Lesson, mini player moved to the top left, light video frame',
+    group: g,
+    render: () => <Page ground={palette.paper} placement={TOP_LEFT} />,
+  },
+  {
+    id: 'lesson-mini-player-top-left-dark',
+    title: 'Lesson, mini player moved to the top left, dark video frame',
+    group: g,
+    render: () => <Page ground={palette.inkDeep} placement={TOP_LEFT} />,
   },
 ];
 

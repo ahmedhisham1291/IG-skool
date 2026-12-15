@@ -3,13 +3,13 @@
 // full screen of our own so the username stays over the video. Picture-in-picture is off. The
 // player pauses when the lesson screen loses focus or the video gives way to an error. In mini
 // mode (docs/adr/0073) the same view shows in a small window with its own controls; the toolbar
-// and the way into full screen are hidden there.
+// and the way into full screen are hidden there. The username keeps clear of the window's
+// controls at whatever size the kid makes it (W130).
 import { isAppError } from '@ig-skool/shared';
 import { useIsFocused } from 'expo-router';
 import { useVideoPlayer, VideoView, type SubtitleTrack, type VideoPlayer } from 'expo-video';
 import { Clock, Lock, VideoOff } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { MiniFrame } from '../model/miniPlayer';
 import { StyleSheet } from 'react-native';
 import { strings } from '@/strings';
 import { formatClock } from '@/lib/format';
@@ -192,7 +192,7 @@ export function LessonVideo(props: LessonVideoProps) {
           <MiniControls
             playing={activity.playing}
             onToggle={() => (activity.playing ? player.pause() : player.play())}
-            onExpand={props.floating.onExpand}
+            touch={props.floating.touch}
             onClose={() => {
               player.pause();
               flush();
@@ -200,7 +200,7 @@ export function LessonVideo(props: LessonVideoProps) {
             }}
           />
         ) : null}
-        <Watermark text={watermark} avoid={miniAvoid(mini)} />
+        <Watermark text={watermark} avoid={mini ? miniControlBoxes : undefined} />
       </VideoFrame>
       {toolbar}
       <FullScreenVideo
@@ -211,13 +211,6 @@ export function LessonVideo(props: LessonVideoProps) {
       />
     </>
   );
-}
-
-const NO_AREAS: ReturnType<typeof miniControlBoxes> = [];
-
-/** In the mini window the username keeps clear of its two controls. */
-function miniAvoid(mini: MiniFrame | null) {
-  return mini ? miniControlBoxes(mini) : NO_AREAS;
 }
 
 function Framed({ message }: { message: ReactNode }) {

@@ -1,7 +1,8 @@
 // The lesson page when the mini player is on (docs/adr/0073): the content scrolls with an ink
 // space at its top, and the video with its toolbar floats over that space, following the scroll
 // on the native thread. In mini mode the same container, with the same view inside, becomes a
-// small window in the bottom right corner: a hairline, radius by size and the one elevation for
+// small window, by default in the bottom right corner, that the kid can move and resize (W130):
+// only its animated place and width change. A hairline, radius by size and the one elevation for
 // floating layers (docs/DESIGN.md). The view is never moved to another parent, so it is never
 // remounted and the video does not restart.
 import { useEffect, useState, type ReactNode } from 'react';
@@ -29,7 +30,7 @@ export function FloatingBody({
   contentStyle,
   pinnedAt,
 }: FloatingBodyProps) {
-  const { scrollY, scrollRef, onScroll, topHeight, onTopHeight, mini } = floating;
+  const { scrollY, scrollRef, onScroll, topHeight, onTopHeight, mini, motion: place } = floating;
   const [follow] = useState(() => Animated.multiply(scrollY, -1));
   const [opacity] = useState(() => new Animated.Value(1));
   const shown = mini !== null;
@@ -40,11 +41,20 @@ export function FloatingBody({
       return;
     }
     opacity.setValue(0);
-    Animated.timing(opacity, { toValue: 1, duration: motion.press, useNativeDriver: true }).start();
+    // On the JavaScript driver like the window's place and width: one style, one driver.
+    Animated.timing(opacity, {
+      toValue: 1,
+      duration: motion.press,
+      useNativeDriver: false,
+    }).start();
   }, [shown, opacity]);
 
   return (
-    <View style={styles.area}>
+    <View
+      style={styles.area}
+      onLayout={(e) => floating.onArea(e.nativeEvent.layout)}
+      testID="lesson-area"
+    >
       <Animated.ScrollView
         ref={scrollRef}
         onScroll={onScroll}
@@ -63,7 +73,14 @@ export function FloatingBody({
       <Animated.View
         style={
           mini
-            ? [styles.mini, { width: mini.width, right: mini.right, bottom: mini.bottom, opacity }]
+            ? [
+                styles.mini,
+                {
+                  width: place.width,
+                  opacity,
+                  transform: [{ translateX: place.left }, { translateY: place.top }],
+                },
+              ]
             : [styles.inline, { transform: [{ translateY: follow }] }]
         }
         onLayout={mini ? undefined : (e) => onTopHeight(e.nativeEvent.layout.height)}
@@ -82,6 +99,8 @@ const styles = StyleSheet.create({
   inline: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: colors.ink },
   mini: {
     position: 'absolute',
+    left: 0,
+    top: 0,
     borderRadius: radius.control,
     borderWidth: layout.hairline,
     borderColor: colors.line,

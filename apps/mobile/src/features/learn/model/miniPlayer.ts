@@ -1,6 +1,7 @@
 // The in-app mini player (docs/adr/0073): when the kid scrolls the lesson video out of view to
 // read the notes or open the lesson's other parts, the same video keeps playing in a small 16:9
-// window in the bottom right corner of the lesson screen. Pure rules, so the tests cover them.
+// window, by default in the bottom right corner of the lesson screen; the kid can move it and change
+// its size (W130). Pure rules, so the tests cover them.
 import type { Box, Size } from './playback';
 
 /** The video counts as out of view once this share of it has scrolled under the header. */
@@ -39,27 +40,30 @@ export interface Insets {
   left: number;
 }
 
-/** The mini window: where it sits in the lesson screen's content area, and its size. */
+/** The mini window: where it sits in the lesson screen's content area (its top left corner, in
+ * the area's points) and its size, always 16:9. The kid can move it and change its size
+ * (docs/adr/0073, W130); `miniPlace.ts` keeps it inside the allowed area. */
 export interface MiniFrame extends Size {
-  right: number;
-  bottom: number;
+  left: number;
+  top: number;
 }
 
-const MINI_MIN = 160;
-const MINI_MAX = 280;
+/** The smallest window: its height (90) holds two 44-point controls and the username stays
+ * legible. */
+export const MINI_MIN = 160;
+/** The default window is about half the screen's width, at most this. */
+const MINI_DEFAULT_MAX = 280;
 /** Space between the window and the screen's edges (the 4-point grid). */
 export const MINI_MARGIN = 16;
 
-/** About half the window's width, 16:9, in the bottom right corner clear of the safe area. The
- * lesson screen has no tab bar; the content scrolls clear of the window (`miniContentPad`). */
-export function miniFrame(window: Size, insets: Insets): MiniFrame {
-  const width = Math.round(Math.min(MINI_MAX, Math.max(MINI_MIN, window.width * 0.48)));
-  return {
-    width,
-    height: Math.round((width * 9) / 16),
-    right: insets.right + MINI_MARGIN,
-    bottom: insets.bottom + MINI_MARGIN,
-  };
+/** The default width: about half the area's width, 160 to 280 points. */
+export function miniDefaultWidth(area: Size): number {
+  return Math.round(Math.min(MINI_DEFAULT_MAX, Math.max(MINI_MIN, area.width * 0.48)));
+}
+
+/** A 16:9 window's height for its width. */
+export function miniHeight(width: number): number {
+  return (width * 9) / 16;
 }
 
 /** Extra room under the content while the window shows, so nothing (a Start button at the end of
@@ -68,13 +72,19 @@ export function miniContentPad(frame: MiniFrame): number {
   return frame.height + MINI_MARGIN;
 }
 
-/** The two controls drawn over the small picture, in its points: close at the top right, play or
- * pause at the bottom left. The username keeps to the other corners. */
+/** What is drawn over the small picture, in its points: close at the top right, play or pause at
+ * the bottom left, the resize handle at the top left. The username keeps clear of them. */
 export const MINI_CONTROL = 44;
+
+/** The corner the resize handle's mark claims at the top left: its arms run along the edges, no
+ * more than 6 points in. Its 44-point target is larger, but the username (12 points in from the
+ * edges) only has to keep clear of the mark. */
+export const MINI_HANDLE_MARK = 12;
 
 export function miniControlBoxes(size: Size): Box[] {
   return [
     { left: size.width - MINI_CONTROL, top: 0, width: MINI_CONTROL, height: MINI_CONTROL },
     { left: 0, top: size.height - MINI_CONTROL, width: MINI_CONTROL, height: MINI_CONTROL },
+    { left: 0, top: 0, width: MINI_HANDLE_MARK, height: MINI_HANDLE_MARK },
   ];
 }
