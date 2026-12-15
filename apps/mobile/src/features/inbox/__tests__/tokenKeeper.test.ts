@@ -193,4 +193,69 @@ describe('push token keeper', () => {
       jest.useRealTimers();
     }
   });
+
+  it('sends no registration once a release has started, even when the token comes late', async () => {
+    jest.useFakeTimers();
+    try {
+      let give: (t: string) => void = () => undefined;
+      let slow = true;
+      const d = deps();
+      d.value.getToken = () => {
+        if (!slow) return Promise.resolve('ExpoPushToken[first]');
+        slow = false;
+        return new Promise<string>((resolve) => (give = resolve));
+      };
+      const keeper = createTokenKeeper({ ...d.value, waitMs: 1000 });
+      const syncing = keeper.sync();
+      const queued = keeper.sync({ force: true });
+      await jest.advanceTimersByTimeAsync(0);
+      const releasing = keeper.release();
+      await jest.advanceTimersByTimeAsync(1000);
+      await releasing;
+      give('ExpoPushToken[first]');
+      await syncing;
+      await queued;
+      expect(d.calls).toEqual(['unregister ExpoPushToken[first]']);
+      expect(keeper.current()).toBeNull();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('asks again at the next release after a registration whose answer was lost', async () => {
+    const d = deps();
+    const keeper = createTokenKeeper(d.value);
+    await keeper.sync();
+    await keeper.release();
+    const register = d.value.register;
+    d.value.register = async (t, platform) => {
+      await register(t, platform);
+      throw new Error('answer lost');
+    };
+    await expect(keeper.sync()).rejects.toThrow('answer lost');
+    await keeper.release();
+    expect(d.calls).toEqual([
+      'register ExpoPushToken[first] ios',
+      'unregister ExpoPushToken[first]',
+      'register ExpoPushToken[first] ios',
+      'unregister ExpoPushToken[first]',
+    ]);
+  });
+
+  it('shares a release still in flight instead of asking twice', async () => {
+    let answer: () => void = () => undefined;
+    const d = deps();
+    const unregister = d.value.unregister;
+    d.value.unregister = (t) =>
+      new Promise<void>((resolve) => {
+        answer = () => void unregister(t).then(resolve);
+      });
+    const keeper = createTokenKeeper(d.value);
+    const first = keeper.release();
+    await new Promise((r) => setTimeout(r, 0));
+    const second = keeper.release();
+    answer();
+    await Promise.all([first, second]);
+    expect(d.calls).toEqual(['unregister ExpoPushToken[first]']);
+  });
 });

@@ -29,21 +29,24 @@ export interface TokenKeeper {
 export function createTokenKeeper(deps: TokenDeps): TokenKeeper {
   let current: string | null = null;
   let running: Promise<void> | null = null;
-  /** True after a removal the server accepted, until the next registration. */
+  let releasing: Promise<void> | null = null;
+  /** True after a removal the server accepted, until the next registration is tried. */
   let released = false;
-  /** Counts releases: a registration that ends after a release keeps nothing. */
+  /** Counts releases. A sync remembers the count it was asked under and sends nothing once a
+   * release has started since; one that ends after a release keeps nothing. */
   let releases = 0;
 
-  async function register(force: boolean): Promise<void> {
+  async function register(force: boolean, ticket: number): Promise<void> {
     const platform = deps.platform;
     if (!platform) return;
     const token = await deps.getToken();
+    if (ticket !== releases) return;
     if (token === current && !force) return;
-    const seen = releases;
-    await deps.register(token, platform);
-    if (seen !== releases) return;
-    current = token;
+    // Whatever the answer, the server may now hold the token: a later release must ask.
     released = false;
+    await deps.register(token, platform);
+    if (ticket !== releases) return;
+    current = token;
   }
 
   /** Waits for a registration in flight, at most `waitMs`, and never fails. */
@@ -59,6 +62,16 @@ export function createTokenKeeper(deps: TokenDeps): TokenKeeper {
     });
   }
 
+  async function removeToken(): Promise<void> {
+    releases += 1;
+    await settled();
+    const token = current ?? (released ? null : await deviceToken());
+    current = null;
+    if (!token) return;
+    await deps.unregister(token);
+    released = true;
+  }
+
   /** The device's token, or null without push or when it cannot be read. */
   async function deviceToken(): Promise<string | null> {
     if (!deps.platform) return null;
@@ -72,20 +85,19 @@ export function createTokenKeeper(deps: TokenDeps): TokenKeeper {
   return {
     sync(options) {
       // One registration at a time: a token change during a sync waits for it.
+      const ticket = releases;
       const next = (running ?? Promise.resolve())
         .catch(() => undefined)
-        .then(() => register(options?.force ?? false));
+        .then(() => register(options?.force ?? false, ticket));
       running = next;
       return next;
     },
-    async release() {
-      await settled();
-      releases += 1;
-      const token = current ?? (released ? null : await deviceToken());
-      current = null;
-      if (!token) return;
-      await deps.unregister(token);
-      released = true;
+    release() {
+      // A release asked while one runs (the host stopping during a sign-out) shares it.
+      releasing ??= removeToken().finally(() => {
+        releasing = null;
+      });
+      return releasing;
     },
     current: () => current,
   };
