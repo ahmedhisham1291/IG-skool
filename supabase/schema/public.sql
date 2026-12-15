@@ -186,10 +186,14 @@ begin
     case when p.role = 'kid' then null else u.email::text end,
     u.last_sign_in_at,
     (u.invited_at is not null and u.last_sign_in_at is null),
-    array(
-      select distinct f.factor_type::text from auth.mfa_factors f
-      where f.user_id = p.id and f.status::text = 'verified' order by 1
-    ),
+    array_remove(array[
+      case when exists (
+        select 1 from public.whatsapp_steps w where w.user_id = p.id and w.verified_at is not null
+      ) then 'phone' end,
+      case when exists (
+        select 1 from public.totp_steps t where t.user_id = p.id and t.confirmed_at is not null
+      ) then 'totp' end
+    ], null),
     (select count(*)::integer from public.profiles k where k.parent_id = p.id),
     count(*) over ()
   from public.profiles p
@@ -662,11 +666,25 @@ CREATE OR REPLACE FUNCTION "public"."audit_plan_change"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
+declare
+  v_old jsonb;
+  v_new jsonb;
 begin
-  if tg_op = 'UPDATE'
-     and new.store_product_id is not distinct from old.store_product_id
-     and new.price_cents = old.price_cents and new.active = old.active
-     and new.level is not distinct from old.level then
+  if tg_op <> 'INSERT' then
+    v_old := jsonb_build_object(
+      'code', old.code, 'title', old.title, 'store_product_id', old.store_product_id,
+      'price_cents', old.price_cents, 'currency', old.currency,
+      'billing_interval', old.billing_interval, 'active', old.active, 'level', old.level,
+      'provider', old.provider);
+  end if;
+  if tg_op <> 'DELETE' then
+    v_new := jsonb_build_object(
+      'code', new.code, 'title', new.title, 'store_product_id', new.store_product_id,
+      'price_cents', new.price_cents, 'currency', new.currency,
+      'billing_interval', new.billing_interval, 'active', new.active, 'level', new.level,
+      'provider', new.provider);
+  end if;
+  if tg_op = 'UPDATE' and v_new = v_old then
     return null;
   end if;
   insert into public.audit_log (actor_id, action, entity, entity_id, data)
@@ -674,12 +692,8 @@ begin
     auth.uid(), 'plans.' || lower(tg_op), 'plans', coalesce(new.id, old.id)::text,
     jsonb_strip_nulls(jsonb_build_object(
       'code', coalesce(new.code, old.code),
-      'old', case when tg_op = 'INSERT' then null else jsonb_build_object(
-        'store_product_id', old.store_product_id, 'price_cents', old.price_cents,
-        'active', old.active, 'level', old.level) end,
-      'new', case when tg_op = 'DELETE' then null else jsonb_build_object(
-        'store_product_id', new.store_product_id, 'price_cents', new.price_cents,
-        'active', new.active, 'level', new.level) end
+      'old', v_old,
+      'new', v_new
     ))
   );
   return null;
@@ -1967,7 +1981,6 @@ CREATE OR REPLACE FUNCTION "public"."housekeeping_if_due"() RETURNS bigint
     AS $$
 begin
   delete from public.rate_limits r where r.window_start < now() - interval '2 days';
-  delete from auth.audit_log_entries e where e.created_at < now() - interval '90 days';
   if exists (select 1 from public.storage_deletions)
      or exists (
        select 1 from storage.objects o
@@ -2828,6 +2841,8 @@ declare
   v_events bigint;
   v_tickets bigint;
   v_audit bigint;
+  v_codes bigint;
+  v_auth_audit bigint;
 begin
   delete from public.notifications n
   where n.created_at < now() - make_interval(days => public.setting_int('retention.notifications_days', 180, 30, 3650));
@@ -2846,11 +2861,19 @@ begin
   where a.created_at < now() - make_interval(days => public.setting_int('retention.audit_log_days', 730, 365, 3650));
   get diagnostics v_audit = row_count;
 
+  delete from public.device_codes d where d.expires_at < now() - interval '1 day';
+  get diagnostics v_codes = row_count;
+
+  delete from auth.audit_log_entries e where e.created_at < now() - interval '90 days';
+  get diagnostics v_auth_audit = row_count;
+
   return jsonb_build_object(
     'notifications', v_notifications,
     'notification_events', v_events,
     'push_tickets', v_tickets,
-    'audit_log', v_audit
+    'audit_log', v_audit,
+    'device_codes', v_codes,
+    'auth_audit_log', v_auth_audit
   );
 end;
 $$;
@@ -4151,13 +4174,20 @@ CREATE OR REPLACE FUNCTION "public"."sync_unit_test"("p_unit_key" "text", "p_sec
     SET "search_path" TO ''
     AS $$
 declare
+  v_recorded uuid := (select u.assessment_id from public.content_unit_tests u where u.unit_key = p_unit_key);
   v_known public.content_unit_tests;
   v_refs jsonb;
   v_items jsonb;
   v_existing public.assessments;
   v_saved jsonb;
 begin
+  select a.* into v_existing from public.assessments a where a.id = v_recorded
+  for update;
   select u.* into v_known from public.content_unit_tests u where u.unit_key = p_unit_key for update;
+  if v_known.assessment_id is distinct from v_recorded then
+    raise exception 'the unit test changed while it was imported' using errcode = '40001';
+  end if;
+
   v_refs := public.save_pack_questions(
     jsonb_build_object('questions', coalesce(p_test -> 'questions', '[]'::jsonb)),
     coalesce(v_known.question_refs, '{}'::jsonb)
@@ -4180,14 +4210,11 @@ begin
     raise exception 'a unit test item names no question' using errcode = '22023';
   end if;
 
-  if v_known.assessment_id is not null then
-    select a.* into v_existing from public.assessments a where a.id = v_known.assessment_id;
-    if v_existing.id is not null and (
-      v_existing.kind <> 'exam' or v_existing.lesson_id is not null
-      or v_existing.section_id is distinct from p_section_id
-    ) then
-      raise exception 'the recorded unit test is not an exam of this section' using errcode = '23514';
-    end if;
+  if v_existing.id is not null and (
+    v_existing.kind <> 'exam' or v_existing.lesson_id is not null
+    or v_existing.section_id is distinct from p_section_id
+  ) then
+    raise exception 'the recorded unit test is not an exam of this section' using errcode = '23514';
   end if;
 
   v_saved := public.save_assessment(
@@ -7620,8 +7647,8 @@ GRANT ALL ON FUNCTION "public"."kid_time_spent"("p_kid" "uuid") TO "service_role
 
 
 
-GRANT ALL ON TABLE "public"."v_unit_test_progress" TO "authenticated";
 GRANT ALL ON TABLE "public"."v_unit_test_progress" TO "service_role";
+GRANT SELECT ON TABLE "public"."v_unit_test_progress" TO "authenticated";
 
 
 
