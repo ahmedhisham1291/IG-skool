@@ -75,8 +75,23 @@ export function readPlusMinus(text: string, normalise: Normalise): string[] {
   return [`${name}±${positive}`, `${name}±(${positive})`];
 }
 
-/** `2, 3, 5 and 7`, `2, 3, 5, and 7` and `2، 3، 5 and 7` → `2, 3, 5, 7`. */
+/**
+ * `2, 3, 5 and 7`, `2, 3, 5, and 7` and `2، 3، 5 and 7` → `2, 3, 5, 7`: a word `and` with
+ * spaces on both sides becomes a comma, and a comma just before it goes. A scan over the words,
+ * linear in the length of the text.
+ */
 export function readAndList(text: string): string | null {
   if (!/\sand\s/i.test(text)) return null;
-  return text.replace(/[,،]?\s+and\s+/gi, ', ');
+  const parts = text.split(/(\s+)/);
+  let out = parts[0] as string;
+  for (let i = 1; i + 1 < parts.length; i += 2) {
+    const word = parts[i + 1] as string;
+    if (word.toLowerCase() === 'and' && i + 2 < parts.length) {
+      out = `${out.replace(/[,،]$/, '')}, ${parts[i + 3] ?? ''}`;
+      i += 2;
+    } else {
+      out += `${parts[i] as string}${word}`;
+    }
+  }
+  return out;
 }
