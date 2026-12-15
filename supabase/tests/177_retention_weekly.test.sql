@@ -30,7 +30,7 @@ insert into public.audit_log (action, entity, created_at) values
 
 select is(
   public.prune_old_rows(),
-  '{"notifications": 1, "notification_events": 1, "push_tickets": 1, "audit_log": 1}'::jsonb,
+  '{"notifications": 1, "notification_events": 1, "push_tickets": 1, "audit_log": 1, "device_codes": 0, "auth_audit_log": 0}'::jsonb,
   'one row past its retention goes from each table'
 );
 select ok(
