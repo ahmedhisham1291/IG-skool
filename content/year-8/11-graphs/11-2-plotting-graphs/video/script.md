@@ -141,7 +141,7 @@ a half hours cost? Go up to the line, then across. One hundred and ninety pounds
 ## Scene 7: Conversion graphs
 
 **Narration:**
-"A conversion graph changes one unit into another. Fifty miles is eighty kilometres. And zero miles
+"A conversion graph changes one unit into another. Fifty miles is about eighty kilometres. And zero miles
 is zero kilometres. So the graph is a straight line through zero, zero. What is twenty-five miles?
 Go up to the line, then across. Forty kilometres. What is sixty kilometres? Go across to the line,
 then down. Thirty-seven and a half miles. Notice that some lines are steeper than others. In the
@@ -150,7 +150,7 @@ next lesson, you will read the steepness straight from the equation."
 **On screen:**
 
 1. 0.0 s: a grid from 0 to 50 miles (5 a square) and 0 to 80 km (10 a square), 50 px squares; "Miles" and "Kilometres" on the axes.
-2. With "Fifty miles is eighty kilometres": the point (50, 80) and "50 miles = 80 km"; with "zero miles is zero kilometres": the point (0, 0).
+2. With "Fifty miles is about eighty kilometres": the point (50, 80) and "50 miles ≈ 80 km"; with "zero miles is zero kilometres": the point (0, 0).
 3. With "So the graph is a straight line": the line from (0, 0) to (50, 80).
 4. With "Go up to the line, then across": a `brassDeep` dashed path from 25 miles to (25, 40); with "Forty kilometres": "25 miles → 40 km".
 5. With "Go across to the line, then down": a `success` dashed path from 60 km to (37.5, 60); with "and a half miles": "60 km → 37.5 miles".

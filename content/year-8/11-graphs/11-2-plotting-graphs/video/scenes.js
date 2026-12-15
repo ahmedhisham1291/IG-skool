@@ -403,9 +403,9 @@ lessonVideo([
     const g = grid(s, { L: 620, T: 210, u: 50, x0: 0, x1: 50, xs: 5, y0: 0, y1: 80, ys: 10 });
     s.text('Miles', { x: 870, y: 700, size: 30 }).show(0, 0.3);
     s.text('Kilometres', { x: 620, y: 170, size: 30, anchor: 'left' }).show(0, 0.3);
-    const fifty = s.said('Fifty miles is eighty kilometres');
+    const fifty = s.said('Fifty miles is about eighty kilometres');
     pt(s, g, 50, 80).pop(fifty);
-    s.text('50 miles = 80 km', { x: 1220, y: 260, size: 36, anchor: 'left' }).show(fifty);
+    s.text('50 miles ≈ 80 km', { x: 1220, y: 260, size: 36, anchor: 'left' }).show(fifty);
     const zero = s.said('zero miles is zero kilometres');
     pt(s, g, 0, 0).pop(zero);
     s.text('0 miles = 0 km', { x: 1220, y: 320, size: 36, anchor: 'left' }).show(zero);

@@ -488,7 +488,7 @@
             >
           </li>
           <li>
-            <b>Conversion graph</b><span class="f">A line through (0, 0): 50 miles = 80 km</span>
+            <b>Conversion graph</b><span class="f">A line through (0, 0): 50 miles ≈ 80 km</span>
           </li>
         </ul>
       </section>
@@ -627,7 +627,7 @@
               xt: 'Distance (miles)',
               yt: 'Distance (km)',
             },
-            lines: [{ e: eqn(-1.6, 1, 0, 'km = 1.6 × miles'), colour: C.sky, id: 'fnline' }],
+            lines: [{ e: eqn(-1.6, 1, 0, 'km ≈ 1.6 × miles'), colour: C.sky, id: 'fnline' }],
             step: 2.5,
             hi: 50,
           },
@@ -1135,7 +1135,7 @@
                 'the lines cross at (2, 160)',
               );
           } else {
-            $('eq').innerHTML = '50 miles = 80 km';
+            $('eq').innerHTML = '50 miles ≈ 80 km';
             $('metrics').innerHTML =
               metric('left', 'Miles', num(x), 'move along the bottom') +
               metric('right', 'Kilometres', num(ys[0]), '1.6 × ' + num(x) + ' = ' + num(ys[0]));
