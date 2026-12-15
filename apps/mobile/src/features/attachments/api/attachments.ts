@@ -12,6 +12,7 @@ import {
   type AttachmentContentType,
   MAX_ATTACHMENT_BYTES,
 } from '@ig-skool/shared';
+import { Platform } from 'react-native';
 import { z } from 'zod';
 import { db, functionParser, parseResult, parseWholeList } from '@/lib/db';
 import { DetailedError } from '@/lib/errors';
@@ -140,6 +141,18 @@ export async function readPickedFile(uri: string): Promise<Uint8Array> {
   }
 }
 
+/**
+ * Nothing of an attached file may be stored by the HTTP stack (no downloads, no offline cache).
+ * A browser takes the cache mode; the phone's fetch ignores it, and its HTTP cache (OkHttp on
+ * Android, URLSession on iOS) reads the request header instead. The header is left out on the
+ * web, where a header that is not CORS-safelisted would add a preflight to the signed link.
+ */
+function noStore(): RequestInit {
+  return Platform.OS === 'web'
+    ? { cache: 'no-store' }
+    : { cache: 'no-store', headers: { 'Cache-Control': 'no-store' } };
+}
+
 /** The limit of one file download for the in-app viewer: 20 MB on a slow connection. */
 export const DOWNLOAD_TIMEOUT_MS = 2 * 60_000;
 
@@ -152,7 +165,7 @@ export async function fetchFileBytes(url: string): Promise<Uint8Array> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
   try {
-    const response = await fetch(url, { signal: controller.signal }).catch(() => {
+    const response = await fetch(url, { ...noStore(), signal: controller.signal }).catch(() => {
       throw new AppError('network', 'file download failed');
     });
     if (!response.ok) throw new DetailedError('download');

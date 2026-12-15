@@ -82,7 +82,9 @@ would only send families to ask the teacher for the file by other means, unprote
   (no wasm), which is rare in worksheets.
 - Large files pass through the JavaScript bridge as one base64 string (up to 27 MB); a phone short
   of memory may fail to open the largest files and shows the retry state.
-- React Native's HTTP layer may still keep the downloaded response in its own HTTP cache, as it
-  does for every other request; Storage's signed links expire after 5 minutes.
+- The download asks the HTTP stack not to store the file: `cache: 'no-store'` for a browser, and
+  on the phone a `Cache-Control: no-store` request header, which OkHttp's cache on Android obeys
+  (the phone's fetch ignores the cache mode). Whether iOS's URL cache obeys a request header is
+  not proven on a device; Storage's signed links expire after 5 minutes.
 - Updating pdf.js: bump `pdfjs-dist`, run `node scripts/pdf-viewer.mjs` in `apps/mobile`, commit
   the generated file; the tests recompute the hashes.
