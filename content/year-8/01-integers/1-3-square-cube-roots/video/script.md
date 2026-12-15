@@ -1,152 +1,144 @@
-# Square roots and cube roots — video script
+# Video script: Square roots and cube roots
 
 - **Lesson:** Year 8, Unit 1 Integers, lesson 1.3
-- **Target length:** about 5 minutes (8 scenes, 298 seconds)
-- **Voice:** Sattar, warm explainer, about 140 words a minute
+- **Target length:** about 4 minutes 25 seconds (8 scenes, 266 seconds planned)
+- **Voice:** "Sattar", warm explainer, about 145 words a minute
 - **Learning objectives:**
-  - Square positive and negative numbers and find the two square roots of a positive number; know that $\sqrt{\ }$ means the positive root and that a negative number has no real square root.
-  - Cube positive and negative numbers and find cube roots, including of negative numbers.
-  - Use roots in the order of operations, and estimate roots between consecutive whole numbers.
+  - Find the squares of positive and negative integers and their two square roots; know that the root sign means the positive root and that a negative number has no square root.
+  - Find the cubes of positive and negative integers and their one cube root; solve equations such as x² = 225 and x³ + 1000 = 0.
+  - Tell −9² from (−9)², and recognise natural numbers (the counting numbers and zero), integers and rational numbers.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). A mystery in the first ten seconds (Nadine squares her number and gets 49: is it 7?), answered in scene 3, and a payoff in scene 8 when cubes give one answer only. Running gag: Mazen always answers straight away and Nadine always picks the negative number. Every number, definition and method is exact; the humour never changes the maths.
+- **Characters (all invented):** Mazen and his cousin Nadine. They appear in no other lesson of Unit 1.
+- **Pronunciation:** none needed.
 
-Canvas: 1920 × 1080, background `paper`. Text in `ink` unless a token is named. Titles in Jost 500, maths set with KaTeX at 64 px unless stated. "Fade in" means 300 ms ease-out; "draw" means a stroke drawn along its length over the time given. Positions are in pixels from the top-left corner.
-
----
-
-## Scene 1 — Hook
-
-**Narration:**
-Here is a puzzle. A square floor in a new flat in Cairo is covered with one hundred and forty-four square tiles. How many tiles are along one side? And here is a stranger one. Which number, multiplied by itself, gives minus sixteen? By the end of this video you will be able to answer both, and you will know why the second one is a trick question.
-
-**On screen:**
-1. 0.0 s: a 12 × 12 grid of tiles, each 50 px, top-left at (660, 140), drawn row by row over 3 s in `line` strokes with `surface` fill.
-2. 3.5 s: the outer border redraws in `ink`, 3 px. The label "144 tiles" fades in below the grid at (960, 780), Jost 48.
-3. 6.0 s: a `brass` bracket appears along the top edge with a "?" above it at (960, 110).
-4. 11.0 s: the grid slides left to x = 200 and scales to 60%. On the right, at (1300, 450), the text $? \times ? = -16$ fades in, with the "−16" in `danger`.
-5. 18.0 s: both items fade to 30% opacity, ready for the next scene.
-
-**Duration:** 30 seconds
+**Canvas:** 1920 × 1080, background `paper`. Text `ink`, Jost 500 for numbers and titles, Inter 400 for labels. Negative or wrong `danger`, right `success`, highlights `skyDeep`, one brass accent per scene. Positions are (x, y) from the top left. Every step that goes with words appears when they are said (`s.said`). Corners are kept free of small content (the moving username).
 
 ---
 
-## Scene 2 — Squares of positive and negative numbers
+## Scene 1: Hook
 
 **Narration:**
-Let's start with squares. Five squared means five times five, which is twenty-five. Picture a square with five tiles on each side: twenty-five tiles. Now try minus five squared, with the minus five in a bracket. Minus five times minus five. A negative times a negative is a positive, so that is also twenty-five. So five and minus five give the same square. In fact, any number you square, positive or negative, gives an answer that is zero or positive.
+Here's a game: Nadine thinks of a number, squares it, and says forty-nine. Her cousin Mazen answers straight away: your number is seven. Nadine laughs and says no, it was negative seven. So which of the two cousins is right? By the end of this video you will know, and Mazen will finally win a round.
 
 **On screen:**
-1. 0.0 s: clear the canvas. A 5 × 5 tile square (tiles 70 px, fill `#E8F1FA`, stroke `ink`) draws at (300, 250) over 1.5 s.
-2. 2.0 s: to its right at (1000, 330), write $5^2 = 5 \times 5 = 25$, term by term, 0.5 s apart.
-3. 8.0 s: below it at (1000, 520), write $(-5)^2 = (-5) \times (-5)$, with both "−5" in `danger`.
-4. 12.0 s: a small label "negative × negative = positive" in `sky-deep`, Inter 36, appears under the line; then "= 25" is added to the end of the line in `success`.
-5. 17.0 s: a `brass` hairline box surrounds both "25"s.
-6. 21.0 s: a strip at the bottom (y = 900) shows $3^2 = 9$, $(-3)^2 = 9$, $0^2 = 0$, $(-7)^2 = 49$ fading in one after another, 0.6 s apart.
+1. 0.0 s: Title "Square roots and cube roots" at (960, 140), Jost 56, with a brass underline; two name labels "Nadine" at (700, 330) and "Mazen" at (1220, 330).
+2. "squares it, and says forty-nine": a card under Nadine, "n² = 49".
+3. "your number is seven": a card under Mazen, "n = 7".
+4. "it was negative seven": "n = −7" in `danger` under Nadine's card. "which of the two cousins": a brass "?" at (960, 520).
 
-**Duration:** 35 seconds
+**Duration:** 22 seconds
 
 ---
 
-## Scene 3 — Two square roots, and the symbol √
+## Scene 2: Squares of positive and negative integers
 
 **Narration:**
-A square root takes you backwards: which number squares to give this one? For twenty-five there are two answers, five and minus five. We write them together as plus or minus five. But the square root sign on its own means only the positive one. So the square root of twenty-five is five, not plus or minus five. When you solve x squared equals twenty-five, you give both answers. Now back to our puzzle. What squares to give minus sixteen? Four squared is sixteen. Minus four, in a bracket, squared, is also sixteen. Every square is zero or positive, so no number on the number line works. A negative number has no real square root.
+First, squares: eight squared is eight times eight, which is sixty-four, like a square of tiles with eight on each side. Now square negative eight: negative eight times negative eight is also sixty-four, because a negative times a negative is positive. Square numbers like one, four, nine, sixteen and twenty-five come from squaring integers. Zero squared is zero, so a square is never negative.
 
 **On screen:**
-1. 0.0 s: a number line from −6 to 6 across the canvas at y = 700, x from 260 to 1660, ticks every 1 unit in `ink`.
-2. 3.0 s: a box "25" with a `brass` outline appears at (960, 260). Curved arrows draw from 5 (in `sky-deep`) and −5 (in `danger`) up to the box over 1.5 s; dots appear on the line at 5 and −5.
-3. 7.0 s: the text "square roots of 25: ±5" fades in at (960, 380).
-4. 10.0 s: the arrow from −5 dims to 20%. The large text $\sqrt{25} = 5$ appears at (960, 860), with the √ sign briefly highlighted in `brass`.
-5. 16.0 s: $x^2 = 25 \Rightarrow x = \pm 5$ writes in below at (960, 960); the −5 arrow returns to full strength.
-6. 21.0 s: everything above the number line fades out. The box changes to "−16" in `danger`.
-7. 24.0 s: a point slides along the number line from −6 to 6 over 4 s; above it a live label shows its square ("36", "25", … "0", … "36"), always in `ink`, never negative.
-8. 30.0 s: a `danger` cross appears over the "−16" box with the caption "no real square root" at (960, 380).
+1. 0.0 s: An 8 × 8 square of tiles (50 px each) with its top left at (560, 260).
+2. "eight squared is eight": "8² = 8 × 8", then "= 64" when said, at (1100, 330), left-aligned; "8" labels along the top and side of the square.
+3. "Now square negative eight": "(−8)² = (−8) × (−8)", then "= 64".
+4. "Square numbers like": "1, 4, 9, 16, 25, …" at (1100, 560). "Zero squared": "0² = 0: a square is never negative" at (1100, 660).
 
-**Duration:** 46 seconds
+**Duration:** 28 seconds
 
 ---
 
-## Scene 4 — Cubes and cube roots
+## Scene 3: Two square roots
 
 **Narration:**
-Cubes behave differently. Two cubed is two times two times two, which is eight. Now minus two cubed. Minus two times minus two is plus four. Then four times minus two is minus eight. Two negatives make a positive, and the third one makes it negative again. So a cube keeps the sign. That means every number has exactly one cube root, and it has the same sign. The cube root of eight is two, and the cube root of minus eight is minus two.
+That answers the game: forty-nine has two square roots, seven and negative seven, because both of them square to forty-nine. Every positive integer has two square roots, one positive and one negative. The square root sign on its own means the positive one, so the square root of forty-nine is seven. So Mazen could not know which one Nadine meant, because both of them fit. When you solve x squared equals two hundred and twenty-five, give both solutions: x is fifteen or x is negative fifteen.
 
 **On screen:**
-1. 0.0 s: an isometric cube of 2 × 2 × 2 small cubes draws at (420, 480), front face fill `#E8F1FA`, edges `ink`.
-2. 2.0 s: at (1150, 300), write $2^3 = 2 \times 2 \times 2 = 8$.
-3. 7.0 s: below, at (1150, 450), write $(-2)^3 = (-2) \times (-2) \times (-2)$; then a `sky-deep` underbrace under the first two factors with "+4", then "= −8" in `danger`. The cube on the left re-colours to fill `danger-soft`, edges `danger`.
-4. 17.0 s: two number lines appear across the bottom: top line $n$ from −3 to 3 (y = 760), bottom line $n^3$ from −27 to 27 (y = 940). Straight connectors draw from each $n$ to its cube, `danger` for negatives, `success` for positives, 0.3 s apart.
-5. 24.0 s: $\sqrt[3]{8} = 2$ and $\sqrt[3]{-8} = -2$ fade in side by side at (1150, 600) with a `brass` underline.
+1. 0.0 s: A card "49" at (960, 280); a number line from −10 to 10 at y = 560 (x = 560 to 1360).
+2. "seven and negative seven": dots at −7 and 7 with arrows up to the card.
+3. "two square roots, one positive": "two square roots: 7 and −7" at (960, 690).
+4. "The square root sign": "√49 = 7" at (960, 780) with a brass underline.
+5. "When you solve": "x² = 225", then "x = 15 or x = −15" at (960, 890).
+
+**Duration:** 34 seconds
+
+---
+
+## Scene 4: A negative number has no square root
+
+**Narration:**
+Mazen wants revenge, so he says: I squared my number and got negative sixteen. Nadine doesn't even try, because four squared is sixteen, and negative four squared is also sixteen. No number squares to a negative number. So the equation x squared equals negative sixteen has no solution, and negative sixteen has no square root. Nice try, Mazen, but that one was impossible.
+
+**On screen:**
+1. 0.0 s: Heading "Mazen's number" at (960, 140).
+2. "got negative sixteen": "n² = −16 ?" at (960, 270).
+3. "four squared is sixteen": "4² = 16"; "negative four squared": "(−4)² = 16", both in `success`.
+4. "No number squares": "a square is never negative" at (960, 560).
+5. "has no solution": "x² = −16: no solution" in `danger`; "no square root": "−16 has no square root" at (960, 760).
+
+**Duration:** 27 seconds
+
+---
+
+## Scene 5: Cubes and cube roots
+
+**Narration:**
+Now cubes: six cubed is six times six times six, which is two hundred and sixteen. Negative six cubed is negative six times negative six, which is thirty-six, times negative six, which is negative two hundred and sixteen. A cube keeps the sign, so every number has only one cube root, with the same sign. The cube root of two hundred and sixteen is six, and the cube root of negative two hundred and sixteen is negative six. To solve x cubed plus one thousand equals zero, write x cubed equals negative one thousand, so x is negative ten.
+
+**On screen:**
+1. 0.0 s: Heading "Cubes" at (960, 140).
+2. "six cubed is six": "6³ = 6 × 6 × 6", then "= 216" at (960, 260).
+3. "Negative six cubed": "(−6)³ = 36 × (−6)", then "= −216" at (960, 360).
+4. "A cube keeps the sign": "a cube keeps the sign: one cube root" at (960, 470).
+5. "The cube root of two hundred": "∛216 = 6" and "∛−216 = −6" at y = 580.
+6. "To solve": "x³ + 1000 = 0", "x³ = −1000", "x = −10" at y = 700 to 880.
 
 **Duration:** 37 seconds
 
 ---
 
-## Scene 5 — Worked example: estimating a root
+## Scene 6: Brackets, and negative solutions
 
 **Narration:**
-Back to the floor puzzle. One hundred and forty-four tiles in a square. The side is the square root of one hundred and forty-four, which is twelve, because twelve times twelve is one hundred and forty-four. But what if a number is not a square number, like forty? Find the square numbers on either side. Thirty-six is six squared and forty-nine is seven squared. Forty is between them, so the square root of forty is between six and seven. Forty is much closer to thirty-six, so the root is a little more than six. It is about six point three.
+Watch the brackets: negative nine, in brackets, squared is eighty-one. But negative nine squared, without brackets, means the negative of nine squared, so it is negative eighty-one. With cubes, both ways give a negative answer: negative four cubed is negative sixty-four either way. Negative solutions matter in equations too. In x squared plus x equals thirty, five works, because twenty-five plus five is thirty. Negative six works as well, because thirty-six plus negative six is thirty.
 
 **On screen:**
-1. 0.0 s: the 12 × 12 tile grid from scene 1 returns at (200, 200), scale 60%. A `brass` bracket on the top edge now reads "12". At (1200, 300): $\sqrt{144} = 12$.
-2. 9.0 s: the grid fades out. Two horizontal number lines appear: the top line from 36 to 49 (y = 400, x 300 → 1620), the bottom line from 6 to 7 with tenths ticks (y = 720).
-3. 14.0 s: labels "36 = 6²" and "49 = 7²" fade in above the ends of the top line.
-4. 18.0 s: a `sky-deep` dot drops onto 40 on the top line; the text $36 < 40 < 49$ appears at (960, 250).
-5. 22.0 s: a dashed `brass` line draws from 40 down to about 6.32 on the bottom line; a `sky-deep` dot lands there with the label "≈ 6.3".
-6. 26.0 s: $6 < \sqrt{40} < 7$ writes in at (960, 880).
+1. 0.0 s: Heading "Watch the brackets" at (960, 140).
+2. "Negative nine, in brackets": "(−9)² = 81" at (660, 280). "without brackets": "−9² = −(9²) = −81" at (1260, 280) in `danger`.
+3. "With cubes": "−4³ = (−4)³ = −64" at (960, 420).
+4. "In x squared plus x": "x² + x = 30" at (960, 560); "five works": "x = 5: 25 + 5 = 30"; "Negative six works": "x = −6: 36 + (−6) = 30", each with a tick.
 
-**Duration:** 43 seconds
+**Duration:** 34 seconds
 
 ---
 
-## Scene 6 — Worked example: roots in the order of operations
+## Scene 7: Natural numbers, integers and rational numbers
 
 **Narration:**
-Now let's use roots inside a calculation. A root sign works like a bracket: you work out everything under it first. Compare the square root of sixteen plus nine, all under the root, with root sixteen, plus nine. In the first, sixteen plus nine is twenty-five, and its root is five. In the second, root sixteen is four, then add nine to get thirteen. Same numbers, different answers. One more: two times the cube root of minus twenty-seven, plus ten. The cube root is minus three. Two times minus three is minus six. Minus six plus ten is four.
+Where do all these answers live? The natural numbers are the counting numbers and zero. The integers add the negative whole numbers, like negative four. The rational numbers are all the numbers you can write as a fraction, like one half or negative four point eight. Every natural number is an integer, and every integer is rational, because negative four is negative four over one. So negative four is an integer and a rational number, but not a natural number.
 
 **On screen:**
-1. 0.0 s: two columns. Left at (520, 260): $\sqrt{16 + 9}$, the radical bar drawn in `brass` over 0.6 s. Right at (1400, 260): $\sqrt{16} + 9$, the bar covering only 16, also in `brass`.
-2. 7.0 s: left column steps write below one at a time, 1.5 s apart: $= \sqrt{25}$, $= 5$.
-3. 13.0 s: right column steps: $= 4 + 9$, $= 13$.
-4. 17.0 s: a `danger` "≠" fades in between the two answers.
-5. 20.0 s: the columns slide up and fade to 30%. Centre, at (960, 640): $2 \times \sqrt[3]{-27} + 10$.
-6. 23.0 s: the cube-root part is boxed in `sky-deep` and replaced by $-3$; then $2 \times (-3)$ becomes $-6$; then $-6 + 10$ becomes $4$, each step on a new line 90 px lower, 3 s apart. The final "4" is in `success`.
+1. 0.0 s: Three nested rounded rectangles: rational numbers (480 to 1440, 230 to 900), integers (600 to 1320, 330 to 820), natural numbers (720 to 1200, 430 to 740); only the outer frame is drawn at first.
+2. "The natural numbers are": the inner box and its label; 0, 3 and 17 inside it.
+3. "The integers add": the middle box, its label and −4.
+4. "The rational numbers are": the outer label, ½ and −4.8 (= −48/10).
+5. "because negative four is": "−4 = −4/1" at (960, 970). "So negative four is": −4 pulses.
 
-**Duration:** 42 seconds
+**Duration:** 32 seconds
 
 ---
 
-## Scene 7 — A common mistake
+## Scene 8: Round two, recap and your turn
 
 **Narration:**
-Here is a mistake to avoid. Someone writes minus six squared equals thirty-six. Look closely. There is no bracket, so only the six is squared, and the minus sign is applied afterwards. Minus six squared is minus thirty-six. Only minus six in a bracket, squared, gives thirty-six. Check for the bracket every time.
+Back to the game for round two. Nadine cubes her number and says negative three hundred and forty-three. This time there is only one cube root, so Mazen says negative seven, and he's right at last! To recap: squares are never negative. A positive integer has two square roots, but a negative number has none. Every number has exactly one cube root, with the same sign. Your challenge: Nadine squares a number and gets one hundred and twenty-one. She cubes the same number and gets a negative answer. What number did she think of? Pause the video and try it now. The square roots of one hundred and twenty-one are eleven and negative eleven. The cube is negative, so the number is negative eleven. Well done, now you're ready for the quiz.
 
 **On screen:**
-1. 0.0 s: at (960, 360), the handwritten-style line $-6^2 = 36$ in `ink`, with a `danger` cross drawing over "36" at 3.0 s.
-2. 5.0 s: the "6" and "²" are circled in `brass`; a small label "only 6 is squared" in `sky-deep` appears under it.
-3. 9.0 s: the correct line $-6^2 = -(6 \times 6) = -36$ writes in at (960, 560), "−36" in `success`.
-4. 15.0 s: underneath at (960, 740): $(-6)^2 = 36$, the bracket pair highlighted in `brass`.
+1. 0.0 s: Heading "Round two" at (960, 140); "Nadine" label.
+2. "says negative three hundred": a card "n³ = −343". "Mazen says negative seven": "n = −7" in `success` with a tick, "Mazen wins a round" in `muted`.
+3. "To recap": three recap rows at x = 560, each when said.
+4. "Your challenge": a card "n² = 121 and n³ is negative. What is n?" at (960, 330); "Pause the video": a brass arc at (1450, 300).
+5. "The square roots": "n = 11 or n = −11"; "so the number is": "n = −11" in `success`.
 
-**Duration:** 24 seconds
+**Duration:** 52 seconds
 
 ---
 
-## Scene 8 — Recap and your turn
-
-**Narration:**
-Let's recap. Squaring a positive or a negative number gives a positive answer. A positive number has two square roots, plus and minus, but the root sign means the positive one. A negative number has no real square root. Cubes keep their sign, so the cube root of a negative number is negative. To estimate a root, find the square numbers either side. And always work out what is under the root first. Now your turn, before the quiz. Work out the cube root of minus sixty-four, plus the square root of eighty-one. Pause the video and try it.
-
-**On screen:**
-1. 0.0 s: the title "Recap" at (160, 140), Jost 56. Six bullet lines appear at x = 160, from y = 260, 90 px apart, each fading in as it is spoken:
-   - $(\pm 5)^2 = 25$
-   - $x^2 = 25 \Rightarrow x = \pm 5$, but $\sqrt{25} = 5$
-   - $\sqrt{-25}$: no real value (in `danger`)
-   - $\sqrt[3]{-8} = -2$
-   - $36 < 40 < 49 \Rightarrow 6 < \sqrt{40} < 7$
-   - $\sqrt{16 + 9} = 5$
-2. 26.0 s: the bullets fade out. An `ink` card (radius 20) fills the centre, 1200 × 400 at (360, 340), with white text "Your turn" (Jost 48) and the question $\sqrt[3]{-64} + \sqrt{81}$ (white, 80 px).
-3. 30.0 s: a thin `brass` arc around a small timer circle at (1480, 420) draws once over 4 s. No answer is shown (it is $-4 + 9 = 5$; the same question is in the quiz, `cbrt-plus-sqrt`).
-
-**Duration:** 41 seconds
-
----
-
-**Total:** 30 + 35 + 46 + 37 + 43 + 42 + 24 + 41 = 298 seconds (just under 5 minutes, about 140 words a minute).
+**Total:** 22 + 28 + 34 + 27 + 37 + 34 + 32 + 52 = 266 seconds planned (about 4 minutes 26 seconds).
