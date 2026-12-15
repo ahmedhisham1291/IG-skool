@@ -35,6 +35,13 @@ jobs:
           key: turbo-checks-${{ runner.os }}-${{ github.sha }}
           restore-keys: turbo-checks-${{ runner.os }}-
       - run: pnpm lint
+      # A new migration must sort after the newest one on main: the deploys refuse one that does
+      # not, while the db job below stays green (docs/OPERATIONS.md, "Deploying server code").
+      - name: New migrations sort after main
+        run: |
+          git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+          node --test tooling/migration-order/check.test.mjs
+          node tooling/migration-order/check.mjs
       # Scripts and workflows that only run by hand (W45): shell syntax and shellcheck, actionlint
       # (pinned by checksum; shellcheck of run blocks for the hand-run workflow), and a dry run of
       # the test and production environment scripts that print every call instead of making it.
@@ -52,7 +59,8 @@ jobs:
           "$RUNNER_TEMP/actionlint" .github/workflows/test-environment.yml .github/workflows/publish-lessons.yml \
             .github/workflows/production-environment.yml .github/workflows/publish-lessons-production.yml \
             .github/workflows/app-update.yml .github/workflows/app-build.yml \
-            .github/workflows/deploy-test-server.yml .github/workflows/production-panel.yml
+            .github/workflows/deploy-test-server.yml .github/workflows/production-panel.yml \
+            .github/workflows/production-follows-ci.yml
           "$RUNNER_TEMP/actionlint" -shellcheck=
           DRY_RUN=1 PANEL_URL=https://panel.example.com ADMIN_EMAIL=admin@example.com \
             bash scripts/test-env/configure.sh

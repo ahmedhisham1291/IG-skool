@@ -159,6 +159,7 @@ test('a server change after the deployed commit is behind, and named', async () 
     ['production'],
     { HEAD_SHA: 'head' },
     {
+      [LIST('production-follows-ci.yml')]: runs(),
       [LIST('production-environment.yml')]: runs(done(7, 'dep')),
       '/actions/runs/7/jobs': {
         jobs: [
@@ -320,6 +321,7 @@ test('production refuses at once, even while a test deploy runs', async () => {
     ['production'],
     { HEAD_SHA: 'head' },
     {
+      [LIST('production-follows-ci.yml')]: runs(),
       [LIST('production-environment.yml')]: runs({ id: 8, status: 'in_progress' }, done(7, 'dep')),
       '/actions/runs/7/jobs': {
         jobs: [
@@ -334,8 +336,31 @@ test('production refuses at once, even while a test deploy runs', async () => {
   assert.equal(r.sleeps, 0);
 });
 
-// docs/adr/0083: a merge starts "Production environment" by itself, and "Production panel" asks
-// with WAIT_S whether the production server holds its commit, so it waits for that deploy.
+// docs/adr/0091: "Production follows CI" decides after CI and then starts the deploy, so a
+// running follower means a deploy may be coming.
+test('production waits while "Production follows CI" decides, then answers', async () => {
+  const PROD = DEPLOY_STEPS['production-environment.yml'];
+  let lists = 0;
+  const r = await run(
+    ['production'],
+    { HEAD_SHA: 'head', WAIT_S: '2700' },
+    {
+      [LIST('production-follows-ci.yml')]: () =>
+        ++lists === 1 ? runs({ id: 9, status: 'in_progress' }) : runs(done(9, 'main')),
+      [LIST('production-environment.yml')]: runs(done(7, 'dep')),
+      '/actions/runs/7/jobs': { jobs: [{ steps: [{ name: PROD, conclusion: 'success' }] }] },
+      ...byPath('head', 'head', null, null),
+      '/compare/head...dep': { status: 'behind' },
+    },
+  );
+  // The follower deployed nothing (CI failed): one wait, three settling looks, then "behind".
+  assert.equal(r.code, 1, r.out);
+  assert.equal(r.sleeps, 4);
+  assert.match(r.out, /server-check.waiting production/);
+});
+
+// docs/adr/0083: "Production panel" asks with WAIT_S whether the production server holds its
+// commit, so it waits for a deploy that is queued, waiting for approval or running.
 test('production waits for its own deploy when asked; a run of the gate alone is no deploy', async () => {
   const PROD = DEPLOY_STEPS['production-environment.yml'];
   const prodJobs = { jobs: [{ steps: [{ name: PROD, conclusion: 'success' }] }] };
@@ -345,6 +370,7 @@ test('production waits for its own deploy when asked; a run of the gate alone is
     ['production'],
     { HEAD_SHA: 'head', WAIT_S: '2700' },
     {
+      [LIST('production-follows-ci.yml')]: runs(),
       [LIST('production-environment.yml')]: () =>
         ++lists === 1
           ? runs({ id: 8, status: 'waiting' }, done(7, 'dep'))
@@ -363,6 +389,7 @@ test('production waits for its own deploy when asked; a run of the gate alone is
     ['production'],
     { HEAD_SHA: 'head', WAIT_S: '2700' },
     {
+      [LIST('production-follows-ci.yml')]: runs(),
       [LIST('production-environment.yml')]: runs(done(8, 'head'), done(7, 'dep')),
       '/actions/runs/8/jobs': {
         jobs: [
@@ -430,6 +457,7 @@ test('a GitHub read error is exit 2, never "behind"', async () => {
       { HEAD_SHA: 'head', WAIT_S: '900', REPORT: 'quiet' },
       {
         [LIST('deploy-test-server.yml')]: refused,
+        [LIST('production-follows-ci.yml')]: runs(),
         [LIST('production-environment.yml')]: refused,
       },
     );

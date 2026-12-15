@@ -175,17 +175,32 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
 
 ## One-time steps for automatic deploys
 
-Once these are done, every merge to `main` keeps production up to date by itself: when the merge
-changes server code, "Production environment" updates the production server (migrations, then
-functions, the same script as a run by hand), and the panel at https://ig-skool.vercel.app
-switches to the new version only after that, so the panel never runs ahead of its server. A merge
-that changes only the panel or lessons goes live within a few minutes. Lessons and the phone app
-are not part of this: "Publish lessons to production", "App update" and "App build" stay by hand.
-Why it is built this way: [`adr/0083`](adr/0083-production-follows-main.md).
+Once these are done, every merge to `main` keeps production up to date by itself: when CI has
+passed on the newest commit of `main` and that commit holds server code production does not run
+yet, "Production follows CI" starts "Production environment", which updates the production server
+(migrations, then functions, the same script as a run by hand), and the panel at
+https://ig-skool.vercel.app switches to the new version only after that, so the panel never runs
+ahead of its server. A merge that changes only the panel or lessons goes live within a few
+minutes. Lessons and the phone app are not part of this: "Publish lessons to production",
+"App update" and "App build" stay by hand. Why it is built this way:
+[`adr/0083`](adr/0083-production-follows-main.md) and
+[`adr/0091`](adr/0091-production-deploys-only-after-ci.md).
 
-Do them after step 8 above, in this order. Until step 4 is done, nothing happens by itself: each
-merge leaves a green "Production environment" and "Production panel" run with a note saying
-automatic deploys are off.
+**What this means, in plain words.** After the last step, every change to the database that is
+merged into `main` reaches the production database by itself, with real families' data in it, and
+no person approves it. One thing stands in between: CI (the automatic tests) must have passed for
+that exact commit. A commit whose CI failed is never deployed (the "Production follows CI" run is
+red); a commit whose CI was cancelled because a newer merge came in right after it is carried by
+the next commit whose CI passes, even when that next commit changes no server file. What does not
+stand in between: `main` is not protected, so a pull request can be merged while its checks are
+still red or running. Its own CI then runs again on `main`, and production waits for that run, but
+a mistake the tests do not catch still goes out. Changes to the web panel alone do not wait for CI:
+they go live within minutes, as before. Step 4 closes the first gap; nothing replaces a backup
+(step 5).
+
+Do them after step 8 above, in this order. Until step 6 is done, nothing happens by itself: after
+each merge, CI runs, then a green "Production follows CI" run says that automatic deploys are off,
+and each merge leaves a green "Production panel" run with the same note.
 
 1. Check that your first run of "Production environment" (step 7 above) is green.
 2. GitHub, the repository, **Settings**, **Environments**, `production`. Under "Deployment
@@ -194,34 +209,56 @@ automatic deploys are off.
 3. Vercel, the project **`ig-skool`** (not `ig-skool-test`), **Settings**, **Build and
    Deployment**, the section **Deployment Checks**, click **Add Checks**. Choose **GitHub**, search
    for `Production server holds this commit`, select it and add it.
-4. GitHub, the repository, **Settings**, **Secrets and variables**, **Actions**, the
+4. A rule on `main` (strongly advised; only you can make it, it is a repository setting). GitHub,
+   the repository, **Settings**, **Rules**, **Rulesets**, **New ruleset**, **New branch ruleset**.
+   Ruleset name: `main`. Enforcement status: **Active**. Under "Target branches", **Add target**,
+   **Include default branch**. Under "Rules", tick **Restrict deletions**, **Block force pushes**,
+   **Require a pull request before merging** (leave "Required approvals" at 0, so the agents can
+   still merge alone) and **Require status checks to pass**; inside it tick **Require branches to
+   be up to date before merging**, then **Add checks** and add each of: `checks`, `web-build`,
+   `mobile-bundle`, `db`, `e2e (turnstile off)`, `e2e (turnstile on)`, `functions`, `secrets`,
+   `content-pipeline`, `supply-chain`, `codeql (actions)`, `codeql (javascript-typescript)`.
+   Click **Create**. What it changes: GitHub refuses to merge a pull request until all those
+   checks are green on its newest commit and that commit contains everything on `main`. The
+   agents merge through GitHub's REST interface, which then answers "405" or "409" when a check is
+   red, still running, or `main` moved on; their instructions (CLAUDE.md, "How to work") already
+   say to rebase on `main`, wait for green and merge again, so they only wait longer when several
+   merge at the same time. Dependabot's pull requests wait for the same checks. If a check is
+   renamed in `ci.yml` later, change this list too, or merges will wait for a check that never
+   comes.
+5. A backup you can return to: Supabase dashboard, the production project, **Database**,
+   **Backups**: daily backups must be listed (paid plan), and turn on **Point in time recovery**
+   if losing up to a day of answers is not acceptable ("Before you invite real families" below).
+   From the next step on, a bad migration reaches real data with nobody in between.
+6. GitHub, the repository, **Settings**, **Secrets and variables**, **Actions**, the
    **Variables** tab, **New repository variable**. Name: `PRODUCTION_PANEL_URL`. Value:
    `https://ig-skool.vercel.app` (no slash at the end). Click **Add variable**. This turns
    automatic deploys on.
 
-**How to see that it works.** After the next merge that changes server code: GitHub, **Actions**,
-"Production environment" shows a run started by the merge, and it is green with its "deploy" job
-ticked; "Production panel" for the same commit is green right after it. In Vercel, `ig-skool`,
+**How to see that it works.** After the next merge that changes server code, once its CI is green
+(about half an hour): GitHub, **Actions**, "Production follows CI" shows a green run that says
+"production is updated now", "Production environment" shows the run it started, green with its
+"deploy" job ticked, and "Production panel" for the same commit is green right after it. In Vercel, `ig-skool`,
 **Deployments**: the newest production deployment becomes **Current** only once that check has
 passed. After a merge that changes only lessons or the panel, "Production panel" is green within
 about two minutes and the new panel is live.
 
 **About step 2 (the approval).** With "Required reviewers" ticked, every automatic run stops and
 waits for your "Approve and deploy" in GitHub, and the new panel waits with it: nothing breaks, but
-nothing happens by itself either, and after 45 minutes "Production panel" turns red (that version
-of the panel is then skipped; the next merge brings it). Unticking it is what makes production
+nothing happens by itself either, and after 45 minutes of waiting for it "Production panel" turns
+red (that version of the panel is then skipped; the next merge brings it). Unticking it is what makes production
 automatic. What it costs: the runs you start by hand ("Publish lessons to production", and
 "App update" or "App build" with target `production`) no longer wait for your click either. They
 still run only from `main` and only after someone types `production`, and only people who can
 merge to this repository can start them.
 
-**When a production deploy fails.** The panel stays on the version that matches the server
-(families see no broken pages); the "Production environment" run on `main` is red with one line
-saying what to do, which the morning and night reviews read, and GitHub emails the account that
-made the merge. The next merge that changes server code tries again, or start "Production
-environment" by hand (branch `main`). **To turn automatic deploys off**, delete the variable
-`PRODUCTION_PANEL_URL` (step 4): merges then deploy nothing to the server, and the panel check
-passes at once, so the panel follows `main` as before.
+**When CI fails or a production deploy fails.** The panel stays on the version that matches the
+server (families see no broken pages). A failed CI that holds a server change back makes the
+"Production follows CI" run red; a failed deploy makes the "Production environment" run red with
+one line saying what to do. The morning and night reviews read both. The next merge whose CI
+passes tries again, or start "Production environment" by hand (branch `main`). **To turn
+automatic deploys off**, delete the variable `PRODUCTION_PANEL_URL` (step 6): merges then deploy
+nothing to the server, and the panel check passes at once, so the panel follows `main` as before.
 
 ## Test and production
 
@@ -242,7 +279,7 @@ Everything the test project relaxes is strict in production:
 | Mux upload origin | `*` | The panel's address only |
 | Sentry environment | n/a | `production` |
 | Lesson publishing | On every merge; `PUBLISH_WITHOUT_VIDEO` may publish without video | By hand only, typed confirmation; never without a ready video |
-| Who can run it | Anyone who can run workflows, any branch | `main` only (environment rules); after the one-time steps for automatic deploys also every merge that changes server code |
+| Who can run it | Anyone who can run workflows, any branch | `main` only (environment rules); after the one-time steps for automatic deploys also, by itself, every merge that changes server code once CI has passed for that commit |
 | Web panel goes live | On every merge | On every merge, once the production server holds its server code (Vercel Deployment Checks) |
 | Phone app | EAS `preview`, profile `test`, channel `test`, "IG Skool Test" | EAS `production`, profile `production`, channel `production`, "IG Skool" |
 | Web panel | `ig-skool-test` on Vercel | `ig-skool` on Vercel, https://ig-skool.vercel.app |
@@ -273,12 +310,23 @@ Everything the test project relaxes is strict in production:
 
 ## Run it again
 
-**After the one-time steps for automatic deploys**, you do not need to run it after a merge: every
-merge that changes server code (`supabase/`, `packages/shared/`, the deploy scripts) starts
-"Production environment" by itself, and the panel waits for it. Run it by hand only after you add
-or change a key in the `production` environment (Mux, Sentry, Expo push...), or to start again
-after a red run. **Before those steps**, the production server is updated only when you run it by
-hand: run it after new work lands on `main`, and the panel goes first by itself (below).
+**After the one-time steps for automatic deploys**, you do not need to run it after a merge: once
+CI has passed on the newest commit of `main`, a commit that changes server code (`supabase/`,
+`packages/shared/`, the deploy scripts) is deployed by itself, with no person approving it, and
+the panel waits for it. Run it by hand only after you add or change a key in the `production`
+environment (Mux, Sentry, Expo push...), or to start again after a red run. **Before those
+steps**, the production server is updated only when you run it by hand: run it after new work
+lands on `main`, and the panel goes first by itself (below).
+
+Every run, by hand or by itself, first waits for CI of its commit (the newest on `main` when you
+start it; up to 80 minutes while CI is still running) and changes nothing on production unless CI
+passed; the line in red then says so. Wait for CI to be green on the newest commit (Actions, CI)
+and start it again.
+
+When a run is red at the step "functions", the migrations are already applied: the production
+database has the new schema while the old functions still run, and pages that need the new
+functions may fail. The run already tried the functions a second time. Start a new run soon (Run
+workflow, branch `main`); if it is red again at the same step, report it to the developers.
 
 When server code changed, the server goes first, then the app: a production "App update" or
 "App build" refuses while the production server is behind (docs/APP_UPDATES.md, "Release order").
@@ -288,8 +336,8 @@ Run "Publish lessons to production" when lessons changed; it waits while a produ
 running, and refuses while the production server is behind the lessons' commit and says to run
 "Production environment" first.
 
-A run you start by hand while a merge run is waiting may be replaced by a newer merge run and show
-as "Cancelled" (GitHub keeps one waiting run): start it again.
+A run you start by hand while an automatic run is waiting may be replaced by a newer automatic run
+and show as "Cancelled" (GitHub keeps one waiting run): start it again.
 
 Always start a **new** run (Run workflow, branch `main`), never "Re-run" an old one: a re-run uses
 the old run's commit, and the script refuses it when the server already runs newer server code

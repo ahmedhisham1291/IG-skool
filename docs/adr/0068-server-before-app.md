@@ -22,7 +22,8 @@ environment" deployed all functions, by hand; "Publish lessons" deployed three.
   functions only as a fallback when the server runs nothing newer than this commit.
 - **Production stays by hand** ("Production environment"), run before a production app release
   when server code changed. (Changed by 0083: once the owner's one-time steps are done, a merge
-  that changes server code starts "Production environment" by itself; by hand remains possible.)
+  that changes server code starts "Production environment" by itself; by hand remains possible.
+  Changed by 0091: only once CI has passed for the commit.)
 - **Release order.** Functions keep refusing unknown fields (a security rule). Instead an app
   update or build checks that the target server already carries every server change of the
   commit it sends: the server's commit is the head of the latest successful run of its deploy

@@ -91,7 +91,18 @@ An incident is anything that stops kids from learning or exposes data: the panel
 - Test: "Deploy test server" applies the migrations and deploys every Edge Function after each
   merge that changes server code (docs/TEST_ENVIRONMENT.md). If the phone app gets 400 answers
   after a merge, check that its latest run is green and names the merged commit.
-- Production: only "Production environment", by hand.
+- Production: "Production environment", by hand; and, once the owner has turned automatic
+  deploys on, by itself after CI has passed on the newest commit of `main` (docs/adr/0083, 0091;
+  docs/PRODUCTION_ENVIRONMENT.md, "One-time steps for automatic deploys").
+- Migration order: both deploys apply migrations with `supabase db push`, which refuses a
+  migration whose name sorts before the newest one already applied. CI builds a fresh database in
+  name order and would stay green, so the `checks` job fails a branch whose new migration sorts
+  before the newest one on `main` (`tooling/migration-order`). It cannot see a migration that
+  lands on `main` after the branch's last CI run: rebase and let CI run again just before merging
+  (CLAUDE.md, "Architecture rules"). If one slips through, "Deploy test server" turns red on that
+  merge (and a production deploy too); fix it with a new pull request that gives that migration
+  a later name, the one rename of a merged migration that is allowed, since no hosted database
+  holds it (the deploy refused it), and never with `--include-all` (docs/adr/0091).
 - Order: server first, then the app that depends on it (docs/APP_UPDATES.md, "Release order").
   "App update" and "App build" stop when the target server is older than server code changed
   before the commit they send (docs/adr/0068).

@@ -162,9 +162,28 @@ push_schema() {
   # --yes: the CLI asks before changing a hosted project and cannot ask on a runner.
   run supabase db push --remote="$REF" --yes
 
-  step functions 'Read the lines above: a function did not deploy. Report it to the developers.'
+  # From here the database already runs the new migrations: until the functions deploy, the
+  # project runs the new schema with the old functions, so the hint says to start a new run.
+  step functions 'Read the lines above: a function did not deploy. The database is already updated, so start a new run of this workflow (branch main) soon; if it fails again, report it to the developers.'
   # pnpm functions:deploy: syncs packages/shared, refuses a stale copy, deploys every function
   # (verify_jwt per function from supabase/config.jsonc), bundled by Supabase without Docker.
+  # Safe to repeat (it uploads every function again), so a passing error gets one more try.
+  if ! deploy_functions; then
+    echo "$LOG.functions retry"
+    [ -n "$DRY_RUN" ] || sleep 30
+    deploy_functions
+    # Green, but someone should know the first try failed.
+    local text="$LOG.functions_retried code=first_try_failed: the functions deployed on the second try."
+    if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::warning title=$TITLE (functions)::$text"; else echo "$LOG.warning functions: $text"; fi
+  fi
+}
+# DRY_FUNCTIONS_FAIL=once|always stands in for a failing function deploy in the dry run (tests).
+deploy_functions() {
+  if [ -n "$DRY_RUN" ] && [ -n "${DRY_FUNCTIONS_FAIL:-}" ]; then
+    [ "$DRY_FUNCTIONS_FAIL" != once ] || DRY_FUNCTIONS_FAIL=''
+    echo 'dry-run: the function deploy failed'
+    return 1
+  fi
   DRY_RUN="$DRY_RUN" node tooling/functions-deploy/deploy.mjs --remote="$REF" --use-api --yes
 }
 
