@@ -8,4 +8,9 @@ export const input = z
   })
   .strict();
 
-export const output = z.object({ removed: z.number().int().min(0), more: z.boolean() });
+export const output = z.object({
+  removed: z.number().int().min(0),
+  /** Removals Storage refused in this run: the files stay queued and are listed last. */
+  failed: z.number().int().min(0),
+  more: z.boolean(),
+});

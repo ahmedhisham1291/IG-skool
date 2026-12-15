@@ -4064,13 +4064,11 @@ begin
   return query
     select o.bucket_id::text, o.name::text
     from storage.objects o
+    left join public.storage_deletions d on d.bucket = o.bucket_id and d.path = o.name
     where o.bucket_id in ('attachments', 'question-images', 'captions', 'lesson-images')
-      and (
-        o.created_at < now() - interval '1 day'
-        or exists (select 1 from public.storage_deletions d where d.bucket = o.bucket_id and d.path = o.name)
-      )
+      and (o.created_at < now() - interval '1 day' or d.path is not null)
       and not public.storage_path_in_use(o.bucket_id, o.name)
-    order by o.created_at
+    order by d.failed_at nulls first, o.created_at
     limit least(greatest(coalesce(p_limit, 100), 1), 1000);
 end;
 $$;
@@ -4094,6 +4092,24 @@ $$;
 
 
 ALTER FUNCTION "public"."storage_cleanup_done"("p_buckets" "text"[], "p_paths" "text"[]) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."storage_cleanup_failed"("p_buckets" "text"[], "p_paths" "text"[]) RETURNS integer
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with failed as (
+    insert into public.storage_deletions (bucket, path, failed_at)
+    select f.bucket, f.path, clock_timestamp() from unnest(p_buckets, p_paths) as f (bucket, path)
+    where char_length(f.path) between 1 and 400
+    on conflict (bucket, path) do update set failed_at = excluded.failed_at
+    returning 1
+  )
+  select count(*)::integer from failed
+$$;
+
+
+ALTER FUNCTION "public"."storage_cleanup_failed"("p_buckets" "text"[], "p_paths" "text"[]) OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."storage_path_in_use"("p_bucket" "text", "p_path" "text") RETURNS boolean
@@ -5371,6 +5387,7 @@ CREATE TABLE IF NOT EXISTS "public"."storage_deletions" (
     "bucket" "text" NOT NULL,
     "path" "text" NOT NULL,
     "queued_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "failed_at" timestamp with time zone,
     CONSTRAINT "storage_deletions_bucket_check" CHECK (("bucket" = ANY (ARRAY['attachments'::"text", 'question-images'::"text", 'captions'::"text", 'lesson-images'::"text"]))),
     CONSTRAINT "storage_deletions_path_check" CHECK ((("char_length"("path") >= 1) AND ("char_length"("path") <= 400)))
 );
@@ -5380,6 +5397,10 @@ ALTER TABLE "public"."storage_deletions" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."storage_deletions" IS 'Files whose rows were deleted, waiting for storage-cleanup. Service role only.';
+
+
+
+COMMENT ON COLUMN "public"."storage_deletions"."failed_at" IS 'When storage-cleanup last failed to remove the file; such files are listed last.';
 
 
 
@@ -7959,6 +7980,11 @@ GRANT ALL ON FUNCTION "public"."storage_cleanup_batch"("p_limit" integer) TO "se
 
 REVOKE ALL ON FUNCTION "public"."storage_cleanup_done"("p_buckets" "text"[], "p_paths" "text"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."storage_cleanup_done"("p_buckets" "text"[], "p_paths" "text"[]) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."storage_cleanup_failed"("p_buckets" "text"[], "p_paths" "text"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."storage_cleanup_failed"("p_buckets" "text"[], "p_paths" "text"[]) TO "service_role";
 
 
 

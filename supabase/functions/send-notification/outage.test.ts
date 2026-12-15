@@ -6,6 +6,7 @@ import { sendNotificationResponse } from '@ig-skool/shared';
 import { IDS } from '../_shared/testing/fakes.ts';
 import { callScheduled, N, type NotifyEnv, notifySetup } from '../_shared/testing/fake_notify.ts';
 import { ExpoPushSender, type PushMessage } from '../_shared/push.ts';
+import { MAX_EVENT_CLAIMS } from '../_shared/notify_ports.ts';
 import { MAX_EVENT_TRIES, PUSH_BUDGET_MS, spec } from './logic.ts';
 
 /** The platform ends an Edge Function run after 150 s of wall clock. */
@@ -162,5 +163,71 @@ Deno.test(
     assert.deepEqual(env.errors, [
       { event: 'send-notification.events_abandoned', data: { code: 'abandoned', count: 1 } },
     ]);
+  },
+);
+
+Deno.test('send-notification: past the budget no preference or token is read', async () => {
+  const env = notifySetup();
+  fiveEvents(env);
+  const started = env.clock.now.getTime();
+  const send = env.push.send.bind(env.push);
+  env.push.send = (messages: PushMessage[]) => {
+    tick(env, 45_000);
+    return send(messages);
+  };
+  let readsPastBudget = 0;
+  const pastBudget = () => env.clock.now.getTime() - started >= PUSH_BUDGET_MS;
+  const allowed = env.notify.pushAllowed.bind(env.notify);
+  env.notify.pushAllowed = (ids) => {
+    if (pastBudget()) readsPastBudget++;
+    return allowed(ids);
+  };
+  const tokens = env.notify.pushTokens.bind(env.notify);
+  env.notify.pushTokens = (ids) => {
+    if (pastBudget()) readsPastBudget++;
+    return tokens(ids);
+  };
+  const stats = await run(env);
+  assert.ok(stats.pushes_skipped > 0, 'the rows past the budget are still counted');
+  assert.equal(readsPastBudget, 0);
+});
+
+Deno.test('send-notification: a release that fails does not stop the other releases', async () => {
+  const env = notifySetup();
+  fiveEvents(env);
+  const context = env.notify.eventContext.bind(env.notify);
+  env.notify.eventContext = (event) => {
+    tick(env, 40_000);
+    return context(event);
+  };
+  const release = env.notify.releaseEvent.bind(env.notify);
+  let calls = 0;
+  env.notify.releaseEvent = (event) => {
+    calls++;
+    if (calls === 1) return Promise.reject(new Error('events.release: a row with a name in it'));
+    return release(event);
+  };
+  const stats = await run(env);
+  assert.equal(calls, 2, 'both unreached events are handed back');
+  assert.equal(stats.events_released, 1);
+  const waiting = env.notify.events.filter((e) => !e.processed);
+  assert.equal(waiting.filter((e) => e.claimed_at === null).length, 1);
+  assert.deepEqual(
+    env.errors.map((e) => e.event),
+    ['send-notification.release_failed'],
+  );
+  assert.doesNotMatch(JSON.stringify(env.errors), /name in it/);
+});
+
+Deno.test(
+  'send-notification: MAX_EVENT_CLAIMS is the try limit of claim_notification_events()',
+  async () => {
+    // The current definition of every SQL function, kept equal to the migrations by the CI db job.
+    const schema = await Deno.readTextFile(new URL('../../schema/public.sql', import.meta.url));
+    const start = schema.indexOf('FUNCTION "public"."claim_notification_events"');
+    assert.ok(start >= 0, 'claim_notification_events() is in the schema snapshot');
+    const body = schema.slice(start, schema.indexOf('$$;', start));
+    const limits = [...body.matchAll(/\btries\s*<\s*(\d+)/g)].map((m) => Number(m[1]));
+    assert.deepEqual(limits, [MAX_EVENT_CLAIMS]);
   },
 );

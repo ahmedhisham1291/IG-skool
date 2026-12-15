@@ -6,6 +6,7 @@ import type { CodeSender } from './code_sender.ts';
 import type { EmailSender } from './email.ts';
 import type { ReviewAccountEnv } from './env.ts';
 import { clientAddress } from './client_address.ts';
+import { readBodyBytes } from './body.ts';
 import type { StepStore } from './step_ports.ts';
 import { AppError, toErrorBody } from '@ig-skool/shared';
 import { bearerToken, type Caller, type GuardRule, guardCall } from './guard.ts';
@@ -106,10 +107,7 @@ export function errorResponse(error: unknown): Response {
 }
 
 export async function readJson(req: Request, maxBytes: number = MAX_BODY_BYTES): Promise<unknown> {
-  const declared = Number(req.headers.get('content-length') ?? '0');
-  if (declared > maxBytes) throw new AppError('bad_request', 'The body is too large.');
-  const bytes = new Uint8Array(await req.arrayBuffer());
-  if (bytes.byteLength > maxBytes) throw new AppError('bad_request', 'The body is too large.');
+  const bytes = await readBodyBytes(req, maxBytes);
   if (bytes.byteLength === 0) return {};
   try {
     return JSON.parse(new TextDecoder().decode(bytes));

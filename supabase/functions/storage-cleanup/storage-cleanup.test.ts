@@ -5,11 +5,23 @@ import { BATCH, type CleanupDeps, spec } from './logic.ts';
 
 const SECRET = 'cron-secret-for-the-tests';
 
+const key = (f: StoredFile) => `${f.bucket}:${f.path}`;
+
 class FakeFiles implements FileCleanupStore {
   removed: StoredFile[] = [];
+  /** Files whose removal failed, in the order of their last failure (storage_cleanup_failed). */
+  failedLast: string[] = [];
   constructor(public waiting: StoredFile[]) {}
+  /** As storage_cleanup_batch(): files that never failed first, then the oldest failure. */
   batch(limit: number) {
-    return Promise.resolve(this.waiting.slice(0, limit));
+    const rank = (f: StoredFile) => this.failedLast.indexOf(key(f));
+    const ordered = [...this.waiting].sort((a, b) => rank(a) - rank(b));
+    return Promise.resolve(ordered.slice(0, limit));
+  }
+  failed(files: StoredFile[]) {
+    const keys = files.map(key);
+    this.failedLast = [...this.failedLast.filter((k) => !keys.includes(k)), ...keys];
+    return Promise.resolve();
   }
   remove(bucket: string, paths: string[]) {
     for (const path of paths) this.removed.push({ bucket, path });
@@ -53,7 +65,7 @@ Deno.test(
   async () => {
     const { fake, deps } = setup([...files(2), ...files(1, 'captions')]);
     const res = await run(deps, {});
-    assert.deepEqual(res.body, { data: { removed: 3, more: false } });
+    assert.deepEqual(res.body, { data: { removed: 3, failed: 0, more: false } });
     assert.deepEqual(fake.removed.map((f) => f.bucket).sort(), [
       'attachments',
       'attachments',
@@ -66,7 +78,7 @@ Deno.test(
 Deno.test('storage-cleanup: stops after max_batches and says there is more', async () => {
   const { fake, deps } = setup(files(BATCH * 3));
   const res = await run(deps, { max_batches: 2 });
-  assert.deepEqual(res.body, { data: { removed: BATCH * 2, more: true } });
+  assert.deepEqual(res.body, { data: { removed: BATCH * 2, failed: 0, more: true } });
   assert.equal(fake.waiting.length, BATCH);
 });
 
@@ -86,9 +98,56 @@ Deno.test('storage-cleanup: only the cron secret gets in; users and strangers do
 Deno.test('storage-cleanup: refuses unknown fields and logs failures without details', async () => {
   const { deps, errors } = setup(files(1));
   assert.equal((await run(deps, { bucket: 'attachments' })).body.error?.code, 'bad_request');
-  deps.files.remove = () => Promise.reject(new Error('storage.remove: a path with a name in it'));
+  deps.files.batch = () => Promise.reject(new Error('storage_cleanup_batch: a path with a name'));
   const res = await run(deps, {});
   assert.equal(res.status, 500);
   assert.deepEqual(res.body.error, { code: 'internal', message: res.body.error.message });
   assert.deepEqual(errors, ['storage-cleanup.failed']);
+});
+
+Deno.test(
+  'storage-cleanup: a refused group is logged, stays queued and does not stop the rest',
+  async () => {
+    const stuck = { bucket: 'captions', path: 'lesson/stuck.vtt' };
+    const { fake, deps } = setup([stuck, ...files(BATCH * 2)]);
+    const logged: unknown[] = [];
+    deps.log = { error: (event, data) => void logged.push({ event, data }) };
+    const remove = fake.remove.bind(fake);
+    fake.remove = (bucket, paths) =>
+      bucket === 'captions'
+        ? Promise.reject(new Error('storage.remove: a path with a name in it'))
+        : remove(bucket, paths);
+    // Batch 1: the stuck file and 99 others; batch 2 the next 100; batch 3 the last one and the
+    // stuck file again at the back of the line, which this run has tried already.
+    const first = await run(deps, { max_batches: 3 });
+    assert.deepEqual(first.body, { data: { removed: BATCH * 2, failed: 1, more: true } });
+    assert.deepEqual(fake.waiting, [stuck], 'the refused file stays queued');
+    assert.deepEqual(logged, [
+      {
+        event: 'storage-cleanup.remove_failed',
+        data: { name: 'Error', where: 'storage.remove', bucket: 'captions' },
+      },
+    ]);
+    assert.doesNotMatch(JSON.stringify(logged), /name in it/);
+
+    // The next run lists every other file before the refused one.
+    fake.waiting = [stuck, ...files(BATCH)];
+    const second = await run(deps, { max_batches: 1 });
+    assert.deepEqual(second.body, { data: { removed: BATCH, failed: 0, more: true } });
+    assert.deepEqual(fake.waiting, [stuck]);
+  },
+);
+
+Deno.test('storage-cleanup: during a Storage outage each file is tried once per run', async () => {
+  const { fake, deps, errors } = setup(files(120));
+  let calls = 0;
+  fake.remove = () => {
+    calls++;
+    return Promise.reject(new Error('storage.remove: unavailable'));
+  };
+  const res = await run(deps, {});
+  assert.deepEqual(res.body, { data: { removed: 0, failed: 120, more: true } });
+  assert.equal(calls, 2, 'one call per batch of new files, then the run ends');
+  assert.equal(errors.length, 2);
+  assert.equal(fake.waiting.length, 120, 'nothing is lost');
 });

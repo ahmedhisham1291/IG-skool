@@ -11,6 +11,7 @@
 // the provider retries.
 import { AppError } from '@ig-skool/shared';
 import { clientAddress } from '../_shared/client_address.ts';
+import { readBodyText } from '../_shared/body.ts';
 import { errorResponse, json, type Logger } from '../_shared/handler.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
 import type { Store } from '../_shared/ports.ts';
@@ -28,23 +29,13 @@ export interface WebhookDeps {
   log: Logger;
 }
 
-async function readBody(req: Request): Promise<string> {
-  const declared = Number(req.headers.get('content-length') ?? '0');
-  if (declared > MAX_WEBHOOK_BYTES) throw new AppError('bad_request', 'The body is too large.');
-  const bytes = new Uint8Array(await req.arrayBuffer());
-  if (bytes.byteLength > MAX_WEBHOOK_BYTES) {
-    throw new AppError('bad_request', 'The body is too large.');
-  }
-  return new TextDecoder().decode(bytes);
-}
-
 async function handle(deps: WebhookDeps, req: Request) {
   const route = deps.webPayments;
   if (!route) throw new AppError('not_configured', 'Web payments are not set up.');
   await enforceRateLimit(deps.store, `fn:web-billing-webhook:${clientAddress(req)}`, [
     WEBHOOK_LIMIT,
   ]);
-  const raw = await readBody(req);
+  const raw = await readBodyText(req, MAX_WEBHOOK_BYTES);
   const event = await route.provider.verifyWebhook(raw, req.headers);
   if (!event) throw new AppError('unauthenticated', 'The signature is missing or wrong.');
   const age = deps.now().getTime() - event.signedAt.getTime();

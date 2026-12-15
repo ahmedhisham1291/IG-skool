@@ -56,6 +56,11 @@ async function deliver(
 ): Promise<void> {
   const { notify, log } = deps;
   if (rows.length === 0) return;
+  // Past the budget nothing is read only to be counted: each row counts once as skipped.
+  if (deps.now().getTime() >= deadline) {
+    stats.pushes_skipped += rows.length;
+    return;
+  }
   const allowed = await notify.pushAllowed([...new Set(rows.map((r) => r.user_id))]);
   if (allowed.size === 0) return;
   const tokens = await notify.pushTokens([...allowed]);
@@ -133,6 +138,16 @@ async function storeEvent(
   }
 }
 
+/** Hands an unreached event back; one that fails stays claimed and is retried after 5 minutes. */
+async function releaseEvent(deps: ScheduledDeps, event: NotificationEvent, stats: Stats) {
+  try {
+    await deps.notify.releaseEvent(event);
+    stats.events_released++;
+  } catch (error) {
+    deps.log.error('send-notification.release_failed', { event: event.id, ...safeFailure(error) });
+  }
+}
+
 /** Stores every claimed event the budget allows, hands the rest back, then pushes. */
 async function processEvents(
   deps: ScheduledDeps,
@@ -143,8 +158,7 @@ async function processEvents(
   const stored: { event: string; rows: StoredNotification[] }[] = [];
   for (const event of events) {
     if (deps.now().getTime() >= deadline) {
-      await deps.notify.releaseEvent(event);
-      stats.events_released++;
+      await releaseEvent(deps, event, stats);
       continue;
     }
     const rows = await storeEvent(deps, event, stats);
