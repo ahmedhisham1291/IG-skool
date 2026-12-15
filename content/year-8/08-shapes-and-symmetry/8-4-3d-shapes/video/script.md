@@ -111,7 +111,7 @@ so use it to check your counting."
 1. 0.0 s: the heading $F + V - E$ at (960, 220).
 2. 6.0 s: rows at y = 380, 500, 620: the solid's name at x = 520 (left), its sum at x = 1080, and
    "= 2" appearing at each "is two".
-3. 21.0 s: the box $F + V - E = 2$ at (960, 810).
+3. 21.0 s: the box $F + V - E = 2$ at (960, 810); at "It works for every solid", "for solids with flat faces and no holes" under it at (960, 925) in `muted`.
 
 **Duration:** 32 s
 
@@ -164,7 +164,7 @@ video, and try the lab."
 **On screen:**
 1. 0.0 s: a cuboid at (960, 440), hidden edges dashed.
 2. 8.0 s: three planes appear in turn through the cuboid, `brass` outline on a light fill.
-3. 15.0 s: "Cuboid: 3 planes" and then "Cube: 9 planes" at (960, 690).
+3. 15.0 s: "Cuboid, 3 different lengths: 3 planes" and then "Cube: 9 planes" at (960, 690).
 4. 18.0 s: the picture fades; a summary list of three lines at x = 560.
 5. 33.0 s: a card "Your turn: try the lab" at (960, 820), and the brass arc beside it.
 

@@ -214,7 +214,7 @@
         "correct": "a"
       },
       "solution_md": "Both shapes have a row of $4$ squares, which folds round into a loop of $4$ faces. The other $2$ squares must close the top and the bottom, so they must be on opposite sides of the row.\n\n- In P, one square is above the row and one is below it: it folds into a cube.\n- In Q, both squares are above the row. The first and third squares of the row become opposite faces, so the two squares above them both fold onto the same face, and one face is left open.\n\nSo only P is a net of a cube.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "3d shapes", "nets"]
     },
@@ -244,7 +244,7 @@
         "correct": "b"
       },
       "solution_md": "Laila has found $3$ planes, but there are more. A plane can also cut diagonally from one edge to the opposite edge, through the centre of the cube. The $12$ edges make $6$ pairs of opposite edges, so there are $6$ diagonal planes. In all: $3 + 6 = 9$.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "3d shapes", "symmetry", "cubes"]
     },
@@ -274,7 +274,7 @@
         "correct": "a"
       },
       "solution_md": "A triangle seen from above means the top of the solid is a triangle. A prism standing on its triangle end has a triangle on top, and from the front and the side you see its upright rectangles. A triangular pyramid would have triangles as its elevations. A prism lying on a rectangle face has a rectangle as its plan. A cuboid has no triangles at all.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "problem solving", "3d shapes", "plans and elevations"]
     },
@@ -622,7 +622,7 @@
         "correct": "b"
       },
       "solution_md": "Check with $F + V - E = 2$: $6 + 6 - 9 = 3$, so something is wrong. Count again: $2$ triangle ends and $3$ rectangles make $5$ faces; $3 + 3 + 3 = 9$ edges; $3 + 3 = 6$ vertices. With $5$ faces, $5 + 6 - 9 = 2$. Only the faces were wrong.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "3d shapes", "euler formula", "prisms"]
     },
@@ -637,6 +637,19 @@
       "marks": 3,
       "calculator": false,
       "tags": ["level-3", "problem solving", "multi-step", "3d shapes", "prisms"]
+    },
+    {
+      "ref": "e20-faces-equal-vertices",
+      "type": "numeric",
+      "stem_md": "A solid with flat faces has the same number of faces as vertices, and it has $14$ edges. Use $F + V - E = 2$ to find how many faces it has.",
+      "answer_key": {
+        "value": 8,
+        "units": ["faces", "face"]
+      },
+      "solution_md": "The faces and the vertices are the same number, so call each of them $F$. Then $F + F - 14 = 2$, so $2F = 16$ and $F = 8$. The solid has $8$ faces and $8$ vertices: it is a pyramid whose base has $7$ sides ($7$ triangles and $1$ base, $7 + 1$ corners, $7 + 7 = 14$ edges). Check: $8 + 8 - 14 = 2$. The answer $16$ forgets to halve $2F$, and $6$ subtracts the $2$ instead of adding it.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "reasoning", "3d shapes", "euler formula"]
     },
     {
       "ref": "s1-no-flat-faces",
@@ -733,7 +746,7 @@
         "correct": "b"
       },
       "solution_md": "Every solid with flat faces and no holes has $F + V - E = 2$. Here $7 + 10 - 16 = 1$, so no such solid exists. A pentagonal prism has $7$ faces and $10$ vertices, but $15$ edges, not $16$. And a cube has $12$ edges and only $8$ vertices, so more edges than vertices is normal.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "3d shapes", "euler formula"]
     },
@@ -859,6 +872,9 @@
       },
       {
         "ref": "e19-prism-30-edges"
+      },
+      {
+        "ref": "e20-faces-equal-vertices"
       }
     ]
   }

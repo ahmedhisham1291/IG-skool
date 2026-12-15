@@ -44,7 +44,7 @@
 1. 0.0 s: a circle (radius 240) at (620, 540) with its centre dot.
 2. At "The radius goes": a `brassDeep` radius and the label r; at "The diameter goes": a `skyDeep` diameter at y = 620 and the label d.
 3. At "two radii": d = 2r at (1320, 300).
-4. At "The circumference is": a `brass` ring draws round the circle.
+4. At "The circumference is": a `brass` ring draws over the circle itself (centre (620, 540), radius 240).
 5. At "It is pi times" and "or two pi r": C = πd and C = 2πr at x = 1320; at "Pi is about": π ≈ 3.14 in `muted`.
 6. At "For Salma's tray": C = π × 36; at "one hundred and thirteen": ≈ 113 cm in `brassDeep`.
 
