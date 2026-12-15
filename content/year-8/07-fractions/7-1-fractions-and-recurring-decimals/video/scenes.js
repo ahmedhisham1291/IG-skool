@@ -241,21 +241,21 @@ lessonVideo([
       s.said('A unit fraction has'),
     );
     const at = (x, y) => ({ x, y, size: 52 });
-    s.math('\\frac{1}{16} = 0.0625', at(700, 330)).show(s.said('One sixteenth is'));
-    const threeEighths = s.math(['\\frac{3}{16} = 3 \\times 0.0625', '= 0.1875'], at(700, 440));
+    s.math('\\frac{1}{16} = 0.0625', at(640, 330)).show(s.said('One sixteenth is'));
+    const threeEighths = s.math(['\\frac{3}{16} = 3 \\times 0.0625', '= 0.1875'], at(640, 440));
     threeEighths.part(0).show(s.said('So three sixteenths is'));
     const t375 = s.said('zero point one eight seven five');
     threeEighths.part(1).show(t375);
-    s.text('terminating', { x: 700, y: 530, size: 38, color: 'success' }).show(t375 + 0.5);
-    s.math('\\frac{1}{11} = 0.\\dot{0}\\dot{9}', at(1240, 330)).show(s.said('One eleventh is'));
+    s.text('terminating', { x: 640, y: 530, size: 38, color: 'success' }).show(t375 + 0.5);
+    s.math('\\frac{1}{11} = 0.\\dot{0}\\dot{9}', at(1290, 330)).show(s.said('One eleventh is'));
     const fourNinths = s.math(
       ['\\frac{3}{11} = 3 \\times 0.\\dot{0}\\dot{9}', '= 0.\\dot{2}\\dot{7}'],
-      at(1240, 440),
+      at(1290, 440),
     );
     fourNinths.part(0).show(s.said('so three elevenths is'));
     const t4 = s.said('zero point two seven recurring');
     fourNinths.part(1).show(t4);
-    s.text('recurring', { x: 1240, y: 530, size: 38, color: 'brassDeep' }).show(t4 + 0.5);
+    s.text('recurring', { x: 1290, y: 530, size: 38, color: 'brassDeep' }).show(t4 + 0.5);
     const twoThirds = s.math(['\\frac{2}{3} = 2 \\times 0.\\dot{3}', '= 0.\\dot{6}'], {
       x: 960,
       y: 650,

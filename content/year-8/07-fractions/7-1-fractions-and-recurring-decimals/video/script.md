@@ -1,7 +1,7 @@
 # Fractions and recurring decimals: video script
 
 - **Lesson:** Year 8, Unit 7 Fractions, lesson 7.1 Fractions and recurring decimals
-- **Target length:** about 4 minutes 40 seconds (8 scenes, about 3 750 narrated characters at about 145 words a minute)
+- **Target length:** 4 to 5 minutes (8 scenes, 3 779 narrated characters); the recording of 15 Dec 2026 is 245.4 s, 250.5 s with its five scene-break silences (4 min 10 s)
 - **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, model eleven_v4), about 145 words a minute
 - **Learning objectives:**
   - Write a fraction as a decimal with equivalent fractions or by division (a written method).
@@ -97,8 +97,8 @@ A unit fraction has a numerator of one, like one sixteenth or one eleventh. One 
 
 **On screen:**
 1. 0.0 s: Heading "Build from a unit fraction" at (960, 120). "A unit fraction has": "A unit fraction has a numerator of 1" at (960, 215).
-2. "One sixteenth is": "1/16 = 0.0625" at (700, 330); "So three sixteenths is": "3/16 = 3 × 0.0625" at (700, 440), "= 0.1875" when said; "terminating" in `success` at (700, 530).
-3. "One eleventh is": "1/11 = 0.0̇9̇" at (1240, 330); "so three elevenths is": "3/11 = 3 × 0.0̇9̇" at (1240, 440), "= 0.2̇7̇" when said; "recurring" in `brassDeep` at (1240, 530).
+2. "One sixteenth is": "1/16 = 0.0625" at (640, 330); "So three sixteenths is": "3/16 = 3 × 0.0625" at (640, 440), "= 0.1875" when said; "terminating" in `success` at (640, 530).
+3. "One eleventh is": "1/11 = 0.0̇9̇" at (1290, 330); "so three elevenths is": "3/11 = 3 × 0.0̇9̇" at (1290, 440), "= 0.2̇7̇" when said; "recurring" in `brassDeep` at (1290, 530).
 4. "two times zero point three recurring": "2/3 = 2 × 0.3̇" at (960, 650), "= 0.6̇" when said.
 5. "only has room for ten digits": a display "0.6666666667" at (900, 790); "rounds the last six up to seven": the 7 ringed in `danger` and "rounded" at (1240, 790). "Menna wins round one": "Menna 1, Khaled 0" in `skyDeep` at (960, 905).
 

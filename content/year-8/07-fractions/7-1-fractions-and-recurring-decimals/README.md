@@ -13,7 +13,7 @@ round a circle), Denominator (which bottoms give a terminating decimal), Order (
 line) and Unit fractions (multiply a unit fraction and see whether the result terminates or
 recurs), live cards, a list of words and rules, and 6 guided practice challenges that report
 progress to the app. `video/script.md` is the plan for a narrated animation of about 4 minutes
-40 seconds in 8 scenes (3 779 narrated characters): Khaled trusts his calculator, which says two
+10 seconds in 8 scenes (3 779 narrated characters): Khaled trusts his calculator, which says two
 thirds ends in a 7, and his sister Menna says it ran out of room.
 
 ## Coverage
