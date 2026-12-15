@@ -1,8 +1,13 @@
-/* Scenes for "Constructions" (Year 8, lesson 5.6). One function per scene of script.md; a step
- * that goes with words takes its time from them (s.said), so it appears when the voice says them.
- * Rendered by tooling/lesson-video. */
+/* Scenes for "Constructions: part 1" (Year 8, lesson 5.6). One function per scene of script.md;
+ * a step that goes with words takes its time from them (s.said), so it appears when the voice
+ * says them. Every point is computed from its centre, radius or angle, so each drawing is true
+ * to its labels (lengths at 60 px per centimetre). Rendered by tooling/lesson-video. */
 /* global lessonVideo */
+const CM = 60;
+const rad = (d) => (d * Math.PI) / 180;
 const pt = (c, r, a) => [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)];
+// A point at distance r from c in the direction d degrees above the horizontal.
+const at = (c, r, d) => [c[0] + r * Math.cos(rad(d)), c[1] - r * Math.sin(rad(d))];
 const toward = (c, t) => Math.atan2(t[1] - c[1], t[0] - c[0]);
 const arcD = (c, r, a0, a1) => {
   const p = pt(c, r, a0);
@@ -16,6 +21,7 @@ const arcAt = (s, c, r, t, span = 0.3, o = {}) =>
     width: 4,
     ...o,
   });
+// The two points where circles (c1, r1) and (c2, r2) cross; the first is above the line c1c2.
 const meet = (c1, r1, c2, r2) => {
   const d = Math.hypot(c2[0] - c1[0], c2[1] - c1[1]);
   const a = (r1 * r1 - r2 * r2 + d * d) / (2 * d);
@@ -27,333 +33,412 @@ const meet = (c1, r1, c2, r2) => {
     [m[0] - h * e[1], m[1] + h * e[0]],
   ];
 };
-const label = (s, t, x, y, o = {}) => s.math(t, { x, y, size: 52, ...o });
+const seg = (s, p, q, o = {}) => s.line(p[0], p[1], q[0], q[1], { width: 4, ...o });
+const label = (s, t, p, o = {}) => s.math(t, { x: p[0], y: p[1], size: 48, ...o });
 const title = (s, t) => s.text(t, { x: 960, y: 96, font: 'jost', size: 56 }).show(0, 0.3);
-const note = (s, t, y, o = {}) =>
-  s.math(t, { x: 1440, y, size: 44, anchor: 'left', color: 'muted', ...o });
+// n short marks across the middle of pq: equal marks show equal lengths.
+const ticks = (s, p, q, n, o = {}) => {
+  const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  const d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+  const u = [(q[0] - p[0]) / d, (q[1] - p[1]) / d];
+  const v = [-u[1], u[0]];
+  const g = s.group(o);
+  for (let i = 0; i < n; i += 1) {
+    const k = (i - (n - 1) / 2) * 10;
+    const c = [m[0] + u[0] * k, m[1] + u[1] * k];
+    s.line(c[0] - v[0] * 14, c[1] - v[1] * 14, c[0] + v[0] * 14, c[1] + v[1] * 14, {
+      parent: g,
+      color: 'brassDeep',
+      width: 3,
+    });
+  }
+  return g;
+};
 // A right-angle mark at f, along the unit directions u and v.
-const square = (s, f, u, v, k = 28) =>
+const square = (s, f, u, v, k = 26) =>
   s.path(
     `M ${f[0] + u[0] * k} ${f[1] + u[1] * k} L ${f[0] + (u[0] + v[0]) * k} ${f[1] + (u[1] + v[1]) * k} L ${f[0] + v[0] * k} ${f[1] + v[1] * k}`,
     { color: 'brassDeep', width: 3 },
   );
-const tick = (s, x, y, o = {}) =>
-  s.line(x, y - 16, x, y + 16, { color: 'brassDeep', width: 3, ...o });
+// A small angle arc at c from direction d0 to d1 (degrees above the horizontal, d0 < d1).
+const angleArc = (s, c, r, d0, d1) => {
+  const p = at(c, r, d0);
+  const q = at(c, r, d1);
+  return s.path(`M ${p[0]} ${p[1]} A ${r} ${r} 0 0 0 ${q[0]} ${q[1]}`, {
+    color: 'brassDeep',
+    width: 3,
+  });
+};
 
 lessonVideo([
   // Scene 1: Hook
   (s) => {
-    title(s, 'A path between two palm trees');
-    const trees = [
-      [700, 560],
-      [1220, 560],
-    ];
-    trees.forEach(([x, y]) => {
-      s.circle(x, y, 44, { color: 'success', width: 4, fill: 'successSoft' }).show(0, 0.3);
-      s.text('palm tree', { x, y: y + 90, size: 32, color: 'muted' }).show(0, 0.3);
-    });
-    const same = s.said('the same distance from both trees');
-    s.dashed(960, 240, 960, 860, same, 1.2);
-    s.line(960, 380, 736, 540, { color: 'skyDeep', width: 3 }).draw(same + 1.2, 0.5);
-    s.line(960, 380, 1184, 540, { color: 'skyDeep', width: 3 }).draw(same + 1.2, 0.5);
-    s.text('equal', { x: 1090, y: 420, size: 32, color: 'skyDeep' }).show(same + 1.7);
-    const right = s.said('at a right angle');
-    s.line(744, 560, 1176, 560, { width: 3 }).draw(right, 0.6);
-    square(s, [960, 560], [1, 0], [0, -1]).draw(right + 0.6, 0.3);
-    s.text('Only a ruler and compasses', { x: 960, y: 960, size: 40 }).show(s.said('only a ruler'));
-    s.text('Five constructions, and why they work', {
-      x: 960,
-      y: 180,
-      size: 36,
-      color: 'brassDeep',
-    }).show(s.said('Today we learn five constructions'));
+    title(s, 'Constructions');
+    const A = [640, 560];
+    const B = [1280, 560];
+    const M = [960, 560];
+    const house = (p, name, words) => {
+      const t = s.said(words);
+      s.box({ x: p[0], y: p[1], w: 90, h: 80, radius: 10, stroke: 3, fill: 'surface' }).show(t);
+      s.text(name, { x: p[0], y: p[1] + 80, size: 34 }).show(t);
+    };
+    house(A, "Malak's house", 'Malak lives');
+    house(B, "Seif's house", 'Seif lives');
+    const same = s.said('the same distance');
+    s.dot(M[0], M[1], { color: 'skyDeep', r: 9 }).show(same);
+    seg(s, [A[0] + 45, A[1]], [M[0] - 10, M[1]], { color: 'skyDeep', width: 3 }).draw(same, 0.5);
+    seg(s, [M[0] + 10, M[1]], [B[0] - 45, B[1]], { color: 'skyDeep', width: 3 }).draw(same, 0.5);
+    s.text('halfway', { x: 960, y: 510, size: 32, color: 'skyDeep' }).show(s.said('Halfway'));
+    const more = s.said('there are lots more');
+    [300, 400, 720, 820].forEach((y, i) =>
+      s.text('?', { x: 960, y, font: 'jost', size: 64, color: 'brassDeep' }).show(more + i * 0.2),
+    );
   },
 
   // Scene 2: The perpendicular bisector
   (s) => {
     title(s, 'The perpendicular bisector');
-    const A = [600, 540];
-    const B = [1160, 540];
-    const r = 380;
+    const A = [600, 560];
+    const B = [1240, 560];
+    const r = 400;
     const [P, Q] = meet(A, r, B, r);
-    s.line(A[0], A[1], B[0], B[1], { width: 4 }).show(0, 0.3);
+    const M = [(A[0] + B[0]) / 2, A[1]];
+    seg(s, A, B).show(0);
     s.dot(A[0], A[1]).show(0);
     s.dot(B[0], B[1]).show(0);
-    label(s, 'A', 556, 540).show(0);
-    label(s, 'B', 1204, 540).show(0);
-    const demo = s.group();
-    const fixed = s.said('They keep a distance fixed');
-    s.circle(A[0], A[1], 300, { parent: demo, color: 'line', width: 3 }).draw(fixed, 1.2);
-    const every = s.said('Every point on an arc');
-    [-2.2, -1.1].forEach((a, i) => {
-      const p = pt(A, 300, a);
-      s.line(A[0], A[1], p[0], p[1], { parent: demo, color: 'skyDeep', width: 3 }).draw(
-        every + i * 0.4,
-        0.4,
-      );
-      s.dot(p[0], p[1], { parent: demo, color: 'skyDeep' }).pop(every + 0.4 + i * 0.4);
-    });
-    demo.hide(s.said('Start with a line segment'), 0.4);
-    note(s, '\\text{width} > \\tfrac{1}{2}AB', 320).show(s.said('more than half of A B'));
+    label(s, 'A', [A[0] - 40, A[1] + 30]).show(0);
+    label(s, 'B', [B[0] + 40, B[1] + 30]).show(0);
+    s.text('compass width: more than half of AB', {
+      x: 960,
+      y: 190,
+      size: 34,
+      color: 'muted',
+    }).show(s.said('more than half of A B'));
     const fromA = s.said('With the point on A');
-    arcAt(s, A, r, P).draw(fromA + 0.6, 0.6);
-    arcAt(s, A, r, Q).draw(fromA + 1.6, 0.6);
-    const fromB = s.said('Put the point on B');
-    arcAt(s, B, r, P).draw(fromB + 0.4, 0.6);
-    arcAt(s, B, r, Q).draw(fromB + 1.4, 0.6);
-    const cross = s.said('They cross at P and Q');
-    s.dot(P[0], P[1], { color: 'skyDeep' }).pop(cross + 0.4);
-    s.dot(Q[0], Q[1], { color: 'skyDeep' }).pop(cross + 0.8);
-    label(s, 'P', 940, 300).show(cross + 0.4);
-    label(s, 'Q', 940, 780).show(cross + 0.8);
-    s.line(880, 230, 880, 850, { color: 'brassDeep', width: 4 }).draw(s.said('Join P to Q'), 0.8);
-    const half = s.said('in half at the midpoint');
-    s.dot(880, 540, { color: 'skyDeep' }).pop(half);
-    tick(s, 740, 540).show(half + 0.4);
-    tick(s, 1020, 540).show(half + 0.4);
-    label(s, 'M', 838, 592).show(half + 0.8);
-    note(s, 'AM = MB', 460).show(half + 0.8);
-    const right = s.said('meets A B at a right angle');
-    square(s, [880, 540], [1, 0], [0, -1]).draw(right + 0.6, 0.3);
-    note(s, '\\text{angle at } M = 90^\\circ', 600).show(right + 0.6);
+    arcAt(s, A, r, P, 0.28).draw(fromA, 0.5);
+    arcAt(s, A, r, Q, 0.28).draw(fromA + 0.6, 0.5);
+    const fromB = s.said('do the same from B');
+    arcAt(s, B, r, P, 0.28).draw(fromB, 0.5);
+    arcAt(s, B, r, Q, 0.28).draw(fromB + 0.6, 0.5);
+    const cross = s.said('The arcs cross at two points');
+    [P, Q].forEach((p) => s.dot(p[0], p[1], { color: 'skyDeep', r: 9 }).show(cross));
+    label(s, 'P', [P[0] + 56, P[1]]).show(cross);
+    label(s, 'Q', [Q[0] + 56, Q[1]]).show(cross);
+    seg(s, [P[0], P[1] - 60], [Q[0], Q[1] + 40], { color: 'brassDeep' }).draw(
+      s.said('Join them'),
+      0.6,
+    );
+    const half = s.said('cuts A B in half at a right angle');
+    ticks(s, A, M, 1).show(half);
+    ticks(s, M, B, 1).show(half);
+    square(s, M, [1, 0], [0, -1]).draw(half + 0.3, 0.3);
+    label(s, 'M', [M[0] - 34, M[1] + 36]).show(half);
   },
 
   // Scene 3: The angle bisector
   (s) => {
     title(s, 'The angle bisector');
-    const O = [600, 780];
-    const ua = [1, 0];
-    const th = (70 * Math.PI) / 180;
-    const ub = [Math.cos(th), -Math.sin(th)];
-    const r1 = 300;
-    const r2 = 260;
-    const X = [O[0] + r1 * ua[0], O[1]];
-    const Y = [O[0] + r1 * ub[0], O[1] + r1 * ub[1]];
-    const C = meet(X, r2, Y, r2).sort((p, q) => p[1] - q[1])[0];
-    s.line(O[0], O[1], 1300, 780, { width: 4 }).show(0, 0.3);
-    s.line(O[0], O[1], O[0] + 620 * ub[0], O[1] + 620 * ub[1], { width: 4 }).show(0, 0.3);
-    s.dot(O[0], O[1]).show(0);
-    label(s, 'O', 572, 820).show(0);
-    label(s, 'A', 1340, 780).show(0);
-    label(s, 'B', 850, 190).show(0);
-    const first = s.said('draw an arc that crosses both arms');
-    s.path(arcD(O, r1, -th - 0.12, 0.12), { color: 'skyDeep', width: 4 }).draw(first, 0.8);
-    s.dot(X[0], X[1], { color: 'skyDeep' }).pop(first + 0.8);
-    s.dot(Y[0], Y[1], { color: 'skyDeep' }).pop(first + 0.8);
-    label(s, 'X', 945, 828).show(s.said('at X and Y'));
-    label(s, 'Y', 640, 545).show(s.said('at X and Y') + 0.3);
-    arcAt(s, X, r2, C).draw(s.said('Then draw an arc from X'), 0.6);
-    arcAt(s, Y, r2, C).draw(s.said('draw an arc from Y'), 0.6);
-    const cross = s.said('The two arcs cross at C');
-    s.dot(C[0], C[1], { color: 'skyDeep' }).pop(cross + 0.5);
-    label(s, 'C', 920, 466).show(cross + 0.5);
-    const u = [(C[0] - O[0]) / 440, (C[1] - O[1]) / 440];
-    s.line(O[0], O[1], O[0] + 800 * u[0], O[1] + 800 * u[1], {
-      color: 'brassDeep',
-      width: 4,
-    }).draw(s.said('Join O to C'), 0.8);
-    const equal = s.said('two equal angles');
-    s.path(arcD(O, 110, -th, -th / 2), { color: 'brassDeep', width: 3 }).draw(equal, 0.4);
-    s.path(arcD(O, 130, -th / 2, 0), { color: 'brassDeep', width: 3 }).draw(equal + 0.4, 0.4);
-    note(s, '\\angle AOB = 70^\\circ', 360).show(s.said('is seventy degrees'));
-    note(s, '70^\\circ \\div 2 = 35^\\circ', 450).show(s.said('each half is'));
+    const O = [640, 760];
+    const r = 300;
+    const X = at(O, r, 0);
+    const Y = at(O, r, 70);
+    const [C] = meet(X, 260, Y, 260).sort((a, b) => b[0] - a[0]);
+    seg(s, O, at(O, 700, 0)).show(0);
+    seg(s, O, at(O, 600, 70)).show(0);
+    label(s, 'O', [O[0] - 36, O[1] + 20]).show(0);
+    const first = s.said('Draw an arc that crosses both arms');
+    s.path(arcD(O, r, -rad(74), -rad(2)), { color: 'skyDeep', width: 4 }).draw(first, 0.6);
+    [X, Y].forEach((p) => s.dot(p[0], p[1], { color: 'skyDeep', r: 8 }).show(first + 0.6));
+    label(s, 'X', [X[0] + 34, X[1] + 44]).show(first + 0.6);
+    label(s, 'Y', [Y[0] - 60, Y[1] + 14]).show(first + 0.6);
+    const two = s.said('draw an arc inside the angle');
+    arcAt(s, X, 260, C, 0.3).draw(two, 0.5);
+    arcAt(s, Y, 260, C, 0.3).draw(two + 0.6, 0.5);
+    const seif = s.said('Seif changed his compasses');
+    const wrong = s.group();
+    seg(s, O, at(O, 560, 52), { parent: wrong, color: 'danger', width: 3, dash: '10 10' });
+    s.text('Seif: two widths, wrong line', {
+      parent: wrong,
+      x: 1300,
+      y: 330,
+      size: 34,
+      color: 'danger',
+    });
+    wrong.show(seif);
+    const join = s.said('Join O to the point');
+    wrong.hide(join - 0.3, 0.3);
+    s.dot(C[0], C[1], { color: 'skyDeep', r: 8 }).show(join);
+    label(s, 'C', [C[0] - 30, C[1] - 64]).show(join);
+    seg(s, O, at(O, 640, 35), { color: 'brassDeep' }).draw(join, 0.6);
+    const eq = s.said('two equal angles');
+    angleArc(s, O, 120, 0, 35).draw(eq, 0.3);
+    angleArc(s, O, 140, 35, 70).draw(eq, 0.3);
+    s.text('35°', { x: 820, y: 715, size: 32, color: 'brassDeep' }).show(eq);
+    s.text('35°', { x: 760, y: 610, size: 32, color: 'brassDeep' }).show(eq);
   },
 
-  // Scene 4: Triangles
+  // Scene 4: Three sides
   (s) => {
-    title(s, 'A triangle from three sides');
-    const A = [600, 700];
-    const B = [1160, 700];
-    const [C] = meet(A, 400, B, 480);
-    s.text('7 cm, 5 cm, 6 cm', { x: 960, y: 190, size: 40, color: 'muted' }).show(0, 0.3);
-    const base = s.said('Draw the longest side');
-    s.line(A[0], A[1], B[0], B[1], { width: 4 }).draw(base, 0.8);
-    s.dot(A[0], A[1]).pop(base);
-    s.dot(B[0], B[1]).pop(base + 0.8);
-    label(s, 'A', 556, 700).show(base);
-    label(s, 'B', 1204, 700).show(base + 0.8);
-    s.text('7 cm', { x: 880, y: 752, size: 36, color: 'muted' }).show(base + 0.8);
-    arcAt(s, A, 400, C, 0.35).draw(s.said('draw an arc from A'), 0.6);
-    arcAt(s, B, 480, C, 0.3).draw(s.said('draw an arc from B'), 0.6);
-    const corner = s.said('The third corner');
-    s.dot(C[0], C[1], { color: 'skyDeep' }).pop(corner + 0.6);
-    label(s, 'C', 817, 312).show(corner + 0.6);
-    const join = s.said('Join it to A and B');
-    s.line(A[0], A[1], C[0], C[1], { color: 'brassDeep', width: 4 }).draw(join, 0.5);
-    s.line(B[0], B[1], C[0], C[1], { color: 'brassDeep', width: 4 }).draw(join + 0.4, 0.5);
-    s.text('5 cm', { x: 640, y: 510, size: 36, color: 'muted' }).show(join + 0.5);
-    s.text('6 cm', { x: 1080, y: 510, size: 36, color: 'muted' }).show(join + 0.9);
-    note(s, '5 + 6 = 11 > 7', 330, { color: 'success' }).show(s.said('Five plus six is eleven'));
-    note(s, '3 + 4 = 7 < 8', 450, { color: 'danger' }).show(
-      s.said('Three plus four is only seven'),
-    );
-    s.text('No triangle', { x: 1440, y: 520, size: 36, anchor: 'left', color: 'danger' }).show(
-      s.said('those arcs never meet'),
-    );
-    s.text('An angle: use a protractor', { x: 960, y: 880, size: 40 }).show(
-      s.said('Use a protractor for it'),
+    title(s, 'Side, side, side');
+    const A = [400, 700];
+    const B = [A[0] + 8 * CM, 700];
+    const [C] = meet(A, 6 * CM, B, 5 * CM);
+    const longest = s.said('Draw the longest side');
+    seg(s, A, B).draw(longest, 0.5);
+    s.text('8 cm', { x: (A[0] + B[0]) / 2, y: 750, size: 32 }).show(longest);
+    arcAt(s, A, 6 * CM, C, 0.3).draw(s.said('Open the compasses to six'), 0.5);
+    arcAt(s, B, 5 * CM, C, 0.35).draw(s.said('Then five centimetres'), 0.5);
+    const corner = s.said('The arcs cross at the third corner');
+    s.dot(C[0], C[1], { color: 'skyDeep', r: 8 }).show(corner);
+    const join = s.said('Join it to both ends');
+    seg(s, A, C).draw(join, 0.4);
+    seg(s, B, C).draw(join, 0.4);
+    s.text('6 cm', { x: (A[0] + C[0]) / 2 - 50, y: (A[1] + C[1]) / 2, size: 32 }).show(join);
+    s.text('5 cm', { x: (B[0] + C[0]) / 2 + 50, y: (B[1] + C[1]) / 2, size: 32 }).show(join);
+    // Three, four and eight: arcs of 3 cm and 4 cm on a side of 8 cm cannot meet.
+    const L = [1040, 700];
+    const R = [L[0] + 8 * CM, 700];
+    const t = s.said('Try three, four and eight');
+    seg(s, L, R).draw(t, 0.5);
+    s.text('8 cm', { x: (L[0] + R[0]) / 2, y: 750, size: 32 }).show(t);
+    s.path(arcD(L, 3 * CM, -rad(90), 0), { color: 'skyDeep', width: 4 }).draw(t + 0.6, 0.5);
+    s.path(arcD(R, 4 * CM, -Math.PI, -rad(90)), { color: 'skyDeep', width: 4 }).draw(t + 1.1, 0.5);
+    s.math('3 + 4 < 8', { x: 1280, y: 420, size: 48, color: 'danger' }).show(
+      s.said('three plus four is less than eight'),
     );
   },
 
-  // Scene 5: The perpendicular from a point
+  // Scene 5: Two sides and the angle between
   (s) => {
-    title(s, 'The perpendicular from a point');
-    const P = [900, 300];
-    const A = [900 - Math.sqrt(380 * 380 - 260 * 260), 560];
-    const B = [900 + Math.sqrt(380 * 380 - 260 * 260), 560];
-    const Q = meet(A, 330, B, 330).sort((p, q) => q[1] - p[1])[0];
-    s.line(540, 560, 1380, 560, { width: 4 }).show(0, 0.3);
-    s.dot(P[0], P[1]).show(0);
-    label(s, 'P', 948, 290).show(0);
-    const twice = s.said('draw an arc that cuts the line twice');
-    arcAt(s, P, 380, A, 0.18).draw(twice, 0.4);
-    arcAt(s, P, 380, B, 0.18).draw(twice + 0.5, 0.4);
-    const ab = s.said('at A and B');
-    s.dot(A[0], A[1], { color: 'skyDeep' }).pop(ab);
-    s.dot(B[0], B[1], { color: 'skyDeep' }).pop(ab + 0.3);
-    label(s, 'A', 580, 610).show(ab);
-    label(s, 'B', 1220, 610).show(ab + 0.3);
-    note(s, 'PA = PB', 330).show(ab + 0.6);
-    const below = s.said('below the line');
-    arcAt(s, A, 330, Q, 0.3).draw(below - 0.6, 0.5);
-    arcAt(s, B, 330, Q, 0.3).draw(below, 0.5);
-    const cross = s.said('They cross at Q');
-    s.dot(Q[0], Q[1], { color: 'skyDeep' }).pop(cross + 0.4);
-    label(s, 'Q', 968, 745).show(cross + 0.4);
-    s.line(900, 250, 900, 800, { color: 'brassDeep', width: 4 }).draw(s.said('Join P to Q'), 0.8);
-    const foot = s.said('It meets the line at F');
-    s.dot(900, 560, { color: 'skyDeep' }).pop(foot + 0.6);
-    label(s, 'F', 856, 606).show(foot + 0.6);
-    square(s, [900, 560], [1, 0], [0, -1]).draw(s.said('at a right angle', 2), 0.3);
-    const shortest = s.said('is the shortest distance');
-    note(s, 'PF\\ \\text{is shortest}', 450).show(shortest);
-    s.line(900, 300, 1100, 560, { color: 'danger', width: 3, dash: '12 10' }).draw(
-      shortest + 0.8,
-      0.6,
-    );
+    title(s, 'Side, angle, side');
+    const A = [640, 760];
+    const B = [A[0] + 7 * CM, 760];
+    const C = at(A, 5 * CM, 50);
+    const ang = s.said('fifty degrees at A');
+    seg(s, A, at(A, 8 * CM, 0)).draw(ang, 0.5);
+    seg(s, A, at(A, 7 * CM, 50)).draw(ang, 0.5);
+    angleArc(s, A, 60, 0, 50).draw(ang + 0.5, 0.3);
+    s.text('50°', { x: A[0] + 100, y: A[1] - 36, size: 30, color: 'brassDeep' }).show(ang + 0.5);
+    label(s, 'A', [A[0] - 36, A[1] + 20]).show(ang);
+    const b = s.said('seven centimetres');
+    s.dot(B[0], B[1], { color: 'skyDeep', r: 8 }).show(b);
+    label(s, 'B', [B[0], B[1] + 44]).show(b);
+    s.text('7 cm', { x: A[0] + 3.5 * CM, y: 800, size: 30 }).show(b);
+    const c = s.said('five centimetres along the other arm');
+    s.dot(C[0], C[1], { color: 'skyDeep', r: 8 }).show(c);
+    label(s, 'C', [C[0] - 36, C[1] - 20]).show(c);
+    s.text('5 cm', { x: (A[0] + C[0]) / 2 - 50, y: (A[1] + C[1]) / 2, size: 30 }).show(c);
+    seg(s, B, C, { color: 'brassDeep' }).draw(s.said('Join B to C'), 0.5);
+    s.text('The angle must be between the two sides', {
+      x: 1300,
+      y: 420,
+      size: 34,
+      color: 'skyDeep',
+    }).show(s.said('the angle must be between'));
   },
 
-  // Scene 6: The perpendicular at a point
+  // Scene 6: Two angles and the side between
   (s) => {
-    title(s, 'The perpendicular at a point');
-    const P = [900, 700];
-    const A = [680, 700];
-    const B = [1120, 700];
-    const Q = meet(A, 380, B, 380).sort((p, q) => p[1] - q[1])[0];
-    s.line(540, 700, 1380, 700, { width: 4 }).show(0, 0.3);
-    s.dot(P[0], P[1]).show(0);
-    label(s, 'P', 860, 750).show(0);
-    const sides = s.said('draw arcs on both sides');
-    s.path(arcD(P, 220, Math.PI - 0.22, Math.PI + 0.22), { color: 'skyDeep', width: 4 }).draw(
-      sides,
-      0.4,
+    title(s, 'Angle, side, angle');
+    const P = [560, 760];
+    const Q = [P[0] + 9 * CM, 760];
+    // R is where the ray from P at 40 degrees meets the ray from Q at 115 degrees.
+    const tP =
+      (Q[0] - P[0]) /
+      (Math.cos(rad(40)) - Math.cos(rad(115)) * (Math.sin(rad(40)) / Math.sin(rad(115))));
+    const R = at(P, tP, 40);
+    const side = s.said('nine centimetres');
+    seg(s, P, Q).draw(side, 0.5);
+    s.text('9 cm', { x: (P[0] + Q[0]) / 2, y: 805, size: 30 }).show(side);
+    label(s, 'P', [P[0] - 36, P[1] + 20]).show(side);
+    label(s, 'Q', [Q[0] + 36, Q[1] + 20]).show(side);
+    const a = s.said('forty degrees');
+    seg(s, P, at(P, tP + 60, 40)).draw(a, 0.5);
+    angleArc(s, P, 70, 0, 40).draw(a + 0.5, 0.3);
+    s.text('40°', { x: P[0] + 110, y: P[1] - 30, size: 30, color: 'brassDeep' }).show(a + 0.5);
+    const b = s.said('sixty-five degrees');
+    seg(s, Q, at(Q, Math.hypot(R[0] - Q[0], R[1] - Q[1]) + 60, 115)).draw(b, 0.5);
+    angleArc(s, Q, 60, 115, 180).draw(b + 0.5, 0.3);
+    s.text('65°', { x: Q[0] - 92, y: Q[1] - 50, size: 30, color: 'brassDeep' }).show(b + 0.5);
+    const r = s.said('Where the two arms cross');
+    s.dot(R[0], R[1], { color: 'skyDeep', r: 9 }).show(r);
+    label(s, 'R', [R[0] + 55, R[1] + 25]).show(r);
+    s.text('75°', { x: R[0], y: R[1] + 70, size: 30, color: 'brassDeep' }).show(
+      s.said('the third angle is seventy-five degrees'),
     );
-    s.path(arcD(P, 220, -0.22, 0.22), { color: 'skyDeep', width: 4 }).draw(sides + 0.5, 0.4);
-    const ab = s.said('at A and B');
-    s.dot(A[0], A[1], { color: 'skyDeep' }).pop(ab);
-    s.dot(B[0], B[1], { color: 'skyDeep' }).pop(ab + 0.3);
-    label(s, 'A', 636, 750).show(ab);
-    label(s, 'B', 1164, 750).show(ab + 0.3);
-    const equal = s.said('Now P A equals P B');
-    tick(s, 790, 700).show(equal);
-    tick(s, 1010, 700).show(equal);
-    note(s, 'PA = PB', 330).show(equal);
-    const above = s.said('above the line');
-    arcAt(s, A, 380, Q, 0.28).draw(above - 0.6, 0.5);
-    arcAt(s, B, 380, Q, 0.28).draw(above, 0.5);
-    const cross = s.said('They cross at Q');
-    s.dot(Q[0], Q[1], { color: 'skyDeep' }).pop(cross + 0.4);
-    label(s, 'Q', 990, 395).show(cross + 0.4);
-    s.line(900, 330, 900, 760, { color: 'brassDeep', width: 4 }).draw(s.said('Join P to Q'), 0.8);
-    const perp = s.said('It is perpendicular to the line');
-    square(s, [900, 700], [1, 0], [0, -1]).draw(perp + 0.4, 0.3);
-    note(s, '\\text{angle at } P = 90^\\circ', 450).show(perp + 0.4);
+    s.text('Leave your construction lines', { x: 1340, y: 420, size: 34, color: 'skyDeep' }).show(
+      s.said('leave your construction lines'),
+    );
   },
 
   // Scene 7: Why they work
   (s) => {
     title(s, 'Why they work');
-    const R = [
-      [700, 260],
-      [860, 520],
-      [700, 780],
-      [540, 520],
+    const A = [520, 520];
+    const B = [860, 520];
+    const [P, Q] = meet(A, 230, B, 230);
+    const marks = [];
+    const rh = s.group();
+    [
+      [A, P],
+      [P, B],
+      [B, Q],
+      [Q, A],
+    ].forEach(([p, q]) => seg(s, p, q, { parent: rh, width: 3 }));
+    seg(s, A, B, { parent: rh, color: 'muted', width: 2 });
+    seg(s, P, Q, { parent: rh, color: 'brassDeep', width: 3 });
+    label(s, 'A', [A[0] - 34, A[1]], { parent: rh });
+    label(s, 'B', [B[0] + 34, B[1]], { parent: rh });
+    label(s, 'P', [P[0], P[1] - 40], { parent: rh });
+    label(s, 'Q', [Q[0], Q[1] + 44], { parent: rh });
+    rh.show(0);
+    const eq = s.said('the four sides of A P B Q are equal');
+    [
+      [A, P],
+      [P, B],
+      [B, Q],
+      [Q, A],
+    ].forEach(([p, q]) => marks.push(ticks(s, p, q, 1).show(eq)));
+    marks.push(
+      s
+        .text('rhombus', { x: 690, y: 815, size: 34, color: 'skyDeep' })
+        .show(s.said('It is a rhombus')),
+    );
+    marks.push(square(s, [690, 520], [1, 0], [0, -1]).draw(s.said('at right angles'), 0.3));
+    const O = [1060, 620];
+    const X = at(O, 260, 35);
+    const Y = at(O, 260, -35);
+    const [C] = meet(X, 200, Y, 200).sort((a, b) => b[0] - a[0]);
+    const kite = s.group();
+    [
+      [O, X],
+      [X, C],
+      [C, Y],
+      [Y, O],
+    ].forEach(([p, q]) => seg(s, p, q, { parent: kite, width: 3 }));
+    label(s, 'O', [O[0] - 36, O[1]], { parent: kite });
+    label(s, 'X', [X[0], X[1] - 40], { parent: kite });
+    label(s, 'Y', [Y[0], Y[1] + 44], { parent: kite });
+    label(s, 'C', [C[0] + 36, C[1]], { parent: kite });
+    kite.show(s.said('For the angle bisector'));
+    marks.push(ticks(s, O, X, 1).show(s.said('O X equals O Y')));
+    marks.push(ticks(s, O, Y, 1).show(s.said('O X equals O Y')));
+    marks.push(ticks(s, X, C, 2).show(s.said('X C equals Y C')));
+    marks.push(ticks(s, Y, C, 2).show(s.said('X C equals Y C')));
+    marks.push(
+      s
+        .text('kite', { x: 1480, y: 500, size: 34, color: 'skyDeep' })
+        .show(s.said('That shape is a kite')),
+    );
+    marks.push(
+      seg(s, O, C, { color: 'brassDeep', width: 3 }).draw(s.said('line of symmetry'), 0.5),
+    );
+    const gone = s.said('Here is a surprise') - 0.3;
+    [rh, kite, ...marks].forEach((g) => g.hide(gone, 0.3));
+    const tri = [
+      [700, 760],
+      [1220, 760],
+      [880, 380],
     ];
-    const K = [
-      [1200, 260],
-      [1340, 400],
-      [1200, 780],
-      [1060, 400],
+    const tr = s.group();
+    tri.forEach((p, i) => seg(s, p, tri[(i + 1) % 3], { parent: tr, width: 3 }));
+    tr.show(s.said('Here is a surprise'));
+    // Circumcentre: the point the same distance from all three corners.
+    const [a, b, c] = tri;
+    const d = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1]));
+    const sq = (p) => p[0] * p[0] + p[1] * p[1];
+    const U = [
+      (sq(a) * (b[1] - c[1]) + sq(b) * (c[1] - a[1]) + sq(c) * (a[1] - b[1])) / d,
+      (sq(a) * (c[0] - b[0]) + sq(b) * (a[0] - c[0]) + sq(c) * (b[0] - a[0])) / d,
     ];
-    const poly = (ps) => `M ${ps.map((p) => p.join(' ')).join(' L ')} Z`;
-    s.text('Equal arcs give equal sides', { x: 960, y: 180, size: 40, color: 'skyDeep' }).show(
-      s.said('Equal arcs give equal sides'),
-    );
-    const four = s.said('all four sides are one compass width');
-    s.path(poly(R), { color: 'ink', width: 4, fill: 'tile' }).draw(four, 1);
-    const mids = (ps) =>
-      ps.map((p, i) => [(p[0] + ps[(i + 1) % 4][0]) / 2, (p[1] + ps[(i + 1) % 4][1]) / 2]);
-    mids(R).forEach(([x, y]) => s.dot(x, y, { r: 7, color: 'brassDeep' }).pop(four + 1));
-    s.text('rhombus', { x: 700, y: 840, size: 40 }).show(s.said('So the shape is a rhombus'));
-    const diag = s.said('The diagonals of a rhombus');
-    s.line(700, 260, 700, 780, { color: 'brassDeep', width: 3 }).draw(diag, 0.6);
-    s.line(540, 520, 860, 520, { color: 'brassDeep', width: 3 }).draw(diag + 0.6, 0.6);
-    square(s, [700, 520], [1, 0], [0, -1], 24).draw(s.said('at right angles.'), 0.3);
-    const pairs = s.said('two equal pairs');
-    s.path(poly(K), { color: 'ink', width: 4, fill: 'tile' }).draw(pairs, 1);
-    mids(K).forEach(([x, y], i) =>
-      s.dot(x, y, { r: 7, color: i === 0 || i === 3 ? 'brassDeep' : 'skyDeep' }).pop(pairs + 1),
-    );
-    s.text('kite', { x: 1200, y: 840, size: 40 }).show(s.said('So the shape is a kite'));
-    const sym = s.said('symmetrical about one diagonal');
-    s.line(1200, 260, 1200, 780, { color: 'brassDeep', width: 3 }).draw(sym, 0.6);
-    const half = s.said('cuts the angle at the top in half');
-    s.path(arcD([1200, 260], 60, Math.PI / 4, Math.PI / 2), { color: 'brassDeep', width: 3 }).draw(
-      half,
-      0.4,
-    );
-    s.path(arcD([1200, 260], 76, Math.PI / 2, (3 * Math.PI) / 4), {
-      color: 'brassDeep',
-      width: 3,
-    }).draw(half + 0.4, 0.4);
-    s.line(1060, 400, 1340, 400, { color: 'brassDeep', width: 3 }).draw(
-      s.said('makes a kite too'),
-      0.6,
-    );
+    const meetAt = s.said('The three bisectors meet at one point');
+    tri.forEach((p, i) => {
+      const q = tri[(i + 1) % 3];
+      const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+      const len = Math.hypot(U[0] - m[0], U[1] - m[1]);
+      const u = [(U[0] - m[0]) / len, (U[1] - m[1]) / len];
+      seg(s, [m[0] - u[0] * 40, m[1] - u[1] * 40], [U[0] + u[0] * 40, U[1] + u[1] * 40], {
+        color: 'brassDeep',
+        width: 3,
+      }).draw(meetAt + i * 0.3, 0.5);
+    });
+    s.dot(U[0], U[1], { color: 'skyDeep', r: 10 }).show(meetAt + 1);
+    s.text('one point!', { x: 1400, y: 470, size: 36, color: 'skyDeep' }).show(meetAt + 1);
   },
 
-  // Scene 8: Mistakes and summary
+  // Scene 8: Recap and your turn
   (s) => {
-    title(s, 'Watch out');
+    title(s, 'Recap');
+    const list = s.group();
     const rows = [
-      ['Compasses too narrow: width more than half', 'compasses that are too narrow'],
-      ['Same width for the two matching arcs', 'changing the width'],
-      ['Construct, do not measure; leave the arcs', 'measuring instead of constructing'],
+      ['Keep the compass width the same', 'never change the width'],
+      ['Bisect a line or an angle with equal arcs', 'Bisect a line or an angle'],
+      ['Triangles: SSS, SAS or ASA', 'Build triangles from'],
     ];
     rows.forEach(([t, words], i) => {
-      const at = s.said(words);
-      s.text(String(i + 1), {
-        x: 600,
-        y: 260 + i * 110,
-        size: 48,
-        font: 'jost',
-        color: 'brassDeep',
-      }).show(at);
-      s.text(t, { x: 650, y: 260 + i * 110, size: 38, anchor: 'left' }).show(at);
+      const y = 260 + i * 110;
+      const w = s.said(words);
+      s.text(t, { parent: list, x: 560, y, anchor: 'left', size: 42 }).show(w);
+      s.line(560, y + 46, 1360, y + 46, {
+        parent: list,
+        color: 'line',
+        width: 2,
+        layer: 'under',
+      }).draw(w, 0.5);
     });
-    const box = s.text('Equal arcs give equal lengths', {
+    const turn = s.said('Your turn');
+    list.hide(turn - 0.3, 0.4);
+    const card = s.group();
+    s.box({
+      parent: card,
       x: 960,
-      y: 680,
-      size: 48,
-      font: 'jost',
+      y: 340,
+      w: 1080,
+      h: 190,
+      radius: 20,
+      color: 'brass',
+      stroke: 3,
+      fill: 'surface',
     });
-    box.show(s.said('Equal arcs give equal lengths'));
-    s.boxAround(box, { color: 'line', pad: 24, radius: 20 }).show(
-      s.said('Equal arcs give equal lengths'),
+    s.text('Your turn: a triangle with sides 5 cm, 6 cm, 12 cm?', {
+      parent: card,
+      x: 960,
+      y: 340,
+      font: 'jost',
+      size: 44,
+    });
+    card.show(turn, 0.3);
+    s.compassArc(960, 215, 26, s.said('Pause the video'), 0.6);
+    const sum = s
+      .math('5 + 6 = 11 < 12', { x: 960, y: 520, size: 56, color: 'danger' })
+      .show(s.said('Five plus six is eleven'));
+    const no = s
+      .text('No triangle', { x: 960, y: 600, size: 40, color: 'danger' })
+      .show(s.said('which is less than twelve'));
+    const spot = s.said('And the meeting spot?');
+    [card, sum, no].forEach((g) => g.hide(spot - 0.3, 0.3));
+    const A = [700, 700];
+    const B = [1220, 700];
+    const pg = s.group();
+    seg(s, A, B, { parent: pg, color: 'muted', width: 3 });
+    seg(s, [960, 300], [960, 860], { parent: pg, color: 'brassDeep' });
+    [A, B].forEach((p) =>
+      s.box({ parent: pg, x: p[0], y: p[1], w: 70, h: 60, radius: 8, stroke: 3, fill: 'surface' }),
     );
-    s.text('Rhombuses and kites do the rest', { x: 960, y: 780, size: 38, color: 'muted' }).show(
-      s.said('rhombuses and kites do the rest'),
+    pg.show(spot, 0.3);
+    const every = s.said('Every point on the perpendicular bisector');
+    [360, 480, 800].forEach((y, i) => {
+      seg(s, [960, y], [A[0] + 35, A[1]], { color: 'skyDeep', width: 2 }).draw(
+        every + i * 0.3,
+        0.4,
+      );
+      seg(s, [960, y], [B[0] - 35, B[1]], { color: 'skyDeep', width: 2 }).draw(
+        every + i * 0.3,
+        0.4,
+      );
+    });
+    s.text('Malak was right', { x: 1400, y: 560, font: 'jost', size: 44, color: 'success' }).show(
+      s.said('Malak was right'),
     );
-    s.compassArc(960, 900, 50, s.said('build each one yourself'), 0.8);
   },
 ]);
