@@ -1,4 +1,4 @@
--- W140 (docs/adr/0083): payments, stage 1 of 2 in this item: the tables. Nothing here is read by
+-- W140 (docs/adr/0085): payments, stage 1 of 2 in this item: the tables. Nothing here is read by
 -- an app yet and nothing is switched on; app_settings.free_period stays the master switch.
 --
 -- 1. plans: a Pro level (1 to 3), a provider and a store product id; six inactive Pro plans.
@@ -76,7 +76,7 @@ alter table public.subscriptions
   add column last_event_at timestamptz;
 create unique index subscriptions_provider_ref_key on public.subscriptions (provider, provider_ref)
   where provider_ref is not null;
--- One live Pro per family across both routes; a second one is stored as 'duplicate' (adr 0083).
+-- One live Pro per family across both routes; a second one is stored as 'duplicate' (adr 0085).
 create unique index subscriptions_one_live_per_family on public.subscriptions (parent_id)
   where status in ('active', 'in_grace', 'billing_retry');
 create index subscriptions_pending_plan_idx on public.subscriptions (pending_plan_id);
@@ -96,7 +96,7 @@ create table public.family_billing (
   updated_at timestamptz not null default now()
 );
 comment on table public.family_billing is
-  'Free weeks a family has used (at most 3 for life); deleting a kid does not give one back (adr 0083).';
+  'Free weeks a family has used (at most 3 for life); deleting a kid does not give one back (adr 0085).';
 create trigger family_billing_updated_at before update on public.family_billing
   for each row execute function public.set_updated_at();
 alter table public.family_billing enable row level security;

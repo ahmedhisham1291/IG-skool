@@ -1,4 +1,4 @@
--- W140 (adr 0083): payment tables, their RLS, and the access rules behind free_period.
+-- W140 (adr 0085): payment tables, their RLS, and the access rules behind free_period.
 -- With free_period true every answer of can_access_lesson() and can_access_section() equals the
 -- rule before W140 (copied below as tests.before_w140_*), for every role, entitlement or not.
 begin;

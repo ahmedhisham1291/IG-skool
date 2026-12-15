@@ -1,4 +1,4 @@
-# 0083 Payments: one family subscription in three levels, a server free week, one entitlement table
+# 0085 Payments: one family subscription in three levels, a server free week, one entitlement table
 
 - Status: accepted (built in stages; nothing changes for users until app_settings.free_period is turned off)
 - Date: 2026-12-15

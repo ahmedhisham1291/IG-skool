@@ -1,4 +1,4 @@
--- W140 (docs/adr/0083): payments, the access rules. app_settings.free_period stays the master
+-- W140 (docs/adr/0085): payments, the access rules. app_settings.free_period stays the master
 -- switch: while it is true, content_open_for() is true for everyone and can_access_lesson() and
 -- can_access_section() answer exactly as before. With it false:
 --   a kid sees content while an entitlement is current (free week, Pro level, staff grant);
@@ -55,7 +55,7 @@ begin
 end;
 $$;
 comment on function public.content_open_for(uuid) is
-  'The payment part of lesson and unit access (adr 0083): true for everyone while free_period is true.';
+  'The payment part of lesson and unit access (adr 0085): true for everyone while free_period is true.';
 revoke all on function public.content_open_for(uuid) from public, anon, authenticated;
 grant execute on function public.content_open_for(uuid) to service_role;
 
@@ -164,6 +164,6 @@ begin
 end;
 $$;
 comment on function public.recompute_family_access(uuid) is
-  'Rebuilds a family''s pro entitlements from its subscription and its kids in creation order (adr 0083). Service role only.';
+  'Rebuilds a family''s pro entitlements from its subscription and its kids in creation order (adr 0085). Service role only.';
 revoke all on function public.recompute_family_access(uuid) from public, anon, authenticated;
 grant execute on function public.recompute_family_access(uuid) to service_role;

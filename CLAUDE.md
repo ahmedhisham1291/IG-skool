@@ -72,7 +72,7 @@ The aim: a feature can be added, changed or removed without touching the others,
 - Attempts, answers, grades, completion and notifications are written only by Edge Functions with the service role.
 - Video plays online only through `playback-token`, which checks `can_access_lesson()` and returns a Mux token valid for 2 hours. No DRM at launch. No downloads and no offline cache of videos or questions.
 - The phone app blocks screenshots and screen recording on every screen, shows the kid's username floating over the video, and allows one signed-in device per kid.
-- `can_access_lesson()` returns true while `app_settings.free_period` is true. Payments (docs/adr/0083) are built in stages behind it: with it false, `content_open_for()` opens content to a kid with a current entitlement, a parent with at least one such kid, and teachers. Nothing is switched off until the owner decides.
+- `can_access_lesson()` returns true while `app_settings.free_period` is true. Payments (docs/adr/0085) are built in stages behind it: with it false, `content_open_for()` opens content to a kid with a current entitlement, a parent with at least one such kid, and teachers. Nothing is switched off until the owner decides.
 - Account deletion works inside the app: a parent can delete the family, with all kids and their data.
 - The names Cambridge and IGCSE and the syllabus codes never appear in anything a user or a store sees: app texts, store listing and review notes, legal pages, consent, emails and notifications, demo content and screenshots. Describe the app in neutral words ("Maths for Year 7 to Year 12") and never claim it is official or approved. "IG" is allowed ("IG Skool", "IG schools"; the owner approved the name). `tooling/brand-guard/check.mjs` checks this in CI (`pnpm lint`).
 - All user-facing text lives in one `strings.ts` per app. Times are stored in UTC and shown in the device time zone.
@@ -152,7 +152,7 @@ Row-level security is on for every table and denies by default. A kid reads thei
 ## Edge Functions
 
 `create-kid`, `update-kid`, `delete-kid`, `delete-family`, `invite-teacher`, `set-role`, `kid-sign-in`, `kid-sign-out`, `device-code`, `two-step-state`, `two-step-whatsapp`, `two-step-app`, `two-step-verify`, `reset-two-step`, `playback-token`, `mux-upload-url`, `mux-webhook`, `start-attempt`, `answer-question`, `submit-attempt`, `get-attempt-review`, `save-progress`, `attachment-url`, `image-url`, `send-notification`, `weekly-report`, `storage-cleanup`, `health`, `content-publish` (the publishing workflow only, docs/CONTENT_PIPELINE.md).
-Payments (docs/adr/0083), added by their work items: `billing-state`, `billing-intent`, `apple-transaction`, `apple-notifications`, `web-checkout`, `web-change-plan`, `web-cancel`, `web-billing-webhook`, `billing-jobs`, `billing-grant`.
+Payments (docs/adr/0085), added by their work items: `billing-state`, `billing-intent`, `apple-transaction`, `apple-notifications`, `web-checkout`, `web-change-plan`, `web-cancel`, `web-billing-webhook`, `billing-jobs`, `billing-grant`.
 
 Every function checks the caller's role, validates input with zod, returns JSON `{ data }` or `{ error: { code, message } }`, and has Deno tests for the happy path, bad input and the wrong role.
 
