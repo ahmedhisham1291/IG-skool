@@ -3,12 +3,14 @@
 // Before a sign-out the queue gets one last try; what was not delivered stays in the keychain
 // and is sent at the next kid sign-in on this phone. Another kid's session is refused that
 // attempt (`not_found`), which drops it as final, so it never shows to them (docs/adr/0054).
+// Answers saved for resuming and older than any open attempt are pruned at the same moments.
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { onBeforeSignOut } from '@/lib/signOutTasks';
 import { deliverQueued } from '../api/deliverSubmit';
+import { pruneSavedExams } from '../api/savedExam';
 import { assessmentRoutes } from '../model/routes';
 import { RESEND_RETRY } from '../model/submit';
 import { refreshAfterSubmit } from './useAttempts';
@@ -26,6 +28,7 @@ export function useSubmitOutbox() {
       if (running) return;
       running = true;
       try {
+        await pruneSavedExams().catch(() => undefined);
         const done = await deliverQueued(RESEND_RETRY);
         const last = done[done.length - 1];
         if (last) {

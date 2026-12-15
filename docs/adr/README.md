@@ -54,6 +54,7 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0052](0052-publishing-lessons-from-the-repository.md) | Lessons are published from the repository by a workflow through one function, `content-publish`, with a key made for each run |
 | [0053](0053-lesson-hub-by-composition.md) | The lesson page is a hub of sections, composed by its routes from each feature's lesson-scoped panel |
 | [0054](0054-exams-never-lost-on-the-phone.md) | Exams are never lost on the phone: resume only, a delivery budget, a queue that outlives sign-out |
+| [0095](0095-a-new-iphone-install-starts-signed-out.md) | A new install on an iPhone starts signed out: a marker file in the app's documents, positively absent, removes the session and what the app keeps about a person from the keychain first; saved exam answers have an index, leave with their submission and are pruned after a week |
 | [0055](0055-phone-video-focus-and-request-limits.md) | Phone video on focus, data refresh that never replaces data on screen, user-owned memory, request time limits |
 | [0056](0056-panel-lists-read-whole.md) | The panel reads its lists whole: paging with an exact count, a short read is an error |
 | [0057](0057-publishing-keeps-hidden-lessons-hidden.md) | Publishing keeps a lesson staff hid hidden until its content changes; a publish is one transaction |

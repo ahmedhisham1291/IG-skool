@@ -1,11 +1,12 @@
 // Exam submissions queued on the phone (keychain and keystore) until the server confirms them,
 // so a submission survives a lost connection and the app being closed (docs/adr/0031). The
 // store cannot list its keys, so an index entry holds the queued attempt ids.
+import { keptKeys } from '@/lib/keptKeys';
 import { secureStorage } from '@/lib/secureStorage';
 import { readIndex, readQueued, type QueuedSubmit } from '../model/submit';
 
-const INDEX_KEY = 'exam-submit.index';
-const keyFor = (attemptId: string) => `exam-submit.${attemptId}`;
+const INDEX_KEY = keptKeys.examSubmitIndex;
+const keyFor = keptKeys.examSubmit;
 
 // Index updates run one after another, so two at once never lose an id.
 let chain: Promise<unknown> = Promise.resolve();
