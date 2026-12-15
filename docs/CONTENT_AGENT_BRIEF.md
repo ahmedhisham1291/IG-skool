@@ -161,7 +161,7 @@ A question:
 | `ref` | text | 1 to 40: lower-case letters, digits, `-`, `_`, starting with a letter or digit; unique in the file |
 | `type` | `mcq`, `numeric`, `exact` | |
 | `stem_md` | Markdown with LaTeX | 1 to 10 000 |
-| `options` | `[{ id, text_md }]` | `mcq` only: 2 to 8, ids 1 to 20 characters and unique, text 1 to 2 000. Leave out for other types |
+| `options` | `[{ id, text_md }]` | `mcq` only: 2 to 8, ids 1 to 20 characters and unique, text 1 to 2 000. Leave out for other types. The text is the choice itself: an empty text, a text equal to its id or a bare letter (`a`, `(b)`) fails the content check (W121); a point label is `$A$` |
 | `answer_key` | object | by type, below |
 | `solution_md` | Markdown with LaTeX | up to 10 000. Optional in the schema; required by this brief |
 | `marks` | whole number | 1 to 100, default 1 |
@@ -257,6 +257,8 @@ Key rules:
   or exam has fewer than 10 questions or whose exam does not total 30 marks
   (`LESSON_ASSESSMENT_MIN_QUESTIONS` and `LESSON_EXAM_MARKS` in
   `packages/shared/src/lesson-pack/course-rules.ts`). The level mix is by eye.
+- A single-choice question is worth 1 mark. The content check warns (does not fail) on one worth
+  more, in the question or in its quiz or exam item.
 - The four lessons have 32 to 37 questions in their packs.
 
 ### Tags
@@ -266,6 +268,7 @@ Key rules:
 - Then topic and skill tags: `fluency`, `reasoning`, `problem solving`, `multi-step`,
   `find the mistake`, `explain`, `context`, plus the topic (`indices`, `hcf`, `prime
   factorisation`). Never a syllabus code: `8ni-03` fails the brand guard.
+- Never a school year (`year 9`, `y9`, `grade 9`): kids see tags; the content check fails it (W121).
 
 ## 4. Writing questions
 

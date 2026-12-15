@@ -8,6 +8,8 @@ import {
   mathStyle,
   packTexts,
   plainProblems,
+  questionProblems,
+  questionWarnings,
   textStyle,
   unitTestTexts,
 } from './check.mjs';
@@ -116,4 +118,77 @@ test('a unit test gives its title and its own questions to the check (W66c)', ()
     ['own1.stem_md', 'Work out $2 + 2$.'],
     ['own1.solution_md', '$4$'],
   ]);
+});
+
+const mcq = (options, extra = {}) => ({ ref: 'q1', type: 'mcq', options, ...extra });
+
+test('placeholder options are problems (W121, lesson 14.9)', () => {
+  const ids = ['a', 'b', 'c', 'd'];
+  assert.equal(questionProblems([mcq(ids.map((id) => ({ id, text_md: id })))]).length, 4);
+  assert.equal(questionProblems([mcq([{ id: 'a', text_md: ' A ' }])]).length, 1);
+  assert.equal(questionProblems([mcq([{ id: 'a', text_md: '' }])]).length, 1);
+  assert.equal(questionProblems([mcq([{ id: 'a', text_md: '   ' }])]).length, 1);
+  for (const text of ['b', '(c)', 'D.', 'x'])
+    assert.equal(questionProblems([mcq([{ id: 'a', text_md: text }])]).length, 1, text);
+});
+
+test('real options pass, a point label in maths too', () => {
+  const options = ['$A$', 'point $B$', 'An enlargement', '$x = 3$', 'Yes', '$2$', '12'].map(
+    (text_md, i) => ({ id: String.fromCharCode(97 + i), text_md }),
+  );
+  assert.deepEqual(questionProblems([mcq(options)]), []);
+});
+
+test('a school-year tag is a problem, other tags are not', () => {
+  for (const tag of [
+    'year 9',
+    'Year 9',
+    'year-9',
+    'year9',
+    'Y9',
+    'yr 9',
+    'grade 9',
+    'year nine',
+    ' year 9 ',
+  ])
+    assert.equal(questionProblems([{ ref: 'q1', type: 'numeric', tags: [tag] }]).length, 1, tag);
+  for (const tag of ['level 2', 'exam', 'years and months', 'yearly', 'y-intercept', 'stretch'])
+    assert.deepEqual(questionProblems([{ ref: 'q1', type: 'numeric', tags: [tag] }]), [], tag);
+});
+
+test('a single-choice question worth more than 1 mark is a warning only', () => {
+  const pack = {
+    questions: [
+      mcq([], { ref: 'm2', marks: 2 }),
+      mcq([], { ref: 'm1', marks: 1 }),
+      { ref: 'n3', type: 'numeric', marks: 3 },
+    ],
+    exam: { questions: [{ ref: 'm1', marks: 2 }, { ref: 'n3' }] },
+  };
+  const warnings = questionWarnings(pack);
+  assert.equal(warnings.length, 2);
+  assert.ok(warnings[0].startsWith('m2:'));
+  assert.ok(warnings[1].startsWith('m1:'));
+  assert.deepEqual(questionProblems(pack.questions), []);
+});
+
+test('the phone unescapes the same backslash escapes as the web (W121)', async () => {
+  const { parseInline, ESCAPABLE } = await import('../../apps/mobile/src/ui/math/markdown.ts');
+  const { renderMathMarkdown } = await import('../../apps/web/src/ui/math-markdown-render.ts');
+  const entities = { '&quot;': '"', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&#39;': "'" };
+  const webText = (md) =>
+    renderMathMarkdown(md, true)
+      .replace(/<[^>]*>/g, '')
+      .replace(/&(?:quot|amp|lt|gt|#39);/g, (e) => entities[e]);
+  const phoneText = (md) =>
+    parseInline(md)
+      .map((n) => n.v ?? '')
+      .join('');
+  for (let code = 33; code < 127; code++) {
+    const c = String.fromCharCode(code);
+    const md = `a \\${c} b`;
+    assert.equal(phoneText(md), webText(md), md);
+    assert.equal(ESCAPABLE.includes(c), !/[A-Za-z0-9]/.test(c), c);
+  }
+  assert.equal(phoneText('He said \\"no\\".'), 'He said "no".');
 });

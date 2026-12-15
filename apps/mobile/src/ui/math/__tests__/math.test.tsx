@@ -10,7 +10,7 @@ import {
 import { blocksToHtml, escapeHtml } from '../html';
 import { INTER_FAMILY } from '../interCss.generated';
 import { KATEX_VERSION } from '../katexCss.generated';
-import { hasMath, parseInline, parseMarkdown } from '../markdown';
+import { ESCAPABLE, hasMath, parseInline, parseMarkdown } from '../markdown';
 
 const style = { fontSize: 17, lineHeight: 26, color: '#0F2542', fontFamily: 'Inter' };
 
@@ -44,6 +44,31 @@ describe('parseMarkdown', () => {
     expect(hasMath(parseMarkdown('It costs $5 and $6 today.'))).toBe(false);
     expect(hasMath(parseMarkdown('Pay \\$3 now'))).toBe(false);
     expect(parseInline('Pay \\$3 now')).toEqual([{ t: 'text', v: 'Pay $3 now' }]);
+  });
+
+  it('unescapes every ASCII punctuation mark, as the web does (W121)', () => {
+    expect(parseInline('He said \\"no\\".')).toEqual([{ t: 'text', v: 'He said "no".' }]);
+    for (const c of ESCAPABLE)
+      expect(parseInline(`a\\${c}b`)).toEqual([{ t: 'text', v: `a${c}b` }]);
+  });
+
+  it('keeps a backslash before anything else, and inside maths and code', () => {
+    expect(parseInline('a\\b \\1')).toEqual([{ t: 'text', v: 'a\\b \\1' }]);
+    expect(parseInline('$\\{x\\}$')).toEqual([{ t: 'math', v: '\\{x\\}', display: false }]);
+    expect(parseInline('`\\"`')).toEqual([{ t: 'code', v: '\\"' }]);
+    expect(parseInline('\\*not bold\\*')).toEqual([{ t: 'text', v: '*not bold*' }]);
+  });
+
+  it('an escaped mark at the start of a line is text, not a heading or a list', () => {
+    expect(parseMarkdown('\\# one\n\n\\- two\n\n1\\. three')).toEqual([
+      { t: 'p', c: [{ t: 'text', v: '# one' }] },
+      { t: 'p', c: [{ t: 'text', v: '- two' }] },
+      { t: 'p', c: [{ t: 'text', v: '1. three' }] },
+    ]);
+  });
+
+  it('an escaped angle bracket stays text, never markup', () => {
+    expect(blocksToHtml(parseMarkdown('\\<b\\>x'))).not.toContain('<b>');
   });
 });
 
