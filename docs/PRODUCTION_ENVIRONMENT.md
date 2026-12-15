@@ -283,7 +283,7 @@ hand: run it after new work lands on `main`, and the panel goes first by itself 
 When server code changed, the server goes first, then the app: a production "App update" or
 "App build" refuses while the production server is behind (docs/APP_UPDATES.md, "Release order").
 It keeps the generated secrets, the admin and every setting an admin changed in the panel
-(`free_period`) or in the SQL Editor (feature switches, docs/OPERATIONS.md "Turn a feature off").
+(`free_period` and the feature switches, docs/OPERATIONS.md "Turn a feature off").
 Run "Publish lessons to production" when lessons changed; it waits while a production deploy is
 running, and refuses while the production server is behind the lessons' commit and says to run
 "Production environment" first.
