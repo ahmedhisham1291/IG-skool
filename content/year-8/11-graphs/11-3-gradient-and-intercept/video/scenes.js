@@ -125,11 +125,16 @@ lessonVideo([
     const t = triangle(s, g, [1, 2], [5, 8]);
     t.run.draw(s.said('go across'), 1);
     s.text('run 4', { x: g(3, 2)[0], y: g(3, 2)[1] + 40, size: 32, color: 'skyDeep' }).show(
-      s.said('That is the run'),
+      s.said('one is four'),
     );
-    s.math('\\text{run} = 5 - 1 = 4', { x: 1080, y: 320, size: 44, anchor: 'left' }).show(
-      s.said('Five minus one is four'),
-    );
+    const runSum = s.math(['\\text{run} = 5 - 1', '= 4'], {
+      x: 1080,
+      y: 320,
+      size: 44,
+      anchor: 'left',
+    });
+    runSum.part(0).show(s.said('Five minus one is four'));
+    runSum.part(1).show(s.said('one is four'));
     t.rise.draw(s.said('Then go up to B'), 1);
     s.text('rise 6', {
       x: g(5, 5)[0] + 24,
@@ -137,23 +142,30 @@ lessonVideo([
       size: 32,
       color: 'brassDeep',
       anchor: 'left',
-    }).show(s.said('That is the rise'));
-    s.math('\\text{rise} = 8 - 2 = 6', { x: 1080, y: 410, size: 44, anchor: 'left' }).show(
-      s.said('Eight minus two is six'),
-    );
+    }).show(s.said('two is six'));
+    const riseSum = s.math(['\\text{rise} = 8 - 2', '= 6'], {
+      x: 1080,
+      y: 410,
+      size: 44,
+      anchor: 'left',
+    });
+    riseSum.part(0).show(s.said('Eight minus two is six'));
+    riseSum.part(1).show(s.said('two is six'));
     s.math('\\text{gradient} = \\dfrac{\\text{rise}}{\\text{run}}', {
       x: 1080,
       y: 530,
       size: 44,
       anchor: 'left',
     }).show(s.said('The gradient is the rise divided by the run'));
-    s.math('= \\dfrac{6}{4} = 1.5', {
+    const grad = s.math(['= \\dfrac{6}{4}', '= 1.5'], {
       x: 1080,
       y: 650,
       size: 48,
       color: 'success',
       anchor: 'left',
-    }).show(s.said('Six divided by four'));
+    });
+    grad.part(0).show(s.said('Six divided by four'));
+    grad.part(1).show(s.said('is one and a half'));
   },
 
   // Scene 3: Negative gradients
@@ -177,9 +189,14 @@ lessonVideo([
       color: 'brassDeep',
       anchor: 'left',
     }).show(s.said('which is negative four'));
-    s.math('\\text{rise} = 0 - 4 = -4', { x: 1140, y: 300, size: 44, anchor: 'left' }).show(
-      s.said('The rise is zero minus four'),
-    );
+    const riseSum = s.math(['\\text{rise} = 0 - 4', '= -4'], {
+      x: 1140,
+      y: 300,
+      size: 44,
+      anchor: 'left',
+    });
+    riseSum.part(0).show(s.said('The rise is zero minus four'));
+    riseSum.part(1).show(s.said('which is negative four'));
     s.math('\\text{gradient} = \\dfrac{-4}{2}', { x: 1140, y: 400, size: 44, anchor: 'left' }).show(
       s.said('The gradient is negative four divided by two'),
     );
@@ -238,9 +255,15 @@ lessonVideo([
       s.said('Careful with y equals seven minus four x'),
     );
     s.math('y = -4x + 7', { x: 400, y: 650, size: 52, anchor: 'left' }).show(s.said('Write it as'));
-    s.math('m = -4,\\; c = 7', { x: 400, y: 740, size: 44, anchor: 'left', color: 'success' }).show(
-      s.said('Now the gradient is negative four'),
-    );
+    const mc = s.math(['m = -4,', '\\; c = 7'], {
+      x: 400,
+      y: 740,
+      size: 44,
+      anchor: 'left',
+      color: 'success',
+    });
+    mc.part(0).show(s.said('Now the gradient is negative four'));
+    mc.part(1).show(s.said('and c is seven'));
   },
 
   // Scene 5: Sketching and parallel lines
@@ -312,10 +335,24 @@ lessonVideo([
     const t = triangle(s, g, [1, 5], [4, -1]);
     const rise = s.said('The rise is negative one minus five');
     t.rise.draw(rise, 0.8);
-    s.math('\\text{rise} = -1 - 5 = -6', { x: 1060, y: 240, size: 42, anchor: 'left' }).show(rise);
+    const riseSum = s.math(['\\text{rise} = -1 - 5', '= -6'], {
+      x: 1060,
+      y: 240,
+      size: 42,
+      anchor: 'left',
+    });
+    riseSum.part(0).show(rise);
+    riseSum.part(1).show(s.said('which is negative six'));
     const run = s.said('The run is four minus one');
     t.run.draw(run, 0.8);
-    s.math('\\text{run} = 4 - 1 = 3', { x: 1060, y: 320, size: 42, anchor: 'left' }).show(run);
+    const runSum = s.math(['\\text{run} = 4 - 1', '= 3'], {
+      x: 1060,
+      y: 320,
+      size: 42,
+      anchor: 'left',
+    });
+    runSum.part(0).show(run);
+    runSum.part(1).show(s.said('which is three'));
     s.math('m = -6 \\div 3 = -2', {
       x: 1060,
       y: 400,

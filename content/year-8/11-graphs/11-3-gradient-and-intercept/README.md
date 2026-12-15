@@ -2,7 +2,7 @@
 
 This folder holds the complete lesson 11.3 "Gradient and intercept" of Year 8, Unit 11 Graphs,
 with the Year 9 part taught in the same lesson: `pack.json` is the lesson pack (notes with 8 worked
-examples, 36 questions with worked solutions, a 13-question practice quiz and a 16-question exam of
+examples, 39 questions with worked solutions, a 13-question practice quiz and a 19-question exam of
 other questions, 30 marks, 30 minutes and 2 attempts, and 7 spare questions for the end-of-unit
 test); `diagrams/` holds the 7 SVG pictures the notes use (rise over run, positive and negative
 gradients, the intercept and gradient of y = 3x − 2, sketching a line from m and c, parallel

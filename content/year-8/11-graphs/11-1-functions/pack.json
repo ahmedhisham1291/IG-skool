@@ -34,29 +34,29 @@
     {
       "ref": "fn03-which-table",
       "type": "mcq",
-      "stem_md": "Which list gives the outputs of $y = 3x + 1$ for the inputs $x = 0, 1, 2, 3$?",
+      "stem_md": "Which list gives the outputs of $y = 6 - 2x$ for the inputs $x = 0, 1, 2, 3$?",
       "options": [
         {
           "id": "a",
-          "text_md": "$3, 4, 5, 6$"
+          "text_md": "$-6, -4, -2, 0$"
         },
         {
           "id": "b",
-          "text_md": "$1, 4, 7, 10$"
+          "text_md": "$6, 4, 2, 0$"
         },
         {
           "id": "c",
-          "text_md": "$0, 3, 6, 9$"
+          "text_md": "$6, 5, 4, 3$"
         },
         {
           "id": "d",
-          "text_md": "$4, 7, 10, 13$"
+          "text_md": "$4, 2, 0, -2$"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "For each input multiply by $3$, then add $1$: $3 \\times 0 + 1 = 1$, $3 \\times 1 + 1 = 4$, $3 \\times 2 + 1 = 7$, $3 \\times 3 + 1 = 10$. The answer is **$1, 4, 7, 10$**.\n\n$3, 4, 5, 6$ adds $3$ instead of multiplying; $0, 3, 6, 9$ forgets the $+ 1$; $4, 7, 10, 13$ starts from $x = 1$.",
+      "solution_md": "For each input multiply by $2$, then take the result away from $6$: $6 - 2 \\times 0 = 6$, $6 - 2 \\times 1 = 4$, $6 - 2 \\times 2 = 2$, $6 - 2 \\times 3 = 0$. The answer is **$6, 4, 2, 0$**.\n\n$-6, -4, -2, 0$ works out $2x - 6$, the wrong way round; $6, 5, 4, 3$ forgets to multiply by $2$; $4, 2, 0, -2$ starts from $x = 1$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "table of values"]
@@ -66,7 +66,7 @@
       "type": "exact",
       "stem_md": "A table of values for $y = 5 - x$ has the input $x = 3$. Write the point for this column as coordinates $(x, y)$.",
       "answer_key": {
-        "accepted": ["(3, 2)", "(3,2)"]
+        "accepted": ["(3, 2)", "(3,2)", "3, 2", "3,2"]
       },
       "solution_md": "The output is $y = 5 - 3 = 2$. The input comes first: **$(3, 2)$**.\n\n$(2, 3)$ swaps the coordinates.",
       "marks": 1,
@@ -88,7 +88,7 @@
     {
       "ref": "fn06-read-up-across",
       "type": "exact",
-      "stem_md": "The graph of $y = 2x - 1$ is drawn. You go up from $x = 4$ to the line, then across to the $y$-axis. What value do you read there?",
+      "stem_md": "Use the rule $y = 2x - 1$ (or its graph, if you draw it). On the graph you go up from $x = 4$ to the line, then across to the $y$-axis. What value do you read there?",
       "answer_key": {
         "accepted": ["7", "y = 7"]
       },
@@ -132,12 +132,12 @@
       "type": "exact",
       "stem_md": "Rearrange $x + y = 9$ to make $y$ the subject.",
       "answer_key": {
-        "accepted": ["y = 9 - x", "y = -x + 9"]
+        "accepted": ["y = 9 - x", "y = -x + 9", "9 - x", "-x + 9"]
       },
       "solution_md": "Subtract $x$ from both sides: **$y = 9 - x$**.\n\n$y = x - 9$ is wrong: check with $x = 0$, where $y$ must be $9$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "rearranging", "year 9"]
+      "tags": ["level-1", "fluency", "rearranging"]
     },
     {
       "ref": "fn09-point-on-line",
@@ -167,7 +167,7 @@
       "solution_md": "Substitute each $x$: for $x = 1$, $y = 2 \\times 1 + 3 = 5$, so **$(1, 5)$** lies on the line.\n\n$(2, 5)$: $2 \\times 2 + 3 = 7$, not $5$. $(5, 1)$ swaps the coordinates of $(1, 5)$. $(3, 6)$ forgets the $+ 3$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "points on a line", "year 9"]
+      "tags": ["level-1", "fluency", "points on a line"]
     },
     {
       "ref": "fn10-half-form",
@@ -179,7 +179,7 @@
       "solution_md": "Substitute: $2y = 4 + 6 = 10$. Divide both sides by $2$: **$y = 5$**.\n\n$10$ is $2y$, not $y$: remember the last step.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "rearranging", "year 9"]
+      "tags": ["level-2", "multi-step", "rearranging"]
     },
     {
       "ref": "fn11-fix-the-table",
@@ -196,14 +196,14 @@
     {
       "ref": "fn12-solve-with-graph",
       "type": "exact",
-      "stem_md": "The graph of $y = 3x + 2$ is drawn. To solve $3x + 2 = 14$, you find where the line reaches $y = 14$ and read the $x$ value there. What is it?",
+      "stem_md": "Use the rule $y = 3x + 2$ (or its graph, if you draw it) to solve $3x + 2 = 14$: find the $x$ value where the output is $14$.",
       "answer_key": {
         "accepted": ["4", "x = 4"]
       },
       "solution_md": "The line reaches $y = 14$ where $3x + 2 = 14$, so $3x = 12$ and **$x = 4$**.\n\nCheck: $3 \\times 4 + 2 = 14$. The answer $44$ is the output for $x = 14$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "solving with graphs", "year 9"]
+      "tags": ["level-2", "reasoning", "solving with graphs"]
     },
     {
       "ref": "fn13-who-is-right",
@@ -231,9 +231,9 @@
         "correct": "a"
       },
       "solution_md": "Substitute into the equation as it is written: the left side is $2 \\times 1 = 2$ and the right side is $4 - 2 = 2$. They are equal, so **Amr** is right and the point is on the line.\n\nMona used $y = x - 2$, but $2y = x - 2$ rearranges to $y = \\frac{x - 2}{2}$, which gives $y = 1$ for $x = 4$.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "points on a line", "year 9"]
+      "tags": ["level-3", "find the mistake", "points on a line"]
     },
     {
       "ref": "fn20-negative-output",
@@ -264,7 +264,7 @@
       "type": "exact",
       "stem_md": "Write the coordinates of the point on the graph of $y = 7 - 2x$ that has $x = 2$.",
       "answer_key": {
-        "accepted": ["(2, 3)", "(2,3)"]
+        "accepted": ["(2, 3)", "(2,3)", "2, 3", "2,3"]
       },
       "solution_md": "$y = 7 - 2 \\times 2 = 7 - 4 = 3$, so the point is **$(2, 3)$**.\n\n$(3, 2)$ swaps the coordinates; $(2, 10)$ works out $(7 - 2) \\times 2$.",
       "marks": 1,
@@ -304,9 +304,9 @@
     {
       "ref": "fn24-read-half",
       "type": "exact",
-      "stem_md": "The graph of $y = 3x - 1$ is drawn for $x$ from $0$ to $4$. Read the output when the input is $x = 2.5$.",
+      "stem_md": "Use the rule $y = 3x - 1$ (or its graph for $x$ from $0$ to $4$, if you draw it) to find the output when the input is $x = 2.5$.",
       "answer_key": {
-        "accepted": ["6.5", "y = 6.5"]
+        "accepted": ["6.5", "y = 6.5", "13/2", "y = 13/2", "6 1/2", "y = 6 1/2"]
       },
       "solution_md": "Up from $x = 2.5$ to the line, then across: $y = 3 \\times 2.5 - 1 = 7.5 - 1 =$ **$6.5$**.\n\nA graph gives outputs between the plotted points too.",
       "marks": 1,
@@ -318,12 +318,12 @@
       "type": "exact",
       "stem_md": "Rearrange $x + y = 12$ to make $y$ the subject.",
       "answer_key": {
-        "accepted": ["y = 12 - x", "y = -x + 12"]
+        "accepted": ["y = 12 - x", "y = -x + 12", "12 - x", "-x + 12"]
       },
       "solution_md": "Subtract $x$ from both sides: **$y = 12 - x$**.\n\n$y = x - 12$ is wrong: with $x = 0$, $y$ must be $12$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "rearranging", "year 9"]
+      "tags": ["level-1", "fluency", "rearranging"]
     },
     {
       "ref": "fn26-which-point",
@@ -353,7 +353,7 @@
       "solution_md": "For $x = 3$: $4 \\times 3 - 2 = 10$, so **$(3, 10)$** lies on the line.\n\n$(2, 8)$ forgets the $- 2$; $(10, 3)$ swaps the coordinates; $(0, 2)$ has the wrong sign: the output for $x = 0$ is $-2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "points on a line", "year 9"]
+      "tags": ["level-1", "fluency", "points on a line"]
     },
     {
       "ref": "fn27-input",
@@ -379,13 +379,20 @@
           "y = 4 + x/2",
           "y = 1/2 x + 4",
           "y = 4 + 0.5x",
-          "y = (1/2)x + 4"
+          "y = (1/2)x + 4",
+          "y = 0.5(x + 8)",
+          "y = 1/2(x + 8)",
+          "x/2 + 4",
+          "0.5x + 4",
+          "(x + 8)/2",
+          "1/2 x + 4",
+          "0.5(x + 8)"
         ]
       },
       "solution_md": "Divide **every** term by $2$: $y = \\frac{x}{2} + 4$, which is **$y = \\frac{1}{2}x + 4$**.\n\n$y = \\frac{x}{2} + 8$ divides only the $x$, and $y = x + 4$ divides only the $8$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "rearranging", "year 9"]
+      "tags": ["level-2", "multi-step", "rearranging"]
     },
     {
       "ref": "fn29-table-other-form",
@@ -397,7 +404,7 @@
       "solution_md": "Subtract $x$, then divide by $2$: $y = \\frac{10 - x}{2}$. The outputs are $\\frac{10}{2} = 5$, $\\frac{8}{2} = 4$, $\\frac{6}{2} = 3$, $\\frac{4}{2} = 2$: **$5, 4, 3, 2$**.\n\n$10, 8, 6, 4$ forgets to divide by $2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "rearranging", "table of values", "year 9"]
+      "tags": ["level-2", "multi-step", "rearranging", "table of values"]
     },
     {
       "ref": "fn30-find-c",
@@ -437,21 +444,21 @@
         "correct": "b"
       },
       "solution_md": "Check each output: $10 - 0 = 10$, $10 - 3 = 7$, $10 - 6 = 4$, $10 - 9 = 1$, $10 - 12 = -2$. The output for $x = 2$ should be $4$, so **$(2, 5)$** is out of line.\n\nThe other three points fit the rule, so they lie on the straight line.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-2", "find the mistake", "straight-line graphs"]
     },
     {
       "ref": "fn32-solve-half",
       "type": "exact",
-      "stem_md": "The graph of $y = 2x + 1$ is drawn for $x$ from $-2$ to $4$. Use it to solve $2x + 1 = 6$.",
+      "stem_md": "Use the rule $y = 2x + 1$ (or its graph for $x$ from $-2$ to $4$, if you draw it) to solve $2x + 1 = 6$.",
       "answer_key": {
-        "accepted": ["2.5", "x = 2.5", "5/2", "x = 5/2"]
+        "accepted": ["2.5", "x = 2.5", "5/2", "x = 5/2", "2 1/2", "x = 2 1/2"]
       },
       "solution_md": "Go across from $y = 6$ to the line, then down: $x = 2.5$. By the rule, $2x = 5$, so **$x = 2.5$**.\n\nCheck: $2 \\times 2.5 + 1 = 6$. The answer $13$ is the output for $x = 6$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "solving with graphs", "year 9"]
+      "tags": ["level-2", "reasoning", "solving with graphs"]
     },
     {
       "ref": "fn33-sum-line-input",
@@ -463,7 +470,7 @@
       "solution_md": "Substitute $y = -2$: $x + (-2) = 6$, so **$x = 8$**.\n\nCheck: $8 + (-2) = 6$. The answer $4$ comes from $6 - 2$, which loses the sign.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "rearranging", "year 9"]
+      "tags": ["level-2", "reasoning", "rearranging"]
     },
     {
       "ref": "fn34-point-other-form",
@@ -491,9 +498,9 @@
         "correct": "b"
       },
       "solution_md": "Substitute each point: $3 \\times 2 + 6 = 12$, so **$(2, 6)$** lies on the line.\n\n$(6, 2)$: $18 + 2 = 20$. $(2, 10)$: $6 + 10 = 16$. $(5, -2)$: $15 + (-2) = 13$.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "points on a line", "year 9"]
+      "tags": ["level-2", "multi-step", "points on a line"]
     },
     {
       "ref": "fn35-find-the-mistake",
@@ -521,9 +528,9 @@
         "correct": "b"
       },
       "solution_md": "His outputs are $x + 6$, which is $2y$. Dividing by $2$ gives $y = \\frac{x}{2} + 3$, so the outputs should be $3, 4, 5$. The mistake is that **he worked out $2y$, not $y$**.\n\nAny inputs can be used, so the choice of $0, 2, 4$ is fine.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "rearranging", "year 9"]
+      "tags": ["level-3", "find the mistake", "rearranging"]
     },
     {
       "ref": "fn36-taxi",
@@ -564,9 +571,9 @@
         "correct": "a"
       },
       "solution_md": "First line: $-2 + 7 = 5$, so yes. Second line: $3 - 2 \\times (-2) = 3 + 4 = 7$, so yes. **It lies on both lines.**\n\nA common slip is $3 - 4 = -1$, which forgets that subtracting $-4$ adds $4$.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "reasoning", "points on a line", "year 9"]
+      "tags": ["level-3", "reasoning", "points on a line"]
     },
     {
       "ref": "fn38-find-k",
@@ -578,7 +585,31 @@
       "solution_md": "Substitute $y = 4$: $2 \\times 4 = k + 3$, so $8 = k + 3$ and **$k = 5$**.\n\nCheck: $2 \\times 4 = 8$ and $5 + 3 = 8$. The answer $1$ forgets to double the $4$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "points on a line", "year 9"]
+      "tags": ["level-3", "problem solving", "points on a line"]
+    },
+    {
+      "ref": "fn39-input-negative-rule",
+      "type": "exact",
+      "stem_md": "For the function $y = 7 - 3x$, which input $x$ gives the output $y = -8$?",
+      "answer_key": {
+        "accepted": ["5", "x = 5"]
+      },
+      "solution_md": "Solve $7 - 3x = -8$. Subtract $7$ from both sides: $-3x = -15$. Divide both sides by $-3$: **$x = 5$**.\n\nCheck: $7 - 3 \\times 5 = 7 - 15 = -8$. The answer $-5$ loses a sign: $7 - 3 \\times (-5) = 22$. The answer $31$ is the output for the input $-8$, not the input.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "functions"]
+    },
+    {
+      "ref": "fn46-fix-the-rearrangement",
+      "type": "exact",
+      "stem_md": "Dina rearranges $3y = 6 - x$ and writes $y = 2 - x$. Her rule is wrong. Make $y$ the subject correctly, then find $y$ when $x = 9$.",
+      "answer_key": {
+        "accepted": ["-1", "y = -1", "−1", "y = −1"]
+      },
+      "solution_md": "Divide **every** term by $3$: $y = \\frac{6 - x}{3}$, which is $y = 2 - \\frac{x}{3}$. Dina divided only the $6$.\n\nFor $x = 9$: $y = \\frac{6 - 9}{3} = \\frac{-3}{3} =$ **$-1$**.\n\nCheck in the first equation: $3 \\times (-1) = -3$ and $6 - 9 = -3$. Dina's rule gives $2 - 9 = -7$, but $3 \\times (-7) = -21$, not $-3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "rearranging"]
     },
     {
       "ref": "fn40-output-negative",
@@ -597,7 +628,7 @@
       "type": "exact",
       "stem_md": "Write the coordinates of the point on the graph of $y = 3x + 5$ that has $x = -2$.",
       "answer_key": {
-        "accepted": ["(-2, -1)", "(−2, −1)"]
+        "accepted": ["(-2, -1)", "(−2, −1)", "-2, -1", "-2,-1", "−2, −1"]
       },
       "solution_md": "$y = 3 \\times (-2) + 5 = -6 + 5 = -1$, so the point is **$(-2, -1)$**.\n\n$(-1, -2)$ swaps the coordinates; $(-2, 11)$ loses the sign.",
       "marks": 1,
@@ -609,24 +640,24 @@
       "type": "exact",
       "stem_md": "Rearrange $3y = 6x + 9$ to make $y$ the subject.",
       "answer_key": {
-        "accepted": ["y = 2x + 3", "y = 3 + 2x"]
+        "accepted": ["y = 2x + 3", "y = 3 + 2x", "2x + 3", "3 + 2x"]
       },
       "solution_md": "Divide every term by $3$: **$y = 2x + 3$**.\n\n$y = 2x + 9$ divides only the $x$ term.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "rearranging", "year 9"]
+      "tags": ["level-2", "multi-step", "rearranging"]
     },
     {
       "ref": "fn43-solve-negative",
       "type": "exact",
-      "stem_md": "The graph of $y = 5 - x$ is drawn. Use it to solve $5 - x = 8$.",
+      "stem_md": "Use the rule $y = 5 - x$ (or its graph, if you draw it) to solve $5 - x = 8$.",
       "answer_key": {
         "accepted": ["-3", "x = -3", "−3", "x = −3"]
       },
       "solution_md": "Go across from $y = 8$ to the line, then down to the $x$-axis: $x = -3$. By the rule, $5 - (-3) = 8$, so **$x = -3$**.\n\nThe answer $3$ gives $5 - 3 = 2$, not $8$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "solving with graphs", "year 9"]
+      "tags": ["level-2", "reasoning", "solving with graphs"]
     },
     {
       "ref": "fn44-which-input-wrong",
@@ -638,7 +669,7 @@
       "solution_md": "Rearrange: $y = 4 - x$. The outputs should be $5, 4, 3, 2, 1$. For the input **$2$** the output should be $2$, not $6$.\n\nThe answer $6$ is the wrong output, not its input.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "table of values", "year 9"]
+      "tags": ["level-2", "find the mistake", "table of values"]
     },
     {
       "ref": "fn45-two-steps",
@@ -650,7 +681,7 @@
       "solution_md": "First line: $p = 2 \\times 3 - 1 = 5$. Second line: $q + 5 = 9$, so **$q = 4$**.\n\nThe answer $6$ uses $x = 3$ in the second line instead of finding $q$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "points on a line", "year 9"]
+      "tags": ["level-3", "problem solving", "points on a line"]
     }
   ],
   "quiz": {
@@ -758,6 +789,12 @@
       },
       {
         "ref": "fn38-find-k"
+      },
+      {
+        "ref": "fn39-input-negative-rule"
+      },
+      {
+        "ref": "fn46-fix-the-rearrangement"
       }
     ]
   }

@@ -1,6 +1,6 @@
 {
   "gi01-rise-run": {
-    "right": ["3"],
+    "right": ["3", "6/2"],
     "wrong": ["1/3", "6", "2"]
   },
   "gi02-downhill-sign": {
@@ -12,8 +12,8 @@
     "wrong": ["-3", "3", "-5"]
   },
   "gi04-read-c": {
-    "right": ["(0, 9)", "(0,9)"],
-    "wrong": ["(9, 0)", "(0, 4)", "9"]
+    "right": ["(0, 9)", "(0,9)", "0, 9", "0,9"],
+    "wrong": ["(9, 0)", "(0, 4)", "9", "9, 0"]
   },
   "gi05-m-c-reversed": {
     "right": ["-2", "−2"],
@@ -24,7 +24,7 @@
     "wrong": ["a", "c", "d"]
   },
   "gi07-negative-gradient": {
-    "right": ["-2", "−2"],
+    "right": ["-2", "−2", "-6/3", "−6/3"],
     "wrong": ["2", "-1/2", "6"]
   },
   "gi08-fraction-gradient": {
@@ -52,7 +52,7 @@
     "wrong": ["y = 3x + 4", "y = 8x + 3", "y = 4x + 11"]
   },
   "gi20-gradient-points": {
-    "right": ["2"],
+    "right": ["2", "8/4"],
     "wrong": ["1/2", "8", "4"]
   },
   "gi21-read-m-c": {
@@ -60,15 +60,15 @@
     "wrong": ["a", "c", "d"]
   },
   "gi22-intercept-coords": {
-    "right": ["(0, -8)", "(0,-8)", "(0, −8)"],
-    "wrong": ["(-8, 0)", "(0, 8)", "(0, 3)"]
+    "right": ["(0, -8)", "(0,-8)", "(0, −8)", "0, -8", "0,-8", "0,−8"],
+    "wrong": ["(-8, 0)", "(0, 8)", "(0, 3)", "-8, 0"]
   },
   "gi23-parallel-equation": {
     "right": ["y = 5x - 3", "y=5x-3", "y = -3 + 5x"],
     "wrong": ["y = -3x + 5", "y = 5x + 2", "y = 5x + 3"]
   },
   "gi24-negative-from-points": {
-    "right": ["-3", "−3"],
+    "right": ["-3", "−3", "-9/3", "−9/3"],
     "wrong": ["3", "-9", "-1/3"]
   },
   "gi25-fraction-simplest": {
@@ -88,7 +88,7 @@
     "wrong": ["y = 2x + 4", "y = -2x - 2", "y = 4x - 2"]
   },
   "gi29-rearrange-gradient": {
-    "right": ["-1.5", "-3/2", "−1.5"],
+    "right": ["-1.5", "-3/2", "−1.5", "-1 1/2", "−1 1/2", "-6/4"],
     "wrong": ["3", "-3", "1.5", "6"]
   },
   "gi30-parallel-rearranged": {
@@ -116,7 +116,7 @@
     "wrong": ["45", "36", "80"]
   },
   "gi40-spare-gradient": {
-    "right": ["2"],
+    "right": ["2", "8/4"],
     "wrong": ["1/2", "-2", "3"]
   },
   "gi41-spare-read-c": {
@@ -142,5 +142,17 @@
   "gi46-spare-parallel-claim": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
+  },
+  "gi36-gradient-fraction-first": {
+    "right": ["-0.4", "−0.4", "-2/5", "−2/5"],
+    "wrong": ["4", "2/5", "0.4", "-5/2"]
+  },
+  "gi37-rise-from-gradient": {
+    "right": ["6", "6 units", "6 squares"],
+    "wrong": ["32/3", "2", "24", "10.67"]
+  },
+  "gi38-find-k-from-gradient": {
+    "right": ["4"],
+    "wrong": ["3", "48", "-2", "5"]
   }
 }

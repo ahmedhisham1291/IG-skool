@@ -246,7 +246,8 @@
       "stem_md": "A cost graph for pens is a straight line through $(0, 0)$ and $(12, 54)$, with the number of pens across and the cost in pounds up. What is the cost of one pen?",
       "answer_key": {
         "value": 4.5,
-        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds", "pound"]
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds", "pound"],
+        "allow_fraction": true
       },
       "solution_md": "The gradient is the rate: $\\frac{54}{12} = 4.5$ pounds per pen. Dividing the other way, $12 \\div 54$, gives pens per pound, not pounds per pen.",
       "marks": 1,
@@ -298,7 +299,7 @@
     {
       "ref": "ig20-read-distance",
       "type": "numeric",
-      "stem_md": "Nour's distance-time graph is made of straight parts joining $(0, 0)$, $(25, 2000)$, $(40, 2000)$ and $(55, 3500)$, with time in minutes and distance from home in metres. How far from home was Nour after $40$ minutes?",
+      "stem_md": "Nour's distance-time graph is made of straight parts joining $(0, 0)$, $(25, 2000)$, $(40, 2000)$ and $(55, 3500)$, with time in minutes and distance from home in metres. How far from home was Nour after $40$ minutes, in metres?",
       "answer_key": {
         "value": 2000,
         "units": ["m", "metres", "meters"]
@@ -454,12 +455,12 @@
     {
       "ref": "ig28-not-double",
       "type": "numeric",
-      "stem_md": "Ali knows that $20$ °C is $68$ °F, so he says $40$ °C is $136$ °F. The conversion graph is a straight line through $(0, 32)$ and $(100, 212)$, with °C across and °F up. What is $40$ °C in °F?",
+      "stem_md": "Ali knows that $15$ °C is $59$ °F, so he says $45$ °C is $177$ °F. The conversion graph is a straight line through $(0, 32)$ and $(100, 212)$, with °C across and °F up. What is $45$ °C in °F?",
       "answer_key": {
-        "value": 104,
+        "value": 113,
         "units": ["°F", "F", "degrees F", "degrees Fahrenheit", "fahrenheit"]
       },
-      "solution_md": "The line rises $1.8$ °F for each $1$ °C, from $32$ °F: $32 + 1.8 \\times 40 = 32 + 72 = 104$ °F. Ali doubled, but doubling only works for a line through $(0, 0)$; this one starts at $32$.",
+      "solution_md": "The line rises $1.8$ °F for each $1$ °C, from $32$ °F: $32 + 1.8 \\times 45 = 32 + 81 = 113$ °F. Ali multiplied $59$ by $3$, but multiplying only works for a line through $(0, 0)$; this one starts at $32$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "find the mistake", "conversion graphs"]
@@ -497,10 +498,11 @@
     {
       "ref": "ig30-copies-rate",
       "type": "numeric",
-      "stem_md": "A print shop's cost graph is made of two straight parts: from $(0, 0)$ to $(100, 150)$, then from $(100, 150)$ to $(300, 250)$, with the number of copies across and the cost in pounds up. What does each copy after the first $100$ cost?",
+      "stem_md": "A print shop's cost graph is made of two straight parts: from $(0, 0)$ to $(100, 150)$, then from $(100, 150)$ to $(300, 250)$, with the number of copies across and the cost in pounds up. What does each copy after the first $100$ cost, in pounds?",
       "answer_key": {
         "value": 0.5,
-        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds", "pound"]
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds", "pound"],
+        "allow_fraction": true
       },
       "solution_md": "On the second part the cost rises $250 - 150 = 100$ pounds over $300 - 100 = 200$ copies. Rate $= \\frac{100}{200} = 0.5$ pounds per copy. $1.5$ pounds is the rate of the first part.",
       "marks": 2,
@@ -546,7 +548,7 @@
         "correct": "b"
       },
       "solution_md": "Rise $= 4 \\times 500 = 2000$ m. Run $= 2 \\times 5 = 10$ minutes. Speed $= 2000 \\div 10 = 200$ m per minute. Counting squares only gives $2$, which ignores the scales.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-2", "multi-step", "misleading graphs", "speed"]
     },
@@ -649,7 +651,7 @@
         "correct": "b"
       },
       "solution_md": "Ending higher means going further, not faster. Speeds: Sami $6 \\div 30 \\times 60 = 12$ km/h; Lina $5 \\div 20 \\times 60 = 15$ km/h. Lina's line is steeper, so she was faster.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "misleading graphs", "speed"]
     },
@@ -665,6 +667,19 @@
       "marks": 3,
       "calculator": false,
       "tags": ["level-3", "problem solving", "graph from a story", "rates"]
+    },
+    {
+      "ref": "ig39-faster-rider",
+      "type": "numeric",
+      "stem_md": "Salma rides $12$ km. Her distance-time graph is a straight line from $(0, 0)$ to $(48, 12)$, with time in minutes and distance in km. Fady rides the same $12$ km at a steady $24$ km/h, starting at the same time. How many minutes before Salma does Fady finish?",
+      "answer_key": {
+        "value": 18,
+        "units": ["minutes", "min", "mins", "minute"]
+      },
+      "solution_md": "Salma finishes at $48$ minutes. Fady rides $24$ km in an hour, so $12$ km takes half an hour: $30$ minutes. He finishes $48 - 30 = 18$ minutes before Salma. His line would be steeper than hers. The answer $24$ subtracts $24$ km/h from $48$ minutes, which mixes a speed with a time.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "distance-time graphs", "comparing journeys"]
     },
     {
       "ref": "ig40-stop-spare",
@@ -712,22 +727,15 @@
     {
       "ref": "ig42-kettle-rate",
       "type": "numeric",
-      "stem_md": "The temperature of water in a kettle rises in a straight line from $20$ °C at $0$ minutes to $100$ °C at $4$ minutes. What is the rate of heating in °C per minute?",
+      "stem_md": "A graph of a café's daily takings has its vertical axis starting at $500$ pounds, not at $0$. The takings rise from $520$ pounds to $580$ pounds. On the graph, how many times as high as the first point does the second point look?",
       "answer_key": {
-        "value": 20,
-        "units": [
-          "°C per minute",
-          "°C/min",
-          "C per minute",
-          "degrees per minute",
-          "°C per min",
-          "C/min"
-        ]
+        "value": 4,
+        "units": ["times"]
       },
-      "solution_md": "Rise $= 100 - 20 = 80$ °C over $4$ minutes: $80 \\div 4 = 20$ °C per minute. $25$ divides $100$ by $4$ and forgets the start at $20$ °C.",
+      "solution_md": "Above the cut-off at $500$, the first point is $520 - 500 = 20$ pounds high and the second is $580 - 500 = 80$ pounds high. So the second point looks $80 \\div 20 = 4$ times as high. The real takings only rose from $520$ to $580$ pounds, about $1.1$ times. The answer $1.1$ is the real change, not how the graph looks, and $60$ is the rise in pounds.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "rates"]
+      "tags": ["level-2", "multi-step", "misleading graphs"]
     },
     {
       "ref": "ig43-speed-spare",
@@ -754,15 +762,15 @@
     {
       "ref": "ig44-data-plan",
       "type": "numeric",
-      "stem_md": "A phone plan's cost graph is made of two straight parts: flat from $(0, 50)$ to $(5, 50)$, then up from $(5, 50)$ to $(12, 106)$, with data in GB across and cost in pounds up. If the line carries on in the same way, how many GB can you use for $130$ pounds?",
+      "stem_md": "A tank has two parts with straight sides, one on top of the other. The bottom part is $30$ cm deep. Each centimetre of depth in the top part holds twice as much water as in the bottom part. A steady tap raises the water in the bottom part by $2$ cm per minute. How many minutes does it take to fill the tank to a depth of $50$ cm?",
       "answer_key": {
-        "value": 15,
-        "units": ["GB", "gigabytes"]
+        "value": 35,
+        "units": ["minutes", "min", "mins", "minute"]
       },
-      "solution_md": "The second part rises $106 - 50 = 56$ pounds over $12 - 5 = 7$ GB: $8$ pounds per GB. $130 - 50 = 80$ pounds buys $80 \\div 8 = 10$ GB beyond the first $5$: $5 + 10 = 15$ GB. The answer $10$ forgets the first $5$ GB.",
+      "solution_md": "Bottom part: $30 \\div 2 = 15$ minutes. The top part needs twice as much water for each centimetre, so the same tap raises the water there by only $1$ cm per minute. The top $50 - 30 = 20$ cm take $20 \\div 1 = 20$ minutes. In all: $15 + 20 = 35$ minutes. On the graph of depth against time this is a straight part, then a less steep straight part. The answer $25$ uses $2$ cm per minute all the way up.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "rates"]
+      "tags": ["level-3", "problem solving", "filling containers"]
     },
     {
       "ref": "ig45-units-mistake",
@@ -790,7 +798,7 @@
         "correct": "b"
       },
       "solution_md": "$3 \\div 20 = 0.15$ is in km per **minute**, because the time was in minutes. $0.15 \\times 60 = 9$ km/h. Tarek gave the right number with the wrong units.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "misleading graphs", "speed"]
     }
@@ -897,6 +905,9 @@
       },
       {
         "ref": "ig38-tank-story"
+      },
+      {
+        "ref": "ig39-faster-rider"
       }
     ]
   }
