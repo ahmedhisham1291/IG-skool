@@ -61,4 +61,23 @@ describe('legal documents', () => {
     expect(privacy).toContain('guardian consent');
     expect(privacy).toContain('Law No. 151 of 2020');
   });
+
+  it('names every outside service of docs/DATA_MAP.md that receives personal data', () => {
+    const privacy = documentTexts(privacyPolicy).join(' ');
+    for (const name of [
+      'Supabase',
+      'Mux',
+      'Twilio',
+      'Cloudflare Turnstile',
+      'Resend',
+      'Expo Observe',
+      'Sentry',
+      'Vercel',
+      'Apple and Google',
+    ]) {
+      expect(privacy).toContain(name);
+    }
+    expect(privacy).toContain('random identifier for that installation');
+    expect(privacy).not.toMatch(/no (advertising or )?analytics/i);
+  });
 });
