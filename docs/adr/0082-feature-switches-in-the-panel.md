@@ -33,8 +33,9 @@ a cron job.
 - The phone hides every entry point while `notifications` is off: the Inbox tab (`href: null`,
   and the unread count is not read), the push offer and the whole push host (no token
   registration, no handling of taps; the host starts only after the switches have been read, and
-  a token registered before the switch went off is removed when the host stops, and in any case
-  before sign-out), and the push row of the notification settings. While
+  a token registered before the switch went off is removed when the host stops, and the phone
+  asks the server to remove it before every sign-out, which works while the session is still
+  valid), and the push row of the notification settings. While
   `weekly_email` is off the parents' weekly email row is hidden. A section with no row left is not
   shown. Each person's own `notification_prefs` are kept as they are.
 

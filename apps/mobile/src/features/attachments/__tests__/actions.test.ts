@@ -102,23 +102,32 @@ describe('adding', () => {
     );
   });
 
-  it("deletes the picker's copy of the file once the upload ends, sent or not", async () => {
+  it("deletes the picker's copy only after the file was sent", async () => {
     mocked.api.readPickedFile.mockResolvedValue(PDF);
     mocked.api.addFile.mockResolvedValue(file);
     await sendAttachment({ mode: 'file', scope, file: samplePdf, note: '' });
     expect(mocked.device.discardPickedFile).toHaveBeenCalledWith(samplePdf.uri);
-    mocked.device.discardPickedFile.mockClear();
-    mocked.api.addFile.mockRejectedValue(new AppError('network', 'x'));
+  });
+
+  it('keeps the file after a failed send, so a second try sends it', async () => {
+    mocked.api.readPickedFile.mockResolvedValue(PDF);
+    mocked.api.addFile.mockRejectedValueOnce(new AppError('network', 'x'));
     await expect(
       sendAttachment({ mode: 'file', scope, file: samplePdf, note: '' }),
     ).rejects.toThrow();
-    expect(mocked.device.discardPickedFile).toHaveBeenCalledWith(samplePdf.uri);
-    mocked.device.discardPickedFile.mockClear();
+    expect(mocked.device.discardPickedFile).not.toHaveBeenCalled();
+    mocked.api.addFile.mockResolvedValue(file);
+    await sendAttachment({ mode: 'file', scope, file: samplePdf, note: '' });
+    expect(mocked.api.readPickedFile).toHaveBeenCalledTimes(2);
+    expect(mocked.device.discardPickedFile).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps a refused file until another one is picked or the screen closes', async () => {
     mocked.api.readPickedFile.mockResolvedValue(PNG);
     await expect(
       sendAttachment({ mode: 'file', scope, file: samplePdf, note: '' }),
     ).rejects.toThrow();
-    expect(mocked.device.discardPickedFile).toHaveBeenCalledWith(samplePdf.uri);
+    expect(mocked.device.discardPickedFile).not.toHaveBeenCalled();
   });
 
   it('sends a link through add_link', async () => {

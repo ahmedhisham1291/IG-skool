@@ -7,6 +7,7 @@ import { discardPickedFile } from '../api/device';
 const mockFiles = new Map<string, { exists: boolean; delete: jest.Mock }>();
 jest.mock('expo-file-system', () => ({
   File: jest.fn((uri: string) => mockFiles.get(uri)),
+  Paths: { cache: { uri: 'file:///cache/' } },
 }));
 jest.mock('expo-document-picker', () => ({ getDocumentAsync: jest.fn() }));
 jest.mock('expo-linking', () => ({ openURL: jest.fn() }));
@@ -54,5 +55,20 @@ describe('discardPickedFile', () => {
     mockFiles.set(URI, copy);
     discardPickedFile(URI);
     expect(copy.delete).not.toHaveBeenCalled();
+  });
+
+  it('never deletes a path outside the app cache', () => {
+    for (const uri of [
+      'file:///documents/worksheet.pdf',
+      'file:///cache-other/worksheet.pdf',
+      'file:///cache/../documents/worksheet.pdf',
+      'file:///cache/%2E%2E/documents/worksheet.pdf',
+      'content://media/external/file/7',
+    ]) {
+      const copy = { exists: true, delete: jest.fn() };
+      mockFiles.set(uri, copy);
+      discardPickedFile(uri);
+      expect(copy.delete).not.toHaveBeenCalled();
+    }
   });
 });
