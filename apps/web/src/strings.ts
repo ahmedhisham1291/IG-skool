@@ -1463,6 +1463,11 @@ export const strings = {
       title: 'This page did not load',
       body: 'Something went wrong on our side. Try again in a moment.',
     },
+    busy: {
+      title: 'Busy right now',
+      body: 'We are busy right now. You are still signed in: this page tries again in a moment.',
+      retry: 'Try again',
+    },
   },
 
   // Public privacy policy and terms (features/legal); the documents' words are in its model.

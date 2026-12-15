@@ -1,0 +1,33 @@
+# 0086 A token refresh refused for load keeps the panel's session
+
+- Status: accepted
+- Date: 2026-12-15
+- Work item: review of 15 December morning (finding P-1, the panel side; see docs/adr/0077)
+
+## Context
+
+The panel renews every staff session on its own server with `@supabase/ssr`, so all staff reach Supabase Auth from one address, and Auth limits token refreshes per address. With the real clients over a mocked network, a refresh grant answered 429 (with or without Retry-After) after the access token had expired made the proxy answer 307 to `/sign-in?next=…` with `sb-…-auth-token=; Max-Age=0`: auth-js 2.120 treats a 429 like a refused refresh token and removes the session, and `@supabase/ssr` writes that removal to the cookies. The staff member had to pass both sign-in steps again.
+
+What auth-js does for the other faults: a 5xx answer or a request that gets no answer (a network fault or a time-out) is "retryable". It keeps the session, but retries with sleeps (0.2 s doubling) for up to about 25 seconds inside the request, and auth-js has no time limit of its own. The request then has no user, and the guard sent the person to the sign-in page with the cookies still set.
+
+## Decision
+
+`src/lib/supabase/client.ts` (`createPanelClient`) is the one client factory of the panel's server; the proxy client and `createSupabaseServerClient` (server components, server actions, route handlers) both use it.
+
+- The refresh grant (`POST /auth/v1/token?grant_type=refresh_token`) goes out once. A 429, a 5xx or no answer becomes one refusal: auth-js gets a 429 of ours, which it does not retry or wait on. The client notes the refusal (`refreshRefused(client)`), and the log line carries the event and `status_429`, `status_503` or `no_answer`.
+- After a refusal, the cookie removal that auth-js makes for it is not written. For that request the client has no user, so nothing is read with a stale token.
+- An explicit sign-out (`local` or `global`) still removes the cookies; `others` does not touch this browser's.
+- The route guard answers a request that meets a refusal with a short 503 page ("Busy right now", `strings.pages.busy`) with Retry-After 10, which reloads itself after 10 seconds and has a "Try again" link. It never redirects, so there is no loop with the sign-in page. The cookies are unchanged, and the next request refreshes with them.
+- `getCurrentStaff` throws `AppError('internal')` in the same state, so a page shows its error state and an action its error, never the sign-in page.
+
+A refresh token that Auth refuses as invalid (400: revoked, reused, expired) passes through and ends the session as before. The idle rule (docs/adr/0049) and the second step (`panel_access()`, `strong_session()`) are unchanged: they need a user token, and a refused request does not get that far.
+
+## Options considered
+
+- Answering a 429 like a 5xx: the session would be kept, but the request would sleep for up to 25 seconds and repeat the refusal seven times.
+- Waiting for Retry-After inside the request: the page would hang for minutes.
+- Remembering pauses between requests, as the phone does: the panel may run on several instances, and a busy page that reloads after 10 seconds already spaces the refreshes of each open tab.
+
+## Consequences
+
+During an overload, a staff member sees the busy page for about 10 seconds at a time instead of being signed out. The busy page is plain HTML from the proxy, not a screen of the gallery. A refresh that hangs without an answer still holds the request until the platform's own time-out.

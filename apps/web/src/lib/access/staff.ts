@@ -2,8 +2,10 @@
 // guards every route; panel layouts call this again so a page never trusts the proxy alone.
 
 import 'server-only';
+import { AppError } from '@ig-skool/shared';
 import { cache } from 'react';
 
+import { refreshRefused } from '@/lib/supabase/client';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { isStaffRole, type StaffRole } from './routes';
 
@@ -14,11 +16,18 @@ export interface Staff {
   role: StaffRole;
 }
 
-/** The staff member with a strong session, or null. Throws when the profile cannot be read. */
+/**
+ * The staff member with a strong session, or null. Throws when the profile cannot be read, and
+ * when Auth refused to renew the session for load: the person is still signed in, so the page
+ * shows its error state instead of the sign-in page (docs/adr/0086).
+ */
 export const getCurrentStaff = cache(async (): Promise<Staff | null> => {
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
+  if (!claims?.sub && refreshRefused(supabase)) {
+    throw new AppError('internal', 'The session could not be renewed');
+  }
   if (!claims?.sub) return null;
 
   // strong_session() decides (adr 0026); a weak session reads only its own profile anyway.

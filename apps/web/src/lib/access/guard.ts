@@ -6,7 +6,9 @@ import { isRole } from '@ig-skool/shared';
 import { NextResponse, type NextRequest } from 'next/server';
 
 import { logger } from '@/lib/logger';
+import { refreshRefused } from '@/lib/supabase/client';
 import { createSupabaseProxyClient, type ProxySupabase } from '@/lib/supabase/proxy';
+import { busyResponse } from './busy';
 import { decideAccess, type SessionState } from './decide';
 
 function isPrefetch(request: NextRequest): boolean {
@@ -56,6 +58,11 @@ export async function guardRequest(
 ): Promise<NextResponse> {
   const client = createSupabaseProxyClient(request);
   const session = client ? await readSession(client.supabase, request) : null;
+  // Auth refused to renew the session for load (docs/adr/0086): the person stays signed in with
+  // the same cookies, nothing is read for them, and the next request tries again.
+  if (!session && client && refreshRefused(client.supabase)) {
+    return client.applyTo(busyResponse(forwardHeaders['x-nonce']));
+  }
   const { pathname, search } = request.nextUrl;
   const decision = decideAccess(pathname, search, session);
 

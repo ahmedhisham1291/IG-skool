@@ -2,14 +2,13 @@
 // cookies a token refresh writes, so the proxy can put them on whatever response it returns.
 
 import 'server-only';
-import { createServerClient } from '@supabase/ssr';
-import type { Database } from '@ig-skool/shared';
 import type { NextRequest, NextResponse } from 'next/server';
 
 import { env } from '@/lib/env';
-import { authCookieOptions, type PendingCookie } from './cookies';
+import { createPanelClient, type PanelSupabase } from './client';
+import type { PendingCookie } from './cookies';
 
-export type ProxySupabase = ReturnType<typeof createServerClient<Database>>;
+export type ProxySupabase = PanelSupabase;
 
 export interface ProxyClient {
   supabase: ProxySupabase;
@@ -22,18 +21,15 @@ export function createSupabaseProxyClient(request: NextRequest): ProxyClient | n
   if (!env.supabase) return null;
   const pending: PendingCookie[] = [];
   const headers: Record<string, string> = {};
-  const supabase = createServerClient<Database>(env.supabase.url, env.supabase.anonKey, {
-    cookieOptions: authCookieOptions,
-    cookies: {
-      getAll: () => request.cookies.getAll(),
-      setAll(list, cacheHeaders) {
-        for (const cookie of list) {
-          // Later reads in this request (and the page it renders) see the new tokens.
-          request.cookies.set(cookie.name, cookie.value);
-          pending.push(cookie);
-        }
-        Object.assign(headers, cacheHeaders);
-      },
+  const supabase = createPanelClient(env.supabase.url, env.supabase.anonKey, {
+    getAll: () => request.cookies.getAll(),
+    setAll(list, cacheHeaders) {
+      for (const cookie of list) {
+        // Later reads in this request (and the page it renders) see the new tokens.
+        request.cookies.set(cookie.name, cookie.value);
+        pending.push(cookie);
+      }
+      Object.assign(headers, cacheHeaders);
     },
   });
   return {
