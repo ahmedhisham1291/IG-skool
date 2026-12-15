@@ -178,12 +178,13 @@ describe('mini player rules', () => {
     expect(followFactor(true)).toBe(0);
   });
 
-  it('starts about half the width, 16:9, with room for its controls and the handle', () => {
+  it('starts about half the width, never below the smallest, 16:9, with room for its controls', () => {
     const width = miniDefaultWidth({ width: 390, height: 844 });
-    expect(width).toBe(187);
+    expect(width).toBe(240);
+    expect(miniDefaultWidth({ width: 540, height: 844 })).toBe(Math.round(540 * 0.48));
     expect(miniDefaultWidth({ width: 1024, height: 768 })).toBe(280);
     const frame = { left: 0, top: 0, width, height: miniHeight(width) };
-    expect(frame.height).toBeCloseTo((187 * 9) / 16);
+    expect(frame.height).toBeCloseTo((240 * 9) / 16);
     expect(frame.height).toBeGreaterThanOrEqual(2 * MINI_CONTROL);
     expect(miniContentPad(frame)).toBe(frame.height + 16);
     const [close, toggle, handle] = miniControlBoxes(frame);
@@ -449,9 +450,9 @@ describe('mini player on the lesson page', () => {
   it('starts small in the bottom right corner, below the pinned row and inside the area', async () => {
     await floatWindow();
     const at = drawn();
-    expect(at.width).toBe(187);
-    expect(at.left).toBeCloseTo(374 - 187);
-    expect(at.top).toBeCloseTo(684 - (187 * 9) / 16);
+    expect(at.width).toBe(240);
+    expect(at.left).toBeCloseTo(374 - 240);
+    expect(at.top).toBeCloseTo(684 - (240 * 9) / 16);
   });
 
   it('follows a drag and stays where it is dropped, without a tap', async () => {
@@ -478,8 +479,8 @@ describe('mini player on the lesson page', () => {
     await floatWindow();
     await gesture(screen.getByTestId('mini-surface'), [[[300, 600]], [[600, 1200]]]);
     await act(async () => jest.advanceTimersByTime(500));
-    expect(drawn().left).toBeCloseTo(374 - 187);
-    expect(drawn().top).toBeCloseTo(684 - (187 * 9) / 16);
+    expect(drawn().left).toBeCloseTo(374 - 240);
+    expect(drawn().top).toBeCloseTo(684 - (240 * 9) / 16);
     await gesture(screen.getByTestId('mini-surface'), [[[300, 600]], [[-400, -900]]]);
     await act(async () => jest.advanceTimersByTime(500));
     expect(drawn().left).toBeCloseTo(16);
@@ -536,7 +537,7 @@ describe('mini player on the lesson page', () => {
         [101, 600],
       ],
     ]);
-    expect(drawn().width).toBe(160);
+    expect(drawn().width).toBe(240);
   });
 
   it('moves and resizes from the screen reader', async () => {
@@ -544,7 +545,7 @@ describe('mini player on the lesson page', () => {
     const surface = screen.getByTestId('mini-surface');
     const resize = screen.getByLabelText('Size of the small video');
     expect(resize.props.accessibilityRole).toBe('adjustable');
-    expect(resize.props.accessibilityValue).toEqual({ min: 0, max: 100, now: 14 });
+    expect(resize.props.accessibilityValue).toEqual({ min: 0, max: 100, now: 0 });
     const action = (node: Node, actionName: string) =>
       fireEvent(node, 'accessibilityAction', { nativeEvent: { actionName } });
     await action(surface, 'topLeft');
@@ -552,14 +553,14 @@ describe('mini player on the lesson page', () => {
     expect(drawn().left).toBeCloseTo(16);
     expect(drawn().top).toBeCloseTo(76);
     await action(resize, 'increment');
-    expect(drawn().width).toBeGreaterThan(187);
-    expect(screen.getByLabelText('Size of the small video').props.accessibilityValue.now).toBe(39);
+    expect(drawn().width).toBeGreaterThan(240);
+    expect(screen.getByLabelText('Size of the small video').props.accessibilityValue.now).toBe(25);
     await action(resize, 'decrement');
     await action(resize, 'decrement');
-    expect(drawn().width).toBe(160);
+    expect(drawn().width).toBe(240);
     await action(surface, 'bottomRight');
     await act(async () => jest.advanceTimersByTime(500));
-    expect(drawn().left).toBeCloseTo(374 - 160);
+    expect(drawn().left).toBeCloseTo(374 - 240);
     const scrollTo = jest.fn();
     if (handle.scrollRef) handle.scrollRef.current = { scrollTo };
     await action(surface, 'activate');

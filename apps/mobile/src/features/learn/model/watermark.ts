@@ -26,10 +26,11 @@ export function watermarkMaxWidth(picture: Size): number {
   return Math.max(0, picture.width - 2 * WATERMARK_INSET);
 }
 
-/** How much to shrink a name whose width at full size is wider than allowed. */
-export function fitScale(fullWidth: number, maxWidth: number): number {
+/** How much to shrink a name whose width at full size is wider than allowed, never below
+ * `floor` (the share of the full size that is 11 points). */
+export function fitScale(fullWidth: number, maxWidth: number, floor = 0): number {
   if (fullWidth <= 0 || maxWidth <= 0) return 1;
-  return Math.min(1, maxWidth / fullWidth);
+  return Math.max(floor, Math.min(1, maxWidth / fullWidth));
 }
 
 /** Room kept under the bottom corners: the burnt-in caption band or the controls, and the inset. */

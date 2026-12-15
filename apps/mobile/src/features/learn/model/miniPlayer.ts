@@ -56,15 +56,17 @@ export interface MiniFrame extends Size {
   top: number;
 }
 
-/** The smallest window: its height (90) holds two 44-point controls and the username stays
- * legible. */
-export const MINI_MIN = 160;
+/** The smallest window, 240 by 135. The username stays at 11 points or more and clear of the
+ * controls: its bottom row then sits between the close control and the play control, and holds
+ * 30 characters at 11 points across the picture less the insets (216 points; 30 characters of
+ * Inter's widest lowercase glyphs after m and w take 214.5). */
+export const MINI_MIN = 240;
 /** The default window is about half the screen's width, at most this. */
 const MINI_DEFAULT_MAX = 280;
 /** Space between the window and the screen's edges (the 4-point grid). */
 export const MINI_MARGIN = 16;
 
-/** The default width: about half the area's width, 160 to 280 points. */
+/** The default width: about half the area's width, 240 to 280 points. */
 export function miniDefaultWidth(area: Size): number {
   return Math.round(Math.min(MINI_DEFAULT_MAX, Math.max(MINI_MIN, area.width * 0.48)));
 }

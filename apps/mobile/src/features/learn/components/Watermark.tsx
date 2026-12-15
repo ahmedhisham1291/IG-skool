@@ -92,7 +92,7 @@ export function Watermark({
   const [full, setFull] = useState<Size>(NONE);
   const picture = pictureBox(frame);
   const size = WATERMARK_FONT_SIZE * watermarkScale(fontScale);
-  const k = fitScale(full.width, watermarkMaxWidth(picture));
+  const k = fitScale(full.width, watermarkMaxWidth(picture), WATERMARK_FONT_SIZE / size);
   const fontSize = size * k;
   const lineHeight = WATERMARK_LINE_HEIGHT * watermarkScale(fontScale) * k;
   const label = { width: full.width * k, height: lineHeight };

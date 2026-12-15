@@ -75,7 +75,7 @@ describe('the allowed area', () => {
   });
 
   it('leaves a frame already inside where it is', () => {
-    const frame = { left: 40, top: 300, width: 200, height: miniHeight(200) };
+    const frame = { left: 40, top: 300, width: 240, height: miniHeight(240) };
     expect(clampFrame(frame, phone)).toEqual(frame);
   });
 });
@@ -83,7 +83,7 @@ describe('the allowed area', () => {
 describe('the kept placement', () => {
   it('starts small in the bottom right corner', () => {
     const frame = placeFrame(defaultPlacement({ width: 390, height: 760 }), phone);
-    expect(frame.width).toBe(187);
+    expect(frame.width).toBe(MINI_MIN);
     expect(frame.left + frame.width).toBe(374);
     expect(frame.top + frame.height).toBeCloseTo(710);
   });
@@ -143,7 +143,7 @@ describe('resizing', () => {
 });
 
 describe('touches', () => {
-  const frame = clampFrame({ left: 187, top: 600, width: 187 }, phone);
+  const frame = clampFrame({ left: 100, top: 600, width: 260 }, phone);
 
   it('is a tap while the finger stays within the slop, and never after it left it', () => {
     let g = startGesture(frame, [{ x: 100, y: 100 }], 'press');
@@ -182,11 +182,11 @@ describe('touches', () => {
       g,
       [
         { x: 100, y: 100 },
-        { x: 160, y: 100 },
+        { x: 150, y: 100 },
       ],
       phone,
     );
-    expect(g.frame.width).toBeCloseTo(frame.width * 1.5);
+    expect(g.frame.width).toBeCloseTo(frame.width * 1.25);
     inside(g.frame, phone);
     // One finger lifted: the size holds.
     const held = moveGesture(g, [{ x: 300, y: 300 }], phone);

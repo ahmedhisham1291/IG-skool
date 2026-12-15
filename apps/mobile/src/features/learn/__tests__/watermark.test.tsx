@@ -9,11 +9,13 @@ import { Dimensions, StyleSheet } from 'react-native';
 import { colors, fonts, palette } from '@/ui';
 import { Watermark } from '../components/Watermark';
 import { contrastOver } from '../model/contrast';
+import { MINI_MIN, miniControlBoxes, miniHeight } from '../model/miniPlayer';
 import { pictureBox, stageFor, type Box, type Size } from '../model/playback';
 import {
   CONTROLS_BAR,
   WATERMARK_FONT_SIZE,
   WATERMARK_INSET,
+  WATERMARK_LINE_HEIGHT,
   allowedCorners,
   cornerBox,
   fitScale,
@@ -90,6 +92,28 @@ describe('watermark corners', () => {
     expect(fitScale(300, 150)).toBe(0.5);
     expect(fitScale(0, 0)).toBe(1);
     expect(watermarkMaxWidth({ width: 320, height: 180 })).toBe(320 - 2 * WATERMARK_INSET);
+  });
+
+  it('never shrinks a name below the 11-point floor', () => {
+    expect(fitScale(300, 150, WATERMARK_FONT_SIZE / 14.3)).toBeCloseTo(11 / 14.3);
+    expect(fitScale(300, 250, WATERMARK_FONT_SIZE / 14.3)).toBeCloseTo(250 / 300);
+  });
+
+  it('keeps the longest username at the floor and clear of the controls at the smallest window', () => {
+    // 30 characters at 0.65 em, Inter's widest lowercase glyph after m and w (measured from the
+    // bundled font): wider than a real long name such as mohamed.abdelrahman_2013_cairo (16.7 em).
+    const longestEm = 30 * 0.65;
+    const window = { width: MINI_MIN, height: miniHeight(MINI_MIN) };
+    const picture = pictureBox(window);
+    const size = WATERMARK_FONT_SIZE * watermarkScale(1.3);
+    const k = fitScale(longestEm * size, watermarkMaxWidth(picture), WATERMARK_FONT_SIZE / size);
+    expect(size * k).toBeGreaterThanOrEqual(WATERMARK_FONT_SIZE);
+    const label = { width: longestEm * size * k, height: WATERMARK_LINE_HEIGHT * 1.3 * k };
+    expect(label.width).toBeLessThanOrEqual(watermarkMaxWidth(picture));
+    expect(allowedCorners(picture, label, miniControlBoxes(window))).toEqual([
+      'bottomLeft',
+      'bottomRight',
+    ]);
   });
 });
 
@@ -189,11 +213,12 @@ describe('Watermark', () => {
     await render(
       <Watermark text="abdelrahman.mostafa_elsayed.07" corner="topRight" moving={false} />,
     );
-    const frame = { width: 200, height: 112.5 };
+    const frame = { width: 240, height: 135 };
     await layout(frame, { width: 230, height: 14 });
     const text = screen.getByTestId('video-watermark', hidden);
     const size = StyleSheet.flatten(text.props.style).fontSize as number;
     expect(size).toBeCloseTo(WATERMARK_FONT_SIZE * SCALE * (watermarkMaxWidth(frame) / 230));
+    expect(size).toBeGreaterThanOrEqual(WATERMARK_FONT_SIZE);
     const before = placed();
     expect(before.left).toBeGreaterThanOrEqual(WATERMARK_INSET - EPS);
     await act(async () => jest.advanceTimersByTime(WATERMARK_MOVE_MS * 3));
