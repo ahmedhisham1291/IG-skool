@@ -11,6 +11,8 @@
 //   heading mark), or a formula that the two apps cut differently.
 // - Titles and the summary are shown as plain text by both apps, so they may hold no markup.
 // - A few style rules catch maths that renders but reads wrong (see `mathStyle` and `textStyle`).
+// - No option is empty, only its id or a bare letter, and no question is tagged with a school year
+//   (W121). A single-choice question worth more than 1 mark is a warning, not a failure.
 // - Every video/captions.vtt is WebVTT with cues in order, not overlapping, and slow enough to read.
 // Node strips the types of the .ts files it imports (Node 22.18 or later).
 
@@ -133,16 +135,41 @@ function webMaths(html) {
   return found;
 }
 
+const ENTITIES = { '&quot;': '"', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&#39;': "'" };
+
+/**
+ * The text the web panel shows from its own rendered HTML: a scan, character by character, that
+ * drops every tag and every `<math>…</math>` element (each becomes `gap`), then decodes the five
+ * entities the renderer writes, in one pass so `&amp;lt;` stays `&lt;`. An unclosed `<` is text.
+ */
+export function htmlText(html, gap = ' ') {
+  let out = '';
+  let i = 0;
+  while (i < html.length) {
+    if (html[i] !== '<') {
+      out += html[i];
+      i += 1;
+      continue;
+    }
+    const mathEnd = html.startsWith('<math', i) ? html.indexOf('</math>', i) : -1;
+    const end = mathEnd >= 0 ? mathEnd + '</math>'.length : html.indexOf('>', i) + 1;
+    if (end <= 0) {
+      out += html.slice(i);
+      break;
+    }
+    out += gap;
+    i = end;
+  }
+  return out.replace(/&(?:quot|amp|lt|gt|#39);/g, (e) => ENTITIES[e]);
+}
+
 /** The problems of one Markdown text, and the maths fragments in it. */
 export function markdownProblems(md) {
   const problems = [];
   const fragments = [];
   const html = renderMathMarkdown(md);
   if (html.includes('math-error')) problems.push('the web panel cannot render a formula');
-  const webText = html
-    .replace(/<math[\s\S]*?<\/math>/g, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&');
+  const webText = htmlText(html);
   if (webText.includes('$')) problems.push('the web panel shows a `$` as text');
   if (/\*\*/.test(webText)) problems.push('the web panel shows `**` as text');
 
@@ -217,6 +244,52 @@ export function assessmentProblems(pack) {
   return problems;
 }
 
+// A plain letter outside maths, optionally in brackets or with a dot: `a`, `(b)`, `C.`. Point
+// labels are written `$A$` or `point A`.
+const BARE_LETTER = /^\(?[A-Za-z]\)?\.?$/;
+// A tag that names a school year (`year 9`, `Year-9`, `y9`, `yr 9`, `grade 9`, `year nine`): kids
+// see tags, and a lesson's year is its folder, not a tag.
+const YEAR_TAG =
+  /^(?:year|yr|y|grade)[\s_-]*(?:0?\d|1[0-3]|seven|eight|nine|ten|eleven|twelve|thirteen)$/i;
+
+/** Problems of the questions themselves: placeholder options and school-year tags (W121). */
+export function questionProblems(questions) {
+  const problems = [];
+  for (const q of questions ?? []) {
+    for (const o of q.options ?? []) {
+      const text = (o.text_md ?? '').trim();
+      if (text === '') problems.push(`${q.ref}.options.${o.id}: the option has no text`);
+      else if (text.toLowerCase() === String(o.id).trim().toLowerCase())
+        problems.push(`${q.ref}.options.${o.id}: the option's text is only its id`);
+      else if (BARE_LETTER.test(text))
+        problems.push(
+          `${q.ref}.options.${o.id}: the option is a bare letter; write the choice itself (a point is $A$)`,
+        );
+    }
+    for (const tag of q.tags ?? [])
+      if (YEAR_TAG.test(String(tag).trim()))
+        problems.push(`${q.ref}.tags: "${tag}" names a school year; kids see tags`);
+  }
+  return problems;
+}
+
+/** Warnings, not failures: a single-choice question worth more than 1 mark where it is used. */
+export function questionWarnings(pack) {
+  const warnings = [];
+  const mcq = new Map(
+    (pack.questions ?? []).filter((q) => q.type === 'mcq').map((q) => [q.ref, q.marks ?? 1]),
+  );
+  for (const [ref, marks] of mcq)
+    if (marks > 1) warnings.push(`${ref}: a single-choice question worth ${marks} marks`);
+  for (const kind of ['quiz', 'exam'])
+    for (const item of pack[kind]?.questions ?? [])
+      if (mcq.has(item.ref) && (item.marks ?? 0) > 1)
+        warnings.push(
+          `${item.ref}: a single-choice question worth ${item.marks} marks in the ${kind}`,
+        );
+  return warnings;
+}
+
 /** The texts of a unit-test.json (W66c): its title and its own questions. */
 export function unitTestTexts(test) {
   const { md } = packTexts({ questions: test.questions ?? [] });
@@ -279,6 +352,7 @@ function main() {
   let fragments = 0;
   let texts = 0;
   const failures = [];
+  const warnings = [];
   for (const file of contentFiles(join(ROOT, 'content'), 'captions.vtt')) {
     texts += 1;
     for (const p of captionProblems(readFileSync(file, 'utf8')))
@@ -293,6 +367,8 @@ function main() {
     const parsed = JSON.parse(readFileSync(file, 'utf8'));
     if (textsOf === packTexts)
       for (const p of assessmentProblems(parsed)) failures.push(`${where}: ${p}`);
+    for (const p of questionProblems(parsed.questions)) failures.push(`${where} ${p}`);
+    for (const w of questionWarnings(parsed)) warnings.push(`${where} ${w}`);
     const { plain, md } = textsOf(parsed);
     for (const [field, text] of plain) {
       texts += 1;
@@ -306,9 +382,10 @@ function main() {
       for (const p of result.problems) failures.push(`${where} ${field}: ${p}`);
     }
   }
+  for (const w of warnings) console.log(`warning: ${w}`);
   for (const f of failures) console.error(f);
   console.log(
-    `content-check: ${texts} texts and ${fragments} maths fragments, ${failures.length} problem(s)`,
+    `content-check: ${texts} texts and ${fragments} maths fragments, ${failures.length} problem(s), ${warnings.length} warning(s)`,
   );
   if (failures.length > 0) process.exit(1);
 }

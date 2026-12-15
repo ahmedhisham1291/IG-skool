@@ -16,6 +16,13 @@ export type Block =
   | { t: 'list'; ordered: boolean; items: Inline[][] }
   | { t: 'math'; v: string };
 
+/**
+ * The characters a backslash escapes, as in CommonMark and the web panel's markdown-it: every
+ * ASCII punctuation character. `\"` shows `"`; `\a` stays as typed. Inside `$...$` and code
+ * nothing is unescaped: LaTeX keeps its backslashes.
+ */
+export const ESCAPABLE = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~';
+
 /** Longer content is cut here: a stem or a page of notes is far shorter. */
 export const MAX_CONTENT_LENGTH = 20_000;
 const MAX_DEPTH = 4;
@@ -66,7 +73,7 @@ export function parseInline(s: string, depth = 0): Inline[] {
   while (i < s.length) {
     const c = s[i];
     const next = s[i + 1];
-    if (c === '\\' && next !== undefined && '\\$*_`'.includes(next)) {
+    if (c === '\\' && next !== undefined && ESCAPABLE.includes(next)) {
       run += next;
       i += 2;
       continue;
