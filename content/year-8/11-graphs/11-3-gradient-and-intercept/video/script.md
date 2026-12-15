@@ -1,206 +1,142 @@
 # Gradient and intercept: video script
 
 - **Lesson:** Year 8, Unit 11 Graphs, lesson 11.3 Gradient and intercept (with the Year 9 part:
-  the equation of a line from two points, rearranging to y = mx + c, gradient as a rate)
-- **Target length:** about 5 minutes (8 scenes, 300 seconds, about 690 words at about 145 words a
-  minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+  rearranging ax + by = c to read the gradient and the y-intercept)
+- **Target length:** about 4 minutes 20 seconds (8 scenes)
+- **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, eleven_v4), about 145 words a minute
 - **Learning objectives:**
-  - Find the gradient of a straight line as rise over run from two points on a grid.
-  - Tell positive, negative and zero gradients apart.
-  - Read the gradient and the y-intercept from y = mx + c, and sketch a line from them.
-  - Know that parallel lines have the same gradient.
-  - Find the equation of a line from two points or its graph, rearrange equations such as
-    2x + 3y = 6 to read the gradient, and read a gradient as a rate.
-- **Pronunciation:** none needed. The letters x, y, m and c are read as letters.
+  - Find the gradient as the change in y when x goes up by 1, and as rise divided by run.
+  - Read the gradient m (the coefficient of x) and the y-intercept c from y = mx + c; the line crosses
+    the y-axis at (0, c).
+  - See that lines with the same gradient are parallel, and lines with the same c share the
+    y-intercept.
+  - Rearrange an equation such as 4x + 2y = 10 to read m and c, and find the x-intercept.
+  - Interpret the gradient and the y-intercept in a situation.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). Hook: Bassel
+  thinks he is losing the savings race to his sister Ayten because his line starts lower; answered
+  in scene 7 (steeper, level after 4 weeks at 140 pounds). Running gag: Bassel reads the wrong
+  number.
+- **Characters (all invented):** Bassel and his sister Ayten.
+- **Pronunciation:** none needed.
 
-## Style notes for the animator
+**Canvas:** 1920 × 1080, background `paper`. Grids are drawn from their equations: every point is
+placed at its coordinates and every line runs between two points worked out from its rule. Grid
+lines `line`, axes `ink`, lines `skyDeep` or `brassDeep`, points `ink`. Numbers on the axes sit
+outside the grid. Corner zones kept clear. One brass arc at the very end.
 
-- Canvas 1920 × 1080, background `paper`. Grids are drawn from their coordinates: every point is
-  placed at its coordinates, every line runs between two points worked out from its equation, and
-  every run goes across from a point of the line and every rise ends on the line, so the rise over
-  the run is the gradient. The ramps of scene 1 are drawn to scale.
-- Grid lines `line`, axes `ink`, lines `skyDeep`, runs `skyDeep`, rises `brassDeep`, intercepts
-  `brassDeep`, points `ink`. Numbers on the axes sit outside the grid.
-- Titles in Jost 500, body in Inter. Right answers in `success`.
-- Motion 260 ms ease-out for moves, 180 ms for fades. One brass arc at the very end.
-- Keep the corner zones clear (x below 520 or above 1400, with y below 200 or above 780).
+---
 
 ## Scene 1: Hook
 
 **Narration:**
-"Two ramps lead into a school in Heliopolis. Ramp A rises one metre over twelve metres across. Ramp
-B rises two metres over eight metres across. Which one is steeper? Ramp B climbs a quarter of a
-metre for every metre across. Ramp A climbs only a twelfth of a metre. So ramp B is steeper. This
-climb for each step across is called the gradient. Today we find gradients, and use them to write
-the equations of lines."
+Bassel and his sister Ayten are both saving for the same pair of football boots. Bassel has forty pounds and saves twenty-five pounds every week. Ayten already has one hundred pounds, but she saves only ten pounds a week. Bassel looks at the graph and says that his line is lower, so he is losing. By the end of this video, you will know whose line is steeper, and the week they draw level.
 
 **On screen:**
-1. 0.0 s: the title "Gradient and intercept" at (960, 130), Jost 56 px.
-2. With "Ramp A rises": ramp A drawn to scale (50 px a metre): 12 m across from (260, 560), 1 m up;
-   "Ramp A" at (560, 440). With the lengths: "12 m" under it, "1 m" at its right end.
-3. With "Ramp B rises": ramp B to the same scale, 8 m across from (1060, 560), 2 m up; "Ramp B", "8
-   m" and "2 m" with their words.
-4. With "a quarter of a metre": 2 ÷ 8 = 1/4 under ramp B; with "a twelfth": 1 ÷ 12 = 1/12 under ramp
-   A.
-5. With "So ramp B is steeper": "steeper" in success under ramp B. With "is called the gradient":
-   "gradient = rise ÷ run" at (960, 840).
+1. 0.0 s: title "Gradient and intercept"; a grid, weeks 0 to 8 across, pounds 0 to 280 up.
+2. "Bassel has forty pounds": his line s = 25w + 40 in `skyDeep`. "Ayten already has": her line s = 10w + 100 in `brassDeep`.
+3. "his line is lower": "Bassel: I am losing" in `muted`.
+4. "whose line is steeper": a large brass "?".
 
-**Duration:** 36 s
+**Duration:** 26 s
 
-## Scene 2: Rise over run
+---
+
+## Scene 2: Gradient
 
 **Narration:**
-"Here is a line through A, at one, two, and B, at five, eight. Start at A and go across, to below B.
-That is the run. Five minus one is four. Then go up to B. That is the rise. Eight minus two is six.
-The gradient is the rise divided by the run. Six divided by four is one and a half. The line goes up
-one and a half for every one across. Any two points on the line give the same gradient."
+Start with y equals three x minus one, and look at what happens to y. Each time x goes up by one, y goes up by three. That steady change is the gradient of the line, so the gradient is three. From any two points, the gradient is the rise divided by the run. From two, five to four, eleven, the line runs two across and rises six. Six divided by two is three, the same gradient wherever you measure it. A bigger gradient means a steeper line.
 
 **On screen:**
-1. 0.0 s: a grid, x from 0 to 6 and y from 0 to 9 (64 px a unit, left edge 560, top 170), and the
-   line y = 1.5x + 0.5 in skyDeep.
-2. With "Here is a line through A" and "and B, at five, eight": the points A(1, 2) and B(5, 8) with
-   their labels.
-3. With "go across": the run drawn from A to (5, 2) in skyDeep; with "That is the run": "run 4"
-   under it; with "Five minus one is four": run = 5 − 1 = 4 at (1080, 320).
-4. With "Then go up to B": the rise from (5, 2) to B in brassDeep; "rise 6" and rise = 8 − 2 = 6
-   with their words.
-5. With "The gradient is the rise divided by the run": gradient = rise over run at (1080, 530); with
-   "Six divided by four": = 6/4 = 1.5 in success.
+1. 0.0 s: grid x from 0 to 5, y from −1 to 14; "y = 3x − 1" and its line.
+2. "goes up by one": a staircase of steps "+1" across and "+3" up.
+3. "the gradient is three": "gradient = 3".
+4. "From two, five to four, eleven": the points, a run of 2 and a rise of 6; "Six divided by two is three": "6 ÷ 2 = 3".
 
-**Duration:** 38 s
+**Duration:** 32 s
 
-## Scene 3: Negative gradients
+---
+
+## Scene 3: A negative gradient
 
 **Narration:**
-"Now a line that goes down. It passes through zero, four, and two, zero. Always go across from left
-to right. The run is two. Then go down to the second point. The rise is zero minus four, which is
-negative four. The gradient is negative four divided by two. That is negative two. Uphill lines have
-a positive gradient. Downhill lines have a negative gradient. And a flat line has a gradient of
-zero."
+Now take y equals eight minus two x, where y goes down as x goes up. Bassel says that the gradient is eight, because eight comes first. But the gradient is the number multiplied by x, called the coefficient of x. Write the equation as y equals negative two x plus eight. The gradient is negative two, and a negative gradient means the line slopes down from left to right. Each step of one to the right takes the line two down.
 
 **On screen:**
-1. 0.0 s: a grid, x from 0 to 4 and y from −1 to 5 (90 px a unit).
-2. With "Now a line that goes down": the line y = −2x + 4 drawn; with "It passes through": the
-   points (0, 4) and (2, 0).
-3. With "The run is two": the run from (0, 4) to (2, 4) and "run 2". With "Then go down": the rise
-   from (2, 4) down to (2, 0); "rise −4" with "which is negative four".
-4. Right column at x = 1140: rise = 0 − 4 = −4, gradient = −4/2, then = −2 in success, each with its
-   words.
-5. With "Uphill lines", "Downhill lines" and "a flat line": "uphill: positive" (success), "downhill:
-   negative" (danger), "flat: zero" (muted).
+1. 0.0 s: grid x from −1 to 5, y from −2 to 10; "y = 8 − 2x" and its line.
+2. "Bassel says": "Bassel: gradient 8?" in `danger`, struck through at "But the gradient".
+3. "Write the equation as": "y = −2x + 8".
+4. "The gradient is negative two": "m = −2" in `success`, and a step of +1 across, −2 down.
 
-**Duration:** 34 s
+**Duration:** 28 s
+
+---
 
 ## Scene 4: The equation y = mx + c
 
 **Narration:**
-"Every straight line that is not vertical can be written as y equals m x plus c. The m is the
-gradient. The c tells you where the line crosses the y-axis. That point is the y-intercept. Take y
-equals three x minus two. The gradient is three. And the line crosses the y-axis at zero, negative
-two. Careful with y equals seven minus four x. Write it as y equals negative four x plus seven. Now
-the gradient is negative four, and c is seven."
+Every straight line that is not vertical can be written as y equals m x plus c. The m is the gradient, which is the coefficient of x. The c is the y-intercept, which is the value of y where the line crosses the y axis. So the line crosses the y axis at the point zero, c. For y equals eight minus two x, the y-intercept is eight, and the line crosses the y axis at zero, eight. For y equals five x, c is zero, so the line goes through the origin. For y equals six, m is zero, and the line is horizontal.
 
 **On screen:**
-1. 0.0 s: y = mx + c at (720, 180), 72 px; a grid on the right, x from −1 to 3 and y from −3 to 7
-   (48 px a unit, left edge 1180).
-2. With "The m is the gradient": "m: the gradient" in skyDeep; with "That point is the y-intercept":
-   "(0, c): the y-intercept" in brassDeep.
-3. With "Take y equals three x minus two": y = 3x − 2 at (400, 440) and its line drawn. With "The
-   gradient is three": m = 3, and a step of 1 across and 3 up from (0, −2) to (1, 1).
-4. With "crosses the y-axis at zero, negative two": c = −2 and a brassDeep point at (0, −2).
-5. With "Careful with y equals seven minus four x": y = 7 − 4x; with "Write it as": y = −4x + 7;
-   with "Now the gradient is negative four": m = −4, c = 7 in success.
+1. 0.0 s: "y = mx + c" large, with labels "gradient" under m and "y-intercept" under c as they are said.
+2. "crosses the y axis at the point zero, c": "crosses at (0, c)".
+3. On a grid: y = 8 − 2x with (0, 8) marked; y = 5x through the origin; y = 6 horizontal, each when said, with "c = 8", "c = 0", "m = 0".
 
-**Duration:** 38 s
+**Duration:** 36 s
 
-## Scene 5: Sketching and parallel lines
+---
+
+## Scene 5: Same gradient, same intercept
 
 **Narration:**
-"To sketch a line, start at the y-intercept. For y equals negative a half x plus three, mark zero,
-three. A gradient of negative a half means two across and one down. Step once, and step again. Then
-rule the line. Now look at three other lines. y equals a half x plus three. y equals a half x. And y
-equals a half x minus two. All three have the same gradient, a half. They are parallel, so they
-never meet. Only c is different."
+Lines with the same gradient are parallel. Y equals two x, y equals two x plus three and y equals two x minus four all have gradient two, so they never meet. Lines with the same value of c share their y-intercept instead. Y equals x plus three, y equals two x plus three, and y equals negative x plus three all cross the y axis at three, like the spokes of a wheel. Changing m turns the line about the point zero, three.
 
 **On screen:**
-1. 0.0 s: a grid, x from −4 to 6 and y from −4 to 6 (56 px a unit, left edge 560, top 190), and y =
-   −½x + 3 at (1240, 260).
-2. With "mark zero, three": a brassDeep point at (0, 3); with "two across and one down": "2 across,
-   1 down".
-3. With "Step once" and "step again": the steps (0, 3) to (2, 2) and (2, 2) to (4, 1), each a run
-   then a rise, and their points. With "Then rule the line": the line from (−2, 4) to (6, 0).
-4. With "Now look at three other lines": the sketch fades out and "parallel lines" appears. Each
-   line y = ½x + 3, y = ½x and y = ½x − 2 is drawn with its words, its equation in its colour at the
-   right.
-5. With "the same gradient": the same step of 2 across and 1 up on each line and "same gradient ½";
-   with "so they never meet": "never meet".
+1. 0.0 s: two grids side by side.
+2. Left: y = 2x, y = 2x + 3, y = 2x − 4 drawn as said; "same gradient: parallel".
+3. Right: y = x + 3, y = 2x + 3, y = −x + 3 drawn as said, all through (0, 3); "same y-intercept".
 
-**Duration:** 38 s
+**Duration:** 30 s
 
-## Scene 6: The equation from two points
+---
+
+## Scene 6: Rearranging, and the x-intercept
 
 **Narration:**
-"Find the equation of the line through P, at one, five, and Q, at four, negative one. First, the
-gradient. The rise is negative one minus five, which is negative six. The run is four minus one,
-which is three. So m is negative two. Next, put P into y equals negative two x plus c. Five equals
-negative two plus c, so c is seven. The line is y equals negative two x plus seven. Check it with Q.
-Negative eight plus seven is negative one. It fits."
+Some equations need rearranging first, like four x plus two y equals ten. Take away four x, and two y equals ten minus four x. Divide every term by two, and y equals five minus two x. So the gradient is negative two, and the y-intercept is five. Where does the line cross the x axis? Put y equal to zero, and four x equals ten, so the x-intercept is two and a half. Check it: five minus two times two and a half makes zero.
 
 **On screen:**
-1. 0.0 s: a grid, x from −1 to 5 and y from −2 to 8 (56 px a unit), with P(1, 5) and Q(4, −1) and
-   their labels.
-2. With "The rise is negative one minus five": the rise drawn at x = 4 from y = 5 down to Q, and
-   rise = −1 − 5 = −6 at (1060, 240). With "The run is four minus one": the run from P to (4, 5) and
-   run = 4 − 1 = 3.
-3. With "So m is negative two": m = −6 ÷ 3 = −2. With "Five equals negative two plus c": 5 = −2 × 1
-   + c. With "so c is seven": c = 7 and a brassDeep point at (0, 7).
-4. With "The line is y equals negative two x plus seven": the line from (−0.5, 8) to (4.5, −2) and y
-   = −2x + 7 in success.
-5. With "Negative eight plus seven is negative one": −2 × 4 + 7 = −1 in muted.
+1. 0.0 s: "4x + 2y = 10"; a small grid on the right.
+2. Each working line as it is said: "2y = 10 − 4x", "y = 5 − 2x".
+3. "the gradient is negative two": "m = −2, c = 5" and the line, with (0, 5) marked.
+4. "the x-intercept is two and a half": (2.5, 0) marked and "x-intercept 2.5".
 
-**Duration:** 39 s
+**Duration:** 32 s
 
-## Scene 7: Rearranging, and gradient as a rate
+---
+
+## Scene 7: The boots: steeper, and level
 
 **Narration:**
-"Some equations need rearranging first. Take two x plus three y equals six. Subtract two x from both
-sides. Three y equals negative two x plus six. Divide every term by three. y equals negative two
-thirds x plus two. So the gradient is negative two thirds, not two. On a real-life graph, the
-gradient is a rate. A tank starts with twenty litres. After two minutes it holds fifty litres. After
-six minutes it holds one hundred and ten. That is sixty litres in four minutes. The gradient is
-fifteen litres per minute."
+Back to the football boots, with the two savings functions. Bassel's savings are s equals twenty-five w plus forty, and Ayten's are s equals ten w plus one hundred. Bassel's gradient is twenty-five pounds a week, so his line is steeper. Ayten's y-intercept is higher, because she started with more money. They draw level when twenty-five w plus forty equals ten w plus one hundred. So fifteen w equals sixty, and w is four. After four weeks, both of them have one hundred and forty pounds, and after that Bassel is ahead.
 
 **On screen:**
-1. 0.0 s: "Rearrange first" at (700, 150), and a grid on the right: t from 0 to 6 minutes (80 px a
-   minute), V from 0 to 120 litres (40 px for 10 litres), left edge 1000, top 240.
-2. With their words: 2x + 3y = 6, 3y = −2x + 6, and y = −⅔x + 2 in success at x = 560; with "So the
-   gradient is negative two thirds": "gradient −⅔, not 2".
-3. With "On a real-life graph": the axis names "time (minutes)" and "litres". With "A tank starts
-   with twenty litres": a brassDeep point at (0, 20) and "starts at 20 litres".
-4. With "After two minutes" and "After six minutes": the points (2, 50) and (6, 110), then the line
-   V = 15t + 20 from t = 0 to 6.
-5. With "That is sixty litres in four minutes": the run from (2, 50) to (6, 50) and the rise to (6,
-   110), labelled "4 minutes" and "60 litres". With "fifteen litres per minute": "15 litres per
-   minute" in success.
+1. 0.0 s: the grid of scene 1 with both lines.
+2. "Bassel's gradient is twenty-five": "gradient 25 pounds a week" in `skyDeep`. "Ayten's y-intercept": (0, 100) marked, "y-intercept 100" in `brassDeep`.
+3. "They draw level": the equation; "w is four": "w = 4"; "one hundred and forty pounds": the meeting point (4, 140) ringed.
 
-**Duration:** 41 s
+**Duration:** 40 s
 
-## Scene 8: Watch out, and summary
+---
+
+## Scene 8: Your turn, and summary
 
 **Narration:**
-"Watch out for three mistakes. The rise goes on top, and the run goes underneath. A downhill line
-needs a minus sign. And rearrange before you read the gradient. To sum up. The gradient is the rise
-over the run. In y equals m x plus c, m is the gradient and c gives the y-intercept. Parallel lines
-have the same gradient. From two points, find m first, then c. And on a real-life graph, the
-gradient is a rate."
+Now it is your turn, with a tank of water on a school trip. The tank holds w litres after t minutes, where w equals sixty minus four t. What are the gradient and the y-intercept, and what do they mean? Pause the video now and decide before you listen on. The gradient is negative four, so four litres flow out every minute. The y-intercept is sixty, which is the water in the tank at the start. The x-intercept is fifteen, the minute when the tank is empty. In y equals m x plus c, m is the gradient and c is the y-intercept.
 
 **On screen:**
-1. 0.0 s: "Watch out" at (960, 150).
-2. With their words: "Rise on top: rise over run, not run over rise", "Downhill line: negative
-   gradient", "Rearrange to y = mx + c first", at x = 400.
-3. With "To sum up": the list fades and "Summary" appears; five lines from y = 260, each with its
-   words.
-4. One second after "the gradient is a rate": the brass arc at (960, 790).
+1. 0.0 s: "Your turn"; "w = 60 − 4t".
+2. "Pause the video" in `brassDeep`.
+3. "The gradient is negative four": "gradient −4: 4 litres out each minute"; "The y-intercept is sixty": "y-intercept 60: water at the start".
+4. "In y equals m x plus c": "y = mx + c: m gradient, c y-intercept"; the brass arc at the end.
 
 **Duration:** 36 s
