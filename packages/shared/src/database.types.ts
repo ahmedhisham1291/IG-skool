@@ -491,31 +491,40 @@ export type Database = {
       };
       billing_intents: {
         Row: {
+          amount_cents: number | null;
           created_at: string;
           expires_at: string;
           id: string;
+          kind: string;
           parent_id: string;
           plan_id: string;
           provider: string;
+          subscription_id: string | null;
           used_at: string | null;
         };
         ComputedFields: never;
         Insert: {
+          amount_cents?: number | null;
           created_at?: string;
           expires_at: string;
           id?: string;
+          kind?: string;
           parent_id: string;
           plan_id: string;
           provider: string;
+          subscription_id?: string | null;
           used_at?: string | null;
         };
         Update: {
+          amount_cents?: number | null;
           created_at?: string;
           expires_at?: string;
           id?: string;
+          kind?: string;
           parent_id?: string;
           plan_id?: string;
           provider?: string;
+          subscription_id?: string | null;
           used_at?: string | null;
         };
         Relationships: [
@@ -559,6 +568,109 @@ export type Database = {
             columns: ['plan_id'];
             isOneToOne: false;
             referencedRelation: 'plans';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_intents_subscription_id_fkey';
+            columns: ['subscription_id'];
+            isOneToOne: false;
+            referencedRelation: 'subscriptions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      billing_payments: {
+        Row: {
+          amount_cents: number;
+          created_at: string;
+          currency: string;
+          id: string;
+          kind: string;
+          paid_at: string;
+          parent_id: string;
+          plan_id: string;
+          provider: string;
+          provider_txn_ref: string;
+          refunded_at: string | null;
+          subscription_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_cents: number;
+          created_at?: string;
+          currency: string;
+          id?: string;
+          kind: string;
+          paid_at: string;
+          parent_id: string;
+          plan_id: string;
+          provider: string;
+          provider_txn_ref: string;
+          refunded_at?: string | null;
+          subscription_id?: string | null;
+        };
+        Update: {
+          amount_cents?: number;
+          created_at?: string;
+          currency?: string;
+          id?: string;
+          kind?: string;
+          paid_at?: string;
+          parent_id?: string;
+          plan_id?: string;
+          provider?: string;
+          provider_txn_ref?: string;
+          refunded_at?: string | null;
+          subscription_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_payments_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_payments_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'billing_payments_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'billing_payments_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'billing_payments_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'billing_payments_plan_id_fkey';
+            columns: ['plan_id'];
+            isOneToOne: false;
+            referencedRelation: 'plans';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_payments_subscription_id_fkey';
+            columns: ['subscription_id'];
+            isOneToOne: false;
+            referencedRelation: 'subscriptions';
             referencedColumns: ['id'];
           },
         ];
@@ -3469,6 +3581,25 @@ export type Database = {
       unregister_push_token: { Args: { p_token: string }; Returns: boolean };
       use_kid_code: { Args: { p_code: string; p_kid: string }; Returns: boolean };
       use_totp_step: { Args: { p_step: number; p_user: string }; Returns: boolean };
+      web_billing_apply: {
+        Args: { p_environment: string; p_event_id: string; p_provider: string; p_txn: Json };
+        Returns: string;
+      };
+      web_billing_failed: { Args: { p_provider: string; p_txn: Json }; Returns: string };
+      web_billing_interval: { Args: { p_plan: string }; Returns: string };
+      web_billing_paid_intent: {
+        Args: { p_environment: string; p_provider: string; p_txn: Json };
+        Returns: string;
+      };
+      web_billing_refunded: {
+        Args: { p_parent: string; p_provider: string; p_txn: Json };
+        Returns: string;
+      };
+      web_billing_renewed: { Args: { p_provider: string; p_txn: Json }; Returns: string };
+      web_billing_schedule: {
+        Args: { p_action: string; p_parent: string; p_plan: string; p_subscription: string };
+        Returns: string;
+      };
       weekly_kid_summary: {
         Args: { p_kids: string[]; p_since: string; p_until: string };
         Returns: {
