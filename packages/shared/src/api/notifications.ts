@@ -109,9 +109,15 @@ export const sendNotificationRequest = z.strictObject({
 export const sendNotificationResponse = z.object({
   events: z.number().int().min(0),
   failed_events: z.number().int().min(0),
+  /** Claimed events handed back untouched because the run ran out of time (docs/adr/0089). */
+  events_released: z.number().int().min(0),
+  /** Events stuck at their last try with no run left to finish them, now closed unsent. */
+  events_abandoned: z.number().int().min(0),
   notifications: z.number().int().min(0),
   pushes_sent: z.number().int().min(0),
   push_errors: z.number().int().min(0),
+  /** Pushes not tried because the run budget was used up; their inbox rows are stored. */
+  pushes_skipped: z.number().int().min(0),
   receipts_checked: z.number().int().min(0),
   tokens_removed: z.number().int().min(0),
 });

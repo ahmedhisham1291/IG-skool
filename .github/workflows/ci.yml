@@ -333,6 +333,12 @@ jobs:
           echo "WHATSAPP_MOCK_CODE=135790" >> supabase/functions/.env
           echo "SECOND_STEP_KEY=$(openssl rand -base64 32)" >> supabase/functions/.env
           echo "E2E_WHATSAPP_CODE=135790" >> "$GITHUB_ENV"
+      # The Mux webhook secret alone (an invented phrase, no Mux API keys): mux-webhook checks
+      # signatures while the other video functions still answer not_configured (adr 0089).
+      - name: Mux webhook secret for the functions
+        run: |
+          echo 'MUX_WEBHOOK_SECRET="an e2e webhook phrase"' >> supabase/functions/.env
+          echo "E2E_MUX_WEBHOOK_SECRET=an e2e webhook phrase" >> "$GITHUB_ENV"
       # The stack's ports (54320 to 54329, supabase/config.jsonc) lie inside Linux's ephemeral port
       # range (32768 to 60999). An outgoing connection made while the stack starts (an image pull,
       # the CLI's own connection to the database) can be given one of them as its source port, and

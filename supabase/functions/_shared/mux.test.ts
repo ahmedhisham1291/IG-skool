@@ -128,4 +128,9 @@ Deno.test('env: Mux is on only with all five variables; the upload origin defaul
   assert.equal(on.muxUploadCorsOrigin, '*');
   const origin = parseEnv({ ...base, MUX_UPLOAD_CORS_ORIGIN: 'https://panel.example.com' });
   assert.equal(origin.muxUploadCorsOrigin, 'https://panel.example.com');
+  // The webhook secret alone turns on the signature check only; uploads and playback stay off.
+  const hookOnly = parseEnv({ ...base, MUX_WEBHOOK_SECRET: 'an e2e webhook phrase' });
+  assert.equal(hookOnly.mux, null);
+  assert.equal(hookOnly.muxWebhookSecret, 'an e2e webhook phrase');
+  assert.equal(parseEnv({ ...base, ...mux, MUX_WEBHOOK_SECRET: ' ' }).muxWebhookSecret, null);
 });

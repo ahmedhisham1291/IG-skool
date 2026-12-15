@@ -54,7 +54,7 @@ Deno.test('Expo push: sends with the access token and maps tickets in order', as
   assert.equal(sent[0].sound, 'default');
 });
 
-Deno.test('Expo push: retries 429, 5xx and network errors, not 400', async () => {
+Deno.test('Expo push: retries 429 and 5xx, not 400 nor a send without an answer', async () => {
   const retried = fakeFetch([
     new Response('busy', { status: 429 }),
     new Response('down', { status: 503 }),
@@ -68,9 +68,34 @@ Deno.test('Expo push: retries 429, 5xx and network errors, not 400', async () =>
   await assert.rejects(new ExpoPushSender(ENV, bad.fn, noSleep).send([MESSAGE]), /status 400/);
   assert.equal(bad.calls.length, 1);
 
+  // Expo may have taken a send whose answer was lost: a second try could push it twice.
   const offline = fakeFetch([]);
   await assert.rejects(new ExpoPushSender(ENV, offline.fn, noSleep).send([MESSAGE]), /network/);
-  assert.equal(offline.calls.length, 4);
+  assert.equal(offline.calls.length, 1);
+
+  // A receipt lookup only reads, so it is tried again.
+  const reads = fakeFetch([]);
+  await assert.rejects(new ExpoPushSender(ENV, reads.fn, noSleep).receipts(['r1']), /network/);
+  assert.equal(reads.calls.length, 4);
+});
+
+Deno.test('Expo push: a retry starts only when it can end before the deadline', async () => {
+  let now = 0;
+  const clock = () => now;
+  const sleep = (ms: number) => Promise.resolve(void (now += ms));
+  const busy = () => [503, 503, 503, 503].map((status) => new Response('down', { status }));
+
+  // Time limit 10 s: the first retry (0.5 s wait) fits before 11 s, the second (1 s) does not.
+  const tight = fakeFetch(busy());
+  const sender = new ExpoPushSender(ENV, tight.fn, sleep, 10_000, clock);
+  await assert.rejects(sender.send([MESSAGE], 11_000), /status 503/);
+  assert.equal(tight.calls.length, 2);
+
+  now = 0;
+  const past = fakeFetch(busy());
+  const late = new ExpoPushSender(ENV, past.fn, sleep, 10_000, clock);
+  await assert.rejects(late.receipts(['r1'], 5_000), /status 503/);
+  assert.equal(past.calls.length, 1, 'no retry once the deadline is near');
 });
 
 Deno.test('Expo push: refuses more than one batch and reads receipts', async () => {

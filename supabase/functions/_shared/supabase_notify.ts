@@ -3,18 +3,19 @@
 // weekly_kid_summary().
 import { type AppSettingRow, featureKey, isFeatureOn, readFeatureSwitches } from '@ig-skool/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type {
-  EventContext,
-  KidRef,
-  KidWeekData,
-  NewNotification,
-  NotificationEvent,
-  NotifyStore,
-  NotifySwitch,
-  PushTicketRow,
-  PushTokenRow,
-  Recipient,
-  StoredNotification,
+import {
+  type EventContext,
+  type KidRef,
+  type KidWeekData,
+  MAX_EVENT_CLAIMS,
+  type NewNotification,
+  type NotificationEvent,
+  type NotifyStore,
+  type NotifySwitch,
+  type PushTicketRow,
+  type PushTokenRow,
+  type Recipient,
+  type StoredNotification,
 } from './notify_ports.ts';
 
 /** Ids per `in (...)` filter, to keep request URLs short. */
@@ -186,6 +187,28 @@ export class SupabaseNotifyStore implements NotifyStore {
       ? { processed_at: new Date().toISOString(), last_error: error }
       : { claimed_at: null, last_error: error };
     check(await this.db.from('notification_events').update(patch).eq('id', id), 'events.update');
+  }
+
+  async releaseEvent(event: NotificationEvent): Promise<void> {
+    // Matched on the try count it was claimed with, so a later claim by another run is untouched.
+    const res = await this.db
+      .from('notification_events')
+      .update({ claimed_at: null, tries: event.tries - 1 })
+      .eq('id', event.id)
+      .eq('tries', event.tries)
+      .is('processed_at', null);
+    check(res, 'events.release');
+  }
+
+  async closeAbandonedEvents(claimedBefore: Date, error: string): Promise<number> {
+    const res = await this.db
+      .from('notification_events')
+      .update({ processed_at: new Date().toISOString(), last_error: error })
+      .is('processed_at', null)
+      .gte('tries', MAX_EVENT_CLAIMS)
+      .lt('claimed_at', claimedBefore.toISOString())
+      .select('id');
+    return ((check(res, 'events.close_abandoned') ?? []) as { id: string }[]).length;
   }
 
   async pruneEvents(before: Date): Promise<void> {

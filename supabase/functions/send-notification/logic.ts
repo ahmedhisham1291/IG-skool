@@ -3,11 +3,13 @@
 // one inbox row per recipient, pushes the new rows through Expo to users whose push preference
 // is on, then reads the receipts of pushes older than 15 minutes and removes dead tokens. While the
 // `feature.notifications` switch is off, events are claimed and closed without an inbox row or push.
+// A slow push service cannot cost an inbox row: every claimed event is stored and closed before
+// the first push, and pushes stop at the run budget (docs/adr/0089).
 import type { z } from 'zod';
-import type {
-  NotificationEvent,
-  NotifyStore,
-  StoredNotification,
+import {
+  MAX_EVENT_CLAIMS,
+  type NotificationEvent,
+  type StoredNotification,
 } from '../_shared/notify_ports.ts';
 import {
   DEAD_TOKEN_ERROR,
@@ -24,7 +26,15 @@ import { safeFailure, safeFailureText } from '../_shared/log_safe.ts';
 type Stats = z.infer<typeof output>;
 
 export const DEFAULT_MAX_EVENTS = 50;
-export const MAX_EVENT_TRIES = 5;
+export const MAX_EVENT_TRIES = MAX_EVENT_CLAIMS;
+/**
+ * No event is taken and no push or receipt read starts after this much of a run. The rest of the
+ * platform's 150 s wall clock is for the call in hand (Expo's time limit is 10 s) and the cleanup.
+ */
+export const PUSH_BUDGET_MS = 100_000;
+/** An event at its last try still open this long after that claim has no run left to finish it. */
+export const ABANDONED_AFTER_MS = 60 * 60 * 1000;
+export const ABANDONED_ERROR = 'abandoned';
 /** Expo advises reading receipts about 15 minutes after sending, and keeps them for 24 hours. */
 export const RECEIPT_DELAY_MS = 15 * 60 * 1000;
 export const RECEIPT_TTL_MS = 24 * 60 * 60 * 1000;
@@ -36,14 +46,15 @@ function chunks<T>(items: T[], size: number): T[][] {
   return out;
 }
 
-/** Pushes new inbox rows to every token of users whose push preference is on. */
+/** Pushes new inbox rows to every token of users whose push preference is on, until `deadline`. */
 async function deliver(
-  notify: NotifyStore,
+  deps: ScheduledDeps,
   push: PushSender,
   rows: StoredNotification[],
   stats: Stats,
-  log: ScheduledDeps['log'],
+  deadline: number,
 ): Promise<void> {
+  const { notify, log } = deps;
   if (rows.length === 0) return;
   const allowed = await notify.pushAllowed([...new Set(rows.map((r) => r.user_id))]);
   if (allowed.size === 0) return;
@@ -65,9 +76,16 @@ async function deliver(
   }
   const dead = new Set<string>();
   for (const batch of chunks(messages, PUSH_SEND_BATCH)) {
+    if (deps.now().getTime() >= deadline) {
+      stats.pushes_skipped += batch.length;
+      continue;
+    }
     let tickets;
     try {
-      tickets = await push.send(batch.map((m) => m.message));
+      tickets = await push.send(
+        batch.map((m) => m.message),
+        deadline,
+      );
     } catch (error) {
       stats.push_errors += batch.length;
       log.error('send-notification.push_failed', {
@@ -92,41 +110,73 @@ async function deliver(
   if (dead.size > 0) stats.tokens_removed += await notify.removeTokens([...dead]);
 }
 
-async function processEvent(
+/** Writes the inbox rows of one event and closes it. Null when it failed (it is then retried). */
+async function storeEvent(
   deps: ScheduledDeps,
   event: NotificationEvent,
   stats: Stats,
-): Promise<void> {
+): Promise<StoredNotification[] | null> {
   const { notify } = deps;
-  let stored: StoredNotification[];
   try {
     const ctx = await notify.eventContext(event);
     const rows = ctx ? buildNotifications(event, ctx, await notify.audience(event)) : [];
-    stored = rows.length > 0 ? await notify.insertNotifications(rows) : [];
+    const stored = rows.length > 0 ? await notify.insertNotifications(rows) : [];
     stats.notifications += stored.length;
     await notify.finishEvent(event.id, null, true);
+    return stored;
   } catch (error) {
     stats.failed_events++;
     deps.log.error('send-notification.event_failed', { event: event.id, ...safeFailure(error) });
     // last_error keeps the safe form too: messages can hold names, emails or rows.
     await notify.finishEvent(event.id, safeFailureText(error), event.tries >= MAX_EVENT_TRIES);
-    return;
+    return null;
   }
-  // The inbox rows are written; a push that fails now is not retried (the inbox still has it).
+}
+
+/** Stores every claimed event the budget allows, hands the rest back, then pushes. */
+async function processEvents(
+  deps: ScheduledDeps,
+  events: NotificationEvent[],
+  stats: Stats,
+  deadline: number,
+): Promise<void> {
+  const stored: { event: string; rows: StoredNotification[] }[] = [];
+  for (const event of events) {
+    if (deps.now().getTime() >= deadline) {
+      await deps.notify.releaseEvent(event);
+      stats.events_released++;
+      continue;
+    }
+    const rows = await storeEvent(deps, event, stats);
+    if (rows) stored.push({ event: event.id, rows });
+  }
+  // The inbox rows are written and the events closed; a push that fails now is not retried (the
+  // inbox still has it).
   if (!deps.push) return;
-  try {
-    await deliver(notify, deps.push, stored, stats, deps.log);
-  } catch (error) {
-    deps.log.error('send-notification.deliver_failed', { event: event.id, ...safeFailure(error) });
+  for (const { event, rows } of stored) {
+    try {
+      await deliver(deps, deps.push, rows, stats, deadline);
+    } catch (error) {
+      deps.log.error('send-notification.deliver_failed', { event, ...safeFailure(error) });
+    }
   }
 }
 
 /** Reads due receipts, removes tokens Expo reports gone, and forgets settled tickets. */
-async function checkReceipts(deps: ScheduledDeps, push: PushSender, stats: Stats): Promise<void> {
+async function checkReceipts(
+  deps: ScheduledDeps,
+  push: PushSender,
+  stats: Stats,
+  deadline: number,
+): Promise<void> {
   const now = deps.now().getTime();
+  if (now >= deadline) return;
   const due = await deps.notify.dueTickets(new Date(now - RECEIPT_DELAY_MS), PUSH_RECEIPT_BATCH);
   if (due.length === 0) return;
-  const receipts = await push.receipts(due.map((t) => t.ticket_id));
+  const receipts = await push.receipts(
+    due.map((t) => t.ticket_id),
+    deadline,
+  );
   const settled: string[] = [];
   const dead = new Set<string>();
   for (const ticket of due) {
@@ -143,16 +193,32 @@ async function checkReceipts(deps: ScheduledDeps, push: PushSender, stats: Stats
   if (settled.length > 0) await deps.notify.deleteTickets(settled);
 }
 
+/** Closes the events no claim takes again, so pruning removes them after the retention time. */
+async function closeAbandoned(deps: ScheduledDeps, stats: Stats): Promise<void> {
+  const before = new Date(deps.now().getTime() - ABANDONED_AFTER_MS);
+  stats.events_abandoned = await deps.notify.closeAbandonedEvents(before, ABANDONED_ERROR);
+  if (stats.events_abandoned > 0) {
+    deps.log.error('send-notification.events_abandoned', {
+      code: ABANDONED_ERROR,
+      count: stats.events_abandoned,
+    });
+  }
+}
+
 export const spec: ScheduledSpec<typeof input, Stats> = {
   name: 'send-notification',
   input,
   async run(deps, body) {
+    const deadline = deps.now().getTime() + PUSH_BUDGET_MS;
     const stats: Stats = {
       events: 0,
       failed_events: 0,
+      events_released: 0,
+      events_abandoned: 0,
       notifications: 0,
       pushes_sent: 0,
       push_errors: 0,
+      pushes_skipped: 0,
       receipts_checked: 0,
       tokens_removed: 0,
     };
@@ -161,11 +227,10 @@ export const spec: ScheduledSpec<typeof input, Stats> = {
     const on = await deps.notify.featureOn('notifications');
     const events = await deps.notify.claimEvents(body.max_events ?? DEFAULT_MAX_EVENTS);
     stats.events = events.length;
-    for (const event of events) {
-      if (on) await processEvent(deps, event, stats);
-      else await deps.notify.finishEvent(event.id, null, true);
-    }
-    if (deps.push) await checkReceipts(deps, deps.push, stats);
+    if (on) await processEvents(deps, events, stats, deadline);
+    else for (const event of events) await deps.notify.finishEvent(event.id, null, true);
+    if (deps.push) await checkReceipts(deps, deps.push, stats, deadline);
+    await closeAbandoned(deps, stats);
     await deps.notify.pruneEvents(new Date(deps.now().getTime() - EVENT_RETENTION_MS));
     return stats;
   },

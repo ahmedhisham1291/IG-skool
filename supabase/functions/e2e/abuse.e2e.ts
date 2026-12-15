@@ -26,6 +26,7 @@ import {
   kidEmail,
 } from './helpers.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { hmacSha256Hex } from '../_shared/mux_crypto.ts';
 
 const LESSON = '00000000-0000-4000-8300-000000000001';
 const QUIZ = '00000000-0000-4000-8500-000000000001';
@@ -381,27 +382,46 @@ Deno.test('abuse: oversized, malformed and unknown input is refused', async () =
   assert.doesNotMatch(body, /stack|at file:|Error:/, 'no internal details');
 });
 
-Deno.test('abuse: a forged Mux webhook changes nothing', async () => {
+// The e2e job sets MUX_WEBHOOK_SECRET alone (no Mux API keys), so mux-webhook checks signatures
+// while every other video function still answers not_configured and nothing reaches Mux.
+Deno.test('abuse: a forged or stale Mux webhook is refused at its signature', async () => {
+  const secret = Deno.env.get('E2E_MUX_WEBHOOK_SECRET');
+  assert.ok(secret, 'set E2E_MUX_WEBHOOK_SECRET (see the e2e job in ci.yml)');
   const before = await sql(`select coalesce(max(status::text), '') from public.lesson_videos`);
   const event = JSON.stringify({
     type: 'video.asset.ready',
     data: { id: 'forged-asset', upload_id: 'forged-upload', playback_ids: [] },
   });
-  for (const signature of [null, `t=${Math.floor(Date.now() / 1000)},v1=${'0'.repeat(64)}`]) {
+  const now = Math.floor(Date.now() / 1000);
+  const sign = async (t: number, body: string, key = secret) =>
+    `t=${t},v1=${await hmacSha256Hex(key, `${t}.${body}`)}`;
+  const post = async (signature: string | null, body = event) => {
     const headers: Record<string, string> = { 'content-type': 'application/json' };
     if (signature) headers['mux-signature'] = signature;
-    const res = await fetch(`${URL}/functions/v1/mux-webhook`, {
-      method: 'POST',
-      headers,
-      body: event,
-    });
-    assert.ok(res.status >= 400, `status ${res.status}`);
-    await res.body?.cancel();
+    const res = await fetch(`${URL}/functions/v1/mux-webhook`, { method: 'POST', headers, body });
+    return { status: res.status, body: await res.json() };
+  };
+  const forged: [string, string | null][] = [
+    ['no signature', null],
+    ['a made-up signature', `t=${now},v1=${'0'.repeat(64)}`],
+    ['signed with another secret', await sign(now, event, 'a guessed webhook phrase')],
+    ['a stale timestamp', await sign(now - 600, event)],
+  ];
+  for (const [what, signature] of forged) {
+    const res = await post(signature);
+    assert.equal(res.status, 401, what);
+    assert.equal(res.body.error?.code, 'unauthenticated', what);
   }
   assert.equal(
     await sql(`select coalesce(max(status::text), '') from public.lesson_videos`),
     before,
   );
+
+  // A correctly signed event passes the check: an unknown type is acknowledged and ignored.
+  const ping = JSON.stringify({ type: 'video.e2e.ping', data: {} });
+  const signed = await post(await sign(now, ping), ping);
+  assert.equal(signed.status, 200, JSON.stringify(signed.body));
+  assert.deepEqual(signed.body.data, { handled: false, action: 'ignored' });
 });
 
 Deno.test('abuse: storage refuses files of the wrong type, name or person', async () => {

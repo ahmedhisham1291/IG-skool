@@ -20,11 +20,19 @@ export type PushTicket = { status: 'ok'; id: string } | { status: 'error'; error
 
 export type PushReceipt = { status: 'ok' } | { status: 'error'; error: string | null };
 
+/**
+ * `deadline` (epoch ms): a retry starts only when it can end before it, so a caller with a time
+ * budget is never held past it by a busy service (docs/adr/0089). Without one, up to 4 tries.
+ */
 export interface PushSender {
-  /** Sends up to PUSH_SEND_BATCH messages. Throws when the whole request fails. */
-  send(messages: PushMessage[]): Promise<PushTicket[]>;
+  /**
+   * Sends up to PUSH_SEND_BATCH messages. Throws when the whole request fails. A send whose answer
+   * did not arrive (network error, time limit) is not tried again: Expo may have taken it, and a
+   * second try would push the same notice twice.
+   */
+  send(messages: PushMessage[], deadline?: number): Promise<PushTicket[]>;
   /** Receipts by ticket id, for up to PUSH_RECEIPT_BATCH ids. Ids without a receipt yet are left out. */
-  receipts(ids: string[]): Promise<Map<string, PushReceipt>>;
+  receipts(ids: string[], deadline?: number): Promise<Map<string, PushReceipt>>;
 }
 
 /** Expo's error for a token that no longer reaches a device: stop sending to it. */
@@ -47,23 +55,40 @@ export class ExpoPushSender implements PushSender {
   readonly #env: ExpoPushEnv;
   readonly #fetch: FetchFn;
   readonly #sleep: (ms: number) => Promise<void>;
+  readonly #timeLimitMs: number;
+  readonly #now: () => number;
 
   constructor(
     env: ExpoPushEnv,
     fetchFn: FetchFn = fetch,
     sleep: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms)),
     timeLimitMs: number = TIME_LIMIT_MS.push,
+    now: () => number = Date.now,
   ) {
     this.#env = env;
     this.#fetch = withTimeLimit(fetchFn, timeLimitMs);
     this.#sleep = sleep;
+    this.#timeLimitMs = timeLimitMs;
+    this.#now = now;
   }
 
-  /** Posts to Expo, retrying network errors, 429 and 5xx up to 3 times with backoff. */
-  async #post(path: string, body: unknown): Promise<unknown> {
+  /**
+   * Posts to Expo, retrying 429 and 5xx up to 3 times with backoff while the retry can end before
+   * `deadline`. A network error or time limit is retried only for a read (`idempotent`).
+   */
+  async #post(
+    path: string,
+    body: unknown,
+    idempotent: boolean,
+    deadline = Infinity,
+  ): Promise<unknown> {
     let last = new Error(`Expo push ${path} failed: no answer`);
     for (let attempt = 0; attempt < 4; attempt++) {
-      if (attempt > 0) await this.#sleep(500 * 2 ** (attempt - 1));
+      if (attempt > 0) {
+        const wait = 500 * 2 ** (attempt - 1);
+        if (this.#now() + wait + this.#timeLimitMs > deadline) break;
+        await this.#sleep(wait);
+      }
       let res: Response;
       try {
         res = await this.#fetch(`${EXPO_API}/${path}`, {
@@ -77,7 +102,8 @@ export class ExpoPushSender implements PushSender {
         });
       } catch {
         last = new Error(`Expo push ${path} failed: network error`);
-        continue;
+        if (idempotent) continue;
+        break;
       }
       if (res.ok) return await res.json();
       await res.body?.cancel();
@@ -87,11 +113,11 @@ export class ExpoPushSender implements PushSender {
     throw last;
   }
 
-  async send(messages: PushMessage[]): Promise<PushTicket[]> {
+  async send(messages: PushMessage[], deadline?: number): Promise<PushTicket[]> {
     if (messages.length === 0) return [];
     if (messages.length > PUSH_SEND_BATCH) throw new Error('Too many messages in one send.');
     const payload = messages.map((m) => ({ ...m, sound: 'default', priority: 'high' }));
-    const answer = (await this.#post('send', payload)) as { data?: ExpoTicket[] };
+    const answer = (await this.#post('send', payload, false, deadline)) as { data?: ExpoTicket[] };
     const tickets = answer.data ?? [];
     return messages.map((_, i): PushTicket => {
       const t = tickets[i];
@@ -100,11 +126,11 @@ export class ExpoPushSender implements PushSender {
     });
   }
 
-  async receipts(ids: string[]): Promise<Map<string, PushReceipt>> {
+  async receipts(ids: string[], deadline?: number): Promise<Map<string, PushReceipt>> {
     const out = new Map<string, PushReceipt>();
     if (ids.length === 0) return out;
     if (ids.length > PUSH_RECEIPT_BATCH) throw new Error('Too many receipt ids in one lookup.');
-    const answer = (await this.#post('getReceipts', { ids })) as {
+    const answer = (await this.#post('getReceipts', { ids }, true, deadline)) as {
       data?: Record<string, { status?: string; details?: unknown }>;
     };
     for (const [id, r] of Object.entries(answer.data ?? {})) {
