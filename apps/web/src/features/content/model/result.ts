@@ -2,7 +2,7 @@
 
 import type { ErrorCode } from '@ig-skool/shared';
 
-import { dbErrorCode, type DbErrorLike } from '@/lib/results';
+import { fromDbError, type DbErrorLike } from '@/lib/results';
 import { strings } from '@/strings';
 
 /** What a database error maps to in every content call. */
@@ -22,10 +22,10 @@ export const failed = (failure: ContentFailure): { ok: false; failure: ContentFa
 /**
  * A database error through the panel's one table (src/lib/results.ts). The one narrower meaning:
  * 23505 in content is always a subject's web address already taken (subjects.slug is the only
- * unique column the content actions write).
+ * unique column the content actions write). An unknown code is logged and answers `internal`.
  */
 export function failureFrom(error: DbErrorLike): DbFailure {
-  return error.code === '23505' ? 'slug_taken' : dbErrorCode(error);
+  return error.code === '23505' ? 'slug_taken' : fromDbError('content', error).code;
 }
 
 /**

@@ -150,6 +150,9 @@ tester.run('app-boundaries server readers', plugin.rules['app-boundaries'], {
     wBad('src/features/a/hooks/h.ts', "import { featureOn } from '@/lib/feature-switches';"),
     wBad('src/features/a/model/m.ts', "import { featureOn } from '../../../lib/feature-switches';"),
     wBad('src/ui/Bar.tsx', "import { getCurrentStaff } from '@/lib/access/index';"),
+    wBad('src/features/a/screens/S.tsx', "export { getCurrentStaff } from '@/lib/access';"),
+    wBad('src/features/a/components/C.tsx', "export * from '@/lib/feature-switches';"),
+    wBad('src/features/a/hooks/h.ts', "const m = await import('@/lib/feature-switches');"),
   ],
 });
 

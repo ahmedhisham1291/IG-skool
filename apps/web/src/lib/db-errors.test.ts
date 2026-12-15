@@ -4,10 +4,11 @@
 // shared table, and content narrows only 23505 (a subject's web address) and a refused delete.
 
 import type { ErrorCode } from '@ig-skool/shared';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { failureFrom, failureMessage, removeFailureFrom } from '@/features/content/model/result';
 import { strings } from '@/strings';
+import { logger } from './logger';
 import { dbErrorCode, fromDbError } from './results';
 
 // The cases where the three tables disagreed, with the meaning kept.
@@ -55,5 +56,15 @@ describe('the narrower meanings content keeps', () => {
   it('an error without a code is internal', () => {
     expect(failureFrom({})).toBe('internal');
     expect(dbErrorCode({})).toBe('internal');
+  });
+
+  it('an unknown code is logged with its code only, as in every feature', () => {
+    const sink = vi.fn();
+    logger.setSink(sink);
+    expect(failureFrom({ code: 'XX000' })).toBe('internal');
+    expect(JSON.stringify(sink.mock.calls)).toContain('XX000');
+    sink.mockReset();
+    expect(failureFrom({ code: '42501' })).toBe('forbidden');
+    expect(sink).not.toHaveBeenCalled();
   });
 });
