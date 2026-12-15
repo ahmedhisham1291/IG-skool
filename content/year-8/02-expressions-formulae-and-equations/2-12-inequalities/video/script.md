@@ -1,6 +1,6 @@
 # Video script: Inequalities: part 1
 
-- **Lesson:** Year 8, Unit 2 Expressions, formulae and equations, lesson 2.12 "Inequalities: part 1" (the Year 8 section on inequalities; solving inequalities is in part 2, lesson 2.13)
+- **Lesson:** Year 8, Unit 2 Expressions, formulae and equations, lesson 2.12 "Inequalities: part 1" (the Year 8 section on inequalities; solving inequalities is in the next lesson, "Inequalities: part 2", folder `2-12-inequalities-part-2`)
 - **Target length:** about 4 minutes 30 seconds (8 scenes)
 - **Voice:** "Sattar", warm explainer, about 145 words a minute
 - **Learning objectives:**

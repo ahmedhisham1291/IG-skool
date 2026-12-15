@@ -3,7 +3,7 @@
 This folder holds lesson 2.12 "Inequalities: part 1" of Year 8, Unit 2 Expressions, formulae and
 equations: the Year 8 part of inequalities (signs, number lines, two-sided inequalities and
 intervals, integer values, equivalent inequalities, joining two inequalities). Solving inequalities
-(the Year 9 part) is lesson 2.13 "Inequalities: part 2" in `../2-13-solving-inequalities`; the
+(the Year 9 part) is the next lesson, "Inequalities: part 2", in `../2-12-inequalities-part-2`; the
 topic was split in two on 15 Dec 2026 because both parts do not fit one video of 4 to 5 minutes.
 `pack.json` is the lesson pack: notes (getting started, key words, the idea in seven steps, 8
 worked examples, common mistakes, check yourself and summary), 42 questions with keys and worked

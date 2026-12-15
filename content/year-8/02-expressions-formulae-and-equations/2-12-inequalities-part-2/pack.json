@@ -1,0 +1,982 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Inequalities: part 2",
+    "summary": "Solve inequalities like equations and show the solution set on a number line, with brackets, the letter on both sides and two-sided inequalities, reverse the sign when multiplying or dividing by a negative number, check solution sets, and solve problems in context.",
+    "notes_md": "## Getting started\n\nEyad has $2000$ MB of phone data left this month. He must keep at least $500$ MB for maps on a\nschool trip, and each football highlights clip uses $120$ MB. How many clips can he watch?\nThe answer is not one exact number of megabytes: any amount left from $500$ MB upwards is fine.\nThat is an inequality, and in this lesson we solve inequalities the way we solve equations.\nPart 1 (the lesson before this one) showed the signs, number lines and integer values.\n\nWarm up with these before you start.\n\n1. Solve $5x - 3 = 22$.\n2. Show $x \\ge -1$ on a number line.\n3. Work out $(-18) \\div (-3)$ and $12 \\div (-4)$.\n\n**Answers**\n\n1. $5x = 25$, so $x = 5$.\n2. A closed circle at $-1$ and an arrow to the right.\n3. $6$ and $-3$\n\n## Key words\n\n- **Inequality** — a statement that one value is bigger or smaller than another, such as $3x - 4 < 11$.\n- **Solve** — find every value of the letter that makes the inequality true.\n- **Solution set** — all the values that make an inequality true. For $3x - 4 < 11$ it is every\n  number less than $5$, written $x < 5$.\n- **Reverse the sign** — turn an inequality sign round: $<$ becomes $>$, and $\\le$ becomes $\\ge$.\n- **At least** — \"or more\": $\\ge$. **Not more than** (at most) — \"or less\": $\\le$.\n\n## The idea\n\n### 1. Solve it like an equation\n\nDo the same to both sides until the letter is on its own.\nAdding or subtracting any number keeps the sign the same.\nMultiplying or dividing by a **positive** number keeps it the same too.\n\n![Solving 4x plus 1 less than 11 gives x less than 2.5. On a number line: an open circle at 2.5 with an arrow to the left, the solution set.](diagrams/solution-set.png)\n\nThe solution of an equation is one value; the solution of an inequality is a range of values,\nthe **solution set**. So the answer keeps its sign: $x < 2.5$, never $x = 2.5$.\nThe end value of a solution set does not have to be an integer.\n\n### 2. Brackets and the letter on both sides\n\n- Multiply out brackets first: $3(x + 4) \\le 21$ gives $3x + 12 \\le 21$, so $3x \\le 9$ and $x \\le 3$.\n  (Or divide both sides by $3$ first: $x + 4 \\le 7$.)\n- When $x$ is on both sides, collect the $x$ terms on one side. Taking away the smaller number of\n  $x$ leaves a positive number of $x$:\n\n$$7x - 4 \\ge 3x + 12$$\n$$4x - 4 \\ge 12 \\quad \\text{(subtract } 3x\\text{)}$$\n$$4x \\ge 16 \\quad \\text{(add } 4\\text{)}$$\n$$x \\ge 4$$\n\n### 3. Check a solution set\n\nSubstitute values into the **original** inequality:\n\n- the end value: both sides should be equal (here $x = 4$ gives $24 \\ge 24$);\n- a value inside the solution set should make it true ($x = 5$: $31 \\ge 27$, true);\n- a value outside should make it false ($x = 3$: $17 \\ge 21$, false).\n\nIf a check fails, look for the mistake, often in multiplying out a bracket.\n\n### 4. Multiplying or dividing by a negative number\n\nStart with a true statement: $2 < 5$.\nMultiply both sides by $-1$: the numbers become $-2$ and $-5$.\nBut $-2$ is **bigger** than $-5$, so now $-2 > -5$.\n\n![Two number lines. First, 2 is left of 5, so 2 is less than 5. After multiplying by negative 1, negative 2 is right of negative 5, so negative 2 is greater than negative 5.](diagrams/reverse-sign.png)\n\nMultiplying or dividing by a negative number flips the number line, so we must\n**reverse the sign**: $<$ becomes $>$, and $\\le$ becomes $\\ge$.\n\n$$-4x > 12$$\n$$x < -3 \\quad \\text{(divide by } -4 \\text{ and reverse the sign)}$$\n\nCheck: $x = -5$ gives $-4 \\times (-5) = 20$, and $20 > 12$ is true.\n\n- Only the number you multiply or divide **by** matters. In $5x > -15$ you divide by $5$, which is\n  positive, so the sign stays: $x > -3$.\n- Another way avoids dividing by a negative: move the $x$ terms to the side where they stay\n  positive. $2x + 1 < 3x + 7$: subtract $2x$ to get $1 < x + 7$, so $-6 < x$, that is $x > -6$.\n  Subtracting $3x$ instead gives $-x < 6$, and dividing by $-1$ (reversing) gives $x > -6$ too.\n\n### 5. Two-sided inequalities\n\nA two-sided inequality has three parts. Do the same to **all three** parts.\n\n![Negative 5 is less than 3x plus 1, which is at most 10. Take 1 from all three parts: negative 6, 3x, 9. Divide all three by 3: negative 2 is less than x, which is at most 3.](diagrams/two-sided-steps.png)\n\nSo $-5 < 3x + 1 \\le 10$ gives $-2 < x \\le 3$.\nOn a number line it is one piece, with an open circle at $-2$ and a closed circle at $3$.\n\n### 6. Inequalities from a context\n\n- \"At least $50$\" means $50$ or more: $\\ge 50$. \"Not more than $30$\" means $30$ or less: $\\le 30$.\n- Write the inequality, solve it, then answer the question in the context.\n- Things you count, like clips or tickets, must be whole numbers, so check which integer fits:\n  $c \\le 12.5$ means at most $12$, never $13$.\n\n## Worked examples\n\n### Example 1\n\n**Question:** Solve $6x + 5 > 23$ and show the solution set on a number line.\n\n**Method:**\n\n- Subtract $5$ from both sides: $6x > 18$.\n- Divide both sides by $6$: $x > 3$.\n\n**Answer:** $x > 3$: an open circle at $3$ and an arrow to the right.\n\n### Example 2\n\n**Question:** Solve $2(x - 3) \\ge x + 1$ and check your answer.\n\n**Method:**\n\n- Multiply out: $2x - 6 \\ge x + 1$.\n- Subtract $x$: $x - 6 \\ge 1$. Add $6$: $x \\ge 7$.\n- Check $x = 7$: $2 \\times 4 = 8$ and $7 + 1 = 8$, equal. Check $x = 8$: $10 \\ge 9$, true.\n\n**Answer:** $x \\ge 7$\n\n### Example 3\n\n**Question:** Solve $11 - 2x > 5$.\n\n**Method:**\n\n- Subtract $11$ from both sides: $-2x > -6$.\n- Divide both sides by $-2$. Dividing by a negative number reverses the sign: $x < 3$.\n- Another way: add $2x$ to both sides to get $11 > 5 + 2x$, then $6 > 2x$, so $3 > x$.\n\n**Answer:** $x < 3$\n\n### Example 4\n\n**Question:** Solve $-24 \\ge -6y$.\n\n**Method:** Divide both sides by $-6$ and reverse the sign: $4 \\le y$, which is $y \\ge 4$.\n\n**Answer:** $y \\ge 4$\n\n### Example 5\n\n**Question:** Solve $-7 < 2x - 3 \\le 5$, and list the integer solutions.\n\n**Method:**\n\n- Add $3$ to all three parts: $-4 < 2x \\le 8$.\n- Divide all three parts by $2$: $-2 < x \\le 4$.\n\n**Answer:** $-2 < x \\le 4$. The integers are $-1, 0, 1, 2, 3, 4$.\n\n### Example 6\n\n**Question:** A triangle has sides $x$ cm, $(x + 6)$ cm and $(2x + 1)$ cm. Its perimeter is at\nleast $43$ cm. Find the smallest possible length of the shortest side.\n\n**Method:**\n\n- Perimeter: $x + x + 6 + 2x + 1 = 4x + 7$.\n- \"At least $43$\": $4x + 7 \\ge 43$, so $4x \\ge 36$ and $x \\ge 9$.\n\n**Answer:** The shortest side, $x$ cm, is at least $9$ cm.\n\n### Example 7\n\n**Question:** Hoda has $250$ pounds. She buys a bag for $35$ pounds and some notebooks at\n$15$ pounds each. What is the greatest number of notebooks she can buy?\n\n**Method:**\n\n- Let $n$ be the number of notebooks. The total must be not more than $250$: $35 + 15n \\le 250$.\n- Subtract $35$: $15n \\le 215$. Divide by $15$: $n \\le 14.33\\ldots$\n- $n$ is a whole number, so the greatest value is $14$. ($15$ notebooks would cost too much.)\n\n**Answer:** $14$ notebooks\n\n## Common mistakes\n\n1. **Forgetting to reverse the sign.** $-3x < 12$ gives $x > -4$, not $x < -4$.\n   Check with $x = 0$: $-3 \\times 0 = 0$, and $0 < 12$ is true, so $0$ must be a solution.\n2. **Reversing when there is no need.** In $4x > -8$ you divide by $4$, a positive number,\n   so the sign stays: $x > -2$. A negative number on the other side does not matter.\n3. **Multiplying out only part of a bracket.** $4(x + 2)$ is $4x + 8$, not $4x + 2$.\n4. **Changing only two parts.** In $-1 < x + 4 < 6$ subtract $4$ from all three parts:\n   $-5 < x < 2$.\n5. **Writing an equals sign.** The answer to $2x < 10$ is $x < 5$, not $x = 5$.\n6. **Rounding up in a context.** If $n \\le 12.5$ clips, the answer is $12$, not $13$.\n\n## Check yourself\n\n1. Solve $5x + 4 \\ge 29$.\n2. Solve $3(x + 2) < x + 14$.\n3. Solve $-3 \\le 2x + 1 < 9$.\n4. Solve $8 - 3x < 20$.\n\n**Answers**\n\n1. $5x \\ge 25$, so $x \\ge 5$.\n2. $3x + 6 < x + 14$, so $2x < 8$ and $x < 4$.\n3. $-4 \\le 2x < 8$, so $-2 \\le x < 4$.\n4. $-3x < 12$, so $x > -4$ (dividing by $-3$ reverses the sign).\n\n## Summary\n\n- Solve an inequality like an equation: do the same to both sides. The answer is a solution set.\n- Multiply out brackets first; with the letter on both sides, collect the letter terms on one side.\n- Multiplying or dividing by a negative number reverses the sign.\n- In a two-sided inequality, do the same to all three parts.\n- Check a solution set by substituting its end value, a value inside and a value outside.\n- \"At least\" is $\\ge$ and \"not more than\" is $\\le$. In a context, answer with a value that makes\n  sense, such as a whole number.\n"
+  },
+  "questions": [
+    {
+      "ref": "iq04-add-seven",
+      "type": "exact",
+      "stem_md": "Solve $x + 7 > 3$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": ["x>-4", "x>−4", "-4<x", "−4<x"]
+      },
+      "solution_md": "Subtract $7$ from both sides: $x > 3 - 7$, so $x > -4$. Adding $7$ instead gives $x > 10$, which is wrong: check $x = 0$, which gives $7 > 3$, true, but $0$ is not more than $10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "solving"]
+    },
+    {
+      "ref": "iq05-divide-five",
+      "type": "exact",
+      "stem_md": "Solve $5x \\le 35$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "x<=7",
+          "x≤7",
+          "x\\le7",
+          "x\\leq7",
+          "7>=x",
+          "7≥x",
+          "7\\gex",
+          "7\\geqx",
+          "x=<7",
+          "x⩽7",
+          "7=>x",
+          "7⩾x"
+        ]
+      },
+      "solution_md": "Divide both sides by $5$. $5$ is positive, so the sign stays: $x \\le 7$. The answer keeps the $\\le$ sign; $x = 7$ is only one of the solutions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "solving"]
+    },
+    {
+      "ref": "iq06-two-step",
+      "type": "exact",
+      "stem_md": "Solve $3x - 5 < 13$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": ["x<6", "6>x"]
+      },
+      "solution_md": "Add $5$ to both sides: $3x < 18$. Divide both sides by $3$: $x < 6$. The answer is a range, so it keeps the sign: $x = 6$ is not right.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "solving"]
+    },
+    {
+      "ref": "iq15-subtract-nine",
+      "type": "exact",
+      "stem_md": "Solve $x + 9 \\ge 5$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "x>=-4",
+          "x>=−4",
+          "x≥-4",
+          "x≥−4",
+          "x\\ge-4",
+          "x\\ge−4",
+          "x\\geq-4",
+          "x\\geq−4",
+          "-4<=x",
+          "−4<=x",
+          "-4≤x",
+          "−4≤x",
+          "-4\\lex",
+          "−4\\lex",
+          "-4\\leqx",
+          "−4\\leqx",
+          "x=>-4",
+          "x=>−4",
+          "x⩾-4",
+          "x⩾−4",
+          "-4=<x",
+          "−4=<x",
+          "-4⩽x",
+          "−4⩽x"
+        ]
+      },
+      "solution_md": "Subtract $9$ from both sides: $x \\ge 5 - 9$, so $x \\ge -4$. Subtract, because $9$ was added to $x$. Adding $9$ instead gives $x \\ge 14$, which is wrong: $x = 0$ gives $0 + 9 = 9$, and $9 \\ge 5$ is true, but $0$ is not at least $14$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "solving"]
+    },
+    {
+      "ref": "iq25-brackets",
+      "type": "exact",
+      "stem_md": "Solve $2(x + 3) \\le 14$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "x<=4",
+          "4>=x",
+          "x≤4",
+          "4≥x",
+          "x\\le4",
+          "4\\gex",
+          "x\\leq4",
+          "4\\geqx",
+          "x=<4",
+          "4=>x",
+          "x⩽4",
+          "4⩾x"
+        ]
+      },
+      "solution_md": "Multiply out the bracket: $2x + 6 \\le 14$. Subtract $6$: $2x \\le 8$. Divide by $2$: $x \\le 4$. Or divide both sides by $2$ first: $x + 3 \\le 7$, so $x \\le 4$. Multiplying out as $2x + 3$ would give $x \\le 5.5$, which is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "solving", "brackets"]
+    },
+    {
+      "ref": "iq26-which-value",
+      "type": "mcq",
+      "stem_md": "Which value of $x$ is in the solution set of $3x + 2 \\ge x + 10$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3.5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Solve: subtract $x$ to get $2x + 2 \\ge 10$, so $2x \\ge 8$ and $x \\ge 4$. Only $4$ is in the solution set. Check by substituting: $x = 4$ gives $14 \\ge 14$, true; $x = 3.5$ gives $12.5 \\ge 13.5$, false.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "checking"]
+    },
+    {
+      "ref": "iq08-smallest-integer",
+      "type": "numeric",
+      "stem_md": "Solve $2x + 9 \\ge 4$. What is the smallest integer $x$ that fits?",
+      "answer_key": {
+        "value": -2
+      },
+      "solution_md": "Subtract $9$: $2x \\ge -5$. Divide by $2$: $x \\ge -2.5$. The integers that fit are $-2, -1, 0, \\dots$, so the smallest is $-2$. $-3$ is less than $-2.5$, so it does not fit.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "integer solutions"]
+    },
+    {
+      "ref": "iq10-divide-negative",
+      "type": "exact",
+      "stem_md": "Solve $-6x > 18$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": ["x<-3", "x<−3", "-3>x", "−3>x"]
+      },
+      "solution_md": "Divide both sides by $-6$. Dividing by a negative number reverses the sign, so $>$ becomes $<$: $x < -3$. Check with $x = -4$: $-6 \\times (-4) = 24$ and $24 > 18$ is true. $x > -3$ is wrong: $x = 0$ gives $0 > 18$, false.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "inequalities", "negative"]
+    },
+    {
+      "ref": "iq11-two-sided",
+      "type": "exact",
+      "stem_md": "Solve $1 < 2x + 5 \\le 13$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "-2<x<=4",
+          "−2<x<=4",
+          "-2<x≤4",
+          "−2<x≤4",
+          "-2<x\\le4",
+          "−2<x\\le4",
+          "-2<x\\leq4",
+          "−2<x\\leq4",
+          "4>=x>-2",
+          "4>=x>−2",
+          "4≥x>-2",
+          "4≥x>−2",
+          "4\\gex>-2",
+          "4\\gex>−2",
+          "4\\geqx>-2",
+          "4\\geqx>−2",
+          "-2<x=<4",
+          "−2<x=<4",
+          "-2<x⩽4",
+          "−2<x⩽4",
+          "4=>x>-2",
+          "4=>x>−2",
+          "4⩾x>-2",
+          "4⩾x>−2",
+          "x>-2 and x<=4",
+          "x<=4 and x>-2",
+          "x>−2 and x<=4",
+          "x>-2 and x≤4",
+          "x<=4 and x>−2",
+          "x>−2 and x≤4",
+          "x≤4 and x>-2",
+          "x≤4 and x>−2"
+        ]
+      },
+      "solution_md": "Subtract $5$ from all three parts: $-4 < 2x \\le 8$. Divide all three parts by $2$: $-2 < x \\le 4$. Each part must change: subtracting $5$ from the middle only gives a wrong answer.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "two-sided"]
+    },
+    {
+      "ref": "iq12-both-sides",
+      "type": "exact",
+      "stem_md": "Solve $6x + 1 > 2x + 17$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": ["x>4", "4<x"]
+      },
+      "solution_md": "Subtract $2x$ from both sides: $4x + 1 > 17$. Subtract $1$: $4x > 16$. Divide by $4$: $x > 4$. Check $x = 5$: $31 > 27$, true.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "unknown on both sides"]
+    },
+    {
+      "ref": "iq13-your-turn",
+      "type": "exact",
+      "stem_md": "Solve $3 - 2x \\le 11$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "x>=-4",
+          "x>=−4",
+          "x≥-4",
+          "x≥−4",
+          "x\\ge-4",
+          "x\\ge−4",
+          "x\\geq-4",
+          "x\\geq−4",
+          "-4<=x",
+          "−4<=x",
+          "-4≤x",
+          "−4≤x",
+          "-4\\lex",
+          "−4\\lex",
+          "-4\\leqx",
+          "−4\\leqx",
+          "x=>-4",
+          "x=>−4",
+          "x⩾-4",
+          "x⩾−4",
+          "-4=<x",
+          "−4=<x",
+          "-4⩽x",
+          "−4⩽x"
+        ]
+      },
+      "solution_md": "Subtract $3$ from both sides: $-2x \\le 8$. Divide by $-2$ and reverse the sign: $x \\ge -4$. Check with $x = 0$: $3 - 0 = 3$ and $3 \\le 11$ is true, and $0 \\ge -4$. The answer $x \\le -4$ forgets to reverse the sign.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "negative"]
+    },
+    {
+      "ref": "iq27-perimeter",
+      "type": "numeric",
+      "stem_md": "A rectangle has length $(x + 5)$ cm and width $x$ cm. Its perimeter is not more than $42$ cm. What is the greatest possible value of $x$?",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"]
+      },
+      "solution_md": "Perimeter: $2(x + 5) + 2x = 4x + 10$. \"Not more than $42$\" means $\\le 42$: $4x + 10 \\le 42$, so $4x \\le 32$ and $x \\le 8$. The greatest value is $8$ (the rectangle is then $13$ cm by $8$ cm, perimeter $42$ cm). Using only one length and one width gives $2x + 5 \\le 42$, which is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "inequalities", "forming"]
+    },
+    {
+      "ref": "iq14-find-mistake",
+      "type": "mcq",
+      "stem_md": "Kenzy solves $9 - 4x \\ge 21$. She writes $-4x \\ge 12$, so $x \\ge -3$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Kenzy is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Her first line is wrong: it should be $-4x \\ge 30$."
+        },
+        {
+          "id": "c",
+          "text_md": "Dividing by $-4$ reverses the sign, so $x \\le -3$."
+        },
+        {
+          "id": "d",
+          "text_md": "Dividing by $-4$ changes the number, so $x \\ge 3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Her first line is right: subtract $9$ from both sides to get $-4x \\ge 12$. Then she divides by $-4$, a negative number, so the sign must be reversed: $x \\le -3$. Check: $x = -4$ gives $9 + 16 = 25$, and $25 \\ge 21$ is true; $x = 0$ gives $9 \\ge 21$, false. So $x \\ge -3$ cannot be right.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "inequalities", "negative"]
+    },
+    {
+      "ref": "ie04-add-six",
+      "type": "exact",
+      "stem_md": "Solve $x - 6 \\le 2$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "x<=8",
+          "x≤8",
+          "x\\le8",
+          "x\\leq8",
+          "8>=x",
+          "8≥x",
+          "8\\gex",
+          "8\\geqx",
+          "x=<8",
+          "x⩽8",
+          "8=>x",
+          "8⩾x"
+        ]
+      },
+      "solution_md": "Add $6$ to both sides: $x \\le 8$. Subtracting $6$ instead gives $x \\le -4$, which is wrong: $x = 0$ gives $-6 \\le 2$, true, but $0$ is not at most $-4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "solving"]
+    },
+    {
+      "ref": "ie05-two-step",
+      "type": "exact",
+      "stem_md": "Solve $4x + 3 > 23$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": ["x>5", "5<x"]
+      },
+      "solution_md": "Subtract $3$ from both sides: $4x > 20$. Divide both sides by $4$: $x > 5$. The answer is a range, so it is $x > 5$, not $x = 5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "solving"]
+    },
+    {
+      "ref": "ie07-fraction",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{x}{2} - 1 \\ge 3$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "x>=8",
+          "x≥8",
+          "x\\ge8",
+          "x\\geq8",
+          "8<=x",
+          "8≤x",
+          "8\\lex",
+          "8\\leqx",
+          "x=>8",
+          "x⩾8",
+          "8=<x",
+          "8⩽x"
+        ]
+      },
+      "solution_md": "Add $1$ to both sides: $\\frac{x}{2} \\ge 4$. Multiply both sides by $2$: $x \\ge 8$. Dividing by $2$ instead of multiplying gives $x \\ge 2$, which is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "solving"]
+    },
+    {
+      "ref": "ie36-solution-set-line",
+      "type": "mcq",
+      "stem_md": "Solve $5x + 2 > 17$. Which number line shows the solution set?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A closed circle at $3$ and an arrow to the right"
+        },
+        {
+          "id": "b",
+          "text_md": "An open circle at $3$ and an arrow to the left"
+        },
+        {
+          "id": "c",
+          "text_md": "An open circle at $3$ and an arrow to the right"
+        },
+        {
+          "id": "d",
+          "text_md": "An open circle at $3.8$ and an arrow to the right"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Subtract $2$: $5x > 15$. Divide by $5$: $x > 3$. The sign $>$ leaves $3$ out, so the circle is open, and \"greater than\" goes to the right. $3.8$ comes from dividing $17 + 2$ by $5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "number line", "solution set"]
+    },
+    {
+      "ref": "ie37-brackets",
+      "type": "exact",
+      "stem_md": "Solve $3(x - 2) \\ge 9$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "x>=5",
+          "5<=x",
+          "x≥5",
+          "5≤x",
+          "x\\ge5",
+          "5\\lex",
+          "x\\geq5",
+          "5\\leqx",
+          "x=>5",
+          "5=<x",
+          "x⩾5",
+          "5⩽x"
+        ]
+      },
+      "solution_md": "Multiply out: $3x - 6 \\ge 9$. Add $6$: $3x \\ge 15$. Divide by $3$: $x \\ge 5$. Or divide both sides by $3$ first: $x - 2 \\ge 3$, so $x \\ge 5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "solving", "brackets"]
+    },
+    {
+      "ref": "ie38-two-sided-divide",
+      "type": "exact",
+      "stem_md": "Solve $-10 < 5m \\le 25$. Give your answer as one inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "-2<m<=5",
+          "5>=m>-2",
+          "-2<m≤5",
+          "5≥m>-2",
+          "-2<m\\le5",
+          "5\\gem>-2",
+          "-2<m\\leq5",
+          "5\\geqm>-2",
+          "-2<m=<5",
+          "5=>m>-2",
+          "-2<m⩽5",
+          "5⩾m>-2",
+          "−2<m<=5",
+          "5>=m>−2",
+          "−2<m≤5",
+          "5≥m>−2",
+          "−2<m\\le5",
+          "5\\gem>−2",
+          "−2<m\\leq5",
+          "5\\geqm>−2",
+          "−2<m=<5",
+          "5=>m>−2",
+          "−2<m⩽5",
+          "5⩾m>−2"
+        ]
+      },
+      "solution_md": "Divide all three parts by $5$: $-2 < m \\le 5$. The signs stay the same, because $5$ is positive.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "two-sided"]
+    },
+    {
+      "ref": "ie08-largest-integer",
+      "type": "numeric",
+      "stem_md": "What is the largest integer $x$ such that $7x - 2 < 30$?",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "Add $2$: $7x < 32$. Divide by $7$: $x < 4.57...$. The largest integer below $4.57...$ is $4$. Check: $7 \\times 4 - 2 = 26 < 30$, but $7 \\times 5 - 2 = 33$ is too big, so $5$ is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "integer solutions"]
+    },
+    {
+      "ref": "ie09-reverse",
+      "type": "exact",
+      "stem_md": "Solve $2 - 5x \\le 22$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "x>=-4",
+          "x>=−4",
+          "x≥-4",
+          "x≥−4",
+          "x\\ge-4",
+          "x\\ge−4",
+          "x\\geq-4",
+          "x\\geq−4",
+          "-4<=x",
+          "−4<=x",
+          "-4≤x",
+          "−4≤x",
+          "-4\\lex",
+          "−4\\lex",
+          "-4\\leqx",
+          "−4\\leqx",
+          "x=>-4",
+          "x=>−4",
+          "x⩾-4",
+          "x⩾−4",
+          "-4=<x",
+          "−4=<x",
+          "-4⩽x",
+          "−4⩽x"
+        ]
+      },
+      "solution_md": "Subtract $2$ from both sides: $-5x \\le 20$. Divide by $-5$ and reverse the sign: $x \\ge -4$. Check: $x = 0$ gives $2 \\le 22$, true, and $0 \\ge -4$. The answer $x \\le -4$ forgets to reverse the sign.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "negative"]
+    },
+    {
+      "ref": "ie10-two-sided",
+      "type": "exact",
+      "stem_md": "Solve $-7 \\le 3x - 1 < 8$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "-2<=x<3",
+          "−2<=x<3",
+          "-2≤x<3",
+          "−2≤x<3",
+          "-2\\lex<3",
+          "−2\\lex<3",
+          "-2\\leqx<3",
+          "−2\\leqx<3",
+          "3>x>=-2",
+          "3>x>=−2",
+          "3>x≥-2",
+          "3>x≥−2",
+          "3>x\\ge-2",
+          "3>x\\ge−2",
+          "3>x\\geq-2",
+          "3>x\\geq−2",
+          "-2=<x<3",
+          "−2=<x<3",
+          "-2⩽x<3",
+          "−2⩽x<3",
+          "3>x=>-2",
+          "3>x=>−2",
+          "3>x⩾-2",
+          "3>x⩾−2",
+          "x>=-2 and x<3",
+          "x<3 and x>=-2",
+          "x>=−2 and x<3",
+          "x≥-2 and x<3",
+          "x<3 and x>=−2",
+          "x≥−2 and x<3",
+          "x<3 and x≥-2",
+          "x<3 and x≥−2"
+        ]
+      },
+      "solution_md": "Add $1$ to all three parts: $-6 \\le 3x < 9$. Divide all three parts by $3$: $-2 \\le x < 3$. The signs stay the same, because $3$ is positive.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "two-sided"]
+    },
+    {
+      "ref": "ie11-both-sides",
+      "type": "exact",
+      "stem_md": "Solve $8x - 3 \\ge 5x + 9$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "x>=4",
+          "x≥4",
+          "x\\ge4",
+          "x\\geq4",
+          "4<=x",
+          "4≤x",
+          "4\\lex",
+          "4\\leqx",
+          "x=>4",
+          "x⩾4",
+          "4=<x",
+          "4⩽x"
+        ]
+      },
+      "solution_md": "Subtract $5x$ from both sides: $3x - 3 \\ge 9$. Add $3$: $3x \\ge 12$. Divide by $3$: $x \\ge 4$. Adding $5x$ instead of subtracting it leaves $x$ on both sides.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "unknown on both sides"]
+    },
+    {
+      "ref": "ie12-count-two-sided",
+      "type": "numeric",
+      "stem_md": "How many integers $x$ satisfy $-11 < 4x + 1 \\le 9$?",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "Subtract $1$ from all three parts: $-12 < 4x \\le 8$. Divide by $4$: $-3 < x \\le 2$. The integers are $-2, -1, 0, 1, 2$: there are $5$. Counting $-3$ as well gives $6$, but $-3$ is not included.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "two-sided", "integer solutions"]
+    },
+    {
+      "ref": "ie13-lift-inequality",
+      "type": "mcq",
+      "stem_md": "A lift can carry at most $600$ kg. Marwan weighs $80$ kg and goes up with $b$ boxes of $40$ kg each. Which inequality shows the lift's rule?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$80 + 40b \\le 600$"
+        },
+        {
+          "id": "b",
+          "text_md": "$80 + 40b < 600$"
+        },
+        {
+          "id": "c",
+          "text_md": "$80 + 40b \\ge 600$"
+        },
+        {
+          "id": "d",
+          "text_md": "$80b + 40 \\le 600$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The total mass is $80 + 40b$ kg. \"At most $600$\" means $600$ or less, so $80 + 40b \\le 600$. Option b leaves out exactly $600$ kg, which the lift can carry: with $13$ boxes the total is $80 + 520 = 600$ kg. Option c says at least $600$, and option d puts $80$ kg on each box.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "context", "inequalities", "forming"]
+    },
+    {
+      "ref": "ie14-lift-boxes",
+      "type": "numeric",
+      "stem_md": "A lift can carry at most $600$ kg. Marwan weighs $80$ kg and goes up with some boxes of $35$ kg each. What is the greatest number of boxes he can take?",
+      "answer_key": {
+        "value": 14,
+        "units": ["boxes", "box"]
+      },
+      "solution_md": "Let $b$ be the number of boxes: $80 + 35b \\le 600$. Subtract $80$: $35b \\le 520$. Divide by $35$: $b \\le 14.85...$. $b$ is a whole number, so the greatest is $14$. Rounding up to $15$ is wrong: $80 + 35 \\times 15 = 605$ kg, which is too heavy.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "inequalities", "forming"]
+    },
+    {
+      "ref": "ie15-brackets-negative",
+      "type": "exact",
+      "stem_md": "Solve $3(x - 4) > 5x + 2$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": ["x<-7", "x<−7", "-7>x", "−7>x"]
+      },
+      "solution_md": "Expand: $3x - 12 > 5x + 2$. Subtract $5x$: $-2x - 12 > 2$. Add $12$: $-2x > 14$. Divide by $-2$ and reverse the sign: $x < -7$. Another way: subtract $3x$ to get $-12 > 2x + 2$, then $-14 > 2x$, so $-7 > x$. The answer $x > -7$ forgets to reverse the sign.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "multi-step", "inequalities", "negative", "unknown on both sides"]
+    },
+    {
+      "ref": "ie16-both-true",
+      "type": "numeric",
+      "stem_md": "An integer $x$ satisfies $2x + 3 > 10$ and $3x - 1 < 14$. What is $x$?",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "First: $2x > 7$, so $x > 3.5$. Second: $3x < 15$, so $x < 5$. Both are true where the ranges overlap: $3.5 < x < 5$. The only integer there is $4$. $5$ is not included, because the second sign is $<$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "inequalities", "two-sided"]
+    },
+    {
+      "ref": "ie17-taxi",
+      "type": "numeric",
+      "stem_md": "In Alexandria, taxi A charges $15$ pounds plus $6$ pounds for each kilometre. Taxi B charges $3$ pounds plus $8$ pounds for each kilometre. A trip is a whole number of kilometres. What is the shortest trip, in kilometres, for which taxi A is cheaper?",
+      "answer_key": {
+        "value": 7,
+        "units": ["km", "kilometres", "kilometers", "kilometre", "kilometer"]
+      },
+      "solution_md": "For $k$ kilometres, A costs $15 + 6k$ and B costs $3 + 8k$. A is cheaper when $15 + 6k < 3 + 8k$. Subtract $6k$: $15 < 3 + 2k$. Subtract $3$: $12 < 2k$, so $k > 6$. At $6$ km both cost $51$ pounds, so $6$ is not enough; the shortest trip is $7$ km ($57$ pounds against $59$ pounds).",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "context", "problem solving", "inequalities", "unknown on both sides"]
+    },
+    {
+      "ref": "is02-positive-divide",
+      "type": "exact",
+      "stem_md": "Solve $6x \\ge -24$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "x>=-4",
+          "x>=−4",
+          "x≥-4",
+          "x≥−4",
+          "x\\ge-4",
+          "x\\ge−4",
+          "x\\geq-4",
+          "x\\geq−4",
+          "-4<=x",
+          "−4<=x",
+          "-4≤x",
+          "−4≤x",
+          "-4\\lex",
+          "−4\\lex",
+          "-4\\leqx",
+          "−4\\leqx",
+          "x=>-4",
+          "x=>−4",
+          "x⩾-4",
+          "x⩾−4",
+          "-4=<x",
+          "−4=<x",
+          "-4⩽x",
+          "−4⩽x"
+        ]
+      },
+      "solution_md": "Divide both sides by $6$. $6$ is positive, so the sign stays: $x \\ge -4$. The $-24$ on the right does not reverse the sign; only multiplying or dividing by a negative number does. So $x \\le -4$ is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "solving"]
+    },
+    {
+      "ref": "is03-two-sided",
+      "type": "exact",
+      "stem_md": "Solve $-9 < 2x - 3 < 5$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "-3<x<4",
+          "−3<x<4",
+          "4>x>-3",
+          "4>x>−3",
+          "x>-3 and x<4",
+          "x<4 and x>-3",
+          "x>−3 and x<4",
+          "x<4 and x>−3"
+        ]
+      },
+      "solution_md": "Add $3$ to all three parts: $-6 < 2x < 8$. Divide all three parts by $2$: $-3 < x < 4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "two-sided"]
+    },
+    {
+      "ref": "is04-smallest-both-sides",
+      "type": "numeric",
+      "stem_md": "What is the smallest integer $x$ such that $5x + 4 > 2x - 8$?",
+      "answer_key": {
+        "value": -3
+      },
+      "solution_md": "Subtract $2x$: $3x + 4 > -8$. Subtract $4$: $3x > -12$. Divide by $3$: $x > -4$. $-4$ is not included, so the smallest integer is $-3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "unknown on both sides"]
+    },
+    {
+      "ref": "is05-pens",
+      "type": "numeric",
+      "stem_md": "Mona has $120$ pounds. She must keep at least $20$ pounds for the bus. She buys a book for $45$ pounds and some pens at $7$ pounds each. What is the greatest number of pens she can buy?",
+      "answer_key": {
+        "value": 7,
+        "units": ["pens", "pen"]
+      },
+      "solution_md": "She can spend at most $120 - 20 = 100$ pounds, so $45 + 7p \\le 100$. Subtract $45$: $7p \\le 55$. Divide by $7$: $p \\le 7.85...$. The greatest whole number is $7$ ($45 + 49 = 94$ pounds). Forgetting the bus money gives $10$, and rounding up gives $8$, which costs $101$ pounds.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "context", "problem solving", "inequalities", "forming"]
+    },
+    {
+      "ref": "is06-both-sides-negative",
+      "type": "exact",
+      "stem_md": "Solve $10 - 3x \\ge 2x - 15$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "x<=5",
+          "x≤5",
+          "x\\le5",
+          "x\\leq5",
+          "5>=x",
+          "5≥x",
+          "5\\gex",
+          "5\\geqx",
+          "x=<5",
+          "x⩽5",
+          "5=>x",
+          "5⩾x"
+        ]
+      },
+      "solution_md": "Subtract $2x$ from both sides: $10 - 5x \\ge -15$. Subtract $10$: $-5x \\ge -25$. Divide by $-5$ and reverse the sign: $x \\le 5$. Another way: add $3x$ to get $10 \\ge 5x - 15$, then $25 \\ge 5x$, so $5 \\ge x$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "multi-step", "inequalities", "negative", "unknown on both sides"]
+    },
+    {
+      "ref": "is12-at-least",
+      "type": "numeric",
+      "stem_md": "A triangle has sides $x$ cm, $(x + 4)$ cm and $(2x - 1)$ cm. Its perimeter is at least $31$ cm. $x$ is a whole number. What is the smallest possible value of $x$?",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"]
+      },
+      "solution_md": "Perimeter: $x + x + 4 + 2x - 1 = 4x + 3$. \"At least $31$\" means $\\ge 31$: $4x + 3 \\ge 31$, so $4x \\ge 28$ and $x \\ge 7$. The smallest value is $7$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "inequalities", "forming"]
+    },
+    {
+      "ref": "is13-shorter-side",
+      "type": "exact",
+      "stem_md": "In a triangle, the side of length $(2x + 1)$ cm is shorter than the side of length $(5x - 8)$ cm. Write an inequality and solve it. Give the solution set as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": ["x>3", "3<x"]
+      },
+      "solution_md": "\"Shorter than\" gives $2x + 1 < 5x - 8$. Subtract $2x$: $1 < 3x - 8$. Add $8$: $9 < 3x$. Divide by $3$: $3 < x$, which is $x > 3$. Check $x = 4$: the sides are $9$ cm and $12$ cm, and $9 < 12$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "inequalities", "unknown on both sides", "forming"]
+    },
+    {
+      "ref": "is14-bracket-mistake",
+      "type": "mcq",
+      "stem_md": "Amr solves $5(x - 1) \\ge 2x + 7$. He writes $5x - 1 \\ge 2x + 7$, then $3x \\ge 8$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He is right: $x \\ge \\frac{8}{3}$."
+        },
+        {
+          "id": "b",
+          "text_md": "He multiplied out the bracket wrongly: $5x - 5 \\ge 2x + 7$, so $x \\ge 4$."
+        },
+        {
+          "id": "c",
+          "text_md": "He should reverse the sign: $x \\le \\frac{8}{3}$."
+        },
+        {
+          "id": "d",
+          "text_md": "He should subtract $2x$ from one side only: $x \\ge 3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$5(x - 1)$ is $5x - 5$, not $5x - 1$. Then $3x - 5 \\ge 7$, so $3x \\ge 12$ and $x \\ge 4$. Check $x = 4$: $5 \\times 3 = 15$ and $2 \\times 4 + 7 = 15$, equal, as the end value should be. Nothing here is multiplied or divided by a negative number, so the sign stays.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "inequalities", "brackets", "checking"]
+    },
+    {
+      "ref": "is15-number-on-left",
+      "type": "exact",
+      "stem_md": "Solve $-35 > -5x$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": ["x>7", "7<x"]
+      },
+      "solution_md": "Divide both sides by $-5$ and reverse the sign: $7 < x$, which is $x > 7$. Check $x = 8$: $-5 \\times 8 = -40$, and $-35 > -40$ is true.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "negative"]
+    },
+    {
+      "ref": "is16-two-methods",
+      "type": "mcq",
+      "stem_md": "Salah and Hoda solve $3x + 2 < 5x + 10$. Salah subtracts $3x$ from both sides first. Hoda subtracts $5x$ from both sides first. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Salah gets $x > -4$ and Hoda gets $x < -4$."
+        },
+        {
+          "id": "b",
+          "text_md": "Only Salah can finish, because Hoda ends with $-2x$."
+        },
+        {
+          "id": "c",
+          "text_md": "Both get $x < -4$."
+        },
+        {
+          "id": "d",
+          "text_md": "Both get $x > -4$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Salah: $2 < 2x + 10$, so $-8 < 2x$ and $-4 < x$, which is $x > -4$. Hoda: $-2x + 2 < 10$, so $-2x < 8$; dividing by $-2$ reverses the sign: $x > -4$. Both methods give the same solution set when the sign is reversed.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "inequalities", "negative", "unknown on both sides"]
+    }
+  ],
+  "quiz": {
+    "title": "Inequalities: part 2: practice",
+    "questions": [
+      {
+        "ref": "iq04-add-seven"
+      },
+      {
+        "ref": "iq05-divide-five"
+      },
+      {
+        "ref": "iq06-two-step"
+      },
+      {
+        "ref": "iq15-subtract-nine"
+      },
+      {
+        "ref": "iq25-brackets"
+      },
+      {
+        "ref": "iq26-which-value"
+      },
+      {
+        "ref": "iq08-smallest-integer"
+      },
+      {
+        "ref": "iq10-divide-negative"
+      },
+      {
+        "ref": "iq11-two-sided"
+      },
+      {
+        "ref": "iq12-both-sides"
+      },
+      {
+        "ref": "iq13-your-turn"
+      },
+      {
+        "ref": "iq27-perimeter"
+      },
+      {
+        "ref": "iq14-find-mistake"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Inequalities: part 2: exam",
+    "time_limit_s": 1800,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "ie04-add-six"
+      },
+      {
+        "ref": "ie05-two-step"
+      },
+      {
+        "ref": "ie36-solution-set-line"
+      },
+      {
+        "ref": "ie07-fraction"
+      },
+      {
+        "ref": "ie37-brackets"
+      },
+      {
+        "ref": "ie38-two-sided-divide"
+      },
+      {
+        "ref": "ie08-largest-integer"
+      },
+      {
+        "ref": "ie09-reverse"
+      },
+      {
+        "ref": "ie10-two-sided"
+      },
+      {
+        "ref": "ie11-both-sides"
+      },
+      {
+        "ref": "ie12-count-two-sided"
+      },
+      {
+        "ref": "ie13-lift-inequality"
+      },
+      {
+        "ref": "ie14-lift-boxes"
+      },
+      {
+        "ref": "ie16-both-true"
+      },
+      {
+        "ref": "ie15-brackets-negative"
+      },
+      {
+        "ref": "ie17-taxi"
+      }
+    ]
+  }
+}

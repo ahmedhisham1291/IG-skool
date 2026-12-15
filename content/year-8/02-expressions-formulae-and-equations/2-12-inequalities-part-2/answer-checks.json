@@ -1,0 +1,186 @@
+{
+  "iq04-add-seven": {
+    "right": ["x > -4", "x>−4", "-4 < x", "X > -4"],
+    "wrong": ["x > 10", "x < -4", "x = -4", "x > 4", "-4"]
+  },
+  "iq05-divide-five": {
+    "right": [
+      "x <= 7",
+      "x ≤ 7",
+      "x \\le 7",
+      "x \\leq 7",
+      "7 >= x",
+      "7 ≥ x",
+      "x =< 7",
+      "x ⩽ 7",
+      "7 => x"
+    ],
+    "wrong": ["x < 7", "x >= 7", "x = 7", "x <= 30", "7"]
+  },
+  "iq06-two-step": {
+    "right": ["x < 6", "x<6", "6 > x", "X < 6"],
+    "wrong": ["x = 6", "x < 8/3", "x > 6", "x < 2.67", "6"]
+  },
+  "iq15-subtract-nine": {
+    "right": ["x >= -4", "x ≥ −4", "x\\ge-4", "-4 <= x", "x => -4", "x ⩾ -4"],
+    "wrong": ["x >= 14", "x <= -4", "x > -4", "x >= 4", "x = -4", "-4"]
+  },
+  "iq25-brackets": {
+    "right": ["x <= 4", "x ≤ 4", "4 >= x", "x =< 4"],
+    "wrong": ["x <= 5.5", "x < 4", "x >= 4", "x <= 8.5", "x = 4"]
+  },
+  "iq26-which-value": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "iq08-smallest-integer": {
+    "right": ["-2", "−2"],
+    "wrong": ["-3", "-2.5", "3", "-1"]
+  },
+  "iq10-divide-negative": {
+    "right": ["x < -3", "x<−3", "-3 > x"],
+    "wrong": ["x > -3", "x < 3", "x > 3", "x <= -3", "x < -108"]
+  },
+  "iq11-two-sided": {
+    "right": [
+      "-2 < x <= 4",
+      "−2 < x ≤ 4",
+      "-2 < x \\le 4",
+      "4 >= x > -2",
+      "4 ≥ x > −2",
+      "-2 < x =< 4",
+      "x > -2 and x <= 4",
+      "x <= 4 and x > -2",
+      "x>-2 and x≤4"
+    ],
+    "wrong": ["-2 <= x <= 4", "-2 < x < 4", "-4 < x <= 8", "-2 < x <= 9", "x <= 4"]
+  },
+  "iq12-both-sides": {
+    "right": ["x > 4", "x>4", "4 < x"],
+    "wrong": ["x < 4", "x > 2", "x = 4", "x >= 4", "x > 18/8"]
+  },
+  "iq13-your-turn": {
+    "right": ["x >= -4", "x ≥ −4", "x \\geq -4", "-4 <= x", "−4 ≤ x", "x => -4", "x ⩾ −4"],
+    "wrong": ["x <= -4", "x >= 4", "x > -4", "x <= -7", "x = -4"]
+  },
+  "iq27-perimeter": {
+    "right": ["8", "8 cm", "x = 8"],
+    "wrong": ["18.5", "9", "13", "7", "10.5"]
+  },
+  "iq14-find-mistake": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ie04-add-six": {
+    "right": ["x <= 8", "x ≤ 8", "8 >= x"],
+    "wrong": ["x <= -4", "x < 8", "x >= 8", "x = 8", "8"]
+  },
+  "ie05-two-step": {
+    "right": ["x > 5", "5 < x", "X>5"],
+    "wrong": ["x < 5", "x >= 5", "x = 5", "x > 6.5", "x > 20"]
+  },
+  "ie07-fraction": {
+    "right": ["x >= 8", "x ≥ 8", "8 <= x", "x \\ge 8"],
+    "wrong": ["x >= 2", "x > 8", "x <= 8", "x >= 4", "x = 8"]
+  },
+  "ie36-solution-set-line": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ie37-brackets": {
+    "right": ["x >= 5", "x ≥ 5", "5 <= x", "x => 5"],
+    "wrong": ["x >= 11/3", "x >= 1", "x > 5", "x <= 5", "x = 5"]
+  },
+  "ie38-two-sided-divide": {
+    "right": ["-2 < m <= 5", "−2 < m ≤ 5", "5 >= m > -2"],
+    "wrong": ["-2 <= m <= 5", "-2 < m < 5", "-15 < m <= 20", "m <= 5"]
+  },
+  "ie08-largest-integer": {
+    "right": ["4"],
+    "wrong": ["5", "4.57", "3"]
+  },
+  "ie09-reverse": {
+    "right": ["x >= -4", "x ≥ −4", "-4 <= x", "−4 ≤ x"],
+    "wrong": ["x <= -4", "x >= 4", "x <= 4", "x > -4", "x = -4"]
+  },
+  "ie10-two-sided": {
+    "right": [
+      "-2 <= x < 3",
+      "−2 ≤ x < 3",
+      "-2 \\leq x < 3",
+      "3 > x >= -2",
+      "-2 =< x < 3",
+      "x >= -2 and x < 3",
+      "x < 3 and x >= -2"
+    ],
+    "wrong": ["-2 < x < 3", "-2 <= x <= 3", "-6 <= x < 9", "-8/3 <= x < 7/3", "x < 3"]
+  },
+  "ie11-both-sides": {
+    "right": ["x >= 4", "x ≥ 4", "4 <= x"],
+    "wrong": ["x <= 4", "x > 4", "x >= 12", "x >= 6/13", "x = 4"]
+  },
+  "ie12-count-two-sided": {
+    "right": ["5"],
+    "wrong": ["6", "4", "3"]
+  },
+  "ie13-lift-inequality": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "ie14-lift-boxes": {
+    "right": ["14", "14 boxes"],
+    "wrong": ["15", "17", "14.85", "13"]
+  },
+  "ie15-brackets-negative": {
+    "right": ["x < -7", "x < −7", "-7 > x", "−7 > x"],
+    "wrong": ["x > -7", "x < 7", "x > 7", "x < -5", "x <= -7"]
+  },
+  "ie16-both-true": {
+    "right": ["4"],
+    "wrong": ["3", "5", "3.5"]
+  },
+  "ie17-taxi": {
+    "right": ["7", "7 km", "7 kilometres", "7km"],
+    "wrong": ["6", "8", "6 km", "12"]
+  },
+  "is02-positive-divide": {
+    "right": ["x >= -4", "x ≥ −4", "-4 <= x"],
+    "wrong": ["x <= -4", "x >= 4", "x > -4", "x = -4"]
+  },
+  "is03-two-sided": {
+    "right": ["-3 < x < 4", "−3 < x < 4", "4 > x > -3", "x > -3 and x < 4", "x < 4 and x > -3"],
+    "wrong": ["-3 <= x < 4", "-6 < x < 8", "-3 < x < 1", "-6 < x < 2", "x < 4"]
+  },
+  "is04-smallest-both-sides": {
+    "right": ["-3", "−3"],
+    "wrong": ["-4", "3", "-2", "4"]
+  },
+  "is05-pens": {
+    "right": ["7", "7 pens"],
+    "wrong": ["8", "10", "11", "7.85"]
+  },
+  "is06-both-sides-negative": {
+    "right": ["x <= 5", "x ≤ 5", "5 >= x", "5 ≥ x", "x \\leq 5"],
+    "wrong": ["x >= 5", "x < 5", "x <= -5", "x <= 25", "x = 5"]
+  },
+  "is12-at-least": {
+    "right": ["7", "7 cm", "x = 7"],
+    "wrong": ["8", "6", "8.5", "28"]
+  },
+  "is13-shorter-side": {
+    "right": ["x > 3", "3 < x", "x>3"],
+    "wrong": ["x < 3", "x > -3", "x >= 3", "x = 3"]
+  },
+  "is14-bracket-mistake": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "is15-number-on-left": {
+    "right": ["x > 7", "7 < x", "x>7"],
+    "wrong": ["x < 7", "x > -7", "x < -7", "7 > x"]
+  },
+  "is16-two-methods": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  }
+}
