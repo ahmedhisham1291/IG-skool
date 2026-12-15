@@ -204,7 +204,7 @@ lessonVideo([
     s.text('By the pitch: 9 of 10 = 90%', { x: 960, y: 720, size: 38, color: 'skyDeep' }).show(
       s.said('Nine out of ten'),
     );
-    s.text('Whole school: 24 of 60 = 40%', { x: 960, y: 780, size: 38 }).show(
+    s.text('Whole yard: 24 of 60 = 40%', { x: 960, y: 780, size: 38 }).show(
       s.said('in the whole school'),
     );
     s.text('Biased', { x: 1620, y: 460, font: 'jost', size: 56, color: 'danger' }).show(

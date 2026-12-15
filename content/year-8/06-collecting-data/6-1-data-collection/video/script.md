@@ -128,10 +128,10 @@ ask: will these data answer my question?"
 
 **On screen:**
 1. 0.0 s: the heading "Choose a method and the people".
-2. "Tarek asks": "Do Year 9 pupils sleep enough on school nights?" at (960, 230), `skyDeep`.
+2. "Tarek asks": "Do Year 8 pupils sleep enough on school nights?" at (960, 230), `skyDeep`.
 3. "A questionnaire suits", "Observation suits counting", "Measuring suits heights": three method cards at y = 350 with their uses under them.
 4. "Tarek plans to ask": the card "8 friends from one team, about Friday night", `danger` on `dangerSoft`; "They are not a mix": the reasons under it.
-5. "A better plan asks": the card "Pupils from every Year 9 class, about a school night", `success` on `successSoft`.
+5. "A better plan asks": the card "Pupils from every Year 8 class, about a school night", `success` on `successSoft`.
 6. "will these data answer": "Will these data answer my question?" at (960, 870), Jost 46.
 
 **Duration:** 41 s
@@ -150,7 +150,7 @@ overlaps. Twenty heights give the frequencies four, nine, six and one. They add 
 2. "Here is one class": 150 ≤ h < 160 at (960, 270) and its bar from 150 to 160, a filled dot at 150 and an open dot at 160, `brassDeep`.
 3. "So h is at least": "at least 150, but less than 160".
 4. "A height of one hundred and fifty goes": a green dot on the line at 150 and "150: in this class".
-5. "sixty goes in the next class": a blue dot at 160, the bar of 160 ≤ h < 170 and "160: next class".
+5. "sixty goes in the next class": a blue dot at 160, the bar of 160 ≤ h < 170 and "160: next class" under that dot, a little lower than the green label.
 6. "no gaps and no overlaps": the bars of 140 ≤ h < 150 and 170 ≤ h < 180; the bars are staggered at y = 460 and 520 so that each shared boundary shows a filled and an open dot.
 7. "the frequencies four", "nine", "six and one": the frequencies 4, 9, 6, 1 in cards under the middle of each class; "They add up to twenty": 4 + 9 + 6 + 1 = 20.
 
