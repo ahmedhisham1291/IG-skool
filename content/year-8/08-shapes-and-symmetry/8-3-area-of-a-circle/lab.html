@@ -1019,7 +1019,7 @@
               37.7: 'That is the whole circumference. Half of it goes on top, half underneath.',
               6: 'That is the height of the row, r.',
             },
-            ok: 'Correct: π × 6 = 18.85…, so 18.8 cm. The area is about 18.8 × 6.',
+            ok: 'Correct: π × 6 = 18.849…, so 18.8 cm. The area is about 18.8 × 6.',
           },
           {
             text: 'A semicircle has radius 4 cm. Work out its perimeter, correct to 1 decimal place.',
@@ -1092,6 +1092,9 @@
           feedback('', '');
           render();
         }
+        /* A unit typed after the number (cm, cm2, cm², cm^2, square cm …) is not part of it. */
+        var UNIT_END =
+          /\s*(?:square\s+|sq\.?\s*)?(?:cm|centimet(?:re|er)s?)\s*(?:\^?\s*2|²|squared|sq\.?)?\.?\s*$/i;
         function check() {
           var c = CH[S.ch];
           var right;
@@ -1101,7 +1104,8 @@
             msg = right ? c.ok : c.no();
           } else {
             var raw = $('answer')
-              .value.replace(/[^0-9.,\-−]/g, '')
+              .value.replace(UNIT_END, '')
+              .replace(/[^0-9.,\-−]/g, '')
               .replace(',', '.')
               .replace('−', '-');
             var v = parseFloat(raw);

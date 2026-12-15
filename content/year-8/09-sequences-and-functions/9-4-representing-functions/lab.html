@@ -822,7 +822,13 @@
             tx: 2,
             form: 0,
             fx: 2,
-            p: { i: 0, x: 0, choice: -1, done: [false, false, false, false, false, false] },
+            p: {
+              i: 0,
+              x: 0,
+              choice: -1,
+              order: [],
+              done: [false, false, false, false, false, false],
+            },
           };
         }
         var S = fresh();
@@ -1240,7 +1246,8 @@
           var opts = $('popts');
           opts.innerHTML = '';
           if (ch.options) {
-            ch.options.forEach(function (o, k) {
+            optionOrder(S.p.i).forEach(function (k) {
+              var o = ch.options[k];
               var b = document.createElement('button');
               b.type = 'button';
               b.className = 'btn' + (S.p.choice === k ? ' chosen' : '');
@@ -1255,9 +1262,27 @@
             });
           }
         }
+        /* The choices of a challenge in a shuffled order, new each time it is opened, so the
+           place of the right one gives nothing away. A choice keeps its index in ch.options. */
+        function optionOrder(i) {
+          if (!S.p.order[i]) {
+            var o = CH[i].options.map(function (_, k) {
+              return k;
+            });
+            for (var k = o.length - 1; k > 0; k -= 1) {
+              var j = Math.floor(Math.random() * (k + 1));
+              var t = o[k];
+              o[k] = o[j];
+              o[j] = t;
+            }
+            S.p.order[i] = o;
+          }
+          return S.p.order[i];
+        }
         function openChallenge(i) {
           S.p.i = i;
           S.p.choice = -1;
+          S.p.order[i] = null;
           var ch = CH[i];
           S.p.x = ch.lo === undefined ? 0 : ch.lo;
           feedback('', '');
