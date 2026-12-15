@@ -91,7 +91,7 @@ describe('numeric: a unit after a closing bracket and other trailing characters'
   ])('accepts %j with %s', (key, text) => expect(numericResult(key, text)).toEqual(RIGHT));
 
   it.each([
-    [{ value: 12, units: ['cm'] }, '12 cm.'],
+    [{ value: 12, units: ['cm'] }, '12 cm..'],
     [{ value: 12, units: ['cm'] }, '12 mm'],
     [{ value: 40, units: ['%'] }, '40%%'],
     [{ value: 12.5, units: ['$'] }, '12.50$5'],

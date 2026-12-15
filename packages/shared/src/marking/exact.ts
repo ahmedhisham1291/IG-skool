@@ -4,7 +4,7 @@ import { canonicalStatement } from './canonical.ts';
 import { ExpressionError, parseStatement } from './expression.ts';
 import { isPlainListKey, isPlusMinusKey, readAndList, readPlusMinus } from './lists.ts';
 import { MAX_ANSWER_LENGTH, type ExactKey } from './schemas.ts';
-import { splitTrailingUnit } from './text.ts';
+import { cleanMathText, dropFinalFullStop, splitTrailingUnit } from './text.ts';
 import { TOO_LONG, type Verdict } from './verdict.ts';
 
 export interface ExactOptions {
@@ -13,16 +13,19 @@ export interface ExactOptions {
 
 /**
  * The normal form of an exact answer: `25 × π`, `25pi` and `$25\pi$` all give `25*π`.
- * Text that cannot be read as maths falls back to lower-cased text without spaces.
+ * A full stop that ends the text is dropped (text.ts). Text that cannot be read as maths (a
+ * coordinate, an inequality) falls back to its clean-up by `cleanMathText` (digits, dashes,
+ * commas, primes), lower-cased, without spaces.
  */
 export function normaliseExact(text: string, options: ExactOptions = {}): string {
   if (text.length > MAX_ANSWER_LENGTH) return text;
-  const input = options.caseSensitive ? text : text.toLowerCase();
+  const cased = options.caseSensitive ? text : text.toLowerCase();
+  const input = dropFinalFullStop(cased.trim(), true);
   try {
     return canonicalStatement(parseStatement(input));
   } catch (error) {
     if (!(error instanceof ExpressionError)) throw error;
-    return input.replace(FALLBACK_SPACES, keepSpaceBeforeFraction);
+    return cleanMathText(input).replace(FALLBACK_SPACES, keepSpaceBeforeFraction);
   }
 }
 
@@ -47,9 +50,9 @@ export function isReadableExpression(text: string): boolean {
 }
 
 export function markExact(key: ExactKey, text: string): Verdict {
-  const trimmed = text.trim();
-  if (trimmed === '') return { correct: false, feedback: 'no_answer', normalised: null };
-  if (trimmed.length > MAX_ANSWER_LENGTH) return TOO_LONG;
+  if (text.trim() === '') return { correct: false, feedback: 'no_answer', normalised: null };
+  if (text.trim().length > MAX_ANSWER_LENGTH) return TOO_LONG;
+  const trimmed = dropFinalFullStop(text.trim(), true);
   const options = { caseSensitive: key.case_sensitive === true };
 
   const { rest, unit } = key.units

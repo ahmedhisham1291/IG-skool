@@ -10,13 +10,13 @@ import {
 import type { ParsedNumber } from './numbers.ts';
 import { hasThreeFigures, readNumberText } from './labels.ts';
 import { MAX_ANSWER_LENGTH, type NumericKey } from './schemas.ts';
-import { cleanMathText, splitLeadingUnit, splitTrailingUnit } from './text.ts';
+import { cleanMathText, dropFinalFullStop, splitLeadingUnit, splitTrailingUnit } from './text.ts';
 import { TOO_LONG, type Verdict } from './verdict.ts';
 
 export function markNumeric(key: NumericKey, text: string): Verdict {
-  const trimmed = text.trim();
-  if (trimmed === '') return { correct: false, feedback: 'no_answer', normalised: null };
-  if (trimmed.length > MAX_ANSWER_LENGTH) return TOO_LONG;
+  if (text.trim() === '') return { correct: false, feedback: 'no_answer', normalised: null };
+  if (text.trim().length > MAX_ANSWER_LENGTH) return TOO_LONG;
+  const trimmed = dropFinalFullStop(text.trim(), false);
 
   const units = key.units ?? [];
   const number = readNumberText(key, trimmed);
