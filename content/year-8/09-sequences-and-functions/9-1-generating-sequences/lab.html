@@ -1,0 +1,2050 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Generating sequences lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --tile: #e8f1fa;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      .hit:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow-wrap: anywhere;
+      }
+      #reset {
+        flex: 0 0 auto;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 660px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.text {
+        border-color: transparent;
+        background: transparent;
+        color: var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        min-height: 48px;
+        padding: 6px 12px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: none;
+        text-align: left;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .tab .n {
+        display: block;
+        font-family: var(--read);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+      @media (min-width: 800px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .stage-head .title {
+        font-weight: 600;
+      }
+      .name {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 28px;
+        color: var(--brass-deep);
+        font-weight: 500;
+      }
+      .note {
+        min-height: 22px;
+        color: var(--success);
+        font-weight: 500;
+        margin: 0 0 4px;
+      }
+      svg.stage {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .hit {
+        cursor: grab;
+        fill: transparent;
+        stroke: none;
+      }
+      .hit:focus {
+        outline: none;
+      }
+      .hit:focus-visible + .ring {
+        stroke: var(--sky-deep);
+      }
+      .hintline {
+        font-size: 13px;
+        line-height: 20px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .deck h2 {
+        margin-top: 0;
+      }
+      .deck [data-panel] + [data-panel] h2 {
+        margin-top: 20px;
+      }
+      .field {
+        margin: 12px 0;
+      }
+      .flabel {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chip {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 8px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .chip[aria-pressed='true'] {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: #fff;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 44px;
+        accent-color: var(--brass-deep);
+        margin: 0;
+      }
+      .strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 6px;
+        min-height: 44px;
+        margin-bottom: 8px;
+      }
+      .strip .term {
+        font-family: var(--font);
+        font-size: 18px;
+        font-weight: 500;
+        min-width: 40px;
+        padding: 6px 8px;
+        text-align: center;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      .strip .term.miss {
+        border-color: var(--brass-deep);
+        color: var(--brass-deep);
+      }
+      .strip .op {
+        font-size: 13px;
+        color: var(--sky-deep);
+        font-weight: 600;
+      }
+      .steppers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+      }
+      .stepper {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin: 12px 0;
+      }
+      .stepper .flabel {
+        flex: 0 0 100%;
+        margin-bottom: 0;
+      }
+      .stepper .btn {
+        padding: 0;
+        width: 48px;
+        font-size: 20px;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 44px;
+        text-align: center;
+      }
+      .ctext {
+        margin-top: 12px;
+      }
+      input[type='text'] {
+        width: 100%;
+        max-width: 220px;
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        font-family: var(--font);
+        font-size: 18px;
+        color: var(--ink);
+        background: var(--surface);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .metric .k {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 26px;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+      }
+      .metric .v .row {
+        display: block;
+      }
+      .metric .f {
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--muted);
+        margin-top: 4px;
+        overflow-wrap: anywhere;
+      }
+      .yes {
+        color: var(--success);
+      }
+      .no {
+        color: var(--muted);
+      }
+      .feedback {
+        min-height: 22px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        margin: 12px 0 0;
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .hint {
+        background: var(--paper);
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin: 12px 0 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--brass-deep);
+        font-weight: 500;
+      }
+      .chip.done {
+        border-color: var(--success);
+      }
+      .chip.done[aria-pressed='false'] {
+        color: var(--success);
+      }
+      .ref {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .refs {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 12px;
+      }
+      .refitem {
+        text-align: left;
+        min-height: 44px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 20px;
+        min-width: 0;
+      }
+      .refitem b {
+        display: block;
+        font-family: var(--font);
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .refitem .rule {
+        display: block;
+        color: var(--sky-deep);
+        margin-top: 2px;
+      }
+      .refitem .def {
+        display: block;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      @media (max-width: 420px) {
+        .card {
+          padding: 12px;
+        }
+        main {
+          padding: 16px 12px 32px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Generating sequences<small>Year 8, lesson 9.1</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Sequences you can build</h1>
+      <p class="intro">
+        Drag the brass handles on the stage. The terms, the rule and the cards change as you move
+        them. Build sequences from a rule, grow patterns of matchsticks and dots, watch the
+        differences of square and triangular numbers, and jump to any term with a position-to-term
+        rule.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="rule" aria-selected="true">
+          <span class="n">Step 1</span>Term to term
+        </button>
+        <button class="tab" role="tab" data-tab="pattern" aria-selected="false">
+          <span class="n">Step 2</span>Patterns
+        </button>
+        <button class="tab" role="tab" data-tab="grow" aria-selected="false">
+          <span class="n">Step 3</span>Growing differences
+        </button>
+        <button class="tab" role="tab" data-tab="position" aria-selected="false">
+          <span class="n">Step 4</span>Position to term
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing stage">
+          <div class="stage-head">
+            <span class="title" id="stageTitle">Term to term</span>
+            <span class="name" id="stageName"></span>
+          </div>
+          <div class="strip" id="strip"></div>
+          <svg class="stage" id="stage" viewBox="0 0 400 300" role="group" aria-label="Stage">
+            <g id="grid"></g>
+            <g id="art"></g>
+            <g id="handles"></g>
+          </svg>
+          <p class="hintline" id="instruction"></p>
+        </section>
+
+        <section class="card deck" aria-label="Controls">
+          <div data-panel="rule">
+            <h2>Term to term</h2>
+            <p>
+              A sequence needs a first term and a rule. Drag point 1 to change the first term. Drag
+              point 2 to set the difference: above point 1 adds, below it subtracts.
+            </p>
+            <div class="field">
+              <span class="flabel">Rule</span>
+              <div class="chips" id="ruleChips" role="group" aria-label="Kind of rule"></div>
+            </div>
+            <div class="steppers">
+              <div class="stepper">
+                <span class="flabel">First term</span>
+                <button
+                  type="button"
+                  class="btn"
+                  data-step="first,-1"
+                  aria-label="Decrease first term"
+                >
+                  −
+                </button>
+                <output id="firstOut">5</output>
+                <button
+                  type="button"
+                  class="btn"
+                  data-step="first,1"
+                  aria-label="Increase first term"
+                >
+                  +
+                </button>
+              </div>
+              <div class="stepper">
+                <span class="flabel" id="ruleNumLabel">Add</span>
+                <button
+                  type="button"
+                  class="btn"
+                  data-step="num,-1"
+                  aria-label="Decrease rule number"
+                >
+                  −
+                </button>
+                <output id="numOut">4</output>
+                <button
+                  type="button"
+                  class="btn"
+                  data-step="num,1"
+                  aria-label="Increase rule number"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="pattern" hidden>
+            <h2>Patterns of shapes</h2>
+            <p>
+              Choose a pattern, then drag the brass handle at its end to grow it. Count what each
+              new step adds: that is the rule.
+            </p>
+            <div class="field">
+              <span class="flabel">Pattern</span>
+              <div class="chips" id="patternChips" role="group" aria-label="Pattern"></div>
+            </div>
+            <div class="stepper">
+              <span class="flabel">Pattern number</span>
+              <button type="button" class="btn" data-step="pn,-1" aria-label="Previous pattern">
+                −
+              </button>
+              <output id="pnOut">3</output>
+              <button type="button" class="btn" data-step="pn,1" aria-label="Next pattern">
+                +
+              </button>
+            </div>
+          </div>
+
+          <div data-panel="grow" hidden>
+            <h2>Growing differences</h2>
+            <p>
+              These sequences are not linear: their differences change. Drag the corner handle to
+              grow the pattern and watch the differences.
+            </p>
+            <div class="field">
+              <span class="flabel">Numbers</span>
+              <div class="chips" id="growChips" role="group" aria-label="Numbers"></div>
+            </div>
+            <div class="stepper">
+              <span class="flabel">Pattern number</span>
+              <button type="button" class="btn" data-step="gn,-1" aria-label="Smaller pattern">
+                −
+              </button>
+              <output id="gnOut">4</output>
+              <button type="button" class="btn" data-step="gn,1" aria-label="Bigger pattern">
+                +
+              </button>
+            </div>
+          </div>
+
+          <div data-panel="position" hidden>
+            <h2>Position to term</h2>
+            <p>
+              The rule term = an + b works out a term from its position n. Set a and b, then drag
+              the brass marker along the bottom to choose the position.
+            </p>
+            <div class="steppers">
+              <div class="stepper">
+                <span class="flabel">a, times n</span>
+                <button type="button" class="btn" data-step="a,-1" aria-label="Decrease a">
+                  −
+                </button>
+                <output id="aOut">3</output>
+                <button type="button" class="btn" data-step="a,1" aria-label="Increase a">+</button>
+              </div>
+              <div class="stepper">
+                <span class="flabel">b, added</span>
+                <button type="button" class="btn" data-step="b,-1" aria-label="Decrease b">
+                  −
+                </button>
+                <output id="bOut">2</output>
+                <button type="button" class="btn" data-step="b,1" aria-label="Increase b">+</button>
+              </div>
+            </div>
+            <div class="stepper">
+              <span class="flabel">Position n</span>
+              <button type="button" class="btn" data-step="n,-1" aria-label="Previous position">
+                −
+              </button>
+              <output id="nOut">4</output>
+              <button type="button" class="btn" data-step="n,1" aria-label="Next position">
+                +
+              </button>
+            </div>
+          </div>
+
+          <div data-panel="practice" hidden>
+            <h2>Practice</h2>
+            <p><span class="count" id="doneCount">0 of 6 done</span></p>
+            <div class="chips" id="challengeList" role="group" aria-label="Challenges"></div>
+            <p id="challengeText" class="ctext"></p>
+            <div class="field" id="answerField" hidden>
+              <label class="flabel" for="answer">Your answer</label>
+              <input id="answer" type="text" inputmode="numeric" autocomplete="off" />
+            </div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hintBtn" aria-expanded="false">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+            <p class="hint" id="hint" hidden></p>
+            <p class="feedback" id="feedback" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+
+      <section
+        class="metrics"
+        id="metrics"
+        aria-label="Live measurements"
+        aria-live="off"
+      ></section>
+
+      <section class="ref" aria-labelledby="refTitle">
+        <h2 id="refTitle">Words and rules</h2>
+        <p class="intro">Choose one to open its step.</p>
+        <div class="refs" id="refs"></div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var NS = 'http' + '://www.w3.org/2000/svg';
+        var INK = '#0f2542';
+        var MUTED = '#51607a';
+        var LINE = '#dce2ea';
+        var BRASS = '#c9a35b';
+        var BRASS_DEEP = '#8a6a24';
+        var SKY = '#1c6fb7';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        function el(tag, attrs, parent) {
+          var e = document.createElementNS(NS, tag);
+          Object.keys(attrs || {}).forEach(function (k) {
+            e.setAttribute(k, attrs[k]);
+          });
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+        function txt(parent, x, y, s, o) {
+          o = o || {};
+          var t = el(
+            'text',
+            {
+              x: x,
+              y: y,
+              'font-size': o.size || 13,
+              fill: o.fill || INK,
+              'text-anchor': o.anchor || 'middle',
+              'font-family': o.read ? 'Inter, sans-serif' : 'Jost, Inter, sans-serif',
+              'font-weight': o.weight || 500,
+              'pointer-events': 'none',
+            },
+            parent,
+          );
+          t.textContent = s;
+          return t;
+        }
+        var clamp = function (v, lo, hi) {
+          return Math.max(lo, Math.min(hi, v));
+        };
+        // A minus sign that reads well: −7, not -7.
+        var fmt = function (v) {
+          return v < 0 ? '−' + -v : String(v);
+        };
+
+        /* ---------- the mathematics ---------- */
+        function ruleTerms(first, kind, num, count) {
+          var t = [first];
+          for (var i = 1; i < count; i++) {
+            var p = t[i - 1];
+            t.push(kind === 'add' ? p + num : kind === 'subtract' ? p - num : p * num);
+          }
+          return t;
+        }
+        function diffs(t) {
+          var d = [];
+          for (var i = 1; i < t.length; i++) d.push(t[i] - t[i - 1]);
+          return d;
+        }
+        var PATTERNS = {
+          squares: {
+            name: 'Matchstick squares',
+            what: 'matchsticks',
+            first: 4,
+            step: 3,
+            why: 'a new square shares a side, so it needs 3 more',
+          },
+          triangles: {
+            name: 'Matchstick triangles',
+            what: 'matchsticks',
+            first: 3,
+            step: 2,
+            why: 'a new triangle shares a side, so it needs 2 more',
+          },
+          crosses: {
+            name: 'Dot crosses',
+            what: 'dots',
+            first: 5,
+            step: 4,
+            why: 'each of the 4 arms gets one more dot',
+          },
+        };
+        var GROW = {
+          square: {
+            name: 'Square numbers',
+            f: function (n) {
+              return n * n;
+            },
+            rule: function (n) {
+              return n + ' × ' + n;
+            },
+            by: 2,
+          },
+          triangular: {
+            name: 'Triangular numbers',
+            f: function (n) {
+              return (n * (n + 1)) / 2;
+            },
+            rule: function (n) {
+              var s = [];
+              for (var i = 1; i <= Math.min(n, 4); i++) s.push(i);
+              return s.join(' + ') + (n > 4 ? ' + … + ' + n : '');
+            },
+            by: 1,
+          },
+          rectangle: {
+            name: 'Rectangle numbers',
+            f: function (n) {
+              return n * (n + 1);
+            },
+            rule: function (n) {
+              return n + ' × ' + (n + 1);
+            },
+            by: 2,
+          },
+        };
+
+        /* ---------- state ---------- */
+        var CHALLENGES = [
+          {
+            tab: 'rule',
+            text: 'Make the sequence 4, 9, 14, 19, … on the stage. Drag point 1 and point 2.',
+            hint: 'The first term is 4. The terms go up by 9 − 4 = 5, so point 2 sits at 9.',
+          },
+          {
+            tab: 'missing',
+            seq: [7, null, 19, 25],
+            text: 'The linear sequence 7, ?, 19, 25 has a missing term. Drag the brass point to the missing term.',
+            hint: 'The difference is 25 − 19 = 6. Add it to the first term.',
+            answer: 13,
+          },
+          {
+            tab: 'pattern',
+            text: 'Build the matchstick squares pattern that uses exactly 22 matchsticks.',
+            hint: 'Count on in threes from 4: 4, 7, 10, … Which pattern reaches 22?',
+          },
+          {
+            tab: 'grow',
+            text: 'Grow a triangle of exactly 28 dots.',
+            hint: 'Triangular numbers: 1, 3, 6, 10, 15, 21, … add one more each time.',
+          },
+          {
+            tab: 'position',
+            a: 3,
+            b: -1,
+            typed: 35,
+            text: 'The rule is term = 3n − 1. The stage shows positions 1 to 10. What is the 12th term?',
+            hint: 'Put n = 12: work out 3 × 12 first, then subtract 1.',
+          },
+          {
+            tab: 'missing',
+            seq: [3, 4, 7, 12, 19, null],
+            text: 'Continue 3, 4, 7, 12, 19, … Drag the brass point to the 6th term.',
+            hint: 'Write the differences: 1, 3, 5, 7. What comes next?',
+            answer: 28,
+          },
+        ];
+        var START = function () {
+          return {
+            tab: 'rule',
+            kind: 'add',
+            first: 5,
+            num: 4,
+            pattern: 'squares',
+            pn: 3,
+            grow: 'square',
+            gn: 4,
+            a: 3,
+            b: 2,
+            n: 4,
+            ch: 0,
+            guess: null,
+            done: [],
+            frozen: null,
+            drag: null,
+          };
+        };
+        var state = START();
+
+        /* ---------- graph stage: positions across, terms up ---------- */
+        var G = { L: 46, R: 388, T: 44, B: 250 };
+        function niceScale(values) {
+          var lo = Math.min.apply(null, values.concat([0]));
+          var hi = Math.max.apply(null, values.concat([0]));
+          var steps = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
+          var span = hi - lo || 10;
+          var step = steps[steps.length - 1];
+          for (var i = 0; i < steps.length; i++)
+            if (span / steps[i] <= 6) {
+              step = steps[i];
+              break;
+            }
+          lo = Math.floor(lo / step) * step;
+          hi = Math.ceil(hi / step) * step + step;
+          return { lo: lo, hi: hi, step: step };
+        }
+        function graph(count, terms, extra) {
+          var sc =
+            state.frozen ||
+            niceScale(
+              terms
+                .filter(function (v) {
+                  return v !== null;
+                })
+                .concat(extra || []),
+            );
+          var X = function (n) {
+            return G.L + ((n - 0.5) * (G.R - G.L)) / count;
+          };
+          var Y = function (v) {
+            return G.B - ((v - sc.lo) / (sc.hi - sc.lo)) * (G.B - G.T);
+          };
+          var grid = $('grid');
+          for (var v = sc.lo; v <= sc.hi + 1e-9; v += sc.step) {
+            el(
+              'line',
+              {
+                x1: G.L,
+                x2: G.R,
+                y1: Y(v),
+                y2: Y(v),
+                stroke: v === 0 ? MUTED : LINE,
+                'stroke-width': v === 0 ? 1.2 : 1,
+              },
+              grid,
+            );
+            txt(grid, G.L - 8, Y(v) + 4, fmt(v), {
+              size: 12,
+              fill: MUTED,
+              anchor: 'end',
+              read: true,
+              weight: 400,
+            });
+          }
+          for (var n = 1; n <= count; n++) {
+            el(
+              'line',
+              { x1: X(n), x2: X(n), y1: G.T, y2: G.B, stroke: LINE, 'stroke-width': 1 },
+              grid,
+            );
+            txt(grid, X(n), G.B + 26, String(n), {
+              size: 13,
+              fill: MUTED,
+              read: true,
+              weight: 400,
+            });
+          }
+          txt(grid, (G.L + G.R) / 2, 296, 'position n', {
+            size: 12,
+            fill: MUTED,
+            read: true,
+            weight: 400,
+          });
+          return { X: X, Y: Y, sc: sc };
+        }
+        function plot(g, terms, opts) {
+          opts = opts || {};
+          var art = $('art');
+          terms.forEach(function (v, i) {
+            if (v === null) return;
+            var n = i + 1;
+            if (v > g.sc.hi || v < g.sc.lo) {
+              txt(
+                art,
+                g.X(n),
+                v > g.sc.hi ? G.T + 10 : G.B - 6,
+                (v > g.sc.hi ? '↑ ' : '↓ ') + fmt(v),
+                { size: 12, fill: MUTED },
+              );
+              return;
+            }
+            if (opts.skip && opts.skip.indexOf(i) >= 0) {
+              txt(art, g.X(n), g.Y(v) - 19, fmt(v), { size: 14, fill: BRASS_DEEP, weight: 600 });
+              return;
+            }
+            el(
+              'circle',
+              { cx: g.X(n), cy: g.Y(v), r: 5.5, fill: opts.hi === i ? BRASS_DEEP : INK },
+              art,
+            );
+            txt(art, g.X(n), g.Y(v) - 11, fmt(v), { size: 14 });
+          });
+        }
+        // Value of a term from a height on the stage, kept inside the grid.
+        function valueAt(g, y) {
+          var v = g.sc.lo + ((G.B - y) / (G.B - G.T)) * (g.sc.hi - g.sc.lo);
+          return clamp(Math.round(v), g.sc.lo, g.sc.hi);
+        }
+
+        /* ---------- handles: two, reused, so a drag keeps its pointer ---------- */
+        var HANDLES = [];
+        function buildHandles() {
+          for (var i = 0; i < 2; i++) {
+            (function (i) {
+              var g = el('g', { 'data-h': i }, $('handles'));
+              var hit = el('circle', { class: 'hit', r: 28, tabindex: 0, role: 'slider' }, g);
+              var ring = el(
+                'circle',
+                {
+                  class: 'ring',
+                  r: 11,
+                  fill: '#fff',
+                  stroke: BRASS_DEEP,
+                  'stroke-width': 3,
+                  'pointer-events': 'none',
+                },
+                g,
+              );
+              el('circle', { r: 4.5, fill: BRASS_DEEP, 'pointer-events': 'none' }, g);
+              var h = { g: g, hit: hit, ring: ring, bind: null };
+              HANDLES.push(h);
+              hit.addEventListener('pointerdown', function (ev) {
+                if (!h.bind) return;
+                ev.preventDefault();
+                state.drag = i;
+                state.frozen = h.bind.scale || null;
+                hit.setPointerCapture(ev.pointerId);
+                hit.focus({ preventScroll: true });
+              });
+              hit.addEventListener('pointermove', function (ev) {
+                if (state.drag !== i || !h.bind) return;
+                var m = $('stage').getScreenCTM();
+                if (!m) return;
+                var pt = $('stage').createSVGPoint();
+                pt.x = ev.clientX;
+                pt.y = ev.clientY;
+                var s = pt.matrixTransform(m.inverse());
+                h.bind.move(s.x, s.y);
+              });
+              var end = function () {
+                if (state.drag !== i) return;
+                state.drag = null;
+                state.frozen = null;
+                render();
+              };
+              hit.addEventListener('pointerup', end);
+              hit.addEventListener('pointercancel', end);
+              hit.addEventListener('keydown', function (ev) {
+                var d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[ev.key];
+                if (!d || !h.bind) return;
+                ev.preventDefault();
+                h.bind.key(d);
+              });
+            })(i);
+          }
+        }
+        // Places handle i at (x, y) with what dragging it does, or hides it.
+        function handle(i, b) {
+          var h = HANDLES[i];
+          h.bind = b;
+          if (!b) {
+            h.g.setAttribute('display', 'none');
+            h.hit.setAttribute('tabindex', '-1');
+            return;
+          }
+          h.g.removeAttribute('display');
+          h.hit.setAttribute('tabindex', '0');
+          h.g.setAttribute('transform', 'translate(' + b.x + ' ' + b.y + ')');
+          h.hit.setAttribute('aria-label', b.label);
+          h.hit.setAttribute('aria-valuenow', String(b.value));
+          h.hit.setAttribute('aria-valuetext', b.valueText || String(b.value));
+        }
+
+        /* ---------- step views ---------- */
+        function viewRule() {
+          var t = ruleTerms(state.first, state.kind, state.num, 6);
+          var g = graph(6, t);
+          plot(g, t, { skip: state.kind === 'multiply' ? [0] : [0, 1] });
+          handle(0, {
+            x: g.X(1),
+            y: g.Y(clamp(t[0], g.sc.lo, g.sc.hi)),
+            scale: g.sc,
+            value: t[0],
+            label: 'Point 1, the first term: drag it up or down, or use the arrow keys',
+            move: function (x, y) {
+              setFirst(valueAt(g, y));
+            },
+            key: function (d) {
+              setFirst(state.first + d);
+            },
+          });
+          handle(
+            1,
+            state.kind === 'multiply'
+              ? null
+              : {
+                  x: g.X(2),
+                  y: g.Y(clamp(t[1], g.sc.lo, g.sc.hi)),
+                  scale: g.sc,
+                  value: t[1],
+                  label:
+                    'Point 2, the second term: drag it to set the difference, or use the arrow keys',
+                  move: function (x, y) {
+                    setSecond(valueAt(g, y));
+                  },
+                  key: function (d) {
+                    setSecond(t[1] + d);
+                  },
+                },
+          );
+          labels(g, t);
+          strip(
+            t,
+            (state.kind === 'add' ? '+' : state.kind === 'subtract' ? '−' : '×') + state.num,
+            6,
+          );
+          var d = diffs(t);
+          var linear = d.every(function (v) {
+            return v === d[0];
+          });
+          var sixth =
+            state.kind === 'multiply'
+              ? fmt(state.first) + ' × ' + state.num + '⁵'
+              : fmt(state.first) + (state.kind === 'add' ? ' + 5 × ' : ' − 5 × ') + state.num;
+          cards([
+            ['First term', fmt(t[0]), 'where the sequence starts'],
+            [
+              'Rule',
+              ruleWord(),
+              state.kind === 'multiply'
+                ? '2nd term ÷ 1st term = ' + fmt(t[1]) + ' ÷ ' + fmt(t[0])
+                : '2nd term − 1st term = ' + fmt(t[1]) + ' − ' + bracket(t[0]),
+            ],
+            ['6th term', fmt(t[5]), sixth + ' = ' + fmt(t[5])],
+            [
+              'Linear?',
+              linear ? 'Yes' : 'No',
+              'differences ' +
+                d.slice(0, 4).map(fmt).join(', ') +
+                (linear ? ': all the same' : ': they change'),
+            ],
+          ]);
+          $('stageName').textContent = ruleWord();
+          $('instruction').textContent =
+            state.kind === 'multiply'
+              ? 'Drag point 1 to change the first term. Change the multiplier with the buttons.'
+              : 'Drag point 1 for the first term and point 2 for the second term.';
+        }
+        function bracket(v) {
+          return v < 0 ? '(' + fmt(v) + ')' : String(v);
+        }
+        function ruleWord() {
+          return (
+            (state.kind === 'add'
+              ? 'add '
+              : state.kind === 'subtract'
+                ? 'subtract '
+                : 'multiply by ') + state.num
+          );
+        }
+        function setFirst(v) {
+          v = state.kind === 'multiply' ? clamp(v, 1, 10) : clamp(v, -20, 40);
+          if (v === state.first) return;
+          state.first = v;
+          render();
+        }
+        function setSecond(v) {
+          var d = clamp(v - state.first, -15, 15);
+          if (d === 0) d = state.kind === 'subtract' ? -1 : 1;
+          var kind = d > 0 ? 'add' : 'subtract';
+          if (kind === state.kind && Math.abs(d) === state.num) return;
+          state.kind = kind;
+          state.num = Math.abs(d);
+          render();
+        }
+        function labels(g, t) {
+          var art = $('art');
+          for (var i = 0; i < t.length - 1; i++) {
+            var a = t[i];
+            var b = t[i + 1];
+            if (a > g.sc.hi || b > g.sc.hi || a < g.sc.lo || b < g.sc.lo) continue;
+            el(
+              'line',
+              {
+                x1: g.X(i + 1),
+                y1: g.Y(a),
+                x2: g.X(i + 2),
+                y2: g.Y(b),
+                stroke: SKY,
+                'stroke-width': 1.5,
+                'stroke-dasharray': '4 4',
+              },
+              art,
+            );
+          }
+        }
+        function strip(terms, rule, count, missing) {
+          var s = $('strip');
+          s.textContent = '';
+          terms.slice(0, count).forEach(function (v, i) {
+            if (i > 0 && rule) {
+              var r = document.createElement('span');
+              r.className = 'op';
+              r.textContent = typeof rule === 'function' ? rule(i) : rule;
+              s.appendChild(r);
+            }
+            var b = document.createElement('span');
+            b.className = 'term' + (missing === i ? ' miss' : '');
+            b.textContent = v === null ? '?' : fmt(v);
+            s.appendChild(b);
+          });
+          var dots = document.createElement('span');
+          dots.className = 'op';
+          dots.textContent = '…';
+          s.appendChild(dots);
+        }
+
+        // Pattern drawings: every stick and dot is computed, then counted.
+        function patternSticks(kind, n) {
+          var s = [];
+          var i;
+          if (kind === 'squares') {
+            var u = 40;
+            var x0 = 40;
+            var y0 = 110;
+            for (i = 0; i < n; i++) {
+              s.push([x0 + i * u, y0, x0 + (i + 1) * u, y0]);
+              s.push([x0 + i * u, y0 + u, x0 + (i + 1) * u, y0 + u]);
+            }
+            for (i = 0; i <= n; i++) s.push([x0 + i * u, y0, x0 + i * u, y0 + u]);
+            return { sticks: s, end: [x0 + n * u + 24, y0 + u / 2] };
+          }
+          // Triangles in a row, pointing up and down in turn, each side 64.
+          var w = 64;
+          var h = (w * Math.sqrt(3)) / 2;
+          var bx = 40;
+          var by = 160;
+          var B = function (j) {
+            return [bx + j * w, by];
+          };
+          var T = function (j) {
+            return [bx + (j + 0.5) * w, by - h];
+          };
+          var seen = {};
+          var add = function (p, q) {
+            var key = [p, q]
+              .map(function (z) {
+                return z[0].toFixed(1) + ',' + z[1].toFixed(1);
+              })
+              .sort()
+              .join('|');
+            if (seen[key]) return;
+            seen[key] = true;
+            s.push([p[0], p[1], q[0], q[1]]);
+          };
+          var maxX = 0;
+          for (i = 0; i < n; i++) {
+            var k = Math.floor(i / 2);
+            var tri = i % 2 === 0 ? [B(k), B(k + 1), T(k)] : [T(k), T(k + 1), B(k + 1)];
+            add(tri[0], tri[1]);
+            add(tri[1], tri[2]);
+            add(tri[2], tri[0]);
+            tri.forEach(function (p) {
+              maxX = Math.max(maxX, p[0]);
+            });
+          }
+          return { sticks: s, end: [maxX + 24, by - h / 2] };
+        }
+        function crossDots(n) {
+          var g = 20;
+          var cx = 200;
+          var cy = 140;
+          var d = [[cx, cy, 0]];
+          for (var k = 1; k <= n; k++)
+            d.push(
+              [cx + k * g, cy, k],
+              [cx - k * g, cy, k],
+              [cx, cy + k * g, k],
+              [cx, cy - k * g, k],
+            );
+          return { dots: d, end: [cx + n * g + 26, cy] };
+        }
+        function patternCount(kind, n) {
+          return kind === 'crosses'
+            ? crossDots(n).dots.length
+            : patternSticks(kind, n).sticks.length;
+        }
+        function drawStick(art, m, isNew) {
+          var L = Math.hypot(m[2] - m[0], m[3] - m[1]);
+          var ux = (m[2] - m[0]) / L;
+          var uy = (m[3] - m[1]) / L;
+          var g = 3.5;
+          var ax = m[0] + ux * g;
+          var ay = m[1] + uy * g;
+          var bx = m[2] - ux * g;
+          var by = m[3] - uy * g;
+          el(
+            'line',
+            {
+              x1: ax,
+              y1: ay,
+              x2: bx,
+              y2: by,
+              stroke: isNew ? BRASS_DEEP : INK,
+              'stroke-width': 4,
+              'stroke-linecap': 'round',
+            },
+            art,
+          );
+          el('circle', { cx: bx, cy: by, r: 3.6, fill: isNew ? INK : BRASS_DEEP }, art);
+        }
+        function viewPattern() {
+          var P = PATTERNS[state.pattern];
+          var n = state.pn;
+          var art = $('art');
+          var grid = $('grid');
+          for (var gx = 20; gx <= 380; gx += 20)
+            el(
+              'line',
+              { x1: gx, x2: gx, y1: 20, y2: 260, stroke: LINE, 'stroke-width': 0.6 },
+              grid,
+            );
+          for (var gy = 20; gy <= 260; gy += 20)
+            el(
+              'line',
+              { x1: 20, x2: 380, y1: gy, y2: gy, stroke: LINE, 'stroke-width': 0.6 },
+              grid,
+            );
+          var end;
+          var count;
+          if (state.pattern === 'crosses') {
+            var c = crossDots(n);
+            c.dots.forEach(function (d) {
+              el(
+                'circle',
+                { cx: d[0], cy: d[1], r: 6, fill: d[2] === n && n > 1 ? BRASS_DEEP : INK },
+                art,
+              );
+            });
+            end = c.end;
+            count = c.dots.length;
+          } else {
+            var before = n > 1 ? patternSticks(state.pattern, n - 1).sticks.map(String) : [];
+            var p = patternSticks(state.pattern, n);
+            p.sticks.forEach(function (m) {
+              drawStick(art, m, n > 1 && before.indexOf(String(m)) < 0);
+            });
+            end = p.end;
+            count = p.sticks.length;
+          }
+          txt(
+            art,
+            200,
+            286,
+            'Pattern ' + n + ': ' + count + ' ' + P.what + (n > 1 ? ' (new ones in brass)' : ''),
+            { size: 14, read: true, weight: 500 },
+          );
+          var pick = function (x) {
+            var best = 1;
+            var bd = 1e9;
+            for (var k = 1; k <= 8; k++) {
+              var e =
+                state.pattern === 'crosses'
+                  ? crossDots(k).end
+                  : patternSticks(state.pattern, k).end;
+              if (Math.abs(e[0] - x) < bd) {
+                bd = Math.abs(e[0] - x);
+                best = k;
+              }
+            }
+            return best;
+          };
+          handle(0, {
+            x: end[0],
+            y: end[1],
+            value: n,
+            valueText: 'pattern ' + n,
+            label: 'End of the pattern: drag it right to grow the pattern, or use the arrow keys',
+            move: function (x) {
+              setPn(pick(x));
+            },
+            key: function (d) {
+              setPn(state.pn + d);
+            },
+          });
+          handle(1, null);
+          var seq = [];
+          for (var k = 1; k <= Math.max(4, n); k++) seq.push(patternCount(state.pattern, k));
+          strip(seq.slice(0, Math.min(seq.length, 6)), '+' + P.step, 6);
+          cards([
+            ['Pattern', String(n), 'drag the handle to change it'],
+            [
+              P.what.charAt(0).toUpperCase() + P.what.slice(1),
+              String(count),
+              P.first + ' + (' + n + ' − 1) × ' + P.step + ' = ' + count,
+            ],
+            ['Rule', 'add ' + P.step, P.why],
+            [
+              'Pattern 10',
+              String(patternCount(state.pattern, 1) + 9 * P.step),
+              P.first + ' + 9 × ' + P.step + ': no need to draw it',
+            ],
+          ]);
+          $('stageName').textContent = P.name;
+          $('instruction').textContent =
+            'Drag the brass handle right or left to change the pattern number.';
+        }
+        function setPn(v) {
+          v = clamp(v, 1, 8);
+          if (v === state.pn) return;
+          state.pn = v;
+          render();
+        }
+
+        function growDots(kind, n) {
+          var g = 26;
+          var x0 = 60;
+          var y0 = 40;
+          var d = [];
+          var r;
+          var c;
+          if (kind === 'square')
+            for (r = 0; r < n; r++)
+              for (c = 0; c < n; c++) d.push([x0 + c * g, y0 + r * g, r === n - 1 || c === n - 1]);
+          else if (kind === 'rectangle')
+            for (r = 0; r < n; r++)
+              for (c = 0; c <= n; c++) d.push([x0 + c * g, y0 + r * g, r === n - 1 || c === n]);
+          else
+            for (r = 0; r < n; r++)
+              for (c = 0; c <= r; c++)
+                d.push([x0 + 104 + (c - r / 2) * g, y0 + r * g, r === n - 1]);
+          var last = d[d.length - 1];
+          return { dots: d, end: [last[0] + 22, last[1] + 22] };
+        }
+        function viewGrow() {
+          var K = GROW[state.grow];
+          var n = state.gn;
+          var art = $('art');
+          var grid = $('grid');
+          for (var gx = 8; gx <= 398; gx += 26)
+            el(
+              'line',
+              { x1: gx, x2: gx, y1: 14, y2: 274, stroke: LINE, 'stroke-width': 0.6 },
+              grid,
+            );
+          for (var gy = 14; gy <= 274; gy += 26)
+            el('line', { x1: 8, x2: 398, y1: gy, y2: gy, stroke: LINE, 'stroke-width': 0.6 }, grid);
+          var D = growDots(state.grow, n);
+          var prev = n > 1 ? growDots(state.grow, n - 1).dots.length : 0;
+          D.dots.forEach(function (d) {
+            el('circle', { cx: d[0], cy: d[1], r: 7, fill: n > 1 && d[2] ? BRASS_DEEP : INK }, art);
+          });
+          if (D.dots.length !== K.f(n)) throw new Error('dot count');
+          txt(
+            art,
+            200,
+            292,
+            'Pattern ' +
+              n +
+              ': ' +
+              D.dots.length +
+              ' dots' +
+              (n > 1 ? ', ' + (D.dots.length - prev) + ' new in brass' : ''),
+            { size: 14, read: true },
+          );
+          handle(0, {
+            x: Math.min(D.end[0], 380),
+            y: Math.min(D.end[1], 270),
+            value: n,
+            valueText: 'pattern ' + n,
+            label: 'Corner of the pattern: drag it to grow the pattern, or use the arrow keys',
+            move: function (x, y) {
+              var best = 1;
+              var bd = 1e9;
+              for (var k = 1; k <= 8; k++) {
+                var e = growDots(state.grow, k).end;
+                var dd = Math.hypot(Math.min(e[0], 380) - x, Math.min(e[1], 270) - y);
+                if (dd < bd) {
+                  bd = dd;
+                  best = k;
+                }
+              }
+              setGn(best);
+            },
+            key: function (d) {
+              setGn(state.gn + d);
+            },
+          });
+          handle(1, null);
+          var seq = [];
+          for (var k = 1; k <= Math.max(n, 2); k++) seq.push(K.f(k));
+          var d = diffs(seq);
+          var shown = seq.slice(Math.max(0, seq.length - 6));
+          strip(
+            shown,
+            function (i) {
+              return '+' + (shown[i] - shown[i - 1]);
+            },
+            6,
+          );
+          cards([
+            ['Pattern', String(n), 'drag the corner to change it'],
+            ['Dots', String(K.f(n)), K.rule(n) + ' = ' + K.f(n)],
+            [
+              'Differences',
+              d
+                .slice(-4)
+                .map(function (v) {
+                  return '+' + v;
+                })
+                .join(', '),
+              'they grow by ' + K.by + ' each time',
+            ],
+            [
+              'Next difference',
+              '+' + (K.f(n + 1) - K.f(n)),
+              'so pattern ' +
+                (n + 1) +
+                ' has ' +
+                K.f(n) +
+                ' + ' +
+                (K.f(n + 1) - K.f(n)) +
+                ' = ' +
+                K.f(n + 1),
+            ],
+          ]);
+          $('stageName').textContent = K.name;
+          $('instruction').textContent = 'Drag the brass corner to grow or shrink the pattern.';
+        }
+        function setGn(v) {
+          v = clamp(v, 1, 8);
+          if (v === state.gn) return;
+          state.gn = v;
+          render();
+        }
+
+        function posTerms(a, b) {
+          var t = [];
+          for (var n = 1; n <= 10; n++) t.push(a * n + b);
+          return t;
+        }
+        function ruleText(a, b) {
+          var s = 'term = ' + (a === 1 ? '' : a === -1 ? '−' : fmt(a)) + 'n';
+          if (a === 0) s = 'term = ';
+          if (b === 0) return a === 0 ? 'term = 0' : s;
+          if (a === 0) return s + fmt(b);
+          return s + (b > 0 ? ' + ' + b : ' − ' + -b);
+        }
+        function viewPosition() {
+          var t = posTerms(state.a, state.b);
+          var g = graph(10, t);
+          plot(g, t, { hi: state.n - 1 });
+          var v = t[state.n - 1];
+          var art = $('art');
+          el(
+            'line',
+            {
+              x1: g.X(state.n),
+              y1: G.B,
+              x2: g.X(state.n),
+              y2: g.Y(v),
+              stroke: BRASS_DEEP,
+              'stroke-width': 2,
+              'stroke-dasharray': '5 4',
+            },
+            art,
+          );
+          var work =
+            bracket(state.a) +
+            ' × ' +
+            state.n +
+            (state.b < 0 ? ' − ' + -state.b : ' + ' + state.b) +
+            ' = ' +
+            fmt(v);
+          var lx = clamp(g.X(state.n), 120, 300);
+          var ly = 18;
+          el(
+            'rect',
+            { x: lx - 78, y: ly - 15, width: 156, height: 22, rx: 8, fill: '#fff', stroke: LINE },
+            art,
+          );
+          txt(art, lx, ly + 1, work, { size: 13, fill: BRASS_DEEP, weight: 600 });
+          handle(0, {
+            x: g.X(state.n),
+            y: G.B,
+            value: state.n,
+            valueText: 'position ' + state.n,
+            label: 'Position marker: drag it along the bottom, or use the arrow keys',
+            move: function (x) {
+              setN(Math.round((x - G.L) / ((G.R - G.L) / 10) + 0.5));
+            },
+            key: function (d) {
+              setN(state.n + d);
+            },
+          });
+          handle(1, null);
+          strip(
+            t.slice(0, 5),
+            function () {
+              return state.a >= 0 ? '+' + state.a : fmt(state.a);
+            },
+            5,
+          );
+          cards([
+            ['Rule', ruleText(state.a, state.b), 'a = ' + fmt(state.a) + ', b = ' + fmt(state.b)],
+            ['Position', 'n = ' + state.n, 'drag the marker to change it'],
+            ['Term', fmt(v), work],
+            ['Difference', fmt(state.a), 'the number in front of n'],
+          ]);
+          $('stageName').textContent = ruleText(state.a, state.b);
+          $('instruction').textContent =
+            'Drag the brass marker along the bottom to choose a position.';
+        }
+        function setN(v) {
+          v = clamp(v, 1, 10);
+          if (v === state.n) return;
+          state.n = v;
+          render();
+        }
+
+        // A sequence with one missing point that the student drags (practice).
+        function viewMissing(c) {
+          var idx = c.seq.indexOf(null);
+          var known = c.seq.filter(function (v) {
+            return v !== null;
+          });
+          if (state.guess === null) state.guess = c.seq[idx - 1];
+          var t = c.seq.slice();
+          t[idx] = state.guess;
+          var g = graph(c.seq.length, known, [Math.max.apply(null, known) + 15]);
+          plot(g, t, { skip: [idx] });
+          handle(0, {
+            x: g.X(idx + 1),
+            y: g.Y(clamp(state.guess, g.sc.lo, g.sc.hi)),
+            scale: g.sc,
+            value: state.guess,
+            label: 'The missing term: drag it up or down, or use the arrow keys',
+            move: function (x, y) {
+              setGuess(valueAt(g, y), g);
+            },
+            key: function (d) {
+              setGuess(state.guess + d, g);
+            },
+          });
+          handle(1, null);
+          strip(c.seq, null, c.seq.length, idx);
+          var d = diffs(t);
+          cards([
+            ['Your term', fmt(state.guess), 'drag the brass point'],
+            [
+              'Differences',
+              d
+                .map(function (v) {
+                  return (v >= 0 ? '+' : '') + fmt(v);
+                })
+                .join(', '),
+              'with your term in place',
+            ],
+          ]);
+          $('stageName').textContent = 'Missing term';
+          $('instruction').textContent = 'Drag the brass point up or down.';
+        }
+        function setGuess(v, g) {
+          v = clamp(v, g.sc.lo, g.sc.hi);
+          if (v === state.guess) return;
+          state.guess = v;
+          render();
+        }
+
+        /* ---------- cards ---------- */
+        function cards(list) {
+          var m = $('metrics');
+          m.textContent = '';
+          list.forEach(function (c) {
+            var d = document.createElement('div');
+            d.className = 'metric';
+            var k = document.createElement('div');
+            k.className = 'k';
+            k.textContent = c[0];
+            var v = document.createElement('div');
+            v.className = 'v';
+            v.textContent = c[1];
+            var f = document.createElement('div');
+            f.className = 'f';
+            f.textContent = c[2];
+            d.appendChild(k);
+            d.appendChild(v);
+            d.appendChild(f);
+            m.appendChild(d);
+          });
+        }
+
+        /* ---------- chips and controls ---------- */
+        function chips(id, items, cur, onPick) {
+          var box = $(id);
+          box.textContent = '';
+          items.forEach(function (it) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip';
+            b.textContent = it[1];
+            b.setAttribute('aria-pressed', String(it[0] === cur));
+            b.addEventListener('click', function () {
+              onPick(it[0]);
+            });
+            box.appendChild(b);
+          });
+        }
+        function buildChips() {
+          chips(
+            'ruleChips',
+            [
+              ['add', 'Add'],
+              ['subtract', 'Subtract'],
+              ['multiply', 'Multiply'],
+            ],
+            state.kind,
+            function (k) {
+              state.kind = k;
+              if (k === 'multiply') {
+                state.num = clamp(state.num, 2, 4);
+                state.first = clamp(state.first, 1, 10);
+              }
+              render();
+            },
+          );
+          chips(
+            'patternChips',
+            Object.keys(PATTERNS).map(function (k) {
+              return [k, PATTERNS[k].name];
+            }),
+            state.pattern,
+            function (k) {
+              state.pattern = k;
+              render();
+            },
+          );
+          chips(
+            'growChips',
+            Object.keys(GROW).map(function (k) {
+              return [k, GROW[k].name];
+            }),
+            state.grow,
+            function (k) {
+              state.grow = k;
+              render();
+            },
+          );
+        }
+        document.querySelectorAll('[data-step]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var p = b.getAttribute('data-step').split(',');
+            var d = Number(p[1]);
+            if (p[0] === 'first') setFirst(state.first + d);
+            if (p[0] === 'num') {
+              state.num =
+                state.kind === 'multiply'
+                  ? clamp(state.num + d, 2, 4)
+                  : clamp(state.num + d, 1, 15);
+              render();
+            }
+            if (p[0] === 'pn') setPn(state.pn + d);
+            if (p[0] === 'gn') setGn(state.gn + d);
+            if (p[0] === 'a') {
+              state.a = clamp(state.a + d, -5, 9);
+              render();
+            }
+            if (p[0] === 'b') {
+              state.b = clamp(state.b + d, -10, 20);
+              render();
+            }
+            if (p[0] === 'n') setN(state.n + d);
+          });
+        });
+
+        /* ---------- practice ---------- */
+        function challenge() {
+          return CHALLENGES[state.ch];
+        }
+        function openChallenge(i) {
+          state.ch = i;
+          state.guess = null;
+          var c = challenge();
+          if (c.tab === 'rule') {
+            state.kind = 'add';
+            state.first = 1;
+            state.num = 2;
+          }
+          if (c.tab === 'pattern') {
+            state.pattern = 'squares';
+            state.pn = 2;
+          }
+          if (c.tab === 'grow') {
+            state.grow = 'triangular';
+            state.gn = 3;
+          }
+          if (c.tab === 'position') {
+            state.a = c.a;
+            state.b = c.b;
+            state.n = 1;
+          }
+          $('answer').value = '';
+          $('hint').hidden = true;
+          $('hintBtn').setAttribute('aria-expanded', 'false');
+          feedback('', '');
+          render();
+        }
+        function feedback(msg, kind) {
+          var f = $('feedback');
+          f.textContent = msg;
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+        }
+        function verdict() {
+          var c = challenge();
+          var i = state.ch;
+          if (i === 0) {
+            if (state.kind === 'add' && state.first === 4 && state.num === 5)
+              return [true, 'Yes: first term 4, rule add 5, so 4, 9, 14, 19.'];
+            if (state.first !== 4)
+              return [
+                false,
+                'Not yet: the first term is ' + fmt(state.first) + '. It should be 4.',
+              ];
+            return [false, 'Not yet: the rule is ' + ruleWord() + '. From 4 to 9 is add 5.'];
+          }
+          if (i === 1 || i === 5) {
+            if (state.guess === c.answer)
+              return [
+                true,
+                i === 1
+                  ? 'Yes: 7 + 6 = 13, and 13 + 6 = 19.'
+                  : 'Yes: the differences 1, 3, 5, 7, 9 go up by 2, so 19 + 9 = 28.',
+              ];
+            if (i === 5 && state.guess === 26)
+              return [
+                false,
+                'That adds 7 again. The differences grow: 1, 3, 5, 7, so the next one is 9.',
+              ];
+            if (i === 1 && state.guess === 12)
+              return [false, 'Not yet: 7 to 12 is 5 but 12 to 19 is 7. The jumps must be equal.'];
+            return [
+              false,
+              'Not yet: your term is ' + fmt(state.guess) + '. Look at the differences card.',
+            ];
+          }
+          if (i === 2) {
+            var n = patternCount('squares', state.pn);
+            if (state.pattern === 'squares' && n === 22)
+              return [true, 'Yes: pattern 7 uses 4 + 6 × 3 = 22 matchsticks.'];
+            if (state.pattern !== 'squares')
+              return [false, 'Choose the matchstick squares pattern first.'];
+            return [
+              false,
+              'Not yet: pattern ' + state.pn + ' uses ' + n + ' matchsticks. You need 22.',
+            ];
+          }
+          if (i === 3) {
+            var dots = GROW[state.grow].f(state.gn);
+            if (state.grow === 'triangular' && dots === 28)
+              return [true, 'Yes: 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28.'];
+            if (state.grow !== 'triangular') return [false, 'Choose triangular numbers first.'];
+            return [false, 'Not yet: this triangle has ' + dots + ' dots. You need 28.'];
+          }
+          var raw = $('answer').value.trim().replace('−', '-');
+          if (!/^-?\d+$/.test(raw)) return [false, 'Type a whole number, for example 20.'];
+          var v = Number(raw);
+          if (v === c.typed) return [true, 'Correct: 3 × 12 − 1 = 36 − 1 = 35.'];
+          if (v === 36) return [false, 'That is 3 × 12. Now subtract 1.'];
+          if (v === 311) return [false, 'Do not write 3 and 12 side by side: 3n means 3 × n.'];
+          return [false, 'Not yet. Put n = 12 into 3n − 1.'];
+        }
+        $('check').addEventListener('click', function () {
+          var r = verdict();
+          feedback(r[1], r[0] ? 'ok' : 'bad');
+          if (r[0] && state.done.indexOf(state.ch) < 0) {
+            state.done.push(state.ch);
+            report();
+          }
+          renderPractice();
+        });
+        $('hintBtn').addEventListener('click', function () {
+          var open = $('hint').hidden;
+          $('hint').hidden = !open;
+          $('hintBtn').setAttribute('aria-expanded', String(open));
+        });
+        $('next').addEventListener('click', function () {
+          openChallenge((state.ch + 1) % CHALLENGES.length);
+        });
+        function report() {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({
+                type: 'lab-progress',
+                done: state.done.length,
+                total: CHALLENGES.length,
+              }),
+            );
+          }
+        }
+        function renderPractice() {
+          var list = $('challengeList');
+          list.textContent = '';
+          CHALLENGES.forEach(function (c, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip' + (state.done.indexOf(i) >= 0 ? ' done' : '');
+            b.textContent = String(i + 1);
+            b.setAttribute(
+              'aria-label',
+              'Challenge ' + (i + 1) + (state.done.indexOf(i) >= 0 ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === state.ch));
+            b.addEventListener('click', function () {
+              openChallenge(i);
+            });
+            list.appendChild(b);
+          });
+          var c = challenge();
+          $('doneCount').textContent = state.done.length + ' of ' + CHALLENGES.length + ' done';
+          $('challengeText').textContent = c.text;
+          $('hint').textContent = c.hint;
+          $('answerField').hidden = c.typed === undefined;
+        }
+
+        /* ---------- render ---------- */
+        var TITLES = {
+          rule: 'Term to term',
+          pattern: 'Patterns',
+          grow: 'Growing differences',
+          position: 'Position to term',
+          practice: 'Practice',
+        };
+        function render() {
+          $('grid').textContent = '';
+          $('art').textContent = '';
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === state.tab));
+          });
+          document.querySelectorAll('[data-panel]').forEach(function (p) {
+            var name = p.getAttribute('data-panel');
+            var show = name === state.tab;
+            if (state.tab === 'practice') {
+              var ct = challenge().tab;
+              show = name === 'practice' || (name === ct && ct !== 'position');
+            }
+            p.hidden = !show;
+          });
+          $('stageTitle').textContent = TITLES[state.tab];
+          buildChips();
+          $('firstOut').textContent = fmt(state.first);
+          $('numOut').textContent = String(state.num);
+          $('ruleNumLabel').textContent =
+            state.kind === 'add' ? 'Add' : state.kind === 'subtract' ? 'Subtract' : 'Multiply by';
+          $('pnOut').textContent = String(state.pn);
+          $('gnOut').textContent = String(state.gn);
+          $('aOut').textContent = fmt(state.a);
+          $('bOut').textContent = fmt(state.b);
+          $('nOut').textContent = String(state.n);
+          var view = state.tab === 'practice' ? challenge().tab : state.tab;
+          if (view === 'rule') viewRule();
+          else if (view === 'pattern') viewPattern();
+          else if (view === 'grow') viewGrow();
+          else if (view === 'position') viewPosition();
+          else viewMissing(challenge());
+          if (state.tab === 'practice') renderPractice();
+        }
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            state.tab = t.getAttribute('data-tab');
+            if (state.tab === 'practice') openChallenge(state.ch);
+            else render();
+          });
+        });
+        $('reset').addEventListener('click', function () {
+          var done = state.done;
+          state = START();
+          state.done = done;
+          render();
+        });
+
+        /* ---------- reference ---------- */
+        var REFS = [
+          [
+            'Term-to-term rule',
+            'next term = term + d',
+            'Add, subtract or multiply to get the next term.',
+            'rule',
+          ],
+          [
+            'Linear sequence',
+            'same difference every time',
+            'Such as 7, 10, 13, 16: add 3.',
+            'rule',
+          ],
+          [
+            'Pattern count',
+            'first + (n − 1) × step',
+            'Count what each new pattern adds.',
+            'pattern',
+          ],
+          [
+            'Missing terms',
+            'jump = change ÷ number of jumps',
+            'Two missing terms make three jumps.',
+            'rule',
+          ],
+          ['Square numbers', 'n × n', '1, 4, 9, 16, …: differences 3, 5, 7.', 'grow'],
+          ['Triangular numbers', '1 + 2 + … + n', '1, 3, 6, 10, …: differences 2, 3, 4.', 'grow'],
+          [
+            'Position-to-term rule',
+            'term = 3n + 2',
+            'Gives any term from its position n.',
+            'position',
+          ],
+        ];
+        REFS.forEach(function (r) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'refitem';
+          var t = document.createElement('b');
+          t.textContent = r[0];
+          var f = document.createElement('span');
+          f.className = 'rule';
+          f.textContent = r[1];
+          var d = document.createElement('span');
+          d.className = 'def';
+          d.textContent = r[2];
+          b.appendChild(t);
+          b.appendChild(f);
+          b.appendChild(d);
+          b.addEventListener('click', function () {
+            state.tab = r[3];
+            render();
+            $('stage').scrollIntoView({ block: 'nearest' });
+          });
+          $('refs').appendChild(b);
+        });
+
+        buildHandles();
+        render();
+      })();
+    </script>
+  </body>
+</html>

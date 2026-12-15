@@ -1,0 +1,687 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Generating sequences",
+    "summary": "Make sequences from a first term and a term-to-term rule, build them from patterns of shapes, find missing terms, continue square, triangular and other non-linear sequences, and use a position-to-term rule.",
+    "notes_md": "## Getting started\n\nAt a school fair in Alexandria, Nour builds a fence from matchsticks.\nOne square needs 4 matchsticks. Two squares side by side need 7, because they share a side.\nHow many does she need for 10 squares? A sequence answers that without building it.\n\nWarm up with these before you start.\n\n1. Write the next two numbers: $3, 8, 13, 18, \\dots$\n2. Write the next two numbers: $40, 34, 28, \\dots$\n3. Start at $5$ and double three times.\n\n**Answers**\n\n1. $23$ and $28$\n2. $22$ and $16$\n3. $10$, $20$, $40$\n\n## Key words\n\n- **Sequence** — a list of numbers or shapes in order, made by a rule.\n- **Term** — one number in a sequence. The first term sits at position $1$.\n- **Position** — where a term sits: 1st, 2nd, 3rd and so on. We call it $n$.\n- **Term-to-term rule** — how to get from one term to the next, such as \"add $4$\".\n- **Difference** — the amount added from one term to the next.\n- **Linear sequence** — a sequence that goes up or down by the same difference every time.\n- **Non-linear sequence** — a sequence whose differences change.\n- **Square numbers** — $1, 4, 9, 16, \\dots$, made by $n \\times n$.\n- **Triangular numbers** — $1, 3, 6, 10, \\dots$, the dots in growing triangles.\n- **Position-to-term rule** — a rule that gives a term from its position, such as term $= 3n + 2$.\n\n## The idea\n\n### 1. Terms and term-to-term rules\n\nA sequence is a list made by a rule. In $5, 9, 13, 17, 21, \\dots$ the first term is $5$\nand each term is $4$ more than the one before. The term-to-term rule is \"add $4$\".\n\nA rule can also subtract or multiply:\n\n- $50, 43, 36, 29, \\dots$ has the rule \"subtract $7$\".\n- $3, 6, 12, 24, \\dots$ has the rule \"multiply by $2$\".\n\n![Three sequences in rows. 5, 9, 13, 17 with add 4 arrows. 50, 43, 36, 29 with subtract 7 arrows. 3, 6, 12, 24 with multiply by 2 arrows.](diagrams/term-to-term-rules.png)\n\nTo **generate** a sequence you need two things: the first term and the rule.\nStart with the first term and use the rule again and again.\n\n### 2. Linear sequences\n\nWhen the difference is the same every time, the sequence is **linear**.\n\n- $7, 10, 13, 16, \\dots$ is linear: it adds $3$ every time.\n- $10, 6, 2, -2, \\dots$ is linear: it subtracts $4$ every time, and goes below zero.\n- $3, 6, 12, 24, \\dots$ is not linear: the differences are $3$, $6$, $12$.\n\nTo check, write the differences between neighbouring terms. If they are all equal, the\nsequence is linear.\n\n### 3. Sequences from patterns of shapes\n\nNour's fence is a pattern. Pattern 1 is one square of matchsticks. Each new square shares a\nside with the one before, so it needs only $3$ more matchsticks.\n\n![Matchstick squares in a row. Pattern 1 has 1 square and 4 matchsticks, pattern 2 has 2 squares and 7, pattern 3 has 3 squares and 10. Each new square adds 3 matchsticks.](diagrams/matchstick-squares.png)\n\nThe numbers of matchsticks make the linear sequence $4, 7, 10, 13, \\dots$ with the rule \"add $3$\".\nSo $10$ squares need $4 + 9 \\times 3 = 31$ matchsticks: the first square, then $9$ more squares\nof $3$ each.\n\nDots work the same way. Pattern 1 below is a cross of $5$ dots. Each new pattern puts one more\ndot at the end of every arm, so it adds $4$ dots.\n\n![Crosses of dots. Pattern 1 has 5 dots, pattern 2 has 9 dots and pattern 3 has 13 dots. Each pattern adds one dot to each of the 4 arms.](diagrams/dot-crosses.png)\n\n### 4. Finding a missing term\n\nIn a linear sequence the terms are equally spaced, like equal jumps on a number line.\n\n- In $8, \\square, 20, 26$, the difference is $26 - 20 = 6$. So the missing term is $8 + 6 = 14$.\n- In $5, \\square, \\square, 17$, there are $3$ equal jumps from $5$ to $17$.\n  The total change is $17 - 5 = 12$, so each jump is $12 \\div 3 = 4$. The terms are $9$ and $13$.\n\n![A number line from 5 to 17 with three equal jumps of 4, landing on 9, 13 and 17. The missing terms 9 and 13 are marked.](diagrams/missing-terms.png)\n\nCount the **jumps**, not the gaps in the list: two missing terms means three jumps.\n\n### 5. Non-linear sequences\n\nIn a non-linear sequence the differences change. Two famous ones come from patterns of dots.\n\n- **Square numbers**: $1, 4, 9, 16, 25, \\dots$ Pattern $n$ is an $n$ by $n$ square of dots.\n  The differences are $3, 5, 7, 9, \\dots$\n- **Triangular numbers**: $1, 3, 6, 10, 15, \\dots$ Each new row of a triangle has one more dot.\n  The differences are $2, 3, 4, 5, \\dots$\n\n![Square patterns of 1, 4, 9 and 16 dots, and triangle patterns of 1, 3, 6 and 10 dots, with the differences 3, 5, 7 and 2, 3, 4 written between them.](diagrams/square-and-triangular.png)\n\nSome sequences have differences that grow by the same amount. In $4, 6, 10, 16, 24, \\dots$\nthe differences are $+2, +4, +6, +8$. They grow by $2$, so the next difference is $+10$\nand the next term is $34$.\n\n![The sequence 4, 6, 10, 16, 24, 34 with its differences plus 2, plus 4, plus 6, plus 8 and plus 10 written between the terms. The differences go up by 2.](diagrams/changing-differences.png)\n\nTo continue a non-linear sequence: write the differences, find their pattern, continue the\ndifferences, then add them on.\n\n### 6. Position-to-term rules\n\nA term-to-term rule needs the term before. A **position-to-term rule** works out any term\nstraight from its position $n$.\n\nFor term $= 3n + 2$:\n\n- the 1st term is $3 \\times 1 + 2 = 5$\n- the 2nd term is $3 \\times 2 + 2 = 8$\n- the 3rd term is $3 \\times 3 + 2 = 11$\n- the 10th term is $3 \\times 10 + 2 = 32$\n\n![A table of positions 1, 2, 3, 4 and 10 with the terms 5, 8, 11, 14 and 32 for the rule 3 n plus 2. An arrow labelled times 3 then plus 2 joins each position to its term.](diagrams/position-to-term.png)\n\nThe terms $5, 8, 11, 14, \\dots$ go up by $3$, the number in front of $n$.\nThe rule term $= n^2$ gives the square numbers. In lesson 9.3 you will find such rules yourself.\n\n## Worked examples\n\n### Example 1\n\n**Question:** A sequence has first term $6$ and the rule \"add $5$\". Write its first five terms.\n\n**Method:** Start at $6$ and add $5$ each time: $6 + 5 = 11$, $11 + 5 = 16$, $16 + 5 = 21$,\n$21 + 5 = 26$.\n\n**Answer:** $6, 11, 16, 21, 26$\n\n### Example 2\n\n**Question:** (a) The first term is $3$ and the rule is \"multiply by $2$\".\nWrite the first five terms.\n(b) The first term is $2$ and the rule is \"multiply by $2$, then add $1$\".\nWrite the first four terms.\n\n**Method:**\n\n- (a) $3 \\times 2 = 6$, $6 \\times 2 = 12$, $12 \\times 2 = 24$, $24 \\times 2 = 48$.\n- (b) Do both steps each time: $2 \\times 2 + 1 = 5$, $5 \\times 2 + 1 = 11$,\n  $11 \\times 2 + 1 = 23$.\n\n**Answer:** (a) $3, 6, 12, 24, 48$ (b) $2, 5, 11, 23$\n\n### Example 3\n\n**Question:** Hexagons are made from matchsticks in a row. Pattern 1 is one hexagon of $6$\nmatchsticks. Each new hexagon shares one side with the one before.\n(a) Write the numbers of matchsticks in patterns 1 to 4.\n(b) Which pattern uses $41$ matchsticks?\n\n**Method:**\n\n- (a) A new hexagon needs $6 - 1 = 5$ more matchsticks. So add $5$ each time.\n- (b) Count on in fives: $6, 11, 16, 21, 26, 31, 36, 41$. That is the 8th term.\n\n**Answer:** (a) $6, 11, 16, 21$ (b) pattern 8\n\n### Example 4\n\n**Question:** Find the missing terms of these linear sequences.\n(a) $13, \\square, 27, 34$ (b) $4, \\square, \\square, 25$\n\n**Method:**\n\n- (a) The difference is $34 - 27 = 7$, so the missing term is $13 + 7 = 20$.\n  Check: $20 + 7 = 27$.\n- (b) From $4$ to $25$ there are $3$ jumps. $25 - 4 = 21$ and $21 \\div 3 = 7$.\n  So the terms are $4 + 7 = 11$ and $11 + 7 = 18$.\n\n**Answer:** (a) $20$ (b) $11$ and $18$\n\n### Example 5\n\n**Question:** (a) Find the next two terms of $2, 5, 10, 17, 26, \\dots$\n(b) Write the 6th and 7th triangular numbers.\n\n**Method:**\n\n- (a) The differences are $3, 5, 7, 9$. They go up by $2$, so the next ones are $11$ and $13$.\n  $26 + 11 = 37$ and $37 + 13 = 50$.\n- (b) The triangular numbers are $1, 3, 6, 10, 15$. Add $6$, then $7$:\n  $15 + 6 = 21$ and $21 + 7 = 28$.\n\n**Answer:** (a) $37$ and $50$ (b) $21$ and $28$\n\n### Example 6\n\n**Question:** A sequence has the position-to-term rule term $= 4n - 3$.\nFind its first three terms and its 20th term.\n\n**Method:** Put each position in place of $n$.\n$4 \\times 1 - 3 = 1$, $4 \\times 2 - 3 = 5$, $4 \\times 3 - 3 = 9$, and\n$4 \\times 20 - 3 = 80 - 3 = 77$.\n\n**Answer:** $1, 5, 9$, and the 20th term is $77$.\n\n### Example 7\n\n**Question:** A bike hire shop in Giza charges $10$ pounds plus $4$ pounds for each hour.\nThe cost for $n$ hours is $4n + 10$ pounds. How much do $7$ hours cost?\n\n**Method:** $n = 7$, so the cost is $4 \\times 7 + 10 = 28 + 10 = 38$.\nCheck with the sequence: $14, 18, 22, 26, 30, 34, 38$.\n\n**Answer:** $38$ pounds\n\n## Common mistakes\n\n1. **Adding when the rule multiplies.** $3, 6, 12, \\dots$ does not add $3$:\n   $6 - 3 = 3$ but $12 - 6 = 6$. The rule is \"multiply by $2$\", so the next term is $24$, not $15$.\n2. **Counting gaps instead of jumps.** In $5, \\square, \\square, 17$ there are $3$ jumps,\n   not $2$. Each jump is $12 \\div 3 = 4$, not $12 \\div 2 = 6$.\n3. **Four matchsticks for every square.** Squares in a row share sides.\n   $3$ squares need $10$ matchsticks, not $12$.\n4. **Keeping the same difference in a non-linear sequence.** $1, 3, 6, 10$ does not continue\n   with $14$. The differences grow, $2, 3, 4$, so the next difference is $5$ and the next term is $15$.\n5. **Reading $3n$ as digits.** For $n = 4$, $3n + 2$ is $3 \\times 4 + 2 = 14$, not $34 + 2 = 36$.\n\n## Check yourself\n\n1. The first term is $7$ and the rule is \"subtract $3$\". Write the first four terms.\n2. Find the missing term: $9, \\square, 23$.\n3. Write the next two square numbers after $16$.\n4. Find the 10th term of term $= 2n + 5$.\n\n**Answers**\n\n1. $7, 4, 1, -2$\n2. $16$\n3. $25$ and $36$\n4. $2 \\times 10 + 5 = 25$\n\n## Summary\n\n- A sequence is made from a first term and a rule.\n- A term-to-term rule adds, subtracts or multiplies to get the next term.\n- A linear sequence has the same difference every time.\n- Patterns of shapes make sequences: count what each new step adds.\n- To find missing terms, divide the total change by the number of jumps.\n- Square numbers $1, 4, 9, 16, \\dots$ and triangular numbers $1, 3, 6, 10, \\dots$ are non-linear.\n- When the differences change, find their pattern and continue it.\n- A position-to-term rule such as term $= 3n + 2$ gives any term from its position.\n"
+  },
+  "questions": [
+    {
+      "ref": "gs-01-next-add",
+      "type": "numeric",
+      "stem_md": "Write the next term of the sequence $4, 11, 18, 25, \\dots$",
+      "answer_key": {
+        "value": 32
+      },
+      "solution_md": "The terms go up by $7$ each time: $11 - 4 = 7$. So the next term is $25 + 7 = 32$. Check: $32 - 25 = 7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "term-to-term rule"]
+    },
+    {
+      "ref": "gs-02-rule-subtract",
+      "type": "mcq",
+      "stem_md": "What is the term-to-term rule of $61, 55, 49, 43, \\dots$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "add $6$"
+        },
+        {
+          "id": "b",
+          "text_md": "subtract $6$"
+        },
+        {
+          "id": "c",
+          "text_md": "subtract $5$"
+        },
+        {
+          "id": "d",
+          "text_md": "subtract $12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each term is $6$ less than the one before: $61 - 55 = 6$, $55 - 49 = 6$. So the rule is subtract $6$. The terms go down, so it cannot be add $6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "term-to-term rule"]
+    },
+    {
+      "ref": "gs-03-generate-multiply",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $5$ and the rule \\\"multiply by $2$\\\". What is its 4th term?",
+      "answer_key": {
+        "value": 40
+      },
+      "solution_md": "$5$, then $5 \\times 2 = 10$, $10 \\times 2 = 20$, $20 \\times 2 = 40$. The 4th term is $40$. $80$ is the 5th term: count the first term as term $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "generating terms"]
+    },
+    {
+      "ref": "gs-04-which-linear",
+      "type": "mcq",
+      "stem_md": "Which sequence is linear?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2, 4, 8, 16, \\dots$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3, 7, 11, 15, \\dots$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1, 4, 9, 16, \\dots$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1, 2, 4, 7, \\dots$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A linear sequence has the same difference every time. $3, 7, 11, 15$ adds $4$ each time. The others have differences that change: $2, 4, 8$ and $3, 5, 7$ and $1, 2, 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "linear sequences"]
+    },
+    {
+      "ref": "gs-05-matchstick-triangles",
+      "type": "numeric",
+      "stem_md": "Triangles are made from matchsticks in a row. Pattern 1 is one triangle of $3$ matchsticks. Pattern 2 has two triangles that share a side, $5$ matchsticks. Pattern 3 has $7$ matchsticks. How many matchsticks are in pattern 5?",
+      "answer_key": {
+        "value": 11
+      },
+      "solution_md": "Each new triangle shares a side, so it adds $2$ matchsticks. Count on: $3, 5, 7, 9, 11$. Pattern 5 has $11$. $15$ counts $3$ for every triangle, but they share sides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "patterns", "context"]
+    },
+    {
+      "ref": "gs-06-missing-one",
+      "type": "numeric",
+      "stem_md": "Find the missing term of the linear sequence $12, \\square, 30, 39$.",
+      "answer_key": {
+        "value": 21
+      },
+      "solution_md": "The difference is $39 - 30 = 9$. So the missing term is $12 + 9 = 21$. Check: $21 + 9 = 30$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "missing terms"]
+    },
+    {
+      "ref": "gs-07-square-eighth",
+      "type": "numeric",
+      "stem_md": "The square numbers are $1, 4, 9, 16, \\dots$ What is the 8th square number?",
+      "answer_key": {
+        "value": 64
+      },
+      "solution_md": "The 8th square number is $8 \\times 8 = 64$. $16$ is $8 \\times 2$, which doubles instead of squaring.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "square numbers"]
+    },
+    {
+      "ref": "gs-08-triangular-sixth",
+      "type": "numeric",
+      "stem_md": "The triangular numbers are $1, 3, 6, 10, 15, \\dots$ What is the 6th triangular number?",
+      "answer_key": {
+        "value": 21
+      },
+      "solution_md": "The differences are $2, 3, 4, 5$, so the next difference is $6$. $15 + 6 = 21$. $20$ keeps adding $5$, but the differences grow by one each time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "triangular numbers"]
+    },
+    {
+      "ref": "gs-09-position-rule",
+      "type": "numeric",
+      "stem_md": "A sequence has the position-to-term rule term $= 2n + 7$. What is its 5th term?",
+      "answer_key": {
+        "value": 17
+      },
+      "solution_md": "Put $n = 5$: $2 \\times 5 + 7 = 10 + 7 = 17$. $24$ comes from $2 \\times (5 + 7)$: do the multiplication first, then add $7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "position-to-term rule"]
+    },
+    {
+      "ref": "gs-10-below-zero",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $8$ and the rule \\\"subtract $5$\\\". What is its 4th term?",
+      "answer_key": {
+        "value": -7
+      },
+      "solution_md": "$8 - 5 = 3$, $3 - 5 = -2$, $-2 - 5 = -7$. The 4th term is $-7$. The sequence keeps going below zero; $7$ has lost its minus sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "generating terms", "negative numbers"]
+    },
+    {
+      "ref": "gs-11-changing-differences",
+      "type": "numeric",
+      "stem_md": "Find the next term of the sequence $3, 5, 9, 15, 23, \\dots$",
+      "answer_key": {
+        "value": 33
+      },
+      "solution_md": "The differences are $2, 4, 6, 8$. They go up by $2$, so the next difference is $10$. $23 + 10 = 33$. $31$ keeps adding $8$, but the differences grow.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "non-linear sequences"]
+    },
+    {
+      "ref": "gs-12-find-mistake-multiply",
+      "type": "mcq",
+      "stem_md": "Karim says the next term of $2, 6, 18, \\dots$ is $30$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Karim is right: the rule is add $12$."
+        },
+        {
+          "id": "b",
+          "text_md": "Karim is wrong: the rule is multiply by $3$, so the next term is $54$."
+        },
+        {
+          "id": "c",
+          "text_md": "Karim is wrong: the rule is add $4$, so the next term is $22$."
+        },
+        {
+          "id": "d",
+          "text_md": "Karim is wrong: the rule is multiply by $2$, so the next term is $36$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$6 = 2 \\times 3$ and $18 = 6 \\times 3$, so the rule is multiply by $3$ and the next term is $18 \\times 3 = 54$. Karim added $12$, the last difference, but the differences $4$ and $12$ are not equal, so the rule does not add.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "find the mistake", "term-to-term rule"]
+    },
+    {
+      "ref": "gs-13-position-subtract",
+      "type": "numeric",
+      "stem_md": "A sequence has the position-to-term rule term $= 20 - 2n$. What is its 3rd term?",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "Put $n = 3$: $20 - 2 \\times 3 = 20 - 6 = 14$. $54$ comes from $(20 - 2) \\times 3$: multiply first, then subtract.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "position-to-term rule"]
+    },
+    {
+      "ref": "gs-14-sixth-term",
+      "type": "numeric",
+      "stem_md": "The sequence $17, 23, 29, 35, \\dots$ continues with the same rule. What is its 6th term?",
+      "answer_key": {
+        "value": 47
+      },
+      "solution_md": "The rule is add $6$. The 5th term is $35 + 6 = 41$ and the 6th term is $41 + 6 = 47$. $41$ is the 5th term.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "term-to-term rule"]
+    },
+    {
+      "ref": "gs-15-rule-multiply",
+      "type": "mcq",
+      "stem_md": "What is the term-to-term rule of $4, 12, 36, 108, \\dots$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "add $8$"
+        },
+        {
+          "id": "b",
+          "text_md": "multiply by $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "multiply by $4$"
+        },
+        {
+          "id": "d",
+          "text_md": "add $24$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$4 \\times 3 = 12$, $12 \\times 3 = 36$, $36 \\times 3 = 108$. The rule is multiply by $3$. Add $8$ works only for the first step: $12 + 8 = 20$, not $36$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "term-to-term rule"]
+    },
+    {
+      "ref": "gs-16-generate-subtract",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $40$ and the rule \\\"subtract $6$\\\". What is its 5th term?",
+      "answer_key": {
+        "value": 16
+      },
+      "solution_md": "$40, 34, 28, 22, 16$. The 5th term is $16$. $10$ is the 6th term: the first term counts as term $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "generating terms"]
+    },
+    {
+      "ref": "gs-17-square-list",
+      "type": "mcq",
+      "stem_md": "Which list shows the first four square numbers?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1, 4, 9, 16$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2, 4, 6, 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1, 3, 6, 10$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1, 4, 8, 16$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Square numbers are $1 \\times 1 = 1$, $2 \\times 2 = 4$, $3 \\times 3 = 9$, $4 \\times 4 = 16$. The list $1, 3, 6, 10$ is the triangular numbers, and $2, 4, 6, 8$ doubles instead of squaring.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "square numbers"]
+    },
+    {
+      "ref": "gs-18-position-third",
+      "type": "numeric",
+      "stem_md": "A sequence has the position-to-term rule term $= 5n - 2$. What is its 3rd term?",
+      "answer_key": {
+        "value": 13
+      },
+      "solution_md": "Put $n = 3$: $5 \\times 3 - 2 = 15 - 2 = 13$. $33$ reads $5n$ as the digits $5$ and $3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "position-to-term rule"]
+    },
+    {
+      "ref": "gs-19-missing-down",
+      "type": "numeric",
+      "stem_md": "Find the missing term of the linear sequence $45, 38, \\square, 24$.",
+      "answer_key": {
+        "value": 31
+      },
+      "solution_md": "The rule is subtract $7$: $45 - 38 = 7$. So the missing term is $38 - 7 = 31$. Check: $31 - 7 = 24$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "missing terms"]
+    },
+    {
+      "ref": "gs-20-squares-pattern-six",
+      "type": "numeric",
+      "stem_md": "Squares are made from matchsticks in a row. Pattern 1 has $4$ matchsticks, pattern 2 has $7$ and pattern 3 has $10$. How many matchsticks are in pattern 6?",
+      "answer_key": {
+        "value": 19
+      },
+      "solution_md": "Each new square shares a side, so it adds $3$ matchsticks. Count on: $4, 7, 10, 13, 16, 19$. Pattern 6 has $19$. $24$ counts $4$ for every square.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "patterns", "context"]
+    },
+    {
+      "ref": "gs-21-difference",
+      "type": "numeric",
+      "stem_md": "The sequence $2, 9, 16, 23, \\dots$ is linear. What is its difference?",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "$9 - 2 = 7$, $16 - 9 = 7$ and $23 - 16 = 7$. The difference is $7$ every time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "linear sequences"]
+    },
+    {
+      "ref": "gs-22-two-gaps",
+      "type": "numeric",
+      "stem_md": "The linear sequence $6, \\square, \\square, 33$ has two missing terms. What is its 3rd term?",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "From $6$ to $33$ there are $3$ jumps. $33 - 6 = 27$ and $27 \\div 3 = 9$. The terms are $6, 15, 24, 33$, so the 3rd term is $24$. Dividing by $2$ gives jumps of $13.5$, which miss $33$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "missing terms", "multi-step"]
+    },
+    {
+      "ref": "gs-23-two-step-rule",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $3$ and the rule \\\"multiply by $2$, then subtract $1$\\\". What is its 4th term?",
+      "answer_key": {
+        "value": 17
+      },
+      "solution_md": "$3 \\times 2 - 1 = 5$, $5 \\times 2 - 1 = 9$, $9 \\times 2 - 1 = 17$. The 4th term is $17$. $24$ multiplies three times and forgets to subtract $1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "multi-step", "generating terms"]
+    },
+    {
+      "ref": "gs-24-dot-crosses",
+      "type": "numeric",
+      "stem_md": "Pattern 1 is a cross of $5$ dots: one dot in the middle and one on each of its $4$ arms. Each new pattern puts one more dot at the end of every arm. How many dots are in pattern 7?",
+      "answer_key": {
+        "value": 29
+      },
+      "solution_md": "Each pattern adds $4$ dots, one on each arm. From pattern 1 to pattern 7 there are $6$ steps: $5 + 6 \\times 4 = 29$. $33$ uses $7$ steps of $4$, but pattern 1 already has its $5$ dots.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "patterns", "multi-step"]
+    },
+    {
+      "ref": "gs-25-which-pattern",
+      "type": "numeric",
+      "stem_md": "Houses are made from matchsticks in a row. Pattern 1 is one house of $6$ matchsticks. Each new house shares a wall with the one before and adds $5$ matchsticks. Which pattern uses $51$ matchsticks? Write the pattern number.",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "Count on in fives from $6$: $6, 11, 16, 21, 26, 31, 36, 41, 46, 51$. That is the 10th term, so pattern 10. Or: $51 - 6 = 45$ and $45 \\div 5 = 9$ more houses, so $1 + 9 = 10$ houses. $9$ forgets the first house.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "patterns", "context"]
+    },
+    {
+      "ref": "gs-26-differences-grow",
+      "type": "numeric",
+      "stem_md": "Find the 7th term of the sequence $5, 6, 9, 14, 21, \\dots$",
+      "answer_key": {
+        "value": 41
+      },
+      "solution_md": "The differences are $1, 3, 5, 7$. They go up by $2$, so the next two are $9$ and $11$. The 6th term is $21 + 9 = 30$ and the 7th term is $30 + 11 = 41$. $35$ keeps adding $7$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "non-linear sequences", "multi-step"]
+    },
+    {
+      "ref": "gs-27-bike-hire",
+      "type": "numeric",
+      "stem_md": "A bike hire shop in Port Said charges $15$ pounds plus $5$ pounds for each hour. The cost for $n$ hours is $5n + 15$ pounds. How much do $8$ hours cost, in pounds?",
+      "answer_key": {
+        "value": 55,
+        "units": ["pounds", "EGP", "LE", "L.E.", "L.E", "£", "egyptian pounds"]
+      },
+      "solution_md": "Put $n = 8$: $5 \\times 8 + 15 = 40 + 15 = 55$ pounds. $115$ comes from $5 \\times (8 + 15)$: multiply first, then add $15$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "context", "position-to-term rule"]
+    },
+    {
+      "ref": "gs-28-linear-claim",
+      "type": "mcq",
+      "stem_md": "Laila says $1, 3, 6, 10, \\dots$ is a linear sequence because the terms go up every time. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Laila is right: a sequence that goes up is linear."
+        },
+        {
+          "id": "b",
+          "text_md": "Laila is wrong: the differences $2, 3, 4$ change, so it is not linear."
+        },
+        {
+          "id": "c",
+          "text_md": "Laila is wrong: a linear sequence must start at $0$."
+        },
+        {
+          "id": "d",
+          "text_md": "Laila is wrong: it has odd and even terms, so it is not linear."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A linear sequence has the same difference every time. Here the differences are $2, 3, 4$, which change. So the sequence is not linear, even though it goes up. These are the triangular numbers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "explain", "linear sequences"]
+    },
+    {
+      "ref": "gs-29-overtake",
+      "type": "numeric",
+      "stem_md": "Sequence A has first term $1$ and the rule \\\"multiply by $2$\\\". Sequence B has first term $20$ and the rule \\\"add $10$\\\". At which position is the term of A first bigger than the term of B?",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "List both. A: $1, 2, 4, 8, 16, 32, 64, 128$. B: $20, 30, 40, 50, 60, 70, 80, 90$. At position 7, $64$ is still less than $80$. At position 8, $128$ is bigger than $90$. So the answer is position 8.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["sequences", "level-3", "problem solving", "generating terms", "multi-step"]
+    },
+    {
+      "ref": "gs-30-triangular-overtake",
+      "type": "numeric",
+      "stem_md": "Sequence P has the position-to-term rule term $= 3n + 2$. Sequence Q is the triangular numbers $1, 3, 6, 10, \\dots$ At which position is the term of Q first bigger than the term of P?",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "P: $5, 8, 11, 14, 17, 20$. Q: $1, 3, 6, 10, 15, 21$. At position 5, $15$ is less than $17$. At position 6, $21$ is bigger than $20$. So the answer is position 6.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "sequences",
+        "level-3",
+        "problem solving",
+        "triangular numbers",
+        "position-to-term rule"
+      ]
+    },
+    {
+      "ref": "gs-31-growing-differences",
+      "type": "numeric",
+      "stem_md": "In a sequence the differences go up by $2$ each time. The first three terms are $4, 7, 12$. What is the 6th term?",
+      "answer_key": {
+        "value": 39
+      },
+      "solution_md": "The differences are $3$ and $5$, so the next are $7, 9, 11$. The terms are $4, 7, 12, 19, 28, 39$. The 6th term is $39$. $27$ keeps adding $5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-3", "problem solving", "non-linear sequences"]
+    },
+    {
+      "ref": "gs-32-generate-add",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $9$ and the rule \\\"add $8$\\\". What is its 4th term?",
+      "answer_key": {
+        "value": 33
+      },
+      "solution_md": "$9, 17, 25, 33$. The 4th term is $33$. $41$ is the 5th term.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "generating terms"]
+    },
+    {
+      "ref": "gs-33-position-seventh",
+      "type": "numeric",
+      "stem_md": "A sequence has the position-to-term rule term $= 4n - 1$. What is its 7th term?",
+      "answer_key": {
+        "value": 27
+      },
+      "solution_md": "Put $n = 7$: $4 \\times 7 - 1 = 28 - 1 = 27$. $46$ reads $4n$ as $47$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "position-to-term rule"]
+    },
+    {
+      "ref": "gs-34-two-gaps-down",
+      "type": "numeric",
+      "stem_md": "The linear sequence $50, \\square, \\square, 29$ has two missing terms. What is its 2nd term?",
+      "answer_key": {
+        "value": 43
+      },
+      "solution_md": "From $50$ to $29$ there are $3$ jumps. $50 - 29 = 21$ and $21 \\div 3 = 7$, so the rule is subtract $7$. The terms are $50, 43, 36, 29$. The 2nd term is $43$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "missing terms", "multi-step"]
+    },
+    {
+      "ref": "gs-35-which-square-pattern",
+      "type": "numeric",
+      "stem_md": "Squares are made from matchsticks in a row: $4, 7, 10, \\dots$ matchsticks. Which pattern uses $31$ matchsticks? Write the pattern number.",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "Each new square adds $3$. $31 - 4 = 27$ and $27 \\div 3 = 9$ more squares, so $1 + 9 = 10$ squares: pattern 10. $9$ forgets the first square.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "patterns"]
+    },
+    {
+      "ref": "gs-36-differences-one-up",
+      "type": "numeric",
+      "stem_md": "Find the next term of the sequence $1, 2, 4, 7, 11, \\dots$",
+      "answer_key": {
+        "value": 16
+      },
+      "solution_md": "The differences are $1, 2, 3, 4$, so the next difference is $5$. $11 + 5 = 16$. $15$ keeps adding $4$, but the differences grow by $1$ each time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "non-linear sequences"]
+    },
+    {
+      "ref": "gs-37-over-hundred",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $5$ and the rule \\\"multiply by $2$, then subtract $4$\\\". What is the first term that is bigger than $100$?",
+      "answer_key": {
+        "value": 132
+      },
+      "solution_md": "$5 \\times 2 - 4 = 6$, $6 \\times 2 - 4 = 8$, $8 \\times 2 - 4 = 12$, then $20$, $36$, $68$, $132$. The first term bigger than $100$ is $132$. $136$ forgets to subtract $4$ at the last step.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-3", "problem solving", "generating terms", "multi-step"]
+    },
+    {
+      "ref": "gs-38-square-gap",
+      "type": "numeric",
+      "stem_md": "Pattern $n$ is an $n$ by $n$ square of dots. How many more dots does pattern 9 have than pattern 8?",
+      "answer_key": {
+        "value": 17
+      },
+      "solution_md": "Pattern 9 has $9 \\times 9 = 81$ dots and pattern 8 has $8 \\times 8 = 64$. $81 - 64 = 17$. The differences of square numbers are the odd numbers $3, 5, 7, \\dots$, and $17$ is the 8th of them. $1$ treats the pattern as linear.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-3", "problem solving", "square numbers", "reasoning"]
+    }
+  ],
+  "quiz": {
+    "title": "Generating sequences: practice",
+    "questions": [
+      {
+        "ref": "gs-01-next-add"
+      },
+      {
+        "ref": "gs-02-rule-subtract"
+      },
+      {
+        "ref": "gs-03-generate-multiply"
+      },
+      {
+        "ref": "gs-04-which-linear"
+      },
+      {
+        "ref": "gs-05-matchstick-triangles"
+      },
+      {
+        "ref": "gs-06-missing-one"
+      },
+      {
+        "ref": "gs-07-square-eighth"
+      },
+      {
+        "ref": "gs-08-triangular-sixth"
+      },
+      {
+        "ref": "gs-09-position-rule"
+      },
+      {
+        "ref": "gs-10-below-zero"
+      },
+      {
+        "ref": "gs-11-changing-differences"
+      },
+      {
+        "ref": "gs-12-find-mistake-multiply"
+      },
+      {
+        "ref": "gs-13-position-subtract"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Generating sequences: exam",
+    "time_limit_s": 1800,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "gs-14-sixth-term"
+      },
+      {
+        "ref": "gs-15-rule-multiply"
+      },
+      {
+        "ref": "gs-16-generate-subtract"
+      },
+      {
+        "ref": "gs-17-square-list"
+      },
+      {
+        "ref": "gs-18-position-third"
+      },
+      {
+        "ref": "gs-19-missing-down"
+      },
+      {
+        "ref": "gs-20-squares-pattern-six"
+      },
+      {
+        "ref": "gs-21-difference"
+      },
+      {
+        "ref": "gs-22-two-gaps"
+      },
+      {
+        "ref": "gs-23-two-step-rule"
+      },
+      {
+        "ref": "gs-24-dot-crosses"
+      },
+      {
+        "ref": "gs-25-which-pattern"
+      },
+      {
+        "ref": "gs-26-differences-grow"
+      },
+      {
+        "ref": "gs-27-bike-hire"
+      },
+      {
+        "ref": "gs-28-linear-claim"
+      },
+      {
+        "ref": "gs-29-overtake"
+      },
+      {
+        "ref": "gs-30-triangular-overtake"
+      },
+      {
+        "ref": "gs-31-growing-differences"
+      }
+    ]
+  }
+}

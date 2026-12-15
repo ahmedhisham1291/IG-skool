@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(18);
+  expect(LAB_SLUGS).toHaveLength(19);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -865,6 +865,66 @@ test('fraction strategies lab: make wholes, common factor, cancel and practice',
     await expect(page.locator('#feedback')).toHaveText(reply);
   }
   await expect(page.locator('#count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('sequences lab: rules, patterns, differences, position rule and practice', async ({
+  page,
+}) => {
+  const lab = await openLab(page, 'y8-9-1-generating-sequences');
+  const click = async (label: string, times = 1) => {
+    for (let i = 0; i < times; i += 1)
+      await page.getByRole('button', { name: label, exact: true }).click();
+  };
+  await expect(page.locator('#metrics')).toContainText('5 + 5 × 4 = 25');
+  // Point 2 by keyboard: two steps down makes the rule add 2.
+  await page.locator('#handles [data-h="1"] .hit').focus();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('#stageName')).toHaveText('add 2');
+  await click('Multiply');
+  await expect(page.locator('#metrics')).toContainText('5 × 2⁵ = 160');
+  await expect(page.locator('#metrics')).toContainText('No');
+
+  await page.getByRole('tab', { name: /Patterns/ }).click();
+  await click('Matchstick triangles');
+  // A finger drag of the pattern's end far to the right: the largest pattern, 8 triangles.
+  const hit = page.locator('#handles [data-h="0"] .hit');
+  await hit.scrollIntoViewIfNeeded();
+  const box = await hit.boundingBox();
+  if (!box) throw new Error('no handle');
+  const cdp = await page.context().newCDPSession(page);
+  const at = (dx: number) => [{ x: box.x + box.width / 2 + dx, y: box.y + box.height / 2 }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) });
+  for (let i = 1; i <= 10; i += 1)
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(30 * i) });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await expect(page.locator('#pnOut')).toHaveText('8');
+  await expect(page.locator('#metrics')).toContainText('3 + (8 − 1) × 2 = 17');
+
+  await page.getByRole('tab', { name: /Growing/ }).click();
+  await click('Triangular numbers');
+  await click('Bigger pattern', 2);
+  await expect(page.locator('#metrics')).toContainText('Dots21');
+  await expect(page.locator('#metrics')).toContainText('Next difference+7');
+
+  await page.getByRole('tab', { name: /Position/ }).click();
+  await click('Next position', 6);
+  await expect(page.locator('#metrics')).toContainText('3 × 10 + 2 = 32');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await click('Challenge 5');
+  for (const [answer, reply] of [
+    ['36', 'That is 3 × 12. Now subtract 1.'],
+    ['x', 'Type a whole number, for example 20.'],
+    ['35', 'Correct: 3 × 12 − 1 = 36 − 1 = 35.'],
+  ] as const) {
+    await page.fill('#answer', answer);
+    await click('Check');
+    await expect(page.locator('#feedback')).toHaveText(reply);
+  }
+  await expect(page.locator('#doneCount')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });
