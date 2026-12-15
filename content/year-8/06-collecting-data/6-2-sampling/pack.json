@@ -2,19 +2,19 @@
   "format": "ig-skool/lesson-pack",
   "version": 1,
   "lesson": {
-    "title": "Sampling",
-    "summary": "Tell a population from a sample, see why we take samples, choose random samples by drawing names or with random numbers, see why bigger samples are more reliable, spot samples that do not represent the population, and choose systematic samples with a step k.",
-    "notes_md": "## Getting started\n\nThe student council of a school in Giza is planning sports day.\nThe school has $840$ students, and the council wants to know which sport\nthey like best. Asking all $840$ would take days.\n\nInstead, the council asks some of the students and uses their answers to\nlearn about the whole school. In this lesson you learn how to choose those\nstudents so that their answers can be trusted.\n\nWarm up first.\n\n1. Work out $10\\%$ of $600$.\n2. Work out $840 \\div 20$.\n3. Write $30$ out of $120$ as a fraction in its simplest form.\n4. Work out $7 + 4 \\times 15$.\n\n**Answers**\n\n1. $60$\n2. $42$\n3. $\\frac{1}{4}$\n4. $67$\n\n## Key words\n\n- **Population** — the whole group you want to find out about.\n- **Census** — collecting data from every member of the population.\n- **Sample** — the part of the population you collect data from.\n- **Sample size** — the number of members in the sample, often written $n$.\n- **Random sample** — a sample in which each member is picked purely by chance, for example by drawing names or using random numbers, so that every member has the same chance. (In a systematic sample only the start is chosen by chance.)\n- **Representative** — a sample is representative when it is like the population it comes from.\n- **Biased** — a sample is biased when the way it is chosen makes some members more likely to be picked, so it does not represent the population.\n- **Systematic sample** — choosing every $k$th member from a list, after a random start.\n\n## The idea\n\n### 1. Population and sample\n\nThe **population** is everyone (or everything) your question is about.\nA **sample** is a smaller group taken from it.\n\n![A population of 60 students drawn as 60 dots in 6 rows of 10. Eight of the dots are ringed: they are the sample, so the sample size is 8.](diagrams/population-and-sample.png)\n\n- The population depends on the question. If you want to know about Year 8\n  in your school, the population is all the Year 8 students, not the whole school.\n- The sample size is how many are in the sample. Here $n = 8$.\n- Collecting from the whole population is a **census**.\n\n### 2. Why we take samples\n\nA census gives the full picture, but often a sample is the better choice.\n\n- **Time and cost.** Asking $840$ students, or $30$ million people, takes a long time and a lot of money.\n- **Testing can destroy.** A factory that checks how long batteries last must use them up.\n  Testing every battery would leave none to sell.\n- **Some populations cannot all be reached**, such as all the fish in a lake.\n\nA good sample lets you **estimate** a fact about the population.\nIf $12$ out of $50$ students in a fair sample walk to school,\nabout $\\frac{12}{50}$ of the whole school walk.\n\n### 3. Random samples\n\nIn a **random sample** each member is picked purely by chance, so every member of the population has the same\nchance of being chosen. Nobody decides who is in it.\n\n**Picking names.** Write each name on the same size of card, fold the cards\nthe same way, mix them in a box and take out cards without looking until you have enough.\n\n**Random numbers.** Give every member a number from a list, all with the same number of digits.\nThen use random numbers from a calculator, a computer or a table.\n\n- Skip a number that is not on the list.\n- Skip a number you already have, so nobody is chosen twice.\n- Keep going until you have the sample size you need.\n\n![Members numbered 01 to 80 and the random numbers 47, 92, 15, 00, 08, 47, 63. Members 47, 15, 08 and 63 are chosen. 92 and 00 are not on the list and the second 47 is a repeat, so they are skipped.](diagrams/random-numbers.png)\n\n### 4. Sample size\n\nA very small sample can give a very wrong answer just by chance.\nA **bigger random sample gives more reliable results**: its estimate is usually closer\nto the true value for the population.\n\n![Random samples from a school where 40 percent like football: a sample of 10 gives 60 percent, a sample of 50 gives 46 percent and a sample of 200 gives 41.5 percent, the closest.](diagrams/sample-size.png)\n\nBut a bigger sample also takes more time and costs more.\nYou choose a size that is large enough to trust and small enough to collect.\n\n### 5. A sample that does not represent the population\n\nA sample is only useful if it is like the population.\nAsk yourself: **could the way I choose make some kinds of people more likely to be picked?**\n\n![A school yard of 60 students with a football pitch on the left. A box near the pitch holds 10 students, and 9 of them like football. In the whole yard 24 of the 60 students like football.](diagrams/biased-sample.png)\n\nAsking only the students next to the football pitch gives $9$ out of $10$, or $90\\%$.\nThe true value for the whole yard is $24$ out of $60$, or $40\\%$.\nThat sample is **biased**. A sample is often biased when it uses\n\n- only the people who are easy to reach, such as the first people you meet;\n- only volunteers, who tend to be the people with strong views;\n- one place or one time of day.\n\nA bigger sample does **not** fix a biased method: asking $500$ people beside the\npitch is still biased. Bias is looked at in more detail later.\n\n### 6. Systematic sampling\n\nFor a **systematic sample** you take members at equal steps along a list.\n\n1. Find the step: $k = \\text{population size} \\div \\text{sample size}$.\n2. Choose a random start from $1$ to $k$.\n3. Take the start, then every $k$th member after it: start, start $+ \\, k$, start $+ \\, 2k$, ...\n\n![The numbers 1 to 60 in 6 rows of 10. For a sample of 10, k is 60 divided by 10, which is 6. The start is 4, so 4, 10, 16, 22, 28, 34, 40, 46, 52 and 58 are ringed.](diagrams/systematic-sample.png)\n\nThe random start matters: if you always start at $1$, member $1$ is always chosen and member $2$ never is.\n\nA systematic sample is quick to choose from a list or a line, such as every\n$20$th bottle on a factory belt. Take care if the list has a repeating pattern\nwith the same step: then every member you pick may be of the same kind.\n\n### 7. Choosing a method\n\nChoose the method that suits the investigation, and say why.\n\n- **Random sample:** fair, and good when you have a full list of the population.\n- **Systematic sample:** quick when the members come in a list or one after another,\n  as long as the list has no pattern that repeats every $k$ members.\n- **Avoid** samples of only volunteers, or of the people who are easiest to reach.\n- **Include every group** when something such as age or gender may change the answers: for example\n  boys and girls in fair numbers, or people asked at several times of day.\n\nThen check the size: large enough to be reliable, small enough to collect.\n\n## Worked examples\n\n### Example 1\n\n**Question:** Nour wants to know how much time the $600$ students at her school spend\nreading each week. She asks $50$ students. Give the population, the sample and the sample size.\n\n**Method:** The population is the whole group her question is about. The sample is the group she asks.\n\n**Answer:** Population: all $600$ students at her school. Sample: the $50$ students she asks.\nSample size: $n = 50$.\n\n### Example 2\n\n**Question:** Mr Fathy wants to choose $5$ students at random from his class of $28$\nto show visitors round the school. Describe how he could do it.\n\n**Method:** Every student must have the same chance of being picked, so nobody can choose who goes.\n\n**Answer:** Write each of the $28$ names on cards of the same size, fold them the same way,\nmix them in a box and draw $5$ cards without looking.\n\n### Example 3\n\n**Question:** A club has $80$ members, numbered $01$ to $80$. The secretary reads random numbers\nin pairs: 47 92 15 00 08 47 63. Which $4$ members are chosen?\n\n**Method:** Check each number. $47$ is on the list. $92$ is more than $80$: skip it.\n$15$ is on the list. $00$ is not a member: skip it. $08$ is on the list.\n$47$ is a repeat: skip it. $63$ is on the list.\n\n**Answer:** Members $47$, $15$, $08$ and $63$.\n\n### Example 4\n\n**Question:** A school has $900$ students. Ali asks a random sample of $10$ students and $3$ are\nleft-handed. Mona asks a random sample of $100$ students and $11$ are left-handed.\nWhose result is more reliable? Use it to estimate the number of left-handed students in the school.\n\n**Method:** Mona's sample is ten times bigger, so her result is more reliable.\nHer fraction is $\\frac{11}{100}$, and $\\frac{11}{100} \\times 900 = 99$.\n\n**Answer:** Mona's. About $99$ left-handed students.\n\n### Example 5\n\n**Question:** To find how students travel to school, Youssef asks $40$ students waiting at\nthe school bus stop. Is his sample representative? How could he do better?\n\n**Method:** Everyone at the bus stop is about to take the bus. Students who walk, cycle\nor come by car are left out.\n\n**Answer:** No: the sample is biased towards students who take the bus. He could take a\nrandom sample of $40$ students from the school list.\n\n### Example 6\n\n**Question:** A factory fills $600$ bottles of juice a day. The manager wants a systematic sample\nof $30$ bottles. Find the step, then list the first four bottles and the last one when the start is $7$.\n\n**Method:** $k = 600 \\div 30 = 20$. The start, $7$, is a random number from $1$ to $20$.\nThen add $20$ each time: $7$, $27$, $47$, $67$, ...\nThe $30$th bottle is $7 + 29 \\times 20 = 587$.\n\n**Answer:** Every $20$th bottle: $7$, $27$, $47$, $67$, ..., $587$.\n\n### Example 7\n\n**Question:** A cinema wants to know what its customers think of its snacks. Plan A: ask the first\n$30$ customers on Friday evening. Plan B: over a whole week, ask every $20$th customer through\nthe door, starting at a random one of the first $20$. Which plan is better? Explain.\n\n**Method:** Plan A only meets people who come early on one evening. Customers on other days\nor at other times may think differently. Plan B is a systematic sample spread over every day and time.\n\n**Answer:** Plan B, because it is more likely to represent all the customers.\n\n## Common mistakes\n\n- **Mixing up population and sample.** The population is the whole group; the sample is the part you ask.\n- **Calling an easy sample random.** \"The first $20$ people I met\" is not random:\n  the people you meet first are not chosen by chance.\n- **Thinking size fixes bias.** A big sample chosen in a biased way is still biased.\n- **Keeping repeats or numbers off the list** when you use random numbers. Skip them.\n- **Dividing the wrong way for $k$.** It is population size $\\div$ sample size:\n  $600 \\div 30 = 20$, not $30 \\div 600$.\n- **Always starting a systematic sample at $1$.** Choose the start at random from $1$ to $k$.\n\n## Check yourself\n\n1. A shop asks $25$ of its $400$ customers about prices. What is the sample size?\n2. Members of a list are numbered $01$ to $50$. The random numbers are 12 57 30 12 44.\n   Which three members are chosen?\n3. Find $k$ for a systematic sample of $40$ from $1000$ cards.\n4. Why is asking people in a gym a poor way to find out how much exercise people in a city take?\n\n**Answers**\n\n1. $25$\n2. $12$, $30$ and $44$ ($57$ is not on the list; the second $12$ is a repeat).\n3. $k = 1000 \\div 40 = 25$\n4. People in a gym are likely to exercise more than most people, so the sample is biased.\n\n## Summary\n\n- The **population** is the whole group; a **sample** is part of it; the **sample size** is how many are in the sample.\n- We sample because a census takes time and money, testing can destroy, and some populations cannot all be reached.\n- In a **random sample** each member is picked by chance, so everyone has the same chance: draw names, or use random numbers and skip repeats and numbers not on the list.\n- A **bigger random sample** gives more reliable results, but costs more.\n- A sample of volunteers, or of the people easiest to reach, is often **biased**, and a bigger size does not fix it.\n- **Systematic sample:** $k = \\text{population size} \\div \\text{sample size}$, a random start from $1$ to $k$, then every $k$th member.\n- Choose the method that suits the investigation, and say why.\n"
+    "title": "Sampling: part 1",
+    "summary": "Tell a population (people or things) from a sample, choose random and systematic samples, include every group that may answer differently, weigh the advantages and disadvantages of a method, and see why different samples give different results.",
+    "notes_md": "## Getting started\n\nSeif wants to know if his mum's huge pot of molokhia needs salt. He does not eat the whole pot:\nhe tastes one spoonful. That spoonful is a **sample** of the pot.\n\nHis sister Habiba has a bigger job. The school council wants to know whether the $600$ students\nwould rather go on a trip to Alexandria or to Fayoum. Asking all $600$ would take days, so she\nasks some of them and uses their answers to learn about the whole school. In this lesson you learn\nhow to choose those students so that their answers can be trusted.\n\nWarm up first.\n\n1. Work out $10\\%$ of $600$.\n2. Work out $840 \\div 20$.\n3. Write $30$ out of $120$ as a fraction in its simplest form.\n4. Work out $7 + 4 \\times 15$.\n\n**Answers**\n\n1. $60$\n2. $42$\n3. $\\frac{1}{4}$\n4. $67$\n\n## Key words\n\n- **Population** — the whole group you want to find out about.\n- **Census** — collecting data from every member of the population.\n- **Sample** — the part of the population you collect data from.\n- **Sample size** — the number of members in the sample, often written $n$.\n- **Random sample** — a sample in which each member is picked purely by chance, for example by drawing names or using random numbers, so that every member has the same chance. (In a systematic sample only the start is chosen by chance.)\n- **Representative** — a sample is representative when it is like the population it comes from.\n- **Biased** — a sample is biased when the way it is chosen makes some members more likely to be picked, so it does not represent the population.\n- **Systematic sample** — choosing every $k$th member from a list, after a random start.\n\n## The idea\n\n### 1. Population and sample\n\nThe **population** is everyone (or everything) your question is about.\nA **sample** is a smaller group taken from it.\n\n![A population of 60 students drawn as 60 dots in 6 rows of 10. Eight of the dots are ringed: they are the sample, so the sample size is 8.](diagrams/population-and-sample.png)\n\n- The population depends on the question. If you want to know about Year 8\n  in your school, the population is all the Year 8 students, not the whole school.\n- The sample size is how many are in the sample. Here $n = 8$.\n- Collecting from the whole population is a **census**.\n- A population does not have to be people. To find out about the traffic past your school, the\n  population is all the vehicles that pass it, and the vehicles you record are the sample. Bottles\n  from a factory, the words in a book or the loaves from a bakery can be populations too.\n\n### 2. Why we take samples\n\nA census gives the full picture, but often a sample is the better choice.\n\n- **Time and cost.** Asking $840$ students, or $30$ million people, takes a long time and a lot of money.\n- **Testing can destroy.** A factory that checks how long batteries last must use them up.\n  Testing every battery would leave none to sell.\n- **Some populations cannot all be reached**, such as all the fish in a lake.\n\nA good sample lets you **estimate** a fact about the population.\nIf $12$ out of $50$ students in a fair sample walk to school,\nabout $\\frac{12}{50}$ of the whole school walk.\n\n### 3. Random samples\n\nIn a **random sample** each member is picked purely by chance, so every member of the population has the same\nchance of being chosen. Nobody decides who is in it.\n\n**Picking names.** Write each name on the same size of card, fold the cards\nthe same way, mix them in a box and take out cards without looking until you have enough.\n\n**Random numbers.** Give every member a number from a list, all with the same number of digits.\nThen use random numbers from a calculator, a computer or a table.\n\n- Skip a number that is not on the list.\n- Skip a number you already have, so nobody is chosen twice.\n- Keep going until you have the sample size you need.\n\n![Members numbered 01 to 80 and the random numbers 47, 92, 15, 00, 08, 47, 63. Members 47, 15, 08 and 63 are chosen. 92 and 00 are not on the list and the second 47 is a repeat, so they are skipped.](diagrams/random-numbers.png)\n\n### 4. Sample size\n\nA very small sample can give a very wrong answer just by chance.\nA **bigger random sample gives more reliable results**: its estimate is usually closer\nto the true value for the population.\n\n![Random samples from a school where 40 percent like football: a sample of 10 gives 60 percent, a sample of 50 gives 46 percent and a sample of 200 gives 41.5 percent, the closest.](diagrams/sample-size.png)\n\nBut a bigger sample also takes more time and costs more.\nYou choose a size that is large enough to trust and small enough to collect.\n\n### 5. A sample that does not represent the population\n\nA sample is only useful if it is like the population.\nAsk yourself: **could the way I choose make some kinds of people more likely to be picked?**\n\n![A school yard of 60 students with a football pitch on the left. A box near the pitch holds 10 students, and 9 of them like football. In the whole yard 24 of the 60 students like football.](diagrams/biased-sample.png)\n\nAsking only the students next to the football pitch gives $9$ out of $10$, or $90\\%$.\nThe true value for the whole yard is $24$ out of $60$, or $40\\%$.\nThat sample is **biased**. A sample is often biased when it uses\n\n- only the people who are easy to reach, such as the first people you meet;\n- only volunteers, who tend to be the people with strong views;\n- one place or one time of day.\n\nA bigger sample does **not** fix a biased method: asking $500$ people beside the\npitch is still biased. Bias is looked at in more detail later.\n\n### 6. Systematic sampling\n\nFor a **systematic sample** you take members at equal steps along a list.\n\n1. Find the step: $k = \\text{population size} \\div \\text{sample size}$.\n2. Choose a random start from $1$ to $k$.\n3. Take the start, then every $k$th member after it: start, start $+ \\, k$, start $+ \\, 2k$, ...\n\n![The numbers 1 to 60 in 6 rows of 10. For a sample of 10, k is 60 divided by 10, which is 6. The start is 4, so 4, 10, 16, 22, 28, 34, 40, 46, 52 and 58 are ringed.](diagrams/systematic-sample.png)\n\nThe random start matters: if you always start at $1$, member $1$ is always chosen and member $2$ never is.\n\nA systematic sample is quick to choose from a list or a line, such as every\n$20$th bottle on a factory belt. Take care if the list has a repeating pattern\nwith the same step: then every member you pick may be of the same kind.\n\n### 7. Choosing a method\n\nChoose the method that suits the investigation, and say why.\n\n- **Random sample:** fair, and good when you have a full list of the population.\n- **Systematic sample:** quick when the members come in a list or one after another,\n  as long as the list has no pattern that repeats every $k$ members.\n- **Avoid** samples of only volunteers, or of the people who are easiest to reach.\n- **Include every group** when something such as age or gender may change the answers: for example\n  boys and girls in fair numbers, people from every age band, or people asked at several times of day.\n\nEvery method has **advantages and disadvantages**. Say both when you compare plans.\n\n- **The first $50$ people you meet:** quick and easy, but they may all be alike (the early\n  arrivers, the same bus), so the sample may not represent the population.\n- **A few people chosen at random every hour through the day:** covers people who come at\n  different times, but it takes longer.\n- **Equal numbers from each group, such as boys and girls or each age band:** includes a range of\n  people, but takes longer, and you may have to ask more people to fill every group.\n- **A bigger sample:** more reliable, but it costs more time and money.\n\nThen check the size: large enough to be reliable, small enough to collect.\n\n### 8. Different samples give different results\n\nTwo fair samples from the same population usually give different results, just by chance.\nHabiba and Seif each ask a random sample of $50$ students: $28$ and $23$ choose Alexandria.\n\n- Habiba's **conjecture** (an idea she wants to test) is that most students prefer Alexandria.\n  $28$ out of $50$ is more than half, so her sample supports it. $23$ out of $50$ is less than\n  half, so Seif's sample does not.\n- Together the samples give $51$ out of $100$: only just over half. A bigger sample is more\n  reliable, and this result is too close to be sure.\n- When results differ, look for a reason: chance, a small sample, or samples taken in different\n  places or at different times.\n\n## Worked examples\n\n### Example 1\n\n**Question:** Lina wants to know how much time the $600$ students at her school spend\nreading each week. She asks $50$ students. Give the population, the sample and the sample size.\n\n**Method:** The population is the whole group her question is about. The sample is the group she asks.\n\n**Answer:** Population: all $600$ students at her school. Sample: the $50$ students she asks.\nSample size: $n = 50$.\n\n### Example 2\n\n**Question:** Mr Fathy wants to choose $5$ students at random from his class of $28$\nto show visitors round the school. Describe how he could do it.\n\n**Method:** Every student must have the same chance of being picked, so nobody can choose who goes.\n\n**Answer:** Write each of the $28$ names on cards of the same size, fold them the same way,\nmix them in a box and draw $5$ cards without looking.\n\n### Example 3\n\n**Question:** A club has $80$ members, numbered $01$ to $80$. The secretary reads random numbers\nin pairs: 47 92 15 00 08 47 63. Which $4$ members are chosen?\n\n**Method:** Check each number. $47$ is on the list. $92$ is more than $80$: skip it.\n$15$ is on the list. $00$ is not a member: skip it. $08$ is on the list.\n$47$ is a repeat: skip it. $63$ is on the list.\n\n**Answer:** Members $47$, $15$, $08$ and $63$.\n\n### Example 4\n\n**Question:** A school has $900$ students. Ali asks a random sample of $10$ students and $3$ are\nleft-handed. Mona asks a random sample of $100$ students and $11$ are left-handed.\nWhose result is more reliable? Use it to estimate the number of left-handed students in the school.\n\n**Method:** Mona's sample is ten times bigger, so her result is more reliable.\nHer fraction is $\\frac{11}{100}$, and $\\frac{11}{100} \\times 900 = 99$.\n\n**Answer:** Mona's. About $99$ left-handed students.\n\n### Example 5\n\n**Question:** To find how students travel to school, Youssef asks $40$ students waiting at\nthe school bus stop. Is his sample representative? How could he do better?\n\n**Method:** Everyone at the bus stop is about to take the bus. Students who walk, cycle\nor come by car are left out.\n\n**Answer:** No: the sample is biased towards students who take the bus. He could take a\nrandom sample of $40$ students from the school list.\n\n### Example 6\n\n**Question:** A factory fills $600$ bottles of juice a day. The manager wants a systematic sample\nof $30$ bottles. Find the step, then list the first four bottles and the last one when the start is $7$.\n\n**Method:** $k = 600 \\div 30 = 20$. The start, $7$, is a random number from $1$ to $20$.\nThen add $20$ each time: $7$, $27$, $47$, $67$, ...\nThe $30$th bottle is $7 + 29 \\times 20 = 587$.\n\n**Answer:** Every $20$th bottle: $7$, $27$, $47$, $67$, ..., $587$.\n\n### Example 7\n\n**Question:** A cinema wants to know what its customers think of its snacks. Plan A: ask the first\n$30$ customers on Friday evening. Plan B: over a whole week, ask every $20$th customer through\nthe door, starting at a random one of the first $20$. Which plan is better? Explain.\n\n**Method:** Plan A only meets people who come early on one evening. Customers on other days\nor at other times may think differently. Plan B is a systematic sample spread over every day and time.\n\n**Answer:** Plan B, because it is more likely to represent all the customers.\n\n### Example 8\n\n**Question:** The owner of a juice shop wants the opinions of $40$ customers.\nPlan A: ask the first $40$ customers after the shop opens.\nPlan B: ask $8$ customers chosen at random in each of the $5$ hours the shop is open.\nGive an advantage and a disadvantage of each plan. She thinks men and women may answer\ndifferently: how can she take account of that?\n\n**Method:** Think about who each plan can reach, and how long it takes.\n\n- Plan A is quick, but morning customers may be alike, such as people on their way to work.\n- Plan B includes customers at every time of day, but it takes all day.\n- For men and women: in each hour, ask $4$ men and $4$ women, chosen at random.\n\n**Answer:** A is quick but may not represent all customers; B covers the whole day but is slower.\nAsk equal numbers of men and women in each hour.\n\n### Example 9\n\n**Question:** Habiba's conjecture: \"The modal number of brothers and sisters of our students is $1$.\"\nTwo random samples of $30$ students give these frequencies for $0$, $1$, $2$ and $3$ or more:\nSample P: $6$, $13$, $8$, $3$. Sample Q: $7$, $10$, $11$, $2$.\nDoes each sample support the conjecture? What do the samples give together?\n\n**Method:** The mode is the value with the highest frequency. Find it in each sample, then add\nthe frequencies.\n\n- Sample P: the highest frequency is $13$, for $1$. It supports the conjecture.\n- Sample Q: the highest frequency is $11$, for $2$. It does not.\n- Together: $13$, $23$, $19$, $5$. The highest is $23$, for $1$, so the larger sample of $60$\n  supports the conjecture, though not by much.\n\n**Answer:** P supports it, Q does not; together the mode is $1$, so the conjecture is supported.\n\n## Common mistakes\n\n- **Giving only the advantage of a method.** Say what is good about it and what is not.\n- **Thinking one sample settles a conjecture.** Another fair sample may disagree; a bigger sample is more reliable.\n\n- **Mixing up population and sample.** The population is the whole group; the sample is the part you ask.\n- **Calling an easy sample random.** \"The first $20$ people I met\" is not random:\n  the people you meet first are not chosen by chance.\n- **Thinking size fixes bias.** A big sample chosen in a biased way is still biased.\n- **Keeping repeats or numbers off the list** when you use random numbers. Skip them.\n- **Dividing the wrong way for $k$.** It is population size $\\div$ sample size:\n  $600 \\div 30 = 20$, not $30 \\div 600$.\n- **Always starting a systematic sample at $1$.** Choose the start at random from $1$ to $k$.\n\n## Check yourself\n\n1. A shop asks $25$ of its $400$ customers about prices. What is the sample size?\n2. Members of a list are numbered $01$ to $50$. The random numbers are 12 57 30 12 44.\n   Which three members are chosen?\n3. Find $k$ for a systematic sample of $40$ from $1000$ cards.\n4. Why is asking people in a gym a poor way to find out how much exercise people in a city take?\n5. A survey records some of the lorries that pass a factory gate. What is the population?\n6. Give one advantage and one disadvantage of asking the first $30$ customers who enter a shop.\n\n**Answers**\n\n1. $25$\n2. $12$, $30$ and $44$ ($57$ is not on the list; the second $12$ is a repeat).\n3. $k = 1000 \\div 40 = 25$\n4. People in a gym are likely to exercise more than most people, so the sample is biased.\n5. All the lorries that pass the factory gate (in the time of the survey).\n6. Advantage: quick and easy. Disadvantage: early customers may be alike, so the sample may not represent all customers.\n\n## Summary\n\n- The **population** is the whole group; a **sample** is part of it; the **sample size** is how many are in the sample.\n- We sample because a census takes time and money, testing can destroy, and some populations cannot all be reached.\n- In a **random sample** each member is picked by chance, so everyone has the same chance: draw names, or use random numbers and skip repeats and numbers not on the list.\n- A **bigger random sample** gives more reliable results, but costs more.\n- A sample of volunteers, or of the people easiest to reach, is often **biased**, and a bigger size does not fix it.\n- **Systematic sample:** $k = \\text{population size} \\div \\text{sample size}$, a random start from $1$ to $k$, then every $k$th member.\n- Include every group that may answer differently, such as boys and girls or age bands.\n- Every method has advantages and disadvantages; choose the one that suits the investigation, and say why.\n- Two samples can give different results; a bigger sample is more reliable when you test a conjecture.\n"
   },
   "questions": [
     {
       "ref": "q01-population",
       "type": "mcq",
-      "stem_md": "Karim wants to find out how long students at his school spend on homework each night. The school has $720$ students and he asks $60$ of them. What is the population?",
+      "stem_md": "Ramy wants to find out how long students at his school spend on homework each night. The school has $720$ students and he asks $60$ of them. What is the population?",
       "options": [
         {
           "id": "a",
-          "text_md": "The $60$ students Karim asks"
+          "text_md": "The $60$ students Ramy asks"
         },
         {
           "id": "b",
@@ -32,7 +32,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The population is the whole group the question is about: all $720$ students at Karim's school. The $60$ students he asks are the **sample**, not the population. Students in other schools are not part of his question.",
+      "solution_md": "The population is the whole group the question is about: all $720$ students at Ramy's school. The $60$ students he asks are the **sample**, not the population. Students in other schools are not part of his question.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "sampling", "population"]
@@ -270,7 +270,7 @@
     {
       "ref": "q12-random-start",
       "type": "mcq",
-      "stem_md": "Ms Amal has an alphabetical list of $30$ students and wants a systematic sample of $10$. Amir says: \"Take every $3$rd name, starting at name $1$.\" Hana says: \"Choose a random start from $1$ to $3$, then take every $3$rd name.\" Which statement is correct?",
+      "stem_md": "Ms Amal has an alphabetical list of $30$ students and wants a systematic sample of $10$. Amir says: \"Take every $3$rd name, starting at name $1$.\" Rahma says: \"Choose a random start from $1$ to $3$, then take every $3$rd name.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
@@ -278,7 +278,7 @@
         },
         {
           "id": "b",
-          "text_md": "Hana is right: a random start gives every student the same chance of being chosen"
+          "text_md": "Rahma is right: a random start gives every student the same chance of being chosen"
         },
         {
           "id": "c",
@@ -286,13 +286,13 @@
         },
         {
           "id": "d",
-          "text_md": "Amir is right, because he chooses more students than Hana"
+          "text_md": "Amir is right, because he chooses more students than Rahma"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "With Amir's plan, name $1$ is always chosen and names $2$ and $3$ never are, so the students do not have the same chance. Hana's random start from $1$ to $3$ fixes this. Both plans choose $10$ students, so (d) is wrong too.",
+      "solution_md": "With Amir's plan, name $1$ is always chosen and names $2$ and $3$ never are, so the students do not have the same chance. Rahma's random start from $1$ to $3$ fixes this. Both plans choose $10$ students, so (d) is wrong too.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "explain", "sampling", "systematic sampling"]
@@ -555,7 +555,7 @@
     {
       "ref": "e13-trust-which",
       "type": "mcq",
-      "stem_md": "Yusuf asks a random sample of $20$ students whether they want a longer break, and $6$ say yes. Mariam asks a random sample of $200$ students from the same school, and $46$ say yes. Which estimate of the percentage who want a longer break should be trusted more?",
+      "stem_md": "Yusuf asks a random sample of $20$ students whether they want a longer break, and $6$ say yes. Shahd asks a random sample of $200$ students from the same school, and $46$ say yes. Which estimate of the percentage who want a longer break should be trusted more?",
       "options": [
         {
           "id": "a",
@@ -563,11 +563,11 @@
         },
         {
           "id": "b",
-          "text_md": "Mariam's: $23\\%$"
+          "text_md": "Shahd's: $23\\%$"
         },
         {
           "id": "c",
-          "text_md": "Mariam's: $46\\%$"
+          "text_md": "Shahd's: $46\\%$"
         },
         {
           "id": "d",
@@ -577,7 +577,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Mariam's sample is ten times bigger, so it is more reliable. Her percentage is $\\frac{46}{200} \\times 100 = 23\\%$. $46\\%$ forgets to divide by $200$, and $26.5\\%$ wrongly gives the small sample the same weight.",
+      "solution_md": "Shahd's sample is ten times bigger, so it is more reliable. Her percentage is $\\frac{46}{200} \\times 100 = 23\\%$. $46\\%$ forgets to divide by $200$, and $26.5\\%$ wrongly gives the small sample the same weight.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "multi-step", "sampling", "sample size"]
@@ -625,66 +625,6 @@
       "tags": ["level-2", "multi-step", "sampling", "systematic sampling"]
     },
     {
-      "ref": "e16-volunteers",
-      "type": "mcq",
-      "stem_md": "A gym puts a form on its website and asks members to fill it in if they want to give their views on opening hours. What is the main problem?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Only members with strong views are likely to answer, so the sample may not represent all members"
-        },
-        {
-          "id": "b",
-          "text_md": "A form on a website always gives a random sample of the members"
-        },
-        {
-          "id": "c",
-          "text_md": "The sample will have too many answers for the gym to read"
-        },
-        {
-          "id": "d",
-          "text_md": "Gym members cannot be given numbers, so no sample is possible"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "A sample of volunteers is often biased: people who feel strongly are more likely to answer. Website forms are not random, and members can easily be numbered.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "sampling", "bias"]
-    },
-    {
-      "ref": "e17-arrive-first",
-      "type": "mcq",
-      "stem_md": "Hadi chooses his sample by asking the first $20$ students who arrive at school in the morning. Which students are most likely to be left out of his sample?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Students who arrive early"
-        },
-        {
-          "id": "b",
-          "text_md": "Students who live close to school and come early"
-        },
-        {
-          "id": "c",
-          "text_md": "Students who arrive later"
-        },
-        {
-          "id": "d",
-          "text_md": "No group is left out, because the sample is random"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "The first $20$ to arrive are the early students, so students who arrive later have no chance of being chosen. The sample is not random and may be biased.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "sampling", "bias"]
-    },
-    {
       "ref": "e18-library-plan",
       "type": "mcq",
       "stem_md": "A library has a list of its $3000$ members in the order they joined. It wants the views of $100$ members on new opening hours. Which plan is best?",
@@ -717,11 +657,11 @@
     {
       "ref": "e19-find-mistake-k",
       "type": "mcq",
-      "stem_md": "Tamer wants a systematic sample of $30$ tickets from $450$ tickets. He writes: \"$k = 30 \\div 450$, so I take every $0.07$th ticket.\" Which statement is correct?",
+      "stem_md": "Hazem wants a systematic sample of $30$ tickets from $450$ tickets. He writes: \"$k = 30 \\div 450$, so I take every $0.07$th ticket.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Tamer is right: the step is $0.07$"
+          "text_md": "Hazem is right: the step is $0.07$"
         },
         {
           "id": "b",
@@ -739,7 +679,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Tamer divided the wrong way. The step is population size divided by sample size: $450 \\div 30 = 15$, so he takes every $15$th ticket after a random start from $1$ to $15$. That gives $450 \\div 15 = 30$ tickets. Every $30$th ticket would give only $15$ tickets, and a step of $0.07$ or $420$ makes no sense.",
+      "solution_md": "Hazem divided the wrong way. The step is population size divided by sample size: $450 \\div 30 = 15$, so he takes every $15$th ticket after a random start from $1$ to $15$. That gives $450 \\div 15 = 30$ tickets. Every $30$th ticket would give only $15$ tickets, and a step of $0.07$ or $420$ makes no sense.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "sampling", "systematic sampling"]
@@ -967,10 +907,130 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "q13-population-things",
+      "type": "mcq",
+      "stem_md": "A road survey records the number of people in some of the cars that pass a school between $7$ and $8$ in the morning. What is the population?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "All the cars that pass the school between $7$ and $8$ in the morning"
+        },
+        {
+          "id": "b",
+          "text_md": "The people who live near the school"
+        },
+        {
+          "id": "c",
+          "text_md": "Only the cars that were recorded"
+        },
+        {
+          "id": "d",
+          "text_md": "All the cars in Egypt"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The population is everything the question is about: the cars passing the school in that hour. The cars recorded are the **sample**, not the population. People living nearby and all the cars in Egypt are not what the survey is about.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "sampling", "population"]
+    },
+    {
+      "ref": "q14-first-customers",
+      "type": "mcq",
+      "stem_md": "A bakery owner asks the first $30$ customers after opening what they think of a new bread. Which is a disadvantage of this method?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It takes far too long to collect"
+        },
+        {
+          "id": "b",
+          "text_md": "Early customers may be alike, so the sample may not represent all customers"
+        },
+        {
+          "id": "c",
+          "text_md": "$30$ customers is more than the population"
+        },
+        {
+          "id": "d",
+          "text_md": "Customers cannot give opinions in the morning"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Asking the first $30$ is quick, which is its advantage. Its disadvantage is that people who come early may have something in common, such as going to work, so they may not represent all the customers. It is not slow, the bakery has more than $30$ customers, and morning customers can give opinions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "sampling", "advantages and disadvantages"]
+    },
+    {
+      "ref": "e25-equal-groups",
+      "type": "mcq",
+      "stem_md": "A sports club has the same number of boys and girls. The coach thinks boys and girls may answer differently about training times. Which sample of $40$ members best takes account of this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The first $40$ members who arrive at training"
+        },
+        {
+          "id": "b",
+          "text_md": "$20$ boys chosen at random from the boys and $20$ girls chosen at random from the girls"
+        },
+        {
+          "id": "c",
+          "text_md": "$40$ boys chosen at random"
+        },
+        {
+          "id": "d",
+          "text_md": "The $40$ members who reply first to a message"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Choosing $20$ boys and $20$ girls at random makes sure both groups are in the sample in the same numbers as in the club, and the random choice inside each group is fair. The first to arrive or to reply may be alike, and $40$ boys leave out the girls completely.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "sampling", "factors"]
+    },
+    {
+      "ref": "e26-two-samples",
+      "type": "mcq",
+      "stem_md": "A school wants to test the conjecture \"More than half of our students want a longer break.\" Two random samples of $40$ students are taken. In sample A, $22$ say yes. In sample B, $17$ say yes. Which statement is best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both samples support the conjecture"
+        },
+        {
+          "id": "b",
+          "text_md": "Sample B must be wrong, because it disagrees with sample A"
+        },
+        {
+          "id": "c",
+          "text_md": "A supports it and B does not; together $39$ out of $80$ is just under half, so the conjecture is not supported"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither sample supports the conjecture"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$22$ out of $40$ is more than half, so A supports it; $17$ out of $40$ is less than half, so B does not. Random samples vary by chance, so B is not wrong. Together $22 + 17 = 39$ out of $80$, which is just under half ($40$ would be half), so the bigger combined sample does not support the conjecture.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "sampling", "conjecture"]
     }
   ],
   "quiz": {
-    "title": "Sampling: practice",
+    "title": "Sampling: part 1: practice",
     "questions": [
       {
         "ref": "q01-population"
@@ -1007,11 +1067,17 @@
       },
       {
         "ref": "q12-random-start"
+      },
+      {
+        "ref": "q13-population-things"
+      },
+      {
+        "ref": "q14-first-customers"
       }
     ]
   },
   "exam": {
-    "title": "Sampling: exam",
+    "title": "Sampling: part 1: exam",
     "time_limit_s": 1800,
     "max_attempts": 2,
     "questions": [
@@ -1061,10 +1127,10 @@
         "ref": "e15-fourth-student"
       },
       {
-        "ref": "e16-volunteers"
+        "ref": "e25-equal-groups"
       },
       {
-        "ref": "e17-arrive-first"
+        "ref": "e26-two-samples"
       },
       {
         "ref": "e18-library-plan"
