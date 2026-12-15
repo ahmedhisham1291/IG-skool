@@ -1,209 +1,143 @@
-# Indices: video script
+# Video script: Indices
 
-- **Lesson:** Year 8, Unit 1 Integers, lesson 1.4 Indices
-- **Target length:** just under 5 minutes (8 scenes, 294 seconds, about 710 words at about 145 words a minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+- **Lesson:** Year 8, Unit 1 Integers, lesson 1.4
+- **Target length:** about 4 minutes 30 seconds (8 scenes, 270 seconds planned)
+- **Voice:** "Sattar", warm explainer, about 145 words a minute
 - **Learning objectives:**
-  - Use index notation: name the base and the index, and work out positive powers.
-  - Multiply and divide powers of the same base by adding and subtracting indices.
-  - Explain why any non-zero number to the power zero is one.
-  - Work out powers of negative numbers and say when the answer is negative.
-  - Reason about "always, sometimes or never true" and spot common mistakes (reasoning: convincing, critiquing).
+  - Use index notation with positive and zero indices: base, index, power; n to the power 0 is 1 for a positive integer n.
+  - Multiply and divide powers of the same positive integer by adding and subtracting the indices, and find a missing index.
+  - Write a power of a power as one power by multiplying the indices, and generalise the laws.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). A mystery in the first ten seconds (Karma's cat video multiplies its views by ten every hour: when does it reach a hundred million?), answered in scene 7. Running gag: her brother Khaled multiplies whatever he sees (ten to the six is sixty, six hundred hours, nine to the six). Every number, definition and method is exact; the humour never changes the maths.
+- **Characters (all invented):** Karma and her brother Khaled. They appear in no other lesson of Unit 1.
+- **Pronunciation:** none needed.
 
-## Style notes for the animator
+**Canvas:** 1920 × 1080, background `paper`. Text `ink`, Jost 500 for numbers and titles, Inter 400 for labels. Wrong `danger`, right `success`, highlights `skyDeep`, one brass accent per scene. Positions are (x, y) from the top left. Every step that goes with words appears when they are said (`s.said`). Corners are kept free of small content (the moving username).
 
-- Canvas 1920 × 1080, background `paper`. Text and lines `ink`. Factor blocks are 96 × 96 rounded
-  squares (radius 20), `surface` fill, 3 px stroke. The first group is stroked `ink`, a second group
-  `sky-deep`, blocks that are left over after cancelling `brass`, cancelled blocks `danger`.
-- Titles in Jost 500, body and maths labels in Inter. Maths is set as on paper: italic letters,
-  raised indices at 60% size.
-- Motion 260 ms ease-out for moves, 180 ms for fades. Nothing loops. One brass arc at the very end
-  closes over 600 ms.
-- Grid: x and y below are the centre of an item in canvas pixels.
+---
 
 ## Scene 1: Hook
 
 **Narration:**
-"Here is a question. On the first day of Eid, you send a greeting to three friends. Each of them
-sends it on to three more people, and each of those sends it to three more. After ten rounds, how
-many people get the message in that last round? You could write three times three times three...
-ten times. That is long, and easy to get wrong. Today we learn a short way to write it, and three
-simple laws that make big calculations quick."
+Karma posts a video of her cat doing a backflip. After one hour it has ten views, and every hour after that, the number of views is multiplied by ten. Her brother Khaled knows that a hundred million is a hundred times a million. So he says it will take six hundred hours to reach a hundred million views. How long will it really take? You'll soon know.
 
 **On screen:**
-1. 0.0 s: a small `ink` dot at (960, 160) labelled "you".
-2. 1.5 s: three lines grow down to three dots at y = 340, spaced 300 px apart, centred on x = 960.
-3. 4.0 s: each of those dots grows three lines to nine dots at y = 520 (spacing 100 px).
-4. 7.0 s: a faint row of 27 dots appears at y = 700, then the tree fades to 20% opacity.
-5. 10.0 s: the text "3 × 3 × 3 × 3 × 3 × 3 × 3 × 3 × 3 × 3" types itself across y = 860 in Inter
-   48 px, one factor every 0.3 s.
-6. 17.0 s: the long line shrinks into the power "3¹⁰" at (960, 860), Jost 96 px. A `brass`
-   circle (stroke 3 px) draws around the index 10.
-7. 22.0 s: the caption "Indices" appears at the top left (120, 100), Jost 64 px.
+1. 0.0 s: Title "Indices" at (960, 140), Jost 56, brass underline; a phone (rounded box 260 × 420) at (700, 560).
+2. "After one hour": "10 views" in the phone; "multiplied by ten": "× 10 every hour" in `skyDeep` at (1100, 400), left-aligned.
+3. "Her brother Khaled": "Khaled: 100 million in 600 hours" in `muted` at (1100, 520).
+4. "How long will it really take": a brass "?" at (1300, 680).
 
-**Duration:** 35 seconds
+**Duration:** 25 seconds
 
-## Scene 2: The idea of a power
+---
+
+## Scene 2: Base, index and power
 
 **Narration:**
-"A power has two parts. The big number at the bottom is the base. It is the number we multiply.
-The small raised number is the index. It counts how many times the base is a factor. So three to
-the power four means three times three times three times three. Work it out: nine, twenty-seven,
-eighty-one. And a number on its own, like five, is just five to the power one."
+First, some words: ten times ten times ten is ten to the power three. Ten is the base, and three is the index. It counts how many tens are multiplied together. So after six hours the video has ten to the power six views, which is one million. Khaled says ten to the six is sixty, but that's ten times six, not six tens multiplied. A number written with an index is called a power.
 
 **On screen:**
-1. 0.0 s: "3⁴" at (960, 360), Jost 200 px, `ink`.
-2. 2.0 s: a `sky-deep` leader line from the 3 to the left, label "base" at (560, 360).
-3. 4.5 s: a `brass` circle round the 4, leader line to the right, label "index" at (1360, 250)
-   in `brass-deep`.
-4. 7.0 s: four `ink` blocks, each with "3", slide in at y = 640, centred, 40 px gaps, with "×" between.
-5. 10.5 s: under the blocks, running totals appear one by one under each block: "3", "9", "27",
-   "81", Inter 40 px `text-muted`.
-6. 14.5 s: "= 81" appears at the right end of the row, Jost 72 px.
-7. 17.5 s: everything fades; "5 = 5¹" appears at (960, 540) with the 1 in `brass-deep`.
+1. 0.0 s: Heading "Base, index, power" at (960, 140).
+2. "ten times ten times ten": "10 × 10 × 10", then "= 10³" at (960, 300).
+3. "Ten is the base": labels "base" and "index" with arrows to 10³ at (960, 460).
+4. "after six hours": "10⁶ = 1 000 000 views" at (960, 600).
+5. "Khaled says": "10⁶ = 60 ?" struck through in `danger`; "that's ten times six": "10 × 6 = 60" in `muted` at (960, 720).
+6. "is called a power": "10³, 2⁵, 7¹ are powers" at (960, 860).
 
-**Duration:** 30 seconds
+**Duration:** 28 seconds
 
-## Scene 3: Multiplying, add the indices
+---
+
+## Scene 3: The zero index
 
 **Narration:**
-"Now multiply two powers with the same base: a cubed times a squared. Write each one out. A cubed
-is three a's. A squared is two a's. Push the rows together, and count. Five a's. So a cubed times
-a squared is a to the power five. We did not need to multiply anything. We just added the indices:
-three plus two is five. That is the first law: when you multiply powers of the same base, add the
-indices."
+Now count backwards in powers of two: two to the four is sixteen, two cubed is eight, two squared is four, and two to the one is two. Each step to the left divides by two. So the next step is two divided by two, which is one. That means two to the power zero is one. The same works for any positive integer: n to the power zero is one. So at the start, Karma's video had ten to the zero views, which is one: Karma herself. Since two to the ten is one thousand and twenty-four, two to the eleven is double that: two thousand and forty-eight.
 
 **On screen:**
-1. 0.0 s: "a³ × a²" at (960, 200), Jost 96 px.
-2. 3.0 s: three `ink` blocks labelled *a* appear at y = 480 starting x = 420; two `sky-deep`
-   blocks at x = 1220 and 1340, with "×" at (1060, 480).
-3. 7.0 s: the "×" fades out and the two `sky-deep` blocks slide left to close the gap (260 ms),
-   forming one row of five blocks centred on x = 960.
-4. 9.0 s: numbers 1 to 5 pop above the blocks, one every 0.3 s, Inter 32 px `text-muted`.
-5. 11.0 s: a `brass` bracket draws under the row; label "3 + 2 = 5 factors".
-6. 13.5 s: "= a⁵" is added to the top line.
-7. 18.0 s: the law appears in a hairline box at (960, 860): "aᵐ × aⁿ = aᵐ⁺ⁿ", Jost 72 px.
+1. 0.0 s: A row of five cells at y = 360 (x = 560 to 1360): 2⁴, 2³, 2², 2¹, 2⁰ with their values under them, each when said; "÷ 2" arrows between neighbours.
+2. "two to the power zero is one": "2⁰ = 1" in `success` at (960, 560).
+3. "any positive integer": "n⁰ = 1" at (960, 650).
+4. "ten to the zero views": "10⁰ = 1 view: Karma" in `muted` at (960, 740).
+5. "Since two to the ten": "2¹⁰ = 1024, so 2¹¹ = 2048" at (960, 860).
+
+**Duration:** 40 seconds
+
+---
+
+## Scene 4: Multiplying powers
+
+**Narration:**
+Multiplying powers with one base is quick. Three squared times three to the four means two threes times four threes. Push them together and count: six threes, so three to the power six, and you add the indices. With three powers, keep adding: two cubed times two times two to the four is two to the eight, because two on its own is two to the one. In general, a to the m, times a to the n, is a to the power m plus n. Watch out: this only works when the bases are the same.
+
+**On screen:**
+1. 0.0 s: Heading "Multiplying: add the indices" at (960, 140).
+2. "Three squared times three": two boxes of 3 and four boxes of 3 at y = 300; "Push them together": they close up to six boxes; "3² × 3⁴ = 3⁶" at (960, 440).
+3. "With three powers": "2³ × 2 × 2⁴ = 2⁸" at (960, 560).
+4. "In general": "a^m × a^n = a^(m+n)" in a brass-edged card at (960, 700).
+5. "only works when the bases are the same": "same base only" in `danger` at (960, 820).
 
 **Duration:** 33 seconds
 
-## Scene 4: Dividing, subtract the indices
+---
+
+## Scene 5: Dividing powers
 
 **Narration:**
-"Dividing works the other way. Take a to the five, divided by a squared. Write it as a fraction:
-five a's on top, two a's underneath. Every a on the bottom cancels one a on the top. Two pairs
-cancel, and three a's are left. That is a cubed. Five take away two is three. The second law:
-when you divide powers of the same base, subtract the indices."
+Dividing works the other way. Seven to the five divided by seven squared is five sevens over two sevens. Two sevens cancel, and three are left. So the answer is seven cubed, and you subtract the indices. In general, a to the m, divided by a to the n, is a to the power m minus n. Divide five to the six by five to the six, and you get five to the zero, which is one again. And a missing index: if four to the nine divided by four to some power is four squared, that power is seven, because nine minus seven is two.
 
 **On screen:**
-1. 0.0 s: "a⁵ ÷ a²" at (960, 160).
-2. 3.0 s: five `ink` blocks at y = 400, centred; a 3 px `ink` fraction bar at y = 480 from
-   x = 560 to 1360; two `ink` blocks at y = 560 under the first two top blocks.
-3. 8.0 s: the first bottom block and the first top block turn `danger` and a diagonal line
-   strikes each (180 ms); then the second pair does the same.
-4. 12.0 s: the struck blocks fade to 30%; the three remaining top blocks turn `brass` and slide
-   down to y = 720, centred.
-5. 14.5 s: "= a³" is added to the top line; caption "5 − 2 = 3" at (960, 840).
-6. 17.0 s: the law in a hairline box at (960, 960): "aᵐ ÷ aⁿ = aᵐ⁻ⁿ".
+1. 0.0 s: Heading "Dividing: subtract the indices" at (960, 140).
+2. "five sevens over two sevens": a fraction, five 7s over two 7s, at (760, 330); "Two sevens cancel": two crosses on top and two below; "7⁵ ÷ 7² = 7³" at (1300, 330).
+3. "In general": "a^m ÷ a^n = a^(m−n)" at (960, 520).
+4. "Divide five to the six": "5⁶ ÷ 5⁶ = 5⁰ = 1" at (960, 640).
+5. "And a missing index": "4⁹ ÷ 4^? = 4²", then "? = 7" at (960, 780).
 
-**Duration:** 29 seconds
+**Duration:** 36 seconds
 
-## Scene 5: Worked examples
+---
+
+## Scene 6: A power of a power
 
 **Narration:**
-"Let's try some. First: five to the power six times five to the power three. Same base, so add:
-six plus three is nine. The answer is five to the power nine. Second: four y cubed times five y to
-the power six. Multiply the numbers at the front: four times five is twenty. Then add the indices
-of y: three plus six is nine. Twenty y to the power nine. Third, from a bakery in Tanta. A carton
-holds four to the power three kahk biscuits. The bakery bakes four to the power seven biscuits for
-Eid. How many cartons? Divide: four to the seven, divided by four cubed, is four to the power four.
-That is two hundred and fifty-six cartons."
+Now a power of a power: six cubed, all squared, means six cubed times six cubed. That's three sixes and three more, so six to the power six. Here you multiply the indices. In general, a to the m, all to the power n, is a to the power m times n. Swapping the two indices gives the same answer, because three times two is two times three. Powers of a product work too: fourteen is two times seven, so fourteen squared is two squared times seven squared.
 
 **On screen:**
-1. 0.0 s: a hairline card at the left half (480, 540), 760 × 720, title "Example 1".
-   "5⁶ × 5³" writes in, then "= 5⁶⁺³" with the indices in `sky-deep`, then "= 5⁹".
-2. 10.0 s: the card slides left out of view; "Example 2" card slides in.
-   "4y³ × 5y⁶". The 4 and 5 glow `brass` and move together to show "4 × 5 = 20"; then the
-   indices move together to show "3 + 6 = 9"; the result "20y⁹" appears, Jost 96 px.
-3. 22.0 s: "Example 3" card. A simple line drawing of a carton (`ink` hairlines) at (1400, 500)
-   labelled "4³ kahk". The calculation types in: "4⁷ ÷ 4³ = 4⁷⁻³ = 4⁴".
-4. 34.0 s: "4⁴ = 4 × 4 × 4 × 4 = 256" with running totals 16, 64, 256; "256 cartons" in Jost
-   72 px.
+1. 0.0 s: Heading "A power of a power: multiply" at (960, 140).
+2. "six cubed, all squared": "(6³)² = 6³ × 6³", then "= 6⁶" at (960, 290).
+3. "In general": "(a^m)^n = a^(m × n)" at (960, 430).
+4. "Swapping the two indices": "(6²)³ = 6⁶ too" at (960, 550).
+5. "fourteen is two times seven": "14 = 2 × 7", "14² = 2² × 7²" at (960, 690 to 780).
 
-**Duration:** 51 seconds
+**Duration:** 32 seconds
 
-## Scene 6: The zero index and negative bases
+---
+
+## Scene 7: A common mistake, and the payoff
 
 **Narration:**
-"What about the power zero? Divide five cubed by five cubed. Any number divided by itself is one.
-But the law says three minus three, which is five to the power zero. Both are the same calculation, so
-five to the zero must be one. A pattern agrees: two to the four is sixteen, then eight, four, two,
-and dividing by two once more gives one. Any number except zero, to the power zero, is one.
-Negative bases need care. Minus two squared, in brackets, is four. Minus two cubed is minus eight.
-An even index gives a positive answer, and an odd index gives a negative one."
+Khaled tries his luck again, and says three to the four, times three squared, is nine to the six. He multiplied the bases, but the base never changes. The answer is three to the six. And swapping base and index usually changes the value. Two to the four and four squared are both sixteen, but two cubed is eight, and three squared is nine. Now back to the cat video. A hundred million is a hundred times a million, which is ten squared times ten to the six. Add the indices: ten to the power eight. So the video reaches a hundred million views after eight hours, not six hundred.
 
 **On screen:**
-1. 0.0 s: "5³ ÷ 5³" at (960, 200). Two arrows branch down. Left branch at (560, 420): "= 1",
-   label "a number ÷ itself". Right branch at (1360, 420): "= 5³⁻³ = 5⁰".
-2. 9.0 s: the two results slide together to "5⁰ = 1" at (960, 560), inside a `brass` rounded box.
-3. 13.0 s: the screen clears; a list builds down the centre: "2⁴ = 16", "2³ = 8", "2² = 4",
-   "2¹ = 2", "2⁰ = 1", one row every 1 s, with a `sky-deep` curved arrow "÷ 2" on the right of each
-   step. The last row gets a `brass` underline.
-4. 22.0 s: clear; four rows: "(−2)¹ = −2", "(−2)² = 4", "(−2)³ = −8", "(−2)⁴ = 16". Negative
-   values in `danger`, positive values in `success`. Labels "odd" and "even" fade in on the right.
+1. 0.0 s: Heading "Khaled again" at (960, 140).
+2. "is nine to the six": "3⁴ × 3² = 9⁶" with a `danger` strike at "the base never changes"; "= 3⁶" in `success`.
+3. "Two to the four and four squared": "2⁴ = 4² = 16"; "two cubed is eight": "2³ = 8, 3² = 9" at (960, 430 to 510).
+4. "back to the cat video": "100 000 000 = 10² × 10⁶", then "= 10⁸" at (960, 650); "after eight hours": "8 hours" in `success`, "not 600" in `muted`.
 
-**Duration:** 45 seconds
+**Duration:** 40 seconds
 
-## Scene 7: A common mistake
-
-**Narration:**
-"Here is a mistake lots of people make. Omar writes three to the four, times three squared, equals
-nine to the power six. He multiplied the bases. But the base never changes: the answer is three to
-the power six. Count the factors and you can see it: four threes and two more threes make six
-threes. And remember, the laws only work when the bases are the same. Two cubed times five squared
-is not ten to the power five. It is eight times twenty-five, which is two hundred."
-
-**On screen:**
-1. 0.0 s: a hairline card with the label "Omar's working" and "3⁴ × 3² = 9⁶" in Jost 96 px.
-2. 4.0 s: the "9" is circled in `danger`, and a small `danger` cross appears beside the line.
-3. 7.0 s: below, the correct line writes in: "3⁴ × 3² = 3⁶", the 3 base in `success`.
-4. 10.0 s: six `ink` blocks with "3" (four, then two in `sky-deep`) appear below, joined.
-5. 16.0 s: clear; "2³ × 5² ≠ 10⁵" with the "≠" in `danger`; then "= 8 × 25 = 200".
-
-**Duration:** 37 seconds
+---
 
 ## Scene 8: Recap and your turn
 
 **Narration:**
-"Let's recap. A power is a base and an index. To multiply powers of the same base, add the
-indices. To divide, subtract them. Any number except zero, to the power zero, is one. And a
-negative base with an odd index gives a negative answer. Now your turn. Pause the video and
-simplify this: two x to the five, times three x squared, all divided by x to the four. When you
-have an answer, open the quiz and check it."
+To recap: a power is a base and an index, and any positive integer to the power zero is one. To multiply powers with the same base, add the indices. To divide, subtract them, and for a power of a power, multiply them. Your challenge: write five squared, all cubed, divided by five to the four, as a single power of five. Pause the video and try it. Five squared, all cubed, is five to the six. Then six minus four is two, so the answer is five squared, which is twenty-five. Now you're ready for the quiz.
 
 **On screen:**
-1. 0.0 s: a hairline list down the left at x = 200, one line every 2.5 s:
-   "aⁿ: base a, index n", "aᵐ × aⁿ = aᵐ⁺ⁿ", "aᵐ ÷ aⁿ = aᵐ⁻ⁿ", "a⁰ = 1 (a ≠ 0)",
-   "(−a) odd index: negative".
-2. 15.0 s: the list fades to 30%; a `brass`-bordered card at (960, 540) shows
-   "Your turn: (2x⁵ × 3x²) ÷ x⁴", Jost 80 px.
-3. 21.0 s: a small pause icon in `text-muted` at the top right; a thin `brass` arc around it
-   closes once over 600 ms, with a dot at its end.
-4. The answer is not shown (it is 6x³; the same question is in the quiz, `q31-your-turn`).
+1. 0.0 s: Three recap rows at x = 560 from y = 280, each when said.
+2. "Your challenge": the rows go; a card "(5²)³ ÷ 5⁴ as one power of 5" at (960, 330); "Pause the video": a brass arc at (1450, 300).
+3. "is five to the six": "(5²)³ = 5⁶"; "six minus four": "5⁶ ÷ 5⁴ = 5²"; "twenty-five": "= 25" in `success`.
 
-**Duration:** 34 seconds
+**Duration:** 36 seconds
 
-## Timing check
+---
 
-| Scene | Seconds |
-| ----- | ------- |
-| 1     | 35      |
-| 2     | 30      |
-| 3     | 33      |
-| 4     | 29      |
-| 5     | 51      |
-| 6     | 45      |
-| 7     | 37      |
-| 8     | 34      |
-| Total | 294     |
-
-Total about 4 minutes 54 seconds, inside the 3 to 5 minute target.
+**Total:** 25 + 28 + 40 + 33 + 36 + 32 + 40 + 36 = 270 seconds planned (about 4 minutes 30 seconds).
