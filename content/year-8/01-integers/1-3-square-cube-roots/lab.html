@@ -1273,22 +1273,21 @@
             },
           },
           {
-            prompt: 'Estimate √50 to one decimal place with the slider.',
-            hint: '49 = 7², so √50 is just above 7. Compare 7.0², 7.1² and 7.2².',
-            setup: function () {
-              setTab('estimate');
-              setEst(50);
-            },
+            prompt: '−4.8 = −48/10. Which sets does −4.8 belong to?',
+            hint: 'Natural numbers are the counting numbers and zero. Integers are whole numbers. A rational number can be written as a fraction.',
+            choices: [
+              'Natural numbers, integers and rational numbers',
+              'Rational numbers only',
+              'Integers and rational numbers',
+            ],
+            setup: function () {},
             check: function () {
-              if (S.estN !== 50) return [false, 'Set the number back to 50 first.'];
-              return Math.abs(S.estG - 7.1) < 1e-9
-                ? [true, 'Yes: 7.1² = 50.41 is closer to 50 than 7.0² = 49, so √50 ≈ 7.1.']
+              if (choice === null) return [false, 'Choose an answer first.'];
+              return choice === 1
+                ? [true, 'Yes: −4.8 = −48/10 is a fraction, but it is not a whole number.']
                 : [
                     false,
-                    S.estG.toFixed(1) +
-                      '² = ' +
-                      (S.estG * S.estG).toFixed(2) +
-                      '. Find the guess whose square is closest to 50.',
+                    '−4.8 is not a whole number, so it is not an integer or a natural number.',
                   ];
             },
           },
