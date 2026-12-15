@@ -287,6 +287,10 @@ lessonVideo([
     ].forEach(([p, q]) => seg(s, p, q, { parent: rh, width: 3 }));
     seg(s, A, B, { parent: rh, color: 'muted', width: 2 });
     seg(s, P, Q, { parent: rh, color: 'brassDeep', width: 3 });
+    label(s, 'A', [A[0] - 34, A[1]], { parent: rh });
+    label(s, 'B', [B[0] + 34, B[1]], { parent: rh });
+    label(s, 'P', [P[0], P[1] - 40], { parent: rh });
+    label(s, 'Q', [Q[0], Q[1] + 44], { parent: rh });
     rh.show(0);
     const eq = s.said('the four sides of A P B Q are equal');
     [
@@ -297,7 +301,7 @@ lessonVideo([
     ].forEach(([p, q]) => marks.push(ticks(s, p, q, 1).show(eq)));
     marks.push(
       s
-        .text('rhombus', { x: 690, y: 760, size: 34, color: 'skyDeep' })
+        .text('rhombus', { x: 690, y: 815, size: 34, color: 'skyDeep' })
         .show(s.said('It is a rhombus')),
     );
     marks.push(square(s, [690, 520], [1, 0], [0, -1]).draw(s.said('at right angles'), 0.3));
@@ -312,6 +316,10 @@ lessonVideo([
       [C, Y],
       [Y, O],
     ].forEach(([p, q]) => seg(s, p, q, { parent: kite, width: 3 }));
+    label(s, 'O', [O[0] - 36, O[1]], { parent: kite });
+    label(s, 'X', [X[0], X[1] - 40], { parent: kite });
+    label(s, 'Y', [Y[0], Y[1] + 44], { parent: kite });
+    label(s, 'C', [C[0] + 36, C[1]], { parent: kite });
     kite.show(s.said('For the angle bisector'));
     marks.push(ticks(s, O, X, 1).show(s.said('O X equals O Y')));
     marks.push(ticks(s, O, Y, 1).show(s.said('O X equals O Y')));
@@ -319,7 +327,7 @@ lessonVideo([
     marks.push(ticks(s, Y, C, 2).show(s.said('X C equals Y C')));
     marks.push(
       s
-        .text('kite', { x: 1240, y: 820, size: 34, color: 'skyDeep' })
+        .text('kite', { x: 1480, y: 500, size: 34, color: 'skyDeep' })
         .show(s.said('That shape is a kite')),
     );
     marks.push(
