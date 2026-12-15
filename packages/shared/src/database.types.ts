@@ -467,6 +467,102 @@ export type Database = {
         };
         Relationships: [];
       };
+      billing_events: {
+        Row: {
+          event_id: string;
+          kind: string;
+          provider: string;
+          received_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          event_id: string;
+          kind: string;
+          provider: string;
+          received_at?: string;
+        };
+        Update: {
+          event_id?: string;
+          kind?: string;
+          provider?: string;
+          received_at?: string;
+        };
+        Relationships: [];
+      };
+      billing_intents: {
+        Row: {
+          created_at: string;
+          expires_at: string;
+          id: string;
+          parent_id: string;
+          plan_id: string;
+          provider: string;
+          used_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          expires_at: string;
+          id?: string;
+          parent_id: string;
+          plan_id: string;
+          provider: string;
+          used_at?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          expires_at?: string;
+          id?: string;
+          parent_id?: string;
+          plan_id?: string;
+          provider?: string;
+          used_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_intents_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_intents_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'billing_intents_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'billing_intents_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'billing_intents_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'billing_intents_plan_id_fkey';
+            columns: ['plan_id'];
+            isOneToOne: false;
+            referencedRelation: 'plans';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       class_members: {
         Row: {
           class_id: string;
@@ -998,6 +1094,7 @@ export type Database = {
           created_at: string;
           ends_at: string | null;
           id: string;
+          kind: string;
           source: string;
           starts_at: string;
           subject_id: string | null;
@@ -1008,6 +1105,7 @@ export type Database = {
           created_at?: string;
           ends_at?: string | null;
           id?: string;
+          kind?: string;
           source?: string;
           starts_at?: string;
           subject_id?: string | null;
@@ -1017,6 +1115,7 @@ export type Database = {
           created_at?: string;
           ends_at?: string | null;
           id?: string;
+          kind?: string;
           source?: string;
           starts_at?: string;
           subject_id?: string | null;
@@ -1083,6 +1182,61 @@ export type Database = {
             foreignKeyName: 'entitlements_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
+      };
+      family_billing: {
+        Row: {
+          parent_id: string;
+          trials_used: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          parent_id: string;
+          trials_used?: number;
+          updated_at?: string;
+        };
+        Update: {
+          parent_id?: string;
+          trials_used?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'family_billing_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'family_billing_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'family_billing_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'family_billing_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'family_billing_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: true;
             referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
@@ -1600,7 +1754,10 @@ export type Database = {
           created_at: string;
           currency: string;
           id: string;
+          level: number | null;
           price_cents: number;
+          provider: string;
+          store_product_id: string | null;
           title: string;
         };
         ComputedFields: never;
@@ -1611,7 +1768,10 @@ export type Database = {
           created_at?: string;
           currency?: string;
           id?: string;
+          level?: number | null;
           price_cents?: number;
+          provider?: string;
+          store_product_id?: string | null;
           title: string;
         };
         Update: {
@@ -1621,7 +1781,10 @@ export type Database = {
           created_at?: string;
           currency?: string;
           id?: string;
+          level?: number | null;
           price_cents?: number;
+          provider?: string;
+          store_product_id?: string | null;
           title?: string;
         };
         Relationships: [];
@@ -2064,10 +2227,15 @@ export type Database = {
       };
       subscriptions: {
         Row: {
+          auto_renew: boolean;
           created_at: string;
           current_period_end: string | null;
+          environment: string;
+          grace_ends_at: string | null;
           id: string;
+          last_event_at: string | null;
           parent_id: string;
+          pending_plan_id: string | null;
           plan_id: string;
           provider: string | null;
           provider_ref: string | null;
@@ -2076,10 +2244,15 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          auto_renew?: boolean;
           created_at?: string;
           current_period_end?: string | null;
+          environment?: string;
+          grace_ends_at?: string | null;
           id?: string;
+          last_event_at?: string | null;
           parent_id: string;
+          pending_plan_id?: string | null;
           plan_id: string;
           provider?: string | null;
           provider_ref?: string | null;
@@ -2087,10 +2260,15 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          auto_renew?: boolean;
           created_at?: string;
           current_period_end?: string | null;
+          environment?: string;
+          grace_ends_at?: string | null;
           id?: string;
+          last_event_at?: string | null;
           parent_id?: string;
+          pending_plan_id?: string | null;
           plan_id?: string;
           provider?: string | null;
           provider_ref?: string | null;
@@ -2132,6 +2310,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'subscriptions_pending_plan_id_fkey';
+            columns: ['pending_plan_id'];
+            isOneToOne: false;
+            referencedRelation: 'plans';
+            referencedColumns: ['id'];
           },
           {
             foreignKeyName: 'subscriptions_plan_id_fkey';
@@ -2208,6 +2393,25 @@ export type Database = {
             referencedColumns: ['kid_id'];
           },
         ];
+      };
+      trial_memory: {
+        Row: {
+          expires_at: string;
+          hash: string;
+          used: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          expires_at: string;
+          hash: string;
+          used: number;
+        };
+        Update: {
+          expires_at?: string;
+          hash?: string;
+          used?: number;
+        };
+        Relationships: [];
       };
       verified_sessions: {
         Row: {
@@ -2819,6 +3023,7 @@ export type Database = {
         Returns: boolean;
       };
       consent_sha256: { Args: { p_text: string }; Returns: string };
+      content_open_for: { Args: { user: string }; Returns: boolean };
       current_app_role: {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['app_role'];
@@ -2898,6 +3103,7 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      kid_has_access: { Args: { kid: string }; Returns: boolean };
       kid_lesson_progress: {
         Args: { p_kid: string; p_subject?: string };
         Returns: {
@@ -3078,6 +3284,7 @@ export type Database = {
       purge_auth_audit: { Args: { p_users: string[] }; Returns: number };
       raise_notification_event: { Args: { p_entity: string; p_kind: string }; Returns: undefined };
       rate_limit_count: { Args: { p_key: string; p_window_s: number }; Returns: number };
+      recompute_family_access: { Args: { parent: string }; Returns: number };
       record_answers: {
         Args: {
           p_answers: Json;
