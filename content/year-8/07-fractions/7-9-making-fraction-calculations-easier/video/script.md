@@ -31,7 +31,7 @@
 **On screen:**
 1. 0.0 s: the title "Making fraction calculations easier" at (960, 250), Jost 56 px.
 2. 3.0 s: a card at (960, 420): "One tray of basbousa" and "3/4 kg of semolina".
-3. 9.0 s: "Friday: 17 trays" at (740, 560) and "Saturday: 3 trays" at (1180, 560).
+3. 9.0 s: "Friday: 17 trays" at (740, 570) in `skyDeep` and "Saturday: 3 trays" at (1180, 570) in `success`.
 4. 14.0 s: "3/4 × 17 + 3/4 × 3 = ?" at (960, 690), the question mark in `brassDeep`.
 5. 25.0 s: "no calculator" at (960, 800) in `muted`.
 
@@ -44,12 +44,12 @@
 
 **On screen:**
 1. 0.0 s: "2/7 + 3/5 + 5/7" at (960, 250).
-2. 4.0 s: "commutative law: any order" at (740, 340); 8.0 s: "associative law: any pair first" at (1180, 340).
+2. 4.0 s: "commutative law: any order" at (960, 335); 8.0 s: "associative law: any pair first" at (960, 385), both `muted`.
 3. 13.0 s: a bar 600 px long (one whole) from x = 560, y = 440 to 520, cut into 7 equal cells (85.7 px):
-   2 cells `tile`, then 5 cells `successSoft`, labelled "2/7" and "5/7" under them; "= 1" at (1240, 480).
-4. 19.0 s: a bar of 3/5 (360 px, 3 cells of 120 px) from x = 560, y = 600 to 680, with the dashed outline
-   of the whole; "3/5" at (1240, 640).
-5. 23.0 s: "1 + 3/5 = 1 3/5" at (960, 770), the answer in `success`.
+   2 cells `tile`, then 5 cells `successSoft`, labelled "2/7" and "5/7" under them at y = 565; "= 1" at (1250, 480).
+4. 19.0 s: a bar of 3/5 (360 px, 3 cells of 120 px) from x = 560, y = 610 to 690, with the dashed outline
+   of the whole; "3/5" at (1250, 650).
+5. 23.0 s: "1 + 3/5 = 1 3/5" at (960, 775), the answer in `success`.
 
 **Duration:** 29 s
 
@@ -79,8 +79,8 @@
 3. 12.0 s: 20 squares of 80 px in two rows of 10 (gap 16 px), from x = 488, rows at y = 380 and 480;
    the bottom 60 px (three quarters) of each shaded, quarter lines in `line`. 17 squares outlined
    `skyDeep`, 3 outlined `success`.
-4. 17.0 s: "20 × 3/4 = 15" at (960, 640), "15 kg" in `success`.
-5. 22.0 s: "distributive law" at (960, 720).
+4. 17.0 s: "20 × 3/4 = 15 kg" at (960, 650), "15 kg" in `success`.
+5. 22.0 s: "distributive law" at (960, 740).
 6. 25.0 s: the picture fades; "12 × 2 5/6" at (960, 300), "= 12 × 2 + 12 × 5/6" at (960, 420),
    "= 24 + 10" and "= 34" at (960, 540).
 
@@ -120,12 +120,12 @@
 "Now some harder ones. Look at the whole calculation before you start. Two and three fifths, times one and a quarter, minus three fifths, times one and a quarter. One and a quarter is in both parts, so take it out. Two and three fifths minus three fifths is two. Two times five quarters is two and a half. Next, three and three quarters, divided by five eighths, times two thirds. Use improper fractions, and multiply by the reciprocal. Fifteen quarters, times eight fifths, times two thirds. Cancel everything you can. Only two times two is left, so the answer is four. Be careful. A sum divided by a number can be split. A number divided by a sum cannot."
 
 **On screen:**
-1. 0.0 s: the label "Year 9: harder calculations" at (960, 230) in `muted`.
-2. 4.0 s: "2 3/5 × 1 1/4 − 3/5 × 1 1/4" at (960, 320), both "1 1/4" ringed when they are named.
-3. 14.0 s: "= (2 3/5 − 3/5) × 1 1/4" at (960, 440); "= 2 × 5/4 = 2 1/2" at (960, 560).
-4. 23.0 s: the working fades; "3 3/4 ÷ 5/8 × 2/3" at (960, 320); "= 15/4 × 8/5 × 2/3" at (960, 440);
-   "= 2 × 2 = 4" at (960, 560).
-5. 46.0 s: "(a + b) ÷ c = a ÷ c + b ÷ c" in `success` at (960, 670) and "a ÷ (b + c): cannot split" in `danger` at (960, 750).
+1. 0.0 s: the label "Harder calculations" at (960, 230) in `muted`.
+2. 4.0 s: "2 3/5 × 1 1/4 − 3/5 × 1 1/4" at (960, 330), both "1 1/4" ringed when they are named.
+3. 14.0 s: "= (2 3/5 − 3/5) × 1 1/4" at (960, 460); "= 2 × 5/4 = 2 1/2" at (960, 590).
+4. 23.0 s: the working fades; "3 3/4 ÷ 5/8 × 2/3" at (960, 330); "= 15/4 × 8/5 × 2/3" at (960, 460);
+   "= 2 × 2 = 4" at (960, 590).
+5. 46.0 s: the working fades; "(a + b) ÷ c = a ÷ c + b ÷ c" in `success` at (960, 400) and "a ÷ (b + c) ≠ a ÷ b + a ÷ c" in `danger` at (960, 540).
 
 **Duration:** 53 s
 

@@ -186,7 +186,7 @@ lessonVideo([
       s.rect(x, y, S, S, { parent: sq, color: blue ? 'skyDeep' : 'success', width: 3 });
     }
     sq.show(s.said('Each square here is one whole'), 0.5);
-    const res = s.math(['20 \\times \\frac{3}{4} =', '15'], {
+    const res = s.math(['20 \\times \\frac{3}{4} =', '15 \\text{ kg}'], {
       parent: all,
       x: 960,
       y: 650,
@@ -302,7 +302,7 @@ lessonVideo([
 
   // Scene 7: Harder calculations
   (s) => {
-    s.text('Year 9: harder calculations', { x: 960, y: 230, size: 40, color: 'muted' }).show(0);
+    s.text('Harder calculations', { x: 960, y: 230, size: 40, color: 'muted' }).show(0);
     const a = s.group();
     const q = s.math(
       ['2\\frac{3}{5} \\times', '1\\frac{1}{4}', '- \\frac{3}{5} \\times', '1\\frac{1}{4}'],

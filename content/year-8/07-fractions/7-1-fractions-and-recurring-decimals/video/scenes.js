@@ -118,7 +118,7 @@ lessonVideo([
     s.text('recurring decimal', { x: 960, y: 760, size: 44, color: 'brassDeep' }).show(
       s.said('This is a recurring decimal'),
     );
-    s.text('remainders when dividing by 11: 0, 1, 2, … , 10', { x: 960, y: 880, size: 40 }).show(
+    s.text('remainders when dividing by 11: 0 to 10', { x: 960, y: 880, size: 40 }).show(
       s.said('only be zero to ten'),
     );
   },
@@ -270,17 +270,17 @@ lessonVideo([
     s.text('one digit: times 10', { x: 760, y: 220, size: 36, color: 'muted' }).show(0);
     s.text('two digits: times 100', { x: 1240, y: 220, size: 36, color: 'muted' }).show(0);
     const left = { x: 560, size: 52, anchor: 'left' };
-    s.math('x = 0.555\\ldots', { ...left, y: 320 }).show(s.said('Let x be zero point five'));
-    s.math('10x = 5.555\\ldots', { ...left, y: 410 }).show(s.said('Ten x'));
+    s.math('x = 0.555\\ldots', { ...left, y: 410 }).show(s.said('Let x be zero point five'));
+    s.math('10x = 5.555\\ldots', { ...left, y: 320 }).show(s.said('Ten x'));
     s.line(560, 460, 900, 460, { width: 3 }).show(s.said('Now subtract x'));
     s.math('9x = 5', { ...left, y: 520 }).show(s.said('nine x equals five'));
     const five = s.math('x = \\frac{5}{9}', { ...left, y: 630, color: 'skyDeep' });
     five.show(s.said('So x is five ninths'));
     const right = { x: 1030, size: 52, anchor: 'left' };
-    s.math('x = 0.181818\\ldots', { ...right, y: 320 }).show(
+    s.math('x = 0.181818\\ldots', { ...right, y: 410 }).show(
       s.said('Let x be zero point one eight'),
     );
-    s.math('100x = 18.181818\\ldots', { ...right, y: 410 }).show(s.said('One hundred x is'));
+    s.math('100x = 18.181818\\ldots', { ...right, y: 320 }).show(s.said('One hundred x is'));
     s.line(1030, 460, 1500, 460, { width: 3 }).show(s.said('Subtract x again'));
     s.math('99x = 18', { ...right, y: 520 }).show(s.said('ninety-nine x equals eighteen'));
     const end = s.math(['x = \\frac{18}{99}', '= \\frac{2}{11}'], {
@@ -311,7 +311,7 @@ lessonVideo([
     const card = s.math('\\text{Your turn: write } 0.\\dot{4} \\text{ as a fraction.}', {
       x: 900,
       y: 880,
-      size: 52,
+      size: 48,
     });
     card.show(turn);
     s.boxAround(card, { pad: 22, radius: 20, color: 'brass', width: 3 }).show(turn);
