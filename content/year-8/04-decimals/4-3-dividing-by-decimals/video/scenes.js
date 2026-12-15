@@ -179,7 +179,7 @@ lessonVideo([
         color: big ? 'success' : 'ink',
       }).show(t + 1);
     });
-    const between = s.said('When the divisor is between');
+    const between = s.said('When you divide a positive number');
     s.dashed(540, six, 1380, six, between, 0.8, { allow: 'the level of 6 runs behind the bars' });
     s.text('Divisor between $0$ and $1$: answer bigger than $6$', {
       x: 960,
@@ -232,7 +232,7 @@ lessonVideo([
       ['Multiply both by $10$, $100$ or $1000$', 'Multiply both numbers by ten'],
       ['Divide, keeping the point in line', 'Then divide as usual'],
       ['Estimate to check', 'Estimate to check your answer'],
-      ['Divisor between $0$ and $1$: answer bigger', 'Dividing by a number between'],
+      ['Positive number ÷ (between $0$ and $1$): bigger', 'Dividing a positive number by'],
     ];
     rows.forEach(([text, words], i) => {
       const y = 250 + i * 110;

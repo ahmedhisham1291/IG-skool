@@ -211,9 +211,9 @@ lessonVideo([
     bar(340, 1200, 'surface', s.said('Six times one is six'), '6 \\times 1 = 6');
     bar(540, 1520, 'tile', s.said('Six times one point five'), '6 \\times 1.5 = 9');
     bar(740, 880, 'successSoft', s.said('which is three'), '6 \\times 0.5 = 3');
-    const rule = s.said('Multiplying by a number between zero and one');
+    const rule = s.said('Multiplying a positive number by');
     const r = s
-      .text('between 0 and 1: the answer is smaller', { x: 960, y: 900, size: 40 })
+      .text('Positive number × (between 0 and 1): smaller', { x: 960, y: 900, size: 40 })
       .show(rule);
     s.boxAround(r, { color: 'line', pad: 20, radius: 20 }).show(rule);
   },
@@ -307,7 +307,7 @@ lessonVideo([
       ['Count the decimal places in both numbers', 'Count the decimal places'],
       ['Place the point, then drop end zeros', 'Place the point'],
       ['Estimate first to check', 'Estimate first'],
-      ['Between 0 and 1 makes it smaller', 'between zero and one makes'],
+      ['Positive × (between 0 and 1): smaller', 'between zero and one makes'],
       ['One known product gives related ones', 'one known product'],
     ];
     rows.forEach(([t, words], i) => {

@@ -8,7 +8,7 @@
   - Use equivalent divisions: multiplying both numbers by the same amount keeps the answer.
   - Divide by a decimal by first making the divisor a whole number, without a calculator.
   - Estimate with friendly numbers to check where the point goes.
-  - Explain why dividing by a number between zero and one gives a larger answer.
+  - Explain why dividing a positive number by a number between zero and one gives a larger answer.
   - Use one known fact to find related divisions of decimals.
 - **Pronunciation:** decimals are read "seven point two", "zero point six"; no notes needed.
 
@@ -101,12 +101,12 @@
 ## Scene 6: Smaller divisor, bigger answer
 
 **Narration:**
-"Here is something surprising. Divide six by smaller and smaller numbers. Six divided by two is three. Six divided by one is six. Six divided by zero point five is twelve. Six divided by zero point two five is twenty-four. And six divided by zero point one is sixty. When the divisor is between zero and one, the answer is bigger than the number you started with. A small piece fits many times."
+"Here is something surprising. Divide six by smaller and smaller numbers. Six divided by two is three. Six divided by one is six. Six divided by zero point five is twelve. Six divided by zero point two five is twenty-four. And six divided by zero point one is sixty. When you divide a positive number by a number between zero and one, the answer is bigger than the number you started with. A small piece fits many times."
 
 **On screen:**
 1. 0.0 s: "6 ÷ divisor" at (960, 150); a base line at y = 820 from x = 540 to 1380.
 2. With each division: a bar at x = 600, 780, 960, 1140, 1320 grows to its answer (9 px per unit), labelled "÷ 2", "÷ 1", "÷ 0.5", "÷ 0.25", "÷ 0.1" below and the answer above when it is said. Bars over 6 are `success` on `success-soft`.
-3. "When the divisor is between": a dashed `brass` line at the height of 6.
+3. "When you divide a positive number": a dashed `brass` line at the height of 6.
 4. "A small piece": the text "Divisor between 0 and 1: answer bigger than 6" at (960, 920).
 
 **Duration:** 32 s
@@ -129,7 +129,7 @@
 ## Scene 8: Summary and your turn
 
 **Narration:**
-"Let us sum up. To divide by a decimal, make the divisor a whole number. Multiply both numbers by ten, one hundred or one thousand. Then divide as usual, and keep the point in line. Estimate to check your answer. Dividing by a number between zero and one makes the answer bigger. And now, back to Nour. Seven point two divided by zero point six is seventy-two divided by six. She fills twelve bottles. Now your turn. Work out two point seven divided by zero point zero nine. Pause the video and try it."
+"Let us sum up. To divide by a decimal, make the divisor a whole number. Multiply both numbers by ten, one hundred or one thousand. Then divide as usual, and keep the point in line. Estimate to check your answer. Dividing a positive number by a number between zero and one makes the answer bigger. And now, back to Nour. Seven point two divided by zero point six is seventy-two divided by six. She fills twelve bottles. Now your turn. Work out two point seven divided by zero point zero nine. Pause the video and try it."
 
 **On screen:**
 1. 0.0 s: the heading "Summary" at (960, 130).

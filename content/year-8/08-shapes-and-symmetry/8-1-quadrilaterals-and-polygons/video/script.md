@@ -177,7 +177,7 @@ name is parallelogram."
 ## Scene 8: Common mistakes and summary
 
 **Narration:**
-"Watch out for three mistakes. A rhombus is not regular, because its angles are not all equal. A
+"Watch out for three mistakes. A rhombus that is not a square is not regular, because its angles are not all equal. A
 square standing on a corner is still a square. And the lowest order of rotational symmetry is one,
 not zero. So, remember. Name a polygon by its number of sides. The angles of a quadrilateral add up
 to three hundred and sixty degrees. Use sides, angles, diagonals and symmetry to find the most

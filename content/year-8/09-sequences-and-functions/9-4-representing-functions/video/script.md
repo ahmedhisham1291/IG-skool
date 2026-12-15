@@ -51,8 +51,7 @@ like this is called a function. Each number you put in gives exactly one number 
 "Here is the rule as a machine. It multiplies by three, then adds one. Put in five. Five times three
 is fifteen. Fifteen plus one is sixteen. Follow a letter x through the machine. It becomes three x,
 then three x plus one. So we write y equals three x plus one. Or, with an arrow, x maps to three x
-plus one. The order matters. Add one first and five becomes eighteen. That machine is three lots of x
-plus one."
+plus one. The order matters. Add one first and five becomes eighteen. That machine is three times the bracket, x plus one."
 
 **On screen:**
 1. 0.0 s: two boxes "× 3" at (840, 300) and "+ 1" at (1140, 300), with arrows between, and
@@ -127,7 +126,7 @@ plus two is wrong."
 ## Scene 6: More forms
 
 **Narration:**
-"The way a function is written tells you the order. Y equals two lots of x plus three. The bracket
+"The way a function is written tells you the order. Y equals two times the bracket, x plus three. The bracket
 comes first. Four plus three is seven, and seven times two is fourteen. Y equals x over two, minus
 one. Divide first. Ten over two is five, minus one is four. And y equals x squared. Three squared is
 nine. Negative three squared is nine too. Two inputs can give the same output. But each input still
@@ -174,7 +173,7 @@ seventeen back to five."
 
 **Narration:**
 "Watch out for two mistakes. To run a machine backwards, undo the last step first. And keep the
-order. Three x plus one is not three lots of x plus one. To sum up. A function turns each input into
+order. Three x plus one is not three times the bracket, x plus one. To sum up. A function turns each input into
 one output. Run it forwards in order, and backwards with inverses. Show it with a mapping diagram or
 a table. Find the multiplier from how the outputs rise. Now your turn. Pause the video and find this
 function."

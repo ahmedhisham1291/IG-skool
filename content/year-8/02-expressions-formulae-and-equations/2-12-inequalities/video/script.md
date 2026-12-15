@@ -153,7 +153,7 @@ x is less than three."
 **Narration:**
 "Now a real-life one. Nour has two hundred and fifty pounds. A bag costs thirty-five pounds, and
 notebooks cost fifteen pounds each. So thirty-five plus fifteen n is at most two hundred and
-fifty. That gives n is at most about fourteen point three. She can buy fourteen notebooks, not
+fifty. That gives n is at most fourteen point three three. She can buy fourteen notebooks, not
 fifteen. Let's recap. Open circles for less than and greater than. Closed circles when equal is
 allowed. Do the same to every part. And reverse the sign when you multiply or divide by a negative
 number. Now your turn. Pause the video and solve three minus two x is at most eleven."

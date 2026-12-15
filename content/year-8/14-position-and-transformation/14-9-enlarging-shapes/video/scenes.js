@@ -380,6 +380,12 @@ lessonVideo([
     s.line(970, 742, 970, 778, { parent: pause, color: 'muted', width: 6 });
     const at = s.said('Pause the video');
     pause.show(at, 0.3);
-    s.compassArc(960, 760, 40, at, 0.6);
+    s.compassArc(960, 760, 40, at, 0.6, { parent: pause });
+    const answer = s.said('The answer is');
+    pause.hide(answer - 0.3, 0.3);
+    s.text('Answer: (5, 1)', { x: 960, y: 760, font: 'jost', size: 52, color: 'success' }).show(
+      answer,
+      0.3,
+    );
   },
 ]);

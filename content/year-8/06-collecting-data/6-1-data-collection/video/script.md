@@ -119,11 +119,11 @@ overlap, and the last box says six or more."
 ## Scene 6: Choose a method and people
 
 **Narration:**
-"Tarek asks: do Year nine pupils sleep enough on school nights? First, choose a method. A
+"Tarek asks: do Year eight pupils sleep enough on school nights? First, choose a method. A
 questionnaire suits habits and opinions. Observation suits counting, like cars at a gate.
 Measuring suits heights and times. Then choose the people. Tarek plans to ask eight friends from
-his football team, on a Saturday, about the night before. They are not a mix of Year nine pupils,
-and a Friday night is not a school night. A better plan asks pupils from every Year nine class about a school night. Always
+his football team, on a Saturday, about the night before. They are not a mix of Year eight pupils,
+and a Friday night is not a school night. A better plan asks pupils from every Year eight class about a school night. Always
 ask: will these data answer my question?"
 
 **On screen:**
