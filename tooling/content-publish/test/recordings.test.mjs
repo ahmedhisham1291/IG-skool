@@ -10,12 +10,15 @@ const HANDED = new Uint8Array([0x49, 0x44, 0x33, 4, 0, 0, 2]);
 const STORAGE = 'project.storage.example';
 const lesson = { key: 'year-8/08-shapes-and-symmetry/8-4-3d-shapes' };
 
-function setup() {
+// fresh: what the project answers when asked again for the lesson's recording.
+function setup(fresh) {
   const calls = { project: [], puts: [], edits: [] };
   const project = {
     storageHost: STORAGE,
     call: async (body) => {
       calls.project.push(body.kind);
+      if (body.kind === 'narration')
+        return { items: fresh ? [{ source_key: body.items[0].source_key, ...fresh }] : [] };
       return body.kind === 'narration_upload' ? { upload_url: `https://${STORAGE}/up` } : {};
     },
   };
@@ -25,6 +28,8 @@ function setup() {
       calls.puts.push(new Uint8Array(init.body));
       return new Response(null, { status: 200 });
     }
+    // A link signed at the start of the run has expired by now: Storage answers 400.
+    if (url.endsWith('/expired.mp3')) return new Response('expired', { status: 400 });
     const body = new URL(url).hostname === STORAGE ? KEPT : HANDED;
     return new Response(body, { status: 200, headers: { 'content-type': 'audio/mpeg' } });
   };
@@ -45,7 +50,7 @@ const handover = {
 };
 
 test('a kept recording is used when nothing new was handed over', async () => {
-  const { calls, deps } = setup();
+  const { calls, deps } = setup(kept);
   const work = await mkdtemp(path.join(tmpdir(), 'rec-'));
   const got = await obtainRecording(lesson, { hash: 'h', item: kept }, deps, work);
   assert.equal(got.from, 'kept');
@@ -54,18 +59,39 @@ test('a kept recording is used when nothing new was handed over', async () => {
 });
 
 test('a recording handed over again for the same text replaces the kept one, with its edits', async () => {
-  const { calls, deps } = setup();
+  const { calls, deps } = setup({ ...kept, handover });
   const work = await mkdtemp(path.join(tmpdir(), 'rec-'));
   const got = await obtainRecording(lesson, { hash: 'h', item: { ...kept, handover } }, deps, work);
   assert.equal(got.from, 'handed_over');
   assert.deepEqual(new Uint8Array(await readFile(got.file)), HANDED);
   assert.deepEqual(calls.edits, [handover.edits]);
   assert.deepEqual(calls.puts, [HANDED]);
-  assert.deepEqual(calls.project, ['narration_upload', 'narration_cached']);
+  assert.deepEqual(calls.project, ['narration', 'narration_upload', 'narration_cached']);
 });
 
 test('no recording at all answers null', async () => {
   const { deps } = setup();
   const work = await mkdtemp(path.join(tmpdir(), 'rec-'));
   assert.equal(await obtainRecording(lesson, { hash: 'h', item: {} }, deps, work), null);
+});
+
+test('a kept recording is read through a link signed when its lesson starts, not at the run start', async () => {
+  const { calls, deps } = setup(kept);
+  const work = await mkdtemp(path.join(tmpdir(), 'rec-'));
+  const started = { cached_url: `https://${STORAGE}/expired.mp3` };
+  const got = await obtainRecording(lesson, { hash: 'h', item: started }, deps, work);
+  assert.equal(got.from, 'kept');
+  assert.deepEqual(new Uint8Array(await readFile(got.file)), KEPT);
+  assert.deepEqual(calls.project, ['narration']);
+  assert.deepEqual(calls.puts, []);
+});
+
+test('a recording that is gone when its lesson starts stops that lesson, never a silent video', async () => {
+  const { calls, deps } = setup(null);
+  const work = await mkdtemp(path.join(tmpdir(), 'rec-'));
+  await assert.rejects(
+    obtainRecording(lesson, { hash: 'h', item: kept }, deps, work),
+    /narration\.gone/,
+  );
+  assert.deepEqual(calls.puts, []);
 });

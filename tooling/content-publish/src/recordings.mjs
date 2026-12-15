@@ -34,10 +34,21 @@ export async function recordingsFor(lessons, project) {
  * handed over again for the same text (for example with a silence edit) replaces the kept one.
  */
 export async function obtainRecording(l, entry, { project, audio, fetchFn = fetch }, work) {
-  const { item, hash } = entry;
+  const { hash } = entry;
+  let { item } = entry;
+  if (item?.cached_url || item?.handover) {
+    // The links of recordingsFor are signed for 10 minutes at the start of the run; a long run
+    // (every video after a renderer change) reaches later lessons after that. Ask again now.
+    const answer = await project.call({
+      kind: 'narration',
+      items: [{ source_key: l.key, narration_hash: hash }],
+    });
+    item = answer.items?.find((i) => i.source_key === l.key);
+    if (!item?.cached_url && !item?.handover) throw new Error('narration.gone');
+  }
   const file = path.join(work, 'recording.mp3');
   if (item?.cached_url && !item.handover) {
-    // Only from the project's own Storage, at an address the function signed for this run.
+    // Only from the project's own Storage, at an address the function signed just now.
     const address = checkedUrl(item.cached_url, project.storageHost, 'narration.kept');
     const res = await fetchFn(address, { redirect: 'error' });
     if (!res.ok) throw new Error(`narration.cache_http_${res.status}`);
