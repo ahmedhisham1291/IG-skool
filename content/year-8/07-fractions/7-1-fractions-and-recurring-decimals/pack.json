@@ -274,7 +274,7 @@
         "accepted": ["6/11", "x = 6/11"]
       },
       "solution_md": "Let $x = 0.545454...$ Two digits recur, so multiply by $100$: $100x = 54.5454...$ Subtract: $99x = 54$, so $x = \\frac{54}{99}$. Divide the top and bottom by $9$: $\\frac{6}{11}$. The answer $\\frac{54}{100}$ is $0.54$ exactly, which stops.",
-      "marks": 1,
+      "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "recurring to fraction", "simplifying"]
     },
@@ -616,7 +616,8 @@
       "type": "numeric",
       "stem_md": "Work out $\\frac{2}{7}$ as a decimal. How many digits are in its recurring block?",
       "answer_key": {
-        "value": 6
+        "value": 6,
+        "units": ["digits"]
       },
       "solution_md": "Divide $2$ by $7$. The remainders go $6$, $4$, $5$, $1$, $3$ and then $2$, where we started, and the digits are $2$, $8$, $5$, $7$, $1$, $4$. So $\\frac{2}{7} = 0.\\dot{2}8571\\dot{4}$: the block $285714$ has $6$ digits.",
       "marks": 1,
@@ -682,7 +683,7 @@
       "type": "exact",
       "stem_md": "Work out $0.\\dot{3} + 0.\\dot{4}\\dot{5}$. Give your answer as a fraction in its simplest form.",
       "answer_key": {
-        "accepted": ["26/33"]
+        "accepted": ["26/33", "x = 26/33"]
       },
       "solution_md": "One way: add the decimals. $0.3333... + 0.4545... = 0.7878... = 0.\\dot{7}\\dot{8}$, which is $\\frac{78}{99} = \\frac{26}{33}$. Another way: $0.\\dot{3} = \\frac{3}{9} = \\frac{1}{3}$ and $0.\\dot{4}\\dot{5} = \\frac{45}{99} = \\frac{5}{11}$, so $\\frac{1}{3} + \\frac{5}{11} = \\frac{11}{33} + \\frac{15}{33} = \\frac{26}{33}$. Adding $\\frac{3}{10} + \\frac{45}{100} = \\frac{3}{4}$ treats the recurring decimals as if they stopped.",
       "marks": 2,

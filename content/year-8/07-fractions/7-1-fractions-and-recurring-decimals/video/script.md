@@ -86,7 +86,7 @@ later, it stops, or it repeats."
 5. "Five elevenths is", "zero point four five four five": "5/11 = 0.454545…" at (960, 660), in
    two parts.
 6. "recurring decimal": the words in `brassDeep` at (960, 760).
-7. "only be zero to ten": "remainders when dividing by 11: 0, 1, 2, … , 10" at (960, 880).
+7. "only be zero to ten": "remainders when dividing by 11: 0 to 10" at (960, 880).
 
 **Duration:** 38 s
 
@@ -168,9 +168,9 @@ elevenths."
 **On screen:**
 1. 0.0 s: the heading "From a recurring decimal to a fraction" at (960, 120); the labels "one
    digit: times 10" at (760, 220) and "two digits: times 100" at (1240, 220).
-2. Left column, x = 560: "x = 0.555…", "10x = 5.555…", a line, "9x = 5", "x = 5/9", each when said.
+2. Left column, x = 560: "x = 0.555…", "10x = 5.555…", a line, "9x = 5", "x = 5/9", each when said; "10x = 5.555…" is drawn above "x = 0.555…" (y 320 and 410) so the line under them reads 10x − x.
 3. Right column, x = 1030: "x = 0.181818…", "100x = 18.181818…", a line, "99x = 18",
-   "x = 18/99 = 2/11", each when said.
+   "x = 18/99 = 2/11", each when said; "100x = …" above "x = …", as on the left.
 
 **Duration:** 42 s
 
