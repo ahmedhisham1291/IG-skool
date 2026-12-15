@@ -2,13 +2,15 @@
  *
  * window.__layoutSteps() answers the scene seconds at which each step has fully appeared;
  * window.__layoutFindings() measures what is on screen now and answers what is wrong with it:
- * text over text, text partly over a filled shape, a stroke through text, anything past the
- * frame or under the caption band, and text smaller than MIN_TEXT_PX. An item made with
- * { allow: 'reason' } may overlap on purpose; its overlaps are answered as allowed, with the reason.
+ * text over text, text partly over a filled shape, text under a filled shape painted above it,
+ * a stroke through text, anything past the frame or under the caption band, and text smaller than
+ * MIN_TEXT_PX. An item made with { allow: 'reason' } may overlap on purpose; its overlaps are
+ * answered as allowed, with the reason.
  */
 (function () {
   'use strict';
   const kit = window.__lessonVideoKit;
+  const { colourAlpha, hiddenShare } = kit.cover;
   // Smallest text, in canvas pixels (1080 high): 26 px is 2.4% of the frame height, about 8 pt
   // when the video fills a phone held across.
   const MIN_TEXT_PX = 26;
@@ -68,6 +70,8 @@
     const texts = [];
     const solids = [];
     const strokes = [];
+    // A box's own label, checked only for being hidden under a shape.
+    const labels = [];
     for (const it of sc.items) {
       const { el, kind } = it.els[0];
       if (kind === 'part' || kind.startsWith('group')) continue;
@@ -91,20 +95,36 @@
           size: (font * scale) / stageScale,
         });
       } else if (kind === 'html') {
-        solids.push({ it, r: rectOf(el.getBoundingClientRect()) });
+        const alpha = opacity(el) * colourAlpha(getComputedStyle(el).backgroundColor);
+        solids.push({ it, el, level: 'html', alpha, r: rectOf(el.getBoundingClientRect()) });
+        if (el.textContent.trim()) {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          labels.push({ it, r: rectOf(range.getBoundingClientRect()) });
+        }
       } else {
         const els = it.paintEls || it.drawEls || [el];
         for (const d of els) {
           const cs = getComputedStyle(d);
           if (cs.visibility === 'hidden') continue;
           const filled = (d.getAttribute('fill') || 'none') !== 'none';
-          if (filled) solids.push({ it, r: rectOf(d.getBoundingClientRect()) });
+          if (filled)
+            solids.push({
+              it,
+              el: d,
+              level: sc.under.contains(d) ? 'under' : 'over',
+              alpha:
+                opacity(d) *
+                parseFloat(d.getAttribute('fill-opacity') || '1') *
+                colourAlpha(cs.fill),
+              r: rectOf(d.getBoundingClientRect()),
+            });
           if ((d.getAttribute('stroke') || 'none') !== 'none')
             strokes.push({ it, pts: strokePoints(d) });
         }
       }
     }
-    return { texts, solids, strokes };
+    return { texts, solids, strokes, labels };
   }
 
   window.__layoutFindings = () => {
@@ -113,7 +133,7 @@
     // The stage ends where the caption band begins.
     const band = frame.y2;
     const scale = (frame.x2 - frame.x) / 1920;
-    const { texts, solids, strokes } = shapes(sc, scale);
+    const { texts, solids, strokes, labels } = shapes(sc, scale);
     const found = [];
     const add = (rule, a, b, detail) => {
       const why = a.it.allow || (b && b.it.allow);
@@ -124,6 +144,21 @@
         allowed: why || null,
       });
     };
+    // Text (or a box's label) under a fill painted above it: reported once, as hidden.
+    // Only the covering shape's own reason allows this, such as a card meant to hide an answer.
+    const under = (a, s) => {
+      const share = hiddenShare(s, a.it.el, shrink(a.r, 2));
+      if (!share) return false;
+      found.push({
+        rule: 'text_under_shape',
+        what: `${name(a.it)} / ${name(s.it)}`,
+        detail: `${Math.round(share * 100)}% covered`,
+        allowed: s.it.allow || null,
+      });
+      return true;
+    };
+    for (const a of labels)
+      for (const s of solids) if (s.it !== a.it && meets(shrink(a.r, 2), s.r)) under(a, s);
     texts.forEach((a, i) => {
       if (a.size < MIN_TEXT_PX - 0.5)
         found.push({
@@ -135,7 +170,7 @@
       for (const b of texts.slice(i + 1))
         if (meets(shrink(a.r, 2), shrink(b.r, 2))) add('text_over_text', a, b);
       for (const s of solids)
-        if (s.it !== a.it && meets(shrink(a.r, 2), s.r) && !inside(a.r, s.r))
+        if (s.it !== a.it && meets(shrink(a.r, 2), s.r) && !under(a, s) && !inside(a.r, s.r))
           add('text_over_shape', a, s);
       const core = shrink(a.r, 3);
       for (const s of strokes)

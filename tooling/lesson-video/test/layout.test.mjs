@@ -31,14 +31,20 @@ test(
         'line_through_text "Crossed" / line at 400,600',
         'past_the_frame "Past the edge"',
         'plain_seconds_step "Late"',
-        'text_over_shape "Under a box" / div at 980,400',
+        'text_over_shape "Over a box" / div at 740,480',
         'text_over_text "First words" / "Second words"',
         'text_too_small "tiny"',
+        'text_under_shape "Hidden" / circle at 1400,600',
+        'text_under_shape "Lid" / div at 1100,760',
+        'text_under_shape "Under a box" / div at 980,400',
       ]);
       assert.deepEqual(rules(2), [], 'a clean scene passes');
       assert.deepEqual(
         r.allowed.map((f) => [f.scene, f.rule, f.allowed]),
-        [[2, 'line_through_text', 'a strike-through']],
+        [
+          [2, 'text_under_shape', 'a card that hides the answer'],
+          [2, 'line_through_text', 'a strike-through'],
+        ],
       );
     } finally {
       await browser.close();
