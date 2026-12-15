@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(23);
+  expect(LAB_SLUGS).toHaveLength(24);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -1104,6 +1104,55 @@ test('plotting graphs lab: scale, across and up, intercepts, real life and pract
   for (let i = 0; i < 3; i += 1) await click('Move down');
   await click('Check');
   await expect(page.locator('#feedback')).toHaveText('Yes: (−4, −3) is right.');
+  await expect(page.locator('#count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('gradient and intercept lab: rise and run, y = mx + c, parallel, two points and practice', async ({
+  page,
+}) => {
+  const lab = await openLab(page, 'y8-11-3-gradient-and-intercept');
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).click();
+  await expect(page.locator('#metrics')).toContainText('rise ÷ run = 6 ÷ 3');
+  await click('Move right');
+  await expect(page.locator('#metrics')).toContainText('rise ÷ run = 6 ÷ 4 = 1.5');
+  await click('Move A');
+  for (let i = 0; i < 6; i += 1) await click('Move up');
+  await expect(page.locator('#hintline')).toHaveText('The line goes flat: zero.');
+  await click('Move B');
+  for (let i = 0; i < 10; i += 1) await click('Move down');
+  await expect(page.locator('#pos')).toHaveText('B (5, −3)');
+  await expect(page.locator('#hintline')).toHaveText('The line goes downhill: negative.');
+  await touchDrag(page, '#plot', 0.5, 0.6);
+  await expect(page.locator('#metrics')).toContainText('Run');
+
+  await page.getByRole('tab', { name: /y = mx \+ c/ }).click();
+  await expect(page.locator('#eq')).toHaveText('y = x + 1');
+  await click('Larger gradient');
+  await expect(page.locator('#metrics')).toContainText('rise 3 ÷ run 2 = 1.5');
+  for (let i = 0; i < 3; i += 1) await click('Lower intercept');
+  await expect(page.locator('#pos')).toHaveText('m = 32, c = −2');
+
+  await page.getByRole('tab', { name: /Parallel/ }).click();
+  await expect(page.locator('#metrics')).toContainText('they meet');
+  for (let i = 0; i < 3; i += 1) await click('Smaller gradient');
+  await expect(page.locator('#hintline')).toHaveText(
+    'Same gradient, different intercept: parallel lines never meet.',
+  );
+
+  await page.getByRole('tab', { name: /Two points/ }).click();
+  await expect(page.locator('#eq')).toHaveText('y = −2x + 3');
+  await click('Move right');
+  await expect(page.locator('#eq')).toHaveText('y = −32x + 72');
+  expect(await smallTargets(page)).toEqual([]);
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText('Not yet. Your line has gradient 1.');
+  for (let i = 0; i < 4; i += 1) await click('Move up');
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText('Yes: y = 3x − 2 has gradient 3.');
   await expect(page.locator('#count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
