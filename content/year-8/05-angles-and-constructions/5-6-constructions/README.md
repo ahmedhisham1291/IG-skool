@@ -1,7 +1,8 @@
 # Year 8, lesson 5.6: Constructions
 
 This folder holds the complete lesson 5.6 "Constructions" of Year 8, Unit 5 Angles and
-constructions, which also covers the matching Year 9 topic in the same lesson: `pack.json` is the
+constructions. The matching Year 9 topic (constructing angles of 60°, 45° and 30°, and a regular
+polygon in a circle) is not covered yet. `pack.json` is the
 lesson pack (notes with 6 worked examples, 40 questions with worked solutions, a 14-question
 practice quiz and a 19-question exam of other questions, 30 marks, 30 minutes and 2 attempts, and
 7 spare questions for the end-of-unit test); `diagrams/` holds the 6 SVG pictures the notes use
