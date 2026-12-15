@@ -11,6 +11,7 @@ import {
 } from '@ig-skool/shared';
 import { z } from 'zod';
 import { db, parseResult } from '@/lib/db';
+import { keptSessionUserId } from '@/lib/supabase';
 
 export const INBOX_PAGE = DEFAULT_NOTIFICATIONS_PAGE;
 
@@ -53,6 +54,11 @@ export async function registerToken(token: string, platform: 'ios' | 'android'):
     p_platform: platform,
   });
   if (result.error) parseResult(z.unknown(), result, 'register push token');
+}
+
+/** Whether a session is kept on this phone: read from storage, without asking Auth. */
+export async function hasKeptSession(): Promise<boolean> {
+  return (await keptSessionUserId()) !== null;
 }
 
 export async function unregisterToken(token: string): Promise<void> {

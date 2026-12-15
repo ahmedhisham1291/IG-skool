@@ -10,7 +10,7 @@ import { PushHost } from '../screens/PushHost';
 const TOKEN = 'one phone push token';
 const switches = { read: false, on: true };
 const mockCalls: string[] = [];
-/** The server refuses a call without a session, as after a sign-out. */
+/** A session is kept on the phone until the sign-out ends it. */
 const mockSession = { live: true };
 
 jest.mock('@/lib/featureSwitches', () => ({
@@ -29,6 +29,7 @@ jest.mock('../api/inbox', () => ({
   registerToken: async (token: string) => {
     mockCalls.push(`register ${token}`);
   },
+  hasKeptSession: async () => mockSession.live,
   unregisterToken: async (token: string) => {
     if (!mockSession.live) throw new Error('no session');
     mockCalls.push(`unregister ${token}`);
@@ -75,8 +76,13 @@ describe('the push token', () => {
     switches.on = true;
     await view.rerender(<PushHost role="kid" />);
     await waitFor(() =>
-      // Off: removed with the host. Sign-out: already removed, nothing registered since.
-      expect(mockCalls).toEqual([`register ${TOKEN}`, `unregister ${TOKEN}`, `register ${TOKEN}`]),
+      // Off: removed with the host. Sign-out: removed again, as at every sign-out.
+      expect(mockCalls).toEqual([
+        `register ${TOKEN}`,
+        `unregister ${TOKEN}`,
+        `unregister ${TOKEN}`,
+        `register ${TOKEN}`,
+      ]),
     );
   });
 
@@ -96,7 +102,7 @@ describe('the push token', () => {
     await waitFor(() => expect(mockCalls).toEqual([`register ${TOKEN}`, `unregister ${TOKEN}`]));
   });
 
-  it('is not removed a second time, and logs nothing, when the host unmounts after a sign-out', async () => {
+  it('asks nothing, and logs nothing, when the host unmounts after a sign-out', async () => {
     const errors = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
     switches.read = true;
     const view = await render(<PushHost role="parent" />);
