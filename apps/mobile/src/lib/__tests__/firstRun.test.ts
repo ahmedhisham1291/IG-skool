@@ -16,17 +16,24 @@ jest.mock('../env', () => ({
   },
 }));
 
-// The marker file: absent until created, or unreadable.
-const mockMarker = { state: false as boolean | 'unreadable' };
+// The marker file. Like the native module, `exists` may answer false for a file it cannot read
+// (`hidden`), and `create()` may return without creating anything (`creates: 'nothing'`).
+const mockMarker = {
+  state: false as boolean | 'unreadable' | 'hidden',
+  creates: 'file' as 'file' | 'nothing' | 'throws',
+  reads: 0,
+};
 jest.mock('expo-file-system', () => ({
   Paths: { document: 'documents' },
   File: class {
     get exists() {
+      mockMarker.reads += 1;
       if (mockMarker.state === 'unreadable') throw new Error('unreadable');
-      return mockMarker.state;
+      return mockMarker.state === true;
     }
     create() {
-      mockMarker.state = true;
+      if (mockMarker.creates === 'throws') throw new Error('not created');
+      if (mockMarker.creates === 'file') mockMarker.state = true;
     }
   },
 }));
@@ -47,7 +54,9 @@ const left: Record<string, string> = {
   [`${SESSION_KEY}-code-verifier`]: 'sample verifier value',
   [keptKeys.examSubmitIndex]: JSON.stringify([ATTEMPT]),
   [keptKeys.examSubmit(ATTEMPT)]: '{"v":1}',
-  [keptKeys.examAnswersIndex]: JSON.stringify([{ id: ATTEMPT, at: '2026-12-14T08:00:00.000Z' }]),
+  [keptKeys.examAnswersIndex]: JSON.stringify([
+    { id: ATTEMPT, at: '2026-12-14T08:00:00.000Z', deadline: '2026-12-14T08:30:00.000Z' },
+  ]),
   [keptKeys.examAnswers(ATTEMPT)]: '{"v":1}',
   [keptKeys.videoProgress(KID)]: '[]',
   [DEVICE_KEY]: 'sample device value',
@@ -74,7 +83,15 @@ async function appStorage() {
 describe('the first run of an install on an iPhone', () => {
   beforeEach(() => {
     mockMarker.state = false;
+    mockMarker.creates = 'file';
+    mockMarker.reads = 0;
   });
+
+  /** The session and an exam entry are still there: nothing was removed. */
+  async function expectNothingRemoved(storage: Awaited<ReturnType<typeof appStorage>>) {
+    expect(await storage.getItem(SESSION_KEY)).toBe(session);
+    expect(await storage.getItem(keptKeys.examAnswers(ATTEMPT))).toBe('{"v":1}');
+  }
 
   it('runs on iOS in these tests', () => {
     expect(Platform.OS).toBe('ios');
@@ -104,6 +121,22 @@ describe('the first run of an install on an iPhone', () => {
     expect(mockMarker.state).toBe('unreadable');
   });
 
+  it('removes nothing when writing the marker fails', async () => {
+    mockMarker.creates = 'throws';
+    await expectNothingRemoved(await appStorage());
+  });
+
+  it('removes nothing at any start while the marker is not kept, though writing it seemed to work', async () => {
+    mockMarker.creates = 'nothing';
+    for (let start = 0; start < 3; start += 1) await expectNothingRemoved(await appStorage());
+  });
+
+  it('removes nothing when the native check answers false for a marker it cannot read', async () => {
+    mockMarker.state = 'hidden';
+    mockMarker.creates = 'nothing';
+    await expectNothingRemoved(await appStorage());
+  });
+
   it('waits for the check before the first read, and checks once', async () => {
     const storage = await appStorage();
     const [first, second] = await Promise.all([
@@ -113,6 +146,8 @@ describe('the first run of an install on an iPhone', () => {
     expect([first, second]).toEqual([null, null]);
     await storage.setItem(SESSION_KEY, 'new session value');
     expect(await storage.getItem(SESSION_KEY)).toBe('new session value');
+    // One check: the marker read once, then read back once after it was written.
+    expect(mockMarker.reads).toBe(2);
   });
 });
 

@@ -1,9 +1,9 @@
 // A new install on an iPhone or iPad starts signed out (docs/adr/0095). The iOS keychain keeps an
 // app's entries after the app is deleted, so without this a session (a parent's already past the
 // second step), queued exams, saved answers and kept video progress came back after a reinstall.
-// A marker file in the app's document directory is deleted with the app: when it is positively
-// absent, the store removes what the app keeps about a person before anything reads it, then
-// writes the marker. An unreadable marker removes nothing. Android deletes an app's keystore
+// A marker file in the app's document directory is deleted with the app: when it is absent, the
+// store writes it, reads it back, and only then removes what the app keeps about a person, before
+// anything reads it. An unreadable or unwritable marker removes nothing. Android deletes an app's keystore
 // entries with the app, so there the store is used as it is.
 
 import { File, Paths } from 'expo-file-system';
@@ -48,26 +48,33 @@ export async function forgetKeptData(store: KeyValueStore, authKeys: string[]): 
   for (const key of keys) await store.removeItem(key);
 }
 
-/** Wipes on a first run; a marker that cannot be read, or a failed wipe, changes nothing more. */
+/**
+ * On a first run the marker is written and read back before anything is removed, so a marker
+ * that cannot be kept never signs anyone out at every start: then nothing is removed. A failed
+ * removal after the marker exists is not tried again (at worst one install keeps old entries).
+ */
 export async function firstRunCheck(
   store: KeyValueStore,
   marker: InstallMarker,
   authKeys: string[],
 ): Promise<void> {
-  let present: boolean;
   try {
-    present = await marker.present();
+    if (await marker.present()) return;
   } catch {
-    logger.error('install marker unreadable', { where: 'firstRun' });
+    logger.error('install marker unreadable', { where: 'firstRun', reason: 'marker_unreadable' });
     return;
   }
-  if (present) return;
+  try {
+    await marker.write();
+    if ((await marker.present()) !== true) throw new Error('marker_not_written');
+  } catch {
+    logger.error('install marker not written', { where: 'firstRun', reason: 'marker_not_written' });
+    return;
+  }
   try {
     await forgetKeptData(store, authKeys);
-    await marker.write();
   } catch {
-    // The marker stays absent, so the next start tries again.
-    logger.error('first run cleanup failed', { where: 'firstRun' });
+    logger.error('first run cleanup failed', { where: 'firstRun', reason: 'cleanup_failed' });
   }
 }
 

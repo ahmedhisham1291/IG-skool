@@ -40,14 +40,15 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
   const sending = useRef(false);
 
   const queryClient = useQueryClient();
+  const savedDeadline = attempt.deadline_at;
   useEffect(() => {
     const latest = toSaved(state);
     // What a session mounted again for this attempt restores (useSavedExam).
     queryClient.setQueryData(assessmentKeys.saved(attemptId), latest);
-    saveExam(attemptId, latest).catch(() =>
+    saveExam(attemptId, latest, savedDeadline).catch(() =>
       logger.error('Exam answers not saved', { where: 'saveExam' }),
     );
-  }, [attemptId, state, queryClient]);
+  }, [attemptId, savedDeadline, state, queryClient]);
 
   // A quiz has no deadline; exams always have one. Without it the timer shows the full limit.
   const deadlineAt = attempt.deadline_at ?? data.server_now;

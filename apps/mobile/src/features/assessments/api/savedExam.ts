@@ -1,10 +1,11 @@
 // Exam answers kept on the phone (keychain and keystore) until they are submitted, so an exam
 // resumes after the app restarts. One entry per attempt, removed once its submission is delivered
-// or dropped as final. An index holds each attempt id with the time its answers were first kept,
-// so the entries can be found again: an attempt is open for its time limit (at most a few hours)
-// and the grace, so answers first kept more than a week before (or after, on a clock that was
-// wrong) are of no further use and are pruned when the kid's app opens (docs/adr/0095).
-import { keptKeys, readSavedIndex, type SavedIndexEntry } from '@/lib/keptKeys';
+// or dropped as final. An index holds each attempt id with the time its answers were first kept
+// and the attempt's deadline, so the entries can be found again. When the kid's app opens, the
+// answers of an attempt whose deadline and first save are both more than a week past are pruned:
+// the deadline is the server's, so a phone clock that was wrong when the exam started cannot prune
+// an open exam once it is corrected (docs/adr/0095).
+import { keptKeys, readSavedIndex, SAVED_INDEX_MAX, type SavedIndexEntry } from '@/lib/keptKeys';
 import { secureStorage } from '@/lib/secureStorage';
 import { readSaved, type SavedExam } from '../model/exam';
 
@@ -30,15 +31,25 @@ async function updateIndex(change: (entries: SavedIndexEntry[]) => SavedIndexEnt
 /** Attempts already in the index during this run: answers are saved often, the index once. */
 const indexed = new Set<string>();
 
-function addToIndex(attemptId: string): Promise<void> {
-  const at = new Date().toISOString();
-  return serial(() =>
-    updateIndex((entries) =>
-      entries.some((entry) => entry.id === attemptId)
-        ? entries
-        : [...entries, { id: attemptId, at }],
-    ),
-  ).then(() => {
+function addToIndex(attemptId: string, deadline: string | null): Promise<void> {
+  const ms = deadline === null ? NaN : Date.parse(deadline);
+  const entry = {
+    id: attemptId,
+    at: new Date().toISOString(),
+    deadline: Number.isNaN(ms) ? null : new Date(ms).toISOString(),
+  };
+  return serial(async () => {
+    const entries = readSavedIndex(await secureStorage.getItem(keptKeys.examAnswersIndex));
+    if (entries.some((e) => e.id === attemptId)) return;
+    // A full index lets its oldest attempts go, with their answers, so it stays bounded.
+    const evicted = entries.slice(0, Math.max(0, entries.length - SAVED_INDEX_MAX + 1));
+    for (const old of evicted) {
+      await secureStorage.removeItem(keyFor(old.id));
+      indexed.delete(old.id);
+    }
+    const next = [...entries.slice(evicted.length), entry];
+    await secureStorage.setItem(keptKeys.examAnswersIndex, JSON.stringify(next));
+  }).then(() => {
     indexed.add(attemptId);
   });
 }
@@ -51,11 +62,15 @@ export async function loadSavedExam(attemptId: string): Promise<SavedExam | null
   }
 }
 
-export async function saveExam(attemptId: string, saved: SavedExam): Promise<void> {
+export async function saveExam(
+  attemptId: string,
+  saved: SavedExam,
+  deadline: string | null,
+): Promise<void> {
   // The answers are written in the order of the calls, so the latest save is the one kept.
   await Promise.all([
     secureStorage.setItem(keyFor(attemptId), JSON.stringify(saved)),
-    indexed.has(attemptId) ? Promise.resolve() : addToIndex(attemptId),
+    indexed.has(attemptId) ? Promise.resolve() : addToIndex(attemptId, deadline),
   ]);
 }
 
@@ -65,15 +80,17 @@ export async function forgetSavedExam(attemptId: string): Promise<void> {
   indexed.delete(attemptId);
 }
 
-/** Removes the answers of attempts first kept more than `SAVED_EXAM_KEEP_MS` from `now`. */
+/** Whether an entry's attempt is long closed: deadline and first save a week past `now`. */
+function longClosed(entry: SavedIndexEntry, now: number): boolean {
+  const past = (iso: string) => now - Date.parse(iso) > SAVED_EXAM_KEEP_MS;
+  return past(entry.at) && (entry.deadline === null || past(entry.deadline));
+}
+
+/** Removes the answers of attempts that are long closed (`longClosed`). */
 export function pruneSavedExams(now = Date.now()): Promise<void> {
   return serial(async () => {
     const entries = readSavedIndex(await secureStorage.getItem(keptKeys.examAnswersIndex));
-    const old = new Set(
-      entries
-        .filter((entry) => Math.abs(now - Date.parse(entry.at)) > SAVED_EXAM_KEEP_MS)
-        .map((entry) => entry.id),
-    );
+    const old = new Set(entries.filter((entry) => longClosed(entry, now)).map((entry) => entry.id));
     if (old.size === 0) return;
     for (const id of old) {
       await secureStorage.removeItem(keyFor(id));

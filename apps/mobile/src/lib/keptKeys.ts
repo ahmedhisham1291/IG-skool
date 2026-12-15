@@ -40,18 +40,35 @@ export function readIndex(text: string | null): string[] {
   }
 }
 
-const savedIndexSchema = z.array(z.strictObject({ id: z.uuid(), at: z.iso.datetime() }));
-export type SavedIndexEntry = z.infer<typeof savedIndexSchema>[number];
+/** The saved exams' index keeps at most this many attempts (the outbox keeps 50 as well). */
+export const SAVED_INDEX_MAX = 50;
 
-/** The saved exams' index: each attempt id with the time its answers were first kept. */
+const savedIndexEntry = z.strictObject({
+  id: z.uuid(),
+  /** When the answers were first kept, by the phone's clock. */
+  at: z.iso.datetime({ offset: true }),
+  /** The attempt's deadline, by the server's clock; null for an attempt without one. */
+  deadline: z.iso.datetime({ offset: true }).nullable(),
+});
+export type SavedIndexEntry = z.infer<typeof savedIndexEntry>;
+
+/**
+ * The saved exams' index, read entry by entry: a damaged entry is dropped, the others are kept,
+ * and only the newest `SAVED_INDEX_MAX` are read.
+ */
 export function readSavedIndex(text: string | null): SavedIndexEntry[] {
   if (!text) return [];
+  let list: unknown;
   try {
-    const parsed = savedIndexSchema.safeParse(JSON.parse(text));
-    return parsed.success ? parsed.data : [];
+    list = JSON.parse(text);
   } catch {
     return [];
   }
+  if (!Array.isArray(list)) return [];
+  return list.slice(-SAVED_INDEX_MAX).flatMap((item: unknown) => {
+    const parsed = savedIndexEntry.safeParse(item);
+    return parsed.success ? [parsed.data] : [];
+  });
 }
 
 /** The user id of a kept session, or null when the value is not a session. */
