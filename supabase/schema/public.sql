@@ -1559,7 +1559,7 @@ $$;
 ALTER FUNCTION "public"."content_open_for"("user" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."content_open_for"("user" "uuid") IS 'The payment part of lesson and unit access (adr 0083): true for everyone while free_period is true.';
+COMMENT ON FUNCTION "public"."content_open_for"("user" "uuid") IS 'The payment part of lesson and unit access (adr 0085): true for everyone while free_period is true.';
 
 
 
@@ -3003,7 +3003,7 @@ $$;
 ALTER FUNCTION "public"."recompute_family_access"("parent" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."recompute_family_access"("parent" "uuid") IS 'Rebuilds a family''s pro entitlements from its subscription and its kids in creation order (adr 0083). Service role only.';
+COMMENT ON FUNCTION "public"."recompute_family_access"("parent" "uuid") IS 'Rebuilds a family''s pro entitlements from its subscription and its kids in creation order (adr 0085). Service role only.';
 
 
 
@@ -4651,7 +4651,7 @@ CREATE TABLE IF NOT EXISTS "public"."family_billing" (
 ALTER TABLE "public"."family_billing" OWNER TO "postgres";
 
 
-COMMENT ON TABLE "public"."family_billing" IS 'Free weeks a family has used (at most 3 for life); deleting a kid does not give one back (adr 0083).';
+COMMENT ON TABLE "public"."family_billing" IS 'Free weeks a family has used (at most 3 for life); deleting a kid does not give one back (adr 0085).';
 
 
 
