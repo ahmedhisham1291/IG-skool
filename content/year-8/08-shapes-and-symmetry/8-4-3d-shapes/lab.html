@@ -538,9 +538,9 @@
           <div data-panel="views" hidden>
             <h2>Plan and elevations</h2>
             <p>
-              Look straight down for the plan, straight at the front for the front elevation, and
-              from the right for the side elevation. The three views are drawn on squared paper
-              below.
+              Look straight down for the plan (top view), straight at the front for the front
+              elevation (front view), and from the right for the side elevation (side view). The
+              three views are drawn on squared paper below.
             </p>
             <div class="actions">
               <button type="button" class="btn" id="look-plan">Look from above</button>
@@ -600,7 +600,7 @@
             <span class="fm">F = n + 1, E = 2n, V = n + 1</span>
           </li>
           <li>
-            <b>Euler's formula</b> for solids with flat faces
+            <b>Euler's formula</b> for solids with flat faces and no holes
             <span class="fm">F + V − E = 2</span>
           </li>
           <li>
@@ -609,11 +609,16 @@
           </li>
           <li>
             <b>Plan, front and side elevation</b> the views from above, the front and the side
-            <span class="fm">drawn flat, on squared paper</span>
+            <span class="fm"
+              >also called the top, front and side views; drawn to scale, divide each length by the
+              scale</span
+            >
           </li>
           <li>
             <b>Plane of symmetry</b> a cut into two mirror-image halves
-            <span class="fm">cuboid 3, cube 9, square-based pyramid 4</span>
+            <span class="fm"
+              >cuboid with 3 different lengths 3, cube 9, square-based pyramid 4</span
+            >
           </li>
         </ul>
       </section>
@@ -1778,7 +1783,7 @@
           {
             kind: 'build',
             prompt:
-              'A solid has 7 vertices and 12 edges. Use F + V ' +
+              'A solid with flat faces and no holes has 7 vertices and 12 edges. Use F + V ' +
               MINUS +
               ' E = 2 to find its faces, then make it.',
             ok: function () {

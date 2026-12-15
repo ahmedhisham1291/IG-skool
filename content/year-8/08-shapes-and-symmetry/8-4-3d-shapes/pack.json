@@ -3,8 +3,8 @@
   "version": 1,
   "lesson": {
     "title": "3D shapes",
-    "summary": "Count the faces, edges and vertices of prisms, pyramids and curved solids, name a solid from its properties, fold nets, draw plans and elevations, and find planes of symmetry.",
-    "notes_md": "## Getting started\n\nLook around a kitchen in Cairo. A box of kahk is a cuboid. A tin of ful is a cylinder.\nAn ice-cream cone is a cone, and a football is a sphere. The pyramids at Giza are\nsquare-based pyramids. In this lesson you learn to name these solids, count their parts,\nunfold them into nets and draw them from above, from the front and from the side.\n\nWarm up with these first.\n\n1. How many sides does a hexagon have?\n2. How many squares cover the outside of a dice?\n3. What do we call a shape with $5$ straight sides?\n\n**Answers**\n\n1. $6$\n2. $6$\n3. A pentagon\n\n## Key words\n\n- **Solid** — a 3D shape: it has length, width and height.\n- **Face** — a flat surface of a solid.\n- **Curved surface** — a surface that is not flat, like the side of a tin.\n- **Edge** — a line where two surfaces meet.\n- **Vertex** (plural **vertices**) — a corner, where edges meet.\n- **Prism** — a solid with the same cross-section all the way through.\n  Its two ends are the same polygon, joined by rectangles.\n- **Pyramid** — a solid with a polygon base and triangles that meet at one point, the **apex**.\n- **Net** — a flat shape that folds up to make a solid.\n- **Plan** — the view of a solid from directly above.\n- **Front elevation** — the view of a solid from the front.\n- **Side elevation** — the view of a solid from the side.\n- **Plane of symmetry** — a flat cut that splits a solid into two halves that are mirror images.\n\n## The idea\n\n### 1. Faces, edges and vertices\n\nA cube has $6$ square faces, $12$ edges and $8$ vertices.\nA drawing shows only $3$ faces, so count the hidden ones too.\n\n![A cube with hidden edges dashed. One face is shaded and labelled face, one edge is thick and labelled edge, one corner is labelled vertex. A cube has 6 faces, 12 edges and 8 vertices.](diagrams/solid-parts.png)\n\n- Count edges in groups: $4$ round the top, $4$ round the bottom and $4$ going up.\n- Count vertices in groups: $4$ on the top and $4$ on the bottom.\n- A cuboid has the same numbers as a cube. Its faces are rectangles.\n\n### 2. Prisms\n\nA prism is named after the shape of its end: a triangular prism, a pentagonal prism,\na hexagonal prism. A cube and a cuboid are prisms too.\n\n![Left: a triangular prism with 5 faces, 9 edges and 6 vertices. Right: a square-based pyramid with 5 faces, 8 edges and 5 vertices. Hidden edges are dashed.](diagrams/prisms-pyramids.png)\n\nWhen the end of a prism has $n$ sides:\n\n- faces: $n + 2$ (the $n$ rectangles and the $2$ ends)\n- edges: $3n$ ($n$ round each end and $n$ joining the ends)\n- vertices: $2n$ ($n$ on each end)\n\nA triangular prism has $n = 3$: $5$ faces, $9$ edges and $6$ vertices.\n\n### 3. Pyramids\n\nA pyramid is named after its base. A square-based pyramid has $5$ faces, $8$ edges and\n$5$ vertices. A triangular pyramid has $4$ faces, all triangles, $6$ edges and $4$ vertices.\n\nWhen the base of a pyramid has $n$ sides:\n\n- faces: $n + 1$ (the $n$ triangles and the base)\n- edges: $2n$ ($n$ round the base and $n$ up to the apex)\n- vertices: $n + 1$ (the $n$ corners of the base and the apex)\n\n### 4. Cylinders, cones and spheres\n\nThese solids have curved surfaces, so we say \"flat faces\" and \"curved surface\" to be clear.\n\n![A cylinder, a cone and a sphere. The cylinder has 2 flat circle faces and 1 curved surface. The cone has 1 flat circle face, 1 curved surface and an apex. The sphere has 1 curved surface only.](diagrams/curved-solids.png)\n\n- **Cylinder**: $2$ flat circle faces and $1$ curved surface, $2$ curved edges, no vertices.\n- **Cone**: $1$ flat circle face and $1$ curved surface, $1$ curved edge, and a point at the top, the apex.\n- **Sphere**: $1$ curved surface. No flat faces, no edges and no vertices.\n\n### 5. A pattern to notice\n\nWrite $F$ for faces, $V$ for vertices and $E$ for edges. Work out $F + V - E$:\n\n- cube: $6 + 8 - 12 = 2$\n- triangular prism: $5 + 6 - 9 = 2$\n- square-based pyramid: $5 + 5 - 8 = 2$\n- hexagonal prism: $8 + 12 - 18 = 2$\n\nThe answer is always $2$. This is called **Euler's formula**:\n\n$$F + V - E = 2$$\n\nIt works for every solid with flat faces and no holes. Use it to check a count,\nor to find a missing number.\n\n### 6. Nets\n\nCut a cardboard box along some edges and lay it flat: you get its net.\nA net of a cube has $6$ squares, but not every $6$ squares make a net.\n\n![Left: a row of 4 squares with one square above the second and one below the third, which folds into a cube. Right: a row of 4 with two squares above it, which is not a net of a cube.](diagrams/cube-nets.png)\n\n- In a row of $4$ squares, the other $2$ squares must be on opposite sides of the row.\n- Two squares with one square between them in a straight line become **opposite** faces.\n- There are $11$ different nets of a cube.\n\nNets of other solids:\n\n- cuboid: $3$ pairs of equal rectangles\n- triangular prism: $2$ triangles and $3$ rectangles\n- square-based pyramid: $1$ square and $4$ triangles\n\n### 7. Plans and elevations\n\nLook at a solid from three directions and draw exactly what you see, flat, on squared paper.\n\n![4 cubes: 3 in a row and one on top of the left cube. Plan: 3 squares in a row. Front elevation: an L shape of 4 squares. Side elevation from the right: 2 squares, one above the other.](diagrams/views.png)\n\n- The **plan** is the view from directly above.\n- The **front elevation** is the view from the front.\n- The **side elevation** is the view from the side (here, from the right).\n\nSome solids you should know:\n\n- A cylinder standing on its end: the plan is a circle and the front elevation is a rectangle.\n- A cone standing on its base: the plan is a circle with a dot at its centre, the apex.\n  The front elevation is a triangle.\n- A square-based pyramid with its apex above the centre: the plan is a square with its\n  two diagonals, because you see the $4$ sloping edges meet at the apex.\n  The front elevation is a triangle.\n\n### 8. Planes of symmetry\n\nA plane of symmetry cuts a solid into two halves, and each half is the mirror image of the other.\n\n![A cuboid drawn three times. Each copy shows one plane of symmetry as a shaded cut through the middle: one cutting the length in half, one cutting the width in half, one cutting the height in half.](diagrams/symmetry-planes.png)\n\n- A cuboid with $3$ different lengths has $3$ planes of symmetry.\n- A cube has $9$: $3$ like the cuboid, and $6$ more that cut diagonally through two opposite edges.\n- A square-based pyramid with its apex above the centre has $4$.\n- A triangular prism whose ends are equilateral triangles has $4$:\n  $3$ that go along its length, and $1$ across the middle.\n\n## Worked examples\n\n### Example 1\n\n**Question:** How many faces, edges and vertices does a pentagonal prism have?\nCheck your answer with $F + V - E = 2$.\n\n**Method:** A pentagon has $5$ sides, so $n = 5$.\n\n- faces: $n + 2 = 7$\n- edges: $3n = 15$\n- vertices: $2n = 10$\n- check: $7 + 10 - 15 = 2$\n\n**Answer:** $7$ faces, $15$ edges and $10$ vertices.\n\n### Example 2\n\n**Question:** A solid has $6$ faces: $1$ pentagon and $5$ triangles. Name the solid,\nand find how many edges and vertices it has.\n\n**Method:** One polygon base with triangles round it is a pyramid. The base is a pentagon,\nso $n = 5$. Edges: $2n = 10$. Vertices: $n + 1 = 6$. Check: $6 + 6 - 10 = 2$.\n\n**Answer:** A pentagonal pyramid, with $10$ edges and $6$ vertices.\n\n### Example 3\n\n**Question:** A solid with flat faces has $9$ faces and $14$ vertices.\nHow many edges does it have?\n\n**Method:** Put the numbers into $F + V - E = 2$:\n$9 + 14 - E = 2$, so $23 - E = 2$ and $E = 21$.\n\n**Answer:** $21$ edges. (It is a prism whose ends have $7$ sides.)\n\n### Example 4\n\n**Question:** This net folds into a cube. Which face is opposite face A?\n\n$$\\begin{array}{cccc} \\boxed{A} & \\boxed{B} &  &  \\\\  & \\boxed{C} &  &  \\\\  & \\boxed{D} & \\boxed{E} &  \\\\  & \\boxed{F} &  &  \\end{array}$$\n\n**Method:** B, C, D and F are a column of $4$. In a straight line, squares with one square\nbetween them are opposite: B and D, then C and F. A and E are left, so they are opposite.\n\n**Answer:** Face E.\n\n### Example 5\n\n**Question:** A box is $5$ cm long, $2$ cm wide and $3$ cm high. It stands on a table with\nits long side facing you. Describe its plan, front elevation and side elevation.\n\n**Method:** From above you see the length and the width. From the front you see the length\nand the height. From the side you see the width and the height.\n\n**Answer:** Plan: a rectangle $5$ cm by $2$ cm. Front elevation: a rectangle $5$ cm by $3$ cm.\nSide elevation: a rectangle $2$ cm by $3$ cm.\n\n### Example 6\n\n**Question:** A cuboid is $5$ cm long, and its ends are squares of side $2$ cm.\nHow many planes of symmetry does it have?\n\n**Method:**\n\n- $1$ plane cuts across the middle of the length.\n- The square end has $4$ lines of symmetry. Each one makes a plane that runs along the length.\n- Total: $1 + 4 = 5$.\n\n**Answer:** $5$ planes of symmetry.\n\n## Common mistakes\n\n1. **Swapping edges and vertices.** A cube has $12$ edges (lines) and $8$ vertices (corners),\n   not $8$ edges and $12$ vertices.\n2. **Counting only what you can see.** A drawing of a cube shows $3$ faces, but a cube has $6$.\n3. **Thinking any $6$ joined squares make a net of a cube.** Two squares can land on the same face.\n   Fold it in your head, or check that a row of $4$ has one square on each side.\n4. **Mixing up prisms and pyramids.** A prism has two equal ends joined by rectangles.\n   A pyramid has one base and triangles that meet at a point.\n5. **Drawing the plan of a pyramid as a plain square.** From above you also see the $4$\n   sloping edges, so the plan is a square with its diagonals.\n6. **Saying a cube has $3$ planes of symmetry.** There are $6$ more diagonal ones: $9$ in all.\n\n## Check yourself\n\n1. How many faces does a pyramid with an octagon base have?\n2. A prism has $12$ vertices. How many faces does it have?\n3. Which solid has a plan that is a circle and a front elevation that is a triangle?\n\n**Answers**\n\n1. $n + 1 = 8 + 1 = 9$\n2. $2n = 12$, so $n = 6$ and the faces are $n + 2 = 8$\n3. A cone\n\n## Summary\n\n- Faces are flat surfaces, edges are lines where surfaces meet, vertices are corners.\n- A prism whose end has $n$ sides: $n + 2$ faces, $3n$ edges, $2n$ vertices.\n- A pyramid whose base has $n$ sides: $n + 1$ faces, $2n$ edges, $n + 1$ vertices.\n- A cylinder has $2$ flat faces and a curved surface; a cone has $1$ flat face and an apex;\n  a sphere has $1$ curved surface only.\n- For a solid with flat faces, $F + V - E = 2$.\n- A net folds into a solid. In a cube net, squares with one square between them are opposite.\n- The plan is the view from above; the elevations are the views from the front and the side.\n- A plane of symmetry cuts a solid into two mirror-image halves.\n"
+    "summary": "Count the faces, edges and vertices of solids and connect them with F + V - E = 2, draw plans and elevations to scale, and find planes of symmetry of cuboids, cubes, prisms and cylinders.",
+    "notes_md": "## Getting started\n\nHoda draws one thing from her kitchen three times, to a scale of $1 : 5$. From above it is a\ncircle. From the front and from the side it is the same rectangle, $2$ cm wide and $3$ cm tall.\nHer brother Mostafa answers at once: \"A pizza!\" In this lesson you learn to count the parts of a\nsolid, to draw a solid from above, from the front and from the side, to scale, and to find its\nplanes of symmetry. Then you can solve Hoda's riddle (the answer is at the end of section 8).\n\nWarm up with these first.\n\n1. How many sides does a hexagon have?\n2. How many lines of symmetry does a square have?\n3. A map uses $1$ cm for every $10$ m. How far is $4$ cm on the map in real life?\n\n**Answers**\n\n1. $6$\n2. $4$\n3. $40$ m\n\n## Key words\n\n- **Solid** — a 3D shape: it has length, width and height.\n- **Face** — a flat surface of a solid.\n- **Curved surface** — a surface that is not flat, like the side of a tin. A curved surface is not a face.\n- **Edge** — a line where two faces meet. On a cylinder or a cone, the curved edge is where a flat face meets the curved surface.\n- **Vertex** (plural **vertices**) — a corner, where edges meet.\n- **Prism** — a solid with the same cross-section all the way through.\n  Its two ends are the same polygon, joined by rectangles.\n- **Pyramid** — a solid with a polygon base and triangles that meet at one point, the **apex**.\n- **Tetrahedron** — a triangular-based pyramid: $4$ triangle faces.\n- **Net** — a flat shape that folds up to make a solid.\n- **Plan** — the view of a solid from directly above. Also called the **plan view** or the **top view**.\n- **Front elevation** — the view of a solid from the front. Also called the **front view**.\n- **Side elevation** — the view of a solid from the side. Also called the **side view**.\n- **Scale** — a scale of $1 : 5$ means $1$ cm on the drawing stands for $5$ cm in real life.\n- **Isometric paper** — paper with dots or lines in a pattern of triangles, used to draw solids.\n- **Plane of symmetry** — a flat cut that splits a solid into two congruent halves that are mirror images of each other.\n- **Congruent** — exactly the same shape and size.\n\n## The idea\n\n### 1. Faces, edges and vertices\n\nA cube has $6$ square faces, $12$ edges and $8$ vertices.\nA drawing shows only $3$ faces, so count the hidden ones too.\n\n![A cube with hidden edges dashed. One face is shaded and labelled face, one edge is thick and labelled edge, one corner is labelled vertex. A cube has 6 faces, 12 edges and 8 vertices.](diagrams/solid-parts.png)\n\n- Count edges in groups: $4$ round the top, $4$ round the bottom and $4$ going up.\n- Count vertices in groups: $4$ on the top and $4$ on the bottom.\n- A cuboid has the same numbers as a cube. Its faces are rectangles.\n\n### 2. Prisms\n\nA prism is named after the shape of its end: a triangular prism, a trapezoidal prism (its ends\nare trapeziums), a pentagonal prism, a hexagonal prism. A cube and a cuboid are prisms too.\n\n![Left: a triangular prism with 5 faces, 9 edges and 6 vertices. Right: a square-based pyramid with 5 faces, 8 edges and 5 vertices. Hidden edges are dashed.](diagrams/prisms-pyramids.png)\n\nWhen the end of a prism has $n$ sides:\n\n- faces: $n + 2$ (the $n$ rectangles and the $2$ ends)\n- edges: $3n$ ($n$ round each end and $n$ joining the ends)\n- vertices: $2n$ ($n$ on each end)\n\nA triangular prism has $n = 3$: $5$ faces, $9$ edges and $6$ vertices.\n\n### 3. Pyramids\n\nA pyramid is named after its base. A square-based pyramid has $5$ faces, $8$ edges and\n$5$ vertices. A triangular-based pyramid is also called a **tetrahedron**: it has $4$ faces,\nall triangles, $6$ edges and $4$ vertices.\n\nWhen the base of a pyramid has $n$ sides:\n\n- faces: $n + 1$ (the $n$ triangles and the base)\n- edges: $2n$ ($n$ round the base and $n$ up to the apex)\n- vertices: $n + 1$ (the $n$ corners of the base and the apex)\n\n### 4. Cylinders, cones and spheres\n\nThese solids have curved surfaces. A curved surface is not a face, so we say \"flat faces\" and\n\"curved surface\" to be clear.\n\n![A cylinder, a cone and a sphere. The cylinder has 2 flat circle faces and 1 curved surface. The cone has 1 flat circle face, 1 curved surface and an apex. The sphere has 1 curved surface only.](diagrams/curved-solids.png)\n\n- **Cylinder**: $2$ flat circle faces and $1$ curved surface, $2$ curved edges, no vertices.\n- **Cone**: $1$ flat circle face and $1$ curved surface, $1$ curved edge, and a point at the top, the apex.\n- **Sphere**: $1$ curved surface. No flat faces, no edges and no vertices.\n\n### 5. The connection between faces, vertices and edges\n\nWrite $F$ for faces, $V$ for vertices and $E$ for edges. For each of these solids, the faces\nplus the vertices come to $2$ more than the edges:\n\n- cube: $6 + 8 = 14 = 12 + 2$\n- triangular prism: $5 + 6 = 11 = 9 + 2$\n- tetrahedron: $4 + 4 = 8 = 6 + 2$\n- hexagonal prism: $8 + 12 = 20 = 18 + 2$\n\nThis is **Euler's formula**:\n\n$$F + V - E = 2$$\n\nIt works for every solid with flat faces and no holes. It can be written in other ways that\nsay the same thing: $F + V = E + 2$, or $E = F + V - 2$. Use it to check a count,\nor to find a missing number.\n\nIt is not for every solid:\n\n- **Curved surfaces.** A cylinder has $2$ flat faces, no vertices and $2$ curved edges:\n  $2 + 0 - 2 = 0$, not $2$. The formula is only for solids whose faces are all flat.\n- **Holes.** A square picture frame made of $4$ wooden pieces, joined at the corners, has a\n  hole through it. Its top and its bottom are each $4$ trapezium faces, and it has $4$ outside\n  and $4$ inside faces: $16$ faces, $16$ vertices and $32$ edges. $16 + 16 - 32 = 0$, not $2$.\n\n### 6. Nets\n\nCut a cardboard box along some edges and lay it flat: you get its net.\nA net of a cube has $6$ squares, but not every $6$ squares make a net.\n\n![Left: a row of 4 squares with one square above the second and one below the third, which folds into a cube. Right: a row of 4 with two squares above it, which is not a net of a cube.](diagrams/cube-nets.png)\n\n- In a row of $4$ squares, the other $2$ squares must be on opposite sides of the row.\n- Two squares with one square between them in a straight line become **opposite** faces.\n- There are $11$ different nets of a cube.\n\nNets of other solids:\n\n- cuboid: $3$ pairs of equal rectangles\n- triangular prism: $2$ triangles and $3$ rectangles\n- square-based pyramid: $1$ square and $4$ triangles\n\n### 7. Plans and elevations\n\nLook at a solid from three directions and draw exactly what you see, flat.\n\n![4 cubes: 3 in a row and one on top of the left cube. Plan: 3 squares in a row. Front elevation: an L shape of 4 squares. Side elevation from the right: 2 squares, one above the other.](diagrams/views.png)\n\n- The **plan** (plan view, top view) is the view from directly above.\n- The **front elevation** (front view) is the view from the front.\n- The **side elevation** (side view) is the view from the side (here, from the right).\n\nPoints to remember:\n\n- The view from the left and the view from the right can be different. Often one is the mirror\n  image of the other: a prism whose ends are right-angled triangles, with the right angle at\n  the back, slopes down to the left from one side and down to the right from the other. If the\n  two side views are the same, you only need to draw one.\n- When a question asks for the **outline** only, draw the outside edge and leave out the lines inside.\n- One view is not enough to know a solid. Solids made of different numbers of cubes can have the\n  same plan: a cube on top of another cube adds nothing to the plan, because from above it hides the cube below.\n- Solids made of cubes are often drawn on **isometric paper** (dotty paper), and their views on squared paper.\n\nSome solids you should know:\n\n- A cylinder standing on its end: the plan is a circle, and the front and side elevations are rectangles.\n- A cone standing on its base: the plan is a circle with a dot at its centre, the apex.\n  The front elevation is a triangle.\n- A square-based pyramid with its apex above the centre: the plan is a square with its\n  two diagonals, because you see the $4$ sloping edges meet at the apex.\n  The front elevation is a triangle.\n\n### 8. Drawing views to scale\n\nA real object is usually too big to draw full size, so we draw its views **to scale**.\nA scale of $1 : 5$ means $1$ cm on the drawing stands for $5$ cm in real life.\n\n- To find a length on the drawing, **divide** the real length by the scale number.\n- To find a real length from the drawing, **multiply** by the scale number.\n- Change metres to centimetres first. With a scale of $1 : 100$, a $3$ m wall is $300$ cm in\n  real life, so it is $300 \\div 100 = 3$ cm on the drawing.\n\n![The views of a box 45 cm long, 20 cm wide and 30 cm high, drawn to a scale of 1 to 5: plan 9 cm by 4 cm, front elevation 9 cm by 6 cm, side elevation 4 cm by 6 cm.](diagrams/views-to-scale.png)\n\nHoda's riddle: her drawing used $1 : 5$, so the real object is $2 \\times 5 = 10$ cm across and\n$3 \\times 5 = 15$ cm tall, with a circle on top. It is a tin $10$ cm across and $15$ cm tall:\nthe tea tin. A pizza $15$ cm thick would be a tower!\n\n### 9. Planes of symmetry\n\nA flat shape has **lines** of symmetry. A solid has **planes** of symmetry. A plane of symmetry\ncuts a solid into two congruent halves, and each half is the mirror image of the other: put a\nmirror on the plane and one half reflects onto the other.\n\n![A cuboid drawn three times. Each copy shows one plane of symmetry as a shaded cut through the middle: one cutting the length in half, one cutting the width in half, one cutting the height in half.](diagrams/symmetry-planes.png)\n\n- Describe a plane by its direction: **vertical**, **horizontal** or **diagonal**.\n- A cuboid with $3$ different lengths has $3$ planes of symmetry: when it lies flat, $2$ are\n  vertical and $1$ is horizontal.\n- A diagonal cut of that cuboid, from one edge to the opposite edge, gives two halves of the\n  same shape, but they are not mirror images in the cut. It is **not** a plane of symmetry.\n- A cube has $9$: $3$ that pass through the middles of $4$ edges and no vertices (like the\n  cuboid's), and $6$ diagonal ones that each pass through $4$ vertices.\n- A prism whose ends are regular polygons (but not a cube): the number of lines of symmetry of\n  its end, plus $1$ for the plane across the middle. A prism with equilateral-triangle ends has\n  $3 + 1 = 4$.\n- A cylinder has infinitely many planes of symmetry: every plane through its centre line, and\n  $1$ across the middle.\n- A square-based pyramid with its apex above the centre has $4$.\n- A solid can have just $1$ plane of symmetry, like an L-shaped prism whose end is an L with\n  two arms of different lengths: its only plane cuts across the middle of its length.\n\nA line of symmetry and a plane of symmetry are alike: each splits a shape into two congruent\nmirror-image halves. They are different: a line splits a 2D shape, and a plane splits a 3D solid.\n\n## Worked examples\n\n### Example 1\n\n**Question:** The ends of a prism are trapeziums. How many faces, edges and vertices does it\nhave? Check your answer with $F + V - E = 2$.\n\n**Method:** A trapezium has $4$ sides, so $n = 4$.\n\n- faces: $n + 2 = 6$\n- edges: $3n = 12$\n- vertices: $2n = 8$\n- check: $6 + 8 - 12 = 2$\n\n**Answer:** $6$ faces, $12$ edges and $8$ vertices.\n\n### Example 2\n\n**Question:** A solid has $8$ faces: $1$ heptagon ($7$ sides) and $7$ triangles. Name the solid,\nand find how many edges and vertices it has.\n\n**Method:** One polygon base with triangles round it is a pyramid. The base has $7$ sides,\nso $n = 7$. Edges: $2n = 14$. Vertices: $n + 1 = 8$. Check: $8 + 8 - 14 = 2$.\n\n**Answer:** A heptagonal pyramid, with $14$ edges and $8$ vertices.\n\n### Example 3\n\n**Question:** A solid with flat faces and no holes has $9$ faces and $14$ vertices.\nHow many edges does it have?\n\n**Method:** Use $E = F + V - 2$: $E = 9 + 14 - 2 = 21$.\n\n**Answer:** $21$ edges. (It is a prism whose ends have $7$ sides.)\n\n### Example 4\n\n**Question:** This net folds into a cube. Which face is opposite face A?\n\n$$\\begin{array}{cccc} \\boxed{A} & \\boxed{B} &  &  \\\\  & \\boxed{C} &  &  \\\\  & \\boxed{D} & \\boxed{E} &  \\\\  & \\boxed{F} &  &  \\end{array}$$\n\n**Method:** B, C, D and F are a column of $4$. In a straight line, squares with one square\nbetween them are opposite: B and D, then C and F. A and E are left, so they are opposite.\n\n**Answer:** Face E.\n\n### Example 5\n\n**Question:** A box is $45$ cm long, $20$ cm wide and $30$ cm high. Its views are drawn to a\nscale of $1 : 5$. Find the size of each view on the drawing.\n\n**Method:** Divide each real length by $5$: $45 \\div 5 = 9$ cm, $20 \\div 5 = 4$ cm and\n$30 \\div 5 = 6$ cm. From above you see the length and the width. From the front you see the\nlength and the height. From the side you see the width and the height.\n\n**Answer:** Plan: a rectangle $9$ cm by $4$ cm. Front elevation: $9$ cm by $6$ cm.\nSide elevation: $4$ cm by $6$ cm (the picture in section 8).\n\n### Example 6\n\n**Question:** A garden shed is $4$ m long, $2.5$ m wide and $2$ m high. Draw its front elevation\n(length and height) to a scale of $1 : 50$. What size is the rectangle?\n\n**Method:** Change to centimetres first: $4$ m $= 400$ cm and $2$ m $= 200$ cm.\nThen divide by $50$: $400 \\div 50 = 8$ cm and $200 \\div 50 = 4$ cm.\n\n**Answer:** A rectangle $8$ cm by $4$ cm.\n\n### Example 7\n\n**Question:** A cuboid is $5$ cm long, and its ends are squares of side $2$ cm.\nHow many planes of symmetry does it have?\n\n**Method:**\n\n- $1$ plane cuts across the middle of the length.\n- The square end has $4$ lines of symmetry. Each one makes a plane that runs along the length.\n- Total: $4 + 1 = 5$.\n\n**Answer:** $5$ planes of symmetry.\n\n## Common mistakes\n\n1. **Swapping edges and vertices.** A cube has $12$ edges (lines) and $8$ vertices (corners),\n   not $8$ edges and $12$ vertices.\n2. **Counting only what you can see.** A drawing of a cube shows $3$ faces, but a cube has $6$.\n3. **Counting a curved surface as a face.** A cylinder has $2$ faces and a curved surface, not\n   $3$ faces. Do not use $F + V - E = 2$ for solids with curved surfaces.\n4. **Mixing up prisms and pyramids.** A prism has two equal ends joined by rectangles.\n   A pyramid has one base and triangles that meet at a point.\n5. **Forgetting the scale, or the units.** With $1 : 50$, a $3$ m length is $300 \\div 50 = 6$ cm,\n   not $3 \\div 50$ cm.\n6. **Drawing the plan of a pyramid as a plain square.** From above you also see the $4$\n   sloping edges, so the plan is a square with its diagonals.\n7. **Calling any cut into two equal halves a plane of symmetry.** The halves must be mirror\n   images. A diagonal cut of a cuboid with $3$ different lengths is not a plane of symmetry,\n   and a cube has $9$ planes, not $3$.\n\n## Check yourself\n\n1. How many faces does a pyramid with an octagon base have?\n2. A prism has $18$ vertices. How many faces does it have?\n3. Which solid has a plan that is a circle and a front elevation that is a triangle?\n4. On a drawing at a scale of $1 : 20$, an edge is $7$ cm long. How long is the real edge?\n\n**Answers**\n\n1. $n + 1 = 8 + 1 = 9$\n2. $2n = 18$, so $n = 9$ and the faces are $n + 2 = 11$\n3. A cone\n4. $7 \\times 20 = 140$ cm\n\n## Summary\n\n- Faces are flat surfaces, edges are lines where faces meet, vertices are corners.\n  A curved surface is not a face.\n- A prism whose end has $n$ sides: $n + 2$ faces, $3n$ edges, $2n$ vertices.\n- A pyramid whose base has $n$ sides: $n + 1$ faces, $2n$ edges, $n + 1$ vertices.\n- For a solid with flat faces and no holes, $F + V - E = 2$.\n- A net folds into a solid. In a cube net, squares with one square between them are opposite.\n- The plan (top view) is the view from above; the front and side elevations (front and side\n  views) are the views from the front and the side.\n- To draw to a scale of $1 : n$, change to the same units, then divide each real length by $n$.\n- A plane of symmetry cuts a solid into two congruent mirror-image halves. A cuboid with\n  $3$ different lengths has $3$; a cube has $9$; a cylinder has infinitely many."
   },
   "questions": [
     {
@@ -178,7 +178,7 @@
     {
       "ref": "q10-euler-faces",
       "type": "numeric",
-      "stem_md": "A solid with flat faces has $12$ edges and $6$ vertices. Use $F + V - E = 2$ to find how many faces it has.",
+      "stem_md": "A solid with flat faces and no holes has $12$ edges and $6$ vertices. Use $F + V - E = 2$ to find how many faces it has.",
       "answer_key": {
         "value": 8,
         "units": ["faces", "face"]
@@ -221,15 +221,15 @@
     {
       "ref": "q12-cube-planes",
       "type": "mcq",
-      "stem_md": "Laila says: \"A cube has $3$ planes of symmetry, one halfway between each pair of opposite faces.\" Which statement is correct?",
+      "stem_md": "Dalia says: \"A cube has $3$ planes of symmetry, one halfway between each pair of opposite faces.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Laila is right: a cube has exactly $3$ planes of symmetry."
+          "text_md": "Dalia is right: a cube has exactly $3$ planes of symmetry."
         },
         {
           "id": "b",
-          "text_md": "A cube has $9$ planes of symmetry: Laila's $3$, and $6$ more that cut diagonally through two opposite edges."
+          "text_md": "A cube has $9$ planes of symmetry: Dalia's $3$, and $6$ more that cut diagonally through two opposite edges."
         },
         {
           "id": "c",
@@ -243,7 +243,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Laila has found $3$ planes, but there are more. A plane can also cut diagonally from one edge to the opposite edge, through the centre of the cube. The $12$ edges make $6$ pairs of opposite edges, so there are $6$ diagonal planes. In all: $3 + 6 = 9$.",
+      "solution_md": "Dalia has found $3$ planes, but there are more. A plane can also cut diagonally from one edge to the opposite edge, through the centre of the cube. The $12$ edges make $6$ pairs of opposite edges, so there are $6$ diagonal planes. In all: $3 + 6 = 9$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "3d shapes", "symmetry", "cubes"]
@@ -522,7 +522,7 @@
     {
       "ref": "e12-euler-edges",
       "type": "numeric",
-      "stem_md": "A solid with flat faces has $8$ faces and $12$ vertices. Use $F + V - E = 2$ to find how many edges it has.",
+      "stem_md": "A solid with flat faces and no holes has $8$ faces and $12$ vertices. Use $F + V - E = 2$ to find how many edges it has.",
       "answer_key": {
         "value": 18,
         "units": ["edges", "edge"]
@@ -599,11 +599,11 @@
     {
       "ref": "e18-mistake-prism",
       "type": "mcq",
-      "stem_md": "Karim counts the parts of a triangular prism and writes: $6$ faces, $9$ edges and $6$ vertices. Which statement is correct?",
+      "stem_md": "Wael counts the parts of a triangular prism and writes: $6$ faces, $9$ edges and $6$ vertices. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Karim is right."
+          "text_md": "Wael is right."
         },
         {
           "id": "b",
@@ -641,7 +641,7 @@
     {
       "ref": "e20-faces-equal-vertices",
       "type": "numeric",
-      "stem_md": "A solid with flat faces has the same number of faces as vertices, and it has $14$ edges. Use $F + V - E = 2$ to find how many faces it has.",
+      "stem_md": "A solid with flat faces and no holes has the same number of faces as vertices, and it has $14$ edges. Use $F + V - E = 2$ to find how many faces it has.",
       "answer_key": {
         "value": 8,
         "units": ["faces", "face"]
@@ -723,7 +723,7 @@
     {
       "ref": "s5-possible-solid",
       "type": "mcq",
-      "stem_md": "Nadia says she has made a solid with flat faces that has $7$ faces, $10$ vertices and $16$ edges. Which statement is correct?",
+      "stem_md": "Nadia says she has made a solid with flat faces and no holes that has $7$ faces, $10$ vertices and $16$ edges. Which statement is correct?",
       "options": [
         {
           "id": "a",
@@ -762,6 +762,247 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "3d shapes", "prisms"]
+    },
+    {
+      "ref": "q15-scale-drawn-length",
+      "type": "numeric",
+      "stem_md": "A drawing uses a scale of $1 : 4$. A real edge is $36$ cm long. How long is the edge on the drawing, in cm?",
+      "answer_key": {
+        "value": 9,
+        "units": ["cm"]
+      },
+      "solution_md": "A scale of $1 : 4$ means $1$ cm on the drawing stands for $4$ cm in real life, so divide the real length by $4$: $36 \\div 4 = 9$ cm.\n\nMultiplying ($36 \\times 4 = 144$) gives the real length of a $36$ cm drawing, the wrong way round.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "scale drawing", "plans and elevations"]
+    },
+    {
+      "ref": "q16-top-view-name",
+      "type": "mcq",
+      "stem_md": "The plan of a solid has another name. Which is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The top view"
+        },
+        {
+          "id": "b",
+          "text_md": "The front view"
+        },
+        {
+          "id": "c",
+          "text_md": "The side elevation"
+        },
+        {
+          "id": "d",
+          "text_md": "The net"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The plan is the view from directly above, so it is also called the **top view** (or plan view). The front view is the front elevation, the side elevation is the side view, and a net is the flat shape that folds into the solid.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "plans and elevations"]
+    },
+    {
+      "ref": "q17-cylinder-faces",
+      "type": "mcq",
+      "stem_md": "Ismail says a tin shaped like a cylinder has $3$ faces: the two circles and the curved side. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ismail is right: a cylinder has $3$ faces."
+        },
+        {
+          "id": "b",
+          "text_md": "A cylinder has $2$ faces. Its curved side is a curved surface, and a curved surface is not a face."
+        },
+        {
+          "id": "c",
+          "text_md": "A cylinder has $1$ face, because the two circles are the same."
+        },
+        {
+          "id": "d",
+          "text_md": "A cylinder has no faces, because it has no vertices."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A face is a **flat** surface. The two circle ends are flat, so they are faces. The side is curved: it is a curved surface, not a face. So a cylinder has $2$ faces and $1$ curved surface.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "curved solids", "find the mistake"]
+    },
+    {
+      "ref": "q18-eleven-sided-prism-planes",
+      "type": "numeric",
+      "stem_md": "A prism has ends that are regular polygons with $11$ sides. How many planes of symmetry does the prism have?",
+      "answer_key": {
+        "value": 12,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "A regular polygon with $11$ sides has $11$ lines of symmetry. Each one makes a plane of symmetry that runs along the prism. One more plane cuts across the middle of its length.\n\n$11 + 1 = 12$ planes of symmetry.\n\nAnswering $11$ forgets the plane across the middle.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "symmetry", "prisms"]
+    },
+    {
+      "ref": "q19-real-room-length",
+      "type": "numeric",
+      "stem_md": "A plan is drawn to a scale of $1 : 50$. On the plan, a room is $9$ cm long. How long is the real room? Give your answer in metres.",
+      "answer_key": {
+        "value": 4.5,
+        "units": ["m"]
+      },
+      "solution_md": "A scale of $1 : 50$ means $1$ cm on the plan stands for $50$ cm in real life, so multiply: $9 \\times 50 = 450$ cm.\n\nChange to metres: $450 \\div 100 = 4.5$ m.\n\nDividing ($9 \\div 50$) goes the wrong way: that would make the real room smaller than the drawing.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "scale drawing", "units"]
+    },
+    {
+      "ref": "e21-scale-wardrobe-height",
+      "type": "numeric",
+      "stem_md": "A wardrobe is $180$ cm tall. Its front elevation is drawn to a scale of $1 : 20$. How tall is the wardrobe on the drawing, in cm?",
+      "answer_key": {
+        "value": 9,
+        "units": ["cm"]
+      },
+      "solution_md": "Divide the real length by $20$: $180 \\div 20 = 9$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "scale drawing", "plans and elevations"]
+    },
+    {
+      "ref": "e22-classroom-plan-length",
+      "type": "numeric",
+      "stem_md": "A classroom floor is $7.5$ m long and $6$ m wide. Its plan is drawn to a scale of $1 : 50$. How long is the classroom on the plan, in cm?",
+      "answer_key": {
+        "value": 15,
+        "units": ["cm"]
+      },
+      "solution_md": "Change to centimetres first: $7.5$ m $= 750$ cm.\n\nThen divide by $50$: $750 \\div 50 = 15$ cm.\n\nDividing $7.5$ by $50$ without changing units gives $0.15$, which is not in centimetres.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "scale drawing", "units", "context"]
+    },
+    {
+      "ref": "e23-real-table-length",
+      "type": "numeric",
+      "stem_md": "A drawing of a table is made to a scale of $1 : 25$. On the drawing, the table top is $6$ cm long. How long is the real table top, in centimetres?",
+      "answer_key": {
+        "value": 150,
+        "units": ["cm"]
+      },
+      "solution_md": "$1$ cm on the drawing stands for $25$ cm in real life, so multiply: $6 \\times 25 = 150$ cm.\n\nDividing ($6 \\div 25 = 0.24$) gives a table smaller than its drawing, which cannot be right.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "scale drawing", "context"]
+    },
+    {
+      "ref": "e24-nine-sided-prism-planes",
+      "type": "numeric",
+      "stem_md": "A prism has ends that are regular polygons with $9$ sides. How many planes of symmetry does the prism have?",
+      "answer_key": {
+        "value": 10,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "A regular polygon with $9$ sides has $9$ lines of symmetry, and each one gives a plane of symmetry along the prism. One more plane cuts across the middle of its length.\n\n$9 + 1 = 10$ planes of symmetry.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "symmetry", "prisms"]
+    },
+    {
+      "ref": "e25-cylinder-planes",
+      "type": "mcq",
+      "stem_md": "How many planes of symmetry does a cylinder have?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$"
+        },
+        {
+          "id": "d",
+          "text_md": "Infinitely many"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Every plane through the centre line of the cylinder (from the middle of one circle end to the middle of the other) cuts it into two mirror-image halves, and there is no end to how many such planes there are. One more plane cuts across the middle. So a cylinder has infinitely many planes of symmetry.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "symmetry", "curved solids"]
+    },
+    {
+      "ref": "e26-formula-cone",
+      "type": "mcq",
+      "stem_md": "Nesma counts the parts of a cone: $1$ face, $1$ vertex (the apex) and $1$ edge. She works out $1 + 1 - 1 = 1$ and says that $F + V - E = 2$ is wrong. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The formula is only for solids whose faces are all flat (with no holes). A cone has a curved surface, so the formula does not apply to it."
+        },
+        {
+          "id": "b",
+          "text_md": "She must count the curved surface as a second face. Then $2 + 1 - 1 = 2$ and the formula works."
+        },
+        {
+          "id": "c",
+          "text_md": "A cone has $2$ edges, so $1 + 1 - 2 = 0$."
+        },
+        {
+          "id": "d",
+          "text_md": "The formula only works for prisms, not for pyramids or cones."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Nesma counted correctly: a cone has $1$ flat face, $1$ curved edge and $1$ apex, plus a curved surface. A curved surface is not a face, so counting it as one is wrong. Euler's formula is for solids with flat faces and no holes; it is not meant for a cone, a cylinder or a sphere. It works for pyramids too (a square-based pyramid: $5 + 5 - 8 = 2$).",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "3d shapes", "euler formula", "curved solids"]
+    },
+    {
+      "ref": "e27-same-plan",
+      "type": "mcq",
+      "stem_md": "Two solids are each made of cubes. From above, each one looks like $3$ squares in a row. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both solids must be made of exactly $3$ cubes."
+        },
+        {
+          "id": "b",
+          "text_md": "The two solids can be made of different numbers of cubes."
+        },
+        {
+          "id": "c",
+          "text_md": "The two solids must have the same front elevation."
+        },
+        {
+          "id": "d",
+          "text_md": "The two solids must have the same side elevation."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A cube stacked on top of another cube does not change the plan, because from above it hides the cube under it. So one solid could be $3$ cubes in a row, and another could have extra cubes on top: different numbers of cubes, and different front and side elevations, but the same plan. One view is not enough to know a solid.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "3d shapes", "plans and elevations"]
     }
   ],
   "quiz": {
@@ -808,6 +1049,21 @@
       },
       {
         "ref": "q14-sq-pyramid-planes"
+      },
+      {
+        "ref": "q15-scale-drawn-length"
+      },
+      {
+        "ref": "q16-top-view-name"
+      },
+      {
+        "ref": "q17-cylinder-faces"
+      },
+      {
+        "ref": "q18-eleven-sided-prism-planes"
+      },
+      {
+        "ref": "q19-real-room-length"
       }
     ]
   },
@@ -818,9 +1074,6 @@
     "questions": [
       {
         "ref": "e01-hex-prism-faces"
-      },
-      {
-        "ref": "e02-sq-pyramid-vertices"
       },
       {
         "ref": "e03-four-triangles"
@@ -835,9 +1088,6 @@
         "ref": "e06-cylinder-front"
       },
       {
-        "ref": "e07-tri-pyramid-edges"
-      },
-      {
         "ref": "e08-oct-prism-vertices"
       },
       {
@@ -847,16 +1097,7 @@
         "ref": "e10-cylinder-plan"
       },
       {
-        "ref": "e11-pent-prism-edges"
-      },
-      {
         "ref": "e12-euler-edges"
-      },
-      {
-        "ref": "e13-net-opposite"
-      },
-      {
-        "ref": "e14-front-area"
       },
       {
         "ref": "e15-cuboid-planes"
@@ -868,13 +1109,28 @@
         "ref": "e17-pyramid-sum"
       },
       {
-        "ref": "e18-mistake-prism"
-      },
-      {
         "ref": "e19-prism-30-edges"
       },
       {
-        "ref": "e20-faces-equal-vertices"
+        "ref": "e21-scale-wardrobe-height"
+      },
+      {
+        "ref": "e22-classroom-plan-length"
+      },
+      {
+        "ref": "e23-real-table-length"
+      },
+      {
+        "ref": "e24-nine-sided-prism-planes"
+      },
+      {
+        "ref": "e25-cylinder-planes"
+      },
+      {
+        "ref": "e26-formula-cone"
+      },
+      {
+        "ref": "e27-same-plan"
       }
     ]
   }
