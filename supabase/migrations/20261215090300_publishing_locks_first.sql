@@ -8,8 +8,11 @@
 -- between was lost (the unit test was published again), and a hide at the same moment could
 -- deadlock (Postgres ended one side; nothing was half-written).
 -- Both functions now lock the assessment or the lesson first, in the statement that reads it, so
--- a hide that is running is waited for and then read; nothing else changes (adr 0074 kept: the
--- published hashes, a hidden test or lesson stays hidden). Grants are kept by create or replace.
+-- a hide that is running is waited for and then read: a staff hide and a publish now take the
+-- same order (the lesson or assessment row first). sync_unit_test() still locks
+-- content_unit_tests before the assessment; that is fixed separately (review finding B-10).
+-- Nothing else changes (adr 0074 kept: the published hashes, a hidden test or lesson stays
+-- hidden). Grants are kept by create or replace.
 
 -- publish_unit_test (20261214210300): the assessment is locked as it is read.
 create or replace function public.publish_unit_test(p_assessment_id uuid)

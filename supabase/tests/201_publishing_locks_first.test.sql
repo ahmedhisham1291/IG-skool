@@ -1,8 +1,9 @@
 -- Review 15 Dec morning (A-21): the publishing functions lock the row a hide in the panel locks
 -- first, and only then read. A hide of a unit test locks the assessment, then (by its trigger) the
 -- content_unit_tests row; a hide of a lesson locks the lesson, then its content_sources row.
--- publish_unit_test and publish_content_lesson take the same order, so a hide that lands while
--- they run is waited for and read, not overwritten, and the two sides cannot deadlock.
+-- publish_unit_test and publish_content_lesson take the same order (the lesson or assessment row
+-- first; migration 20261215090300), so a hide that lands while they run is waited for and read,
+-- not overwritten. sync_unit_test() still takes the other order (review finding B-10).
 -- The race itself needs two sessions and is not shown here: the lock order is checked in the
 -- functions' source, and their answers are pinned (the same before and after the change).
 begin;
