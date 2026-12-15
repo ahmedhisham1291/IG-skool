@@ -11,6 +11,8 @@ import { FakeSessions } from './fake_sessions.ts';
 import { FakeSteps, STRONG_SESSION } from './fake_steps.ts';
 import { importStepKey, sealSecret } from '../step_crypto.ts';
 import { FakeLearning } from './fake_learning.ts';
+import { FakeBilling } from './fake_billing.ts';
+import { importTrialMemoryKey } from '../trial_memory.ts';
 import type {
   AuditEntry,
   AuthAdmin,
@@ -66,6 +68,8 @@ const PARENT1_TOTP_SEALED = await sealSecret(
   '10000000-0000-4000-8000-000000000005',
   PARENT1_TOTP_SECRET,
 );
+/** TRIAL_MEMORY_KEY of the tests: 32 bytes of plain words, not a real key. */
+export const TEST_TRIAL_MEMORY_KEY_B64 = btoa('a fixed memory key for the tests');
 export const KID1_SESSION = '30000000-0000-4000-8000-000000000001';
 export const KID1_DEVICE = 'device-kid1-registered-0001';
 /** What kid_sessions holds for KID1_DEVICE. */
@@ -81,6 +85,8 @@ function newId(): string {
 export class FakeWorld implements Store, AuthAdmin {
   profiles = new Map<string, Profile>();
   emails = new Map<string, string>();
+  /** Apple or Google identities by user. */
+  identities = new Map<string, { provider: string; subject: string }[]>();
   appMetadata = new Map<string, Record<string, string>>();
   /** `${user}|${session}` of verified_sessions rows. */
   verified = new Set<string>();
@@ -88,6 +94,7 @@ export class FakeWorld implements Store, AuthAdmin {
   forgotten = new Set<string>();
   /** app_settings by key. */
   settings = new Map<string, unknown>([
+    ['free_period', true],
     ['feature.whatsapp_codes', true],
     ['consent.guardian', { version: 'v1', text: 'I am the guardian and I agree.' }],
   ]);
@@ -328,7 +335,8 @@ export class FakeWorld implements Store, AuthAdmin {
     const siblings = [...this.profiles.values()].filter(
       (p) => p.role === 'kid' && m.role === 'kid' && p.parent_id === m.parent_id,
     );
-    if (siblings.length >= MAX_KIDS_PER_FAMILY) {
+    const max = this.settings.get('family.max_kids');
+    if (siblings.length >= (typeof max === 'number' ? max : MAX_KIDS_PER_FAMILY)) {
       return Promise.reject(new Error('Database error creating new user'));
     }
     this.created.push({ ...user });
@@ -379,6 +387,12 @@ export class FakeWorld implements Store, AuthAdmin {
   getEmail(id: string) {
     return Promise.resolve(this.emails.get(id) ?? null);
   }
+  getSignInFacts(id: string) {
+    return Promise.resolve({
+      email: this.emails.get(id) ?? null,
+      identities: this.identities.get(id) ?? [],
+    });
+  }
   inviteTarget(email: string) {
     const id = [...this.emails].find(([, e]) => e.toLowerCase() === email.toLowerCase())?.[0];
     if (!id) return Promise.resolve(null);
@@ -407,6 +421,7 @@ export interface TestEnv {
   world: FakeWorld;
   steps: FakeSteps;
   learning: FakeLearning;
+  billing: FakeBilling;
   deps: Deps;
   whatsapp: MockCodeSender;
   email: MockEmailSender;
@@ -423,6 +438,8 @@ export function setup(
     totp?: boolean;
     countryCodes?: string[];
     review?: { email: string; code: string };
+    /** Sets TRIAL_MEMORY_KEY. */
+    trialMemory?: boolean;
   } = {},
 ): TestEnv {
   const world = new FakeWorld();
@@ -442,6 +459,7 @@ export function setup(
     pending_expires_at: null,
   });
   const learning = new FakeLearning(() => new Date(world.clock));
+  const billing = new FakeBilling(world);
   const whatsapp = new MockCodeSender('246810');
   const email = new MockEmailSender();
   const captcha = new MockCaptchaVerifier();
@@ -456,6 +474,9 @@ export function setup(
       review: options.review ?? null,
     },
     learning,
+    billing,
+    trialMemoryKey:
+      options.trialMemory === true ? importTrialMemoryKey(TEST_TRIAL_MEMORY_KEY_B64) : null,
     auth: world,
     verifyToken: world.verifyToken,
     sessions,
@@ -467,7 +488,7 @@ export function setup(
     now: () => new Date(world.clock),
     log: { error: (event, data) => errors.push({ event, data }) },
   };
-  return { world, steps, learning, deps, whatsapp, email, captcha, sessions, errors };
+  return { world, steps, learning, billing, deps, whatsapp, email, captcha, sessions, errors };
 }
 
 export interface Answer {

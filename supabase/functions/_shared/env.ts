@@ -89,6 +89,11 @@ export interface FunctionsEnv {
   /** Origin allowed to PUT to Mux direct uploads: the web panel. Default `*`. */
   muxUploadCorsOrigin: string;
   secondStep: SecondStepEnv;
+  /**
+   * TRIAL_MEMORY_KEY, base64 of 32 bytes: the HMAC key of the free-week memory of deleted
+   * families (adr 0083). Null: nothing is remembered or looked up; everything else runs.
+   */
+  trialMemoryKey: string | null;
   /** Problems to log at start-up by event name (never values). */
   warnings: string[];
 }
@@ -147,6 +152,18 @@ function parseSecondStep(
   return { key, countryCodes, review, mockCode };
 }
 
+function trialMemoryKey(
+  raw: Record<string, string | undefined>,
+  warnings: string[],
+): string | null {
+  const key = presentValue(raw.TRIAL_MEMORY_KEY)?.trim() ?? null;
+  if (key && !isKey32(key)) {
+    warnings.push('env.trial_memory_key_invalid');
+    return null;
+  }
+  return key;
+}
+
 /** The `default` key of SUPABASE_SECRET_KEYS, the JSON object of secret keys Supabase provides. */
 function platformSecretKey(value: string | undefined): string | undefined {
   const raw = presentValue(value);
@@ -195,6 +212,7 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
   const secondStep = parseSecondStep(raw, result.data.SUPABASE_URL, twilio !== null, warnings);
   return {
     secondStep,
+    trialMemoryKey: trialMemoryKey(raw, warnings),
     warnings,
     supabaseUrl: result.data.SUPABASE_URL,
     anonKey: result.data.SUPABASE_ANON_KEY,

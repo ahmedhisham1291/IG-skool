@@ -8,10 +8,15 @@
 // already past its guard that lands in the last milliseconds before the parent's deletion is the
 // accepted remainder. The parent is not deactivated first: a failure halfway must leave the
 // parent able to try again.
+//
+// Before anything is deleted, the family's free weeks used are kept under keyed hashes of the
+// parent's sign-in identities (trial_memory, 12 months, adr 0083), so a new account of the same
+// person does not get them again. Off while TRIAL_MEMORY_KEY is not set.
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import type { AuthAdmin, Store } from '../_shared/ports.ts';
+import { callerMemoryHashes } from '../_shared/trial_memory.ts';
 import { input, type output } from './schema.ts';
 
 /** Listings of the kids before giving up; each one after the first finds only late kids. */
@@ -47,6 +52,8 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     await audit(store, caller, 'family.delete', 'profiles', caller.id, {
       kid_ids: kids.map((k) => k.id),
     });
+    const memory = await callerMemoryHashes(ctx);
+    if (memory.length > 0) await ctx.billing.rememberTrials(caller.id, memory);
     const deleted: string[] = [];
     try {
       await deleteKids(store, auth, caller.id, kids, deleted);

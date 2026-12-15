@@ -36,7 +36,7 @@ export function serviceClient(
   });
 }
 
-function check<T>(result: { data: T; error: { message: string } | null }, what: string): T {
+export function check<T>(result: { data: T; error: { message: string } | null }, what: string): T {
   if (result.error) throw new Error(`${what}: ${result.error.message}`);
   return result.data;
 }
@@ -265,6 +265,16 @@ export class SupabaseAuthAdmin implements AuthAdmin {
     const { data, error } = await this.db.auth.admin.getUserById(id);
     failOnAuthError(error, 'auth.getUser');
     return data.user?.email ?? null;
+  }
+
+  async getSignInFacts(id: string) {
+    const { data, error } = await this.db.auth.admin.getUserById(id);
+    failOnAuthError(error, 'auth.getUser');
+    const identities = (data.user?.identities ?? []).map((i) => ({
+      provider: i.provider,
+      subject: String(i.identity_data?.sub ?? i.id),
+    }));
+    return { email: data.user?.email ?? null, identities };
   }
 
   async inviteTarget(email: string): Promise<InviteTarget | null> {
