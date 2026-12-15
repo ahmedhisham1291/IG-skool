@@ -102,7 +102,9 @@ An incident is anything that stops kids from learning or exposes data: the panel
   (CLAUDE.md, "Architecture rules"). If one slips through, "Deploy test server" turns red on that
   merge (and a production deploy too); fix it with a new pull request that gives that migration
   a later name, the one rename of a merged migration that is allowed, since no hosted database
-  holds it (the deploy refused it), and never with `--include-all` (docs/adr/0091).
+  holds it (the deploy refused it), and never with `--include-all` (docs/adr/0091). Any other
+  edit, deletion or rename of a merged migration fails the same check, on `main` too: the hosted
+  databases would skip it without a word, so the change goes in a new migration.
 - Order: server first, then the app that depends on it (docs/APP_UPDATES.md, "Release order").
   "App update" and "App build" stop when the target server is older than server code changed
   before the commit they send (docs/adr/0068).
