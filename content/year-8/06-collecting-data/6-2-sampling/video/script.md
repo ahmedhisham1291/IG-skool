@@ -1,198 +1,156 @@
-# Sampling: video script
+# Sampling, part 1: video script
 
-- **Lesson:** Year 8, Unit 6 Collecting data, lesson 6.2 Sampling
-- **Target length:** about 4 minutes 48 seconds (8 scenes, 288 seconds, about 3 600 narrated characters at about 145 words a minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+- **Lesson:** Year 8, Unit 6 Collecting data, lesson 6.2 Sampling: part 1
+- **Target length:** about 4 minutes 20 seconds (8 scenes)
+- **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, eleven_v4), about 145 words a minute
 - **Learning objectives:**
-  - Tell the population from a sample, and give the sample size.
-  - Explain why we often take a sample instead of a census.
-  - Choose a random sample by drawing names or with random numbers, skipping repeats and numbers not on the list.
-  - See that a bigger random sample gives more reliable results.
-  - Spot a sample that does not represent the population (bias in how it is chosen, in brief).
-  - Choose a systematic sample: the step k = population size ÷ sample size, a random start, then every kth member.
-  - Choose a method that suits an investigation and say why.
-- **Pronunciation:** no notes needed.
+  - Tell the population (people or things) from the sample; give the sample size; know a census.
+  - Explain why we often take a sample, and why it must represent the population, taking account
+    of factors such as gender and age.
+  - Choose a random sample by drawing names or with random numbers, skipping repeats and numbers
+    not on the list.
+  - Choose a systematic sample: step = population size ÷ sample size, a random start, then add the step.
+  - Give advantages and disadvantages of a sampling method; know that bigger random samples are
+    more reliable.
+  - See that two random samples can give different results, and judge whether results support a
+    conjecture.
+- **Style:** lively lesson. Hook: Seif tastes one spoonful of a huge pot of molokhia; the payoff
+  in scene 8 is that stirring first gives every spoonful the same chance, like a random sample.
+  Running gag: Seif offers easy, unfair samples (his football team, the first fifty at the gate)
+  and keeps "tasting samples". His sister Habiba runs the school council's survey.
+- **Characters (all invented):** Seif and his sister Habiba.
+- **Numbers (checked):** 600 students, sample 50; step 600 ÷ 50 = 12; start 5 gives 5, 17, 29, …,
+  last 5 + 49 × 12 = 593. Random numbers 412 (take), 703 (too big), 412 (repeat). Samples: 28 of
+  50 and 23 of 50 choose Alexandria; together 51 of 100. Your turn: 720 ÷ 40 = 18.
+- **Pronunciation:** none needed.
 
-## Style notes for the animator
+**Canvas:** 1920 × 1080, background `paper`. Students are dots (`ink`), a chosen student a `brass`
+ring. Taken numbers `success`, skipped `danger`. Bars are drawn to scale. Nothing small sits in the
+corner zones (x < 520 or x > 1400, with y < 200 or y > 780).
 
-- Canvas 1920 × 1080, background `paper`. A student is a dot: `ink` for the population, a `brass`
-  ring for a student in the sample, a `brass` fill for "likes football". Chosen random numbers are
-  `success`, skipped ones `danger`.
-- Titles in Jost 500, maths in KaTeX, labels in Inter. Sentence case.
-- Motion 260 ms ease-out for moves, 180 ms for fades. One brass arc at the very end.
-- Every count, bar and step is computed in `scenes.js` from the numbers said: 840 dots for 840
-  students, 42 ringed dots for a sample of 42, bars to scale on a 0 to 100% axis, every 20th number
-  from a start of 7.
-- x and y below are the centre of an item in canvas pixels. Nothing small sits in the corner zones
-  (x < 520 or x > 1400, with y < 200 or y > 780).
+---
 
 ## Scene 1: Hook
 
 **Narration:**
-"The student council at a school in Giza is planning sports day. The school has eight hundred and
-forty students. The council wants to know which sport they like best. Asking every single student
-would take days. So the council asks some of them instead. But which students should it ask? Today
-we learn how to choose a sample you can trust."
+Seif's mum has cooked a huge pot of molokhia, and Seif wants to check the salt. He tastes one spoonful, and decides it needs salt. That spoonful is a sample, and the pot is the population. Today, his sister Habiba needs a sample of students, not soup. By the end, you will see why Seif should stir first.
 
 **On screen:**
-1. 0.0 s: a grid of 840 small `ink` dots, 42 columns by 20 rows, centred at (960, 540).
-2. "eight hundred and forty students": "840 students" at (960, 860), Jost 52.
-3. "asks some of them": 42 dots, chosen by a fixed random seed, get `brass` rings.
-4. "which students should it ask?": the rings pulse once.
-5. "Today we learn": the title "Sampling" at (960, 130), Jost 64.
+1. 0.0 s: Title "Sampling" at (960, 140); a pot (wide rounded box) at (760, 560), a spoon at its rim.
+2. "one spoonful": the spoon lifts one small brass dot out of the pot.
+3. "That spoonful is a sample": labels "sample" by the spoon and "population" on the pot.
+4. "his sister Habiba": a card "Habiba: 600 students" at (1400, 560).
+5. "stir first": a brass "?" over the pot.
 
-**Duration:** 28 s
+**Duration:** 26 s
+
+---
 
 ## Scene 2: Population and sample
 
 **Narration:**
-"First, two key words. The population is the whole group you want to find out about. Here, that is
-all eight hundred and forty students. A sample is the part of the population you collect data from.
-The number in the sample is the sample size. If the council asks forty-two students, the sample
-size is forty-two. Collecting data from every member of the population is called a census."
+The population is the whole group you want to find out about. Habiba's school council wants to know where the six hundred students would like to go on a trip, Alexandria or Fayoum. So the population is all six hundred students. A population can be things too, such as all the cars on a road. The sample is the part you collect data from. If Habiba asks fifty students, the sample size is fifty. Asking everyone in the population is called a census.
 
 **On screen:**
-1. 0.0 s: the heading "Population and sample" at (960, 120); the 840-dot grid, smaller, at (760, 520).
-2. "The population is": a `skyDeep` frame round the whole grid; "Population: 840 students" in the
-   list at x = 1290.
-3. "A sample is": 42 dots get `brass` rings; "Sample: the students asked" joins the list.
-4. "the sample size is forty-two": "Sample size n = 42".
+1. 0.0 s: Title "Population and sample" at (960, 140); 600 dots in a 40 × 15 grid at (960, 520).
+2. "The population is the whole group": a box round the grid, label "Population: 600 students".
+3. "things too": "Things can be a population: cars on a road" at y = 860.
+4. "fifty students": 50 dots spread over the grid get brass rings; "Sample size: 50".
 5. "called a census": "Census: ask everyone".
 
-**Duration:** 31 s
+**Duration:** 38 s
 
-## Scene 3: Why we take samples
+---
 
-**Narration:**
-"Why not just ask everyone? A census takes a lot of time and money. Sometimes testing destroys what
-you test. A factory that checks how long batteries last must use them up. And some populations can
-never all be reached, like every fish in a lake. A good sample gives an estimate for the whole
-population, much more quickly."
-
-**On screen:**
-1. 0.0 s: the heading "Why take a sample?" at (960, 120).
-2. "takes a lot of time and money": card 1 at (560, 470), "Time and money".
-3. "Sometimes testing destroys": card 2 at (960, 470), "Testing can destroy", a battery outline.
-4. "can never all be reached": card 3 at (1360, 470), "Cannot reach them all".
-5. "A good sample gives an estimate": "sample → estimate for the population" at (960, 760).
-
-**Duration:** 27 s
-
-## Scene 4: Random samples
+## Scene 3: Why a sample, and who goes in it
 
 **Narration:**
-"In a random sample, every member has the same chance of being chosen. One way is to draw names.
-Write each name on the same size of card, mix them in a box, and pick without looking. Another way
-uses random numbers. Number the students from one to eight hundred and forty. A calculator gives
-random numbers. Five hundred and seven is on the list, so we take it. Nine hundred and twelve is
-too big, so we skip it. Sixty-three is on the list, so we take it. Five hundred and seven again is
-a repeat, so we skip that too. Keep going until the sample is full."
+Why not ask everyone? A census takes a lot of time and money. A factory that tests how long batteries last cannot test every one, or none would be left to sell. A sample is quicker, but it must represent the population. Seif offers to ask his football team, which is twelve boys from his own class. That would not represent the school. Boys and girls, and older and younger students, might choose differently. So a good sample includes boys and girls from every year group.
 
 **On screen:**
-1. 0.0 s: the heading "Random samples" at (960, 120).
-2. "every member has the same chance": the rule at (960, 210).
-3. "draw names": a box outline at (700, 420) with five equal cards.
-4. "Number the students": "Students 001 to 840" at (960, 600).
-5. "Five hundred and seven is on the list": a `success` box "507" at (660, 700), "take".
-6. "Nine hundred and twelve": a `danger` box "912" at (860, 700), "too big".
-7. "Sixty-three": a `success` box "063" at (1060, 700), "take".
-8. "a repeat": a `danger` box "507" at (1260, 700), "repeat".
+1. 0.0 s: Title "Why a sample?" at (960, 140).
+2. "time and money" and "batteries": two cards at y = 300.
+3. "ask his football team": a card "Seif's plan: 12 boys, one class" in `danger`, crossed at "would not represent".
+4. "Boys and girls": a grid of year groups 7 to 12, each with a boy and a girl dot, lighting up at "every year group".
 
-**Duration:** 47 s
+**Duration:** 36 s
 
-## Scene 5: Sample size
+---
+
+## Scene 4: A random sample
 
 **Narration:**
-"How big should a sample be? Suppose forty percent of the school likes football. A random sample of
-ten might give sixty percent, just by chance. A sample of fifty gives forty-six percent. A sample of
-two hundred gives forty-one and a half percent. The bigger random sample is closer to the truth, so
-it is more reliable. But a bigger sample takes more time and money, so choose a size you can
-collect."
+In a random sample, every student has the same chance of being chosen. One way: put every name on the same size of card, mix them in a box, and draw fifty without looking. Another way uses random numbers. Give each student a number from one to six hundred, then let a calculator make random numbers. Four hundred and twelve is on the list, so we take it. Seven hundred and three is too big, so we skip it. Four hundred and twelve again is a repeat, so we skip that too. Keep going until you have fifty.
 
 **On screen:**
-1. 0.0 s: the heading "Sample size" at (960, 120); an axis from 0% (x = 660) to 100% (x = 1460) at
-   y = 700, ticks every 20%.
-2. "forty percent of the school": a `brass` dashed line at 40% and "true value 40%".
-3. "sample of ten": a bar to 60% at y = 300, "n = 10" on the left, "60%" on the right.
-4. "A sample of fifty": a bar to 46% at y = 420.
-5. "two hundred": a bar to 41.5% at y = 540.
-6. "closer to the truth": "Bigger random sample: more reliable" at (960, 840).
+1. 0.0 s: Title "A random sample" at (960, 140).
+2. "same size of card": a box with cards, one drawn out.
+3. "random numbers": a row of numbers 412, 703, 412 appears one by one, ticked (`success`) or crossed (`danger`) as said, with "too big" and "repeat".
+4. "until we have fifty": a counter "1 of 50".
 
-**Duration:** 33 s
+**Duration:** 36 s
 
-## Scene 6: A sample that does not represent
+---
+
+## Scene 5: A systematic sample
 
 **Narration:**
-"A sample must be like the population. Suppose the council asks only the students next to the
-football pitch. Nine out of ten say football. But in the whole school, only forty percent do. This
-sample is biased. The way it was chosen made football fans more likely to be picked. Volunteers, or
-the people easiest to reach, often give biased samples too. And a bigger sample does not fix a
-biased method. We look at bias in more detail in the next lesson."
+A quicker method is a systematic sample. Take students at equal steps along a list. To choose fifty from six hundred, first find the step. Six hundred divided by fifty is twelve. Then pick a random start from one to twelve. Say the start is five. Then add twelve each time: five, seventeen, twenty-nine, and so on. The last one is five hundred and ninety-three. The random start gives every student the same chance.
 
 **On screen:**
-1. 0.0 s: the heading "Is the sample like the population?" at (960, 120); a yard of 60 dots
-   (10 by 6) with a pitch on its left; 24 dots filled `brass` (likes football), 9 of them in the two
-   columns next to the pitch.
-2. "next to the football pitch": a dashed `skyDeep` box round the 10 dots by the pitch.
-3. "Nine out of ten": "By the pitch: 9 of 10 = 90%".
-4. "in the whole school": "Whole yard: 24 of 60 = 40%".
-5. "This sample is biased": the word "Biased" in `danger`.
-6. "does not fix": "Bigger does not fix bias".
+1. 0.0 s: Title "A systematic sample" at (960, 140); a list strip of numbers 1 to 36 at y = 520.
+2. "find the step": "Step = 600 ÷ 50" then "= 12".
+3. "random start": 1 to 12 highlighted; "Start: 5".
+4. "add twelve": rings at 5, 17, 29 on the strip, jumps of 12; "Last: 5 + 49 × 12 = 593".
 
-**Duration:** 37 s
+**Duration:** 30 s
 
-## Scene 7: Systematic sampling
+---
+
+## Scene 6: Advantages and disadvantages
 
 **Narration:**
-"Another method is a systematic sample. You take members at equal steps along a list. Say the
-council wants forty-two students from its list of eight hundred and forty. First find the step.
-Eight hundred and forty divided by forty-two is twenty. Next, choose a random start from one to
-twenty. Say it is seven. Then add twenty each time. Seven, twenty-seven, forty-seven, and so on.
-The last one is eight hundred and twenty-seven. Always choose the start at random, so every student
-has the same chance. And watch out for a list with a pattern that repeats at the same step."
+Every method has advantages and disadvantages. Seif suggests asking the first fifty students who arrive at the gate. That is quick and easy. But early arrivers may all come on one bus, so they may not represent the school. A random sample through the whole day is fairer, but it takes longer. A bigger random sample is usually closer to the truth, but it costs more time and money.
 
 **On screen:**
-1. 0.0 s: the heading "Systematic sampling" at (960, 120); the numbers 1 to 100 in 5 rows of 20.
-2. "find the step": "k = 840 ÷ 42" then "= 20" when said.
-3. "Say it is seven": number 7 gets a `brass` ring; "start = 7".
-4. "add twenty each time": rings on 27, 47, 67 and 87, one per beat, with jumps of +20.
-5. "eight hundred and twenty-seven": "… 827" (7 + 41 × 20 = 827).
-6. "Always choose the start at random": "Random start: 1 to k".
+1. 0.0 s: Title "Choosing a method" at (960, 140); two columns "Advantage" and "Disadvantage".
+2. "the first fifty": row "First 50 at the gate": "quick and easy" / "may all come on one bus".
+3. "A random sample through the whole day": row "Random, all day": "fairer" / "takes longer".
+4. "A bigger random sample": row "Bigger sample": "more reliable" / "more time".
 
-**Duration:** 45 s
+**Duration:** 30 s
 
-## Scene 8: Choosing a method and summary
+---
+
+## Scene 7: Two samples, two answers
 
 **Narration:**
-"So which method should you use? Choose the one that suits the investigation, and say why. With a
-full list, a random or a systematic sample is fair. Systematic is quicker when members come one
-after another, like bottles on a factory belt. Avoid samples of volunteers, or of people who are
-easy to reach. To sum up. The population is the whole group, and a sample is part of it. Random
-samples give everyone the same chance. Bigger samples are more reliable. And a sample must
-represent the population."
+Here is a surprise. Habiba and Seif each take a random sample of fifty students. In Habiba's sample, twenty-eight choose Alexandria. In Seif's sample, only twenty-three do. Same school, same question, different answers! Random samples vary, just by chance. Habiba's conjecture is that most students prefer Alexandria. Her sample supports it, but Seif's does not. Put them together: fifty-one out of one hundred. That is only just over half, so the council should not be too sure.
 
 **On screen:**
-1. 0.0 s: the heading "Choosing a method" at (960, 120).
-2. "With a full list": "Full list: random or systematic".
-3. "Systematic is quicker": "One after another: systematic".
-4. "Avoid samples of volunteers": "Avoid: volunteers, easiest to reach" in `danger`.
-5. "To sum up": the summary lines, one as each is said.
-6. "must represent the population": a thin `brass` arc closes once with a dot at its end.
+1. 0.0 s: Title "Two samples, two answers" at (960, 140); a scale 0 to 50 at y = 600 with a "half" mark at 25.
+2. "Habiba's sample": bar to 28 (`skyDeep`), "28 of 50". "Seif's sample": bar to 23, "23 of 50".
+3. "conjecture": card "Most students prefer Alexandria"; ticks and a cross at "supports it, but Seif's does not".
+4. "Put them together": "51 of 100: just over half".
 
-**Duration:** 40 s
+**Duration:** 34 s
 
-## Timing check
+---
 
-| Scene | Seconds |
-| ----- | ------- |
-| 1     | 28      |
-| 2     | 31      |
-| 3     | 27      |
-| 4     | 47      |
-| 5     | 33      |
-| 6     | 37      |
-| 7     | 45      |
-| 8     | 40      |
-| Total | 288     |
+## Scene 8: Recap and your turn
 
-Total about 4 minutes 48 seconds, inside the 4 to 5 minute target.
+**Narration:**
+To recap. The population is the whole group, and the sample is the part you ask. In a random sample, everyone has the same chance of being chosen. For a systematic sample, divide to find the step, then choose a random start. Include every group, and explain your choice. Your turn. The council wants a systematic sample of forty from a list of seven hundred and twenty students. What is the step, and where can the start be? Pause the video and work it out. Ready? Seven hundred and twenty divided by forty is eighteen. So the step is eighteen, and the start is a random number from one to eighteen. As for Seif, he now stirs the pot before tasting, so every spoonful has the same chance. A sample that is not like its population is called biased, and we look at bias later.
+
+**On screen:**
+1. Four recap rows at x = 600, y = 240 to 540, each when said.
+2. "Your turn": card "Systematic sample of 40 from 720: step? start?".
+3. "Pause the video": a brass arc.
+4. "divided by forty is eighteen": "720 ÷ 40 = 18"; "start from one to eighteen": "Start: random, 1 to 18".
+5. "stirs the pot": the pot with a stirring arrow; "biased" in `muted` at "called biased".
+
+**Duration:** 50 s
+
+---
+
+**Total:** 26 + 38 + 36 + 36 + 30 + 30 + 34 + 50 = 280 seconds planned.

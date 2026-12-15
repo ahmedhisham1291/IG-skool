@@ -1608,7 +1608,10 @@
           var c = CHALLENGES[ps.i];
           var res;
           if (c.kind === 'number') {
-            var raw = $('answer').value.trim().replace(/\s/g, '');
+            var raw = $('answer')
+              .value.trim()
+              .replace(/\s*(students?|people|th)$/i, '')
+              .replace(/\s/g, '');
             if (!/^-?\d+(\.\d+)?$/.test(raw))
               res = { ok: false, msg: 'Type a number, for example 12.' };
             else res = c.check(Number(raw));
