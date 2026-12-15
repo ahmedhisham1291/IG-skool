@@ -1,0 +1,128 @@
+// A new install on an iPhone starts signed out: the keychain outlives the app, so the store
+// removes what it keeps about a person when the install marker is positively absent
+// (docs/adr/0095). Android removes its keystore with the app and is left as it is.
+import { Platform } from 'react-native';
+import { storeForPlatform, type InstallMarker } from '../firstRun';
+import { keptKeys } from '../keptKeys';
+import { chunkedStore, memoryRaw } from '../secureStorage';
+
+jest.mock('../env', () => ({
+  env: {
+    supabase: { url: 'https://project.example', anonKey: 'sample publishable value' },
+    turnstile: null,
+    webUrl: null,
+    gallery: false,
+    sentry: null,
+  },
+}));
+
+// The marker file: absent until created, or unreadable.
+const mockMarker = { state: false as boolean | 'unreadable' };
+jest.mock('expo-file-system', () => ({
+  Paths: { document: 'documents' },
+  File: class {
+    get exists() {
+      if (mockMarker.state === 'unreadable') throw new Error('unreadable');
+      return mockMarker.state;
+    }
+    create() {
+      mockMarker.state = true;
+    }
+  },
+}));
+
+const SESSION_KEY = 'sb-project-auth-token';
+const KID = '7d0c8a52-3f1e-4a55-9b1e-0c2b5e6f7a81';
+const ATTEMPT = '70000000-0000-4000-8000-000000000001';
+const DEVICE_KEY = 'igskool.device_id';
+const session = JSON.stringify({
+  access_token: 'sample access value',
+  refresh_token: 'sample refresh value',
+  user: { id: KID },
+});
+
+/** What an earlier install left in the keychain, written straight into it (one part each). */
+const left: Record<string, string> = {
+  [SESSION_KEY]: session,
+  [`${SESSION_KEY}-code-verifier`]: 'sample verifier value',
+  [keptKeys.examSubmitIndex]: JSON.stringify([ATTEMPT]),
+  [keptKeys.examSubmit(ATTEMPT)]: '{"v":1}',
+  [keptKeys.examAnswersIndex]: JSON.stringify([{ id: ATTEMPT, at: '2026-12-14T08:00:00.000Z' }]),
+  [keptKeys.examAnswers(ATTEMPT)]: '{"v":1}',
+  [keptKeys.videoProgress(KID)]: '[]',
+  [DEVICE_KEY]: 'sample device value',
+};
+
+type SecureStoreMock = { setItemAsync(key: string, value: string): Promise<void> };
+
+/** The app's secureStorage, loaded fresh over a keychain that holds what was left. */
+async function appStorage() {
+  let storage: typeof import('../secureStorage').secureStorage | undefined;
+  await jest.isolateModulesAsync(async () => {
+    const raw = jest.requireMock<SecureStoreMock>('expo-secure-store');
+    for (const [key, value] of Object.entries(left)) {
+      await raw.setItemAsync(`${key}.n`, '1');
+      await raw.setItemAsync(`${key}.0`, value);
+    }
+    storage =
+      jest.requireActual<typeof import('../secureStorage')>('../secureStorage').secureStorage;
+  });
+  if (!storage) throw new Error('not loaded');
+  return storage;
+}
+
+describe('the first run of an install on an iPhone', () => {
+  beforeEach(() => {
+    mockMarker.state = false;
+  });
+
+  it('runs on iOS in these tests', () => {
+    expect(Platform.OS).toBe('ios');
+  });
+
+  it('gives no session and removes what an earlier install kept, except the device id', async () => {
+    const storage = await appStorage();
+    expect(await storage.getItem(SESSION_KEY)).toBeNull();
+    for (const key of Object.keys(left).filter((k) => k !== DEVICE_KEY))
+      expect(await storage.getItem(key)).toBeNull();
+    expect(await storage.getItem(DEVICE_KEY)).toBe('sample device value');
+    expect(mockMarker.state).toBe(true);
+  });
+
+  it('keeps the session when the marker is there', async () => {
+    mockMarker.state = true;
+    const storage = await appStorage();
+    expect(await storage.getItem(SESSION_KEY)).toBe(session);
+    expect(await storage.getItem(keptKeys.examAnswers(ATTEMPT))).toBe('{"v":1}');
+  });
+
+  it('keeps everything when the marker cannot be read, and writes no marker', async () => {
+    mockMarker.state = 'unreadable';
+    const storage = await appStorage();
+    expect(await storage.getItem(SESSION_KEY)).toBe(session);
+    expect(await storage.getItem(keptKeys.examSubmit(ATTEMPT))).toBe('{"v":1}');
+    expect(mockMarker.state).toBe('unreadable');
+  });
+
+  it('waits for the check before the first read, and checks once', async () => {
+    const storage = await appStorage();
+    const [first, second] = await Promise.all([
+      storage.getItem(SESSION_KEY),
+      storage.getItem(keptKeys.videoProgress(KID)),
+    ]);
+    expect([first, second]).toEqual([null, null]);
+    await storage.setItem(SESSION_KEY, 'new session value');
+    expect(await storage.getItem(SESSION_KEY)).toBe('new session value');
+  });
+});
+
+describe('on Android', () => {
+  it('removes nothing, also without a marker', async () => {
+    const inner = chunkedStore(memoryRaw());
+    await inner.setItem(SESSION_KEY, session);
+    const absent: InstallMarker = { present: async () => false, write: jest.fn() };
+    const store = storeForPlatform('android', inner, absent, [SESSION_KEY]);
+    expect(await store.getItem(SESSION_KEY)).toBe(session);
+    expect(absent.write).not.toHaveBeenCalled();
+  });
+});

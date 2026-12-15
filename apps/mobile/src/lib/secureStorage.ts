@@ -8,6 +8,9 @@
 
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
+import { env } from './env';
+import { fileMarker, storeForPlatform } from './firstRun';
+import { authKeys } from './keptKeys';
 
 export interface KeyValueStore {
   getItem(key: string): Promise<string | null>;
@@ -105,4 +108,10 @@ export function memoryRaw(): RawStore {
 
 const isNative = Platform.OS === 'ios' || Platform.OS === 'android';
 
-export const secureStorage: KeyValueStore = chunkedStore(isNative ? secureRaw : memoryRaw());
+// On an iPhone every operation first waits for the first-run check of a new install (firstRun.ts).
+export const secureStorage: KeyValueStore = storeForPlatform(
+  Platform.OS,
+  chunkedStore(isNative ? secureRaw : memoryRaw()),
+  fileMarker,
+  env.supabase ? authKeys(env.supabase.url) : [],
+);

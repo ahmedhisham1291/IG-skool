@@ -73,13 +73,5 @@ export function readQueued(text: string | null): QueuedSubmit | null {
   }
 }
 
-/** The ids in the queue's index, read back; anything unexpected reads as empty. */
-export function readIndex(text: string | null): string[] {
-  if (!text) return [];
-  try {
-    const parsed = z.array(z.uuid()).max(50).safeParse(JSON.parse(text));
-    return parsed.success ? parsed.data : [];
-  } catch {
-    return [];
-  }
-}
+// The queue's index is read where the keychain layout lives (lib/keptKeys.ts, docs/adr/0095).
+export { readIndex } from '@/lib/keptKeys';

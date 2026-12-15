@@ -7,19 +7,14 @@ import type { Database } from '@ig-skool/shared';
 import { AppState, Platform } from 'react-native';
 import { refreshGate, signedInGuard } from './authRefresh';
 import { env } from './env';
+import { authStorageKey, sessionUserId } from './keptKeys';
 import { secureStorage } from './secureStorage';
 import { currentUserId } from './session';
 import { timedFetch } from './timedFetch';
 
 export type AppSupabaseClient = SupabaseClient<Database>;
 
-/**
- * Where the session is kept: the key supabase-js would choose itself, written out so that
- * `keptSessionUserId` reads the same entry (a different key would sign everyone out).
- */
-export function authStorageKey(url: string): string {
-  return `sb-${new URL(url).hostname.split('.')[0]}-auth-token`;
-}
+export { authStorageKey };
 
 function makeClient(): AppSupabaseClient | null {
   if (!env.supabase) return null;
@@ -64,12 +59,7 @@ export const supabase: AppSupabaseClient | null = makeClient();
 export async function keptSessionUserId(): Promise<string | null> {
   if (!env.supabase) return null;
   try {
-    const raw = await secureStorage.getItem(authStorageKey(env.supabase.url));
-    const kept: unknown = raw ? JSON.parse(raw) : null;
-    if (typeof kept !== 'object' || kept === null || !('refresh_token' in kept)) return null;
-    const user = 'user' in kept ? kept.user : null;
-    const id = typeof user === 'object' && user !== null && 'id' in user ? user.id : null;
-    return typeof id === 'string' && id !== '' ? id : null;
+    return sessionUserId(await secureStorage.getItem(authStorageKey(env.supabase.url)));
   } catch {
     return null;
   }

@@ -1,12 +1,14 @@
 // Delivers a queued exam submission: send with retries, and drop it from the queue once the
-// server has it (docs/adr/0031). Used by the exam screen and, after the app reopens, by the
-// SubmitOutboxHost. One delivery per attempt runs at a time on this phone.
+// server has it (docs/adr/0031), with the answers kept for resuming (docs/adr/0095). Used by the
+// exam screen and, after the app reopens, by the SubmitOutboxHost. One delivery per attempt runs
+// at a time on this phone.
 import { isAppError, toAppError, type AppError } from '@ig-skool/shared';
 import { logger } from '@/lib/logger';
 import { withRetry, type RetryPolicy } from '@/lib/retry';
 import { isFinal, isRetryable, type QueuedSubmit } from '../model/submit';
 import type { AttemptSummary } from '../model/types';
 import { submitAttempt } from './attempts';
+import { forgetSavedExam } from './savedExam';
 import { clearSubmit, queuedSubmits } from './submitOutbox';
 
 export type Delivery =
@@ -18,6 +20,12 @@ export type Delivery =
   | { status: 'busy' };
 
 const running = new Set<string>();
+
+/** The attempt is closed for this phone: its queued submission and its saved answers go. */
+async function settle(attemptId: string): Promise<void> {
+  await clearSubmit(attemptId);
+  await forgetSavedExam(attemptId).catch(() => undefined);
+}
 
 export interface DeliverOptions extends RetryPolicy {
   /** For tests. */
@@ -37,15 +45,15 @@ export async function deliverSubmit(
       ...options,
       retryable: isRetryable,
     });
-    await clearSubmit(id);
+    await settle(id);
     return { status: 'done', attempt };
   } catch (error) {
     if (isAppError(error) && error.code === 'conflict') {
-      await clearSubmit(id);
+      await settle(id);
       return { status: 'done', attempt: null };
     }
     const dropped = isFinal(error);
-    if (dropped) await clearSubmit(id);
+    if (dropped) await settle(id);
     const appError = toAppError(error);
     if (!isRetryable(error))
       logger.error('exam submit failed', {

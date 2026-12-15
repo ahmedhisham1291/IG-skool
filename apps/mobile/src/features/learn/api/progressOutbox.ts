@@ -3,6 +3,7 @@
 // (docs/adr/0071). The list sits under the kid's id: it is only ever read and sent while that same
 // kid is signed in, so nothing of one kid reaches another.
 import { toAppError, type SaveProgressRequest, type SaveProgressResponse } from '@ig-skool/shared';
+import { keptKeys } from '@/lib/keptKeys';
 import { logger } from '@/lib/logger';
 import { secureStorage } from '@/lib/secureStorage';
 import { currentUserId } from '@/lib/session';
@@ -15,7 +16,7 @@ import {
 } from '../model/pendingProgress';
 import { saveProgress } from './video';
 
-const keyFor = (kidId: string) => `video-progress.${kidId}`;
+const keyFor = keptKeys.videoProgress;
 
 // Changes to the list run one after another, so two at once never lose an entry.
 let chain: Promise<unknown> = Promise.resolve();
