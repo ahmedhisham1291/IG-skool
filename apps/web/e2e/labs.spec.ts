@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(27);
+  expect(LAB_SLUGS).toHaveLength(28);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -1300,6 +1300,52 @@ test('interpreting graphs lab: journey, two journeys, conversion, filling and pr
   await expect(page.locator('#feedback')).toHaveText(
     'Yes: the corners (20, 2), (30, 2), (45, 3) tell the story.',
   );
+  await expect(page.locator('#count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('volume of prisms lab: triangular, litres, any prism, missing length and practice', async ({
+  page,
+}) => {
+  const lab = await openLab(page, 'y8-15-4-calculating-the-volume-of-prisms');
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).click();
+  await expect(page.locator('#eq')).toHaveText('V = 12 × 5 = 60 cm³');
+  await click('Length');
+  await click('Move right');
+  await expect(page.locator('#metrics')).toContainText('72 cm³');
+  await click('Top corner');
+  await click('Move right');
+  await click('Move right');
+  await expect(page.locator('#pos')).toHaveText('(4, 4)');
+  await expect(page.locator('#eq')).toHaveText('V = 12 × 6 = 72 cm³');
+  // One finger on the top corner, dragged to the left.
+  await touchDrag(page, '#stage', 0.37, 0.2);
+  await expect(page.locator('#pos')).not.toHaveText('(4, 4)');
+
+  await page.getByRole('tab', { name: /Litres/ }).click();
+  await expect(page.locator('#metrics')).toContainText('60 000 cm³');
+  await expect(page.locator('#metrics')).toContainText('60 litres');
+
+  await page.getByRole('tab', { name: /Any prism/ }).click();
+  await click('L-shape');
+  await expect(page.locator('#metrics')).toContainText('6 × 2 + 2 × 3');
+  await expect(page.locator('#eq')).toHaveText('V = 18 × 4 = 72 cm³');
+
+  await page.getByRole('tab', { name: /Missing length/ }).click();
+  for (let i = 0; i < 4; i += 1) await click('Move right');
+  await expect(page.locator('#feedback')).toHaveText('Yes: 60 ÷ 12 = 5, so the length is 5 cm.');
+  expect(await smallTargets(page)).toEqual([]);
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'This prism has a volume of 8 cm³. You need 24 cm³.',
+  );
+  await click('Length');
+  for (let i = 0; i < 4; i += 1) await click('Move right');
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText('Correct: 4 × 6 = 24 cm³.');
   await expect(page.locator('#count')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
