@@ -58,7 +58,9 @@ a finding. To see the findings, and a still of every step, without rendering:
 node check-layout.mjs ../../content/year-8/01-integers/1-3-square-cube-roots --stills out/stills --allowed --mid-tone
 ```
 
-It reports text over text or partly over a shape, a line through text, anything past the frame or
+It reports text over text or partly over a shape, text (or a box's label) under a filled shape
+painted above it (the `under` SVG layer, then texts and boxes in the order made, then the default
+`over` SVG layer), a line through text, anything past the frame or
 under the caption band, text under 26 px, steps timed in plain seconds, and (`--mid-tone`, a
 warning) frames with a large mid-grey area. An overlap that is meant is made with
 `{ allow: 'the reason' }` on the item (docs/LESSON_PACK.md, "Rules for lesson videos").

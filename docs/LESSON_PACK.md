@@ -91,8 +91,9 @@ after it. A video that breaks one is not rendered or not uploaded, and the old o
    0.3 s on the finished file (the quality bar in `tooling/content-publish/src/video.mjs`).
 5. **Nothing overlaps, is clipped or sits under the caption band.** No text over text, no text
    partly over a box or a dot, no line through text, nothing past the frame or below it (the
-   caption band is under the picture). Checked: `text_over_text`, `text_over_shape`,
-   `line_through_text`, `past_the_frame`, `under_the_caption_band`. An overlap that is the point
+   caption band is under the picture), no label under a filled shape painted above it (put
+   filled shapes on `layer: 'under'`). Checked: `text_over_text`, `text_over_shape`,
+   `text_under_shape`, `line_through_text`, `past_the_frame`, `under_the_caption_band`. An overlap that is the point
    (a strike-through, a ring or a box round an answer, a cross) is made with
    `{ allow: 'the reason' }`; `boxAround`, `ringAround`, `underline` and `cross` carry their own.
    `node tooling/lesson-video/check-layout.mjs <lesson-dir> --allowed` lists them.

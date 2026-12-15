@@ -128,8 +128,8 @@ lessonVideo([
     );
     const draw = s.said('One way');
     card(s, 'names', 560, 540, 300, 180, { size: 30, color: 'muted' }).show(draw);
-    const c = card(s, 'Name', 560, 540, 120, 70, { size: 26, radius: 6 }).show(draw + 0.3);
-    c.dy.add(s.said('draw fifty without looking'), -190, 0.5, 'inOut');
+    const c = card(s, 'Name', 560, 590, 120, 70, { size: 26, radius: 6 }).show(draw + 0.3);
+    c.dy.add(s.said('draw fifty without looking'), -230, 0.5, 'inOut');
     s.text('Students numbered 1 to 600', { x: 1220, y: 360, size: 30, color: 'muted' }).show(
       s.said('a number from one to six hundred'),
     );

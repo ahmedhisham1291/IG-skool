@@ -47,7 +47,7 @@ export async function buildPage(sceneSource) {
   const dist = path.join(path.dirname(require.resolve('katex/package.json')), 'dist');
   const katexJs = await readFile(path.join(dist, 'katex.min.js'), 'utf8');
   const runtime = await Promise.all(
-    ['runtime.js', 'builder.js', 'shapes.js', 'layout.js'].map((f) =>
+    ['runtime.js', 'builder.js', 'shapes.js', 'cover.js', 'layout.js'].map((f) =>
       readFile(path.join(here, f), 'utf8'),
     ),
   );
