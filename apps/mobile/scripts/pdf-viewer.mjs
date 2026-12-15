@@ -6,9 +6,9 @@
 // Run it after updating pdfjs-dist, from apps/mobile:  node scripts/pdf-viewer.mjs
 // (deliberately not a package.json script: the scripts are part of the native fingerprint).
 // `node scripts/pdf-viewer.mjs --check [file]` builds again from the installed package and fails
-// when a value of the committed file (or `file`) differs; a Jest test runs it, so a hand edit of
-// the generated file fails CI even when it updates the hashes too. Values are compared, not
-// bytes, so the quote style Prettier gives the file does not matter.
+// when a value of the committed file (or `file`) differs. CI runs it and pdf-viewer.test.mjs, so
+// a hand edit of the generated file fails CI even when it updates the hashes too. Values are
+// compared, not bytes, so the quote style Prettier gives the file does not matter.
 
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';

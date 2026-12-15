@@ -2,7 +2,8 @@
 module.exports = {
   preset: 'jest-expo',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-  testPathIgnorePatterns: ['/node_modules/', '/dist/', '/.screenshots/'],
+  // scripts/*.test.mjs are node tests that CI runs with `node --test`.
+  testPathIgnorePatterns: ['/node_modules/', '/dist/', '/.screenshots/', '<rootDir>/scripts/'],
   // pnpm keeps packages under node_modules/.pnpm/<name>/node_modules/<name>: transform the
   // React Native, Expo and icon packages that ship untranspiled code.
   transformIgnorePatterns: [

@@ -9,6 +9,7 @@ import { startValues } from '../screens/AddAttachmentScreen';
 
 jest.mock('../api/device', () => ({
   pickFile: jest.fn(),
+  discardPickedFile: jest.fn(),
   openInBrowser: jest.fn(() => Promise.resolve()),
 }));
 jest.mock('../api/attachments', () => ({
@@ -99,6 +100,25 @@ describe('adding', () => {
       { name: 'Percentages worksheet.pdf', type: 'application/pdf', bytes: PDF },
       'Do it',
     );
+  });
+
+  it("deletes the picker's copy of the file once the upload ends, sent or not", async () => {
+    mocked.api.readPickedFile.mockResolvedValue(PDF);
+    mocked.api.addFile.mockResolvedValue(file);
+    await sendAttachment({ mode: 'file', scope, file: samplePdf, note: '' });
+    expect(mocked.device.discardPickedFile).toHaveBeenCalledWith(samplePdf.uri);
+    mocked.device.discardPickedFile.mockClear();
+    mocked.api.addFile.mockRejectedValue(new AppError('network', 'x'));
+    await expect(
+      sendAttachment({ mode: 'file', scope, file: samplePdf, note: '' }),
+    ).rejects.toThrow();
+    expect(mocked.device.discardPickedFile).toHaveBeenCalledWith(samplePdf.uri);
+    mocked.device.discardPickedFile.mockClear();
+    mocked.api.readPickedFile.mockResolvedValue(PNG);
+    await expect(
+      sendAttachment({ mode: 'file', scope, file: samplePdf, note: '' }),
+    ).rejects.toThrow();
+    expect(mocked.device.discardPickedFile).toHaveBeenCalledWith(samplePdf.uri);
   });
 
   it('sends a link through add_link', async () => {

@@ -1,7 +1,6 @@
 // A PDF the page cannot show ends in the error state with its retry, never in a skeleton for
 // ever: the page answers "failed" above the page cap, and the viewer stops waiting after a time.
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { runInNewContext } from 'node:vm';
 import { strings } from '@/strings';
 import {
   MAX_PDF_PAGES,
@@ -20,15 +19,16 @@ async function pageAnswer(numPages: number) {
     appendChild: () => undefined,
     remove: () => undefined,
   });
-  const sandbox = {
-    pdfjsLib: {
-      getDocument: () => ({
-        promise: Promise.resolve({
-          numPages,
-          getPage: async () => ({ getViewport: () => ({ width: 100, height: 140 }) }),
-        }),
+  const pdfjsLib = {
+    getDocument: () => ({
+      promise: Promise.resolve({
+        numPages,
+        getPage: async () => ({ getViewport: () => ({ width: 100, height: 140 }) }),
       }),
-    },
+    }),
+  };
+  const page = {
+    globalThis: { pdfjsLib },
     document: {
       getElementById: (id: string) =>
         id === 'file'
@@ -40,11 +40,10 @@ async function pageAnswer(numPages: number) {
     IntersectionObserver: class {
       observe() {}
     },
-    atob,
-    Uint8Array,
-    String,
   };
-  runInNewContext(VIEWER_SCRIPT, sandbox);
+  // The page's script reads these as globals; here they are the parameters of one function.
+  const run = new Function(...Object.keys(page), VIEWER_SCRIPT);
+  run(...Object.values(page));
   for (let i = 0; i < 50 && sent.length === 0; i += 1) await new Promise((r) => setTimeout(r, 0));
   return sent.map(parsePdfPageMessage);
 }

@@ -5,17 +5,17 @@ import { fetchFileBytes } from '../api/attachments';
 
 const URL = 'https://x.co/storage/v1/object/sign/attachments/a.pdf?token=a signed link';
 const fetchMock = jest.fn<Promise<Response>, [RequestInfo | URL, RequestInit?]>();
-const realFetch = global.fetch;
+const realFetch = globalThis.fetch;
 const realOS = Platform.OS;
 
 beforeEach(() => {
   fetchMock.mockReset();
   fetchMock.mockResolvedValue(new Response(new Uint8Array([1, 2, 3]), { status: 200 }));
-  global.fetch = fetchMock as typeof fetch;
+  globalThis.fetch = fetchMock as typeof fetch;
 });
 
 afterEach(() => {
-  global.fetch = realFetch;
+  globalThis.fetch = realFetch;
   Platform.OS = realOS;
 });
 

@@ -18,7 +18,7 @@ function wrapper({ children }: { children: ReactNode }) {
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
 }
 
-const both = () => ({
+const useBoth = () => ({
   feature: useFeature('notifications'),
   confirmed: useFeatureConfirmed('notifications'),
 });
@@ -31,7 +31,7 @@ describe('feature switches', () => {
   it('confirms a switch only after a successful read', async () => {
     let answer: (value: { data: unknown; error: unknown }) => void = () => undefined;
     mockRead.mockReturnValue(new Promise((resolve) => (answer = resolve)));
-    const { result } = await renderHook(both, { wrapper });
+    const { result } = await renderHook(useBoth, { wrapper });
     expect(result.current).toEqual({ feature: true, confirmed: false });
     answer({ data: [{ key: 'feature.notifications', value: true }], error: null });
     await waitFor(() => expect(result.current).toEqual({ feature: true, confirmed: true }));
@@ -39,13 +39,13 @@ describe('feature switches', () => {
 
   it('does not confirm a switch whose read failed, nor one that is off', async () => {
     mockRead.mockResolvedValue({ data: null, error: { code: 'XX000' } });
-    const failed = await renderHook(both, { wrapper });
+    const failed = await renderHook(useBoth, { wrapper });
     await waitFor(() => expect(failed.result.current).toEqual({ feature: true, confirmed: false }));
     mockRead.mockResolvedValue({
       data: [{ key: 'feature.notifications', value: false }],
       error: null,
     });
-    const off = await renderHook(both, { wrapper });
+    const off = await renderHook(useBoth, { wrapper });
     await waitFor(() => expect(off.result.current).toEqual({ feature: false, confirmed: false }));
   });
 });

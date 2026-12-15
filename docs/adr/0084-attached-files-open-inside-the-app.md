@@ -47,14 +47,18 @@ would only send families to ask the teacher for the file by other means, unprote
   (`checkFileBytes`, the same rule as uploads) and keeps them **in memory only**: a TanStack query
   with `gcTime: 0`, dropped as soon as the viewer closes. **No temporary file is written**, so
   there is nothing to delete, share or export.
+- Adding a file is the one place a copy lands on disk: the system picker copies the teacher's
+  file into the app's cache so it can be read. The copy is deleted with `expo-file-system` (now a
+  direct dependency; it was already linked as a dependency of `expo`) as soon as the upload ends,
+  sent or not.
 - **Images** are shown from a `data:` URI in `RemoteImage`, so they do not go through the image
   disk caches that a network URL would use. Pinch to zoom on iOS.
 - **PDFs** are drawn by `pdfjs-dist` 6.5.438 (legacy build) inside one bundled page in the locked
   WebView (`model/pdfPage.ts`):
   - the page is built in the app from `pdfViewer.generated.ts` (written by
-    `apps/mobile/scripts/pdf-viewer.mjs` from the installed package; a test runs the script's
-    `--check`, which builds again from `node_modules` and fails when any generated value differs,
-    so a hand edit fails even when it updates the hashes too) and carries the file as base64 in a data block that never runs; nothing but base64
+    `apps/mobile/scripts/pdf-viewer.mjs` from the installed package; CI's `checks` job runs the
+    script's `--check`, which builds again from `node_modules` and fails when any generated value
+    differs, so a hand edit fails even when it updates the hashes too) and carries the file as base64 in a data block that never runs; nothing but base64
     characters is accepted there;
   - its Content-Security-Policy allows exactly three scripts by sha256 (pdf.js's worker code, the
     library, the viewer script) and no network of any kind (`default-src 'none'`, no
@@ -91,5 +95,5 @@ would only send families to ask the teacher for the file by other means, unprote
   (the phone's fetch ignores the cache mode). Whether iOS's URL cache obeys a request header is
   not proven on a device; Storage's signed links expire after 5 minutes.
 - Updating pdf.js: bump `pdfjs-dist`, run `node scripts/pdf-viewer.mjs` in `apps/mobile`, commit
-  the generated file; `node scripts/pdf-viewer.mjs --check` (run by a test) compares it with the
-  package.
+  the generated file; `node scripts/pdf-viewer.mjs --check` (run in CI, with its node test)
+  compares it with the package.
