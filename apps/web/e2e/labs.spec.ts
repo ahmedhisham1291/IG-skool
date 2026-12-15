@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(30);
+  expect(LAB_SLUGS).toHaveLength(31);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -596,6 +596,36 @@ test('inequalities part 1 lab: signs, integers, intervals and practice', async (
   await click('Closed circle at upper end');
   await click('Check');
   await expect(page.locator('#feedback')).toHaveText('Correct: −3 < x ≤ 2.');
+  await expect(page.locator('#deck .count')).toHaveText('1 of 6 done');
+  expect(await smallTargets(page)).toEqual([]);
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('inequalities part 2 lab: solve, reverse and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-2-12-inequalities-part-2');
+  const click = async (label: string, times = 1) => {
+    for (let i = 0; i < times; i += 1) await page.getByRole('button', { name: label }).click();
+  };
+  await expect(page.locator('#solveAnswer')).toHaveText('x < 3');
+  await click('Decrease a', 3);
+  await expect(page.locator('#stageTitle')).toHaveText('−2x + 1 < 7');
+  await expect(page.locator('#solveAnswer')).toHaveText('x > −3');
+  await expect(page.locator('#deck .metric.flip')).toContainText('reversed');
+
+  await page.getByRole('tab', { name: '2 Reverse' }).click();
+  await expect(page.locator('#stageTitle')).toHaveText('2 < 5   →   −2 > −5');
+
+  await page.getByRole('tab', { name: '3 Practice' }).click();
+  await click('Challenge 2');
+  await click('Move boundary left', 3);
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText(
+    'Not yet. You showed x > −3. Dividing by −2 reverses the sign.',
+  );
+  await click('Arrow direction');
+  await click('Check');
+  await expect(page.locator('#feedback')).toHaveText('Correct: x < −3.');
   await expect(page.locator('#deck .count')).toHaveText('1 of 6 done');
   expect(await smallTargets(page)).toEqual([]);
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
