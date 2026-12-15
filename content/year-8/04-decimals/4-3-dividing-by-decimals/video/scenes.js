@@ -119,7 +119,7 @@ lessonVideo([
     s.path('M 910 900 Q 930 860 910 806 L 1100 806', { parent: bus, width: 3 });
     s.math('33.6', { parent: bus, x: 1000, y: 860, size: 64 });
     bus.show(s.said('Keep the point in line'));
-    s.math('8.4', { x: 1022, y: 750, size: 64, color: 'brassDeep' }).show(
+    s.math('8.4', { x: 1016, y: 750, size: 64, color: 'brassDeep' }).show(
       s.said('the answer is eight point four'),
     );
   },

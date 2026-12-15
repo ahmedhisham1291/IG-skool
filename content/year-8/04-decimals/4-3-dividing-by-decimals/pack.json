@@ -64,7 +64,7 @@
     {
       "ref": "dd04-multiply-by",
       "type": "mcq",
-      "stem_md": "To work out $1.47 \\div 0.07$, you first make the divisor a whole number. What do you multiply both numbers by?",
+      "stem_md": "To work out $1.47 \\div 0.07$, you first make the divisor a whole number. What is the smallest of these numbers that you can multiply both numbers by to do this?",
       "options": [
         {
           "id": "a",
@@ -82,7 +82,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The divisor $0.07$ has two decimal places, so multiply both by $100$: $147 \\div 7 = 21$. Multiplying by $10$ gives $0.7$, still a decimal. Multiplying by $1000$ also works but is more than needed: it gives $1470 \\div 70$.",
+      "solution_md": "The divisor $0.07$ has two decimal places, so multiply both by $100$: $147 \\div 7 = 21$. Multiplying by $10$ gives $0.7$, still a decimal. Multiplying by $1000$ also makes the divisor whole ($1470 \\div 70$), but $100$ is smaller, and it is the smallest of these that works.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "dividing decimals"]
@@ -203,7 +203,7 @@
       "answer_key": {
         "value": 12
       },
-      "solution_md": "The divisor has three decimal places, so multiply both by $1000$: $144 \\div 12 = 12$. Check: $12 \\times 0.012 = 0.144$. The answer $1.2$ comes from multiplying both by $100$ and then forgetting that the divisor $1.2$ was still a decimal.",
+      "solution_md": "The divisor has three decimal places, so multiply both by $1000$: $144 \\div 12 = 12$. Check: $12 \\times 0.012 = 0.144$. The answer $1.2$ comes from multiplying the dividend by $100$ but the divisor by $1000$: $14.4 \\div 12 = 1.2$. Both numbers must be multiplied by the same amount.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "multi-step", "dividing decimals"]
@@ -234,7 +234,7 @@
         "correct": "b"
       },
       "solution_md": "The divisor $0.03$ has two decimal places, so multiply both by $100$: $270 \\div 3 = 90$. Karim changed $2.7$ to $27$, which is only $\\times 10$. Multiplying both by $1000$ gives $2700 \\div 30$, which is also $90$, not $900$. Dividing by a number between $0$ and $1$ makes the answer greater, so $0.09$ is wrong.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "reasoning", "dividing decimals"]
     },
@@ -500,7 +500,7 @@
         "correct": "a"
       },
       "solution_md": "Multiplying by a number between $0$ and $1$ makes $30$ smaller, and dividing by it makes $30$ greater. Try $k = 0.5$: $30 \\times 0.5 = 15$, then $30$, then $30 \\div 0.5 = 60$. Option b is the order from largest to smallest.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "explain", "dividing decimals", "size of answer"]
     },
@@ -530,7 +530,7 @@
         "correct": "b"
       },
       "solution_md": "The divisor $0.7$ has one decimal place, so multiply both by $10$: $5.6 \\div 7 = 0.8$. Lina changed $0.56$ to $56$, which is $\\times 100$. Multiplying both by $100$ gives $56 \\div 70 = 0.8$, not $80$. Dividing by $0.7$ makes the answer greater than $0.56$, so $0.08$ is wrong. Check: $0.8 \\times 0.7 = 0.56$.",
-      "marks": 2,
+      "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "reasoning", "dividing decimals"]
     },
@@ -653,14 +653,38 @@
     {
       "ref": "dd38-how-much-bigger",
       "type": "numeric",
-      "stem_md": "Which is larger, $0.6 \\div 0.02$ or $6 \\div 0.3$? How much larger is it than the other one?",
+      "stem_md": "The answer to $0.6 \\div 0.02$ is larger than the answer to $6 \\div 0.3$. By how much?",
       "answer_key": {
         "value": 10
       },
-      "solution_md": "$0.6 \\div 0.02 = 60 \\div 2 = 30$ and $6 \\div 0.3 = 60 \\div 3 = 20$. So $0.6 \\div 0.02$ is larger, by $30 - 20 = 10$. Do not judge by the size of the dividends: $6$ is bigger than $0.6$, but its divisor is also bigger.",
+      "solution_md": "$0.6 \\div 0.02 = 60 \\div 2 = 30$ and $6 \\div 0.3 = 60 \\div 3 = 20$. The difference is $30 - 20 = 10$. Do not judge by the size of the dividends: $6$ is bigger than $0.6$, but its divisor is also bigger.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "multi-step", "dividing decimals"]
+    },
+    {
+      "ref": "dd39-missing-equivalent",
+      "type": "numeric",
+      "stem_md": "Find the missing number: $0.36 \\div 0.04 = 3.6 \\div \\square$",
+      "answer_key": {
+        "value": 0.4
+      },
+      "solution_md": "Going from $0.36$ to $3.6$ multiplies the dividend by $10$. For the same answer, the divisor must be multiplied by $10$ too: $0.04 \\times 10 = 0.4$. Check: $0.36 \\div 0.04 = 36 \\div 4 = 9$ and $3.6 \\div 0.4 = 36 \\div 4 = 9$. The answer $0.04$ changes only the dividend, which gives $90$, not $9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "dividing decimals", "equivalent divisions"]
+    },
+    {
+      "ref": "dd40-sami",
+      "type": "numeric",
+      "stem_md": "Sami works out $0.45 \\div 0.009$ like this: $45 \\div 9 = 5$. His answer is wrong. What is the correct answer?",
+      "answer_key": {
+        "value": 50
+      },
+      "solution_md": "Sami multiplied $0.45$ by $100$ but $0.009$ by $1000$. The divisor has three decimal places, so multiply **both** by $1000$: $450 \\div 9 = 50$. Check: $50 \\times 0.009 = 0.45$. Estimate: $0.45 \\div 0.01 = 45 \\div 1 = 45$, and $0.009$ is a little less than $0.01$, so the answer is a little more than $45$. Sami's $5$ is ten times too small.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "dividing decimals"]
     }
   ],
   "quiz": {
@@ -765,6 +789,12 @@
       },
       {
         "ref": "dd31-mystery-divisor"
+      },
+      {
+        "ref": "dd39-missing-equivalent"
+      },
+      {
+        "ref": "dd40-sami"
       }
     ]
   }
