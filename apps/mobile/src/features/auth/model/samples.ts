@@ -2,6 +2,8 @@
 // password or key. Passwords are spaced passphrases, so they never look like a secret.
 
 export const SAMPLE_EMAIL = 'mona@example.com';
+/** A WhatsApp number as the server returns it masked (supabase/functions/_shared/codes.ts). */
+export const SAMPLE_MASKED_PHONE = '+20 ••• ••• 4821';
 export const SAMPLE_PASSPHRASE = 'tall green river boats';
 /** Shorter than the policy allows. */
 export const SAMPLE_SHORT_PASSWORD = 'river';
