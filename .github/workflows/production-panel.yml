@@ -1,0 +1,68 @@
+# Lets the production web panel go live only after its server (docs/adr/0083). Vercel builds the
+# production project `ig-skool` on every merge to main, and its "Deployment Checks" setting holds
+# each build back from https://ig-skool.vercel.app until the GitHub check named by this job's
+# `name` has passed on that commit. This job passes once the production server holds the
+# commit's server code: at once for a merge without server changes, after "Production
+# environment" (started by the same merge) has deployed it otherwise. Read only: it changes
+# nothing anywhere. Green with a notice while automatic production deploys are off (the
+# repository variable PRODUCTION_PANEL_URL is not set). The test panel `ig-skool-test` has no
+# such check and is not affected.
+name: Production panel
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read # the server check reads the deploy runs (docs/adr/0075)
+
+# Only the newest merge matters: a newer one cancels an older one still waiting, whose build
+# then simply stays unpublished (the newer build carries its code). Nothing is deployed here.
+concurrency:
+  group: production-panel
+  cancel-in-progress: true
+
+jobs:
+  server:
+    # The name is what the owner picks in Vercel's Deployment Checks: keep it unique and do not
+    # rename it without changing that setting (docs/PRODUCTION_ENVIRONMENT.md).
+    name: Production server holds this commit
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Are automatic deploys on
+        id: gate
+        env:
+          AUTO_PANEL_URL: ${{ vars.PRODUCTION_PANEL_URL }}
+        run: |
+          if [ -n "$AUTO_PANEL_URL" ]; then echo "on=true" >>"$GITHUB_OUTPUT"; exit 0; fi
+          echo "::notice title=Production panel::Automatic production deploys are off (the repository variable PRODUCTION_PANEL_URL is not set), so nothing was checked (docs/PRODUCTION_ENVIRONMENT.md)."
+          echo "Nothing checked: automatic production deploys are off until the repository variable PRODUCTION_PANEL_URL is set (docs/PRODUCTION_ENVIRONMENT.md)." >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: steps.gate.outputs.on == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        if: steps.gate.outputs.on == 'true'
+        with:
+          node-version-file: .nvmrc
+      # Waits (up to 45 minutes) only while a "Production environment" run on main is queued,
+      # waiting for approval or deploying. The first look is quiet and repeated once a minute
+      # later: the deploy run that this same merge starts may not be listed yet.
+      - name: Wait for the production server
+        if: steps.gate.outputs.on == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.sha }}
+          WAIT_S: '2700'
+        run: |
+          code=0
+          REPORT=quiet node scripts/app-update/server-check.mjs production || code=$?
+          if [ "$code" = 1 ]; then
+            sleep 60
+            code=0
+            node scripts/app-update/server-check.mjs production || code=$?
+          fi
+          exit "$code"

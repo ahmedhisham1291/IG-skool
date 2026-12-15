@@ -8,10 +8,11 @@
 // GitHub cuts at 300 files).
 // Usage (GH_TOKEN, GITHUB_REPOSITORY, HEAD_SHA):
 //   node server-check.mjs test|production         does that server hold HEAD_SHA's server code?
-//     Test waits up to WAIT_S seconds (default 900), but only while a "Deploy test server" run
-//     on main is queued or in progress; when such a run finishes it looks again SETTLE_TRIES
-//     times SETTLE_S seconds apart before it answers "behind" (GitHub's lists catch up late).
-//     Otherwise it answers at once.
+//     It waits up to WAIT_S seconds (default 900 for test, 0 for production), but only while
+//     the target's automatic deploy ("Deploy test server", or "Production environment" started
+//     by a merge, docs/adr/0083) has a run on main queued, waiting or in progress; when such a
+//     run finishes it looks again SETTLE_TRIES times SETTLE_S seconds apart before it answers
+//     "behind" (GitHub's lists catch up late). Otherwise it answers at once.
 //   node server-check.mjs deployable test|production   may HEAD_SHA's server code go on it, that
 //     is: does the server not already hold server code newer than HEAD_SHA's?
 // Exit 0: yes; 1: no (one line says what to run; REPORT=quiet prints plain lines only);
@@ -44,6 +45,12 @@ export const DEPLOY_STEPS = {
   'production-environment.yml': 'Deploy to the production project',
 };
 
+/** The workflow of each target whose queued or running run means a deploy is coming. */
+export const AUTO_DEPLOYER = {
+  test: 'deploy-test-server.yml',
+  production: 'production-environment.yml',
+};
+
 const PENDING = new Set(['queued', 'in_progress', 'waiting', 'pending', 'requested']);
 const SETTLE_TRIES = 3;
 const SETTLE_S = 5;
@@ -70,15 +77,15 @@ export function changesServer(commit) {
 
 /** What the target's deploy workflows say, from ONE runs list per workflow (no status filter):
  * the commits they last put on the server (per workflow, the newest successful run on main whose
- * deploy step ran; a green run without the access token did not), and whether a "Deploy test
- * server" run is still queued or in progress. Two separate reads could disagree: a run that
+ * deploy step ran; a green run without the access token did not), and whether a run of the
+ * target's automatic deploy is still queued, waiting or in progress. Two separate reads could disagree: a run that
  * finished between them was neither deployed nor running. */
 async function deployState(gh, target) {
   const shas = [];
   let pending = false;
   for (const file of DEPLOYERS[target]) {
     const runs = await gh(`/actions/workflows/${file}/runs?branch=main&per_page=30`);
-    if (file === 'deploy-test-server.yml') pending = isPending(runs);
+    if (file === AUTO_DEPLOYER[target]) pending = isPending(runs);
     for (const run of runs.workflow_runs ?? []) {
       if (run.status !== 'completed' || run.conclusion !== 'success') continue;
       if (deployedBy(await gh(`/actions/runs/${run.id}/jobs`), DEPLOY_STEPS[file])) {
@@ -172,7 +179,8 @@ export async function main(args, env, io) {
   }
   try {
     if (mode === 'deployable') return await reportDeployable(io, target, head);
-    // Production never waits (WAIT_S 0): it refuses at once.
+    // Production waits only when asked (the "Production panel" workflow); an app release or a
+    // lesson run on production keeps WAIT_S 0 and refuses at once.
     const deadline = io.now() + Number(env.WAIT_S ?? (target === 'test' ? 900 : 0)) * 1000;
     let settle = null; // looks left after a running deploy finished; null: none was seen
     for (;;) {
@@ -181,7 +189,7 @@ export async function main(args, env, io) {
         io.log(`server-check.current ${target} deployed ${result.sha}`);
         return 0;
       }
-      const inTime = target === 'test' && io.now() < deadline;
+      const inTime = io.now() < deadline;
       if (inTime && result.pending) {
         settle = SETTLE_TRIES;
         io.log(
