@@ -1,5 +1,6 @@
 // Reading numbers as pupils write them, and rounding as taught in school (half away from zero).
 
+import { isProperFraction, mixedValue } from './mixed.ts';
 import { MAX_ANSWER_LENGTH } from './schemas.ts';
 import { cleanMathText } from './text.ts';
 
@@ -10,8 +11,10 @@ export interface ParsedNumber {
   sigFigs: { min: number; max: number };
   /** Decimal places shown (`0.40`: 2, `1.2e3`: 0). */
   decimalPlaces: number;
-  /** True when written as a fraction (`2/5`). */
+  /** True when written as a fraction (`2/5`) or a mixed number (`1 3/5`). */
   isFraction: boolean;
+  /** The normal form to show back, when one is needed: `1 3/5` keeps its space. */
+  normalised?: string;
 }
 
 const DIGITS = String.raw`(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?: \d{3})+|\d+)`;
@@ -24,6 +27,10 @@ const TIMES_TEN = String.raw` ?[*xX] ?10 ?\^ ?[({]? ?([+-]?\d+) ?[)}]?`;
 const DECIMAL_RE = new RegExp(String.raw`^([+-])? ?${MANTISSA}(?:${E_NOTATION}|${TIMES_TEN})?$`);
 const FRACTION_RE = /^([+-])?\(?(\d+)\/(\d+)\)?$/;
 const LATEX_FRACTION_RE = /^([+-])?\\[dt]?frac\{(\d+)\}\{(\d+)\}$/;
+// A mixed number (mixed.ts), on text from cleanMathText: `1 3/5`, `-1 3/5`, `(1 3/5)`.
+const MIXED_RE = /^([+-])? ?\(?(\d+) (\d+) ?\/ ?(\d+)\)?$/;
+// `1\frac{3}{5}`, on text without spaces.
+const LATEX_MIXED_RE = /^([+-])?(\d+)\\[dt]?frac\{(\d+)\}\{(\d+)\}$/;
 
 /**
  * Reads a plain number: `-0.4`, `.4`, `5.`, `1,200`, `1.2e3`, `1.2 × 10^3`, `1.2×10⁻³`, and one
@@ -58,15 +65,47 @@ function unwrapBrackets(s: string): string {
   return inside.includes('(') || inside.includes(')') ? s : inside.trim();
 }
 
-/** Reads `a/b`, `(a/b)` or `\frac{a}{b}` with whole a and b. Null when it is not one. */
+/**
+ * Reads `a/b`, `(a/b)` or `\frac{a}{b}` with whole a and b, or a mixed number `1 3/5` or
+ * `1\frac{3}{5}` (mixed.ts). Null when it is not one.
+ */
 export function parseFraction(text: string): ParsedNumber | null {
   if (text.length > MAX_ANSWER_LENGTH) return null;
-  const s = cleanMathText(text).replace(/ /g, '');
+  const clean = cleanMathText(text);
+  const mixed = parseMixed(clean);
+  if (mixed !== undefined) return mixed;
+  const s = clean.replace(/ /g, '');
+  const latexMixed = LATEX_MIXED_RE.exec(s);
+  if (latexMixed) {
+    const [, sign, whole = '', num = '', den = ''] = latexMixed;
+    return isProperFraction(num, den)
+      ? fractionNumber(mixedValue(sign === '-', whole, num, den))
+      : null;
+  }
   const m = FRACTION_RE.exec(s) ?? LATEX_FRACTION_RE.exec(s);
   if (!m) return null;
   const den = Number(m[3]);
   if (den === 0) return null;
-  const value = (m[1] === '-' ? -1 : 1) * (Number(m[2]) / den);
+  return fractionNumber((m[1] === '-' ? -1 : 1) * (Number(m[2]) / den));
+}
+
+/**
+ * Reads `whole num/den` with a space after the whole number. A proper fraction makes a mixed
+ * number. Otherwise the space is a thousands space only when it groups digits in threes (`1 000/3`
+ * stays 1000/3, read by the caller: undefined); any other such text is no number (`1 7/5`: null).
+ */
+function parseMixed(clean: string): ParsedNumber | null | undefined {
+  const m = MIXED_RE.exec(clean);
+  if (!m) return undefined;
+  const [, sign, whole = '', num = '', den = ''] = m;
+  if (isProperFraction(num, den)) {
+    const written = `${sign === '-' ? '-' : ''}${whole} ${num}/${den}`;
+    return { ...fractionNumber(mixedValue(sign === '-', whole, num, den)), normalised: written };
+  }
+  return whole.length <= 3 && num.length === 3 ? undefined : null;
+}
+
+function fractionNumber(value: number): ParsedNumber {
   return {
     value: Object.is(value, -0) ? 0 : value,
     sigFigs: { min: 1, max: 15 },

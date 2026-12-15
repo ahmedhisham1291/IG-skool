@@ -24,13 +24,19 @@ export function markNumeric(key: NumericKey, text: string): Verdict {
   const allowFraction = key.allow_fraction === true;
   const parsed = parseDecimal(rest) ?? (allowFraction ? parseFraction(rest) : null);
   if (!parsed) {
-    if (parseFraction(rest))
-      return { correct: false, feedback: 'wrong_form', normalised: compact(rest) };
+    const fraction = parseFraction(rest);
+    if (fraction)
+      return {
+        correct: false,
+        feedback: 'wrong_form',
+        normalised: fraction.normalised ?? compact(rest),
+      };
     const feedback = hasUnknownUnit(rest, allowFraction) ? 'wrong_unit' : 'invalid';
     return { correct: false, feedback, normalised: null };
   }
 
-  const normalised = unit ? `${compact(rest)} ${unit}` : compact(rest);
+  const written = parsed.normalised ?? compact(rest);
+  const normalised = unit ? `${written} ${unit}` : written;
   const valueFeedback = checkValue(key, parsed);
   if (valueFeedback !== 'correct') return { correct: false, feedback: valueFeedback, normalised };
   if (key.unit_required && unit === null)

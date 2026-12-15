@@ -1,6 +1,7 @@
 // Reads a maths expression as pupils type it (plain text, Unicode or LaTeX) into a small tree.
 // Only structure is read: nothing is evaluated, so `25π` and `78.5` stay different.
 
+import { isProperFraction, MIXED_MAY_FOLLOW, readFraction } from './mixed.ts';
 import { trimTrailingZeros } from './numbers.ts';
 import { MAX_ANSWER_LENGTH } from './schemas.ts';
 import { cleanMathText } from './text.ts';
@@ -13,7 +14,9 @@ export type Expr =
   | { k: 'prod'; neg: boolean; num: Expr[]; den: Expr[] }
   | { k: 'pow'; base: Expr; exp: Expr }
   | { k: 'root'; index: Expr | null; arg: Expr }
-  | { k: 'pm'; arg: Expr };
+  | { k: 'pm'; arg: Expr }
+  /** A mixed number such as `1 3/5` or `1\frac{3}{5}` (mixed.ts); digits without leading zeros. */
+  | { k: 'mixed'; whole: string; num: string; den: string };
 
 /** A list of expressions joined by `=`, `,`, `:` or `;` (equations, coordinates, ratios). */
 export interface Statement {
@@ -22,7 +25,8 @@ export interface Statement {
 }
 
 type Token =
-  | { t: 'num'; v: string }
+  /** `whole` is true when the number was typed as digits only (`3`, not `3.0`). */
+  | { t: 'num'; v: string; whole: boolean }
   | { t: 'sym'; v: string }
   | { t: 'op'; v: string }
   | { t: 'fn'; v: 'sqrt' | 'cbrt' | 'frac' };
@@ -65,7 +69,7 @@ function scan(input: string): Token[] {
       NUMBER_RE.lastIndex = i;
       const m = NUMBER_RE.exec(s);
       if (!m) throw new ExpressionError('Bad number');
-      out.push({ t: 'num', v: normaliseNumber(m[0]) });
+      out.push({ t: 'num', v: normaliseNumber(m[0]), whole: /^\d+$/.test(m[0]) });
       i += m[0].length;
     } else if (c === '\\') {
       COMMAND_RE.lastIndex = i;
@@ -194,6 +198,8 @@ class Parser {
   private primary(): Expr {
     const tok = this.peek();
     if (!tok) throw new ExpressionError('Unexpected end');
+    const mixed = this.mixedNumber();
+    if (mixed) return mixed;
     if (tok.t === 'num' || tok.t === 'sym') {
       this.pos++;
       return tok.t === 'num' ? { k: 'num', v: tok.v } : { k: 'sym', v: tok.v };
@@ -221,6 +227,28 @@ class Parser {
       return result;
     }
     throw new ExpressionError('Unexpected token');
+  }
+
+  /**
+   * Reads a mixed number at the current token: a whole number, then `a/b` or `\frac{a}{b}` with
+   * whole a and b, the fraction proper. Only at the start or after a sign, `*`, `(` or a
+   * separator, so `2x 1/2` and `1/2 3/4` keep their old reading; and not when a power follows,
+   * where the reading would be unclear. Null, reading nothing, otherwise.
+   */
+  private mixedNumber(): Expr | null {
+    const before = this.tokens[this.pos - 1];
+    if (before && (before.t !== 'op' || !MIXED_MAY_FOLLOW.has(before.v))) return null;
+    const whole = this.peek();
+    if (whole?.t !== 'num' || !whole.whole) return null;
+    const fraction = readFraction(this.tokens, this.pos + 1);
+    if (
+      !fraction ||
+      (this.tokens[fraction.end]?.t === 'op' && this.tokens[fraction.end]?.v === '^')
+    )
+      return null;
+    if (!isProperFraction(fraction.num, fraction.den)) return null;
+    this.pos = fraction.end;
+    return { k: 'mixed', whole: whole.v, num: fraction.num, den: fraction.den };
   }
 
   private group(): Expr {

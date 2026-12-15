@@ -23,6 +23,8 @@ export function canonical(e: Expr): string {
         : `sqrt(${canonical(e.arg)})`;
     case 'pm':
       return `±${wrap(e.arg, true)}`;
+    case 'mixed':
+      return `${e.whole} ${e.num}/${e.den}`;
     case 'sum':
       return canonicalSum(e.terms);
     case 'prod':
@@ -61,7 +63,10 @@ function canonicalProd(p: Prod): string {
     }
   };
   collect(p, false);
-  if (!neg && den.length === 0 && num.length === 1) return canonical(num[0] as Expr);
+  const only = den.length === 0 && num.length === 1 ? (num[0] as Expr) : null;
+  if (only && !neg) return canonical(only);
+  // A negative mixed number is written as typed: `-1 3/5`, which reads back as the same.
+  if (only?.k === 'mixed') return `-${canonical(only)}`;
   const numText = factors(num);
   const denText = factors(den);
   const body = denText

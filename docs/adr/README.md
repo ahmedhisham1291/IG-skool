@@ -80,3 +80,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0077](0077-token-refresh-refused-for-load.md) | A token refresh refused for load keeps the phone's session: it fails like a lost connection, pauses, and nothing goes out as nobody meanwhile |
 | [0078](0078-unit-test-lock-counts-completable-lessons.md) | The unit test lock counts the lessons that can be completed, as the section header does; one published end-of-unit test per unit |
 | [0079](0079-phone-reads-whole-and-protection-holds.md) | The phone reads a class whole or fails loudly, a broken picture asks for one new link, and screen protection is tried until it holds |
+| [0080](0080-mixed-numbers.md) | A mixed number is a whole number, a space (or nothing before `\frac`) and a proper fraction: `1 3/5` is 8/5, never 13/5; a minus applies to all of it |
