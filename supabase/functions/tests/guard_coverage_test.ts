@@ -10,8 +10,9 @@
 //   createPipelineHandler  content-publish only: the key of one publishing run, a rate limit,
 //                          strict input (W48)
 import assert from 'node:assert/strict';
-import type { z } from 'zod';
+import { z } from 'zod';
 import type { FunctionSpec } from '../_shared/handler.ts';
+import { looseObjects } from './strict_schema.ts';
 
 const SCHEDULED = new Set(['send-notification', 'weekly-report', 'storage-cleanup']);
 const WEBHOOKS = new Set(['mux-webhook', 'web-billing-webhook']);
@@ -108,11 +109,58 @@ Deno.test(
       assert.equal(spec.name, name);
       assert.ok(spec.guard.roles.length > 0, `${name}: no roles`);
       assert.ok(spec.rateLimit.length > 0, `${name}: no rate limit`);
-      const extra = spec.input.safeParse({ unexpected_field: true });
-      assert.equal(extra.success, false, `${name}: accepts unknown fields`);
+      assert.deepEqual(looseObjects(spec.input), [], `${name}: accepts unknown fields`);
     }
   },
 );
+
+Deno.test('every input without a session (cron, code, publishing run) is strict too', async () => {
+  for (const name of [...SCHEDULED, ...CODE_SIGN_IN, ...PIPELINE]) {
+    const mod = await import(new URL(`${name}/logic.ts`, root).href);
+    assert.deepEqual(looseObjects(mod.spec.input), [], `${name}: accepts unknown fields`);
+  }
+});
+
+Deno.test('the strictness check finds loose objects that an unknown-field body misses', () => {
+  const kidId = z.string().uuid();
+  // A required field refuses `{ unexpected_field: true }` whether the object is strict or not.
+  const loose = z.object({ kid_id: kidId });
+  assert.equal(loose.safeParse({ unexpected_field: true }).success, false);
+  assert.equal(loose.safeParse({ kid_id: crypto.randomUUID(), extra: 1 }).success, true);
+  assert.deepEqual(looseObjects(loose), ['$']);
+
+  const nested = z.strictObject({
+    kind: z.literal('a'),
+    list: z.array(z.object({ id: kidId })).optional(),
+    pick: z.discriminatedUnion('t', [
+      z.strictObject({ t: z.literal('x') }),
+      z.object({ t: z.literal('y') }).loose(),
+    ]),
+    either: z.union([z.string(), z.object({ n: z.number() }).nullable()]),
+    map: z.record(z.string(), z.object({ v: z.number() })),
+    piped: z.object({ p: z.string() }).transform((v) => v.p),
+    lazy: z.lazy(() => z.object({ deep: z.strictObject({ z: z.number() }) })),
+    both: z.intersection(z.strictObject({ a: z.number() }), z.object({ b: z.number() })),
+    open: z.strictObject({}).catchall(z.string()),
+  });
+  assert.deepEqual(looseObjects(nested).sort(), [
+    '$.both&right',
+    '$.either|1',
+    '$.lazy',
+    '$.list[]',
+    '$.map{}',
+    '$.open',
+    '$.pick|1',
+    '$.piped',
+  ]);
+
+  const strict = z.strictObject({
+    kid_id: kidId,
+    items: z.array(z.strictObject({ id: kidId })).max(3),
+    mode: z.discriminatedUnion('t', [z.strictObject({ t: z.literal('x') })]).default({ t: 'x' }),
+  });
+  assert.deepEqual(looseObjects(strict), []);
+});
 
 Deno.test(
   'functions that send messages, create accounts or check codes have an hourly limit',
@@ -138,8 +186,7 @@ Deno.test('content-publish, called with a run key, is strict and limited', async
 
 Deno.test('kid-sign-in, the one function without a session, is strict and limited', async () => {
   const mod = await import(new URL('kid-sign-in/logic.ts', root).href);
-  const extra = mod.spec.input.safeParse({ unexpected_field: true });
-  assert.equal(extra.success, false);
+  assert.deepEqual(looseObjects(mod.spec.input), []);
   const limits = mod.KID_SIGN_IN_LIMITS as Record<string, { max: number; windowS: number }>;
   assert.ok(limits.calls && limits.calls.max <= 60 && limits.calls.windowS >= 3600);
   assert.ok(limits.wrongPerAddress && limits.wrongPerAddress.max <= 20);
