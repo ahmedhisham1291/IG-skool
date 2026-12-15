@@ -129,6 +129,7 @@ describe('toFormValues', () => {
         precisionAmount: '2',
         units: 'cm',
         allowFraction: true,
+        kind: 'multiplier',
       }),
       { ...emptyQuestionValues('exact'), stem_md: 's', accepted: '2sqrt(3)', caseSensitive: true },
     ]) {
@@ -137,6 +138,57 @@ describe('toFormValues', () => {
       const back = toFormValues(check.question);
       expect(checkQuestion(back)).toEqual(check);
     }
+  });
+
+  const stored = (type: 'numeric' | 'exact', answer_key: object) => ({
+    type,
+    stem_md: 's',
+    options: null,
+    marks: 1,
+    calculator: true,
+    tags: [],
+    answer_key,
+    solution_md: '',
+  });
+  const saved = (values: QuestionFormValues) => {
+    const check = checkQuestion(values);
+    if (!check.ok) throw new Error('invalid form');
+    return check.question.answer_key;
+  };
+
+  it('shows the kind of a numeric key and saves it back (W134)', () => {
+    const values = toFormValues(stored('numeric', { value: 45, kind: 'bearing', units: ['°'] }));
+    expect(values.kind).toBe('bearing');
+    expect(saved(values)).toEqual({ value: 45, kind: 'bearing', units: ['°'] });
+    expect(saved({ ...values, kind: '' })).toEqual({ value: 45, units: ['°'] });
+  });
+
+  it('keeps a relative tolerance it does not show when the question is saved (W134)', () => {
+    const key = { value: 2.5, tolerance: { rel: 0.01 }, kind: 'multiplier' };
+    const values = toFormValues(stored('numeric', key));
+    expect(values.tolerance).toBe('');
+    expect(saved(values)).toEqual(key);
+    expect(saved({ ...values, value: '3' })).toEqual({ ...key, value: 3 });
+  });
+
+  it('lets a typed absolute tolerance replace a kept relative one', () => {
+    const values = toFormValues(stored('numeric', { value: 2.5, tolerance: { rel: 0.01 } }));
+    expect(saved({ ...values, tolerance: '0.1' })).toEqual({ value: 2.5, tolerance: { abs: 0.1 } });
+  });
+
+  it('drops the kept fields when the type changes', () => {
+    const values = toFormValues(stored('numeric', { value: 2.5, tolerance: { rel: 0.01 } }));
+    const asExact = { ...values, type: 'exact' as const, accepted: '5/2' };
+    expect(saved(asExact)).toEqual({ accepted: ['5/2'] });
+  });
+
+  it('keeps nothing when the form shows every field', () => {
+    expect(toFormValues(stored('numeric', { value: 1, tolerance: { abs: 0.1 } })).keptKey).toBe(
+      null,
+    );
+    expect(toFormValues(stored('exact', { accepted: ['x'], case_sensitive: true })).keptKey).toBe(
+      null,
+    );
   });
 
   it('keeps the row when a stored key is malformed', () => {
