@@ -848,6 +848,18 @@
         "order of operations",
         "indices"
       ]
+    },
+    {
+      "ref": "estimate-nearest-ten",
+      "type": "numeric",
+      "stem_md": "Round each number to the nearest $10$ to estimate $(-48) \\times (-31)$.",
+      "answer_key": {
+        "value": 1500
+      },
+      "solution_md": "$-48$ rounds to $-50$ and $-31$ rounds to $-30$.\n\n$(-50) \\times (-30) = 1500$: the signs are the same, so the answer is positive.\n\n$-1500$ has the wrong sign; $1488$ is the exact answer, not the estimate.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "estimation"]
     }
   ],
   "quiz": {
@@ -888,6 +900,9 @@
       },
       {
         "ref": "inverse-two-divisions"
+      },
+      {
+        "ref": "estimate-product"
       },
       {
         "ref": "estimate-square-negative"
@@ -945,7 +960,7 @@
         "ref": "index-order"
       },
       {
-        "ref": "estimate-product"
+        "ref": "estimate-nearest-ten"
       },
       {
         "ref": "estimate-quotient"
