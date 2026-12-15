@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(29);
+select plan(32);
 
 select tests.make_world();
 
@@ -98,6 +98,18 @@ select is(tests.w214_rows(4), 1::bigint, 'and that trial is the family''s only e
 select is(public.grant_free_week(tests.w214_id(4), tests.w214_id(41)), null::timestamptz,
   'a second call gives nothing');
 select is(tests.w214_rows(4), 1::bigint, 'and adds nothing');
+
+-- Lock order (a race cannot run here: the source is read) ---------------------------------------
+create function pg_temp.src(p_name text) returns text language sql as $$
+  select p.prosrc from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+  where n.nspname = 'public' and p.proname = p_name $$;
+select ok(pg_temp.src('recompute_family_access')
+    ~ 'from public\.profiles k\s+where k\.parent_id = recompute_family_access\.parent and k\.role = ''kid''\s+order by k\.id\s+for key share',
+  'recompute_family_access() takes a key-share lock on the family''s kids in id order');
+select ok(split_part(pg_temp.src('recompute_family_access'), 'for key share', 1) ~ 'for update',
+  'after the parent''s row lock');
+select ok(split_part(pg_temp.src('recompute_family_access'), 'for key share', 1) !~ 'public\.entitlements',
+  'and before it touches any entitlement');
 
 -- Who may call what ------------------------------------------------------------------------------
 select ok((select p.prosecdef and p.proconfig = array['search_path=""'] from pg_proc p

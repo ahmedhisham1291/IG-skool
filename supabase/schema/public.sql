@@ -3093,6 +3093,12 @@ begin
   if not found then
     raise exception 'not a parent' using errcode = '22023';
   end if;
+  -- The family's kids in a fixed order, after the parent: a kid deletion under way finishes
+  -- first (and the kid is then gone), or waits until this recompute has committed.
+  perform 1 from public.profiles k
+  where k.parent_id = recompute_family_access.parent and k.role = 'kid'
+  order by k.id
+  for key share;
 
   select pl.level, pp.level, s.current_period_end,
     case when s.status = 'cancelled' then s.current_period_end

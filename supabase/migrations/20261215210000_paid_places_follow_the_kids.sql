@@ -9,6 +9,13 @@
 -- subscriptions. grant_free_week() now takes the parent's row first (as the kid-limit trigger,
 -- recompute_family_access(), web_billing_apply() and web_billing_schedule() do) before it locks
 -- family_billing; the recompute at its end takes the parent's row again, already held.
+--
+-- recompute_family_access() also takes a key-share lock on the family's kid rows (by id) right
+-- after the parent's row. A kid deletion (auth.users, then the kid's profiles row, then the
+-- kid's own rows) never locks the parent, family_billing or subscriptions, so without it a
+-- recompute that deleted the kid's pro row and then re-inserted one could deadlock with the
+-- deletion, or fail its foreign-key check once the kid was gone. Full order: parent, then
+-- family_billing, then subscriptions, then the kid rows, then entitlements.
 
 create or replace function public.grant_free_week(p_parent uuid, p_kid uuid, p_memory text[] default '{}')
 returns timestamptz
@@ -49,3 +56,74 @@ comment on function public.grant_free_week(uuid, uuid, text[]) is
   'create-kid: the kid''s free week while the family has used fewer than 3, then the family''s paid places (adr 0085). Service role only.';
 revoke all on function public.grant_free_week(uuid, uuid, text[]) from public, anon, authenticated;
 grant execute on function public.grant_free_week(uuid, uuid, text[]) to service_role;
+
+-- The family's best covering subscription gives level L and an end (period end, or grace end
+-- when later). Its first L kids by profile creation get a `pro` row to that end; when a lower
+-- level is pending, the kids above it end at the renewal (current_period_end). Returns the
+-- number of kids covered.
+create or replace function public.recompute_family_access(parent uuid)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_level integer := 0;
+  v_pending integer;
+  v_period_end timestamptz;
+  v_end timestamptz;
+  v_count integer;
+begin
+  perform 1 from public.profiles p where p.id = recompute_family_access.parent and p.role = 'parent' for update;
+  if not found then
+    raise exception 'not a parent' using errcode = '22023';
+  end if;
+  -- The family's kids in a fixed order, after the parent: a kid deletion under way finishes
+  -- first (and the kid is then gone), or waits until this recompute has committed.
+  perform 1 from public.profiles k
+  where k.parent_id = recompute_family_access.parent and k.role = 'kid'
+  order by k.id
+  for key share;
+
+  select pl.level, pp.level, s.current_period_end,
+    case when s.status = 'cancelled' then s.current_period_end
+      else greatest(s.current_period_end, s.grace_ends_at) end
+  into v_level, v_pending, v_period_end, v_end
+  from public.subscriptions s
+  join public.plans pl on pl.id = s.plan_id
+  left join public.plans pp on pp.id = s.pending_plan_id
+  where s.parent_id = recompute_family_access.parent
+    and s.status in ('active', 'in_grace', 'billing_retry', 'cancelled', 'duplicate')
+    and pl.level is not null
+    and s.current_period_end is not null
+    and greatest(s.current_period_end, s.grace_ends_at) > now()
+  order by pl.level desc, s.current_period_end desc
+  limit 1;
+  v_level := coalesce(v_level, 0);
+
+  delete from public.entitlements e
+  using public.profiles k
+  where e.user_id = k.id and e.kind = 'pro' and k.parent_id = recompute_family_access.parent;
+
+  if v_level = 0 then
+    return 0;
+  end if;
+
+  insert into public.entitlements (user_id, subject_id, source, kind, starts_at, ends_at)
+  select ranked.id, null, 'subscription', 'pro', now(),
+    case when v_pending is not null and v_pending < v_level and ranked.n > v_pending
+      then least(v_end, v_period_end) else v_end end
+  from (
+    select k.id, row_number() over (order by k.created_at, k.id) as n
+    from public.profiles k
+    where k.parent_id = recompute_family_access.parent and k.role = 'kid'
+  ) ranked
+  where ranked.n <= v_level;
+  get diagnostics v_count = row_count;
+  return v_count;
+end;
+$$;
+comment on function public.recompute_family_access(uuid) is
+  'Rebuilds a family''s pro entitlements from its subscription and its kids in creation order (adr 0085). Service role only.';
+revoke all on function public.recompute_family_access(uuid) from public, anon, authenticated;
+grant execute on function public.recompute_family_access(uuid) to service_role;
