@@ -4,18 +4,19 @@
 import assert from 'node:assert/strict';
 import type { z } from 'zod';
 import { MockEmailSender } from '../email.ts';
-import type {
-  EventContext,
-  KidRef,
-  KidWeekData,
-  NewNotification,
-  NotificationEvent,
-  NotifyStore,
-  NotifySwitch,
-  PushTicketRow,
-  PushTokenRow,
-  Recipient,
-  StoredNotification,
+import {
+  type EventContext,
+  type KidRef,
+  type KidWeekData,
+  MAX_EVENT_CLAIMS,
+  type NewNotification,
+  type NotificationEvent,
+  type NotifyStore,
+  type NotifySwitch,
+  type PushTicketRow,
+  type PushTokenRow,
+  type Recipient,
+  type StoredNotification,
 } from '../notify_ports.ts';
 import { MockPushSender } from '../push.ts';
 import { createScheduledHandler, type ScheduledDeps, type ScheduledSpec } from '../scheduled.ts';
@@ -90,7 +91,11 @@ export class FakeNotify implements NotifyStore {
   ]);
   /** Used kid sign-in codes and their kid. */
   signIns = new Map<string, string>([[N.signInKid1, IDS.kid1]]);
-  events: (NotificationEvent & { processed: boolean; error: string | null })[] = [];
+  events: (NotificationEvent & {
+    processed: boolean;
+    error: string | null;
+    claimed_at: Date | null;
+  })[] = [];
   notifications: StoredNotification[] = [];
   pushOff = new Set<string>();
   weeklyOff = new Set<string>();
@@ -111,12 +116,22 @@ export class FakeNotify implements NotifyStore {
       tries: 0,
       processed: false,
       error: null,
+      claimed_at: null,
     });
   }
 
+  /** As claim_notification_events(): unclaimed, or claimed more than 5 minutes ago. */
   claimEvents(limit: number) {
-    const due = this.events.filter((e) => !e.processed && e.tries < 5).slice(0, limit);
-    for (const e of due) e.tries++;
+    const now = this.clock();
+    const stale = now.getTime() - 5 * 60 * 1000;
+    const due = this.events
+      .filter((e) => !e.processed && e.tries < MAX_EVENT_CLAIMS)
+      .filter((e) => e.claimed_at === null || e.claimed_at.getTime() < stale)
+      .slice(0, limit);
+    for (const e of due) {
+      e.tries++;
+      e.claimed_at = now;
+    }
     return Promise.resolve(
       due.map(({ id, kind, entity_id, tries }) => ({ id, kind, entity_id, tries })),
     );
@@ -238,7 +253,30 @@ export class FakeNotify implements NotifyStore {
     const e = this.events.find((x) => x.id === id)!;
     e.error = error;
     if (error === null || giveUp) e.processed = true;
+    else e.claimed_at = null;
     return Promise.resolve();
+  }
+  releaseEvent(event: NotificationEvent) {
+    const e = this.events.find((x) => x.id === event.id && x.tries === event.tries);
+    if (e && !e.processed) {
+      e.tries--;
+      e.claimed_at = null;
+    }
+    return Promise.resolve();
+  }
+  closeAbandonedEvents(claimedBefore: Date, error: string) {
+    const stuck = this.events.filter(
+      (e) =>
+        !e.processed &&
+        e.tries >= MAX_EVENT_CLAIMS &&
+        e.claimed_at !== null &&
+        e.claimed_at.getTime() < claimedBefore.getTime(),
+    );
+    for (const e of stuck) {
+      e.processed = true;
+      e.error = error;
+    }
+    return Promise.resolve(stuck.length);
   }
   pruneEvents() {
     return Promise.resolve();

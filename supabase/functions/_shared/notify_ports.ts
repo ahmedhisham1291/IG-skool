@@ -3,6 +3,9 @@
 // in memory.
 import type { NotificationData, NotificationKind } from '@ig-skool/shared';
 
+/** claim_notification_events() in SQL takes only events with fewer tries than this. */
+export const MAX_EVENT_CLAIMS = 5;
+
 export interface NotificationEvent {
   id: string;
   kind: NotificationKind;
@@ -100,6 +103,13 @@ export interface NotifyStore {
   deleteTickets(ticketIds: string[]): Promise<void>;
   /** Ends an event: processed when `error` is null or `giveUp`; otherwise left for a retry. */
   finishEvent(id: string, error: string | null, giveUp: boolean): Promise<void>;
+  /** Hands a claimed event back: unclaimed, and its try not counted (docs/adr/0089). */
+  releaseEvent(event: NotificationEvent): Promise<void>;
+  /**
+   * Closes, unsent and with this error, the events at their last try that are still open and were
+   * claimed before this time: no claim takes them again. Returns how many.
+   */
+  closeAbandonedEvents(claimedBefore: Date, error: string): Promise<number>;
   /** Deletes events processed before this time. */
   pruneEvents(before: Date): Promise<void>;
 

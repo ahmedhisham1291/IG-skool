@@ -143,6 +143,7 @@ Deno.test('send-notification: a repeated run or event writes and pushes nothing 
   assert.equal((await run(env)).events, 0);
   // The same event raised again (for example after a retry) is deduplicated per user.
   env.notify.events[0]!.processed = false;
+  env.notify.events[0]!.claimed_at = null;
   const again = await run(env);
   assert.equal(again.notifications, 0);
   assert.equal(env.notify.notifications.length, rows);
