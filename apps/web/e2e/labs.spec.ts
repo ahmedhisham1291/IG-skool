@@ -561,7 +561,7 @@ test('equations lab: balance moves, both sides, fractions, rectangle and practic
   expect(lab.problems).toEqual([]);
 });
 
-test('inequalities lab: signs, integers, solving, reverse and practice', async ({ page }) => {
+test('inequalities part 1 lab: signs, integers, intervals and practice', async ({ page }) => {
   const lab = await openLab(page, 'y8-2-12-inequalities');
   const click = async (label: string, times = 1) => {
     for (let i = 0; i < times; i += 1) await page.getByRole('button', { name: label }).click();
@@ -579,30 +579,23 @@ test('inequalities lab: signs, integers, solving, reverse and practice', async (
 
   await page.getByRole('tab', { name: '2 Integers' }).click();
   await expect(page.locator('#deck')).toContainText('−1, 0, 1, 2, 3');
+  await expect(page.locator('#deck')).toContainText('neither open nor closed');
   await click('Closed circle at lower end');
   await expect(page.locator('#stageTitle')).toHaveText('−2 ≤ x ≤ 3');
+  await expect(page.locator('#deck')).toContainText('closed interval: both ends included');
   await expect(page.locator('#deck .metric').nth(2)).toContainText('6');
 
-  await page.getByRole('tab', { name: '3 Solve' }).click();
-  await expect(page.locator('#solveAnswer')).toHaveText('x < 3');
-  await click('Decrease a', 3);
-  await expect(page.locator('#stageTitle')).toHaveText('−2x + 1 < 7');
-  await expect(page.locator('#solveAnswer')).toHaveText('x > −3');
-  await expect(page.locator('#deck .metric.flip')).toContainText('reversed');
-
-  await page.getByRole('tab', { name: '4 Reverse' }).click();
-  await expect(page.locator('#stageTitle')).toHaveText('2 < 5   →   −2 > −5');
-
-  await page.getByRole('tab', { name: '5 Practice' }).click();
+  await page.getByRole('tab', { name: '3 Practice' }).click();
   await click('Challenge 5');
-  await click('Move boundary left', 3);
+  await click('Move lower end left', 2);
+  await click('Move upper end right', 1);
   await click('Check');
   await expect(page.locator('#feedback')).toHaveText(
-    'Not yet. You showed x > −3. Dividing by −2 reverses the sign.',
+    'Not yet. You showed −3 < x < 2. Check which ends are included.',
   );
-  await click('Arrow direction');
+  await click('Closed circle at upper end');
   await click('Check');
-  await expect(page.locator('#feedback')).toHaveText('Correct: x < −3.');
+  await expect(page.locator('#feedback')).toHaveText('Correct: −3 < x ≤ 2.');
   await expect(page.locator('#deck .count')).toHaveText('1 of 6 done');
   expect(await smallTargets(page)).toEqual([]);
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);

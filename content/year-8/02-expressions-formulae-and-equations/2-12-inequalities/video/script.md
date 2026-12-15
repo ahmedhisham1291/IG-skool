@@ -1,168 +1,143 @@
-# Inequalities: video script
+# Video script: Inequalities: part 1
 
-- **Lesson:** Year 8, Unit 2 Expressions, formulae and equations, lesson 2.12 Inequalities (with the Year 9 extension taught in the same lesson)
-- **Target length:** just under 5 minutes (8 scenes, 298 seconds, about 681 words at about 145 words a minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+- **Lesson:** Year 8, Unit 2 Expressions, formulae and equations, lesson 2.12 "Inequalities: part 1" (the Year 8 section on inequalities; solving inequalities is in part 2, lesson 2.13)
+- **Target length:** about 4 minutes 30 seconds (8 scenes)
+- **Voice:** "Sattar", warm explainer, about 145 words a minute
 - **Learning objectives:**
-  - Read and write the four inequality signs, and say "at least" and "at most" as signs.
-  - Show an inequality on a number line with open and closed circles.
-  - List the integers that satisfy an inequality.
-  - Solve linear inequalities, two-sided inequalities and inequalities with the letter on both sides.
-  - Reverse the sign when multiplying or dividing by a negative number, and explain why.
-  - Form and solve an inequality from a context, and give an answer that makes sense.
+  - Read and write the four inequality signs, in symbols and in words ("at least", "at most").
+  - Show an inequality on a number line with open and closed circles; read one from a number line.
+  - Read and write two-sided inequalities; know open and closed intervals.
+  - Find the smallest and largest integer and list the integers, also with decimal and negative ends.
+  - Recognise equivalent inequalities, write a two-sided inequality the other way round, and join two inequalities into one (or see that they cannot be joined).
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). A mystery in the first ten seconds (a phone game tournament for "at least fifteen and less than thirty": Tarek is at level thirty and sure he can play), answered in scene 4 and paid off in scene 8 (he was put in the next cup and lasted ten seconds). Running gag: Tarek always grabs the end value, even when it is not included (scenes 1, 5 and 8). Every number, definition and method is exact; the humour never changes the maths.
+- **Characters (all invented):** Tarek and his sister Lina. The game is invented and has no name beyond its "Nile Cup".
+- **Pronunciation:** none needed. Letters are read as letters ("x", "L", "p").
+- **Book note:** an interval is closed only when both ends are included and open only when neither is; one that includes one end only is neither (scene 4).
 
-## Style notes for the animator
+**Canvas:** 1920 × 1080, background `paper`. Text `ink`, Jost for numbers and titles, Inter for words, KaTeX for maths. A number line is an `ink` axis with ticks and Jost labels; the values that fit are a thick `skyDeep` line drawn just above the axis, with a closed circle (filled `skyDeep`) or an open circle (white inside, `skyDeep` ring) at each end, and an arrow head where the values go on for ever. Integers that fit are `brassDeep` dots on the axis. Corners are kept free of small content (the moving username).
 
-- Canvas 1920 × 1080, background `paper`. Text and lines `ink`. Number lines are 2 px `ink` with
-  ticks and Jost labels; solution circles are 18 px radius with a 6 px `sky-deep` stroke: white
-  inside when open, filled when closed. Rays and segments are 7 px `sky-deep`.
-- Final answers in `success`; a reversed sign is flagged in `danger`. Integer solutions are
-  `brass-deep` dots.
-- Titles in Jost, text in Inter, maths in KaTeX. Sentence case.
-- Nothing in the corner zones; the pause sign sits below the last card, clear of the corners.
-- One brass arc at the very end closes over 600 ms.
-- Pronunciation: no notes needed.
+---
 
 ## Scene 1: Hook
 
 **Narration:**
-"At a water park in Ain Sokhna, a sign by the big slide says: riders must be at least one hundred
-and thirty centimetres tall. Salma is one hundred and twenty-eight centimetres. Adam is exactly
-one hundred and thirty. Farida is one hundred and forty-one. Who can ride? Adam and Farida can,
-but Salma cannot. The rule is not one number. It is a whole range of heights. Today we learn to
-write ranges like this, draw them, and solve them."
+Tarek is at level thirty in his favourite phone game, and a new tournament called the Nile Cup has just opened. The rule says your level must be at least fifteen and less than thirty. His sister Lina is at level fifteen exactly. Tarek is sure he is in, because thirty sounds like the top of the range. By the end of this video you will know who can play, and why Tarek lost in ten seconds.
 
 **On screen:**
-1. 0.0 s: the title "Inequalities" at (960, 110), Jost 64 px; a ground line from x = 600 to 1320 at y = 760.
-2. "riders must be at least": a dashed `brass` line at the 130 cm height (y = 318), labelled "at least 130 cm" in `brass-deep`.
-3. As each name is said: a `tile` bar drawn to scale (3.4 px per cm) for Salma (128 cm, x = 720), Adam (130 cm, x = 960) and Farida (141 cm, x = 1200), name below, height above.
-4. "Adam and Farida can": "yes" in `success` under Adam and Farida; "but Salma cannot": "no" in `danger` under Salma.
-5. "It is a whole range": the bars fade; a number line from 110 to 150 at y = 560 with a closed `sky-deep` circle at 130 and an arrow to the right; "heights of 130 cm and more" below.
-6. "Today we learn": "write  draw  solve" at (960, 840).
+1. 0.0 s: title "Inequalities: part 1" at (960, 110), brass underline; a phone-game card (surface, line border, radius 28) at (960, 380), 900 × 250: "Nile Cup" in Jost.
+2. "at least fifteen and less than thirty": "Level: at least 15 and less than 30" inside the card at (960, 420).
+3. "His sister Lina": "Lina: level 15" at (700, 620). "Tarek is sure": "Tarek: level 30" at (1220, 620) and "I'm in!" in `danger` under it.
+4. "who can play": a large brass question mark at (960, 820).
 
-**Duration:** 36 seconds
+**Duration:** 28 s
 
-## Scene 2: The four signs
+---
+
+## Scene 2: Four signs
 
 **Narration:**
-"There are four inequality signs. The open side of each sign faces the bigger number. x is less
-than four. x is greater than four. Add a line underneath, and the sign also allows equal. x is
-less than or equal to four. We say x is at most four. x is greater than or equal to four. We say x
-is at least four. So the slide rule is h is greater than or equal to one hundred and thirty."
+There are four inequality signs, and the wide end of each sign faces the bigger value. The first means is less than, and the second means is greater than. With a line underneath, they mean less than or equal to, and greater than or equal to. So at least fifteen means fifteen or more, and at most fifteen means fifteen or less. And x greater than seven means every number bigger than seven, like seven point one, nine, or a thousand.
 
 **On screen:**
-1. 0.0 s: the heading "The four signs" at (960, 140).
-2. "The open side of each sign": "5 > 2" large at (960, 520), "open side faces the bigger number" below in `muted`.
-3. As each sign is said, a row: the sign at x = 600, its words from x = 690, the example in `sky-deep` at x = 1260 (rows at y = 270, 400, 530, 660, hairlines between).
-4. "at most 4" and "at least 4" appear under the last two examples when said.
-5. "So the slide rule is": "h ≥ 130" at (960, 820) with a `brass` box drawn around it.
+1. 0.0 s: four cards at y = 380, x = 390, 770, 1150 and 1530, each with a sign in Jost 96 px: <, >, ≤, ≥.
+2. "means is less than": "less than" under the first card. "the second means is greater than": "greater than" under the second. "less than or equal to": under the third. "greater than or equal to": under the fourth.
+3. "at least fifteen means": "at least 15: L ≥ 15" at (660, 600). "at most fifteen means": "at most 15: L ≤ 15" at (1260, 600).
+4. "And x greater than seven": "x > 7:" at (700, 740); "7.1", "9", "1000" appear to its right as said, in `success`.
 
-**Duration:** 36 seconds
+**Duration:** 34 s
 
-## Scene 3: Number lines
+---
+
+## Scene 3: Circles on a number line
 
 **Narration:**
-"An inequality has many answers, so we show them on a number line. Take x is greater than negative
-one. Draw an open circle at negative one. Open means negative one itself is not included. Then
-draw an arrow to the right, over every bigger number. Now take x is less than or equal to three.
-This time the circle is closed, because three is included. And the arrow points to the left."
+A number line shows all the values at once. For x greater than or equal to negative two, put a closed circle on negative two, because it is included. Then draw a line to the right with an arrow, as the values go on for ever. For x less than three, put an open circle on three, because three is not included, and draw the arrow to the left. Closed circles go with the signs that have a line underneath.
 
 **On screen:**
-1. 0.0 s: a number line from −4 to 5 at y = 400.
-2. "Take x is greater than negative one": "x > −1" at the left above the line.
-3. "Draw an open circle": an open `sky-deep` circle above −1; "open: not included" at the right in `muted`.
-4. "Then draw an arrow": a thick `sky-deep` arrow to the right.
-5. "Now take x is less than": a second number line at y = 720, "x ≤ 3"; "This time the circle is closed": a filled circle above 3; "closed: included"; "And the arrow points": an arrow to the left.
+1. 0.0 s: two number lines from −5 to 5, x = 560 to 1360, at y = 400 and y = 700; "x ≥ −2" at (300, 340) and "x < 3" at (300, 640).
+2. "put a closed circle on negative two": a closed circle above −2 on the top line. "draw a line to the right": the thick line and arrow to the right.
+3. "put an open circle on three": an open circle above 3 on the bottom line. "draw the arrow to the left": the line and arrow to the left.
+4. "Closed circles go with": "closed circle: ≤ and ≥" at (760, 880) and "open circle: < and >" at (1180, 880).
 
-**Duration:** 32 seconds
+**Duration:** 33 s
 
-## Scene 4: Integers and solving
+---
+
+## Scene 4: Two-sided inequalities and intervals
 
 **Narration:**
-"Sometimes we only want integers. Take negative two is less than n, and n is at most three.
-Negative two is not included, so start at negative one. Three is included. The integers are
-negative one, zero, one, two and three. Five integers. Now let's solve one. Three x plus five is
-less than twenty-six. Solve it like an equation. Subtract five from both sides. Three x is less
-than twenty-one. Divide both sides by three. x is less than seven. The answer is still a range."
+Back to the Nile Cup, where the rule becomes fifteen is less than or equal to L, which is less than thirty. Read it from the letter: L is at least fifteen, and less than thirty. On a number line it is one piece of line, with a closed circle on fifteen and an open circle on thirty. So Lina, on level fifteen, is in, and Tarek, on level thirty, is out. All the numbers between two ends make an interval. If both ends are included, it is a closed interval, and if neither end is, it is an open interval. This rule includes just one of its ends, so it is neither open nor closed.
 
 **On screen:**
-1. 0.0 s: "−2 < n ≤ 3" at (960, 230) and a number line from −4 to 5 at y = 480.
-2. "Negative two is not included": an open circle above −2. "Three is included": a closed circle above 3 and the segment between them.
-3. "The integers are": `brass-deep` dots pop on −1, 0, 1, 2 and 3, and the list "−1, 0, 1, 2, 3" appears; "Five integers": "five integers" in `brass-deep`.
-4. "Now let's solve one": clear. Lines appear when said, aligned on the right at x = 900: "3x + 5 < 26", "3x < 21" (subtract 5 from both sides), "x < 7" in `success` (divide both sides by 3).
-5. "The answer is still a range": "a range, not one number" in `sky-deep` at (960, 820).
+1. 0.0 s: a number line from 10 to 35 (step 5) at y = 470, x = 560 to 1360.
+2. "the rule becomes fifteen": "15 ≤ L < 30" at (960, 220).
+3. "a closed circle on fifteen": closed circle above 15 and the line drawn to 30; "an open circle on thirty": open circle above 30.
+4. "So Lina, on level fifteen": "Lina ✓" in `success` under 15. "Tarek, on level thirty, is out": "Tarek ✗" in `danger` under 30.
+5. "If both ends are included": "−2 ≤ x ≤ 3: closed interval" at (960, 680). "if neither end is": "−2 < x < 3: open interval" at (960, 770). "neither open nor closed": "15 ≤ L < 30: neither" in `brassDeep` at (960, 860).
 
-**Duration:** 38 seconds
+**Duration:** 42 s
 
-## Scene 5: Two-sided inequalities
+---
+
+## Scene 5: Integers between the ends
 
 **Narration:**
-"Here is a two-sided inequality. Negative five is less than three x plus one, and that is at most
-ten. It has three parts, so do the same to all three. Subtract one from every part. Negative six
-is less than three x, which is at most nine. Divide every part by three. Negative two is less than
-x, which is at most three. On the number line, that is one piece, from an open circle at negative
-two to a closed circle at three."
+Sometimes only integers count, which means whole numbers, positive, negative or zero. Take negative three point five is less than x, which is less than or equal to two. Negative four is to the left of negative three point five, so the smallest integer is negative three. Two is included, so the largest integer is two. That gives six integers, from negative three up to two. Tarek started his list at negative four, which is his favourite mistake again: grabbing an end that is not his.
 
 **On screen:**
-1. 0.0 s: "−5 <  3x + 1  ≤ 10" in three columns (x = 640, 860, 1080) at y = 220.
-2. "It has three parts": "three parts" at the right in `muted`.
-3. "Subtract one from every part": three `sky-deep` arrows down, label "subtract 1 from all three parts"; "Negative six is less than": "−6 < 3x ≤ 9".
-4. "Divide every part by three": three more arrows and the label; "Negative two is less than x": "−2 < x ≤ 3" in `success`.
-5. "On the number line": a number line at y = 760; an open circle at −2, a closed circle at 3 and the segment between them, each when said.
+1. 0.0 s: "−3.5 < x ≤ 2" at (960, 220); a number line from −5 to 3 at y = 480, x = 560 to 1360, with the open circle at −3.5, the line, and the closed circle at 2.
+2. "Negative four is to the left": a `danger` ring around −4. "so the smallest integer is negative three": a brass-deep dot on −3.
+3. "so the largest integer is two": a dot on 2. "That gives six integers": dots on −2 to 1; "−3, −2, −1, 0, 1, 2" at (960, 660); "six integers" in `success` at (960, 740).
+4. "Tarek started his list": "Tarek: −4, −3, …" in `danger` at (820, 850); "grabbing an end": "✗ not included" in `danger` at (1180, 850).
 
-**Duration:** 37 seconds
+**Duration:** 38 s
 
-## Scene 6: Letters on both sides
+---
+
+## Scene 6: Equivalent inequalities
 
 **Narration:**
-"What if x is on both sides? Seven x minus four is greater than or equal to three x plus twelve.
-First, take three x away from both sides. That leaves four x minus four on the left. Next, add
-four to both sides. Four x is greater than or equal to sixteen. Last, divide by four. x is greater
-than or equal to four. Taking away the smaller number of x keeps the x term positive."
+Inequalities that say exactly the same thing are called equivalent inequalities. Start with x greater than four, and add three to both sides to get x plus three is greater than seven. Or multiply both sides by two, a positive number, to get two x is greater than eight. All three have exactly the same solutions. You can also read a rule from right to left, if you turn both signs round. Thirty is greater than L, which is at least fifteen, is still the Nile Cup rule.
 
 **On screen:**
-1. 0.0 s: "7x − 4 ≥ 3x + 12" right-aligned at x = 1000, y = 240.
-2. "What if x is on both sides?": "x on both sides" in `sky-deep` beside it.
-3. Each step appears when said, with its reason in `muted`: "4x − 4 ≥ 12" (take 3x from both sides), "4x ≥ 16" (add 4 to both sides), "x ≥ 4" in `success` (divide both sides by 4).
-4. "Taking away the smaller number": "take away the smaller number of x" in `sky-deep` at (960, 860).
+1. "Start with x greater than four": "x > 4" at (560, 230).
+2. "add three to both sides": "+3 on both sides" in `muted` at (560, 300); "to get x plus three": "x + 3 > 7" at (560, 365). "multiply both sides by two": "×2 on both sides" at (560, 435); "to get two x": "2x > 8" at (560, 500).
+3. "All three have exactly the same solutions": a number line from 0 to 8 at y = 700, x = 260 to 860, with an open circle at 4 and an arrow to the right; "same solutions" in `success` at (560, 575).
+4. "read a rule from right to left": "15 ≤ L < 30" at (1380, 300); "if you turn both signs round": "turn both signs round" in `muted`; "Thirty is greater than L": "30 > L ≥ 15" at (1380, 460); "is still the Nile Cup rule": "the same rule" in `success` at (1380, 540).
 
-**Duration:** 34 seconds
+**Duration:** 33 s
 
-## Scene 7: Dividing by a negative
+---
+
+## Scene 7: Joining two inequalities
 
 **Narration:**
-"Here is the big idea. Start with something true. Two is less than five. Now multiply both sides
-by negative one. You get negative two and negative five. But look at the number line. Negative two
-is to the right, so it is bigger! The order has swapped. So when you multiply or divide by a
-negative number, you must reverse the sign. Try eleven minus two x is greater than five. Subtract
-eleven. Negative two x is greater than negative six. Divide by negative two, and reverse the sign.
-x is less than three."
+Two rules can often be joined into one, like p greater than negative one and p less than or equal to six. Write the first one as negative one is less than p, then put the pieces together. Negative one is less than p, which is less than or equal to six. On a number line, that is where the two arrows overlap. But p less than negative three and p greater than five cannot be joined, because the two arrows never meet.
 
 **On screen:**
-1. 0.0 s: a number line from −6 to 6 at y = 330.
-2. "Two is less than five": "2 < 5" above; a `sky-deep` dot on 2 and a `brass-deep` dot on 5.
-3. "Now multiply both sides": "multiply both sides by −1" in `danger`. "You get negative two": a second number line at y = 650 with the dots on −2 and −5.
-4. "so it is bigger": "−2 > −5" with the ">" in `danger`; "The order has swapped": "the order has swapped" in `muted`.
-5. "So when you multiply or divide": the rule "× or ÷ by a negative: reverse the sign" replaces "−2 > −5".
-6. "Try eleven minus two x": clear; "11 − 2x > 5", then "−2x > −6" (subtract 11), then "x < 3" in `success` with "divide by −2: reverse the sign" in `danger`, each when said.
+1. 0.0 s: a number line from −5 to 8 at y = 640, x = 520 to 1400; "p > −1 and p ≤ 6" at (960, 200).
+2. "like p greater than negative one": an arrow from an open circle at −1 to the right at y = 460, and an arrow from a closed circle at 6 to the left at y = 530; "where the two arrows overlap": the overlap from −1 to 6 in `success` at y = 590.
+3. "Write the first one as negative one is less than p": "−1 < p" at (960, 290). "Negative one is less than p, which": it becomes "−1 < p ≤ 6" in `success`.
+4. "But p less than negative three": the arrows and overlap fade; "p < −3 and p > 5" at (960, 200); arrows from open circles at −3 (left) and 5 (right). "the two arrows never meet": "no number fits both" in `danger` at (960, 780).
 
-**Duration:** 41 seconds
+**Duration:** 34 s
 
-## Scene 8: Context and recap
+---
+
+## Scene 8: Recap and your turn
 
 **Narration:**
-"Now a real-life one. Nour has two hundred and fifty pounds. A bag costs thirty-five pounds, and
-notebooks cost fifteen pounds each. So thirty-five plus fifteen n is at most two hundred and
-fifty. That gives n is at most fourteen point three three. She can buy fourteen notebooks, not
-fifteen. Let's recap. Open circles for less than and greater than. Closed circles when equal is
-allowed. Do the same to every part. And reverse the sign when you multiply or divide by a negative
-number. Now your turn. Pause the video and solve three minus two x is at most eleven."
+To recap, use an open circle for less than and greater than, and a closed circle when the end is included. Before you list integers, check whether each end is included. Now it is your turn: join x greater than or equal to negative one point five, and x less than four, then list the integers. Pause the video here and try it before we go on. The answer is negative one point five is less than or equal to x, which is less than four, so the integers are negative one, zero, one, two and three. And Tarek was put in the next cup, because thirty is not less than thirty, so he faced level fifty players and lasted ten seconds.
 
 **On screen:**
-1. 0.0 s: "Nour: 250 pounds" at (960, 220), Jost 56 px.
-2. "A bag costs": "bag 35 pounds, notebooks 15 pounds each". "So thirty-five plus": "35 + 15n ≤ 250". "That gives n": "n ≤ 14.3...". "She can buy fourteen": "14 notebooks" in `success`.
-3. "Let's recap": clear; a hairline list from x = 560, one row when said: "Open circle: < and >", "Closed circle: ≤ and ≥", "Do the same to every part", "× or ÷ by a negative: reverse the sign".
-4. "Now your turn": the list fades; a `brass`-bordered card at (960, 500): "Your turn: solve 3 − 2x ≤ 11".
-5. "Pause the video": a pause sign below the card at (1362, 720) and a thin `brass` arc that closes once around it. The answer is not shown (it is x ≥ −4; the same question is in the quiz, `iq13-your-turn`).
+1. Two recap rows at x = 500, y = 280 and 400, each with a brass dot, each as said ("To recap", "Before you list integers").
+2. "Now it is your turn": the rows fade; a card at (960, 300): "Join x ≥ −1.5 and x < 4. List the integers."
+3. "Pause the video": a brass arc closes under the card at (960, 460).
+4. "The answer is": "−1.5 ≤ x < 4" at (960, 580). "so the integers are": "−1, 0, 1, 2, 3" in `success` at (960, 670).
+5. "And Tarek was put": "Tarek: level 30, next cup, 10 seconds" in `muted` at (960, 780).
 
-**Duration:** 44 seconds
+**Duration:** 44 s
+
+---
+
+**Total:** 28 + 34 + 33 + 42 + 38 + 33 + 34 + 44 = 286 seconds planned (about 4 minutes 46 seconds).
