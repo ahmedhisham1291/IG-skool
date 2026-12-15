@@ -3,12 +3,15 @@
 // before the switches have been read (docs/adr/0082).
 import { render, waitFor } from '@testing-library/react-native';
 import type { FeatureName } from '@ig-skool/shared';
+import { logger } from '@/lib/logger';
 import { runBeforeSignOut } from '@/lib/signOutTasks';
 import { PushHost } from '../screens/PushHost';
 
 const TOKEN = 'one phone push token';
 const switches = { read: false, on: true };
 const mockCalls: string[] = [];
+/** A session is kept on the phone until the sign-out ends it. */
+const mockSession = { live: true };
 
 jest.mock('@/lib/featureSwitches', () => ({
   // The default (on) until read, as the real hook answers.
@@ -26,7 +29,9 @@ jest.mock('../api/inbox', () => ({
   registerToken: async (token: string) => {
     mockCalls.push(`register ${token}`);
   },
+  hasKeptSession: async () => mockSession.live,
   unregisterToken: async (token: string) => {
+    if (!mockSession.live) throw new Error('no session');
     mockCalls.push(`unregister ${token}`);
   },
 }));
@@ -47,6 +52,7 @@ jest.mock('@tanstack/react-query', () => ({
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 beforeEach(async () => {
+  mockSession.live = true;
   await runBeforeSignOut();
   mockCalls.length = 0;
   switches.read = false;
@@ -94,5 +100,19 @@ describe('the push token', () => {
     await waitFor(() => expect(mockCalls).toEqual([`register ${TOKEN}`]));
     await view.unmount();
     await waitFor(() => expect(mockCalls).toEqual([`register ${TOKEN}`, `unregister ${TOKEN}`]));
+  });
+
+  it('asks nothing, and logs nothing, when the host unmounts after a sign-out', async () => {
+    const errors = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+    switches.read = true;
+    const view = await render(<PushHost role="parent" />);
+    await waitFor(() => expect(mockCalls).toEqual([`register ${TOKEN}`]));
+    await runBeforeSignOut();
+    mockSession.live = false;
+    await view.unmount();
+    await flush();
+    expect(mockCalls).toEqual([`register ${TOKEN}`, `unregister ${TOKEN}`]);
+    expect(errors).not.toHaveBeenCalled();
+    errors.mockRestore();
   });
 });

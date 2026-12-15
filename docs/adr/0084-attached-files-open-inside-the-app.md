@@ -92,6 +92,10 @@ would only send families to ask the teacher for the file by other means, unprote
   `progress` once the file is read and every 25 pages; a page that sends nothing for 60 seconds
   counts as failed, and the viewer shows the error and its retry instead of the skeleton. Each
   retry waits 60 seconds longer than the one before, so a file that is only slow opens in the end.
+  Over the whole wait the limit is 10 minutes (20 after one retry, and so on), progress or not,
+  so a page that sends progress just under once a minute cannot keep the skeleton up for ever.
+  The bytes are already on the phone by then, so the connection plays no part; 10 minutes is many
+  times what reading and laying out a 20 MB file takes on a slow phone.
 - The download asks the HTTP stack not to store the file: `cache: 'no-store'` for a browser, and
   on the phone a `Cache-Control: no-store` request header, which OkHttp's cache on Android obeys
   (the phone's fetch ignores the cache mode). Whether iOS's URL cache obeys a request header is

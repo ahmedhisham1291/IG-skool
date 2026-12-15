@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 import { logger } from '@/lib/logger';
 import { onBeforeSignOut } from '@/lib/signOutTasks';
 import { pushDevice } from '../api/device';
-import { registerToken, unregisterToken } from '../api/inbox';
+import { hasKeptSession, registerToken, unregisterToken } from '../api/inbox';
 import { createTokenKeeper } from '../model/tokenKeeper';
 
 const keeper = createTokenKeeper({
@@ -15,6 +15,7 @@ const keeper = createTokenKeeper({
   getToken: () => pushDevice.getToken(),
   register: registerToken,
   unregister: unregisterToken,
+  hasSession: hasKeptSession,
 });
 
 function logFailure(where: string) {

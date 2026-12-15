@@ -35,7 +35,14 @@ a cron job.
   registration, no handling of taps; the host starts only after the switches have been read, and
   a token registered before the switch went off is removed when the host stops, and the phone
   asks the server to remove it before every sign-out, which works while the session is still
-  valid), and the push row of the notification settings. While
+  valid; a release made when no session is kept on the phone any more, which is the host
+  stopping after a sign-out whose own release already ran, asks nothing, so it logs no refusal.
+  A release still waits for a registration in flight with no bound of its own (sign-out as a
+  whole is cut off at 3 seconds): a bound inside the phone opens orders of events in which a
+  registration reaches the server after the removal, so the token stays under someone who has
+  signed out (two readings of the review of 15 December found four), and it needs another
+  approach, for example on the server; it stays open), and the push row of the notification
+  settings. While
   `weekly_email` is off the parents' weekly email row is hidden. A section with no row left is not
   shown. Each person's own `notification_prefs` are kept as they are.
 

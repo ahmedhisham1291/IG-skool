@@ -2,7 +2,9 @@
 // source. One plain line of small, regular, faint grey text (colors.watermark): no chip, no
 // outline, no blend. It sits in a corner of the picture, clear of the burnt-in captions and the
 // player's controls, and moves to another corner at random every 10 seconds. It ignores touches
-// and is hidden from the screen reader; nothing in the app turns it off.
+// and is hidden from the screen reader; nothing in the app turns it off. A name still too wide at
+// the 11-point floor (a long run of m and w in the smallest mini player) is cut in the middle at
+// the picture's width, so it never runs past the edge.
 import {
   WATERMARK_CORNERS,
   WATERMARK_MOVE_MS,
@@ -88,14 +90,18 @@ export function Watermark({
 }: WatermarkProps) {
   const { fontScale } = useWindowDimensions();
   const [frame, setFrame] = useState<Size>(NONE);
-  // The name's width at full size, whatever size it was drawn at when measured.
-  const [full, setFull] = useState<Size>(NONE);
+  // The name's width at full size, whatever size it was drawn at when measured, for this text.
+  const [measured, setMeasured] = useState<{ text: string; size: Size }>({ text, size: NONE });
+  const full = measured.text === text ? measured.size : NONE;
   const picture = pictureBox(frame);
+  const maxWidth = watermarkMaxWidth(picture);
   const size = WATERMARK_FONT_SIZE * watermarkScale(fontScale);
-  const k = fitScale(full.width, watermarkMaxWidth(picture), WATERMARK_FONT_SIZE / size);
+  const k = fitScale(full.width, maxWidth, WATERMARK_FONT_SIZE / size);
   const fontSize = size * k;
   const lineHeight = WATERMARK_LINE_HEIGHT * watermarkScale(fontScale) * k;
-  const label = { width: full.width * k, height: lineHeight };
+  // Wider than the picture even at the floor: bound to its width, so a measure gives only that.
+  const cut = full.width * k > maxWidth + SAME;
+  const label = { width: Math.min(full.width * k, maxWidth), height: lineHeight };
   const areas = typeof avoid === 'function' ? avoid(frame) : avoid;
   const allowed = allowedCorners(picture, label, areas);
   const corner = useCorner(first, moving, random, allowed.length ? allowed : WATERMARK_CORNERS);
@@ -118,11 +124,17 @@ export function Watermark({
           tone="watermark"
           allowFontScaling={false}
           numberOfLines={1}
-          style={[styles.text, { fontSize, lineHeight }]}
+          ellipsizeMode="middle"
+          style={[styles.text, { fontSize, lineHeight }, cut ? { maxWidth } : null]}
           onLayout={(e) => {
-            const measured = sizeOf(e);
-            const next = { width: measured.width / k, height: measured.height / k };
-            setFull((previous) => settle(previous, next));
+            if (cut) return;
+            const drawn = sizeOf(e);
+            const next = { width: drawn.width / k, height: drawn.height / k };
+            setMeasured((previous) => {
+              if (previous.text !== text) return { text, size: next };
+              const kept = settle(previous.size, next);
+              return kept === previous.size ? previous : { text, size: kept };
+            });
           }}
           testID="video-watermark"
         >

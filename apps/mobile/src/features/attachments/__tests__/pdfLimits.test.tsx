@@ -5,6 +5,7 @@ import { strings } from '@/strings';
 import {
   MAX_PDF_PAGES,
   PDF_DRAW_LIMIT_MS,
+  PDF_TOTAL_LIMIT_MS,
   VIEWER_SCRIPT,
   parsePdfPageMessage,
 } from '../model/pdfPage';
@@ -165,6 +166,34 @@ describe('the drawing time limit', () => {
       jest.advanceTimersByTime(PDF_DRAW_LIMIT_MS);
     });
     expect(screen.getByText(strings.attachments.openFailed)).toBeTruthy();
+  });
+
+  it('stops waiting after the whole limit, even with progress just under the wait', async () => {
+    await render(
+      <FileViewerView
+        title="Worksheet"
+        state={{ status: 'ready', data: { kind: 'pdf', base64: 'JVBERi0x' } }}
+        onClose={jest.fn()}
+        onRetry={jest.fn()}
+      />,
+    );
+    let waited = 0;
+    while (waited + PDF_DRAW_LIMIT_MS - 1 < PDF_TOTAL_LIMIT_MS) {
+      await act(async () => {
+        jest.advanceTimersByTime(PDF_DRAW_LIMIT_MS - 1);
+      });
+      waited += PDF_DRAW_LIMIT_MS - 1;
+      await fireEvent(screen.getByTestId('pdf-view'), 'message', {
+        nativeEvent: { data: '{"type":"progress","pages":25}' },
+      });
+    }
+    expect(screen.queryByText(strings.attachments.openFailed)).toBeNull();
+    await act(async () => {
+      jest.advanceTimersByTime(PDF_TOTAL_LIMIT_MS - waited);
+    });
+    expect(screen.getByText(strings.attachments.openFailed)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: strings.kit.errorState.retry }));
+    expect(screen.getByTestId('pdf-view')).toBeTruthy();
   });
 
   it('keeps a drawn PDF once the page answers', async () => {

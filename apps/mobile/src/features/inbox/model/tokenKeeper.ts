@@ -7,6 +7,8 @@ export interface TokenDeps {
   getToken: () => Promise<string>;
   register: (token: string, platform: 'ios' | 'android') => Promise<void>;
   unregister: (token: string) => Promise<void>;
+  /** Whether a signed-in session is kept on this phone, read locally. */
+  hasSession: () => Promise<boolean>;
 }
 
 export interface TokenKeeper {
@@ -14,7 +16,8 @@ export interface TokenKeeper {
   sync: (options?: { force?: boolean }) => Promise<void>;
   /** Removes this device's token: after a registration still in flight, and even when this run
    * registered none (the switch was off), since the server keeps it under the person it last
-   * registered for. */
+   * registered for. With no session left (the host stopping after a sign-out, whose own release
+   * already ran) there is nobody to ask with, so it asks nothing. */
   release: () => Promise<void>;
   current: () => string | null;
 }
@@ -55,7 +58,7 @@ export function createTokenKeeper(deps: TokenDeps): TokenKeeper {
       await (running ?? Promise.resolve()).catch(() => undefined);
       const token = current ?? (await deviceToken());
       current = null;
-      if (token) await deps.unregister(token);
+      if (token && (await deps.hasSession())) await deps.unregister(token);
     },
     current: () => current,
   };
