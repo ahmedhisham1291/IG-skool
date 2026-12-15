@@ -620,7 +620,7 @@
           if (c.n !== 0) s += (c.n < 0 ? ' ' + MINUS + ' ' : ' + ') + rHtml(R(Math.abs(c.n), c.d));
           return s;
         }
-        /* The line through two grid points: run, rise, and (when it is not upright) m and c. */
+        /* The line through two grid points: run, rise, and (when it is not vertical) m and c. */
         function through(a, b) {
           var p = a[0] <= b[0] ? a : b;
           var q = p === a ? b : a;
@@ -1019,7 +1019,7 @@
               '',
               'Run',
               '0',
-              L.rise === 0 ? 'A and B are the same point' : 'the line is upright: no gradient',
+              L.rise === 0 ? 'A and B are the same point' : 'the line is vertical: no gradient',
             );
             $('hintline').textContent = 'Move one point across: the run must not be 0.';
             return;
@@ -1103,7 +1103,7 @@
           if (L.run === 0) {
             $('eq').innerHTML = 'A' + pt(P.a) + ' and B' + pt(P.b);
             $('metrics').innerHTML = metric('', 'Run', '0', 'no gradient: move a point across');
-            $('hintline').textContent = 'An upright line has no equation of the form y = mx + c.';
+            $('hintline').textContent = 'A vertical line has no equation of the form y = mx + c.';
             return;
           }
           if (L.c.n / L.c.d >= G.y0 && L.c.n / L.c.d <= G.y1) dot(svg, 0, rv(L.c), C.brassDeep, 7);
@@ -1132,7 +1132,7 @@
           $('eq').innerHTML = 'Challenge ' + (S.pr.i + 1);
           $('metrics').innerHTML =
             L.run === 0
-              ? metric('', 'Your line', 'upright', 'no gradient')
+              ? metric('', 'Your line', 'vertical', 'no gradient')
               : metric(
                   'wide',
                   'Your line',
