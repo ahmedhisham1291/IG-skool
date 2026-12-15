@@ -189,14 +189,18 @@ Marking is all or nothing. A typed answer longer than 200 characters is wrong. E
 | --- | --- |
 | `tolerance` | `{ "abs": 0.01 }` or `{ "rel": 0.001 }`. Without it the answer must equal `value` |
 | `sig_figs` (1 to 15) or `decimal_places` (0 to 10) | not both. The answer must be `value` rounded half away from zero and written at exactly that precision (`0.40` for 2 d.p.). `1200` counts as 2, 3 or 4 s.f. Wrong rounding is marked `precision` |
-| `units` | accepted unit spellings, each 1 to 20 characters: `["cm^2"]`. `cm2`, `cm²`, `CM^2` match too. A currency sign may come first (`$12.50`). A unit may follow a closing bracket (`2(x+4) cm`) |
+| `units` | accepted unit spellings, each 1 to 20 characters: `["cm^2"]`. `cm2`, `cm²`, `CM^2` match too. A currency sign may come first (`$12.50`). A unit may follow a closing bracket (`2(x+4) cm`). **List each unit once**: the engine reads every common spelling of a unit (docs/adr/0081): singular and plural, American spellings, `square cm`/`sq. cm`/`cm squared`, `cubic cm`/`cm cubed`/`cc`, `hr`/`hrs`/`min`/`mins`/`sec`, `km/hour`/`kmph`/`km per hour`, `°`/`º`/`deg`/`degrees` (and a bare degree for a °C or °F key), `LE`/`L.E.`/`EGP`. A word not in its table gets a plural rule (`matchstick` = `matchsticks`). Do add a unit that is missing altogether ("how many matchsticks" needs `["matchsticks"]`) |
 | `unit_required` | `true`: an answer without a unit is wrong. Needs `units` |
 | `allow_fraction` | `true`: `2/5` is accepted for `0.4`. Off by default. With it, a value that looks rounded needs `tolerance`, `sig_figs` or `decimal_places` (schema) |
+| `kind` | `"position"`: also accept `8th`, `the 8th`, `22nd term`, `position 8`, `pattern 10` ("At which position…?"). `"multiplier"`: also accept `×3`, `x3`, `scale factor 3`, `3 times` (scale factors). Leave it out elsewhere: `8th` may mean one eighth, `10 times` is not a difference |
 
 Accepted number forms: `0.4`, `.4`, `-0.4`, `−0.4`, `1,200`, `1 200`, `1.2e3`, `1.2 × 10^3`,
 `1.2×10³`, `1.2 \times 10^{3}`. With `allow_fraction`, a mixed number may be typed `1 3/5` (a whole
 number, a space, a proper fraction), `-1 3/5` (minus all of it) or `1\frac{3}{5}`: each is 8/5,
 never 13/5. `1 7/5` (improper fraction) is not a number; `1 000/3` is still 1000/3.
+A name and `=` before the number is always read: `x = 4`, `k=40`, `θ = 60`, `gradient = 2`,
+`SF = 3` are `4`, `40`, … (docs/adr/0081). Do not add "Type the number only." for that; the name is
+not checked against the stem, so use an `exact` key when the name itself is the answer.
 `1½`, `1 ½` and `-1¾` are mixed numbers (`1 1/2`, `-1 3/4`) in numeric and exact answers, never
 1 × ½: list `1½` as a wrong answer for a key `1/2` (W111).
 
@@ -216,8 +220,10 @@ the same:
   is minus all of it. It is not `13/5`, nor `8/5` nor `1+3/5`: list those forms too if you accept them.
 
 Equations, coordinates and ratios keep their order: `x = 3` is not `3 = x`. Words are read as
-letters with no order, so `-4 and 3` would also accept `-3 and 4`. Use a comma list, or "and" only
-when every order is right (`13 and -13`).
+letters with no order, so an accepted form `-4 and 3` would also accept `-3 and 4`: write the list
+with commas instead. A comma list with no brackets (`2, 3, 5, 7`) also accepts `2, 3, 5 and 7` in
+the same order; a key with a `±` form (`±8`, `x = ±8`) also accepts `8 or -8`, `-8 and 8`, `8, -8`,
+`x = 8 or x = -8` (docs/adr/0081), so list `±8` and `x = ±8` and stop listing the word forms.
 
 Key rules:
 

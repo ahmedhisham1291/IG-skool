@@ -53,8 +53,21 @@ Key fields, all optional except `value`:
 - `tolerance`: `{ "abs": 0.01 }` or `{ "rel": 0.001 }`. Without it the value must be equal.
 - `sig_figs` or `decimal_places`: the answer must be the value rounded (half away from zero) to that
   precision and written with exactly that precision. `1200` counts as 2, 3 or 4 significant figures.
-- `units`: accepted units. `cm^2`, `cm²`, `cm2` and `CM^2` are the same unit. Currency signs may come
-  first (`$12.50`). With `unit_required: true` an answer without a unit is `missing_unit`.
+- `units`: accepted units. Every common spelling of a unit is the same unit (`units.ts`, W120):
+  `cm^2`, `cm²`, `cm2`, `square cm`, `square centimetres`, `sq. cm`, `cm sq`, `cm squared`;
+  `cubic cm`, `cu cm`, `cm cubed`, `cc`; singular and plural (`pound`/`pounds`, `cms`, `hrs`,
+  `mins`, `secs`, `kms`); American spellings (`centimeter`); rates (`km/h`, `km/hour`, `kmph`,
+  `km per hour`, `km an hour`, `deg/min`, `L per minute`); degrees (`°`, `º`, `˚`, `deg`,
+  `degrees`), and a key in °C or °F also takes a bare degree. A unit outside the table keeps its
+  spelling with a plural rule (`matchstick`/`matchsticks`). Another dimension is still
+  `wrong_unit` (`cm` or `cm^3` for `cm^2`). Currency signs may come first (`$12.50`). With
+  `unit_required: true` an answer without a unit is `missing_unit`.
+- A name and `=` before the number is read (`x = 4`, `θ = 60`, `gradient = 2`, `SF = 3`; one to three
+  words of letters, optional subscript), never checked against the question (docs/adr/0081).
+  `2x = 4`, `x² = 4` and `x = y = 4` are not read.
+- `kind`: `"position"` also reads `8th`, `the 8th`, `22nd term`, `position 8`, `pattern 10`;
+  `"multiplier"` also reads `×3`, `x3`, `scale factor 3`, `3 times` (`labels.ts`). Off by default:
+  `8th` may mean one eighth, and `10 times` is not a difference of 10.
 - `allow_fraction`: accept `2/5` for 0.4. Off by default. Mixed numbers count as fractions:
   `1 3/5`, `1  3/5`, `(1 3/5)` and `1\frac{3}{5}` are 8/5, and `-1 3/5` is -8/5 (the minus applies
   to the whole number). The fraction must be proper (`mixed.ts`); `1 3/5` is never 13/5. A whole
@@ -116,7 +129,13 @@ What counts as the same:
 - capital and small letters, unless `case_sensitive` is true.
 
 Equations, coordinates and ratios keep their order: `x = 3` is not `3 = x`. Text that cannot be read
-as maths is compared as lower-case text without spaces.
+as maths is compared as lower-case text without spaces. A numeric answer's `x = …` is read as its
+number; an exact answer's is not.
+
+Two values in words (`lists.ts`, W120): when an accepted form holds `±`, `8 or -8`, `-8 and 8`,
+`8, -8`, `x = 8 or x = -8` and `x=8 and x=-8` are read as `±8` (or `x = ±8`). When an accepted form
+is a comma list and none has brackets, `and` is read as a comma (`2, 3, 5 and 7`), order kept;
+`or` is not. Coordinate keys are not read this way.
 
 ```ts
 const q = { type: 'exact', marks: 2 };

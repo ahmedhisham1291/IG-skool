@@ -2,6 +2,7 @@
 
 import { canonicalStatement } from './canonical.ts';
 import { ExpressionError, parseStatement } from './expression.ts';
+import { isPlainListKey, isPlusMinusKey, readAndList, readPlusMinus } from './lists.ts';
 import { MAX_ANSWER_LENGTH, type ExactKey } from './schemas.ts';
 import { splitTrailingUnit } from './text.ts';
 import { TOO_LONG, type Verdict } from './verdict.ts';
@@ -54,9 +55,12 @@ export function markExact(key: ExactKey, text: string): Verdict {
   const { rest, unit } = key.units
     ? splitTrailingUnit(trimmed, key.units)
     : { rest: trimmed, unit: null };
-  const answer = normaliseExact(rest, options);
+  const normalise = (form: string) => normaliseExact(form, options);
+  const accepted = new Set(key.accepted.map(normalise));
+  const read = readings(key.accepted, rest, normalise).find((r) => accepted.has(normalise(r)));
+  const answer = normalise(read ?? rest);
   const normalised = unit ? `${answer} ${unit}` : answer;
-  const matches = key.accepted.some((form) => normaliseExact(form, options) === answer);
+  const matches = read !== undefined;
 
   if (!matches) {
     const feedback = isReadableExpression(rest) ? 'incorrect' : 'invalid';
@@ -65,4 +69,20 @@ export function markExact(key: ExactKey, text: string): Verdict {
   if (key.unit_required && unit === null)
     return { correct: false, feedback: 'missing_unit', normalised };
   return { correct: true, feedback: 'correct', normalised };
+}
+
+/**
+ * The ways an answer may be read, the text as typed first: for a ± key also two values of
+ * opposite sign (`8 or -8`), for a plain list key also `and` as a comma (lists.ts).
+ */
+function readings(
+  accepted: readonly string[],
+  text: string,
+  normalise: (form: string) => string,
+): string[] {
+  const out = [text];
+  if (isPlusMinusKey(accepted, normalise)) out.push(...readPlusMinus(text, normalise));
+  const list = isPlainListKey(accepted) ? readAndList(text) : null;
+  if (list !== null) out.push(list);
+  return out;
 }

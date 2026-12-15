@@ -8,6 +8,7 @@ import {
   roundToSigFigs,
 } from './numbers.ts';
 import type { ParsedNumber } from './numbers.ts';
+import { readNumberText } from './labels.ts';
 import { MAX_ANSWER_LENGTH, type NumericKey } from './schemas.ts';
 import { cleanMathText, splitLeadingUnit, splitTrailingUnit } from './text.ts';
 import { TOO_LONG, type Verdict } from './verdict.ts';
@@ -18,8 +19,9 @@ export function markNumeric(key: NumericKey, text: string): Verdict {
   if (trimmed.length > MAX_ANSWER_LENGTH) return TOO_LONG;
 
   const units = key.units ?? [];
-  let { rest, unit } = splitLeadingUnit(trimmed, units);
-  if (unit === null) ({ rest, unit } = splitTrailingUnit(trimmed, units));
+  const number = readNumberText(key, trimmed);
+  let { rest, unit } = splitLeadingUnit(number, units);
+  if (unit === null) ({ rest, unit } = splitTrailingUnit(number, units));
 
   const allowFraction = key.allow_fraction === true;
   const parsed = parseDecimal(rest) ?? (allowFraction ? parseFraction(rest) : null);
