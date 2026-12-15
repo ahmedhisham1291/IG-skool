@@ -1,136 +1,146 @@
-# Surface area of prisms, pyramids and cylinders: video script
+# Video script: Calculating the surface area of triangular prisms, pyramids and cylinders
 
 - **Lesson:** Year 8, Unit 15 Distance, area and volume, lesson 15.5 Calculating the surface area of triangular prisms, pyramids and cylinders
-- **Target length:** about 4 minutes 53 seconds (8 scenes, 293 seconds, about 650 words at about 145 words a minute)
-- **Voice:** Sattar (ElevenLabs), warm explainer, about 145 words a minute
+- **Target length:** 4 to 5 minutes (8 scenes, about 3 800 narrated characters)
+- **Voice:** "Sattar - Warm Egyptian explainer" (ElevenLabs, model eleven_v4), about 145 words a minute
 - **Learning objectives:**
-  - Know that the surface area of a solid is the total area of all its faces, and use a net to find them.
-  - Find the surface area of a triangular prism: two triangles and three rectangles.
-  - Find the surface area of square-based and triangle-based pyramids from a given slant height.
-  - Find the surface area of a cylinder, $2\pi r^2 + 2\pi rh$, in terms of $\pi$ and rounded, with and without a lid.
-- **Pronunciation:** none needed. "Nour" is said as written.
+  - Know that surface area is the total area of all the surfaces of a solid, its flat faces and any curved surface, and find it from a net.
+  - Find the surface area of a triangular prism, using the perimeter of the triangle as a shortcut.
+  - Find the surface area of a square-based pyramid with the perpendicular height of each triangular face, not the vertical height.
+  - Find the surface area of a cylinder, 2πr² + 2πrh, in terms of π and rounded with the π key.
+- **Style:** lively lesson (docs/CONTENT_AGENT_BRIEF.md, "Style: lively lessons"). A question in the first ten seconds (is one sheet of card enough for three biscuit boxes?), answered in scene 8. Running gag: Mohab's boxes always end up with a hole; his last one had no bottom, and he measures the wrong height of the pyramid. Every number, definition and method is exact; the humour never changes the maths.
+- **Characters (all invented):** Rodina and her brother Mohab. They appear in no other lesson.
+- **Pronunciation:** "pi" is written as a word.
 
-## Style notes for the animator
+**Canvas:** 1920 × 1080, background `paper`. Every net and solid is computed in `scenes.js` from its stated measurements on one scale per scene, so every edge is in proportion to its label and each right-angle mark sits on a true right angle; cylinders are drawn with their circles as ellipses seen from slightly above. Titles Jost, text Inter, maths KaTeX. Every step that goes with words appears when they are said (`s.said`). Corners are kept free of small content (the moving username).
 
-- Canvas 1920 × 1080, background `paper`. Solids and nets are `ink` outlines, 3 to 4 px; one face
-  of each net or end of a solid is filled `tile`, other faces `surface`. Hidden edges are `muted`
-  and dashed. Slant heights are `brassDeep`, other given lengths `skyDeep`.
-- Every solid is projected from its true 3D coordinates (an orthographic view) and every net is
-  drawn to scale from its lengths, computed in `scenes.js`; nothing is placed by hand.
-- Titles in Jost, body in Inter, maths in KaTeX. Answers appear when they are said.
-- Keep the corner zones clear (docs/CONTENT_AGENT_BRIEF.md, section 9).
+---
 
 ## Scene 1: Hook
 
 **Narration:**
-"Nour is wrapping Eid presents. One box is a triangular prism. One is a pyramid. And one is a tube of sweets, a cylinder. How much paper does each one need? The paper must cover every face. The total area of all the faces is called the surface area. In this lesson, we find the surface area of prisms, pyramids and cylinders."
+Rodina is making three biscuit boxes for the school fair: a triangular prism, a square-based pyramid and a tube with round ends. She has one sheet of card, forty centimetres by thirty-two. Her brother Mohab says one sheet is plenty, but his last box had no bottom, and the biscuits fell straight out. Is one sheet really enough card for all three? To answer that, we need the surface area of each box.
 
 **On screen:**
-1. 0.0 s: the label "Eid presents" in `muted` at (960, 250).
-2. At "One box is a triangular prism": a triangular prism at (480, 520); at "One is a pyramid": a square-based pyramid at (960, 520); at "a cylinder": a cylinder at (1440, 520).
-3. At "The paper must cover every face": every visible face of the three solids fills `tile`.
-4. At "is called the surface area": the title "Surface area" at (960, 160), Jost 64 px.
-5. At "The total area of all the faces": "surface area = the total area of all the faces" at (960, 820).
+1. 0.0 s: the title "Surface area" with a brass underline.
+2. "a triangular prism", "a square-based pyramid", "a tube": the three boxes appear in a row as each is named.
+3. "forty centimetres by thirty-two": a card rectangle 40 by 32 with its measurements.
+4. "no bottom": "Mohab's last box: no bottom" in `danger`.
+5. "really enough card": a large `brassDeep` question mark.
 
-**Duration:** 29 s
+**Duration:** 28 s
 
-## Scene 2: Nets
+---
+
+## Scene 2: Surface area and nets
 
 **Narration:**
-"Cut along some edges and fold a solid out flat. You get its net. The area of the net is the surface area. Here is a triangular prism, twelve centimetres long. Its ends are right-angled triangles, with sides six, eight and ten centimetres. Unfold it. There are two triangles and three rectangles. Five faces in all. So we find each area, and add them up."
+The surface area of a solid is the total area of all its surfaces, its flat faces and any curved surface. Imagine cutting a box along some edges and folding it out flat. This flat shape is called a net, and its area is the surface area. Rodina's first box is a triangular prism, eight centimetres long. Its ends are right-angled triangles with sides of eight, fifteen and seventeen centimetres. Its net has two triangles and three rectangles.
 
 **On screen:**
-1. 0.0 s: the heading "Nets" at (960, 160).
-2. At "Here is a triangular prism": the prism (end 6, 8, 10 cm, length 12 cm, 30 px per cm) at (470, 480); at "twelve centimetres long": "length 12 cm" under it; at "with sides six": "ends: 6, 8 and 10 cm" under that.
-3. At "Unfold it": the net to scale (20 px per cm) draws at x = 1060 to 1540: three rectangles and two triangles.
-4. At "two triangles": the triangles fill `tile`; at "three rectangles": the labels 6 × 12, 8 × 12 and 10 × 12.
-5. At "Five faces in all": "5 faces" at (960, 880).
+1. 0.0 s: the title "Surface area and nets".
+2. "all its surfaces": "surface area = flat faces + any curved surface".
+3. "called a net": the net of the prism drawn to scale: three rectangles 8, 15 and 17 wide and 8 long, with a triangle on each side of the 15 by 8 rectangle; the triangles' sides labelled 8, 15 and 17 with a right-angle mark.
+4. "two triangles and three rectangles": the triangles tint `tile`.
 
-**Duration:** 30 s
+**Duration:** 34 s
 
-## Scene 3: Surface area of a triangular prism
+---
+
+## Scene 3: The triangular prism
 
 **Narration:**
-"Now the areas. Each triangle is a half times eight times six. That is twenty-four. Two triangles make forty-eight. The rectangles are six by twelve, eight by twelve and ten by twelve. That is seventy-two, ninety-six and one hundred and twenty. Together, two hundred and eighty-eight. A quicker way: the perimeter of the triangle is twenty-four. Twenty-four times twelve is also two hundred and eighty-eight. Add the parts. The surface area is three hundred and thirty-six square centimetres."
+Each triangle is a half, times eight, times fifteen, which is sixty square centimetres, so the two ends make one hundred and twenty. The rectangles are eight, fifteen and seventeen centimetres wide, and each is eight centimetres long. Here is a shortcut: the perimeter of the triangle is forty, and forty times eight is three hundred and twenty. Add the two ends, and the prism needs four hundred and forty square centimetres of card.
 
 **On screen:**
-1. 0.0 s: the net to scale (14 px per cm) at x = 140 to 476, with its face labels.
-2. At "Each triangle is a half": ½ × 8 × 6 at (1100, 280); at "That is twenty-four": = 24; at "Two triangles make": 2 × 24 = 48.
-3. At "The rectangles are": 6 × 12 + 8 × 12 + 10 × 12 at (1100, 420); at "That is seventy-two": = 72 + 96 + 120; at "Together": = 288.
-4. At "A quicker way": perimeter 6 + 8 + 10 = 24 at (1100, 580); at "Twenty-four times twelve": 24 × 12 = 288.
-5. At "Add the parts": 48 + 288 at (1100, 760); at "three hundred and thirty-six": = 336 cm² in `brassDeep`.
+1. 0.0 s: the net of scene 2, smaller, at the left.
+2. "a half, times eight, times fifteen": "½ × 8 × 15", then "= 60 cm²"; "the two ends": "2 × 60 = 120 cm²".
+3. "the perimeter of the triangle": "8 + 15 + 17 = 40"; "forty times eight": "40 × 8", then "= 320 cm²".
+4. "four hundred and forty": "120 + 320 = 440 cm²" in a brass box.
 
-**Duration:** 36 s
+**Duration:** 34 s
 
-## Scene 4: Square-based pyramids
+---
+
+## Scene 4: The square-based pyramid
 
 **Narration:**
-"A square-based pyramid has a square base and four triangles. Each triangle has a side of the square as its base. Its height is the slant height. That is the height up the middle of the sloping face. It is not the vertical height, which goes straight down inside the pyramid. Take a base of six centimetres, with slant height five. The base is thirty-six. Each triangle is a half times six times five, which is fifteen. Four triangles make sixty. The surface area is ninety-six square centimetres."
+The second box is a square-based pyramid, whose net is a square with a triangle on each side. Each triangle uses a side of the square as its base, and its height is the perpendicular height of the triangular face, measured up the middle of the face. The square has sides of ten centimetres, and each face is thirteen centimetres high. The base is one hundred, and each face is a half, times ten, times thirteen, which is sixty-five. Four faces make two hundred and sixty, so the pyramid needs three hundred and sixty square centimetres.
 
 **On screen:**
-1. 0.0 s: a square-based pyramid (base 6 cm, slant height 5 cm, vertical height 4 cm) at (470, 420).
-2. At "Its height is the slant height": the slant height draws in `brassDeep` up the front face; the label "slant height 5 cm" at (470, 700).
-3. At "It is not the vertical height": the vertical height draws dashed in `muted`, with a right-angle mark; the label "vertical height 4 cm" at (470, 750).
-4. At "Take a base of six": the label "base 6 cm" under the pyramid.
-5. At "The base is thirty-six": base 6 × 6 = 36 at (1250, 300); at "Each triangle is a half": ½ × 6 × 5; at "which is fifteen": = 15.
-6. At "Four triangles make sixty": 4 × 15 = 60; at "ninety-six square centimetres": 36 + 60 = 96 cm² in `brassDeep`.
+1. 0.0 s: the title "Square-based pyramid".
+2. "a square with a triangle on each side": the net to scale, a 10 by 10 square with four triangles 13 high.
+3. "the perpendicular height of the triangular face": a dashed `brassDeep` height on one triangle with a right-angle mark, "13 cm".
+4. "The base is one hundred": "10 × 10 = 100"; "a half, times ten, times thirteen": "½ × 10 × 13", then "= 65".
+5. "Four faces": "4 × 65 = 260"; "three hundred and sixty": "100 + 260 = 360 cm²".
 
 **Duration:** 40 s
 
-## Scene 5: Triangle-based pyramids
+---
+
+## Scene 5: The wrong height
 
 **Narration:**
-"A triangle-based pyramid has four faces, and they are all triangles. Here is its net. The base has sides of ten centimetres and a height of eight point seven. Its area is a half times ten times eight point seven. That is forty-three point five. Each sloping face has slant height twelve. So each one is a half times ten times twelve, which is sixty. Three of them make one hundred and eighty. The total is two hundred and twenty-three point five square centimetres."
+Mohab measured the vertical height of the pyramid instead. It goes straight down inside the pyramid, from the top to the middle of the base, and it is twelve centimetres. With twelve, each face comes out as sixty, which is too little card, so his box would have a gap again. Each triangle needs the height of the face itself. The same idea works for a triangle-based pyramid: find the area of each triangle face, then add all four.
 
 **On screen:**
-1. 0.0 s: the heading "Triangle-based pyramid" at (960, 160).
-2. At "Here is its net": the net to scale (16 px per cm) at (440, 450): an equilateral base of side 10 cm and three sloping faces.
-3. At "a height of eight point seven": the base height draws dashed in `skyDeep`; "blue: base 10 cm, height 8.7 cm" at (440, 730).
-4. At "Its area is a half": ½ × 10 × 8.7 at (1250, 330); at "That is forty-three point five": = 43.5.
-5. At "Each sloping face has slant height": the slant height of one face draws dashed in `brassDeep`, and "brass: slant height 12 cm" at (440, 772); at "So each one is a half": ½ × 10 × 12; at "which is sixty": = 60.
-6. At "Three of them make": 3 × 60 = 180; at "two hundred and twenty-three point five": 43.5 + 180 = 223.5 cm² in `brassDeep`.
+1. 0.0 s: the pyramid drawn to scale from the side view: base 10, vertical height 12 (dashed `muted`), and the height of a face, 13, from the middle of a base edge to the apex.
+2. "twelve centimetres": "12 cm" on the vertical height.
+3. "each face comes out as sixty": "½ × 10 × 12 = 60" struck through in `danger`.
+4. "the height of the face itself": "13 cm" ringed in `success`.
+5. "a triangle-based pyramid": "triangle-based pyramid: 4 triangles" in `muted`.
 
-**Duration:** 38 s
+**Duration:** 34 s
+
+---
 
 ## Scene 6: The net of a cylinder
 
 **Narration:**
-"Now a cylinder. Its net is two circles and a rectangle. Peel the label off a tin and open it out. The label is the rectangle. Its height is the height of the tin, h. Its width goes once round the circle. So the width is the circumference, two pi r. The two circles give two pi r squared. The rectangle gives two pi r times h. So the surface area of a cylinder is two pi r squared plus two pi r h."
+The third box, a tube with two round ends, is a cylinder. Peel the label off a tin and open it out, and you get a rectangle. Its height is the height of the cylinder, and its length goes once round the circle, so it is the circumference, two pi r. The two circles give two pi r squared, and the curved surface gives two pi r h. So the surface area of a cylinder is two pi r squared plus two pi r h.
 
 **On screen:**
-1. 0.0 s: a cylinder (radius 3, height 8, at 30 px per cm) at (380, 500).
-2. At "two circles and a rectangle": the net to scale (24 px per cm) at (1150, 500): a rectangle 6π cm wide and 8 cm tall, with a circle touching its top and bottom edges.
-3. At "The label is the rectangle": the rectangle fills `tile`; at "height of the tin": the label h at its left.
-4. At "Its width goes once round": a `brass` ellipse draws round the top of the cylinder; at "the circumference": an arrow across the rectangle and the label 2πr.
-5. At "The two circles give": πr² beside each circle and "2 circles: 2πr²" at (1640, 500); at "The rectangle gives": 2πr × h inside the rectangle.
-6. At "So the surface area of a cylinder": SA = 2πr² + 2πrh in a box at (960, 890).
+1. 0.0 s: the title "Cylinders"; a cylinder at the left.
+2. "open it out": a rectangle with a circle above and below it (the net).
+3. "the height of the cylinder": "h" on the rectangle's side; "two pi r": "2πr" along its length.
+4. "two pi r squared": "2 × πr² = 2πr²"; "two pi r h": "2πr × h = 2πrh".
+5. "So the surface area": "SA = 2πr² + 2πrh" in a brass box.
+
+**Duration:** 36 s
+
+---
+
+## Scene 7: Rodina's tube
+
+**Narration:**
+Rodina's tube has a radius of four centimetres and a height of fifteen. The two circles are two times pi times sixteen, which is thirty-two pi. The curved surface is two times pi times four times fifteen, which is one hundred and twenty pi. Together that is one hundred and fifty-two pi square centimetres. Use the pi key on your calculator, and that is about four hundred and seventy-seven point five. A tube with no ends, like a cardboard roll, would only need the curved surface.
+
+**On screen:**
+1. 0.0 s: the tube, r = 4 cm, h = 15 cm, drawn to scale.
+2. "two times pi times sixteen": "2 × π × 4²", then "= 32π".
+3. "two times pi times four times fifteen": "2 × π × 4 × 15", then "= 120π".
+4. "one hundred and fifty-two pi": "32π + 120π = 152π cm²".
+5. "Use the pi key": "152π ≈ 477.5 cm²".
+6. "no ends": "no ends: curved surface only, 2πrh" in `muted`.
 
 **Duration:** 38 s
 
-## Scene 7: Cylinders, closed and open
+---
+
+## Scene 8: Enough card? And your turn
 
 **Narration:**
-"A tin has radius three centimetres and height eight. The two circles are two times pi times three squared. That is eighteen pi. The curved surface is two times pi times three times eight. That is forty-eight pi. Add them. The surface area is sixty-six pi square centimetres. That is the exact answer, in terms of pi. On a calculator, it is about two hundred and seven point three. Now a cup of the same size, but with no lid. It has only one circle, nine pi. So its surface area is fifty-seven pi, about one hundred and seventy-nine point one."
+To check the sheet, add them: four hundred and forty, plus three hundred and sixty, plus four hundred and seventy-seven point five, makes one thousand two hundred and seventy-seven point five square centimetres. The sheet is forty times thirty-two, which is one thousand two hundred and eighty. That leaves just two and a half square centimetres, and the nets would have to fit perfectly, so Rodina buys a second sheet anyway. Now your turn: find the surface area of a closed cylinder with radius two and height five, in terms of pi. Pause the video and work it out. The two circles give eight pi and the curved surface gives twenty pi, so the answer is twenty-eight pi.
 
 **On screen:**
-1. 0.0 s: a cylinder (radius 3 cm, height 8 cm) at (400, 520) with its labels.
-2. At "The two circles are": 2 × π × 3² at (1150, 260); at "That is eighteen pi": = 18π.
-3. At "The curved surface is": 2 × π × 3 × 8 at (1150, 380); at "That is forty-eight pi": = 48π.
-4. At "Add them": 18π + 48π at (1150, 500); at "sixty-six pi square": = 66π cm².
-5. At "That is the exact answer": "exact: in terms of π" in `muted`; at "two hundred and seven point three": ≈ 207.3 cm² in `brassDeep`.
-6. At "Now a cup of the same size": the lid of the cylinder empties and "no lid" appears above it; at "only one circle": 9π + 48π at (1150, 760); at "fifty-seven pi": = 57π; at "one hundred and seventy-nine": ≈ 179.1 cm².
+1. 0.0 s: "prism 440, pyramid 360, tube 477.5" at the top.
+2. "makes one thousand two hundred": "440 + 360 + 477.5 = 1277.5 cm²"; "forty times thirty-two": "40 × 32 = 1280 cm²".
+3. "just two and a half": "2.5 cm² to spare"; "a second sheet": "a second sheet, just in case" in `muted`.
+4. "Now your turn": a card "Closed cylinder: r = 2, h = 5. Surface area in terms of π?"; "Pause the video": a brass arc.
+5. "The two circles give eight pi": "2π × 2² = 8π", "2π × 2 × 5 = 20π", then "= 28π" in `success`.
 
-**Duration:** 45 s
+**Duration:** 54 s
 
-## Scene 8: Mistakes and summary
+---
 
-**Narration:**
-"Watch out for three mistakes. Use the slant height for a sloping face, not the vertical height. Halve a diameter to get the radius. And count only the faces that are really there. A cup has no lid. To sum up. Surface area is the total area of all the faces. Use a net to find them all. A cylinder has a surface area of two pi r squared plus two pi r h. And give your answer in square units, like square centimetres."
-
-**On screen:**
-1. 0.0 s: the heading "Watch out" at (960, 170).
-2. At "Use the slant height": "sloping face: slant height, not vertical height" at (960, 330); at "Halve a diameter": "radius = diameter ÷ 2" at (960, 450); at "count only the faces": "a cup has no lid: one circle" at (960, 570).
-3. At "To sum up": the heading becomes "Summary" and the list fades.
-4. At "Surface area is the total": "surface area = all the faces added" at (960, 330); at "Use a net": "draw the net, find each area" at (960, 450); at "A cylinder has a surface area": 2πr² + 2πrh at (960, 580); at "square centimetres": "units: cm² or m²" at (960, 720) in `brassDeep`.
-
-**Duration:** 37 s
+**Total:** 28 + 34 + 34 + 40 + 34 + 36 + 38 + 54 = 298 seconds planned; the voice reads faster than the plan, so the video should come out at about 4 to 5 minutes.
