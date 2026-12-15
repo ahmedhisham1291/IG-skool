@@ -52,10 +52,11 @@ December). Review finding C-W1.
 - **The panel.** "Production panel" answers at once when the server already holds the commit;
   otherwise it waits for CI of its commit (no deploy starts before), then, as before, while a
   "Production follows CI" or "Production environment" run on `main` is queued or running
-  (`AUTO_DEPLOYER.production` lists both). Timeout 140 minutes. A commit whose CI failed or was
-  cancelled is red there, its build stays unpublished, and a newer merge's check (which cancels
-  the older one) publishes the panel once its server is deployed: never red for ever, never ahead
-  of the server.
+  (`AUTO_DEPLOYER.production` lists both). Timeout 140 minutes. A commit that carries a server
+  change whose CI failed or was cancelled is red there, its build stays unpublished, and a newer
+  merge's check (which cancels the older one) publishes the panel once its server is deployed:
+  never red for ever, never ahead of the server. A commit without a server change passes at once
+  without looking at CI, as before this record: web panel code whose CI failed still goes live.
 - **Concurrency stays.** "Production environment": one run at a time, never cancelled in the
   middle, the newest waiting run replaces an older waiting one; the CI wait runs in a job outside
   the environment. Re-running an old run still cannot put older server code back: its CI job

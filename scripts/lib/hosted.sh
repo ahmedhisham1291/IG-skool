@@ -172,6 +172,9 @@ push_schema() {
     echo "$LOG.functions retry"
     [ -n "$DRY_RUN" ] || sleep 30
     deploy_functions
+    # Green, but someone should know the first try failed.
+    local text="$LOG.functions_retried code=first_try_failed: the functions deployed on the second try."
+    if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::warning title=$TITLE (functions)::$text"; else echo "$LOG.warning functions: $text"; fi
   fi
 }
 # DRY_FUNCTIONS_FAIL=once|always stands in for a failing function deploy in the dry run (tests).

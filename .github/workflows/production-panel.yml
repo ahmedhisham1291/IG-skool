@@ -4,9 +4,10 @@
 # `name` has passed on that commit. This job passes once the production server holds the
 # commit's server code: at once for a merge without server changes, otherwise after CI has passed
 # on the commit and "Production environment" (started by "Production follows CI") has deployed
-# it (docs/adr/0091). A commit whose CI failed or was cancelled stays held: red here, its build
-# unpublished, and a later merge's build carries its code once that deploy is done. Read only: it changes
-# nothing anywhere. Green with a notice while automatic production deploys are off (the
+# it (docs/adr/0091). A commit with a server change whose CI failed or was cancelled stays held:
+# red here, its build unpublished, and a later merge's build carries its code once that deploy is
+# done. A commit without a server change does not wait for CI. Read only: it changes nothing
+# anywhere. Green with a notice while automatic production deploys are off (the
 # repository variable PRODUCTION_PANEL_URL is not set). The test panel `ig-skool-test` has no
 # such check and is not affected.
 name: Production panel

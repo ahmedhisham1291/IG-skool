@@ -251,3 +251,23 @@ test('ci: a commit with no CI run waits ABSENT_S for one, then refuses; quiet pr
   assert.match(r.out, /production-follows-ci.not-passed aaaaaaa absent/);
   assert.doesNotMatch(r.out, /::error/);
 });
+
+test('ci: a failed read is tried again before the wait gives up', async () => {
+  let looks = 0;
+  let r = await run(
+    ['ci'],
+    { HEAD_SHA: A },
+    {
+      [CI(A)]: () =>
+        ++looks < 3 ? new Error('github_http_502') : runs(ci('completed', 'success')),
+    },
+  );
+  assert.equal(r.code, 0, r.out);
+  assert.equal(r.sleeps, 2);
+  assert.match(r.out, /read_failed try 2/);
+  // Four failed reads in a row: unreadable, exit 2, never "passed".
+  r = await run(['ci'], { HEAD_SHA: A }, { [CI(A)]: new Error('github_http_502') });
+  assert.equal(r.code, 2);
+  assert.equal(r.sleeps, 3);
+  assert.doesNotMatch(r.out, /passed/);
+});

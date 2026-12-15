@@ -31,6 +31,7 @@ const CI_RUNS = (sha) => `/actions/workflows/ci.yml/runs?branch=main&head_sha=${
 const FAILED = new Set(['failure', 'timed_out', 'startup_failure', 'action_required']);
 const SHA = /^[0-9a-f]{40}$/;
 const POLL_S = 60;
+const READ_TRIES = 4;
 const TITLE = 'Production follows CI';
 
 /** The CI runs of one commit (newest first) to: success, pending, absent, or the conclusion of
@@ -113,6 +114,20 @@ async function decide(io, env) {
   return result.red ? 1 : 0;
 }
 
+/** One read during the long CI wait: a failed read (a passing 5xx) is tried again, up to
+ * READ_TRIES reads a minute apart, before the wait gives up as unreadable. */
+async function readAgain(io, path) {
+  for (let tries = 1; ; tries += 1) {
+    try {
+      return await io.gh(path);
+    } catch (error) {
+      if (tries >= READ_TRIES) throw error;
+      io.log(`production-follows-ci.read_failed try ${tries}; reading again in a minute`);
+      await io.sleep(POLL_S * 1000);
+    }
+  }
+}
+
 async function waitForCi(io, env) {
   const head = env.HEAD_SHA ?? '';
   if (!SHA.test(head)) throw new Error('bad_sha');
@@ -120,7 +135,7 @@ async function waitForCi(io, env) {
   const deadline = start + Number(env.CI_WAIT_S ?? 4800) * 1000;
   const absentUntil = start + Number(env.ABSENT_S ?? 600) * 1000;
   for (;;) {
-    const state = ciState(await io.gh(CI_RUNS(head)));
+    const state = ciState(await readAgain(io, CI_RUNS(head)));
     if (state === 'success') {
       io.log(`production-follows-ci.passed ${short(head)}`);
       return 0;

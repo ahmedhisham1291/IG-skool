@@ -194,8 +194,9 @@ red); a commit whose CI was cancelled because a newer merge came in right after 
 the next commit whose CI passes, even when that next commit changes no server file. What does not
 stand in between: `main` is not protected, so a pull request can be merged while its checks are
 still red or running. Its own CI then runs again on `main`, and production waits for that run, but
-a mistake the tests do not catch still goes out. Step 4 closes the first gap; nothing replaces a
-backup (step 5).
+a mistake the tests do not catch still goes out. Changes to the web panel alone do not wait for CI:
+they go live within minutes, as before. Step 4 closes the first gap; nothing replaces a backup
+(step 5).
 
 Do them after step 8 above, in this order. Until step 6 is done, nothing happens by itself: after
 each merge, CI runs, then a green "Production follows CI" run says that automatic deploys are off,
@@ -278,7 +279,7 @@ Everything the test project relaxes is strict in production:
 | Mux upload origin | `*` | The panel's address only |
 | Sentry environment | n/a | `production` |
 | Lesson publishing | On every merge; `PUBLISH_WITHOUT_VIDEO` may publish without video | By hand only, typed confirmation; never without a ready video |
-| Who can run it | Anyone who can run workflows, any branch | `main` only (environment rules); after the one-time steps for automatic deploys also every merge that changes server code |
+| Who can run it | Anyone who can run workflows, any branch | `main` only (environment rules); after the one-time steps for automatic deploys also, by itself, every merge that changes server code once CI has passed for that commit |
 | Web panel goes live | On every merge | On every merge, once the production server holds its server code (Vercel Deployment Checks) |
 | Phone app | EAS `preview`, profile `test`, channel `test`, "IG Skool Test" | EAS `production`, profile `production`, channel `production`, "IG Skool" |
 | Web panel | `ig-skool-test` on Vercel | `ig-skool` on Vercel, https://ig-skool.vercel.app |
