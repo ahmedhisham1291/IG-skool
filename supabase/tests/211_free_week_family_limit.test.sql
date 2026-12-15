@@ -10,7 +10,8 @@ select tests.make_world();
 -- family.max_kids -----------------------------------------------------------------------------------
 select is((select value from public.app_settings where key = 'family.max_kids'), '8'::jsonb,
   'family.max_kids starts at 8, the limit of today');
-select ok((select is_public from public.app_settings where key = 'family.max_kids'), 'and the apps may read it');
+select ok(not (select is_public from public.app_settings where key = 'family.max_kids'),
+  'it is read by the server only, so the public settings stay as they are');
 select is(public.family_max_kids(), 8, 'family_max_kids() reads it');
 select throws_ok($$ update public.app_settings set value = '9' where key = 'family.max_kids' $$, '23514', null,
   'more than 8 is refused');
@@ -26,8 +27,9 @@ select lives_ok(format($$ select tests.create_user('50000000-0000-4000-8000-0000
   tests.uid('parent1')), 'back at 8, the fourth may be added');
 
 -- grant_free_week ---------------------------------------------------------------------------------
-select ok(public.grant_free_week(tests.uid('parent2'), tests.uid('kid3')) between now() + interval '7 days' - interval '1 second'
-  and now() + interval '7 days', 'the first kid gets 7 days from now');
+-- BETWEEN would call the function twice: one call, kept.
+with g as materialized (select public.grant_free_week(tests.uid('parent2'), tests.uid('kid3')) as until)
+select ok((select until = now() + interval '7 days' from g), 'the first kid gets 7 days from now');
 select is((select trials_used from public.family_billing where parent_id = tests.uid('parent2')), 1::smallint,
   'the family has used one free week');
 select is((select kind from public.entitlements where user_id = tests.uid('kid3')), 'trial', 'as a trial entitlement');

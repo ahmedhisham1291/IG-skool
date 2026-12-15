@@ -10,7 +10,7 @@
 -- 4. remember_family_trials(): delete-family keeps the count under keyed hashes for 12 months.
 -- All three functions: service role only.
 
-insert into public.app_settings (key, value, is_public) values ('family.max_kids', '8'::jsonb, true)
+insert into public.app_settings (key, value, is_public) values ('family.max_kids', '8'::jsonb, false)
 on conflict (key) do nothing;
 
 create or replace function public.check_app_setting()
@@ -40,7 +40,6 @@ begin
        or (v #>> '{}')::numeric <> trunc((v #>> '{}')::numeric) then
       raise exception 'family.max_kids must be a whole number from 1 to 8' using errcode = '23514';
     end if;
-    new.is_public := true;
   elsif new.key = 'consent.guardian' then
     if jsonb_typeof(v) <> 'object'
        or jsonb_typeof(v -> 'version') is distinct from 'string'
