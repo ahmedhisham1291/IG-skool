@@ -137,3 +137,17 @@ Deno.test('kid-sign-in, the one function without a session, is strict and limite
   assert.ok(limits.wrongPerAddress && limits.wrongPerAddress.max <= 20);
   assert.ok(limits.wrongPerDevice && limits.wrongPerDevice.max <= 5);
 });
+
+// G-5: a function that hands `console` to its logic logs failures that never reach Sentry.
+Deno.test(
+  'no function entry point hands console to its logic: it logs through liveLogger()',
+  async () => {
+    for (const name of await functionNames()) {
+      const index = await Deno.readTextFile(new URL(`${name}/index.ts`, root));
+      assert.ok(!/\bconsole\b/.test(index), `${name}/index.ts must log through liveLogger()`);
+      for (const line of index.split('\n').filter((l) => /^\s*log\s*:/.test(l))) {
+        assert.match(line, /log:\s*liveLogger\(\)/, `${name}/index.ts: ${line.trim()}`);
+      }
+    }
+  },
+);
