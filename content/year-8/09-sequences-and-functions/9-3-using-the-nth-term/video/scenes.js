@@ -3,7 +3,7 @@
  * them. Every number drawn is computed from its rule. Rendered by tooling/lesson-video. */
 /* global lessonVideo */
 const title = (s, t) => s.text(t, { x: 960, y: 96, font: 'jost', size: 56 }).show(0, 0.3);
-const neg = (v) => (v < 0 ? '-' + -v : String(v));
+const neg = (v) => (v < 0 ? '−' + -v : String(v));
 // A term box (white, ink line) or a d × n box (tile, sky-deep line).
 const termBox = (s, v, x, y, o = {}) =>
   s.box({ x, y, w: 110, h: 84, size: 48, label: neg(v), ...o });

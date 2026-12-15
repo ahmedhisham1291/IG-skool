@@ -54,9 +54,14 @@ lessonVideo([
     s.math('x \\to 3x + 1', { x: 960, y: 660, size: 60, color: 'brassDeep' }).show(
       s.said('with an arrow'),
     );
-    s.math('5 + 1 = 6,\\; 6 \\times 3 = 18', { x: 960, y: 760, size: 44, color: 'skyDeep' }).show(
-      s.said('Add one first'),
-    );
+    const addFirst = s.math(['5 + 1 = 6,', '\\; 6 \\times 3 = 18'], {
+      x: 960,
+      y: 760,
+      size: 44,
+      color: 'skyDeep',
+    });
+    addFirst.part(0).show(s.said('Add one first'));
+    addFirst.part(1).show(s.said('five becomes eighteen'));
     s.math('y = 3(x + 1)', { x: 960, y: 840, size: 48, color: 'skyDeep' }).show(
       s.said('That machine is'),
     );
@@ -85,9 +90,7 @@ lessonVideo([
     const undoAdd = s.said('so take one away');
     opBox(s, '- 1', 1180, 500, { color: 'skyDeep' }).show(undoAdd);
     rowArrow(s, 1300, 1265, 500, { color: 'skyDeep' }).draw(undoAdd, 0.4);
-    s.math('21', { x: 990, y: 500, size: 52, color: 'skyDeep' }).show(
-      s.said('Twenty-two minus one is twenty-one'),
-    );
+    s.math('21', { x: 990, y: 500, size: 52, color: 'skyDeep' }).show(s.said('is twenty-one'));
     rowArrow(s, 1095, 1030, 500, { color: 'skyDeep' }).draw(
       s.said('Twenty-two minus one is twenty-one'),
       0.3,
@@ -97,7 +100,7 @@ lessonVideo([
     rowArrow(s, 950, 885, 500, { color: 'skyDeep' }).draw(undoMul, 0.3);
     const seven = s.said('Twenty-one divided by three is seven');
     rowArrow(s, 715, 650, 500, { color: 'skyDeep' }).draw(seven, 0.4);
-    s.math('7', { x: 610, y: 500, size: 64, color: 'success' }).show(seven + 0.4);
+    s.math('7', { x: 610, y: 500, size: 64, color: 'success' }).show(s.said('is seven'));
     s.math('7 \\times 3 + 1 = 22', { x: 960, y: 690, size: 52, color: 'muted' }).show(
       s.said('Check'),
     );
@@ -239,17 +242,33 @@ lessonVideo([
     s.text('bracket first', { x: 600, y: 365, size: 28, color: 'muted', anchor: 'left' }).show(
       s.said('The bracket comes first'),
     );
-    s.math('4 \\to 7', { x: 1100, y: 300, size: 48 }).show(s.said('Four plus three is seven'));
-    s.math('\\to 14', { x: 1270, y: 300, size: 48, color: 'success' }).show(
-      s.said('seven times two is fourteen'),
-    );
+    const bracket = s.math(['4 + 3', '= 7'], { x: 980, y: 300, size: 48, anchor: 'left' });
+    bracket.part(0).show(s.said('Four plus three is seven'));
+    bracket.part(1).show(s.said('three is seven'));
+    const times = s.math(['7 \\times 2', '= 14'], {
+      x: 1250,
+      y: 300,
+      size: 48,
+      color: 'success',
+      anchor: 'left',
+    });
+    times.part(0).show(s.said('seven times two is fourteen'));
+    times.part(1).show(s.said('two is fourteen'));
     s.text('divide first', { x: 600, y: 545, size: 28, color: 'muted', anchor: 'left' }).show(
       s.said('Divide first'),
     );
-    s.math('10 \\to 5', { x: 1100, y: 470, size: 48 }).show(s.said('Ten over two is five'));
-    s.math('\\to 4', { x: 1270, y: 470, size: 48, color: 'success' }).show(
-      s.said('minus one is four'),
-    );
+    const halve = s.math(['10 \\div 2', '= 5'], { x: 980, y: 470, size: 48, anchor: 'left' });
+    halve.part(0).show(s.said('Ten over two is five'));
+    halve.part(1).show(s.said('two is five'));
+    const less = s.math(['5 - 1', '= 4'], {
+      x: 1250,
+      y: 470,
+      size: 48,
+      color: 'success',
+      anchor: 'left',
+    });
+    less.part(0).show(s.said('minus one is four'));
+    less.part(1).show(s.said('one is four'));
     s.math('3 \\to 9', { x: 1100, y: 620, size: 48 }).show(s.said('Three squared is nine'));
     s.math('-3 \\to 9', { x: 1100, y: 710, size: 48 }).show(s.said('Negative three squared'));
     s.text('two inputs, the same output', {
