@@ -2284,17 +2284,20 @@ export type Database = {
       storage_deletions: {
         Row: {
           bucket: string;
+          failed_at: string | null;
           path: string;
           queued_at: string;
         };
         ComputedFields: never;
         Insert: {
           bucket: string;
+          failed_at?: string | null;
           path: string;
           queued_at?: string;
         };
         Update: {
           bucket?: string;
+          failed_at?: string | null;
           path?: string;
           queued_at?: string;
         };
@@ -3559,6 +3562,7 @@ export type Database = {
         }[];
       };
       storage_cleanup_done: { Args: { p_buckets: string[]; p_paths: string[] }; Returns: number };
+      storage_cleanup_failed: { Args: { p_buckets: string[]; p_paths: string[] }; Returns: number };
       storage_path_in_use: { Args: { p_bucket: string; p_path: string }; Returns: boolean };
       strong_session: { Args: Record<PropertyKey, never>; Returns: boolean };
       sync_lesson_pack: {

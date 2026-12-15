@@ -9,7 +9,9 @@ import {
   WEBHOOK_SECRET,
 } from '../_shared/testing/fake_video.ts';
 import { EMPTY_VIDEO } from '../_shared/video_ports.ts';
+import { CHUNK_BYTES, countedStream, streamedPost } from '../_shared/testing/streams.ts';
 import { createWebhookHandler } from './logic.ts';
+import { MAX_WEBHOOK_BYTES } from './schema.ts';
 
 const T = Math.floor(T0.getTime() / 1000);
 
@@ -322,3 +324,23 @@ Deno.test('mux-webhook: a failed delete of an orphan is logged without its messa
     { e: 'mux-webhook.delete_failed', d: { name: 'Error', where: 'unknown' } },
   ]);
 });
+
+Deno.test(
+  'mux-webhook: an unsigned streamed body over the cap is refused without being read whole',
+  async () => {
+    const video = waiting();
+    const handler = createWebhookHandler(() => ({
+      video: video.deps,
+      now: () => new Date(T0),
+      log: { error: () => undefined },
+    }));
+    const { body, pulled } = countedStream(MAX_WEBHOOK_BYTES * 8);
+    const res = await handler(streamedPost(body));
+    assert.equal(res.status, 400);
+    assert.ok(pulled() <= MAX_WEBHOOK_BYTES + 2 * CHUNK_BYTES, `pulled ${pulled()} bytes`);
+    const odd = countedStream(8);
+    const bad = await handler(streamedPost(odd.body, { 'content-length': 'abc' }));
+    assert.equal(bad.status, 400);
+    assert.equal(odd.pulled(), 0);
+  },
+);

@@ -4,19 +4,11 @@
 // other than a bad request answers 5xx so Mux retries.
 import { safeFailure } from '../_shared/log_safe.ts';
 import { AppError } from '@ig-skool/shared';
+import { readBodyText } from '../_shared/body.ts';
 import { errorResponse, json } from '../_shared/handler.ts';
 import { verifyMuxSignature } from '../_shared/mux_crypto.ts';
 import { handleEvent, type WebhookDeps } from './events.ts';
 import { envelope, MAX_WEBHOOK_BYTES } from './schema.ts';
-
-async function readBody(req: Request): Promise<string> {
-  const declared = Number(req.headers.get('content-length') ?? '0');
-  if (declared > MAX_WEBHOOK_BYTES) throw new AppError('bad_request', 'The body is too large.');
-  const bytes = new Uint8Array(await req.arrayBuffer());
-  if (bytes.byteLength > MAX_WEBHOOK_BYTES)
-    throw new AppError('bad_request', 'The body is too large.');
-  return new TextDecoder().decode(bytes);
-}
 
 export function createWebhookHandler(
   getDeps: () => WebhookDeps,
@@ -28,7 +20,7 @@ export function createWebhookHandler(
       deps = getDeps();
       const secret = deps.video.webhookSecret;
       if (!secret) throw new AppError('not_configured', 'Video is not set up.');
-      const raw = await readBody(req);
+      const raw = await readBodyText(req, MAX_WEBHOOK_BYTES);
       const signature = req.headers.get('mux-signature');
       if (!(await verifyMuxSignature(signature, raw, secret, deps.now())))
         throw new AppError('unauthenticated', 'The signature is missing, wrong or too old.');

@@ -3,6 +3,7 @@ import { IDS, setup, type TestEnv } from '../_shared/testing/fakes.ts';
 import { buy, postWebhook, startCheckout } from '../_shared/testing/web_billing_flow.ts';
 import { createWebhookHandler } from './logic.ts';
 import { MAX_WEBHOOK_BYTES } from './schema.ts';
+import { CHUNK_BYTES, countedStream, streamedPost } from '../_shared/testing/streams.ts';
 
 const HOUR = 60 * 60 * 1000;
 
@@ -140,6 +141,12 @@ Deno.test('web-billing-webhook: bad method, oversized body and the rate limit', 
     new Request('http://localhost/fn', { method: 'POST', body: 'x'.repeat(MAX_WEBHOOK_BYTES + 1) }),
   );
   assert.equal(huge.status, 400);
+  const streamed = countedStream(MAX_WEBHOOK_BYTES * 8);
+  assert.equal((await handler(streamedPost(streamed.body))).status, 400);
+  assert.ok(
+    streamed.pulled() <= MAX_WEBHOOK_BYTES + 2 * CHUNK_BYTES,
+    `pulled ${streamed.pulled()}`,
+  );
   env.world.rateLimitsExhausted = true;
   const limited = await postWebhook(env, 'mock-txn-1');
   assert.equal(limited.status, 429);

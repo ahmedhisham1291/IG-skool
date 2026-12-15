@@ -14,6 +14,8 @@ export interface FileCleanupStore {
   remove(bucket: string, paths: string[]): Promise<void>;
   /** Clears the queue rows of removed files. */
   done(files: StoredFile[]): Promise<void>;
+  /** Keeps the files Storage did not remove queued, listed after every other file. */
+  failed(files: StoredFile[]): Promise<void>;
 }
 
 export class SupabaseFileCleanup implements FileCleanupStore {
@@ -36,5 +38,13 @@ export class SupabaseFileCleanup implements FileCleanupStore {
       p_paths: files.map((f) => f.path),
     });
     if (res.error) throw new Error(`storage_cleanup_done: ${res.error.code ?? 'error'}`);
+  }
+
+  async failed(files: StoredFile[]): Promise<void> {
+    const res = await this.db.rpc('storage_cleanup_failed', {
+      p_buckets: files.map((f) => f.bucket),
+      p_paths: files.map((f) => f.path),
+    });
+    if (res.error) throw new Error(`storage_cleanup_failed: ${res.error.code ?? 'error'}`);
   }
 }
