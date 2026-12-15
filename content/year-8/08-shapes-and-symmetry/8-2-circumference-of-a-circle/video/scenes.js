@@ -32,7 +32,7 @@ lessonVideo([
   (s) => {
     s.text('The circumference of a circle', { x: 960, y: 130, font: 'jost', size: 60 }).show(0);
     const [cx, cy, r] = [720, 530, 200];
-    s.circle(cx, cy, r, { width: 4, fill: 'tile' }).show(0);
+    s.circle(cx, cy, r, { width: 4, fill: 'tile', layer: 'under' }).show(0);
     s.text("Grandma's table", { x: cx, y: cy + r + 50, size: 32, color: 'muted' }).show(0);
     row(s, '8 cousins', 1040, 300, { font: 'jost' }).show(s.said('eight cousins'));
     const across = s.said('one point four metres across');
@@ -58,7 +58,7 @@ lessonVideo([
   // Scene 2: Parts of a circle, and pi from a string
   (s) => {
     const [cx, cy, r] = [560, 380, 130];
-    s.circle(cx, cy, r, { width: 4, fill: 'tile' }).show(0);
+    s.circle(cx, cy, r, { width: 4, fill: 'tile', layer: 'under' }).show(0);
     s.dot(cx, cy, { r: 7 }).show(0);
     const parts = s.group();
     const rad = s.said('The radius goes');
@@ -149,7 +149,7 @@ lessonVideo([
     f.part(1).show(s.said('two times pi times the radius'));
     const [cx, cy, r] = [560, 560, 170];
     const tab = s.said("For Grandma's table");
-    s.circle(cx, cy, r, { width: 4, fill: 'tile' }).show(tab);
+    s.circle(cx, cy, r, { width: 4, fill: 'tile', layer: 'under' }).show(tab);
     s.line(cx - r, cy, cx + r, cy, { color: 'skyDeep', width: 4 }).show(tab);
     s.text('1.4 m', { x: cx, y: cy - 30, font: 'jost', size: 34, color: 'skyDeep' }).show(tab);
     row(s, 'C = π × 1.4', 900, 360).show(s.said('pi times one point four'));
