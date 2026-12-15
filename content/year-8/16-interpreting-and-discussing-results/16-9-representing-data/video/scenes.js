@@ -68,483 +68,417 @@ function pie(s, cx, cy, r, values, fills, o = {}) {
   });
 }
 
-function carton(s, x, base, w, h, o) {
-  const roof = h * 0.18;
-  return [
-    s.rect(x, base - h + roof, w, h - roof, { layer: 'under', width: 3, ...o }),
-    s.path(`M ${x} ${base - h + roof} L ${x + w / 2} ${base - h} L ${x + w} ${base - h + roof}`, {
-      layer: 'under',
-      width: 3,
-      ...o,
-    }),
-  ];
-}
+const FILLS = [SOFT.sky, SOFT.green, SOFT.brass, SOFT.grey];
+const SPORTS = [
+  ['football', 12],
+  ['basketball', 8],
+  ['swimming', 6],
+  ['tennis', 4],
+];
+const TEMPS = [20, 21, 23, 24, 25, 26];
+// Height (cm) and shoe size of twelve students; Hagar is the first.
+const STUDENTS = [
+  [152, 37],
+  [141, 34],
+  [145, 35],
+  [148, 36],
+  [150, 35],
+  [155, 38],
+  [158, 38],
+  [160, 39],
+  [163, 40],
+  [166, 41],
+  [147, 37],
+  [168, 42],
+];
+const MARKS = [12, 15, 18, 21, 23, 27, 27, 29, 31, 34, 36, 38, 40, 44, 47];
 
-const inSector = { allow: 'a label inside its own pie sector' };
+// A zigzag on an axis that does not start at zero: vertical (on a y axis) or horizontal.
+const zigzag = (s, x, y, across, o = {}) =>
+  s.path(
+    across
+      ? `M ${x} ${y} L ${x + 8} ${y - 10} L ${x + 16} ${y + 10} L ${x + 24} ${y}`
+      : `M ${x} ${y} L ${x - 10} ${y - 8} L ${x + 10} ${y - 16} L ${x} ${y - 24}`,
+    { width: 3, allow: 'the break mark drawn on its axis', ...o },
+  );
+const tick = (s, x, y, t) =>
+  s
+    .path(`M ${x - 14} ${y} L ${x - 4} ${y + 11} L ${x + 16} ${y - 13}`, {
+      color: 'success',
+      width: 4,
+    })
+    .draw(t, 0.3);
+// The three cards of the poster (scenes 1 and 8).
+function cards(s, names) {
+  return names.map((t, i) => {
+    const g = s.group();
+    const x = 420 + i * 540;
+    s.rect(x - 230, 340, 460, 260, { parent: g, color: 'line', width: 2, radius: 20 });
+    s.text(t, { parent: g, x, y: 390, size: 36 });
+    return { g, x };
+  });
+}
+const smallPie = (s, x, y, parent) =>
+  pie(s, x, y, 56, [3, 2, 2, 1], FILLS, { parent }).map((p) => p.sector);
 
 lessonVideo([
   // Scene 1: Hook
   (s) => {
-    s.text('Representing data', { x: 960, y: 110, font: 'jost', size: 60 });
-    const g = s.group();
+    s.text('Representing data', { x: 960, y: 140, font: 'jost', size: 64 }).show(0);
+    s.line(760, 196, 1160, 196, { color: 'brass', width: 3 }).draw(0.3, 0.6, 'out');
+    const said = [
+      "everyone's favourite sport",
+      'height and shoe size',
+      'the classroom temperature',
+    ];
+    const cs = cards(s, ['favourite sport', 'height and shoe size', 'temperature every hour']);
+    cs.forEach((c, i) => c.g.show(s.said(said[i]), 0.4));
+    const pies = s.said('a pie chart for all three');
+    cs.forEach((c, i) => {
+      const g = s.group();
+      smallPie(s, c.x, 510, g);
+      g.show(pies + i * 0.3, 0.3);
+    });
+    s.text('Bilal: pie charts for everything!', { x: 960, y: 700, size: 40 }).show(pies);
+    s.text('Hagar: only one', { x: 960, y: 770, size: 40, color: 'skyDeep' }).show(
+      s.said('only one of them'),
+    );
+    s.text('?', { x: 960, y: 900, font: 'jost', size: 120, color: 'brassDeep' }).show(
+      s.said('which charts should they really use'),
+      0.4,
+    );
+  },
+
+  // Scene 2: Ask about the data
+  (s) => {
+    s.text('Ask about the data', { x: 960, y: 130, font: 'jost', size: 60 }).show(0);
+    const row = (t, x, y, at, o = {}) =>
+      s.text(t, { x, y, anchor: 'left', size: 36, ...o }).show(s.said(at));
+    row('discrete: counted (goals, people)', 220, 280, 'Is it discrete');
+    row('continuous: measured (height, time)', 220, 350, 'or continuous');
+    row('individual values, or grouped?', 220, 420, 'a list of individual values');
+    row('names: a favourite sport', 220, 490, 'Data can also be names');
+    row('What must the chart show?', 1020, 280, 'what the chart must show', {
+      font: 'jost',
+      color: 'brassDeep',
+    });
+    row('the size of each group', 1020, 350, 'the size of each group');
+    row('the parts of a whole', 1020, 420, 'the parts of a whole');
+    row('a change over time', 1020, 490, 'a change over time');
+    row('a link between two sets of values', 1020, 560, 'a link between two sets');
+  },
+
+  // Scene 3: Bars and pies
+  (s) => {
+    s.text('Bars and pies', { x: 960, y: 130, font: 'jost', size: 60 }).show(0);
+    const main = s.group();
     const A = axis(s, {
-      parent: g,
-      x0: 700,
-      x1: 1240,
-      y0: 690,
-      top: 290,
-      min: 80,
-      max: 94,
+      parent: main,
+      x0: 200,
+      x1: 790,
+      y0: 700,
+      top: 300,
+      min: 0,
+      max: 12,
       step: 2,
     });
-    bar(s, A, 80, 790, 150, 84, { parent: g, fill: 'dangerSoft', color: 'danger' });
-    bar(s, A, 80, 1010, 150, 92, { parent: g, fill: 'dangerSoft', color: 'danger' });
-    s.text('Mango', { parent: g, x: 865, y: 735, size: 32 });
-    s.text('Guava', { parent: g, x: 1085, y: 735, size: 32 });
-    s.text('3 times as tall?', {
-      parent: g,
-      x: 1290,
-      y: 400,
-      anchor: 'left',
-      size: 36,
-      color: 'danger',
-    }).show(s.said('looks three times as tall'));
-    const axisWords = s.said('numbers on the axis');
-    A.labels.forEach((l) => l.color(axisWords, 'brassDeep'));
-    s.text('84', { parent: g, x: 865, y: A.Y(84) - 32, size: 34 }).show(s.said('eighty-four cups'));
-    s.text('92', { parent: g, x: 1085, y: A.Y(92) - 32, size: 34 }).show(s.said('ninety-two'));
-    const truth = s.text('True numbers, false picture', {
-      x: 960,
-      y: 830,
-      size: 40,
-      color: 'danger',
+    SPORTS.forEach(([name, v], i) => {
+      const x = 240 + i * 140;
+      bar(s, A, 0, x, 80, v, { parent: main, fill: FILLS[i] });
+      s.text(name, { parent: main, x: x + 40, y: 735, size: 26, color: 'muted' });
     });
-    truth.show(s.said('The numbers are true'));
-    const today = s.said('Today you learn');
-    g.hide(today - 0.3, 0.4);
-    truth.hide(today - 0.3, 0.4);
-    s.text('Choose the right chart', { x: 960, y: 450, font: 'jost', size: 60 }).show(today + 0.2);
-    s.text('Spot a chart that misleads', {
-      x: 960,
-      y: 570,
-      font: 'jost',
-      size: 60,
-      color: 'danger',
-    }).show(s.said('to spot a chart'));
-  },
-
-  // Scene 2: Kinds of data
-  (s) => {
-    s.text('What kind of data?', { x: 960, y: 110, font: 'jost', size: 60 });
-    const cards = [
-      ['Categorical', 'names or labels', 'favourite club', 'Categorical data are names'],
-      ['Discrete', 'counted', 'goals in a match', 'Discrete data are counted'],
-      ['Continuous', 'measured', '100 m time', 'Continuous data are measured'],
-    ];
-    cards.forEach(([head, sub, ex, words], i) => {
-      const x = 560 + i * 400;
-      const t = s.said(words);
-      const g = s.group();
-      s.rect(x - 180, 270, 360, 420, {
-        parent: g,
-        layer: 'under',
-        radius: 20,
+    main.show(s.said('use a bar chart'), 0.4);
+    // A dual bar chart of two classes, and one compound bar of the first class.
+    const dual = s.group();
+    const D = axis(s, {
+      parent: dual,
+      x0: 880,
+      x1: 1180,
+      y0: 700,
+      top: 460,
+      min: 0,
+      max: 12,
+      step: 4,
+    });
+    const other = [9, 10, 7, 6];
+    SPORTS.forEach(([, v], i) => {
+      bar(s, D, 0, 900 + i * 70, 24, v, { parent: dual, fill: SOFT.sky });
+      bar(s, D, 0, 924 + i * 70, 24, other[i], { parent: dual, fill: SOFT.brass });
+    });
+    s.text('dual', { parent: dual, x: 1030, y: 735, size: 26, color: 'muted' });
+    dual.show(s.said('use a dual bar chart'), 0.4);
+    const comp = s.group();
+    let y = 700;
+    SPORTS.forEach(([, v], i) => {
+      s.rect(1220, y - v * 8, 60, v * 8, {
+        parent: comp,
+        fill: FILLS[i],
         width: 3,
-        fill: 'surface',
+        layer: 'under',
       });
-      s.text(head, { parent: g, x, y: 340, font: 'jost', size: 46 });
-      s.text(sub, { parent: g, x, y: 410, size: 32, color: 'muted' });
-      s.text(ex, { parent: g, x, y: 500, size: 34 });
-      g.show(t, 0.4);
+      y -= v * 8;
     });
-    s.text('2.5 goals ✗', { x: 960, y: 600, size: 34, color: 'danger' }).show(
-      s.said('two and a half goals'),
+    s.text('compound', { parent: comp, x: 1250, y: 735, size: 26, color: 'muted' });
+    comp.show(s.said('A compound bar chart'), 0.4);
+    const pg = s.group();
+    const sectors = pie(
+      s,
+      1560,
+      420,
+      150,
+      SPORTS.map((x) => x[1]),
+      FILLS,
+      { parent: pg },
     );
-    s.math('10 \\le t < 12', { x: 1360, y: 600, size: 44, color: 'skyDeep' }).show(
-      s.said('we group the times'),
-    );
-    s.text('The kind of data decides the chart', {
-      x: 960,
-      y: 800,
-      size: 40,
-      color: 'brassDeep',
-    }).show(s.said('The kind of data decides'));
-  },
-
-  // Scene 3: Let the question decide
-  (s) => {
-    s.text('Let the question decide', { x: 960, y: 110, font: 'jost', size: 60 });
-    const rows = [
-      ['Compare categories', 'Bar chart', 'To compare categories'],
-      ['Parts of one whole', 'Pie chart', 'To show parts of one whole'],
-      ['Change over time', 'Line graph', 'To show change over time'],
-      ['Grouped measurements', 'Frequency diagram', 'For grouped measurements'],
-      ['Every single value', 'Stem-and-leaf diagram', 'to keep every single value'],
-    ];
-    rows.forEach(([q, chart, words], i) => {
-      const y = 260 + i * 115;
-      const t = s.said(words);
-      s.text(q, { x: 330, y, anchor: 'left', size: 34, color: 'muted' }).show(t);
-      s.arrow(`M 760 ${y} H 900`, { color: 'brass' }).draw(t + 0.3, 0.4);
-      s.text(chart, { x: 960, y, anchor: 'left', size: 38, font: 'jost' }).show(t + 0.6);
-      const ix = 1480;
-      const icon = s.group();
-      if (i === 0)
-        [30, 52, 40].forEach((h, j) =>
-          s.rect(ix + j * 44, y + 30 - h, 32, h, {
-            parent: icon,
-            layer: 'under',
-            fill: SOFT.sky,
-            color: 'skyDeep',
-            width: 3,
-          }),
-        );
-      if (i === 1) {
-        // a third of the circle, from 0° to 120°
-        pie(s, ix + 60, y, 34, [1, 2], [SOFT.brass, SOFT.sky], { parent: icon });
-      }
-      if (i === 2)
-        s.path(
-          `M ${ix} ${y + 26} L ${ix + 40} ${y + 6} L ${ix + 80} ${y - 22} L ${ix + 120} ${y - 4}`,
-          {
-            parent: icon,
-            color: 'skyDeep',
-            width: 4,
-          },
-        );
-      if (i === 3)
-        [24, 46, 36, 16].forEach((h, j) =>
-          s.rect(ix + j * 32, y + 30 - h, 32, h, {
-            parent: icon,
-            layer: 'under',
-            fill: SOFT.sky,
-            color: 'skyDeep',
-            width: 3,
-          }),
-        );
-      if (i === 4) s.text('2 | 3 5 8', { parent: icon, x: ix, y, anchor: 'left', size: 30 });
-      icon.show(t + 0.6);
-    });
-    s.text('Same numbers, many charts: the question decides', {
-      x: 960,
-      y: 860,
-      size: 36,
-      color: 'brassDeep',
-    }).show(s.said('so let the question decide'));
-  },
-
-  // Scene 4: Bar chart or pie chart
-  (s) => {
-    s.text('Bar chart or pie chart?', { x: 960, y: 110, font: 'jost', size: 60 });
-    const names = ['Chess', 'Drama', 'Football', 'Robotics', 'Art'];
-    const vals = [15, 25, 40, 10, 30];
-    const fills = [SOFT.sky, SOFT.green, SOFT.brass, SOFT.red, SOFT.grey];
-    const lines = ['skyDeep', 'success', 'brassDeep', 'danger', 'muted'];
-    const A = axis(s, { x0: 260, x1: 920, y0: 660, top: 280, min: 0, max: 40, step: 10 });
-    vals.forEach((v, i) => {
-      const x = 290 + i * 124;
-      bar(s, A, 0, x, 72, v, { fill: fills[i], color: lines[i] });
-      s.text(names[i], { x: x + 36, y: 700, size: 26 });
-    });
-    s.text('40', { x: 290 + 2 * 124 + 36, y: A.Y(40) - 30, size: 32 }).show(s.said('has forty'));
-    const pieAt = s.said('The pie chart shows');
-    const sectors = pie(s, 1380, 470, 200, vals, fills);
-    sectors.forEach((p, i) => {
-      p.sector.show(pieAt + i * 0.15);
-      const outside = p.ang < 40;
-      s.text(names[i], {
-        ...(outside ? {} : inSector),
-        x: p.label[0],
-        y: p.label[1] - (outside ? 0 : 18),
-        size: 28,
-      }).show(pieAt + 0.8);
-      if (i !== 2)
-        s.text(`${Math.round(p.ang)}°`, {
-          ...(outside ? {} : inSector),
-          x: p.label[0],
-          y: p.label[1] + (outside ? 36 : 18),
-          size: 28,
-          color: 'muted',
-        }).show(pieAt + 0.8);
-    });
-    s.math('\\text{angle} = \\frac{\\text{frequency}}{\\text{total}} \\times 360^\\circ', {
-      x: 960,
-      y: 830,
+    pg.show(s.said('A pie chart shows'), 0.4);
+    const ang = s.math(['\\tfrac{12}{30} \\times 360^\\circ', '= 144^\\circ'], {
+      x: 1560,
+      y: 660,
       size: 46,
-    }).show(s.said('Each angle is the frequency'));
-    const third = s.math(
-      [
-        '\\frac{40}{120}',
-        '= \\frac{1}{3}',
-        ',\\quad \\frac{1}{3} \\times 360^\\circ =',
-        '120^\\circ',
-      ],
-      {
-        x: 960,
-        y: 960,
-        size: 46,
-      },
+    });
+    ang.part(0).show(s.said('twelve thirtieths'));
+    ang.part(1).show(s.said('one hundred and forty-four degrees'));
+    // The brass arc marks the football sector, 0° to 144° clockwise from the top.
+    const [p1, p2] = [polar(1560, 420, 172, 0), polar(1560, 420, 172, 144)];
+    s.path(`M ${p1[0]} ${p1[1]} A 172 172 0 0 1 ${p2[0]} ${p2[1]}`, {
+      color: 'brass',
+      width: 6,
+    }).draw(s.said('one hundred and forty-four degrees'), 0.6);
+    s.text('Bilal: 1 point', { x: 1560, y: 740, size: 36, color: 'success' }).show(
+      s.said('one point for Bilal'),
     );
-    third.part(0).show(s.said('forty out of one hundred and twenty'));
-    third.part(1).show(s.said('is one third'));
-    third.part(2).show(s.said('One third of three hundred and sixty'));
-    const said120 = s.said('is one hundred and twenty degrees');
-    third.part(3).show(said120);
-    s.text('120°', {
-      ...inSector,
-      x: sectors[2].label[0],
-      y: sectors[2].label[1] + 18,
-      size: 28,
-      color: 'brassDeep',
-    }).show(said120);
-    sectors[2].sector.color(s.said('a third of everyone'), 'brassDeep', 0.3, 'stroke');
   },
 
-  // Scene 5: Two sets of data
+  // Scene 4: Time series graphs
   (s) => {
-    s.text('Comparing two classes', { x: 960, y: 110, font: 'jost', size: 60 });
-    s.text('8A: 30 students, 8B: 40 students', { x: 960, y: 220, size: 34 }).show(
-      s.said('Eight A has thirty'),
+    s.text('Time series graph', { x: 960, y: 130, font: 'jost', size: 60 }).show(0);
+    const A = axis(s, { x0: 320, x1: 1400, y0: 720, top: 300, min: 18, max: 28, step: 2 });
+    zigzag(s, 320, 712, false);
+    const X = (i) => 420 + i * 190;
+    TEMPS.forEach((_, i) => s.text(`${8 + i}:00`, { x: X(i), y: 760, size: 28, color: 'muted' }));
+    s.text('temperature (°C)', { x: 330, y: 250, anchor: 'left', size: 30 }).show(0);
+    s.text('time', { x: 1340, y: 690, size: 30 }).show(0);
+    const plot = s.said('Plot one point for each hour');
+    const pts = TEMPS.map((v, i) => [X(i), A.Y(v)]);
+    pts.forEach(([x, y], i) => s.dot(x, y, { r: 9, color: 'skyDeep' }).show(plot + i * 0.3, 0.2));
+    const join = s.said('join the points with straight lines');
+    for (let i = 1; i < pts.length; i += 1)
+      s.line(...pts[i - 1], ...pts[i], { color: 'skyDeep', width: 3 }).draw(join + i * 0.2, 0.25);
+    const climb = s.said('climbs from twenty degrees');
+    s.circle(...pts[0], 24, { color: 'brass', width: 3 }).draw(climb, 0.4);
+    s.circle(...pts[5], 24, { color: 'brass', width: 3 }).draw(
+      s.said('twenty-six degrees at one'),
+      0.4,
     );
-    const a = [12, 10, 8];
-    const b = [14, 16, 10];
-    const modes = ['Walk', 'Bus', 'Car'];
-    const dualAt = s.said('A dual bar chart');
-    const g = s.group();
-    const A = axis(s, { parent: g, x0: 280, x1: 880, y0: 640, top: 320, min: 0, max: 20, step: 5 });
-    modes.forEach((m, i) => {
-      const x = 320 + i * 190;
-      bar(s, A, 0, x, 70, a[i], { parent: g, fill: 'surface', color: 'ink' });
-      bar(s, A, 0, x + 70, 70, b[i], { parent: g, fill: SOFT.sky, color: 'skyDeep' });
-      s.text(m, { parent: g, x: x + 70, y: 680, size: 28 });
-    });
-    s.rect(330, 724, 24, 24, { parent: g, layer: 'under', fill: 'surface', width: 3 });
-    s.text('8A', { parent: g, x: 366, y: 736, anchor: 'left', size: 28 });
-    s.rect(440, 724, 24, 24, {
-      parent: g,
-      layer: 'under',
-      fill: SOFT.sky,
-      color: 'skyDeep',
+    const no = s.said('A pie chart of these temperatures');
+    const pg = s.group();
+    smallPie(s, 1640, 430, pg);
+    pg.show(no, 0.3);
+    const cross = { color: 'danger', width: 5, allow: 'a cross over the wrong chart' };
+    s.line(1570, 360, 1710, 500, cross).draw(no + 0.5, 0.25);
+    s.line(1710, 360, 1570, 500, cross).draw(no + 0.7, 0.25);
+  },
+
+  // Scene 5: Scatter graphs
+  (s) => {
+    s.text('Scatter graph', { x: 960, y: 130, font: 'jost', size: 60 }).show(0);
+    // Height 140 to 170 cm across, shoe size 33 to 43 up.
+    const X = (h) => 400 + (h - 140) * (940 / 30);
+    const A = axis(s, { x0: 360, x1: 1360, y0: 720, top: 280, min: 33, max: 43, step: 2 });
+    zigzag(s, 360, 712, false);
+    zigzag(s, 372, 720, true);
+    [140, 145, 150, 155, 160, 165, 170].forEach((h) =>
+      s.text(String(h), { x: X(h), y: 755, size: 26, color: 'muted' }),
+    );
+    s.text('height (cm)', { x: 860, y: 810, size: 30 }).show(0);
+    s.text('shoe size', { x: 370, y: 230, anchor: 'left', size: 30 }).show(0);
+    const each = s.said('each student becomes one point');
+    STUDENTS.slice(1).forEach(([h, z], i) =>
+      s.dot(X(h), A.Y(z), { r: 9, color: 'skyDeep' }).show(each + i * 0.15, 0.2),
+    );
+    const hag = s.said('Hagar is one hundred and fifty-two');
+    const [hx, hy] = [X(152), A.Y(37)];
+    const dash = { color: 'brassDeep', width: 3, dash: '10 8' };
+    s.line(hx, 720, hx, hy, dash).show(hag, 0.3);
+    s.line(360, hy, hx, hy, dash).show(hag + 0.6, 0.3);
+    s.dot(hx, hy, { r: 11, color: 'brassDeep' }).show(s.said('her point goes across'), 0.3);
+    s.text('Hagar', { x: hx - 60, y: hy - 40, size: 30, color: 'brassDeep' }).show(
+      s.said('her point goes across'),
+    );
+    s.text('no lines between points', { x: 1640, y: 560, size: 32, color: 'muted' }).show(
+      s.said('Do not join the points'),
+    );
+    const up = s.said('go up from left to right');
+    s.arrow(`M ${X(143)} ${A.Y(33.2)} L ${X(169)} ${A.Y(41.4)}`, {
+      color: 'success',
       width: 3,
-    });
-    s.text('8B', { parent: g, x: 476, y: 736, anchor: 'left', size: 28 });
-    g.show(dualAt, 0.4);
-    s.text('14', { x: 425, y: A.Y(14) - 28, size: 30 }).show(
-      s.said('Fourteen students in eight B'),
+      allow: 'an arrow along the cloud of points',
+    }).draw(up, 0.6);
+    s.text('positive correlation', { x: 1640, y: 400, size: 36, color: 'success' }).show(
+      s.said('positive correlation'),
     );
-    s.text('12', { x: 355, y: A.Y(12) - 28, size: 30 }).show(s.said('only twelve'));
-    const pa = s.math(['\\frac{12}{30}', '= 40\\%'], { x: 700, y: 850, size: 48 });
-    pa.part(0).show(s.said('Twelve out of thirty'));
-    pa.part(1).show(s.said('is forty percent'));
-    const pb = s.math(['\\frac{14}{40}', '= 35\\%'], {
-      x: 1220,
-      y: 850,
-      size: 48,
-      color: 'skyDeep',
+    s.text('a tendency, not a rule', { x: 1640, y: 460, size: 30, color: 'muted' }).show(
+      s.said('a tendency, not a rule'),
+    );
+  },
+
+  // Scene 6: Stem-and-leaf and more
+  (s) => {
+    s.text('Stem-and-leaf diagram', { x: 960, y: 130, font: 'jost', size: 60 }).show(0);
+    const sl = s.group();
+    s.text('Marks out of 50', {
+      parent: sl,
+      x: 220,
+      y: 240,
+      anchor: 'left',
+      size: 32,
+      color: 'muted',
     });
-    pb.part(0).show(s.said('Fourteen out of forty'));
-    pb.part(1).show(s.said('is thirty-five percent'));
-    const pc = s.said('A compound bar chart in percentages');
-    const h = s.group();
-    const P = axis(s, {
-      parent: h,
-      x0: 1120,
-      x1: 1600,
-      y0: 640,
-      top: 320,
+    s.line(330, 290, 330, 590, { parent: sl, width: 3 });
+    [1, 2, 3, 4].forEach((st, r) => {
+      const y = 320 + r * 80;
+      s.text(String(st), { parent: sl, x: 290, y, font: 'jost', size: 44 });
+      MARKS.filter((m) => Math.floor(m / 10) === st).forEach((m, k) =>
+        s.text(String(m % 10), { parent: sl, x: 380 + k * 52, y, font: 'jost', size: 44 }),
+      );
+    });
+    sl.show(s.said('the stem is the tens digit'), 0.4);
+    const q = s.text('27? or 2.7?', { x: 420, y: 680, size: 40, color: 'danger' });
+    const keyAt = s.said('A key is a must');
+    q.show(keyAt, 0.3).hide(s.said('two, bar, seven means') - 0.3, 0.3);
+    const key = s.text('Key: 2 | 7 means 27 marks', { x: 420, y: 680, size: 40 });
+    key.show(s.said('two, bar, seven means'), 0.3);
+    s.boxAround(key, { color: 'brass', pad: 18, radius: 16 }).show(s.said('two, bar, seven means'));
+    s.text('without a key: 27 or 2.7?', { x: 420, y: 760, size: 30, color: 'danger' }).show(
+      s.said('Without the key'),
+    );
+    const venn = s.said('use a Venn diagram');
+    s.circle(1150, 430, 140, { width: 3 }).draw(venn, 0.6);
+    s.circle(1330, 430, 140, { width: 3, color: 'skyDeep' }).draw(venn + 0.3, 0.6);
+    s.text('Venn diagram', { x: 1240, y: 610, size: 30, color: 'muted' }).show(venn + 0.6);
+    const info = s.said('An infographic shows');
+    s.text('8 in 10 walk to school', { x: 1180, y: 700, font: 'jost', size: 38 }).show(info);
+    for (let k = 0; k < 10; k += 1)
+      s.dot(1000 + k * 36, 760, { r: 13, color: k < 8 ? 'ink' : 'line' }).show(
+        info + 0.3 + k * 0.05,
+        0.2,
+      );
+  },
+
+  // Scene 7: Honest axes
+  (s) => {
+    s.text('Honest axes', { x: 960, y: 130, font: 'jost', size: 60 }).show(0);
+    const left = s.group();
+    const A = axis(s, {
+      parent: left,
+      x0: 260,
+      x1: 760,
+      y0: 700,
+      top: 300,
       min: 0,
       max: 100,
       step: 20,
     });
-    const fills = [SOFT.sky, SOFT.brass, SOFT.green];
-    const lines = ['skyDeep', 'brassDeep', 'success'];
-    [a, b].forEach((cls, j) => {
-      const total = cls.reduce((x, y) => x + y, 0);
-      const x = 1180 + j * 200;
-      let acc = 0;
-      cls.forEach((v, i) => {
-        const pct = (v / total) * 100;
-        s.rect(x, P.Y(acc + pct), 140, P.Y(acc) - P.Y(acc + pct), {
-          parent: h,
-          layer: 'under',
-          fill: fills[i],
-          color: lines[i],
-          width: 3,
-        });
-        s.text(`${Math.round(pct * 10) / 10}%`, {
-          parent: h,
-          x: x + 70,
-          y: P.Y(acc + pct / 2),
-          size: 28,
-        });
-        acc += pct;
-      });
-      s.text(j ? '8B' : '8A', { parent: h, x: x + 70, y: 680, size: 28 });
+    [84, 92].forEach((v, i) => {
+      bar(s, A, 0, 340 + i * 200, 120, v, { parent: left, fill: FILLS[i] });
+      s.text(String(v), { parent: left, x: 400 + i * 200, y: 735, size: 28, color: 'muted' });
     });
-    modes.forEach((m, i) => {
-      s.rect(1130 + i * 130, 724, 24, 24, {
-        parent: h,
-        layer: 'under',
-        fill: fills[i],
-        color: lines[i],
-        width: 3,
-      });
-      s.text(m, { parent: h, x: 1166 + i * 130, y: 736, anchor: 'left', size: 28 });
-    });
-    h.show(pc, 0.4);
-  },
-
-  // Scene 6: The axis trick
-  (s) => {
-    s.text('Where does the axis start?', { x: 960, y: 110, font: 'jost', size: 60 });
-    const L = axis(s, { x0: 300, x1: 820, y0: 680, top: 300, min: 0, max: 100, step: 20 });
-    bar(s, L, 0, 370, 140, 84, { fill: SOFT.sky, color: 'skyDeep' });
-    bar(s, L, 0, 590, 140, 92, { fill: SOFT.sky, color: 'skyDeep' });
-    s.text('Mango 84', { x: 440, y: 720, size: 28 });
-    s.text('Guava 92', { x: 660, y: 720, size: 28 });
-    s.text('from 0: nearly the same', { x: 560, y: 245, size: 30, color: 'success' }).show(
-      s.said('nearly the same height'),
-    );
-    const from80 = s.said('Now start the axis at eighty');
-    const g = s.group();
-    const R = axis(s, {
-      parent: g,
-      x0: 1100,
-      x1: 1620,
-      y0: 680,
+    s.text('axis from 0', { parent: left, x: 510, y: 250, size: 32, color: 'success' });
+    left.show(s.said('the axis must start at zero'), 0.4);
+    const right = s.group();
+    const B = axis(s, {
+      parent: right,
+      x0: 1000,
+      x1: 1460,
+      y0: 700,
       top: 300,
       min: 80,
       max: 94,
       step: 2,
     });
-    bar(s, R, 80, 1170, 140, 84, { parent: g, fill: 'dangerSoft', color: 'danger' });
-    bar(s, R, 80, 1390, 140, 92, { parent: g, fill: 'dangerSoft', color: 'danger' });
-    s.text('Mango 84', { parent: g, x: 1240, y: 720, size: 28 });
-    s.text('Guava 92', { parent: g, x: 1460, y: 720, size: 28 });
-    g.show(from80, 0.4);
-    const twelve = s.said('twelve units');
-    s.line(1550, R.Y(80), 1550, R.Y(92), { color: 'brass', width: 4 }).draw(twelve, 0.5);
-    s.text('12', {
-      x: 1580,
-      y: (R.Y(80) + R.Y(92)) / 2,
-      anchor: 'left',
-      size: 32,
-      color: 'brassDeep',
-    }).show(twelve + 0.3);
-    const four = s.said('only four');
-    s.line(1335, R.Y(80), 1335, R.Y(84), { color: 'brass', width: 4 }).draw(four, 0.4);
-    s.text('4', {
-      x: 1352,
-      y: (R.Y(80) + R.Y(84)) / 2,
-      anchor: 'left',
-      size: 32,
-      color: 'brassDeep',
-    }).show(four + 0.3);
-    const line = s.math(['12 \\div 4', '= 3', '\\qquad 92 \\div 84', '\\approx 1.1'], {
-      x: 960,
-      y: 820,
-      size: 48,
+    [84, 92].forEach((v, i) => {
+      bar(s, B, 80, 1080 + i * 180, 120, v, { parent: right, fill: FILLS[i] });
+      s.text(String(v), { parent: right, x: 1140 + i * 180, y: 735, size: 28, color: 'muted' });
     });
-    line.part(0).show(s.said('Twelve divided by four is three'));
-    line.part(1).show(s.said('four is three'));
-    line.part(2).show(s.said('ninety-two divided by eighty-four'));
-    line.part(3).show(s.said('only about one point one'));
-    s.text('Read the numbers on the axis, not the size of the bars', {
-      x: 960,
-      y: 920,
-      size: 34,
-      color: 'brassDeep',
-    }).show(s.said('Always read the numbers'));
+    s.text('axis from 80', { parent: right, x: 1230, y: 250, size: 32, color: 'danger' });
+    right.show(s.said('Start it at eighty'), 0.4);
+    s.text('92 looks 3 times 84', {
+      parent: right,
+      x: 1230,
+      y: 790,
+      size: 32,
+      color: 'danger',
+    }).show(s.said('three times as tall'));
+    const brk = s.said('as long as the break');
+    right.hide(brk - 0.6, 0.3);
+    const ok = s.group();
+    s.line(1080, 700, 1080, 320, { parent: ok, width: 3 });
+    s.line(1080, 700, 1440, 700, { parent: ok, width: 3 });
+    zigzag(s, 1080, 690, false, { parent: ok });
+    s.text('graph axes may start elsewhere:', {
+      parent: ok,
+      x: 1110,
+      y: 400,
+      anchor: 'left',
+      size: 30,
+    });
+    s.text('mark the break', {
+      parent: ok,
+      x: 1110,
+      y: 450,
+      anchor: 'left',
+      size: 30,
+      color: 'success',
+    });
+    ok.show(brk, 0.4);
+    const lab = s.said('title, labels and units');
+    s.text('title ✓   labels ✓   units ✓', { x: 960, y: 880, size: 40, color: 'success' }).show(
+      lab,
+    );
   },
 
-  // Scene 7: More tricks
+  // Scene 8: The poster, and your turn
   (s) => {
-    s.text('More tricks to spot', { x: 960, y: 110, font: 'jost', size: 60 });
-    // An uneven scale: equal gaps, unequal steps
-    const unevenAt = s.said('An uneven scale');
-    const u = s.group();
-    const ticks = [0, 10, 20, 50, 100];
-    axis(s, {
-      parent: u,
-      x0: 380,
-      x1: 620,
-      y0: 640,
-      top: 320,
-      ticks,
-      at: (i) => 640 - i * 80,
-      tickColor: 'danger',
-    });
-    s.text('Uneven scale', { parent: u, x: 500, y: 260, size: 32, font: 'jost' });
-    u.show(unevenAt, 0.4);
-    [
-      ['+10', 'steps of ten'],
-      ['+30', 'then thirty'],
-      ['+50', 'then fifty'],
-    ].forEach(([t, words], i) =>
-      s
-        .text(t, { x: 410, y: 640 - (i + 1.5) * 80, anchor: 'left', size: 28, color: 'danger' })
-        .show(s.said(words)),
-    );
-    s.text('+10', { x: 410, y: 600, anchor: 'left', size: 28, color: 'danger' }).show(
-      s.said('steps of ten'),
-    );
-    // Pictures: twice as tall and twice as wide is four times the area
-    const picAt = s.said('Pictures can mislead');
-    carton(s, 790, 640, 60, 90, { fill: SOFT.sky, color: 'skyDeep' }).forEach((p) => p.show(picAt));
-    s.text('×1', { x: 820, y: 680, size: 28 }).show(picAt);
-    const bigAt = s.said('twice as tall and twice as wide');
-    carton(s, 910, 640, 120, 180, { fill: SOFT.red, color: 'danger' }).forEach((p) =>
-      p.show(bigAt),
-    );
-    s.text('×2 sales', { x: 970, y: 680, size: 28 }).show(bigAt);
-    const four = s.said('Two times two is four');
-    s.line(970, 460, 970, 640, { color: 'danger', width: 2, dash: '8 6' }).show(four);
-    s.line(910, 550, 1030, 550, { color: 'danger', width: 2, dash: '8 6' }).show(four);
-    const twoByTwo = s.math(['2 \\times 2', '= 4'], { x: 930, y: 760, size: 44, color: 'danger' });
-    twoByTwo.part(0).show(four);
-    twoByTwo.part(1).show(s.said('two is four'));
-    // A chart with no title, labels or units
-    const bare = s.said('And a chart with no title');
-    const n = s.group();
-    const B = axis(s, {
-      parent: n,
-      x0: 1250,
-      x1: 1560,
-      y0: 640,
-      top: 340,
-      min: 0,
-      max: 4,
-      step: 1,
-      bare: true,
-    });
-    [3, 1, 4].forEach((v, i) =>
-      bar(s, B, 0, 1280 + i * 90, 60, v, { parent: n, fill: SOFT.grey, color: 'muted' }),
-    );
-    s.text('No title, labels or units', { parent: n, x: 1405, y: 700, size: 30, color: 'danger' });
-    n.show(bare, 0.4);
-  },
-
-  // Scene 8: Choose, then check
-  (s) => {
-    s.text('Choose, then check', { x: 960, y: 110, font: 'jost', size: 60 });
-    const lines = [
-      ['What kind of data is it', 'What kind of data is it?', 'ink'],
-      ['What question must the chart', 'What question must it answer?', 'ink'],
-      ['And who will read it', 'Who will read it?', 'ink'],
-      ['A coach who wants', 'A coach: a back-to-back stem-and-leaf diagram', 'skyDeep'],
-      ['Parents reading a newsletter', 'Parents: a simple chart with clear labels', 'skyDeep'],
-      ['Start the axis at zero', 'Honest: axis from zero, even scale, labels', 'success'],
+    const board = s.group();
+    const cs = cards(s, ['favourite sport', 'height and shoe size', 'temperature every hour']);
+    cs.forEach((c) => c.g.show(0, 0.4));
+    const names = [
+      ['bar chart or pie chart', 'a bar chart or a pie chart for sport'],
+      ['scatter graph', 'a scatter graph for height'],
+      ['time series graph', 'a time series graph for the temperature'],
     ];
-    lines.forEach(([cue, t, color], i) =>
-      s.text(t, { x: 960, y: 250 + 82 * i, size: 40, color }).show(s.said(cue)),
+    names.forEach(([t, at], i) =>
+      s
+        .text(t, { parent: board, x: cs[i].x, y: 500, size: 34, font: 'jost', color: 'brassDeep' })
+        .show(s.said(at)),
     );
-    const end = s.said('Choose with a reason');
-    s.text('Choose with a reason', {
+    board.show(0);
+    const one = s.said('exactly one pie chart');
+    s.text('one pie chart for Bilal', {
+      parent: board,
       x: 960,
-      y: 800,
-      size: 48,
-      font: 'jost',
-      color: 'brassDeep',
-    }).show(end);
+      y: 720,
+      size: 38,
+      color: 'success',
+    }).show(one);
+    const turn = s.said('Now your turn');
+    [board, ...cs.map((c) => c.g)].forEach((g) => g.hide(turn - 0.4, 0.3));
+    const card = s.group();
+    s.box({ parent: card, x: 960, y: 330, w: 1280, h: 200, radius: 28, color: 'line', stroke: 2 });
+    s.text('The price of a kilo of tomatoes every week for a year:', {
+      parent: card,
+      x: 960,
+      y: 300,
+      size: 36,
+    });
+    s.text('which chart would you use?', { parent: card, x: 960, y: 360, size: 36 });
+    card.show(turn, 0.4);
+    s.compassArc(1550, 270, 30, s.said('Pause the video'), 0.6);
+    const at = s.said('a time series graph is the best choice');
+    s.text('time series graph', { x: 960, y: 560, font: 'jost', size: 56, color: 'success' }).show(
+      at,
+    );
+    tick(s, 1220, 560, at);
+    s.text('it changes over time', { x: 960, y: 640, size: 34, color: 'muted' }).show(at);
   },
 ]);
