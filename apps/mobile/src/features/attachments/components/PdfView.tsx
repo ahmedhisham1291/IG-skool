@@ -1,4 +1,4 @@
-// A PDF drawn inside the app by the bundled page (docs/adr/0082). The WebView loads that one page,
+// A PDF drawn inside the app by the bundled page (docs/adr/0084). The WebView loads that one page,
 // built with the file's bytes, and nothing else: navigation, windows, file access, caching and
 // link previews are refused, and the only messages read are the page's checked `shown` and
 // `failed`.

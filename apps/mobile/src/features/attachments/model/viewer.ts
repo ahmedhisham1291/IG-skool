@@ -1,4 +1,4 @@
-// What the in-app file viewer shows (docs/adr/0082): the downloaded bytes, checked against the
+// What the in-app file viewer shows (docs/adr/0084): the downloaded bytes, checked against the
 // file's type, as base64 for the bundled PDF page or as a data URI for the image view. The bytes
 // stay in memory only, for as long as the viewer is open; nothing is written to a file.
 import type { AttachmentContentType } from '@ig-skool/shared';

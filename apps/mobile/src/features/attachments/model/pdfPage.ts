@@ -1,4 +1,4 @@
-// The bundled page that shows a PDF inside the app (docs/adr/0082). It carries pdf.js from the
+// The bundled page that shows a PDF inside the app (docs/adr/0084). It carries pdf.js from the
 // app bundle and the file's bytes as base64 in a data block that never runs; it has no network,
 // no files and no other script, so it can only draw the pages it was built with. Pages are drawn on
 // canvases as they come near the screen and cleared when far away; there is no text layer, so

@@ -1,6 +1,6 @@
 // The phone's own tools for attachments: the system file picker and the browser, for links only.
 // Files are never handed to the system browser: they open in the app's own viewer, under the
-// screenshot block (docs/adr/0082).
+// screenshot block (docs/adr/0084).
 import { ATTACHMENT_CONTENT_TYPES } from '@ig-skool/shared';
 import * as DocumentPicker from 'expo-document-picker';
 import * as Linking from 'expo-linking';

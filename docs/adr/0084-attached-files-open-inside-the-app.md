@@ -1,4 +1,4 @@
-# 0082 Attached files open inside the app, under the screenshot block
+# 0084 Attached files open inside the app, under the screenshot block
 
 - Status: accepted
 - Date: 2026-12-15

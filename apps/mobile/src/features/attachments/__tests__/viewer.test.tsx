@@ -1,4 +1,4 @@
-// Files open inside the app, under its screenshot block; only links leave it (docs/adr/0082).
+// Files open inside the app, under its screenshot block; only links leave it (docs/adr/0084).
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import * as Linking from 'expo-linking';

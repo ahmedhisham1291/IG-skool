@@ -2,7 +2,7 @@
 // (legacy build, for older phone WebViews) as two module scripts for the bundled viewer page,
 // with the sha256 of each for the page's Content-Security-Policy. The renderer runs on the page's
 // main thread (pdf.js's own "fake worker"), so the page needs no worker, no network and no files
-// (docs/adr/0082).
+// (docs/adr/0084).
 // Run it after updating pdfjs-dist, from apps/mobile:  node scripts/pdf-viewer.mjs
 // (deliberately not a package.json script: the scripts are part of the native fingerprint).
 // A test fails while the generated file and the installed pdfjs-dist differ in version.

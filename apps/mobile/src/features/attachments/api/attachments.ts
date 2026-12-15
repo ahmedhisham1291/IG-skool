@@ -145,7 +145,7 @@ export const DOWNLOAD_TIMEOUT_MS = 2 * 60_000;
 
 /**
  * The bytes of an attachment file, from its short signed link, for the in-app viewer. They are
- * kept in memory only (docs/adr/0082). A refused or broken download is a `DetailedError`; no
+ * kept in memory only (docs/adr/0084). A refused or broken download is a `DetailedError`; no
  * connection, or the time limit, is `network`.
  */
 export async function fetchFileBytes(url: string): Promise<Uint8Array> {

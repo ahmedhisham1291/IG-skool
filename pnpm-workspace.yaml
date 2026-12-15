@@ -28,7 +28,7 @@ allowBuilds:
   '@parcel/watcher': false
 
 # Optional dependencies never installed. pdfjs-dist (read by apps/mobile/scripts/pdf-viewer.mjs at
-# build time only) offers a native canvas for Node that the app never uses (docs/adr/0082).
+# build time only) offers a native canvas for Node that the app never uses (docs/adr/0084).
 ignoredOptionalDependencies:
   - '@napi-rs/canvas'
 

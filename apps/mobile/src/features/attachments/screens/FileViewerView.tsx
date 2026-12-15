@@ -1,7 +1,7 @@
 // The in-app file viewer: a close button and the file's name at the top, then the file itself,
 // in its loading, error and ready states. A PDF is drawn by the bundled page and shows a still
 // skeleton until its pages are drawn; an image is shown in the app's own image view. There is no
-// share, save or "open in" control anywhere (docs/adr/0082). Plain props, for the gallery.
+// share, save or "open in" control anywhere (docs/adr/0084). Plain props, for the gallery.
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

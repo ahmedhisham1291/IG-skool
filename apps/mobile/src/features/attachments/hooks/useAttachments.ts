@@ -46,7 +46,7 @@ export async function openLink(a: Pick<Attachment, 'id' | 'url'>): Promise<void>
 
 /**
  * The file to show in the in-app viewer: a fresh signed link on every open, then the bytes,
- * checked against the stated type. Nothing is written to a file (docs/adr/0082).
+ * checked against the stated type. Nothing is written to a file (docs/adr/0084).
  */
 export async function loadFile(a: Pick<Attachment, 'id' | 'content_type'>): Promise<OpenedFile> {
   const type = viewableType(a.content_type);
