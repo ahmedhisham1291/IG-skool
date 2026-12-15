@@ -83,6 +83,9 @@ would only send families to ask the teacher for the file by other means, unprote
   (no wasm), which is rare in worksheets.
 - Large files pass through the JavaScript bridge as one base64 string (up to 27 MB); a phone short
   of memory may fail to open the largest files and shows the retry state.
+- A PDF of more than 10,000 pages is answered `failed` by the page itself, and a page that has not
+  answered after 60 seconds counts as failed too: the viewer shows the error and its retry instead
+  of the skeleton.
 - The download asks the HTTP stack not to store the file: `cache: 'no-store'` for a browser, and
   on the phone a `Cache-Control: no-store` request header, which OkHttp's cache on Android obeys
   (the phone's fetch ignores the cache mode). Whether iOS's URL cache obeys a request header is
