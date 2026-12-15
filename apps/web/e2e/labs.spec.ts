@@ -74,7 +74,7 @@ async function touchDrag(page: Page, selector: string, from: number, to: number)
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(25);
+  expect(LAB_SLUGS).toHaveLength(26);
 });
 
 for (const slug of LAB_SLUGS) {
@@ -1187,6 +1187,67 @@ test('bearings lab: bearing, compass, back bearing, two legs and practice', asyn
   await page.click('#check');
   await expect(page.locator('#feedback')).toHaveText('Correct: 360° − 110° = 250°.');
   await expect(page.locator('#done-count')).toHaveText('1 of 6 done');
+  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  expect(lab.problems).toEqual([]);
+});
+
+test('enlargement lab: rays, lengths, centre, smaller, area and practice', async ({ page }) => {
+  const lab = await openLab(page, 'y8-14-9-enlarging-shapes');
+  const metrics = page.locator('#metrics');
+  const click = async (label: string) =>
+    page.getByRole('button', { name: label, exact: true }).click();
+  await expect(metrics).toContainText('A (3, 2) → A′(5, 3)');
+  await click('Scale factor 3');
+  await expect(metrics).toContainText('A (3, 2) → A′(7, 4)');
+
+  // A finger drag of corner A one square left: from O(1, 1) it is 1 right, 1 up; times 3.
+  const hit = page.locator('#handles [data-i="0"] .hit');
+  await hit.scrollIntoViewIfNeeded();
+  const box = await hit.boundingBox();
+  const stage = await page.locator('#stage').boundingBox();
+  if (!box || !stage) throw new Error('no stage');
+  const unit = stage.width / 14;
+  const cdp = await page.context().newCDPSession(page);
+  const at = (dx: number) => [{ x: box.x + box.width / 2 + dx, y: box.y + box.height / 2 }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) });
+  for (let i = 1; i <= 10; i += 1)
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: at((-unit * i) / 10),
+    });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await expect(metrics).toContainText('A (2, 2) → A′(4, 4)');
+
+  await page.getByRole('tab', { name: /Lengths/ }).click();
+  await expect(metrics).toContainText('AB 2A′B′ 6');
+  await expect(metrics).toContainText('A ≈ 63°, A′ ≈ 63°');
+
+  await page.getByRole('tab', { name: /Find the centre/ }).click();
+  await click('Draw the lines');
+  await expect(page.locator('#stageNote')).toHaveText(
+    'The lines meet at (2, 1): the centre of enlargement.',
+  );
+
+  await page.getByRole('tab', { name: /Smaller/ }).click();
+  await expect(metrics).toContainText('A (4, 2) → A′(2, 1)');
+  await click('Start from: Centre inside');
+  await expect(metrics).toContainText('A (4, 3) → A′(5, 4)');
+
+  await page.getByRole('tab', { name: /Perimeter/ }).click();
+  await click('Scale factor 3');
+  await expect(metrics).toContainText('8 × 3 = 24: × k');
+  await expect(metrics).toContainText('4 × 9 = 36: × k²');
+
+  await page.getByRole('tab', { name: /Practice/ }).click();
+  for (const [answer, reply] of [
+    ['(6, 4)', 'That doubles the coordinates of A. Double the moves from O(1, 1) instead.'],
+    ['(5, 3)', 'Correct: (5, 3).'],
+  ] as const) {
+    await page.fill('#answer', answer);
+    await click('Check');
+    await expect(page.locator('#feedback')).toHaveText(reply);
+  }
+  await expect(page.locator('#doneCount')).toHaveText('1 of 6 done');
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
   expect(lab.problems).toEqual([]);
 });

@@ -1,0 +1,1776 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Enlarging shapes lab</title>
+    <style>
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --tile: #e8f1fa;
+        --font: Jost, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      .hit:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow-wrap: anywhere;
+      }
+      #reset {
+        flex: 0 0 auto;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        max-width: 660px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.text {
+        border-color: transparent;
+        background: transparent;
+        color: var(--sky-deep);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        min-height: 48px;
+        padding: 6px 12px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: none;
+        text-align: left;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .tab .n {
+        display: block;
+        font-family: var(--read);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+      @media (min-width: 800px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .stage-head .title {
+        font-weight: 600;
+      }
+      .name {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 28px;
+        color: var(--brass-deep);
+        font-weight: 500;
+      }
+      .note {
+        min-height: 22px;
+        color: var(--success);
+        font-weight: 500;
+        margin: 0 0 4px;
+      }
+      svg.stage {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .hit {
+        cursor: grab;
+        fill: transparent;
+        stroke: none;
+      }
+      .hit:focus {
+        outline: none;
+      }
+      .hit:focus-visible + .ring {
+        stroke: var(--sky-deep);
+      }
+      .hintline {
+        font-size: 13px;
+        line-height: 20px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .deck h2 {
+        margin-top: 0;
+      }
+      .deck [data-panel] + [data-panel] h2 {
+        margin-top: 20px;
+      }
+      .field {
+        margin: 12px 0;
+      }
+      .flabel {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chip {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 8px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .chip[aria-pressed='true'] {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: #fff;
+      }
+      .pad {
+        display: grid;
+        grid-template-columns: repeat(3, 48px);
+        grid-template-rows: repeat(3, 48px);
+        gap: 4px;
+      }
+      .pad .btn {
+        padding: 0;
+        font-size: 20px;
+      }
+      .pad .up {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .pad .left {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      .pad .right {
+        grid-column: 3;
+        grid-row: 2;
+      }
+      .pad .down {
+        grid-column: 2;
+        grid-row: 3;
+      }
+      .pad .at {
+        grid-column: 2;
+        grid-row: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .moverow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      input[type='text'] {
+        min-height: 44px;
+        width: 100%;
+        max-width: 280px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        font-family: var(--read);
+        font-size: 16px;
+        color: var(--ink);
+        background: var(--surface);
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 44px;
+        accent-color: var(--brass-deep);
+        margin: 0;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .metric .k {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 26px;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+      }
+      .metric .v .row {
+        display: block;
+      }
+      .metric .f {
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--muted);
+        margin-top: 4px;
+        overflow-wrap: anywhere;
+      }
+      .yes {
+        color: var(--success);
+      }
+      .no {
+        color: var(--muted);
+      }
+      .feedback {
+        min-height: 22px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        margin: 12px 0 0;
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .hint {
+        background: var(--paper);
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin: 12px 0 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--brass-deep);
+        font-weight: 500;
+      }
+      .chip.done {
+        border-color: var(--success);
+      }
+      .chip.done[aria-pressed='false'] {
+        color: var(--success);
+      }
+      .ref {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .refs {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 12px;
+      }
+      .refitem {
+        text-align: left;
+        min-height: 44px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 14px;
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 20px;
+        min-width: 0;
+      }
+      .refitem b {
+        display: block;
+        font-family: var(--font);
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .refitem .rule {
+        display: block;
+        color: var(--sky-deep);
+        margin-top: 2px;
+      }
+      .refitem .def {
+        display: block;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      @media (max-width: 420px) {
+        .card {
+          padding: 12px;
+        }
+        main {
+          padding: 16px 12px 32px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Enlarging shapes<small>Year 8, lesson 14.9</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the shapes">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Enlarge from a centre</h1>
+      <p class="intro">
+        Drag the centre of enlargement O and the corners of the shape on the grid, and choose a
+        scale factor. The image is drawn at once, with a ray from O through every corner. The cards
+        show where each corner goes and how lengths, angles, perimeter and area change.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" id="tab-rays" data-tab="rays" aria-selected="true">
+          <span class="n">Step 1</span>Rays
+        </button>
+        <button class="tab" role="tab" id="tab-lengths" data-tab="lengths" aria-selected="false">
+          <span class="n">Step 2</span>Lengths and angles
+        </button>
+        <button class="tab" role="tab" id="tab-centre" data-tab="centre" aria-selected="false">
+          <span class="n">Step 3</span>Find the centre
+        </button>
+        <button class="tab" role="tab" id="tab-smaller" data-tab="smaller" aria-selected="false">
+          <span class="n">Step 4</span>Smaller images
+        </button>
+        <button class="tab" role="tab" id="tab-area" data-tab="area" aria-selected="false">
+          <span class="n">Step 5</span>Perimeter and area
+        </button>
+        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-label="Drawing stage">
+          <div class="stage-head">
+            <span class="title" id="stageTitle">Rays</span>
+            <span class="name" id="kName">Scale factor 2</span>
+          </div>
+          <p class="note" id="stageNote" aria-live="polite"></p>
+          <svg
+            class="stage"
+            id="stage"
+            viewBox="-1 -1 14 12"
+            role="group"
+            aria-label="Coordinate grid with the object, the centre and the image"
+          >
+            <g id="grid"></g>
+            <g id="art"></g>
+            <g id="handles"></g>
+          </svg>
+          <p class="hintline" id="instruction"></p>
+        </section>
+
+        <section class="card deck" aria-label="Controls">
+          <div data-panel="practice" hidden>
+            <h2>Practice</h2>
+            <p><span class="count" id="doneCount">0 of 6 done</span></p>
+            <div class="chips" id="challengeList" role="group" aria-label="Challenges"></div>
+            <p id="challengeText" style="margin-top: 12px"></p>
+            <div class="field" id="answerField">
+              <label class="flabel" for="answer" id="answerLabel">Your answer</label>
+              <input id="answer" type="text" inputmode="text" autocomplete="off" />
+            </div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="check">Check</button>
+              <button type="button" class="btn" id="hintBtn" aria-expanded="false">Hint</button>
+              <button type="button" class="btn" id="next">Next</button>
+            </div>
+            <p class="hint" id="hint" hidden></p>
+            <p class="feedback" id="feedback" aria-live="polite"></p>
+          </div>
+          <div data-panel="play">
+            <h2 id="playTitle">Rays</h2>
+            <p id="playText"></p>
+            <div class="field" id="kField">
+              <span class="flabel">Scale factor</span>
+              <div class="chips" id="kChips" role="group" aria-label="Scale factor"></div>
+            </div>
+            <div class="field" id="presetField">
+              <span class="flabel">Start from</span>
+              <div class="chips" id="presets" role="group" aria-label="Start from a shape"></div>
+            </div>
+            <div class="field" id="puzzleField" hidden>
+              <div class="actions">
+                <button type="button" class="btn primary" id="drawLines">Draw the lines</button>
+                <button type="button" class="btn" id="newPair">New pair</button>
+              </div>
+            </div>
+            <div class="field" id="moveField">
+              <span class="flabel">Move a point one square at a time</span>
+              <div class="moverow">
+                <div class="chips" id="pointChips" role="group" aria-label="Choose a point"></div>
+                <div class="pad" role="group" aria-label="Move the chosen point">
+                  <button
+                    type="button"
+                    class="btn up"
+                    data-move="0,1"
+                    aria-label="Move the point up"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    class="btn left"
+                    data-move="-1,0"
+                    aria-label="Move the point left"
+                  >
+                    ←
+                  </button>
+                  <span class="at" id="pointAt">O</span>
+                  <button
+                    type="button"
+                    class="btn right"
+                    data-move="1,0"
+                    aria-label="Move the point right"
+                  >
+                    →
+                  </button>
+                  <button
+                    type="button"
+                    class="btn down"
+                    data-move="0,-1"
+                    aria-label="Move the point down"
+                  >
+                    ↓
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section
+        class="metrics"
+        id="metrics"
+        aria-label="Live measurements"
+        aria-live="off"
+      ></section>
+
+      <section class="ref" aria-labelledby="refTitle">
+        <h2 id="refTitle">Words and rules</h2>
+        <p class="intro">Choose a card to see it on the stage.</p>
+        <div class="refs" id="refs"></div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        var NS = 'http' + '://www.w3.org/2000/svg';
+        var MAXX = 12;
+        var MAXY = 10;
+        var KS = [
+          { v: 1 / 3, t: '⅓', l: '1/3' },
+          { v: 1 / 2, t: '½', l: '1/2' },
+          { v: 2, t: '2', l: '2' },
+          { v: 3, t: '3', l: '3' },
+        ];
+        var PRESETS = {
+          triangle: {
+            label: 'Triangle',
+            c: [1, 1],
+            pts: [
+              [3, 2],
+              [4, 2],
+              [3, 4],
+            ],
+          },
+          square: {
+            label: 'Square',
+            c: [0, 0],
+            pts: [
+              [2, 1],
+              [4, 1],
+              [4, 3],
+              [2, 3],
+            ],
+          },
+          inside: {
+            label: 'Centre inside',
+            c: [6, 5],
+            pts: [
+              [4, 3],
+              [8, 3],
+              [8, 7],
+              [4, 7],
+            ],
+          },
+          vertex: {
+            label: 'Centre on a corner',
+            c: [2, 2],
+            pts: [
+              [2, 2],
+              [4, 2],
+              [2, 3],
+            ],
+          },
+          big: {
+            label: 'Big triangle',
+            c: [0, 0],
+            pts: [
+              [4, 2],
+              [10, 2],
+              [4, 8],
+            ],
+          },
+        };
+        var STEPS = {
+          rays: {
+            title: 'Rays',
+            text: 'Each corner of the image lies on the ray from O through the matching corner of the object, k times as far from O. The cards count the moves from O.',
+            hint: 'Drag O or a corner, or choose it below and use the arrows. Points snap to the grid.',
+            ks: [2, 3],
+            presets: ['triangle', 'square', 'vertex'],
+          },
+          lengths: {
+            title: 'Lengths and angles',
+            text: 'Every side of the image is k times the matching side of the object, and is parallel to it. The angles do not change.',
+            hint: 'Move a corner and watch the side lengths and angles in the cards.',
+            ks: [2, 3],
+            presets: ['triangle', 'square'],
+          },
+          centre: {
+            title: 'Find the centre',
+            text: 'Here the centre is hidden. Draw a line through each pair of matching corners, from the image through the object. Where do they meet?',
+            hint: 'The lines are dashed blue. They meet at the centre of enlargement.',
+          },
+          smaller: {
+            title: 'Smaller images',
+            text: 'A scale factor between 0 and 1 makes the image smaller: it lies between O and the object. The centre can also be inside the shape or on it.',
+            hint: 'Try the centre inside the square, or on a corner: a corner on the centre stays where it is.',
+            ks: [1 / 3, 1 / 2, 2, 3],
+            presets: ['big', 'inside', 'vertex'],
+          },
+          area: {
+            title: 'Perimeter and area',
+            text: 'Lengths are multiplied by k, so the perimeter is multiplied by k. Length and width are both multiplied by k, so the area is multiplied by k².',
+            hint: 'Compare the two cards: × k for the perimeter, × k² for the area.',
+            ks: [1 / 2, 2, 3],
+            presets: ['square', 'triangle', 'inside'],
+          },
+        };
+        var PUZZLES = [
+          {
+            c: [2, 1],
+            k: 2,
+            pts: [
+              [4, 3],
+              [6, 3],
+              [4, 4],
+            ],
+          },
+          {
+            c: [1, 1],
+            k: 3,
+            pts: [
+              [2, 2],
+              [3, 2],
+              [2, 4],
+            ],
+          },
+          {
+            c: [4, 2],
+            k: 1 / 2,
+            pts: [
+              [8, 6],
+              [10, 6],
+              [8, 8],
+            ],
+          },
+        ];
+        var CHALLENGES = [
+          {
+            text: 'The centre is O(1, 1) and the scale factor is 2. Type the coordinates of A′, the image of A(3, 2).',
+            c: [1, 1],
+            k: 2,
+            pts: [
+              [3, 2],
+              [4, 2],
+              [3, 4],
+            ],
+            hideImage: true,
+            ask: 'point',
+            want: [5, 3],
+            hint: 'From O to A is 2 right and 1 up. Double the moves, then start again from O.',
+          },
+          {
+            text: 'Drag O so that the image lands exactly on the dashed shape. The scale factor is 2.',
+            c: [0, 0],
+            k: 2,
+            pts: [
+              [4, 3],
+              [6, 3],
+              [4, 5],
+            ],
+            target: [2, 1],
+            ask: 'drag',
+            hint: 'Draw lines from the dashed corners back through the object corners. O goes where they meet.',
+          },
+          {
+            text: 'The brass shape is an enlargement of the navy one. Type the scale factor.',
+            c: [1, 1],
+            k: 3,
+            pts: [
+              [2, 2],
+              [3, 2],
+              [2, 4],
+            ],
+            hideCentre: true,
+            ask: 'number',
+            want: 3,
+            hint: 'Scale factor = length on the image ÷ length on the object. Use the flat bottom sides.',
+          },
+          {
+            text: 'The scale factor is 2. Type the coordinates of the hidden centre of enlargement.',
+            c: [1, 2],
+            k: 2,
+            pts: [
+              [3, 4],
+              [5, 4],
+              [3, 5],
+            ],
+            hideCentre: true,
+            ask: 'point',
+            want: [1, 2],
+            hint: 'Draw lines through matching corners, from the image through the object, and on. Or: with scale factor 2, the move from the centre to a corner equals the move from that corner to its image.',
+          },
+          {
+            text: 'The centre (6, 5) is inside the rectangle and the scale factor is ½. Type the coordinates of the image of the corner (2, 7).',
+            c: [6, 5],
+            k: 1 / 2,
+            pts: [
+              [2, 3],
+              [10, 3],
+              [10, 7],
+              [2, 7],
+            ],
+            hideImage: true,
+            ask: 'point',
+            want: [4, 6],
+            hint: 'From (6, 5) to (2, 7) is 4 left and 2 up. Halve the moves, then start again from (6, 5).',
+          },
+          {
+            text: 'The rectangle has area 32 squares. It is enlarged with scale factor ½. Type the area of the image.',
+            c: [0, 0],
+            k: 1 / 2,
+            pts: [
+              [2, 2],
+              [10, 2],
+              [10, 6],
+              [2, 6],
+            ],
+            hideImage: true,
+            ask: 'number',
+            want: 8,
+            hint: 'The area is multiplied by k² = ½ × ½ = ¼.',
+          },
+        ];
+        var REFS = [
+          {
+            name: 'Enlargement',
+            rule: 'image = O + k × (corner − O)',
+            def: 'Same shape, new size. Every distance from the centre O is multiplied by k.',
+            tab: 'rays',
+            preset: 'triangle',
+          },
+          {
+            name: 'Scale factor k',
+            rule: 'k = image length ÷ object length',
+            def: 'The number every length is multiplied by.',
+            tab: 'lengths',
+            preset: 'triangle',
+          },
+          {
+            name: 'Centre of enlargement',
+            rule: 'lines through matching corners meet here',
+            def: 'The fixed point the shape is enlarged from.',
+            tab: 'centre',
+          },
+          {
+            name: 'Angles',
+            rule: 'angles stay the same',
+            def: 'Object and image are similar: same shape, different size.',
+            tab: 'lengths',
+            preset: 'square',
+          },
+          {
+            name: 'Scale factor below 1',
+            rule: '0 < k < 1: a smaller image',
+            def: 'With k = ½ every distance from O is halved.',
+            tab: 'smaller',
+            preset: 'big',
+          },
+          {
+            name: 'Perimeter and area',
+            rule: 'perimeter × k, area × k²',
+            def: 'Both length and width are multiplied by k.',
+            tab: 'area',
+            preset: 'square',
+          },
+        ];
+
+        var state = {
+          tab: 'rays',
+          c: [1, 1],
+          pts: copy(PRESETS.triangle.pts),
+          k: 2,
+          sel: -1,
+          drag: null,
+          puzzle: 0,
+          linesShown: false,
+          challenge: 0,
+          done: [],
+          solved: false,
+        };
+        var reduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function $(id) {
+          return document.getElementById(id);
+        }
+        function copy(p) {
+          return p.map(function (q) {
+            return [q[0], q[1]];
+          });
+        }
+        function el(tag, attrs, parent) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+        function X(p) {
+          return p[0];
+        }
+        function Y(p) {
+          return MAXY - p[1];
+        }
+        function letter(i) {
+          return 'ABCD'.charAt(i);
+        }
+        function image(v) {
+          return [
+            state.c[0] + state.k * (v[0] - state.c[0]),
+            state.c[1] + state.k * (v[1] - state.c[1]),
+          ];
+        }
+        function isWhole(v) {
+          return Math.abs(v - Math.round(v)) < 1e-9;
+        }
+        function fmt(v) {
+          if (isWhole(v)) return String(Math.round(v));
+          if (isWhole(v * 2)) return String(Math.round(v * 2) / 2);
+          return '≈ ' + (Math.round(v * 100) / 100).toFixed(2);
+        }
+        function pt(p) {
+          return '(' + fmt(p[0]) + ', ' + fmt(p[1]) + ')';
+        }
+        function kText(k) {
+          for (var i = 0; i < KS.length; i++) if (Math.abs(KS[i].v - k) < 1e-9) return KS[i].t;
+          return fmt(k);
+        }
+        function moves(v) {
+          var parts = [];
+          if (v[0]) parts.push(fmt(Math.abs(v[0])) + (v[0] > 0 ? ' right' : ' left'));
+          if (v[1]) parts.push(fmt(Math.abs(v[1])) + (v[1] > 0 ? ' up' : ' down'));
+          return parts.length ? parts.join(', ') : 'no move';
+        }
+        function len(a, b) {
+          return Math.hypot(b[0] - a[0], b[1] - a[1]);
+        }
+        function lenText(a, b) {
+          var l2 = (b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1]);
+          var l = Math.sqrt(l2);
+          if (isWhole(l)) return String(Math.round(l));
+          if (isWhole(l * 2)) return String(Math.round(l * 2) / 2);
+          return '≈ ' + l.toFixed(2);
+        }
+        function area(p) {
+          var s = 0;
+          for (var i = 0; i < p.length; i++) {
+            var a = p[i];
+            var b = p[(i + 1) % p.length];
+            s += a[0] * b[1] - b[0] * a[1];
+          }
+          return Math.abs(s) / 2;
+        }
+        function perimeter(p) {
+          var s = 0;
+          for (var i = 0; i < p.length; i++) s += len(p[i], p[(i + 1) % p.length]);
+          return s;
+        }
+        function angleAt(p, i) {
+          var a = p[(i + p.length - 1) % p.length];
+          var b = p[(i + 1) % p.length];
+          var v = p[i];
+          var u = [a[0] - v[0], a[1] - v[1]];
+          var w = [b[0] - v[0], b[1] - v[1]];
+          var c = (u[0] * w[0] + u[1] * w[1]) / (Math.hypot(u[0], u[1]) * Math.hypot(w[0], w[1]));
+          return (Math.acos(Math.max(-1, Math.min(1, c))) * 180) / Math.PI;
+        }
+        function degText(d) {
+          return isWhole(d) ? Math.round(d) + '°' : '≈ ' + Math.round(d) + '°';
+        }
+        function degenerate(p) {
+          for (var i = 0; i < p.length; i++) {
+            var a = p[i];
+            var b = p[(i + 1) % p.length];
+            var c = p[(i + 2) % p.length];
+            if ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) === 0) return true;
+          }
+          return false;
+        }
+
+        /* ---------- drawing ---------- */
+        function drawGrid() {
+          var g = $('grid');
+          for (var x = 0; x <= MAXX; x++) {
+            el(
+              'line',
+              { x1: x, y1: 0, x2: x, y2: MAXY, stroke: '#dce2ea', 'stroke-width': 0.03 },
+              g,
+            );
+            var t = el(
+              'text',
+              {
+                x: x,
+                y: MAXY + 0.62,
+                'font-size': 0.38,
+                fill: '#51607a',
+                'text-anchor': 'middle',
+                'font-family': 'Inter',
+              },
+              g,
+            );
+            t.textContent = x;
+          }
+          for (var y = 0; y <= MAXY; y++) {
+            el(
+              'line',
+              {
+                x1: 0,
+                y1: MAXY - y,
+                x2: MAXX,
+                y2: MAXY - y,
+                stroke: '#dce2ea',
+                'stroke-width': 0.03,
+              },
+              g,
+            );
+            if (y > 0) {
+              var s = el(
+                'text',
+                {
+                  x: -0.4,
+                  y: MAXY - y + 0.14,
+                  'font-size': 0.38,
+                  fill: '#51607a',
+                  'text-anchor': 'middle',
+                  'font-family': 'Inter',
+                },
+                g,
+              );
+              s.textContent = y;
+            }
+          }
+        }
+        function ptsAttr(p) {
+          return p
+            .map(function (q) {
+              return X(q).toFixed(3) + ',' + Y(q).toFixed(3);
+            })
+            .join(' ');
+        }
+        function label(g, x, y, text, size, fill) {
+          var t = el(
+            'text',
+            {
+              x: x,
+              y: y,
+              'font-size': size,
+              fill: fill,
+              'text-anchor': 'middle',
+              'dominant-baseline': 'central',
+              'font-family': 'Jost',
+              'font-weight': 500,
+              'pointer-events': 'none',
+            },
+            g,
+          );
+          t.textContent = text;
+          return t;
+        }
+        function centroid(p) {
+          var c = [0, 0];
+          p.forEach(function (q) {
+            c[0] += q[0] / p.length;
+            c[1] += q[1] / p.length;
+          });
+          return c;
+        }
+        function cornerLabel(g, p, i, name, fill) {
+          var c = centroid(p);
+          var d = [p[i][0] - c[0], p[i][1] - c[1]];
+          var l = Math.hypot(d[0], d[1]) || 1;
+          label(g, X(p[i]) + (d[0] / l) * 0.5, Y(p[i]) - (d[1] / l) * 0.5, name, 0.42, fill);
+        }
+        function line(g, a, b, attrs) {
+          var o = { x1: X(a), y1: Y(a), x2: X(b), y2: Y(b) };
+          for (var k in attrs) o[k] = attrs[k];
+          return el('line', o, g);
+        }
+        // From the centre, past the farther of a point and its image.
+        function rayEnd(c, a, b, extra) {
+          var far = len(c, a) > len(c, b) ? a : b;
+          var l = len(c, far);
+          return [far[0] + ((far[0] - c[0]) / l) * extra, far[1] + ((far[1] - c[1]) / l) * extra];
+        }
+        function mode() {
+          if (state.tab === 'practice') return 'practice';
+          if (state.tab === 'centre') return 'centre';
+          return 'play';
+        }
+        function view() {
+          var v = { rays: true, image: true, centre: true, lines: false, target: null };
+          if (state.tab === 'centre') {
+            v.rays = false;
+            v.centre = state.linesShown;
+            v.lines = state.linesShown;
+          }
+          if (state.tab === 'practice') {
+            var ch = CHALLENGES[state.challenge];
+            v.rays = false;
+            v.image = !ch.hideImage || state.solved;
+            v.centre = !ch.hideCentre || state.solved;
+            v.lines = ch.hideCentre && state.solved;
+            if (ch.target) v.target = ch.target;
+          }
+          return v;
+        }
+        function draw() {
+          var g = $('art');
+          g.textContent = '';
+          var defs = el('defs', {}, g);
+          var cp = el('clipPath', { id: 'clipStage' }, defs);
+          el('rect', { x: -0.3, y: -0.3, width: MAXX + 0.6, height: MAXY + 0.6 }, cp);
+          var gg = el('g', { 'clip-path': 'url(#clipStage)' }, g);
+          var v = view();
+          var p = state.pts;
+          var img = p.map(image);
+          var c = state.c;
+          if (v.target) {
+            var tg = p.map(function (q) {
+              return [
+                v.target[0] + state.k * (q[0] - v.target[0]),
+                v.target[1] + state.k * (q[1] - v.target[1]),
+              ];
+            });
+            el(
+              'polygon',
+              {
+                points: ptsAttr(tg),
+                fill: 'none',
+                stroke: '#1c6fb7',
+                'stroke-width': 0.07,
+                'stroke-dasharray': '0.25 0.15',
+              },
+              gg,
+            );
+          }
+          if (v.rays) {
+            p.forEach(function (q, i) {
+              if (q[0] === c[0] && q[1] === c[1]) return;
+              line(gg, c, rayEnd(c, q, img[i], 0.5), {
+                stroke: '#51607a',
+                'stroke-width': 0.05,
+                'stroke-dasharray': '0.2 0.14',
+              });
+            });
+          }
+          if (v.lines) {
+            p.forEach(function (q, i) {
+              var a = img[i];
+              var l = len(c, a);
+              if (l === 0) return;
+              var s = [a[0] + ((a[0] - c[0]) / l) * 0.5, a[1] + ((a[1] - c[1]) / l) * 0.5];
+              var e = [c[0] - ((a[0] - c[0]) / l) * 0.8, c[1] - ((a[1] - c[1]) / l) * 0.8];
+              line(gg, s, e, {
+                stroke: '#1c6fb7',
+                'stroke-width': 0.06,
+                'stroke-dasharray': '0.25 0.14',
+              });
+            });
+          }
+          if (v.image) {
+            el(
+              'polygon',
+              {
+                points: ptsAttr(img),
+                fill: 'rgba(201,163,91,0.14)',
+                stroke: '#8a6a24',
+                'stroke-width': 0.08,
+                'stroke-linejoin': 'round',
+              },
+              gg,
+            );
+          }
+          el(
+            'polygon',
+            {
+              points: ptsAttr(p),
+              fill: 'rgba(232,241,250,0.8)',
+              stroke: '#0f2542',
+              'stroke-width': 0.08,
+              'stroke-linejoin': 'round',
+            },
+            gg,
+          );
+          if (v.image) {
+            img.forEach(function (q, i) {
+              el('circle', { cx: X(q), cy: Y(q), r: 0.13, fill: '#8a6a24' }, gg);
+              cornerLabel(gg, img, i, letter(i) + '′', '#8a6a24');
+            });
+          }
+          if (v.centre) {
+            el('circle', { cx: X(c), cy: Y(c), r: 0.2, fill: '#c9a35b' }, gg);
+          }
+          var out = img.some(function (q) {
+            return q[0] < 0 || q[0] > MAXX || q[1] < 0 || q[1] > MAXY;
+          });
+          return { img: img, out: v.image && out };
+        }
+        function placeHandles() {
+          var hs = $('handles');
+          hs.textContent = '';
+          var v = view();
+          var list = [];
+          var free =
+            mode() === 'play' ||
+            (mode() === 'practice' && CHALLENGES[state.challenge].ask === 'drag');
+          if (v.centre) list.push({ id: -1, p: state.c, name: 'O', drag: free });
+          state.pts.forEach(function (q, i) {
+            list.push({ id: i, p: q, name: letter(i), drag: mode() === 'play' });
+          });
+          list.forEach(function (h) {
+            var g = el('g', { 'data-i': h.id }, hs);
+            if (h.drag) {
+              var hit = el(
+                'circle',
+                { class: 'hit', cx: X(h.p), cy: Y(h.p), r: 0.95, tabindex: 0, role: 'button' },
+                g,
+              );
+              hit.setAttribute(
+                'aria-label',
+                (h.id < 0 ? 'Centre O ' : 'Corner ' + h.name + ' ') +
+                  pt(h.p) +
+                  ': drag it, or use the arrow keys',
+              );
+              el(
+                'circle',
+                {
+                  class: 'ring',
+                  cx: X(h.p),
+                  cy: Y(h.p),
+                  r: 0.34,
+                  fill: 'none',
+                  'stroke-width': 0.07,
+                  stroke: h.id === state.sel ? '#c9a35b' : 'none',
+                  'pointer-events': 'none',
+                },
+                g,
+              );
+              bindDrag(hit, h.id);
+            }
+            if (h.id >= 0)
+              el(
+                'circle',
+                { cx: X(h.p), cy: Y(h.p), r: 0.15, fill: '#0f2542', 'pointer-events': 'none' },
+                g,
+              );
+            if (h.id < 0) {
+              label(g, X(h.p) - 0.45, Y(h.p) + 0.45, 'O', 0.44, '#0f2542');
+            } else {
+              cornerLabel(g, state.pts, h.id, h.name, '#0f2542');
+            }
+          });
+        }
+        function toGrid(ev) {
+          var m = $('stage').getScreenCTM();
+          if (!m) return null;
+          var q = $('stage').createSVGPoint();
+          q.x = ev.clientX;
+          q.y = ev.clientY;
+          var s = q.matrixTransform(m.inverse());
+          return [Math.round(s.x), Math.round(MAXY - s.y)];
+        }
+        function bindDrag(hit, id) {
+          hit.addEventListener('pointerdown', function (ev) {
+            ev.preventDefault();
+            state.sel = id;
+            state.drag = id;
+            $('stage').setPointerCapture(ev.pointerId);
+          });
+          hit.addEventListener('keydown', function (ev) {
+            var mv = {
+              ArrowLeft: [-1, 0],
+              ArrowRight: [1, 0],
+              ArrowUp: [0, 1],
+              ArrowDown: [0, -1],
+            }[ev.key];
+            if (!mv) return;
+            ev.preventDefault();
+            state.sel = id;
+            var p = id < 0 ? state.c : state.pts[id];
+            setPoint(id, p[0] + mv[0], p[1] + mv[1], true);
+          });
+        }
+        function onMove(ev) {
+          if (state.drag === null) return;
+          var g = toGrid(ev);
+          if (!g) return;
+          setPoint(state.drag, g[0], g[1], false);
+        }
+        function endDrag() {
+          if (state.drag === null) return;
+          state.drag = null;
+          render();
+        }
+        function setPoint(id, x, y, refocus) {
+          x = Math.max(0, Math.min(MAXX, x));
+          y = Math.max(0, Math.min(MAXY, y));
+          var cur = id < 0 ? state.c : state.pts[id];
+          if (cur[0] === x && cur[1] === y) return;
+          if (id >= 0) {
+            var clash = state.pts.some(function (q, j) {
+              return j !== id && q[0] === x && q[1] === y;
+            });
+            if (clash) return;
+            state.pts[id] = [x, y];
+          } else {
+            state.c = [x, y];
+          }
+          if (state.drag !== null) {
+            // keep the dragged handle alive while the finger moves: redraw the art only
+            softRender();
+            return;
+          }
+          render();
+          if (refocus) {
+            var h = document.querySelector('#handles [data-i="' + id + '"] .hit');
+            if (h) h.focus({ preventScroll: true });
+          }
+        }
+
+        /* ---------- cards ---------- */
+        function card(k, v, f) {
+          return (
+            '<div class="metric"><div class="k">' +
+            k +
+            '</div><div class="v">' +
+            v +
+            '</div><div class="f">' +
+            f +
+            '</div></div>'
+          );
+        }
+        function row(t) {
+          return '<span class="row">' + t + '</span>';
+        }
+        function cards(img) {
+          var p = state.pts;
+          var c = state.c;
+          var k = kText(state.k);
+          var html = '';
+          if (state.tab === 'rays' || state.tab === 'smaller') {
+            p.forEach(function (q, i) {
+              var d = [q[0] - c[0], q[1] - c[1]];
+              html += card(
+                letter(i) + ' ' + pt(q) + ' → ' + letter(i) + '′',
+                pt(img[i]),
+                'From O: ' +
+                  moves(d) +
+                  '. × ' +
+                  k +
+                  ': ' +
+                  moves([d[0] * state.k, d[1] * state.k]) +
+                  '.',
+              );
+            });
+            html += card('Centre O', pt(c), 'image = O + ' + k + ' × (corner − O)');
+          }
+          if (state.tab === 'lengths') {
+            p.forEach(function (q, i) {
+              var j = (i + 1) % p.length;
+              var nm = letter(i) + letter(j);
+              html += card(
+                'Side ' + nm,
+                row(nm + ' ' + lenText(q, p[j])) +
+                  row(letter(i) + '′' + letter(j) + '′ ' + lenText(img[i], img[j])),
+                letter(i) + '′' + letter(j) + '′ = ' + k + ' × ' + nm,
+              );
+            });
+            html += card(
+              'Angles',
+              p
+                .map(function (q, i) {
+                  return row(
+                    letter(i) +
+                      ' ' +
+                      degText(angleAt(p, i)) +
+                      ', ' +
+                      letter(i) +
+                      '′ ' +
+                      degText(angleAt(img, i)),
+                  );
+                })
+                .join(''),
+              'The angles stay the same.',
+            );
+          }
+          if (state.tab === 'area') {
+            var po = perimeter(p);
+            var pi = perimeter(img);
+            var ao = area(p);
+            var ai = area(img);
+            html += card('Scale factor', k, 'k² = ' + fmt(state.k * state.k));
+            html += card(
+              'Perimeter',
+              row('object ' + fmt(po)) + row('image ' + fmt(pi)),
+              fmt(po) + ' × ' + k + ' = ' + fmt(pi) + ': × k',
+            );
+            html += card(
+              'Area (squares)',
+              row('object ' + fmt(ao)) + row('image ' + fmt(ai)),
+              fmt(ao) + ' × ' + fmt(state.k * state.k) + ' = ' + fmt(ai) + ': × k²',
+            );
+          }
+          if (state.tab === 'centre') {
+            var a = p[0];
+            var b = p[1];
+            html += card(
+              'Scale factor',
+              lenText(img[0], img[1]) + ' ÷ ' + lenText(a, b) + ' = ' + kText(state.k),
+              'image side A′B′ ÷ object side AB',
+            );
+            html += card(
+              'Centre',
+              state.linesShown ? pt(c) : '?',
+              state.linesShown ? 'The three lines meet here.' : 'Press Draw the lines.',
+            );
+          }
+          return html;
+        }
+
+        /* ---------- render ---------- */
+        function softRender() {
+          var r = draw();
+          placeHandles();
+          if (mode() !== 'practice') $('metrics').innerHTML = cards(r.img);
+          note(r);
+        }
+        function note(r) {
+          var msg = '';
+          if (mode() === 'practice') msg = state.solvedNote || '';
+          else if (degenerate(state.pts))
+            msg = 'Three corners are in a line: move one to make a shape.';
+          else if (r.out) msg = 'Part of the image is off the grid: move O or a corner.';
+          else if (
+            state.pts.some(function (q) {
+              return q[0] === state.c[0] && q[1] === state.c[1];
+            })
+          )
+            msg = 'O is on a corner: that corner stays where it is.';
+          $('stageNote').textContent = msg;
+        }
+        function render() {
+          var m = mode();
+          document.querySelectorAll('[data-panel]').forEach(function (p) {
+            var name = p.getAttribute('data-panel');
+            p.hidden = m === 'practice' ? name !== 'practice' : name !== 'play';
+          });
+          var r = draw();
+          placeHandles();
+          $('kName').textContent = 'Scale factor ' + kText(state.k);
+          if (m === 'practice') {
+            $('stageTitle').textContent = 'Challenge ' + (state.challenge + 1);
+            $('instruction').textContent =
+              CHALLENGES[state.challenge].ask === 'drag'
+                ? 'Drag O, or select it and use the arrow keys.'
+                : 'Navy: the object. Brass: the image.';
+            $('metrics').innerHTML = '';
+            renderPractice();
+          } else {
+            var st = STEPS[state.tab];
+            $('stageTitle').textContent = st.title;
+            $('playTitle').textContent = st.title;
+            $('playText').textContent = st.text;
+            $('instruction').textContent = st.hint;
+            $('kField').hidden = !st.ks;
+            $('presetField').hidden = !st.presets;
+            $('moveField').hidden = m === 'centre';
+            $('puzzleField').hidden = m !== 'centre';
+            if (st.ks) buildKChips(st.ks);
+            if (st.presets) buildPresets(st.presets);
+            buildPointChips();
+            $('metrics').innerHTML = cards(r.img);
+          }
+          note(r);
+        }
+        function chip(parent, text, label, pressed, onClick) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip';
+          b.textContent = text;
+          b.setAttribute('aria-label', label);
+          if (pressed !== null) b.setAttribute('aria-pressed', String(pressed));
+          b.addEventListener('click', onClick);
+          parent.appendChild(b);
+          return b;
+        }
+        function buildKChips(ks) {
+          var box = $('kChips');
+          box.textContent = '';
+          ks.forEach(function (v) {
+            chip(
+              box,
+              kText(v),
+              'Scale factor ' +
+                KS.filter(function (s) {
+                  return Math.abs(s.v - v) < 1e-9;
+                })[0].l,
+              Math.abs(v - state.k) < 1e-9,
+              function () {
+                state.k = v;
+                render();
+              },
+            );
+          });
+        }
+        function buildPresets(list) {
+          var box = $('presets');
+          box.textContent = '';
+          list.forEach(function (name) {
+            chip(box, PRESETS[name].label, 'Start from: ' + PRESETS[name].label, null, function () {
+              loadPreset(name);
+            });
+          });
+        }
+        function buildPointChips() {
+          var box = $('pointChips');
+          box.textContent = '';
+          var ids = [-1].concat(
+            state.pts.map(function (q, i) {
+              return i;
+            }),
+          );
+          ids.forEach(function (id) {
+            var n = id < 0 ? 'O' : letter(id);
+            chip(box, n, id < 0 ? 'Centre O' : 'Corner ' + n, id === state.sel, function () {
+              state.sel = id;
+              render();
+            });
+          });
+          var p = state.sel < 0 ? state.c : state.pts[state.sel];
+          $('pointAt').textContent = (state.sel < 0 ? 'O' : letter(state.sel)) + ' ' + pt(p);
+        }
+        function loadPreset(name) {
+          var pr = PRESETS[name];
+          state.c = copy([pr.c])[0];
+          state.pts = copy(pr.pts);
+          state.sel = -1;
+          var st = STEPS[state.tab];
+          if (st && st.ks && st.ks.indexOf(state.k) < 0) state.k = st.ks[0];
+          if (name === 'big' || name === 'inside') {
+            if (state.tab === 'smaller') state.k = 1 / 2;
+          }
+          render();
+        }
+        function loadPuzzle(i) {
+          var pz = PUZZLES[i];
+          state.puzzle = i;
+          state.c = copy([pz.c])[0];
+          state.k = pz.k;
+          state.pts = copy(pz.pts);
+          state.linesShown = false;
+          render();
+        }
+
+        /* ---------- practice ---------- */
+        function renderPractice() {
+          var ch = CHALLENGES[state.challenge];
+          $('doneCount').textContent = state.done.length + ' of ' + CHALLENGES.length + ' done';
+          document.querySelectorAll('#challengeList .chip').forEach(function (b, i) {
+            b.setAttribute('aria-pressed', String(i === state.challenge));
+            b.classList.toggle('done', state.done.indexOf(i) >= 0);
+            b.setAttribute(
+              'aria-label',
+              'Challenge ' + (i + 1) + (state.done.indexOf(i) >= 0 ? ', done' : ''),
+            );
+          });
+          $('challengeText').textContent = 'Challenge ' + (state.challenge + 1) + ': ' + ch.text;
+          $('hint').textContent = ch.hint;
+          $('answerField').hidden = ch.ask === 'drag';
+          $('answerLabel').textContent =
+            ch.ask === 'point' ? 'Coordinates, for example (4, 7)' : 'A number';
+        }
+        function startChallenge(i) {
+          state.challenge = i;
+          var ch = CHALLENGES[i];
+          state.c = copy([ch.c])[0];
+          state.k = ch.k;
+          state.pts = copy(ch.pts);
+          state.sel = -1;
+          state.solved = false;
+          state.solvedNote = '';
+          $('answer').value = '';
+          $('feedback').textContent = '';
+          $('feedback').className = 'feedback';
+          $('hint').hidden = true;
+          $('hintBtn').setAttribute('aria-expanded', 'false');
+          render();
+        }
+        function report() {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({
+                type: 'lab-progress',
+                done: state.done.length,
+                total: CHALLENGES.length,
+              }),
+            );
+          }
+        }
+        function parsePoint(s) {
+          var m = String(s)
+            .replace(/[−–]/g, '-')
+            .match(/^\s*\(?\s*(-?\d+(?:\.\d+)?)\s*[,;]\s*(-?\d+(?:\.\d+)?)\s*\)?\s*$/);
+          return m ? [Number(m[1]), Number(m[2])] : null;
+        }
+        function parseNumber(s) {
+          var t = String(s).trim().replace(/[−–]/g, '-');
+          var f = t.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          if (f && Number(f[2]) !== 0) return Number(f[1]) / Number(f[2]);
+          return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : null;
+        }
+        function check() {
+          var ch = CHALLENGES[state.challenge];
+          var ok = false;
+          var msg = '';
+          var raw = $('answer').value;
+          if (ch.ask === 'drag') {
+            ok = state.c[0] === ch.target[0] && state.c[1] === ch.target[1];
+            msg = ok
+              ? 'Yes: with O at ' +
+                pt(ch.target) +
+                ' every corner of the image is twice as far from O, on the ray.'
+              : 'Not yet: the image is not on the dashed shape. O is at ' + pt(state.c) + '.';
+          } else if (ch.ask === 'point') {
+            var p = parsePoint(raw);
+            if (!p) msg = 'Type two numbers, for example (4, 7).';
+            else if (p[0] === ch.want[0] && p[1] === ch.want[1]) {
+              ok = true;
+              msg = 'Correct: ' + pt(ch.want) + '.';
+            } else if (state.challenge === 0 && p[0] === 6 && p[1] === 4) {
+              msg = 'That doubles the coordinates of A. Double the moves from O(1, 1) instead.';
+            } else if (state.challenge === 4 && p[0] === 1 && p[1] === 3.5) {
+              msg = 'That halves the coordinates. Halve the moves from the centre (6, 5) instead.';
+            } else {
+              msg = 'Not yet: ' + pt(p) + ' is not right. Count the moves from the centre.';
+            }
+          } else {
+            var n = parseNumber(raw);
+            if (n === null) msg = 'Type a number, for example 4.';
+            else if (Math.abs(n - ch.want) < 1e-9) {
+              ok = true;
+              msg = 'Correct: ' + ch.want + '.';
+            } else if (state.challenge === 5 && n === 16) {
+              msg = 'That halves the area. The area is multiplied by k² = ¼, not by ½.';
+            } else if (state.challenge === 2 && n === 2) {
+              msg = 'That is a difference of lengths. Divide: image length ÷ object length.';
+            } else msg = 'Not yet: ' + raw.trim() + ' is not right.';
+          }
+          var fb = $('feedback');
+          fb.textContent = msg;
+          fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+          if (ok) {
+            state.solved = true;
+            draw();
+            placeHandles();
+            if (state.done.indexOf(state.challenge) < 0) {
+              state.done.push(state.challenge);
+              report();
+            }
+          }
+          renderPractice();
+        }
+
+        /* ---------- set-up ---------- */
+        function setTab(t) {
+          var prev = state.tab;
+          state.tab = t;
+          document.querySelectorAll('.tab').forEach(function (b) {
+            b.setAttribute('aria-selected', String(b.dataset.tab === t));
+          });
+          state.sel = -1;
+          if (t === 'practice') return startChallenge(state.challenge);
+          if (t === 'centre') return loadPuzzle(state.puzzle);
+          var st = STEPS[t];
+          var keep = (prev === 'rays' || prev === 'lengths') && (t === 'rays' || t === 'lengths');
+          if (!keep) {
+            state.k = t === 'smaller' ? 1 / 2 : 2;
+            return loadPreset(st.presets[0]);
+          }
+          render();
+        }
+        function init() {
+          drawGrid();
+          document.querySelectorAll('.tab').forEach(function (b) {
+            b.addEventListener('click', function () {
+              setTab(b.dataset.tab);
+            });
+          });
+          var stage = $('stage');
+          stage.addEventListener('pointermove', onMove);
+          stage.addEventListener('pointerup', endDrag);
+          stage.addEventListener('pointercancel', endDrag);
+          document.querySelectorAll('[data-move]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var m = b.dataset.move.split(',').map(Number);
+              var q = state.sel < 0 ? state.c : state.pts[state.sel];
+              setPoint(state.sel, q[0] + m[0], q[1] + m[1], false);
+            });
+          });
+          $('drawLines').addEventListener('click', function () {
+            state.linesShown = true;
+            render();
+            $('stageNote').textContent =
+              'The lines meet at ' + pt(state.c) + ': the centre of enlargement.';
+          });
+          $('newPair').addEventListener('click', function () {
+            loadPuzzle((state.puzzle + 1) % PUZZLES.length);
+          });
+          var cl = $('challengeList');
+          CHALLENGES.forEach(function (c, i) {
+            chip(cl, String(i + 1), 'Challenge ' + (i + 1), false, function () {
+              startChallenge(i);
+            });
+          });
+          $('check').addEventListener('click', check);
+          $('answer').addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter') check();
+          });
+          $('next').addEventListener('click', function () {
+            startChallenge((state.challenge + 1) % CHALLENGES.length);
+          });
+          $('hintBtn').addEventListener('click', function () {
+            var h = $('hint');
+            h.hidden = !h.hidden;
+            $('hintBtn').setAttribute('aria-expanded', String(!h.hidden));
+          });
+          var refs = $('refs');
+          REFS.forEach(function (r) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'refitem';
+            b.innerHTML =
+              '<b>' +
+              r.name +
+              '</b><span class="rule">' +
+              r.rule +
+              '</span><span class="def">' +
+              r.def +
+              '</span>';
+            b.addEventListener('click', function () {
+              setTab(r.tab);
+              if (r.preset) loadPreset(r.preset);
+              window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+            refs.appendChild(b);
+          });
+          $('reset').addEventListener('click', function () {
+            if (state.tab === 'practice') return startChallenge(state.challenge);
+            if (state.tab === 'centre') return loadPuzzle(state.puzzle);
+            state.k = state.tab === 'smaller' ? 1 / 2 : 2;
+            loadPreset(STEPS[state.tab].presets[0]);
+          });
+          render();
+        }
+        init();
+      })();
+    </script>
+  </body>
+</html>
