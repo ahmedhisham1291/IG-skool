@@ -117,16 +117,17 @@ Deno.test(
       bucket === 'captions'
         ? Promise.reject(new Error('storage.remove: a path with a name in it'))
         : remove(bucket, paths);
-    // Batch 1: the stuck file and 99 others; batches 2 and 3 list the other 101 first and the
-    // stuck file last, where it is refused once more.
+    // Batch 1: the stuck file and 99 others; batch 2 the next 100; batch 3 the last one and the
+    // stuck file again at the back of the line, which this run has tried already.
     const first = await run(deps, { max_batches: 3 });
-    assert.deepEqual(first.body, { data: { removed: BATCH * 2, failed: 2, more: false } });
+    assert.deepEqual(first.body, { data: { removed: BATCH * 2, failed: 1, more: true } });
     assert.deepEqual(fake.waiting, [stuck], 'the refused file stays queued');
-    const line = {
-      event: 'storage-cleanup.remove_failed',
-      data: { name: 'Error', where: 'storage.remove', bucket: 'captions' },
-    };
-    assert.deepEqual(logged, [line, line]);
+    assert.deepEqual(logged, [
+      {
+        event: 'storage-cleanup.remove_failed',
+        data: { name: 'Error', where: 'storage.remove', bucket: 'captions' },
+      },
+    ]);
     assert.doesNotMatch(JSON.stringify(logged), /name in it/);
 
     // The next run lists every other file before the refused one.
@@ -136,3 +137,17 @@ Deno.test(
     assert.deepEqual(fake.waiting, [stuck]);
   },
 );
+
+Deno.test('storage-cleanup: during a Storage outage each file is tried once per run', async () => {
+  const { fake, deps, errors } = setup(files(120));
+  let calls = 0;
+  fake.remove = () => {
+    calls++;
+    return Promise.reject(new Error('storage.remove: unavailable'));
+  };
+  const res = await run(deps, {});
+  assert.deepEqual(res.body, { data: { removed: 0, failed: 120, more: true } });
+  assert.equal(calls, 2, 'one call per batch of new files, then the run ends');
+  assert.equal(errors.length, 2);
+  assert.equal(fake.waiting.length, 120, 'nothing is lost');
+});

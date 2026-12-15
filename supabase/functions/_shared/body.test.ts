@@ -48,3 +48,14 @@ Deno.test('body: a body of exactly the cap passes, one byte more does not', asyn
   const over = countedStream(MAX_BODY_BYTES + 1);
   assert.match((await refusal(readJson(streamedPost(over.body)))).message, /too large/);
 });
+
+Deno.test('body: the stream is let go after a refusal or a broken stream', async () => {
+  const over = streamedPost(countedStream(MAX_BODY_BYTES * 2).body);
+  await refusal(readJson(over));
+  assert.equal(over.body?.locked, false);
+  const broken = streamedPost(
+    new ReadableStream<Uint8Array>({ pull: (c) => c.error(new Error('connection lost')) }),
+  );
+  await assert.rejects(readJson(broken));
+  assert.equal(broken.body?.locked, false);
+});

@@ -24,6 +24,10 @@ function byBucket(files: StoredFile[]): Map<string, string[]> {
   return groups;
 }
 
+function fileKey(f: StoredFile): string {
+  return `${f.bucket}:${f.path}`;
+}
+
 /** Removes one batch group by group; a group Storage refused stays queued and goes to the back. */
 async function removeBatch(deps: CleanupDeps, files: StoredFile[]): Promise<number> {
   const failed: StoredFile[] = [];
@@ -47,15 +51,21 @@ export const spec: ScheduledSpec<typeof input, z.infer<typeof output>, CleanupDe
   name: 'storage-cleanup',
   input,
   async run(deps, body) {
+    // A refused file goes to the back of the queue, so a later batch of this run may hand it out
+    // again: each file is tried once per run, and a batch with nothing new ends the run.
+    const tried = new Set<string>();
     let removed = 0;
     let failed = 0;
     for (let i = 0; i < (body.max_batches ?? DEFAULT_BATCHES); i++) {
       const files = await deps.files.batch(BATCH);
-      if (files.length === 0) return { removed, failed, more: false };
-      const refused = await removeBatch(deps, files);
+      const fresh = files.filter((f) => !tried.has(fileKey(f)));
+      if (fresh.length === 0) return { removed, failed, more: files.length > 0 };
+      for (const f of fresh) tried.add(fileKey(f));
+      const refused = await removeBatch(deps, fresh);
       failed += refused;
-      removed += files.length - refused;
-      if (files.length < BATCH) return { removed, failed, more: false };
+      removed += fresh.length - refused;
+      const waiting = files.length - (fresh.length - refused);
+      if (files.length < BATCH) return { removed, failed, more: waiting > 0 };
     }
     return { removed, failed, more: true };
   },

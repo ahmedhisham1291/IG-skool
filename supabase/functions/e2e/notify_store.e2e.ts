@@ -7,6 +7,9 @@ import { ABANDONED_AFTER_MS, ABANDONED_ERROR } from '../send-notification/logic.
 import { admin, sql } from './helpers.ts';
 
 const store = new SupabaseNotifyStore(admin);
+// No scheduled send-notification run can claim these events meanwhile: pg_cron calls the
+// function only through invoke_scheduled_function(), which does nothing while the Vault secrets
+// project_url and cron_secret are missing, and the e2e stack never sets them.
 
 /** An open event of the kind the tests never raise otherwise, claimed `ago` ago with `tries`. */
 async function claimedEvent(tries: number, ago: string): Promise<string> {

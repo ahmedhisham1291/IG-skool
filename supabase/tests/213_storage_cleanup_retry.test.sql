@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(11);
+select plan(13);
 
 insert into storage.objects (bucket_id, name, created_at) values
   ('attachments', 'retry-test/a.pdf', now() - interval '4 days'),
@@ -55,6 +55,15 @@ select results_eq($$ select * from pg_temp.listed() $$, array['retry-test/c.pdf'
 select is_empty(
   $$ select 1 from public.storage_deletions where path = 'retry-test/b.pdf' $$,
   'the row of a refused file that is gone meanwhile is dropped'
+);
+
+select lives_ok(
+  $$ select public.storage_cleanup_failed(array['captions', 'attachments'], array[repeat('x', 500), 'retry-test/c.pdf']) $$,
+  'a name longer than a queue row may hold does not make storage_cleanup_failed() fail'
+);
+select is(
+  (select count(*)::integer from public.storage_deletions where path in (repeat('x', 500), 'retry-test/c.pdf')),
+  1, 'the long name is skipped and the other file is recorded'
 );
 
 select ok(not has_function_privilege('authenticated', 'public.storage_cleanup_failed(text[], text[])', 'execute')
