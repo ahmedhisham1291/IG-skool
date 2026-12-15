@@ -84,6 +84,12 @@ export interface FunctionsEnv {
   appName: string;
   /** Null while any Mux variable is missing: uploads and playback then answer not_configured. */
   mux: MuxEnv | null;
+  /**
+   * MUX_WEBHOOK_SECRET on its own: mux-webhook checks signatures with it even without the Mux API
+   * keys, so the e2e job proves the check without reaching Mux (docs/adr/0089). Null: the webhook
+   * answers not_configured.
+   */
+  muxWebhookSecret: string | null;
   /** Null while SENTRY_DSN is missing: errors then go to the server log only. */
   sentry: SentryEnv | null;
   /** Origin allowed to PUT to Mux direct uploads: the web panel. Default `*`. */
@@ -283,6 +289,7 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
       signingPrivateKey: raw.MUX_SIGNING_PRIVATE_KEY,
       webhookSecret: raw.MUX_WEBHOOK_SECRET,
     }),
+    muxWebhookSecret: presentValue(raw.MUX_WEBHOOK_SECRET) ?? null,
     muxUploadCorsOrigin: presentValue(raw.MUX_UPLOAD_CORS_ORIGIN) ?? '*',
     sentry: serviceConfig({
       dsn: raw.SENTRY_DSN,

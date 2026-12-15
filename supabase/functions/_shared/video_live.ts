@@ -1,5 +1,6 @@
 // Builds the real video dependencies from the validated environment. Mux parts stay null while
-// any Mux variable is missing, and the video functions then answer not_configured.
+// any Mux variable is missing, and the video functions then answer not_configured. The webhook
+// secret is read on its own (env.ts).
 import { loadEnv } from './env.ts';
 import { MuxRestClient } from './mux.ts';
 import { MuxSigner } from './mux_crypto.ts';
@@ -19,7 +20,7 @@ export function liveVideoDeps(): VideoDeps {
     captions: new SupabaseCaptionFiles(db),
     mux: mux ? new MuxRestClient(mux) : null,
     signer: mux ? new MuxSigner(mux.signingKeyId, mux.signingPrivateKey) : null,
-    webhookSecret: mux?.webhookSecret ?? null,
+    webhookSecret: env.muxWebhookSecret,
     uploadCorsOrigin: env.muxUploadCorsOrigin,
   };
   return cached;
