@@ -6,6 +6,7 @@ import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { fail } from '@/lib/results';
+import { useEditorVersion } from '@/lib/use-editor-version';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
@@ -13,6 +14,7 @@ import { CheckRow, FormSection, TextArea } from '@/ui/controls';
 import { Field, TextField } from '@/ui/field';
 import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
+import { StaleNotice } from '@/ui/stale-notice';
 import { useToast } from '@/ui/toast';
 import { fromForm, settingsFormSchema, toForm, type SettingsForm } from '../model/form';
 import type { SaveSettings } from '../model/types';
@@ -21,9 +23,14 @@ const networkFailure = () => fail('network');
 const t = strings.settings;
 const FORM_ID = 'settings-form';
 
-/** Access, feature switches, exam defaults and the guardian consent, saved together. */
+/**
+ * Access, feature switches, exam defaults and the guardian consent. A save sends what the page
+ * loaded with what the admin wants, so only the admin's own changes are written (docs/adr/0093).
+ */
 function SettingsScreen({ settings, save }: { settings: AdminSettings; save: SaveSettings }) {
+  // What this page loaded or last saved: the base of the next save.
   const [saved, setSaved] = React.useState(settings);
+  const [stale, setStale] = React.useState(false);
   const form = useForm<SettingsForm>({
     resolver: zodResolver(settingsFormSchema),
     mode: 'onTouched',
@@ -34,25 +41,39 @@ function SettingsScreen({ settings, save }: { settings: AdminSettings; save: Sav
   const needsVersion = consentNeedsNewVersion(saved.guardian_consent, { version, text });
   const toast = useToast();
   const { run, pending } = useServerAction(save, networkFailure);
+  // Fresh page data is taken while the form holds no edits (docs/adr/0072).
+  const editor = useEditorVersion({
+    loaded: JSON.stringify(settings),
+    dirty: isDirty,
+    adopt: () => {
+      setSaved(settings);
+      setStale(false);
+      form.reset(toForm(settings));
+    },
+  });
 
   const submit = form.handleSubmit(async (values) => {
     if (needsVersion) {
       form.setError('version', { message: t.consent.newVersionNeeded });
       return;
     }
-    const result = await run(fromForm(values));
+    const result = await run({ loaded: saved, wanted: fromForm(values) });
     if (!result) return;
+    // Another admin changed a setting this page changed too.
+    setStale(!result.ok && result.code === 'conflict');
     if (result.ok) {
       setSaved(result.data);
+      editor.saved(JSON.stringify(result.data));
       form.reset(toForm(result.data));
       toast({ title: t.saved, tone: 'success' });
     } else if (
-      result.code === 'conflict' &&
+      result.code === 'bad_request' &&
       values.version.trim() !== saved.guardian_consent.version
     ) {
       // The database keeps every published version with its words (consent_texts).
       form.setError('version', { message: t.consent.versionUsed });
-    } else {
+    } else if (result.code !== 'conflict') {
+      // A conflict shows the stale notice below; what was typed stays in the form.
       toast({ title: t.failed, description: strings.errors[result.code], tone: 'error' });
     }
   });
@@ -122,6 +143,7 @@ function SettingsScreen({ settings, save }: { settings: AdminSettings; save: Sav
           </Field>
           {needsVersion ? <Notice tone="info">{t.consent.newVersionNeeded}</Notice> : null}
         </FormSection>
+        {stale ? <StaleNotice onReload={editor.reload} /> : null}
         {isDirty ? <p className="text-text-muted type-body">{t.unsaved}</p> : null}
       </form>
     </>

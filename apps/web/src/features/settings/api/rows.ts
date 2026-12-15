@@ -72,3 +72,35 @@ export function rowsFromSettings(settings: AdminSettings) {
     { key: SETTING_KEYS.guardianConsent, value: settings.guardian_consent, is_public: true },
   ];
 }
+
+type Plan =
+  | { stale: true }
+  | { stale: false; rows: ReturnType<typeof rowsFromSettings>; result: AdminSettings };
+
+/**
+ * What a save writes (docs/adr/0093): only the keys this page changed from what it loaded. A key
+ * it would write that no longer holds the loaded value (another admin changed it) makes the save
+ * stale, unless it already holds the wanted value. Keys this page did not change are left alone.
+ */
+export function planSave(
+  loaded: AdminSettings,
+  wanted: AdminSettings,
+  current: AdminSettings,
+): Plan {
+  const json = (s: AdminSettings) =>
+    new Map(rowsFromSettings(s).map((row) => [row.key, JSON.stringify(row.value)]));
+  const [before, now] = [json(loaded), json(current)];
+  const changed = rowsFromSettings(wanted).filter(
+    (row) => before.get(row.key) !== JSON.stringify(row.value),
+  );
+  const rows = changed.filter((row) => now.get(row.key) !== JSON.stringify(row.value));
+  if (rows.some((row) => now.get(row.key) !== before.get(row.key))) return { stale: true };
+  const written = new Map(changed.map((row) => [row.key, row.value]));
+  const result = settingsFromRows(
+    rowsFromSettings(current).map((row) => ({
+      key: row.key,
+      value: written.get(row.key) ?? row.value,
+    })),
+  );
+  return { stale: false, rows, result };
+}

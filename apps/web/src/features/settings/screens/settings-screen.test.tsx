@@ -5,7 +5,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { strings } from '@/strings';
 import { ToastProvider } from '@/ui/toast';
+import type { SaveSettings } from '../model/types';
 import { SettingsScreen } from './settings-screen';
+
+const router = { refresh: vi.fn() };
+vi.mock('next/navigation', () => ({ useRouter: () => router }));
 
 afterEach(() => {
   cleanup();
@@ -22,7 +26,7 @@ const settings: AdminSettings = {
 };
 
 function setup() {
-  const save = vi.fn(async (input: typeof settings) => ({ ok: true as const, data: input }));
+  const save = vi.fn<SaveSettings>(async (input) => ({ ok: true, data: input.wanted }));
   render(
     <ToastProvider>
       <SettingsScreen settings={settings} save={save} />
@@ -39,9 +43,8 @@ describe('SettingsScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: t.save }));
     await waitFor(() =>
       expect(save).toHaveBeenCalledWith({
-        ...settings,
-        exam_time_limit_s: 1800,
-        exam_max_attempts: 3,
+        loaded: settings,
+        wanted: { ...settings, exam_time_limit_s: 1800, exam_max_attempts: 3 },
       }),
     );
     expect(await screen.findByText(t.saved)).toBeTruthy();
@@ -59,14 +62,14 @@ describe('SettingsScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: t.save }));
     await waitFor(() =>
       expect(save).toHaveBeenCalledWith({
-        ...settings,
-        guardian_consent: { version: 'v2', text: 'New words.' },
+        loaded: settings,
+        wanted: { ...settings, guardian_consent: { version: 'v2', text: 'New words.' } },
       }),
     );
   });
 
   it('says when a version was already published with other words', async () => {
-    const save = vi.fn(async () => ({ ok: false as const, code: 'conflict' as const }));
+    const save = vi.fn(async () => ({ ok: false as const, code: 'bad_request' as const }));
     render(
       <ToastProvider>
         <SettingsScreen settings={settings} save={save} />
@@ -93,8 +96,11 @@ describe('SettingsScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: t.save }));
     await waitFor(() =>
       expect(save).toHaveBeenCalledWith({
-        ...settings,
-        features: { ...settings.features, notifications: false, weekly_email: false },
+        loaded: settings,
+        wanted: {
+          ...settings,
+          features: { ...settings.features, notifications: false, weekly_email: false },
+        },
       }),
     );
   });
@@ -113,5 +119,101 @@ describe('SettingsScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: t.save }));
     expect(await screen.findByText(t.exams.attemptsError)).toBeTruthy();
     expect(save).not.toHaveBeenCalled();
+  });
+});
+
+// C-W2: another admin's change to a setting this admin did not touch must survive a save.
+describe('SettingsScreen with another admin at work', () => {
+  const fresher: AdminSettings = {
+    ...settings,
+    features: { ...settings.features, notifications: false },
+    guardian_consent: { version: 'v2', text: 'New words.' },
+  };
+
+  it('sends what the page loaded with what the admin wants, and shows what is stored', async () => {
+    const save = vi.fn<SaveSettings>(async (input) => ({
+      ok: true,
+      data: { ...fresher, exam_time_limit_s: input.wanted.exam_time_limit_s },
+    }));
+    render(
+      <ToastProvider>
+        <SettingsScreen settings={settings} save={save} />
+      </ToastProvider>,
+    );
+    fireEvent.change(screen.getByLabelText(t.exams.minutes), { target: { value: '40' } });
+    fireEvent.click(screen.getByRole('button', { name: t.save }));
+    await waitFor(() =>
+      expect(save).toHaveBeenCalledWith({
+        loaded: settings,
+        wanted: { ...settings, exam_time_limit_s: 2400 },
+      }),
+    );
+    // The page now shows the other admin's changes, and saves over them next time.
+    await waitFor(() =>
+      expect((screen.getByLabelText(t.consent.version) as HTMLInputElement).value).toBe('v2'),
+    );
+    fireEvent.change(screen.getByLabelText(t.exams.attempts), { target: { value: '3' } });
+    fireEvent.click(screen.getByRole('button', { name: t.save }));
+    await waitFor(() =>
+      expect(save).toHaveBeenLastCalledWith({
+        loaded: { ...fresher, exam_time_limit_s: 2400 },
+        wanted: { ...fresher, exam_time_limit_s: 2400, exam_max_attempts: 3 },
+      }),
+    );
+  });
+
+  it('keeps the edits after a conflict and loads the latest only on request', async () => {
+    const save = vi.fn(async () => ({ ok: false as const, code: 'conflict' as const }));
+    const view = render(
+      <ToastProvider>
+        <SettingsScreen settings={settings} save={save} />
+      </ToastProvider>,
+    );
+    fireEvent.change(screen.getByLabelText(t.exams.minutes), { target: { value: '40' } });
+    fireEvent.click(screen.getByRole('button', { name: t.save }));
+    expect(await screen.findByText(strings.ui.stale.message)).toBeTruthy();
+    expect((screen.getByLabelText(t.exams.minutes) as HTMLInputElement).value).toBe('40');
+
+    // Fresh page data does not overwrite what was typed.
+    view.rerender(
+      <ToastProvider>
+        <SettingsScreen settings={fresher} save={save} />
+      </ToastProvider>,
+    );
+    expect((screen.getByLabelText(t.exams.minutes) as HTMLInputElement).value).toBe('40');
+    expect((screen.getByLabelText(t.consent.version) as HTMLInputElement).value).toBe('v1');
+
+    fireEvent.click(screen.getByRole('button', { name: strings.ui.stale.reload }));
+    expect(router.refresh).toHaveBeenCalled();
+    await waitFor(() =>
+      expect((screen.getByLabelText(t.consent.version) as HTMLInputElement).value).toBe('v2'),
+    );
+    expect((screen.getByLabelText(t.exams.minutes) as HTMLInputElement).value).toBe('20');
+    expect(screen.queryByText(strings.ui.stale.message)).toBeNull();
+  });
+
+  it('takes fresh page data while it holds no edits, and saves over it', async () => {
+    const save = vi.fn<SaveSettings>(async (input) => ({ ok: true, data: input.wanted }));
+    const view = render(
+      <ToastProvider>
+        <SettingsScreen settings={settings} save={save} />
+      </ToastProvider>,
+    );
+    view.rerender(
+      <ToastProvider>
+        <SettingsScreen settings={fresher} save={save} />
+      </ToastProvider>,
+    );
+    await waitFor(() =>
+      expect((screen.getByLabelText(t.consent.version) as HTMLInputElement).value).toBe('v2'),
+    );
+    fireEvent.change(screen.getByLabelText(t.exams.minutes), { target: { value: '40' } });
+    fireEvent.click(screen.getByRole('button', { name: t.save }));
+    await waitFor(() =>
+      expect(save).toHaveBeenCalledWith({
+        loaded: fresher,
+        wanted: { ...fresher, exam_time_limit_s: 2400 },
+      }),
+    );
   });
 });

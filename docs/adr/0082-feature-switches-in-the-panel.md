@@ -17,7 +17,8 @@ a cron job.
   and `weekly_email`.
 - The panel's Settings page has a Features section with one tick per switch in
   `FEATURE_DEFAULTS`, each with a one-line explanation, saved with the other settings by the
-  existing `saveSettings` action (admins only in the action, in RLS and in `check_app_setting()`).
+  existing `saveSettings` action (admins only in the action and in RLS; `check_app_setting()` checks
+  each value, not who writes it).
   `adminSettingsSchema` carries the switches as a strict object built from the registry, so an
   unknown switch is refused. A changed switch is written with `is_public` true, so the apps can
   read it, and the existing `app_settings` trigger audits it. No migration: the policies, the

@@ -46,6 +46,14 @@ beforeEach(() => {
   invoke.mockClear();
 });
 
+const adminSettings = {
+  free_period: true,
+  features: { ...FEATURE_DEFAULTS },
+  exam_time_limit_s: 1200,
+  exam_max_attempts: 2,
+  guardian_consent: { version: 'v1', text: 'Words' },
+};
+
 describe('admin-only actions and reads', () => {
   it('refuse an editor and a teacher before calling the server', async () => {
     for (const role of ['editor', 'teacher'] as const) {
@@ -59,11 +67,8 @@ describe('admin-only actions and reads', () => {
       await expect(reports.getUsage()).rejects.toMatchObject({ code: 'forbidden' });
       expect(
         await settings.saveSettings({
-          free_period: false,
-          features: { ...FEATURE_DEFAULTS },
-          exam_time_limit_s: 1200,
-          exam_max_attempts: 2,
-          guardian_consent: { version: 'v1', text: 'Words' },
+          loaded: adminSettings,
+          wanted: { ...adminSettings, free_period: false },
         }),
       ).toMatchObject({ code: 'forbidden' });
     }

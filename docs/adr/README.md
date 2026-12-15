@@ -88,3 +88,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0084](0084-attached-files-open-inside-the-app.md) | Attached files open inside the app, under the screenshot block; PDFs through a bundled pdf.js page |
 | [0085](0085-payments-family-levels.md) | Payments: one family subscription in three levels (Pro 1 to 3 = number of kids), a server free week for the first 3 kids of a family, access from one entitlement table behind `free_period` |
 | [0088](0088-panel-one-error-table-and-server-readers.md) | The panel maps database errors through one table, and its server readers (staff member, feature switches) may be imported by routes but not by components |
+| [0093](0093-settings-save-writes-only-its-own-changes.md) | A settings save sends what its page loaded with what it wants, writes only the keys it changed, and is refused with `conflict` when one of them changed meanwhile |
