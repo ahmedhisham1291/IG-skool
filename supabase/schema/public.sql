@@ -658,6 +658,38 @@ COMMENT ON FUNCTION "public"."audit_content_change"() IS 'Writes each change of 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."audit_plan_change"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if tg_op = 'UPDATE'
+     and new.store_product_id is not distinct from old.store_product_id
+     and new.price_cents = old.price_cents and new.active = old.active
+     and new.level is not distinct from old.level then
+    return null;
+  end if;
+  insert into public.audit_log (actor_id, action, entity, entity_id, data)
+  values (
+    auth.uid(), 'plans.' || lower(tg_op), 'plans', coalesce(new.id, old.id)::text,
+    jsonb_strip_nulls(jsonb_build_object(
+      'code', coalesce(new.code, old.code),
+      'old', case when tg_op = 'INSERT' then null else jsonb_build_object(
+        'store_product_id', old.store_product_id, 'price_cents', old.price_cents,
+        'active', old.active, 'level', old.level) end,
+      'new', case when tg_op = 'DELETE' then null else jsonb_build_object(
+        'store_product_id', new.store_product_id, 'price_cents', new.price_cents,
+        'active', new.active, 'level', new.level) end
+    ))
+  );
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."audit_plan_change"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."audit_question_change"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -795,7 +827,7 @@ CREATE OR REPLACE FUNCTION "public"."can_access_lesson"("user" "uuid", "lesson" 
         or (
           public.lesson_is_live(can_access_lesson.lesson)
           and public.year_allows_lesson(can_access_lesson."user", can_access_lesson.lesson)
-          and coalesce((select s.value = 'true'::jsonb from public.app_settings s where s.key = 'free_period'), false)
+          and public.content_open_for(can_access_lesson."user")
         )
       )
   )
@@ -818,7 +850,7 @@ CREATE OR REPLACE FUNCTION "public"."can_access_section"("user" "uuid", "section
         or (
           public.section_is_live(can_access_section.section)
           and public.year_allows_section(can_access_section."user", can_access_section.section)
-          and coalesce((select s.value = 'true'::jsonb from public.app_settings s where s.key = 'free_period'), false)
+          and public.content_open_for(can_access_section."user")
         )
       )
   )
@@ -1497,6 +1529,40 @@ $$;
 ALTER FUNCTION "public"."consent_sha256"("p_text" "text") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."content_open_for"("user" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_role public.app_role;
+begin
+  if coalesce((select s.value = 'true'::jsonb from public.app_settings s where s.key = 'free_period'), false) then
+    return true;
+  end if;
+  select p.role into v_role from public.profiles p
+  where p.id = content_open_for."user" and p.deactivated_at is null;
+  return case v_role
+    when 'editor' then true
+    when 'admin' then true
+    when 'teacher' then true
+    when 'kid' then public.kid_has_access(content_open_for."user")
+    when 'parent' then exists (
+      select 1 from public.profiles k
+      where k.parent_id = content_open_for."user" and k.role = 'kid' and k.deactivated_at is null
+        and public.kid_has_access(k.id))
+    else false
+  end;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."content_open_for"("user" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."content_open_for"("user" "uuid") IS 'The payment part of lesson and unit access (adr 0083): true for everyone while free_period is true.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."current_app_role"() RETURNS "public"."app_role"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -2029,6 +2095,27 @@ $$;
 
 
 ALTER FUNCTION "public"."kid_attempt_history"("p_kid" "uuid", "p_lesson" "uuid", "p_limit" integer, "p_before" timestamp with time zone) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."kid_has_access"("kid" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.entitlements e
+    where e.user_id = kid_has_access.kid
+      and e.subject_id is null
+      and e.starts_at <= now()
+      and (e.ends_at is null or e.ends_at > now())
+  )
+$$;
+
+
+ALTER FUNCTION "public"."kid_has_access"("kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."kid_has_access"("kid" "uuid") IS 'True while the kid has a current entitlement (trial, pro or grant). Read only when free_period is false.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid" DEFAULT NULL::"uuid") RETURNS SETOF "public"."v_lesson_progress"
@@ -2855,6 +2942,69 @@ $$;
 
 
 ALTER FUNCTION "public"."rate_limit_count"("p_key" "text", "p_window_s" integer) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."recompute_family_access"("parent" "uuid") RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_level integer := 0;
+  v_pending integer;
+  v_period_end timestamptz;
+  v_end timestamptz;
+  v_count integer;
+begin
+  perform 1 from public.profiles p where p.id = recompute_family_access.parent and p.role = 'parent' for update;
+  if not found then
+    raise exception 'not a parent' using errcode = '22023';
+  end if;
+
+  select pl.level, pp.level, s.current_period_end,
+    case when s.status = 'cancelled' then s.current_period_end
+      else greatest(s.current_period_end, s.grace_ends_at) end
+  into v_level, v_pending, v_period_end, v_end
+  from public.subscriptions s
+  join public.plans pl on pl.id = s.plan_id
+  left join public.plans pp on pp.id = s.pending_plan_id
+  where s.parent_id = recompute_family_access.parent
+    and s.status in ('active', 'in_grace', 'billing_retry', 'cancelled', 'duplicate')
+    and pl.level is not null
+    and s.current_period_end is not null
+    and greatest(s.current_period_end, s.grace_ends_at) > now()
+  order by pl.level desc, s.current_period_end desc
+  limit 1;
+  v_level := coalesce(v_level, 0);
+
+  delete from public.entitlements e
+  using public.profiles k
+  where e.user_id = k.id and e.kind = 'pro' and k.parent_id = recompute_family_access.parent;
+
+  if v_level = 0 then
+    return 0;
+  end if;
+
+  insert into public.entitlements (user_id, subject_id, source, kind, starts_at, ends_at)
+  select ranked.id, null, 'subscription', 'pro', now(),
+    case when v_pending is not null and v_pending < v_level and ranked.n > v_pending
+      then least(v_end, v_period_end) else v_end end
+  from (
+    select k.id, row_number() over (order by k.created_at, k.id) as n
+    from public.profiles k
+    where k.parent_id = recompute_family_access.parent and k.role = 'kid'
+  ) ranked
+  where ranked.n <= v_level;
+  get diagnostics v_count = row_count;
+  return v_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."recompute_family_access"("parent" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."recompute_family_access"("parent" "uuid") IS 'Rebuilds a family''s pro entitlements from its subscription and its kids in creation order (adr 0083). Service role only.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."record_answers"("p_attempt" "uuid", "p_answers" "jsonb", "p_close" "public"."attempt_status" DEFAULT NULL::"public"."attempt_status", "p_at" timestamp with time zone DEFAULT NULL::timestamp with time zone, "p_void" "uuid"[] DEFAULT NULL::"uuid"[]) RETURNS "public"."attempts"
@@ -4259,6 +4409,40 @@ COMMENT ON TABLE "public"."audit_log" IS 'Privileged actions. actor_id has no fo
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."billing_events" (
+    "provider" "text" NOT NULL,
+    "event_id" "text" NOT NULL,
+    "received_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "kind" "text" NOT NULL,
+    CONSTRAINT "billing_events_event_id_check" CHECK ((("char_length"("event_id") >= 1) AND ("char_length"("event_id") <= 200))),
+    CONSTRAINT "billing_events_kind_check" CHECK ((("char_length"("kind") >= 1) AND ("char_length"("kind") <= 100))),
+    CONSTRAINT "billing_events_provider_check" CHECK (("provider" = ANY (ARRAY['apple'::"text", 'paymob'::"text", 'google'::"text", 'mock'::"text"])))
+);
+
+
+ALTER TABLE "public"."billing_events" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."billing_events" IS 'Store and provider events already handled (replay guard). No raw payloads.';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."billing_intents" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "parent_id" "uuid" NOT NULL,
+    "plan_id" "uuid" NOT NULL,
+    "provider" "text" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "expires_at" timestamp with time zone NOT NULL,
+    "used_at" timestamp with time zone,
+    CONSTRAINT "billing_intents_provider_check" CHECK (("provider" = ANY (ARRAY['apple'::"text", 'paymob'::"text", 'google'::"text", 'mock'::"text"]))),
+    CONSTRAINT "billing_intents_short" CHECK (("expires_at" <= ("created_at" + '01:00:00'::interval)))
+);
+
+
+ALTER TABLE "public"."billing_intents" OWNER TO "postgres";
+
+
 CREATE TABLE IF NOT EXISTS "public"."class_members" (
     "class_id" "uuid" NOT NULL,
     "kid_id" "uuid" NOT NULL,
@@ -4443,11 +4627,32 @@ CREATE TABLE IF NOT EXISTS "public"."entitlements" (
     "source" "text" DEFAULT 'subscription'::"text" NOT NULL,
     "starts_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "ends_at" timestamp with time zone,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "kind" "text" DEFAULT 'grant'::"text" NOT NULL,
+    CONSTRAINT "entitlements_kind_check" CHECK (("kind" = ANY (ARRAY['trial'::"text", 'pro'::"text", 'grant'::"text"])))
 );
 
 
 ALTER TABLE "public"."entitlements" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."entitlements"."kind" IS 'Why a kid has access: trial (the free week), pro (covered by the family''s level), grant (staff).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."family_billing" (
+    "parent_id" "uuid" NOT NULL,
+    "trials_used" smallint DEFAULT 0 NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "family_billing_trials_used_check" CHECK ((("trials_used" >= 0) AND ("trials_used" <= 3)))
+);
+
+
+ALTER TABLE "public"."family_billing" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."family_billing" IS 'Free weeks a family has used (at most 3 for life); deleting a kid does not give one back (adr 0083).';
+
 
 
 CREATE TABLE IF NOT EXISTS "public"."kid_sessions" (
@@ -4559,12 +4764,25 @@ CREATE TABLE IF NOT EXISTS "public"."plans" (
     "billing_interval" "text" DEFAULT 'month'::"text" NOT NULL,
     "active" boolean DEFAULT false NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "level" smallint,
+    "provider" "text" DEFAULT 'any'::"text" NOT NULL,
+    "store_product_id" "text",
     CONSTRAINT "plans_billing_interval_check" CHECK (("billing_interval" = ANY (ARRAY['month'::"text", 'year'::"text"]))),
-    CONSTRAINT "plans_price_cents_check" CHECK (("price_cents" >= 0))
+    CONSTRAINT "plans_level_check" CHECK ((("level" >= 1) AND ("level" <= 3))),
+    CONSTRAINT "plans_price_cents_check" CHECK (("price_cents" >= 0)),
+    CONSTRAINT "plans_provider_check" CHECK (("provider" = ANY (ARRAY['any'::"text", 'apple'::"text", 'paymob'::"text", 'google'::"text"])))
 );
 
 
 ALTER TABLE "public"."plans" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."plans"."level" IS 'Pro level: the number of kids the plan covers (1 to 3).';
+
+
+
+COMMENT ON COLUMN "public"."plans"."store_product_id" IS 'Product id in the store (Apple), such as pro2.monthly.';
+
 
 
 CREATE TABLE IF NOT EXISTS "public"."push_tickets" (
@@ -4671,7 +4889,15 @@ CREATE TABLE IF NOT EXISTS "public"."subscriptions" (
     "provider_ref" "text",
     "current_period_end" timestamp with time zone,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "environment" "text" DEFAULT 'production'::"text" NOT NULL,
+    "auto_renew" boolean DEFAULT true NOT NULL,
+    "grace_ends_at" timestamp with time zone,
+    "pending_plan_id" "uuid",
+    "last_event_at" timestamp with time zone,
+    CONSTRAINT "subscriptions_environment_check" CHECK (("environment" = ANY (ARRAY['production'::"text", 'sandbox'::"text"]))),
+    CONSTRAINT "subscriptions_provider_check" CHECK (("provider" = ANY (ARRAY['apple'::"text", 'paymob'::"text", 'google'::"text", 'mock'::"text"]))),
+    CONSTRAINT "subscriptions_status_check" CHECK (("status" = ANY (ARRAY['active'::"text", 'in_grace'::"text", 'billing_retry'::"text", 'cancelled'::"text", 'expired'::"text", 'refunded'::"text", 'revoked'::"text", 'duplicate'::"text"])))
 );
 
 
@@ -4695,6 +4921,22 @@ ALTER TABLE "public"."totp_steps" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."totp_steps" IS 'Authenticator app secrets, AES-256-GCM under SECOND_STEP_KEY; last_step is never accepted again. Functions only.';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."trial_memory" (
+    "hash" "text" NOT NULL,
+    "used" smallint NOT NULL,
+    "expires_at" timestamp with time zone NOT NULL,
+    CONSTRAINT "trial_memory_hash_check" CHECK (("hash" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "trial_memory_used_check" CHECK ((("used" >= 0) AND ("used" <= 3)))
+);
+
+
+ALTER TABLE "public"."trial_memory" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."trial_memory" IS 'Keyed hashes (HMAC-SHA-256) of a deleted family''s sign-in identities with its free weeks used, kept 12 months. No raw values.';
 
 
 
@@ -4805,6 +5047,16 @@ ALTER TABLE ONLY "public"."audit_log"
 
 
 
+ALTER TABLE ONLY "public"."billing_events"
+    ADD CONSTRAINT "billing_events_pkey" PRIMARY KEY ("provider", "event_id");
+
+
+
+ALTER TABLE ONLY "public"."billing_intents"
+    ADD CONSTRAINT "billing_intents_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."class_members"
     ADD CONSTRAINT "class_members_pkey" PRIMARY KEY ("class_id", "kid_id");
 
@@ -4862,6 +5114,11 @@ ALTER TABLE ONLY "public"."device_codes"
 
 ALTER TABLE ONLY "public"."entitlements"
     ADD CONSTRAINT "entitlements_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."family_billing"
+    ADD CONSTRAINT "family_billing_pkey" PRIMARY KEY ("parent_id");
 
 
 
@@ -5005,6 +5262,11 @@ ALTER TABLE ONLY "public"."totp_steps"
 
 
 
+ALTER TABLE ONLY "public"."trial_memory"
+    ADD CONSTRAINT "trial_memory_pkey" PRIMARY KEY ("hash");
+
+
+
 ALTER TABLE ONLY "public"."verified_sessions"
     ADD CONSTRAINT "verified_sessions_pkey" PRIMARY KEY ("session_id");
 
@@ -5092,6 +5354,14 @@ CREATE INDEX "audit_log_entity_idx" ON "public"."audit_log" USING "btree" ("enti
 
 
 
+CREATE INDEX "billing_intents_parent_idx" ON "public"."billing_intents" USING "btree" ("parent_id");
+
+
+
+CREATE INDEX "billing_intents_plan_idx" ON "public"."billing_intents" USING "btree" ("plan_id");
+
+
+
 CREATE INDEX "class_members_kid_idx" ON "public"."class_members" USING "btree" ("kid_id");
 
 
@@ -5125,6 +5395,10 @@ CREATE INDEX "device_codes_kid_id_idx" ON "public"."device_codes" USING "btree" 
 
 
 CREATE UNIQUE INDEX "device_codes_unused_hash" ON "public"."device_codes" USING "btree" ("code_hash") WHERE ("used_at" IS NULL);
+
+
+
+CREATE UNIQUE INDEX "entitlements_one_trial_or_pro" ON "public"."entitlements" USING "btree" ("user_id", "kind") WHERE ("kind" = ANY (ARRAY['trial'::"text", 'pro'::"text"]));
 
 
 
@@ -5220,11 +5494,23 @@ CREATE INDEX "subjects_school_year_idx" ON "public"."subjects" USING "btree" ("s
 
 
 
+CREATE UNIQUE INDEX "subscriptions_one_live_per_family" ON "public"."subscriptions" USING "btree" ("parent_id") WHERE ("status" = ANY (ARRAY['active'::"text", 'in_grace'::"text", 'billing_retry'::"text"]));
+
+
+
 CREATE INDEX "subscriptions_parent_idx" ON "public"."subscriptions" USING "btree" ("parent_id");
 
 
 
+CREATE INDEX "subscriptions_pending_plan_idx" ON "public"."subscriptions" USING "btree" ("pending_plan_id");
+
+
+
 CREATE INDEX "subscriptions_plan_idx" ON "public"."subscriptions" USING "btree" ("plan_id");
+
+
+
+CREATE UNIQUE INDEX "subscriptions_provider_ref_key" ON "public"."subscriptions" USING "btree" ("provider", "provider_ref") WHERE ("provider_ref" IS NOT NULL);
 
 
 
@@ -5336,6 +5622,10 @@ CREATE OR REPLACE TRIGGER "content_unit_tests_updated_at" BEFORE UPDATE ON "publ
 
 
 
+CREATE OR REPLACE TRIGGER "family_billing_updated_at" BEFORE UPDATE ON "public"."family_billing" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
 CREATE OR REPLACE TRIGGER "lesson_progress_updated_at" BEFORE UPDATE ON "public"."lesson_progress" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -5373,6 +5663,10 @@ CREATE OR REPLACE TRIGGER "lessons_updated_at" BEFORE UPDATE ON "public"."lesson
 
 
 CREATE OR REPLACE TRIGGER "notification_prefs_updated_at" BEFORE UPDATE ON "public"."notification_prefs" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "plans_audit" AFTER INSERT OR DELETE OR UPDATE ON "public"."plans" FOR EACH ROW EXECUTE FUNCTION "public"."audit_plan_change"();
 
 
 
@@ -5500,6 +5794,16 @@ ALTER TABLE ONLY "public"."attempts"
 
 
 
+ALTER TABLE ONLY "public"."billing_intents"
+    ADD CONSTRAINT "billing_intents_parent_id_fkey" FOREIGN KEY ("parent_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."billing_intents"
+    ADD CONSTRAINT "billing_intents_plan_id_fkey" FOREIGN KEY ("plan_id") REFERENCES "public"."plans"("id") ON DELETE RESTRICT;
+
+
+
 ALTER TABLE ONLY "public"."class_members"
     ADD CONSTRAINT "class_members_class_id_fkey" FOREIGN KEY ("class_id") REFERENCES "public"."classes"("id") ON DELETE CASCADE;
 
@@ -5562,6 +5866,11 @@ ALTER TABLE ONLY "public"."entitlements"
 
 ALTER TABLE ONLY "public"."entitlements"
     ADD CONSTRAINT "entitlements_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."family_billing"
+    ADD CONSTRAINT "family_billing_parent_id_fkey" FOREIGN KEY ("parent_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -5647,6 +5956,11 @@ ALTER TABLE ONLY "public"."sections"
 
 ALTER TABLE ONLY "public"."subscriptions"
     ADD CONSTRAINT "subscriptions_parent_id_fkey" FOREIGN KEY ("parent_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."subscriptions"
+    ADD CONSTRAINT "subscriptions_pending_plan_id_fkey" FOREIGN KEY ("pending_plan_id") REFERENCES "public"."plans"("id") ON DELETE RESTRICT;
 
 
 
@@ -5773,6 +6087,12 @@ CREATE POLICY "audit_log: admin read" ON "public"."audit_log" FOR SELECT TO "aut
 
 
 
+ALTER TABLE "public"."billing_events" ENABLE ROW LEVEL SECURITY;
+
+
+ALTER TABLE "public"."billing_intents" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."class_members" ENABLE ROW LEVEL SECURITY;
 
 
@@ -5844,6 +6164,13 @@ ALTER TABLE "public"."entitlements" ENABLE ROW LEVEL SECURITY;
 
 
 CREATE POLICY "entitlements: owner, parent, admin read" ON "public"."entitlements" FOR SELECT TO "authenticated" USING ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "public"."is_parent_of"("entitlements"."user_id") AS "is_parent_of") OR ( SELECT "public"."is_admin"() AS "is_admin")));
+
+
+
+ALTER TABLE "public"."family_billing" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "family_billing: parent and admin read" ON "public"."family_billing" FOR SELECT TO "authenticated" USING ((("parent_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "public"."is_admin"() AS "is_admin")));
 
 
 
@@ -5922,7 +6249,7 @@ ALTER TABLE "public"."panel_sessions" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "public"."plans" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "plans: active or admin read" ON "public"."plans" FOR SELECT TO "authenticated" USING (("active" OR ( SELECT "public"."is_admin"() AS "is_admin")));
+CREATE POLICY "plans: active or admin read" ON "public"."plans" FOR SELECT TO "authenticated" USING ((("active" AND (( SELECT "public"."current_app_role"() AS "current_app_role") IS DISTINCT FROM 'kid'::"public"."app_role")) OR ( SELECT "public"."is_admin"() AS "is_admin")));
 
 
 
@@ -6087,6 +6414,14 @@ CREATE POLICY "strong_session" ON "public"."audit_log" AS RESTRICTIVE TO "authen
 
 
 
+CREATE POLICY "strong_session" ON "public"."billing_events" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."billing_intents" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
 CREATE POLICY "strong_session" ON "public"."class_members" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
@@ -6124,6 +6459,10 @@ CREATE POLICY "strong_session" ON "public"."device_codes" AS RESTRICTIVE TO "aut
 
 
 CREATE POLICY "strong_session" ON "public"."entitlements" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."family_billing" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -6203,6 +6542,10 @@ CREATE POLICY "strong_session" ON "public"."totp_steps" AS RESTRICTIVE TO "authe
 
 
 
+CREATE POLICY "strong_session" ON "public"."trial_memory" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
 CREATE POLICY "strong_session" ON "public"."verified_sessions" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
@@ -6274,6 +6617,9 @@ CREATE POLICY "subscriptions: parent and admin read" ON "public"."subscriptions"
 
 
 ALTER TABLE "public"."totp_steps" ENABLE ROW LEVEL SECURITY;
+
+
+ALTER TABLE "public"."trial_memory" ENABLE ROW LEVEL SECURITY;
 
 
 ALTER TABLE "public"."verified_sessions" ENABLE ROW LEVEL SECURITY;
@@ -6373,6 +6719,11 @@ GRANT ALL ON FUNCTION "public"."audit_class_change"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."audit_content_change"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."audit_content_change"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."audit_plan_change"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."audit_plan_change"() TO "service_role";
 
 
 
@@ -6546,6 +6897,11 @@ GRANT ALL ON FUNCTION "public"."consent_sha256"("p_text" "text") TO "service_rol
 
 
 
+REVOKE ALL ON FUNCTION "public"."content_open_for"("user" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."content_open_for"("user" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."current_app_role"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."current_app_role"() TO "service_role";
 GRANT ALL ON FUNCTION "public"."current_app_role"() TO "authenticated";
@@ -6668,6 +7024,11 @@ GRANT SELECT ON TABLE "public"."v_attempt_history" TO "authenticated";
 REVOKE ALL ON FUNCTION "public"."kid_attempt_history"("p_kid" "uuid", "p_lesson" "uuid", "p_limit" integer, "p_before" timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kid_attempt_history"("p_kid" "uuid", "p_lesson" "uuid", "p_limit" integer, "p_before" timestamp with time zone) TO "service_role";
 GRANT ALL ON FUNCTION "public"."kid_attempt_history"("p_kid" "uuid", "p_lesson" "uuid", "p_limit" integer, "p_before" timestamp with time zone) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."kid_has_access"("kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."kid_has_access"("kid" "uuid") TO "service_role";
 
 
 
@@ -6837,6 +7198,11 @@ GRANT ALL ON FUNCTION "public"."raise_notification_event"("p_kind" "text", "p_en
 
 REVOKE ALL ON FUNCTION "public"."rate_limit_count"("p_key" "text", "p_window_s" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."rate_limit_count"("p_key" "text", "p_window_s" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."recompute_family_access"("parent" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."recompute_family_access"("parent" "uuid") TO "service_role";
 
 
 
@@ -7171,6 +7537,14 @@ GRANT SELECT ON TABLE "public"."audit_log" TO "authenticated";
 
 
 
+GRANT ALL ON TABLE "public"."billing_events" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."billing_intents" TO "service_role";
+
+
+
 GRANT ALL ON TABLE "public"."class_members" TO "service_role";
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."class_members" TO "authenticated";
 
@@ -7213,6 +7587,11 @@ GRANT ALL ON TABLE "public"."device_codes" TO "service_role";
 
 GRANT ALL ON TABLE "public"."entitlements" TO "service_role";
 GRANT SELECT ON TABLE "public"."entitlements" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."family_billing" TO "service_role";
+GRANT SELECT ON TABLE "public"."family_billing" TO "authenticated";
 
 
 
@@ -7282,6 +7661,10 @@ GRANT SELECT ON TABLE "public"."subscriptions" TO "authenticated";
 
 
 GRANT ALL ON TABLE "public"."totp_steps" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."trial_memory" TO "service_role";
 
 
 
