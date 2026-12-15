@@ -1,261 +1,320 @@
 /* Scenes for "Constructing and solving equations" (Year 8, lesson 2.10). One function per scene
- * of script.md; a step that goes with words takes its time from them (s.said), so it appears
- * when the voice says them. Rendered by tooling/lesson-video. */
+ * of script.md; a step that goes with words takes its time from them (s.said), so it appears when
+ * the voice says them. Rendered by tooling/lesson-video. */
 /* global lessonVideo */
 
-// Small unit weights: outlined brass squares in rows, centred on cx, standing on y.
-const units = (s, n, cx, y, perRow, o = {}) => {
-  const size = 36;
-  const gap = 8;
-  const rowW = perRow * size + (perRow - 1) * gap;
-  return Array.from({ length: n }, (_, i) => {
-    const r = Math.floor(i / perRow);
-    const c = i % perRow;
-    return s.box({
-      ...o,
-      x: cx - rowW / 2 + size / 2 + c * (size + gap),
-      y: y - size / 2 - r * (size + gap),
-      w: size,
-      h: size,
-      radius: 8,
-      stroke: 3,
-      color: 'brass',
-    });
+// A pan balance: a post, a beam that can tip, and a flat pan on a short stem at each end.
+// Items stand on the pans; a pan moves up or down with its end of the beam.
+const TIP = 8;
+function balance(s, cx, by, half) {
+  s.line(cx, by, cx, by + 300, { color: 'ink', width: 4, layer: 'under' }).show(0);
+  s.line(cx - 110, by + 300, cx + 110, by + 300, { color: 'ink', width: 4 }).show(0);
+  const beam = s.line(cx - half, by, cx + half, by, { color: 'ink', width: 6 }).show(0);
+  s.dot(cx, by, { color: 'brassDeep', r: 10 }).show(0);
+  const pan = (ex) => {
+    const g = s.group({ ox: ex, oy: by });
+    s.line(ex, by, ex, by - 34, { parent: g, color: 'ink', width: 3 });
+    s.line(ex - 200, by - 34, ex + 200, by - 34, { parent: g, color: 'ink', width: 4 });
+    return g.show(0);
+  };
+  const left = pan(cx - half);
+  const right = pan(cx + half);
+  const drop = Math.round(half * Math.sin((TIP * Math.PI) / 180));
+  // Tips towards the heavier side at t and comes back level `hold` seconds later.
+  const tip = (t, side, hold = 1.6) => {
+    const k = side === 'left' ? 1 : -1;
+    beam.rot.add(t, -k * TIP, 0.5, 'inOut');
+    left.dy.add(t, k * drop, 0.5, 'inOut');
+    right.dy.add(t, -k * drop, 0.5, 'inOut');
+    beam.rot.add(t + hold, 0, 0.5, 'inOut');
+    left.dy.add(t + hold, 0, 0.5, 'inOut');
+    right.dy.add(t + hold, 0, 0.5, 'inOut');
+  };
+  return { left, right, tip, top: by - 36 };
+}
+// Items standing on a pan, centred on x; each is a melon (letter) or a weight (kilograms).
+function load(s, pan, x, top, items) {
+  const widths = items.map((it) => (it.kg ? 96 : it.w || 84));
+  const total = widths.reduce((a, b) => a + b, 0) + (items.length - 1) * 10;
+  let left = x - total / 2;
+  return items.map((it, i) => {
+    const w = widths[i];
+    const cx = left + w / 2;
+    left += w + 10;
+    const o = it.kg
+      ? {
+          w,
+          h: 64,
+          radius: 10,
+          color: 'brassDeep',
+          fill: 'surface',
+          label: `${it.kg} kg`,
+          math: false,
+          size: 40,
+        }
+      : { w, h: w, radius: w / 2, color: 'skyDeep', fill: 'tile', label: it.letter, size: 40 };
+    return s.box({ parent: pan, x: cx, y: top - o.h / 2 - 2, ...o });
   });
-};
+}
+const tick = (s, x, y, t) =>
+  s
+    .path(`M ${x - 14} ${y} L ${x - 4} ${y + 11} L ${x + 16} ${y - 13}`, {
+      color: 'success',
+      width: 4,
+    })
+    .draw(t, 0.3);
+const line = (s, tex, x, y, t, o = {}) => s.math(tex, { x, y, size: 52, ...o }).show(t);
 
 lessonVideo([
   // Scene 1: Hook
   (s) => {
-    s.text('Constructing and solving equations', { x: 960, y: 130, font: 'jost', size: 52 }).show(
+    s.text('Constructing and solving equations', { x: 960, y: 120, font: 'jost', size: 56 }).show(
       0,
+    );
+    s.line(760, 180, 1160, 180, { color: 'brass', width: 3 }).draw(0.3, 0.6, 'out');
+    const b = balance(s, 960, 520, 420);
+    const lt = s.said('three watermelons and a two-kilogram weight');
+    load(s, b.left, 540, b.top, [
+      { letter: 'w' },
+      { letter: 'w' },
+      { letter: 'w' },
+      { kg: 2 },
+    ]).forEach((it, i) => it.show(lt + i * 0.3));
+    const rt = s.said('one watermelon and a ten-kilogram weight');
+    load(s, b.right, 1380, b.top, [{ letter: 'w' }, { kg: 10 }]).forEach((it, i) =>
+      it.show(rt + i * 0.3),
+    );
+    const guess = s.said('each one weighs five kilograms');
+    s.text('level: both sides weigh the same', { x: 960, y: 300, size: 32, color: 'muted' })
+      .show(s.said('perfectly level'))
+      .hide(guess - 0.4, 0.3);
+    s.text('Hamza: 5 kg each?', { x: 960, y: 300, size: 36, color: 'danger' }).show(guess);
+    const no = s.said('does not agree with him');
+    s.text('3 × 5 + 2 = 17 kg', { x: 540, y: 660, font: 'jost', size: 34 }).show(no);
+    s.text('5 + 10 = 15 kg', { x: 1380, y: 660, font: 'jost', size: 34 }).show(no);
+    b.tip(no + 0.4, 'left');
+    s.text('?', { x: 960, y: 900, font: 'jost', size: 110, color: 'brassDeep' }).show(
+      s.said('the real weight'),
       0.4,
     );
-    const books = s.said('three notebooks');
-    [720, 840, 960].forEach((x, i) =>
-      s.block('?', x, 440, { color: 'skyDeep' }).pop(books + i * 0.2),
-    );
-    const pen = s.said('a pen for five pounds');
-    s.block('5', 1240, 440).pop(pen);
-    s.text('pen', { x: 1240, y: 530, size: 32, color: 'muted' }).show(pen + 0.2);
-    s.text('total: 20 pounds', { x: 960, y: 620, size: 44 }).show(s.said('He pays twenty pounds'));
-    s.text('How much is one notebook?', { x: 960, y: 710, size: 40, color: 'muted' }).show(
-      s.said('How much is one notebook'),
-    );
-    s.math('3n + 5 = 20', { x: 960, y: 850, size: 80 }).show(s.said('Today we turn stories'), 0.4);
   },
 
-  // Scene 2: The balance
+  // Scene 2: Formula, expression or equation
   (s) => {
-    s.text('Let one notebook cost $n$ pounds', { x: 960, y: 130, size: 40 }).show(0, 0.3);
-    const eq = s.math(['3n + 5', '= 20'], { x: 960, y: 240, size: 72 });
-    eq.part(0).show(s.said('three n plus five'));
-    eq.part(1).show(s.said('That equals twenty'));
-    const bal = s.said('Think of a balance');
-    s.line(320, 620, 1600, 620, { width: 5 }).draw(bal, 0.5);
-    s.path('M 960 624 L 920 690 L 1000 690 Z', { width: 3 }).draw(bal, 0.5);
-    const ns = [420, 530, 640].map((x) =>
-      s.block('n', x, 566, { color: 'skyDeep', size: 48 }).show(bal + 0.3),
+    const cols = [
+      ['Expression', 480],
+      ['Formula', 960],
+      ['Equation', 1440],
+    ];
+    cols.forEach(([t, x]) => s.text(t, { x, y: 240, font: 'jost', size: 48 }).show(0));
+    const ex = s.said('like three w plus two');
+    line(s, '3w + 2', 480, 360, ex);
+    s.text('no = sign', { x: 480, y: 450, size: 30, color: 'muted' }).show(ex + 0.3);
+    const fo = s.said('cost equals twelve times');
+    line(s, 'C = 12k', 960, 360, fo);
+    s.text('a rule: C and k can change', { x: 960, y: 450, size: 30, color: 'muted' }).show(
+      fo + 0.3,
     );
-    const left = units(s, 5, 820, 616, 5);
-    const right = units(s, 20, 1340, 616, 10);
-    [...left, ...right].forEach((u) => u.show(bal + 0.5));
-    const take = s.said('Take five away from both sides');
-    [...left, ...right.slice(15)].forEach((u) => {
-      u.color(take, 'danger', 0.2, 'border-color');
-      u.hide(take + 1, 0.4);
-    });
-    s.math('3n = 15', { x: 960, y: 340, size: 72 }).show(s.said('Three n equals fifteen'));
-    const div = s.said('Now divide both sides by three');
-    ns.slice(1).forEach((b) => b.fade(div, 0.25));
-    right.slice(5, 15).forEach((u) => u.fade(div, 0.25));
-    s.math('n = 5', { x: 960, y: 440, size: 72, color: 'success' }).show(s.said('n equals five'));
-    s.text('one notebook: 5 pounds', { x: 960, y: 770, size: 44, font: 'jost' }).show(
-      s.said('One notebook costs five pounds'),
-    );
-    s.math('3 \\times 5 + 5 = 20', { x: 960, y: 870, size: 56, color: 'muted' }).show(
-      s.said('Check'),
-    );
-  },
-
-  // Scene 3: Brackets
-  (s) => {
-    s.math('3(x + 4) = 33', { x: 960, y: 220, size: 80 }).show(0, 0.3);
-    s.math('3 \\times x = 3x', { x: 660, y: 330, size: 48, color: 'muted' }).show(
-      s.said('Three times x is three x'),
-    );
-    s.math('3 \\times 4 = 12', { x: 1260, y: 330, size: 48, color: 'muted' }).show(
-      s.said('Three times four is twelve'),
-    );
-    s.math('3x + 12 = 33', { x: 960, y: 440, size: 72 }).show(s.said('So three x plus twelve'));
-    s.math('3x = 21', { x: 960, y: 560, size: 72 }).show(s.said('Three x equals twenty-one'));
-    s.math('x = 7', { x: 960, y: 680, size: 72, color: 'success' }).show(s.said('x equals seven'));
-    const alt = s.math(['x + 4 = 11', ',\\; x = 7'], {
+    const eq = s.said('Three w plus two equals');
+    line(s, '3w + 2 = w + 10', 1440, 360, eq, { size: 48 });
+    s.text('an unknown: solve it', { x: 1440, y: 450, size: 30, color: 'muted' }).show(eq + 0.3);
+    s.text('Solution: the value of w that makes both sides equal', {
       x: 960,
-      y: 830,
-      size: 60,
-      color: 'skyDeep',
-    });
-    alt.part(0).show(s.said('Then x plus four equals eleven'));
-    alt.part(1).show(s.said('so x is seven again'));
+      y: 640,
+      size: 36,
+    }).show(s.said('Its solution is'));
   },
 
-  // Scene 4: The unknown on both sides
+  // Scene 3: Do the same to both sides
   (s) => {
-    const eq = s.math(['5x + 3 =', '2x', '+ 18'], { x: 960, y: 220, size: 80 }).show(0, 0.3);
-    const smaller = s.said('Here that is two x');
-    s.ringAround(eq.part(1), { pad: 10 }).draw(smaller, 0.5);
-    s.math('-2x', { x: 600, y: 340, size: 48, color: 'danger' }).show(smaller + 0.5);
-    s.math('-2x', { x: 1320, y: 340, size: 48, color: 'danger' }).show(smaller + 0.5);
-    s.math('3x + 3 = 18', { x: 960, y: 340, size: 72 }).show(s.said('So three x plus three'));
-    s.math('3x = 15', { x: 960, y: 450, size: 72 }).show(s.said('Three x equals fifteen'));
-    s.math('x = 5', { x: 960, y: 560, size: 72, color: 'success' }).show(s.said('x equals five'));
-    const a = s.math(['5 \\times 5 + 3', '= 28'], { x: 960, y: 700, size: 60 });
-    a.part(0).show(s.said('Five fives plus three'));
-    a.part(1)
-      .show(s.said('is twenty-eight'))
-      .color(s.said('is twenty-eight') + 0.3, 'success');
-    const b = s.math(['2 \\times 5 + 18', '= 28'], { x: 960, y: 800, size: 60 });
-    b.part(0).show(s.said('Two fives plus eighteen'));
-    const also = s.said('is also twenty-eight');
-    b.part(1)
-      .show(also)
-      .color(also + 0.3, 'success');
+    const b = balance(s, 560, 470, 300);
+    const bags = load(s, b.left, 260, b.top, [
+      { letter: 'x', w: 64 },
+      { letter: 'x', w: 64 },
+      { letter: 'x', w: 64 },
+      { letter: 'x', w: 64 },
+      { kg: 3 },
+    ]);
+    bags.forEach((it) => it.show(0));
+    const right23 = load(s, b.right, 860, b.top, [{ kg: 23 }])[0].show(0);
+    line(s, '4x + 3 = 23', 1340, 300, s.said('so four x plus three'));
+    const off = s.said('Take three kilograms off both sides');
+    s.text('−3 on both sides', { x: 1340, y: 380, size: 30, color: 'muted' }).show(off);
+    bags[4].hide(off + 0.3, 0.3);
+    line(s, '4x = 20', 1340, 450, s.said('and four x equals twenty'));
+    right23.hide(off + 0.6, 0.3);
+    load(s, b.right, 860, b.top, [{ kg: 20 }])[0].show(off + 0.9);
+    const div = s.said('Divide both sides by four');
+    s.text('÷4 on both sides', { x: 1340, y: 530, size: 30, color: 'muted' }).show(div);
+    line(s, 'x = 5', 1340, 600, s.said('so x equals five'));
+    const chk = s.said('Check it');
+    line(s, '4 \\times 5 + 3 = 23', 1300, 720, chk, { color: 'success' });
+    tick(s, 1560, 720, chk + 0.4);
   },
 
-  // Scene 5: Build an equation
+  // Scene 4: Brackets: two ways
   (s) => {
-    s.rect(560, 300, 480, 320, { width: 3 }).draw(0, 0.6);
-    s.text('perimeter 40 cm', { x: 800, y: 460, size: 36 }).show(s.said('Its perimeter is forty'));
-    const w = s.said('Let the width be x');
-    s.math('x', { x: 520, y: 460, size: 52, color: 'brassDeep', anchor: 'right' }).show(w);
-    s.math('x', { x: 1080, y: 460, size: 52, color: 'brassDeep', anchor: 'left' }).show(w);
-    const l = s.said('Then the length is x plus four');
-    s.math('x + 4', { x: 800, y: 255, size: 52, color: 'skyDeep' }).show(l);
-    s.math('x + 4', { x: 800, y: 670, size: 52, color: 'skyDeep' }).show(l);
-    const col = { x: 1160, size: 60, anchor: 'left' };
-    s.math('P = 4x + 8', { ...col, y: 320 }).show(s.said('That makes four x plus eight'));
-    s.math('4x + 8 = 40', { ...col, y: 420 }).show(s.said('So four x plus eight equals forty'));
-    s.math('4x = 32', { ...col, y: 520 }).show(s.said('Four x equals thirty-two'));
-    s.math('x = 8', { ...col, y: 620, color: 'success' }).show(s.said('So x equals eight'));
-    s.text('8 cm wide, 12 cm long', { x: 960, y: 800, size: 48, font: 'jost' }).show(
-      s.said('The rectangle is eight'),
+    line(s, '3(x - 2) = 24', 960, 220, 0, { size: 64 });
+    const one = s.said('The first way is');
+    s.text('Multiply out', { x: 560, y: 340, size: 34, color: 'muted' }).show(one);
+    line(s, '3x - 6 = 24', 560, 440, s.said('Three x minus six'));
+    line(s, '3x = 30', 560, 540, s.said('so three x equals thirty'));
+    const a1 = line(s, 'x = 10', 560, 640, s.said('and x equals ten'));
+    const two = s.said('The second way is');
+    s.text('Divide by 3 first', { x: 1360, y: 340, size: 34, color: 'muted' }).show(two);
+    line(s, 'x - 2 = 8', 1360, 440, s.said('Then x minus two equals eight'));
+    const a2 = line(s, 'x = 10', 1360, 540, s.said('so x equals ten'));
+    const same = s.said('Both ways give the same answer');
+    a1.color(same, 'success');
+    a2.color(same, 'success');
+    s.text('fewer steps', { x: 1360, y: 640, size: 32, color: 'success' }).show(
+      s.said('fewer steps'),
     );
   },
 
-  // Scene 6: Equations with fractions
+  // Scene 5: Build an equation from a shape
   (s) => {
-    s.line(960, 250, 960, 780, { color: 'line', width: 2 }).draw(0, 0.4);
-    s.text('$x$ on top', { x: 640, y: 270, size: 36, color: 'muted' }).show(0, 0.3);
-    s.text('$x$ underneath', { x: 1280, y: 270, size: 36, color: 'muted' }).show(0, 0.3);
-    s.math('\\frac{x + 4}{3} = 5', { x: 640, y: 390, size: 72 }).show(0, 0.3);
-    s.text('$\\times 3$ on both sides', { x: 640, y: 510, size: 34, color: 'skyDeep' }).show(
-      s.said('Multiply both sides by three'),
+    // Angles 40° at A, 60° at B and 80° at C: AC = 600 × sin 60° / sin 80° = 527.6.
+    const A = [260, 700];
+    const B = [860, 700];
+    const C = [
+      A[0] + 527.6 * Math.cos((40 * Math.PI) / 180),
+      A[1] - 527.6 * Math.sin((40 * Math.PI) / 180),
+    ];
+    s.path(`M ${A[0]} ${A[1]} L ${B[0]} ${B[1]} L ${C[0].toFixed(1)} ${C[1].toFixed(1)} Z`, {
+      color: 'ink',
+      width: 3,
+      fill: 'tile',
+    }).show(0);
+    s.math('a^\\circ', { x: 215, y: 735, size: 40 }).show(0);
+    s.math('(a + 20)^\\circ', { x: 960, y: 735, size: 40 }).show(0);
+    s.math('2a^\\circ', { x: C[0], y: C[1] - 45, size: 40 }).show(0);
+    s.text('Angles in a triangle: 180°', { x: 1340, y: 240, size: 36 }).show(
+      s.said('The angles in a triangle add up'),
     );
-    s.math('x + 4 = 15', { x: 640, y: 600, size: 64 }).show(s.said('x plus four equals fifteen'));
-    s.math('x = 11', { x: 640, y: 700, size: 64, color: 'success' }).show(
-      s.said('So x equals eleven'),
-    );
-    s.math('\\frac{24}{x} = 6', { x: 1280, y: 390, size: 72 }).show(
-      s.said('Now the unknown is underneath'),
-    );
-    s.text('$\\times x$ on both sides', { x: 1280, y: 510, size: 34, color: 'skyDeep' }).show(
-      s.said('Multiply both sides by x'),
-    );
-    s.math('24 = 6x', { x: 1280, y: 600, size: 64 }).show(s.said('Twenty-four equals six x'));
-    s.math('x = 4', { x: 1280, y: 700, size: 64, color: 'success' }).show(s.said('x equals four'));
-    s.math('24 \\div 4 = 6', { x: 960, y: 860, size: 56, color: 'muted' }).show(s.said('Check'));
-  },
-
-  // Scene 7: A harder story
-  (s) => {
-    s.text('Hana is 3 times as old as Tarek', { x: 960, y: 230, size: 44, font: 'jost' }).show(
-      0,
-      0.3,
-    );
-    const let_ = s.said('Let Tarek be t');
-    s.text('now', { x: 900, y: 320, size: 34, color: 'muted' }).show(let_);
-    s.text('in 5 years', { x: 1260, y: 320, size: 34, color: 'muted' }).show(let_);
-    s.text('Tarek', { x: 620, y: 400, size: 36, anchor: 'left' }).show(let_);
-    s.text('Hana', { x: 620, y: 480, size: 36, anchor: 'left' }).show(let_);
-    s.math('t', { x: 900, y: 400, size: 52 }).show(let_ + 0.4);
-    s.math('3t', { x: 900, y: 480, size: 52 }).show(s.said('Then Hana is three t'));
-    s.math('t + 5', { x: 1260, y: 400, size: 52 }).show(s.said('Tarek is t plus five'));
-    s.math('3t + 5', { x: 1260, y: 480, size: 52 }).show(s.said('and Hana is three t plus five'));
-    s.math('3t + 5 = 2(t + 5)', { x: 960, y: 580, size: 60 }).show(
-      s.said('So three t plus five equals two lots'),
-    );
-    s.math('3t + 5 = 2t + 10', { x: 960, y: 670, size: 60 }).show(s.said('is two t plus ten'));
-    const last = s.math(['t + 5 = 10', ',\\; t = 5'], { x: 960, y: 760, size: 60 });
-    last.part(0).show(s.said('Then t plus five equals ten'));
-    last.part(1).show(s.said('so t equals five'));
-    const end = s.text(['Hana is 15.', 'Check: $20 = 2 \\times 10$'], {
-      x: 960,
-      y: 860,
+    line(s, 'a + (a + 20) + 2a = 180', 1340, 340, s.said('So a plus a plus twenty'), { size: 48 });
+    line(s, '4a + 20 = 180', 1340, 440, s.said('Collect like terms'), { size: 48 });
+    line(s, '4a = 160', 1340, 530, s.said('Then four a is'), { size: 48 });
+    line(s, 'a = 40', 1340, 620, s.said('and a is forty'), { size: 48 });
+    const all = s.said('The angles are forty');
+    line(s, '40^\\circ + 60^\\circ + 80^\\circ = 180^\\circ', 1300, 740, all, {
       size: 44,
-      gap: 0.6,
+      color: 'success',
     });
-    end.part(0).show(s.said('Hana is fifteen'));
-    end.part(1).show(s.said('In five years, they are'));
+    tick(s, 1620, 740, all + 0.6);
   },
 
-  // Scene 8: Mistakes, summary and your turn
+  // Scene 6: Fractions in equations
   (s) => {
-    const m = s.group();
-    s.text('Two mistakes', { parent: m, x: 960, y: 220, size: 48, font: 'jost' }).show(0, 0.3);
-    s.math('3(x + 4) \\neq 3x + 4', { parent: m, x: 960, y: 340, size: 60, color: 'danger' }).show(
-      s.said('is not three x plus four'),
-    );
-    s.math('3(x + 4) = 3x + 12', { parent: m, x: 960, y: 430, size: 60, color: 'success' }).show(
-      s.said('Multiply every term'),
-    );
-    s.math('\\frac{24}{x} = 6: \\; x \\neq 144', {
-      parent: m,
-      x: 960,
-      y: 550,
-      size: 60,
+    line(s, '\\dfrac{x}{5} + 4 = 7', 560, 260, 0);
+    line(s, '\\dfrac{x}{5} = 3', 560, 420, s.said('Take four from both sides'));
+    line(s, 'x = 15', 560, 560, s.said('so x equals fifteen'));
+    const sweets = s.said('Thirty-six sweets are shared');
+    const dots = [];
+    for (let k = 0; k < 36; k++) {
+      const r = Math.floor(k / 6);
+      const c = k % 6;
+      dots.push(
+        s.dot(1260 + c * 40, 270 + r * 40, { color: 'brassDeep', r: 11 }).show(sweets, 0.3),
+      );
+    }
+    const groups = s.said('each child gets four');
+    dots.forEach((d, k) => {
+      const g = Math.floor(k / 4);
+      const i = k % 4;
+      d.move(
+        groups,
+        {
+          x: 1360 + ((g % 3) - 1) * 130 + (i % 2 ? 18 : -18),
+          y: 360 + (Math.floor(g / 3) - 1) * 110 + (i < 2 ? -18 : 18),
+        },
+        0.6,
+      );
+    });
+    line(s, '\\dfrac{36}{c} = 4', 1360, 600, s.said('So thirty-six over c'));
+    line(s, '36 = 4c', 1360, 700, s.said('and thirty-six equals four c'));
+    line(s, 'c = 9', 1360, 790, s.said('so there are nine children'), { color: 'success' });
+  },
+
+  // Scene 7: The unknown on both sides
+  (s) => {
+    const b = balance(s, 640, 470, 330);
+    const lm = load(s, b.left, 310, b.top, [
+      { letter: 'w' },
+      { letter: 'w' },
+      { letter: 'w' },
+      { kg: 2 },
+    ]);
+    const rm = load(s, b.right, 970, b.top, [{ letter: 'w' }, { kg: 10 }]);
+    [...lm, ...rm].forEach((it) => it.show(0));
+    line(s, '3w + 2 = w + 10', 1560, 240, 0, { size: 48 });
+    const off = s.said('Take one watermelon off each side');
+    lm[2].hide(off, 0.4);
+    rm[0].hide(off, 0.4);
+    line(s, '2w + 2 = 10', 1560, 330, s.said('which leaves two w plus two'), { size: 48 });
+    const kg = s.said('Take two kilograms off each side');
+    lm[3].hide(kg, 0.4);
+    rm[1].hide(kg + 0.4, 0.3);
+    load(s, b.right, 970, b.top, [{ kg: 8 }])[0].show(kg + 0.7);
+    line(s, '2w = 8', 1560, 420, s.said('so two w equals eight'), { size: 48 });
+    line(s, 'w = 4 \\text{ kg}', 1560, 510, s.said('weighs four kilograms'), {
+      size: 48,
+      color: 'success',
+    });
+    const cut = s.said('Hamza tried a shortcut');
+    s.text('Hamza', { x: 960, y: 690, size: 30, color: 'muted' }).show(cut);
+    line(s, '3w = w + 10 + 2', 960, 750, s.said('kept it as plus two'), {
+      size: 44,
       color: 'danger',
-    }).show(s.said('x is not one hundred'));
-    s.math('24 = 6x, \\; x = 4', { parent: m, x: 960, y: 660, size: 60, color: 'success' }).show(
-      s.said('Multiply both sides by x instead'),
-    );
-    const sum = s.said('To sum up');
-    m.hide(sum - 0.4, 0.4);
+    });
+    line(s, 'w = 6\\,?', 1340, 750, s.said('got six kilograms'), { size: 44, color: 'danger' });
+    line(s, '3 \\times 6 + 2 = 20 \\quad 6 + 10 = 16', 960, 840, s.said('three sixes plus two'), {
+      size: 40,
+    });
+    line(s, '20 \\ne 16', 1440, 840, s.said('The scale tips again'), { size: 40, color: 'danger' });
+    line(s, '10 - 2, \\text{ not } 10 + 2', 960, 930, s.said('gives ten minus two'), {
+      size: 40,
+      color: 'success',
+    });
+  },
+
+  // Scene 8: Recap and your turn
+  (s) => {
     const list = s.group();
     [
-      ['Do the same to both sides', 'Do the same to both sides'],
-      ['Undo in the opposite order', 'Undo the operations'],
-      ['Take the smaller $x$ term away', 'Take the smaller x term away'],
-      ['Multiply to clear a fraction', 'Multiply to clear a fraction'],
-      ['Check by substituting', 'And always check'],
+      ['An equation: an unknown and an = sign', 'An equation has an unknown'],
+      ['Same thing to both sides; undo in reverse order', 'Do the same thing'],
+      ['Unknown on both sides: take the smaller term off', 'When the unknown is on both sides'],
+      ['Check by substituting', 'Always check your answer'],
     ].forEach(([t, words], i) => {
-      const y = 250 + i * 110;
       const at = s.said(words);
-      s.text(t, { parent: list, x: 620, y, anchor: 'left', size: 40 }).show(at);
-      s.line(620, y + 50, 1300, y + 50, {
-        parent: list,
-        color: 'line',
-        width: 2,
-        layer: 'under',
-      }).draw(at, 0.5);
+      const y = 250 + i * 110;
+      s.dot(554, y, { parent: list, color: 'brass', r: 7 }).show(at, 0.3);
+      s.text(t, { parent: list, x: 580, y, anchor: 'left', size: 36 }).show(at, 0.3);
     });
-    const turn = s.said('Now your turn');
-    list.hide(turn - 0.3, 0.4);
+    const turn = s.said('Your turn');
+    list.hide(turn - 0.4, 0.3);
     const card = s.group();
-    s.box({ parent: card, x: 960, y: 480, w: 1000, h: 240, radius: 20, color: 'brass', stroke: 3 });
-    s.text('Your turn: $\\frac{x + 10}{4} = x - 2$', {
+    s.box({ parent: card, x: 960, y: 320, w: 1120, h: 200, radius: 28, color: 'line', stroke: 2 });
+    s.text('4 pineapples + 1 kg balance 2 pineapples + 7 kg.', {
       parent: card,
       x: 960,
-      y: 480,
-      font: 'jost',
-      size: 56,
+      y: 290,
+      size: 36,
     });
-    card.show(turn, 0.3);
-    const pauseAt = s.said('Pause the video');
-    const pause = s.group();
-    s.line(948, 680, 948, 720, { parent: pause, color: 'muted', width: 6 });
-    s.line(972, 680, 972, 720, { parent: pause, color: 'muted', width: 6 });
-    pause.show(pauseAt, 0.3);
-    s.compassArc(960, 700, 44, pauseAt, 0.6);
+    s.text('How heavy is one pineapple?', { parent: card, x: 960, y: 350, size: 36 });
+    card.show(turn, 0.4);
+    s.compassArc(960, 480, 30, s.said('Pause the video'), 0.6);
+    line(s, '4p + 1 = 2p + 7', 960, 600, s.said('Four p plus one'), { size: 48 });
+    line(s, '2p + 1 = 7', 960, 690, s.said('to get two p plus one'), { size: 48 });
+    const ans = s.math(['2p = 6,', 'p = 3 \\text{ kg}'], { x: 960, y: 780, size: 48 });
+    ans.part(0).show(s.said('So two p is six'));
+    ans
+      .part(1)
+      .color(s.said('weighs three kilograms'), 'success')
+      .show(s.said('weighs three kilograms'));
+    s.text('Hamza: "I knew it all along."', { x: 960, y: 890, size: 32, color: 'muted' }).show(
+      s.said('Hamza says'),
+    );
   },
 ]);
