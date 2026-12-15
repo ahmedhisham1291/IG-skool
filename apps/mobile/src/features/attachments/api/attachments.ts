@@ -10,9 +10,11 @@ import {
   attachmentUploadResponse,
   type Attachment,
   type AttachmentContentType,
+  MAX_ATTACHMENT_BYTES,
 } from '@ig-skool/shared';
 import { z } from 'zod';
 import { db, functionParser, parseResult } from '@/lib/db';
+import { DetailedError } from '@/lib/errors';
 import { callFunction } from '@/lib/functions';
 import type { AttachScope } from '../model/form';
 import { listedAttachment, type ListedAttachment } from '../model/listed';
@@ -135,5 +137,31 @@ export async function readPickedFile(uri: string): Promise<Uint8Array> {
     return new Uint8Array(await response.arrayBuffer());
   } catch {
     throw new AppError('bad_request', 'picked file unreadable');
+  }
+}
+
+/** The limit of one file download for the in-app viewer: 20 MB on a slow connection. */
+export const DOWNLOAD_TIMEOUT_MS = 2 * 60_000;
+
+/**
+ * The bytes of an attachment file, from its short signed link, for the in-app viewer. They are
+ * kept in memory only (docs/adr/0082). A refused or broken download is a `DetailedError`; no
+ * connection, or the time limit, is `network`.
+ */
+export async function fetchFileBytes(url: string): Promise<Uint8Array> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
+  try {
+    const response = await fetch(url, { signal: controller.signal }).catch(() => {
+      throw new AppError('network', 'file download failed');
+    });
+    if (!response.ok) throw new DetailedError('download');
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (bytes.byteLength > MAX_ATTACHMENT_BYTES) throw new DetailedError('download');
+    return bytes;
+  } catch (error) {
+    throw error instanceof AppError ? error : new AppError('network', 'file download failed');
+  } finally {
+    clearTimeout(timer);
   }
 }

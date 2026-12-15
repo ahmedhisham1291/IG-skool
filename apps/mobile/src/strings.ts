@@ -819,6 +819,12 @@ export const strings = {
     hint: { file: 'Opens in the viewer', link: 'Opens in your browser' },
     opening: 'Opening…',
     openFailed: 'This file did not open. Try again.',
+    viewer: {
+      close: 'Close the file',
+      loading: 'Opening the file',
+      pages: (n: number) => (n === 1 ? '1 page' : `${n} pages`),
+      pdf: (name: string) => `${name}, PDF`,
+    },
     remove: {
       label: (name: string) => `Remove ${name}`,
       title: (name: string) => `Remove ${name}?`,
