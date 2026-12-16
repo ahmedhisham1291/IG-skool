@@ -52,4 +52,6 @@ Choose **Education**, not Kids. Reasons: the users are mostly 11 to 18 and accou
 2. **Expo push and updates** receive an install id and IP address from children's phones; both are needed to run the app. Expo's terms do not mention children's apps. Ask Expo for a data processing agreement.
 3. **Sentry** stays off for children; for adults it needs a data processing agreement (Sentry's terms, section 4.4) before `EXPO_PUBLIC_SENTRY_DSN` or `SENTRY_DSN` is set in production.
 4. **Teacher links** open the browser from a child's phone. Allowed outside the Kids Category; the panel lets only invited teachers add them.
-5. **Age screen.** No neutral age screen is needed: there are no ads, and children never create accounts; a parent creates them.
+5. **Firebase for Android push** (W172, docs/adr/0101): when you create the Firebase project, answer **No** to "Enable Google Analytics for this project". The app contains no Firebase Analytics SDK, only messaging through `expo-notifications`; keep it that way.
+6. **New build needed.** The Observe plugin and the blocked permission change the native side, so this reaches phones only with a new build (not an app update).
+7. **Age screen.** No neutral age screen is needed: there are no ads, and children never create accounts; a parent creates them.
