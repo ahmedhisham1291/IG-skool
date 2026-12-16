@@ -3,8 +3,10 @@
 //   pnpm screenshots              export, then capture
 //   pnpm screenshots --no-export  capture the last export again
 //   pnpm screenshots kit-arc welcome   capture only these ids
-//   pnpm screenshots --store      the App Store set (STORE below) at Apple's sizes, as JPEG
-//                                 (no alpha channel), into docs/store/screenshots/ios/
+//   pnpm screenshots --store      the store set (STORE below) at Apple's and Google's sizes, as
+//                                 JPEG (no alpha channel), into docs/store/screenshots/
+//   pnpm screenshots --tablet     the store set at tablet window sizes, upright and turned, into
+//                                 .screenshots/tablet/ (docs/adr/0106)
 // Uses the installed Google Chrome when there is one (PLAYWRIGHT_CHANNEL=chrome), else
 // Playwright's own Chromium (`pnpm exec playwright install chromium`).
 
@@ -20,6 +22,7 @@ const outDir = join(root, '.screenshots', 'png');
 const args = process.argv.slice(2);
 const only = args.filter((a) => !a.startsWith('--'));
 const store = args.includes('--store');
+const tablet = args.includes('--tablet');
 
 // The App Store pictures (docs/store/app-store-checklist.md): gallery ids in store order, and
 // Apple's portrait sizes in points with the scale that gives the accepted pixel size.
@@ -31,12 +34,25 @@ const STORE_IDS = [
   'lab-ready',
   'kid-page',
 ];
+// Google Play: 9:16, each side 1,080 to 3,840 px (docs/store/listing.md, "Screenshots").
 const STORE_SIZES = [
-  { dir: 'iphone-6.9', width: 440, height: 956, scale: 3 }, // 1320 x 2868
-  { dir: 'iphone-6.3', width: 402, height: 874, scale: 3 }, // 1206 x 2622
-  { dir: 'ipad-13', width: 1032, height: 1376, scale: 2 }, // 2064 x 2752
+  { dir: 'ios/iphone-6.9', width: 440, height: 956, scale: 3 }, // 1320 x 2868
+  { dir: 'ios/iphone-6.3', width: 402, height: 874, scale: 3 }, // 1206 x 2622
+  { dir: 'ios/ipad-13', width: 1032, height: 1376, scale: 2 }, // 2064 x 2752
+  { dir: 'android/phone', width: 360, height: 640, scale: 3 }, // 1080 x 1920
+  { dir: 'android/tablet-7', width: 612, height: 1088, scale: 2 }, // 1224 x 2176
+  { dir: 'android/tablet-10', width: 810, height: 1440, scale: 2 }, // 1620 x 2880
 ];
-const storeDir = resolve(root, '..', '..', 'docs', 'store', 'screenshots', 'ios');
+// Tablet windows in points, upright and turned: iPad 13-inch, iPad 11-inch, a 10-inch Android
+// tablet, and an iPad in split view.
+const TABLET_SIZES = [
+  { dir: 'ipad-13', width: 1032, height: 1376 },
+  { dir: 'ipad-13-turned', width: 1376, height: 1032 },
+  { dir: 'ipad-11', width: 834, height: 1194 },
+  { dir: 'android-10-turned', width: 1280, height: 800 },
+  { dir: 'ipad-split', width: 507, height: 1024 },
+];
+const storeDir = resolve(root, '..', '..', 'docs', 'store', 'screenshots');
 
 if (!args.includes('--no-export')) {
   const result = spawnSync(
@@ -110,6 +126,18 @@ if (store) {
       const name = `${String(index + 1).padStart(2, '0')}-${id}.jpg`;
       await page.screenshot({ path: join(dir, name), type: 'jpeg', quality: 92 });
       console.log(`captured ${size.dir}/${name}`);
+    }
+    await page.close();
+  }
+} else if (tablet) {
+  for (const size of TABLET_SIZES) {
+    const dir = join(root, '.screenshots', 'tablet', size.dir);
+    mkdirSync(dir, { recursive: true });
+    const page = await newPage(size.width, size.height, 1);
+    for (const id of STORE_IDS) {
+      await open(page, id);
+      await page.screenshot({ path: join(dir, `${id}.png`) });
+      console.log(`captured tablet/${size.dir}/${id}`);
     }
     await page.close();
   }

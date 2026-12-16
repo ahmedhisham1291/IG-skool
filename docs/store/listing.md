@@ -87,6 +87,21 @@ Later releases: one or two plain sentences on what changed for the user, for exa
 
 ## Screenshots
 
-App Store: the iPhone pictures are in `screenshots/ios/` (1320 by 2868 and 1206 by 2622, and an iPad 13-inch set), made from the app's real screens with `pnpm --filter @ig-skool/mobile screenshots --store`; the list, the order and the limits are in `app-store-checklist.md`, section 9. The app blocks screenshots on real phones, so pictures of a real build come from the iOS Simulator or an Android emulator.
+All sets are made from the app's real screens with `pnpm --filter @ig-skool/mobile screenshots --store` (web render of the development gallery with invented sample data) into `screenshots/`. The app blocks screenshots on real phones, so pictures of a real build come from the iOS Simulator or an Android emulator.
 
-Google Play: 2 to 8 phone screenshots (the iPhone 6.3-inch set fits) and a 1024 by 500 feature graphic (ink background with the arc mark from `apps/mobile/assets/images/icon.svg`).
+The app runs on phones and tablets (owner's decision, 16 December 2026; docs/adr/0106), so both stores need tablet pictures.
+
+| Store slot | Required? | Accepted sizes (checked 16 December 2026) | Our folder | Our size |
+| --- | --- | --- | --- | --- |
+| App Store, iPhone with Dynamic Island (medium display) | Yes, 1 to 10 | 1179 x 2556 or 1206 x 2622 portrait | `ios/iphone-6.3/` | 1206 x 2622 |
+| App Store, iPhone large display | Optional (we upload it) | 1320 x 2868 and others | `ios/iphone-6.9/` | 1320 x 2868 |
+| App Store, iPad 13-inch display | **Yes, because the app runs on iPad**, 1 to 10 | 2064 x 2752 or 2048 x 2732 portrait (or the landscape sizes) | `ios/ipad-13/` | 2064 x 2752 |
+| App Store, iPad 11-inch and smaller | Optional: scaled from the 13-inch set | 1668 x 2388 and others | none | |
+| Google Play, phone | Yes, 2 to 8 | PNG or JPEG up to 8 MB, each side 320 to 3,840 px, 9:16 or 16:9 | `android/phone/` | 1080 x 1920 |
+| Google Play, 7-inch tablet | Optional, needed to be featured on tablets | at least 4 recommended, each side 1,080 to 7,680 px, 9:16 or 16:9 | `android/tablet-7/` | 1224 x 2176 |
+| Google Play, 10-inch tablet | Optional, as above | as above | `android/tablet-10/` | 1620 x 2880 |
+| Google Play, feature graphic | Yes | 1024 x 500, JPEG or 24-bit PNG, no alpha | not made yet | |
+
+Sources: Apple, https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications ("required if the app runs on iPad: 13-inch display"); Google, https://support.google.com/googleplay/android-developer/answer/1078870. The iPhone 6.3-inch pictures are taller than 2:1, so use the `android/phone/` set on Google Play, not the iPhone set.
+
+Order in every folder: 01 learn home, 02 lesson with video and notes, 03 quiz answer, 04 exam question, 05 lab, 06 a parent's view of a child (app-store-checklist.md, section 9). The feature graphic (ink background with the arc mark from `apps/mobile/assets/images/icon.svg`) is still to be made.

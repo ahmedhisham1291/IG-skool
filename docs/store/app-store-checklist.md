@@ -26,7 +26,7 @@ Publisher details (given by you): name **vehiclecoders**, email **info@vehicleco
 - [ ] The review family exists and you walked the reviewer's path once (docs/RELEASE.md, step 7, and "Review account" below).
 - [ ] Sign in with Apple and Google work in the production app (docs/SETUP.md, "Sign-in settings"): the reviewer sees both buttons on the iPhone sign-up screen and may try them.
 - [ ] The web panel is online and `/privacy` and `/terms` open, with the publisher details filled in.
-- [ ] Decide iPad support (section 9) before you choose the build.
+- [ ] iPad is supported (section 9): upload the `ipad-13/` set.
 - [ ] Compare the texts you paste (`store/listing.md`, `store/review-notes.md`) with the production panel (Content) before pasting: they must name only what is published there.
 
 ## 1. App Information (left menu, "App Information")
@@ -171,7 +171,7 @@ Upload the files in this order (drag the whole folder into the matching size in 
 
 How they were made: `pnpm --filter @ig-skool/mobile screenshots --store` renders the app's real screens from the development gallery (the same tooling as `docs/screenshots/mobile/`) in Chromium at Apple's sizes, with invented sample data (names such as Omar and Laila, no real person). Limits: the screens are the web rendering of the phone screens, without the iPhone status bar; the video is the gallery's still frame (the gallery cannot play Mux video); the sample sections and lesson titles (Number, Algebra, Geometry, Circles) are examples, not the four published Year 8 lessons, apart from the lab. When a real phone build signed in to the review family is available, you may replace them with pictures from the iOS Simulator (`xcrun simctl io booted screenshot`, the app blocks screenshots only on real phones).
 
-**iPad: recommendation, turn iPad support off for launch.** `apps/mobile/app.config.ts` has `supportsTablet: true`, so build 1 runs as an iPad app, App Review may test it on an iPad, and iPad screenshots are required. The app is designed for a phone held upright; on an iPad the same layout is stretched across a wide screen (see `ipad-13/`). With `supportsTablet: false` iPads still run the iPhone app in its phone size, and no iPad screenshots are needed. This needs a one-line change and a new build (0.1.0, build 2) before you submit; decide it before the first release, because removing iPad support after release is restricted by Apple. If you submit build 1 as it is, upload the `ipad-13/` set.
+**iPad: on (owner's decision, 16 December 2026).** `apps/mobile/app.config.ts` keeps `supportsTablet: true`, so the app runs as an iPad app, App Review may test it on an iPad, and the `ipad-13/` set must be uploaded. Expo then declares all four iPad orientations (Apple requires them for iPad multitasking), so the app also runs turned and in split view: the reading column stays centred at 560 points and the lesson video is capped (docs/adr/0106). Not checked on a real iPad yet: see docs/SETUP.md, "Tablets".
 
 ## Apple pages checked (14 December 2026)
 
