@@ -118,8 +118,8 @@ jobs:
         run: bash scripts/app-update/release.sh build test android
 
   # The Android store app for Google Play: an App Bundle of the production profile, sent nowhere
-  # (Play takes the first upload of a new app only by hand; docs/RELEASE.md). Like the iPhone
-  # production build it needs the word production and the owner's approval.
+  # (the owner uploads it in Play Console; docs/RELEASE.md). Like the iPhone production build it
+  # needs the word production and the owner's approval.
   production-android:
     if: github.ref == 'refs/heads/main' && inputs.target == 'production' && inputs.platform == 'android'
     runs-on: ubuntu-24.04

@@ -158,9 +158,10 @@ if [ "$action" = build ] && [ "$platform_arg" = android ] && [ "$target" = test 
 fi
 
 # 4b. An Android store build: an App Bundle of the production profile, sent nowhere. Google Play
-#     takes the first upload of a new app only by hand in Play Console (docs/RELEASE.md), and the
-#     owner decides which track it goes to. Push on Android needs the EAS file variable
-#     GOOGLE_SERVICES_JSON (docs/SETUP.md); without it the build works and Android push is off.
+#     uploads need a Google service account key in EAS, which the project does not have; the
+#     owner uploads the file in Play Console and chooses its track (docs/RELEASE.md). Push on
+#     Android needs the EAS file variable GOOGLE_SERVICES_JSON (docs/SETUP.md); without it the
+#     build works and Android push is off.
 if [ "$action" = build ] && [ "$platform_arg" = android ]; then
   check_eas_env
   out=$(eas build --platform android --profile "$profile" --non-interactive --no-wait --json)
