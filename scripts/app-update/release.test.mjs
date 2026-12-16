@@ -253,12 +253,45 @@ test('an Android build needs the EAS values of the test app first', () => {
   assert.doesNotMatch(r.calls, /^build /m);
 });
 
-test('Android is refused for production, and the platform only goes with a build', () => {
+test('an Android store build is an App Bundle of production, sent nowhere, after the confirmation', () => {
   const s = setup();
-  const r = run(s, ['build', 'production', 'android'], { BASE_SHA: '', CONFIRM: 'production' });
+  const unconfirmed = run(s, ['build', 'production', 'android'], { BASE_SHA: '' });
+  assert.equal(unconfirmed.status, 1);
+  assert.match(unconfirmed.stdout, /Type the word production/);
+  assert.equal(unconfirmed.calls, '');
+  const summary = join(s.fake, 'summary.md');
+  const r = run(s, ['build', 'production', 'android'], {
+    BASE_SHA: '',
+    CONFIRM: 'production',
+    GITHUB_STEP_SUMMARY: summary,
+  });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(
+    r.calls,
+    /^build --platform android --profile production --non-interactive --no-wait --json$/m,
+  );
+  assert.doesNotMatch(r.calls, /--auto-submit|^submit |test-apk/m);
+  assert.doesNotMatch(r.stdout, /ASC_APP_ID/);
+  assert.match(
+    readFileSync(summary, 'utf8'),
+    /\.aab file .* Play Console, Testing, Internal testing/,
+  );
+  const eas = JSON.parse(readFileSync(join(s.root, 'apps/mobile/eas.json'), 'utf8'));
+  assert.equal(eas.submit.production.ios, undefined);
+});
+
+test('an Android store build refuses an EAS environment that holds the test address', () => {
+  const r = run(setup({}, { production: TEST_ENV }), ['build', 'production', 'android'], {
+    BASE_SHA: '',
+    CONFIRM: 'production',
+  });
   assert.equal(r.status, 1);
-  assert.match(r.stdout, /Android builds are for the test app only/);
-  assert.equal(r.calls, '');
+  assert.match(r.stdout, /holds the TEST project's address|lacks EXPO_PUBLIC_WEB_URL/);
+  assert.doesNotMatch(r.calls, /^build /m);
+});
+
+test('the platform only goes with a build', () => {
+  const s = setup();
   for (const args of [
     ['update', 'test', 'android'],
     ['build', 'test', 'windows'],

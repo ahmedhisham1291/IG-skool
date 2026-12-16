@@ -99,6 +99,20 @@ From `apps/mobile`:
 - `eas build --profile production --platform all`, then `eas submit --profile production --platform ios` (goes to TestFlight) and `--platform android` (goes to the internal track as a draft).
 - Fixes in JavaScript only go out as updates through the "App update" workflow (test after every merge, production by hand; [`APP_UPDATES.md`](APP_UPDATES.md)). They reach only builds with the same fingerprint. Anything native (a new library, a permission, the icon) needs a new build ("App build" workflow or the Mac script); raise `version` in `app.config.ts` for a store release.
 
+### The Android store build and its first upload to Google Play (W172)
+
+Everything in the code is ready for it; these are the owner's steps, in order, once the Google Play account (step 4) is open:
+
+1. Firebase for Android push: [`SETUP.md`](SETUP.md), "Push on Android: the Firebase project" (about 15 minutes). This can wait: without it the app works and only push on Android is off, but a build made before it has no push, so it is quicker to do it first.
+2. Build: GitHub, **Actions**, **App build**, **Run workflow**: branch `main`, target **`production`**, platform **`android`**, confirm **`production`**. Approve the run when GitHub asks (environment `production`). The run checks the production server and the EAS values, starts the build and says so in its summary; it submits nothing. The build takes about 15 to 45 minutes on expo.dev and is an App Bundle (`.aab`), the format Google Play takes. The first Android build makes the Android signing key on EAS by itself (the same key as the Android test app, since both use `com.igskool.app`).
+3. expo.dev, the project, **Builds**, the new Android build: **Download** the `.aab` file.
+4. Play Console, **Create app** (step 11 lists its answers), then **Testing**, **Internal testing**, **Create new release**. Google asks about app signing the first time: choose **Use Google-generated key** (Play App Signing; the EAS key becomes the upload key). Upload the `.aab`, give the release a name (for example `0.1.0 (1)`), **Next**, **Save and publish**.
+5. **Testers** tab of Internal testing: add your own Google account (and the testers' accounts, up to 100), save, and open the "Join on the web" link on the Android phone. Install from Google Play. Uninstall "IG Skool Test" first if the APK of the test app is on that phone with the same package (Android refuses to install one over the other).
+6. Later builds: the same "App build" run, then upload the new `.aab` the same way (raise `version` in `app.config.ts` for a store release; EAS raises the build number by itself). Automatic uploads with `eas submit` need a Google service account key in EAS: add it only when wanted (Expo's "Submit to the Google Play Store" guide).
+7. For the closed test (step 9) and production, promote the same release from Internal testing in Play Console.
+
+Checked in the code on 16 December 2026, without building (no Android phone or build was used): target API 36 and minimum 24 come from React Native 0.88.1 (`gradle/libs.versions.toml`), which Expo SDK 58 uses; Google Play needs API 36 for new apps. `npx expo prebuild --platform android` (run locally and thrown away) gives `android:allowBackup="false"`, only the `igskool` scheme (no web links), and, with `GOOGLE_SERVICES_JSON` set, the Google services plugin and the file in the project; without it neither. Screenshot blocking on Android is the window's secure flag (`expo-screen-capture`), and React Native 0.88.1 copies that flag to the window of a sheet or dialog when it opens. Every outside link goes through `app/+native-intent.tsx` (`safeSystemPath`). The session is kept with `expo-secure-store`, whose values are encrypted with a key in the Android Keystore.
+
 ## 9. Google closed test (new personal accounts)
 
 Personal developer accounts created after 13 November 2023 must run a closed test with at least 12 testers who stay opted in for at least 14 days in a row before production opens. Organisation accounts skip this step.

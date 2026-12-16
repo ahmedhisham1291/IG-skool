@@ -1,7 +1,8 @@
 # Builds the iPhone app on EAS Build and sends it to TestFlight, with no Mac (docs/APP_UPDATES.md,
-# docs/adr/0064). With platform android (target test only) it builds an installable APK of the
-# test app instead, sends it nowhere, and links its expo.dev build page in the run summary; it needs
-# neither ASC_APP_ID nor a store, and the first one makes the Android keystore on EAS by itself.
+# docs/adr/0064). With platform android it builds an installable APK of the test app (target test)
+# or an App Bundle of the store app for Google Play (target production), sends it nowhere, and
+# says in the run summary where to find it; it needs no ASC_APP_ID, and the first Android build
+# makes the Android keystore on EAS by itself.
 # Started by hand only, from main. Needed after a native change, or to install the
 # first "IG Skool Test" build. Uses the iOS credentials already stored in the EAS project and its
 # App Store Connect API key; production also needs the word production and the owner's approval
@@ -19,7 +20,7 @@ on:
         options: [test, production]
         default: test
       platform:
-        description: ios (TestFlight) or android (an APK to install from its expo.dev page; test only)
+        description: ios (TestFlight) or android (test, an APK to install from its expo.dev page; production, an App Bundle for Google Play)
         required: true
         type: choice
         options: [ios, android]
@@ -116,18 +117,52 @@ jobs:
           EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID || secrets.EAS_PROJECT_ID }}
         run: bash scripts/app-update/release.sh build test android
 
-  # No Google Play listing yet: production on Android stops at once, before any approval.
-  android-production:
-    if: inputs.target == 'production' && inputs.platform == 'android'
+  # The Android store app for Google Play: an App Bundle of the production profile, sent nowhere
+  # (the owner uploads it in Play Console; docs/RELEASE.md). Like the iPhone production build it
+  # needs the word production and the owner's approval.
+  production-android:
+    if: github.ref == 'refs/heads/main' && inputs.target == 'production' && inputs.platform == 'android'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions: {}
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: read
+      actions: read
     steps:
-      - name: Android is for the test app only
+      - name: Check the confirmation
+        env:
+          CONFIRM: ${{ inputs.confirm }}
         run: |
-          echo "::error title=App build::Android builds are for the test app only: there is no Google Play listing yet. Run App build with target test and platform android."
-          echo "**App build stopped.** Android builds are for the test app only: there is no Google Play listing yet. Run \"App build\" with target test and platform android." >>"$GITHUB_STEP_SUMMARY"
-          exit 1
+          [ "$CONFIRM" = production ] || { echo "::error title=App build::Type the word production in the confirm box."; exit 1; }
+      - name: Is the feature on
+        id: gate
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -n "$EXPO_TOKEN" ]; then echo "on=true" >>"$GITHUB_OUTPUT"; exit 0; fi
+          echo "::notice title=App build::The secret EXPO_TOKEN is not set, so builds from GitHub are off (docs/APP_UPDATES.md)."
+          echo "Builds from GitHub are off: the secret EXPO_TOKEN is not set (docs/APP_UPDATES.md)." >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: steps.gate.outputs.on == 'true'
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        if: steps.gate.outputs.on == 'true'
+      # Release order (docs/APP_UPDATES.md): the production server must already run every server
+      # change of this commit.
+      - name: Is the production server up to date
+        if: steps.gate.outputs.on == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.sha }}
+        run: node scripts/app-update/server-check.mjs production
+      - name: Build the Android store app (an App Bundle, sent nowhere)
+        if: steps.gate.outputs.on == 'true'
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID || secrets.EAS_PROJECT_ID }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: bash scripts/app-update/release.sh build production android
 
   production:
     if: github.ref == 'refs/heads/main' && inputs.target == 'production' && inputs.platform != 'android'

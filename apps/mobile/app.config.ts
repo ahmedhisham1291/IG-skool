@@ -2,6 +2,8 @@
 // APP_NAME and APP_BUNDLE_ID name the store app; APP_VARIANT (set by each eas.json profile)
 // gives development and preview builds their own name and id so they sit beside the store app;
 // EAS_PROJECT_ID links the EAS project for builds, updates and push. Blank means the default.
+// GOOGLE_SERVICES_JSON is the path of the Firebase file for Android push (an EAS file variable,
+// never committed; docs/adr/0101): without it the Android build works and push on Android is off.
 // Nothing here is secret: this file ends up in the app bundle.
 
 import type { ConfigContext, ExpoConfig } from 'expo/config';
@@ -15,6 +17,8 @@ export interface BuildVars {
   APP_BUNDLE_ID?: string;
   APP_VARIANT?: string;
   EAS_PROJECT_ID?: string;
+  /** Path of google-services.json on the build server (an EAS file variable). */
+  GOOGLE_SERVICES_JSON?: string;
 }
 
 const INK = '#0F2542';
@@ -50,9 +54,20 @@ function projectIdOf(value: string | undefined): string | undefined {
   return id;
 }
 
+/**
+ * The Firebase file of Android push (FCM), or undefined: Android push is then off. Anything but
+ * the path of a .json file counts as missing, so a command run off the build server (an update,
+ * a fingerprint) never fails on it; the fingerprint leaves the file out (fingerprint.config.js).
+ */
+export function googleServicesOf(value: string | undefined): string | undefined {
+  const path = blank(value);
+  return path?.endsWith('.json') ? path : undefined;
+}
+
 export function buildConfig(vars: BuildVars): ExpoConfig {
   const { name, bundleId } = identity(vars);
   const projectId = projectIdOf(vars.EAS_PROJECT_ID);
+  const googleServicesFile = googleServicesOf(vars.GOOGLE_SERVICES_JSON);
   return {
     name,
     slug: 'ig-skool',
@@ -71,6 +86,7 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
     android: {
       package: bundleId,
       allowBackup: false,
+      ...(googleServicesFile ? { googleServicesFile } : {}),
       adaptiveIcon: {
         foregroundImage: './assets/images/adaptive-icon.png',
         monochromeImage: './assets/images/adaptive-monochrome.png',
@@ -114,4 +130,5 @@ export default (_context: ConfigContext): ExpoConfig =>
     APP_BUNDLE_ID: process.env.APP_BUNDLE_ID,
     APP_VARIANT: process.env.APP_VARIANT,
     EAS_PROJECT_ID: process.env.EAS_PROJECT_ID,
+    GOOGLE_SERVICES_JSON: process.env.GOOGLE_SERVICES_JSON,
   });

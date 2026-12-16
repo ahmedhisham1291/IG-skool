@@ -72,9 +72,11 @@ When GitHub cannot be read the run stops and says so: start it again.
 `main`, target `test` (or `production` with confirm `production` and your approval). It starts
 `eas build --platform ios --non-interactive --auto-submit` on EAS with the credentials already
 stored in the EAS project; the build takes 20 to 60 minutes on expo.dev and goes to TestFlight by
-itself. Apple emails you when it is ready to test. With platform `android` (target `test` only) it
+itself. Apple emails you when it is ready to test. With platform `android` and target `test` it
 builds an Android APK of the same test app instead and sends it nowhere: see "Try the app on an
-Android phone" below.
+Android phone" below. With platform `android` and target `production` it builds the store app as
+an App Bundle for Google Play and sends it nowhere ([`RELEASE.md`](RELEASE.md), "The Android store
+build and its first upload to Google Play").
 
 Both are off while the secret `EXPO_TOKEN` is missing: the run is green and says so.
 
@@ -170,8 +172,9 @@ Afterwards:
   install the new APK over the old one; the app keeps its sign-in.
 - Screenshots and screen recording are blocked in the app on purpose (kids' videos and exams): the
   screen shows black in a screenshot. That is not a fault.
-- Notifications on Android need the Firebase (FCM) key in EAS ([`SETUP.md`](SETUP.md),
-  "Notifications", step 1); until then no push arrives on Android.
+- Notifications on Android need the Firebase project and its two files in EAS ([`SETUP.md`](SETUP.md),
+  "Push on Android: the Firebase project"); until then no push arrives on Android, and a build
+  made before them needs to be built again.
 - Anyone signed in to your Expo account can open the build page; the link alone is not enough. The
   run summary never shows the APK file's own address.
 
