@@ -34,11 +34,12 @@ function parser<S extends z.ZodType>(schema: S, name: string) {
  */
 export function startAttempt(
   assessmentId: string,
-  { resumeOnly }: { resumeOnly: boolean },
+  { resumeOnly, timeoutMs }: { resumeOnly: boolean; timeoutMs?: number },
 ): Promise<StartAttemptResponse> {
   const body = startAttemptRequest.parse({ assessment_id: assessmentId, resume_only: resumeOnly });
   return callFunction('start-attempt', body, {
     parse: parser(startAttemptResponse, 'start-attempt'),
+    ...(timeoutMs ? { timeoutMs } : {}),
   });
 }
 

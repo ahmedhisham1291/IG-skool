@@ -17,6 +17,7 @@ import { assessmentRoutes } from '../model/routes';
 import { autoSubmitDelayMs, SUBMIT_RETRY, type QueuedSubmit } from '../model/submit';
 import type { Draft } from '../model/answers';
 import { useCountdown } from './useCountdown';
+import { useExamClock } from './useExamClock';
 import { useDeliverSubmit, type StartedAttempt } from './useAttempts';
 
 /** How long to wait while another delivery of the same attempt runs, before trying again. */
@@ -52,7 +53,13 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
 
   // A quiz has no deadline; exams always have one. Without it the timer shows the full limit.
   const deadlineAt = attempt.deadline_at ?? data.server_now;
-  const leftMs = useCountdown(deadlineAt, data.clock);
+  const { clock, checkDrift, confirmTimeUp } = useExamClock({
+    assessmentId: attempt.assessment_id,
+    attemptId,
+    deadlineAt,
+    initial: data.clock,
+  });
+  const leftMs = useCountdown(deadlineAt, clock, undefined, checkDrift);
   const totalMs = Math.max(0, Date.parse(deadlineAt) - Date.parse(attempt.started_at));
 
   const deliverQueued = async (queued: QueuedSubmit, delayMs: number) => {
@@ -110,9 +117,22 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
     });
   });
 
+  // At zero the exam hands itself in, once the clock is confirmed (D-21): a wall clock moved
+  // forward never ends it early. The kid's own Submit is never held back.
   const timeIsUp = attempt.deadline_at !== null && leftMs <= 0;
+  const confirming = useRef(false);
+  // The answers given while the server is asked are handed in too: the newest send is used.
+  const latestSend = useRef(send);
   useEffect(() => {
-    if (timeIsUp && phase === 'running') send(true);
+    latestSend.current = send;
+  });
+  useEffect(() => {
+    if (!timeIsUp || phase !== 'running' || confirming.current) return;
+    confirming.current = true;
+    void confirmTimeUp().then((up) => {
+      confirming.current = false;
+      if (up) latestSend.current(true);
+    });
   });
 
   const question = questions[state.index];

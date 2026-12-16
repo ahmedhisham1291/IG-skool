@@ -1,8 +1,14 @@
 // The exam countdown runs on the server's clock. start-attempt returns `server_now`; from then
 // the app adds the time that has passed on the device. Two device clocks measure that time: the
-// monotonic one (immune to the user changing the time) and the wall clock (which keeps running
-// while the phone sleeps). The larger of the two is used, so the timer never shows more time
-// than the server will allow.
+// monotonic one (immune to the user changing the time, but it may stop while the phone sleeps)
+// and the wall clock (which keeps running while the phone sleeps, but the user or the network
+// can move it). The larger of the two is shown, so the timer never shows more time than the
+// server will allow.
+//
+// The wall clock alone never ends an exam (D-21, docs/adr/0100): when the two clocks disagree by
+// more than CLOCK_DRIFT_MS, the app asks the server for its time again (on return to the app, and
+// before handing in an exam whose time looks up), and hands in by itself only when the server
+// says the time is up or cannot be reached.
 
 export interface DeviceTime {
   /** Monotonic milliseconds (performance.now()). */
@@ -33,6 +39,34 @@ export function serverNow(clock: ServerClock, now: DeviceTime): number {
   const mono = now.mono - clock.at.mono;
   const wall = now.wall - clock.at.wall;
   return clock.serverAtMs + Math.max(mono, wall, 0);
+}
+
+/**
+ * A sync taken around one request: the server's time is placed at the middle of the device times
+ * before and after, so a slow answer does not move the clock by its whole length.
+ */
+export function syncAround(
+  serverNowIso: string,
+  before: DeviceTime,
+  after: DeviceTime,
+): ServerClock {
+  return syncClock(serverNowIso, {
+    mono: (before.mono + after.mono) / 2,
+    wall: (before.wall + after.wall) / 2,
+  });
+}
+
+/** The two device clocks may disagree by this much (rounding, scheduling) and still be trusted. */
+export const CLOCK_DRIFT_MS = 5_000;
+
+/**
+ * Whether the device clocks still agree on the time passed since the sync. They part when the
+ * wall clock is moved (by hand or by the network) or when the monotonic one stopped during sleep.
+ */
+export function clocksAgree(clock: ServerClock, now: DeviceTime): boolean {
+  const mono = now.mono - clock.at.mono;
+  const wall = now.wall - clock.at.wall;
+  return Math.abs(wall - mono) <= CLOCK_DRIFT_MS;
 }
 
 /** Milliseconds left before the deadline; negative once it has passed. */
