@@ -17,7 +17,7 @@ describe('app config', () => {
     expect(config.android?.package).toBe('com.igskool.app');
     expect(config.android?.allowBackup).toBe(false);
     expect(config.updates).toEqual({ enabled: false });
-    expect(config.extra).toEqual({});
+    expect(config.extra).toEqual({ observe: false });
   });
 
   it('takes the name and id from the environment, blanks counting as missing', () => {
@@ -48,7 +48,7 @@ describe('app config', () => {
     const id = '00000000-0000-4000-8000-000000000000';
     const config = buildConfig({ EAS_PROJECT_ID: id });
     expect(config.updates).toMatchObject({ url: `https://u.expo.dev/${id}` });
-    expect(config.extra).toEqual({ eas: { projectId: id } });
+    expect(config.extra).toEqual({ observe: false, eas: { projectId: id } });
     expect(config.runtimeVersion).toEqual({ policy: 'fingerprint' });
   });
 
@@ -77,5 +77,20 @@ describe('app config', () => {
         'android.permission.SYSTEM_ALERT_WINDOW',
       ]),
     );
+  });
+  // docs/adr/0105: children use the app, so no advertising id and no Observe unless asked for.
+  it('blocks the advertising id permission on Android', () => {
+    expect(buildConfig({}).android?.blockedPermissions).toContain(
+      'com.google.android.gms.permission.AD_ID',
+    );
+  });
+
+  it('keeps Expo Observe off unless APP_OBSERVE is on', () => {
+    const plugin = (vars: Parameters<typeof buildConfig>[0]) =>
+      buildConfig(vars).plugins?.find((p) => Array.isArray(p) && p[0] === 'expo-observe');
+    expect(plugin({})).toEqual(['expo-observe', { consent: 'not-granted' }]);
+    expect(plugin({ APP_OBSERVE: 'yes' })).toEqual(['expo-observe', { consent: 'not-granted' }]);
+    expect(plugin({ APP_OBSERVE: 'on' })).toEqual(['expo-observe', { consent: 'granted' }]);
+    expect(buildConfig({ APP_OBSERVE: 'on' }).extra).toEqual({ observe: true });
   });
 });

@@ -2,6 +2,8 @@
 // logger, on only when EXPO_PUBLIC_SENTRY_DSN is set. An event is built and scrubbed by
 // packages/shared: the log line's event name, its short codes and the signed-in role. Never an
 // id, a name, a username, an email, a phone number, a message, a screenshot or a replay.
+// Only while an adult is signed in (docs/adr/0105): Sentry's terms exclude data of children and
+// users under 16, so nothing is sent from a kid's session or before anyone has signed in.
 
 import { buildSentryRequest, parseSentryDsn, toEventId, type SentryDsn } from '@ig-skool/shared';
 import Constants from 'expo-constants';
@@ -14,6 +16,9 @@ type FetchFn = typeof fetch;
 
 let role: string | null = null;
 
+/** The roles whose errors are reported: adults only, never a kid or a signed-out phone. */
+const REPORTED_ROLES: readonly string[] = ['parent', 'teacher', 'editor', 'admin'];
+
 /** The signed-in role, the only thing about a person an event carries. Null when signed out. */
 export function setMonitoringRole(next: string | null): void {
   role = next;
@@ -23,6 +28,7 @@ export function setMonitoringRole(next: string | null): void {
 export function sentrySink(dsn: SentryDsn, fetchFn: FetchFn = fetch) {
   const release = Constants.expoConfig?.version;
   return (message: string, context: LogFields) => {
+    if (role === null || !REPORTED_ROLES.includes(role)) return;
     const request = buildSentryRequest(dsn, {
       message,
       context,

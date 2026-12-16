@@ -1,6 +1,6 @@
 # Store listing
 
-Texts for the App Store and Google Play. Plain and honest: every line describes something the app does today. Before pasting, replace the working name if the owner picks another, and compare the "Lessons today" line with the production panel (Content) before pasting: it must name only what is published there. Character counts are given where a store sets a limit.
+Texts for the App Store and Google Play. Plain and honest: every line describes something the app does today. Compare the "Lessons today" line with the production panel (Content) before pasting: it must name only what is published there. Character counts are given where a store sets a limit.
 
 Publisher: vehiclecoders, Giza, Egypt, info@vehiclecoders.com. The field-by-field App Store guide is [`app-store-checklist.md`](app-store-checklist.md).
 
@@ -10,15 +10,11 @@ No exam board, curriculum body or syllabus is named anywhere in the listing, the
 
 `pnpm lint` runs the brand guard (`tooling/brand-guard/check.mjs`) on the phone app, the web panel (its legal pages included), the Edge Functions, the Auth emails (`supabase/templates`), the default guardian consent texts in the migrations (their SQL comments left out), the demo data, `content/` and this folder. Checked by eye only: the screenshots, what you type straight into App Store Connect or the Play Console, and a consent text an admin publishes in the panel (Settings, Guardian consent).
 
-## Name options
+## Name
 
-| Name | Characters | Note |
-| --- | --- | --- |
-| IG Skool Maths | 14 | Recommended at launch |
-| IG Skool: Maths Years 7 to 12 | 29 | Only once lessons for those years are published |
-| IG Skool | 8 | Leaves room to add subjects later |
+`IG Skool` (8 characters), on both stores: the owner's decision of 16 December 2026. App Store name and Google Play title allow 30 characters. The installed app shows the same name (`apps/mobile/app.config.ts`, `DEFAULTS.name`); test builds keep their own names ("IG Skool Test", "IG Skool (dev)", "IG Skool (preview)"). The owner approved "IG Skool" and the letters "IG" (W40).
 
-App Store name: 30 characters at most. Google Play title: 30 characters at most. The owner approved "IG Skool" and the letters "IG" (W40).
+Countries: **Egypt only** on both stores at launch.
 
 ## App Store subtitle (30 at most)
 

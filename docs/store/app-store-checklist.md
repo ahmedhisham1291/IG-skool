@@ -33,7 +33,7 @@ Publisher details (given by you): name **vehiclecoders**, email **info@vehicleco
 
 | Field | What to enter | Where it comes from |
 | --- | --- | --- |
-| Name (30 characters at most) | `IG Skool Maths` | docs/store/listing.md, "Name options". The longer "IG Skool: Maths Years 7 to 12" promises years that have no lessons yet; use it once they do. |
+| Name (30 characters at most) | `IG Skool` | The owner's decision (16 December 2026): exactly "IG Skool". The production build's display name is the same (`apps/mobile/app.config.ts`, `DEFAULTS.name`; leave `APP_NAME` unset or "IG Skool" in the EAS `production` environment). |
 | Subtitle (30 at most) | `Lessons, quizzes and exams` | listing.md |
 | Primary category | Education | listing.md |
 | Secondary category | None | |
@@ -74,8 +74,8 @@ Expected result: **4+**. Do not override it: the terms set no minimum age above 
 
 "Made for Kids" is offered only when the rating is 4+ or 9+, and you then pick an age range. What it would mean for IG Skool:
 
-- **If you choose it**: the choice cannot be changed after Apple approves the app, and every later update must keep to the Kids Category rules even if you leave the category (Guideline 1.3). Those rules forbid links out of the app or other distractions unless behind a parental gate, and forbid sending personal or device information to third parties and third-party analytics. IG Skool today sends an installation id and performance data to Expo (Expo Observe), uses Cloudflare Turnstile at sign-in, opens teacher links in Safari and opens Apple and Google sign-in: each would need removing or a parental gate first. And the Kids Category is for young children, while most IG Skool users are 11 to 18.
-- **If you do not choose it**: the app is an ordinary Education app rated 4+, which children can still download and Screen Time still allows. The words "For Kids" and "For Children" cannot be used in the name, subtitle or description (Guideline 2.3.8); the texts in listing.md do not use them. The children's privacy rules (Guideline 5.1.4) apply either way, and the app already has no advertising and no tracking.
+- **If you choose it**: the choice cannot be changed after Apple approves the app, and every later update must keep to the Kids Category rules even if you leave the category (Guideline 1.3). Those rules forbid links out of the app or other distractions unless behind a parental gate, and forbid sending personal or device information to third parties and third-party analytics. IG Skool sends IP addresses and an installation id to Expo (push and updates), Mux and Cloudflare Turnstile (sign-in), opens teacher links in Safari and opens Apple and Google sign-in: each would need removing or a parental gate first (docs/store/families-audit.md). And the Kids Category is for young children, while most IG Skool users are 11 to 18.
+- **If you do not choose it**: the app is an ordinary Education app rated 4+, which children can still download and Screen Time still allows. The words "For Kids" and "For Children" cannot be used in the name, subtitle or description (Guideline 2.3.8); the texts in listing.md do not use them. The children's privacy rules (Guideline 5.1.4) apply either way: the app has no advertising, no tracking and, since W174, no third-party analytics (Expo Observe off, no error reports from children's sessions).
 
 Recommendation: **Not applicable**. The app's users are mostly teenagers, accounts are owned by parents, and choosing the category would lock the app into rules it does not meet today, for no gain.
 
@@ -92,20 +92,19 @@ Privacy policy URL as in section 1. Then "Get started":
 | Contact info: Email address | Parent's and teacher's sign-in email (children have none) | App functionality | Yes |
 | User content: Other user content | Quiz and exam answers; files and links teachers add | App functionality | Yes |
 | Identifiers: User ID | Account id and the child's username | App functionality | Yes |
-| Identifiers: Device ID | Random installation id of the phone a child signs in on; push token; Expo Observe's installation id | App functionality, Analytics | Yes |
-| Usage data: Product interaction | Video progress, completed lessons, lab progress; screen timings (Expo Observe) | App functionality, Analytics | Yes |
-| Diagnostics: Crash data | Crash reports (Expo Observe; Sentry when it is switched on) | App functionality | No |
-| Diagnostics: Performance data | Start-up and screen times (Expo Observe) | App functionality | No |
-| Diagnostics: Other diagnostic data | Error event names (Sentry, scrubbed: no ids, names or messages) | App functionality | No |
-| Other data: Other data types | Grades, the guardian consent record, and the IP address and device type kept with each sign-in for security | App functionality | Yes |
+| Identifiers: Device ID | Random installation id of the phone a child signs in on (stored hashed); push token; the random installation id Expo's update service receives | App functionality, Analytics | Yes |
+| Usage data: Product interaction | Video progress, completed lessons | App functionality | Yes |
+| Diagnostics: Crash data | A failed app update's id and launch error (Expo updates); error reports from adult sessions (Sentry, when switched on) | App functionality | No |
+| Diagnostics: Other diagnostic data | Error event names and codes (Sentry, adults only, scrubbed: no ids, names or messages) | App functionality | No |
+| Other data: Other data types | School year, grades, the guardian consent record, and the IP address and user agent kept with each sign-in for security | App functionality | Yes |
 
 3. "Do you or your third-party partners use data for tracking purposes?" **No** (no data is linked with other companies' data for advertising, and none goes to a data broker).
 
-Not collected at launch: phone number (only collected when WhatsApp codes are switched on), location, contacts, photos or videos of the user, audio, browsing or search history, health, financial information, purchases, advertising data, sensitive information.
+Not collected at launch: phone number (only collected when WhatsApp codes are switched on), performance data and coarse location (Expo Observe is off; turn it on only after changing these answers, docs/store/play-console.md), location, contacts, photos or videos of the user, audio, browsing or search history, health, financial information, purchases, advertising data, sensitive information.
 
 **When WhatsApp codes are switched on** (Twilio set up), add "Contact info: Phone number", App functionality, linked: Yes, tracking: No, and publish the change the same day. The review account's own number (yours) does not count: it is the developer's data, not a user's.
 
-Where this comes from: docs/DATA_MAP.md, the app's code (`apps/mobile/src/lib/deviceId.ts`, `observe.ts`, `monitoring.ts`) and the privacy manifest of `expo-observe` (crash, performance, other diagnostic data, device id and product interaction, not linked, not tracking). Device ID and product interaction are answered "linked" because our own copies are tied to the account; Apple's form takes one answer per type.
+Where this comes from: docs/DATA_MAP.md, the app's code (`apps/mobile/src/lib/deviceId.ts`, `observe.ts`, `monitoring.ts`), docs/store/families-audit.md and Expo's declaration for its update service (https://docs.expo.dev/eas-update/store-privacy-declarations/: device id, crash data). Device ID is answered "linked" because our own copy is tied to the child's account; Apple's form takes one answer per type. The Google Play answers are in docs/store/play-console.md.
 
 ## 5. Version page ("iOS App", version 0.1.0)
 
