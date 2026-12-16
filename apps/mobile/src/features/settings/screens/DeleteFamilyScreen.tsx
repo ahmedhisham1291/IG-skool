@@ -2,6 +2,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useWhatsappNamed } from '@/features/auth';
 import { userMessage } from '@/lib/errors';
 import { strings } from '@/strings';
 import { Button, Card, Input, Notice, Screen, Text, colors, radius, space, toast } from '@/ui';
@@ -11,6 +12,8 @@ import { isDeleteConfirmed } from '../model/legal';
 const words = strings.settings.delete;
 
 export interface DeleteFamilyViewProps {
+  /** WhatsApp is named only while it is offered or the parent has a number (W170). */
+  whatsapp: boolean;
   onDelete: () => void;
   deleting: boolean;
   error: string | null;
@@ -42,7 +45,7 @@ export function DeleteFamilyView(props: DeleteFamilyViewProps) {
         <Text variant="label" tone="textMuted">
           {words.lose}
         </Text>
-        {words.points.map((point) => (
+        {words.points(props.whatsapp).map((point) => (
           <View key={point} style={styles.point}>
             <View style={styles.dot} />
             <Text variant="body" style={styles.flex}>
@@ -69,8 +72,10 @@ export function DeleteFamilyView(props: DeleteFamilyViewProps) {
 export function DeleteFamilyScreen() {
   const router = useRouter();
   const remove = useDeleteFamily();
+  const whatsapp = useWhatsappNamed();
   return (
     <DeleteFamilyView
+      whatsapp={whatsapp}
       deleting={remove.isPending}
       error={remove.error ? userMessage(remove.error) : null}
       onBack={() => router.back()}

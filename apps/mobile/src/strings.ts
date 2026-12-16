@@ -718,7 +718,11 @@ export const strings = {
     title: 'Settings',
     profile: 'Profile',
     security: 'Security',
-    securityHint: 'Password, WhatsApp number and authenticator app',
+    /** WhatsApp is named only while it is offered or the parent still has a number (W170). */
+    securityHint: (whatsapp: boolean) =>
+      whatsapp
+        ? 'Password, WhatsApp number and authenticator app'
+        : 'Password and authenticator app',
     children: 'Children',
     notifications: 'Notifications',
     legal: 'Legal',
@@ -729,9 +733,11 @@ export const strings = {
     delete: {
       title: 'Delete family account',
       subtitle: 'This deletes your account and every child in it.',
-      points: [
+      points: (whatsapp: boolean) => [
         'Every child’s sign-in, progress, answers and grades',
-        'Your sign-in, WhatsApp number and notification settings',
+        whatsapp
+          ? 'Your sign-in, WhatsApp number and notification settings'
+          : 'Your sign-in, second step and notification settings',
       ],
       lose: 'What is deleted',
       cannotUndo: 'This cannot be undone. Nothing can be recovered afterwards.',

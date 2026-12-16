@@ -3,6 +3,7 @@
 
 import type { Role } from '@ig-skool/shared';
 import type { Gate, RoleGroup } from './types';
+import { whatsappOffered } from './whatsapp';
 
 export const ROUTES = {
   welcome: '/welcome',
@@ -100,7 +101,10 @@ export function isAllowedAuthRoute(route: string, gate: Gate): boolean {
     return open.includes(route);
   }
   if (route === target) return true;
-  // While enrolling, a person may switch between the two ways of adding a second step.
-  const enrolling: readonly string[] = [ROUTES.verifyWhatsapp, ROUTES.addAuthenticator];
+  // While enrolling, a person may switch between the ways of adding a second step that are
+  // offered: WhatsApp only while the server offers it (W170).
+  const enrolling: readonly string[] = whatsappOffered(gate)
+    ? [ROUTES.verifyWhatsapp, ROUTES.addAuthenticator]
+    : [ROUTES.addAuthenticator];
   return enrolling.includes(target) && enrolling.includes(route);
 }

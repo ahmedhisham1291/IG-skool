@@ -397,6 +397,30 @@ jobs:
       - name: Web panel flows (Playwright)
         working-directory: apps/web
         run: pnpm e2e:live
+      # W170: WhatsApp codes off, as at the soft launch. The functions are served again without
+      # the mock sender (and, as everywhere here, without Twilio), and a parent signs up with the
+      # authenticator app alone. The old server is stopped and gone before the new one starts.
+      - name: Serve the Edge Functions without WhatsApp
+        run: |
+          pkill -f "supabase functions serve" || true
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS http://127.0.0.1:54321/functions/v1/kid-sign-in || true)
+            [ "$code" != "204" ] && break
+            sleep 1
+          done
+          docker rm -f supabase_edge_runtime_ig-skool > /dev/null 2>&1 || true
+          grep -v '^WHATSAPP_MOCK_CODE=' supabase/functions/.env > "$RUNNER_TEMP/functions-off.env"
+          nohup supabase functions serve --env-file "$RUNNER_TEMP/functions-off.env" > "$RUNNER_TEMP/functions.log" 2>&1 &
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS http://127.0.0.1:54321/functions/v1/kid-sign-in || true)
+            [ "$code" = "204" ] && exit 0
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/functions.log"
+          exit 1
+      - name: Flow tests with WhatsApp off (Deno)
+        working-directory: supabase/functions
+        run: deno test --allow-all e2e/whatsapp_off.e2e.ts
       - name: Auth and function logs on failure
         if: failure()
         run: |

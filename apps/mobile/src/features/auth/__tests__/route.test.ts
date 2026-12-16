@@ -1,4 +1,5 @@
 import { canEnter, isAllowedAuthRoute, routeFor, ROUTES } from '../model/route';
+import { whatsappNamed, whatsappOffered } from '../model/whatsapp';
 import type { Gate, SecondStep } from '../model/types';
 
 const noFactor: SecondStep = {
@@ -103,5 +104,41 @@ describe('isAllowedAuthRoute', () => {
 
   it('allows anything while loading', () => {
     expect(isAllowedAuthRoute(ROUTES.signUp, { status: 'loading' })).toBe(true);
+  });
+});
+
+// W170: a parent's whole sign-in path with the Twilio variables missing (WhatsApp not offered).
+describe('a parent with WhatsApp codes off', () => {
+  const off: SecondStep = { ...noFactor, whatsappAvailable: false };
+  const parent = (secondStep: SecondStep): Gate =>
+    signedIn({ role: 'parent', secondStep, whatsappAvailable: false });
+
+  it('signs up, adds an authenticator app, and signs in again with it alone', () => {
+    expect(routeFor({ status: 'signedOut' })).toBe(ROUTES.welcome);
+    expect(isAllowedAuthRoute(ROUTES.signUp, { status: 'signedOut' })).toBe(true);
+    expect(isAllowedAuthRoute(ROUTES.emailCode, { status: 'signedOut' })).toBe(true);
+    // Email confirmed: a weak session with no second step goes to the authenticator app.
+    const enrolling = parent(off);
+    expect(routeFor(enrolling)).toBe(ROUTES.addAuthenticator);
+    expect(isAllowedAuthRoute(ROUTES.addAuthenticator, enrolling)).toBe(true);
+    expect(isAllowedAuthRoute(ROUTES.verifyWhatsapp, enrolling)).toBe(false);
+    expect(whatsappOffered(enrolling)).toBe(false);
+    expect(whatsappNamed(enrolling)).toBe(false);
+    // The app's code is accepted: the server records the session as strong.
+    const done = parent({ ...off, hasTotp: true, strong: true });
+    expect(routeFor(done)).toBe(ROUTES.parentHome);
+    expect(whatsappNamed(done)).toBe(false);
+    // The next sign-in asks for the app's code.
+    expect(routeFor(parent({ ...off, hasTotp: true }))).toBe(ROUTES.twoStep);
+  });
+
+  it('names WhatsApp again when it is on, or while a number is still held', () => {
+    const on = signedIn({ secondStep: noFactor, whatsappAvailable: true });
+    expect(whatsappOffered(on)).toBe(true);
+    expect(isAllowedAuthRoute(ROUTES.verifyWhatsapp, on)).toBe(true);
+    const held = parent({ ...off, hasPhone: true, strong: true });
+    expect(whatsappOffered(held)).toBe(false);
+    expect(whatsappNamed(held)).toBe(true);
+    expect(whatsappNamed({ status: 'signedOut' })).toBe(false);
   });
 });

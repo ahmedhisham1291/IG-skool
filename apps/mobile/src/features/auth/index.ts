@@ -9,7 +9,7 @@ export {
 } from './components/Guards';
 export { SECURITY_ROUTES } from './model/route';
 export { useHandOverToKid, useSignOut } from './hooks/useAuthActions';
-export { useCurrentName, useCurrentUserId } from './hooks/useCurrentPerson';
+export { useCurrentName, useCurrentUserId, useWhatsappNamed } from './hooks/useCurrentPerson';
 // Form plumbing other features reuse, so the password policy has one set of words.
 export { useZodForm } from './components/useZodForm';
 export { meterLevel } from './model/password';

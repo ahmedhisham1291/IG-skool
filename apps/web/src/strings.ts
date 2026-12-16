@@ -1223,7 +1223,7 @@ export const strings = {
       reactivateBody: 'They can sign in again straight away.',
       resetTwoStepTitle: (name: string) => `Reset the second step of ${name}?`,
       resetTwoStepBody:
-        'Their WhatsApp number and authenticator apps are removed and they are signed out everywhere. Do this only after checking who they are.',
+        'Every second step they set up is removed and they are signed out everywhere. Do this only after checking who they are.',
     },
     toasts: {
       deactivated: 'Account deactivated',
