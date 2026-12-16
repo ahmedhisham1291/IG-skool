@@ -40,10 +40,20 @@ describe('monitoring', () => {
     fetchSpy.mockRestore();
   });
 
-  it('sends the event name, the codes and the role, and nothing about the kid', () => {
+  it('sends nothing while a kid is signed in or nobody is', () => {
     const { bodies, fetchFn } = capture();
     logger.setMonitor(sentrySink(dsn(), fetchFn));
     setMonitoringRole('kid');
+    logger.error('lesson.load_failed', { reason: 'network' });
+    setMonitoringRole(null);
+    logger.error('sign_in.failed', { reason: 'network' });
+    expect(bodies).toHaveLength(0);
+  });
+
+  it('sends the event name, the codes and the role, and nothing about the person', () => {
+    const { bodies, fetchFn } = capture();
+    logger.setMonitor(sentrySink(dsn(), fetchFn));
+    setMonitoringRole('parent');
     const careless = {
       reason: 'network',
       where: 'lesson.load',
@@ -63,7 +73,7 @@ describe('monitoring', () => {
       app: 'mobile',
       reason: 'network',
       where: 'lesson.load',
-      role: 'kid',
+      role: 'parent',
     });
     expect(event.message).toEqual({ formatted: 'lesson.load_failed' });
     expect(event.user).toBeUndefined();
@@ -72,6 +82,7 @@ describe('monitoring', () => {
   it('redacts personal data that a log line puts in an allowed field', () => {
     const { bodies, fetchFn } = capture();
     logger.setMonitor(sentrySink(dsn(), fetchFn));
+    setMonitoringRole('teacher');
     logger.error('sign-in failed for parent@example.com', { reason: 'parent@example.com' });
     const event = eventOf(bodies[0]);
     expect(event.message.formatted).toBe('log.redacted');
@@ -79,12 +90,13 @@ describe('monitoring', () => {
     expect(bodies[0]).not.toContain('example.com');
   });
 
-  it('sends no role once signed out', () => {
+  it('stops sending once the adult signs out', () => {
     const { bodies, fetchFn } = capture();
     logger.setMonitor(sentrySink(dsn(), fetchFn));
     setMonitoringRole('parent');
+    logger.error('home.load_failed');
     setMonitoringRole(null);
     logger.error('home.load_failed');
-    expect(eventOf(bodies[0]).tags).toEqual({ app: 'mobile' });
+    expect(bodies).toHaveLength(1);
   });
 });

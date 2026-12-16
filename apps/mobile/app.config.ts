@@ -4,6 +4,7 @@
 // EAS_PROJECT_ID links the EAS project for builds, updates and push. Blank means the default.
 // GOOGLE_SERVICES_JSON is the path of the Firebase file for Android push (an EAS file variable,
 // never committed; docs/adr/0101): without it the Android build works and push on Android is off.
+// APP_OBSERVE=on turns Expo Observe on; anything else leaves it off on the phone (docs/adr/0105).
 // Nothing here is secret: this file ends up in the app bundle.
 
 import type { ConfigContext, ExpoConfig } from 'expo/config';
@@ -19,6 +20,7 @@ export interface BuildVars {
   EAS_PROJECT_ID?: string;
   /** Path of google-services.json on the build server (an EAS file variable). */
   GOOGLE_SERVICES_JSON?: string;
+  APP_OBSERVE?: string;
 }
 
 const INK = '#0F2542';
@@ -68,6 +70,7 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
   const { name, bundleId } = identity(vars);
   const projectId = projectIdOf(vars.EAS_PROJECT_ID);
   const googleServicesFile = googleServicesOf(vars.GOOGLE_SERVICES_JSON);
+  const observe = blank(vars.APP_OBSERVE) === 'on';
   return {
     name,
     slug: 'ig-skool',
@@ -98,6 +101,8 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
         'android.permission.READ_EXTERNAL_STORAGE',
         'android.permission.WRITE_EXTERNAL_STORAGE',
         'android.permission.SYSTEM_ALERT_WINDOW',
+        // No advertising id, even if a library asks for it (Google Play Families policy, adr 0105).
+        'com.google.android.gms.permission.AD_ID',
       ],
     },
     plugins: [
@@ -107,6 +112,8 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
       'expo-web-browser',
       ['expo-video', { supportsBackgroundPlayback: false, supportsPictureInPicture: false }],
       'expo-notifications',
+      // Off unless APP_OBSERVE=on: with consent not granted nothing is collected on the phone.
+      ['expo-observe', { consent: observe ? 'granted' : 'not-granted' }],
       [
         'expo-splash-screen',
         { image: './assets/images/splash-icon.png', imageWidth: 160, backgroundColor: INK },
@@ -120,7 +127,7 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
     updates: projectId
       ? { url: `https://u.expo.dev/${projectId}`, checkAutomatically: 'ON_LOAD' }
       : { enabled: false },
-    extra: projectId ? { eas: { projectId } } : {},
+    extra: projectId ? { observe, eas: { projectId } } : { observe },
   };
 }
 
@@ -131,4 +138,5 @@ export default (_context: ConfigContext): ExpoConfig =>
     APP_VARIANT: process.env.APP_VARIANT,
     EAS_PROJECT_ID: process.env.EAS_PROJECT_ID,
     GOOGLE_SERVICES_JSON: process.env.GOOGLE_SERVICES_JSON,
+    APP_OBSERVE: process.env.APP_OBSERVE,
   });

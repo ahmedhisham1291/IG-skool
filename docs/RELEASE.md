@@ -129,39 +129,9 @@ In short: category Education, not the Kids Category; price free; rating 4+ from 
 
 ## 11. Google Play: listing, data safety, content rating, review
 
-Play Console, Create app: name, default language, App (not game), Free, accept the declarations. Then the Dashboard's "Set up your app" list:
+Every answer to type in Play Console (create app, countries, app content, content rating, target audience with the Families policy, Data safety, advertising id, account deletion) is in [`store/play-console.md`](store/play-console.md), written from the app as built at launch (W174). The audit of every outside service against Google's Families policy and Apple's rules for children is [`store/families-audit.md`](store/families-audit.md); read its "Open points" before ticking the Families policy declaration.
 
-- **Privacy policy**: `https://<web panel>/privacy`.
-- **App access**: "All or some functionality is restricted". Add the review parent's email and password, and the notes from `store/review-notes.md` with the fixed second-step code of the review switch (step 7).
-- **Ads**: no ads.
-- **Content rating** (IARC questionnaire): category "Reference, news or educational"; violence, fear, sexuality, language, controlled substances, gambling: none; users interact or exchange content: no; shares the user's location: no; digital purchases: no. Expected result: the lowest rating in each region (for example PEGI 3, ESRB Everyone).
-- **Target audience and content**: ages 9 to 12, 13 to 15 and 16 to 17, plus 18 and over (parents and teachers): Year 7 starts at about 11 (W34). A group under 13 brings the app under Google Play's Families policy (no ads, no unapproved SDKs, a privacy policy for children, a teacher-approved or family-friendly listing); the app has no ads or trackers, but the lawyer must confirm the policy is met before this is selected.
-- **News app**: no. **Government app**: no. **Financial features**: none. **Health**: none.
-- **Data safety** (below).
-- **Account deletion**: deletion is in the app; the web link Google asks for is `https://<web panel>/privacy#choices`, which explains the steps in the app and the email for a deletion request.
-- **Store listing**: texts and pictures from `store/listing.md`, the 512 by 512 icon (`apps/mobile/assets/images/icon.png` scaled down), category Education, contact email.
-
-### Data safety
-
-- Does the app collect or share user data: yes, collects; shares: no (service providers acting for us are not "sharing" in Google's terms).
-- Encrypted in transit: yes. Users can request deletion: yes (in the app and by email).
-- Collected types, all "collected", "not shared", "processed ephemerally: no", purpose "App functionality" and "Account management" (and "Fraud prevention, security and compliance" for the phone number and device id; "Analytics" also for the app interactions, diagnostics and device ids that Expo Observe records, as in the App Store answers):
-
-| Google data type | What it is | Required or optional |
-| --- | --- | --- |
-| Personal info, Name | Parent's name, child's first name | Required |
-| Personal info, Email address | Parent's and teacher's email | Required for adults |
-| Personal info, User IDs | Account id, child's username | Required |
-| Personal info, Phone number | WhatsApp number for codes | Optional |
-| App activity, App interactions | Lesson video progress, completed lessons, lab progress; screen timings (Expo Observe) | Required |
-| App activity, Other user-generated content | Quiz and exam answers | Required |
-| App info and performance, Crash logs | Native crash reports from Expo Observe, in every release build; error reports from Sentry once `EXPO_PUBLIC_SENTRY_DSN` is set | Required |
-| App info and performance, Diagnostics | Start-up and screen times from Expo Observe, in every release build | Required |
-| Device or other IDs | Random installation id of a child's phone; the Expo push token; Expo Observe's installation id | Required |
-
-The IP address and device type that Supabase Auth keeps with each sign-in, and the client address in our rate-limit counters (pruned after 2 days), are used for security only and never to work out where someone is, so no location type is ticked (Google asks to disclose IP addresses by how they are used; docs/DATA_MAP.md). These answers follow docs/store/app-store-checklist.md, section 4, and docs/DATA_MAP.md: when one changes, change the others.
-
-Not collected: location, financial info, health, messages, photos and videos, audio, files, calendar, contacts, web browsing, installed apps.
+In short: name `IG Skool`, Egypt only, Education, free, no ads, no advertising id; target ages 9–12, 13–15, 16–17 and 18 and over (so the Families policy applies); Data safety: collected, not shared, encrypted in transit, deletion in the app and at `/privacy#choices`.
 
 ### Submit
 
