@@ -730,7 +730,8 @@
       "stem_md": "A graph of a café's daily takings has its vertical axis starting at $500$ pounds, not at $0$. The takings rise from $520$ pounds to $580$ pounds. On the graph, how many times as high as the first point does the second point look?",
       "answer_key": {
         "value": 4,
-        "units": ["times"]
+        "units": ["times"],
+        "kind": "multiplier"
       },
       "solution_md": "Above the cut-off at $500$, the first point is $520 - 500 = 20$ pounds high and the second is $580 - 500 = 80$ pounds high. So the second point looks $80 \\div 20 = 4$ times as high. The real takings only rose from $520$ to $580$ pounds, about $1.1$ times. The answer $1.1$ is the real change, not how the graph looks, and $60$ is the rise in pounds.",
       "marks": 2,
@@ -869,7 +870,10 @@
           "6.5t",
           "d = 13t/2",
           "d = (13/2)t",
-          "d = 13/2 t"
+          "d = 13/2 t",
+          "13t/2",
+          "(13/2)t",
+          "13/2 t"
         ]
       },
       "solution_md": "The line goes through the origin, so it is $d = mt$ with $m$ the gradient, the speed: $m = 260 \\div 40 = 6.5$ m/s. So $d = 6.5t$. Check: $t = 40$ gives $d = 260$. $d = 40t$ or $d = 260t$ uses a coordinate in place of the gradient.",
@@ -957,7 +961,10 @@
           "-2.5t + 20",
           "w = 20 - 5t/2",
           "w = 20 - (5/2)t",
-          "w = 20 - 5/2 t"
+          "w = 20 - 5/2 t",
+          "20 - 5t/2",
+          "20 - (5/2)t",
+          "20 - 5/2 t"
         ]
       },
       "solution_md": "It loses $20 - 12.5 = 7.5$ litres in $3$ hours: $7.5 \\div 3 = 2.5$ litres an hour, so the gradient is $-2.5$. It starts at $20$, the $y$-intercept. So $w = 20 - 2.5t$. Check: $t = 3$ gives $20 - 7.5 = 12.5$. $w = 20 + 2.5t$ would mean the water goes up.",

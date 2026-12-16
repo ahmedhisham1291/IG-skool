@@ -165,3 +165,47 @@ describe('kind: bearing (W134)', () => {
     expect(() => mark(numeric, { value: -10, kind: 'bearing' }, { text: '350' })).toThrow();
   });
 });
+
+describe('the words of a kind around Arabic-Indic and Persian digits (review 15 Dec night)', () => {
+  // A phone keyboard set to Arabic types ٠ to ٩ (or the Persian ۰ to ۹): the readers of a kind
+  // see the digits as 0-9, as the number readers already did (#204).
+  it.each([
+    [{ value: 225, kind: 'bearing' }, '٢٢٥'],
+    [{ value: 225, kind: 'bearing', units: ['°'] }, '٢٢٥°'],
+    [{ value: 225, kind: 'bearing' }, '۲۲۵'],
+    [{ value: 45, kind: 'bearing', units: ['degrees'] }, '٠٤٥ degrees'],
+    [{ value: 45, kind: 'bearing' }, '٠٤٥'],
+    [{ value: 3, kind: 'multiplier' }, '٣x'],
+    [{ value: 3, kind: 'multiplier' }, '×٣'],
+    [{ value: 3, kind: 'multiplier' }, 'x ٣'],
+    [{ value: 3, kind: 'multiplier' }, '٣ times'],
+    [{ value: 3, kind: 'multiplier' }, 'scale factor ۳'],
+    [{ value: 12, kind: 'multiplier' }, '×١٢'],
+    [{ value: 8, kind: 'position' }, '٨th'],
+    [{ value: 22, kind: 'position' }, 'the ٢٢nd term'],
+    [{ value: 10, kind: 'position' }, 'position ۱۰'],
+  ])('%j accepts %s', (key, text) => expect(feedback(key, text)).toBe('correct'));
+  it.each([
+    [{ value: 45, kind: 'bearing' }, '٤٥', 'wrong_form'],
+    [{ value: 45, kind: 'bearing' }, '٠٠٤٥', 'wrong_form'],
+    [{ value: 45, kind: 'bearing' }, '٠٤٦', 'incorrect'],
+    [{ value: 3, kind: 'multiplier' }, '×٣x', 'invalid'],
+    [{ value: 3, kind: 'multiplier' }, '٤x', 'incorrect'],
+    [{ value: 8, kind: 'position' }, '٨nd', 'wrong_unit'],
+  ])('%j keeps %s as %s', (key, text, expected) => expect(feedback(key, text)).toBe(expected));
+});
+
+describe('a bearing typed with the full stop that ends a sentence (review 15 Dec night)', () => {
+  it.each([
+    [225, '225.'],
+    [45, '045.'],
+    [45, '045°.'],
+    [225, '٢٢٥.'],
+  ])('%d accepts %s', (value, text) =>
+    expect(feedback({ value, kind: 'bearing', units: ['°'] }, text)).toBe('correct'),
+  );
+  it('still asks for three figures: 45. is the wrong form', () => {
+    expect(feedback({ value: 45, kind: 'bearing' }, '45.')).toBe('wrong_form');
+    expect(feedback({ value: 45, kind: 'bearing' }, '0045.')).toBe('wrong_form');
+  });
+});

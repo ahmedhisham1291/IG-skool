@@ -35,6 +35,18 @@ Deno.test('asks for three figures under a bearing key (W134)', () => {
   const key = { value: 45, kind: 'bearing', units: ['°'] };
   assert.equal(mark(question, key, { text: '045°' }).feedback, 'correct');
   assert.equal(mark(question, key, { text: '45' }).feedback, 'wrong_form');
+  assert.equal(mark(question, key, { text: '٠٤٥°' }).feedback, 'correct');
+  assert.equal(mark(question, key, { text: '045.' }).feedback, 'correct');
+  assert.equal(mark(question, key, { text: '45.' }).feedback, 'wrong_form');
+});
+
+Deno.test('reads a multiplier and a position typed in Arabic-Indic digits', () => {
+  const question = { type: 'numeric', marks: 1 } as const;
+  assert.equal(
+    mark(question, { value: 3, kind: 'multiplier' }, { text: '٣x' }).feedback,
+    'correct',
+  );
+  assert.equal(mark(question, { value: 8, kind: 'position' }, { text: '٨th' }).feedback, 'correct');
 });
 
 Deno.test('refuses a malformed key', () => {

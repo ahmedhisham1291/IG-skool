@@ -68,9 +68,10 @@ Key fields, all optional except `value`:
 - `kind`: `"position"` also reads `8th`, `the 8th`, `22nd term`, `position 8`, `pattern 10`;
   `"multiplier"` also reads `×3`, `x3`, `3x`, `scale factor 3`, `3 times` (`labels.ts`). Off by
   default: `8th` may mean one eighth, and `10 times` is not a difference of 10. `"bearing"` (W134)
-  reads no extra words but asks for three figures before any decimal point: `045`, `045°` and
-  `045 degrees` are right, `45`, `45°` and `0045` are `wrong_form`; the value must be from 0 up to
-  360. Without it `45` and `045` are the same number.
+  reads no extra words but asks for three figures before any decimal point: `045`, `045°`,
+  `045 degrees` and `045.` are right, `45`, `45°`, `45.` and `0045` are `wrong_form`; the value
+  must be from 0 up to 360. Without it `45` and `045` are the same number. Every kind reads
+  Arabic-Indic and Persian digits as 0-9 (`٣x`, `٨th`, `٠٤٥`).
 - `allow_fraction`: accept `2/5` for 0.4. Off by default. Mixed numbers count as fractions:
   `1 3/5`, `1  3/5`, `(1 3/5)` and `1\frac{3}{5}` are 8/5, and `-1 3/5` is -8/5 (the minus applies
   to the whole number). The fraction must be proper (`mixed.ts`); `1 3/5` is never 13/5. A whole
