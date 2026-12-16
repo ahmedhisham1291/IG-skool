@@ -1,5 +1,8 @@
 # Builds the iPhone app on EAS Build and sends it to TestFlight, with no Mac (docs/APP_UPDATES.md,
-# docs/adr/0064). Started by hand only, from main. Needed after a native change, or to install the
+# docs/adr/0064). With platform android (target test only) it builds an installable APK of the
+# test app instead, sends it nowhere, and links its expo.dev build page in the run summary; it needs
+# neither ASC_APP_ID nor a store, and the first one makes the Android keystore on EAS by itself.
+# Started by hand only, from main. Needed after a native change, or to install the
 # first "IG Skool Test" build. Uses the iOS credentials already stored in the EAS project and its
 # App Store Connect API key; production also needs the word production and the owner's approval
 # (GitHub environment "production"). Off (a notice, nothing fails) while EXPO_TOKEN or the
@@ -15,6 +18,12 @@ on:
         type: choice
         options: [test, production]
         default: test
+      platform:
+        description: ios (TestFlight) or android (an APK to install from its expo.dev page; test only)
+        required: true
+        type: choice
+        options: [ios, android]
+        default: ios
       confirm:
         description: For production only, type the word production
         required: false
@@ -24,7 +33,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: app-build-${{ inputs.target }}
+  group: app-build-${{ inputs.target }}-${{ inputs.platform }}
   cancel-in-progress: false
 
 env:
@@ -33,7 +42,7 @@ env:
 
 jobs:
   test:
-    if: github.ref == 'refs/heads/main' && inputs.target == 'test'
+    if: github.ref == 'refs/heads/main' && inputs.target == 'test' && inputs.platform != 'android'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions:
@@ -70,8 +79,58 @@ jobs:
           ASC_APP_ID: ${{ vars.ASC_APP_ID || secrets.ASC_APP_ID }}
         run: bash scripts/app-update/release.sh build test
 
+  test-android:
+    if: github.ref == 'refs/heads/main' && inputs.target == 'test' && inputs.platform == 'android'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Is the feature on
+        id: gate
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -n "$EXPO_TOKEN" ]; then echo "on=true" >>"$GITHUB_OUTPUT"; exit 0; fi
+          echo "::notice title=App build::The repository secret EXPO_TOKEN is not set, so builds from GitHub are off (docs/APP_UPDATES.md)."
+          echo "Builds from GitHub are off: the repository secret EXPO_TOKEN is not set (docs/APP_UPDATES.md)." >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: steps.gate.outputs.on == 'true'
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        if: steps.gate.outputs.on == 'true'
+      # Release order (docs/APP_UPDATES.md): the test server must already run every server
+      # change of this commit; test waits for the deploy a merge starts by itself.
+      - name: Is the test server up to date
+        if: steps.gate.outputs.on == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.sha }}
+        run: node scripts/app-update/server-check.mjs test
+      - name: Build the Android test app (an APK, sent nowhere)
+        if: steps.gate.outputs.on == 'true'
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID || secrets.EAS_PROJECT_ID }}
+        run: bash scripts/app-update/release.sh build test android
+
+  # No Google Play listing yet: production on Android stops at once, before any approval.
+  android-production:
+    if: inputs.target == 'production' && inputs.platform == 'android'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Android is for the test app only
+        run: |
+          echo "::error title=App build::Android builds are for the test app only: there is no Google Play listing yet. Run App build with target test and platform android."
+          echo "**App build stopped.** Android builds are for the test app only: there is no Google Play listing yet. Run \"App build\" with target test and platform android." >>"$GITHUB_STEP_SUMMARY"
+          exit 1
+
   production:
-    if: github.ref == 'refs/heads/main' && inputs.target == 'production'
+    if: github.ref == 'refs/heads/main' && inputs.target == 'production' && inputs.platform != 'android'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: production

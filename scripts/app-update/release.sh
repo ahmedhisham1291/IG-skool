@@ -3,6 +3,8 @@
 # the repository root by the "App update" and "App build" workflows:
 #   release.sh update test|production   an over-the-air update (EAS Update) of the JavaScript
 #   release.sh build test|production    a new iPhone build on EAS Build, sent to TestFlight
+#   release.sh build test android       an Android APK of the test app on EAS Build, installed from
+#                                       its expo.dev build page (no store; test only, docs/adr/0064)
 #   release.sh rollback test|production undo the latest update of that channel (or GROUP_ID)
 #   release.sh check test|production    only checks the token, the project and the EAS values
 # Environment: EXPO_TOKEN (the feature switch: empty means off), EAS_PROJECT_ID, CONFIRM (the
@@ -12,7 +14,7 @@
 # (no confirmation, missing or wrong EAS values) ends with exit 1 and one line saying what to do.
 set -euo pipefail
 
-action="${1:-}" target="${2:-}"
+action="${1:-}" target="${2:-}" platform_arg="${3:-ios}"
 case "$target" in
   test) easenv=preview channel=test profile=test ;;
   production) easenv=production channel=production profile=production ;;
@@ -25,6 +27,12 @@ case "$action" in
   check) title='App update check' ;;
   *) echo "Use: release.sh update|build|rollback|check test|production"; exit 1 ;;
 esac
+case "$action $platform_arg" in
+  *" ios" | "build android") ;;
+  *) echo "Use: release.sh build test|production [ios|android]"; exit 1 ;;
+esac
+# The Android test app: the test profile's app, channel and EAS environment, as an installable APK.
+apk_profile=test-apk
 
 here=$(cd "$(dirname "$0")" && pwd)
 summary="${GITHUB_STEP_SUMMARY:-/dev/null}"
@@ -33,6 +41,11 @@ skip() { echo "::notice title=$title::$1"; say "**$title ($target): nothing was 
 refuse() { echo "::error title=$title::$1"; say "**$title ($target) stopped.** $1"; exit 1; }
 read -ra eas_cmd <<<"${EAS_BIN:-npx --yes eas-cli@${EAS_CLI_VERSION:-latest}}"
 eas() { (cd apps/mobile && "${eas_cmd[@]}" "$@"); }
+
+# Android has no store listing yet: only the test app is built, never production.
+if [ "$platform_arg" = android ] && [ "$target" != test ]; then
+  refuse "Android builds are for the test app only: there is no Google Play listing yet. Run \"App build\" with target test and platform android."
+fi
 
 # 1. The switches. Without the token the feature is off and nothing fails.
 [ -n "${EXPO_TOKEN:-}" ] || skip "The secret EXPO_TOKEN is not set (or not as a repository secret), so app updates are off (docs/APP_UPDATES.md, one-time steps)."
@@ -53,7 +66,7 @@ if [ "$action" = update ] && [ -n "${BASE_SHA:-}" ] && [ "${BASE_SHA//0/}" != ""
     native)
       say "**$title ($target): a new build is needed; no update was sent.** An over-the-air update can carry only JavaScript, and this merge changed the native side of the app:"
       jq -r '.reasons[] | "- " + .' <<<"$changes" | tee -a "$summary"
-      say "Run Actions, \"App build\" (or the Mac script), then install the new build from TestFlight. Later JavaScript fixes reach that build by themselves."
+      say "Run Actions, \"App build\" (or the Mac script), then install the new build (TestFlight on iPhone; on Android, platform android, from its build page). Later JavaScript fixes reach that build by themselves."
       echo "::warning title=$title::A new build is needed: this merge changed the native side of the app (see the run summary)."
       exit 0
       ;;
@@ -120,7 +133,34 @@ check_eas_env() {
   fi
 }
 
-# 4a. A build: on EAS, sent to TestFlight. ascAppId is needed to submit without questions; it is
+# 4a. An Android test build: an APK for internal distribution, sent nowhere. The first build makes
+#     the Android keystore and keeps it on EAS by itself (eas-cli 18.2.0 and later). The summary
+#     links the build page on expo.dev (it needs a sign-in to the Expo account), never the APK
+#     file itself: the run summary of this public repository can be read by anyone.
+if [ "$action" = build ] && [ "$platform_arg" = android ]; then
+  check_eas_env
+  out=$(eas build --platform android --profile "$apk_profile" --non-interactive --no-wait --json)
+  id=$(jq -r '.[0].id // empty' <<<"$out")
+  owner=$(jq -r '.[0].app.ownerAccount.name // empty' <<<"$out")
+  slug=$(jq -r '.[0].app.slug // empty' <<<"$out")
+  page="https://expo.dev (your project, Builds)"
+  if [[ "$id" =~ ^[A-Za-z0-9-]+$ && "$owner" =~ ^[A-Za-z0-9_.-]+$ && "$slug" =~ ^[A-Za-z0-9_.-]+$ ]]; then
+    page="https://expo.dev/accounts/$owner/projects/$slug/builds/$id"
+  fi
+  echo "::notice title=$title::The Android test build started. When it is finished, open $page on the Android phone and tap Install."
+  say "**$title ($target): the Android build started** (profile \`$apk_profile\`, channel \`$channel\`, build ${id:-unknown})." \
+    "" \
+    "It takes about 15 to 45 minutes on expo.dev. Then, on the Android phone:" \
+    "" \
+    "1. Open $page and sign in to expo.dev if it asks." \
+    "2. When the page says the build is finished, tap **Install** (or scan the page's QR code with the phone's camera)." \
+    "3. Allow installing apps from your browser when Android asks, then install **IG Skool Test**." \
+    "" \
+    "Later JavaScript fixes reach this app by themselves (\"App update\"): open the app, close it fully, open it again."
+  exit 0
+fi
+
+# 4b. A build: on EAS, sent to TestFlight. ascAppId is needed to submit without questions; it is
 #     written into the runner's copy of eas.json only (eas.json is not part of the fingerprint).
 if [ "$action" = build ]; then
   [ -n "${ASC_APP_ID:-}" ] || skip "The repository variable ASC_APP_ID (the app's Apple ID in App Store Connect) is not set, so builds from GitHub are off (docs/APP_UPDATES.md)."
@@ -136,7 +176,7 @@ if [ "$action" = build ]; then
   exit 0
 fi
 
-# 4b. An update goes only to builds that can run it: for each platform, a finished build on this
+# 4c. An update goes only to builds that can run it: for each platform, a finished build on this
 #     channel must have the fingerprint of this code (the runtime version, docs/adr/0064).
 platforms=()
 for platform in ios android; do
@@ -148,7 +188,7 @@ for platform in ios android; do
 done
 if [ "${#platforms[@]}" -eq 0 ]; then
   say "**$title ($target): a new build is needed; no update was sent.** No build on the channel \`$channel\` has the native side of this code (its fingerprint), so no phone could run the update. This happens after a native change, or before the first build of this kind." \
-    "Run Actions, \"App build\" with target $target (or the Mac script), then install the new build from TestFlight."
+    "Run Actions, \"App build\" with target $target (or the Mac script), then install the new build (TestFlight on iPhone; on Android, platform android, from its build page)."
   echo "::warning title=$title::No $target build can run this code; a new build is needed (see the run summary)."
   exit 0
 fi
