@@ -26,6 +26,8 @@ select is(public.storage_cleanup_failed(array['attachments'], array['retry-test/
   'storage_cleanup_failed() records the refused file');
 select isnt((select failed_at from public.storage_deletions where path = 'retry-test/a.pdf'), null,
   'the refused file is queued with the time of its failure');
+-- A refusal rests for 6 hours (216); these cases age each one past that, keeping their order.
+update public.storage_deletions set failed_at = failed_at - interval '7 hours' where path = 'retry-test/a.pdf';
 select results_eq(
   $$ select * from pg_temp.listed() $$,
   array['retry-test/b.pdf', 'retry-test/c.pdf', 'retry-test/a.pdf'],
@@ -33,6 +35,7 @@ select results_eq(
 );
 
 select public.storage_cleanup_failed(array['attachments'], array['retry-test/b.pdf']);
+update public.storage_deletions set failed_at = failed_at - interval '7 hours' where path = 'retry-test/b.pdf';
 select results_eq(
   $$ select * from pg_temp.listed() $$,
   array['retry-test/c.pdf', 'retry-test/a.pdf', 'retry-test/b.pdf'],
@@ -40,6 +43,7 @@ select results_eq(
 );
 
 select public.storage_cleanup_failed(array['attachments'], array['retry-test/a.pdf']);
+update public.storage_deletions set failed_at = failed_at - interval '7 hours' where path = 'retry-test/a.pdf';
 select results_eq(
   $$ select * from pg_temp.listed() $$,
   array['retry-test/c.pdf', 'retry-test/b.pdf', 'retry-test/a.pdf'],
