@@ -38,6 +38,13 @@
         "APP_VARIANT": "production"
       }
     },
+    "test-apk": {
+      "extends": "test",
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
     "production": {
       "extends": "base",
       "channel": "production",

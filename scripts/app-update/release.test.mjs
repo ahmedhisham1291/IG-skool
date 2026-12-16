@@ -28,7 +28,7 @@ case "$1" in
   update) echo '[{"group":"group one"}]' ;;
   update:list) echo '{"currentPage":[{"group":"g2"},{"group":"g1"}]}' ;;
   update:rollback) echo '[]' ;;
-  build) echo '[{"id":"build one"}]' ;;
+  build) echo '[{"id":"b1d-42","app":{"slug":"ig-skool","ownerAccount":{"name":"owner-name"}}}]' ;;
 esac
 `;
 const TEST_ENV =
@@ -222,6 +222,62 @@ test('a build is started on EAS and sent to TestFlight, with the app id in eas.j
   );
   const eas = JSON.parse(readFileSync(join(s.root, 'apps/mobile/eas.json'), 'utf8'));
   assert.equal(eas.submit.test.ios.ascAppId, '1234567890');
+});
+
+test('an Android test build is an APK of the test app, sent nowhere, with its build page in the summary', () => {
+  const s = setup();
+  const summary = join(s.fake, 'summary.md');
+  const r = run(s, ['build', 'test', 'android'], { BASE_SHA: '', GITHUB_STEP_SUMMARY: summary });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(
+    r.calls,
+    /^build --platform android --profile test-apk --non-interactive --no-wait --json$/m,
+  );
+  assert.doesNotMatch(r.calls, /--auto-submit|^submit /m);
+  assert.doesNotMatch(r.stdout, /ASC_APP_ID/);
+  const text = readFileSync(summary, 'utf8');
+  assert.match(
+    text,
+    /https:\/\/expo\.dev\/accounts\/owner-name\/projects\/ig-skool\/builds\/b1d-42/,
+  );
+  assert.match(text, /tap \*\*Install\*\*/);
+  const eas = JSON.parse(readFileSync(join(s.root, 'apps/mobile/eas.json'), 'utf8'));
+  assert.equal(eas.submit.test, undefined);
+});
+
+test('an Android build needs the EAS values of the test app first', () => {
+  const s = setup({}, { preview: 'EAS_PROJECT_ID=p\n' });
+  const r = run(s, ['build', 'test', 'android'], { BASE_SHA: '' });
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /lacks EXPO_PUBLIC_SUPABASE_URL/);
+  assert.doesNotMatch(r.calls, /^build /m);
+});
+
+test('Android is refused for production, and the platform only goes with a build', () => {
+  const s = setup();
+  const r = run(s, ['build', 'production', 'android'], { BASE_SHA: '', CONFIRM: 'production' });
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /Android builds are for the test app only/);
+  assert.equal(r.calls, '');
+  for (const args of [
+    ['update', 'test', 'android'],
+    ['build', 'test', 'windows'],
+  ]) {
+    const bad = run(s, args, { BASE_SHA: '' });
+    assert.equal(bad.status, 1);
+    assert.match(bad.stdout, /^Use: /);
+    assert.equal(bad.calls, '');
+  }
+});
+
+test('once an Android test build has the fingerprint, test updates go to both platforms', () => {
+  const r = run(setup({ 'apps/mobile/src/a.ts': 'export const a = 2;\n' }), ['update', 'test'], {
+    FAKE_HASH: 'one',
+    FAKE_BUILT: 'ios android',
+  });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.calls, /^fingerprint:generate --build-profile test --platform android /m);
+  assert.match(r.calls, /^update --channel test --environment preview --platform all /m);
 });
 
 test('a rollback undoes the latest update of the channel, or only a group of that channel', () => {

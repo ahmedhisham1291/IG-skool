@@ -72,7 +72,9 @@ When GitHub cannot be read the run stops and says so: start it again.
 `main`, target `test` (or `production` with confirm `production` and your approval). It starts
 `eas build --platform ios --non-interactive --auto-submit` on EAS with the credentials already
 stored in the EAS project; the build takes 20 to 60 minutes on expo.dev and goes to TestFlight by
-itself. Apple emails you when it is ready to test.
+itself. Apple emails you when it is ready to test. With platform `android` (target `test` only) it
+builds an Android APK of the same test app instead and sends it nowhere: see "Try the app on an
+Android phone" below.
 
 Both are off while the secret `EXPO_TOKEN` is missing: the run is green and says so.
 
@@ -135,6 +137,43 @@ from these workflows: test updates go to the channel `test`, and every update no
 fingerprint runtime version, which build 1 does not have. That is safe (it cannot get a production
 update meant for real families), but it means: install the new test build (step 6) to get the
 automatic fixes. Never submit a build named "IG Skool Test" for App Store review.
+
+## Try the app on an Android phone
+
+No Google Play account is needed: the test app is built as an APK that installs straight from
+expo.dev. It is the same app as "IG Skool Test" on the iPhone: the same test server, the same
+accounts, the same fixes.
+
+1. GitHub (phone browser is fine), the repository, **Actions**, **App build**, **Run workflow**:
+   branch `main`, target **`test`**, platform **`android`**. Leave confirm empty. Run.
+2. Wait for the green tick (a few minutes), open the run, and read its summary: it has a link to
+   the build's page on expo.dev. The build itself then takes about 15 to 45 minutes there.
+3. On the Android phone, open that link and sign in to expo.dev if it asks (the page is private to
+   your Expo account). When the build shows as finished, tap **Install** (or scan the page's QR
+   code with the phone's camera).
+4. Android asks whether your browser may install apps ("Install unknown apps"): allow it for this
+   browser, go back, and install **IG Skool Test**. If Google Play Protect warns that it does not
+   know the app, choose to install anyway: the app is yours and not in the store yet.
+5. Sign in with the same accounts as on the iPhone test app: your parent account on the test
+   server ([`TEST_ENVIRONMENT.md`](TEST_ENVIRONMENT.md), step 9), then a child with "Code for a
+   new device".
+
+Nothing else is needed the first time: the first Android build makes the app's Android signing key
+on EAS by itself and keeps it there for every later build (and, later, for Google Play).
+
+Afterwards:
+
+- **JavaScript fixes** reach the Android app by themselves after each merge, like the iPhone app
+  ("App update" sends each update to every platform that has a build of the same native side):
+  open the app, close it fully, open it again.
+- **A new build** is needed only when "App update" says so (a native change): run step 1 again and
+  install the new APK over the old one; the app keeps its sign-in.
+- Screenshots and screen recording are blocked in the app on purpose (kids' videos and exams): the
+  screen shows black in a screenshot. That is not a fault.
+- Notifications on Android need the Firebase (FCM) key in EAS ([`SETUP.md`](SETUP.md),
+  "Notifications", step 1); until then no push arrives on Android.
+- Anyone signed in to your Expo account can open the build page; the link alone is not enough. The
+  run summary never shows the APK file's own address.
 
 ## Undo a bad update
 

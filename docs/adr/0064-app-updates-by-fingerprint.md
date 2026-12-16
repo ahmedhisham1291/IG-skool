@@ -44,6 +44,23 @@ mismatch: every build of that version would take the update.
    EAS has no API key yet.
 6. **Undo** is the same workflow with action `rollback`: `eas update:rollback` of the latest update
    of the channel (republishes the one before it, or the build's own code).
+7. **An Android test app without a store** (W162). "App build" with platform `android` (target
+   `test` only; production on Android stops at once, there is no Play listing) runs
+   `eas build --platform android --profile test-apk --non-interactive --no-wait` and submits
+   nowhere. `test-apk` is a new profile that only extends `test` with `distribution: internal`
+   and `android.buildType: apk`, so the store profile `test` can still make an AAB later and the
+   APK keeps the test app's channel, EAS environment, variant, name and package
+   (`com.igskool.app`, like the iPhone test app). Its fingerprint is the one `release.sh` works
+   out for the profile `test` (only the profile's `env` enters it, and it is the same), so "App
+   update" already sends each test update to Android too once that build exists. The first build
+   makes the Android keystore by itself: Expo's internal distribution page says "Expo Build will
+   generate a new Android keystore for signing the APK", and eas-cli 18.2.0 changed a missing
+   keystore in `--non-interactive` mode from an error to "Auto-generate Android keystore"
+   (`CreateKeystore` in 28.3.1 skips only the "provide your own" question). That keystore becomes
+   the app's upload key for Google Play later. A Play-installed app will not install over this
+   APK (Google re-signs store apps): uninstall it first then. The run summary links the build
+   page on expo.dev (behind the Expo sign-in), never the artifact address, which works without a
+   sign-in and would be public in this repository's run summary.
 
 ## Consequences
 
