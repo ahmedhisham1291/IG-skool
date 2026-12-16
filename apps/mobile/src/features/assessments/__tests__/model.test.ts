@@ -1,6 +1,9 @@
 import {
+  clocksAgree,
+  CLOCK_DRIFT_MS,
   formatClock,
   serverNow,
+  syncAround,
   syncClock,
   timeLeftMs,
   timeLeftShare,
@@ -53,6 +56,23 @@ describe('the exam clock', () => {
     // The monotonic clock stops in sleep; the wall clock does not.
     const now = { mono: 2_000, wall: 5_000_000 + 600_000 };
     expect(timeLeftMs(deadline, clock, now)).toBe(10 * 60_000);
+  });
+
+  it('tells when the two device clocks part, after a sleep or a moved wall clock (D-21)', () => {
+    expect(clocksAgree(clock, { mono: 61_000, wall: 5_060_000 + CLOCK_DRIFT_MS })).toBe(true);
+    expect(clocksAgree(clock, { mono: 61_000, wall: 5_060_001 + CLOCK_DRIFT_MS })).toBe(false);
+    expect(clocksAgree(clock, { mono: 121_000, wall: 5_000_000 - 3_600_000 })).toBe(false);
+    expect(clocksAgree(clock, { mono: 2_000, wall: 5_600_000 })).toBe(false);
+  });
+
+  it('places a sync at the middle of a slow answer', () => {
+    const synced = syncAround(
+      '2026-12-07T10:00:00.000Z',
+      { mono: 1_000, wall: 9_000 },
+      { mono: 5_000, wall: 13_000 },
+    );
+    expect(synced.at).toEqual({ mono: 3_000, wall: 11_000 });
+    expect(() => syncAround('soon', synced.at, synced.at)).toThrow();
   });
 
   it('formats and colours the time left', () => {
