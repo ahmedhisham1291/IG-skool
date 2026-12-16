@@ -330,3 +330,14 @@ access token; a repository secret, which production runs read too), the reposito
 test values in the EAS environment `preview`. Then one new test build ("App build", target
 `test`), installed from TestFlight. Actions, "App update", action `check` tests the token without
 sending anything.
+
+## Tablets (W175)
+
+The app runs on iPads and Android tablets (owner's decision, 16 December 2026; ADR 0106). Checked without a device: unit tests of the width rule and of the video and screen columns at tablet sizes, and web renders of the six store screens at iPad 13-inch (upright and turned), iPad 11-inch, a 10-inch Android tablet turned and an iPad in split view (`pnpm --filter @ig-skool/mobile screenshots --tablet`, pictures in `apps/mobile/.screenshots/tablet/`). Still to check on a real iPad and a real Android tablet (Android 16 or later), signed in as a kid and as a parent:
+
+- Turn the tablet while a lesson plays, and use split view or Stage Manager: the video stays centred, no wider than half the screen's height allows, and keeps playing; the username stays over the picture; full screen fills the screen.
+- The mini player (scroll the notes down) sits in a corner of the content and can be tapped back.
+- Exam with the maths keypad, turned: the question scrolls above the keypad, the timer keeps counting.
+- A lab, a PDF a teacher added, the sign-in code boxes and the Turnstile check at tablet width.
+- Screenshots and screen recording are blocked, and push notifications arrive.
+- Android: `screenOrientation="portrait"` is ignored on tablets by Android 16 for apps that target API 36, so the app also turns there.

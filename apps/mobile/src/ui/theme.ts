@@ -74,6 +74,8 @@ export const layout = {
   rowPadding: 16,
   /** The content column never grows wider than this (tablets, web). */
   maxContentWidth: 560,
+  /** A lesson video never grows wider than this (tablets); see `mediaMaxWidth`. */
+  maxMediaWidth: 960,
   tapTarget: 44,
   buttonHeight: 52,
   inputHeight: 52,

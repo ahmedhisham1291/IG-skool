@@ -3,6 +3,7 @@ export * from './theme';
 export { fontAssets } from './fonts';
 export { haptics } from './haptics';
 export { useReducedMotion } from './hooks/useReducedMotion';
+export { mediaMaxWidth, useMediaMaxWidth } from './hooks/useMediaMaxWidth';
 export { Arc, type ArcProps, type ArcTone } from './components/Arc';
 export { Badge, type BadgeProps, type BadgeTone } from './components/Badge';
 export { Button, type ButtonProps, type ButtonVariant } from './components/Button';

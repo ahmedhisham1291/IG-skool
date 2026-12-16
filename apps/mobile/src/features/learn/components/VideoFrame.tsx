@@ -1,16 +1,22 @@
-// The 16:9 box the lesson video lives in, edge to edge, and what it shows when there is no
+// The 16:9 box the lesson video lives in, edge to edge on a phone and centred on the ink band on
+// a tablet (no wider than the kit's `mediaMaxWidth`), and what it shows when there is no
 // picture yet: a still with the play control, a loading shape, or a message with Retry.
 import type { LucideIcon } from 'lucide-react-native';
 import { Play } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Button, Icon, Text, colors, layout, radius, space } from '@/ui';
+import { Button, Icon, Text, colors, layout, radius, space, useMediaMaxWidth } from '@/ui';
 import { Watermark } from './Watermark';
 
 export function VideoFrame({ children, testID }: { children: ReactNode; testID?: string }) {
+  const maxWidth = useMediaMaxWidth();
   return (
-    <View style={styles.frame} testID={testID} accessibilityLabel={strings.learn.video.label}>
+    <View
+      style={[styles.frame, { maxWidth }]}
+      testID={testID}
+      accessibilityLabel={strings.learn.video.label}
+    >
       {children}
     </View>
   );
@@ -108,6 +114,7 @@ export function VideoLoading() {
 const styles = StyleSheet.create({
   frame: {
     width: '100%',
+    alignSelf: 'center',
     aspectRatio: 16 / 9,
     backgroundColor: colors.inkDeep,
     overflow: 'hidden',
