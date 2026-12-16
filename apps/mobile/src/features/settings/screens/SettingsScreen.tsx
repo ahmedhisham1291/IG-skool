@@ -12,7 +12,7 @@ import {
 } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useCurrentName, useSignOut } from '@/features/auth';
+import { useCurrentName, useSignOut, useWhatsappNamed } from '@/features/auth';
 import { familyRoutes } from '@/features/family';
 import { NotificationSettingsSection } from '@/features/inbox';
 import { strings } from '@/strings';
@@ -29,6 +29,8 @@ export const settingsRoutes = {
 
 export interface SettingsViewProps {
   name: string | null;
+  /** WhatsApp is named only while it is offered or the parent has a number (W170). */
+  whatsapp: boolean;
   notifications: ReactNode;
   legalPages: readonly LegalPage[];
   onLegal: (page: LegalPage) => void;
@@ -66,7 +68,7 @@ export function SettingsView(props: SettingsViewProps) {
         <Row title={props.name ?? strings.appName} icon={UserRound} />
         <Row
           title={words.security}
-          subtitle={words.securityHint}
+          subtitle={words.securityHint(props.whatsapp)}
           icon={ShieldCheck}
           onPress={props.onSecurity}
         />
@@ -113,11 +115,13 @@ export function SettingsView(props: SettingsViewProps) {
 export function SettingsScreen() {
   const router = useRouter();
   const name = useCurrentName();
+  const whatsapp = useWhatsappNamed();
   const signOut = useSignOut();
   const legal = useLegalLinks();
   return (
     <SettingsView
       name={name}
+      whatsapp={whatsapp}
       notifications={<NotificationSettingsSection role="parent" />}
       legalPages={legal.pages}
       onLegal={legal.open}

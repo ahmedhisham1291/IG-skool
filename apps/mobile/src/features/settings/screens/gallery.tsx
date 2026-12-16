@@ -12,6 +12,7 @@ function settings(permission: PushPermission, confirmOpen = false) {
   return (
     <SettingsView
       name="Mona"
+      whatsapp={false}
       notifications={
         <NotificationSettingsView
           permission={permission}
@@ -54,7 +55,15 @@ export const settingsGallery: GalleryEntry[] = [
     id: 'delete-family',
     title: 'Delete family',
     group: g,
-    render: () => <DeleteFamilyView onDelete={noop} deleting={false} error={null} onBack={noop} />,
+    render: () => (
+      <DeleteFamilyView
+        whatsapp={false}
+        onDelete={noop}
+        deleting={false}
+        error={null}
+        onBack={noop}
+      />
+    ),
   },
   {
     id: 'delete-family-ready',
@@ -62,6 +71,7 @@ export const settingsGallery: GalleryEntry[] = [
     group: g,
     render: () => (
       <DeleteFamilyView
+        whatsapp={false}
         onDelete={noop}
         deleting={false}
         error={null}

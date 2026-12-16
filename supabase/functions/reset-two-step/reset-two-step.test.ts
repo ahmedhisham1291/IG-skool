@@ -62,3 +62,20 @@ Deno.test('reset-two-step: refuses kids, the caller and unknown users', async ()
   assert.equal((await call(spec, env, 'admin:aal2', { user_id: crypto.randomUUID() })).status, 404);
   assert.equal(env.world.revoked.length, 0);
 });
+
+// W170: with WhatsApp codes off (no Twilio, or its switch off) the email names no WhatsApp.
+Deno.test('reset-two-step: the email names WhatsApp only while it is offered', async () => {
+  const on = setup();
+  await call(spec, on, 'admin:aal2', { user_id: IDS.parent1 });
+  assert.match(on.email.sent[0]?.text ?? '', /a WhatsApp number or an authenticator app/);
+
+  const noTwilio = setup({ whatsapp: false });
+  await call(spec, noTwilio, 'admin:aal2', { user_id: IDS.parent1 });
+  assert.match(noTwilio.email.sent[0]?.text ?? '', /set up an authenticator app again/);
+  assert.doesNotMatch(noTwilio.email.sent[0]?.text ?? '', /whatsapp/i);
+
+  const switchedOff = setup();
+  switchedOff.world.settings.set('feature.whatsapp_codes', false);
+  await call(spec, switchedOff, 'admin:aal2', { user_id: IDS.parent1 });
+  assert.doesNotMatch(switchedOff.email.sent[0]?.text ?? '', /whatsapp/i);
+});

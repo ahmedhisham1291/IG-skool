@@ -36,6 +36,7 @@ import {
   type ChangePasswordValues,
   type Method,
 } from '../model/security';
+import { whatsappOffered } from '../model/whatsapp';
 
 export type MethodsState =
   | { status: 'loading' }
@@ -245,7 +246,7 @@ export function SecurityScreen() {
   const change = useChangePassword();
   const remove = useRemoveMethod();
   const everywhere = useSignOutEverywhere();
-  const whatsappOn = gate.status === 'signedIn' && gate.whatsappAvailable;
+  const whatsappOn = whatsappOffered(gate);
   const totpOn = gate.status === 'signedIn' && gate.secondStep.totpAvailable;
   const state: MethodsState = methods.data
     ? { status: 'ready', methods: methods.data }

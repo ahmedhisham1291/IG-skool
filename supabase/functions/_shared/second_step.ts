@@ -4,7 +4,7 @@ import { addressNetwork } from './client_address.ts';
 import { AppError, type Role } from '@ig-skool/shared';
 import { audit } from './audit.ts';
 import { timingSafeEqual } from './codes.ts';
-import type { Ctx } from './handler.ts';
+import type { Ctx, Deps } from './handler.ts';
 import { enforceRateLimit, type Limit } from './rate_limit.ts';
 import type { StepMethod, WhatsappStep } from './step_ports.ts';
 
@@ -62,10 +62,13 @@ export async function isReviewAccount(ctx: Ctx): Promise<boolean> {
   return email === review.email;
 }
 
+/** WhatsApp codes for everyone: a code sender (Twilio or the local mock) and its switch on. */
+export async function whatsappChannelOn(ctx: Pick<Deps, 'codeSender' | 'steps'>): Promise<boolean> {
+  return ctx.codeSender !== null && (await ctx.steps.featureOn('whatsapp_codes'));
+}
+
 export async function availability(ctx: Ctx): Promise<Availability> {
-  const whatsapp =
-    (ctx.codeSender !== null && (await ctx.steps.featureOn('whatsapp_codes'))) ||
-    (await isReviewAccount(ctx));
+  const whatsapp = (await whatsappChannelOn(ctx)) || (await isReviewAccount(ctx));
   return { whatsapp, totp: ctx.secondStep.key !== null };
 }
 

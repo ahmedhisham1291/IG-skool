@@ -25,6 +25,7 @@ import { useConfirmTotp, useStartTotp } from '../hooks/useAuthActions';
 import { useSessionGate } from '../hooks/useSessionGate';
 import { stepMessage } from '../model/messages';
 import { ROUTES } from '../model/route';
+import { whatsappOffered } from '../model/whatsapp';
 import { groupKey, isOtpauthUri } from '../model/totp';
 
 export type SetupState =
@@ -154,7 +155,7 @@ export function AddAuthenticatorScreen() {
   const enroll = useStartTotp();
   const verify = useConfirmTotp();
   const { gate } = useSessionGate();
-  const whatsapp = gate.status === 'signedIn' && gate.whatsappAvailable;
+  const whatsapp = whatsappOffered(gate);
   const { mutate } = enroll;
   useEffect(() => {
     mutate();

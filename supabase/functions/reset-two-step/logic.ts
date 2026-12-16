@@ -5,20 +5,28 @@ import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
+import { whatsappChannelOn } from '../_shared/second_step.ts';
 import type { Deps, FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
+
+/** The way back in names WhatsApp only while WhatsApp codes are offered (W170). */
+export function nextSignInLine(whatsapp: boolean): string {
+  const step = whatsapp ? 'a WhatsApp number or an authenticator app' : 'an authenticator app';
+  return `You have been signed out everywhere. At your next sign-in you will set up ${step} again.`;
+}
 
 async function tellUser(ctx: Deps, userId: string): Promise<boolean> {
   if (!ctx.email) return false;
   const to = await ctx.auth.getEmail(userId);
   if (!to) return false;
+  const whatsapp = await whatsappChannelOn(ctx);
   try {
     await ctx.email.send({
       to,
       subject: `Your ${ctx.appName} two-step sign-in was reset`,
       text: [
         `An administrator removed the second sign-in step of your ${ctx.appName} account, after checking who you are.`,
-        'You have been signed out everywhere. At your next sign-in you will set up a WhatsApp number or an authenticator app again.',
+        nextSignInLine(whatsapp),
         'If you did not ask for this, contact us at once.',
       ].join('\n\n'),
     });
