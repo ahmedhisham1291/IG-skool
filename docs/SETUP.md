@@ -277,13 +277,9 @@ Follow [`store/app-store-checklist.md`](store/app-store-checklist.md) in App Sto
 
 `/privacy` and `/terms` on the web panel are the texts the app launches with: the owner decided that no lawyer reviews them now (W55, [ADR 0059](adr/0059-legal-pages-in-force-without-review.md)). The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`; the publisher is vehiclecoders, Giza, Egypt, info@vehiclecoders.com. Make sure that inbox is read: it receives privacy and deletion requests. The `review(...)` notes in those files are internal and never shown; the open legal questions are listed in [`RELEASE.md`](RELEASE.md), step 1.
 
-One placeholder is still on the page, marked, because nobody has given its value (the tests fail on a placeholder not in this list):
+No placeholder is left: W173 filled the governing law (Egypt, the courts of Giza) on the owner's decision of 16 December 2026 (ADR 0104). The tests fail if a placeholder comes back without being listed in `PLACEHOLDERS`.
 
-| Placeholder | What to put |
-| --- | --- |
-| `[Country of law]` | The country whose law governs the terms (`terms.ts`, "Law and disputes") |
-
-Fill it in and change both documents' `version` to the date of the change. Other values the pages state come from the code: deletion in the app is immediate, and audit records are kept two years (`retention.audit_log_days`, 730 by default); if you change that setting, change the privacy policy with it. The phone app links to the pages only when `EXPO_PUBLIC_WEB_URL` is set.
+When the words change, change that document's `version` to the date of the change. Other values the pages state come from the code: deletion in the app is immediate, and audit records are kept two years (`retention.audit_log_days`, 730 by default); if you change that setting, change the privacy policy with it. The policy also says that WhatsApp codes, Expo Observe and error reports from children's phones are off at launch: before you set the Twilio variables or turn Observe on (`APP_OBSERVE`), publish a new policy version and tell parents first. The launch guardian consent is version `2026-12-16` (migration `20261216090000_guardian_consent_safe_side.sql`); if the panel (Settings, Guardian consent) still shows an older version on a project where an admin had published their own text, publish the words of that migration under a new version. The phone app links to the pages only when `EXPO_PUBLIC_WEB_URL` is set.
 
 ## Accessibility check on a real phone (W25)
 

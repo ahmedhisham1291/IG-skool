@@ -1,4 +1,5 @@
-// Privacy policy. In force without a lawyer's review (the owner's decision, W55; docs/adr/0059).
+// Privacy policy. In force without a lawyer's review (the owner's decision, W55; docs/adr/0059),
+// written on the safe side (W173, docs/adr/0104): it names only what the code collects at launch.
 // The review(...) notes are internal questions for a later legal review: the page never shows them.
 import { list, p, review, type LegalDocument } from './document';
 
@@ -6,19 +7,22 @@ export const privacyPolicy: LegalDocument = {
   slug: 'privacy',
   title: 'Privacy policy',
   summary:
-    'What IG Skool collects about parents, children and teachers, why, who helps us run the service, and how to delete it.',
-  version: '2026-12-15',
+    'What IG Skool collects about parents, children and teachers, why, who helps us run the service, how long we keep it, and how to see, correct or delete it.',
+  version: '2026-12-16',
   sections: [
     {
       id: 'about',
       heading: 'About this policy',
       blocks: [
         p(
-          'IG Skool is an app for learning maths from Year 7 to Year 12, with lesson videos, notes, quizzes and exams. It is run by vehiclecoders, Giza, Egypt ("we"). This policy applies to the IG Skool phone app and web panel; its version and date are shown at the top of this page.',
+          'IG Skool is an app for learning maths from Year 7 to Year 12, with lesson videos, notes, quizzes and exams. It is run by vehiclecoders, Giza, Egypt ("we"), which decides how the data described here is used. This policy applies to the IG Skool phone app and web panel; its version and date are shown at the top of this page.',
+        ),
+        p(
+          'IG Skool is offered in Egypt. Many of its users are children, so we collect as little as we can: only what the lessons, the progress and the safety of accounts need.',
         ),
         p('Questions about privacy go to info@vehiclecoders.com.'),
         review(
-          'For the lawyer: confirm that "vehiclecoders" is the full legal name of the publisher, and whether its legal form, commercial registration number and full street address must be stated here.',
+          'For the lawyer: confirm that "vehiclecoders" is the full legal name of the publisher, and whether its legal form, commercial registration number, full street address and a data protection officer must be stated here.',
         ),
       ],
     },
@@ -27,7 +31,7 @@ export const privacyPolicy: LegalDocument = {
       heading: 'Who uses IG Skool',
       blocks: [
         list(
-          'Parents and guardians, who create a family account and the accounts of their children.',
+          'Parents and legal guardians, who create a family account and the accounts of their children.',
           'Children aged about 11 to 18 (Year 7 to Year 12), who learn with the account their parent made for them. Children cannot create an account themselves.',
           'Teachers, who are invited by us and see only the children in their classes.',
           'Our own staff, who prepare the lessons and look after accounts.',
@@ -42,30 +46,34 @@ export const privacyPolicy: LegalDocument = {
         list(
           'Email address and password, to create the account and sign in. The password is stored only in a scrambled form (a hash) that cannot be read back.',
           'Name, to address you in the app and in emails.',
-          'WhatsApp number, if you choose it for the second sign-in step. We use it only to send sign-in codes, through Twilio on WhatsApp.',
-          'If you choose an authenticator app for the second sign-in step: the key it shares with us, stored encrypted.',
-          'If you sign in with Apple or Google: the account identifier and email address they share with us.',
+          'For the second sign-in step: the key your authenticator app shares with us, stored encrypted.',
+          'If you sign in with Apple or Google: the account identifier, email address and name they share with us. Children never use these.',
           'Your acceptance of the guardian consent, with its version and time, as a record that you agreed before a child account was made.',
           'Notification settings and, if you allow notifications, a push token for your phone.',
         ),
         p('From children, through the account the parent creates:'),
         list(
-          'A username, a first name and the school year the parent chooses, which decides the lessons the child sees. A child has no password: they sign in with a one-time code from their parent’s account (8 digits, valid for 10 minutes, used once). We do not ask a child for an email address, a phone number, a photo or a date of birth.',
+          'A username, a first name and the school year the parent chooses, which decides the lessons the child sees. The username is shown over the lesson video and to the teachers of the child’s classes. We do not ask a child for an email address, a phone number, a password, a photo or a date of birth.',
           'Learning records: how much of each lesson video was watched, quiz and exam answers, scores, grades and completed lessons. These are the service itself: they show progress to the child, the parent and the teacher.',
-          'A random identifier for the phone the child signs in on, and the one-time sign-in codes the parent creates (kept only in a scrambled form, and deleted within a day after they expire).',
+          'Files and links a teacher adds for that one child.',
+          'A scrambled form of a random identifier that the app creates for the phone the child signs in on (not a hardware or advertising identifier), so that a child is signed in on one phone at a time.',
+          'The one-time sign-in codes the parent creates (8 digits, valid for 10 minutes, used once), kept only in a scrambled form.',
           'Notifications in the app and, if allowed, a push token.',
         ),
         p(
           'From teachers and staff: name, email address, second sign-in step, classes, and a record of important actions (such as changing a role) for security.',
         ),
         p(
-          'From everyone, technical data: the IP address and basic request details are processed when the app talks to our servers, to protect sign-in against abuse (rate limits and a bot check) and to deliver video. If the app or the panel fails, an error report with the app version, the device type and the operating system is sent to our error-report service (Sentry) so that we can fix it.',
+          'From everyone, technical data that any online service handles: when the app or the panel talks to our servers, they receive the IP address and the type of app or browser (the user agent). We keep them with each signed-in session, so that you can stay signed in and sign other devices out, and in a security log of sign-ins. We also count requests per account, per phone and per IP address, to stop people guessing codes and passwords.',
         ),
         p(
-          'From the phone app, performance and crash data: the app sends Expo Observe, a service of Expo, how long the app takes to start and to show its screens, and a report when the app crashes, with the app version, the device model, the operating system version and a random identifier for that installation of the app. It receives no names, usernames, email addresses or account identifiers, and it does not record the app’s network requests. We use it only to find and fix slow screens and crashes.',
+          'If something fails on our servers, in the web panel, or in the phone app while an adult is signed in, an error report goes to our error-report service (Sentry). A report holds the name of the error, a short error code, the app version and the role of the signed-in person (for example "parent"). It holds no names, usernames, email addresses, account identifiers or messages. Like any online service, Sentry sees the IP address the report comes from. The phone app sends no error reports while a child is signed in.',
         ),
         p(
-          'We do not collect location, contacts, photos, the microphone or an advertising identifier. The app blocks screenshots and screen recording to protect the lessons; nothing is recorded by us.',
+          'We do not collect location, contacts, photos, sound, the microphone, the camera or an advertising identifier. The phone app contains no advertising and no analytics. The app blocks screenshots and screen recording to protect the lessons; nothing is recorded by us. The app is free: we collect no payment details.',
+        ),
+        p(
+          'We do not send sign-in codes by WhatsApp or text message, and we do not ask for phone numbers. If we add that option later, we will update this policy and tell parents before it is offered.',
         ),
       ],
     },
@@ -75,9 +83,10 @@ export const privacyPolicy: LegalDocument = {
       blocks: [
         list(
           'No advertising, and no advertising or behavioural tracking: we do not follow anyone across other apps or websites or build profiles for marketing.',
-          'The only outside service that measures how the app runs is Expo Observe, for the performance and crash data described above.',
-          'We do not sell personal data or share it for marketing.',
-          'No public profiles and no messages between users.',
+          'We do not sell personal data, rent it, or share it for marketing.',
+          'We do not use children’s data for anything other than their learning in IG Skool.',
+          'No public profiles, no chat and no messages between users.',
+          'Expo Observe, a performance and crash monitoring service of Expo, is switched off in the phone app. We will update this policy before we switch it on.',
         ),
       ],
     },
@@ -86,10 +95,10 @@ export const privacyPolicy: LegalDocument = {
       heading: 'Guardian consent',
       blocks: [
         p(
-          "A parent or guardian must accept the guardian consent before an account is made for a child. We store which version was accepted and when. A parent can see and change the child's details, see their progress, and delete the child's account at any time.",
+          "A parent or legal guardian must accept the guardian consent before an account is made for a child. We store which version was accepted and when. When the consent words change in a way that matters, we ask the parent to accept them again. A parent can see and correct the child's details, see their progress, and delete the child's account at any time; deleting it withdraws the consent.",
         ),
         review(
-          'For the lawyer: confirm the age from which a child may agree alone in each launch country, whether the consent words are enough under each law, and whether a parent must be verified in a stronger way.',
+          'For the lawyer: Law No. 151 of 2020 treats all data of children (under 18) as sensitive and asks for the written consent of the guardian. Confirm that the in-app acceptance, stored with its version and hash, counts as written consent, whether the consent must also be in Arabic, and whether the parent must be identified in a stronger way.',
         ),
       ],
     },
@@ -110,24 +119,24 @@ export const privacyPolicy: LegalDocument = {
       id: 'providers',
       heading: 'Companies that help us run the service',
       blocks: [
-        p('These providers process data for us, only to do their part of the service:'),
+        p(
+          'These providers process data for us, only to do their part of the service and under their own data protection commitments. We give each one only the data its part needs, and we choose providers that protect it at least as well as this policy does:',
+        ),
         list(
-          'Supabase: database, sign-in, file storage and server functions.',
-          'Mux: lesson video streaming. It receives the IP address and playback requests; we do not use its viewer analytics.',
-          'Twilio, with WhatsApp (Meta): the second-step sign-in codes for adults, sent to and checked for a WhatsApp number, if that option is used. Twilio receives the phone number.',
-          'Cloudflare Turnstile: the bot check on sign-up, sign-in and code requests. It receives the IP address and browser and device signals.',
-          'Resend: emails such as the weekly progress report and teacher invitations. It receives the email address and the text of each email; the weekly report names each child by first name, with their grades.',
-          'Expo: push notifications, building the app and app updates. For notifications it receives the push token and the title and text of each notification, and Apple and Google deliver them to phones. For updates it receives the phone’s request: the IP address and the app version.',
-          'Expo Observe (Expo): start-up and screen times and crash reports of the phone app, with a random installation identifier and no names or account identifiers.',
-          'Sentry: error reports.',
-          'Apple and Google: sign-in with their accounts, if you choose it.',
-          'Vercel: hosting of the web panel. It receives the requests to the panel, with the IP address and the sign-in cookies.',
+          'Supabase: database, sign-in, file storage and server functions. Our database is in Frankfurt, Germany (European Union).',
+          'Mux: lesson video streaming. It receives the IP address and the playback requests; we do not use its viewer analytics and send it no names or account identifiers.',
+          'Cloudflare Turnstile: the bot check on sign-up, sign-in and code requests, also when a child types a sign-in code. It receives the IP address and browser and device signals, only to tell people from bots.',
+          'Resend: emails such as the email confirmation code, the weekly progress report and teacher invitations. It receives the email address and the text of each email; the weekly report names each child by first name, with their grades.',
+          'Expo: push notifications and app updates. For notifications it receives the push token and the title and text of each notification, and Apple and Google deliver them to phones. For updates it receives the phone’s request: the IP address, the operating system and the app version.',
+          'Sentry: error reports, as described above.',
+          'Vercel: hosting of the web panel and of the page with the bot check that the phone app shows. It receives the requests, with the IP address and, for the panel, the sign-in cookies.',
+          'Apple and Google: sign-in with their accounts for parents who choose it.',
         ),
         p(
-          'These providers may store and process data outside your country, in the countries where they run their services.',
+          'Some providers store or process data outside Egypt, in the European Union, the United States and other countries where they run their services.',
         ),
         review(
-          'For the lawyer: check the agreement with each provider, and whether moving data to these countries needs a permit, a contract clause or consent under the laws that apply.',
+          'For the lawyer: check the agreement with each provider, and whether moving data out of Egypt needs a licence or permit from the Personal Data Protection Center, a contract clause or the consent of the parent.',
         ),
       ],
     },
@@ -137,10 +146,13 @@ export const privacyPolicy: LegalDocument = {
       blocks: [
         list(
           'Account and learning data: while the account exists.',
-          'After an account is deleted: removed from the live service at once, and from backups when those backups expire.',
-          'Sign-in codes: they expire after 10 minutes. WhatsApp codes are made and checked by Twilio and never stored by us; children’s codes are stored only in a scrambled form.',
-          'The WhatsApp number and the authenticator key of the second step: while the account exists; removed when you remove that step or delete the account.',
-          'The security record of important actions: two years, then it is deleted automatically.',
+          'Children’s sign-in codes: they expire after 10 minutes and are deleted within two days after that.',
+          'Sessions, with their IP address and user agent: until you sign out, sign that device out, or delete the account.',
+          'The security log of sign-ins: 90 days.',
+          'Request counts used against guessing: two days.',
+          'Notifications in the app: 180 days.',
+          'The authenticator key of the second step: while the account exists; removed when you remove that step or delete the account.',
+          'The record of important actions (who did what and when, with account identifiers but no names or contact details): two years, then it is deleted automatically.',
         ),
       ],
     },
@@ -149,11 +161,14 @@ export const privacyPolicy: LegalDocument = {
       heading: 'Deleting data and your choices',
       blocks: [
         list(
-          'Delete the whole family: in the app, Settings, then Delete family account. This deletes the parent account, every child account and their learning records.',
-          'Delete one child: in the app, open the child, then Remove under Manage. Their sign-in, progress and grades are deleted.',
-          'Change names and the sign-in steps in the app at any time.',
+          'Delete the whole family: in the app, Settings, then Delete family account. This deletes the parent account, every child account and their learning records at once.',
+          'Delete one child: in the app, open the child, then Remove under Manage. Their sign-in, progress and grades are deleted at once.',
+          'See and correct: a parent sees each child’s details, progress and exam answers in the app, and changes names, the school year and the sign-in steps at any time.',
           'Turn push notifications and the weekly email off in Settings.',
-          'Ask for a copy of your data, a correction, or deletion by writing to info@vehiclecoders.com.',
+          'Without the app: write to info@vehiclecoders.com from the email address of the account to ask for a copy of your data, a correction, or the deletion of the account. We check that the request comes from the account holder before we act on it.',
+        ),
+        p(
+          'After a deletion, the data is removed from the live service at once and from our backups when they expire, within 30 days. We keep only the record of important actions, which holds account identifiers that no longer lead to any person, and request counts for up to two days.',
         ),
       ],
     },
@@ -162,7 +177,7 @@ export const privacyPolicy: LegalDocument = {
       heading: 'Security',
       blocks: [
         p(
-          'Adults sign in with two steps. Data travels encrypted. Every request is checked on our servers against who may see what. Passwords and codes are never stored in plain text, written to logs or sent by email.',
+          'Adults sign in with two steps. Data travels encrypted. Every request is checked on our servers against who may see what. Passwords and codes are never stored in plain text, written to logs or sent by email. If a security incident puts your data at risk, we tell you and the authorities as the law requires.',
         ),
       ],
     },
@@ -171,10 +186,10 @@ export const privacyPolicy: LegalDocument = {
       heading: 'Laws and your rights',
       blocks: [
         p(
-          'Data protection laws give you rights over your data, such as access, correction and deletion. Write to info@vehiclecoders.com to use them.',
+          "Egypt's Personal Data Protection Law (Law No. 151 of 2020) gives you rights over your data and your children's data: to know what we hold, to get a copy, to have it corrected or deleted, to withdraw your consent, and to object. Write to info@vehiclecoders.com to use them. We confirm that we received your request within six working days and then answer it as soon as we can.",
         ),
         review(
-          "For the lawyer: Egypt's Personal Data Protection Law (Law No. 151 of 2020) and its executive regulations (2025) may apply, as may the laws of other countries where families use the app. Confirm which laws apply, the legal basis for each use of data, any registration, licence or data protection officer that is required, how children's data must be handled, and the deadline for answering requests.",
+          "For the lawyer: confirm the legal basis for each use of data, the licence or permit from the Personal Data Protection Center that processing children's data needs (the grace period of the executive regulations, Decree No. 816 of 2025, ended on 31 October 2026), whether a data protection officer must be appointed, the deadline for answering requests, and whether this policy must also be published in Arabic.",
         ),
       ],
     },
@@ -183,7 +198,7 @@ export const privacyPolicy: LegalDocument = {
       heading: 'Changes to this policy',
       blocks: [
         p(
-          'When this policy changes in a way that matters, we tell parents by email or in the app before the change takes effect.',
+          'The version and date of this policy are shown at the top of this page. When it changes in a way that matters, we tell parents by email or in the app before the change takes effect. If a change means we would collect more about children or use it in a new way, we ask parents to accept the guardian consent again first.',
         ),
       ],
     },
