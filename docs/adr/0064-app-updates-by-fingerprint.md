@@ -45,7 +45,8 @@ mismatch: every build of that version would take the update.
 6. **Undo** is the same workflow with action `rollback`: `eas update:rollback` of the latest update
    of the channel (republishes the one before it, or the build's own code).
 7. **An Android test app without a store** (W162). "App build" with platform `android` (target
-   `test` only; production on Android stops at once, there is no Play listing) runs
+   `test` only; production on Android stopped at once, there was no Play listing; since W172 it
+   builds the store App Bundle, docs/adr/0101) runs
    `eas build --platform android --profile test-apk --non-interactive --no-wait` and submits
    nowhere. `test-apk` is a new profile that only extends `test` with `distribution: internal`
    and `android.buildType: apk`, so the store profile `test` can still make an AAB later and the

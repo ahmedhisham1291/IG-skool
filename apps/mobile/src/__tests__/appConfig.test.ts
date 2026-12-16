@@ -1,4 +1,4 @@
-import { buildConfig, identity } from '../../app.config';
+import { buildConfig, googleServicesOf, identity } from '../../app.config';
 
 describe('app config', () => {
   // docs/adr/0073: system picture-in-picture stays off; the username cannot follow the video there.
@@ -50,5 +50,32 @@ describe('app config', () => {
     expect(config.updates).toMatchObject({ url: `https://u.expo.dev/${id}` });
     expect(config.extra).toEqual({ eas: { projectId: id } });
     expect(config.runtimeVersion).toEqual({ policy: 'fingerprint' });
+  });
+
+  // docs/adr/0101: the Firebase file of Android push comes from an EAS file variable on the build
+  // server. Without it the Android build still works and push on Android is off.
+  it('adds the Firebase file for Android push only when it is given', () => {
+    expect(buildConfig({}).android).not.toHaveProperty('googleServicesFile');
+    expect(buildConfig({ GOOGLE_SERVICES_JSON: '  ' }).android).not.toHaveProperty(
+      'googleServicesFile',
+    );
+    const path = '/home/expo/workingdir/env/google-services.json';
+    const config = buildConfig({ GOOGLE_SERVICES_JSON: path });
+    expect(config.android?.googleServicesFile).toBe(path);
+    expect(config.ios).not.toHaveProperty('googleServicesFile');
+    expect(config.android?.allowBackup).toBe(false);
+    expect(googleServicesOf('/tmp/firebase-key.txt')).toBeUndefined();
+    expect(googleServicesOf('eyJwcm9qZWN0X2luZm8iOnt9fQ==')).toBeUndefined();
+  });
+
+  it('keeps Android backup off and the unused permissions blocked', () => {
+    const android = buildConfig({}).android;
+    expect(android?.allowBackup).toBe(false);
+    expect(android?.blockedPermissions).toEqual(
+      expect.arrayContaining([
+        'android.permission.RECORD_AUDIO',
+        'android.permission.SYSTEM_ALERT_WINDOW',
+      ]),
+    );
   });
 });

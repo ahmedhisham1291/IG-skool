@@ -40,17 +40,28 @@ test('the Android job builds the test app only, from main, and submits nowhere',
   assert.doesNotMatch(android, /permissions:\n(?: {6}.*\n)*? {6}\w+: write/);
 });
 
-test('the iPhone jobs do not run for android, and production on Android stops at once', () => {
+test('the iPhone jobs do not run for android', () => {
   assert.match(job('test'), /inputs\.target == 'test' && inputs\.platform != 'android'/);
   assert.match(
     job('production'),
     /inputs\.target == 'production' && inputs\.platform != 'android'/,
   );
-  const refuse = job('android-production');
-  assert.match(refuse, /if: inputs\.target == 'production' && inputs\.platform == 'android'/);
-  assert.match(refuse, /permissions: \{\}/);
-  assert.match(refuse, /exit 1/);
-  assert.doesNotMatch(refuse, /secrets\.|environment:/);
+});
+
+test('the Android store build needs main, the word production and the approval, and submits nowhere', () => {
+  const android = job('production-android');
+  assert.match(
+    android,
+    /if: github\.ref == 'refs\/heads\/main' && inputs\.target == 'production' && inputs\.platform == 'android'/,
+  );
+  assert.match(android, /environment: production\n/);
+  assert.match(android, /\[ "\$CONFIRM" = production \]/);
+  assert.match(android, /run: node scripts\/app-update\/server-check\.mjs production\n/);
+  assert.match(android, /run: bash scripts\/app-update\/release\.sh build production android\n/);
+  assert.match(android, /persist-credentials: false/);
+  assert.doesNotMatch(android, /ASC_APP_ID|auto-submit|submit/);
+  assert.doesNotMatch(android, /permissions:\n(?: {6}.*\n)*? {6}\w+: write/);
+  assert.doesNotMatch(yml, /android-production:/);
 });
 
 test('every action is pinned to a commit', () => {

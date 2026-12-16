@@ -4,7 +4,9 @@
 #   release.sh update test|production   an over-the-air update (EAS Update) of the JavaScript
 #   release.sh build test|production    a new iPhone build on EAS Build, sent to TestFlight
 #   release.sh build test android       an Android APK of the test app on EAS Build, installed from
-#                                       its expo.dev build page (no store; test only, docs/adr/0064)
+#                                       its expo.dev build page (no store, docs/adr/0064)
+#   release.sh build production android an Android App Bundle of the store app on EAS Build, for
+#                                       Google Play; sent nowhere (docs/RELEASE.md, docs/adr/0101)
 #   release.sh rollback test|production undo the latest update of that channel (or GROUP_ID)
 #   release.sh check test|production    only checks the token, the project and the EAS values
 # Environment: EXPO_TOKEN (the feature switch: empty means off), EAS_PROJECT_ID, CONFIRM (the
@@ -41,11 +43,6 @@ skip() { echo "::notice title=$title::$1"; say "**$title ($target): nothing was 
 refuse() { echo "::error title=$title::$1"; say "**$title ($target) stopped.** $1"; exit 1; }
 read -ra eas_cmd <<<"${EAS_BIN:-npx --yes eas-cli@${EAS_CLI_VERSION:-latest}}"
 eas() { (cd apps/mobile && "${eas_cmd[@]}" "$@"); }
-
-# Android has no store listing yet: only the test app is built, never production.
-if [ "$platform_arg" = android ] && [ "$target" != test ]; then
-  refuse "Android builds are for the test app only: there is no Google Play listing yet. Run \"App build\" with target test and platform android."
-fi
 
 # 1. The switches. Without the token the feature is off and nothing fails.
 [ -n "${EXPO_TOKEN:-}" ] || skip "The secret EXPO_TOKEN is not set (or not as a repository secret), so app updates are off (docs/APP_UPDATES.md, one-time steps)."
@@ -137,7 +134,7 @@ check_eas_env() {
 #     the Android keystore and keeps it on EAS by itself (eas-cli 18.2.0 and later). The summary
 #     links the build page on expo.dev (it needs a sign-in to the Expo account), never the APK
 #     file itself: the run summary of this public repository can be read by anyone.
-if [ "$action" = build ] && [ "$platform_arg" = android ]; then
+if [ "$action" = build ] && [ "$platform_arg" = android ] && [ "$target" = test ]; then
   check_eas_env
   out=$(eas build --platform android --profile "$apk_profile" --non-interactive --no-wait --json)
   id=$(jq -r '.[0].id // empty' <<<"$out")
@@ -160,7 +157,21 @@ if [ "$action" = build ] && [ "$platform_arg" = android ]; then
   exit 0
 fi
 
-# 4b. A build: on EAS, sent to TestFlight. ascAppId is needed to submit without questions; it is
+# 4b. An Android store build: an App Bundle of the production profile, sent nowhere. Google Play
+#     takes the first upload of a new app only by hand in Play Console (docs/RELEASE.md), and the
+#     owner decides which track it goes to. Push on Android needs the EAS file variable
+#     GOOGLE_SERVICES_JSON (docs/SETUP.md); without it the build works and Android push is off.
+if [ "$action" = build ] && [ "$platform_arg" = android ]; then
+  check_eas_env
+  out=$(eas build --platform android --profile "$profile" --non-interactive --no-wait --json)
+  id=$(jq -r '.[0].id // empty' <<<"$out")
+  say "**$title ($target): the Android store build started** (profile \`$profile\`, channel \`$channel\`, build ${id:-unknown}, an App Bundle for Google Play)." \
+    "" \
+    "It takes about 15 to 45 minutes on expo.dev and is sent nowhere. When it is finished, download the .aab file from its build page on expo.dev (your project, Builds) and upload it in Play Console, Testing, Internal testing (docs/RELEASE.md, Google Play)."
+  exit 0
+fi
+
+# 4c. A build: on EAS, sent to TestFlight. ascAppId is needed to submit without questions; it is
 #     written into the runner's copy of eas.json only (eas.json is not part of the fingerprint).
 if [ "$action" = build ]; then
   [ -n "${ASC_APP_ID:-}" ] || skip "The repository variable ASC_APP_ID (the app's Apple ID in App Store Connect) is not set, so builds from GitHub are off (docs/APP_UPDATES.md)."
@@ -176,7 +187,7 @@ if [ "$action" = build ]; then
   exit 0
 fi
 
-# 4c. An update goes only to builds that can run it: for each platform, a finished build on this
+# 4d. An update goes only to builds that can run it: for each platform, a finished build on this
 #     channel must have the fingerprint of this code (the runtime version, docs/adr/0064).
 platforms=()
 for platform in ios android; do

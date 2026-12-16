@@ -23,6 +23,9 @@ apps/mobile/android/
 *.p12
 *.key
 *.mobileprovision
+# Firebase (Android push): the app file comes from an EAS file variable, the key lives on EAS
+google-services.json
+*firebase-adminsdk*.json
 
 # Environment files: commit only the .env.example files
 .env

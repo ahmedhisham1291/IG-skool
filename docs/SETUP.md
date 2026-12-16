@@ -142,7 +142,7 @@ Videos are created with a **signed** playback policy only, so a stream needs a t
 
 Inbox rows are written as soon as the schedule below runs; pushes and emails need their keys. Each part is off while its values are missing.
 
-1. Push: in the Expo account, turn on enhanced push security (Project settings, Credentials) and create an access token. Set it as the Edge Function secret `EXPO_ACCESS_TOKEN`. Without it no push is sent. Upload the Apple push key (APNs) and the Firebase (FCM v1) credentials to EAS, or Expo cannot deliver to the phones.
+1. Push: in the Expo account, turn on enhanced push security (Project settings, Credentials) and create an access token. Set it as the Edge Function secret `EXPO_ACCESS_TOKEN`. Without it no push is sent. Upload the Apple push key (APNs) and the Firebase (FCM v1) credentials to EAS, or Expo cannot deliver to the phones (Android: "Push on Android: the Firebase project" below).
 2. Email: `RESEND_API_KEY` and `EMAIL_FROM` (see above) also send the weekly report to parents.
 3. Scheduler secret: make a long random value (for example `openssl rand -hex 32`). Set it as the Edge Function secret `CRON_SECRET`, and store the same value in Vault, with the project address, in the SQL editor:
    `select vault.create_secret('<the value>', 'cron_secret'); select vault.create_secret('https://<project ref>.supabase.co', 'project_url');`
@@ -151,6 +151,18 @@ Inbox rows are written as soon as the schedule below runs; pushes and emails nee
 5. The migration enables `pg_cron` and `pg_net` and creates two jobs (Integrations, Cron): `send-notification` every minute (it calls the function only when there is work) and `weekly-report` every 5 minutes on Sundays from 15:00 to 18:59 UTC (every 10 before W36); the function works only from 18:00 to 20:59 Cairo time, so summer time needs no change. To test the report by hand: `select net.http_post(url := '<project url>/functions/v1/weekly-report', headers := jsonb_build_object('authorization', 'Bearer <cron secret>', 'content-type', 'application/json'), body := '{"force": true}'::jsonb);` (each parent still gets one report per week).
 6. Note that `pg_net` keeps the request, with the secret header, in `net.http_request_queue` for a short time; only database roles that can log in can read it.
 7. Weekly report size (W36): each run emails up to `weekly_report.batch_size` parents (app_settings, default 100, at most 400). The three hours of the window hold 36 runs: 3,600 families at 100, 10,800 at 300. Raise it in the SQL Editor with `insert into public.app_settings (key, value) values ('weekly_report.batch_size', '300') on conflict (key) do update set value = excluded.value;` (no migration creates this row, so a plain update would change nothing) when the families grow; Resend's team rate limit and the Edge Function wall-clock limit cap it.
+
+### Push on Android: the Firebase project (W172)
+
+Without these steps the Android app still builds and works; only push on Android is off (a parent may allow notifications, but nothing arrives). Nothing here is ever committed: the repository is public, and `google-services.json` and the service account key stay out of it (`.gitignore` covers both).
+
+1. Firebase: open console.firebase.google.com with the Google account kept for the business, **Create a project**, name it `IG Skool`. Turn Google Analytics **off** (the app has no analytics; children use it).
+2. In the project: the Android icon (**Add app**, Android). Android package name: `com.igskool.app` (the store app and the Android test app use the same one; if you ever change `APP_BUNDLE_ID`, add that package too). Nickname `IG Skool`. Leave the SHA-1 empty. **Register app**, then **Download google-services.json** and keep the file on your computer. Skip the remaining steps of the wizard (the build does them).
+3. The key Expo sends pushes with: the gear, **Project settings**, **Service accounts**, **Generate new private key**, **Generate key**. A JSON file downloads. It is a secret: never email it or put it in the repository.
+4. expo.dev, the project, **Project settings**, **Credentials**, **Android**, `com.igskool.app`, **Service credentials**, **FCM V1 service account key**, **Add a service account key**, upload the JSON from step 3, **Save**. Then delete that file from your computer (Expo keeps it; a new one can be made in step 3).
+5. expo.dev, the project, **Environment variables**, **Add variables**: name `GOOGLE_SERVICES_JSON`, type **File**, upload the `google-services.json` from step 2, visibility **Secret**, environments **production** and **preview** (the test app). Save. (With the command line instead: `eas env:set --name GOOGLE_SERVICES_JSON --type file --value ./google-services.json --visibility secret --environment production`, and again with `--environment preview`.)
+6. Nothing else: `app.config.ts` reads `GOOGLE_SERVICES_JSON` on the build server and adds the file to the Android build. The next Android build ("App build", platform android) has push. A build made before these steps has no push: build again. Updates are not affected: the file is left out of the fingerprint (`fingerprint.config.js`, docs/adr/0101), so JavaScript fixes still reach builds with and without it.
+7. Check on a real Android phone (13 or later) with the new build: step 11 below.
 
 ### Push on the phone and the parent's area (W14, W18 phone part)
 
