@@ -31,8 +31,9 @@ const lesson: LessonDetail = {
   publishedAt: null,
   updatedAt: '2026-12-06T12:20:00Z',
   parentsPublished: true,
-  section: { id: '30000000-0000-4000-8000-000000000000', title: 'Geometry' },
+  section: { id: '30000000-0000-4000-8000-000000000000', title: 'Geometry', book: null },
   subject: { id: '10000000-0000-4000-8000-000000000000', title: 'Maths' },
+  alsoIn: [],
   video: null,
 };
 

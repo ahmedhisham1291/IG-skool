@@ -1,0 +1,139 @@
+// E-14: the content reads carry each unit's book and the other units a lesson is shown in
+// (lesson_placements, docs/adr/0108); a year without books reads as before.
+
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('server-only', () => ({}));
+
+let row: unknown = null;
+const chain = {
+  select: () => chain,
+  eq: () => chain,
+  maybeSingle: async () => ({ data: row, error: null }),
+};
+vi.mock('@/lib/supabase/server', () => ({
+  createSupabaseServerClient: async () => ({ from: () => chain }),
+}));
+
+const { getLesson, getSubjectTree } = await import('./queries');
+
+const lesson = (id: string, position: number, placedIn: string[] = []) => ({
+  id,
+  title: `Lesson ${id}`,
+  position,
+  status: 'published',
+  updated_at: '2026-12-19T10:00:00Z',
+  lesson_videos: null,
+  lesson_placements: placedIn.map((section_id) => ({ section_id })),
+});
+const unit = (
+  id: string,
+  title: string,
+  book: string | null,
+  position: number,
+  lessons: ReturnType<typeof lesson>[] = [],
+) => ({
+  id,
+  title,
+  book,
+  position,
+  published: true,
+  lessons,
+  assessments: [],
+});
+const subject = (sections: unknown[]) => ({
+  id: 'subject',
+  slug: 'maths-8',
+  title: 'Mathematics',
+  school_year: 8,
+  published: true,
+  sections,
+});
+
+describe('getSubjectTree', () => {
+  it("brings each unit's book and each lesson's other units, a book's units together", async () => {
+    row = subject([
+      // Stored out of book order: the tree still shows a book's units together.
+      unit('l9-fractions', 'Fractions', 'Learner 9', 100),
+      unit('l8-graphs', 'Graphs', 'Learner 8', 2),
+      unit('l9-graphs', 'Graphs', 'Learner 9', 101),
+      {
+        ...unit('l8-fractions', 'Fractions', 'Learner 8', 1),
+        lessons: [lesson('a', 1, ['l9-fractions', 'l9-graphs']), lesson('b', 2)],
+      },
+      { ...unit('l8-late', 'Ratio', 'Learner 8', 150) },
+    ]);
+    const tree = await getSubjectTree('subject');
+    expect(tree?.sections.map((s) => [s.book, s.title])).toEqual([
+      ['Learner 8', 'Fractions'],
+      ['Learner 8', 'Graphs'],
+      ['Learner 8', 'Ratio'],
+      ['Learner 9', 'Fractions'],
+      ['Learner 9', 'Graphs'],
+    ]);
+    const [placed, plain] = tree?.sections[0]?.lessons ?? [];
+    expect(placed?.alsoIn).toEqual([
+      { id: 'l9-fractions', title: 'Fractions', book: 'Learner 9' },
+      { id: 'l9-graphs', title: 'Graphs', book: 'Learner 9' },
+    ]);
+    expect(plain?.alsoIn).toEqual([]);
+  });
+
+  it('keeps a year without books in its stored order, with no books and no other units', async () => {
+    row = subject([
+      unit('algebra', 'Algebra', null, 2),
+      { ...unit('number', 'Number', null, 1), lessons: [lesson('c', 1)] },
+    ]);
+    const tree = await getSubjectTree('subject');
+    expect(tree?.sections.map((s) => [s.book, s.title])).toEqual([
+      [null, 'Number'],
+      [null, 'Algebra'],
+    ]);
+    expect(tree?.sections[0]?.lessons[0]?.alsoIn).toEqual([]);
+  });
+});
+
+describe('getLesson', () => {
+  const lessonRow = (placements: unknown[], book: string | null) => ({
+    id: 'a',
+    title: 'Adding fractions',
+    summary: '',
+    notes_md: '',
+    lab_slug: null,
+    status: 'published',
+    published_at: null,
+    updated_at: '2026-12-19T10:00:00Z',
+    sections: {
+      id: 'home',
+      title: 'Fractions',
+      book,
+      published: true,
+      subjects: { id: 'subject', title: 'Mathematics', published: true },
+    },
+    lesson_placements: placements,
+    lesson_videos: null,
+  });
+
+  it("brings its home unit's book and the other units it is shown in", async () => {
+    row = lessonRow(
+      [
+        { sections: { id: 'l9-graphs', title: 'Graphs', book: 'Learner 9', position: 101 } },
+        { sections: { id: 'l9-fractions', title: 'Fractions', book: 'Learner 9', position: 100 } },
+      ],
+      'Learner 8',
+    );
+    const detail = await getLesson('a');
+    expect(detail?.section).toEqual({ id: 'home', title: 'Fractions', book: 'Learner 8' });
+    expect(detail?.alsoIn).toEqual([
+      { id: 'l9-fractions', title: 'Fractions', book: 'Learner 9' },
+      { id: 'l9-graphs', title: 'Graphs', book: 'Learner 9' },
+    ]);
+  });
+
+  it('reads a lesson of a year without books as before', async () => {
+    row = lessonRow([], null);
+    const detail = await getLesson('a');
+    expect(detail?.section).toEqual({ id: 'home', title: 'Fractions', book: null });
+    expect(detail?.alsoIn).toEqual([]);
+  });
+});

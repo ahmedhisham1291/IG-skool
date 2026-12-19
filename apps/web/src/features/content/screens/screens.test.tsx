@@ -151,15 +151,24 @@ const tree: SubjectTree = {
     {
       id: id(3),
       title: 'Algebra',
+      book: null,
       published: false,
       lessons: [
-        { id: id(4), title: 'Brackets', status: 'draft', videoStatus: null, updatedAt: '' },
+        {
+          id: id(4),
+          title: 'Brackets',
+          status: 'draft',
+          videoStatus: null,
+          updatedAt: '',
+          alsoIn: [],
+        },
         {
           id: id(5),
           title: 'Quadratics',
           status: 'published',
           videoStatus: 'ready',
           updatedAt: '',
+          alsoIn: [],
         },
       ],
       unitTest: {
@@ -240,8 +249,9 @@ const lesson: LessonDetail = {
   publishedAt: null,
   updatedAt: '2026-12-06T12:20:00Z',
   parentsPublished: true,
-  section: { id: id(3), title: 'Mensuration' },
+  section: { id: id(3), title: 'Mensuration', book: null },
   subject: { id: id(1), title: 'Maths' },
+  alsoIn: [],
   video: null,
 };
 

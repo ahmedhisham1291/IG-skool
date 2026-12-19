@@ -26,12 +26,22 @@ export interface SubjectSummary {
   lessonCount: number;
 }
 
+/** A unit (section) as other places name it: its title and its book (docs/adr/0108). */
+export interface UnitRef {
+  id: string;
+  title: string;
+  /** The book the unit belongs to, such as "Learner 9"; null in a year without books. */
+  book: string | null;
+}
+
 export interface LessonSummary {
   id: string;
   title: string;
   status: LessonStatus;
   videoStatus: VideoStatus | null;
   updatedAt: string;
+  /** The other units the lesson is also shown in (lesson_placements), in tree order. */
+  alsoIn: UnitRef[];
 }
 
 /** The end-of-unit test of a section (W66c): an exam of the section, not of a lesson. */
@@ -47,6 +57,8 @@ export interface SectionUnitTest {
 export interface SectionWithLessons {
   id: string;
   title: string;
+  /** Null in a year without books (docs/adr/0108). */
+  book: string | null;
   published: boolean;
   lessons: LessonSummary[];
   unitTest: SectionUnitTest | null;
@@ -79,8 +91,10 @@ export interface LessonDetail {
   updatedAt: string;
   /** Live only when the section and the subject are published too. */
   parentsPublished: boolean;
-  section: { id: string; title: string };
+  section: UnitRef;
   subject: { id: string; title: string };
+  /** The other units the lesson is also shown in (lesson_placements). */
+  alsoIn: UnitRef[];
   video: LessonVideo | null;
 }
 

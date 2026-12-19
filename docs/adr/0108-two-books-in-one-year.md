@@ -64,5 +64,14 @@ Option 3.
   run re-imports the 36 lessons in place (no video work: the video hash is separate); runs after
   that report them unchanged.
 - The web panel's content pages list a unit's own lessons only; placements are managed by
-  books.json. A phone app from before this change shows the Learner 9 units with their counts but
-  without the placed lessons until it gets the update (JavaScript only, by app update).
+  books.json. Wherever the panel names a unit it names its book too: a small "Learner 9" before
+  the lesson count in the subject tree (a book's units kept together on screen, stored positions
+  unchanged), and the path "Learner 9 › Fractions" in menus, dialogs, the lesson's path, the
+  unit pickers of quizzes, exams and files, and the class pages; a unit without a book shows its
+  title alone. Because hiding or deleting a lesson's home unit, or drafting or deleting the
+  lesson, takes it from every unit that shows it, the panel says so first: a lesson row reads
+  "Also in Learner 9 › Fractions", the unit's Hide item and delete dialog say how many of its
+  lessons go from which other units, and the lesson editor's state note and delete dialog name
+  them (review E-14, 19 Dec). A phone app from before this change shows the Learner 9 units with
+  their counts but without the placed lessons until it gets the update (JavaScript only, by app
+  update).

@@ -78,7 +78,7 @@ function LessonPreviewScreen({
         <div className="flex flex-col gap-5 px-6 pt-6 pb-8">
           <div className="flex flex-col gap-2">
             <p className="text-text-muted type-caption">
-              {pathText(lesson.subject.title, lesson.section.title)}
+              {pathText(lesson.subject.title, lesson.section.book ?? '', lesson.section.title)}
             </p>
             <h2 className="text-ink type-title">{lesson.title}</h2>
             {lesson.summary ? (

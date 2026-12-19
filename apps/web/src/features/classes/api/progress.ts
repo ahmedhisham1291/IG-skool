@@ -23,6 +23,7 @@ import { z } from 'zod';
 import { readAllRows } from '@/lib/data/all-rows';
 import { logger } from '@/lib/logger';
 import { fromDbError } from '@/lib/results';
+import { pathText } from '@/lib/utils';
 import { callFunction } from '@/lib/supabase/functions';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { average } from '../model/grid';
@@ -75,11 +76,12 @@ async function classInfo({ supabase, staff }: StaffClient, id: string): Promise<
 async function sectionsOf(supabase: ServerSupabase, subjectId: string): Promise<SectionInfo[]> {
   const { data, error } = await supabase
     .from('sections')
-    .select('id, title')
+    .select('id, title, book')
     .eq('subject_id', subjectId)
     .order('position');
   if (error) throw fromDbError('classes.sections', error);
-  return data;
+  // A year with two books names each unit's book (docs/adr/0108).
+  return data.map((s) => ({ id: s.id, title: pathText(s.book ?? '', s.title) }));
 }
 
 async function memberOf(

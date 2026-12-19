@@ -51,6 +51,7 @@ export const mockSubjectTree: SubjectTree = {
     {
       id: id(10),
       title: 'Mensuration',
+      book: null,
       published: true,
       lessons: [
         {
@@ -59,6 +60,7 @@ export const mockSubjectTree: SubjectTree = {
           status: 'published',
           videoStatus: 'ready',
           updatedAt: at,
+          alsoIn: [],
         },
         {
           id: id(21),
@@ -66,6 +68,7 @@ export const mockSubjectTree: SubjectTree = {
           status: 'published',
           videoStatus: 'ready',
           updatedAt: at,
+          alsoIn: [],
         },
         {
           id: id(22),
@@ -73,6 +76,7 @@ export const mockSubjectTree: SubjectTree = {
           status: 'draft',
           videoStatus: 'uploading',
           updatedAt: at,
+          alsoIn: [],
         },
         {
           id: id(23),
@@ -80,6 +84,7 @@ export const mockSubjectTree: SubjectTree = {
           status: 'draft',
           videoStatus: null,
           updatedAt: at,
+          alsoIn: [],
         },
       ],
       unitTest: {
@@ -93,6 +98,7 @@ export const mockSubjectTree: SubjectTree = {
     {
       id: id(11),
       title: 'Algebra',
+      book: null,
       published: false,
       lessons: [
         {
@@ -101,6 +107,7 @@ export const mockSubjectTree: SubjectTree = {
           status: 'draft',
           videoStatus: 'errored',
           updatedAt: at,
+          alsoIn: [],
         },
         {
           id: id(25),
@@ -108,11 +115,12 @@ export const mockSubjectTree: SubjectTree = {
           status: 'draft',
           videoStatus: null,
           updatedAt: at,
+          alsoIn: [],
         },
       ],
       unitTest: null,
     },
-    { id: id(12), title: 'Statistics', published: false, lessons: [], unitTest: null },
+    { id: id(12), title: 'Statistics', book: null, published: false, lessons: [], unitTest: null },
   ],
 };
 
@@ -149,7 +157,66 @@ export const mockLesson: LessonDetail = {
   publishedAt: null,
   updatedAt: at,
   parentsPublished: true,
-  section: { id: id(10), title: 'Mensuration' },
+  section: { id: id(10), title: 'Mensuration', book: null },
   subject: { id: id(1), title: 'Mathematics' },
+  alsoIn: [],
   video: { status: 'ready', durationS: 754 },
+};
+
+// Year 8 follows two books (docs/adr/0108): units of the same title in each, and lessons of the
+// first book also shown in units of the second.
+const l8Fractions = { id: id(40), title: 'Fractions', book: 'Learner 8' };
+const l8Graphs = { id: id(41), title: 'Graphs', book: 'Learner 8' };
+const l9Fractions = { id: id(42), title: 'Fractions', book: 'Learner 9' };
+const l9Graphs = { id: id(43), title: 'Graphs', book: 'Learner 9' };
+const lessonOf = (n: number, title: string, alsoIn: (typeof l9Fractions)[]) => ({
+  id: id(n),
+  title,
+  status: 'published' as const,
+  videoStatus: 'ready' as const,
+  updatedAt: at,
+  alsoIn,
+});
+
+export const mockBooksTree: SubjectTree = {
+  id: id(2),
+  slug: 'mathematics-year-8',
+  schoolYear: 8,
+  title: 'Mathematics',
+  published: true,
+  sections: [
+    {
+      ...l8Fractions,
+      published: true,
+      lessons: [
+        lessonOf(50, 'Adding and subtracting fractions', [l9Fractions]),
+        lessonOf(51, 'Multiplying a fraction by an integer', []),
+      ],
+      unitTest: null,
+    },
+    {
+      ...l8Graphs,
+      published: true,
+      lessons: [lessonOf(52, 'Straight-line graphs', [l9Graphs])],
+      unitTest: null,
+    },
+    {
+      ...l9Fractions,
+      published: true,
+      lessons: [lessonOf(53, 'Dividing by a fraction', [])],
+      unitTest: null,
+    },
+    { ...l9Graphs, published: true, lessons: [], unitTest: null },
+  ],
+};
+
+export const mockPlacedLesson: LessonDetail = {
+  ...mockLesson,
+  id: id(50),
+  title: 'Adding and subtracting fractions',
+  labSlug: null,
+  status: 'published',
+  publishedAt: at,
+  section: l8Fractions,
+  alsoIn: [l9Fractions],
 };

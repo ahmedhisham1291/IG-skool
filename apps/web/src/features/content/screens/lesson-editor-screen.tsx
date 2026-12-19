@@ -27,6 +27,7 @@ import { appendPicture } from '../model/pictures';
 import { StatusBadge } from '../components/status-badge';
 import { useContentAction } from '../hooks/use-content-action';
 import { contentPaths } from '../model/paths';
+import { unitList } from '../model/units';
 import { lessonFormSchema, type LessonForm } from '../model/schemas';
 import type { ContentActions, LessonDetail, LessonStatus } from '../model/types';
 
@@ -139,6 +140,8 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
     });
 
   const published = status === 'published';
+  // The other units that show this lesson lose it too when it is drafted or deleted (adr 0108).
+  const placedIn = lesson.alsoIn.length > 0 ? unitList(lesson.alsoIn) : null;
 
   return (
     <>
@@ -195,6 +198,7 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
                 ? t.editor.liveNote
                 : t.editor.hiddenParentNote
               : t.editor.draftNote}
+            {placedIn ? ` ${t.editor.alsoShown(placedIn)}` : null}
           </Notice>
           <TextField
             label={t.forms.title}
@@ -265,6 +269,7 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
         onOpenChange={setConfirmDelete}
         title={lesson.title}
         body={t.dialogs.deleteLesson}
+        note={placedIn ? t.dialogs.deleteLessonPlaced(placedIn) : undefined}
         confirmLabel={t.dialogs.confirmDelete(t.kinds.lesson)}
         pending={remove.pending}
         onConfirm={async () => {

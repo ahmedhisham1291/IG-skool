@@ -17,6 +17,7 @@ import { TitleDialog } from '../components/title-dialog';
 import { useContentAction } from '../hooks/use-content-action';
 import { contentPaths } from '../model/paths';
 import type { ContentActions, SectionWithLessons, SubjectTree } from '../model/types';
+import { placedCount, unitList, unitName, unitsShowing } from '../model/units';
 
 const t = strings.content;
 
@@ -101,7 +102,7 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
         <SortableList
           items={subject.sections}
           getId={(s) => s.id}
-          getLabel={(s) => s.title}
+          getLabel={unitName}
           label={t.subject.sectionsLabel}
           className="flex flex-col gap-4"
           onReorder={async (ids) =>
@@ -163,7 +164,9 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
         onOpenChange={(open) => !open && close()}
         heading={t.dialogs.createLesson}
         description={
-          dialog?.type === 'add-lesson' ? t.dialogs.createLessonIn(dialog.section.title) : undefined
+          dialog?.type === 'add-lesson'
+            ? t.dialogs.createLessonIn(unitName(dialog.section))
+            : undefined
         }
         submitLabel={t.section.addLesson}
         pending={create.pending}
@@ -193,8 +196,9 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
         <DeleteDialog
           open
           onOpenChange={(open) => !open && close()}
-          title={dialog.section.title}
+          title={unitName(dialog.section)}
           body={t.dialogs.deleteSection(t.counts.lessons(dialog.section.lessons.length))}
+          note={placedNote(dialog.section)}
           confirmLabel={t.dialogs.confirmDelete(t.kinds.section)}
           pending={remove.pending}
           onConfirm={async () =>
@@ -204,6 +208,13 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
       ) : null}
     </>
   );
+}
+
+/** The lessons of a unit that other units show too go from there with it (adr 0108). */
+function placedNote(section: SectionWithLessons): string | undefined {
+  const placed = placedCount(section.lessons);
+  if (placed === 0) return undefined;
+  return t.dialogs.deleteSectionPlaced(placed, unitList(unitsShowing(section.lessons)));
 }
 
 export { SubjectScreen };

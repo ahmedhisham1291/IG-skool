@@ -15,7 +15,7 @@ export type UploadState =
   | { kind: 'sending'; fileName: string; progress: number; replacing: boolean }
   | { kind: 'sent'; replacing: boolean }
   | { kind: 'cancelled' }
-  | { kind: 'failed'; code: ErrorCode | 'upload' };
+  | { kind: 'failed'; code: ErrorCode | 'upload' | 'not_video' };
 
 export function useUpload(
   lessonId: string,
@@ -56,5 +56,8 @@ export function useUpload(
   );
 
   const cancel = React.useCallback(() => abort.current?.abort(), []);
-  return { state, start, cancel };
+  /** A chosen file that is not a video: nothing is sent, the panel says why. */
+  const refuse = React.useCallback(() => setState({ kind: 'failed', code: 'not_video' }), []);
+
+  return { state, start, cancel, refuse };
 }

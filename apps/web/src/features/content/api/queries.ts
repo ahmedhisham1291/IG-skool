@@ -13,7 +13,9 @@ import type {
   SectionWithLessons,
   SubjectSummary,
   SubjectTree,
+  UnitRef,
 } from '../model/types';
+import { groupByBook } from '../model/units';
 
 function fail(error: { code?: string }): never {
   const failure = failureFrom(error);
@@ -70,16 +72,23 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
   const { data, error } = await supabase
     .from('subjects')
     .select(
-      'id, slug, title, school_year, published, sections(id, title, position, published, lessons(id, title, position, status, updated_at, lesson_videos(status)), assessments(id, title, kind, lesson_id, published, assessment_questions(count)))',
+      'id, slug, title, school_year, published, sections(id, title, book, position, published, lessons(id, title, position, status, updated_at, lesson_videos(status), lesson_placements(section_id)), assessments(id, title, kind, lesson_id, published, assessment_questions(count)))',
     )
     .eq('id', id)
     .maybeSingle();
   if (error) fail(error);
   if (!data) return null;
 
-  const sections: SectionWithLessons[] = [...data.sections].sort(byPosition).map((section) => ({
+  // A book's units stay together; a lesson's other units come in the tree's order (adr 0108).
+  const ordered = groupByBook([...data.sections].sort(byPosition));
+  const units: UnitRef[] = ordered.map(({ id, title, book }) => ({ id, title, book }));
+  const alsoIn = (placements: { section_id: string }[]): UnitRef[] =>
+    units.filter((unit) => placements.some((p) => p.section_id === unit.id));
+
+  const sections: SectionWithLessons[] = ordered.map((section) => ({
     id: section.id,
     title: section.title,
+    book: section.book,
     published: section.published,
     lessons: [...section.lessons].sort(byPosition).map((lesson): LessonSummary => ({
       id: lesson.id,
@@ -87,6 +96,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
       status: lesson.status,
       videoStatus: lesson.lesson_videos?.status ?? null,
       updatedAt: lesson.updated_at,
+      alsoIn: alsoIn(lesson.lesson_placements),
     })),
     unitTest: unitTestOf(section.assessments),
   }));
@@ -106,7 +116,7 @@ export async function getLesson(id: string): Promise<LessonDetail | null> {
   const { data, error } = await supabase
     .from('lessons')
     .select(
-      'id, title, summary, notes_md, lab_slug, status, published_at, updated_at, sections(id, title, published, subjects(id, title, published)), lesson_videos(status, duration_s)',
+      'id, title, summary, notes_md, lab_slug, status, published_at, updated_at, sections(id, title, book, published, subjects(id, title, published)), lesson_placements(sections(id, title, book, position)), lesson_videos(status, duration_s)',
     )
     .eq('id', id)
     .maybeSingle();
@@ -126,8 +136,11 @@ export async function getLesson(id: string): Promise<LessonDetail | null> {
     publishedAt: data.published_at,
     updatedAt: data.updated_at,
     parentsPublished: section.published && subject.published,
-    section: { id: section.id, title: section.title },
+    section: { id: section.id, title: section.title, book: section.book },
     subject: { id: subject.id, title: subject.title },
+    alsoIn: groupByBook(data.lesson_placements.map((p) => p.sections).sort(byPosition)).map(
+      ({ id, title, book }) => ({ id, title, book }),
+    ),
     video: video
       ? {
           status: video.status,
