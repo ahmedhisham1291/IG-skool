@@ -1,12 +1,12 @@
 // Expo Observe (EAS): start-up and performance metrics and native crash reports. Off at launch
-// (docs/adr/0105): it runs only in a build made with APP_OBSERVE=on (`extra.observe`) and linked
-// to EAS (`extra.eas.projectId`); the privacy policy must be changed before that.
+// (docs/adr/0105): it runs only in a build made with APP_OBSERVE=on and linked to EAS (both read
+// in lib/env.ts as `build`); the privacy policy must be changed before that.
 // JavaScript errors go to the logger and Sentry instead, scrubbed (lib/monitoring.ts), because an
 // error's message may quote what a user typed. Network traces and route integrations stay off,
 // so no address, route parameter or id is recorded.
 
-import Constants from 'expo-constants';
 import { Observe } from 'expo-observe';
+import { build } from './env';
 
 export { ObserveInteractiveMarker, ObserveRoot } from 'expo-observe';
 
@@ -21,7 +21,5 @@ export function observeConfig(projectId: unknown, dev: boolean, enabled: unknown
 }
 
 export function startObserve(): void {
-  const extra = Constants.expoConfig?.extra as
-    { observe?: unknown; eas?: { projectId?: unknown } } | undefined;
-  Observe.configure(observeConfig(extra?.eas?.projectId, __DEV__, extra?.observe));
+  Observe.configure(observeConfig(build.easProjectId, __DEV__, build.observe));
 }

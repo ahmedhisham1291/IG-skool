@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { saveProgressResponse } from '@ig-skool/shared';
+import { HEARTBEAT_SLACK_S, saveProgressResponse } from '@ig-skool/shared';
 import { abuseTests } from '../_shared/testing/abuse.ts';
 import { advance, call, setup, type TestEnv } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
 import { KID1, start, submit } from '../_shared/testing/learning_calls.ts';
-import { HEARTBEAT_SLACK_S, spec } from './logic.ts';
+import { spec } from './logic.ts';
 
 abuseTests({
   spec,

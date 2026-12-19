@@ -24,8 +24,6 @@ export const codeSchema = matches(oneTimeCodeSchema, v.code);
 export const kidSignInSchema = z.object({
   code: z.string().transform(normalizeKidCode).pipe(matches(kidCodeSchema, v.kidCode)),
 });
-export type KidSignInInput = z.input<typeof kidSignInSchema>;
-export type KidSignInValues = z.infer<typeof kidSignInSchema>;
 
 export const adultSignInSchema = z.object({ email, password: currentPassword });
 export type AdultSignInValues = z.infer<typeof adultSignInSchema>;
@@ -38,7 +36,6 @@ export const signUpSchema = z.object({ email, password: z.string() }).superRefin
 export type SignUpValues = z.infer<typeof signUpSchema>;
 
 export const emailOnlySchema = z.object({ email });
-export type EmailOnlyValues = z.infer<typeof emailOnlySchema>;
 
 export function newPasswordSchema(context: { email?: string }) {
   return z.object({ code: codeSchema, password: z.string() }).superRefine((values, ctx) => {
@@ -59,4 +56,3 @@ export const phoneSchema = z.object({
   }),
 });
 export type PhoneInput = z.input<typeof phoneSchema>;
-export type PhoneValues = z.output<typeof phoneSchema>;

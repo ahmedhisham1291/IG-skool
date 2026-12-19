@@ -1,12 +1,9 @@
 // Rules of the player that need no device: when to ask for new tokens, where to resume, the
 // speeds, the captions cycle and where the username floats. Pure, so every case is tested.
+import { PLAYBACK_SPEEDS } from '@ig-skool/shared';
 
 /** Ask for new tokens this long before they stop working. */
 export const TOKEN_REFRESH_MARGIN_MS = 10 * 60_000;
-/** Speeds the player offers, in the order a tap cycles through them. save-progress accepts
- * watched time up to twice real time, so 2 is the fastest. */
-export const SPEEDS = [1, 1.25, 1.5, 2, 0.75] as const;
-export const MAX_SPEED = 2;
 
 /** Milliseconds until the tokens should be renewed; 0 when that is now. */
 export function refreshDelayMs(expiresAt: string, nowMs: number): number {
@@ -34,8 +31,9 @@ export function resumePosition(lastPositionS: number, durationS: number | null):
 }
 
 export function nextSpeed(current: number): number {
-  const index = SPEEDS.findIndex((s) => s === current);
-  return SPEEDS[(index + 1) % SPEEDS.length] ?? 1;
+  // The speeds and their order are the shared watch allowance (docs/adr/0031).
+  const index = PLAYBACK_SPEEDS.findIndex((s) => s === current);
+  return PLAYBACK_SPEEDS[(index + 1) % PLAYBACK_SPEEDS.length] ?? 1;
 }
 
 /** "1×", "1.25×". */

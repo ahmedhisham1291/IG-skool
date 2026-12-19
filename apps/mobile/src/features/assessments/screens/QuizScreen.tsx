@@ -14,7 +14,7 @@ import { leave } from '../hooks/useLeave';
 import { useStartAttempt } from '../hooks/useAttempts';
 import { QuestionImagesProvider } from '../hooks/useQuestionImages';
 import { useQuizPlayer } from '../hooks/useQuizPlayer';
-import { draftChoice, draftText, isAnswered, type Draft } from '../model/answers';
+import { draftChoice, draftText, isAnswered, usesKeypad, type Draft } from '../model/answers';
 import type { KeypadKey } from '../model/keypad';
 import type { AttemptQuestion, MarkedAnswer, StartAttemptResponse } from '../model/types';
 
@@ -46,7 +46,7 @@ export interface QuizViewProps {
 
 export function QuizView(p: QuizViewProps) {
   const { question, result } = p;
-  const keypad = question.type !== 'mcq';
+  const keypad = usesKeypad(question);
   const primary = result ? (
     <Button
       label={p.isLast ? words.finish : words.next}

@@ -34,6 +34,5 @@ export const trackData = z.object({
   status: z.string().optional(),
 });
 
-export type UploadData = z.infer<typeof uploadData>;
 export type AssetData = z.infer<typeof assetData>;
 export type TrackData = z.infer<typeof trackData>;

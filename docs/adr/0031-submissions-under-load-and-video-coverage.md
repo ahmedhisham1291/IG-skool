@@ -41,3 +41,5 @@ Video progress (this replaces the progress part of docs/adr/0016):
 ## Consequences
 
 A kid gets 75 seconds after the deadline in which a delivered submission counts; the timer still ends the exam at the deadline on the phone. Old app builds that send `watched_s` get `bad_request` from `save-progress` until they update (no store release had shipped). If load tests show submissions still landing after the grace, revisit the spread and the grace together.
+
+The watch allowance is written once, in `packages/shared/src/api/coverage.ts`: the speeds the player offers (`PLAYBACK_SPEEDS`), the heartbeat (`HEARTBEAT_S`), the rate `save-progress` passes to `save_watch()` (`MAX_PLAYBACK_RATE`, the fastest speed offered) and the slack (`HEARTBEAT_SLACK_S`, one heartbeat at that speed plus 15 seconds of jitter). The phone's player and heartbeat and the function read them from there, so a faster speed or a longer heartbeat moves the server's cap with it, and a shared test checks that the cap covers an honest save at every offered speed.

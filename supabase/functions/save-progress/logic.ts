@@ -2,22 +2,19 @@
 // The phone sends the parts it has watched; save_watch() in SQL unions them with the stored
 // coverage in one round trip, so watching a part again adds nothing (docs/adr/0031). Coverage may
 // grow at most as fast as the video can play since the last save (MAX_PLAYBACK_RATE, plus
-// HEARTBEAT_SLACK_S), so a client cannot claim the whole video at once. Reaching
+// HEARTBEAT_SLACK_S, both derived in the shared package from the player's speeds and heartbeat),
+// so a client cannot claim the whole video at once. Reaching
 // COMPLETION_WATCHED_PCT completes the lesson when its exam has been submitted.
 import type { z } from 'zod';
-import { AppError, COMPLETION_WATCHED_PCT } from '@ig-skool/shared';
+import {
+  AppError,
+  COMPLETION_WATCHED_PCT,
+  HEARTBEAT_SLACK_S,
+  MAX_PLAYBACK_RATE,
+} from '@ig-skool/shared';
 import { completeIfDone } from '../_shared/attempts.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
-
-/** Fastest playback speed the player offers. */
-export const MAX_PLAYBACK_RATE = 2;
-/**
- * Seconds of coverage a save may add beyond what the elapsed time explains: one 30-second
- * heartbeat at the fastest speed (60 s), plus 15 s for timer and network jitter. It is also all
- * that a first save may claim.
- */
-export const HEARTBEAT_SLACK_S = 75;
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   name: 'save-progress',
