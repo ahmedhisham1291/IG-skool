@@ -2350,26 +2350,36 @@ COMMENT ON TABLE "public"."lesson_placements" IS 'A lesson shown in a second uni
 CREATE OR REPLACE VIEW "public"."v_section_progress" WITH ("security_invoker"='true') AS
  SELECT "k"."id" AS "kid_id",
     "s"."id" AS "section_id",
-    "count"("lp"."lesson_id") AS "lessons_total",
-    "count"("lp"."completed_at") AS "lessons_completed",
+    COALESCE("lp"."lessons_total", (0)::bigint) AS "lessons_total",
+    COALESCE("lp"."lessons_completed", (0)::bigint) AS "lessons_completed",
         CASE
-            WHEN ("count"("lp"."lesson_id") = 0) THEN (0)::numeric
-            ELSE "round"(((100.0 * ("count"("lp"."completed_at"))::numeric) / ("count"("lp"."lesson_id"))::numeric), 2)
+            WHEN (COALESCE("lp"."lessons_total", (0)::bigint) = 0) THEN (0)::numeric
+            ELSE "round"(((100.0 * ("lp"."lessons_completed")::numeric) / ("lp"."lessons_total")::numeric), 2)
         END AS "completed_pct",
-    "round"("avg"("lp"."best_exam_pct"), 2) AS "avg_best_exam_pct",
+    "lp"."avg_best_exam_pct",
     "s"."subject_id",
     "s"."title" AS "section_title",
     "s"."position" AS "section_position",
-    "max"("lp"."last_activity_at") AS "last_activity_at",
+    "lp"."last_activity_at",
     "s"."book"
    FROM ((("public"."profiles" "k"
      CROSS JOIN "public"."sections" "s")
      JOIN "public"."subjects" "su" ON ((("su"."id" = "s"."subject_id") AND "su"."published" AND ("su"."school_year" = "k"."school_year"))))
-     LEFT JOIN "public"."v_lesson_progress" "lp" ON ((("lp"."kid_id" = "k"."id") AND (("lp"."section_id" = "s"."id") OR (EXISTS ( SELECT 1
-           FROM "public"."lesson_placements" "pl"
-          WHERE (("pl"."lesson_id" = "lp"."lesson_id") AND ("pl"."section_id" = "s"."id"))))) AND "public"."lesson_completable"("lp"."lesson_id"))))
-  WHERE (("k"."role" = 'kid'::"public"."app_role") AND "s"."published")
-  GROUP BY "k"."id", "s"."id", "s"."subject_id", "s"."title", "s"."position", "s"."book";
+     LEFT JOIN ( SELECT "v"."kid_id",
+            "u"."unit_id",
+            "count"("v"."lesson_id") AS "lessons_total",
+            "count"("v"."completed_at") AS "lessons_completed",
+            "round"("avg"("v"."best_exam_pct"), 2) AS "avg_best_exam_pct",
+            "max"("v"."last_activity_at") AS "last_activity_at"
+           FROM ("public"."v_lesson_progress" "v"
+             CROSS JOIN LATERAL ( SELECT "v"."section_id" AS "unit_id"
+                UNION
+                 SELECT "pl"."section_id" AS "unit_id"
+                   FROM "public"."lesson_placements" "pl"
+                  WHERE ("pl"."lesson_id" = "v"."lesson_id")) "u")
+          WHERE "public"."lesson_completable"("v"."lesson_id")
+          GROUP BY "v"."kid_id", "u"."unit_id") "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."unit_id" = "s"."id"))))
+  WHERE (("k"."role" = 'kid'::"public"."app_role") AND "s"."published");
 
 
 ALTER VIEW "public"."v_section_progress" OWNER TO "postgres";
@@ -2515,18 +2525,25 @@ CREATE OR REPLACE VIEW "public"."v_unit_test_progress" WITH ("security_invoker"=
      LEFT JOIN "tries" "tr" ON ((("tr"."kid_id" = "k"."id") AND ("tr"."assessment_id" = "tests"."assessment_id"))))
      CROSS JOIN LATERAL ( SELECT ("count"(*))::integer AS "lessons_total",
             ("count"(*) FILTER (WHERE ("p"."completed_at" IS NOT NULL)))::integer AS "lessons_done"
-           FROM ("public"."lessons" "l"
-             LEFT JOIN "public"."lesson_progress" "p" ON ((("p"."lesson_id" = "l"."id") AND ("p"."kid_id" = "k"."id"))))
-          WHERE ((("l"."section_id" = "tests"."section_id") OR (EXISTS ( SELECT 1
+           FROM ((((( SELECT "l_1"."id" AS "lesson_id"
+                   FROM "public"."lessons" "l_1"
+                  WHERE ("l_1"."section_id" = "tests"."section_id")
+                UNION
+                 SELECT "pl"."lesson_id"
                    FROM "public"."lesson_placements" "pl"
-                  WHERE (("pl"."lesson_id" = "l"."id") AND ("pl"."section_id" = "tests"."section_id"))))) AND ("l"."status" = 'published'::"public"."lesson_status") AND "public"."lesson_completable"("l"."id"))) "lc")
+                  WHERE ("pl"."section_id" = "tests"."section_id")) "u"
+             JOIN "public"."lessons" "l" ON (("l"."id" = "u"."lesson_id")))
+             JOIN "public"."sections" "hs" ON (("hs"."id" = "l"."section_id")))
+             JOIN "public"."subjects" "hsu" ON (("hsu"."id" = "hs"."subject_id")))
+             LEFT JOIN "public"."lesson_progress" "p" ON ((("p"."lesson_id" = "l"."id") AND ("p"."kid_id" = "k"."id"))))
+          WHERE (("l"."status" = 'published'::"public"."lesson_status") AND "hs"."published" AND "hsu"."published" AND "public"."lesson_completable"("l"."id"))) "lc")
   WHERE ("k"."role" = 'kid'::"public"."app_role");
 
 
 ALTER VIEW "public"."v_unit_test_progress" OWNER TO "postgres";
 
 
-COMMENT ON VIEW "public"."v_unit_test_progress" IS 'Each published unit test (a section exam) of a kid''s year with the kid''s attempts used, best percentage, status (W66c), and the lessons of the unit done; locked until all are done (W81), counting only lessons that can be completed (lesson_completable). RLS of the caller applies.';
+COMMENT ON VIEW "public"."v_unit_test_progress" IS 'Each published unit test (a section exam) of a kid''s year with the kid''s attempts used, best percentage, status (W66c), and the lessons shown in the unit done (its own and the ones placed in it, W181); locked until all are done (W81), counting only live lessons (published, in a published home unit and subject) that can be completed (lesson_completable). RLS of the caller applies.';
 
 
 
@@ -3991,21 +4008,6 @@ $$;
 ALTER FUNCTION "public"."section_is_live"("section" "uuid") OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."session_is_active"("p_user" "uuid", "p_session" "uuid") RETURNS boolean
-    LANGUAGE "sql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-  select exists (
-    select 1 from auth.sessions s
-    where s.id = p_session and s.user_id = p_user
-      and (s.not_after is null or s.not_after > now())
-  )
-$$;
-
-
-ALTER FUNCTION "public"."session_is_active"("p_user" "uuid", "p_session" "uuid") OWNER TO "postgres";
-
-
 CREATE OR REPLACE FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "uuid") RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -4831,7 +4833,8 @@ CREATE OR REPLACE FUNCTION "public"."weekly_report_candidates"("p_week" "date", 
       where k.parent_id = p.id and k.role = 'kid' and k.deactivated_at is null)
     and not exists (
       select 1 from public.weekly_reports w where w.parent_id = p.id and w.week_ending = p_week)
-  order by p.id
+  order by (select max(w.week_ending) from public.weekly_reports w where w.parent_id = p.id) asc nulls first,
+    p.id
   limit least(greatest(coalesce(p_limit, 100), 1), 500);
 $$;
 
@@ -6153,6 +6156,10 @@ CREATE INDEX "push_tokens_token_idx" ON "public"."push_tokens" USING "btree" ("t
 
 
 CREATE INDEX "questions_created_at_idx" ON "public"."questions" USING "btree" ("created_at" DESC);
+
+
+
+CREATE INDEX "questions_created_by_idx" ON "public"."questions" USING "btree" ("created_by");
 
 
 
@@ -8124,11 +8131,6 @@ GRANT ALL ON FUNCTION "public"."second_step_try"("p_user" "uuid", "p_method" "te
 REVOKE ALL ON FUNCTION "public"."section_is_live"("section" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."section_is_live"("section" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."section_is_live"("section" "uuid") TO "service_role";
-
-
-
-REVOKE ALL ON FUNCTION "public"."session_is_active"("p_user" "uuid", "p_session" "uuid") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."session_is_active"("p_user" "uuid", "p_session" "uuid") TO "service_role";
 
 
 
