@@ -3043,9 +3043,11 @@ begin
     where id = v_subject and not published and not ever_published;
   end if;
 
-  -- W181: the units the lesson is also shown in follow it, like its own unit (never one staff hid).
+  -- W181: its own unit (also after a move into a new one) and the units it is also shown in
+  -- follow a published lesson; never a unit staff hid (adr 0074).
   update public.sections s set published = true
-  where s.id in (select p.section_id from public.lesson_placements p where p.lesson_id = p_lesson_id)
+  where (s.id = v_section
+      or s.id in (select p.section_id from public.lesson_placements p where p.lesson_id = p_lesson_id))
     and not s.published and not s.ever_published
     and exists (select 1 from public.lessons l where l.id = p_lesson_id and l.status = 'published');
 
