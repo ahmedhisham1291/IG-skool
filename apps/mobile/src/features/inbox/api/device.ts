@@ -2,10 +2,10 @@
 // pushes the person taps. The real implementation wraps expo-notifications on iOS and Android;
 // the web build (gallery and screenshots) and a build without an EAS project id get the
 // unsupported one, so push is off there and everything else runs.
-import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
 import { Linking, Platform } from 'react-native';
+import { build } from '@/lib/env';
 import { toPushPermission, type PushPermission } from '../model/permission';
 
 export interface OpenedPush {
@@ -114,14 +114,8 @@ function expoDevice(projectId: string, platform: 'ios' | 'android'): PushDevice 
   };
 }
 
-function easProjectId(): string | null {
-  const extra = Constants.expoConfig?.extra as { eas?: { projectId?: unknown } } | undefined;
-  const id = extra?.eas?.projectId ?? Constants.easConfig?.projectId;
-  return typeof id === 'string' && id.length > 0 ? id : null;
-}
-
 function makeDevice(): PushDevice {
-  const projectId = easProjectId();
+  const projectId = build.easProjectId;
   if (!projectId) return unsupportedDevice;
   if (Platform.OS === 'ios' || Platform.OS === 'android') return expoDevice(projectId, Platform.OS);
   return unsupportedDevice;

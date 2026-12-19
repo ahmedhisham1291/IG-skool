@@ -1,4 +1,4 @@
-import { parseEnv } from '../env';
+import { parseBuild, parseEnv } from '../env';
 
 describe('parseEnv', () => {
   it('turns every service off when nothing is set', () => {
@@ -48,5 +48,33 @@ describe('parseEnv', () => {
     expect(() => parseEnv({ EXPO_PUBLIC_SENTRY_DSN: 'not a dsn' })).toThrow(
       'EXPO_PUBLIC_SENTRY_DSN',
     );
+  });
+});
+
+describe('parseBuild', () => {
+  // [extra from app.config.ts, the EAS config's project id, the project id push uses]
+  const cases: [unknown, unknown, string | null][] = [
+    [undefined, undefined, null],
+    [{}, undefined, null],
+    [{ eas: { projectId: 'from extra' } }, undefined, 'from extra'],
+    [{ eas: { projectId: 'from extra' } }, 'from eas', 'from extra'],
+    [undefined, 'from eas', 'from eas'],
+    [{ eas: {} }, 'from eas', 'from eas'],
+    [{ eas: { projectId: null } }, 'from eas', 'from eas'],
+    [{ eas: { projectId: '' } }, 'from eas', null],
+    [{ eas: { projectId: 7 } }, 'from eas', null],
+    [{ eas: null }, '', null],
+    [{}, 7, null],
+  ];
+
+  it.each(cases)('resolves the EAS project id as push always has (%#)', (extra, eas, id) => {
+    expect(parseBuild(extra, eas).easProjectId).toBe(id);
+  });
+
+  it('turns Observe on only when the build says true', () => {
+    expect(parseBuild({ observe: true }, undefined).observe).toBe(true);
+    expect(parseBuild({ observe: 'on' }, undefined).observe).toBe(false);
+    expect(parseBuild({ observe: false }, 'from eas').observe).toBe(false);
+    expect(parseBuild(undefined, undefined).observe).toBe(false);
   });
 });

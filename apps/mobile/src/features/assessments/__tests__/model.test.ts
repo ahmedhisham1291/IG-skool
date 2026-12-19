@@ -30,7 +30,7 @@ import { introAction, toExamIntro } from '../model/intro';
 import { initialQuiz, isQuizDone, nextUnanswered, quizReducer } from '../model/quiz';
 import { filterReview, gradeShare, summarise } from '../model/results';
 import { idParam } from '../model/routes';
-import { toAnswerInput } from '../model/answers';
+import { toAnswerInput, usesKeypad } from '../model/answers';
 import { SAMPLE_MARKED, SAMPLE_QUESTIONS, SAMPLE_REVIEW } from '../screens/samples';
 
 const qs = SAMPLE_QUESTIONS;
@@ -201,6 +201,12 @@ describe('the quiz state', () => {
     expect(toAnswerInput({ text: ' ' })).toBeNull();
     expect(toAnswerInput(undefined)).toBeNull();
     expect(toAnswerInput({ text: '√(2' })).toEqual({ text: '√(2)' });
+  });
+
+  it('answers numeric and exact questions with the keypad, multiple choice by choosing', () => {
+    expect(usesKeypad({ type: 'numeric' })).toBe(true);
+    expect(usesKeypad({ type: 'exact' })).toBe(true);
+    expect(usesKeypad({ type: 'mcq' })).toBe(false);
   });
 });
 

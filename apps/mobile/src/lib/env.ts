@@ -2,8 +2,10 @@
 // Expo inlines `process.env.EXPO_PUBLIC_*` at build time only when each is written out in full,
 // so the raw values are listed one by one. Only publishable values may be EXPO_PUBLIC_.
 // A missing service turns its feature off (its group is null); a malformed value is a build
-// mistake and stops the app at start.
+// mistake and stops the app at start. What the build itself carries (app.config.ts `extra` and
+// the EAS config, through expo-constants) is read here too, as `build`.
 
+import Constants from 'expo-constants';
 import { parseSentryDsn, presentValue, serviceConfig } from '@ig-skool/shared';
 import { z } from 'zod';
 
@@ -74,3 +76,23 @@ export const env: Env = parseEnv(
   },
   __DEV__,
 );
+
+/** What the build carries rather than the environment: the EAS link and the Observe switch. */
+export interface Build {
+  /** The EAS project id; null turns push (and Observe) off. */
+  easProjectId: string | null;
+  /** Expo Observe, on only in a build made with APP_OBSERVE=on (docs/adr/0105). */
+  observe: boolean;
+}
+
+/** `extra` as app.config.ts writes it, and the EAS config's project id, both unchecked. */
+export function parseBuild(extra: unknown, easConfigProjectId: unknown): Build {
+  const fields = (extra ?? {}) as { observe?: unknown; eas?: { projectId?: unknown } };
+  const id = fields.eas?.projectId ?? easConfigProjectId;
+  return {
+    easProjectId: typeof id === 'string' && id.length > 0 ? id : null,
+    observe: fields.observe === true,
+  };
+}
+
+export const build: Build = parseBuild(Constants.expoConfig?.extra, Constants.easConfig?.projectId);

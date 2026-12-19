@@ -3,16 +3,17 @@
 // watching a part again covers nothing new. The server unions the ranges with what it has.
 
 import {
+  HEARTBEAT_S,
+  MAX_PLAYBACK_RATE,
   MAX_VIDEO_SECONDS,
   MAX_WATCH_RANGES,
   mergeRanges,
   type SaveProgressRequest,
   type WatchRange,
 } from '@ig-skool/shared';
-import { MAX_SPEED } from './playback';
 
-/** Save every 30 seconds while playing, and on pause, on leaving and at the end. */
-export const HEARTBEAT_MS = 30_000;
+/** Save every heartbeat while playing, and on pause, on leaving and at the end. */
+export const HEARTBEAT_MS = HEARTBEAT_S * 1000;
 /** Time updates arrive about once a second; allow a little jitter between them. */
 const TICK_SLACK_S = 1;
 
@@ -38,7 +39,7 @@ export function tick(
   if (playing && state.lastPositionS !== null && state.lastAtMs !== null) {
     const step = positionS - state.lastPositionS;
     const wallS = Math.max(0, (atMs - state.lastAtMs) / 1000);
-    if (step > 0 && step <= wallS * MAX_SPEED + TICK_SLACK_S)
+    if (step > 0 && step <= wallS * MAX_PLAYBACK_RATE + TICK_SLACK_S)
       ranges = mergeRanges([...ranges, [state.lastPositionS, positionS]]);
   }
   return { ranges, lastPositionS: positionS, lastAtMs: atMs };

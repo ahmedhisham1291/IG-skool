@@ -1,10 +1,9 @@
-import { COMPLETION_WATCHED_PCT, MAX_VIDEO_SECONDS } from '@ig-skool/shared';
+import { COMPLETION_WATCHED_PCT, MAX_VIDEO_SECONDS, PLAYBACK_SPEEDS } from '@ig-skool/shared';
 import { strings } from '@/strings';
 import { lessonLine } from '../components/OutlineRows';
 import { completionSteps, examStanding } from '../model/lesson';
 import { buildOutline, findLesson, findSection, pickNext } from '../model/outline';
 import {
-  SPEEDS,
   TOKEN_REFRESH_MARGIN_MS,
   needsRefresh,
   nextCaption,
@@ -141,9 +140,10 @@ describe('playback', () => {
 
   it('cycles speeds up to twice and back', () => {
     const seen = [1];
-    for (let i = 0; i < SPEEDS.length; i += 1) seen.push(nextSpeed(seen[seen.length - 1]!));
+    for (let i = 0; i < PLAYBACK_SPEEDS.length; i += 1)
+      seen.push(nextSpeed(seen[seen.length - 1]!));
     expect(seen).toEqual([1, 1.25, 1.5, 2, 0.75, 1]);
-    expect(Math.max(...SPEEDS)).toBe(2);
+    expect(Math.max(...PLAYBACK_SPEEDS)).toBe(2);
     expect(nextSpeed(3)).toBe(1);
   });
 

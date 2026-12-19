@@ -11,7 +11,7 @@ import { MathKeypad } from '../components/MathKeypad';
 import { PlayerHeader } from '../components/PlayerHeader';
 import { QuestionBody } from '../components/QuestionBody';
 import { QuestionNavigator } from '../components/QuestionNavigator';
-import { draftChoice, draftText, type Draft } from '../model/answers';
+import { draftChoice, draftText, usesKeypad, type Draft } from '../model/answers';
 import { examSummary, navigatorItems, type ExamState } from '../model/exam';
 import type { KeypadKey } from '../model/keypad';
 import type { AttemptQuestion } from '../model/types';
@@ -76,7 +76,7 @@ export function ExamView(p: ExamViewProps) {
   const total = p.questions.length;
   const isLast = p.state.index >= total - 1;
   const flagged = p.state.flagged.includes(question.question_id);
-  const keypad = question.type !== 'mcq';
+  const keypad = usesKeypad(question);
   const summary = examSummary(p.questions, p.state);
   return (
     <Screen

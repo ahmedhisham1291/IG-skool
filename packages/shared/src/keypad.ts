@@ -42,7 +42,6 @@ export const KEYPAD_TEXTS = [
   'y',
   'n',
 ] as const;
-export type KeypadText = (typeof KEYPAD_TEXTS)[number];
 
 const KEYPAD_CHARACTERS = new Set(KEYPAD_TEXTS.join(''));
 

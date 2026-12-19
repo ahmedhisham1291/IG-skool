@@ -250,7 +250,6 @@ export const strings = {
       `${marks === 1 ? '1 mark' : `${marks} marks`}, ${calculator ? 'calculator allowed' : 'no calculator'}`,
     choices: 'Choices',
     choice: (label: string) => `Choice ${label}`,
-    loadError: 'This did not load. Check your connection and try again.',
     feedback: {
       correct: 'Correct',
       incorrect: 'Not quite',
@@ -263,8 +262,6 @@ export const strings = {
       too_long: 'That answer is too long.',
     },
     solution: 'Worked solution',
-    yourAnswer: 'Your answer',
-    correctAnswer: 'Correct answer',
     notAnswered: 'Not answered',
     keypad: {
       label: 'Maths keypad',
