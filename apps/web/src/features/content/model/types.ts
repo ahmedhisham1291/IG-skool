@@ -32,6 +32,8 @@ export interface UnitRef {
   title: string;
   /** The book the unit belongs to, such as "Learner 9"; null in a year without books. */
   book: string | null;
+  /** Whether the unit itself is published: kids see a placed lesson there only then. */
+  published: boolean;
 }
 
 export interface LessonSummary {
@@ -91,7 +93,7 @@ export interface LessonDetail {
   updatedAt: string;
   /** Live only when the section and the subject are published too. */
   parentsPublished: boolean;
-  section: UnitRef;
+  section: Omit<UnitRef, 'published'>;
   subject: { id: string; title: string };
   /** The other units the lesson is also shown in (lesson_placements). */
   alsoIn: UnitRef[];

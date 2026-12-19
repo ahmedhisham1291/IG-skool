@@ -165,10 +165,10 @@ export const mockLesson: LessonDetail = {
 
 // Year 8 follows two books (docs/adr/0108): units of the same title in each, and lessons of the
 // first book also shown in units of the second.
-const l8Fractions = { id: id(40), title: 'Fractions', book: 'Learner 8' };
-const l8Graphs = { id: id(41), title: 'Graphs', book: 'Learner 8' };
-const l9Fractions = { id: id(42), title: 'Fractions', book: 'Learner 9' };
-const l9Graphs = { id: id(43), title: 'Graphs', book: 'Learner 9' };
+const l8Fractions = { id: id(40), title: 'Fractions', book: 'Learner 8', published: true };
+const l8Graphs = { id: id(41), title: 'Graphs', book: 'Learner 8', published: true };
+const l9Fractions = { id: id(42), title: 'Fractions', book: 'Learner 9', published: true };
+const l9Graphs = { id: id(43), title: 'Graphs', book: 'Learner 9', published: true };
 const lessonOf = (n: number, title: string, alsoIn: (typeof l9Fractions)[]) => ({
   id: id(n),
   title,
@@ -187,7 +187,6 @@ export const mockBooksTree: SubjectTree = {
   sections: [
     {
       ...l8Fractions,
-      published: true,
       lessons: [
         lessonOf(50, 'Adding and subtracting fractions', [l9Fractions]),
         lessonOf(51, 'Multiplying a fraction by an integer', []),
@@ -196,17 +195,15 @@ export const mockBooksTree: SubjectTree = {
     },
     {
       ...l8Graphs,
-      published: true,
       lessons: [lessonOf(52, 'Straight-line graphs', [l9Graphs])],
       unitTest: null,
     },
     {
       ...l9Fractions,
-      published: true,
       lessons: [lessonOf(53, 'Dividing by a fraction', [])],
       unitTest: null,
     },
-    { ...l9Graphs, published: true, lessons: [], unitTest: null },
+    { ...l9Graphs, lessons: [], unitTest: null },
   ],
 };
 

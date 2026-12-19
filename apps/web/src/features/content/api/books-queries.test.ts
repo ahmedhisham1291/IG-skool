@@ -56,7 +56,7 @@ describe('getSubjectTree', () => {
       // Stored out of book order: the tree still shows a book's units together.
       unit('l9-fractions', 'Fractions', 'Learner 9', 100),
       unit('l8-graphs', 'Graphs', 'Learner 8', 2),
-      unit('l9-graphs', 'Graphs', 'Learner 9', 101),
+      { ...unit('l9-graphs', 'Graphs', 'Learner 9', 101), published: false },
       {
         ...unit('l8-fractions', 'Fractions', 'Learner 8', 1),
         lessons: [lesson('a', 1, ['l9-fractions', 'l9-graphs']), lesson('b', 2)],
@@ -73,8 +73,8 @@ describe('getSubjectTree', () => {
     ]);
     const [placed, plain] = tree?.sections[0]?.lessons ?? [];
     expect(placed?.alsoIn).toEqual([
-      { id: 'l9-fractions', title: 'Fractions', book: 'Learner 9' },
-      { id: 'l9-graphs', title: 'Graphs', book: 'Learner 9' },
+      { id: 'l9-fractions', title: 'Fractions', book: 'Learner 9', published: true },
+      { id: 'l9-graphs', title: 'Graphs', book: 'Learner 9', published: false },
     ]);
     expect(plain?.alsoIn).toEqual([]);
   });
@@ -117,16 +117,32 @@ describe('getLesson', () => {
   it("brings its home unit's book and the other units it is shown in", async () => {
     row = lessonRow(
       [
-        { sections: { id: 'l9-graphs', title: 'Graphs', book: 'Learner 9', position: 101 } },
-        { sections: { id: 'l9-fractions', title: 'Fractions', book: 'Learner 9', position: 100 } },
+        {
+          sections: {
+            id: 'l9-graphs',
+            title: 'Graphs',
+            book: 'Learner 9',
+            position: 101,
+            published: false,
+          },
+        },
+        {
+          sections: {
+            id: 'l9-fractions',
+            title: 'Fractions',
+            book: 'Learner 9',
+            position: 100,
+            published: true,
+          },
+        },
       ],
       'Learner 8',
     );
     const detail = await getLesson('a');
     expect(detail?.section).toEqual({ id: 'home', title: 'Fractions', book: 'Learner 8' });
     expect(detail?.alsoIn).toEqual([
-      { id: 'l9-fractions', title: 'Fractions', book: 'Learner 9' },
-      { id: 'l9-graphs', title: 'Graphs', book: 'Learner 9' },
+      { id: 'l9-fractions', title: 'Fractions', book: 'Learner 9', published: true },
+      { id: 'l9-graphs', title: 'Graphs', book: 'Learner 9', published: false },
     ]);
   });
 

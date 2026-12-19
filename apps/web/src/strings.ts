@@ -404,12 +404,19 @@ export const strings = {
         `The section and its ${lessons} are removed for every student, with their progress. This cannot be undone.`,
       deleteSectionPlaced: (n: number, units: string) =>
         n === 1
-          ? `Students also see 1 lesson of this section in ${units}. Deleting the section removes it there too.`
-          : `Students also see ${n} lessons of this section in ${units}. Deleting the section removes them there too.`,
+          ? `1 lesson of this section is also in ${units}, as the same lesson, not a copy. Deleting the section removes it there too.`
+          : `${n} lessons of this section are also in ${units}, as the same lessons, not copies. Deleting the section removes them there too.`,
+      placedSeen: (seen: number, placed: number) =>
+        seen < placed
+          ? `Students see ${seen} of them there now.`
+          : placed === 1
+            ? 'Students see it there now.'
+            : 'Students see them there now.',
       deleteLesson:
         'The lesson, its notes and its video are removed for every student, with their progress. This cannot be undone.',
       deleteLessonPlaced: (units: string) =>
-        `Students also see this lesson in ${units}. Deleting it removes it there too.`,
+        `This lesson is also in ${units}, as the same lesson, not a copy. Deleting it removes it there too.`,
+      lessonSeenIn: (units: string) => `Students see it in ${units} now.`,
       confirmDelete: (kind: string) => `Delete ${kind}`,
     },
     toasts: {
@@ -434,6 +441,7 @@ export const strings = {
       hiddenParentNote: 'Its section or subject is hidden, so students do not see it yet.',
       alsoShown: (units: string) =>
         `Students also see this lesson in ${units}. Moving it to draft or deleting it takes it away there too.`,
+      alsoIn: (units: string) => `This lesson is also in ${units}.`,
       write: 'Write',
       preview: 'Preview',
       previewLabel: 'Notes preview',

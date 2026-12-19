@@ -44,8 +44,9 @@ Option 3.
   shows (`v_section_progress`), its own and those placed in it: each unit is what the kid sees in
   it, so a both-books lesson counts in a unit of each book, and the two books' figures are never
   added up on any screen. A unit's end-of-unit test waits for every live lesson it shows (a lesson
-  placed from a hidden unit is not waited for, adr 0109), and `publish_unit_test` for the same
-  lessons. Publishing a lesson publishes the units it is placed
+  placed from a hidden unit is not waited for, adr 0109), while `publish_unit_test` waits until
+  every lesson the unit shows, its own and those placed in it, has the status published (by
+  status only, whatever their units). Publishing a lesson publishes the units it is placed
   in, as it does its home unit (never one staff hid, adr 0074).
 - Content. `content/year-<n>/books.json` names the book of the year's unit folders (`main`) and
   lists each other book's units (number, title) with their lessons in the book's order; a lesson
@@ -72,6 +73,8 @@ Option 3.
   lesson, takes it from every unit that shows it, the panel says so first: a lesson row reads
   "Also in Learner 9 › Fractions", the unit's Hide item and delete dialog say how many of its
   lessons go from which other units, and the lesson editor's state note and delete dialog name
-  them (review E-14, 19 Dec). A phone app from before this change shows the Learner 9 units with
+  them; students are named only where they see the lesson today (lesson, its home unit and
+  subject, and the other unit all published), since a placement adds no visibility of its own
+  (review E-14, 19 Dec). A phone app from before this change shows the Learner 9 units with
   their counts but without the placed lessons until it gets the update (JavaScript only, by app
   update).

@@ -9,7 +9,7 @@ import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { contentPaths } from '../model/paths';
 import type { LessonSummary, SectionUnitTest, SectionWithLessons } from '../model/types';
-import { placedCount, unitList, unitName, unitsShowing } from '../model/units';
+import { seenElsewhere, unitList, unitName, unitsShowing } from '../model/units';
 import { RowMenu } from './row-menu';
 import { SortableList } from './sortable-list';
 import { StatusBadge } from './status-badge';
@@ -18,6 +18,8 @@ const t = strings.content;
 
 interface SectionCardProps {
   section: SectionWithLessons;
+  /** Whether the subject is published: with this unit, it decides what kids see (adr 0108). */
+  subjectPublished: boolean;
   handle: React.ReactNode;
   onAddLesson: () => void;
   onRename: () => void;
@@ -29,6 +31,7 @@ interface SectionCardProps {
 /** A section with its lessons: the section's own actions on top, its lessons as rows. */
 function SectionCard({
   section,
+  subjectPublished,
   handle,
   onAddLesson,
   onRename,
@@ -39,11 +42,12 @@ function SectionCard({
   const headingId = `section-${section.id}`;
   const name = unitName(section);
   const count = t.counts.lessons(section.lessons.length);
-  // Hiding a unit hides its lessons everywhere, the other book's units included (adr 0108).
-  const placed = placedCount(section.lessons);
+  // Hiding a unit hides its lessons everywhere, the other book's units included (adr 0108):
+  // name only those kids see there today.
+  const seen = seenElsewhere(section.lessons, section.published && subjectPublished);
   const hideHint =
-    section.published && placed > 0
-      ? t.section.hideAlsoHides(t.counts.lessons(placed), unitList(unitsShowing(section.lessons)))
+    seen.length > 0
+      ? t.section.hideAlsoHides(t.counts.lessons(seen.length), unitList(unitsShowing(seen)))
       : undefined;
   return (
     <section aria-labelledby={headingId} className="rounded-card border border-line bg-surface">
