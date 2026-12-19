@@ -125,6 +125,21 @@ that already had a kind (543), a bearing with a final stop (3), and forms of the
 changed with this fix (100): two "how many times" questions given `kind: multiplier` and two
 equation keys given their bare fraction forms.
 
+## Addendum (W180, 19 December): the keypad types every answer
+
+The owner could not find a ± key for "both square roots" in a quiz: the keypad had digits, `.`,
+`−`, `/`, powers, roots, brackets and π only, and every comma, `+`, `=`, inequality sign or letter
+needed the system keyboard, which has no `±`, `≤`, `≥`, `×` or `°`. The keypad now has two pages
+of six keys (`apps/mobile/.../MathKeypad.tsx`) and types the set `KEYPAD_TEXTS`
+(`packages/shared/src/keypad.ts`); the lesson-pack key check fails any typed question with no right
+answer that this keypad can enter (`lesson-pack/keypad-check.ts`).
+
+The engine already read `±5`, `5, -5`, `-5, 5`, `5 or -5`, `+5 or -5` and `-5 and 5` for a ± key.
+The one change: `cleanMathText` reads `≤`, `⩽` and `\le` as `<=`, and `≥`, `⩾` and `\ge` as
+`>=`, so the `≤` key is right for a key written `x<=7` (before, the key had to list each spelling).
+Both mean the same sign; every `right` and `wrong` line of every `answer-checks.json` and
+`unit-test-checks.json` on main still gives the same verdict (`content-keys.test.ts`).
+
 ## What the engine cannot know
 
 A name is never checked against the question: `x = 4` is read as `4` whatever the stem asked for.

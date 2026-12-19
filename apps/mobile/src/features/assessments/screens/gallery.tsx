@@ -27,6 +27,13 @@ const q = (i: number) => {
   return question;
 };
 const qid = (i: number) => q(i).question_id;
+/** A typed question whose answer needs the ± key (W180). */
+const bothRoots = {
+  ...q(2),
+  question_id: '00000000-0000-4000-8000-0000000000b5',
+  type: 'exact' as const,
+  stem_md: 'Write down both square roots of $25$.',
+};
 
 const quiz: QuizViewProps = {
   title: 'Circles: quiz',
@@ -94,6 +101,29 @@ export const assessmentsGallery: GalleryEntry[] = [
     group: g,
     render: () => (
       <QuizView {...quiz} question={q(2)} number={3} answered={2} draft={{ text: '17/12' }} />
+    ),
+  },
+  {
+    id: 'quiz-keypad-plus-minus',
+    title: 'Quiz, keypad with plus or minus',
+    group: g,
+    render: () => (
+      <QuizView {...quiz} question={bothRoots} number={3} answered={2} draft={{ text: '±5' }} />
+    ),
+  },
+  {
+    id: 'quiz-keypad-signs',
+    title: 'Quiz, keypad signs page',
+    group: g,
+    render: () => (
+      <QuizView
+        {...quiz}
+        question={bothRoots}
+        number={3}
+        answered={2}
+        keypadPage="signs"
+        draft={{ text: 'x≥-4' }}
+      />
     ),
   },
   {

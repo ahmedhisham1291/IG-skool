@@ -35,5 +35,6 @@ export * from './monitoring/index.ts';
 export * from './images.ts';
 export * from './school-year.ts';
 export * from './digits.ts';
+export * from './keypad.ts';
 export * from './percent.ts';
 export * from './watermark.ts';

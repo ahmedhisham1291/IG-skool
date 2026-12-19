@@ -5,7 +5,7 @@ import { strings } from '@/strings';
 import { Arc, Button, EmptyState, Notice, Screen } from '@/ui';
 import { AnswerBox } from '../components/AnswerBox';
 import { ChoiceList } from '../components/ChoiceList';
-import { MathKeypad } from '../components/MathKeypad';
+import { MathKeypad, type KeypadPage } from '../components/MathKeypad';
 import { PlayerHeader } from '../components/PlayerHeader';
 import { PlayerError, PlayerLoading } from '../components/PlayerStates';
 import { QuestionBody } from '../components/QuestionBody';
@@ -29,6 +29,8 @@ export interface QuizViewProps {
   draft: Draft | undefined;
   result: MarkedAnswer | undefined;
   keyboard: boolean;
+  /** The keypad page shown first (the gallery shows the signs page). */
+  keypadPage?: KeypadPage;
   onSelect: (choice: string) => void;
   onChangeText: (text: string) => void;
   onKey: (key: KeypadKey) => void;
@@ -68,6 +70,7 @@ export function QuizView(p: QuizViewProps) {
               onKey={p.onKey}
               onKeyboard={() => p.onKeyboard(true)}
               disabled={p.checking}
+              initialPage={p.keypadPage}
             />
           ) : null}
           {primary}

@@ -228,6 +228,10 @@ the same order; a key with a `±` form (`±8`, `x = ±8`) also accepts `8 or -8`
 Key rules:
 
 - Solve every key yourself, then check it with the engine (section 4). Enforced: key check.
+- Every typed answer must be one a kid can enter with the app's answer keypad: digits, `. , + − ±
+  × ÷ / ( ) √ xⁿ π = < > ≤ ≥ : % °`, space, `x`, `y`, `n`, and any letter through its abc key. `≤`,
+  `≥` and `<=`, `>=` are the same sign to the engine. Enforced: keypad check (W180,
+  docs/LESSON_PACK.md); a key that only `…`, `!` or LaTeX can write fails CI.
 - When a right form is marked wrong: add it to `accepted`, add a unit to `units`, or say in the
   stem how to write the answer ("Write your answer in index form").
 - Context answers with money: list the units a child types, for example

@@ -7,6 +7,8 @@ import { z } from 'zod';
 
 import { mark, normaliseExact } from '../marking/index.ts';
 import type { ExactKey, NumericKey } from '../marking/index.ts';
+import { checkKeypadAnswers } from './keypad-check.ts';
+import { keyedNumberText } from './key-text.ts';
 import type { LessonPack, PackQuestion } from './pack.ts';
 
 const answerList = z.array(z.string().min(1).max(200)).max(50);
@@ -23,29 +25,13 @@ export const answerCheckSchema = z.strictObject({
 export const answerChecksSchema = z.record(z.string(), answerCheckSchema);
 export type AnswerChecks = z.output<typeof answerChecksSchema>;
 
+export { keyedNumberText } from './key-text.ts';
+
 const UNICODE_MINUS = '−';
 
 function isCorrect(question: PackQuestion, typed: string): boolean {
   const answer = question.type === 'mcq' ? { choice: typed } : { text: typed };
   return mark(question, question.answer_key, answer).isCorrect;
-}
-
-/**
- * The keyed value written as a pupil would type it, at the precision the key asks for, and with
- * three figures for a bearing (`045`).
- */
-export function keyedNumberText(key: NumericKey): string {
-  const text = precisionText(key);
-  return key.kind === 'bearing' ? text.replace(/^\d+/, (whole) => whole.padStart(3, '0')) : text;
-}
-
-function precisionText(key: NumericKey): string {
-  if (key.decimal_places !== undefined) return key.value.toFixed(key.decimal_places);
-  if (key.sig_figs !== undefined) {
-    const text = key.value.toPrecision(key.sig_figs);
-    return text.includes('e') ? String(Number(text)) : text;
-  }
-  return String(key.value);
 }
 
 function numericForms(key: NumericKey): { right: string[]; wrong: string[] } {
@@ -101,7 +87,8 @@ function duplicateOptions(question: PackQuestion): string[] {
  * Every problem with the keys of a pack, as `ref: problem` lines; empty when all is well. Checks
  * the keyed answer in its usual forms (a unicode minus, each unit), common wrong answers (the sign
  * changed, ten times too big or small), every other option of a multiple-choice question, options
- * with the same text, and the reviewer's own `checks`.
+ * with the same text, the reviewer's own `checks`, and that a right answer to each typed question
+ * can be entered with the phone's answer keypad (keypad-check.ts, W180).
  */
 export function checkPackKeys(pack: LessonPack, checks: AnswerChecks = {}): string[] {
   return checkQuestionKeys(pack.questions, checks);
@@ -130,5 +117,6 @@ export function checkQuestionKeys(
       if (isCorrect(question, typed)) say(`"${typed}" is wrong but marked right`);
     for (const problem of duplicateOptions(question)) say(problem);
   }
+  problems.push(...checkKeypadAnswers(questions));
   return problems;
 }
