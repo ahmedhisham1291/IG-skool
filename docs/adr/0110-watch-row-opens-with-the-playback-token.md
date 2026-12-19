@@ -12,9 +12,9 @@
 
 - The allowance counts from the moment the kid could first play the video. `playback-token` is the only way to a playable video: for a caller with the role `kid`, after `can_access_lesson()` and the ready-video check pass, it opens the kid's `lesson_progress` row through the learning port (`openProgress`: insert, on conflict do nothing). An existing row and its `updated_at` are not touched.
 - Parents, teachers, editors and admins who preview open no row.
-- The write runs beside the signing, so the call takes no extra round trip. When it fails, the token is still returned and the function logs `playback-token.open_progress_failed` with the error's class and step only; the first save then behaves as before.
+- The write runs beside the signing, which is local, so the token answer now waits for one more database write. When it fails, the token is still returned and the function logs `playback-token.open_progress_failed` with the error's class and step only; the first save then behaves as before.
 - `save_watch()` is unchanged; only its comment now says where the allowance counts from.
-- A row opened this way holds nothing watched. `v_lesson_progress` already calls it `not_started` (it needs `watched_s > 0` or an attempt), and every reader built on it follows. `admin_section_usage()` counted any row as a started kid; it now counts a kid who watched something or completed the lesson. Opening a lesson's video counts as that moment's activity (`last_activity_at`, the admin's active kids), which is what happened.
+- A row opened this way holds nothing watched. `v_lesson_progress` already calls it `not_started` (it needs `watched_s > 0` or an attempt), and every reader built on it follows. `admin_section_usage()` counted any row as a started kid; it now counts a kid who watched something or completed the lesson. The phone asks for the token when a kid opens the lesson screen of a lesson whose video is ready and not locked, before play is pressed, so opening that screen counts as that moment's activity (`last_activity_at`, the admin's active kids).
 
 ## Options considered
 
