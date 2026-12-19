@@ -93,7 +93,7 @@ if (stills) {
   process.exit(0);
 }
 
-const work = path.join(path.dirname(out), `.work-${sample}`);
+const work = path.resolve(path.dirname(out), `.work-${sample}`);
 await mkdir(work, { recursive: true });
 const run = (cmd, args, feed) =>
   new Promise((ok, bad) => {
