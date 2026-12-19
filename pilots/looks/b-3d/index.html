@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="/shared/base.css" />
+    <style>
+      canvas {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+      #bubble {
+        position: absolute;
+        padding: 22px 40px;
+        background: #fff;
+        border: 5px solid #0f2542;
+        border-radius: 44px;
+        font: 600 48px Jost;
+        color: #0f2542;
+        white-space: nowrap;
+        transform-origin: 0 100%;
+      }
+      #bubble::after {
+        content: '';
+        position: absolute;
+        left: 60px;
+        bottom: -34px;
+        border: 18px solid transparent;
+        border-top: 22px solid #0f2542;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/three/build/three.module.js",
+          "three/addons/": "/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="panel" class="card">
+      <svg id="ring" width="120" height="120"></svg>
+      <div>
+        <div class="lab">Distance run</div>
+        <div class="num" id="num">0 m</div>
+        <div class="eq" id="eq"></div>
+        <div class="f2" id="f2"></div>
+      </div>
+    </div>
+    <div id="bubble" style="display: none"></div>
+    <div id="cap"></div>
+    <script src="/shared/timeline.js"></script>
+    <script src="/shared/hud.js"></script>
+    <script type="module" src="/b-3d/scene.js"></script>
+  </body>
+</html>

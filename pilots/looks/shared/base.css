@@ -1,0 +1,78 @@
+@font-face {
+  font-family: 'Jost';
+  font-weight: 100 900;
+  font-display: block;
+  src: url(/fonts/jost/jost-latin-wght-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-display: block;
+  src: url(/fonts/inter/inter-latin-wght-normal.woff2) format('woff2');
+}
+html,
+body {
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #0f2542;
+}
+#cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, rgba(10, 26, 48, 0), rgba(10, 26, 48, 0.82) 28%);
+  color: #fff;
+  font: 500 42px Inter;
+  letter-spacing: -0.2px;
+  z-index: 10;
+}
+.card {
+  position: absolute;
+  background: #fff;
+  border: 1.5px solid #dce2ea;
+  border-radius: 28px;
+  color: #0f2542;
+}
+#panel {
+  right: 48px;
+  top: 44px;
+  padding: 28px 32px;
+  background: #0f2542;
+  border-color: #1f3a5e;
+  color: #fff;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  transform-origin: 100% 0;
+}
+#panel .lab {
+  font: 500 26px Inter;
+  color: #b9c6d8;
+}
+#panel .num {
+  font: 600 84px Jost;
+  line-height: 1;
+  margin-top: 4px;
+}
+#panel .eq {
+  font: 500 34px Jost;
+  margin-top: 10px;
+  white-space: nowrap;
+}
+#panel .eq span {
+  display: inline-block;
+  transform-origin: 50% 70%;
+}
+#panel .f2 {
+  font: 500 30px Jost;
+  color: #c9a35b;
+  margin-top: 8px;
+  white-space: nowrap;
+}
