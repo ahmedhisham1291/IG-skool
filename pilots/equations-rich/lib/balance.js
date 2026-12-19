@@ -55,15 +55,18 @@ window.Balance = (() => {
   function layout(items) {
     const gap = 0.015,
       W = (list) => list.reduce((a, it) => a + width(it) + gap, -gap);
-    const rows =
-      W(items) <= 0.86
-        ? [items]
-        : [items.slice(0, Math.ceil(items.length / 2)), items.slice(Math.ceil(items.length / 2))];
+    // first items go in the front row, later ones behind it (stacked on it), so a load that
+    // arrives in order builds up from the front
+    const half = Math.ceil(items.length / 2);
+    const rows = W(items) <= 0.86 ? [items] : [items.slice(half), items.slice(0, half)];
     const out = [];
     rows.forEach((row, ri) => {
       let x = -W(row) / 2;
       const dz = rows.length === 1 ? 0 : ri === 0 ? 0.12 : -0.1;
-      const dy = rows.length === 1 ? 0 : ri === 0 ? 0.17 : 0;
+      // the back row sits on the front row, and settles onto the pan as the front row leaves
+      const front = rows[1] || [];
+      const under = front.length ? Math.max(...front.map((u) => u.p ?? 1)) : 0;
+      const dy = rows.length === 1 ? 0 : ri === 0 ? 0.17 * under : 0;
       for (const it of row) {
         out.push({ it, dx: x + width(it) / 2, dz, dy });
         x += width(it) + gap;
