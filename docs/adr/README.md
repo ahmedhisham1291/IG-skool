@@ -1,6 +1,6 @@
 # Architecture decision records
 
-One short record for each choice that later readers will ask about. Copy [`0000-template.md`](0000-template.md) to the next number, keep it to a page, and link it from the pull request. A record is not edited once accepted; a new record replaces it and the old one's status points to the new one.
+One short record for each choice that later readers will ask about. Copy [`0000-template.md`](0000-template.md) to the next number, keep it to a page, and link it from the pull request. The decision of an accepted record is not rewritten: a dated addendum may add to it, and when the decision itself changes, a new record replaces it and the old one's status points to the new one. A number set aside for parallel work and not used leaves a gap, so some numbers have no record (today 0035 to 0039, 0087, 0090, 0092, 0096 to 0098, 0102, 0103 and 0107).
 
 | Record | Decision |
 | --- | --- |

@@ -6,7 +6,7 @@ steps below are done.
 | What changed | How it reaches the phones | When |
 | --- | --- | --- |
 | **Lessons** (`content/`) | The "Publish lessons" workflow puts them on the server. | At once after the merge (test); production by hand. |
-| **The app's JavaScript** (screens, texts, fixes in `apps/mobile/src`, `packages/shared`, the bundled lesson labs) | The **"App update"** workflow sends an over-the-air update (EAS Update). | Test: by itself after every merge. Production: by hand, with your approval. |
+| **The app's JavaScript** (screens, texts, fixes in `apps/mobile/src`, `packages/shared`, the bundled lesson labs) | The **"App update"** workflow sends an over-the-air update (EAS Update). | Test: by itself after every merge. Production: by hand; your approval is asked only while the environment `production` has a required reviewer (see "One-time steps"). |
 | **The app's native side** (a new native library, `app.config.ts`: plugins, permissions, name, icon; an Expo SDK upgrade; `eas.json`) | Only a **new build** can carry it: the **"App build"** workflow (or the Mac script). | By hand. The "App update" run says when a build is needed and why. |
 
 A phone checks for an update when the app starts, downloads it, and uses it from the next start.
@@ -64,12 +64,13 @@ When GitHub cannot be read the run stops and says so: start it again.
 - The update is built with the values of the EAS environment `preview` (the test server) and named
   after the merged pull request's title.
 - **Production**: Actions, "App update", Run workflow, branch `main`, action `update`, target
-  `production`, confirm `production`. GitHub then waits for your "Approve and deploy". It checks the
+  `production`, confirm `production`. While the environment `production` has you as required
+  reviewer, GitHub then waits for your "Approve and deploy"; without it the update goes out at once. It checks the
   same fingerprint rule against production builds, and refuses if the EAS environment `production`
   holds the test server's address.
 
 **App build** (`.github/workflows/app-build.yml`): Actions, "App build", Run workflow, branch
-`main`, target `test` (or `production` with confirm `production` and your approval). It starts
+`main`, target `test` (or `production` with confirm `production`, and your approval while one is asked). It starts
 `eas build --platform ios --non-interactive --auto-submit` on EAS with the credentials already
 stored in the EAS project; the build takes 20 to 60 minutes on expo.dev and goes to TestFlight by
 itself. Apple emails you when it is ready to test. With platform `android` and target `test` it
@@ -125,11 +126,17 @@ Both are off while the secret `EXPO_TOKEN` is missing: the run is green and says
    nothing: that is expected.
 7. From then on every merge that changes the app's JavaScript reaches your phone by itself.
 
-Production needs nothing more: the GitHub environment `production` (with you as required
-reviewer, [`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md) step 4) is what asks for your
-approval; the same `EXPO_TOKEN` is used. Optional, later: on expo.dev protect the channel
-`production` (`eas channel:protect production`); the robot then needs the role **Release
-Manager** to publish there.
+Production needs nothing more: the production job runs in the GitHub environment `production`
+and uses the same `EXPO_TOKEN`. While that environment has you as required reviewer
+([`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md) step 4), it asks for your approval.
+Once the one-time steps for automatic deploys are done (they untick Required reviewers), nothing
+asks: a production app update goes out as soon as someone starts the workflow from `main` with
+target `production` and types `production`. `EXPO_TOKEN` is a repository secret, so any workflow
+in this repository can read it, and updates are not code-signed. Open, for you to decide
+([`SECURITY_REVIEW.md`](SECURITY_REVIEW.md), "Before launch"): on expo.dev protect the channel
+`production` (`eas channel:protect production`; the robot then needs the role **Release
+Manager** to publish there), keep a separate production token as a secret of the environment
+`production` only, or sign updates (code signing).
 
 ### Your current build (build 1, 14 December)
 
@@ -181,7 +188,7 @@ Afterwards:
 ## Undo a bad update
 
 **Actions, "App update", Run workflow**, action **`rollback`**, target `test` (or `production`,
-with confirm `production` and your approval). It undoes the latest update of that channel: the
+with confirm `production`, and your approval while one is asked). It undoes the latest update of that channel: the
 phones go back to the update before it, or to the code inside their build when there is none
 before (`eas update:rollback`). Leave "group" empty; to undo a particular update, paste its
 "Update group" from the summary of the run that sent it (only an update of that channel is
