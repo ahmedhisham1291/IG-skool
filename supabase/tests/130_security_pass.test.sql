@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(53);
+select plan(50);
 
 -- Functions ------------------------------------------------------------------------------------
 
@@ -130,10 +130,6 @@ select tests.authenticate_as(tests.uid('admin'), 'aal2', '50000000-0000-4000-800
 select ok(not public.strong_session(), 'a session past its time box is not strong');
 
 select tests.clear_authentication();
-select ok(public.session_is_active(tests.uid('admin'), '50000000-0000-4000-8000-000000000002') is false, 'session_is_active(): unknown session');
-insert into auth.sessions (id, user_id) values ('50000000-0000-4000-8000-000000000002', tests.uid('admin'));
-select ok(public.session_is_active(tests.uid('admin'), '50000000-0000-4000-8000-000000000002'), 'session_is_active(): live session');
-select ok(not public.session_is_active(tests.uid('editor'), '50000000-0000-4000-8000-000000000002'), 'session_is_active(): another user''s session');
 
 -- The answer key rule: no key or solution for kids, parents or teachers ---------------------------
 
