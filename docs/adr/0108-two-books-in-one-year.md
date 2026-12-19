@@ -43,8 +43,9 @@ Option 3.
   once (`v_subject_progress`, the class pages, the weekly report). A unit counts every lesson it
   shows (`v_section_progress`), its own and those placed in it: each unit is what the kid sees in
   it, so a both-books lesson counts in a unit of each book, and the two books' figures are never
-  added up on any screen. A unit's end-of-unit test waits for every lesson it shows, and
-  `publish_unit_test` for the same lessons. Publishing a lesson publishes the units it is placed
+  added up on any screen. A unit's end-of-unit test waits for every live lesson it shows (a lesson
+  placed from a hidden unit is not waited for, adr 0109), and `publish_unit_test` for the same
+  lessons. Publishing a lesson publishes the units it is placed
   in, as it does its home unit (never one staff hid, adr 0074).
 - Content. `content/year-<n>/books.json` names the book of the year's unit folders (`main`) and
   lists each other book's units (number, title) with their lessons in the book's order; a lesson
