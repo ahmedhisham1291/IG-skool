@@ -43,7 +43,9 @@ export function busyResponse(nonce: string | undefined, delayS: number): NextRes
     '</main></body></html>',
   ].join('');
   // The proxy answers this page itself: it carries the panel's headers for every page too.
-  const headers = new Headers(STATIC_SECURITY_HEADERS.map(({ key, value }) => [key, value]));
+  const headers = new Headers(
+    STATIC_SECURITY_HEADERS.map(({ key, value }): [string, string] => [key, value]),
+  );
   headers.set('content-type', 'text/html; charset=utf-8');
   headers.set('cache-control', 'private, no-store');
   headers.set('retry-after', String(delayS));

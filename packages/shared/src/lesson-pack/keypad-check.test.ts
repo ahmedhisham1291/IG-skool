@@ -49,8 +49,10 @@ describe('the keypad check (W180)', () => {
       },
     ]);
     expect(checkKeypadAnswers(qs)).toEqual([]);
-    expect(keypadAnswers(qs[0]!)).toContain('±13');
-    expect(keypadAnswers(qs[1]!)).toEqual(['x≥-4']);
+    const [roots, ineq] = qs;
+    if (!roots || !ineq) throw new Error('questions');
+    expect(keypadAnswers(roots)).toContain('±13');
+    expect(keypadAnswers(ineq)).toEqual(['x≥-4']);
   });
 
   it('fails a question whose every right answer needs a sign the keypad lacks', () => {
