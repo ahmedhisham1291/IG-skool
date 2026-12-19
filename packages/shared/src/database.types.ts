@@ -3622,7 +3622,6 @@ export type Database = {
         Returns: string;
       };
       section_is_live: { Args: { section: string }; Returns: boolean };
-      session_is_active: { Args: { p_session: string; p_user: string }; Returns: boolean };
       session_strength: { Args: { p_session: string; p_user: string }; Returns: string };
       set_notification_prefs: {
         Args: { p_push?: boolean; p_weekly_email?: boolean };
