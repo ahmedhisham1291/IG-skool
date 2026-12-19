@@ -4,9 +4,9 @@ IG Skool is used by children, so we take reports seriously and answer quickly.
 
 ## Report a vulnerability
 
-Please report privately, not in a public issue or pull request:
+Please report privately. Do not open a public issue or pull request:
 
-1. Open the repository's **Security** tab and choose **Report a vulnerability** (GitHub private vulnerability reporting).
+1. Email info@vehiclecoders.com with "Security" in the subject. When the repository's **Security** tab shows **Report a vulnerability** (GitHub private vulnerability reporting), you may use that instead; it is not switched on yet.
 2. Describe the problem, the steps to reproduce it, and what an attacker could do with it. Do not include real personal data; invented accounts are enough.
 
 We aim to acknowledge a report within 3 working days, to share a first assessment within 10 working days, and to tell you when it is fixed. We credit reporters who want to be named.

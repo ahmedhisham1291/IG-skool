@@ -131,6 +131,14 @@ do not move: an extra course's lessons are still `content/year-<n>/<unit>/<lesso
   slug) stops the publish run before anything is sent. Enforced: schema (`yearCoursesSchema`) and
   publish run.
 
+**Two books in one year** (`content/year-<n>/books.json`; Year 8 has one). When a lesson's topic is
+also in the year's other book, list its folder in that book's unit in `books.json`, as
+docs/LESSON_PACK.md, "Books of a year" describes (docs/adr/0108): with `"also": true` it stays in
+its own unit and is shown in the other book's unit too; listed plainly it moves there. A lesson not
+listed shows only in its own folder's unit. A wrong file (a lesson listed twice, a lesson folder
+that does not exist, a book or a unit number twice) stops the publish run before anything is sent.
+Enforced: schema (`yearBooksSchema`) and publish run (CI runs it dry).
+
 README: one paragraph saying what the lesson holds (number of questions, quiz and exam sizes,
 time limit, diagrams, lab steps, video length), then "Sources and licences": fonts Jost and Inter
 (SIL Open Font License 1.1), KaTeX (MIT), the narration voice, and any other source. Brand guard
