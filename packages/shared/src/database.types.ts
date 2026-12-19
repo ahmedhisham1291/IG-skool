@@ -1415,6 +1415,7 @@ export type Database = {
       lesson_placements: {
         Row: {
           created_at: string;
+          id: string;
           lesson_id: string;
           position: number;
           section_id: string;
@@ -1422,12 +1423,14 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           created_at?: string;
+          id?: string;
           lesson_id: string;
           position?: number;
           section_id: string;
         };
         Update: {
           created_at?: string;
+          id?: string;
           lesson_id?: string;
           position?: number;
           section_id?: string;

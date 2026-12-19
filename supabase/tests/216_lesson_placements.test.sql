@@ -11,7 +11,8 @@ select tests.make_world();
 update public.sections set book = 'Learner 8' where id = tests.uid('section');
 insert into public.sections (id, subject_id, title, position, published, book) values
   ('21600000-0000-4000-8000-000000000001', tests.uid('subject'), 'Graphs', 110, true, 'Learner 9'),
-  ('21600000-0000-4000-8000-000000000002', tests.uid('subject'), 'Fractions', 108, false, 'Learner 9');
+  ('21600000-0000-4000-8000-000000000002', tests.uid('subject'), 'Fractions', 108, false, 'Learner 9'),
+  ('21600000-0000-4000-8000-000000000006', tests.uid('subject'), 'Angles', 105, true, 'Learner 9');
 insert into public.subjects (id, slug, title, published, school_year) values
   ('21600000-0000-4000-8000-000000000003', 'other-year', 'Other year', true, 9);
 insert into public.sections (id, subject_id, title, published) values
@@ -49,13 +50,14 @@ select results_eq(
   'its one exam attempt counts once and its grade is kept');
 select results_eq(
   format($$ select section_id, lessons_total, lessons_completed, book from public.kid_section_progress(%L)
-     order by section_position $$, tests.uid('kid1')),
+     where section_id in (%L, '21600000-0000-4000-8000-000000000001', '21600000-0000-4000-8000-000000000002')
+     order by section_position $$, tests.uid('kid1'), tests.uid('section')),
   $$ values (tests.uid('section'), 1::bigint, 1::bigint, 'Learner 8'::text),
             ('21600000-0000-4000-8000-000000000001'::uuid, 1::bigint, 1::bigint, 'Learner 9'::text) $$,
   'each book''s unit counts the lesson it shows, done in both (the unpublished unit is not listed)');
 select results_eq(
-  format($$ select lessons_total, lessons_completed, avg_best_exam_pct from public.kid_subject_progress(%L) $$,
-    tests.uid('kid1')),
+  format($$ select lessons_total, lessons_completed, avg_best_exam_pct from public.kid_subject_progress(%L)
+     where subject_id = %L $$, tests.uid('kid1'), tests.uid('subject')),
   $$ values (1::bigint, 1::bigint, 80.00::numeric) $$,
   'the subject counts the lesson once');
 
@@ -72,7 +74,7 @@ select is((select count(*)::integer from public.lesson_placements), 1,
 -- Who sees what ----------------------------------------------------------------------------------
 select throws_ok(
   $$ insert into public.lesson_placements (lesson_id, section_id) values
-     (tests.uid('lesson1'), tests.uid('section')) $$,
+     (tests.uid('lesson1'), '21600000-0000-4000-8000-000000000006') $$,
   '42501', null, 'a kid cannot place a lesson');
 select throws_ok(format($$ select * from public.kid_lesson_placements(%L) $$, tests.uid('kid3')),
   '42501', null, 'a kid cannot read another kid''s placements');

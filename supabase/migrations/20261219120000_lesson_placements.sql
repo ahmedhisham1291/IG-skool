@@ -14,12 +14,16 @@ alter table public.sections add column book text
 comment on column public.sections.book is
   'The book the unit follows (`Learner 8`), shown as a heading over its units; null: no heading (W181).';
 
+-- Its own id as the primary key: with (lesson_id, section_id) as the key PostgREST would see a
+-- second, many-to-many relationship between lessons and sections and refuse every embedding of
+-- one in the other that does not name its foreign key.
 create table public.lesson_placements (
+  id uuid primary key default gen_random_uuid(),
   lesson_id uuid not null references public.lessons (id) on delete cascade,
   section_id uuid not null references public.sections (id) on delete cascade,
   position integer not null default 0 check (position between 0 and 100000),
   created_at timestamptz not null default now(),
-  primary key (lesson_id, section_id)
+  constraint lesson_placements_once unique (lesson_id, section_id)
 );
 comment on table public.lesson_placements is
   'A lesson shown in a second unit of its own subject, besides its home unit (lessons.section_id). Never a copy: progress, attempts and grades stay on the one lesson (W181).';
