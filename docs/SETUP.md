@@ -338,6 +338,7 @@ The app runs on iPads and Android tablets (owner's decision, 16 December 2026; A
 - Turn the tablet while a lesson plays, and use split view or Stage Manager: the video stays centred, no wider than half the screen's height allows, and keeps playing; the username stays over the picture; full screen fills the screen.
 - The mini player (scroll the notes down) sits in a corner of the content and can be tapped back.
 - Exam with the maths keypad, turned: the question scrolls above the keypad, the timer keeps counting.
+- A quiz with the maths keypad in Slide Over (320 points): all six columns of both pages lie inside the window and every key can be tapped.
 - A lab, a PDF a teacher added, the sign-in code boxes and the Turnstile check at tablet width.
 - Screenshots and screen recording are blocked, and push notifications arrive.
 - Android: `screenOrientation="portrait"` is ignored on tablets by Android 16 for apps that target API 36, so the app also turns there.
