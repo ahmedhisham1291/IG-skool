@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { getClassRoster, kidLabel } from '@/features/classes';
 import { readAllRows } from '@/lib/data/all-rows';
 import { fromDbError } from '@/lib/results';
+import { pathText } from '@/lib/utils';
 import { toItems } from '../model/items';
 import type { AttachmentsPage, LessonOption } from '../model/types';
 
@@ -25,14 +26,20 @@ export async function getAttachmentsPage(
   // Live lessons of the class's subject (RLS gives teachers live ones; admins see drafts too).
   const lessonRows = await supabase
     .from('lessons')
-    .select('id, title, position, status, sections!inner(title, position, subject_id, published)')
+    .select(
+      'id, title, position, status, sections!inner(title, book, position, subject_id, published)',
+    )
     .eq('sections.subject_id', info.subjectId)
     .eq('sections.published', true)
     .eq('status', 'published');
   if (lessonRows.error) throw fromDbError('attachments.lessons', lessonRows.error);
   const lessons: LessonOption[] = [...lessonRows.data]
     .sort((a, b) => a.sections.position - b.sections.position || a.position - b.position)
-    .map((l) => ({ id: l.id, title: l.title, sectionTitle: l.sections.title }));
+    .map((l) => ({
+      id: l.id,
+      title: l.title,
+      sectionTitle: pathText(l.sections.book ?? '', l.sections.title),
+    }));
 
   const lessonId = lessons.find((l) => l.id === lessonParam)?.id ?? lessons[0]?.id ?? null;
   if (!lessonId) return { info, kids, lessons, lessonId, items: [] };

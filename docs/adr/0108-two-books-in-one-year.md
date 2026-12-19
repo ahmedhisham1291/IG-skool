@@ -44,8 +44,9 @@ Option 3.
   shows (`v_section_progress`), its own and those placed in it: each unit is what the kid sees in
   it, so a both-books lesson counts in a unit of each book, and the two books' figures are never
   added up on any screen. A unit's end-of-unit test waits for every live lesson it shows (a lesson
-  placed from a hidden unit is not waited for, adr 0109), and `publish_unit_test` for the same
-  lessons. Publishing a lesson publishes the units it is placed
+  placed from a hidden unit is not waited for, adr 0109), while `publish_unit_test` waits until
+  every lesson the unit shows, its own and those placed in it, has the status published (by
+  status only, whatever their units). Publishing a lesson publishes the units it is placed
   in, as it does its home unit (never one staff hid, adr 0074).
 - Content. `content/year-<n>/books.json` names the book of the year's unit folders (`main`) and
   lists each other book's units (number, title) with their lessons in the book's order; a lesson
@@ -64,5 +65,16 @@ Option 3.
   run re-imports the 36 lessons in place (no video work: the video hash is separate); runs after
   that report them unchanged.
 - The web panel's content pages list a unit's own lessons only; placements are managed by
-  books.json. A phone app from before this change shows the Learner 9 units with their counts but
-  without the placed lessons until it gets the update (JavaScript only, by app update).
+  books.json. Wherever the panel names a unit it names its book too: a small "Learner 9" before
+  the lesson count in the subject tree (a book's units kept together on screen, stored positions
+  unchanged), and the path "Learner 9 › Fractions" in menus, dialogs, the lesson's path, the
+  unit pickers of quizzes, exams and files, and the class pages; a unit without a book shows its
+  title alone. Because hiding or deleting a lesson's home unit, or drafting or deleting the
+  lesson, takes it from every unit that shows it, the panel says so first: a lesson row reads
+  "Also in Learner 9 › Fractions", the unit's Hide item and delete dialog say how many of its
+  lessons go from which other units, and the lesson editor's state note and delete dialog name
+  them; students are named only where they see the lesson today (lesson, its home unit and
+  subject, and the other unit all published), since a placement adds no visibility of its own
+  (review E-14, 19 Dec). A phone app from before this change shows the Learner 9 units with
+  their counts but without the placed lessons until it gets the update (JavaScript only, by app
+  update).

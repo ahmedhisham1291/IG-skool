@@ -2,6 +2,7 @@
 
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
+import { Notice } from '@/ui/notice';
 import {
   Dialog,
   DialogClose,
@@ -19,6 +20,8 @@ interface DeleteDialogProps {
   onOpenChange: (open: boolean) => void;
   title: string;
   body: string;
+  /** What else goes with it, such as the other units a lesson is shown in (adr 0108). */
+  note?: string;
   confirmLabel: string;
   onConfirm: () => Promise<boolean>;
   pending?: boolean;
@@ -29,6 +32,7 @@ function DeleteDialog({
   onOpenChange,
   title,
   body,
+  note,
   confirmLabel,
   onConfirm,
   pending,
@@ -40,6 +44,7 @@ function DeleteDialog({
           <DialogTitle>{strings.content.dialogs.deleteTitle(title)}</DialogTitle>
           <DialogDescription>{body}</DialogDescription>
         </DialogHeader>
+        {note ? <Notice>{note}</Notice> : null}
         <DialogFooter>
           <DialogClose asChild>
             <Button type="button" variant="secondary">

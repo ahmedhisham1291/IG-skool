@@ -9,6 +9,8 @@ export interface RowMenuItem {
   label: string;
   onSelect: () => void;
   danger?: boolean;
+  /** A short line under the label: what else the action does. */
+  hint?: string;
 }
 
 /** The "more" button of a row: its less frequent actions, the destructive one last. */
@@ -35,11 +37,13 @@ function RowMenu({ label, items }: { label: string; items: RowMenuItem[] }) {
               key={item.label}
               onSelect={item.onSelect}
               className={cn(
-                'flex h-11 cursor-pointer items-center rounded-[10px] px-3 outline-none type-body data-[highlighted]:bg-fill',
+                'flex min-h-11 cursor-pointer flex-col justify-center rounded-[10px] px-3 outline-none type-body data-[highlighted]:bg-fill',
+                item.hint ? 'max-w-[320px] py-2' : '',
                 item.danger ? 'text-danger' : 'text-ink',
               )}
             >
               {item.label}
+              {item.hint ? <span className="text-text-muted type-caption">{item.hint}</span> : null}
             </DropdownMenu.Item>
           ))}
         </DropdownMenu.Content>

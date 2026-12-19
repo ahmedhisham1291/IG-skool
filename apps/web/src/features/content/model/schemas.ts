@@ -37,9 +37,7 @@ export const subjectFormSchema = z.strictObject({
   slug: slugField,
   schoolYear: schoolYearField,
 });
-export type SubjectForm = z.input<typeof subjectFormSchema>;
 
-export const titleFormSchema = (kind: ContentKind) => z.strictObject({ title: titleField(kind) });
 export type TitleForm = { title: string };
 
 export const createSchema = z.discriminatedUnion('kind', [

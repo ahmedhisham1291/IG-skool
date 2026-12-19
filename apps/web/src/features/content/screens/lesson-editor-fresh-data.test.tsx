@@ -32,8 +32,9 @@ const lesson: LessonDetail = {
   publishedAt: null,
   updatedAt: LOADED,
   parentsPublished: true,
-  section: { id: '30000000-0000-4000-8000-000000000000', title: 'Mensuration' },
+  section: { id: '30000000-0000-4000-8000-000000000000', title: 'Mensuration', book: null },
   subject: { id: '10000000-0000-4000-8000-000000000000', title: 'Maths' },
+  alsoIn: [],
   video: null,
 };
 const fresh: LessonDetail = {

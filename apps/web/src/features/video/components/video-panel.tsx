@@ -67,9 +67,11 @@ function StatusLine({ view, upload }: { view: VideoView; upload: UploadState }) 
     const text =
       upload.code === 'not_configured'
         ? t.notConfigured
-        : upload.code === 'upload' || upload.code === 'network'
-          ? t.uploadFailed
-          : strings.errors[upload.code];
+        : upload.code === 'not_video'
+          ? t.notVideo
+          : upload.code === 'upload' || upload.code === 'network'
+            ? t.uploadFailed
+            : strings.errors[upload.code];
     return <Notice tone={upload.code === 'not_configured' ? 'info' : 'error'}>{text}</Notice>;
   }
   if (upload.kind === 'cancelled')
@@ -135,8 +137,8 @@ function VideoPanel({
   const notConfigured = upload.state.kind === 'failed' && upload.state.code === 'not_configured';
 
   const pick = (file: File) => {
-    if (!isVideoFile(file)) return;
-    void upload.start(file);
+    if (isVideoFile(file)) void upload.start(file);
+    else upload.refuse();
   };
 
   return (

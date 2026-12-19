@@ -22,7 +22,12 @@ import {
 
 const person = z.object({ display_name: z.string().nullable(), username: z.string().nullable() });
 const rowSchema = attachmentSchema.extend({
-  lessons: z.object({ title: z.string(), sections: z.object({ title: z.string() }) }).nullable(),
+  lessons: z
+    .object({
+      title: z.string(),
+      sections: z.object({ title: z.string(), book: z.string().nullish() }),
+    })
+    .nullable(),
   classes: z.object({ name: z.string() }).nullable(),
   kid: person.nullable(),
   author: person.nullable(),
@@ -43,7 +48,7 @@ function personName(p: { display_name: string | null; username: string | null })
 
 // The rows' names come embedded with them (one request, however many people), and each option
 // list is read in pages, so a list past the Data API's 1,000 rows per request stays whole.
-const LIST_COLUMNS = `${ATTACHMENT_COLUMNS}, lessons(title, sections(title)), classes(name),
+const LIST_COLUMNS = `${ATTACHMENT_COLUMNS}, lessons(title, sections(title, book)), classes(name),
   kid:profiles!attachments_kid_id_fkey(display_name, username),
   author:profiles!attachments_created_by_fkey(display_name, username)`;
 
@@ -64,7 +69,7 @@ export async function getAdminAttachments(filters: AdminFilters): Promise<AdminA
     readAllRows('attachments.admin_lessons', (from, to) =>
       supabase
         .from('lessons')
-        .select('id, title, position, sections(title, position)', { count: 'exact' })
+        .select('id, title, position, sections(title, book, position)', { count: 'exact' })
         .order('id')
         .range(from, to),
     ),
@@ -92,7 +97,9 @@ export async function getAdminAttachments(filters: AdminFilters): Promise<AdminA
     kind: r.kind,
     name: r.kind === 'link' ? (r.url ?? '') : (r.file_name ?? ''),
     sizeBytes: r.size_bytes,
-    lesson: r.lessons ? pathText(r.lessons.sections.title, r.lessons.title) : '',
+    lesson: r.lessons
+      ? pathText(r.lessons.sections.book ?? '', r.lessons.sections.title, r.lessons.title)
+      : '',
     forWhom: r.kid_id
       ? { kind: 'kid', name: r.kid ? personName(r.kid) : '' }
       : r.classes
@@ -107,7 +114,10 @@ export async function getAdminAttachments(filters: AdminFilters): Promise<AdminA
       (a, b) =>
         (a.sections?.position ?? 0) - (b.sections?.position ?? 0) || a.position - b.position,
     )
-    .map((l) => ({ id: l.id, label: pathText(l.sections?.title ?? '', l.title) }));
+    .map((l) => ({
+      id: l.id,
+      label: pathText(l.sections?.book ?? '', l.sections?.title ?? '', l.title),
+    }));
   const kidOptions: Option[] = kids.data
     .map((k) => ({ id: k.kid_id, label: personName(k) }))
     .sort((a, b) => a.label.localeCompare(b.label));

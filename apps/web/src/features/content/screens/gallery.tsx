@@ -21,10 +21,24 @@ import {
   mockSignLessonImages,
   mockUploadLessonImage,
 } from '../api/mock-actions';
-import { mockLesson, mockSubjects, mockSubjectTree } from '../model/gallery-mocks';
+import {
+  mockBooksTree,
+  mockLesson,
+  mockPlacedLesson,
+  mockSubjects,
+  mockSubjectTree,
+} from '../model/gallery-mocks';
 
 export type ContentState =
-  'subjects' | 'empty' | 'loading' | 'subject' | 'lesson' | 'lesson-loading' | 'preview';
+  | 'subjects'
+  | 'empty'
+  | 'loading'
+  | 'subject'
+  | 'subject-books'
+  | 'lesson'
+  | 'lesson-placed'
+  | 'lesson-loading'
+  | 'preview';
 
 const actions = {
   create: mockContentCreate,
@@ -47,12 +61,22 @@ function Body({ state }: { state: ContentState }) {
       return <ContentSkeleton />;
     case 'subject':
       return <SubjectScreen subject={mockSubjectTree} actions={actions} />;
+    case 'subject-books':
+      return <SubjectScreen subject={mockBooksTree} actions={actions} />;
     case 'lesson':
       return (
         <LessonEditorScreen
           lesson={mockLesson}
           actions={actions}
           tabs={<LessonTabs lessonId={mockLesson.id} current="overview" files />}
+        />
+      );
+    case 'lesson-placed':
+      return (
+        <LessonEditorScreen
+          lesson={mockPlacedLesson}
+          actions={actions}
+          tabs={<LessonTabs lessonId={mockPlacedLesson.id} current="overview" files />}
         />
       );
     case 'lesson-loading':
@@ -118,7 +142,9 @@ export const contentGallery: GalleryEntry[] = [
   galleryEntry('content-empty', () => <GalleryContent state="empty" />),
   galleryEntry('content-loading', () => <GalleryContent state="loading" />),
   galleryEntry('content-subject', () => <GalleryContent state="subject" />),
+  galleryEntry('content-subject-books', () => <GalleryContent state="subject-books" />),
   galleryEntry('content-lesson', () => <GalleryContent state="lesson" />),
+  galleryEntry('content-lesson-placed', () => <GalleryContent state="lesson-placed" />),
   galleryEntry('content-preview', () => <GalleryContent state="preview" />),
   galleryEntry('lesson-loading', () => <GalleryContent state="lesson-loading" />),
   // The bundled lab runs in a frame from the lab route, which needs a signed-in session.

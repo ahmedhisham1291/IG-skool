@@ -60,7 +60,6 @@ export const strings = {
     table: {
       sortAscending: 'Sorted ascending',
       sortDescending: 'Sorted descending',
-      sortBy: (column: string) => `Sort by ${column}`,
       loading: 'Loading rows',
     },
     states: {
@@ -344,6 +343,8 @@ export const strings = {
       lessonsLabel: (title: string) => `Lessons of ${title}`,
       empty: 'No lessons in this section yet.',
       hiddenNote: 'Hidden from students',
+      bookLine: (book: string, lessons: string) => `${book}, ${lessons}`,
+      hideAlsoHides: (lessons: string, units: string) => `Also hides ${lessons} from ${units}`,
       unitTest: 'Unit test',
       unitTestLine: (questions: number) =>
         `${questions} ${questions === 1 ? 'question' : 'questions'}`,
@@ -352,6 +353,7 @@ export const strings = {
     lessonRow: {
       edit: (title: string) => `Edit ${title}`,
       noVideo: 'No video',
+      alsoIn: (units: string) => `Also in ${units}`,
     },
     order: {
       handle: (title: string) => `Reorder ${title}`,
@@ -400,8 +402,21 @@ export const strings = {
         `The subject and everything in it (${sections}, ${lessons}) are removed for every student, with their progress. This cannot be undone.`,
       deleteSection: (lessons: string) =>
         `The section and its ${lessons} are removed for every student, with their progress. This cannot be undone.`,
+      deleteSectionPlaced: (n: number, units: string) =>
+        n === 1
+          ? `1 lesson of this section is also in ${units}, as the same lesson, not a copy. Deleting the section removes it there too.`
+          : `${n} lessons of this section are also in ${units}, as the same lessons, not copies. Deleting the section removes them there too.`,
+      placedSeen: (seen: number, placed: number) =>
+        seen < placed
+          ? `Students see ${seen} of them there now.`
+          : placed === 1
+            ? 'Students see it there now.'
+            : 'Students see them there now.',
       deleteLesson:
         'The lesson, its notes and its video are removed for every student, with their progress. This cannot be undone.',
+      deleteLessonPlaced: (units: string) =>
+        `This lesson is also in ${units}, as the same lesson, not a copy. Deleting it removes it there too.`,
+      lessonSeenIn: (units: string) => `Students see it in ${units} now.`,
       confirmDelete: (kind: string) => `Delete ${kind}`,
     },
     toasts: {
@@ -421,10 +436,12 @@ export const strings = {
     editor: {
       eyebrow: 'Lesson',
       lastSaved: (when: string) => `Last saved ${when}`,
-      publishedOn: (when: string) => `Published ${when}`,
       draftNote: 'Students do not see this lesson until you publish it.',
       liveNote: 'Students see this lesson. Changes show as soon as you save them.',
       hiddenParentNote: 'Its section or subject is hidden, so students do not see it yet.',
+      alsoShown: (units: string) =>
+        `Students also see this lesson in ${units}. Moving it to draft or deleting it takes it away there too.`,
+      alsoIn: (units: string) => `This lesson is also in ${units}.`,
       write: 'Write',
       preview: 'Preview',
       previewLabel: 'Notes preview',
@@ -437,7 +454,6 @@ export const strings = {
       preview_: 'Preview as a student',
       delete: 'Delete lesson',
       unsaved: 'You have unsaved changes.',
-      leaveWarning: 'You have unsaved changes. Leave without saving?',
       characters: (n: number) => `${n.toLocaleString('en-GB')} characters`,
       addPicture: 'Add picture',
       addingPicture: 'Adding picture',
@@ -455,7 +471,6 @@ export const strings = {
       ready: (duration: string) => `Ready, ${duration} long.`,
       errored: 'The video could not be processed. Upload it again.',
       statusLabel: { none: 'None', uploading: 'Uploading', ready: 'Ready', errored: 'Failed' },
-      uploadLater: 'Uploading videos arrives in the next update of the panel.',
     },
     hub: {
       tabsLabel: 'Parts of this lesson',
@@ -917,7 +932,6 @@ export const strings = {
       colStudent: 'Student',
       colCompleted: 'Completed',
       colGrade: 'Grade',
-      colActivity: 'Last active',
       averageRow: 'Class average',
       section: 'Section',
       allSections: 'All sections',
@@ -1440,7 +1454,6 @@ export const strings = {
       none: 'No captions yet.',
       add: 'Add captions',
       fileLabel: 'Captions file',
-      language: 'English',
       remove: (name: string) => `Remove ${name} captions`,
       removeBody: 'Students no longer see these captions. You can add a file again later.',
       removed: 'Captions removed',
@@ -1491,7 +1504,6 @@ export const strings = {
     title: 'Gallery',
     description: 'Every component of the web panel and every screen state, with mock data.',
     screensHeading: 'Screens',
-    kitHeading: 'Components',
     back: 'Back to the gallery',
     screens: {
       'sign-in': 'Sign in',
@@ -1523,7 +1535,9 @@ export const strings = {
       'content-empty': 'Content, no subjects yet',
       'content-loading': 'Content, loading',
       'content-subject': 'Content, a subject with sections and lessons',
+      'content-subject-books': 'Content, a year with two books',
       'content-lesson': 'Content, lesson editor',
+      'content-lesson-placed': 'Content, a lesson also shown in another book',
       'content-preview': 'Content, student preview',
       'lesson-loading': 'Lesson page, loading',
       'lesson-lab': 'Lesson page, lab',

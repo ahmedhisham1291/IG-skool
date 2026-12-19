@@ -84,6 +84,23 @@ describe('VideoPanel', () => {
     expect(await screen.findByText(t.processing)).toBeTruthy();
   });
 
+  // E-15: "All files" passes the browser's accept="video/*"; the panel says why nothing happens.
+  it('refuses a file that is not a video, says so, and starts no upload', async () => {
+    const actions = actionsMock();
+    const uploadFile = vi.fn<UploadFile>();
+    wrap(
+      <VideoPanel lessonId={lessonId} initial={null} actions={actions} uploadFile={uploadFile} />,
+    );
+    choose(t.fileLabel, new File(['%PDF'], 'worksheet.pdf', { type: 'application/pdf' }));
+    expect(await screen.findByText(t.notVideo)).toBeTruthy();
+    expect(actions.startUpload).not.toHaveBeenCalled();
+    expect(uploadFile).not.toHaveBeenCalled();
+
+    choose(t.fileLabel, video);
+    await waitFor(() => expect(uploadFile).toHaveBeenCalled());
+    expect(screen.queryByText(t.notVideo)).toBeNull();
+  });
+
   it('says clearly when Mux is not set up, and hides the upload button', async () => {
     const actions = actionsMock({
       startUpload: vi.fn(async () => ({ ok: false as const, code: 'not_configured' as const })),

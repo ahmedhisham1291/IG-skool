@@ -6,6 +6,7 @@ import type { QuestionType } from '@ig-skool/shared';
 
 import { readAllRows } from '@/lib/data/all-rows';
 import { fromDbError } from '@/lib/results';
+import { pathText } from '@/lib/utils';
 
 import type { AssessmentKind } from '../model/assessment-form';
 import { PAGE_SIZE, likePattern, stemPreview, type QuestionFilters } from '../model/filters';
@@ -124,7 +125,7 @@ export async function listAssessments(): Promise<AssessmentListRow[]> {
     supabase
       .from('assessments')
       .select(
-        'id, kind, title, published, lessons(title), sections(title), assessment_questions(marks)',
+        'id, kind, title, published, lessons(title), sections(title, book), assessment_questions(marks)',
         { count: 'exact' },
       )
       .order('updated_at', { ascending: false })
@@ -140,7 +141,7 @@ export async function listAssessments(): Promise<AssessmentListRow[]> {
     place: row.lessons
       ? { kind: 'lesson', title: row.lessons.title }
       : row.sections
-        ? { kind: 'section', title: row.sections.title }
+        ? { kind: 'section', title: pathText(row.sections.book ?? '', row.sections.title) }
         : null,
     questions: row.assessment_questions.length,
     marks: row.assessment_questions.reduce((sum, q) => sum + q.marks, 0),
@@ -233,14 +234,14 @@ export async function getContentTree(): Promise<SectionOption[]> {
   const supabase = await editorClient();
   const { data, error } = await supabase
     .from('subjects')
-    .select('title, position, sections(id, title, position, lessons(id, title, position))')
+    .select('title, position, sections(id, title, book, position, lessons(id, title, position))')
     .order('position');
   if (error) throw fromDbError('getContentTree', error);
   const byPosition = (a: { position: number }, b: { position: number }) => a.position - b.position;
   return data.flatMap((subject) =>
     [...subject.sections].sort(byPosition).map((section) => ({
       id: section.id,
-      title: `${subject.title}: ${section.title}`,
+      title: `${subject.title}: ${pathText(section.book ?? '', section.title)}`,
       lessons: [...section.lessons].sort(byPosition).map((l) => ({ id: l.id, title: l.title })),
     })),
   );

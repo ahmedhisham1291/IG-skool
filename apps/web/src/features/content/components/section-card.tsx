@@ -9,6 +9,7 @@ import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { contentPaths } from '../model/paths';
 import type { LessonSummary, SectionUnitTest, SectionWithLessons } from '../model/types';
+import { seenElsewhere, unitList, unitName, unitsShowing } from '../model/units';
 import { RowMenu } from './row-menu';
 import { SortableList } from './sortable-list';
 import { StatusBadge } from './status-badge';
@@ -17,6 +18,8 @@ const t = strings.content;
 
 interface SectionCardProps {
   section: SectionWithLessons;
+  /** Whether the subject is published: with this unit, it decides what kids see (adr 0108). */
+  subjectPublished: boolean;
   handle: React.ReactNode;
   onAddLesson: () => void;
   onRename: () => void;
@@ -28,6 +31,7 @@ interface SectionCardProps {
 /** A section with its lessons: the section's own actions on top, its lessons as rows. */
 function SectionCard({
   section,
+  subjectPublished,
   handle,
   onAddLesson,
   onRename,
@@ -36,6 +40,15 @@ function SectionCard({
   onReorderLessons,
 }: SectionCardProps) {
   const headingId = `section-${section.id}`;
+  const name = unitName(section);
+  const count = t.counts.lessons(section.lessons.length);
+  // Hiding a unit hides its lessons everywhere, the other book's units included (adr 0108):
+  // name only those kids see there today.
+  const seen = seenElsewhere(section.lessons, section.published && subjectPublished);
+  const hideHint =
+    seen.length > 0
+      ? t.section.hideAlsoHides(t.counts.lessons(seen.length), unitList(unitsShowing(seen)))
+      : undefined;
   return (
     <section aria-labelledby={headingId} className="rounded-card border border-line bg-surface">
       <header className="flex min-h-16 items-center gap-3 py-3 pr-3 pl-2 sm:gap-4">
@@ -45,7 +58,7 @@ function SectionCard({
             {section.title}
           </h2>
           <span className="text-text-muted tabular-nums type-caption">
-            {t.counts.lessons(section.lessons.length)}
+            {section.book ? t.section.bookLine(section.book, count) : count}
           </span>
         </div>
         <StatusBadge status={section.published ? 'published' : 'hidden'} />
@@ -53,13 +66,14 @@ function SectionCard({
           {t.section.addLesson}
         </Button>
         <RowMenu
-          label={t.section.actions(section.title)}
+          label={t.section.actions(name)}
           items={[
             { label: t.section.addLesson, onSelect: onAddLesson },
             { label: t.section.rename, onSelect: onRename },
             {
               label: section.published ? t.section.hide : t.section.publish,
               onSelect: onTogglePublished,
+              hint: hideHint,
             },
             { label: t.section.delete, onSelect: onDelete, danger: true },
           ]}
@@ -74,7 +88,7 @@ function SectionCard({
           items={section.lessons}
           getId={(l) => l.id}
           getLabel={(l) => l.title}
-          label={t.section.lessonsLabel(section.title)}
+          label={t.section.lessonsLabel(name)}
           className="divide-y divide-line border-t border-line"
           onReorder={onReorderLessons}
           renderItem={(lesson, lessonHandle) => <LessonRow lesson={lesson} handle={lessonHandle} />}
@@ -118,13 +132,20 @@ function LessonRow({ lesson, handle }: { lesson: LessonSummary; handle: React.Re
   return (
     <div className="flex min-h-14 items-center gap-3 py-1.5 pr-4 pl-6 sm:gap-4">
       {handle}
-      <Link
-        href={contentPaths.lesson(lesson.id)}
-        aria-label={t.lessonRow.edit(lesson.title)}
-        className="min-w-0 flex-1 truncate text-ink type-body hover:underline hover:underline-offset-4"
-      >
-        {lesson.title}
-      </Link>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Link
+          href={contentPaths.lesson(lesson.id)}
+          aria-label={t.lessonRow.edit(lesson.title)}
+          className="truncate text-ink type-body hover:underline hover:underline-offset-4"
+        >
+          {lesson.title}
+        </Link>
+        {lesson.alsoIn.length > 0 ? (
+          <span className="truncate text-text-muted type-caption">
+            {t.lessonRow.alsoIn(unitList(lesson.alsoIn))}
+          </span>
+        ) : null}
+      </div>
       <span
         className={cn(
           'hidden items-center gap-1.5 type-caption sm:flex',
