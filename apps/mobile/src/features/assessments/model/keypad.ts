@@ -67,6 +67,10 @@ const LATEX_SPECIAL: Record<string, string> = {
   '×': '\\times ',
   '÷': '\\div ',
   π: '\\pi ',
+  '±': '\\pm ',
+  '≤': '\\le ',
+  '≥': '\\ge ',
+  '°': '^{\\circ}',
   '-': '-',
   '−': '-',
 };
@@ -101,7 +105,7 @@ class Reader {
       const f = this.factor();
       out += f;
       prev = f;
-      if (/^[+\-=,<>]$|^\\times $|^\\div $|^\s$/.test(f)) prev = null;
+      if (/^[+\-=,<>:]$|^\\(?:times|div|pm|le|ge) $|^\s$/.test(f)) prev = null;
     }
     return out;
   }
@@ -142,7 +146,7 @@ class Reader {
     }
     if (c === ' ') return '\\,';
     if (/[A-Za-z]/.test(c)) return c;
-    return LATEX_SPECIAL[c] ?? (/[0-9.,+=<>!'²³°£€]/.test(c) ? c : '');
+    return LATEX_SPECIAL[c] ?? (/[0-9.,:+=<>!'²³£€]/.test(c) ? c : '');
   }
 }
 

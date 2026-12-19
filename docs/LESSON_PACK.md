@@ -168,7 +168,13 @@ A wrong key is the worst defect a lesson can have, so CI marks every key of ever
   minus, with each accepted unit; each accepted exact form, with a unicode minus;
 - common mistakes must be marked wrong: the sign changed, and a numeric value ten times too big or
   too small; for multiple choice every option except the key;
-- no two options of a multiple-choice question may have the same text.
+- no two options of a multiple-choice question may have the same text;
+- a right answer to every numeric and exact question must be one a pupil can enter with the phone's
+  answer keypad (W180, `keypad-check.ts`): its digits and signs (`. , + − ± × ÷ / ( ) √ xⁿ π = < > ≤ ≥ : % °`,
+  space, `x`, `y`, `n`) and any letter through its abc key. The check writes each key form the way
+  the keypad types it (`+-5` as `±5`, `<=` as `≤`, `2^3` as `2^(3)`, `sqrt(5)` as `√(5)`, `pi` as
+  `π`) and asks the engine to mark it right. A key whose every form needs another sign (`…`, `!`,
+  LaTeX) fails: add a form the keypad can type, or make the question multiple choice.
 
 Next to `pack.json`, `answer-checks.json` lists what the reviewer typed for each question by
 `ref`: `right` answers must be marked right and `wrong` ones wrong (option ids for multiple

@@ -26,7 +26,7 @@ const SUPERSCRIPTS: Record<string, string> = {
  * multiplication signs into `*`, division signs into `/`, `**` into `^`, superscripts
  * into `^(...)` and vulgar fractions into `(a/b)`, or ` a/b` after a whole number (mixed.ts). Arabic-Indic digits become 0-9, the Arabic
  * decimal separator `٫` a point, the Arabic thousands separator `٬` and the Arabic comma `،` a
- * comma; the curly quotes `’` and `‘` (iOS types them for `'`) and the prime `′` become `'`, and
+ * comma; `≤`, `⩽` and `\le` become `<=`, `≥`, `⩾` and `\ge` become `>=`; the curly quotes `’` and `‘` (iOS types them for `'`) and the prime `′` become `'`, and
  * the double prime `″` becomes `''`.
  */
 export function cleanMathText(input: string): string {
@@ -42,6 +42,7 @@ export function cleanMathText(input: string): string {
   s = s.replace(/\\div(?![a-zA-Z])/g, '/');
   s = s.replace(/[÷∕]/g, '/');
   s = s.replace(/[−–—‐‑]/g, '-');
+  s = s.replace(/[≤⩽]|\\leq?(?![a-zA-Z])/g, '<=').replace(/[≥⩾]|\\geq?(?![a-zA-Z])/g, '>=');
   s = s.replace(/\+\s*\/\s*-/g, '±');
   s = s.replace(/(^|[=,:;([{])\s*\+\s*-/g, '$1±');
   s = s.replace(/\*\*/g, '^');
