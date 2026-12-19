@@ -54,7 +54,12 @@ test('the Year 8 lessons keep their keys and their requests, with or without cou
   const before = [];
   for (const l of real) before.push(await readLesson(l, config));
   for (const request of before) {
-    assert.deepEqual(Object.keys(request), IMPORT_FIELDS, 'no new field changes the pack hash');
+    // `also` is there only for a lesson shown in a unit of the other book (W181, books.json).
+    assert.deepEqual(
+      Object.keys(request).filter((k) => k !== 'also'),
+      IMPORT_FIELDS,
+      'no new field changes the pack hash',
+    );
     assert.deepEqual(request.subject, config.subjects['8']);
   }
   // The same folders beside an extra course of Year 8: same keys, same requests, same hashes.

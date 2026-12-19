@@ -31,6 +31,8 @@ export class FakeContentStore implements ContentStore {
   /** Section ids staff hid after they had been live (sections.ever_published, adr 0074). */
   hiddenSections = new Set<string>();
   sections = new Map<string, string>();
+  /** The other sections each lesson is also shown in (W181). */
+  placements = new Map<string, { sectionId: string; position: number }[]>();
   pictures = new Map<string, Set<string>>();
   captions = new Map<string, string>();
   narrationRowsList: NarrationRow[] = [];
@@ -80,10 +82,22 @@ export class FakeContentStore implements ContentStore {
     this.subjects.set(slug, { id, year, title, position: position ?? this.subjects.size + 1 });
     return Promise.resolve(id);
   }
-  ensureSection(subjectId: string, title: string) {
-    const key = `${subjectId}/${title}`;
+  ensureSection(subjectId: string, title: string, _position: number, book?: string) {
+    const plain = `${subjectId}/${title}`;
+    const key = book === undefined ? plain : `${plain}#${book}`;
+    if (!this.sections.has(key) && book !== undefined && this.sections.has(plain)) {
+      this.sections.set(key, this.sections.get(plain)!);
+      this.sections.delete(plain);
+    }
     if (!this.sections.has(key)) this.sections.set(key, this.#id('b000'));
     return Promise.resolve(this.sections.get(key)!);
+  }
+  setPlacements(lessonId: string, places: { sectionId: string; position: number }[]) {
+    this.placements.set(
+      lessonId,
+      places.map((p) => ({ ...p })),
+    );
+    return Promise.resolve();
   }
   #saveQuestions(pack: PackLike, refs: Record<string, string>) {
     const out: Record<string, string> = {};

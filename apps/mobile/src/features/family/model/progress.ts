@@ -1,5 +1,11 @@
 // Words and order for the kid page: sections and lessons, from the W13 rows.
-import type { LessonProgressRow, SectionProgressRow, UnitTestProgressRow } from '@ig-skool/shared';
+import {
+  type LessonPlacementRow,
+  type LessonProgressRow,
+  type SectionProgressRow,
+  type UnitTestProgressRow,
+  lessonsOfSection,
+} from '@ig-skool/shared';
 import { formatDay, formatPercent, formatWatched } from '@/lib/format';
 import { strings } from '@/strings';
 
@@ -9,10 +15,13 @@ export function sortSections(rows: SectionProgressRow[]): SectionProgressRow[] {
   return [...rows].sort((a, b) => a.section_position - b.section_position);
 }
 
-export function lessonsOf(rows: LessonProgressRow[], sectionId: string): LessonProgressRow[] {
-  return rows
-    .filter((row) => row.section_id === sectionId)
-    .sort((a, b) => a.lesson_position - b.lesson_position);
+/** The lessons a unit shows: its own and those of the other book placed in it (W181). */
+export function lessonsOf(
+  rows: LessonProgressRow[],
+  sectionId: string,
+  placements: LessonPlacementRow[] = [],
+): LessonProgressRow[] {
+  return lessonsOfSection(rows, placements, sectionId);
 }
 
 /** "Completed 6 Dec", "Video 40% watched" or "Not started". */

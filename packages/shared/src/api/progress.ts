@@ -17,6 +17,7 @@ export const PROGRESS_RPC = {
   classLessonsByKid: 'class_progress_by_kid',
   kidTimeSpent: 'kid_time_spent',
   kidUnitTests: 'kid_unit_test_progress',
+  kidPlacements: 'kid_lesson_placements',
 } as const;
 
 /** Most rows one kid_attempt_history call returns; the function refuses more. */
@@ -97,6 +98,8 @@ export const sectionProgressRow = z.object({
   section_title: z.string(),
   section_position: z.number().int(),
   last_activity_at: timestamp.nullable(),
+  /** The book the unit follows (W181); missing from a server before it, null: no heading. */
+  book: z.string().nullable().optional(),
 });
 
 /** kid_subject_progress: one row per published subject. */

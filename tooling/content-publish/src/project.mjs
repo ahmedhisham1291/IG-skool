@@ -63,6 +63,8 @@ export class MockProject {
     this.rows = new Map();
     /** Subjects made by imports, by slug: { year, title, position }, as the server keeps them. */
     this.subjects = new Map();
+    /** Where each imported lesson was put: its unit and the other units it is shown in (W181). */
+    this.places = new Map();
     /** Unit tests by unit key: { assessment_id, test_hash, published, request }. */
     this.unitTests = new Map();
     /** Units whose lessons are not all published (publish waits), by unit key: the count. */
@@ -161,6 +163,11 @@ export class MockProject {
           video: null,
         };
         this.rows.set(body.source_key, { ...next, pack_hash: body.pack_hash });
+        this.places.set(body.source_key, {
+          section: body.section,
+          position: body.position,
+          also: body.also ?? [],
+        });
         return { kind: 'import', lesson_id: next.lesson_id, created };
       }
       case 'video': {

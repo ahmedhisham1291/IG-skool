@@ -63,6 +63,14 @@ export {
 } from './courses.ts';
 export type { YearCourse, YearCourses, YearCoursesParse } from './courses.ts';
 export {
+  parseYearBooks,
+  placeLessons,
+  YEAR_BOOKS_FILE,
+  YEAR_BOOKS_FORMAT,
+  yearBooksSchema,
+} from './books.ts';
+export type { BookSection, FolderLesson, LessonPlace, YearBooks, YearBooksParse } from './books.ts';
+export {
   checkUnitTestRefs,
   isLessonItem,
   parseUnitTest,

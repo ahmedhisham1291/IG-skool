@@ -7,10 +7,11 @@ import { PACK_FILES_MAX } from '../lesson-pack/pack-files.ts';
 import { schoolYearSchema } from '../school-year.ts';
 import {
   position,
+  publishPlacementsSchema,
+  publishSectionSchema,
   publishSubjectSchema,
   sha256Hex,
   SLUG_SOURCE,
-  title,
 } from './content-publish-parts.ts';
 import { unitTestRequests, unitTestResponses } from './content-publish-units.ts';
 import { textTrackStatusSchema, videoStatusSchema } from './video.ts';
@@ -40,7 +41,9 @@ export const contentPublishRequest = z.discriminatedUnion('kind', [
     source_key: sourceKey,
     school_year: schoolYearSchema,
     subject: publishSubjectSchema,
-    section: z.strictObject({ title, position }),
+    section: publishSectionSchema,
+    /** The other units the lesson is also shown in (W181); left out: none. */
+    also: publishPlacementsSchema.optional(),
     position,
     pack_hash: sha256Hex,
     pack_text: z.string().min(1).max(LESSON_PACK_MAX_BYTES),

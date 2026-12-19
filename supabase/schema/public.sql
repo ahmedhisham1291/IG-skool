@@ -1073,6 +1073,32 @@ $$;
 ALTER FUNCTION "public"."check_family_kid_limit"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."check_lesson_placement"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_home uuid;
+  v_home_subject uuid;
+  v_subject uuid;
+begin
+  select l.section_id into v_home from public.lessons l where l.id = new.lesson_id;
+  select s.subject_id into v_home_subject from public.sections s where s.id = v_home;
+  select s.subject_id into v_subject from public.sections s where s.id = new.section_id;
+  if new.section_id = v_home then
+    raise exception 'a lesson is not placed in its own unit' using errcode = '23514';
+  end if;
+  if v_subject is distinct from v_home_subject then
+    raise exception 'a lesson is placed only in a unit of its own subject' using errcode = '23514';
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."check_lesson_placement"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."check_question_kind"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -1299,6 +1325,8 @@ CREATE TABLE IF NOT EXISTS "public"."sections" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "ever_published" boolean DEFAULT false NOT NULL,
+    "book" "text",
+    CONSTRAINT "sections_book_length" CHECK ((("book" IS NULL) OR (("char_length"("book") >= 1) AND ("char_length"("book") <= 60)))),
     CONSTRAINT "sections_title_check" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 120)))
 );
 
@@ -1307,6 +1335,10 @@ ALTER TABLE "public"."sections" OWNER TO "postgres";
 
 
 COMMENT ON COLUMN "public"."sections"."ever_published" IS 'True once the section has been published. The publishing pipeline publishes only a section that never was (adr 0074).';
+
+
+
+COMMENT ON COLUMN "public"."sections"."book" IS 'The book the unit follows (`Learner 8`), shown as a heading over its units; null: no heading (W181).';
 
 
 
@@ -2241,6 +2273,25 @@ COMMENT ON FUNCTION "public"."kid_has_access"("kid" "uuid") IS 'True while the k
 
 
 
+CREATE OR REPLACE FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") RETURNS TABLE("lesson_id" "uuid", "section_id" "uuid", "position" integer)
+    LANGUAGE "plpgsql" STABLE
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.assert_can_see_kid(p_kid);
+  return query
+    select p.lesson_id, p.section_id, p.position
+    from public.lesson_placements p
+    join public.v_lesson_progress v on v.kid_id = p_kid and v.lesson_id = p.lesson_id
+    join public.sections s on s.id = p.section_id and s.published
+    order by s.position, p.position, p.lesson_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid" DEFAULT NULL::"uuid") RETURNS SETOF "public"."v_lesson_progress"
     LANGUAGE "plpgsql" STABLE
     SET "search_path" TO ''
@@ -2279,6 +2330,23 @@ COMMENT ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") IS 'True wh
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."lesson_placements" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "lesson_id" "uuid" NOT NULL,
+    "section_id" "uuid" NOT NULL,
+    "position" integer DEFAULT 0 NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "lesson_placements_position_check" CHECK ((("position" >= 0) AND ("position" <= 100000)))
+);
+
+
+ALTER TABLE "public"."lesson_placements" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."lesson_placements" IS 'A lesson shown in a second unit of its own subject, besides its home unit (lessons.section_id). Never a copy: progress, attempts and grades stay on the one lesson (W181).';
+
+
+
 CREATE OR REPLACE VIEW "public"."v_section_progress" WITH ("security_invoker"='true') AS
  SELECT "k"."id" AS "kid_id",
     "s"."id" AS "section_id",
@@ -2292,13 +2360,16 @@ CREATE OR REPLACE VIEW "public"."v_section_progress" WITH ("security_invoker"='t
     "s"."subject_id",
     "s"."title" AS "section_title",
     "s"."position" AS "section_position",
-    "max"("lp"."last_activity_at") AS "last_activity_at"
+    "max"("lp"."last_activity_at") AS "last_activity_at",
+    "s"."book"
    FROM ((("public"."profiles" "k"
      CROSS JOIN "public"."sections" "s")
      JOIN "public"."subjects" "su" ON ((("su"."id" = "s"."subject_id") AND "su"."published" AND ("su"."school_year" = "k"."school_year"))))
-     LEFT JOIN "public"."v_lesson_progress" "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."section_id" = "s"."id") AND "public"."lesson_completable"("lp"."lesson_id"))))
+     LEFT JOIN "public"."v_lesson_progress" "lp" ON ((("lp"."kid_id" = "k"."id") AND (("lp"."section_id" = "s"."id") OR (EXISTS ( SELECT 1
+           FROM "public"."lesson_placements" "pl"
+          WHERE (("pl"."lesson_id" = "lp"."lesson_id") AND ("pl"."section_id" = "s"."id"))))) AND "public"."lesson_completable"("lp"."lesson_id"))))
   WHERE (("k"."role" = 'kid'::"public"."app_role") AND "s"."published")
-  GROUP BY "k"."id", "s"."id", "s"."subject_id", "s"."title", "s"."position";
+  GROUP BY "k"."id", "s"."id", "s"."subject_id", "s"."title", "s"."position", "s"."book";
 
 
 ALTER VIEW "public"."v_section_progress" OWNER TO "postgres";
@@ -2446,7 +2517,9 @@ CREATE OR REPLACE VIEW "public"."v_unit_test_progress" WITH ("security_invoker"=
             ("count"(*) FILTER (WHERE ("p"."completed_at" IS NOT NULL)))::integer AS "lessons_done"
            FROM ("public"."lessons" "l"
              LEFT JOIN "public"."lesson_progress" "p" ON ((("p"."lesson_id" = "l"."id") AND ("p"."kid_id" = "k"."id"))))
-          WHERE (("l"."section_id" = "tests"."section_id") AND ("l"."status" = 'published'::"public"."lesson_status") AND "public"."lesson_completable"("l"."id"))) "lc")
+          WHERE ((("l"."section_id" = "tests"."section_id") OR (EXISTS ( SELECT 1
+                   FROM "public"."lesson_placements" "pl"
+                  WHERE (("pl"."lesson_id" = "l"."id") AND ("pl"."section_id" = "tests"."section_id"))))) AND ("l"."status" = 'published'::"public"."lesson_status") AND "public"."lesson_completable"("l"."id"))) "lc")
   WHERE ("k"."role" = 'kid'::"public"."app_role");
 
 
@@ -2835,6 +2908,32 @@ $$;
 ALTER FUNCTION "public"."profiles_school_year"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."prune_lesson_placements"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if tg_table_name = 'lessons' then
+    delete from public.lesson_placements p
+    using public.sections s
+    where p.lesson_id = new.id and s.id = p.section_id
+      and (p.section_id = new.section_id
+        or s.subject_id is distinct from (select h.subject_id from public.sections h where h.id = new.section_id));
+  else
+    delete from public.lesson_placements p
+    using public.lessons l, public.sections h, public.sections s
+    where l.id = p.lesson_id and h.id = l.section_id and s.id = p.section_id
+      and (p.section_id = new.id or l.section_id = new.id)
+      and h.subject_id is distinct from s.subject_id;
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."prune_lesson_placements"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."prune_old_rows"() RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -2944,6 +3043,12 @@ begin
     where id = v_subject and not published and not ever_published;
   end if;
 
+  -- W181: the units the lesson is also shown in follow it, like its own unit (never one staff hid).
+  update public.sections s set published = true
+  where s.id in (select p.section_id from public.lesson_placements p where p.lesson_id = p_lesson_id)
+    and not s.published and not s.ever_published
+    and exists (select 1 from public.lessons l where l.id = p_lesson_id and l.status = 'published');
+
   update public.content_sources set
     published_pack_hash = pack_hash,
     published_video_hash = video_hash
@@ -2976,7 +3081,9 @@ begin
   where u.assessment_id = p_assessment_id for update;
   select count(*) filter (where l.status <> 'published') + case when count(*) = 0 then 1 else 0 end
   into v_waiting
-  from public.lessons l where l.section_id = v_section;
+  from public.lessons l
+  where l.section_id = v_section
+    or l.id in (select p.lesson_id from public.lesson_placements p where p.section_id = v_section);
   if v_waiting = 0 then
     if not v_published and v_known.published_test_hash is not null
       and v_known.published_test_hash = v_known.test_hash then
@@ -5670,6 +5777,16 @@ ALTER TABLE ONLY "public"."kid_sessions"
 
 
 
+ALTER TABLE ONLY "public"."lesson_placements"
+    ADD CONSTRAINT "lesson_placements_once" UNIQUE ("lesson_id", "section_id");
+
+
+
+ALTER TABLE ONLY "public"."lesson_placements"
+    ADD CONSTRAINT "lesson_placements_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."lesson_progress"
     ADD CONSTRAINT "lesson_progress_pkey" PRIMARY KEY ("kid_id", "lesson_id");
 
@@ -5969,6 +6086,10 @@ CREATE INDEX "entitlements_user_idx" ON "public"."entitlements" USING "btree" ("
 
 
 
+CREATE INDEX "lesson_placements_section_idx" ON "public"."lesson_placements" USING "btree" ("section_id", "position");
+
+
+
 CREATE INDEX "lesson_progress_lesson_idx" ON "public"."lesson_progress" USING "btree" ("lesson_id");
 
 
@@ -6185,6 +6306,10 @@ CREATE OR REPLACE TRIGGER "family_billing_updated_at" BEFORE UPDATE ON "public".
 
 
 
+CREATE OR REPLACE TRIGGER "lesson_placements_check" BEFORE INSERT OR UPDATE ON "public"."lesson_placements" FOR EACH ROW EXECUTE FUNCTION "public"."check_lesson_placement"();
+
+
+
 CREATE OR REPLACE TRIGGER "lesson_progress_updated_at" BEFORE UPDATE ON "public"."lesson_progress" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -6202,6 +6327,10 @@ CREATE OR REPLACE TRIGGER "lessons_audit" AFTER INSERT OR DELETE OR UPDATE ON "p
 
 
 CREATE OR REPLACE TRIGGER "lessons_notify" AFTER INSERT OR UPDATE OF "status" ON "public"."lessons" FOR EACH ROW EXECUTE FUNCTION "public"."notify_lesson_published"();
+
+
+
+CREATE OR REPLACE TRIGGER "lessons_prune_placements" AFTER UPDATE OF "section_id" ON "public"."lessons" FOR EACH ROW WHEN (("old"."section_id" IS DISTINCT FROM "new"."section_id")) EXECUTE FUNCTION "public"."prune_lesson_placements"();
 
 
 
@@ -6270,6 +6399,10 @@ CREATE OR REPLACE TRIGGER "sections_audit" AFTER INSERT OR DELETE OR UPDATE ON "
 
 
 CREATE OR REPLACE TRIGGER "sections_ever_published" BEFORE INSERT OR UPDATE ON "public"."sections" FOR EACH ROW EXECUTE FUNCTION "public"."set_ever_published"();
+
+
+
+CREATE OR REPLACE TRIGGER "sections_prune_placements" AFTER UPDATE OF "subject_id" ON "public"."sections" FOR EACH ROW WHEN (("old"."subject_id" IS DISTINCT FROM "new"."subject_id")) EXECUTE FUNCTION "public"."prune_lesson_placements"();
 
 
 
@@ -6455,6 +6588,16 @@ ALTER TABLE ONLY "public"."family_billing"
 
 ALTER TABLE ONLY "public"."kid_sessions"
     ADD CONSTRAINT "kid_sessions_kid_id_fkey" FOREIGN KEY ("kid_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."lesson_placements"
+    ADD CONSTRAINT "lesson_placements_lesson_id_fkey" FOREIGN KEY ("lesson_id") REFERENCES "public"."lessons"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."lesson_placements"
+    ADD CONSTRAINT "lesson_placements_section_id_fkey" FOREIGN KEY ("section_id") REFERENCES "public"."sections"("id") ON DELETE CASCADE;
 
 
 
@@ -6767,6 +6910,29 @@ CREATE POLICY "kid_sessions: kid, parent, admin read" ON "public"."kid_sessions"
 
 
 
+ALTER TABLE "public"."lesson_placements" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "lesson_placements: editor delete" ON "public"."lesson_placements" FOR DELETE TO "authenticated" USING (( SELECT "public"."is_editor"() AS "is_editor"));
+
+
+
+CREATE POLICY "lesson_placements: editor insert" ON "public"."lesson_placements" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "public"."is_editor"() AS "is_editor"));
+
+
+
+CREATE POLICY "lesson_placements: editor update" ON "public"."lesson_placements" FOR UPDATE TO "authenticated" USING (( SELECT "public"."is_editor"() AS "is_editor")) WITH CHECK (( SELECT "public"."is_editor"() AS "is_editor"));
+
+
+
+CREATE POLICY "lesson_placements: read with the lesson and unit" ON "public"."lesson_placements" FOR SELECT TO "authenticated" USING (((EXISTS ( SELECT 1
+   FROM "public"."lessons" "l"
+  WHERE ("l"."id" = "lesson_placements"."lesson_id"))) AND (EXISTS ( SELECT 1
+   FROM "public"."sections" "s"
+  WHERE ("s"."id" = "lesson_placements"."section_id")))));
+
+
+
 ALTER TABLE "public"."lesson_progress" ENABLE ROW LEVEL SECURITY;
 
 
@@ -7057,6 +7223,10 @@ CREATE POLICY "strong_session" ON "public"."family_billing" AS RESTRICTIVE TO "a
 
 
 CREATE POLICY "strong_session" ON "public"."kid_sessions" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."lesson_placements" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -7392,6 +7562,11 @@ GRANT ALL ON FUNCTION "public"."check_family_kid_limit"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."check_lesson_placement"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."check_lesson_placement"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."check_question_kind"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."check_question_kind"() TO "service_role";
 
@@ -7637,6 +7812,12 @@ GRANT ALL ON FUNCTION "public"."kid_has_access"("kid" "uuid") TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") TO "authenticated";
@@ -7646,6 +7827,11 @@ GRANT ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject"
 REVOKE ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."lesson_placements" TO "service_role";
+GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."lesson_placements" TO "authenticated";
 
 
 
@@ -7763,6 +7949,11 @@ GRANT ALL ON FUNCTION "public"."panel_idle_limit"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."profiles_school_year"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."profiles_school_year"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."prune_lesson_placements"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."prune_lesson_placements"() TO "service_role";
 
 
 

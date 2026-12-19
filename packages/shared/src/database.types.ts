@@ -1412,6 +1412,74 @@ export type Database = {
           },
         ];
       };
+      lesson_placements: {
+        Row: {
+          created_at: string;
+          id: string;
+          lesson_id: string;
+          position: number;
+          section_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          lesson_id: string;
+          position?: number;
+          section_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          lesson_id?: string;
+          position?: number;
+          section_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'lesson_placements_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'lessons';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lesson_placements_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'lesson_placements_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'sections';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lesson_placements_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['section_id'];
+          },
+          {
+            foreignKeyName: 'lesson_placements_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['section_id'];
+          },
+          {
+            foreignKeyName: 'lesson_placements_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['section_id'];
+          },
+        ];
+      };
       lesson_progress: {
         Row: {
           completed_at: string | null;
@@ -2220,6 +2288,7 @@ export type Database = {
       };
       sections: {
         Row: {
+          book: string | null;
           created_at: string;
           ever_published: boolean;
           id: string;
@@ -2231,6 +2300,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          book?: string | null;
           created_at?: string;
           ever_published?: boolean;
           id?: string;
@@ -2241,6 +2311,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          book?: string | null;
           created_at?: string;
           ever_published?: boolean;
           id?: string;
@@ -2865,6 +2936,7 @@ export type Database = {
       v_section_progress: {
         Row: {
           avg_best_exam_pct: number | null;
+          book: string | null;
           completed_pct: number | null;
           kid_id: string;
           last_activity_at: string | null;
@@ -3225,6 +3297,14 @@ export type Database = {
         };
       };
       kid_has_access: { Args: { kid: string }; Returns: boolean };
+      kid_lesson_placements: {
+        Args: { p_kid: string };
+        Returns: {
+          lesson_id: string;
+          position: number;
+          section_id: string;
+        }[];
+      };
       kid_lesson_progress: {
         Args: { p_kid: string; p_subject?: string };
         Returns: {
@@ -3258,6 +3338,7 @@ export type Database = {
         Args: { p_kid: string; p_subject?: string };
         Returns: {
           avg_best_exam_pct: number | null;
+          book: string | null;
           completed_pct: number | null;
           kid_id: string;
           last_activity_at: string | null;

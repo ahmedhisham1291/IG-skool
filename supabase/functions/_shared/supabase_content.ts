@@ -105,22 +105,65 @@ export class SupabaseContentStore implements ContentStore {
     );
   }
 
-  async ensureSection(subjectId: string, title: string, position: number): Promise<string> {
-    const found = await this.db
-      .from('sections')
-      .select('id')
-      .eq('subject_id', subjectId)
-      .eq('title', title)
-      .order('created_at')
-      .limit(1);
-    const row = check(found, 'sections.select')?.[0] as { id: string } | undefined;
-    if (row) return row.id;
+  async ensureSection(
+    subjectId: string,
+    title: string,
+    position: number,
+    book?: string,
+  ): Promise<string> {
+    const own = await this.findSection(subjectId, title, book ?? null);
+    if (own) return own;
+    // A unit made before its year had books is taken over by its book (W181).
+    const older = book === undefined ? null : await this.findSection(subjectId, title, null);
+    if (older) {
+      check(await this.db.from('sections').update({ book }).eq('id', older), 'sections.update');
+      return older;
+    }
     const made = await this.db
       .from('sections')
-      .insert({ subject_id: subjectId, title, position, published: false })
+      .insert({ subject_id: subjectId, title, position, published: false, book: book ?? null })
       .select('id')
       .single();
     return (check(made, 'sections.insert') as { id: string }).id;
+  }
+
+  private async findSection(
+    subjectId: string,
+    title: string,
+    book: string | null,
+  ): Promise<string | null> {
+    const query = this.db
+      .from('sections')
+      .select('id')
+      .eq('subject_id', subjectId)
+      .eq('title', title);
+    const found = await (book === null ? query.is('book', null) : query.eq('book', book))
+      .order('created_at')
+      .limit(1);
+    const row = check(found, 'sections.select')?.[0] as { id: string } | undefined;
+    return row?.id ?? null;
+  }
+
+  async setPlacements(
+    lessonId: string,
+    places: { sectionId: string; position: number }[],
+  ): Promise<void> {
+    const keep = places.map((p) => p.sectionId);
+    const stale = this.db.from('lesson_placements').delete().eq('lesson_id', lessonId);
+    check(
+      await (keep.length > 0 ? stale.not('section_id', 'in', `(${keep.join(',')})`) : stale),
+      'lesson_placements.delete',
+    );
+    if (places.length === 0) return;
+    const rows = places.map((p) => ({
+      lesson_id: lessonId,
+      section_id: p.sectionId,
+      position: p.position,
+    }));
+    check(
+      await this.db.from('lesson_placements').upsert(rows, { onConflict: 'lesson_id,section_id' }),
+      'lesson_placements.upsert',
+    );
   }
 
   async sectionHasTitle(sectionId: string, title: string): Promise<boolean> {

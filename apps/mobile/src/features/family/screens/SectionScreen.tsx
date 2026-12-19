@@ -12,7 +12,13 @@ import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { EmptyState, ErrorState, Row, Screen, SkeletonGroup, SkeletonRow } from '@/ui';
 import { useBack } from '../hooks/useBack';
-import { useKid, useKidLessons, useKidSections, useKidUnitTests } from '../hooks/useFamily';
+import {
+  useKid,
+  useKidLessons,
+  useKidPlacements,
+  useKidSections,
+  useKidUnitTests,
+} from '../hooks/useFamily';
 import { lessonGrade, lessonStatus, lessonsOf, unitTestGrade } from '../model/progress';
 import { familyRoutes } from '../model/routes';
 import { kidName } from '../model/summary';
@@ -118,17 +124,24 @@ export function SectionScreen({ kidId, sectionId }: { kidId: string; sectionId: 
   const kid = useKid(kidId);
   const sections = useKidSections(kidId);
   const lessons = useKidLessons(kidId);
+  const placements = useKidPlacements(kidId);
   const unitTests = useKidUnitTests(kidId);
   const section: SectionProgressRow | undefined = sections.data?.find(
     (row) => row.section_id === sectionId,
   );
-  const rows = lessons.data ? lessonsOf(lessons.data, sectionId) : undefined;
+  const rows =
+    lessons.data && placements.data
+      ? lessonsOf(lessons.data, sectionId, placements.data)
+      : undefined;
   return (
     <SectionView
       title={section?.section_title ?? ''}
       subtitle={kid.kid ? kidName(kid.kid) : ''}
-      state={toViewState({ ...lessons, data: rows })}
-      onRetry={() => void lessons.refetch()}
+      state={toViewState({ ...lessons, error: lessons.error ?? placements.error, data: rows })}
+      onRetry={() => {
+        void lessons.refetch();
+        void placements.refetch();
+      }}
       onBack={back}
       unitTest={unitTests.data?.find((row) => row.section_id === sectionId) ?? null}
     />

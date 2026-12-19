@@ -404,6 +404,8 @@ export const strings = {
       arc: 'Lesson progress',
     },
     sections: 'Sections',
+    /** A book's heading when the kid's year has several subjects (W181). */
+    subjectBook: (subject: string, book: string) => `${subject}: ${book}`,
     sectionValue: (done: number, total: number) => `${done} of ${total}`,
     sectionArc: (title: string) => `${title} progress`,
     sectionSubtitle: (done: number, total: number) => `${done} of ${total} lessons done`,

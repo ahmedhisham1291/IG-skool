@@ -44,6 +44,7 @@ select set_eq(
     'entitlements SELECT',
     'family_billing SELECT',
     'kid_sessions SELECT',
+    'lesson_placements SELECT', 'lesson_placements INSERT', 'lesson_placements UPDATE', 'lesson_placements DELETE',
     'lesson_progress SELECT',
     'lesson_videos SELECT',
     'lessons SELECT', 'lessons INSERT', 'lessons UPDATE', 'lessons DELETE',

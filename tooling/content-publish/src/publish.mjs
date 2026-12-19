@@ -64,8 +64,9 @@ export async function readLesson(lesson, config) {
     source_key: lesson.key,
     school_year: lesson.year,
     subject,
-    section: { title: lesson.unit.title, position: lesson.unit.position },
-    position: lesson.position,
+    section: lesson.place?.section ?? { title: lesson.unit.title, position: lesson.unit.position },
+    ...(lesson.place?.also.length ? { also: lesson.place.also } : {}),
+    position: lesson.place?.position ?? lesson.position,
     pack_text: JSON.stringify(pack),
     pictures: pictures.map(({ file, data_base64 }) => ({ file, data_base64 })),
   };

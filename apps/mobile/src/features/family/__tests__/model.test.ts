@@ -86,6 +86,19 @@ describe('progress words', () => {
     expect(lessonsOf(sampleLessons, 'other')).toEqual([]);
   });
 
+  it("lists a lesson of both books in the other book's unit too, with the same row (W181)", () => {
+    const first = sampleLessons[0];
+    if (!first) throw new Error('samples');
+    const other = '00000000-0000-4000-8000-0000000000f9';
+    const shown = lessonsOf(sampleLessons, other, [
+      { lesson_id: first.lesson_id, section_id: other, position: 0 },
+    ]);
+    expect(shown).toEqual([first]);
+    expect(lessonsOf(sampleLessons, first.section_id, []).filter((l) => l === first)).toHaveLength(
+      1,
+    );
+  });
+
   it('describes a lesson and its grade', () => {
     const [done, , , started, fresh] = sampleLessons;
     if (!done || !started || !fresh) throw new Error('samples');
