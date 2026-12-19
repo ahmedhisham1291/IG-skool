@@ -1,5 +1,7 @@
-// The kid's home: the Continue card, then the sections with their progress. The next lesson's
+// The kid's home: the Continue card, then the sections with their progress, under one heading per
+// book when the year follows books (W181). The next lesson's
 // video is two taps away: Continue, then play.
+import { groupByBook } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
 import { BookOpen } from 'lucide-react-native';
 import { View } from 'react-native';
@@ -71,19 +73,32 @@ function OutlineBody({
       ) : (
         <Notice message={words.lockedNotice} />
       )}
-      {outline.subjects.map((subject) => (
-        <View key={subject.id}>
-          <Text variant="heading">{several ? subject.title : words.sections}</Text>
-          {subject.sections.map((section, i) => (
-            <SectionRow
-              key={section.id}
-              section={section}
-              onOpen={onOpenSection}
-              last={i === subject.sections.length - 1}
-            />
-          ))}
-        </View>
-      ))}
+      {outline.subjects.flatMap((subject) =>
+        groupByBook(subject.sections).map((group) => {
+          const heading = group.book
+            ? several
+              ? words.subjectBook(subject.title, group.book)
+              : group.book
+            : several
+              ? subject.title
+              : words.sections;
+          return (
+            <View key={`${subject.id}/${group.book ?? ''}`}>
+              <Text variant="heading" accessibilityRole="header">
+                {heading}
+              </Text>
+              {group.units.map((section, i) => (
+                <SectionRow
+                  key={section.id}
+                  section={section}
+                  onOpen={onOpenSection}
+                  last={i === group.units.length - 1}
+                />
+              ))}
+            </View>
+          );
+        }),
+      )}
     </>
   );
 }

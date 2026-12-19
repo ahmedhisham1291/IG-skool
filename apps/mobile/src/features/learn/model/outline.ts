@@ -1,11 +1,13 @@
 // The kid's course outline from the progress functions (docs/adr/0008): sections with their
 // lessons, each lesson's state, and the one lesson the Continue card leads to. Pure.
 
-import type {
-  LessonProgressRow,
-  SectionProgressRow,
-  SubjectProgressRow,
-  UnitTestProgressRow,
+import {
+  type LessonPlacementRow,
+  type LessonProgressRow,
+  type SectionProgressRow,
+  type SubjectProgressRow,
+  type UnitTestProgressRow,
+  lessonsOfSection,
 } from '@ig-skool/shared';
 import { type OutlineUnitTest, toUnitTest } from './unitTest';
 
@@ -32,6 +34,8 @@ export interface OutlineSection {
   id: string;
   title: string;
   subjectId: string;
+  /** The book the unit follows (W181); null: the subject's units have no book heading. */
+  book: string | null;
   lessonsTotal: number;
   lessonsCompleted: number;
   /** Average of the lesson grades so far; null before the first exam. */
@@ -74,6 +78,8 @@ export interface OutlineInput {
   subjects: SubjectProgressRow[];
   sections: SectionProgressRow[];
   lessons: LessonProgressRow[];
+  /** Where lessons are also shown besides their home unit (W181); none when left out. */
+  placements?: LessonPlacementRow[];
   /** Published unit tests of the kid's year (W66c); none when left out. */
   unitTests?: UnitTestProgressRow[];
   /** The free period (or later a plan): when false every lesson is locked, as on the server. */
@@ -138,6 +144,7 @@ export function buildOutline({
   subjects,
   sections,
   lessons,
+  placements = [],
   unitTests = [],
   open,
 }: OutlineInput): Outline {
@@ -159,13 +166,14 @@ export function buildOutline({
           id: s.section_id,
           title: s.section_title,
           subjectId: s.subject_id,
+          book: s.book ?? null,
           lessonsTotal: s.lessons_total,
           lessonsCompleted: s.lessons_completed,
           avgGradePct: s.avg_best_exam_pct,
           locked: !open,
-          lessons: ordered
-            .filter((l) => l.section_id === s.section_id)
-            .map((l) => toLesson(l, open)),
+          lessons: lessonsOfSection(ordered, placements, s.section_id).map((l) =>
+            toLesson(l, open),
+          ),
           unitTest: unitTestOf(tests, s.section_id, open),
         })),
     }))

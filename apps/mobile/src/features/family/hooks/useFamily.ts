@@ -7,6 +7,7 @@ import {
   ATTEMPTS_PAGE,
   fetchAttempts,
   fetchLessons,
+  fetchPlacements,
   fetchUnitTests,
   fetchSections,
   fetchTimeSpent,
@@ -50,6 +51,13 @@ export function useKidTimeSpent(kidId: string) {
 
 export function useKidLessons(kidId: string) {
   return useQuery({ queryKey: familyKeys.lessons(kidId), queryFn: () => fetchLessons(kidId) });
+}
+
+export function useKidPlacements(kidId: string) {
+  return useQuery({
+    queryKey: familyKeys.placements(kidId),
+    queryFn: () => fetchPlacements(kidId),
+  });
 }
 
 export function useKidUnitTests(kidId: string) {

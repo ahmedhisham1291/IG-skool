@@ -1,10 +1,17 @@
 // Finds the lesson folders of content/: content/year-<n>/<unit>/<lesson>/ with a pack.json.
 // A folder's key (`year-8/01-integers/1-1-factors-multiples-primes`) names it on the project.
 // A unit belongs to the year's main course (config.json) unless the year's courses.json lists it
-// under an extra course (docs/adr/0066); the key is the same either way.
+// under an extra course (docs/adr/0066); the key is the same either way. A year with books.json
+// places its lessons in the units of its books (docs/adr/0108): `place` on each lesson.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { parseYearCourses, YEAR_COURSES_FILE } from '@ig-skool/shared';
+import {
+  parseYearBooks,
+  parseYearCourses,
+  placeLessons,
+  YEAR_BOOKS_FILE,
+  YEAR_COURSES_FILE,
+} from '@ig-skool/shared';
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const YEAR = /^year-(7|8|9|10|11|12)$/;
@@ -47,12 +54,33 @@ export function coursesOf(yearDir) {
   return byUnit;
 }
 
+/** The books of a year folder (books.json), or null without the file. Throws when it is wrong. */
+export function booksOf(yearDir) {
+  const file = path.join(yearDir, YEAR_BOOKS_FILE);
+  if (!existsSync(file)) return null;
+  const parsed = parseYearBooks(readFileSync(file, 'utf8'));
+  if (!parsed.ok) throw new Error(`books_invalid ${file}: ${parsed.issues.join('; ')}`);
+  return parsed.books;
+}
+
+/** Sets `place` on the lessons of one year when the year has books (null otherwise). */
+function placeYear(yearLessons, books) {
+  const places = books ? placeLessons(books, yearLessons) : new Map();
+  for (const l of yearLessons) {
+    l.place = places.get(l.folder) ?? null;
+    /** The book of the lesson's unit folder, for the unit's end-of-unit test. */
+    l.unitBook = books ? books.main.title : null;
+  }
+}
+
 /** Every lesson folder under `contentDir`, in course order. */
 export function discover(contentDir) {
   const lessons = [];
   for (const yearFolder of dirs(contentDir).filter((n) => YEAR.test(n))) {
     const year = Number(YEAR.exec(yearFolder)[1]);
     const courses = coursesOf(path.join(contentDir, yearFolder));
+    const books = booksOf(path.join(contentDir, yearFolder));
+    const yearStart = lessons.length;
     for (const unitFolder of dirs(path.join(contentDir, yearFolder)).filter((n) => SLUG.test(n))) {
       const unitDir = path.join(contentDir, yearFolder, unitFolder);
       const folders = dirs(unitDir).filter(
@@ -73,6 +101,7 @@ export function discover(contentDir) {
         });
       });
     }
+    placeYear(lessons.slice(yearStart), books);
   }
   return lessons;
 }

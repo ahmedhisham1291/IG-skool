@@ -240,6 +240,41 @@ At most 5 extra courses a year. Give the lessons of an extra course folder names
 (`b1-1-...`): a lesson folder name is unique within a year. The schema is `yearCoursesSchema` in
 `packages/shared/src/lesson-pack/courses.ts`.
 
+## Books of a year
+
+When a year's kids study from more than one book (Year 8: the Year 8 book and parts of the Year 9
+book), `content/year-<n>/books.json` places each lesson in its book's units, in the book's order
+(docs/adr/0108). `main` names the book of the year's unit folders; `books` lists every other book
+with its units (`number`, `title`) and their lessons by folder name. A lesson listed plainly moves
+to that unit; a lesson listed with `"also": true` stays in its own unit and is shown in the other
+book's unit too: one lesson, one video, quiz, exam and lab, one set of progress and grades. Folders
+never move. The schema is `yearBooksSchema` in `packages/shared/src/lesson-pack/books.ts`; a
+lesson listed twice or a folder that does not exist stops the run before anything is sent.
+
+```json
+{
+  "format": "ig-skool/year-books",
+  "version": 1,
+  "main": { "title": "Learner 8" },
+  "books": [
+    {
+      "title": "Learner 9",
+      "position": 100,
+      "units": [
+        {
+          "number": 4,
+          "title": "Equations and inequalities",
+          "lessons": [
+            { "lesson": "2-10-constructing-and-solving-equations", "also": true },
+            { "lesson": "2-12-inequalities-part-2" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
 ## Unit tests
 
 A unit can end with one test: `unit-test.json` in the unit folder, next to its lesson folders

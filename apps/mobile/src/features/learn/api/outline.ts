@@ -11,6 +11,7 @@ import {
   accessFactsFrom,
   billingStateResponse,
   canOpenLesson,
+  lessonPlacementRow,
   lessonProgressRow,
   sectionProgressRow,
   subjectProgressRow,
@@ -49,10 +50,11 @@ export async function fetchLessonsOpen(): Promise<boolean> {
 /** `own` is true when `kidId` is the signed-in user, the kid reading their own outline. */
 export async function fetchOutline(kidId: string, own: boolean): Promise<Outline> {
   const client = db();
-  const [subjects, sections, lessons, unitTests, open] = await Promise.all([
+  const [subjects, sections, lessons, placements, unitTests, open] = await Promise.all([
     client.rpc(PROGRESS_RPC.kidSubjects, { p_kid: kidId }),
     client.rpc(PROGRESS_RPC.kidSections, { p_kid: kidId }),
     client.rpc(PROGRESS_RPC.kidLessons, { p_kid: kidId }),
+    client.rpc(PROGRESS_RPC.kidPlacements, { p_kid: kidId }),
     client.rpc(PROGRESS_RPC.kidUnitTests, { p_kid: kidId }),
     own ? fetchLessonsOpen() : true,
   ]);
@@ -60,6 +62,7 @@ export async function fetchOutline(kidId: string, own: boolean): Promise<Outline
     subjects: parseResult(z.array(subjectProgressRow), subjects, 'subject progress'),
     sections: parseResult(z.array(sectionProgressRow), sections, 'section progress'),
     lessons: parseResult(z.array(lessonProgressRow), lessons, 'lesson progress'),
+    placements: parseResult(z.array(lessonPlacementRow), placements, 'lesson placements'),
     unitTests: parseResult(z.array(unitTestProgressRow), unitTests, 'unit test progress'),
     open,
   });

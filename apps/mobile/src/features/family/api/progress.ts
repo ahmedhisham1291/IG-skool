@@ -3,11 +3,13 @@ import {
   PROGRESS_RPC,
   attemptHistoryRow,
   kidTimeSpentRow,
+  lessonPlacementRow,
   lessonProgressRow,
   sectionProgressRow,
   unitTestProgressRow,
   type AttemptHistoryRow,
   type KidTimeSpentRow,
+  type LessonPlacementRow,
   type LessonProgressRow,
   type SectionProgressRow,
   type UnitTestProgressRow,
@@ -32,6 +34,12 @@ export async function fetchTimeSpent(kidId: string): Promise<KidTimeSpentRow> {
 export async function fetchLessons(kidId: string): Promise<LessonProgressRow[]> {
   const result = await db().rpc(PROGRESS_RPC.kidLessons, { p_kid: kidId });
   return parseResult(z.array(lessonProgressRow), result, 'kid lessons');
+}
+
+/** Where lessons are also shown besides their home unit (W181). */
+export async function fetchPlacements(kidId: string): Promise<LessonPlacementRow[]> {
+  const result = await db().rpc(PROGRESS_RPC.kidPlacements, { p_kid: kidId });
+  return parseResult(z.array(lessonPlacementRow), result, 'kid lesson placements');
 }
 
 /** The kid's end-of-unit tests with attempts and best result (W66c). */

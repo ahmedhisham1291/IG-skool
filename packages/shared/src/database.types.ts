@@ -1412,6 +1412,28 @@ export type Database = {
           },
         ];
       };
+      lesson_placements: {
+        Row: {
+          created_at: string;
+          lesson_id: string;
+          position: number;
+          section_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          lesson_id: string;
+          position?: number;
+          section_id: string;
+        };
+        Update: {
+          created_at?: string;
+          lesson_id?: string;
+          position?: number;
+          section_id?: string;
+        };
+        Relationships: [];
+      };
       lesson_progress: {
         Row: {
           completed_at: string | null;
@@ -2220,6 +2242,7 @@ export type Database = {
       };
       sections: {
         Row: {
+          book: string | null;
           created_at: string;
           ever_published: boolean;
           id: string;
@@ -2231,6 +2254,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          book?: string | null;
           created_at?: string;
           ever_published?: boolean;
           id?: string;
@@ -2241,6 +2265,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          book?: string | null;
           created_at?: string;
           ever_published?: boolean;
           id?: string;
@@ -2865,6 +2890,7 @@ export type Database = {
       v_section_progress: {
         Row: {
           avg_best_exam_pct: number | null;
+          book: string | null;
           completed_pct: number | null;
           kid_id: string;
           last_activity_at: string | null;
@@ -3225,6 +3251,14 @@ export type Database = {
         };
       };
       kid_has_access: { Args: { kid: string }; Returns: boolean };
+      kid_lesson_placements: {
+        Args: { p_kid: string };
+        Returns: {
+          lesson_id: string;
+          position: number;
+          section_id: string;
+        }[];
+      };
       kid_lesson_progress: {
         Args: { p_kid: string; p_subject?: string };
         Returns: {

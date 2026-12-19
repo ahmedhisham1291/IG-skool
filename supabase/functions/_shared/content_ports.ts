@@ -61,8 +61,13 @@ export interface ContentStore {
     title: string,
     position?: number,
   ): Promise<string | null>;
-  /** The section of the subject with this title, made unpublished when missing. */
-  ensureSection(subjectId: string, title: string, position: number): Promise<string>;
+  /**
+   * The section of the subject with this title and book, made unpublished when missing. With a
+   * book, a section of that title without a book is taken over (it gets the book, W181).
+   */
+  ensureSection(subjectId: string, title: string, position: number, book?: string): Promise<string>;
+  /** The other sections the lesson is also shown in: exactly these after the call (W181). */
+  setPlacements(lessonId: string, places: { sectionId: string; position: number }[]): Promise<void>;
   /** True when the section already has a lesson with this title (made in the panel or by SQL). */
   sectionHasTitle(sectionId: string, title: string): Promise<boolean>;
   /** import_lesson_pack_with_refs: the panel's import. */

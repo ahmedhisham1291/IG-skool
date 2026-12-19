@@ -4,11 +4,10 @@ import { z } from 'zod';
 import { LESSON_PACK_MAX_BYTES } from '../lesson-pack/pack.ts';
 import { schoolYearSchema } from '../school-year.ts';
 import {
-  position,
+  publishSectionSchema,
   publishSubjectSchema,
   sha256Hex,
   SLUG_SOURCE,
-  title,
 } from './content-publish-parts.ts';
 
 /** Most units one unit_test_state request may ask about. */
@@ -34,7 +33,7 @@ export const unitTestRequests = [
     unit_key: contentUnitKeySchema,
     school_year: schoolYearSchema,
     subject: publishSubjectSchema,
-    section: z.strictObject({ title, position }),
+    section: publishSectionSchema,
     test_hash: sha256Hex,
     test_text: z.string().min(1).max(LESSON_PACK_MAX_BYTES),
     publish: z.boolean(),

@@ -7,7 +7,7 @@ select plan(27);
 
 select tables_are('public', array[
   'profiles', 'consents', 'consent_texts', 'kid_sessions', 'device_codes', 'rate_limits',
-  'classes', 'class_members', 'subjects', 'sections', 'lessons', 'lesson_videos', 'attachments',
+  'classes', 'class_members', 'subjects', 'sections', 'lessons', 'lesson_placements', 'lesson_videos', 'attachments',
   'questions', 'question_keys', 'assessments', 'assessment_questions', 'attempts', 'attempt_answers',
   'lesson_progress', 'notifications', 'push_tokens', 'notification_prefs',
   'notification_events', 'push_tickets', 'weekly_reports', 'storage_deletions',

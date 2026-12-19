@@ -15,6 +15,7 @@ import {
   sampleId,
   sampleLabLesson,
   sampleLesson,
+  sampleBooksOutline,
   sampleOutline,
   sampleUnitTestRow,
 } from '../model/samples';
@@ -130,6 +131,12 @@ export const learnGallery: GalleryEntry[] = [
     title: 'Learn, continue',
     group: g,
     render: () => learn({ status: 'ready', data: sampleOutline() }),
+  },
+  {
+    id: 'learn-home-books',
+    title: 'Learn, two books',
+    group: g,
+    render: () => learn({ status: 'ready', data: sampleBooksOutline() }),
   },
   {
     id: 'learn-home-loading',

@@ -506,3 +506,58 @@ Deno.test(
     assert.equal((await send(w, unknown)).code, 'not_found');
   },
 );
+
+// Books (W181, docs/adr/0108) --------------------------------------------------------------------
+
+Deno.test(
+  "content-publish: a lesson goes into its book's unit and is also shown in the other book's",
+  async () => {
+    const w = await world();
+    // A unit made before the year had books is taken over by its book, not made twice.
+    const first = await imported(w);
+    const subject = w.content.subjects.get('mathematics-year-8')!.id;
+    const old = w.content.sections.get(`${subject}/Integers`)!;
+    const learner9 = { title: 'Number and calculation', position: 101, book: 'Learner 9' };
+    const both = importBody({
+      section: { title: 'Integers', position: 1, book: 'Learner 8' },
+      also: [{ section: learner9, position: 2 }],
+      pack_hash: 'e'.repeat(64),
+    });
+    const again = await imported(w, both);
+    assert.equal(again.lesson_id, first.lesson_id, 'the same lesson, never a copy');
+    assert.equal(w.content.sections.get(`${subject}/Integers#Learner 8`), old);
+    assert.ok(!w.content.sections.has(`${subject}/Integers`));
+    const other = w.content.sections.get(`${subject}/Number and calculation#Learner 9`)!;
+    assert.deepEqual(w.content.placements.get(first.lesson_id), [
+      { sectionId: other, position: 2 },
+    ]);
+    assert.equal(w.content.lessons.get(first.lesson_id)!.sectionId, old);
+
+    // The same request again changes nothing.
+    const sections = new Map(w.content.sections);
+    await imported(w, both);
+    assert.deepEqual(w.content.sections, sections);
+    assert.deepEqual(w.content.placements.get(first.lesson_id), [
+      { sectionId: other, position: 2 },
+    ]);
+
+    // Moved wholly to the other book: its home is that unit and it is shown nowhere else.
+    await imported(w, importBody({ section: learner9, position: 0, pack_hash: 'd'.repeat(64) }));
+    assert.equal(w.content.lessons.get(first.lesson_id)!.sectionId, other);
+    assert.deepEqual(w.content.placements.get(first.lesson_id), []);
+    assert.equal(w.content.lessons.size, 1);
+  },
+);
+
+Deno.test(
+  'content-publish: placements are refused beyond five units or with unknown fields',
+  async () => {
+    const w = await world();
+    const unit = { title: 'Graphs', position: 110, book: 'Learner 9' };
+    const many = Array.from({ length: 6 }, (_, i) => ({ section: unit, position: i }));
+    assert.equal((await send(w, importBody({ also: many }))).code, 'bad_request');
+    const extra = [{ section: unit, position: 0, lesson_id: HASH }];
+    assert.equal((await send(w, importBody({ also: extra }))).code, 'bad_request');
+    assert.equal(w.content.lessons.size, 0);
+  },
+);

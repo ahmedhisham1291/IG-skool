@@ -1,0 +1,67 @@
+# 0108 Two books in one year: units name their book, a lesson can be shown in a second unit
+
+- Status: accepted
+- Date: 2026-12-19
+- Work item: W181
+
+## Context
+
+Year 8 kids in the owner's schools study from two books: the Year 8 book and parts of the Year 9
+book, each school picking its own sections. The owner asked for the Year 8 lessons under
+"Learner 8" and "Learner 9" (his words), each in its book's own unit and section order. Of the 36
+Year 8 lessons, 10 follow the Year 8 book only, 6 the Year 9 book only, and 20 teach a topic as both
+books do (the Year 8 section and the matching Year 9 section in one video). He decided that those
+20 stay whole and are shown in both groups: one lesson, one video, quiz, exam and lab, and one
+set of progress, attempts and grades. Finishing it in one group shows it finished in the other.
+
+Options:
+
+1. Two subjects for Year 8 (as the bridging course of Year 9, adr 0066). Every progress screen
+   already heads subjects. But a class belongs to one subject (`classes.subject_id`): a teacher's
+   class on Learner 8 would not see the Learner 9 lessons, and a lesson shown in both subjects
+   would be counted in two subject totals.
+2. Copies of the 20 lessons. Two sets of progress and grades for one piece of teaching: refused
+   by the owner.
+3. One subject; each unit names its book (`sections.book`), and a lesson may be shown in a second
+   unit of its own subject (`lesson_placements`), besides its home unit (`lessons.section_id`).
+
+## Decision
+
+Option 3.
+
+- `sections.book` (text, null): the app shows one heading per book over its units; null keeps
+  today's single "Sections" heading, so other years do not change.
+- `lesson_placements(lesson_id, section_id, position)`: a lesson shown in another unit. A trigger
+  keeps a placement in the lesson's own subject (so its school year) and never in its home unit;
+  moving a lesson's home or a unit's subject drops placements that no longer fit. Readable with
+  the lesson and the unit (their own published and school-year policies decide), written by
+  editors and the service role. `kid_lesson_placements(kid)` gives the outline what it needs, for
+  whoever may see the kid.
+- Access is the lesson's, through its home unit: `can_access_lesson()` and the year rules do not
+  change, and a placement cannot leave the year.
+- Counting. A lesson has one row of `v_lesson_progress` (its home unit), so a subject counts it
+  once (`v_subject_progress`, the class pages, the weekly report). A unit counts every lesson it
+  shows (`v_section_progress`), its own and those placed in it: each unit is what the kid sees in
+  it, so a both-books lesson counts in a unit of each book, and the two books' figures are never
+  added up on any screen. A unit's end-of-unit test waits for every lesson it shows, and
+  `publish_unit_test` for the same lessons. Publishing a lesson publishes the units it is placed
+  in, as it does its home unit (never one staff hid, adr 0074).
+- Content. `content/year-<n>/books.json` names the book of the year's unit folders (`main`) and
+  lists each other book's units (number, title) with their lessons in the book's order; a lesson
+  listed plainly moves to that unit, a lesson listed with `also` stays home and is shown there too.
+  A unit of another book sorts at `position + number` (Learner 9 at 100). Folders and keys never
+  move. The publish request carries `section.book` and `also`; content-publish finds a unit by
+  subject, title and book, takes over a bookless unit of the same title the first time (so the
+  existing Year 8 units keep their ids and their unit test), and sets the lesson's placements to
+  exactly the listed ones.
+
+## Consequences
+
+- Kids keep every record: lessons are moved or placed in place, by id. Teachers' class pages show
+  every lesson once, under its home unit.
+- Every Year 8 request gains a book, so each Year 8 pack hash changes once and the next publishing
+  run re-imports the 36 lessons in place (no video work: the video hash is separate); runs after
+  that report them unchanged.
+- The web panel's content pages list a unit's own lessons only; placements are managed by
+  books.json. A phone app from before this change shows the Learner 9 units with their counts but
+  without the placed lessons until it gets the update (JavaScript only, by app update).

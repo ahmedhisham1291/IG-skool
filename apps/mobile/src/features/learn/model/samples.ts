@@ -1,5 +1,6 @@
 // Mock data for the gallery and the tests. Invented ids and names only.
 import type {
+  LessonPlacementRow,
   LessonProgressRow,
   SectionProgressRow,
   SubjectProgressRow,
@@ -179,3 +180,33 @@ export const sampleLabLesson: LessonDetail = {
   quiz: { id: sampleId(500), title: 'Roots quiz', timeLimitS: null, maxAttempts: null },
   exam: { id: sampleId(501), title: 'Roots exam', timeLimitS: 1800, maxAttempts: 2 },
 };
+
+/** Units of the second book (W181): a lesson of each first-book unit is also shown here. */
+const SECOND_BOOK = sampleId(13);
+const samplePlacements: LessonPlacementRow[] = [
+  { lesson_id: sampleId(103), section_id: SECOND_BOOK, position: 0 },
+  { lesson_id: sampleId(111), section_id: SECOND_BOOK, position: 1 },
+];
+
+/** The outline of a year that follows two books: "Learner 8" and "Learner 9" (W181). */
+export function sampleBooksOutline(): Outline {
+  const placed = sampleLessonRows.filter((l) =>
+    samplePlacements.some((p) => p.lesson_id === l.lesson_id),
+  );
+  const second: SectionProgressRow = {
+    ...section(SECOND_BOOK, 'Expressions and formulae', 102),
+    lessons_total: placed.length,
+    lessons_completed: 0,
+    completed_pct: 0,
+    avg_best_exam_pct: null,
+    book: 'Learner 9',
+  };
+  return buildOutline({
+    subjects: sampleSubjectRows,
+    sections: [...sampleSectionRows.map((row) => ({ ...row, book: 'Learner 8' })), second],
+    lessons: sampleLessonRows,
+    placements: samplePlacements,
+    unitTests: [sampleUnitTestRow()],
+    open: true,
+  });
+}

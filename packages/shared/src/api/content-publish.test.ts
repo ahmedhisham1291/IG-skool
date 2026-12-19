@@ -61,4 +61,30 @@ describe('content-publish requests', () => {
     const bad = { ...body, subject: { ...body.subject, position: -1 } };
     expect(contentPublishRequest.safeParse(bad).success).toBe(false);
   });
+
+  it("takes a unit's book and the other units a lesson is also shown in (W181)", () => {
+    const unit = { title: 'Graphs', position: 110, book: 'Learner 9' };
+    const body = {
+      kind: 'import',
+      source_key: 'year-8/11-graphs/11-1-functions',
+      school_year: 8,
+      subject: { slug: 'mathematics-year-8', title: 'Mathematics' },
+      section: { title: 'Graphs', position: 11, book: 'Learner 8' },
+      also: [{ section: unit, position: 0 }],
+      position: 0,
+      pack_hash: HASH,
+      pack_text: '{}',
+      pictures: [],
+    };
+    expect(contentPublishRequest.safeParse(body).success).toBe(true);
+    const many = {
+      ...body,
+      also: Array.from({ length: 6 }, (_, i) => ({ section: unit, position: i })),
+    };
+    expect(contentPublishRequest.safeParse(many).success).toBe(false);
+    const noTitle = { ...body, section: { ...body.section, book: ' ' } };
+    expect(contentPublishRequest.safeParse(noTitle).success).toBe(false);
+    const extra = { ...body, also: [{ section: { ...unit, colour: 'red' }, position: 0 }] };
+    expect(contentPublishRequest.safeParse(extra).success).toBe(false);
+  });
 });

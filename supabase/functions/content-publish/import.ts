@@ -79,11 +79,27 @@ export async function sectionFor(
     body.subject.position,
   );
   if (!subjectId) throw new AppError('conflict', 'The subject slug belongs to another year.');
-  return deps.content.ensureSection(subjectId, body.section.title, body.section.position);
+  return deps.content.ensureSection(
+    subjectId,
+    body.section.title,
+    body.section.position,
+    body.section.book,
+  );
 }
 
 async function placement(deps: PublishDeps, body: ImportInput) {
   return { sectionId: await sectionFor(deps, body), position: body.position };
+}
+
+/** The other units the lesson is also shown in (W181): made when missing, then set exactly. */
+async function placeAlso(deps: PublishDeps, body: ImportInput, lessonId: string) {
+  const places: { sectionId: string; position: number }[] = [];
+  for (const also of body.also ?? [])
+    places.push({
+      sectionId: await sectionFor(deps, { ...body, section: also.section }),
+      position: also.position,
+    });
+  await deps.content.setPlacements(lessonId, places);
 }
 
 async function firstImport(
@@ -118,6 +134,7 @@ async function firstImport(
   const names = await storePictures(deps, lessonId, pictures);
   const notes = rewritePackPictures(pack.lesson.notes_md ?? '', names);
   await deps.content.placeLesson(lessonId, { ...place, notesMd: notes });
+  await placeAlso(deps, body, lessonId);
   await deps.content.saveSource({ ...row, pack_hash: body.pack_hash });
   return lessonId;
 }
@@ -139,6 +156,7 @@ async function update(
     const rewritten = { ...pack, lesson: { ...pack.lesson, notes_md: notes } };
     refs = await deps.content.syncPack(lessonId, rewritten as unknown as Json, known.question_refs);
     await deps.content.placeLesson(lessonId, place);
+    await placeAlso(deps, body, lessonId);
   } catch (error) {
     await removeQuietly(deps, lessonId, Object.values(names));
     throw error;
