@@ -48,6 +48,8 @@ The phone app and the web panel, checked screen by screen against `docs/DESIGN.m
 | Web sidebar on a long page | ![](screenshots/review/web-sidebar-before.png) | ![](screenshots/review/web-sidebar-after.png) |
 | Attempts with a Late badge | ![](screenshots/review/mobile-teacher-kid-attempts-before.png) | ![](screenshots/review/mobile-teacher-kid-attempts-after.png) |
 | Family home: rows, not cards | ![](screenshots/review/mobile-parent-home-before.png) | ![](screenshots/review/mobile-parent-home-after.png) |
+| Keypad in a 320-point window (19 Dec) | ![](screenshots/review/mobile-keypad-320-before.png) | ![](screenshots/review/mobile-keypad-320-after.png) |
+| Keypad in a 300-point window (19 Dec) | ![](screenshots/review/mobile-keypad-300-before.png) | ![](screenshots/review/mobile-keypad-300-after.png) |
 
 The updated pictures of the changed screens are in `docs/screenshots/mobile/` and `docs/screenshots/web/`.
 

@@ -2,14 +2,16 @@
 // brackets, plus, minus, plus-or-minus, comma and pi; signs holds the inequality signs, equals,
 // x, y and n, ratio, percent, degrees, times and divide. The abc key opens the system keyboard for
 // any other letter or a unit. Together the keys type `KEYPAD_TEXTS` of the shared package, which
-// the content check uses to prove that every answer under content/ can be typed.
+// the content check uses to prove that every answer under content/ can be typed. On a narrow
+// window the keys move closer and reach nearer the edges so that all six still fit (docs/adr/0081).
 import { Delete } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { strings } from '@/strings';
-import { Icon, Text, colors, haptics, layout, radius, space } from '@/ui';
+import { Icon, Text, colors, haptics, layout, radius } from '@/ui';
 import type { KeypadKey } from '../model/keypad';
+import { keypadLayout } from '../model/keypadLayout';
 
 export type KeypadPage = 'numbers' | 'signs';
 
@@ -127,10 +129,14 @@ export interface MathKeypadProps {
 
 export function MathKeypad({ onKey, onKeyboard, disabled, initialPage }: MathKeypadProps) {
   const [page, setPage] = useState<KeypadPage>(initialPage ?? 'numbers');
+  const { gap, bleed, minKeyWidth } = keypadLayout(useWindowDimensions().width);
   return (
-    <View style={styles.pad} accessibilityLabel={strings.assessments.keypad.label}>
+    <View
+      style={{ gap, marginHorizontal: -bleed }}
+      accessibilityLabel={strings.assessments.keypad.label}
+    >
       {KEY_PAGES[page].map((row, r) => (
-        <View key={`${page}-${r}`} style={styles.row}>
+        <View key={`${page}-${r}`} style={[styles.row, { gap }]}>
           {row.map((def) => (
             <Pressable
               key={def.id}
@@ -146,6 +152,7 @@ export function MathKeypad({ onKey, onKeyboard, disabled, initialPage }: MathKey
               accessibilityLabel={def.a11y ?? def.label}
               style={({ pressed }) => [
                 styles.key,
+                { minWidth: minKeyWidth },
                 def.tone === 'digit' ? styles.digit : styles.op,
                 pressed && styles.pressed,
               ]}
@@ -166,12 +173,10 @@ export function MathKeypad({ onKey, onKeyboard, disabled, initialPage }: MathKey
 }
 
 const styles = StyleSheet.create({
-  pad: { gap: space(1.5) },
-  row: { flexDirection: 'row', gap: space(1.5) },
+  row: { flexDirection: 'row' },
   key: {
     flex: 1,
     height: 48,
-    minWidth: layout.tapTarget,
     borderRadius: radius.control,
     alignItems: 'center',
     justifyContent: 'center',

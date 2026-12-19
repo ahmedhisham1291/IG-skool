@@ -140,6 +140,12 @@ The one change: `cleanMathText` reads `≤`, `⩽` and `\le` as `<=`, and `≥`,
 Both mean the same sign; every `right` and `wrong` line of every `answer-checks.json` and
 `unit-test-checks.json` on main still gives the same verdict (`content-keys.test.ts`).
 
+Narrow windows (review of 19 December): six 44-point keys with a gap of 6 need a window of 342
+points. Narrower (an iPad in Slide Over, a small phone with large display size) the gap becomes 4
+and the keypad reaches to 16 points from the window's edges, which keeps six full keys down to
+320 points; below that the keys share the width evenly. `keypadLayout()` in
+`model/keypadLayout.ts` holds the rule; at 342 points and wider nothing changes.
+
 ## What the engine cannot know
 
 A name is never checked against the question: `x = 4` is read as `4` whatever the stem asked for.
