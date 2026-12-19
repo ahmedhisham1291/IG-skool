@@ -311,6 +311,16 @@ export class SupabaseLearningStore implements LearningStore {
     return { outcome: 'ok', progress: toProgress(answer.progress as Record<string, unknown>) };
   }
 
+  async openProgress(kidId: string, lessonId: string): Promise<void> {
+    const res = await this.db
+      .from('lesson_progress')
+      .upsert(
+        { kid_id: kidId, lesson_id: lessonId },
+        { onConflict: 'kid_id,lesson_id', ignoreDuplicates: true },
+      );
+    check(res, 'lesson_progress.open');
+  }
+
   async getLessonNotes(lessonId: string): Promise<string | null> {
     const res = await this.db.from('lessons').select('notes_md').eq('id', lessonId).maybeSingle();
     const row = check(res, 'lessons.notes') as { notes_md: string | null } | null;

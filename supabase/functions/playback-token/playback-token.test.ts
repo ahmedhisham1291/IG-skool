@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { PLAYBACK_TOKEN_TTL_S, playbackTokenResponse } from '@ig-skool/shared';
 import { abuseTests } from '../_shared/testing/abuse.ts';
-import { call, setup, T0 } from '../_shared/testing/fakes.ts';
+import { advance, call, IDS, setup, T0 } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
 import {
   NEW_LESSON,
@@ -12,6 +12,7 @@ import {
 } from '../_shared/testing/fake_video.ts';
 import { KID1 } from '../_shared/testing/learning_calls.ts';
 import { verifyJwt } from '../_shared/testing/jwt.ts';
+import { spec as saveProgress } from '../save-progress/logic.ts';
 import { makeSpec } from './logic.ts';
 
 const body = { lesson_id: LEARN.lesson1 };
@@ -185,5 +186,111 @@ Deno.test(
     );
     assert.equal(a.status, 200);
     assert.equal(b.body.data?.playback_id, a.body.data?.playback_id);
+  },
+);
+
+// The watch row opens with the kid's first playable token (docs/adr/0110), so the first
+// save-progress may keep what was watched since then, not only the 75-second slack.
+const ROW = `${IDS.kid1}:${LEARN.lesson1}`;
+
+Deno.test(
+  "playback-token: a kid opens the lesson's watch row once, with nothing watched",
+  async () => {
+    const video = setupVideo();
+    const env = setup();
+    const first = await call(
+      makeSpec(() => video.deps),
+      env,
+      KID1,
+      body,
+    );
+    assert.equal(first.status, 200);
+    assert.deepEqual(env.learning.progress.get(ROW), {
+      kid_id: IDS.kid1,
+      lesson_id: LEARN.lesson1,
+      watched_s: 0,
+      watched_pct: 0,
+      last_position_s: 0,
+      completed_at: null,
+      updated_at: T0.toISOString(),
+    });
+    advance(env, 3600_000);
+    const again = await call(
+      makeSpec(() => video.deps),
+      env,
+      KID1,
+      body,
+    );
+    assert.equal(again.status, 200);
+    assert.equal(env.learning.progress.get(ROW)?.updated_at, T0.toISOString(), 'not touched');
+  },
+);
+
+Deno.test('playback-token: a first save keeps what was watched since the token', async () => {
+  const video = setupVideo();
+  const env = setup();
+  assert.equal(
+    (
+      await call(
+        makeSpec(() => video.deps),
+        env,
+        KID1,
+        body,
+      )
+    ).status,
+    200,
+  );
+  advance(env, 240_000);
+  const saved = await call(saveProgress, env, KID1, {
+    lesson_id: LEARN.lesson1,
+    ranges: [[0, 240]],
+    position_s: 240,
+  });
+  assert.equal(saved.status, 200, JSON.stringify(saved.body));
+  assert.equal(saved.body.data?.watched_s, 240);
+});
+
+Deno.test('playback-token: adults who preview open no watch row', async () => {
+  for (const token of ['parent1:aal2', 'teacher:aal2', 'editor:aal2', 'admin:aal2']) {
+    const { env, res } = await play(setupVideo(), token);
+    assert.equal(res.status, 200, token);
+    assert.equal(env.learning.progress.size, 0, token);
+  }
+});
+
+Deno.test(
+  'playback-token: a refused lesson or one without a ready video opens no row',
+  async () => {
+    const refused = await play(setupVideo(), KID1, LEARN.lesson2);
+    assert.equal(refused.res.status, 403);
+    assert.equal(refused.env.learning.progress.size, 0);
+    const video = setupVideo();
+    video.store.rows.get(LEARN.lesson1)!.status = 'uploading';
+    const notReady = await play(video, KID1);
+    assert.equal(notReady.res.body.error?.code, 'conflict');
+    assert.equal(notReady.env.learning.progress.size, 0);
+  },
+);
+
+Deno.test(
+  'playback-token: a failed row write still gives the token and logs a code only',
+  async () => {
+    const video = setupVideo();
+    const env = setup();
+    env.learning.openProgressFails = true;
+    const res = await call(
+      makeSpec(() => video.deps),
+      env,
+      KID1,
+      body,
+    );
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    playbackTokenResponse.parse(res.body.data);
+    assert.deepEqual(env.errors, [
+      {
+        event: 'playback-token.open_progress_failed',
+        data: { name: 'Error', where: 'lesson_progress.open' },
+      },
+    ]);
   },
 );
