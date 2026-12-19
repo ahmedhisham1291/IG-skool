@@ -18,6 +18,8 @@ Since docs/adr/0055 the heartbeat sends a failed save again on its next flush. T
 
 The server needs no change: `save_watch()` unions the ranges, `watched_s` and `watched_pct` only grow (`greatest`), and the growth cap counts from the last stored save, so a late catch-up adds nothing twice and has at least the time since that save as room.
 
+Update (19 December, docs/adr/0110): a lesson's first save had no stored save to count from, so it kept at most the 75-second slack and the outbox then forgot the rest. A kid's playback token now opens the row, so the first save counts from the token too.
+
 ## Options considered
 
 - Memory only, sent again when the app returns: lost when the system closes the app in the background, which is common on Android.

@@ -158,6 +158,12 @@ export interface LearningStore {
    * with the stored coverage (capped by the elapsed time) and stores the position.
    */
   saveWatch(write: WatchWrite): Promise<WatchOutcome>;
+  /**
+   * Opens a kid's lesson_progress row with nothing watched when there is none (insert, on
+   * conflict do nothing; an existing row is not touched). playback-token calls it, so the
+   * allowance of save_watch() counts from the first playable token (docs/adr/0110).
+   */
+  openProgress(kidId: string, lessonId: string): Promise<void>;
 
   /** A lesson's notes; null when there is no such lesson. */
   getLessonNotes(lessonId: string): Promise<string | null>;

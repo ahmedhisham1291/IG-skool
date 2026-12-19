@@ -287,7 +287,9 @@ begin
       lv.section_id, lv.section_title, lv.section_position
   ),
   progress as (
-    select lv.section_id, count(distinct lp.kid_id) as kids_started,
+    select lv.section_id,
+      count(distinct lp.kid_id) filter (where lp.watched_s > 0 or lp.completed_at is not null)
+        as kids_started,
       count(lp.completed_at) as lessons_completed
     from live lv
     join public.lesson_progress lp on lp.lesson_id = lv.lesson_id
@@ -3866,8 +3868,9 @@ begin
   where lp.kid_id = p_kid and lp.lesson_id = p_lesson
   for update;
 
-  -- New coverage may grow at most as fast as the video can play since the last save, plus slack
-  -- (a row made just now has no elapsed time).
+  -- New coverage may grow at most as fast as the video can play since the row last changed, plus
+  -- slack. playback-token opens a kid's row with the first playable token (docs/adr/0110), so a
+  -- first save counts from then; a row made here, just now, has no elapsed time.
   v_room := p_slack_s
     + ceil(greatest(0, extract(epoch from (now() - r.updated_at))) * p_rate)::integer;
   for v_piece in select x from unnest(v_incoming - r.watched_ranges) as x order by lower(x) loop

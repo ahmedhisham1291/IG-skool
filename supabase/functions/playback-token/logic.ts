@@ -1,10 +1,12 @@
 // playback-token: signed Mux tokens for one lesson's video. The shared guard checks the role and
 // the strong session (a kid's registered device session, aal2 for adults); can_access_lesson()
 // decides the lesson. Kids play; parents, teachers, editors and admins who may see the lesson
-// preview it. Both tokens last PLAYBACK_TOKEN_TTL_S (2 hours). No DRM.
+// preview it. Both tokens last PLAYBACK_TOKEN_TTL_S (2 hours). No DRM. A kid's token also opens
+// the lesson's watch row, so save-progress may keep what was watched since then (docs/adr/0110).
 import type { z } from 'zod';
 import { AppError, PLAYBACK_TOKEN_TTL_S } from '@ig-skool/shared';
-import type { FunctionSpec } from '../_shared/handler.ts';
+import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
+import { safeFailure } from '../_shared/log_safe.ts';
 import type { VideoDeps } from '../_shared/video_ports.ts';
 import { input, type output } from './schema.ts';
 
@@ -14,6 +16,18 @@ export function streamUrl(playbackId: string, token: string): string {
 
 export function thumbnailUrl(playbackId: string, token: string): string {
   return `https://image.mux.com/${encodeURIComponent(playbackId)}/thumbnail.jpg?token=${token}`;
+}
+
+/**
+ * Opens the kid's watch row beside the signing. A failed write does not cost the video: the
+ * first save then has only the slack, as before (docs/adr/0110).
+ */
+async function openWatchRow(ctx: Ctx, lessonId: string): Promise<void> {
+  try {
+    await ctx.learning.openProgress(ctx.caller.id, lessonId);
+  } catch (error) {
+    ctx.log.error('playback-token.open_progress_failed', { ...safeFailure(error) });
+  }
 }
 
 export function makeSpec(
@@ -42,6 +56,7 @@ export function makeSpec(
       const [token, thumbnailToken] = await Promise.all([
         signer.sign(playbackId, 'v', expiresAt),
         signer.sign(playbackId, 't', expiresAt),
+        caller.role === 'kid' ? openWatchRow(ctx, body.lesson_id) : null,
       ]);
       return {
         lesson_id: body.lesson_id,
