@@ -474,36 +474,108 @@ The Coverage table names each idea in your own words with the book's page number
 place that teaches it (video scene, notes step, worked example, quiz or exam). Example:
 `content/year-8/01-integers/1-1-factors-multiples-primes/README.md`.
 
-### Style: lively lessons
+### Style: slow and detailed
 
-Pilot, pending the owner's approval of lesson 1.1 (`content/year-8/01-integers/1-1-factors-multiples-primes`,
-W137). The owner asked for videos that are "more funny, creative, good examples" and said "We have
-to give the kids the correct info. Can't teach them something wrong." Until he approves 1.1, write
-new lessons this way but do not redo other existing lessons. All by eye.
+**Proposed (W183), waiting for the owner's approval.** Until he approves the pilot
+(`content/year-8/01-integers/1-1-1-factors`), existing lessons are not redone and nothing here is
+enforced by a script yet. It replaces "Style: lively lessons" (W137). The owner asked (19 Dec
+2026) for lessons explained "with a lot of detail", "fairly slow, right for a child", a clear voice
+and pictures "drawn simply", and said that factors, multiples and primes in one lesson is too much.
+We borrow that teaching approach only: never another channel's scripts, examples, jokes,
+characters or look. `docs/DESIGN.md` and every rule of sections 6, 7 and 9 still hold. "Correct
+first" stays: every fact, method and calculation exactly right, in the book's terms.
 
-- **Correct first.** Humour never costs accuracy: every fact, definition, method and calculation
-  is exactly right and uses the book's terms (for example "product of prime factors", "index
-  notation", "highest common factor"). Check each one against the learner's book for the year;
-  the books are for checking only, never for copying (section 6).
-- **A hook in the first 10 seconds:** a question, a small mystery or a surprising fact a
-  12-year-old in Cairo or Giza cares about, answered later in the video (1.1: two phones that
-  ping every 18 and every 24 minutes; the answer comes in scene 6).
-- **Real-life examples in place of bare numbers:** football and the league, phone battery and
-  data bundles, koshary and juice prices in pounds, microbus fares, Ramadan and Eid, school trips,
-  video-game scores, the Nile, the pyramids. Invented Egyptian names, varied, boys and girls.
-- **Light humour that comes from the situation:** a character who makes the classic mistake and
-  gets a funny result, or a running gag across scenes (1.1: Karim is always sure of himself, and
-  the phone drawer always wins). Never at anyone's expense, no stereotypes, nothing about religion
-  or politics beyond neutral everyday life (iftar dates, Eid gift bags), no slang that dates, no
-  brand names, no copyrighted characters, songs or quotes.
-- **One visual idea per scene** that makes the maths visible: motion, a reveal or a comparison,
-  not the narration as text (1.1: twelve dates regrouping into equal rows shows the factors of 12;
-  seven dates that only make one row or one column show a prime).
-- **A "Your turn" that feels like a challenge,** with its answer worked through after "Pause the
-  video".
-- **The technical rules do not change:** scene structure, `s.said` timing, results shown when
-  said, corner zones, the layout check, caption and step sync at most 0.3 s, the arc as the only
-  decoration, colours and type from the tokens, 4 to 5 minutes.
+**One idea per lesson.**
+
+- One idea is one thing a child can do or decide at the end, said in one sentence without "and"
+  (for example "find every factor of a number"). If the sentence needs "and" for a second method,
+  a second term or a second kind of question, that is two lessons.
+- Split a book section in its own order. A new term gets its own lesson unless it is only a name
+  for something just taught. A second method for the same job (repeated division beside the
+  factor tree) stays in the same lesson only when the video can still teach both slowly within
+  the length below; otherwise it is the next lesson. A recap from the year before that the
+  section builds on (factors, multiples, primes before prime factorisation) gets its own lessons
+  first.
+- Each lesson of a split has its own folder, video, notes, lab, quiz and exam. Name the folders
+  after the section with a third number so they keep the book's order and sort before the old
+  lesson: `1-1-1-factors`, `1-1-2-multiples`, ... A published folder is never renamed; the old
+  lesson is hidden, not deleted, when its replacements are live (the owner decides when).
+
+**Pace.**
+
+| Rule | Value | How it is checked |
+| --- | --- | --- |
+| Spoken rate per scene, pauses inside the scene included | 120 to 130 words a minute (about 11 to 12.5 characters a second); today's recordings run at 156 to 184 | proposed: publish run, fail above 135 |
+| Planned rate in `script.md` | `**Duration:**` at least words ÷ 125 × 60 seconds, plus 2 s per scene | proposed: content check |
+| Sentence length | at most 15 words, about 6 on average (the pilot: 826 words in 150 sentences) | proposed: content check |
+| Pause after each sentence | at least 0.6 s, made by the pipeline (below), never by tags in the text | proposed: publish run |
+| "Pause the video" | a real silence of 5 s after it, then "Ready?" | proposed: publish run (`**Hold:**`) |
+| Finished picture | held at least 1.5 s at the end of each scene before the fade | proposed: renderer |
+| Captions | at most 15 characters a second (today 20) | content check, value lowered |
+
+How to get the pace from the voice, cheapest first:
+
+1. Write for it: short sentences, one fact each; numbers in words; "Next, try two." rather than one
+   long sentence. Short sentences give the voice a natural stop after each one.
+2. Pauses added by the pipeline after the recording: silences cost no credits. The pipeline already
+   inserts silences (`edits`, `insert_silence_at_s`); the proposal makes it automatic: after it
+   finds the caption lines, it lengthens every gap after a sentence to at least 0.6 s and adds the
+   `**Hold:**` silences of the script. Arithmetic for the pilot: 826 words at today's 169 words a
+   minute is 293 s; 150 gaps of 0.6 s add 90 s; 826 words in 383 s is 129 words a minute.
+3. The voice's speed setting. ElevenLabs documents a speed setting from 0.7 to 1.2 (default 1.0)
+   and says extreme values can lower quality; eleven_v4 takes no `<break>` tags, and ellipses add
+   pauses. Whether the connector used for recordings passes the speed setting is not known: check
+   the connector's model schema for eleven_v4 (a read, no credits) before the next recording. At
+   0.9 the pilot would take about 326 s of speech plus 90 s of gaps: 119 words a minute.
+4. Never "[slowly]"-style tags or ellipses in the narration: they change the hash, the captions and
+   the character count, and their effect is not documented for this voice.
+
+**Detail: every step said and shown.**
+
+- Each scene teaches one step. The video goes: the hook (a question about a real situation), the
+  idea with a picture, a **fully worked example** where every step is said and written, a
+  **guided example** ("Try to say each answer before I do"), the **common mistake** shown and
+  corrected, **your turn** with "Pause the video", a 5 s hold and the answer worked through step by
+  step, then a summary that names the next lesson.
+- No step is skipped "because it is easy": a division is said ("Twenty-four divided by three is
+  eight") and written ("24 ÷ 3 = 8") before its result is used.
+- The same small set of numbers runs through the lesson (the pilot: 24, then 36, then 30), and the
+  hook is answered with them.
+
+**Drawing: built stroke by stroke with the voice.**
+
+- One new thing on screen per sentence, and nothing appears before it is said (rule 2 of the video
+  rules; `s.said` on every step after the scene's set-up).
+- Figures are drawn in the order a teacher draws them on a board: a graph's axes, then the scale,
+  then each point as it is read, then the line through them; a table's lines, then each row; a
+  rectangle of dots row by row. Lines use `.draw()` so the pen can be seen moving.
+- The page builds up and stays until the scene ends, so a child who looks away can catch up.
+  Nothing moves for decoration.
+- Results are written as working lines (`24 ÷ 4 = 6`) in `muted`, the answer in `ink` or `success`.
+
+**Length.**
+
+- One video per one-idea lesson, 5 to 7 minutes, 6 to 9 scenes.
+- Narration 3 600 to 4 600 characters. At today's rate (about 1 950 credits for 3 800 characters,
+  0.51 credits a character) that is about 1 850 to 2 360 credits a video. The pilot: 4 482
+  characters, about 2 300 credits, 6 min 59 s planned. Slower speech does not cost more: credits
+  are counted by characters, not by seconds.
+
+**Notes.** The same structure as section 7, written step by step with the video's pictures and
+numbers: each step of "The idea" has its diagram; the worked examples go from "worked for you" to
+"do it with me" (with the questions a child should ask at each step) to "your turn" (try first,
+then the answer); every rule the exam needs is in the notes even when the video shows it by
+example only (the pilot's "when to stop" rule for a number such as 13).
+
+**Quiz and exam.** Unchanged until the owner decides (section 3: at least 10 questions each, the
+exam 30 marks in 30 minutes, 2 attempts). The pilot follows that rule: a 12-question quiz and a
+19-question exam of 30 marks on one idea. The owner's options for smaller lessons are in the W183
+report (keep 30 and 30; 15 marks in 15 minutes with at least 8 questions; or 10 marks and a larger
+end-of-unit test).
+
+**Technical rules do not change:** scene structure, `s.said` timing, results shown when said,
+corner zones, the layout check, caption and step sync at most 0.3 s, the arc as the only
+decoration, colours and type from the tokens.
 
 ### Rules for lesson videos
 

@@ -88,16 +88,17 @@ describe('books.json (W181)', () => {
     expect(() => placeLessons(parsed.books, [])).toThrow(/no lesson folder eq/);
   });
 
-  it('places every Year 8 lesson under content/: 10 Learner 8, 6 Learner 9, 20 in both', () => {
+  it('places every Year 8 lesson under content/: 11 Learner 8, 6 Learner 9, 20 in both', () => {
     const parsed = parseYearBooks(readFileSync(new URL('books.json', YEAR_8), 'utf8'));
     if (!parsed.ok) throw new Error(parsed.issues.join('; '));
     const lessons = year8Lessons();
-    expect(lessons).toHaveLength(36);
+    // 37 with the pilot lesson 1-1-1-factors (W183, Learner 8).
+    expect(lessons).toHaveLength(37);
     const places = [...placeLessons(parsed.books, lessons).values()];
     const both = places.filter((p) => p.also.length > 0);
     const learner9 = places.filter((p) => p.section.book === 'Learner 9');
     expect([places.length - both.length - learner9.length, learner9.length, both.length]).toEqual([
-      10, 6, 20,
+      11, 6, 20,
     ]);
     for (const p of both) {
       expect(p.section.book).toBe('Learner 8');

@@ -16,13 +16,14 @@ const config = JSON.parse(
 const year8 = discover(path.join(repo, 'content')).filter((l) => l.year === 8);
 const byFolder = new Map(year8.map((l) => [l.folder, l]));
 
-test('every Year 8 lesson has a place: 16 in one book, 20 in both', () => {
-  assert.equal(year8.length, 36);
+// 37 Year 8 lessons with the pilot lesson 1-1-1-factors (W183, Learner 8).
+test('every Year 8 lesson has a place: 17 in one book, 20 in both', () => {
+  assert.equal(year8.length, 37);
   const books = year8.map((l) => [l.place.section.book, l.place.also.length > 0]);
   const count = (book, both) => books.filter(([b, a]) => b === book && a === both).length;
   assert.deepEqual(
     [count('Learner 8', false), count('Learner 9', false), count('Learner 8', true)],
-    [10, 6, 20],
+    [11, 6, 20],
   );
   assert.ok(
     year8.every((l) => l.key.split('/').length === 3),
@@ -60,12 +61,12 @@ test('a publishing run places the lessons from the list, and a second run change
   const deps = { project, config, log: () => {} };
   const lessonsOf = (report) => report.filter((r) => r.steps[0]?.startsWith('pack='));
   const first = lessonsOf(await run(year8, deps, { render: false }));
-  assert.equal(first.length, 36);
+  assert.equal(first.length, 37);
   assert.ok(first.every((r) => r.failed === null && r.steps[0] === 'pack=imported'));
   const places = new Map(project.places);
   assert.equal([...places.values()].filter((p) => p.also.length > 0).length, 20);
   const again = lessonsOf(await run(year8, deps, { render: false }));
-  assert.equal(again.length, 36);
+  assert.equal(again.length, 37);
   assert.ok(again.every((r) => r.steps[0] === 'pack=unchanged'));
   assert.deepEqual(project.places, places);
 });

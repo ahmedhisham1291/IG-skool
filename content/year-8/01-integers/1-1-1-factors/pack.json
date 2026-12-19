@@ -1,0 +1,740 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Factors",
+    "summary": "What a factor is, how factors come in pairs, and a method that finds every factor of a whole number in order, without missing or repeating one.",
+    "notes_md": "## Getting started\n\nEid is coming, and Salma has baked $24$ pieces of kahk. She wants to put them on a tray in equal rows, with the same number in every row and no piece left over. How many different ways can she do it? This lesson answers that question, one step at a time.\n\nWarm up with these before you start.\n\n1. Work out $24 \\div 6$.\n2. Work out $7 \\times 5$.\n3. Work out $30 \\div 4$. Write the answer with a remainder.\n\n**Answers**\n\n1. $4$\n2. $35$\n3. $7$ remainder $2$\n\n## Key words\n\n- **Factor** — a whole number that divides another whole number exactly. $4$ is a factor of $24$.\n- **Divides exactly** — divides with nothing left over: the remainder is $0$.\n- **Remainder** — what is left over after a division. $24 \\div 5 = 4$ remainder $4$.\n- **Factor pair** — two numbers that multiply to make a number. $4$ and $6$ are a factor pair of $24$, because $4 \\times 6 = 24$.\n\n## The idea\n\n### 1. A factor divides a number exactly\n\nTo test whether a number is a factor, divide.\n\n- If nothing is left over, it **is** a factor.\n- If something is left over, it is **not** a factor.\n\nPut Salma's $24$ pieces in rows of $4$. You get $6$ full rows and nothing is left over: $24 \\div 4 = 6$. So $4$ is a factor of $24$.\n\nNow put them in rows of $5$. You get $4$ full rows, and $4$ pieces are left over: $24 \\div 5 = 4$ remainder $4$. So $5$ is not a factor of $24$.\n\n![On the left, 24 dots in rows of 4 make 6 full rows with nothing left over. On the right, 24 dots in rows of 5 make 4 full rows with 4 dots left over.](diagrams/factor-test-24.png)\n\n### 2. Factors come in pairs\n\nSix rows of four make a rectangle, and $4 \\times 6 = 24$. So $4$ and $6$ belong together: they are a **factor pair** of $24$.\n\nEvery rectangle you can make with $24$ dots gives a factor pair.\n\n- $1$ row of $24$: $1 \\times 24$\n- $2$ rows of $12$: $2 \\times 12$\n- $3$ rows of $8$: $3 \\times 8$\n- $4$ rows of $6$: $4 \\times 6$\n\nEach rectangle gives two factors at once.\n\n![Twenty-four dots make four rectangles: 1 row of 24, 2 rows of 12, 3 rows of 8 and 4 rows of 6.](diagrams/factor-rectangles-24.png)\n\n### 3. The factor-pair method\n\nDrawing rectangles is slow for big numbers. This method finds every factor and never misses one.\n\n1. Write the number at the top and draw a line down the middle.\n2. Start with $1$. Write $1$ on the left and the number itself on the right.\n3. Try $2$, then $3$, then $4$, and so on. Divide the number by each one.\n4. If it divides exactly, write it on the left and the answer on the right.\n5. If something is left over, cross it out and go on.\n6. Stop when the next number to try is already on the right side.\n7. Read the factors in order: down the left side, then up the right side.\n\nFor $24$: $1$ and $24$, $2$ and $12$, $3$ and $8$, $4$ and $6$. $5$ leaves $4$ over, so cross it out. The next number is $6$, and $6$ is already on the right, so stop.\n\n![The factor pairs of 24 on two sides of a line: 1 and 24, 2 and 12, 3 and 8, 4 and 6, with 5 crossed out. The factors are 1, 2, 3, 4, 6, 8, 12 and 24.](diagrams/factor-ladder-24.png)\n\nThe factors of $24$ are $1, 2, 3, 4, 6, 8, 12, 24$. There are $8$ of them, so Salma has $8$ ways to fill her tray: $1$ row, $2$ rows, $3$, $4$, $6$, $8$, $12$ or $24$ rows.\n\n### 4. A number that pairs with itself, and when to stop\n\nFind the factors of $36$. The pairs are $1$ and $36$, $2$ and $18$, $3$ and $12$, $4$ and $9$. $5$ leaves $1$ over. Then $6 \\times 6 = 36$: $6$ pairs with itself. Write $6$ **once**, in the middle. The next number, $7$, is bigger than $6$, so stop.\n\n![The factor pairs of 36: 1 and 36, 2 and 18, 3 and 12, 4 and 9, with 5 crossed out, then 6 written once in the middle. The factors are 1, 2, 3, 4, 6, 9, 12, 18 and 36.](diagrams/factor-ladder-36.png)\n\nThe factors of $36$ are $1, 2, 3, 4, 6, 9, 12, 18, 36$: $9$ factors.\n\nSometimes nothing new appears on the right for a long time. There is a second way to know you can stop: when the answer of the division is **smaller** than the number you are trying, you have passed the middle. For $13$: $13 \\div 4 = 3$ remainder $1$, and $3$ is smaller than $4$, so stop. The only factors of $13$ are $1$ and $13$.\n\n## Worked examples\n\n### Example 1: is it a factor?\n\n**Question:** Is $7$ a factor of $91$?\n\n**Method:** Divide $91$ by $7$. $7 \\times 10 = 70$, and $91 - 70 = 21$, which is $7 \\times 3$. So $91 \\div 7 = 13$ with nothing left over.\n\n**Answer:** Yes. $7$ is a factor of $91$, and $7$ and $13$ are a factor pair.\n\n### Example 2: all the factors of 40 (worked for you)\n\n**Question:** List all the factors of $40$.\n\n**Method:**\n\n1. $1 \\times 40$: write $1$ and $40$.\n2. $40 \\div 2 = 20$: write $2$ and $20$.\n3. $40 \\div 3 = 13$ remainder $1$: cross out $3$.\n4. $40 \\div 4 = 10$: write $4$ and $10$.\n5. $40 \\div 5 = 8$: write $5$ and $8$.\n6. $40 \\div 6 = 6$ remainder $4$: cross out $6$.\n7. $40 \\div 7 = 5$ remainder $5$: cross out $7$.\n8. The next number is $8$, and $8$ is already on the right. Stop.\n\n**Answer:** Down the left, then up the right: $1, 2, 4, 5, 8, 10, 20, 40$. $40$ has $8$ factors.\n\n### Example 3: all the factors of 45 (do it with me)\n\n**Question:** List all the factors of $45$. Cover the method, try each step yourself, then check.\n\n**Method:**\n\n1. Start with $1$. What is the partner of $1$? It is $45$.\n2. Try $2$. Is $45$ even? No, so $2$ is not a factor.\n3. Try $3$. $45 \\div 3 = 15$. Write $3$ and $15$.\n4. Try $4$. $45 \\div 4 = 11$ remainder $1$. Cross it out.\n5. Try $5$. $45 \\div 5 = 9$. Write $5$ and $9$.\n6. Try $6$, $7$ and $8$. Each leaves a remainder.\n7. The next number is $9$, and $9$ is already on the right. Stop.\n\n**Answer:** $1, 3, 5, 9, 15, 45$. $45$ has $6$ factors.\n\n### Example 4: your turn\n\n**Question:** List all the factors of $42$. Try it first, then read the answer.\n\n**Method:** $1 \\times 42$, $2 \\times 21$, $3 \\times 14$. $4$ and $5$ leave a remainder. $6 \\times 7$. The next number is $7$, already on the right, so stop.\n\n**Answer:** $1, 2, 3, 6, 7, 14, 21, 42$. $42$ has $8$ factors.\n\n### Example 5: a tray problem\n\n**Question:** Salma also has $30$ pieces of basbousa. In how many ways can she put them in equal rows, with none left over?\n\n**Method:** The number of rows must be a factor of $30$. The pairs are $1 \\times 30$, $2 \\times 15$, $3 \\times 10$ and $5 \\times 6$ ($4$ leaves $2$ over). So the factors are $1, 2, 3, 5, 6, 10, 15, 30$.\n\n**Answer:** $8$ ways: $1, 2, 3, 5, 6, 10, 15$ or $30$ rows.\n\n## Common mistakes\n\n- **Forgetting $1$ and the number itself.** $1$ is a factor of every whole number, and every whole number is a factor of itself ($36 \\div 36 = 1$). Always start with the pair $1$ and the number.\n- **Writing a number twice.** $6 \\times 6 = 36$ is one pair, so $6$ appears once in the list of factors of $36$, not twice.\n- **Stopping too early.** For $60$, the pairs go on after $5 \\times 12$: $6 \\times 10$ is also a pair. Keep going until the next number is already on the right.\n- **Thinking \"even\" is enough.** $26$ is even, but $26 \\div 4 = 6$ remainder $2$, so $4$ is not a factor of $26$. Always divide to check.\n\n## Check yourself\n\n1. Is $6$ a factor of $45$?\n2. List all the factors of $27$.\n3. How many factors does $121$ have?\n\n**Answers**\n\n1. No: $45 \\div 6 = 7$ remainder $3$.\n2. $1, 3, 9, 27$ (pairs $1 \\times 27$ and $3 \\times 9$).\n3. $3$: they are $1, 11, 121$, with $11$ written once ($11 \\times 11 = 121$).\n\n## Summary\n\n- A factor of a number divides it exactly, with nothing left over.\n- Factors come in pairs that multiply to make the number.\n- To find every factor, start at $1$ and work up, writing each pair on the two sides of a line.\n- Stop when the next number is already on the right, or when the answer of the division is smaller than the number you are trying.\n- Read down the left, then up the right. Remember $1$ and the number itself, and write a number that pairs with itself only once.\n"
+  },
+  "questions": [
+    {
+      "ref": "fa-q01-factor-of-20",
+      "type": "mcq",
+      "stem_md": "Which of these numbers is a factor of $20$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$20 \\div 5 = 4$ exactly, with nothing left over, so $5$ is a factor of $20$. $20 \\div 3$ leaves $2$ over, $20 \\div 6$ leaves $2$ over and $20 \\div 8$ leaves $4$ over, so $3$, $6$ and $8$ are not factors.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency"]
+    },
+    {
+      "ref": "fa-q02-remainder-26-4",
+      "type": "numeric",
+      "stem_md": "Divide $26$ by $4$. What is the remainder?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "$4 \\times 6 = 24$, and $26 - 24 = 2$. So $26 \\div 4 = 6$ remainder $2$. The remainder is $2$, not $6$: $6$ is how many fours fit.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency", "remainder"]
+    },
+    {
+      "ref": "fa-q03-is-4-factor-26",
+      "type": "mcq",
+      "stem_md": "Is $4$ a factor of $26$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because $26$ is an even number"
+        },
+        {
+          "id": "b",
+          "text_md": "No, because $26 \\div 4$ leaves a remainder of $2$"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because $4 \\times 6 = 24$ is close to $26$"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because $4$ is an even number"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$26 \\div 4 = 6$ remainder $2$. Something is left over, so $4$ does not divide $26$ exactly and is not a factor. Being even is not enough: $26$ is even, but it is not in the $4$ times table.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "factors", "reasoning"]
+    },
+    {
+      "ref": "fa-q04-pair-27",
+      "type": "numeric",
+      "stem_md": "$3$ and another number make a factor pair of $27$. What is the other number?",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "A factor pair multiplies to make the number. $27 \\div 3 = 9$, and $3 \\times 9 = 27$. So the other number is $9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency", "factor pairs"]
+    },
+    {
+      "ref": "fa-q05-pair-40",
+      "type": "numeric",
+      "stem_md": "$5$ and another number make a factor pair of $40$. What is the other number?",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "$40 \\div 5 = 8$, and $5 \\times 8 = 40$. So $5$ and $8$ are a factor pair of $40$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency", "factor pairs"]
+    },
+    {
+      "ref": "fa-q06-factors-10",
+      "type": "exact",
+      "stem_md": "List all the factors of $10$, from smallest to largest, with commas between them.",
+      "answer_key": {
+        "accepted": ["1, 2, 5, 10"]
+      },
+      "solution_md": "Use the factor-pair method. $1 \\times 10$, $2 \\times 5$. Next try $3$: $10 \\div 3$ leaves $1$ over. Next try $4$: $10 \\div 4$ leaves $2$ over. Next is $5$, which is already on the right, so stop. Read down, then up: $1, 2, 5, 10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency", "factor pairs"]
+    },
+    {
+      "ref": "fa-q07-factors-16",
+      "type": "exact",
+      "stem_md": "List all the factors of $16$, from smallest to largest, with commas between them.",
+      "answer_key": {
+        "accepted": ["1, 2, 4, 8, 16"]
+      },
+      "solution_md": "$1 \\times 16$, $2 \\times 8$. $3$ leaves $1$ over. $4 \\times 4 = 16$: $4$ pairs with itself, so write it once. The next number, $5$, is bigger than $4$, so stop. The factors are $1, 2, 4, 8, 16$. Writing $4$ twice is the common mistake.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "factors", "factor pairs"]
+    },
+    {
+      "ref": "fa-q08-count-20",
+      "type": "numeric",
+      "stem_md": "How many factors does $20$ have?",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "The factor pairs of $20$ are $1 \\times 20$, $2 \\times 10$ and $4 \\times 5$ ($3$ is not a factor). So the factors are $1, 2, 4, 5, 10, 20$: there are $6$ of them. Three pairs give six factors.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency"]
+    },
+    {
+      "ref": "fa-q09-mistake-25",
+      "type": "mcq",
+      "stem_md": "Laila lists the factors of $25$ as $1, 5, 5, 25$. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She wrote $5$ twice. The factors are $1, 5, 25$."
+        },
+        {
+          "id": "b",
+          "text_md": "She forgot $2$. The factors are $1, 2, 5, 25$."
+        },
+        {
+          "id": "c",
+          "text_md": "$1$ is not a factor. The factors are $5, 25$."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing is wrong."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$5 \\times 5 = 25$ is one factor pair, and $5$ pairs with itself, so $5$ is written only once. The factors of $25$ are $1, 5, 25$. $2$ is not a factor of $25$ (it leaves $1$ over), and $1$ is always a factor.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "factors", "find the mistake"]
+    },
+    {
+      "ref": "fa-q10-stickers-32",
+      "type": "numeric",
+      "stem_md": "Youssef puts $32$ stickers in equal rows of $4$, with none left over. How many rows does he make?",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "$32 \\div 4 = 8$ exactly, so he makes $8$ rows. $4$ and $8$ are a factor pair of $32$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "context"]
+    },
+    {
+      "ref": "fa-q11-not-factor-56",
+      "type": "mcq",
+      "stem_md": "Which of these numbers is **not** a factor of $56$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$14$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$56 \\div 7 = 8$, $56 \\div 8 = 7$ and $56 \\div 14 = 4$, all exact. $56 \\div 12 = 4$ remainder $8$, so $12$ is not a factor of $56$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency"]
+    },
+    {
+      "ref": "fa-q12-largest-45",
+      "type": "numeric",
+      "stem_md": "What is the largest factor of $45$ that is smaller than $45$?",
+      "answer_key": {
+        "value": 15
+      },
+      "solution_md": "The factor pairs of $45$ are $1 \\times 45$, $3 \\times 15$ and $5 \\times 9$. The factors are $1, 3, 5, 9, 15, 45$. The largest one smaller than $45$ is $15$, the partner of the smallest factor after $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "factors", "reasoning"]
+    },
+    {
+      "ref": "fa-e01-factor-of-35",
+      "type": "mcq",
+      "stem_md": "Which of these numbers is a factor of $35$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$35 \\div 5 = 7$ exactly, so $5$ is a factor. $35 \\div 3$ leaves $2$ over, $35 \\div 6$ leaves $5$ over and $35 \\div 10$ leaves $5$ over.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency"]
+    },
+    {
+      "ref": "fa-e02-remainder-38-6",
+      "type": "numeric",
+      "stem_md": "Divide $38$ by $6$. What is the remainder?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "$6 \\times 6 = 36$ and $38 - 36 = 2$. So $38 \\div 6 = 6$ remainder $2$, and $6$ is not a factor of $38$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency", "remainder"]
+    },
+    {
+      "ref": "fa-e03-pair-54",
+      "type": "numeric",
+      "stem_md": "$6$ and another number make a factor pair of $54$. What is the other number?",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "$54 \\div 6 = 9$, and $6 \\times 9 = 54$. So the other number is $9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency", "factor pairs"]
+    },
+    {
+      "ref": "fa-e04-factors-21",
+      "type": "exact",
+      "stem_md": "List all the factors of $21$, from smallest to largest, with commas between them.",
+      "answer_key": {
+        "accepted": ["1, 3, 7, 21"]
+      },
+      "solution_md": "$1 \\times 21$, then $2$ leaves $1$ over, $3 \\times 7$. Try $4$, $5$, $6$: none divides $21$ exactly. Next is $7$, already on the right, so stop. The factors are $1, 3, 7, 21$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency", "factor pairs"]
+    },
+    {
+      "ref": "fa-e05-count-13",
+      "type": "numeric",
+      "stem_md": "How many factors does $13$ have?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "$1 \\times 13$. Then $13 \\div 2 = 6$ remainder $1$ and $13 \\div 3 = 4$ remainder $1$. $13 \\div 4 = 3$ remainder $1$: the answer $3$ is smaller than $4$, so we have passed the middle and can stop. $13$ has $2$ factors, $1$ and $13$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency"]
+    },
+    {
+      "ref": "fa-e06-factors-28",
+      "type": "exact",
+      "stem_md": "List all the factors of $28$, from smallest to largest, with commas between them.",
+      "answer_key": {
+        "accepted": ["1, 2, 4, 7, 14, 28"]
+      },
+      "solution_md": "$1 \\times 28$, $2 \\times 14$. $3$ leaves $1$ over. $4 \\times 7$. $5$ and $6$ leave a remainder. Next is $7$, already on the right, so stop. Read down, then up: $1, 2, 4, 7, 14, 28$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency", "factor pairs"]
+    },
+    {
+      "ref": "fa-e07-pair-48",
+      "type": "mcq",
+      "stem_md": "Which of these is a factor pair of $48$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6$ and $8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$ and $14$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$ and $9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$ and $7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$6 \\times 8 = 48$, so $6$ and $8$ are a factor pair of $48$. $4 \\times 14 = 56$, $5 \\times 9 = 45$ and $7 \\times 7 = 49$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "factor pairs"]
+    },
+    {
+      "ref": "fa-e08-factors-44",
+      "type": "exact",
+      "stem_md": "List all the factors of $44$, from smallest to largest, with commas between them.",
+      "answer_key": {
+        "accepted": ["1, 2, 4, 11, 22, 44"]
+      },
+      "solution_md": "$1 \\times 44$, $2 \\times 22$, $4 \\times 11$. $3, 5, 6, 7, 8, 9$ and $10$ all leave a remainder. Next is $11$, already on the right, so stop. The factors are $1, 2, 4, 11, 22, 44$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "factors", "factor pairs"]
+    },
+    {
+      "ref": "fa-e09-factors-49",
+      "type": "exact",
+      "stem_md": "List all the factors of $49$, from smallest to largest, with commas between them.",
+      "answer_key": {
+        "accepted": ["1, 7, 49"]
+      },
+      "solution_md": "$1 \\times 49$. $2, 3, 4, 5$ and $6$ leave a remainder. $7 \\times 7 = 49$: $7$ pairs with itself, so write it once. The factors are $1, 7, 49$. Writing $7$ twice is the common mistake.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "factors", "factor pairs"]
+    },
+    {
+      "ref": "fa-e10-count-60",
+      "type": "numeric",
+      "stem_md": "How many factors does $60$ have?",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "The factor pairs are $1 \\times 60$, $2 \\times 30$, $3 \\times 20$, $4 \\times 15$, $5 \\times 12$ and $6 \\times 10$. $7, 8$ and $9$ leave a remainder, and $10$ is already on the right. Six pairs give $12$ factors: $1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "factors", "multi-step"]
+    },
+    {
+      "ref": "fa-e11-rana-6-32",
+      "type": "mcq",
+      "stem_md": "Rana says: \"$6$ is a factor of $32$, because $32$ is even.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rana is right: $6$ is a factor of every even number."
+        },
+        {
+          "id": "b",
+          "text_md": "Rana is wrong: $32 \\div 6 = 5$ remainder $2$."
+        },
+        {
+          "id": "c",
+          "text_md": "Rana is right: $6 \\times 5 = 30$."
+        },
+        {
+          "id": "d",
+          "text_md": "Rana is wrong: an odd number is never a factor of an even number."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$32 \\div 6 = 5$ remainder $2$, so $6$ does not divide $32$ exactly. Being even means $2$ is a factor, not $6$. Rana is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "factors", "reasoning", "explain"]
+    },
+    {
+      "ref": "fa-e12-chairs-56",
+      "type": "exact",
+      "stem_md": "A teacher puts $56$ chairs in equal rows, with no chair left over. Each row must have more than $5$ chairs and fewer than $10$ chairs. How many chairs can be in each row? Write both numbers, smallest first, with a comma between them.",
+      "answer_key": {
+        "accepted": ["7, 8", "8, 7"]
+      },
+      "solution_md": "The number of chairs in a row must be a factor of $56$. The factors of $56$ are $1, 2, 4, 7, 8, 14, 28, 56$. The ones between $5$ and $10$ are $7$ and $8$ ($8$ rows of $7$, or $7$ rows of $8$). $6$ and $9$ do not divide $56$ exactly.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "factors", "context", "multi-step"]
+    },
+    {
+      "ref": "fa-e13-smallest-91",
+      "type": "numeric",
+      "stem_md": "What is the smallest factor of $91$ that is bigger than $1$?",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Try $2$: $91$ is odd, so no. $3$: $91 \\div 3 = 30$ remainder $1$. $4$, $5$, $6$: each leaves a remainder. $7$: $91 \\div 7 = 13$ exactly. So the answer is $7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "factors", "reasoning"]
+    },
+    {
+      "ref": "fa-e14-missing-32",
+      "type": "numeric",
+      "stem_md": "The number $32$ has six factors. Five of them are $1, 2, 4, 8$ and $32$. What is the missing factor?",
+      "answer_key": {
+        "value": 16
+      },
+      "solution_md": "Write the factor pairs of $32$: $1 \\times 32$, $2 \\times 16$ and $4 \\times 8$. Every number in the list has its partner except $2$. The partner of $2$ is $32 \\div 2 = 16$, so $16$ is missing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "factors", "reasoning"]
+    },
+    {
+      "ref": "fa-e15-count-100",
+      "type": "numeric",
+      "stem_md": "How many factors does $100$ have?",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "The factor pairs are $1 \\times 100$, $2 \\times 50$, $4 \\times 25$, $5 \\times 20$ and $10 \\times 10$ ($3, 6, 7, 8, 9$ leave a remainder). $10$ pairs with itself and is counted once: $1, 2, 4, 5, 10, 20, 25, 50, 100$, which is $9$ factors, not $10$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "factors", "multi-step"]
+    },
+    {
+      "ref": "fa-e16-most-40-50",
+      "type": "numeric",
+      "stem_md": "Which whole number between $40$ and $50$ has the most factors?",
+      "answer_key": {
+        "value": 48
+      },
+      "solution_md": "Count the factors of each candidate. $40$ has $8$ ($1, 2, 4, 5, 8, 10, 20, 40$), $42$ has $8$, $44$ and $45$ have $6$, $46$ has $4$, the primes $41, 43, 47$ have $2$, and $49$ has $3$. $48$ has $10$: $1, 2, 3, 4, 6, 8, 12, 16, 24, 48$. So the answer is $48$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "factors", "problem solving"]
+    },
+    {
+      "ref": "fa-e17-tray-40",
+      "type": "numeric",
+      "stem_md": "Nour has $40$ biscuits. She puts them on a tray in equal rows, with none left over. She wants at least $3$ rows and at least $3$ biscuits in each row. $4$ rows of $10$ and $10$ rows of $4$ count as different ways. How many different ways can she do it?",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "The number of rows must be a factor of $40$: $1, 2, 4, 5, 8, 10, 20, 40$. At least $3$ rows rules out $1$ and $2$. At least $3$ in a row rules out $20$ rows (only $2$ in a row) and $40$ rows (only $1$). That leaves $4, 5, 8$ and $10$ rows: $4$ ways.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "factors", "problem solving", "context", "multi-step"]
+    },
+    {
+      "ref": "fa-e18-hany-even",
+      "type": "mcq",
+      "stem_md": "Hany says: \"Every whole number has an even number of factors, because factors come in pairs.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He is wrong: $25$ has $3$ factors, because $5$ pairs with itself."
+        },
+        {
+          "id": "b",
+          "text_md": "He is right: every factor has a partner."
+        },
+        {
+          "id": "c",
+          "text_md": "He is wrong: $10$ has $3$ factors."
+        },
+        {
+          "id": "d",
+          "text_md": "He is wrong: $1$ has no factors."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$25$ has the factors $1, 5, 25$: three factors. $5 \\times 5$ is a pair where the number pairs with itself, so it is counted once. So Hany is wrong. $10$ has $4$ factors and $1$ has one factor, so the other statements are false.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "factors", "reasoning", "convincing"]
+    },
+    {
+      "ref": "fa-e19-omar-60",
+      "type": "exact",
+      "stem_md": "Omar lists the factors of $60$ as $1, 2, 3, 4, 5, 12, 15, 20, 30, 60$. Two factors are missing. Write them, smallest first, with a comma between them.",
+      "answer_key": {
+        "accepted": ["6, 10", "10, 6"]
+      },
+      "solution_md": "Omar stopped at $5 \\times 12$. The next number, $6$, still divides $60$ exactly: $6 \\times 10 = 60$. Then $7, 8, 9$ leave a remainder and $10$ is on the right, so the list is complete. The missing factors are $6$ and $10$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "factors", "find the mistake"]
+    },
+    {
+      "ref": "fa-s01-factors-15",
+      "type": "exact",
+      "stem_md": "List all the factors of $15$, from smallest to largest, with commas between them.",
+      "answer_key": {
+        "accepted": ["1, 3, 5, 15"]
+      },
+      "solution_md": "$1 \\times 15$, $3 \\times 5$. $2$ and $4$ leave a remainder, and $5$ is already on the right. The factors are $1, 3, 5, 15$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency"]
+    },
+    {
+      "ref": "fa-s02-factor-of-64",
+      "type": "mcq",
+      "stem_md": "Which of these numbers is a factor of $64$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$64 \\div 8 = 8$ exactly, so $8$ is a factor. $64 \\div 3$ leaves $1$ over, $64 \\div 6$ leaves $4$ over and $64 \\div 12$ leaves $4$ over.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factors", "fluency"]
+    },
+    {
+      "ref": "fa-s03-count-81",
+      "type": "numeric",
+      "stem_md": "How many factors does $81$ have?",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "$1 \\times 81$, $3 \\times 27$, $9 \\times 9$. $9$ pairs with itself and is counted once. The factors are $1, 3, 9, 27, 81$: $5$ factors.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "factors", "factor pairs"]
+    },
+    {
+      "ref": "fa-s04-factors-50",
+      "type": "exact",
+      "stem_md": "List all the factors of $50$, from smallest to largest, with commas between them.",
+      "answer_key": {
+        "accepted": ["1, 2, 5, 10, 25, 50"]
+      },
+      "solution_md": "$1 \\times 50$, $2 \\times 25$, $5 \\times 10$. $3, 4, 6, 7, 8, 9$ leave a remainder, and $10$ is already on the right. The factors are $1, 2, 5, 10, 25, 50$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "factors", "factor pairs"]
+    },
+    {
+      "ref": "fa-s05-most-below-30",
+      "type": "numeric",
+      "stem_md": "Which whole number less than $30$ has the most factors?",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "$24$ has $8$ factors: $1, 2, 3, 4, 6, 8, 12, 24$. The next best below $30$ are $12, 18, 20$ and $28$, with $6$ factors each. So the answer is $24$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "factors", "problem solving"]
+    },
+    {
+      "ref": "fa-s06-ali-7-84",
+      "type": "mcq",
+      "stem_md": "Ali says: \"$7$ is not a factor of $84$, because $84$ does not end in $7$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ali is right: a factor of $84$ must end in $4$."
+        },
+        {
+          "id": "b",
+          "text_md": "Ali is wrong: $84 \\div 7 = 12$ exactly."
+        },
+        {
+          "id": "c",
+          "text_md": "Ali is right: $84 \\div 7$ leaves a remainder."
+        },
+        {
+          "id": "d",
+          "text_md": "Ali is wrong: every number below $84$ is a factor of $84$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$7 \\times 12 = 84$, so $84 \\div 7 = 12$ exactly and $7$ is a factor of $84$. The last digit does not decide whether $7$ is a factor.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "factors", "reasoning", "explain"]
+    }
+  ],
+  "quiz": {
+    "title": "Factors: practice",
+    "questions": [
+      {
+        "ref": "fa-q01-factor-of-20"
+      },
+      {
+        "ref": "fa-q02-remainder-26-4"
+      },
+      {
+        "ref": "fa-q03-is-4-factor-26"
+      },
+      {
+        "ref": "fa-q04-pair-27"
+      },
+      {
+        "ref": "fa-q05-pair-40"
+      },
+      {
+        "ref": "fa-q06-factors-10"
+      },
+      {
+        "ref": "fa-q07-factors-16"
+      },
+      {
+        "ref": "fa-q08-count-20"
+      },
+      {
+        "ref": "fa-q09-mistake-25"
+      },
+      {
+        "ref": "fa-q10-stickers-32"
+      },
+      {
+        "ref": "fa-q11-not-factor-56"
+      },
+      {
+        "ref": "fa-q12-largest-45"
+      }
+    ]
+  },
+  "exam": {
+    "title": "Factors: exam",
+    "time_limit_s": 1800,
+    "max_attempts": 2,
+    "questions": [
+      {
+        "ref": "fa-e01-factor-of-35"
+      },
+      {
+        "ref": "fa-e02-remainder-38-6"
+      },
+      {
+        "ref": "fa-e03-pair-54"
+      },
+      {
+        "ref": "fa-e04-factors-21"
+      },
+      {
+        "ref": "fa-e05-count-13"
+      },
+      {
+        "ref": "fa-e06-factors-28"
+      },
+      {
+        "ref": "fa-e07-pair-48"
+      },
+      {
+        "ref": "fa-e08-factors-44"
+      },
+      {
+        "ref": "fa-e09-factors-49"
+      },
+      {
+        "ref": "fa-e10-count-60"
+      },
+      {
+        "ref": "fa-e11-rana-6-32"
+      },
+      {
+        "ref": "fa-e12-chairs-56"
+      },
+      {
+        "ref": "fa-e13-smallest-91"
+      },
+      {
+        "ref": "fa-e14-missing-32"
+      },
+      {
+        "ref": "fa-e15-count-100"
+      },
+      {
+        "ref": "fa-e16-most-40-50"
+      },
+      {
+        "ref": "fa-e17-tray-40"
+      },
+      {
+        "ref": "fa-e18-hany-even"
+      },
+      {
+        "ref": "fa-e19-omar-60"
+      }
+    ]
+  }
+}
