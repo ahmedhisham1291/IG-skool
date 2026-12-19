@@ -157,6 +157,8 @@ export class FakeLearning implements LearningStore {
   /** save_watch(): the stored coverage per `<kid>:<lesson>`, and how often it was called. */
   coverage = new Map<string, WatchRange[]>();
   saveWatchCalls = 0;
+  /** openProgress() fails while true, as a refused database write would. */
+  openProgressFails = false;
   notes = new Map<string, string>([
     [LEARN.lesson1, `Look:\n![A triangle](lesson-image:${LEARN.imgNote})\nDone.`],
     [LEARN.lesson2, 'Draft notes.'],
@@ -343,6 +345,22 @@ export class FakeLearning implements LearningStore {
     };
     this.progress.set(key, row);
     return Promise.resolve({ ...row });
+  }
+
+  openProgress(kidId: string, lessonId: string): Promise<void> {
+    if (this.openProgressFails) return Promise.reject(new Error('lesson_progress.open: refused'));
+    const key = `${kidId}:${lessonId}`;
+    if (!this.progress.has(key))
+      this.progress.set(key, {
+        kid_id: kidId,
+        lesson_id: lessonId,
+        watched_s: 0,
+        watched_pct: 0,
+        last_position_s: 0,
+        completed_at: null,
+        updated_at: this.now().toISOString(),
+      });
+    return Promise.resolve();
   }
 
   saveWatch(w: WatchWrite): Promise<WatchOutcome> {
