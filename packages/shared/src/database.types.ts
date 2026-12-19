@@ -1435,7 +1435,50 @@ export type Database = {
           position?: number;
           section_id?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'lesson_placements_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'lessons';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lesson_placements_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'lesson_placements_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'sections';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lesson_placements_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['section_id'];
+          },
+          {
+            foreignKeyName: 'lesson_placements_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['section_id'];
+          },
+          {
+            foreignKeyName: 'lesson_placements_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['section_id'];
+          },
+        ];
       };
       lesson_progress: {
         Row: {
@@ -3295,6 +3338,7 @@ export type Database = {
         Args: { p_kid: string; p_subject?: string };
         Returns: {
           avg_best_exam_pct: number | null;
+          book: string | null;
           completed_pct: number | null;
           kid_id: string;
           last_activity_at: string | null;
