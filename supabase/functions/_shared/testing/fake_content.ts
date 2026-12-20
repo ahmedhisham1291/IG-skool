@@ -41,6 +41,8 @@ export class FakeContentStore implements ContentStore {
   /** Set to refuse the n-th picture upload (1-based). */
   refusePicture = 0;
   failSync = false;
+  /** Set to make placeLesson fail (after a sync has committed). */
+  failPlace = false;
   #n = 0;
   #pictureCalls = 0;
   now = () => new Date('2026-12-14T10:00:00Z');
@@ -82,10 +84,21 @@ export class FakeContentStore implements ContentStore {
     this.subjects.set(slug, { id, year, title, position: position ?? this.subjects.size + 1 });
     return Promise.resolve(id);
   }
-  ensureSection(subjectId: string, title: string, _position: number, book?: string) {
+  ensureSection(
+    subjectId: string,
+    title: string,
+    _position: number,
+    book?: string,
+    adopt?: boolean,
+  ) {
     const plain = `${subjectId}/${title}`;
     const key = book === undefined ? plain : `${plain}#${book}`;
-    if (!this.sections.has(key) && book !== undefined && this.sections.has(plain)) {
+    if (
+      !this.sections.has(key) &&
+      book !== undefined &&
+      adopt === true &&
+      this.sections.has(plain)
+    ) {
       this.sections.set(key, this.sections.get(plain)!);
       this.sections.delete(plain);
     }
@@ -137,6 +150,7 @@ export class FakeContentStore implements ContentStore {
     return Promise.resolve(this.#saveQuestions(p, refs));
   }
   placeLesson(lessonId: string, place: { sectionId: string; position: number; notesMd?: string }) {
+    if (this.failPlace) return Promise.reject(new Error('lessons.update: refused'));
     const lesson = this.lessons.get(lessonId)!;
     lesson.sectionId = place.sectionId;
     lesson.position = place.position;

@@ -84,6 +84,7 @@ export async function sectionFor(
     body.section.title,
     body.section.position,
     body.section.book,
+    body.section.adopt,
   );
 }
 
@@ -150,7 +151,7 @@ async function update(
   const before = await deps.content.listPictures(lessonId);
   const names = await storePictures(deps, lessonId, pictures);
   const notes = rewritePackPictures(pack.lesson.notes_md ?? '', names);
-  let refs: Record<string, string>;
+  let refs: Record<string, string> | null = null;
   try {
     const place = await placement(deps, body);
     const rewritten = { ...pack, lesson: { ...pack.lesson, notes_md: notes } };
@@ -158,7 +159,9 @@ async function update(
     await deps.content.placeLesson(lessonId, place);
     await placeAlso(deps, body, lessonId);
   } catch (error) {
-    await removeQuietly(deps, lessonId, Object.values(names));
+    // Once the sync has committed, the stored notes point at the new pictures: they stay, and the
+    // next run (the pack hash is not saved) removes the old ones through its `before` list.
+    if (refs === null) await removeQuietly(deps, lessonId, Object.values(names));
     throw error;
   }
   await deps.content.saveSource({ ...known, question_refs: refs, pack_hash: body.pack_hash });

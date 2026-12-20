@@ -213,6 +213,33 @@ Deno.test(
   },
 );
 
+Deno.test(
+  'content-publish: a failure after the sync keeps the pictures the stored notes point at',
+  async () => {
+    const w = await world();
+    const first = await imported(w);
+    w.content.failPlace = true;
+    const changed = importBody({
+      pack_text: pack('Factors and primes', 'What is 2 + 3?', 'venn.png'),
+      pictures: [{ file: 'venn.png', data_base64: PNG }],
+      pack_hash: 'e'.repeat(64),
+    });
+    assert.equal((await send(w, changed)).code, 'internal');
+    const notes = w.content.lessons.get(first.lesson_id)!.notes;
+    const named = (text: string) => [...text.matchAll(/lesson-image:([^)\s]+)/g)].map((m) => m[1]!);
+    assert.equal(named(notes).length, 1);
+    const stored = w.content.pictures.get(first.lesson_id)!;
+    for (const name of named(notes)) assert.ok(stored.has(name), `the notes' ${name} is kept`);
+    assert.equal(w.content.rows.get(SOURCE)!.pack_hash, HASH, 'the next run imports it again');
+
+    // The next run clears the extra pictures: only the ones its notes name are left.
+    w.content.failPlace = false;
+    await imported(w, changed);
+    const after = named(w.content.lessons.get(first.lesson_id)!.notes);
+    assert.deepEqual([...w.content.pictures.get(first.lesson_id)!], after);
+  },
+);
+
 Deno.test('content-publish: a subject slug of another year is refused', async () => {
   const w = await world();
   w.content.subjects.set('mathematics-year-8', { id: 'x', year: 7 });
@@ -517,9 +544,14 @@ Deno.test(
     const first = await imported(w);
     const subject = w.content.subjects.get('mathematics-year-8')!.id;
     const old = w.content.sections.get(`${subject}/Integers`)!;
-    const learner9 = { title: 'Number and calculation', position: 101, book: 'Learner 9' };
+    const learner9 = {
+      title: 'Number and calculation',
+      position: 101,
+      book: 'Learner 9',
+      adopt: false,
+    };
     const both = importBody({
-      section: { title: 'Integers', position: 1, book: 'Learner 8' },
+      section: { title: 'Integers', position: 1, book: 'Learner 8', adopt: true },
       also: [{ section: learner9, position: 2 }],
       pack_hash: 'e'.repeat(64),
     });
@@ -553,11 +585,72 @@ Deno.test(
   'content-publish: placements are refused beyond five units or with unknown fields',
   async () => {
     const w = await world();
-    const unit = { title: 'Graphs', position: 110, book: 'Learner 9' };
+    const unit = { title: 'Graphs', position: 110, book: 'Learner 9', adopt: false };
     const many = Array.from({ length: 6 }, (_, i) => ({ section: unit, position: i }));
     assert.equal((await send(w, importBody({ also: many }))).code, 'bad_request');
     const extra = [{ section: unit, position: 0, lesson_id: HASH }];
     assert.equal((await send(w, importBody({ also: extra }))).code, 'bad_request');
     assert.equal(w.content.lessons.size, 0);
+  },
+);
+
+Deno.test(
+  'content-publish: a unit made before the year had books goes only to the main book (A-27)',
+  async () => {
+    const w = await world();
+    const first = await imported(w);
+    const subject = w.content.subjects.get('mathematics-year-8')!.id;
+    const old = w.content.sections.get(`${subject}/Integers`)!;
+    // The other book's lesson of a unit of the same title comes first: it gets a unit of its own.
+    const other = await imported(
+      w,
+      importBody({
+        source_key: 'year-8/02-more-integers/2-1-integers-again',
+        pack_text: pack('Integers again'),
+        section: { title: 'Integers', position: 101, book: 'Learner 9', adopt: false },
+      }),
+    );
+    const own = w.content.sections.get(`${subject}/Integers#Learner 9`)!;
+    assert.notEqual(own, old);
+    assert.equal(w.content.sections.get(`${subject}/Integers`), old, 'the old unit keeps no book');
+    assert.equal(w.content.lessons.get(other.lesson_id)!.sectionId, own);
+    assert.equal(w.content.lessons.get(first.lesson_id)!.sectionId, old);
+    // The main book takes the old unit over, with its lesson.
+    const main = { title: 'Integers', position: 1, book: 'Learner 8', adopt: true };
+    await imported(w, importBody({ section: main, pack_hash: 'e'.repeat(64) }));
+    assert.equal(w.content.sections.get(`${subject}/Integers#Learner 8`), old);
+    assert.ok(!w.content.sections.has(`${subject}/Integers`));
+    assert.equal(w.content.lessons.get(first.lesson_id)!.sectionId, old);
+    assert.equal(w.content.lessons.get(other.lesson_id)!.sectionId, own);
+  },
+);
+
+Deno.test(
+  'content-publish: a book comes with its sign and only with it; a year without books is as before',
+  async () => {
+    const w = await world();
+    // An older publishing tool sends a book without the sign: refused, nothing written.
+    const unsigned = { title: 'Integers', position: 1, book: 'Learner 8' };
+    assert.equal((await send(w, importBody({ section: unsigned }))).code, 'bad_request');
+    const signedAlso = [{ section: { ...unsigned, adopt: true }, position: 0 }];
+    const unsignedAlso = [{ section: unsigned, position: 0 }];
+    const mixed = importBody({ section: signedAlso[0]!.section, also: unsignedAlso });
+    assert.equal((await send(w, mixed)).code, 'bad_request');
+    const bookless = { title: 'Integers', position: 1, adopt: true };
+    assert.equal((await send(w, importBody({ section: bookless }))).code, 'bad_request');
+    assert.equal(w.content.lessons.size, 0);
+    assert.equal(w.content.sections.size, 0);
+
+    // Without books: one unit by title, shared by the lessons of that unit.
+    const first = await imported(w);
+    const second = await imported(
+      w,
+      importBody({ source_key: 'year-8/01-integers/1-2-other', pack_text: pack('Other') }),
+    );
+    const subject = w.content.subjects.get('mathematics-year-8')!.id;
+    assert.deepEqual([...w.content.sections.keys()], [`${subject}/Integers`]);
+    const unit = w.content.sections.get(`${subject}/Integers`);
+    assert.equal(w.content.lessons.get(first.lesson_id)!.sectionId, unit);
+    assert.equal(w.content.lessons.get(second.lesson_id)!.sectionId, unit);
   },
 );

@@ -65,7 +65,14 @@ export interface ContentStore {
    * The section of the subject with this title and book, made unpublished when missing. With a
    * book, a section of that title without a book is taken over (it gets the book, W181).
    */
-  ensureSection(subjectId: string, title: string, position: number, book?: string): Promise<string>;
+  /** With `adopt` (the year's main book), a unit of the title without a book is taken over. */
+  ensureSection(
+    subjectId: string,
+    title: string,
+    position: number,
+    book?: string,
+    adopt?: boolean,
+  ): Promise<string>;
   /** The other sections the lesson is also shown in: exactly these after the call (W181). */
   setPlacements(lessonId: string, places: { sectionId: string; position: number }[]): Promise<void>;
   /** True when the section already has a lesson with this title (made in the panel or by SQL). */

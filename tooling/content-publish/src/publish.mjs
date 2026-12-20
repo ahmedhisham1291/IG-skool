@@ -21,7 +21,7 @@ import {
   packPictureLinks,
 } from '@ig-skool/shared';
 import { hashOf, sha256 } from './hash.mjs';
-import { courseLines, subjectOf } from './lessons.mjs';
+import { courseLines, signed, subjectOf } from './lessons.mjs';
 import { withLines } from './line-split.mjs';
 import { narrate } from './narration.mjs';
 import { prepareProvided } from './provided.mjs';
@@ -76,6 +76,9 @@ export async function readLesson(lesson, config) {
     pack_text: sha256(request.pack_text),
     pictures: pictures.map((p) => [p.file, p.sha]),
   });
+  request.section = signed(request.section, lesson.unitBook);
+  if (request.also)
+    request.also = request.also.map((a) => ({ ...a, section: signed(a.section, lesson.unitBook) }));
   return request;
 }
 

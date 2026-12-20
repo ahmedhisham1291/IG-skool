@@ -78,3 +78,28 @@ Option 3.
   (review E-14, 19 Dec). A phone app from before this change shows the Learner 9 units with
   their counts but without the placed lessons until it gets the update (JavaScript only, by app
   update).
+
+## Addendum, 20 December 2026: only the main book takes over a unit without a book (A-27)
+
+A unit without a book predates the year's books, so it belongs to the year's main book. Until
+now the first book to ask took it over: in a first run where a main-book lesson failed and the
+other book's lesson of the same unit title went through (five Year 8 titles are in both books),
+the main book's unit and its lessons would have gone to the other book.
+
+- The section of a publishing request carries `adopt` with every book, and only with a book
+  (`publishSectionSchema` refuses one without the other): true for a unit of the year's main
+  book (`books.json` `main`), false for another book's. `ensureSection()` looks for a unit
+  without a book only when it is true; otherwise the book gets a unit of its own.
+- The tool adds the sign after it takes the pack and test hashes, so no lesson or unit test is
+  imported again because of it. A year without `books.json` sends neither a book nor a sign and
+  behaves as before.
+- Old and new side by side. "Publish lessons" waits for a running server deploy (docs/adr/0075),
+  so a newer tool meets an older function only when that wait is skipped (GitHub unreadable, the
+  15-minute limit, a failed deploy). The older function's strict schema then refuses every request
+  of a year with books (lessons and unit tests, whichever book): nothing is written, those lessons
+  fail in that run, their hashes are not saved, and the next run imports them. An older tool
+  (a run queued behind a newer server merge) sends books without the sign, which the newer
+  function refuses the same way. Either way no unit is taken over wrongly and the sign is never
+  dropped in silence; the cost is one failed run for the changed lessons of such a year. A
+  lesson whose pack is unchanged sends no request, so a merge that changes no Year 8 lesson
+  meets neither case.

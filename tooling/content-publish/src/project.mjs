@@ -2,7 +2,7 @@
 // this run, and the Mux direct upload. Answers are checked with the shared schemas. No address,
 // key or upload URL is ever printed.
 import { readFile } from 'node:fs/promises';
-import { contentPublishResponse } from '@ig-skool/shared';
+import { contentPublishRequest, contentPublishResponse } from '@ig-skool/shared';
 import { checkedUrl } from './provided.mjs';
 
 /** Mux direct uploads are served from mux.com hosts. */
@@ -115,6 +115,9 @@ export class MockProject {
   }
 
   async call(body) {
+    // Like the function: a request its strict schema refuses changes nothing.
+    if (!contentPublishRequest.safeParse(body).success)
+      throw new ProjectError('bad_request', 'The request is not valid.');
     this.calls.push(body.kind);
     const id = () => `00000000-0000-4000-8000-${String(++this.n).padStart(12, '0')}`;
     const row = this.rows.get(body.source_key);
