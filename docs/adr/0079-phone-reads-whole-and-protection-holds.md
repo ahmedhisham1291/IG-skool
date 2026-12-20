@@ -67,7 +67,9 @@
   unit's lessons itself). `lessons` orders by `id`, `lesson_recap_covers` by its key.
 - The e2e suite (`supabase/functions/e2e/flows.e2e.ts`) proves on the local stack that each of
   these reads, asked as a kid with a strong session, answers a count equal to its rows, and that
-  a function read ranged to one row (by `offset` and `limit`, and by a `Range: 0-0` header) keeps
-  the full count.
+  a function read ranged to one row by `offset` and `limit` (what `.range()` sends) keeps the full
+  count. A `Range: 0-0` header is honoured on a GET call of a function only: on a POST, which
+  supabase-js sends for `rpc()`, the stack answered every row (seen in CI), so the reader never
+  relies on that header.
 - Option not taken: one request with a larger `max_rows`. It moves the cliff instead of removing
   it, and the hosted project's limit is not ours to rely on.

@@ -194,23 +194,27 @@ Deno.test(
     assert.equal(paged.error, null);
     assert.equal(paged.data?.length, 1);
     assert.equal(paged.count, whole.count, 'a page keeps the full count');
+    // A Range header is honoured on a GET call of the function. On a POST, which supabase-js
+    // sends for rpc(), PostgREST answers every row: the phone pages by offset and limit instead.
     const { data: session } = await client.auth.getSession();
-    const res = await fetch(`${API_URL}/rest/v1/rpc/kid_lesson_progress`, {
-      method: 'POST',
-      headers: {
-        apikey: ANON,
-        authorization: `Bearer ${session.session?.access_token}`,
-        'content-type': 'application/json',
-        prefer: 'count=exact',
-        range: '0-0',
-      },
-      body: JSON.stringify(kid),
-    });
-    const rows: unknown[] = await res.json();
-    assert.equal(rows.length, 1);
-    assert.equal(res.headers.get('content-range'), `0-0/${whole.count}`);
+    const headers = {
+      apikey: ANON,
+      authorization: `Bearer ${session.session?.access_token}`,
+      'content-type': 'application/json',
+      prefer: 'count=exact',
+      range: '0-0',
+    };
+    const fn = `${API_URL}/rest/v1/rpc/kid_lesson_progress`;
+    const get = await fetch(`${fn}?p_kid=${kidId}`, { headers });
+    const got: unknown[] = await get.json();
+    assert.equal(got.length, 1);
+    assert.equal(get.headers.get('content-range'), `0-0/${whole.count}`);
+    const post = await fetch(fn, { method: 'POST', headers, body: JSON.stringify(kid) });
+    const posted: unknown[] = await post.json();
     console.log(
-      `ranged kid_lesson_progress: page ${paged.data?.length}/${paged.count}, Range 0-0 ${res.status} ${res.headers.get('content-range')}`,
+      `ranged kid_lesson_progress: range(0, 0) ${paged.data?.length}/${paged.count}; ` +
+        `GET Range 0-0 ${get.status} ${got.length} ${get.headers.get('content-range')}; ` +
+        `POST Range 0-0 ${post.status} ${posted.length} ${post.headers.get('content-range')}`,
     );
   },
 );
