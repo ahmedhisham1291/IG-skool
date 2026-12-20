@@ -3427,6 +3427,35 @@ export type Database = {
       };
       lesson_completable: { Args: { p_lesson: string }; Returns: boolean };
       lesson_is_live: { Args: { lesson: string }; Returns: boolean };
+      lesson_progress_of_kids: {
+        Args: { p_kids: string[]; p_subject?: string };
+        Returns: {
+          best_exam_pct: number | null;
+          best_quiz_pct: number | null;
+          completed_at: string | null;
+          exam_attempts_used: number | null;
+          exam_max_attempts: number | null;
+          kid_id: string;
+          last_activity_at: string | null;
+          last_position_s: number | null;
+          lesson_id: string;
+          lesson_position: number;
+          lesson_title: string;
+          quiz_attempts_submitted: number | null;
+          section_id: string;
+          section_position: number;
+          status: string | null;
+          subject_id: string;
+          subject_position: number;
+          watched_pct: number | null;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'v_lesson_progress';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
       mark_notifications_read: { Args: { p_ids?: string[] }; Returns: number };
       my_access: {
         Args: Record<PropertyKey, never>;
@@ -3665,6 +3694,7 @@ export type Database = {
       unregister_push_token: { Args: { p_token: string }; Returns: boolean };
       use_kid_code: { Args: { p_code: string; p_kid: string }; Returns: boolean };
       use_totp_step: { Args: { p_step: number; p_user: string }; Returns: boolean };
+      visible_kid_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       web_billing_apply: {
         Args: { p_environment: string; p_event_id: string; p_provider: string; p_txn: Json };
         Returns: string;

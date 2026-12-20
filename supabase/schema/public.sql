@@ -1467,17 +1467,15 @@ begin
     raise exception 'not allowed to read this class' using errcode = '42501';
   end if;
   return query
-    select cm.kid_id, v.lessons
+    select lp.kid_id, jsonb_agg(to_jsonb(lp)
+      order by lp.section_position, lp.lesson_position, lp.lesson_title, lp.lesson_id)
     from public.classes c
-    join public.class_members cm on cm.class_id = c.id
-    cross join lateral (
-      select jsonb_agg(to_jsonb(lp)
-        order by lp.section_position, lp.lesson_position, lp.lesson_title, lp.lesson_id) as lessons
-      from public.v_lesson_progress lp
-      where lp.kid_id = cm.kid_id and lp.subject_id = c.subject_id
-    ) v
-    where c.id = p_class and v.lessons is not null
-    order by cm.kid_id;
+    cross join lateral public.lesson_progress_of_kids(
+      array(select cm.kid_id from public.class_members cm where cm.class_id = c.id), c.subject_id
+    ) lp
+    where c.id = p_class
+    group by lp.kid_id
+    order by lp.kid_id;
 end;
 $$;
 
@@ -2602,34 +2600,48 @@ begin
       union
       select k.id from public.profiles k
       where p_class is null and v_role = 'admin' and k.role = 'kid'
+    ),
+    kids as (
+      select k.id, k.username, k.display_name
+      from candidates cd
+      join public.profiles k on k.id = cd.id
+      where k.role = 'kid'
+        and k.deactivated_at is null
+        and public.can_see_kid(k.id)
+    ),
+    rows as (
+      select lp.kid_id, lp.lesson_id, lp.completed_at, lp.best_exam_pct, lp.last_activity_at
+      from public.lesson_progress_of_kids(array(select kd.id from kids kd), v_subject) lp
+    ),
+    lessons as materialized (
+      select distinct rw.lesson_id from rows rw
+    ),
+    completable as materialized (
+      select ls.lesson_id from lessons ls where public.lesson_completable(ls.lesson_id)
+    ),
+    counted as (
+      select rw.kid_id,
+        count(rw.lesson_id) as n_total,
+        count(rw.completed_at) as n_completed,
+        avg(rw.best_exam_pct) as avg_exam,
+        max(rw.last_activity_at) as last_at
+      from rows rw
+      join completable cp on cp.lesson_id = rw.lesson_id
+      group by rw.kid_id
     )
     select
-      k.id,
-      k.username,
-      k.display_name,
-      s.n_total::integer,
-      s.n_completed::integer,
-      case when s.n_total = 0 then 0::numeric
+      kd.id,
+      kd.username,
+      kd.display_name,
+      coalesce(s.n_total, 0)::integer,
+      coalesce(s.n_completed, 0)::integer,
+      case when coalesce(s.n_total, 0) = 0 then 0::numeric
            else round(100.0 * s.n_completed / s.n_total, 2) end,
       round(s.avg_exam, 2),
       s.last_at
-    from candidates cd
-    join public.profiles k on k.id = cd.id
-    cross join lateral (
-      select
-        count(lp.lesson_id) as n_total,
-        count(lp.completed_at) as n_completed,
-        avg(lp.best_exam_pct) as avg_exam,
-        max(lp.last_activity_at) as last_at
-      from public.v_lesson_progress lp
-      where lp.kid_id = k.id
-        and (v_subject is null or lp.subject_id = v_subject)
-        and public.lesson_completable(lp.lesson_id)
-    ) s
-    where k.role = 'kid'
-      and k.deactivated_at is null
-      and public.can_see_kid(k.id)
-    order by k.display_name, k.username, k.id;
+    from kids kd
+    left join counted s on s.kid_id = kd.id
+    order by kd.display_name, kd.username, kd.id;
 end;
 $$;
 
@@ -2652,6 +2664,74 @@ $$;
 
 
 ALTER FUNCTION "public"."lesson_is_live"("lesson" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid" DEFAULT NULL::"uuid") RETURNS SETOF "public"."v_lesson_progress"
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  -- The rows of v_lesson_progress for these kids (and this subject), with the same counting rules.
+  -- The live lessons of the kids' years and their assessments are read once, under the caller's
+  -- policies; each kid's progress and attempts are read by key. A lesson has at most one quiz and
+  -- one exam (assessments_lesson_kind_idx), so its attempts are those on the two it shows.
+  with live as materialized (
+    select su.id as subject_id, su.position as subject_position, s.id as section_id,
+      s.position as section_position, l.id as lesson_id, l.title as lesson_title,
+      l.position as lesson_position, su.school_year,
+      x.exam_max_attempts, x.quiz_id, x.exam_id
+    from public.lessons l
+    join public.sections s on s.id = l.section_id
+    join public.subjects su on su.id = s.subject_id
+    cross join lateral (
+      select max(a.max_attempts) filter (where a.kind = 'exam' and a.published) as exam_max_attempts,
+        (array_agg(a.id) filter (where a.kind = 'quiz'))[1] as quiz_id,
+        (array_agg(a.id) filter (where a.kind = 'exam'))[1] as exam_id
+      from public.assessments a
+      where a.lesson_id = l.id
+    ) x
+    where l.status = 'published' and s.published and su.published
+      and (p_subject is null or su.id = p_subject)
+      and su.school_year in (
+        select k.school_year from public.profiles k where k.id = any (p_kids) and k.role = 'kid'
+      )
+  )
+  select k.id, live.subject_id, live.subject_position, live.section_id, live.section_position,
+    live.lesson_id, live.lesson_title, live.lesson_position,
+    coalesce(p.watched_pct, 0)::numeric(5,2), coalesce(p.last_position_s, 0),
+    t.quiz_attempts_submitted::integer, t.best_quiz_pct, t.exam_attempts_used::integer,
+    live.exam_max_attempts, t.best_exam_pct, p.completed_at,
+    greatest(p.updated_at, t.last_attempt_at),
+    case
+      when p.completed_at is not null then 'completed'
+      when coalesce(p.watched_s, 0) > 0 or t.tries > 0 then 'in_progress'
+      else 'not_started'
+    end
+  from public.profiles k
+  join live on live.school_year = k.school_year
+  left join public.lesson_progress p on p.kid_id = k.id and p.lesson_id = live.lesson_id
+  cross join lateral (
+    select count(*) as tries,
+      count(*) filter (where a.assessment_id = live.quiz_id and a.status = 'submitted') as quiz_attempts_submitted,
+      max(round(100 * a.score / a.max_score, 2)) filter (
+        where a.assessment_id = live.quiz_id and a.status = 'submitted'
+          and a.score is not null and a.max_score > 0) as best_quiz_pct,
+      count(*) filter (where a.assessment_id = live.exam_id) as exam_attempts_used,
+      max(round(100 * a.score / a.max_score, 2)) filter (
+        where a.assessment_id = live.exam_id and a.status = 'submitted'
+          and a.score is not null and a.max_score > 0) as best_exam_pct,
+      max(coalesce(a.submitted_at, a.started_at)) as last_attempt_at
+    from public.attempts a
+    where a.kid_id = k.id and a.assessment_id in (live.quiz_id, live.exam_id)
+  ) t
+  where k.id = any (p_kids) and k.role = 'kid'
+$$;
+
+
+ALTER FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") IS 'The rows of v_lesson_progress for a list of kids (and a subject), reading the lesson side once; the caller''s policies apply. Kept equal to the view by pgTAP 221 (adr 0111).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."mark_notifications_read"("p_ids" "uuid"[] DEFAULT NULL::"uuid"[]) RETURNS integer
@@ -4488,6 +4568,38 @@ $$;
 
 
 ALTER FUNCTION "public"."use_totp_step"("p_user" "uuid", "p_step" bigint) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."visible_kid_ids"() RETURNS "uuid"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Every kid can_see_kid() can allow a caller who is not an admin: the caller (a kid), the
+  -- caller's children (a parent) and the members of the caller's classes (a teacher); kept only
+  -- where can_see_kid() says yes. Nothing for an admin (the policies test is_admin() first) and
+  -- nothing for a session that is not strong.
+  select coalesce(array_agg(c.id order by c.id), '{}')
+  from (
+    select (select auth.uid()) as id
+    union
+    select k.id from public.profiles k where k.parent_id = (select auth.uid())
+    union
+    select cm.kid_id from public.class_members cm
+    join public.classes cl on cl.id = cm.class_id
+    where cl.teacher_id = (select auth.uid())
+  ) c
+  where c.id is not null
+    and public.strong_session()
+    and not public.is_admin()
+    and public.can_see_kid(c.id)
+$$;
+
+
+ALTER FUNCTION "public"."visible_kid_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."visible_kid_ids"() IS 'The kids can_see_kid() allows the caller, as one set for policies that test it once per statement; empty for admins and for a session that is not strong (adr 0111).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."web_billing_apply"("p_provider" "text", "p_event_id" "text", "p_environment" "text", "p_txn" "jsonb") RETURNS "text"
@@ -6810,7 +6922,7 @@ CREATE POLICY "attempt_answers: kid, parent, teacher, admin read" ON "public"."a
 ALTER TABLE "public"."attempts" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "attempts: kid, parent, teacher, admin read" ON "public"."attempts" FOR SELECT TO "authenticated" USING (( SELECT "public"."can_see_kid"("attempts"."kid_id") AS "can_see_kid"));
+CREATE POLICY "attempts: kid, parent, teacher, admin read" ON "public"."attempts" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_admin"() AS "is_admin") OR ("kid_id" = ANY (( SELECT "public"."visible_kid_ids"() AS "visible_kid_ids")::"uuid"[]))));
 
 
 
@@ -6948,7 +7060,7 @@ CREATE POLICY "lesson_placements: read with the lesson and unit" ON "public"."le
 ALTER TABLE "public"."lesson_progress" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "lesson_progress: kid, parent, teacher, admin read" ON "public"."lesson_progress" FOR SELECT TO "authenticated" USING (( SELECT "public"."can_see_kid"("lesson_progress"."kid_id") AS "can_see_kid"));
+CREATE POLICY "lesson_progress: kid, parent, teacher, admin read" ON "public"."lesson_progress" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_admin"() AS "is_admin") OR ("kid_id" = ANY (( SELECT "public"."visible_kid_ids"() AS "visible_kid_ids")::"uuid"[]))));
 
 
 
@@ -7898,6 +8010,12 @@ GRANT ALL ON FUNCTION "public"."lesson_is_live"("lesson" "uuid") TO "authenticat
 
 
 
+REVOKE ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."mark_notifications_read"("p_ids" "uuid"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."mark_notifications_read"("p_ids" "uuid"[]) TO "authenticated";
 GRANT ALL ON FUNCTION "public"."mark_notifications_read"("p_ids" "uuid"[]) TO "service_role";
@@ -8247,6 +8365,12 @@ GRANT ALL ON FUNCTION "public"."use_kid_code"("p_code" "uuid", "p_kid" "uuid") T
 
 REVOKE ALL ON FUNCTION "public"."use_totp_step"("p_user" "uuid", "p_step" bigint) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."use_totp_step"("p_user" "uuid", "p_step" bigint) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."visible_kid_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."visible_kid_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."visible_kid_ids"() TO "service_role";
 
 
 
