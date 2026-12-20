@@ -66,3 +66,46 @@ Deno.test('invite-teacher: refuses a bad email', async () => {
     'bad_request',
   );
 });
+
+for (const write of ['updateUser', 'updateProfile'] as const) {
+  Deno.test(`invite-teacher: a new account is removed when ${write} fails`, async () => {
+    const env = setup();
+    env.world.failing.add(write);
+    const failed = await call(spec, env, 'admin:aal2', body);
+    assert.equal(failed.status, 500);
+    assert.equal(failed.body.error?.code, 'internal');
+    assert.equal(await env.world.inviteTarget(body.email), null, 'no parent account is left');
+    assert.equal(env.world.auditLog.length, 0);
+
+    env.world.failing.delete(write);
+    const again = await call(spec, env, 'admin:aal2', body);
+    assert.equal(again.status, 200, 'the admin can invite the address again');
+    const userId = again.body.data?.user_id as string;
+    assert.equal(env.world.profiles.get(userId)?.role, 'teacher');
+    assert.equal(env.world.appMetadata.get(userId)?.role, 'teacher');
+  });
+}
+
+Deno.test('invite-teacher: a pending teacher is never removed when a write fails', async () => {
+  const env = setup();
+  const email = 'pending.teacher@example.com';
+  const id = env.world.addUnconfirmed(email, 'teacher');
+  env.world.failing.add('updateProfile');
+  const res = await call(spec, env, 'admin:aal2', { ...body, email });
+  assert.equal(res.body.error?.code, 'internal');
+  assert.equal(env.world.profiles.get(id)?.role, 'teacher', 'the account is kept');
+  assert.equal((await env.world.inviteTarget(email))?.id, id);
+});
+
+Deno.test('invite-teacher: a removal that fails too is logged without details', async () => {
+  const env = setup();
+  env.world.failing.add('updateUser');
+  env.world.failing.add('deleteUser');
+  const res = await call(spec, env, 'admin:aal2', body);
+  assert.equal(res.body.error?.code, 'internal', 'the caller gets the first failure');
+  assert.deepEqual(
+    env.errors.map((e) => e.event),
+    ['invite-teacher.undo_failed', 'invite-teacher.failed'],
+  );
+  assert.ok(!JSON.stringify(env.errors).includes('auth.deleteUser'), 'no raw error is logged');
+});

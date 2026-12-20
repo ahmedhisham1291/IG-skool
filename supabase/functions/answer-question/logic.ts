@@ -1,7 +1,8 @@
 // answer-question: a kid answers one question of their open quiz attempt. The answer is marked,
 // stored and returned with the worked solution. The first answer to a question stands: sending
 // it again returns the same result, a different one is refused. The answer to the last question
-// closes the attempt as submitted. An answer that arrives after the attempt was closed is refused.
+// closes the attempt as submitted. An answer that arrives after the attempt was closed is refused,
+// and so is one for a lesson the kid can no longer reach, with the code start-attempt gives.
 import type { z } from 'zod';
 import { type AnswerInput, AppError } from '@ig-skool/shared';
 import {
@@ -32,7 +33,15 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     const { attempt, assessment } = await requireKidAttempt(learning, caller.id, body.attempt_id);
     if (assessment.kind !== 'quiz')
       throw new AppError('bad_request', 'Exam answers are sent with submit-attempt.');
-    const questions = await learning.listQuestions(assessment.id);
+    // A quiz has no deadline: each answer asks again whether the kid may still reach its lesson
+    // (another year, a hidden lesson, access ended), beside the read of the questions.
+    const [questions, open] = await Promise.all([
+      learning.listQuestions(assessment.id),
+      assessment.lesson_id
+        ? learning.canAccessLesson(caller.id, assessment.lesson_id)
+        : Promise.resolve(false),
+    ]);
+    if (!open) throw new AppError('forbidden', 'No access to this lesson.');
     const question = questions.find((q) => q.question_id === body.question_id);
     if (!question) throw new AppError('not_found', 'The question is not in this quiz.');
     const keys = await learning.getKeys([question.question_id]);

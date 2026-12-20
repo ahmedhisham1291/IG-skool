@@ -162,3 +162,34 @@ Deno.test(
     assert.equal(env.learning.attempts[0]?.status, 'submitted');
   },
 );
+
+Deno.test(
+  'answer-question: an open quiz of a lesson the kid can no longer reach is refused',
+  async () => {
+    const env = setup();
+    const { attempt } = await start(env, LEARN.quiz1);
+    // Moved to another year, the lesson hidden, or the family's access ended.
+    env.learning.accessible.delete(LEARN.lesson1);
+    const res = await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
+    assert.equal(res.status, 403);
+    assert.deepEqual(res.body.error, { code: 'forbidden', message: 'No access to this lesson.' });
+    assert.equal(res.body.data, undefined, 'nothing is revealed');
+    assert.equal(env.learning.answers.length, 0, 'nothing is stored');
+    assert.equal(env.learning.attempts[0]?.status, 'in_progress');
+
+    env.learning.accessible.add(LEARN.lesson1);
+    const back = await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
+    assert.equal(back.status, 200);
+    assert.equal(env.learning.answers.length, 1);
+  },
+);
+
+Deno.test('answer-question: an answer given before access ended is not sent again', async () => {
+  const env = setup();
+  const { attempt } = await start(env, LEARN.quiz1);
+  await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
+  env.learning.accessible.delete(LEARN.lesson1);
+  const again = await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
+  assert.equal(again.body.error?.code, 'forbidden');
+  assert.equal(again.body.data, undefined);
+});

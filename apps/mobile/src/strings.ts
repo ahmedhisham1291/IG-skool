@@ -305,6 +305,7 @@ export const strings = {
       finish: 'See results',
       answered: (n: number, total: number) => `${n} of ${total} answered`,
       empty: { title: 'No questions yet', body: 'This quiz has no questions yet. Come back soon.' },
+      noAccess: 'This quiz is not open to you any more. Ask a parent if this looks wrong.',
     },
     exam: {
       title: 'Exam',

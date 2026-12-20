@@ -116,6 +116,8 @@ export class FakeWorld implements Store, AuthAdmin {
   invited: string[] = [];
   /** Users whose email is not confirmed yet (an invite not opened, a sign-up without its code). */
   unconfirmed = new Set<string>();
+  /** Writes that fail as a broken connection would (a write that fails halfway). */
+  failing = new Set<'updateUser' | 'updateProfile' | 'deleteUser'>();
   /** What createUser was given, as Auth would receive it. */
   created: NewAuthUser[] = [];
   rateCounts = new Map<string, number>();
@@ -198,6 +200,7 @@ export class FakeWorld implements Store, AuthAdmin {
     );
   }
   updateProfile(id: string, patch: ProfilePatch) {
+    if (this.failing.has('updateProfile')) return Promise.reject(new Error('profiles.update'));
     const p = this.profiles.get(id);
     if (p) this.profiles.set(id, { ...p, ...patch });
     return Promise.resolve();
@@ -378,10 +381,12 @@ export class FakeWorld implements Store, AuthAdmin {
     return Promise.resolve({ id });
   }
   updateUser(id: string, patch: { appMetadata: Record<string, string> }) {
+    if (this.failing.has('updateUser')) return Promise.reject(new Error('auth.updateUser'));
     this.appMetadata.set(id, { ...this.appMetadata.get(id), ...patch.appMetadata });
     return Promise.resolve();
   }
   deleteUser(id: string) {
+    if (this.failing.has('deleteUser')) return Promise.reject(new Error('auth.deleteUser'));
     // The database cascades from the user to the profile, kids' profiles and their rows.
     this.profiles.delete(id);
     this.emails.delete(id);
