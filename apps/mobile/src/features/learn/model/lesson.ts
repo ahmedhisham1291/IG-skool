@@ -1,6 +1,6 @@
 // One lesson as the lesson screen shows it, and the steps left to complete it. The server
-// decides completion (save-progress and submit-attempt); the steps only explain it, with the
-// threshold from packages/shared.
+// decides completion (save-progress, answer-question and submit-attempt); the steps only
+// explain it, with the threshold from packages/shared.
 
 import { COMPLETION_WATCHED_PCT, type LessonMistake } from '@ig-skool/shared';
 import type { OutlineLesson } from './outline';

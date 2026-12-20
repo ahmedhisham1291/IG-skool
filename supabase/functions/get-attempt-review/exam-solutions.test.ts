@@ -4,7 +4,14 @@ import assert from 'node:assert/strict';
 import { attemptReviewResponse } from '@ig-skool/shared';
 import { advance, call, setup, type TestEnv } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
-import { KID1, KID3, registerKid3, start, submit } from '../_shared/testing/learning_calls.ts';
+import {
+  finishQuiz,
+  KID1,
+  KID3,
+  registerKid3,
+  start,
+  submit,
+} from '../_shared/testing/learning_calls.ts';
 import { spec } from './logic.ts';
 
 const SECRETS = /solution_md|correct_choice|answer_key|accepted|\$2\+2=4\$|precision/;
@@ -150,9 +157,9 @@ Deno.test('exam solutions: raising the allowed attempts closes them again', asyn
 
 Deno.test('exam solutions: quizzes are unchanged', async () => {
   const env = setup();
-  const { attempt } = await start(env, LEARN.quiz1);
-  await submit(env, attempt.id);
-  const { data } = await review(env, KID1, attempt.id);
+  const started = await start(env, LEARN.quiz1);
+  await finishQuiz(env, started);
+  const { data } = await review(env, KID1, started.attempt.id);
   assert.equal(data.solutions_open, true);
   assert.equal(data.attempts_left, null);
   assert.equal(data.questions[0]?.solution_md, '$2+2=4$');

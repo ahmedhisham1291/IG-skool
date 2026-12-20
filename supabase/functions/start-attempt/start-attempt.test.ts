@@ -5,6 +5,7 @@ import { advance, call, setup, T0 } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
 import {
   answer,
+  finishQuiz,
   KID1,
   KID3,
   registerKid3,
@@ -122,8 +123,7 @@ Deno.test('start-attempt: an exam left past its deadline expires and uses an att
 Deno.test('start-attempt: quizzes have unlimited attempts', async () => {
   const env = setup();
   for (let i = 0; i < 4; i++) {
-    const { attempt } = await start(env, LEARN.quiz1);
-    assert.equal((await submit(env, attempt.id)).status, 200);
+    await finishQuiz(env, await start(env, LEARN.quiz1));
   }
   assert.equal(env.learning.attempts.length, 4);
 });

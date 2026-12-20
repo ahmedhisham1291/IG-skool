@@ -256,3 +256,17 @@ export async function completeIfDone(
     completed_at: now.toISOString(),
   });
 }
+
+/**
+ * A submitted quiz may complete its lesson (adr 0112). Run on every call that sees the quiz
+ * submitted, a repeated one too, in case an earlier call was cut short.
+ */
+export async function completeByQuiz(
+  learning: LearningStore,
+  attempt: Attempt,
+  assessment: Assessment,
+  now: Date,
+): Promise<void> {
+  if (attempt.status === 'submitted' && assessment.kind === 'quiz' && assessment.lesson_id)
+    await completeIfDone(learning, attempt.kid_id, assessment.lesson_id, now);
+}

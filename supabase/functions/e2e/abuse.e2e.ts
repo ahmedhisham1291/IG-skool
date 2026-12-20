@@ -92,7 +92,21 @@ Deno.test(
     const b = await family();
     const started = await callFn(b.kid, 'start-attempt', { assessment_id: QUIZ });
     const attemptId = (started.body.data?.attempt as { id: string }).id;
-    await callFn(b.kid, 'submit-attempt', { attempt_id: attemptId });
+    // A quiz closes by its answers (adr 0050, addendum of 20 December): answer each question.
+    const questions = started.body.data?.questions as {
+      question_id: string;
+      type: string;
+      options: { id: string }[] | null;
+    }[];
+    for (const q of questions) {
+      const answer = q.type === 'mcq' ? { choice: q.options?.[0]?.id ?? '' } : { text: '1' };
+      const res = await callFn(b.kid, 'answer-question', {
+        attempt_id: attemptId,
+        question_id: q.question_id,
+        answer,
+      });
+      assert.equal(res.status, 200, JSON.stringify(res.body));
+    }
 
     for (const [table, column] of [
       ['profiles', 'id'],

@@ -4,6 +4,7 @@ import { spec as answerQuestion } from '../../answer-question/logic.ts';
 import { spec as startAttempt } from '../../start-attempt/logic.ts';
 import { spec as submitAttempt } from '../../submit-attempt/logic.ts';
 import { call, IDS, KID1_SESSION, type TestEnv } from './fakes.ts';
+import { LEARN } from './fake_learning.ts';
 
 export const KID1 = `kid1:session:${KID1_SESSION}`;
 export const KID3_SESSION = '30000000-0000-4000-8000-000000000003';
@@ -49,4 +50,31 @@ export function answer(
     question_id: questionId,
     answer: value,
   });
+}
+
+/** The right answer of each question of the fake learning store. */
+export const RIGHT: Readonly<Record<string, unknown>> = {
+  [LEARN.qMcq]: { choice: 'b' },
+  [LEARN.qNum]: { text: '0.4' },
+  [LEARN.qExact]: { text: '25 × π' },
+};
+
+/**
+ * Hands a quiz in the way the phone does (adr 0050 addendum of 20 December): one answer to each
+ * question of its draw, the last of which closes it. Returns the last answer's response.
+ */
+export async function finishQuiz(
+  env: TestEnv,
+  started: { attempt: { id: string }; questions?: unknown },
+  answerOf: (questionId: string) => unknown = (id) => RIGHT[id],
+  token = KID1,
+) {
+  const questions = started.questions as { question_id: string }[];
+  assert.ok(questions.length > 0, 'the quiz has questions');
+  let last: Awaited<ReturnType<typeof answer>> | null = null;
+  for (const q of questions) {
+    last = await answer(env, started.attempt.id, q.question_id, answerOf(q.question_id), token);
+    assert.equal(last.status, 200, JSON.stringify(last.body));
+  }
+  return last!;
 }

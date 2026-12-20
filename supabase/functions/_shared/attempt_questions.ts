@@ -3,7 +3,7 @@
 // attempt's questions back from that draw, so a resumed attempt, its marking and its review all
 // use the same set. The draw itself is the pure rule of packages/shared.
 import { attemptItems, drawQuestions, lastSeen, type RandomSource } from '@ig-skool/shared';
-import type { AssessmentQuestion, Attempt, LearningStore } from './learning_ports.ts';
+import type { AssessmentQuestion, Attempt, LearningStore, StoredAnswer } from './learning_ports.ts';
 
 /** A cryptographic number in [0, 1): the draw must not be guessable from earlier attempts. */
 export const cryptoRandom: RandomSource = () =>
@@ -45,4 +45,17 @@ export async function attemptQuestions(
   attempt: Attempt,
 ): Promise<AssessmentQuestion[]> {
   return questionsOf(await learning.listQuestions(attempt.assessment_id), attempt.question_ids);
+}
+
+/**
+ * True when every question of the attempt (its draw, less any question removed since) has a
+ * stored answer: the one condition on which a quiz closes as submitted (adr 0050, addendum of
+ * 20 December), in answer-question and in submit-attempt.
+ */
+export function everyAnswered(
+  questions: readonly Pick<AssessmentQuestion, 'question_id'>[],
+  stored: readonly Pick<StoredAnswer, 'question_id'>[],
+): boolean {
+  const answered = new Set(stored.map((a) => a.question_id));
+  return questions.every((q) => answered.has(q.question_id));
 }

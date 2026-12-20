@@ -61,8 +61,9 @@ export function answerQuestion(
 }
 
 /**
- * Sends every exam answer at once (or closes a quiz early when `answers` is left out). Safe to
- * repeat: a closed attempt answers with its stored result.
+ * Sends every exam answer at once. A quiz closes by its answers (answerQuestion), and the server
+ * refuses to close one here while a question is unanswered. Safe to repeat: a closed attempt
+ * answers with its stored result.
  */
 export async function submitAttempt(
   attemptId: string,
