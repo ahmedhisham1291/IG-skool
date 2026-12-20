@@ -1,0 +1,1766 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Area of a circle lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+    <style>
+      .slice {
+        transition: transform 480ms ease-out;
+        transform-box: view-box;
+      }
+      .dragging .slice {
+        transition: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Area of a circle<small>Year 9, Unit 7</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Teta's feteer and the fountain</h1>
+      <p class="intro">
+        Cut a circle into thin slices and lay them in a row: it is almost a rectangle, πr wide and r
+        tall. So the area of a circle is A = πr². Use the radius, square it, then multiply by π.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="slices" aria-selected="true">
+          <span class="n">Step 1</span>Slices
+        </button>
+        <button class="tab" role="tab" data-tab="fountain" aria-selected="false">
+          <span class="n">Step 2</span>Fountain
+        </button>
+        <button class="tab" role="tab" data-tab="feteer" aria-selected="false">
+          <span class="n">Step 3</span>Across
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Free play
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A circle to measure and cut"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="slices">
+            <h2>Why A = πr²</h2>
+          </div>
+          <div data-panel="fountain" hidden>
+            <h2>The club fountain</h2>
+          </div>
+          <div data-panel="feteer" hidden>
+            <h2>Given the diameter</h2>
+          </div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden>
+            <h2>Any circle</h2>
+            <p>Drag the radius to any length. The area follows.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Radius</b><span class="f">From the centre to the edge: r</span></li>
+          <li><b>Diameter</b><span class="f">Right across: d = 2r, so r = d ÷ 2</span></li>
+          <li><b>Area of a circle</b><span class="f">A = πr², π times r times r</span></li>
+          <li><b>Squared</b><span class="f">Times itself: 6² = 6 × 6 = 36, not 6 × 2</span></li>
+          <li><b>In terms of π</b><span class="f">Leave π in: 36π m²</span></li>
+          <li><b>Units</b><span class="f">Area is in square units: cm², m²</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
+            }
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
+          });
+          if (check) add('ck', check);
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '*x*',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          show: show,
+          make: make,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data({
+          slices: [8, 16, 32],
+          steps: {
+            fountain: { r: 3, unit: 'm', grid: 1, look: 'fountain' },
+            feteer: { d: 30, unit: 'cm', grid: 5, look: 'feteer', omar: true },
+          },
+          practice: [
+            { r: 6, unit: 'm', grid: 1, look: 'grass', cat: true },
+            { d: 7, unit: 'm', grid: 1, look: 'fountain' },
+            { r: 4, unit: 'cm', grid: 1, look: 'plate' },
+            { d: 10, unit: 'cm', grid: 1, look: 'feteer' },
+          ],
+          free: { unit: 'm', grid: 1, max: 7 },
+        });
+        var PI = 'π';
+
+        /* ---- The maths: radius from the data, r squared exactly, the area to 1 d.p. ---- */
+        function num(v) {
+          return String(Math.round(v * 100) / 100);
+        }
+        function radius(c) {
+          return c.r !== undefined ? c.r : c.d / 2;
+        }
+        function solve(c) {
+          var r = radius(c);
+          var sq = Math.round(r * r * 100) / 100;
+          return {
+            r: r,
+            sq: sq,
+            area: (Math.round(Math.PI * sq * 10) / 10).toFixed(1),
+            twice: (Math.round(Math.PI * r * 2 * 10) / 10).toFixed(1),
+            dia: (Math.round(Math.PI * 4 * sq * 10) / 10).toFixed(1),
+          };
+        }
+        function sound(c) {
+          var s = solve(c);
+          var halves = Math.round(s.r * 2) === s.r * 2;
+          return s.r > 0 && halves && Math.abs(Number(s.area) - Math.PI * s.r * s.r) <= 0.05;
+        }
+        var ALL = [DATA.steps.fountain, DATA.steps.feteer].concat(DATA.practice);
+        if (!Kit.check('Area of a circle lab', ALL.map(sound))) return;
+
+        var TOTAL = 3 + DATA.practice.length;
+        var S;
+        function fresh() {
+          return { tab: 'slices', pi: 0, cur: null, done: {}, freeR: 2.5 };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function markDone() {
+          var k = S.tab === 'practice' ? 'p' + S.pi : S.tab;
+          if (S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(doneCount(), TOTAL);
+        }
+
+        var svg = $('scene');
+        var STROKE = ' stroke="#0f2542" stroke-width="1.5"';
+
+        /* ================= Step 1: cut the feteer, lay the slices in a row ================= */
+        var FR = 70;
+        var CENTRE = { x: 180, y: 92 };
+        function slicePlaces(n) {
+          var th = (2 * Math.PI) / n;
+          var chord = 2 * FR * Math.sin(th / 2);
+          var height = FR * Math.cos(th / 2);
+          var width = (n / 2) * chord + chord / 2;
+          var x0 = 180 - width / 2 + chord / 2;
+          var top = 188;
+          var out = [];
+          for (var i = 0; i < n; i += 1) {
+            var up = i % 2 === 0;
+            var a0 = (i * 360) / n;
+            var a1 = up ? 0 : 180;
+            while (a1 - a0 > 180) a1 -= 360;
+            while (a0 - a1 > 180) a1 += 360;
+            out.push({
+              from: { x: CENTRE.x, y: CENTRE.y, a: a0 },
+              to: {
+                x: up ? x0 + (i / 2) * chord : x0 + ((i - 1) / 2) * chord + chord / 2,
+                y: up ? top : top + height,
+                a: a1,
+              },
+            });
+          }
+          return {
+            list: out,
+            th: th,
+            chord: chord,
+            height: height,
+            width: width,
+            top: top,
+            x0: x0,
+          };
+        }
+        function sliceMarkup(c) {
+          var p = slicePlaces(c.n);
+          var half = p.th / 2;
+          var ax = FR * Math.sin(half);
+          var ay = FR * Math.cos(half);
+          var body =
+            'M0 0 L' + -ax + ' ' + ay + ' A' + FR + ' ' + FR + ' 0 0 0 ' + ax + ' ' + ay + ' Z';
+          var crust = 'M' + -ax + ' ' + ay + ' A' + FR + ' ' + FR + ' 0 0 0 ' + ax + ' ' + ay;
+          var h = '';
+          p.list.forEach(function (s, i) {
+            var t = c.t;
+            var x = s.from.x + (s.to.x - s.from.x) * t;
+            var y = s.from.y + (s.to.y - s.from.y) * t;
+            var a = s.from.a + (s.to.a - s.from.a) * t;
+            h +=
+              '<g class="slice" style="transform: translate(' +
+              x +
+              'px,' +
+              y +
+              'px) rotate(' +
+              a +
+              'deg)"><path d="' +
+              body +
+              '" fill="#e9c27a" stroke="#8a6a24" stroke-width="0.8"/><path d="' +
+              crust +
+              '" fill="none" stroke="' +
+              (i % 2 === 0 ? '#a0761f' : '#1c6fb7') +
+              '" stroke-width="5"/></g>';
+          });
+          return { markup: h, p: p };
+        }
+        function drawSlices(c) {
+          var sm = sliceMarkup(c);
+          var p = sm.p;
+          var h =
+            '<rect width="360" height="300" fill="#f3e8d6"/><rect x="40" y="168" width="280" height="122" rx="14" fill="#efe1c9" aria-hidden="true"/>';
+          if (c.t > 0)
+            h +=
+              '<circle cx="' +
+              CENTRE.x +
+              '" cy="' +
+              CENTRE.y +
+              '" r="' +
+              FR +
+              '" fill="none" stroke="#c9a35b" stroke-width="1.5" stroke-dasharray="4 4" aria-hidden="true"/>';
+          h +=
+            '<g' +
+            Kit.piece(
+              'feteer',
+              'all',
+              c.t > 0.5
+                ? 'The slices lie in a row. Tap to put them back into a circle.'
+                : 'Teta’s feteer in ' +
+                    c.n +
+                    ' slices. Drag it down, or tap, to lay the slices in a row.',
+            ) +
+            '><rect x="40" y="10" width="280" height="280" fill="transparent"/>' +
+            sm.markup +
+            '</g>';
+          if (c.t === 1 && c.answered) {
+            var x1 = p.x0 - p.chord / 2;
+            var x2 = x1 + p.width;
+            var yb = p.top + p.height + 14;
+            h +=
+              '<path d="M' +
+              x1 +
+              ' ' +
+              yb +
+              ' H' +
+              x2 +
+              '" stroke="#8a6a24" stroke-width="2"/><text x="180" y="' +
+              (yb + 18) +
+              '" text-anchor="middle" font-family="Jost" font-size="16" fill="#8a6a24">width πr: half the crust</text><path d="M' +
+              (x2 + 10) +
+              ' ' +
+              p.top +
+              ' V' +
+              (p.top + p.height) +
+              '" stroke="#1c6fb7" stroke-width="2"/><text x="' +
+              (x2 + 16) +
+              '" y="' +
+              (p.top + p.height / 2 + 6) +
+              '" font-family="Inter" font-style="italic" font-size="18" fill="#1c6fb7">r</text>';
+          }
+          svg.innerHTML = h;
+          Kit.show($('eq'), c.answered ? 'A = πr × r = πr²' : 'A = ?');
+          $('hintline').textContent =
+            c.t < 1
+              ? 'Drag the feteer down, or tap it, to lay the slices in a row.'
+              : 'Gold crust along the bottom, blue crust along the top.';
+        }
+        function slicesActions(c, act) {
+          var cut = document.createElement('div');
+          cut.className = 'chips';
+          cut.setAttribute('role', 'group');
+          cut.setAttribute('aria-label', 'Number of slices');
+          DATA.slices.forEach(function (n) {
+            var b = button(n + ' slices', n === c.n ? 'chosen' : '', function () {
+              c.n = n;
+              say(
+                'teta',
+                'calm',
+                n === 32
+                  ? 'Thirty-two thin slices. Lay them out: nearly a perfect rectangle.'
+                  : 'Thinner slices make it closer to a rectangle.',
+              );
+              draw();
+            });
+            b.setAttribute('aria-pressed', n === c.n ? 'true' : 'false');
+            cut.appendChild(b);
+          });
+          act.appendChild(cut);
+          if (c.t === 1 && !c.answered) {
+            var q = document.createElement('p');
+            q.textContent = 'How wide is the row?';
+            act.appendChild(q);
+            var opts = document.createElement('div');
+            opts.className = 'chips';
+            [
+              ['r', 'r'],
+              ['πr', 'pi r'],
+              ['2πr', '2 pi r'],
+            ].forEach(function (o) {
+              opts.appendChild(
+                button(
+                  o[0],
+                  '',
+                  function () {
+                    widthAnswer(o[0]);
+                  },
+                  'The row is ' + o[1] + ' wide',
+                ),
+              );
+            });
+            act.appendChild(opts);
+          }
+          if (c.answered)
+            act.appendChild(
+              button('Next: the fountain', 'primary wide', showTab.bind(null, 'fountain')),
+            );
+        }
+        function widthAnswer(w) {
+          var c = S.cur;
+          if (w === 'πr') {
+            c.answered = true;
+            markDone();
+            say(
+              'teta',
+              'happy',
+              'Yes. The whole crust is 2πr, and half of it is along the bottom: πr. The row is r tall.',
+            );
+            feedback(
+              'Why it works: the slices keep their area when you move them. The row is nearly a rectangle, πr wide and r tall, so A = πr × r = πr².',
+              'good',
+            );
+          } else if (w === 'r') {
+            say(
+              'omar',
+              'think',
+              'r is how tall the row is: one slice long. Look along the bottom.',
+            );
+          } else {
+            say('omar', 'think', '2πr is the whole crust. Only the gold half is along the bottom.');
+          }
+          draw();
+        }
+
+        /* ================= Steps 2, 3, practice and free play: measure and build A = πr² ================= */
+        var MID = { x: 180, y: 140 };
+        var RPX = 96;
+        function newCircle(c, free) {
+          return {
+            kind: 'circle',
+            c: c,
+            free: free,
+            s: solve(c),
+            hand: 0,
+            angle: -30,
+            phase: free ? 'free' : 'measure',
+            checked: false,
+          };
+        }
+        function px(c) {
+          return RPX / (c.free ? DATA.free.max / 1.4 : c.s.r);
+        }
+        var LOOKS = {
+          fountain: ['#bfe0f2', '#1c6fb7'],
+          feteer: ['#e9c27a', '#8a6a24'],
+          grass: ['#cfe8c4', '#0e7a5b'],
+          plate: ['#ffffff', '#51607a'],
+        };
+        function drawCircle(c) {
+          var u = px(c);
+          var g = c.c.grid * u;
+          var h = '<rect width="360" height="300" fill="#f7f1e6"/>';
+          for (var x = MID.x % g; x < 360; x += g)
+            h += '<path d="M' + x + ' 0 V300" stroke="#e6dccb" stroke-width="1"/>';
+          for (var y = MID.y % g; y < 300; y += g)
+            h += '<path d="M0 ' + y + ' H360" stroke="#e6dccb" stroke-width="1"/>';
+          var r = c.free ? S.freeR : c.s.r;
+          var look = LOOKS[c.c.look || 'fountain'];
+          h +=
+            '<circle cx="' +
+            MID.x +
+            '" cy="' +
+            MID.y +
+            '" r="' +
+            r * u +
+            '" fill="' +
+            look[0] +
+            '" stroke="' +
+            look[1] +
+            '" stroke-width="4"/>';
+          if (c.c.omar && c.phase !== 'done')
+            h +=
+              '<circle cx="' +
+              MID.x +
+              '" cy="' +
+              MID.y +
+              '" r="' +
+              2 * r * u +
+              '" fill="none" stroke="#c23b3b" stroke-width="2" stroke-dasharray="6 5"/><text x="350" y="292" text-anchor="end" font-family="Inter" font-size="12" fill="#c23b3b">Omar’s feteer, radius ' +
+              Number(c.c.d) +
+              ' ' +
+              Kit.esc(c.c.unit) +
+              '</text>';
+          if (c.c.d !== undefined) {
+            h +=
+              '<path d="M' +
+              (MID.x - r * u) +
+              ' ' +
+              (MID.y + r * u + 16) +
+              ' H' +
+              (MID.x + r * u) +
+              '" stroke="#0f2542" stroke-width="1.5"/><text x="' +
+              MID.x +
+              '" y="' +
+              (MID.y + r * u + 32) +
+              '" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">' +
+              Number(c.c.d) +
+              ' ' +
+              Kit.esc(c.c.unit) +
+              ' across</text>';
+          }
+          var len = c.free ? S.freeR : c.hand;
+          var rad = (c.angle * Math.PI) / 180;
+          var hx = MID.x + len * u * Math.cos(rad);
+          var hy = MID.y + len * u * Math.sin(rad);
+          var locked = c.phase !== 'measure';
+          h +=
+            '<circle cx="' +
+            MID.x +
+            '" cy="' +
+            MID.y +
+            '" r="4" fill="#0f2542"/><path d="M' +
+            MID.x +
+            ' ' +
+            MID.y +
+            ' L' +
+            hx +
+            ' ' +
+            hy +
+            '" stroke="' +
+            (locked ? '#0e7a5b' : '#1c6fb7') +
+            '" stroke-width="3"/>';
+          if (len > 0)
+            h +=
+              '<text x="' +
+              (MID.x + (len * u * Math.cos(rad)) / 2) +
+              '" y="' +
+              (MID.y + (len * u * Math.sin(rad)) / 2 - 10) +
+              '" text-anchor="middle" font-family="Jost" font-size="16" fill="' +
+              (locked ? '#0e7a5b' : '#1c6fb7') +
+              '">r = ' +
+              num(len) +
+              ' ' +
+              Kit.esc(c.c.unit) +
+              '</text>';
+          if (c.cat && c.phase === 'done')
+            h += '<g aria-hidden="true">' + Kit.catBody(MID.x - 40, MID.y + 50) + '</g>';
+          var live = c.phase === 'measure' || c.phase === 'free';
+          h +=
+            '<g' +
+            (live
+              ? Kit.piece(
+                  'radius',
+                  'end',
+                  'The end of the radius, ' +
+                    num(len) +
+                    ' ' +
+                    c.c.unit +
+                    ' from the centre. Drag it to the edge, or tap to make it longer.',
+                )
+              : ' aria-hidden="true"') +
+            '><circle cx="' +
+            hx +
+            '" cy="' +
+            hy +
+            '" r="28" fill="transparent"/><circle class="ring" cx="' +
+            hx +
+            '" cy="' +
+            hy +
+            '" r="10" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+          svg.innerHTML = h;
+          var s = c.free ? solve({ r: S.freeR }) : c.s;
+          $('eq').textContent =
+            c.phase === 'measure'
+              ? 'A = πr²'
+              : c.phase === 'square'
+                ? 'A = π × ' + num(s.r) + '²'
+                : c.phase === 'round'
+                  ? 'A = ' + num(s.sq) + 'π ' + c.c.unit + '²'
+                  : 'A = ' + num(s.sq) + 'π ≈ ' + s.area + ' ' + c.c.unit + '²';
+          $('hintline').textContent =
+            c.phase === 'measure'
+              ? 'Drag the gold point from the centre to the edge to measure the radius.'
+              : c.free
+                ? 'Drag the gold point. The area follows.'
+                : 'r = ' + num(c.s.r) + ' ' + c.c.unit;
+        }
+
+        function snapStep(c) {
+          return c.c.grid / 2;
+        }
+        function setHand(c, p) {
+          var dx = p.x - MID.x;
+          var dy = p.y - MID.y;
+          var u = px(c);
+          var len = Math.sqrt(dx * dx + dy * dy) / u;
+          var step = snapStep(c);
+          var max = c.free ? DATA.free.max : c.s.r * 1.4;
+          len = Math.max(step, Math.min(max, Math.round(len / step) * step));
+          c.angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+          if (c.free) S.freeR = len;
+          else c.hand = len;
+        }
+        function measured(c) {
+          if (c.free) {
+            say('omar', 'calm', freeLine());
+            return;
+          }
+          if (c.hand === c.s.r) {
+            c.phase = 'square';
+            say(
+              c.c.look === 'feteer' ? 'teta' : 'omar',
+              'happy',
+              'The radius is ' +
+                num(c.s.r) +
+                ' ' +
+                c.c.unit +
+                (c.c.d !== undefined ? ': half of ' + c.c.d + ', the distance across.' : '.') +
+                ' Now square it.',
+            );
+            feedback('', '');
+          } else
+            say(
+              'omar',
+              'think',
+              c.hand > c.s.r
+                ? 'Past the edge: ' + num(c.hand) + ' ' + c.c.unit + ' is too long.'
+                : 'Not at the edge yet: ' + num(c.hand) + ' ' + c.c.unit + '.',
+            );
+        }
+        function freeLine() {
+          var s = solve({ r: S.freeR });
+          return (
+            'r = ' +
+            num(s.r) +
+            ' m, so A = π × ' +
+            num(s.r) +
+            '² = ' +
+            num(s.sq) +
+            'π, about ' +
+            s.area +
+            ' m².'
+          );
+        }
+
+        function circleLines(c) {
+          if (c.free) return [];
+          var s = c.s;
+          var u = c.c.unit;
+          var out = [];
+          if (c.c.d !== undefined)
+            out.push({ row: 'r = d ÷ 2 = ' + c.c.d + ' ÷ 2 = ' + num(s.r) + ' ' + u });
+          out.push({ row: 'A = πr²' });
+          if (c.phase !== 'measure') out.push({ row: '= π × ' + num(s.r) + '²' });
+          if (c.phase === 'round' || c.phase === 'done')
+            out.push({ row: '= π × ' + num(s.sq) + ' = ' + num(s.sq) + 'π ' + u + '²' });
+          if (c.phase === 'done')
+            out.push({ row: '≈ ' + s.area + ' ' + u + '² (1 d.p.)', ans: true });
+          return out;
+        }
+        function circleActions(c, act) {
+          var s = c.s;
+          var u = c.c.unit;
+          if (c.phase === 'square') {
+            var q = document.createElement('p');
+            q.textContent = 'What is ' + num(s.r) + '²?';
+            act.appendChild(q);
+            var opts = document.createElement('div');
+            opts.className = 'chips';
+            [
+              [num(s.r) + ' × ' + num(s.r) + ' = ' + num(s.sq), true],
+              [num(s.r) + ' × 2 = ' + num(s.r * 2), false],
+            ].forEach(function (o, i) {
+              opts.appendChild(button(o[0], '', square.bind(null, o[1])));
+            });
+            act.appendChild(opts);
+          } else if (c.phase === 'round') {
+            var q2 = document.createElement('p');
+            q2.textContent =
+              num(s.sq) + ' × π = ' + (Math.PI * s.sq).toFixed(5) + '... Round to 1 decimal place:';
+            act.appendChild(q2);
+            var choices = document.createElement('div');
+            choices.className = 'chips';
+            var list = [
+              s.area + ' ' + u + '²',
+              s.area + ' ' + u,
+              (Math.floor(Math.PI * s.sq * 10) / 10 === Number(s.area)
+                ? (Number(s.area) + 0.1).toFixed(1)
+                : (Number(s.area) - 0.1).toFixed(1)) +
+                ' ' +
+                u +
+                '²',
+            ];
+            [list[1], list[0], list[2]].forEach(function (t) {
+              choices.appendChild(button(t, '', roundAnswer.bind(null, t, list[0])));
+            });
+            act.appendChild(choices);
+          } else if (c.phase === 'done') {
+            var next = nextStep();
+            act.appendChild(button(next[0], 'primary wide', next[1]));
+          }
+        }
+        function square(ok) {
+          var c = S.cur;
+          if (!ok) {
+            say(
+              'omar',
+              'wow',
+              'Squared does not mean times two. ' +
+                num(c.s.r) +
+                '² means ' +
+                num(c.s.r) +
+                ' × ' +
+                num(c.s.r) +
+                '.',
+            );
+            feedback(
+              'With times two you get π × ' +
+                num(c.s.r) +
+                ' × 2 ≈ ' +
+                c.s.twice +
+                ': far too small.',
+              'bad',
+            );
+            return;
+          }
+          c.phase = 'round';
+          feedback('', '');
+          say(
+            'omar',
+            'happy',
+            'A = ' + num(c.s.sq) + 'π ' + c.c.unit + '². That is the answer in terms of π.',
+          );
+          draw();
+        }
+        function roundAnswer(t, right) {
+          var c = S.cur;
+          if (t !== right) {
+            say(
+              'omar',
+              'think',
+              t.indexOf('²') < 0
+                ? 'Area needs square units: ' + c.c.unit + '².'
+                : 'Look at the second decimal place to round.',
+            );
+            return;
+          }
+          c.phase = 'done';
+          c.checked = true;
+          markDone();
+          feedback(
+            'Why it works: the circle is π lots of the square on the radius. Here r² = ' +
+              num(c.s.sq) +
+              ' ' +
+              c.c.unit +
+              '², and π × ' +
+              num(c.s.sq) +
+              ' is about ' +
+              c.s.area +
+              ' ' +
+              c.c.unit +
+              '².',
+            'good',
+          );
+          say(c.c.look === 'feteer' ? 'teta' : 'omar', 'happy', doneLine(c));
+          if (c.c.cat) {
+            c.cat = true;
+            setTimeout(
+              function () {
+                if (S.cur === c) say('cat', 'look', 'Meow. I am inside the circle, and I am wet.');
+              },
+              Kit.reduced ? 0 : 1200,
+            );
+          }
+          draw();
+        }
+        function doneLine(c) {
+          if (S.tab === 'fountain')
+            return 'The workers need about ' + c.s.area + ' m² of blue tiles.';
+          if (S.tab === 'feteer')
+            return (
+              'About ' +
+              c.s.area +
+              ' cm² of feteer. Omar’s 900π was four times too big: a feteer for the whole street.'
+            );
+          return 'About ' + c.s.area + ' ' + c.c.unit + '².';
+        }
+
+        /* ---- Steps, practice and free play ---- */
+        var GOALS = {
+          slices:
+            'Teta’s feteer has radius r. Cut it into slices and lay them in a row, one up, one down. How wide is the row?',
+          fountain:
+            'The fountain at the club is a circle. Measure its radius, then work out the area of tiles in terms of π and to 1 decimal place.',
+          feteer:
+            'Teta’s feteer is 30 cm across. Omar used 30 as the radius. Measure the real radius and find the area.',
+          free: 'Drag the radius to any length from 0.5 m to 7 m and watch the area.',
+        };
+        function goal(c) {
+          if (GOALS[S.tab]) return GOALS[S.tab];
+          var p = DATA.practice[S.pi];
+          var what = {
+            grass: 'The sprinkler waters grass',
+            fountain: 'A pond',
+            plate: 'A coaster',
+            feteer: 'A small feteer',
+          }[p.look];
+          return (
+            what +
+            (p.r !== undefined ? ' with radius ' + p.r : ' ' + p.d + ' ' + p.unit + ' across') +
+            (p.r !== undefined ? ' ' + p.unit : '') +
+            '. Find its area to 1 decimal place.'
+          );
+        }
+        function open() {
+          if (S.tab === 'slices') {
+            S.cur = { kind: 'slices', n: 16, t: 0, answered: false };
+            say('teta', 'calm', 'My feteer, in sixteen slices. Pull them down into a row.');
+          } else if (S.tab === 'free') {
+            S.cur = newCircle(DATA.free, true);
+            say('omar', 'calm', freeLine());
+          } else {
+            var c = S.tab === 'practice' ? DATA.practice[S.pi] : DATA.steps[S.tab];
+            S.cur = newCircle(c, false);
+            if (S.tab === 'feteer')
+              say(
+                'omar',
+                'wow',
+                'I used 30 as the radius: π × 30² = 900π. Teta says that is not her feteer.',
+              );
+            else if (S.tab === 'fountain')
+              say(
+                'omar',
+                'calm',
+                'The workers are draining the fountain. Measure the radius first.',
+              );
+            else
+              say(
+                'omar',
+                'calm',
+                [
+                  'The sprinkler reaches 6 m every way.',
+                  'Across, not the radius. Careful.',
+                  'A small one.',
+                  'Last one: across again.',
+                ][S.pi],
+              );
+          }
+          feedback('', '');
+          draw();
+        }
+        function draw() {
+          var c = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (c.kind === 'slices') {
+            drawSlices(c);
+            Kit.work(
+              c.answered
+                ? [
+                    { row: 'width = half of 2πr = πr' },
+                    { row: 'height = r' },
+                    { row: 'A = πr × r = πr²', ans: true },
+                  ]
+                : [],
+              '',
+            );
+            slicesActions(c, act);
+          } else {
+            drawCircle(c);
+            Kit.work(circleLines(c), '');
+            circleActions(c, act);
+          }
+          Kit.show($('goal'), goal(c));
+          $('hint').hidden = !!c.checked || !!c.answered;
+          if (S.tab === 'practice') renderPick();
+        }
+        function nextStep() {
+          if (S.tab === 'practice')
+            return S.pi < DATA.practice.length - 1
+              ? [
+                  'Next challenge',
+                  function () {
+                    S.pi += 1;
+                    open();
+                  },
+                ]
+              : ['Go to free play', showTab.bind(null, 'free')];
+          return S.tab === 'fountain'
+            ? ['Next: across', showTab.bind(null, 'feteer')]
+            : ['Next: practice', showTab.bind(null, 'practice')];
+        }
+        function renderPick() {
+          var pick = $('pick');
+          pick.textContent = '';
+          DATA.practice.forEach(function (c, n) {
+            var isDone = S.done['p' + n];
+            var b = button(
+              (isDone ? '✓ ' : '') + (n + 1),
+              n === S.pi ? 'chosen' : '',
+              function () {
+                S.pi = n;
+                open();
+              },
+              'Challenge ' + (n + 1) + (isDone ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', n === S.pi ? 'true' : 'false');
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          var c = S.cur;
+          var t;
+          if (c.kind === 'slices')
+            t =
+              c.t < 1
+                ? 'Drag the feteer down.'
+                : 'The gold crust is along the bottom. The whole crust is 2πr.';
+          else if (c.phase === 'measure')
+            t =
+              c.c.d !== undefined
+                ? 'The radius is half the distance across: ' + c.c.d + ' ÷ 2.'
+                : 'Drag the gold point until it sits on the edge of the circle.';
+          else if (c.phase === 'square') t = 'Squared means times itself.';
+          else
+            t =
+              'Look at the second decimal place: 5 or more rounds up. And area is in square units.';
+          feedback(t, '');
+        });
+        $('again').addEventListener('click', function () {
+          open();
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        /* ---- Hands ---- */
+        var t0 = null;
+        Kit.pieces(svg, 'feteer', {
+          tap: function () {
+            var c = S.cur;
+            c.t = c.t > 0.5 ? 0 : 1;
+            arrived(c);
+          },
+          move: function (p, id, start) {
+            var c = S.cur;
+            if (t0 === null) {
+              t0 = c.t;
+              svg.classList.add('dragging');
+            }
+            c.t = Math.max(0, Math.min(1, t0 + (p.y - start.y) / 100));
+            drawSlices(c);
+          },
+          drop: function () {
+            var c = S.cur;
+            svg.classList.remove('dragging');
+            c.t = c.t > 0.5 ? 1 : 0;
+            t0 = null;
+            arrived(c);
+          },
+          cancel: function () {
+            svg.classList.remove('dragging');
+            t0 = null;
+            draw();
+          },
+        });
+        function arrived(c) {
+          if (c.t === 1 && !c.answered)
+            say('teta', 'think', 'Look. Almost a rectangle. How tall is it? How wide?');
+          draw();
+        }
+        Kit.pieces(svg, 'radius', {
+          tap: function () {
+            var c = S.cur;
+            var step = snapStep(c);
+            var max = c.free ? DATA.free.max : c.s.r * 1.4;
+            var len = (c.free ? S.freeR : c.hand) + step;
+            if (len > max) len = step;
+            if (c.free) S.freeR = len;
+            else c.hand = len;
+            measured(c);
+            draw();
+          },
+          move: function (p) {
+            setHand(S.cur, p);
+            draw();
+          },
+          drop: function (p) {
+            var c = S.cur;
+            setHand(c, p);
+            measured(c);
+            draw();
+          },
+          cancel: draw,
+        });
+
+        showTab('slices');
+      })();
+    </script>
+  </body>
+</html>

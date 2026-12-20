@@ -9,7 +9,7 @@ import { openLab, smallTargets, touchDrag } from './lab-helpers';
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
-  expect(LAB_SLUGS).toHaveLength(33);
+  expect(LAB_SLUGS).toHaveLength(34);
 });
 
 for (const slug of LAB_SLUGS) {
