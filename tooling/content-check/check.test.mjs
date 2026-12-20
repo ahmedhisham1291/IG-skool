@@ -80,32 +80,43 @@ test('captions are WebVTT, in order and readable', () => {
   assert.ok(captionProblems(good.replace('Next line.', 'x'.repeat(60))).length > 0);
 });
 
-test('a lesson exam totals 30 marks and the quiz and the exam hold at least 10 questions', () => {
+test('a lesson quiz holds at least 3 questions; a lesson exam, where one is left, 10 questions and 30 marks', () => {
   const refs = Array.from({ length: 22 }, (_, i) => `q${i}`);
   const questions = refs.map((ref, i) => ({ ref, marks: i < 10 ? 2 : 1 }));
   const items = (list) => list.map((ref) => ({ ref }));
   const pack = (quiz, exam) => ({
     questions,
     quiz: { questions: quiz },
-    exam: { questions: exam },
+    ...(exam ? { exam: { questions: exam } } : {}),
   });
   // Exam: ten 2-mark questions (20) and ten 1-mark questions (10) is 30.
   const exam = items(refs.slice(0, 20));
-  assert.deepEqual(assessmentProblems(pack(items(refs.slice(10, 20)), exam)), []);
-  assert.ok(
-    assessmentProblems(pack(items(refs.slice(10, 19)), exam)).some((p) => /quiz has 9/.test(p)),
+  assert.deepEqual(
+    assessmentProblems(pack(items(refs.slice(10, 13)))),
+    [],
+    'a quiz of 3 and no exam',
   );
+  assert.ok(assessmentProblems(pack(items(refs.slice(10, 12)))).some((p) => /quiz has 2/.test(p)));
+  assert.deepEqual(assessmentProblems(pack(items(refs.slice(10, 20)), exam)), []);
   assert.ok(
     assessmentProblems(pack(items(refs.slice(10, 20)), exam.slice(0, 19))).some((p) =>
       /29 marks/.test(p),
     ),
   );
-  const override = [...exam.slice(0, 19), { ref: 'q19', marks: 2 }];
   assert.ok(
-    assessmentProblems(pack(items(refs.slice(10, 20)), override)).some((p) => /31 marks/.test(p)),
+    assessmentProblems(pack(items(refs.slice(10, 20)), exam.slice(0, 9))).some((p) =>
+      /exam has 9/.test(p),
+    ),
   );
+});
+
+test('a recap item has neither quiz nor exam (adr 0112)', () => {
+  const recap = { lesson: { kind: 'recap' }, questions: [{ ref: 'a' }] };
+  assert.deepEqual(assessmentProblems(recap), []);
   assert.ok(
-    assessmentProblems({ questions, quiz: { questions: [] } }).some((p) => /exam has 0/.test(p)),
+    assessmentProblems({ ...recap, quiz: { questions: [{ ref: 'a' }] } }).some((p) =>
+      /no quiz/.test(p),
+    ),
   );
 });
 

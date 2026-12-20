@@ -82,6 +82,28 @@ export async function readLesson(lesson, config) {
   return request;
 }
 
+/** The covers of a recap request (adr 0112), or null for a one-topic lesson. */
+export function coversOf(request) {
+  const lesson = JSON.parse(request.pack_text).lesson;
+  return lesson.kind === 'recap' ? (lesson.covers ?? []) : null;
+}
+
+/** The lessons with every recap item after the one-topic lessons, each group in course order. */
+export function recapsLast(lessons, requests) {
+  const isRecap = (l) => requests.get(l.key) && coversOf(requests.get(l.key)) !== null;
+  return [...lessons.filter((l) => !isRecap(l)), ...lessons.filter(isRecap)];
+}
+
+/** A recap request whose hash also names the covered lessons that exist on the project. */
+export function withCoversHash(request, exists) {
+  const covers = coversOf(request);
+  if (covers === null) return request;
+  return {
+    ...request,
+    pack_hash: hashOf({ v: 1, pack: request.pack_hash, covers: covers.filter(exists) }),
+  };
+}
+
 /** The hash of what goes into a video: the scenes, the renderer and the narration settings. */
 export async function videoHashOf(lesson, rendererHash, narration) {
   const read = (f) => readFile(path.join(lesson.dir, 'video', f));
@@ -149,9 +171,14 @@ export async function run(lessons, deps, options) {
 
   for (const line of courseLines(lessons, deps.config)) log(line);
 
-  // 3. Import
-  for (const l of ok()) {
-    const request = requests.get(l.key);
+  // 3. Import. Recap items go last, and a recap's hash names which of its lessons exist, so a
+  //    lesson imported later sends its recap again and the covers follow (adr 0112).
+  const imported = new Set();
+  for (const l of recapsLast(ok(), requests)) {
+    const request = withCoversHash(
+      requests.get(l.key),
+      (key) => Boolean(state.get(key)) || imported.has(key),
+    );
     if (state.get(l.key)?.pack_hash === request.pack_hash) {
       note(l, 'pack=unchanged');
       continue;
@@ -162,6 +189,7 @@ export async function run(lessons, deps, options) {
     }
     try {
       const done = await project.call(request);
+      imported.add(l.key);
       note(l, done.created ? 'pack=imported' : 'pack=updated');
     } catch (e) {
       fail(l, 'import', e);

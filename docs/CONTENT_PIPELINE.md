@@ -75,6 +75,15 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the pub
 The run summary (Actions, the run, Summary) has one line per lesson and says whether a voice was
 used. A failed lesson does not stop the others; the run then ends red.
 
+## Recap items (docs/adr/0112)
+
+A pack with `"kind": "recap"` is a recap item: an older video over several one-topic lessons. It has
+no quiz and no exam (the content check refuses them; a pack that drops them unpublishes the old
+ones, never deletes them) and names its lessons in `lesson.covers`. A run sends recap items after
+the lessons, and a recap's hash includes which of its lessons are on the project, so a lesson
+published later sends its recap again and `set_recap_covers()` adds it. A one-topic lesson needs a
+quiz of at least 3 questions (`LESSON_MIN_QUIZ`); notes may be a short revision card or empty.
+
 ## Several courses in one year
 
 A year folder is one course (the year's main subject in `tooling/content-publish/config.json`)

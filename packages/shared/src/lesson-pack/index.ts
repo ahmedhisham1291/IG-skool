@@ -24,6 +24,7 @@ export {
   packExamSchema,
   packQuizSchema,
   parseLessonPack,
+  RECAP_TITLE_PREFIX,
   TIME_LIMIT_MAX_S,
   TIME_LIMIT_MIN_S,
 } from './pack.ts';
@@ -42,7 +43,17 @@ export {
   rewritePackPictures,
 } from './pictures.ts';
 export type { PackPictureIssue, PackPictureLinks } from './pictures.ts';
-export { LESSON_ASSESSMENT_MIN_QUESTIONS, LESSON_EXAM_MARKS } from './course-rules.ts';
+export {
+  LESSON_ASSESSMENT_MIN_QUESTIONS,
+  LESSON_EXAM_MARKS,
+  LESSON_MIN_QUIZ,
+} from './course-rules.ts';
+export {
+  LESSON_MISTAKES_MAX,
+  type LessonMistake,
+  lessonMistakeSchema,
+  lessonMistakesSchema,
+} from './mistakes.ts';
 export {
   answerChecksSchema,
   checkPackKeys,

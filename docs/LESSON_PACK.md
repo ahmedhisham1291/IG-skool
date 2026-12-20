@@ -24,6 +24,9 @@ Writing lessons? Start with docs/CONTENT_AGENT_BRIEF.md: every rule for content 
 | `lesson.summary`  | text                        | Up to 500 characters. Optional. Plain text: the apps show it as typed, so no Markdown and no `$...$`.                |
 | `lesson.notes_md` | Markdown with `$...$` LaTeX | Up to 100 000 characters. Optional.                                                                                  |
 | `lesson.lab_slug` | text                        | Optional. The interactive lab bundled with the apps: `y<year>-<lesson folder>`, such as `y8-1-3-square-cube-roots` (docs/adr/0034). Leave it out under `content/`: the publishing run sets it when the folder has `lab.html`. |
+| `lesson.kind`     | `"lesson"` or `"recap"`     | Optional, default `"lesson"`: a one-topic lesson. `"recap"` is an older video over several lessons, listed after the last of them (docs/adr/0112). |
+| `lesson.covers`   | list of lesson keys         | A recap item only: 1 to 20 keys `year-<n>/<unit folder>/<lesson folder>` of the lessons it covers. A key not published yet is added by a later run. |
+| `lesson.mistakes` | list                        | A one-topic lesson's common mistakes, 0 to 4 items `{ "wrong_md", "why_md", "right_md" }` (Markdown with `$...$`, each 1 to 2 000 characters). The app's Common mistakes tab shows them; empty hides it. |
 | `questions`       | list                        | 1 to 200 questions (below).                                                                                          |
 | `quiz`            | object                      | Optional: `title` and `questions`, a list of `{ "ref", "marks"? }`.                                                  |
 | `exam`            | object                      | Optional: `title`, `time_limit_s` (60 to 14 400) and `max_attempts` (1 to 10), each left out to use the admin's default from the settings (30 minutes and 2 attempts until changed), and `questions`. |

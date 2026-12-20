@@ -75,6 +75,8 @@ export interface ContentStore {
   ): Promise<string>;
   /** The other sections the lesson is also shown in: exactly these after the call (W181). */
   setPlacements(lessonId: string, places: { sectionId: string; position: number }[]): Promise<void>;
+  /** A recap item covers exactly these lessons (set_recap_covers, adr 0112). */
+  setRecapCovers(recapId: string, lessonIds: string[]): Promise<void>;
   /** True when the section already has a lesson with this title (made in the panel or by SQL). */
   sectionHasTitle(sectionId: string, title: string): Promise<boolean>;
   /** import_lesson_pack_with_refs: the panel's import. */

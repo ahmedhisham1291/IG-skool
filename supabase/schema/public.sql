@@ -1352,6 +1352,7 @@ CREATE TABLE IF NOT EXISTS "public"."lessons" (
     CONSTRAINT "lessons_kind_check" CHECK (("kind" = ANY (ARRAY['lesson'::"text", 'recap'::"text"]))),
     CONSTRAINT "lessons_lab_slug_format" CHECK ((("char_length"("lab_slug") <= 80) AND ("lab_slug" ~ '^y(7|8|9|10|11|12)-[a-z0-9]+(-[a-z0-9]+)*$'::"text"))),
     CONSTRAINT "lessons_mistakes_check" CHECK ("public"."lesson_mistakes_ok"("mistakes")),
+    CONSTRAINT "lessons_recap_title_check" CHECK ((("kind" <> 'recap'::"text") OR ("title" ~~ 'Recap: %'::"text"))),
     CONSTRAINT "lessons_title_check" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 160)))
 );
 
@@ -2132,7 +2133,7 @@ declare
   v_lesson uuid;
   v_refs jsonb;
 begin
-  insert into public.lessons (section_id, title, summary, notes_md, lab_slug, position, status)
+  insert into public.lessons (section_id, title, summary, notes_md, lab_slug, position, status, kind, mistakes)
   values (
     p_section_id,
     p_pack -> 'lesson' ->> 'title',
@@ -2140,7 +2141,9 @@ begin
     coalesce(p_pack -> 'lesson' ->> 'notes_md', ''),
     p_pack -> 'lesson' ->> 'lab_slug',
     coalesce((select max(l.position) + 1 from public.lessons l where l.section_id = p_section_id), 0),
-    'draft'
+    'draft',
+    coalesce(p_pack -> 'lesson' ->> 'kind', 'lesson'),
+    coalesce(p_pack -> 'lesson' -> 'mistakes', '[]'::jsonb)
   )
   returning id into v_lesson;
 
@@ -4315,6 +4318,24 @@ $$;
 ALTER FUNCTION "public"."set_notification_prefs"("p_push" boolean, "p_weekly_email" boolean) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."set_recap_covers"("p_recap" "uuid", "p_lessons" "uuid"[]) RETURNS integer
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  delete from public.lesson_recap_covers c
+  where c.recap_id = p_recap and c.lesson_id <> all (coalesce(p_lessons, '{}'));
+  insert into public.lesson_recap_covers (recap_id, lesson_id)
+  select p_recap, l from unnest(coalesce(p_lessons, '{}')) l
+  on conflict do nothing;
+  return (select count(*)::integer from public.lesson_recap_covers c where c.recap_id = p_recap);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_recap_covers"("p_recap" "uuid", "p_lessons" "uuid"[]) OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."set_updated_at"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -4461,7 +4482,9 @@ begin
     title = p_pack -> 'lesson' ->> 'title',
     summary = coalesce(p_pack -> 'lesson' ->> 'summary', ''),
     notes_md = coalesce(p_pack -> 'lesson' ->> 'notes_md', ''),
-    lab_slug = p_pack -> 'lesson' ->> 'lab_slug'
+    lab_slug = p_pack -> 'lesson' ->> 'lab_slug',
+    kind = coalesce(p_pack -> 'lesson' ->> 'kind', 'lesson'),
+    mistakes = coalesce(p_pack -> 'lesson' -> 'mistakes', '[]'::jsonb)
   where id = p_lesson_id;
   if not found then
     raise exception 'lesson not found' using errcode = 'P0002';
@@ -8471,6 +8494,11 @@ GRANT ALL ON FUNCTION "public"."set_lesson_published_at"() TO "service_role";
 REVOKE ALL ON FUNCTION "public"."set_notification_prefs"("p_push" boolean, "p_weekly_email" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_notification_prefs"("p_push" boolean, "p_weekly_email" boolean) TO "authenticated";
 GRANT ALL ON FUNCTION "public"."set_notification_prefs"("p_push" boolean, "p_weekly_email" boolean) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_recap_covers"("p_recap" "uuid", "p_lessons" "uuid"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_recap_covers"("p_recap" "uuid", "p_lessons" "uuid"[]) TO "service_role";
 
 
 
