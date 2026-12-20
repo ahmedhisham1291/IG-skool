@@ -1,4 +1,4 @@
--- Review 20 Dec morning, accounts (docs/adr/0021, 0025 and 0050 addenda): four small fixes.
+-- Review 20 Dec morning, accounts (docs/adr/0021, 0025, 0057 and 0059 addenda): four small fixes.
 
 -- 1. The lock on wrong passwords and wrong second-step codes counts the failures of the last
 -- p_lock_s seconds, so p_max failures inside ANY p_lock_s seconds lock (10 in 15 minutes for a
