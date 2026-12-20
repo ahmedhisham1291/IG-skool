@@ -69,8 +69,11 @@ natural motion and the Year 8 tone, so the path must not fix one look.
 - The four approved videos are made by the workflow from the repository and the kept takes,
   with no mp4 or mp3 in the repository. Run locally, the path gives audio streams identical
   packet for packet to the delivered files (W200 pull request).
-- A rich video is rendered in Chrome at about three seconds per second of video on two cores;
-  a run with several new rich lessons takes as long.
+- A rich video is rendered in Chrome at about three seconds per second of video on two cores,
+  and about eleven on the GitHub runner with one page (the first publish took 62 minutes for
+  Perimeter, so a run of 120 minutes held one lesson). Scenes are therefore drawn by several
+  pages at once (`RICH_RENDER_JOBS`, default one less than the cores); each scene is its own
+  file, so the picture does not depend on the number.
 - The renderer's frame check compares the file with the page in the same Chrome, not with an
   approved file: a Chrome difference would pass the check. That is why Chrome is pinned.
 - `voice.json` is written by whoever builds the track for a new rich lesson; it may use any of

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import test from 'node:test';
 import { checkFrames } from '../src/produce.mjs';
-import { fileFor, roots } from '../src/picture.mjs';
+import { fileFor, renderJobs, roots } from '../src/picture.mjs';
 import { parseVoice, placeSlices, VoiceError, voiceSeconds } from '../src/voice.mjs';
 
 const base = () => ({
@@ -94,4 +94,12 @@ test('the frames checked are the middles of six scenes spread over the video', (
   const frames = checkFrames(scenes);
   assert.deepEqual(frames, [525, 1647, 3143, 4795, 6422, 8026]);
   assert.deepEqual(checkFrames([10, 20]), [150, 600]);
+});
+
+test('scenes are drawn by one page less than the cores, or as many as RICH_RENDER_JOBS asks', () => {
+  assert.equal(renderJobs({}, 4), 3);
+  assert.equal(renderJobs({}, 1), 1);
+  assert.equal(renderJobs({ RICH_RENDER_JOBS: '2' }, 16), 2);
+  assert.equal(renderJobs({ RICH_RENDER_JOBS: 'many' }, 2), 1);
+  assert.equal(renderJobs({ RICH_RENDER_JOBS: '50' }, 2), 8);
 });

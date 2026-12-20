@@ -7,6 +7,7 @@
 import { spawn } from 'node:child_process';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
@@ -129,35 +130,63 @@ const SCENE_ARGS = (out) => [
   out,
 ];
 
+/** How many scenes are drawn at once: RICH_RENDER_JOBS, else one less than the machine's cores. */
+export function renderJobs(env = process.env, cores = availableParallelism()) {
+  const asked = Number(env.RICH_RENDER_JOBS);
+  return Number.isInteger(asked) && asked >= 1 ? Math.min(asked, 8) : Math.max(1, cores - 1);
+}
+
+/** Draws one scene (frames from `start`) into its own file, with one open page. */
+async function renderScene(page, { i, start, dur }, work) {
+  const tmp = path.resolve(work, `scene-${i + 1}.tmp.mp4`);
+  const fin = path.resolve(work, `scene-${i + 1}.mp4`);
+  const n = Math.round(dur * FPS);
+  await encode(SCENE_ARGS(tmp), async (stdin) => {
+    for (let f = 0; f < n; f++) {
+      const buf = await page.shot(start + f / FPS, 'jpeg');
+      if (!stdin.write(buf)) await new Promise((r) => stdin.once('drain', r));
+    }
+  });
+  await rename(tmp, fin);
+  return { fin, n };
+}
+
 /**
- * Renders the picture to `out` (an absolute path; the scene files go in `work`). Answers the
- * scene lengths. `log` gets one line per scene.
+ * Renders the picture to `out` (an absolute path; the scene files go in `work`). Scenes are drawn
+ * by `renderJobs()` pages at once, each scene into its own file, so the picture is the same
+ * whatever the number. Answers the scene lengths. `log` gets one line per scene.
  */
 export async function renderPicture({ pageDir, out, work, log = () => {} }) {
   await mkdir(work, { recursive: true });
-  const page = await openPage(pageDir);
+  const first = await openPage(pageDir);
+  const pages = [first];
   const files = [];
   try {
+    // Each scene's first moment, summed in scene order exactly as one page would.
     let start = 0;
-    const t0 = Date.now();
-    for (const [i, dur] of page.scenes.entries()) {
-      const tmp = path.resolve(work, `scene-${i + 1}.tmp.mp4`);
-      const fin = path.resolve(work, `scene-${i + 1}.mp4`);
-      const n = Math.round(dur * FPS);
-      await encode(SCENE_ARGS(tmp), async (stdin) => {
-        for (let f = 0; f < n; f++) {
-          const buf = await page.shot(start + f / FPS, 'jpeg');
-          if (!stdin.write(buf)) await new Promise((r) => stdin.once('drain', r));
-        }
-      });
-      await rename(tmp, fin);
-      files.push(fin);
+    const queue = first.scenes.map((dur, i) => {
+      const job = { i, start, dur };
       start += dur;
-      log(`rich.scene ${i + 1} frames=${n} elapsed_s=${((Date.now() - t0) / 1000).toFixed(0)}`);
-    }
-    if (page.errors.length > 0) throw new Error(`rich_page_error ${page.errors[0]}`);
+      return job;
+    });
+    const jobs = Math.min(renderJobs(), queue.length);
+    for (let k = 1; k < jobs; k++) pages.push(await openPage(pageDir));
+    const t0 = Date.now();
+    await Promise.all(
+      pages.map(async (page) => {
+        for (let job = queue.shift(); job; job = queue.shift()) {
+          const { fin, n } = await renderScene(page, job, work);
+          files[job.i] = fin;
+          log(
+            `rich.scene ${job.i + 1} frames=${n} elapsed_s=${((Date.now() - t0) / 1000).toFixed(0)} pages=${jobs}`,
+          );
+        }
+      }),
+    );
+    const errors = pages.flatMap((p) => p.errors);
+    if (errors.length > 0) throw new Error(`rich_page_error ${errors[0]}`);
   } finally {
-    await page.close();
+    await Promise.all(pages.map((p) => p.close()));
   }
   // The join reads absolute paths: a relative one is taken from the list file's folder.
   const list = path.resolve(work, 'list.txt');
@@ -176,7 +205,7 @@ export async function renderPicture({ pageDir, out, work, log = () => {} }) {
     '+faststart',
     path.resolve(out),
   ]);
-  return page.scenes;
+  return first.scenes;
 }
 
 /** PNG stills of the page at the given seconds of the video, for the frame check. */
