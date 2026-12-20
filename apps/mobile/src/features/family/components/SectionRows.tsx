@@ -1,10 +1,13 @@
-// A child's sections as rows: lessons done, the arc, and the section's average grade, under one
-// heading per book when the year follows books (W181).
+// A child's chapters as rows: lessons done, the arc, and the chapter's exam grade, under one
+// collapsible heading per book (W181, docs/adr/0112). Books start collapsed; what the parent opens
+// is remembered on this device, per child.
 import { groupByBook, type SectionProgressRow } from '@ig-skool/shared';
 import { View } from 'react-native';
 import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
-import { Arc, Row, Text } from '@/ui';
+import { bookKey, isOpen } from '@/lib/openParts';
+import { useOpenParts } from '@/lib/openPartsStore';
+import { Arc, Disclosure, Row } from '@/ui';
 import { sortSections } from '../model/progress';
 
 const words = strings.family;
@@ -17,25 +20,37 @@ export function SectionRows({
   onOpen: (sectionId: string) => void;
 }) {
   const groups = groupByBook(sortSections(sections));
+  const kid = sections[0]?.kid_id ?? null;
+  const { open, toggle } = useOpenParts(kid ? `parent-${kid}` : null);
   return (
     <View>
-      {groups.map((group) => (
-        <View key={group.book ?? ''}>
-          {group.book ? (
-            <Text variant="label" tone="textMuted" accessibilityRole="header">
-              {group.book}
-            </Text>
-          ) : null}
-          {group.units.map((section, i) => (
-            <SectionLine
-              key={section.section_id}
-              section={section}
-              onOpen={onOpen}
-              last={i === group.units.length - 1}
-            />
-          ))}
-        </View>
-      ))}
+      {groups.map((group) => {
+        const lines = group.units.map((section, i) => (
+          <SectionLine
+            key={section.section_id}
+            section={section}
+            onOpen={onOpen}
+            last={i === group.units.length - 1}
+          />
+        ));
+        if (!group.book) return <View key="">{lines}</View>;
+        const key = bookKey(group.units[0]?.subject_id ?? '', group.book);
+        const done = group.units.reduce((n, u) => n + u.lessons_completed, 0);
+        const total = group.units.reduce((n, u) => n + u.lessons_total, 0);
+        return (
+          <Disclosure
+            key={key}
+            level="book"
+            title={group.book}
+            subtitle={strings.learn.outline.bookValue(done, total)}
+            open={isOpen(open, key)}
+            onToggle={() => toggle(key)}
+            testID={`kid-book-${group.book}`}
+          >
+            {lines}
+          </Disclosure>
+        );
+      })}
     </View>
   );
 }
@@ -50,9 +65,12 @@ function SectionLine({
   last: boolean;
 }) {
   const value = words.kid.section(section.lessons_completed, section.lessons_total);
+  const title = section.book
+    ? strings.learn.chapter(section.section_position % 100, section.section_title)
+    : section.section_title;
   return (
     <Row
-      title={section.section_title}
+      title={title}
       subtitle={
         section.avg_best_exam_pct === null
           ? words.kidCard.noGrade

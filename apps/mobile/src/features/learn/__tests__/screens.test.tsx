@@ -11,7 +11,7 @@ import {
   sampleRecapLesson,
   sampleUnitTestRow,
 } from '../model/samples';
-import { bookKey } from '../model/collapse';
+import { bookKey } from '@/lib/openParts';
 import { LearnView } from '../screens/LearnScreen';
 import { LessonView, type LessonViewProps } from '../screens/LessonScreen';
 import { SectionView } from '../screens/SectionScreen';
@@ -36,7 +36,9 @@ describe('LearnView', () => {
     expect(screen.getByText(words.continue.resumeAt('3:12'))).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: words.continue.resume }));
     expect(onOpenLesson).toHaveBeenCalledWith(sampleId(103));
-    await fireEvent.press(screen.getByRole('button', { name: words.outline.enter('Algebra') }));
+    await fireEvent.press(
+      screen.getByRole('button', { name: strings.kit.disclosure.enter('Algebra') }),
+    );
     expect(onOpenSection).toHaveBeenCalledWith(sampleId(11));
   });
 

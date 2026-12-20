@@ -35,6 +35,12 @@ export const strings = {
     internal: 'Something went wrong on our side. Try again in a moment.',
   } satisfies Record<ErrorCode, string>,
   kit: {
+    /** A collapsible heading (docs/adr/0112). */
+    disclosure: {
+      expand: (title: string) => `${title}, collapsed. Show its contents`,
+      collapse: (title: string) => `${title}, expanded. Hide its contents`,
+      enter: (title: string) => `Open ${title}`,
+    },
     back: 'Back',
     close: 'Close',
     checkAgain: 'Check again',
@@ -318,6 +324,7 @@ export const strings = {
         'Answer in any order. Flag a question to come back to it.',
         'Your answers are sent when you submit, or by themselves when time is up.',
         'Solutions appear after you submit.',
+        'New questions each try.',
       ],
       start: 'Start exam',
       resume: 'Resume exam',
@@ -410,9 +417,6 @@ export const strings = {
     /** A book unit as a chapter (docs/adr/0112): "Chapter 1: Integers". */
     chapter: (n: number, title: string) => `Chapter ${n}: ${title}`,
     outline: {
-      expand: (title: string) => `${title}, collapsed. Show its contents`,
-      collapse: (title: string) => `${title}, expanded. Hide its contents`,
-      enter: (title: string) => `Open ${title}`,
       bookValue: (done: number, total: number) => `${done} of ${total} lessons done`,
     },
     recap: {
@@ -493,6 +497,7 @@ export const strings = {
       best: 'Best score',
       notYet: 'Not tried yet',
       how: 'You see the worked solution after each answer.',
+      fresh: 'New questions each try.',
       start: 'Start quiz',
       again: 'Try the quiz again',
     },

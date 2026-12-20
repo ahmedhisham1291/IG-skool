@@ -10,7 +10,7 @@ import { Slot, samplePictureUri, type GalleryEntry, type SlotSample } from '@/ui
 import { PlayerToolbar } from '../components/PlayerToolbar';
 import { VideoComing } from '../components/VideoComing';
 import { VideoFrame, VideoLoading, VideoMessage, VideoStill } from '../components/VideoFrame';
-import { bookKey, chapterKey, type OpenState } from '../model/collapse';
+import { bookKey, chapterKey, type OpenState } from '@/lib/openParts';
 import type { LessonDetail, LessonTab } from '../model/lesson';
 import { findLesson, findSection, type OutlineLesson } from '../model/outline';
 import {

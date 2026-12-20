@@ -1,4 +1,4 @@
-// Which books and chapters of the Learn page are open (docs/adr/0112). Everything starts
+// Which books and chapters of a list are open (docs/adr/0112). Everything starts
 // collapsed; what the kid opens is remembered on the device, per kid, and nowhere else. Pure.
 
 /** The open parts, by key; a part not listed is closed. */

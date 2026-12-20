@@ -65,6 +65,9 @@ export function QuizPanel({
       <Text variant="body" tone="textMuted">
         {words.how}
       </Text>
+      <Text variant="body" tone="textMuted">
+        {words.fresh}
+      </Text>
       <Button
         label={(stats?.quizAttemptsSubmitted ?? 0) > 0 ? words.again : words.start}
         onPress={() => onStart(quiz.id)}
