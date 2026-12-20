@@ -478,8 +478,8 @@ folders exist they are on branch `w190-lab-standard-pilot` in `pilots/labs/`.
 - **Fun and world**: the characters and places of the lesson's video (Omar, Teta, the ginger cat,
   Egyptian places) speak in the bubble above the scene (`Kit.say`), which stays in view; humour in
   the reactions, never in the way; short sentences, no exclamation marks, no emoji.
-- **Exact maths**: all numbers in one `<script type="application/json" id="lab-data">`, every
-  answer computed, `Kit.check` at start, and a `lab.test.mjs` next to the lab that recomputes every
+- **Exact maths**: all numbers in one object literal given to `Kit.data({...})` in the lab's
+  script (never read from the page), every answer computed, `Kit.check` at start, and a `lab.test.mjs` next to the lab that recomputes every
   answer and compares it with the video and book facts (CI runs `content/**/lab.test.mjs`). Prove
   it once by changing a number: the test must fail.
 - **Screens**: walked by touch at 360, 390, 430 and 820 points with no sideways scroll, targets of

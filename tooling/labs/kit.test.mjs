@@ -25,14 +25,81 @@ test('a replacement pattern in the kit is inserted as written', () => {
   assert.match(buildLab(src, '', "s.replace(/a/, '$&$1')"), /'\$&\$1'/);
 });
 
-test('the kit escapes text: a tag inside a label stays text', async () => {
+/** A small stand-in for the page: elements keep children and text; any markup parsing fails. */
+function fakeDocument() {
+  const node = (tag) => {
+    const n = {
+      tag,
+      children: [],
+      attrs: {},
+      className: '',
+      appendChild: (c) => (n.children.push(c), c),
+      setAttribute: (k, v) => (n.attrs[k] = String(v)),
+      insertAdjacentHTML: (_, html) => n.children.unshift({ tag: '#markup', html }),
+      get textContent() {
+        return n.children.map((c) => c.textContent ?? '').join('');
+      },
+      set textContent(v) {
+        n.children = v ? [{ tag: '#text', textContent: String(v) }] : [];
+      },
+    };
+    Object.defineProperty(n, 'innerHTML', {
+      set() {
+        throw new Error('innerHTML used');
+      },
+    });
+    return n;
+  };
+  const byId = {};
+  return {
+    byId,
+    document: {
+      getElementById: (id) => (byId[id] ??= node('div')),
+      createElement: node,
+      createTextNode: (t) => ({ tag: '#text', textContent: t }),
+    },
+  };
+}
+
+async function loadKit() {
   const { readFileSync } = await import('node:fs');
   const { runInNewContext } = await import('node:vm');
   const src = readFileSync(new URL('./kit/kit.js', import.meta.url), 'utf8');
-  const sandbox = { window: {}, document: { getElementById: () => null } };
+  const fake = fakeDocument();
+  const sandbox = { window: {}, document: fake.document };
   runInNewContext(`${src}\nthis.Kit = Kit;`, sandbox);
-  const nasty = '<scr<script>ipt>alert(1)</script> and <img src=x onerror="go()">';
-  const out = sandbox.Kit.esc(nasty);
+  return { Kit: sandbox.Kit, byId: fake.byId };
+}
+
+const NASTY = '<scr<script>ipt>alert(1)</script> and <img src=x onerror="go()">';
+
+test('typed or built text is shown as text: feedback, bubble and working never parse markup', async () => {
+  const { Kit, byId } = await loadKit();
+  Kit.feedback(NASTY, 'bad');
+  assert.equal(byId.feedback.textContent, NASTY);
+  Kit.say('omar', 'happy', NASTY);
+  const markup = byId.say.children.filter((c) => c.tag === '#markup');
+  assert.equal(markup.length, 1);
+  assert.doesNotMatch(markup[0].html, /script|onerror/);
+  assert.equal(byId.say.textContent, `Omar: ${NASTY}`);
+  Kit.work(
+    [
+      { l: NASTY, r: '5' },
+      { row: NASTY, ans: true },
+    ],
+    NASTY,
+  );
+  assert.equal(byId.work.textContent, `${NASTY}=5${NASTY}${NASTY}`);
+  Kit.show(Kit.$('eq'), ['3', Kit.X, ' ', { cls: 'rel-bad', t: '<' }, ' 19']);
+  const italic = byId.eq.children.find((c) => c.tag === 'i');
+  assert.equal(italic.textContent, 'x');
+  assert.equal(byId.eq.textContent, '3x < 19');
+});
+
+test('the kit escapes text: a tag inside a label stays text', async () => {
+  const { Kit } = await loadKit();
+  const nasty = NASTY;
+  const out = Kit.esc(nasty);
   assert.doesNotMatch(out, /[<>"]/);
   assert.equal(
     out.replace(
@@ -41,7 +108,7 @@ test('the kit escapes text: a tag inside a label stays text', async () => {
     ),
     nasty,
   );
-  const attrs = sandbox.Kit.piece('block', '1" onclick="x', nasty);
+  const attrs = Kit.piece('block', '1" onclick="x', nasty);
   assert.doesNotMatch(attrs, /<|onclick="x/);
   assert.match(attrs, /aria-label="&lt;scr&lt;script&gt;ipt&gt;/);
 });

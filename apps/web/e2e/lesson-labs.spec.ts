@@ -7,7 +7,7 @@ import { LAB_SLUGS } from '@ig-skool/shared';
 import { openLab, smallTargets, touchDragTo, touchTap } from './lab-helpers';
 
 const SLUG = {
-  equations: 'y8-l8-2-5a-solving-equations',
+  equations: 'y8-2-5-0a-solving-equations',
 } as const;
 
 const eq = (page: Page) => page.locator('#eq');
