@@ -50,7 +50,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
 1. **You.** resend.com: sign up, Domains, Add domain, `vehiclecoders.com`. Resend shows DNS records
    (SPF, DKIM): add them where vehiclecoders.com is registered, then wait for "Verified". API Keys,
    Create API key, permission "Sending access", domain vehiclecoders.com. Copy the key. Choose the
-   sender, for example `IG Skool <no-reply@vehiclecoders.com>`.
+   sender, for example `IG Skoool <no-reply@vehiclecoders.com>`.
 
 ### B. The project and its secrets on GitHub
 
@@ -69,13 +69,13 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
      automatic deploys" below says why).
    - **Environment secrets**, Add environment secret, one by one:
      `SUPABASE_PRODUCTION_ACCESS_TOKEN` (step 3), `RESEND_API_KEY` (step 1).
-   - **Environment variables**, Add environment variable: `EMAIL_FROM` = `IG Skool <no-reply@vehiclecoders.com>`.
+   - **Environment variables**, Add environment variable: `EMAIL_FROM` = `IG Skoool <no-reply@vehiclecoders.com>`.
    - Only if the project is not named `ig-skool-production`: the variable
      `SUPABASE_PRODUCTION_PROJECT_REF` = the reference id (Project Settings, General).
 
 ### C. The robot check and the web panel
 
-5. **You.** dash.cloudflare.com, Turnstile, Add widget: name "IG Skool", hostname
+5. **You.** dash.cloudflare.com, Turnstile, Add widget: name "IG Skoool", hostname
    `ig-skool.vercel.app`, mode "Managed". Copy the site key and the secret key. Add the secret key
    to the GitHub environment `production` as the secret `TURNSTILE_SECRET_KEY`.
 6. **You.** Vercel, the panel at https://ig-skool.vercel.app.
@@ -157,7 +157,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
     environment `production`, and builds the profile `production` (update channel `production`)
     and sends it to TestFlight. The app is the same App Store app as the test builds:
     bundle id **`com.igskool.app`** (the default in `apps/mobile/app.config.ts`, fixed by the first
-    TestFlight upload). Test builds are named "IG Skool Test" on the phone: never submit those for
+    TestFlight upload). Test builds are named "IG Skoool Test" on the phone: never submit those for
     review. Instead of the Mac, the "App build" workflow (target `production`, confirm `production`) can
     make this build once its one-time steps are done. JavaScript-only fixes later: the "App update"
     workflow by hand, target `production` ([`APP_UPDATES.md`](APP_UPDATES.md), "How app fixes reach phones").
@@ -281,7 +281,7 @@ Everything the test project relaxes is strict in production:
 | Lesson publishing | On every merge; `PUBLISH_WITHOUT_VIDEO` may publish without video | By hand only, typed confirmation; never without a ready video |
 | Who can run it | Anyone who can run workflows, any branch | `main` only (environment rules); after the one-time steps for automatic deploys also, by itself, every merge that changes server code once CI has passed for that commit |
 | Web panel goes live | On every merge | On every merge, once the production server holds its server code (Vercel Deployment Checks) |
-| Phone app | EAS `preview`, profile `test`, channel `test`, "IG Skool Test" | EAS `production`, profile `production`, channel `production`, "IG Skool" |
+| Phone app | EAS `preview`, profile `test`, channel `test`, "IG Skoool Test" | EAS `production`, profile `production`, channel `production`, "IG Skoool" |
 | Web panel | `ig-skool-test` on Vercel | `ig-skool` on Vercel, https://ig-skool.vercel.app |
 
 ## Before you invite real families

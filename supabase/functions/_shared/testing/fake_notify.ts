@@ -346,7 +346,7 @@ export function notifySetup(
     push: options.push === false ? null : push,
     email: options.email === false ? null : email,
     cronSecret: CRON_SECRET,
-    appName: 'IG Skool',
+    appName: 'IG Skoool',
     now: () => new Date(clock.now),
     sleep: () => Promise.resolve(),
     log: { error: (event, data) => errors.push({ event, data }) },

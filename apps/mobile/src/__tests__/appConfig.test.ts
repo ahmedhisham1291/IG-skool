@@ -12,7 +12,7 @@ describe('app config', () => {
 
   it('uses the working name and id when nothing is set', () => {
     const config = buildConfig({});
-    expect(config.name).toBe('IG Skool');
+    expect(config.name).toBe('IG Skoool');
     expect(config.ios?.bundleIdentifier).toBe('com.igskool.app');
     expect(config.android?.package).toBe('com.igskool.app');
     expect(config.android?.allowBackup).toBe(false);
@@ -26,12 +26,12 @@ describe('app config', () => {
       name: 'Maths Studio',
       bundleId: 'com.example.maths',
     });
-    expect(identity({ APP_NAME: '  ', APP_BUNDLE_ID: '' }).name).toBe('IG Skool');
+    expect(identity({ APP_NAME: '  ', APP_BUNDLE_ID: '' }).name).toBe('IG Skoool');
   });
 
   it('gives development and preview builds their own name and id', () => {
     expect(identity({ APP_VARIANT: 'development' })).toMatchObject({
-      name: 'IG Skool (dev)',
+      name: 'IG Skoool (dev)',
       bundleId: 'com.igskool.app.dev',
     });
     expect(identity({ APP_VARIANT: 'preview' }).bundleId).toBe('com.igskool.app.preview');

@@ -151,7 +151,7 @@ if [ "$action" = build ] && [ "$platform_arg" = android ] && [ "$target" = test 
     "" \
     "1. Open $page and sign in to expo.dev if it asks." \
     "2. When the page says the build is finished, tap **Install** (or scan the page's QR code with the phone's camera)." \
-    "3. Allow installing apps from your browser when Android asks, then install **IG Skool Test**." \
+    "3. Allow installing apps from your browser when Android asks, then install **IG Skoool Test**." \
     "" \
     "Later JavaScript fixes reach this app by themselves (\"App update\"): open the app, close it fully, open it again."
   exit 0

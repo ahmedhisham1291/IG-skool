@@ -101,7 +101,7 @@ Both are off while the secret `EXPO_TOKEN` is missing: the run is green and says
    expo.dev). It is public, not secret. If you saved it under the Secrets tab instead, that works
    too: the workflows read the variable first, then a repository secret of the same name.
 4. expo.dev, the project `ig-skool`, **Environment variables**: the environment **Preview** must
-   hold the test values: `EAS_PROJECT_ID`, `APP_NAME` = `IG Skool Test`,
+   hold the test values: `EAS_PROJECT_ID`, `APP_NAME` = `IG Skoool Test`,
    `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` of the test project, and if you
    have them `EXPO_PUBLIC_WEB_URL`, `EXPO_PUBLIC_TURNSTILE_SITE_KEY`, `EXPO_PUBLIC_SENTRY_DSN`
    (visibility "Plain text"). Your first build (14 December) was made before the test and
@@ -113,10 +113,10 @@ Both are off while the secret `EXPO_TOKEN` is missing: the run is green and says
    `test`. The summary says whether Expo accepts the token, whether it opens the project, and
    which values step 4 still lacks. A wrong token ends red with one line ("Expo refused
    EXPO_TOKEN..."); the token itself is never shown.
-5. For builds without the Mac: GitHub, Variables tab, `ASC_APP_ID` = App Store Connect, IG Skool,
+5. For builds without the Mac: GitHub, Variables tab, `ASC_APP_ID` = App Store Connect, IG Skoool,
    App Information, **Apple ID** (a number). Not secret.
 6. **One new test build**: Actions, "App build", Run workflow, target `test`. When the TestFlight
-   email arrives, install **IG Skool Test** from TestFlight. It is the same App Store app as your
+   email arrives, install **IG Skoool Test** from TestFlight. It is the same App Store app as your
    current build, so it replaces it on the phone.
    - If that run stops with "App Store Connect API Keys cannot be set up in --non-interactive
      mode", EAS has no App Store Connect key for the app yet. Make the build once with the Mac
@@ -145,12 +145,12 @@ runtime version `0.1.0`, while it talks to the test server. It will **never** re
 from these workflows: test updates go to the channel `test`, and every update now carries the
 fingerprint runtime version, which build 1 does not have. That is safe (it cannot get a production
 update meant for real families), but it means: install the new test build (step 6) to get the
-automatic fixes. Never submit a build named "IG Skool Test" for App Store review.
+automatic fixes. Never submit a build named "IG Skoool Test" for App Store review.
 
 ## Try the app on an Android phone
 
 No Google Play account is needed: the test app is built as an APK that installs straight from
-expo.dev. It is the same app as "IG Skool Test" on the iPhone: the same test server, the same
+expo.dev. It is the same app as "IG Skoool Test" on the iPhone: the same test server, the same
 accounts, the same fixes.
 
 1. GitHub (phone browser is fine), the repository, **Actions**, **App build**, **Run workflow**:
@@ -161,7 +161,7 @@ accounts, the same fixes.
    your Expo account). When the build shows as finished, tap **Install** (or scan the page's QR
    code with the phone's camera).
 4. Android asks whether your browser may install apps ("Install unknown apps"): allow it for this
-   browser, go back, and install **IG Skool Test**. If Google Play Protect warns that it does not
+   browser, go back, and install **IG Skoool Test**. If Google Play Protect warns that it does not
    know the app, choose to install anyway: the app is yours and not in the store yet.
 5. Sign in with the same accounts as on the iPhone test app: your parent account on the test
    server ([`TEST_ENVIRONMENT.md`](TEST_ENVIRONMENT.md), step 9), then a child with "Code for a
