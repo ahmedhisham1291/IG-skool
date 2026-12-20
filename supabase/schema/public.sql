@@ -8014,6 +8014,8 @@ REVOKE ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_
 GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") TO "service_role";
 
+
+
 REVOKE ALL ON FUNCTION "public"."mark_notifications_read"("p_ids" "uuid"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."mark_notifications_read"("p_ids" "uuid"[]) TO "authenticated";
 GRANT ALL ON FUNCTION "public"."mark_notifications_read"("p_ids" "uuid"[]) TO "service_role";
@@ -8369,6 +8371,8 @@ GRANT ALL ON FUNCTION "public"."use_totp_step"("p_user" "uuid", "p_step" bigint)
 REVOKE ALL ON FUNCTION "public"."visible_kid_ids"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."visible_kid_ids"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."visible_kid_ids"() TO "service_role";
+
+
 
 REVOKE ALL ON FUNCTION "public"."web_billing_apply"("p_provider" "text", "p_event_id" "text", "p_environment" "text", "p_txn" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."web_billing_apply"("p_provider" "text", "p_event_id" "text", "p_environment" "text", "p_txn" "jsonb") TO "service_role";
