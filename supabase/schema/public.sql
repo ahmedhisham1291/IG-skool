@@ -1632,6 +1632,21 @@ COMMENT ON FUNCTION "public"."clear_password_lock"() IS 'A new password (a compl
 
 
 
+CREATE OR REPLACE FUNCTION "public"."completable"("l" "public"."lessons") RETURNS boolean
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select public.lesson_completable(l.id)
+$$;
+
+
+ALTER FUNCTION "public"."completable"("l" "public"."lessons") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."completable"("l" "public"."lessons") IS 'Computed field lessons.completable: whether the lesson has something to complete (lesson_completable). False for a coming-soon lesson and a recap item (W204, adr 0117).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."complete_kid_sign_in"("p_code" "uuid", "p_kid" "uuid", "p_device" "text", "p_session" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -2968,6 +2983,7 @@ CREATE OR REPLACE FUNCTION "public"."notification_audience"("p_kind" "text", "p_
     from public.profiles k
     where p_kind = 'lesson_published'
       and k.role = 'kid' and k.deactivated_at is null
+      and public.lesson_completable(p_entity)
       and public.can_access_lesson(k.id, p_entity)
     union all
     select k.id, k.display_name, k.parent_id, a.kid_id is not null
@@ -8101,6 +8117,12 @@ GRANT ALL ON FUNCTION "public"."class_progress_by_kid"("p_class" "uuid") TO "aut
 
 REVOKE ALL ON FUNCTION "public"."clear_password_lock"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."clear_password_lock"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."completable"("l" "public"."lessons") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."completable"("l" "public"."lessons") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."completable"("l" "public"."lessons") TO "service_role";
 
 
 
