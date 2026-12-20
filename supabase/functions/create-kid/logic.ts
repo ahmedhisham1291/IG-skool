@@ -5,7 +5,7 @@
 //
 // Payments (adr 0085): the family limit is the `family.max_kids` setting (8 until the switch).
 // Each of a family's first 3 kids gets a free week, recorded in family_billing, which deleting a
-// kid does not undo. A family on Pro with no free week left must move up first
+// kid does not undo; a kid this function undoes gives its week back first (review A-33). A family on Pro with no free week left must move up first
 // (`upgrade_required`); never while the free period is on.
 import {
   AppError,
@@ -18,6 +18,7 @@ import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import type { BillingStore } from '../_shared/billing_ports.ts';
+import { safeFailure } from '../_shared/log_safe.ts';
 import { callerMemoryHashes } from '../_shared/trial_memory.ts';
 import { input, type output } from './schema.ts';
 
@@ -97,7 +98,14 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
         await callerMemoryHashes(ctx),
       );
     } catch (error) {
-      // No year, consent or free-week record stored, so no kid either.
+      // No year, consent or free-week record stored, so no kid either. A grant that committed
+      // and lost its answer is given back first: the kid's deletion would take its trial row
+      // and leave the family's count one higher for life. Nothing to give back is no change.
+      try {
+        await ctx.billing.revokeFreeWeek(caller.id, created.id);
+      } catch (undo) {
+        ctx.log.error('create-kid.free_week_revoke_failed', { ...safeFailure(undo) });
+      }
       await auth.deleteUser(created.id);
       throw error;
     }

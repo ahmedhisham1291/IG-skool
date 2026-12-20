@@ -3644,6 +3644,7 @@ export type Database = {
       };
       require_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
       restore_kid_code: { Args: { p_code: string }; Returns: undefined };
+      revoke_free_week: { Args: { p_kid: string; p_parent: string }; Returns: boolean };
       revoke_sessions: { Args: { p_keep?: string; p_user: string }; Returns: number };
       save_assessment: {
         Args: {

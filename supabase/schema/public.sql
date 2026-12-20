@@ -3778,6 +3778,41 @@ $$;
 ALTER FUNCTION "public"."restore_kid_code"("p_code" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."revoke_free_week"("p_parent" "uuid", "p_kid" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_removed integer;
+begin
+  if not exists (
+    select 1 from public.profiles k
+    join public.profiles p on p.id = k.parent_id and p.role = 'parent'
+    where k.id = p_kid and k.role = 'kid' and k.parent_id = p_parent
+  ) then
+    raise exception 'not a kid of this parent' using errcode = '22023';
+  end if;
+  perform 1 from public.profiles p where p.id = p_parent for update;
+  perform 1 from public.family_billing f where f.parent_id = p_parent for update;
+  delete from public.entitlements e
+  where e.user_id = p_kid and e.kind = 'trial' and e.source = 'free_week';
+  get diagnostics v_removed = row_count;
+  if v_removed = 0 then
+    return false;
+  end if;
+  update public.family_billing f set trials_used = greatest(f.trials_used - 1, 0)
+  where f.parent_id = p_parent;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."revoke_free_week"("p_parent" "uuid", "p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."revoke_free_week"("p_parent" "uuid", "p_kid" "uuid") IS 'create-kid, before it deletes a kid it could not finish: gives the kid''s free week back to the family (adr 0085). Service role only.';
+
+
 CREATE OR REPLACE FUNCTION "public"."revoke_sessions"("p_user" "uuid", "p_keep" "uuid" DEFAULT NULL::"uuid") RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -8428,6 +8463,11 @@ GRANT ALL ON FUNCTION "public"."require_admin"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."restore_kid_code"("p_code" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."restore_kid_code"("p_code" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."revoke_free_week"("p_parent" "uuid", "p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."revoke_free_week"("p_parent" "uuid", "p_kid" "uuid") TO "service_role";
 
 
 

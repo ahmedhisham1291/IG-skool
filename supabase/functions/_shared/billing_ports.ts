@@ -12,6 +12,11 @@ export interface BillingStore {
    */
   grantFreeWeek(parentId: string, kidId: string, memory: string[]): Promise<string | null>;
   /**
+   * revoke_free_week(): create-kid, before it deletes a kid it could not finish, gives the kid's
+   * free week back (its trial row, then one of trials_used); false when the kid had none.
+   */
+  revokeFreeWeek(parentId: string, kidId: string): Promise<boolean>;
+  /**
    * recompute_family_access(): rebuilds the family's paid places from its subscription and its
    * kids in creation order (delete-kid, after the kid is gone); the number of kids covered.
    */
