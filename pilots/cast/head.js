@@ -98,7 +98,7 @@
     s += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="${skin}"/>`;
     const mw = rx * 0.62,
       mx = X(0),
-      my = cy + ry * 0.5;
+      my = cy + ry * (def.mouthY ?? 0.5);
     if (def.beard && !back) {
       const band = `M ${f(cx - rx - 2)} ${f(cy + ry * 0.36)} Q ${f(mx)} ${f(cy + ry * 0.28)} ${f(cx + rx + 2)} ${f(cy + ry * 0.36)} V ${f(cy + ry + 2)} H ${f(cx - rx - 2)} Z`;
       s += `<g clip-path="url(#${id})" opacity="${def.beard.opacity}"><path d="${band}" fill="${def.beard.color}" fill-rule="evenodd"/></g>`;
@@ -137,6 +137,8 @@
           4,
           def.glasses.color,
         );
+      // def.nose: { w, shade } a narrower or lighter nostril line (Ahmed's fair skin)
+      const nw = def.nose ? def.nose.w : 6;
       const nk = Math.sin(th),
         nx = X(0),
         ny = cy + ry * 0.26,
@@ -144,7 +146,7 @@
       if (Math.abs(nk) > 0.85)
         s += `<path d="M ${f(nx - sg * 2)} ${f(ny - ry * 0.24)} L ${f(nx + sg * rx * 0.2 * Math.abs(nk))} ${f(ny + 2)} Q ${f(nx + sg * rx * 0.12)} ${f(ny + 8)} ${f(nx - sg * 3)} ${f(ny + 6)}" fill="${skin}" stroke="${OUT}" stroke-width="3" stroke-linejoin="round"/>`;
       else
-        s += `<path d="M ${f(nx + nk * 10)} ${f(ny - ry * 0.18)} Q ${f(nx + nk * 16)} ${f(ny)} ${f(nx + nk * 6)} ${f(ny + 5)} M ${f(nx - 6 + nk * 6)} ${f(ny + 3)} Q ${f(nx + nk * 6)} ${f(ny + 8)} ${f(nx + 6 + nk * 6)} ${f(ny + 3)}" fill="none" stroke="${shade(skin, -0.35)}" stroke-width="3" stroke-linecap="round"/>`;
+        s += `<path d="M ${f(nx + nk * 10)} ${f(ny - ry * 0.18)} Q ${f(nx + nk * 16)} ${f(ny)} ${f(nx + nk * 6)} ${f(ny + 5)} M ${f(nx - nw + nk * 6)} ${f(ny + 3)} Q ${f(nx + nk * 6)} ${f(ny + 8)} ${f(nx + nw + nk * 6)} ${f(ny + 3)}" fill="none" stroke="${shade(skin, def.nose ? def.nose.shade : -0.35)}" stroke-width="3" stroke-linecap="round"/>`;
       if (face.blush || def.blush)
         for (const p of [-48, 48])
           if (V(p) > 0.2)

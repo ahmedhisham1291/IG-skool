@@ -1,4 +1,4 @@
-/* Hana: an invented pupil of about 11 in the IG Skool cast (drawn from no photo). Fair skin, two brown braids with mint bands, mint dress with a white collar, white leggings. */
+/* Hana: an invented pupil of about 11 in the IG Skool cast (drawn from no photo). Fair skin, soft mint hijab, mint dress with a white collar and long sleeves, white leggings. */
 /* global Cast */
 Cast.define({
   id: 'hana',
@@ -23,18 +23,9 @@ Cast.define({
     color: '#2A1C14',
     w: 5,
   },
-  hair: {
-    style: 'straight',
-    color: '#3B2418',
-    volume: 6,
-    puff: 5,
-    line: 0.44,
-    quiff: 0.4,
-    coversEars: true,
-    braids: {
-      length: 1.6,
-      band: '#6CC5A0',
-    },
+  hijab: {
+    color: '#BFE8D4',
+    edge: '#6CC5A0',
   },
   beard: null,
   glasses: null,
@@ -44,6 +35,7 @@ Cast.define({
       color: '#6CC5A0',
       length: 0.74,
       collar: true,
+      sleeves: 'long',
       trim: '#FFFFFF',
     },
     bottom: {
@@ -60,5 +52,5 @@ Cast.define({
   signature: '#6CC5A0',
   colour: 'mint',
   personality: 'The dreamer: imagines the story behind the numbers.',
-  look: 'Fair skin, two brown braids with mint bands, mint dress with a white collar, white leggings.',
+  look: 'Fair skin, soft mint hijab, mint dress with a white collar and long sleeves, white leggings.',
 });

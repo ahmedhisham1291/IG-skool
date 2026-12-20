@@ -189,8 +189,8 @@
     let hole = '',
       edge = '';
     if (v > -0.2) {
-      const fx = cx + rx * Math.sin(th) * 0.86,
-        fw = rx * 0.86 * (0.42 + 0.58 * Math.max(0, v)),
+      const fx = cx + rx * Math.sin(th) * 0.74,
+        fw = rx * 0.86 * (0.56 + 0.44 * Math.max(0, v)),
         fy = cy + ry * 0.13,
         fh = ry * 0.93;
       hole = ` M ${f(fx - fw)} ${f(fy)} a ${f(fw)} ${f(fh)} 0 1 0 ${f(fw * 2)} 0 a ${f(fw)} ${f(fh)} 0 1 0 ${f(-fw * 2)} 0 Z`;

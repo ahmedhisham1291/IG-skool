@@ -38,8 +38,10 @@ book) are.
 | Layla   | 12  | Long straight hair with a light fringe, pink dress, navy leggings          | pink            | The leader: reads the question twice and plans before anyone starts   |
 | Hadeer  | 13  | Lavender hijab, white long-sleeved tunic, navy trousers                    | lavender        | The careful checker: finds the slip in everyone's working, her own too |
 | Noha    | 12  | High ponytail, coral T-shirt, denim skirt over dark leggings               | coral           | The racer: fastest runner in the yard, loves timing and speed         |
-| Hana    | 11  | Two braids with mint bands, mint dress with a white collar                 | mint            | The dreamer: imagines the story behind the numbers                    |
+| Hana    | 11  | Soft mint hijab, mint dress with a white collar and long sleeves           | mint            | The dreamer: imagines the story behind the numbers                    |
 | Rehab   | 13  | Burgundy hijab, cream long-sleeved top, long navy skirt                    | burgundy        | The bold one: volunteers first, says "let me try" out loud            |
+
+Three girls wear a hijab (Hadeer, Rehab, Hana) and two do not (Layla, Noha); the owner chose this.
 
 Nobody is "the one who gets it wrong": the slip in a video goes to whoever is next in turn, and
 the kid who finds it is different from the kid who made it.
@@ -80,6 +82,8 @@ proportions scaled to its height and build.
   `card: '3.5'`), `holdUp` (an answer card raised, `props: { card: '42' }`), `holdItem`
   (`props: { item: 'ball' | 'book' | 'apple' | 'ruler' }` or your own `props.svg`), `sit`
   (front), `sitSide`, `sitDesk`, `sitWrite` (front, behind a desk).
+- Per-kid face details (data only): `nose: { w, shade }`, `mouthY`, `mouthColor` (Ahmed uses
+  them so his grin does not read as a moustache on fair skin).
 - Faces: `happy`, `explaining`, `thinking`, `surprised`, `confused`, `oops`, `proud`,
   `laughing`, `tired`, `deadpan`, `listening`, and new `puzzled`, `excited`, `worried`,
   `determined`, `smug`, `cheer`.

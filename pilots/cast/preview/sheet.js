@@ -141,8 +141,8 @@
     ['who always gets it wrong.', 28],
     ['No teacher: the narrator speaks over the scenes.', 28],
     ['', 16],
-    ['To choose: Hadeer and Rehab wear a hijab;', 28, 'Inter', 600, '#C9A35B'],
-    ['Layla, Noha and Hana do not.', 28, 'Inter', 600, '#C9A35B'],
+    ['Hadeer, Rehab and Hana wear a hijab;', 28, 'Inter', 600, '#C9A35B'],
+    ['Layla and Noha do not.', 28, 'Inter', 600, '#C9A35B'],
   ].reduce((y, [t, size, font, weight, color]) => {
     if (t) s += text(nx + 56, y, t, size, { font, weight, color: color || '#DCE2EA' });
     return y + size * 1.7;

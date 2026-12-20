@@ -259,11 +259,14 @@
       w = WAVE0 + waveOrder.indexOf(k.id) * 0.36;
     if (t < w || P.x < -200) return '';
     const p = back(clamp((t - w) / 0.4));
+    // the back row's names sit over their heads, the front row's on the floor under their feet,
+    // so no label covers another kid
+    const below = k.row === 1;
     const hx = P.x,
-      hy = P.y - (d.height + 46) * P.s + (P.pose.bob || 0) * P.s;
+      hy = below ? P.y + 44 : P.y - (d.height + 46) * P.s + (P.pose.bob || 0) * P.s;
     const nw = d.name.length * 13.6 + (/[mM]/.test(d.name) ? 8 : 0),
       tw = nw + 56;
-    return `<g transform="translate(${f(hx)} ${f(hy)}) scale(${f(p)})" opacity="${f(clamp(p))}"><rect x="${f(-tw / 2)}" y="-20" width="${f(tw)}" height="40" rx="20" fill="#FFFFFF" stroke="${INK}" stroke-width="2.5"/><circle cx="${f(-tw / 2 + 21)}" cy="0" r="8" fill="${d.signature}" stroke="${INK}" stroke-width="2"/><text x="${f(-tw / 2 + 37)}" y="8" font-family="Jost" font-weight="600" font-size="24" fill="${INK}">${d.name}</text><path d="M -7 19 L 0 28 L 7 19" fill="#FFFFFF" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+    return `<g transform="translate(${f(hx)} ${f(hy)}) scale(${f(p)})" opacity="${f(clamp(p))}"><rect x="${f(-tw / 2)}" y="-20" width="${f(tw)}" height="40" rx="20" fill="#FFFFFF" stroke="${INK}" stroke-width="2.5"/><circle cx="${f(-tw / 2 + 21)}" cy="0" r="8" fill="${d.signature}" stroke="${INK}" stroke-width="2"/><text x="${f(-tw / 2 + 37)}" y="8" font-family="Jost" font-weight="600" font-size="24" fill="${INK}">${d.name}</text><path d="${below ? 'M -7 -19 L 0 -28 L 7 -19' : 'M -7 19 L 0 28 L 7 19'}" fill="#FFFFFF" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/></g>`;
   }
 
   function frame(t) {

@@ -32,6 +32,12 @@ Cast.define({
     quiff: 0.6,
     spikes: 9,
   },
+  mouthY: 0.57,
+  mouthColor: '#8A2E3C',
+  nose: {
+    w: 3.5,
+    shade: -0.22,
+  },
   beard: null,
   glasses: null,
   outfit: {
