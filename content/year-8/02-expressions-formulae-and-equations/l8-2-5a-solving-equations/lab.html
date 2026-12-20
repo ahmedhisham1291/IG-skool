@@ -1,0 +1,2201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Solving equations lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Solving equations<small>Year 8, Unit 2</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Weigh it without opening it</h1>
+      <p class="intro">
+        An equation is a balance: both sides weigh the same. Take a weight off one pan and the scale
+        tips. Take the same off both pans and it stays level. Undo the steps one at a time, the last
+        step first, then check your answer.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="balance" aria-selected="true">
+          <span class="n">Step 1</span>Balance
+        </button>
+        <button class="tab" role="tab" data-tab="mistake" aria-selected="false">
+          <span class="n">Step 2</span>One side
+        </button>
+        <button class="tab" role="tab" data-tab="machine" aria-selected="false">
+          <span class="n">Step 3</span>Machine
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Free play
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scale"
+            viewBox="0 0 360 376"
+            role="group"
+            aria-label="The date seller's balance scale"
+          ></svg>
+          <svg
+            class="scene"
+            id="machine"
+            viewBox="0 0 360 312"
+            role="group"
+            aria-label="The juice shop number machine"
+            hidden
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="balance">
+            <h2>Do the same to both sides</h2>
+          </div>
+          <div data-panel="mistake" hidden>
+            <h2>Omar changed one side only</h2>
+          </div>
+          <div data-panel="machine" hidden>
+            <h2>Run the machine backwards</h2>
+          </div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden>
+            <h2>Load your own scale</h2>
+            <p>
+              Choose the bags and the extra weight. Omar picks a secret weight for one bag. Then
+              find it.
+            </p>
+            <div id="setup"></div>
+          </div>
+          <p class="goal" id="goal"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Equation</b><span class="f">Two sides that are equal: 3<i>x</i> + 4 = 19</span>
+          </li>
+          <li>
+            <b>Solution</b
+            ><span class="f">The value that makes both sides equal: <i>x</i> = 5</span>
+          </li>
+          <li>
+            <b>Inverse operation</b
+            ><span class="f">Undo + with −, − with +, × with ÷ and ÷ with ×</span>
+          </li>
+          <li>
+            <b>Same on both sides</b
+            ><span class="f">Whatever you do to one side, do to the other: it stays equal</span>
+          </li>
+          <li>
+            <b>Order</b><span class="f">Undo the last step first: the + 4 before the × 3</span>
+          </li>
+          <li><b>Check</b><span class="f">Put the answer back in: 3 × 5 + 4 = 19</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="application/json" id="lab-data">
+      {
+        "cat": 4,
+        "steps": {
+          "balance": { "kind": "scale", "a": 3, "b": 4, "right": [10, 5, 4] },
+          "mistake": { "kind": "scale", "a": 4, "b": 8, "right": [20, 8, 4], "mistake": true },
+          "machine": { "kind": "machine", "times": 2, "minus": 5, "out": 9 }
+        },
+        "practice": [
+          { "kind": "scale", "a": 2, "b": 6, "right": [8, 6] },
+          { "kind": "scale", "a": 5, "b": 3, "right": [20, 10, 5, 3], "cat": true },
+          { "kind": "machine", "times": 3, "minus": 4, "out": 11 },
+          { "kind": "scale", "a": 4, "b": 9, "right": [20, 9, 8] }
+        ]
+      }
+    </script>
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: one JSON block, so the answers are computed and the tests read the same. */
+        function data(id) {
+          return JSON.parse($(id || 'lab-data').textContent);
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** Lab-authored markup only (fixed strings and computed numbers); never text from outside. */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          f.innerHTML = text || '';
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          $('say').innerHTML =
+            face(who, mood) + '<p class="bubble"><b>' + NAMES[who] + ':</b> ' + text + '</p>';
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var html = '';
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) {
+              html += '<span class="row' + ans + '">' + ln.row + '</span>';
+              return;
+            }
+            if (ln.mv)
+              html +=
+                '<span class="l mv">' +
+                ln.mv +
+                '</span><span class="m mv"></span><span class="mv">' +
+                (ln.mvR || ln.mv) +
+                '</span>';
+            html +=
+              '<span class="l' +
+              ans +
+              '">' +
+              ln.l +
+              '</span><span class="m">=</span><span class="' +
+              ans +
+              '">' +
+              ln.r +
+              '</span>';
+          });
+          if (check) html += '<span class="ck">' + check + '</span>';
+          $('work').innerHTML = html;
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '<i>x</i>',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var X = Kit.X;
+        var MINUS = Kit.MINUS;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data();
+        var CAT = DATA.cat;
+        var GROUP = ['#1c6fb7', '#8a6a24', '#0e7a5b', '#c23b3b', '#6b4fa0', '#51607a'];
+        var STROKE = ' stroke="#0f2542" stroke-width="1.5"';
+
+        /* ---- Exact maths: every answer is computed from the data, and checked before use ---- */
+        function total(list) {
+          return list.reduce(function (s, v) {
+            return s + v;
+          }, 0);
+        }
+        function answer(c) {
+          return c.kind === 'scale' ? (total(c.right) - c.b) / c.a : (c.out + c.minus) / c.times;
+        }
+        function sound(c) {
+          var x = answer(c);
+          if (!(x > 0 && Math.floor(x) === x)) return false;
+          if (c.kind === 'machine') return x * c.times - c.minus === c.out;
+          return c.a * x + c.b === total(c.right) && c.right.indexOf(c.b) >= 0 && c.a >= 2;
+        }
+        var ALL = [DATA.steps.balance, DATA.steps.mistake, DATA.steps.machine].concat(
+          DATA.practice,
+        );
+        if (!Kit.check('Equations lab', ALL.map(sound))) return;
+
+        function lhs(a, b) {
+          return (a === 1 ? '' : a) + X + (b ? ' + ' + b : '');
+        }
+
+        /* ---- State ---- */
+        var STEP_KEYS = ['balance', 'mistake', 'machine'];
+        var TOTAL = STEP_KEYS.length + DATA.practice.length;
+        var S;
+        function fresh() {
+          return { tab: 'balance', pi: 0, free: { a: 3, b: 4, x: 6 }, cur: null, done: {} };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function markDone() {
+          var k = S.tab === 'practice' ? 'p' + S.pi : S.tab;
+          if (S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(doneCount(), TOTAL);
+        }
+
+        /* ================= The market scale ================= */
+        var PIVOT = { x: 180, y: 56 };
+        var ARM = 118;
+        var HANG = 196;
+        var svgS = $('scale');
+        var parts = {};
+
+        function newScale(c, free) {
+          var blocks = [{ id: 0, kg: c.b, place: c.mistake ? 'T' : 'L', home: 'L' }];
+          c.right.forEach(function (kg, i) {
+            blocks.push({ id: i + 1, kg: kg, place: 'R', home: 'R' });
+          });
+          return {
+            kind: 'scale',
+            c: c,
+            free: free,
+            a: c.a,
+            x: answer(c),
+            blocks: blocks,
+            lines: [{ l: lhs(c.a, c.b), r: String(total(c.right)), sR: total(c.right) }],
+            cuts: [],
+            groups: 0,
+            tips: c.mistake ? 1 : 0,
+            catOn: false,
+            catGone: false,
+            solved: false,
+            checked: false,
+          };
+        }
+        function weigh(s) {
+          var t = { L: 0, R: 0 };
+          s.blocks.forEach(function (b) {
+            if (b.place === 'L') t.L += b.kg;
+            if (b.place === 'R') t.R += b.kg;
+          });
+          return { L: s.a * s.x + t.L, R: t.R + (s.catOn ? CAT : 0), sL: t.L, sR: t.R };
+        }
+        /* The tilt comes from the real weights: level only when both pans are equal. */
+        function tilt(w) {
+          var d = w.R - w.L;
+          if (d === 0) return 0;
+          return (d > 0 ? 1 : -1) * (4 + 8 * Math.min(1, Math.abs(d) / 10));
+        }
+        /* Ready to split: level, only bags on the left, and more than one bag. */
+        function canSplit(s) {
+          var w = weigh(s);
+          return !s.solved && !s.checked && w.L === w.R && w.sL === 0 && s.a > 1;
+        }
+
+        function weightShape(x, yb, kg, ring) {
+          var w = kg >= 20 ? 23 : 20;
+          return (
+            '<path d="M' +
+            (x - 8) +
+            ' ' +
+            (yb - 34) +
+            ' a8 8 0 0 1 16 0" fill="none" stroke="#0f2542" stroke-width="3.5"/><path class="ring" d="M' +
+            (x - w) +
+            ' ' +
+            yb +
+            ' L' +
+            (x + w) +
+            ' ' +
+            yb +
+            ' L' +
+            (x + w - 4) +
+            ' ' +
+            (yb - 34) +
+            ' L' +
+            (x - w + 4) +
+            ' ' +
+            (yb - 34) +
+            ' Z" fill="#33415c" stroke="' +
+            (ring || '#0f2542') +
+            '" stroke-width="' +
+            (ring ? 3 : 1.5) +
+            '" stroke-linejoin="round"/><text x="' +
+            x +
+            '" y="' +
+            (yb - 13) +
+            '" text-anchor="middle" font-family="Jost" font-size="18" font-weight="500" fill="#fff">' +
+            kg +
+            '</text><text x="' +
+            x +
+            '" y="' +
+            (yb - 3) +
+            '" text-anchor="middle" font-family="Inter" font-size="9" fill="#dce2ea">kg</text>'
+          );
+        }
+        function bagShape(x, yb, label, ring) {
+          var isX = label === 'x';
+          return (
+            '<path d="M' +
+            (x - 15) +
+            ' ' +
+            yb +
+            ' q-3 -18 5 -28 l-3 -6 l6 3 l7 -3 l7 3 l6 -3 l-3 6 q8 10 5 28 Z" fill="#c8945a"' +
+            STROKE +
+            ' stroke-linejoin="round"/><path d="M' +
+            (x - 8) +
+            ' ' +
+            (yb - 28) +
+            ' h16" stroke="#7a4b2f" stroke-width="2"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 13) +
+            '" r="9.5" fill="#fff" stroke="' +
+            (ring || '#0f2542') +
+            '" stroke-width="' +
+            (ring ? 3 : 1.5) +
+            '"/><text x="' +
+            x +
+            '" y="' +
+            (yb - 8.5) +
+            '" text-anchor="middle" font-family="' +
+            (isX ? 'Inter' : 'Jost') +
+            '" font-style="' +
+            (isX ? 'italic' : 'normal') +
+            '" font-size="' +
+            (isX ? 14 : 12) +
+            '" font-weight="600" fill="' +
+            (isX ? '#0f2542' : '#0e7a5b') +
+            '">' +
+            label +
+            '</text>'
+          );
+        }
+
+        /* The scene is built once; the beam and the pans move by CSS transforms. */
+        function buildScene() {
+          var stripes = '';
+          for (var i = 0; i < 15; i += 1) {
+            var col = i % 2 ? '#f5f7fa' : '#2f6fb5';
+            stripes +=
+              '<rect x="' +
+              i * 24 +
+              '" y="0" width="24" height="18" fill="' +
+              col +
+              '"/><circle cx="' +
+              (i * 24 + 12) +
+              '" cy="18" r="7" fill="' +
+              col +
+              '"/>';
+          }
+          svgS.appendChild(
+            Kit.el(
+              'g',
+              { 'aria-hidden': 'true' },
+              '<rect width="360" height="376" fill="#f3e8d6"/><rect y="232" width="360" height="72" fill="#e9dcc5"/>' +
+                stripes +
+                '<path d="M22 25 v8 M338 25 v8" stroke="#0f2542"/><path d="M16 33 h12 l-2 14 h-8 Z" fill="#c23b3b" stroke="#0f2542"/><path d="M332 33 h12 l-2 14 h-8 Z" fill="#0e7a5b" stroke="#0f2542"/>' +
+                '<rect x="175" y="58" width="10" height="244" fill="#b98a4a"' +
+                STROKE +
+                '/><path d="M150 302 h60 l-8 -10 h-44 Z" fill="#b98a4a"' +
+                STROKE +
+                '/>',
+            ),
+          );
+          parts.panL = Kit.el('g', { class: 'swing' });
+          parts.panR = Kit.el('g', { class: 'swing' });
+          parts.beam = Kit.el(
+            'g',
+            { class: 'swing', 'aria-hidden': 'true' },
+            '<path d="M168 38 a14 14 0 0 1 24 0" fill="none"' +
+              STROKE +
+              '/><path d="M180 56 V30" stroke="#c23b3b" stroke-width="2.5" stroke-linecap="round"/><rect x="' +
+              (PIVOT.x - ARM - 6) +
+              '" y="52" width="' +
+              (2 * ARM + 12) +
+              '" height="8" rx="4" fill="#c9a35b"' +
+              STROKE +
+              '/><circle cx="180" cy="56" r="6" fill="#f5f7fa" stroke="#0f2542" stroke-width="2"/>',
+          );
+          parts.beam.style.transformOrigin = PIVOT.x + 'px ' + PIVOT.y + 'px';
+          svgS.appendChild(parts.panL);
+          svgS.appendChild(parts.panR);
+          svgS.appendChild(parts.beam);
+          svgS.appendChild(
+            Kit.el(
+              'g',
+              { 'aria-hidden': 'true' },
+              '<rect x="0" y="302" width="360" height="74" fill="#b8793f"' +
+                STROKE +
+                '/><rect x="6" y="308" width="348" height="64" rx="10" fill="#f6ead3" stroke="#0f2542" stroke-width="1"/>',
+            ),
+          );
+          parts.trayText = Kit.el(
+            'text',
+            {
+              x: 180,
+              y: 345,
+              'text-anchor': 'middle',
+              'font-family': 'Inter',
+              'font-size': 13,
+              fill: '#51607a',
+              'aria-hidden': 'true',
+            },
+            "The seller's tray: weights you take off go here",
+          );
+          svgS.appendChild(parts.trayText);
+          parts.cat = Kit.el('g', { 'aria-hidden': 'true' });
+          parts.tray = Kit.el('g', {});
+          parts.drag = Kit.el('g', { 'pointer-events': 'none' });
+          svgS.appendChild(parts.cat);
+          svgS.appendChild(parts.tray);
+          svgS.appendChild(parts.drag);
+        }
+
+        function blockMarkup(b, x, yb, live, ring) {
+          var attrs = ' aria-hidden="true"';
+          if (live) {
+            var where = { L: 'on the left pan', R: 'on the right pan', T: "on the seller's tray" }[
+              b.place
+            ];
+            var act =
+              b.place === 'T'
+                ? 'Tap to put it back on the ' + (b.home === 'L' ? 'left' : 'right') + ' pan.'
+                : 'Tap to take it off.';
+            attrs = Kit.piece('block', b.id, b.kg + ' kg weight ' + where + '. ' + act);
+          }
+          return (
+            '<g' +
+            attrs +
+            '><rect x="' +
+            (x - 28) +
+            '" y="' +
+            (yb - 50) +
+            '" width="56" height="52" fill="transparent"/>' +
+            weightShape(x, yb, b.kg, ring) +
+            '</g>'
+          );
+        }
+        function stackX(i, n, per, gap) {
+          var row = Math.floor(i / per);
+          var inRow = Math.min(per, n - row * per);
+          return (i - row * per - (inRow - 1) / 2) * gap;
+        }
+        /* The group of each bag, from the lines the kid drew between the bags. */
+        function groupOf(s, k) {
+          var g = 0;
+          for (var i = 0; i < k; i += 1) if (s.cuts[i]) g += 1;
+          return g;
+        }
+        function panMarkup(s, side, live) {
+          var w = weigh(s);
+          var out =
+            '<path d="M-54 2 L0 ' +
+            -HANG +
+            ' L54 2" fill="none" stroke="#8a6a24" stroke-width="1.5" stroke-dasharray="3 3"/>';
+          var list = s.blocks.filter(function (b) {
+            return b.place === side;
+          });
+          var n = side === 'R' && s.groups ? s.groups : list.length;
+          for (var i = 0; i < n; i += 1) {
+            var bx = stackX(i, n, 2, 58);
+            var by = -2 - Math.floor(i / 2) * 50;
+            out +=
+              side === 'R' && s.groups
+                ? blockMarkup({ kg: w.sR / s.groups }, bx, by, false, GROUP[i % GROUP.length])
+                : blockMarkup(list[i], bx, by, live, '');
+          }
+          var top = -2 - Math.ceil(n / 2) * 50;
+          if (side === 'L') {
+            var per = Math.min(s.a, 3);
+            for (var k = 0; k < s.a; k += 1) {
+              out += bagShape(
+                stackX(k, s.a, per, 37),
+                top - Math.floor(k / per) * 38,
+                s.checked ? String(s.x) : 'x',
+                s.groups ? GROUP[groupOf(s, k) % GROUP.length] : '',
+              );
+            }
+          }
+          if (side === 'R' && s.catOn) {
+            out +=
+              '<g' +
+              Kit.piece('cat', 1, 'The cat is on the right pan. Tap to send it off.') +
+              '><rect x="-30" y="' +
+              (top - 60) +
+              '" width="60" height="60" fill="transparent"/><g class="ring">' +
+              Kit.catBody(0, top) +
+              '</g></g>';
+          }
+          return (
+            out + '<path d="M-58 0 H58 Q52 14 0 14 Q-52 14 -58 0 Z" fill="#c9a35b"' + STROKE + '/>'
+          );
+        }
+        /* Split by hand: the bags in a row on the tray; tap between two bags to draw a line. */
+        function stripMarkup(s) {
+          var out = '';
+          var gap = 54;
+          var x0 = 180 - ((s.a - 1) * gap) / 2;
+          for (var k = 0; k < s.a; k += 1)
+            out += bagShape(
+              x0 + k * gap,
+              364,
+              'x',
+              s.groups ? GROUP[groupOf(s, k) % GROUP.length] : '',
+            );
+          for (var i = 0; i < s.a - 1; i += 1) {
+            var mx = x0 + i * gap + gap / 2;
+            var on = !!s.cuts[i];
+            out +=
+              '<g' +
+              Kit.piece(
+                'cut',
+                i,
+                (on ? 'Remove the line' : 'Draw a line') +
+                  ' between bag ' +
+                  (i + 1) +
+                  ' and bag ' +
+                  (i + 2),
+              ) +
+              '><rect x="' +
+              (mx - 27) +
+              '" y="310" width="54" height="60" fill="transparent"/><path class="ring" d="M' +
+              mx +
+              ' 314 V368" stroke="' +
+              (on ? '#c23b3b' : '#c9a35b') +
+              '" stroke-width="' +
+              (on ? 3 : 1.5) +
+              '" stroke-dasharray="' +
+              (on ? 'none' : '3 4') +
+              '"/></g>';
+          }
+          return out;
+        }
+
+        function drawScale(s) {
+          var w = weigh(s);
+          var th = tilt(w);
+          var r = (th * Math.PI) / 180;
+          var live = !s.checked && !s.groups;
+          var splitting = canSplit(s);
+          parts.beam.style.transform = 'rotate(' + th + 'deg)';
+          parts.panL.style.transform =
+            'translate(' +
+            (PIVOT.x - ARM * Math.cos(r)) +
+            'px,' +
+            (PIVOT.y - ARM * Math.sin(r) + HANG) +
+            'px)';
+          parts.panR.style.transform =
+            'translate(' +
+            (PIVOT.x + ARM * Math.cos(r)) +
+            'px,' +
+            (PIVOT.y + ARM * Math.sin(r) + HANG) +
+            'px)';
+          parts.panL.innerHTML = panMarkup(s, 'L', live && !splitting);
+          parts.panR.innerHTML = panMarkup(s, 'R', live && !splitting);
+          var tray = s.blocks.filter(function (b) {
+            return b.place === 'T';
+          });
+          parts.trayText.style.display = tray.length || splitting ? 'none' : '';
+          parts.tray.innerHTML = splitting
+            ? stripMarkup(s)
+            : tray
+                .map(function (b, i) {
+                  return blockMarkup(b, 180 + stackX(i, tray.length, 6, 58), 366, live, '');
+                })
+                .join('');
+          parts.cat.innerHTML = s.catOn ? '' : Kit.catBody(214, 302);
+          var level = th === 0;
+          var lighter = w.L < w.R ? 'left' : 'right';
+          var L = lhs(s.a, w.sL);
+          var R = (w.sR || '0') + (s.catOn ? ' + cat' : '');
+          svgS.setAttribute(
+            'aria-label',
+            'Balance scale. Left pan ' +
+              (s.a === 1 ? '' : s.a) +
+              'x' +
+              (w.sL ? ' + ' + w.sL : '') +
+              ', right pan ' +
+              R +
+              (level ? '. It is level.' : '. It is tipped: the ' + lighter + ' pan is lighter.'),
+          );
+          $('eq').innerHTML =
+            L +
+            ' <span class="' +
+            (level ? 'rel-ok' : 'rel-bad') +
+            '">' +
+            (level ? '=' : w.L < w.R ? '&lt;' : '&gt;') +
+            '</span> ' +
+            R;
+          $('hintline').textContent = s.catOn
+            ? 'Tipped: the cat is on the right pan.'
+            : s.checked
+              ? 'Every bag weighs ' + s.x + ' kg, and the scale is level.'
+              : splitting
+                ? 'Tap between two bags on the tray to split them into equal groups.'
+                : level
+                  ? 'Level: both pans weigh the same. Drag a weight, or tap it.'
+                  : 'Tipped: the ' + lighter + ' pan is lighter.';
+        }
+
+        function scaleActions(s, act) {
+          var w = weigh(s);
+          if (s.solved) {
+            act.appendChild(
+              button('Check: put ' + s.x + ' back in place of x', 'primary wide', checkScale),
+            );
+            return;
+          }
+          if (s.groups) {
+            var p = document.createElement('p');
+            p.textContent =
+              s.groups +
+              ' groups of ' +
+              s.a / s.groups +
+              (s.a / s.groups === 1 ? ' bag' : ' bags') +
+              ', and ' +
+              w.sR +
+              ' kg in ' +
+              s.groups +
+              ' groups of ' +
+              w.sR / s.groups +
+              ' kg. Each colour balances the same colour.';
+            act.appendChild(p);
+            act.appendChild(button('Keep one group on each pan', 'primary wide', keepGroup));
+            return;
+          }
+          if (canSplit(s)) {
+            var chips = document.createElement('div');
+            chips.className = 'chips';
+            chips.setAttribute('role', 'group');
+            chips.setAttribute('aria-label', 'Or choose a number of groups');
+            for (var k = 2; k <= Math.max(5, s.a); k += 1)
+              chips.appendChild(button(k + ' groups', '', split.bind(null, k)));
+            act.appendChild(chips);
+          }
+        }
+
+        function moveBlock(id, place) {
+          var s = S.cur;
+          var b = s.blocks.filter(function (o) {
+            return o.id === id;
+          })[0];
+          if (!b || b.place === place || s.checked || s.groups) return;
+          var before = weigh(s);
+          b.place = place;
+          s.cuts = [];
+          var w = weigh(s);
+          var lighter = w.L < w.R ? 'left' : 'right';
+          if (w.L === w.R) {
+            var last = s.lines[s.lines.length - 1];
+            var L = lhs(s.a, w.sL);
+            if (L !== last.l || String(w.sR) !== last.r) {
+              var d = w.sR - last.sR;
+              s.lines.push({
+                l: L,
+                r: String(w.sR),
+                mv: (d < 0 ? MINUS + ' ' : '+ ') + Math.abs(d),
+                sR: w.sR,
+              });
+              say(
+                'omar',
+                'happy',
+                (d < 0 ? 'You took ' + -d + ' kg off' : 'You put ' + d + ' kg on') +
+                  ' both pans, and it stayed level. Same on both sides, still equal.',
+              );
+            } else say('omar', 'calm', 'Level again, back where we started.');
+            feedback('', '');
+            if (w.sL === 0 && s.a === 1) solved();
+          } else if (before.L === before.R) {
+            s.tips += 1;
+            if (s.tips === 1) say('cat', 'look', 'Meow? It tipped. Only one pan changed.');
+            else
+              say(
+                'omar',
+                'wow',
+                'Whoa, it tipped. The ' +
+                  lighter +
+                  ' pan is lighter. Do the same to the other pan.',
+              );
+          } else say('omar', 'think', 'Still tipped. The ' + lighter + ' pan is lighter.');
+          draw();
+        }
+        /* The lines drawn by hand make equal groups, unequal groups, or none yet. */
+        function fromCuts() {
+          var s = S.cur;
+          var sizes = [1];
+          for (var i = 0; i < s.a - 1; i += 1) {
+            if (s.cuts[i]) sizes.push(1);
+            else sizes[sizes.length - 1] += 1;
+          }
+          s.groups = 0;
+          if (sizes.length === 1) {
+            say('omar', 'think', 'Draw lines between the bags to make equal groups.');
+          } else if (
+            sizes.every(function (v) {
+              return v === sizes[0];
+            })
+          ) {
+            s.groups = sizes.length;
+            say('omar', 'happy', 'Equal groups. Same colour, same weight on both pans.');
+          } else {
+            say('omar', 'think', 'Those groups are not equal: ' + sizes.join(', ') + ' bags.');
+          }
+          feedback('', '');
+          draw();
+        }
+        function toggleCut(i) {
+          var s = S.cur;
+          if (!canSplit(s)) return;
+          s.cuts[i] = !s.cuts[i];
+          fromCuts();
+        }
+        function split(k) {
+          var s = S.cur;
+          if (s.a % k !== 0) {
+            say(
+              'omar',
+              'wow',
+              s.a +
+                ' bags into ' +
+                k +
+                ' equal groups? We would have to cut a bag. The seller says no.',
+            );
+            feedback('Choose a number of groups that ' + s.a + ' bags share equally.', 'bad');
+            return;
+          }
+          s.cuts = [];
+          for (var i = 0; i < s.a - 1; i += 1) s.cuts[i] = (i + 1) % (s.a / k) === 0;
+          fromCuts();
+        }
+        function keepGroup() {
+          var s = S.cur;
+          var each = weigh(s).sR / s.groups;
+          s.lines.push({
+            l: lhs(s.a / s.groups, 0),
+            r: String(each),
+            mv: '÷ ' + s.groups,
+            sR: each,
+          });
+          s.a = s.a / s.groups;
+          s.blocks = [{ id: 50, kg: each, place: 'R', home: 'R' }];
+          s.groups = 0;
+          s.cuts = [];
+          if (s.a === 1) solved();
+          else say('omar', 'happy', 'Still level. Split again to get one bag on its own.');
+          draw();
+        }
+        function solved() {
+          var s = S.cur;
+          s.solved = true;
+          s.lines[s.lines.length - 1].ans = true;
+          say(
+            'omar',
+            'happy',
+            'One bag balances ' + s.x + ' kg, so ' + X + ' = ' + s.x + '. Now check it.',
+          );
+          feedback('', '');
+        }
+        function checkScale() {
+          var s = S.cur;
+          s.checked = true;
+          s.a = s.c.a;
+          s.blocks = newScale(s.c, s.free).blocks;
+          s.blocks[0].place = 'L';
+          var ax = s.c.a * s.x;
+          s.check =
+            'Check: ' +
+            s.c.a +
+            ' × ' +
+            s.x +
+            ' + ' +
+            s.c.b +
+            ' = ' +
+            ax +
+            ' + ' +
+            s.c.b +
+            ' = ' +
+            (ax + s.c.b) +
+            ' ✓';
+          feedback(
+            'Why it works: taking the same weight off both pans keeps them equal, and so does splitting both pans into the same number of equal groups. So one bag weighs ' +
+              s.x +
+              ' kg.',
+            'good',
+          );
+          if (s.free)
+            say('omar', 'happy', 'You solved your own equation. My secret was ' + s.x + ' kg.');
+          else {
+            say('omar', 'happy', doneLine(s));
+            markDone();
+            if (s.c.cat) setTimeout(catJumps.bind(null, s), Kit.reduced ? 0 : 900);
+          }
+          draw();
+        }
+        function doneLine(s) {
+          if (S.tab === 'balance')
+            return 'Checked. Grandma gets ' + 3 * s.x + ' kg of dates, and nobody opened a bag.';
+          if (S.tab === 'mistake')
+            return (
+              'Now I see it: I changed one side only. One bag of oranges weighs ' + s.x + ' kg.'
+            );
+          if (s.c.cat) return 'Checked. Wait, what is the cat doing?';
+          return 'Checked. One bag weighs ' + s.x + ' kg.';
+        }
+        function catJumps(s) {
+          if (S.cur !== s || s.catOn || s.catGone) return;
+          s.catOn = true;
+          say('cat', 'look', 'Meow. How much do I weigh?');
+          feedback(
+            'The cat jumped on the right pan, so the scale tipped. The cat is not in the equation: tap it to send it off.',
+            '',
+          );
+          draw();
+        }
+        function catOff() {
+          var s = S.cur;
+          if (!s || !s.catOn) return;
+          s.catOn = false;
+          s.catGone = true;
+          say('omar', 'happy', 'Off the scale, cat. Level again.');
+          feedback('The scale tipped by exactly the cat: ' + CAT + ' kg.', 'good');
+          draw();
+        }
+        function scaleHint(s) {
+          var w = weigh(s);
+          if (s.solved)
+            return (
+              'Put ' + s.x + ' in place of ' + X + ' in the first line and work out the left side.'
+            );
+          if (s.groups) return 'Keep one group on each pan.';
+          if (w.L !== w.R)
+            return 'The scale is tipped. Do the same to the other pan: take off, or put back, the same weight.';
+          if (w.sL > 0)
+            return (
+              'Undo the + ' +
+              w.sL +
+              ' first: take the ' +
+              w.sL +
+              ' kg off the left pan, then take ' +
+              w.sL +
+              ' kg off the right pan too.'
+            );
+          return (
+            'There are ' +
+            s.a +
+            ' bags. Tap between the bags on the tray to make ' +
+            s.a +
+            ' equal groups.'
+          );
+        }
+
+        /* ================= The number machine ================= */
+        var svgM = $('machine');
+        function newMachine(c) {
+          var minus = c.minus;
+          var times = c.times;
+          return {
+            kind: 'machine',
+            c: c,
+            x: answer(c),
+            mid: c.out + minus,
+            slots: [null, null],
+            checked: false,
+            cards: [
+              {
+                id: 'add',
+                t: '+ ' + minus,
+                f: function (v) {
+                  return v + minus;
+                },
+              },
+              {
+                id: 'mul',
+                t: '× ' + times,
+                f: function (v) {
+                  return v * times;
+                },
+              },
+              {
+                id: 'sub',
+                t: MINUS + ' ' + minus,
+                f: function (v) {
+                  return v - minus;
+                },
+              },
+              {
+                id: 'div',
+                t: '÷ ' + times,
+                f: function (v) {
+                  return v / times;
+                },
+              },
+            ],
+          };
+        }
+        var NEED = ['add', 'div'];
+        function box(x, y, w, text, o) {
+          o = o || {};
+          return (
+            '<rect class="ring" x="' +
+            (x - w / 2) +
+            '" y="' +
+            (y - 24) +
+            '" width="' +
+            w +
+            '" height="48" rx="12" fill="' +
+            (o.fill || '#f6ead3') +
+            '" stroke="' +
+            (o.stroke || '#0f2542') +
+            '" stroke-width="' +
+            (o.sw || 1.5) +
+            '" stroke-dasharray="' +
+            (o.dash || 'none') +
+            '"/><text x="' +
+            x +
+            '" y="' +
+            (y + 7) +
+            '" text-anchor="middle" font-family="Jost" font-size="20" font-weight="500" fill="' +
+            (o.ink || '#0f2542') +
+            '">' +
+            text +
+            '</text>'
+          );
+        }
+        function chalk(x, y, text, size, colour) {
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="middle" font-family="Jost" font-size="' +
+            (size || 20) +
+            '" fill="' +
+            (colour || '#f5f1e6') +
+            '">' +
+            text +
+            '</text>'
+          );
+        }
+        function arrow(x1, x2, y) {
+          return (
+            '<path d="M' +
+            x1 +
+            ' ' +
+            y +
+            ' H' +
+            (x2 - 6) +
+            ' M' +
+            (x2 - 12) +
+            ' ' +
+            (y - 6) +
+            ' L' +
+            (x2 - 4) +
+            ' ' +
+            y +
+            ' L' +
+            (x2 - 12) +
+            ' ' +
+            (y + 6) +
+            '" fill="none" stroke="#f5f1e6" stroke-width="2" stroke-linecap="round"/>'
+          );
+        }
+        function card(m, id) {
+          return m.cards.filter(function (c) {
+            return c.id === id;
+          })[0];
+        }
+        function circle(x, y, fill) {
+          return (
+            '<circle cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="22" fill="' +
+            (fill || 'none') +
+            '" stroke="#f5f1e6" stroke-width="2"/>'
+          );
+        }
+        function drawMachine(m) {
+          var c = m.c;
+          var h =
+            '<rect x="2" y="2" width="356" height="308" rx="16" fill="#9a6a3a"' +
+            STROKE +
+            '/><rect x="12" y="12" width="336" height="196" rx="8" fill="#22403a"/>' +
+            chalk(180, 38, 'The machine', 15, '#c9d8cf') +
+            circle(40, 74) +
+            chalk(
+              40,
+              81,
+              m.checked ? String(m.x) : '<tspan font-family="Inter" font-style="italic">x</tspan>',
+            ) +
+            arrow(64, 98, 74) +
+            box(134, 74, 68, '× ' + c.times) +
+            arrow(170, 204, 74) +
+            box(240, 74, 68, MINUS + ' ' + c.minus) +
+            arrow(276, 296, 74) +
+            circle(320, 74) +
+            chalk(320, 81, String(c.out)) +
+            (m.checked ? chalk(187, 64, String(m.x * c.times), 14, '#f3d27a') : '') +
+            chalk(180, 128, 'Backwards: undo the last step first', 15, '#c9d8cf') +
+            circle(40, 166) +
+            chalk(40, 173, String(c.out)) +
+            arrow(64, 98, 166);
+          var v = c.out;
+          [0, 1].forEach(function (i) {
+            var x = i ? 240 : 134;
+            var k = m.slots[i] && card(m, m.slots[i]);
+            if (k) v = k.f(v);
+            h += k
+              ? box(x, 166, 68, k.t, { fill: '#c9a35b' })
+              : box(x, 166, 68, '?', {
+                  fill: 'none',
+                  stroke: '#f5f1e6',
+                  dash: '5 4',
+                  ink: '#f5f1e6',
+                });
+            h += arrow(x + 36, i ? 296 : 204, 166);
+            if (k && i === 0) h += chalk(187, 156, String(v), 14, '#f3d27a');
+          });
+          h +=
+            circle(320, 166, m.slots[1] ? '#0e7a5b' : '') +
+            chalk(320, 173, m.slots[1] ? String(v) : '?');
+          h += chalk(180, 232, 'Cards', 13, '#f6ead3');
+          m.cards.forEach(function (k, i) {
+            var x = 54 + i * 84;
+            if (m.slots.indexOf(k.id) >= 0) {
+              h += box(x, 272, 72, '', { fill: 'none', stroke: '#f6ead3', dash: '4 4' });
+              return;
+            }
+            h +=
+              '<g' +
+              Kit.piece(
+                'op',
+                k.id,
+                'Card ' + k.t.replace(MINUS, 'minus') + '. Tap to put it in the backwards machine.',
+              ) +
+              '><rect x="' +
+              (x - 39) +
+              '" y="246" width="78" height="54" fill="transparent"/>' +
+              box(x, 272, 72, k.t, { fill: '#fff' }) +
+              '</g>';
+          });
+          svgM.innerHTML = h + '<g id="mdrag" pointer-events="none"></g>';
+          $('eq').innerHTML = c.times + X + ' ' + MINUS + ' ' + c.minus + ' = ' + c.out;
+          $('hintline').textContent = m.checked
+            ? m.x + ' goes in and ' + c.out + ' comes out.'
+            : 'Drag a card into the backwards machine, or tap it.';
+        }
+        function machineLines(m) {
+          var c = m.c;
+          var lines = [{ l: c.times + X + ' ' + MINUS + ' ' + c.minus, r: String(c.out) }];
+          if (m.slots[0]) lines.push({ l: c.times + X, r: String(m.mid), mv: '+ ' + c.minus });
+          if (m.slots[1]) lines.push({ l: X, r: String(m.x), mv: '÷ ' + c.times, ans: true });
+          return lines;
+        }
+        function placeCard(id) {
+          var m = S.cur;
+          var c = m.c;
+          if (m.checked || m.slots[1]) return;
+          var slot = m.slots[0] ? 1 : 0;
+          if (id === NEED[slot]) {
+            m.slots[slot] = id;
+            feedback('', '');
+            if (slot === 0)
+              say(
+                'omar',
+                'happy',
+                'Yes. The machine took ' +
+                  c.minus +
+                  ' away, so give ' +
+                  c.minus +
+                  ' back: ' +
+                  c.out +
+                  ' + ' +
+                  c.minus +
+                  ' = ' +
+                  m.mid +
+                  '.',
+              );
+            else
+              say(
+                'omar',
+                'happy',
+                'Yes. ' +
+                  m.mid +
+                  ' ÷ ' +
+                  c.times +
+                  ' = ' +
+                  m.x +
+                  ', so ' +
+                  X +
+                  ' = ' +
+                  m.x +
+                  '. Now check it.',
+              );
+          } else {
+            var t = c.times;
+            var s = MINUS + ' ' + c.minus;
+            var why = {
+              '0sub':
+                s +
+                ' takes away even more. The machine took ' +
+                c.minus +
+                ' away, so give it back.',
+              '0mul': 'The last step was ' + s + ', not × ' + t + '. Undo the last step first.',
+              '0div':
+                '÷ ' +
+                t +
+                ' undoes × ' +
+                t +
+                ', but × ' +
+                t +
+                ' was not the last step. Undo the ' +
+                s +
+                ' first.',
+              '1mul': '× ' + t + ' makes it bigger. What undoes times ' + t + '?',
+              '1sub': 'The ' + s + ' is already undone. Now undo the × ' + t + '.',
+            }[slot + id];
+            say('cat', 'look', 'Meow. The machine coughs out a date stone. ' + why);
+            feedback(why, 'bad');
+          }
+          draw();
+        }
+        function checkMachine() {
+          var m = S.cur;
+          var c = m.c;
+          m.checked = true;
+          m.check =
+            'Check: ' +
+            c.times +
+            ' × ' +
+            m.x +
+            ' ' +
+            MINUS +
+            ' ' +
+            c.minus +
+            ' = ' +
+            m.x * c.times +
+            ' ' +
+            MINUS +
+            ' ' +
+            c.minus +
+            ' = ' +
+            c.out +
+            ' ✓';
+          feedback(
+            'Why it works: each card undoes one step. The machine did × ' +
+              c.times +
+              ' then ' +
+              MINUS +
+              ' ' +
+              c.minus +
+              ', so we undo in the opposite order: + ' +
+              c.minus +
+              ' then ÷ ' +
+              c.times +
+              '.',
+            'good',
+          );
+          say(
+            'omar',
+            'happy',
+            m.x + ' goes in, ' + c.out + ' comes out. Machine fixed. Juice for everyone.',
+          );
+          markDone();
+          draw();
+        }
+
+        /* ================= Steps, practice and free play ================= */
+        var GOALS = {
+          balance:
+            'Three bags of dates and a 4 kg weight balance 19 kg. The seller will not open a bag. First take a weight off one pan only and watch. Then find one bag.',
+          mistake:
+            'Omar took the 8 kg off the left pan only and wrote 4' +
+            X +
+            ' = 32. Fix the scale, then find one bag of oranges.',
+          machine:
+            'A mystery number goes in. The machine multiplies it by 2, then takes away 5. Out comes 9. You cannot put minus 5 kg on a scale, so run the machine backwards.',
+        };
+        var OPEN = {
+          balance: [
+            'calm',
+            'Grandma wants dates, and the seller will not open a bag. Take a weight off one pan and watch.',
+          ],
+          mistake: ['wow', 'I took the 8 kg off my side. Now it tips, and I do not know why.'],
+          machine: ['think', 'The juice shop machine hides a number. Can we run it backwards?'],
+        };
+        var PRACTICE_OPEN = [
+          'Same trick, new scale.',
+          'Five bags. I will stay quiet this time.',
+          'Another machine. Last step first.',
+          'Last one. No help unless you ask.',
+        ];
+        function challenge() {
+          if (S.tab === 'practice') return DATA.practice[S.pi];
+          if (S.tab === 'free') {
+            var f = S.free;
+            var right = [];
+            var n = f.a * f.x;
+            [20, 10, 5, 2, 1].forEach(function (v) {
+              while (n >= v) {
+                right.push(v);
+                n -= v;
+              }
+            });
+            right.push(f.b);
+            return { kind: 'scale', a: f.a, b: f.b, right: right };
+          }
+          return DATA.steps[S.tab];
+        }
+        function open() {
+          var c = challenge();
+          S.cur = c.kind === 'scale' ? newScale(c, S.tab === 'free') : newMachine(c);
+          feedback('', '');
+          if (OPEN[S.tab]) say('omar', OPEN[S.tab][0], OPEN[S.tab][1]);
+          else if (S.tab === 'free')
+            say(
+              'omar',
+              'calm',
+              'I wrote the weight of one bag on my hand. You choose the bags and the extra weight.',
+            );
+          else say('omar', 'calm', PRACTICE_OPEN[S.pi]);
+          draw();
+        }
+        function goal() {
+          var c = S.cur.c;
+          if (GOALS[S.tab]) return GOALS[S.tab];
+          if (S.tab === 'free')
+            return 'Find the weight of one bag. Omar knows it, but he is not telling.';
+          if (c.kind === 'machine')
+            return (
+              'Solve ' +
+              c.times +
+              X +
+              ' ' +
+              MINUS +
+              ' ' +
+              c.minus +
+              ' = ' +
+              c.out +
+              ' by running the machine backwards.'
+            );
+          return 'Find one bag: solve ' + lhs(c.a, c.b) + ' = ' + total(c.right) + ' on the scale.';
+        }
+        function renderPick() {
+          var pick = $('pick');
+          pick.textContent = '';
+          DATA.practice.forEach(function (c, n) {
+            var isDone = S.done['p' + n];
+            var b = button(
+              (isDone ? '✓ ' : '') + (n + 1),
+              n === S.pi ? 'chosen' : '',
+              function () {
+                S.pi = n;
+                open();
+              },
+              'Challenge ' + (n + 1) + (isDone ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', n === S.pi ? 'true' : 'false');
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+        /* Omar's secret: a different whole number of kilograms, 1 to 9. */
+        function newSecret() {
+          S.free.x = 1 + ((S.free.x + Math.floor(Math.random() * 8)) % 9);
+        }
+        function renderSetup() {
+          var boxEl = $('setup');
+          boxEl.textContent = '';
+          [
+            ['a', 'Bags of dates', 1, 6],
+            ['b', 'Extra weight on the left, kg', 1, 9],
+          ].forEach(function (row) {
+            var k = row[0];
+            var line = document.createElement('div');
+            line.className = 'stepper';
+            var name = document.createElement('span');
+            name.textContent = row[1];
+            var out = document.createElement('output');
+            out.textContent = String(S.free[k]);
+            var change = function (d) {
+              var v = S.free[k] + d;
+              if (v < row[2] || v > row[3]) return;
+              S.free[k] = v;
+              open();
+            };
+            var minus = button(MINUS, '', change.bind(null, -1), 'Less: ' + row[1]);
+            minus.disabled = S.free[k] <= row[2];
+            var plus = button('+', '', change.bind(null, 1), 'More: ' + row[1]);
+            plus.disabled = S.free[k] >= row[3];
+            [name, minus, out, plus].forEach(function (e) {
+              line.appendChild(e);
+            });
+            boxEl.appendChild(line);
+          });
+          boxEl.appendChild(
+            button('Omar, pick a new secret weight', 'wide', function () {
+              newSecret();
+              open();
+            }),
+          );
+        }
+        function draw() {
+          var cur = S.cur;
+          var isScale = cur.kind === 'scale';
+          svgS.toggleAttribute('hidden', !isScale);
+          svgM.toggleAttribute('hidden', isScale);
+          if (isScale) drawScale(cur);
+          else drawMachine(cur);
+          Kit.work(isScale ? cur.lines : machineLines(cur), cur.checked ? cur.check : '');
+          $('goal').innerHTML = goal();
+          var act = $('act');
+          act.textContent = '';
+          if (cur.checked) {
+            var next = nextStep();
+            if (next) act.appendChild(button(next[0], 'primary wide', next[1]));
+          } else if (isScale) scaleActions(cur, act);
+          else if (cur.slots[1])
+            act.appendChild(
+              button('Check: put ' + cur.x + ' into the machine', 'primary wide', checkMachine),
+            );
+          $('hint').hidden = cur.checked;
+          if (S.tab === 'practice') renderPick();
+          if (S.tab === 'free') renderSetup();
+        }
+        function nextStep() {
+          if (S.tab === 'free')
+            return [
+              'Load a new scale',
+              function () {
+                newSecret();
+                open();
+              },
+            ];
+          if (S.tab === 'practice') {
+            if (S.pi < DATA.practice.length - 1)
+              return [
+                'Next challenge',
+                function () {
+                  S.pi += 1;
+                  open();
+                },
+              ];
+            return ['Go to free play', showTab.bind(null, 'free')];
+          }
+          var order = ['balance', 'mistake', 'machine', 'practice'];
+          var to = order[order.indexOf(S.tab) + 1];
+          var names = {
+            mistake: 'Next: one side',
+            machine: 'Next: the machine',
+            practice: 'Next: practice',
+          };
+          return [names[to], showTab.bind(null, to)];
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          var cur = S.cur;
+          if (cur.kind === 'scale') return feedback(scaleHint(cur), '');
+          var c = cur.c;
+          feedback(
+            cur.slots[0]
+              ? 'The first step of the machine was × ' + c.times + '. Which card undoes it?'
+              : 'Start at ' +
+                  c.out +
+                  '. The last thing the machine did was ' +
+                  MINUS +
+                  ' ' +
+                  c.minus +
+                  '. Which card undoes it?',
+            '',
+          );
+        });
+        $('again').addEventListener('click', function () {
+          open();
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        /* ---- Hands: drag or tap a weight, a line between bags, a card or the cat ---- */
+        function blockById(id) {
+          return S.cur.blocks.filter(function (o) {
+            return o.id === Number(id);
+          })[0];
+        }
+        Kit.pieces(svgS, 'block', {
+          tap: function (id) {
+            var b = blockById(id);
+            moveBlock(b.id, b.place === 'T' ? b.home : 'T');
+          },
+          move: function (p, id) {
+            parts.drag.innerHTML = weightShape(p.x, p.y + 22, blockById(id).kg, '#1c6fb7');
+          },
+          drop: function (p, id) {
+            parts.drag.innerHTML = '';
+            var b = blockById(id);
+            var to = p.y > 300 ? 'T' : p.x < 180 ? 'L' : 'R';
+            if (to === b.place) draw();
+            else moveBlock(b.id, to);
+          },
+          cancel: function () {
+            parts.drag.innerHTML = '';
+            draw();
+          },
+        });
+        Kit.pieces(svgS, 'cut', {
+          tap: function (id) {
+            toggleCut(Number(id));
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svgS, 'cat', { tap: catOff, drop: catOff });
+        Kit.pieces(svgM, 'op', {
+          tap: placeCard,
+          move: function (p, id) {
+            $('mdrag').innerHTML = box(p.x, p.y, 72, card(S.cur, id).t, {
+              fill: '#fff',
+              stroke: '#1c6fb7',
+              sw: 3,
+            });
+          },
+          drop: function (p, id) {
+            if (p.y < 215) placeCard(id);
+            else draw();
+          },
+          cancel: draw,
+        });
+
+        buildScene();
+        showTab('balance');
+      })();
+    </script>
+  </body>
+</html>
