@@ -1,0 +1,1951 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Perimeter lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Perimeter<small>Year 7, Unit 15</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>All the way round</h1>
+      <p class="intro">
+        The perimeter is the distance all the way round the edge of a shape. Walk round and add
+        every side. Find missing sides first. Perimeter is the fence; area is the carpet.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="walk" aria-selected="true">
+          <span class="n">Step 1</span>Walk
+        </button>
+        <button class="tab" role="tab" data-tab="pitch" aria-selected="false">
+          <span class="n">Step 2</span>Pitch
+        </button>
+        <button class="tab" role="tab" data-tab="garden" aria-selected="false">
+          <span class="n">Step 3</span>Garden
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Free play
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A shape on squared paper to walk round"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="walk">
+            <h2>Count the edges, not the squares</h2>
+          </div>
+          <div data-panel="pitch" hidden>
+            <h2>Omar runs round the pitch</h2>
+          </div>
+          <div data-panel="garden" hidden>
+            <h2>Nour's L-shaped garden</h2>
+          </div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden>
+            <h2>Make your own pen</h2>
+            <p>Drag the corner to make any rectangle. Watch the fence and the carpet.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Perimeter</b><span class="f">The distance all the way round the edge</span></li>
+          <li><b>Add every side</b><span class="f">Walk round and keep a running total</span></li>
+          <li>
+            <b>Missing sides</b
+            ><span class="f">Find them first from the opposite sides: 10 − 6 = 4</span>
+          </li>
+          <li>
+            <b>Rectangle</b><span class="f">2 × (length + width): 2 × (50 + 30) = 160 m</span>
+          </li>
+          <li><b>Units</b><span class="f">A perimeter is a length: cm or m</span></li>
+          <li>
+            <b>Fence and carpet</b
+            ><span class="f">Perimeter is the fence; area is the carpet, in cm² or m²</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="application/json" id="lab-data">
+      {
+        "steps": {
+          "walk": {
+            "unit": "cm",
+            "grid": 1,
+            "pts": [
+              [0, 0],
+              [4, 0],
+              [4, 1],
+              [2, 1],
+              [2, 3],
+              [0, 3]
+            ],
+            "count": true
+          },
+          "pitch": {
+            "unit": "m",
+            "grid": 10,
+            "pts": [
+              [0, 0],
+              [50, 0],
+              [50, 30],
+              [0, 30]
+            ],
+            "look": "pitch"
+          },
+          "garden": {
+            "unit": "m",
+            "grid": 1,
+            "pts": [
+              [0, 0],
+              [10, 0],
+              [10, 4],
+              [6, 4],
+              [6, 8],
+              [0, 8]
+            ],
+            "missing": [2, 3],
+            "sticks": [
+              { "from": 4, "onto": 0, "finds": 2 },
+              { "from": 1, "onto": 5, "finds": 3 }
+            ],
+            "look": "garden"
+          }
+        },
+        "practice": [
+          {
+            "unit": "m",
+            "grid": 1,
+            "pts": [
+              [0, 0],
+              [12, 0],
+              [12, 7],
+              [0, 7]
+            ],
+            "look": "goat"
+          },
+          {
+            "unit": "m",
+            "grid": 1,
+            "pts": [
+              [0, 0],
+              [6, 0],
+              [6, 4],
+              [0, 4]
+            ],
+            "look": "carpet",
+            "tiles": true
+          },
+          {
+            "unit": "m",
+            "grid": 1,
+            "pts": [
+              [0, 0],
+              [4, 0],
+              [0, 3]
+            ],
+            "look": "flowers"
+          },
+          {
+            "unit": "m",
+            "grid": 1,
+            "pts": [
+              [0, 0],
+              [12, 0],
+              [12, 3],
+              [5, 3],
+              [5, 9],
+              [0, 9]
+            ],
+            "missing": [2, 3],
+            "sticks": [
+              { "from": 4, "onto": 0, "finds": 2 },
+              { "from": 1, "onto": 5, "finds": 3 }
+            ],
+            "look": "garden"
+          }
+        ],
+        "free": { "unit": "m", "grid": 1, "w": 6, "h": 4, "maxW": 12, "maxH": 8 }
+      }
+    </script>
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: one JSON block, so the answers are computed and the tests read the same. */
+        function data(id) {
+          return JSON.parse($(id || 'lab-data').textContent);
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          f.innerHTML = text || '';
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        function plain(html) {
+          return html.replace(/<[^>]+>/g, '');
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          $('say').innerHTML =
+            face(who, mood) + '<p class="bubble"><b>' + NAMES[who] + ':</b> ' + text + '</p>';
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var html = '';
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) {
+              html += '<span class="row' + ans + '">' + ln.row + '</span>';
+              return;
+            }
+            if (ln.mv)
+              html +=
+                '<span class="l mv">' +
+                ln.mv +
+                '</span><span class="m mv"></span><span class="mv">' +
+                (ln.mvR || ln.mv) +
+                '</span>';
+            html +=
+              '<span class="l' +
+              ans +
+              '">' +
+              ln.l +
+              '</span><span class="m">=</span><span class="' +
+              ans +
+              '">' +
+              ln.r +
+              '</span>';
+          });
+          if (check) html += '<span class="ck">' + check + '</span>';
+          $('work').innerHTML = html;
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            id +
+            '" aria-label="' +
+            label +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '<i>x</i>',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          el: el,
+          plain: plain,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data();
+
+        /* ---- The maths: side lengths from the corners, so every total is computed ---- */
+        function sides(pts) {
+          return pts.map(function (p, i) {
+            var q = pts[(i + 1) % pts.length];
+            return Math.sqrt((q[0] - p[0]) * (q[0] - p[0]) + (q[1] - p[1]) * (q[1] - p[1]));
+          });
+        }
+        function sum(list) {
+          return list.reduce(function (s, v) {
+            return s + v;
+          }, 0);
+        }
+        function area(pts) {
+          var a = 0;
+          pts.forEach(function (p, i) {
+            var q = pts[(i + 1) % pts.length];
+            a += p[0] * q[1] - q[0] * p[1];
+          });
+          return a / 2;
+        }
+        function sound(c) {
+          var s = sides(c.pts);
+          var whole = s.every(function (v) {
+            return Math.abs(v - Math.round(v)) < 1e-9 && v > 0;
+          });
+          var ccw = area(c.pts) > 0;
+          var sticks = (c.sticks || []).every(function (k) {
+            return Math.abs(s[k.onto] - s[k.from] - s[k.finds]) < 1e-9;
+          });
+          return whole && ccw && sticks;
+        }
+        var ALL = [DATA.steps.walk, DATA.steps.pitch, DATA.steps.garden].concat(DATA.practice);
+        if (!Kit.check('Perimeter lab', ALL.map(sound))) return;
+
+        var TOTAL = 3 + DATA.practice.length;
+        var S;
+        function fresh() {
+          return {
+            tab: 'walk',
+            pi: 0,
+            cur: null,
+            done: {},
+            free: { w: DATA.free.w, h: DATA.free.h },
+          };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function markDone() {
+          var k = S.tab === 'practice' ? 'p' + S.pi : S.tab;
+          if (S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(doneCount(), TOTAL);
+        }
+
+        var svg = $('scene');
+        var BOX = { x0: 40, x1: 320, y0: 36, y1: 252 };
+        function frame(pts) {
+          var xs = pts.map(function (p) {
+            return p[0];
+          });
+          var ys = pts.map(function (p) {
+            return p[1];
+          });
+          var w = Math.max.apply(null, xs);
+          var h = Math.max.apply(null, ys);
+          var k = Math.min((BOX.x1 - BOX.x0) / w, (BOX.y1 - BOX.y0) / h);
+          var ox = (BOX.x0 + BOX.x1) / 2 - (w * k) / 2;
+          var oy = (BOX.y0 + BOX.y1) / 2 + (h * k) / 2;
+          return {
+            k: k,
+            w: w,
+            h: h,
+            at: function (p) {
+              return { x: ox + p[0] * k, y: oy - p[1] * k };
+            },
+            back: function (q) {
+              return [(q.x - ox) / k, (oy - q.y) / k];
+            },
+          };
+        }
+
+        /* ---- A walk round the edge: s is the distance walked so far ---- */
+        function newWalk(c) {
+          var len = sides(c.pts);
+          return {
+            kind: 'walk',
+            c: c,
+            len: len,
+            P: sum(len),
+            s: 0,
+            found: {},
+            sticks: {},
+            tiles: 0,
+            fenceTiles: null,
+            done: false,
+            checked: false,
+          };
+        }
+        function pointAt(w, s) {
+          var pts = w.c.pts;
+          var acc = 0;
+          for (var i = 0; i < w.len.length; i += 1) {
+            if (s <= acc + w.len[i] + 1e-9 || i === w.len.length - 1) {
+              var t = Math.min(1, (s - acc) / w.len[i]);
+              var p = pts[i];
+              var q = pts[(i + 1) % pts.length];
+              return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+            }
+            acc += w.len[i];
+          }
+          return pts[0];
+        }
+        function cornersPassed(w) {
+          var acc = 0;
+          var n = 0;
+          for (var i = 0; i < w.len.length; i += 1) {
+            acc += w.len[i];
+            if (w.s >= acc - 1e-9) n += 1;
+          }
+          return n;
+        }
+        function blocked(w) {
+          return (w.c.missing || []).some(function (i) {
+            return !w.found[i];
+          });
+        }
+        /* The finger moves the walker forward along the edge only, a little at a time. */
+        function walkTo(w, q) {
+          var f = frame(w.c.pts);
+          var u = f.back(q);
+          var best = null;
+          var acc = 0;
+          w.c.pts.forEach(function (p, i) {
+            var r = w.c.pts[(i + 1) % w.c.pts.length];
+            var dx = r[0] - p[0];
+            var dy = r[1] - p[1];
+            var t = ((u[0] - p[0]) * dx + (u[1] - p[1]) * dy) / (dx * dx + dy * dy);
+            t = Math.max(0, Math.min(1, t));
+            var x = p[0] + dx * t;
+            var y = p[1] + dy * t;
+            var d = Math.sqrt((u[0] - x) * (u[0] - x) + (u[1] - y) * (u[1] - y));
+            var s = acc + t * w.len[i];
+            var ahead = s - w.s;
+            var reach = Math.max(2, w.P / 8);
+            if (ahead > -0.01 && ahead <= reach && (!best || d < best.d)) best = { d: d, s: s };
+            acc += w.len[i];
+          });
+          if (best && best.d * f.k < 60) w.s = Math.min(w.P, Math.max(w.s, best.s));
+          /* A finger near a corner is at the corner: the totals count whole sides. */
+          var corner = 0;
+          w.len.forEach(function (v) {
+            corner += v;
+            if (Math.abs(w.s - corner) < 0.05 * Math.max(1, w.c.grid)) w.s = corner;
+          });
+        }
+        function nextCorner(w) {
+          var acc = 0;
+          for (var i = 0; i < w.len.length; i += 1) {
+            acc += w.len[i];
+            if (acc > w.s + 1e-9) return acc;
+          }
+          return w.P;
+        }
+        function label(w, i) {
+          var v = w.len[i];
+          if ((w.c.missing || []).indexOf(i) >= 0 && !w.found[i]) return '?';
+          if (w.c.count) return '';
+          return v + ' ' + w.c.unit;
+        }
+
+        function shapeFill(look) {
+          return (
+            {
+              pitch: '#cfe8c4',
+              garden: '#dcebc9',
+              goat: '#e3efcf',
+              carpet: '#ffffff',
+              flowers: '#f4dbe6',
+            }[look] || '#e8f1fb'
+          );
+        }
+        function goat(x, y) {
+          return (
+            '<g aria-hidden="true"><ellipse cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" rx="16" ry="10" fill="#fff" stroke="#0f2542" stroke-width="1.5"/><path d="M' +
+            (x - 10) +
+            ' ' +
+            (y + 8) +
+            ' v10 M' +
+            (x + 10) +
+            ' ' +
+            (y + 8) +
+            ' v10" stroke="#0f2542" stroke-width="2"/><circle cx="' +
+            (x + 18) +
+            '" cy="' +
+            (y - 8) +
+            '" r="8" fill="#fff" stroke="#0f2542" stroke-width="1.5"/><path d="M' +
+            (x + 14) +
+            ' ' +
+            (y - 15) +
+            ' l-4 -7 M' +
+            (x + 21) +
+            ' ' +
+            (y - 15) +
+            ' l3 -7" stroke="#8a6a24" stroke-width="2" stroke-linecap="round"/><circle cx="' +
+            (x + 20) +
+            '" cy="' +
+            (y - 9) +
+            '" r="1.5" fill="#0f2542"/></g>'
+          );
+        }
+
+        function drawWalk(w) {
+          var c = w.c;
+          var f = frame(c.pts);
+          var g = c.grid * f.k;
+          var h = '<rect width="360" height="300" fill="#f7f1e6"/>';
+          var gx0 = f.at([0, 0]);
+          for (var x = gx0.x % g; x < 360; x += g)
+            h += '<path d="M' + x + ' 0 V300" stroke="#e6dccb"/>';
+          for (var y = gx0.y % g; y < 300; y += g)
+            h += '<path d="M0 ' + y + ' H360" stroke="#e6dccb"/>';
+          var poly = c.pts
+            .map(function (p) {
+              var q = f.at(p);
+              return q.x + ',' + q.y;
+            })
+            .join(' ');
+          h +=
+            '<polygon points="' +
+            poly +
+            '" fill="' +
+            shapeFill(c.look) +
+            '" stroke="#0f2542" stroke-width="2" stroke-dasharray="' +
+            (c.look === 'goat' ? '5 5' : 'none') +
+            '"/>';
+          if (c.tiles && w.tiles) {
+            for (var row = 0; row < w.tiles; row += 1)
+              for (var col = 0; col < f.w; col += 1) {
+                var tl = f.at([col, f.h - row]);
+                h +=
+                  '<rect x="' +
+                  (tl.x + 2) +
+                  '" y="' +
+                  (tl.y + 2) +
+                  '" width="' +
+                  (f.k - 4) +
+                  '" height="' +
+                  (f.k - 4) +
+                  '" rx="4" fill="#c9a35b" opacity="0.55"/>';
+              }
+          }
+          /* The walked part of the edge, drawn as a fence or a trail. */
+          var trail = [];
+          var steps = 60;
+          for (var i = 0; i <= steps; i += 1) trail.push(f.at(pointAt(w, (w.s * i) / steps)));
+          h +=
+            '<polyline points="' +
+            trail
+              .map(function (q) {
+                return q.x + ',' + q.y;
+              })
+              .join(' ') +
+            '" fill="none" stroke="' +
+            (c.look === 'goat' ? '#8a6a24' : '#1c6fb7') +
+            '" stroke-width="' +
+            (c.look === 'goat' ? 5 : 4) +
+            '" stroke-linecap="round"/>';
+          if (c.count) {
+            for (var u = 1; u <= Math.floor(w.s + 1e-9); u += 1) {
+              var a = f.at(pointAt(w, u - 0.5));
+              var e = f.at(pointAt(w, u - 0.45));
+              var ex = e.x - a.x;
+              var ey = e.y - a.y;
+              var en = Math.sqrt(ex * ex + ey * ey) || 1;
+              h +=
+                '<text x="' +
+                (a.x - (ey / en) * 14) +
+                '" y="' +
+                (a.y + (ex / en) * 14 + 5) +
+                '" text-anchor="middle" font-family="Jost" font-size="13" fill="#1c6fb7">' +
+                u +
+                '</text>';
+            }
+          }
+          /* Side labels outside the shape. */
+          c.pts.forEach(function (p, i) {
+            var t = label(w, i);
+            if (!t) return;
+            var r = c.pts[(i + 1) % c.pts.length];
+            var m = f.at([(p[0] + r[0]) / 2, (p[1] + r[1]) / 2]);
+            var dx = r[0] - p[0];
+            var dy = r[1] - p[1];
+            var n = Math.sqrt(dx * dx + dy * dy);
+            var lx = m.x + (dy / n) * 16;
+            var ly = m.y + (dx / n) * 16 + 5;
+            h +=
+              '<text x="' +
+              lx +
+              '" y="' +
+              ly +
+              '" text-anchor="middle" font-family="Jost" font-size="15" fill="' +
+              (t === '?' ? '#c23b3b' : w.found[i] ? '#0e7a5b' : '#0f2542') +
+              '">' +
+              t +
+              '</text>';
+          });
+          if (c.look === 'goat') h += goat(f.at([6, 3.5]).x - 10, f.at([6, 3.5]).y);
+          /* The measuring sticks that find a missing side. */
+          (c.sticks || []).forEach(function (k, n) {
+            if (w.sticks[n]) return;
+            var p = c.pts[k.from];
+            var r = c.pts[(k.from + 1) % c.pts.length];
+            var g0 = w.ghost && w.ghost.n === n ? w.ghost : { dx: 0, dy: 0 };
+            var a = f.at(p);
+            var b = f.at(r);
+            a = { x: a.x + g0.dx, y: a.y + g0.dy };
+            b = { x: b.x + g0.dx, y: b.y + g0.dy };
+            var ox = 0;
+            h +=
+              '<g' +
+              Kit.piece(
+                'stick',
+                n,
+                'A copy of the ' +
+                  w.len[k.from] +
+                  ' ' +
+                  c.unit +
+                  ' side. Drag it onto the ' +
+                  w.len[k.onto] +
+                  ' ' +
+                  c.unit +
+                  ' side, or tap it.',
+              ) +
+              '><path d="M' +
+              (a.x + ox) +
+              ' ' +
+              a.y +
+              ' L' +
+              b.x +
+              ' ' +
+              b.y +
+              '" stroke="transparent" stroke-width="44" stroke-linecap="round"/><path class="ring" d="M' +
+              a.x +
+              ' ' +
+              a.y +
+              ' L' +
+              b.x +
+              ' ' +
+              b.y +
+              '" stroke="#c9a35b" stroke-width="8" stroke-linecap="round" opacity="0.9"/></g>';
+          });
+          (c.sticks || []).forEach(function (k, n) {
+            if (!w.sticks[n]) return;
+            var on = c.pts[k.onto];
+            var dir = c.pts[(k.onto + 1) % c.pts.length];
+            var len = w.len[k.onto];
+            var part = w.len[k.from] / len;
+            var A = f.at(on);
+            var B = f.at([on[0] + (dir[0] - on[0]) * part, on[1] + (dir[1] - on[1]) * part]);
+            var C = f.at(dir);
+            h +=
+              '<path d="M' +
+              A.x +
+              ' ' +
+              A.y +
+              ' L' +
+              B.x +
+              ' ' +
+              B.y +
+              '" stroke="#c9a35b" stroke-width="8" stroke-linecap="round" opacity="0.8"/><path d="M' +
+              B.x +
+              ' ' +
+              B.y +
+              ' L' +
+              C.x +
+              ' ' +
+              C.y +
+              '" stroke="#0e7a5b" stroke-width="8" stroke-linecap="round" opacity="0.8"/>';
+          });
+          if (c.tiles && !w.tilesDone) {
+            var top = f.at([0, f.h]);
+            var tr = f.at([f.w, f.h]);
+            h +=
+              '<g' +
+              Kit.piece(
+                'roller',
+                'tiles',
+                'The tile roller. Drag it down to cover the floor with tiles, or tap it.',
+              ) +
+              '><rect x="' +
+              (top.x - 6) +
+              '" y="' +
+              (top.y - 28 + w.tiles * f.k) +
+              '" width="' +
+              (tr.x - top.x + 12) +
+              '" height="48" fill="transparent"/><rect class="ring" x="' +
+              top.x +
+              '" y="' +
+              (top.y - 12 + w.tiles * f.k) +
+              '" width="' +
+              (tr.x - top.x) +
+              '" height="16" rx="8" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+          }
+          var start = f.at(c.pts[0]);
+          h +=
+            '<path d="M' +
+            (start.x - 6) +
+            ' ' +
+            (start.y + 14) +
+            ' l6 -8 l6 8 Z" fill="#8a6a24" pointer-events="none" aria-hidden="true"/>';
+          /* The walker: the ant, or Omar's football boot on the pitch. */
+          var at = f.at(pointAt(w, w.s));
+          var live = !w.done && !blocked(w);
+          h +=
+            '<g' +
+            (live
+              ? Kit.piece(
+                  'walker',
+                  'ant',
+                  'The walker, ' +
+                    fmt(w.s) +
+                    ' ' +
+                    c.unit +
+                    ' round. Drag it along the edge, or tap to walk to the next corner.',
+                )
+              : ' aria-hidden="true"') +
+            '><circle cx="' +
+            at.x +
+            '" cy="' +
+            at.y +
+            '" r="26" fill="transparent"/><circle class="ring" cx="' +
+            at.x +
+            '" cy="' +
+            at.y +
+            '" r="11" fill="' +
+            (w.done ? '#0e7a5b' : '#c23b3b') +
+            '" stroke="#0f2542" stroke-width="1.5"/><circle cx="' +
+            (at.x - 3) +
+            '" cy="' +
+            (at.y - 3) +
+            '" r="2" fill="#fff"/><circle cx="' +
+            (at.x + 3) +
+            '" cy="' +
+            (at.y - 3) +
+            '" r="2" fill="#fff"/></g>';
+          svg.innerHTML = h;
+          var passed = cornersPassed(w);
+          var so = w.len.slice(0, passed);
+          $('eq').innerHTML =
+            !so.length && !w.done
+              ? 'Perimeter = ?'
+              : (so.length ? so.map(fmt).join(' + ') + ' = ' : '') +
+                (w.done
+                  ? '<span class="rel-ok">' + fmt(w.P) + ' ' + c.unit + '</span>'
+                  : fmt(sum(so)) + ' so far');
+          $('hintline').textContent = blocked(w)
+            ? 'Two sides have no label. Drag a gold stick onto the side opposite it.'
+            : w.done
+              ? 'All the way round, back to the start.'
+              : 'Drag the red walker along the edge from the start, or tap it to go corner by corner.';
+        }
+        function fmt(v) {
+          return String(Math.round(v * 100) / 100);
+        }
+
+        function moved(w, before) {
+          var c = w.c;
+          var nowCorners = cornersPassed(w);
+          var then = before;
+          if (nowCorners > then && nowCorners <= w.len.length) {
+            var so = w.len.slice(0, nowCorners);
+            if (w.s >= w.P - 1e-9) {
+              w.done = true;
+              arrived(w);
+              return;
+            }
+            say(
+              'omar',
+              'calm',
+              (c.count
+                ? fmt(w.len[nowCorners - 1]) +
+                  (w.len[nowCorners - 1] === 1 ? ' edge' : ' edges') +
+                  '. '
+                : '') +
+                'Running total: ' +
+                fmt(sum(so)) +
+                ' ' +
+                c.unit +
+                '.' +
+                (c.look === 'goat' && nowCorners === 2
+                  ? ' Only two sides so far: the goat could walk out of the other two.'
+                  : ''),
+            );
+          }
+        }
+        function arrived(w) {
+          var c = w.c;
+          if (c.tiles && !w.tilesDone) {
+            say(
+              'omar',
+              'happy',
+              'The fence is ' + fmt(w.P) + ' m. Now roll the tiles to cover the floor.',
+            );
+            return;
+          }
+          finish(w);
+        }
+        function finish(w) {
+          var c = w.c;
+          w.checked = true;
+          markDone();
+          var rect = c.pts.length === 4 && c.look !== 'flowers';
+          var line;
+          if (rect)
+            line =
+              'Check: 2 × (' +
+              fmt(w.len[0]) +
+              ' + ' +
+              fmt(w.len[1]) +
+              ') = 2 × ' +
+              fmt(w.len[0] + w.len[1]) +
+              ' = ' +
+              fmt(w.P) +
+              ' ' +
+              c.unit +
+              ' ✓';
+          else
+            line =
+              'Perimeter = ' + w.len.map(fmt).join(' + ') + ' = ' + fmt(w.P) + ' ' + c.unit + ' ✓';
+          w.check = line;
+          feedback(
+            rect
+              ? 'Why it works: a rectangle has two lengths and two widths, so add one of each and double it.'
+              : 'Why it works: the perimeter is every side added once, all the way back to the start.',
+            'good',
+          );
+          say('omar', 'happy', doneLine(w));
+          if (c.look === 'goat')
+            say(
+              'omar',
+              'happy',
+              'Gate closed. The goat stays in. Grandma needs ' + fmt(w.P) + ' m of fence.',
+            );
+          draw();
+        }
+        function doneLine(w) {
+          var c = w.c;
+          if (S.tab === 'walk') return 'Fourteen edges, so 14 cm. We counted edges, not squares.';
+          if (S.tab === 'pitch') return 'I ran ' + fmt(w.P) + ' m. Phew.';
+          if (S.tab === 'garden')
+            return 'All six sides: ' + fmt(w.P) + ' m. My first try, 28 m, missed two sides.';
+          if (c.tiles)
+            return (
+              'Fence ' +
+              fmt(w.P) +
+              ' m, carpet ' +
+              fmt(area(c.pts)) +
+              ' m². Perimeter is the fence; area is the carpet.'
+            );
+          return 'The perimeter is ' + fmt(w.P) + ' ' + c.unit + '.';
+        }
+
+        /* ---- Missing sides: lay the opposite side's stick on the long side and see what is left ---- */
+        function useStick(n) {
+          var w = S.cur;
+          var k = w.c.sticks[n];
+          if (w.sticks[n]) return;
+          w.sticks[n] = true;
+          w.found[k.finds] = true;
+          say(
+            'omar',
+            'happy',
+            'The ' +
+              fmt(w.len[k.onto]) +
+              ' ' +
+              w.c.unit +
+              ' side minus the ' +
+              fmt(w.len[k.from]) +
+              ' ' +
+              w.c.unit +
+              ' side leaves ' +
+              fmt(w.len[k.finds]) +
+              ' ' +
+              w.c.unit +
+              '. That is the missing side.',
+          );
+          w.lines.push({
+            row:
+              fmt(w.len[k.onto]) +
+              ' − ' +
+              fmt(w.len[k.from]) +
+              ' = ' +
+              fmt(w.len[k.finds]) +
+              ' ' +
+              w.c.unit,
+          });
+          if (!blocked(w))
+            say('omar', 'happy', 'Both missing sides found. Now walk all the way round.');
+          draw();
+        }
+
+        /* ---- Free play: a rectangle with a corner to drag ---- */
+        function drawFree() {
+          var fr = S.free;
+          var pts = [
+            [0, 0],
+            [fr.w, 0],
+            [fr.w, fr.h],
+            [0, fr.h],
+          ];
+          var f = frame([
+            [0, 0],
+            [DATA.free.maxW, 0],
+            [DATA.free.maxW, DATA.free.maxH],
+            [0, DATA.free.maxH],
+          ]);
+          var h = '<rect width="360" height="300" fill="#f7f1e6"/>';
+          var o = f.at([0, 0]);
+          for (var i = 0; i <= DATA.free.maxW; i += 1)
+            h +=
+              '<path d="M' +
+              f.at([i, 0]).x +
+              ' ' +
+              f.at([0, DATA.free.maxH]).y +
+              ' V' +
+              o.y +
+              '" stroke="#e6dccb"/>';
+          for (var j = 0; j <= DATA.free.maxH; j += 1)
+            h +=
+              '<path d="M' +
+              o.x +
+              ' ' +
+              f.at([0, j]).y +
+              ' H' +
+              f.at([DATA.free.maxW, 0]).x +
+              '" stroke="#e6dccb"/>';
+          var tr = f.at([fr.w, fr.h]);
+          h +=
+            '<rect x="' +
+            o.x +
+            '" y="' +
+            tr.y +
+            '" width="' +
+            (tr.x - o.x) +
+            '" height="' +
+            (o.y - tr.y) +
+            '" fill="#e3efcf" stroke="#8a6a24" stroke-width="5"/>' +
+            goat((o.x + tr.x) / 2, (o.y + tr.y) / 2) +
+            '<g' +
+            Kit.piece(
+              'corner',
+              'tr',
+              'The corner of the pen, ' +
+                fr.w +
+                ' m by ' +
+                fr.h +
+                ' m. Drag it, or tap to make it wider.',
+            ) +
+            '><circle cx="' +
+            tr.x +
+            '" cy="' +
+            tr.y +
+            '" r="26" fill="transparent"/><circle class="ring" cx="' +
+            tr.x +
+            '" cy="' +
+            tr.y +
+            '" r="11" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+          svg.innerHTML = h;
+          var P = sum(sides(pts));
+          $('eq').innerHTML = 'Fence ' + P + ' m, carpet ' + fr.w * fr.h + ' m²';
+          $('hintline').textContent = 'Drag the gold corner. 1 square = 1 m.';
+          S.cur.frame = f;
+        }
+
+        /* ---- Steps, practice and free play ---- */
+        var GOALS = {
+          walk: 'Each square is 1 cm wide. Walk the ant all the way round and count the edges.',
+          pitch:
+            'The pitch is 50 m long and 30 m wide. Run Omar all the way round with a running total.',
+          garden:
+            'Two sides of Nour’s garden have no label. Find them with the gold sticks, then walk all the way round.',
+          free: 'Make a pen for the goat. Which rectangle uses 24 m of fence? Is there more than one?',
+        };
+        var PRACTICE = [
+          'Mona’s grandmother wants a fence round her 12 m by 7 m garden for the goat. How much fence?',
+          'A floor is 6 m by 4 m. Walk the edge for the skirting, then roll tiles to cover it.',
+          'A triangle flower bed has sides 3 m, 4 m and 5 m. Walk the ant round.',
+          'Another L-shaped garden. Find the two missing sides, then the perimeter.',
+        ];
+        function goal() {
+          return GOALS[S.tab] || PRACTICE[S.pi];
+        }
+        function open() {
+          if (S.tab === 'free') {
+            S.cur = { kind: 'free' };
+            say('omar', 'calm', 'The goat needs a pen. You build it.');
+          } else {
+            var c = S.tab === 'practice' ? DATA.practice[S.pi] : DATA.steps[S.tab];
+            S.cur = newWalk(c);
+            S.cur.lines = [];
+            if (S.tab === 'walk')
+              say('omar', 'calm', 'Our ant starts at the gold mark. Walk it round.');
+            else if (S.tab === 'pitch')
+              say('omar', 'calm', 'The coach blows the whistle. Once all the way round.');
+            else if (S.tab === 'garden')
+              say(
+                'omar',
+                'think',
+                'I added the numbers I could see: 10 + 8 + 6 + 4 = 28 m. Something is missing.',
+              );
+            else
+              say(
+                'omar',
+                'calm',
+                ['A fence for the goat.', 'Fence and carpet.', 'Back to the ant.', 'Last one.'][
+                  S.pi
+                ],
+              );
+          }
+          feedback('', '');
+          draw();
+        }
+        function draw() {
+          var c = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (c.kind === 'free') {
+            drawFree();
+            Kit.work([], '');
+          } else {
+            drawWalk(c);
+            var lines = c.lines.slice();
+            if (c.done && c.c.tiles && c.tilesDone)
+              lines.push({
+                row:
+                  'Tiles: ' +
+                  fmt(c.c.pts[1][0]) +
+                  ' × ' +
+                  fmt(c.c.pts[2][1]) +
+                  ' = ' +
+                  fmt(area(c.c.pts)) +
+                  ' m²',
+              });
+            Kit.work(lines, c.checked ? c.check : '');
+            if (c.checked) {
+              var next = nextStep();
+              act.appendChild(button(next[0], 'primary wide', next[1]));
+            }
+          }
+          $('goal').innerHTML = goal();
+          $('hint').hidden = !!c.checked;
+          if (S.tab === 'practice') renderPick();
+        }
+        function nextStep() {
+          if (S.tab === 'practice')
+            return S.pi < DATA.practice.length - 1
+              ? [
+                  'Next challenge',
+                  function () {
+                    S.pi += 1;
+                    open();
+                  },
+                ]
+              : ['Go to free play', showTab.bind(null, 'free')];
+          var order = ['walk', 'pitch', 'garden', 'practice'];
+          var to = order[order.indexOf(S.tab) + 1];
+          return [
+            { pitch: 'Next: the pitch', garden: 'Next: the garden', practice: 'Next: practice' }[
+              to
+            ],
+            showTab.bind(null, to),
+          ];
+        }
+        function renderPick() {
+          var pick = $('pick');
+          pick.textContent = '';
+          DATA.practice.forEach(function (c, n) {
+            var isDone = S.done['p' + n];
+            var b = button(
+              (isDone ? '✓ ' : '') + (n + 1),
+              n === S.pi ? 'chosen' : '',
+              function () {
+                S.pi = n;
+                open();
+              },
+              'Challenge ' + (n + 1) + (isDone ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', n === S.pi ? 'true' : 'false');
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          var w = S.cur;
+          if (w.kind === 'free')
+            return feedback(
+              '2 × (length + width) = 24 means length + width = 12: try 6 by 6, or 8 by 4.',
+              '',
+            );
+          if (blocked(w))
+            return feedback(
+              'The bottom is the top plus the step across. Lay the top stick on the bottom and see what is left.',
+              '',
+            );
+          if (w.done && w.c.tiles) return feedback('Drag the gold roller down over the floor.', '');
+          feedback(
+            'Keep the walker on the edge and go all the way back to the gold mark at the start.',
+            '',
+          );
+        });
+        $('again').addEventListener('click', function () {
+          open();
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'walker', {
+          tap: function () {
+            var w = S.cur;
+            var before = cornersPassed(w);
+            w.s = nextCorner(w);
+            moved(w, before);
+            draw();
+          },
+          move: function (p) {
+            var w = S.cur;
+            var before = cornersPassed(w);
+            walkTo(w, p);
+            moved(w, before);
+            if (!w.checked) drawWalk(w);
+          },
+          drop: function () {
+            draw();
+          },
+          cancel: draw,
+        });
+        Kit.pieces(svg, 'stick', {
+          tap: function (id) {
+            useStick(Number(id));
+          },
+          move: function (p, id, start) {
+            var w = S.cur;
+            w.ghost = { n: Number(id), dx: p.x - start.x, dy: p.y - start.y };
+            drawWalk(w);
+          },
+          drop: function (p, id) {
+            var w = S.cur;
+            w.ghost = null;
+            var k = w.c.sticks[Number(id)];
+            var f = frame(w.c.pts);
+            var a = f.at(w.c.pts[k.onto]);
+            var b = f.at(w.c.pts[(k.onto + 1) % w.c.pts.length]);
+            var mx = (a.x + b.x) / 2;
+            var my = (a.y + b.y) / 2;
+            var near = Math.abs(p.x - mx) + Math.abs(p.y - my) < 140;
+            if (near) useStick(Number(id));
+            else {
+              say(
+                'omar',
+                'think',
+                'Lay it on the long side opposite: the ' +
+                  fmt(w.len[k.onto]) +
+                  ' ' +
+                  w.c.unit +
+                  ' side.',
+              );
+              draw();
+            }
+          },
+          cancel: draw,
+        });
+        Kit.pieces(svg, 'roller', {
+          tap: function () {
+            var w = S.cur;
+            w.tiles = Math.min(frame(w.c.pts).h, w.tiles + 1);
+            rolled(w);
+          },
+          move: function (p, id, start) {
+            var w = S.cur;
+            var f = frame(w.c.pts);
+            if (w.t0 === undefined) w.t0 = w.tiles;
+            w.tiles = Math.max(0, Math.min(f.h, w.t0 + Math.round((p.y - start.y) / f.k)));
+            drawWalk(w);
+          },
+          drop: function () {
+            var w = S.cur;
+            w.t0 = undefined;
+            rolled(w);
+          },
+          cancel: draw,
+        });
+        function rolled(w) {
+          var f = frame(w.c.pts);
+          if (w.tiles >= f.h) {
+            w.tilesDone = true;
+            say(
+              'omar',
+              'happy',
+              f.h + ' rows of ' + f.w + ' tiles: ' + fmt(area(w.c.pts)) + ' m² of carpet.',
+            );
+            if (w.done) finish(w);
+            else draw();
+          } else {
+            say(
+              'omar',
+              'calm',
+              w.tiles + (w.tiles === 1 ? ' row' : ' rows') + ' of ' + f.w + ' tiles so far.',
+            );
+            draw();
+          }
+        }
+        Kit.pieces(svg, 'corner', {
+          tap: function () {
+            S.free.w = S.free.w >= DATA.free.maxW ? 1 : S.free.w + 1;
+            freeSaid();
+          },
+          move: function (p) {
+            var f = S.cur.frame;
+            var u = f.back(p);
+            S.free.w = Math.max(1, Math.min(DATA.free.maxW, Math.round(u[0])));
+            S.free.h = Math.max(1, Math.min(DATA.free.maxH, Math.round(u[1])));
+            drawFree();
+          },
+          drop: freeSaid,
+          cancel: draw,
+        });
+        function freeSaid() {
+          var fr = S.free;
+          var P = 2 * (fr.w + fr.h);
+          say(
+            'omar',
+            P === 24 ? 'happy' : 'calm',
+            fr.w +
+              ' m by ' +
+              fr.h +
+              ' m: fence 2 × (' +
+              fr.w +
+              ' + ' +
+              fr.h +
+              ') = ' +
+              P +
+              ' m, carpet ' +
+              fr.w * fr.h +
+              ' m².' +
+              (P === 24 ? ' Exactly 24 m of fence.' : ''),
+          );
+          draw();
+        }
+
+        showTab('walk');
+      })();
+    </script>
+  </body>
+</html>

@@ -24,8 +24,12 @@ class H:
         if s: self.issues.append((tag, 'small', s))
         if self.pg.evaluate('document.documentElement.scrollWidth') > self.W: self.issues.append((tag, 'overflow'))
     def tap(self, sel):
+        """A finger tap on the middle of the piece (Playwright's own visibility check misreads some SVG groups)."""
         l = self.pg.locator(sel).first
-        l.scroll_into_view_if_needed(); l.tap(timeout=8000); self.pg.wait_for_timeout(350)
+        l.scroll_into_view_if_needed(); self.pg.wait_for_timeout(50)
+        bb = l.bounding_box()
+        self.pg.touchscreen.tap(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2)
+        self.pg.wait_for_timeout(350)
     def btn(self, name):
         l = self.pg.get_by_role('button', name=name, exact=True).first
         l.scroll_into_view_if_needed(); self.pg.wait_for_timeout(50); l.tap(timeout=8000)
