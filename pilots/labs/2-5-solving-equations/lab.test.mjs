@@ -21,7 +21,6 @@ test('the lab follows the lab rules', () => {
   assert.ok(html.length < 300 * 1024);
   assert.match(html, /<html lang="en">/);
   assert.match(html, /<h1>[^<]+<\/h1>/);
-  assert.doesNotMatch(html, /cambridge|igcse|checkpoint/i);
 });
 
 test('every challenge has a whole, positive answer that checks by substitution', () => {

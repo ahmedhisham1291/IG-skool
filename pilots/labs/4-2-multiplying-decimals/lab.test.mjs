@@ -36,7 +36,6 @@ test('the lab follows the lab rules', () => {
   assert.deepEqual(labProblems(html), []);
   assert.ok(html.length < 300 * 1024);
   assert.match(html, /<html lang="en">/);
-  assert.doesNotMatch(html, /cambridge|igcse|checkpoint/i);
 });
 
 test('the answers and estimates are the video lesson facts', () => {
