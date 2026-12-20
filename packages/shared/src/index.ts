@@ -34,6 +34,7 @@ export * from './labs/index.ts';
 export * from './log.ts';
 export * from './monitoring/index.ts';
 export * from './images.ts';
+export * from './notes-card.ts';
 export * from './school-year.ts';
 export * from './digits.ts';
 export * from './keypad.ts';
