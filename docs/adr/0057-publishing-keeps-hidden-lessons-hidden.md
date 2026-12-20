@@ -59,3 +59,8 @@ it because it was already published. It also published again an exam an editor h
   start publishing pipeline lessons by hand.
 - Half-published lessons from before this change are not repaired; publishing their quiz or exam
   in the panel finishes them.
+
+## Addendum (review of 20 December, morning)
+
+The one-time backfill `record_published_content_sources()` had done its work and had no caller; it is
+dropped (20261220100000).

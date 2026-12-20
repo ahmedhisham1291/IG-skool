@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(24);
+select plan(25);
 
 select tests.make_world();
 
@@ -151,10 +151,16 @@ select throws_ok(
   '42501', null, 'editor with a weak session cannot create a lesson'
 );
 
-select tests.authenticate_as(tests.uid('kid1'));
+-- A signed-in kid (a registered session, so the editor-only policy and not strong_session refuses).
+select tests.authenticate_kid(tests.uid('kid1'));
 update public.subjects set title = 'Kid subject' where id = tests.uid('subject');
 
 select tests.clear_authentication();
+select is(
+  (select title from public.subjects where id = tests.uid('subject')),
+  'Test subject',
+  'kid update changed nothing'
+);
 select is(
   (select title from public.lessons where id = tests.uid('lesson1')),
   'Live lesson',

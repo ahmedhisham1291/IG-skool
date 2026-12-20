@@ -34,3 +34,11 @@ The owner decided: "No need for user and password for the kid sign-in, only the 
 - Removed: `register-session`, the kid's WhatsApp code request, kid passwords in `create-kid` and `update-kid`, the parent's and the admin's kid password reset (phone and web), the kid username and password fields.
 - Auth's `/otp` and `/recover` still attempt an email to a kid's `.invalid` address when someone asks (it gives no session and is never delivered); a Send Email hook that drops that domain is recommended (docs/SETUP.md).
 - Kid sign-ins depend on the Auth verification limit and on the platform's client address headers; both are in docs/SETUP.md.
+
+## Addendum (review of 20 December, morning): one live code per child, held by the table
+
+Two `device-code` calls at once each deleted the older codes before either inserted, and both new
+codes worked. Now `issue_device_code()` and `restore_kid_code()` lock the child's `profiles` row
+(`for no key update`) first, a unique index `device_codes_one_unused_per_kid` holds the rule (the
+migration first keeps each child's newest unused code), and `restore_kid_code()` leaves a code used
+when the child has a newer unused one: the code the parent made last is the one that works.

@@ -28,3 +28,15 @@ Sign-up, sign-in, password reset and code requests need a bot check and limits, 
 - Auth's sign-up answer for a registered email carries an empty `identities` list, which a direct API caller can read; the apps show the same "check your email" either way. Closing it needs sign-up through an Edge Function.
 - `/recover` and `/resend` answer "wait a minute" for a registered email asked twice within a minute; a first request answers the same for every email.
 - The 3-in-15-minutes and 10-a-day send limits are ours for kid device codes; adult WhatsApp codes rely on Auth's one a minute and Twilio Verify's own per-number limits.
+
+## Addendum (review of 20 December, morning): the lock counts the last 15 or 10 minutes
+
+`auth_lock_check()` counted wrong passwords and wrong second-step codes in fixed windows and
+dropped the earlier window's count, so 9 wrong passwords at the end of one quarter hour and 9 at the
+start of the next never locked. It now keeps one `rate_limits` row per failure moment (tries in one
+transaction share it and add to its count), drops the rows older than `p_lock_s` seconds and locks
+once the rest reach `p_max`: 10 in any 15 minutes, 5 in any 10 minutes. Exact counting was chosen
+over weighting two windows: it is simpler, it is the rule as written, and a subject holds fewer
+than `p_max` rows. A subject's tries wait for each other (an advisory lock on the key), so two wrong
+tries at once both count. Keys, the lock row and the reset on a right try are unchanged. A daily cap
+on wrong codes is a new rule and waits for the owner.

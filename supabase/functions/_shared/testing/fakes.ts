@@ -1,6 +1,6 @@
 // In-memory Store, AuthAdmin and token check for the Deno tests: two families, staff, and
 // access tokens for strong and weak sessions of each person.
-import { MAX_KIDS_PER_FAMILY, type Role } from '@ig-skool/shared';
+import { AppError, MAX_KIDS_PER_FAMILY, type Role } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { MockCaptchaVerifier } from '../captcha.ts';
 import { MockCodeSender } from '../code_sender.ts';
@@ -202,6 +202,9 @@ export class FakeWorld implements Store, AuthAdmin {
   updateProfile(id: string, patch: ProfilePatch) {
     if (this.failing.has('updateProfile')) return Promise.reject(new Error('profiles.update'));
     const p = this.profiles.get(id);
+    const hasKids = [...this.profiles.values()].some((k) => k.role === 'kid' && k.parent_id === id);
+    if (p?.role === 'parent' && patch.role && patch.role !== 'parent' && hasKids)
+      return Promise.reject(new AppError('conflict'));
     if (p) this.profiles.set(id, { ...p, ...patch });
     return Promise.resolve();
   }
@@ -275,7 +278,8 @@ export class FakeWorld implements Store, AuthAdmin {
   }
   restoreKidCode(codeId: string) {
     const row = this.codes.find((c) => c.id === codeId);
-    if (row && !this.events.some((e) => e.entity_id === codeId)) row.used_at = null;
+    const newer = this.codes.some((c) => c.kid_id === row?.kid_id && !c.used_at);
+    if (row && !newer && !this.events.some((e) => e.entity_id === codeId)) row.used_at = null;
     return Promise.resolve();
   }
   completeKidSignIn(r: KidSignInRecord) {

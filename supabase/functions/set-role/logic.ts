@@ -6,6 +6,8 @@ import { audit } from '../_shared/audit.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
 
+const parentWithKids = () => new AppError('conflict', 'A parent with kids stays a parent.');
+
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   name: 'set-role',
   guard: { roles: ['admin'] },
@@ -20,9 +22,12 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     if (target.role === 'kid') throw new AppError('forbidden', 'A kid account keeps its role.');
     if (target.role === body.role) return { ok: true };
     if (target.role === 'parent' && (await store.listKids(target.id)).length > 0) {
-      throw new AppError('conflict', 'A parent with kids stays a parent.');
+      throw parentWithKids();
     }
-    await store.updateProfile(target.id, { role: body.role });
+    // A kid made since the read is caught by the database (profiles_parent_keeps_role).
+    await store.updateProfile(target.id, { role: body.role }).catch((error: unknown) => {
+      throw error instanceof AppError && error.code === 'conflict' ? parentWithKids() : error;
+    });
     await auth.updateUser(target.id, { appMetadata: { role: body.role } });
     await audit(store, caller, 'user.set_role', 'profiles', target.id, {
       from: target.role,

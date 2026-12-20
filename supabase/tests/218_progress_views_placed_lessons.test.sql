@@ -8,7 +8,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(22);
+select plan(23);
 
 select tests.make_world();
 
@@ -169,6 +169,10 @@ select is_empty(
   $$ select 1 from public.v_section_progress union all select 1 from public.v_unit_test_progress $$,
   'and reads nothing from the views themselves');
 
+select tests.authenticate_kid(tests.uid('kid2'));
+select isnt_empty(
+  format($$ select 1 from public.v_unit_test_progress where kid_id = %L $$, tests.uid('kid2')),
+  'a kid of this year has a row for the unit test through the view');
 select tests.clear_authentication();
 update public.profiles set school_year = 9 where id = tests.uid('kid2');
 select tests.authenticate_kid(tests.uid('kid2'));
@@ -177,8 +181,8 @@ select is_empty(format($$ select * from pg_temp.units(%L) $$, tests.uid('kid2'))
 select is_empty(format($$ select 1 from public.kid_unit_test_progress(%L) $$, tests.uid('kid2')),
   'nor for their unit test');
 select is_empty(
-  format($$ select 1 from public.v_unit_test_progress where kid_id = %L $$, tests.uid('kid1')),
-  'nor for a kid of the other year through the view');
+  format($$ select 1 from public.v_unit_test_progress where kid_id = %L $$, tests.uid('kid2')),
+  'nor through the view, once in another year');
 
 select * from finish();
 rollback;
