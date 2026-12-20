@@ -8,7 +8,9 @@
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
     />
     <title>Solving equations lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
     <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
       :root {
         --ink: #0f2542;
         --ink-deep: #0a1a30;
@@ -44,6 +46,22 @@
         font-family: var(--font);
         font-weight: 500;
       }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
       button {
         font-family: var(--font);
         font-size: 16px;
@@ -51,8 +69,7 @@
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
-      button:focus-visible,
-      svg:focus-visible {
+      button:focus-visible {
         outline: 2px solid var(--sky-deep);
         outline-offset: 2px;
       }
@@ -88,24 +105,6 @@
         margin: 0 auto;
         padding: 20px 16px 40px;
       }
-      h1 {
-        font-size: 26px;
-        line-height: 32px;
-        margin: 0 0 8px;
-      }
-      h2 {
-        font-size: 20px;
-        line-height: 26px;
-        margin: 0 0 8px;
-      }
-      h3 {
-        font-size: 17px;
-        line-height: 24px;
-        margin: 0 0 8px;
-      }
-      p {
-        margin: 0 0 12px;
-      }
       .intro {
         max-width: 680px;
         color: var(--muted);
@@ -140,6 +139,10 @@
       .btn.chosen {
         border-color: var(--sky-deep);
         box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
       }
       .tabs {
         display: flex;
@@ -187,18 +190,47 @@
         padding: 16px;
         min-width: 0;
       }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
       .eqline {
         font-family: var(--font);
         font-size: 26px;
-        line-height: 40px;
+        line-height: 36px;
         text-align: center;
-        margin: 0 0 4px;
-        min-height: 44px;
+        margin: 0 0 8px;
+        min-height: 36px;
       }
-      .eqline i,
-      .feedback i,
-      .ref i {
-        font-family: var(--read);
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
       }
       .hintline {
         color: var(--muted);
@@ -207,6 +239,42 @@
         text-align: center;
         margin: 8px 0 0;
       }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
       .actions {
         display: flex;
         flex-wrap: wrap;
@@ -214,7 +282,6 @@
         margin-top: 12px;
       }
       .feedback {
-        min-height: 22px;
         margin: 12px 0 0;
         padding: 10px 12px;
         border-radius: 14px;
@@ -240,6 +307,74 @@
       .count {
         font-family: var(--font);
         color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
       }
       .ref {
         margin-top: 24px;
@@ -268,17 +403,6 @@
         display: block;
         color: var(--muted);
       }
-      .fade-in {
-        animation: fadein 260ms ease-out;
-      }
-      @keyframes fadein {
-        from {
-          opacity: 0.2;
-        }
-        to {
-          opacity: 1;
-        }
-      }
       [hidden] {
         display: none !important;
       }
@@ -287,160 +411,6 @@
           transition: none !important;
           animation: none !important;
         }
-      }
-    </style>
-    <style>
-      /* ---- Steps 5 and 6 and free play: the market scale and the number machine ---- */
-      .mk-stage {
-        padding: 12px;
-      }
-      @media (max-width: 380px) {
-        .mk-stage {
-          padding: 8px;
-        }
-      }
-      .mk-svg {
-        display: block;
-        width: 100%;
-        height: auto;
-        touch-action: pan-y;
-        user-select: none;
-        -webkit-user-select: none;
-        border-radius: 14px;
-      }
-      .mk-svg .blk,
-      .mk-svg .op,
-      .mk-svg .catbtn {
-        cursor: grab;
-        touch-action: none;
-      }
-      .mk-svg .blk:focus-visible,
-      .mk-svg .op:focus-visible,
-      .mk-svg .catbtn:focus-visible {
-        outline: none;
-      }
-      .mk-svg .blk:focus-visible .ring,
-      .mk-svg .op:focus-visible .ring,
-      .mk-svg .catbtn:focus-visible .ring {
-        stroke: var(--sky-deep);
-        stroke-width: 3;
-      }
-      .mk-svg .lifted {
-        opacity: 0.25;
-      }
-      .swing {
-        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
-        transform-box: view-box;
-      }
-      .mk-say {
-        display: flex;
-        gap: 12px;
-        align-items: flex-start;
-        margin: 0 0 12px;
-      }
-      .mk-say svg {
-        flex: 0 0 56px;
-        width: 56px;
-        height: 56px;
-      }
-      .bubble {
-        flex: 1;
-        margin: 0;
-        padding: 10px 14px;
-        min-height: 44px;
-        background: var(--paper);
-        border: 1px solid var(--line);
-        border-radius: 4px 14px 14px 14px;
-      }
-      .bubble b {
-        font-family: var(--font);
-        font-weight: 500;
-      }
-      .mk-goal {
-        margin: 4px 0 0;
-      }
-      .work {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-        column-gap: 10px;
-        align-items: baseline;
-        margin: 16px 0 0;
-        padding: 8px 12px;
-        border-left: 3px solid var(--brass);
-        font-family: var(--font);
-        font-size: 21px;
-        line-height: 32px;
-      }
-      .work:empty {
-        display: none;
-      }
-      .work .l {
-        text-align: right;
-      }
-      .work .m {
-        text-align: center;
-      }
-      .work i {
-        font-family: var(--read);
-      }
-      .work .mv {
-        font-size: 15px;
-        line-height: 20px;
-        color: var(--sky-deep);
-      }
-      .work .ck {
-        grid-column: 1 / -1;
-        font-size: 18px;
-        line-height: 28px;
-        color: var(--success);
-        border-top: 1px solid var(--line);
-        margin-top: 6px;
-        padding-top: 6px;
-      }
-      .work .ans {
-        color: var(--success);
-      }
-      .rel-ok {
-        color: var(--success);
-      }
-      .rel-bad {
-        color: var(--danger);
-      }
-      .mk-act {
-        display: grid;
-        gap: 8px;
-        margin-top: 12px;
-      }
-      .mk-act:empty {
-        display: none;
-      }
-      .mk-act p {
-        margin: 0;
-      }
-      .mk-act .chips {
-        margin: 0;
-      }
-      .stepper {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 6px 0;
-        border-top: 1px solid var(--line);
-      }
-      .stepper span {
-        flex: 1;
-        min-width: 0;
-      }
-      .stepper output {
-        font-family: var(--font);
-        font-size: 22px;
-        min-width: 56px;
-        text-align: center;
-      }
-      .mk-wide {
-        width: 100%;
-        text-align: center;
       }
     </style>
   </head>
@@ -460,35 +430,36 @@
       </p>
 
       <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" id="tab-balance" data-tab="balance" aria-selected="true">
+        <button class="tab" role="tab" data-tab="balance" aria-selected="true">
           <span class="n">Step 1</span>Balance
         </button>
-        <button class="tab" role="tab" id="tab-mistake" data-tab="mistake" aria-selected="false">
+        <button class="tab" role="tab" data-tab="mistake" aria-selected="false">
           <span class="n">Step 2</span>One side
         </button>
-        <button class="tab" role="tab" id="tab-machine" data-tab="machine" aria-selected="false">
+        <button class="tab" role="tab" data-tab="machine" aria-selected="false">
           <span class="n">Step 3</span>Machine
         </button>
-        <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false">
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
           <span class="n">Try it</span>Practice
         </button>
-        <button class="tab" role="tab" id="tab-free" data-tab="free" aria-selected="false">
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
           <span class="n">Your turn</span>Free play
         </button>
       </div>
 
       <div class="layout">
-        <section class="card mk-stage" aria-label="Drawing">
+        <section class="card stage" aria-label="Drawing">
           <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
           <svg
-            class="mk-svg"
+            class="scene"
             id="scale"
             viewBox="0 0 360 376"
             role="group"
             aria-label="The date seller's balance scale"
           ></svg>
           <svg
-            class="mk-svg"
+            class="scene"
             id="machine"
             viewBox="0 0 360 312"
             role="group"
@@ -496,10 +467,15 @@
             hidden
           ></svg>
           <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
         </section>
 
         <section class="card" aria-label="Controls">
-          <div class="mk-say" id="say" aria-live="polite"></div>
           <div data-panel="balance">
             <h2>Do the same to both sides</h2>
           </div>
@@ -521,14 +497,8 @@
             </p>
             <div id="setup"></div>
           </div>
-          <p class="mk-goal" id="goal"></p>
+          <p class="goal" id="goal"></p>
           <div class="work" id="work" aria-label="Working"></div>
-          <div class="mk-act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
         </section>
       </div>
 
@@ -575,20 +545,376 @@
       }
     </script>
     <script>
-      (function () {
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
         'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
         var $ = function (id) {
           return document.getElementById(id);
         };
-        var X = '<i>x</i>';
-        var MINUS = '−';
-        var DATA = JSON.parse($('lab-data').textContent);
-        var CAT = DATA.cat;
-        var reduced =
-          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var GROUP = ['#1c6fb7', '#8a6a24', '#0e7a5b', '#c23b3b', '#6b4fa0', '#51607a'];
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
 
-        /* ---- Exact maths: every answer is computed from the data and checked before use ---- */
+        /** The lab's numbers: one JSON block, so the answers are computed and the tests read the same. */
+        function data(id) {
+          return JSON.parse($(id || 'lab-data').textContent);
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          f.innerHTML = text || '';
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        function plain(html) {
+          return html.replace(/<[^>]+>/g, '');
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          $('say').innerHTML =
+            face(who, mood) + '<p class="bubble"><b>' + NAMES[who] + ':</b> ' + text + '</p>';
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var html = '';
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) {
+              html += '<span class="row' + ans + '">' + ln.row + '</span>';
+              return;
+            }
+            if (ln.mv)
+              html +=
+                '<span class="l mv">' +
+                ln.mv +
+                '</span><span class="m mv"></span><span class="mv">' +
+                (ln.mvR || ln.mv) +
+                '</span>';
+            html +=
+              '<span class="l' +
+              ans +
+              '">' +
+              ln.l +
+              '</span><span class="m">=</span><span class="' +
+              ans +
+              '">' +
+              ln.r +
+              '</span>';
+          });
+          if (check) html += '<span class="ck">' + check + '</span>';
+          $('work').innerHTML = html;
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id) while dragging, on.drop(p, id) at the end of a drag.
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            id +
+            '" aria-label="' +
+            label +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '<i>x</i>',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          el: el,
+          plain: plain,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var X = Kit.X;
+        var MINUS = Kit.MINUS;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data();
+        var CAT = DATA.cat;
+        var GROUP = ['#1c6fb7', '#8a6a24', '#0e7a5b', '#c23b3b', '#6b4fa0', '#51607a'];
+        var STROKE = ' stroke="#0f2542" stroke-width="1.5"';
+
+        /* ---- Exact maths: every answer is computed from the data, and checked before use ---- */
         function total(list) {
           return list.reduce(function (s, v) {
             return s + v;
@@ -606,105 +932,10 @@
         var ALL = [DATA.steps.balance, DATA.steps.mistake, DATA.steps.machine].concat(
           DATA.practice,
         );
-        if (!ALL.every(sound)) {
-          console.error('Equations lab: a challenge has wrong numbers');
-          return;
-        }
+        if (!Kit.check('Equations lab', ALL.map(sound))) return;
 
         function lhs(a, b) {
           return (a === 1 ? '' : a) + X + (b ? ' + ' + b : '');
-        }
-        function plain(html) {
-          return html.replace(/<[^>]+>/g, '');
-        }
-        function feedback(text, kind) {
-          var f = $('feedback');
-          f.className = 'feedback' + (kind ? ' ' + kind : '');
-          f.innerHTML = text || '';
-        }
-        function button(text, cls, fn) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'btn ' + (cls || '');
-          b.textContent = text;
-          b.addEventListener('click', fn);
-          return b;
-        }
-
-        /* ---- Omar (blue shirt, number 7) and the market cat ---- */
-        var STROKE = ' stroke="#0f2542" stroke-width="1.5"';
-        function face(who, mood) {
-          if (who === 'cat') {
-            var look = mood === 'look' ? 1.5 : 0;
-            return (
-              '<svg viewBox="0 0 64 64" aria-hidden="true">' +
-              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
-              STROKE +
-              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
-              STROKE +
-              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
-              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
-              '<circle cx="' +
-              (25 + look) +
-              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
-              (39 + look) +
-              '" cy="34" r="2.2" fill="#0f2542"/>' +
-              '<path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
-              STROKE +
-              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/></svg>'
-            );
-          }
-          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
-          var mouth = {
-            happy:
-              '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + STROKE + ' stroke-linejoin="round"/>',
-            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + STROKE + '/>',
-            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
-            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
-          }[mood];
-          var brows = {
-            wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
-            think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
-          }[mood];
-          var eye = mood === 'think' ? 1.5 : 0;
-          return (
-            '<svg viewBox="0 0 64 64" aria-hidden="true">' +
-            '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
-            STROKE +
-            '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
-            '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/>' +
-            '<circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
-            STROKE +
-            '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
-            STROKE +
-            '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
-            STROKE +
-            '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
-            '<path d="' +
-            (brows || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0') +
-            '" stroke="#1e1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
-            STROKE +
-            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
-            STROKE +
-            '/><circle cx="' +
-            (25.5 + eye) +
-            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
-            (39.5 + eye) +
-            '" cy="27" r="2.4" fill="#0f2542"/>' +
-            '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
-            mouth +
-            '</svg>'
-          );
-        }
-        function say(who, mood, text) {
-          $('say').innerHTML =
-            face(who, mood) +
-            '<p class="bubble"><b>' +
-            (who === 'cat' ? 'The cat' : 'Omar') +
-            ':</b> ' +
-            text +
-            '</p>';
         }
 
         /* ---- State ---- */
@@ -712,29 +943,17 @@
         var TOTAL = STEP_KEYS.length + DATA.practice.length;
         var S;
         function fresh() {
-          return {
-            tab: 'balance',
-            pi: 0,
-            free: { a: 3, b: 4, x: 6 },
-            cur: null,
-            done: {},
-          };
+          return { tab: 'balance', pi: 0, free: { a: 3, b: 4, x: 6 }, cur: null, done: {} };
         }
         S = fresh();
         function doneCount() {
           return Object.keys(S.done).length;
         }
-        function markDone(key) {
-          if (S.done[key]) return;
-          S.done[key] = true;
-          if (window.ReactNativeWebView) {
-            window.ReactNativeWebView.postMessage(
-              JSON.stringify({ type: 'lab-progress', done: doneCount(), total: TOTAL }),
-            );
-          }
-        }
-        function key() {
-          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        function markDone() {
+          var k = S.tab === 'practice' ? 'p' + S.pi : S.tab;
+          if (S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(doneCount(), TOTAL);
         }
 
         /* ================= The market scale ================= */
@@ -742,7 +961,6 @@
         var ARM = 118;
         var HANG = 196;
         var svgS = $('scale');
-        var NS = 'http://www.w3.org/2000/svg';
         var parts = {};
 
         function newScale(c, free) {
@@ -758,6 +976,7 @@
             x: answer(c),
             blocks: blocks,
             lines: [{ l: lhs(c.a, c.b), r: String(total(c.right)), sR: total(c.right) }],
+            cuts: [],
             groups: 0,
             tips: c.mistake ? 1 : 0,
             catOn: false,
@@ -780,13 +999,12 @@
           if (d === 0) return 0;
           return (d > 0 ? 1 : -1) * (4 + 8 * Math.min(1, Math.abs(d) / 10));
         }
-
-        function el(tag, attrs, html) {
-          var e = document.createElementNS(NS, tag);
-          for (var k in attrs) e.setAttribute(k, attrs[k]);
-          if (html) e.innerHTML = html;
-          return e;
+        /* Ready to split: level, only bags on the left, and more than one bag. */
+        function canSplit(s) {
+          var w = weigh(s);
+          return !s.solved && !s.checked && w.L === w.R && w.sL === 0 && s.a > 1;
         }
+
         function weightShape(x, yb, kg, ring) {
           var w = kg >= 20 ? 23 : 20;
           return (
@@ -794,8 +1012,7 @@
             (x - 8) +
             ' ' +
             (yb - 34) +
-            ' a8 8 0 0 1 16 0" fill="none" stroke="#0f2542" stroke-width="3.5"/>' +
-            '<path class="ring" d="M' +
+            ' a8 8 0 0 1 16 0" fill="none" stroke="#0f2542" stroke-width="3.5"/><path class="ring" d="M' +
             (x - w) +
             ' ' +
             yb +
@@ -815,8 +1032,7 @@
             (ring || '#0f2542') +
             '" stroke-width="' +
             (ring ? 3 : 1.5) +
-            '" stroke-linejoin="round"/>' +
-            '<text x="' +
+            '" stroke-linejoin="round"/><text x="' +
             x +
             '" y="' +
             (yb - 13) +
@@ -867,53 +1083,6 @@
             '</text>'
           );
         }
-        function catShape(x, yb) {
-          var p = function (dx, dy) {
-            return x + dx + ' ' + (yb + dy);
-          };
-          return (
-            '<path d="M' +
-            p(14, -4) +
-            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/>' +
-            '<path d="M' +
-            p(-16, 0) +
-            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
-            STROKE +
-            '/><path d="M' +
-            p(-6, 0) +
-            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
-            p(-13, -38) +
-            ' l-1 -14 l9 7 M' +
-            p(13, -38) +
-            ' l1 -14 l-9 7" fill="#e0893f"' +
-            STROKE +
-            ' stroke-linejoin="round"/><circle cx="' +
-            x +
-            '" cy="' +
-            (yb - 38) +
-            '" r="13" fill="#e8954a"' +
-            STROKE +
-            '/><circle cx="' +
-            (x - 5) +
-            '" cy="' +
-            (yb - 39) +
-            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
-            (x + 5) +
-            '" cy="' +
-            (yb - 39) +
-            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
-            (x - 4.5) +
-            '" cy="' +
-            (yb - 38.5) +
-            '" r="1.6" fill="#0f2542"/><circle cx="' +
-            (x + 5.5) +
-            '" cy="' +
-            (yb - 38.5) +
-            '" r="1.6" fill="#0f2542"/><path d="M' +
-            p(-1.5, -34) +
-            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
-          );
-        }
 
         /* The scene is built once; the beam and the pans move by CSS transforms. */
         function buildScene() {
@@ -932,7 +1101,7 @@
               '"/>';
           }
           svgS.appendChild(
-            el(
+            Kit.el(
               'g',
               { 'aria-hidden': 'true' },
               '<rect width="360" height="376" fill="#f3e8d6"/><rect y="232" width="360" height="72" fill="#e9dcc5"/>' +
@@ -945,15 +1114,14 @@
                 '/>',
             ),
           );
-          parts.panL = el('g', { class: 'swing' });
-          parts.panR = el('g', { class: 'swing' });
-          parts.beam = el(
+          parts.panL = Kit.el('g', { class: 'swing' });
+          parts.panR = Kit.el('g', { class: 'swing' });
+          parts.beam = Kit.el(
             'g',
             { class: 'swing', 'aria-hidden': 'true' },
             '<path d="M168 38 a14 14 0 0 1 24 0" fill="none"' +
               STROKE +
-              '/><path d="M180 56 V30" stroke="#c23b3b" stroke-width="2.5" stroke-linecap="round"/>' +
-              '<rect x="' +
+              '/><path d="M180 56 V30" stroke="#c23b3b" stroke-width="2.5" stroke-linecap="round"/><rect x="' +
               (PIVOT.x - ARM - 6) +
               '" y="52" width="' +
               (2 * ARM + 12) +
@@ -966,7 +1134,7 @@
           svgS.appendChild(parts.panR);
           svgS.appendChild(parts.beam);
           svgS.appendChild(
-            el(
+            Kit.el(
               'g',
               { 'aria-hidden': 'true' },
               '<rect x="0" y="302" width="360" height="74" fill="#b8793f"' +
@@ -974,7 +1142,7 @@
                 '/><rect x="6" y="308" width="348" height="64" rx="10" fill="#f6ead3" stroke="#0f2542" stroke-width="1"/>',
             ),
           );
-          parts.trayText = el(
+          parts.trayText = Kit.el(
             'text',
             {
               x: 180,
@@ -988,9 +1156,9 @@
             "The seller's tray: weights you take off go here",
           );
           svgS.appendChild(parts.trayText);
-          parts.cat = el('g', { 'aria-hidden': 'true' });
-          parts.tray = el('g', {});
-          parts.drag = el('g', { 'pointer-events': 'none' });
+          parts.cat = Kit.el('g', { 'aria-hidden': 'true' });
+          parts.tray = Kit.el('g', {});
+          parts.drag = Kit.el('g', { 'pointer-events': 'none' });
           svgS.appendChild(parts.cat);
           svgS.appendChild(parts.tray);
           svgS.appendChild(parts.drag);
@@ -1006,16 +1174,7 @@
               b.place === 'T'
                 ? 'Tap to put it back on the ' + (b.home === 'L' ? 'left' : 'right') + ' pan.'
                 : 'Tap to take it off.';
-            attrs =
-              ' class="blk" role="button" tabindex="0" data-block="' +
-              b.id +
-              '" aria-label="' +
-              b.kg +
-              ' kg weight ' +
-              where +
-              '. ' +
-              act +
-              '"';
+            attrs = Kit.piece('block', b.id, b.kg + ' kg weight ' + where + '. ' + act);
           }
           return (
             '<g' +
@@ -1033,6 +1192,12 @@
           var row = Math.floor(i / per);
           var inRow = Math.min(per, n - row * per);
           return (i - row * per - (inRow - 1) / 2) * gap;
+        }
+        /* The group of each bag, from the lines the kid drew between the bags. */
+        function groupOf(s, k) {
+          var g = 0;
+          for (var i = 0; i < k; i += 1) if (s.cuts[i]) g += 1;
+          return g;
         }
         function panMarkup(s, side, live) {
           var w = weigh(s);
@@ -1055,27 +1220,68 @@
           var top = -2 - Math.ceil(n / 2) * 50;
           if (side === 'L') {
             var per = Math.min(s.a, 3);
-            var size = s.groups ? s.a / s.groups : 0;
             for (var k = 0; k < s.a; k += 1) {
               out += bagShape(
                 stackX(k, s.a, per, 37),
                 top - Math.floor(k / per) * 38,
                 s.checked ? String(s.x) : 'x',
-                s.groups ? GROUP[Math.floor(k / size) % GROUP.length] : '',
+                s.groups ? GROUP[groupOf(s, k) % GROUP.length] : '',
               );
             }
           }
           if (side === 'R' && s.catOn) {
             out +=
-              '<g class="catbtn" role="button" tabindex="0" data-cat="1" aria-label="The cat is on the right pan. Tap to send it off."><rect x="-30" y="' +
+              '<g' +
+              Kit.piece('cat', 1, 'The cat is on the right pan. Tap to send it off.') +
+              '><rect x="-30" y="' +
               (top - 60) +
               '" width="60" height="60" fill="transparent"/><g class="ring">' +
-              catShape(0, top) +
+              Kit.catBody(0, top) +
               '</g></g>';
           }
           return (
             out + '<path d="M-58 0 H58 Q52 14 0 14 Q-52 14 -58 0 Z" fill="#c9a35b"' + STROKE + '/>'
           );
+        }
+        /* Split by hand: the bags in a row on the tray; tap between two bags to draw a line. */
+        function stripMarkup(s) {
+          var out = '';
+          var gap = 54;
+          var x0 = 180 - ((s.a - 1) * gap) / 2;
+          for (var k = 0; k < s.a; k += 1)
+            out += bagShape(
+              x0 + k * gap,
+              364,
+              'x',
+              s.groups ? GROUP[groupOf(s, k) % GROUP.length] : '',
+            );
+          for (var i = 0; i < s.a - 1; i += 1) {
+            var mx = x0 + i * gap + gap / 2;
+            var on = !!s.cuts[i];
+            out +=
+              '<g' +
+              Kit.piece(
+                'cut',
+                i,
+                (on ? 'Remove the line' : 'Draw a line') +
+                  ' between bag ' +
+                  (i + 1) +
+                  ' and bag ' +
+                  (i + 2),
+              ) +
+              '><rect x="' +
+              (mx - 27) +
+              '" y="310" width="54" height="60" fill="transparent"/><path class="ring" d="M' +
+              mx +
+              ' 314 V368" stroke="' +
+              (on ? '#c23b3b' : '#c9a35b') +
+              '" stroke-width="' +
+              (on ? 3 : 1.5) +
+              '" stroke-dasharray="' +
+              (on ? 'none' : '3 4') +
+              '"/></g>';
+          }
+          return out;
         }
 
         function drawScale(s) {
@@ -1083,6 +1289,7 @@
           var th = tilt(w);
           var r = (th * Math.PI) / 180;
           var live = !s.checked && !s.groups;
+          var splitting = canSplit(s);
           parts.beam.style.transform = 'rotate(' + th + 'deg)';
           parts.panL.style.transform =
             'translate(' +
@@ -1096,18 +1303,20 @@
             'px,' +
             (PIVOT.y + ARM * Math.sin(r) + HANG) +
             'px)';
-          parts.panL.innerHTML = panMarkup(s, 'L', live);
-          parts.panR.innerHTML = panMarkup(s, 'R', live);
+          parts.panL.innerHTML = panMarkup(s, 'L', live && !splitting);
+          parts.panR.innerHTML = panMarkup(s, 'R', live && !splitting);
           var tray = s.blocks.filter(function (b) {
             return b.place === 'T';
           });
-          parts.trayText.style.display = tray.length ? 'none' : '';
-          parts.tray.innerHTML = tray
-            .map(function (b, i) {
-              return blockMarkup(b, 180 + stackX(i, tray.length, 6, 58), 366, live, '');
-            })
-            .join('');
-          parts.cat.innerHTML = s.catOn ? '' : catShape(214, 302);
+          parts.trayText.style.display = tray.length || splitting ? 'none' : '';
+          parts.tray.innerHTML = splitting
+            ? stripMarkup(s)
+            : tray
+                .map(function (b, i) {
+                  return blockMarkup(b, 180 + stackX(i, tray.length, 6, 58), 366, live, '');
+                })
+                .join('');
+          parts.cat.innerHTML = s.catOn ? '' : Kit.catBody(214, 302);
           var level = th === 0;
           var lighter = w.L < w.R ? 'left' : 'right';
           var L = lhs(s.a, w.sL);
@@ -1115,7 +1324,7 @@
           svgS.setAttribute(
             'aria-label',
             'Balance scale. Left pan ' +
-              plain(L) +
+              Kit.plain(L) +
               ', right pan ' +
               R +
               (level ? '. It is level.' : '. It is tipped: the ' + lighter + ' pan is lighter.'),
@@ -1132,26 +1341,29 @@
             ? 'Tipped: the cat is on the right pan.'
             : s.checked
               ? 'Every bag weighs ' + s.x + ' kg, and the scale is level.'
-              : level
-                ? 'Level: both pans weigh the same. Drag a weight, or tap it.'
-                : 'Tipped: the ' + lighter + ' pan is lighter.';
+              : splitting
+                ? 'Tap between two bags on the tray to split them into equal groups.'
+                : level
+                  ? 'Level: both pans weigh the same. Drag a weight, or tap it.'
+                  : 'Tipped: the ' + lighter + ' pan is lighter.';
         }
 
         function scaleActions(s, act) {
           var w = weigh(s);
           if (s.solved) {
             act.appendChild(
-              button('Check: put ' + s.x + ' back in place of x', 'primary mk-wide', checkScale),
+              button('Check: put ' + s.x + ' back in place of x', 'primary wide', checkScale),
             );
             return;
           }
           if (s.groups) {
             var p = document.createElement('p');
             p.textContent =
-              s.a +
-              ' bags in ' +
               s.groups +
-              ' groups, and ' +
+              ' groups of ' +
+              s.a / s.groups +
+              (s.a / s.groups === 1 ? ' bag' : ' bags') +
+              ', and ' +
               w.sR +
               ' kg in ' +
               s.groups +
@@ -1159,23 +1371,14 @@
               w.sR / s.groups +
               ' kg. Each colour balances the same colour.';
             act.appendChild(p);
-            act.appendChild(button('Keep one group on each pan', 'primary mk-wide', keepGroup));
-            act.appendChild(
-              button('Choose again', 'mk-wide', function () {
-                s.groups = 0;
-                draw();
-              }),
-            );
+            act.appendChild(button('Keep one group on each pan', 'primary wide', keepGroup));
             return;
           }
-          if (w.L === w.R && w.sL === 0 && s.a > 1) {
-            var q = document.createElement('p');
-            q.textContent = 'Only bags on the left now. Split both pans into equal groups:';
-            act.appendChild(q);
+          if (canSplit(s)) {
             var chips = document.createElement('div');
             chips.className = 'chips';
             chips.setAttribute('role', 'group');
-            chips.setAttribute('aria-label', 'Number of groups');
+            chips.setAttribute('aria-label', 'Or choose a number of groups');
             for (var k = 2; k <= Math.max(5, s.a); k += 1)
               chips.appendChild(button(k + ' groups', '', split.bind(null, k)));
             act.appendChild(chips);
@@ -1190,6 +1393,7 @@
           if (!b || b.place === place || s.checked || s.groups) return;
           var before = weigh(s);
           b.place = place;
+          s.cuts = [];
           var w = weigh(s);
           var lighter = w.L < w.R ? 'left' : 'right';
           if (w.L === w.R) {
@@ -1226,6 +1430,36 @@
           } else say('omar', 'think', 'Still tipped. The ' + lighter + ' pan is lighter.');
           draw();
         }
+        /* The lines drawn by hand make equal groups, unequal groups, or none yet. */
+        function fromCuts() {
+          var s = S.cur;
+          var sizes = [1];
+          for (var i = 0; i < s.a - 1; i += 1) {
+            if (s.cuts[i]) sizes.push(1);
+            else sizes[sizes.length - 1] += 1;
+          }
+          s.groups = 0;
+          if (sizes.length === 1) {
+            say('omar', 'think', 'Draw lines between the bags to make equal groups.');
+          } else if (
+            sizes.every(function (v) {
+              return v === sizes[0];
+            })
+          ) {
+            s.groups = sizes.length;
+            say('omar', 'happy', 'Equal groups. Same colour, same weight on both pans.');
+          } else {
+            say('omar', 'think', 'Those groups are not equal: ' + sizes.join(', ') + ' bags.');
+          }
+          feedback('', '');
+          draw();
+        }
+        function toggleCut(i) {
+          var s = S.cur;
+          if (!canSplit(s)) return;
+          s.cuts[i] = !s.cuts[i];
+          fromCuts();
+        }
         function split(k) {
           var s = S.cur;
           if (s.a % k !== 0) {
@@ -1240,10 +1474,9 @@
             feedback('Choose a number of groups that ' + s.a + ' bags share equally.', 'bad');
             return;
           }
-          s.groups = k;
-          feedback('', '');
-          say('omar', 'think', 'Same colour, same weight. Look at one group of each.');
-          draw();
+          s.cuts = [];
+          for (var i = 0; i < s.a - 1; i += 1) s.cuts[i] = (i + 1) % (s.a / k) === 0;
+          fromCuts();
         }
         function keepGroup() {
           var s = S.cur;
@@ -1257,6 +1490,7 @@
           s.a = s.a / s.groups;
           s.blocks = [{ id: 50, kg: each, place: 'R', home: 'R' }];
           s.groups = 0;
+          s.cuts = [];
           if (s.a === 1) solved();
           else say('omar', 'happy', 'Still level. Split again to get one bag on its own.');
           draw();
@@ -1303,8 +1537,8 @@
             say('omar', 'happy', 'You solved your own equation. My secret was ' + s.x + ' kg.');
           else {
             say('omar', 'happy', doneLine(s));
-            markDone(key());
-            if (s.c.cat) setTimeout(catJumps.bind(null, s), reduced ? 0 : 900);
+            markDone();
+            if (s.c.cat) setTimeout(catJumps.bind(null, s), Kit.reduced ? 0 : 900);
           }
           draw();
         }
@@ -1356,7 +1590,13 @@
               w.sL +
               ' kg off the right pan too.'
             );
-          return 'There are ' + s.a + ' bags. Split both pans into ' + s.a + ' equal groups.';
+          return (
+            'There are ' +
+            s.a +
+            ' bags. Tap between the bags on the tray to make ' +
+            s.a +
+            ' equal groups.'
+          );
         }
 
         /* ================= The number machine ================= */
@@ -1491,8 +1731,7 @@
           var h =
             '<rect x="2" y="2" width="356" height="308" rx="16" fill="#9a6a3a"' +
             STROKE +
-            '/>' +
-            '<rect x="12" y="12" width="336" height="196" rx="8" fill="#22403a"/>' +
+            '/><rect x="12" y="12" width="336" height="196" rx="8" fill="#22403a"/>' +
             chalk(180, 38, 'The machine', 15, '#c9d8cf') +
             circle(40, 74) +
             chalk(
@@ -1539,11 +1778,13 @@
               return;
             }
             h +=
-              '<g class="op" role="button" tabindex="0" data-op="' +
-              k.id +
-              '" aria-label="Card ' +
-              k.t.replace(MINUS, 'minus') +
-              '. Tap to put it in the backwards machine."><rect x="' +
+              '<g' +
+              Kit.piece(
+                'op',
+                k.id,
+                'Card ' + k.t.replace(MINUS, 'minus') + '. Tap to put it in the backwards machine.',
+              ) +
+              '><rect x="' +
               (x - 39) +
               '" y="246" width="78" height="54" fill="transparent"/>' +
               box(x, 272, 72, k.t, { fill: '#fff' }) +
@@ -1625,7 +1866,7 @@
               '1mul': '× ' + t + ' makes it bigger. What undoes times ' + t + '?',
               '1sub': 'The ' + s + ' is already undone. Now undo the × ' + t + '.',
             }[slot + id];
-            say('cat', 'look', 'Meow. The machine coughs out a date stone.');
+            say('cat', 'look', 'Meow. The machine coughs out a date stone. ' + why);
             feedback(why, 'bad');
           }
           draw();
@@ -1671,7 +1912,7 @@
             'happy',
             m.x + ' goes in, ' + c.out + ' comes out. Machine fixed. Juice for everyone.',
           );
-          markDone(key());
+          markDone();
           draw();
         }
 
@@ -1687,10 +1928,19 @@
             'A mystery number goes in. The machine multiplies it by 2, then takes away 5. Out comes 9. You cannot put minus 5 kg on a scale, so run the machine backwards.',
         };
         var OPEN = {
-          balance: ['calm', 'Grandma wants dates. Can maths weigh one bag for us?'],
+          balance: [
+            'calm',
+            'Grandma wants dates, and the seller will not open a bag. Take a weight off one pan and watch.',
+          ],
           mistake: ['wow', 'I took the 8 kg off my side. Now it tips, and I do not know why.'],
           machine: ['think', 'The juice shop machine hides a number. Can we run it backwards?'],
         };
+        var PRACTICE_OPEN = [
+          'Same trick, new scale.',
+          'Five bags. I will stay quiet this time.',
+          'Another machine. Last step first.',
+          'Last one. No help unless you ask.',
+        ];
         function challenge() {
           if (S.tab === 'practice') return DATA.practice[S.pi];
           if (S.tab === 'free') {
@@ -1719,17 +1969,7 @@
               'calm',
               'I wrote the weight of one bag on my hand. You choose the bags and the extra weight.',
             );
-          else
-            say(
-              'omar',
-              'calm',
-              [
-                'Same trick, new scale.',
-                'Five bags. I will stay quiet this time.',
-                'Another machine. Last step first.',
-                'Last one. No help unless you ask.',
-              ][S.pi],
-            );
+          else say('omar', 'calm', PRACTICE_OPEN[S.pi]);
           draw();
         }
         function goal() {
@@ -1752,41 +1992,20 @@
             );
           return 'Find one bag: solve ' + lhs(c.a, c.b) + ' = ' + total(c.right) + ' on the scale.';
         }
-        function renderWork(lines, check) {
-          var html = '';
-          lines.forEach(function (ln, i) {
-            if (ln.mv)
-              html +=
-                '<span class="l mv">' +
-                ln.mv +
-                '</span><span class="m mv"></span><span class="mv">' +
-                ln.mv +
-                '</span>';
-            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
-            html +=
-              '<span class="l' +
-              ans +
-              '">' +
-              ln.l +
-              '</span><span class="m">=</span><span class="' +
-              ans +
-              '">' +
-              ln.r +
-              '</span>';
-          });
-          if (check) html += '<span class="ck">' + check + '</span>';
-          $('work').innerHTML = html;
-        }
         function renderPick() {
           var pick = $('pick');
           pick.textContent = '';
           DATA.practice.forEach(function (c, n) {
             var isDone = S.done['p' + n];
-            var b = button((isDone ? '✓ ' : '') + (n + 1), n === S.pi ? 'chosen' : '', function () {
-              S.pi = n;
-              open();
-            });
-            b.setAttribute('aria-label', 'Challenge ' + (n + 1) + (isDone ? ', done' : ''));
+            var b = button(
+              (isDone ? '✓ ' : '') + (n + 1),
+              n === S.pi ? 'chosen' : '',
+              function () {
+                S.pi = n;
+                open();
+              },
+              'Challenge ' + (n + 1) + (isDone ? ', done' : ''),
+            );
             b.setAttribute('aria-pressed', n === S.pi ? 'true' : 'false');
             pick.appendChild(b);
           });
@@ -1816,11 +2035,9 @@
               S.free[k] = v;
               open();
             };
-            var minus = button(MINUS, '', change.bind(null, -1));
-            minus.setAttribute('aria-label', 'Less: ' + row[1]);
+            var minus = button(MINUS, '', change.bind(null, -1), 'Less: ' + row[1]);
             minus.disabled = S.free[k] <= row[2];
-            var plus = button('+', '', change.bind(null, 1));
-            plus.setAttribute('aria-label', 'More: ' + row[1]);
+            var plus = button('+', '', change.bind(null, 1), 'More: ' + row[1]);
             plus.disabled = S.free[k] >= row[3];
             [name, minus, out, plus].forEach(function (e) {
               line.appendChild(e);
@@ -1828,7 +2045,7 @@
             boxEl.appendChild(line);
           });
           boxEl.appendChild(
-            button('Omar, pick a new secret weight', 'mk-wide', function () {
+            button('Omar, pick a new secret weight', 'wide', function () {
               newSecret();
               open();
             }),
@@ -1841,23 +2058,23 @@
           svgM.toggleAttribute('hidden', isScale);
           if (isScale) drawScale(cur);
           else drawMachine(cur);
-          renderWork(isScale ? cur.lines : machineLines(cur), cur.checked ? cur.check : '');
+          Kit.work(isScale ? cur.lines : machineLines(cur), cur.checked ? cur.check : '');
           $('goal').innerHTML = goal();
           var act = $('act');
           act.textContent = '';
           if (cur.checked) {
-            var next = nextLabel();
-            if (next) act.appendChild(button(next[0], 'primary mk-wide', next[1]));
+            var next = nextStep();
+            if (next) act.appendChild(button(next[0], 'primary wide', next[1]));
           } else if (isScale) scaleActions(cur, act);
           else if (cur.slots[1])
             act.appendChild(
-              button('Check: put ' + cur.x + ' into the machine', 'primary mk-wide', checkMachine),
+              button('Check: put ' + cur.x + ' into the machine', 'primary wide', checkMachine),
             );
           $('hint').hidden = cur.checked;
           if (S.tab === 'practice') renderPick();
           if (S.tab === 'free') renderSetup();
         }
-        function nextLabel() {
+        function nextStep() {
           if (S.tab === 'free')
             return [
               'Load a new scale',
@@ -1887,20 +2104,9 @@
           return [names[to], showTab.bind(null, to)];
         }
 
-        function showTab(tab) {
+        var showTab = Kit.tabs(function (tab) {
           S.tab = tab;
-          document.querySelectorAll('.tab').forEach(function (t) {
-            t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
-          });
-          document.querySelectorAll('[data-panel]').forEach(function (p) {
-            p.hidden = p.dataset.panel !== tab;
-          });
           open();
-        }
-        document.querySelectorAll('.tab').forEach(function (t) {
-          t.addEventListener('click', function () {
-            showTab(t.dataset.tab);
-          });
         });
         $('hint').addEventListener('click', function () {
           var cur = S.cur;
@@ -1919,7 +2125,9 @@
             '',
           );
         });
-        $('again').addEventListener('click', open);
+        $('again').addEventListener('click', function () {
+          open();
+        });
         $('reset').addEventListener('click', function () {
           var done = S.done;
           var tab = S.tab;
@@ -1928,113 +2136,53 @@
           showTab(tab);
         });
 
-        /* ---- Touch, mouse and keys: drag or tap a weight or a card ---- */
-        var drag = null;
-        function point(svg, e) {
-          var r = svg.getBoundingClientRect();
-          var vb = svg.viewBox.baseVal;
-          return {
-            x: ((e.clientX - r.left) / r.width) * vb.width,
-            y: ((e.clientY - r.top) / r.height) * vb.height,
-          };
-        }
-        function startDrag(svg, attr, e) {
-          var g = e.target.closest && e.target.closest('[' + attr + ']');
-          if (!g) return;
-          drag = { svg: svg, id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
-          if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
-          e.preventDefault();
-        }
-        function moveDrag(e, ghost) {
-          if (!drag) return;
-          var p = point(drag.svg, e);
-          if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
-            return;
-          drag.moved = true;
-          drag.g.classList.add('lifted');
-          ghost(p);
-        }
-        svgS.addEventListener('pointerdown', function (e) {
-          if (e.target.closest && e.target.closest('[data-cat]')) return catOff();
-          startDrag(svgS, 'data-block', e);
-        });
-        svgS.addEventListener('pointermove', function (e) {
-          moveDrag(e, function (p) {
-            var b = blockById(Number(drag.id));
-            parts.drag.innerHTML = weightShape(p.x, p.y + 22, b.kg, '#1c6fb7');
-          });
-        });
+        /* ---- Hands: drag or tap a weight, a line between bags, a card or the cat ---- */
         function blockById(id) {
           return S.cur.blocks.filter(function (o) {
-            return o.id === id;
+            return o.id === Number(id);
           })[0];
         }
-        svgS.addEventListener('pointerup', function (e) {
-          if (!drag) return;
-          var d = drag;
-          drag = null;
-          parts.drag.innerHTML = '';
-          var b = blockById(Number(d.id));
-          if (!d.moved) return moveBlock(b.id, b.place === 'T' ? b.home : 'T');
-          var p = point(svgS, e);
-          var to = p.y > 300 ? 'T' : p.x < 180 ? 'L' : 'R';
-          if (to === b.place) draw();
-          else moveBlock(b.id, to);
+        Kit.pieces(svgS, 'block', {
+          tap: function (id) {
+            var b = blockById(id);
+            moveBlock(b.id, b.place === 'T' ? b.home : 'T');
+          },
+          move: function (p, id) {
+            parts.drag.innerHTML = weightShape(p.x, p.y + 22, blockById(id).kg, '#1c6fb7');
+          },
+          drop: function (p, id) {
+            parts.drag.innerHTML = '';
+            var b = blockById(id);
+            var to = p.y > 300 ? 'T' : p.x < 180 ? 'L' : 'R';
+            if (to === b.place) draw();
+            else moveBlock(b.id, to);
+          },
+          cancel: function () {
+            parts.drag.innerHTML = '';
+            draw();
+          },
         });
-        svgM.addEventListener('pointerdown', function (e) {
-          startDrag(svgM, 'data-op', e);
+        Kit.pieces(svgS, 'cut', {
+          tap: function (id) {
+            toggleCut(Number(id));
+          },
+          drop: function () {},
         });
-        svgM.addEventListener('pointermove', function (e) {
-          moveDrag(e, function (p) {
-            $('mdrag').innerHTML = box(p.x, p.y, 72, card(S.cur, drag.id).t, {
+        Kit.pieces(svgS, 'cat', { tap: catOff, drop: catOff });
+        Kit.pieces(svgM, 'op', {
+          tap: placeCard,
+          move: function (p, id) {
+            $('mdrag').innerHTML = box(p.x, p.y, 72, card(S.cur, id).t, {
               fill: '#fff',
               stroke: '#1c6fb7',
               sw: 3,
             });
-          });
-        });
-        svgM.addEventListener('pointerup', function (e) {
-          if (!drag) return;
-          var d = drag;
-          drag = null;
-          if (!d.moved || point(svgM, e).y < 215) placeCard(d.id);
-          else draw();
-        });
-        [svgS, svgM].forEach(function (svg) {
-          svg.addEventListener('pointercancel', function () {
-            drag = null;
-            draw();
-          });
-        });
-        /* A finger that starts on a weight, a card or the cat drags it; anywhere else it scrolls. */
-        [svgS, svgM].forEach(function (svg) {
-          svg.addEventListener(
-            'touchstart',
-            function (e) {
-              if (e.target.closest && e.target.closest('[data-block],[data-op],[data-cat]'))
-                e.preventDefault();
-            },
-            { passive: false },
-          );
-        });
-        function keys(svg, e) {
-          if (e.key !== 'Enter' && e.key !== ' ') return;
-          var t = e.target;
-          if (t.getAttribute('data-cat')) catOff();
-          else if (t.getAttribute('data-op')) placeCard(t.getAttribute('data-op'));
-          else if (t.getAttribute('data-block')) {
-            var b = blockById(Number(t.getAttribute('data-block')));
-            moveBlock(b.id, b.place === 'T' ? b.home : 'T');
-          } else return;
-          e.preventDefault();
-          var next = svg.querySelector('[tabindex="0"]');
-          if (next) next.focus();
-        }
-        svgS.addEventListener('keydown', function (e) {
-          keys(svgS, e);
-        });
-        svgM.addEventListener('keydown', function (e) {
-          keys(svgM, e);
+          },
+          drop: function (p, id) {
+            if (p.y < 215) placeCard(id);
+            else draw();
+          },
+          cancel: draw,
         });
 
         buildScene();

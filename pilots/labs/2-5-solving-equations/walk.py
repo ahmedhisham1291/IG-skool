@@ -32,7 +32,6 @@ def run():
     cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x0,'y':y0,'id':1}]})
     for i in range(1,13):
       cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x0+(x1-x0)*i/12,'y':y0+(y1-y0)*i/12,'id':1}]})
-    if SHOTS and sel=='[data-block="2"]' and tx>0.5: pass
     cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]}); pg.wait_for_timeout(400)
   def eq(): return pg.locator('#eq').inner_text()
   def shot(n): 
@@ -45,7 +44,8 @@ def run():
   tap('[data-block="0"]'); assert eq()=='3x < 19', eq(); shot('tipped')
   tap('[data-block="3"]'); assert eq()=='3x = 15', eq()
   btn('2 groups'); assert 'cut a bag' in pg.locator('#say').inner_text()
-  btn('3 groups'); shot('groups'); chk('groups'); btn('Keep one group on each pan'); assert eq()=='x = 5', eq()
+  tap('[data-cut="0"]'); assert 'not equal' in pg.locator('#say').inner_text()
+  tap('[data-cut="1"]'); shot('groups'); chk('groups'); btn('Keep one group on each pan'); assert eq()=='x = 5', eq()
   btn('Check: put 5 back in place of x'); assert '3 × 5 + 4 = 15 + 4 = 19' in pg.locator('#work').inner_text(); shot('solved'); chk('solved')
   btn('Next: one side')
   # Step 2 mistake: starts tipped
@@ -69,8 +69,8 @@ def run():
   # p2 machine 3x-4=11
   tap('[data-op="add"]'); tap('[data-op="div"]'); btn('Check: put 5 into the machine'); btn('Next challenge')
   # p3 4x+9=37 split twice
-  tap('[data-block="0"]'); tap('[data-block="2"]'); btn('2 groups'); btn('Keep one group on each pan'); assert eq()=='2x = 14', eq()
-  btn('2 groups'); btn('Keep one group on each pan'); assert eq()=='x = 7'; btn('Check: put 7 back in place of x')
+  tap('[data-block="0"]'); tap('[data-block="2"]'); tap('[data-cut="0"]'); assert 'not equal' in pg.locator('#say').inner_text(); tap('[data-cut="0"]'); tap('[data-cut="1"]'); btn('Keep one group on each pan'); assert eq()=='2x = 14', eq()
+  tap('[data-cut="0"]'); btn('Keep one group on each pan'); assert eq()=='x = 7'; btn('Check: put 7 back in place of x')
   sent=pg.evaluate('window.__sent'); assert json.loads(sent[-1])=={'type':'lab-progress','done':7,'total':7}, sent
   btn('Go to free play'); shot('free'); chk('free')
   btn('More: Bags of dates'); # a=4, x=6 -> 24 =[20,2,2]+[4]

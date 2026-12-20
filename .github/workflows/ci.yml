@@ -79,6 +79,10 @@ jobs:
         run: |
           node --test tooling/labs/labs.test.mjs
           node tooling/labs/labs.mjs --check
+          # Lesson labs written with the lab kit: built from lab.src.html, and their numbers checked.
+          node --test tooling/labs/kit.test.mjs
+          node tooling/labs/kit.mjs --check
+          node --test "pilots/labs/**/lab.test.mjs"
       # The phone's bundled pdf.js page (docs/adr/0084) is what the script builds from the
       # installed pdfjs-dist, compared value by value.
       - name: The bundled PDF page matches pdfjs-dist

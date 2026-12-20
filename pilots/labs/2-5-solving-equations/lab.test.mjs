@@ -7,6 +7,7 @@ import { test } from 'node:test';
 
 import { labProblems } from '../../../tooling/labs/labs.mjs';
 
+// The built page (node tooling/labs/kit.mjs writes it from lab.src.html and the kit).
 const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
 const data = JSON.parse(
   /<script type="application\/json" id="lab-data">([\s\S]*?)<\/script>/.exec(html)[1],
@@ -52,5 +53,6 @@ test('the numbers are the video lesson facts', () => {
 
 test('the lab reports progress over all its challenges', () => {
   assert.match(html, /var TOTAL = STEP_KEYS\.length \+ DATA\.practice\.length;/);
-  assert.match(html, /type: 'lab-progress', done: doneCount\(\), total: TOTAL/);
+  assert.match(html, /Kit\.progress\(doneCount\(\), TOTAL\)/);
+  assert.match(html, /JSON\.stringify\(\{ type: 'lab-progress', done: done, total: total \}\)/);
 });
