@@ -1,0 +1,106 @@
+// Helpers of the lab tests: a bundled lab page served alone under the lab policy, with the phone
+// app's bridge, and touch input (labs.spec.ts and lesson-labs.spec.ts).
+import { type Page } from '@playwright/test';
+import { withLabFonts } from '@ig-skool/shared';
+
+import { LAB_FONT_CSS, LAB_PAGES } from '../src/features/labs/model/pages.generated';
+import { LAB_CSP } from '../src/lib/security-headers';
+
+const URL = 'https://lab.test/';
+
+export interface Lab {
+  problems: string[];
+  messages: () => Promise<string[]>;
+}
+
+export async function openLab(page: Page, slug: string): Promise<Lab> {
+  const problems: string[] = [];
+  page.on('console', (m) => {
+    if (m.type() === 'error' || m.type() === 'warning') problems.push(`console: ${m.text()}`);
+  });
+  page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+  await page.route('**/*', async (route) => {
+    if (route.request().url() !== URL) {
+      problems.push(`request: ${route.request().url()}`);
+      return route.abort();
+    }
+    return route.fulfill({
+      contentType: 'text/html; charset=utf-8',
+      headers: { 'Content-Security-Policy': LAB_CSP },
+      body: withLabFonts(LAB_PAGES[slug] ?? '', LAB_FONT_CSS),
+    });
+  });
+  // The phone app's bridge: the lab reports its progress through it.
+  await page.addInitScript(() => {
+    const sent: string[] = [];
+    Object.assign(window, {
+      __sent: sent,
+      ReactNativeWebView: { postMessage: (m: string) => sent.push(m) },
+    });
+  });
+  await page.goto(URL);
+  return {
+    problems,
+    messages: () => page.evaluate(() => (window as unknown as { __sent: string[] }).__sent),
+  };
+}
+
+/** Visible controls smaller than 44 by 44 CSS pixels. */
+export function smallTargets(page: Page) {
+  return page.evaluate(() =>
+    [...document.querySelectorAll('button, input, select, [role="button"], [tabindex="0"]')]
+      .map((e) => ({ e, r: e.getBoundingClientRect() }))
+      .filter(({ r }) => r.width > 0 && (r.width < 43.5 || r.height < 43.5))
+      .map(({ e }) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim().slice(0, 40)),
+  );
+}
+
+/** Drags a slider with one finger, from one fraction of its width to another. */
+export async function touchDrag(page: Page, selector: string, from: number, to: number) {
+  const target = page.locator(selector);
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
+  if (!box) throw new Error(`no ${selector}`);
+  const cdp = await page.context().newCDPSession(page);
+  const at = (f: number) => [{ x: box.x + box.width * f, y: box.y + box.height / 2 }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(from) });
+  for (let i = 1; i <= 10; i += 1) {
+    const f = from + ((to - from) * i) / 10;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(f) });
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+}
+
+/** A finger tap on the middle of a piece of a lab's scene. */
+export async function touchTap(page: Page, selector: string) {
+  const target = page.locator(selector).first();
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
+  if (!box) throw new Error(`no ${selector}`);
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+}
+
+/** A finger drag from the middle of a piece to a point of its scene, as fractions of the scene. */
+export async function touchDragTo(
+  page: Page,
+  selector: string,
+  scene: string,
+  to: { x: number; y: number } | { dx: number },
+) {
+  const target = page.locator(selector).first();
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
+  const area = await page.locator(scene).boundingBox();
+  if (!box || !area) throw new Error(`no ${selector}`);
+  const x0 = box.x + box.width / 2;
+  const y0 = box.y + box.height / 2;
+  const x1 = 'dx' in to ? x0 + to.dx * area.width : area.x + area.width * to.x;
+  const y1 = 'dx' in to ? y0 : area.y + area.height * to.y;
+  const cdp = await page.context().newCDPSession(page);
+  const at = (f: number) => [{ x: x0 + (x1 - x0) * f, y: y0 + (y1 - y0) * f, id: 1 }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) });
+  for (let i = 1; i <= 12; i += 1)
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(i / 12) });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(400);
+}
