@@ -2,14 +2,15 @@
 // server has it (docs/adr/0031), with the answers kept for resuming (docs/adr/0095). Used by the
 // exam screen and, after the app reopens, by the SubmitOutboxHost. One delivery per attempt runs
 // at a time on this phone.
-import { isAppError, toAppError, type AppError } from '@ig-skool/shared';
+import { AppError, isAppError, toAppError } from '@ig-skool/shared';
 import { logger } from '@/lib/logger';
+import { currentUserId } from '@/lib/session';
 import { withRetry, type RetryPolicy } from '@/lib/retry';
-import { isFinal, isRetryable, type QueuedSubmit } from '../model/submit';
+import { isFinal, isOwnedBy, isRetryable, isStale, type QueuedSubmit } from '../model/submit';
 import type { AttemptSummary } from '../model/types';
 import { submitAttempt } from './attempts';
 import { forgetSavedExam } from './savedExam';
-import { clearSubmit, queuedSubmits } from './submitOutbox';
+import { clearSubmit, queuedSubmits, submitOwners } from './submitOutbox';
 
 export type Delivery =
   /** The server has the submission (`attempt` is null when it had it already: `conflict`). */
@@ -41,35 +42,61 @@ export async function deliverSubmit(
   if (running.has(id)) return { status: 'busy' };
   running.add(id);
   try {
-    const attempt = await withRetry((left) => submitAttempt(id, queued.answers, left), {
-      ...options,
-      retryable: isRetryable,
-    });
-    await settle(id);
-    return { status: 'done', attempt };
-  } catch (error) {
-    if (isAppError(error) && error.code === 'conflict') {
+    // The kid may change between tries (a sign-out, a sibling's sign-in): no try goes out with
+    // another kid's session, and only the owner's own session can drop the entry (adr 0054).
+    const owner = (await submitOwners())[id] ?? null;
+    const ownerIn = () => isOwnedBy(owner, currentUserId());
+    const send = async (left: number | undefined) => {
+      if (!ownerIn()) throw new AppError('unauthenticated');
+      return submitAttempt(id, queued.answers, left);
+    };
+    try {
+      const attempt = await withRetry(send, { ...options, retryable: isRetryable });
       await settle(id);
-      return { status: 'done', attempt: null };
+      return { status: 'done', attempt };
+    } catch (error) {
+      return await failed(id, error, ownerIn());
     }
-    const dropped = isFinal(error);
-    if (dropped) await settle(id);
-    const appError = toAppError(error);
-    if (!isRetryable(error))
-      logger.error('exam submit failed', {
-        reason: appError.code,
-        where: dropped ? 'dropped' : 'kept',
-      });
-    return { status: 'failed', error: appError, dropped };
   } finally {
     running.delete(id);
   }
 }
 
-/** Sends every queued submission, oldest first; the ids the server confirmed. */
-export async function deliverQueued(options: DeliverOptions): Promise<string[]> {
+/** A delivery that did not get through: `conflict` means done; a final refusal drops it. */
+async function failed(id: string, error: unknown, ownerIn: boolean): Promise<Delivery> {
+  if (ownerIn && isAppError(error) && error.code === 'conflict') {
+    await settle(id);
+    return { status: 'done', attempt: null };
+  }
+  const dropped = ownerIn && isFinal(error);
+  if (dropped) await settle(id);
+  const appError = toAppError(error);
+  if (!isRetryable(error))
+    logger.error('exam submit failed', {
+      reason: appError.code,
+      where: dropped ? 'dropped' : 'kept',
+    });
+  return { status: 'failed', error: appError, dropped };
+}
+
+/**
+ * Sends the signed-in kid's queued submissions, oldest first; the ids the server confirmed.
+ * Another kid's entry waits for its owner's sign-in and is never sent with this session, so a
+ * `not_found` cannot drop it; it leaves, with its saved answers, only once it is stale (adr 0054).
+ */
+export async function deliverQueued(
+  options: DeliverOptions,
+  kidId: string | null,
+  now = Date.now(),
+): Promise<string[]> {
   const done: string[] = [];
-  for (const queued of await queuedSubmits()) {
+  const queue = await queuedSubmits();
+  const owners = await submitOwners();
+  for (const queued of queue) {
+    if (!isOwnedBy(owners[queued.attempt_id] ?? null, kidId)) {
+      if (isStale(queued, now)) await settle(queued.attempt_id);
+      continue;
+    }
     const result = await deliverSubmit(queued, options);
     if (result.status === 'done') done.push(queued.attempt_id);
   }

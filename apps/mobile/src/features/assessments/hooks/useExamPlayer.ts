@@ -7,6 +7,7 @@ import { router } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { logger } from '@/lib/logger';
+import { currentUserId } from '@/lib/session';
 import { sleep } from '@/lib/retry';
 import { assessmentKeys } from '../api/keys';
 import { forgetSavedExam, saveExam } from '../api/savedExam';
@@ -14,7 +15,7 @@ import { queuedSubmit, queueSubmit } from '../api/submitOutbox';
 import { applyKey, type KeypadKey } from '../model/keypad';
 import { EMPTY_EXAM, examReducer, submissionOf, toSaved, type SavedExam } from '../model/exam';
 import { assessmentRoutes } from '../model/routes';
-import { autoSubmitDelayMs, SUBMIT_RETRY, type QueuedSubmit } from '../model/submit';
+import { autoSubmitDelayMs, queuedOf, SUBMIT_RETRY, type QueuedSubmit } from '../model/submit';
 import type { Draft } from '../model/answers';
 import { useCountdown } from './useCountdown';
 import { useExamClock } from './useExamClock';
@@ -93,13 +94,8 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
     begin(
       byTimer,
       async () => {
-        const queued: QueuedSubmit = {
-          v: 1,
-          attempt_id: attemptId,
-          answers: submissionOf(questions, state),
-          queued_at: new Date().toISOString(),
-        };
-        await queueSubmit(queued).catch(() =>
+        const queued = queuedOf(attemptId, submissionOf(questions, state));
+        await queueSubmit(queued, currentUserId()).catch(() =>
           logger.error('Exam submission not queued', { where: 'queueSubmit' }),
         );
         return queued;

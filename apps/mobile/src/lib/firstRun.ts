@@ -43,6 +43,7 @@ export async function forgetKeptData(store: KeyValueStore, authKeys: string[]): 
     ...(userId ? [keptKeys.videoProgress(userId), keptKeys.openParts(userId)] : []),
     ...submits.map(keptKeys.examSubmit),
     keptKeys.examSubmitIndex,
+    keptKeys.examSubmitOwners,
     ...answers.map((entry) => keptKeys.examAnswers(entry.id)),
     keptKeys.examAnswersIndex,
     ...owners.map(keptKeys.openParts),

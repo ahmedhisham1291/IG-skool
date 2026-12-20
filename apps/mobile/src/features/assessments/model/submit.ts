@@ -54,6 +54,18 @@ export function isFinal(error: unknown): boolean {
   );
 }
 
+/**
+ * How long the phone keeps an exam's answers and its queued submission once they may be stale: a
+ * week. An attempt is open for its time limit (at most 4 hours) and the grace (EXAM_GRACE_S), so a
+ * week past is far beyond any attempt that could still count, with room for a wrong phone clock.
+ * The one bound for the saved answers (docs/adr/0095) and another kid's waiting entry (adr 0054).
+ */
+export const EXAM_KEEP_MS = 7 * 24 * 60 * 60 * 1000;
+
+/**
+ * A queued submission as it is stored: the shape every build reads, so an older build after a
+ * rollback still sends it. Its owner, the kid who queued it, is kept beside it (submitOutbox.ts).
+ */
 export const queuedSubmitSchema = z.strictObject({
   v: z.literal(1),
   attempt_id: z.uuid(),
@@ -61,6 +73,29 @@ export const queuedSubmitSchema = z.strictObject({
   queued_at: z.string().max(40),
 });
 export type QueuedSubmit = z.infer<typeof queuedSubmitSchema>;
+
+/** The submission the exam screen queues, before its first send. */
+export function queuedOf(
+  attemptId: string,
+  answers: QueuedSubmit['answers'],
+  now = new Date(),
+): QueuedSubmit {
+  return { v: 1, attempt_id: attemptId, answers, queued_at: now.toISOString() };
+}
+
+/**
+ * Whether the signed-in kid may send an entry (and drop it when the server refuses it for good).
+ * An entry with no owner, queued by an older build, goes to whoever is signed in, as before.
+ * Another kid's entry is neither sent nor removed: it waits for its owner's sign-in (adr 0054).
+ */
+export function isOwnedBy(owner: string | null, kidId: string | null): boolean {
+  return owner === null || owner === kidId;
+}
+
+/** Whether a waiting entry can no longer count: queued more than EXAM_KEEP_MS ago. */
+export function isStale(queued: QueuedSubmit, now: number): boolean {
+  return now - Date.parse(queued.queued_at) > EXAM_KEEP_MS;
+}
 
 /** A queued submission read back, or null when it is missing or not in the expected shape. */
 export function readQueued(text: string | null): QueuedSubmit | null {
