@@ -89,8 +89,9 @@ test('the page reads only its folder, the shared cast and the fonts', () => {
   assert.equal(fileFor('https://cdn.example.com/x.js', served), null);
 });
 
-test('the frames checked are spread over the video, inside it', () => {
-  const frames = checkFrames(9513);
-  assert.equal(frames.length, 6);
-  assert.ok(frames.every((f, i) => f > 0 && f < 9513 && (i === 0 || f > frames[i - 1])));
+test('the frames checked are the middles of six scenes spread over the video', () => {
+  const scenes = [35.0333, 39.7667, 59.9667, 50.1333, 58.3667, 48.5333, 25.3];
+  const frames = checkFrames(scenes);
+  assert.deepEqual(frames, [525, 1647, 3143, 4795, 6422, 8026]);
+  assert.deepEqual(checkFrames([10, 20]), [150, 600]);
 });

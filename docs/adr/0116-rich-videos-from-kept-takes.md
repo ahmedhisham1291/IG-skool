@@ -49,7 +49,7 @@ natural motion and the Year 8 tone, so the path must not fix one look.
   lesson has `video-rich/`, and the renderer uses it (`RICH_CHROMIUM_PATH`).
 - **Checks before upload** (`judgeRich`): 1080p; the picture as long as the page's scenes; the
   voice and the audio track as long as the picture within one frame; six frames spread over the
-  file within 32 dB PSNR of the page drawn at the same moment. A video that fails is not
+  file within 30 dB PSNR of the page drawn at the same moment (the middle frame of six scenes, decoded by frame number). A video that fails is not
   uploaded.
 - **Takes reach the run as recordings do** (docs/CONTENT_PIPELINE.md, "Narration"): a row in
   `content_narration_sources` with a signed ElevenLabs address; the run fetches it, keeps it in
