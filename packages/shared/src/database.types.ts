@@ -1703,8 +1703,9 @@ export type Database = {
           summary: string;
           title: string;
           updated_at: string;
+          completable: boolean | null;
         };
-        ComputedFields: never;
+        ComputedFields: 'completable';
         Insert: {
           created_at?: string;
           id?: string;
@@ -3505,6 +3506,10 @@ export type Database = {
         }[];
       };
       lesson_completable: { Args: { p_lesson: string }; Returns: boolean };
+      completable: {
+        Args: { l: Database['public']['Tables']['lessons']['Row'] };
+        Returns: boolean;
+      };
       lesson_is_live: { Args: { lesson: string }; Returns: boolean };
       lesson_mistakes_ok: { Args: { p: Json }; Returns: boolean };
       lesson_progress_of_kids: {

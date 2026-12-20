@@ -9,6 +9,11 @@ select plan(20);
 
 select tests.make_world();
 
+-- The weekly figures before the empty lessons arrive (seed content may count too).
+create temporary table w204_before on commit drop as
+  select lessons_total, lessons_completed from public.weekly_kid_summary(
+    array[tests.uid('kid1')], now() - interval '7 days', now() + interval '1 minute');
+
 -- lesson1 (world) has a ready video and a published quiz; kid1 completed it. Two coming-soon
 -- lessons in the same unit, one with notes only; a draft coming-soon lesson.
 insert into public.lessons (id, section_id, title, status, position, notes_md) values
@@ -55,7 +60,8 @@ select tests.clear_authentication();
 select is(
   (select array[lessons_total, lessons_completed] from public.weekly_kid_summary(
      array[tests.uid('kid1')], now() - interval '7 days', now() + interval '1 minute')),
-  array[1, 1], 'the weekly report counts 1 of 1');
+  (select array[lessons_total, lessons_completed] from w204_before),
+  'the weekly report counts no empty lesson');
 
 -- Filling a lesson makes it count ---------------------------------------------------------------
 insert into public.assessments (id, kind, lesson_id, title, published) values
