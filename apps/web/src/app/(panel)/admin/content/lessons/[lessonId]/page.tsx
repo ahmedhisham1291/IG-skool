@@ -22,12 +22,12 @@ export default async function LessonPage({
 }: PageProps<'/admin/content/lessons/[lessonId]'>) {
   const hub = await lessonHub((await params).lessonId);
   if (!hub) return <ContentNotFound />;
-  const { lesson, files } = hub;
+  const { lesson, files, exam } = hub;
   return (
     <LessonEditorScreen
       lesson={lesson}
       actions={actions}
-      tabs={<LessonTabs lessonId={lesson.id} current="overview" files={files} />}
+      tabs={<LessonTabs lessonId={lesson.id} current="overview" files={files} exam={exam} />}
     />
   );
 }

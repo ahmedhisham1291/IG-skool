@@ -1,7 +1,7 @@
 // The lesson page's Quiz and Exam sections in the gallery, with mock data.
 import { GalleryLessonHub, mockLesson } from '@/features/content';
 import { galleryEntry, type GalleryEntry } from '@/ui/gallery/entry';
-import { mockExamValues } from '../model/gallery-mocks';
+import { mockExamValues, mockPooledItems } from '../model/gallery-mocks';
 import type { LessonAssessmentState } from '../model/types';
 import { LessonAssessmentPanel } from './lesson-assessment-panel';
 
@@ -9,7 +9,13 @@ const quiz: LessonAssessmentState = {
   kind: 'ready',
   assessment: {
     id: '40000000-0000-4000-8000-000000000091',
-    values: { ...mockExamValues, kind: 'quiz', title: 'Area of a circle: quiz', published: false },
+    values: {
+      ...mockExamValues,
+      kind: 'quiz',
+      title: 'Area of a circle: quiz',
+      published: false,
+      items: mockPooledItems,
+    },
     updatedAt: '2026-12-07T10:00:00.000000+00:00',
   },
 };

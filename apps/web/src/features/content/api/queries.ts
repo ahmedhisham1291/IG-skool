@@ -2,7 +2,7 @@
 // read every row, drafts included. Throws an AppError when a read fails.
 
 import 'server-only';
-import { AppError } from '@ig-skool/shared';
+import { AppError, groupSlots } from '@ig-skool/shared';
 
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { failureFrom } from '../model/result';
@@ -52,7 +52,12 @@ function unitTestOf(
     kind: string;
     lesson_id: string | null;
     published: boolean;
-    assessment_questions: { count: number }[];
+    assessment_questions: {
+      question_id: string;
+      position: number;
+      marks: number;
+      slot: number | null;
+    }[];
   }[],
 ): SectionUnitTest | null {
   const row = rows.find((a) => a.kind === 'exam' && a.lesson_id === null);
@@ -61,7 +66,9 @@ function unitTestOf(
     id: row.id,
     title: row.title,
     published: row.published,
-    questionCount: row.assessment_questions[0]?.count ?? 0,
+    // One question per slot: what a kid gets in one attempt (docs/adr/0115).
+    questionCount: groupSlots(row.assessment_questions.map((q) => ({ ...q, id: q.question_id })))
+      .length,
     href: null,
   };
 }
@@ -72,7 +79,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
   const { data, error } = await supabase
     .from('subjects')
     .select(
-      'id, slug, title, school_year, published, sections(id, title, book, position, published, lessons(id, title, position, status, updated_at, lesson_videos(status), lesson_placements(section_id)), assessments(id, title, kind, lesson_id, published, assessment_questions(count)))',
+      'id, slug, title, school_year, published, sections(id, title, book, position, published, lessons(id, title, position, status, updated_at, lesson_videos(status), lesson_placements(section_id)), assessments(id, title, kind, lesson_id, published, assessment_questions(question_id, position, marks, slot)))',
     )
     .eq('id', id)
     .maybeSingle();

@@ -2,12 +2,17 @@ import { describe, expect, it } from 'vitest';
 
 import {
   assessmentInputSchema,
+  builderSize,
+  builderSlots,
   checkAssessment,
   emptyAssessmentValues,
   moveItem,
+  moveSlot,
   newAssessmentValues,
+  setSlotMarks,
   totalMarks,
   type AssessmentFormValues,
+  type BuilderItem,
 } from './assessment-form';
 
 const Q1 = '30000000-0000-4000-8000-000000000001';
@@ -144,5 +149,59 @@ describe('newAssessmentValues', () => {
 
   it('ignores an unknown kind', () => {
     expect(newAssessmentValues({ lesson: LESSON, kind: 'survey' }).kind).toBe('quiz');
+  });
+});
+
+// Slots (docs/adr/0115): the questions of one slot are alternatives, and a kid gets one per slot.
+describe('slots', () => {
+  const item = (id: string, slot: number | null, marks: string): BuilderItem => ({
+    questionId: id,
+    stem: id,
+    type: 'numeric',
+    marks,
+    slot,
+  });
+  // A quiz of 3 slots with 2 alternatives each, and one question without a slot, in mixed order.
+  const pooled = [
+    item('a1', 1, '2'),
+    item('b1', 2, '3'),
+    item('d', null, '2'),
+    item('a2', 1, '2'),
+    item('b2', 2, '3'),
+    item('c1', 3, '1'),
+    item('c2', 3, '1'),
+  ];
+
+  it('counts one question and the marks of one alternative per slot', () => {
+    expect(totalMarks(pooled)).toBe(8);
+    expect(builderSize(pooled)).toEqual({ questions: 4, alternatives: 7, marks: 8 });
+  });
+
+  it('groups the alternatives of a slot, in the order of their first one', () => {
+    expect(builderSlots(pooled).map((g) => g.map((i) => i.questionId))).toEqual([
+      ['a1', 'a2'],
+      ['b1', 'b2'],
+      ['d'],
+      ['c1', 'c2'],
+    ]);
+  });
+
+  it('moves a slot as a whole and gives all its alternatives the same marks', () => {
+    expect(moveSlot(pooled, 1, -1).map((i) => i.questionId)).toEqual([
+      'b1',
+      'b2',
+      'a1',
+      'a2',
+      'd',
+      'c1',
+      'c2',
+    ]);
+    const marked = setSlotMarks(pooled, 0, '4');
+    expect(marked.filter((i) => i.slot === 1).map((i) => i.marks)).toEqual(['4', '4']);
+    expect(builderSize(marked).marks).toBe(10);
+  });
+
+  it('counts every question of an assessment without slots, as before', () => {
+    expect(builderSize(exam().items)).toEqual({ questions: 2, alternatives: 2, marks: 4 });
   });
 });

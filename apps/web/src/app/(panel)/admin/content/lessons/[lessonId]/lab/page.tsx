@@ -12,7 +12,7 @@ export default async function LessonLabPage({
   const hub = await lessonHub((await params).lessonId);
   if (!hub) return <ContentNotFound />;
   return (
-    <LessonHubScreen lesson={hub.lesson} current="lab" files={hub.files}>
+    <LessonHubScreen lesson={hub.lesson} current="lab" files={hub.files} exam={hub.exam}>
       <LessonLabPanel lesson={hub.lesson} />
     </LessonHubScreen>
   );

@@ -22,6 +22,7 @@ export {
   getContentTree,
   getLessonAssessment,
   getQuestion,
+  lessonHasExam,
   listAssessments,
   listQuestions,
 } from './api/queries';

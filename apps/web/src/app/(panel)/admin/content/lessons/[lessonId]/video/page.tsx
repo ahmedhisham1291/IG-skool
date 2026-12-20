@@ -30,7 +30,7 @@ export default async function LessonVideoPage({
   if (!hub) return <ContentNotFound />;
   const video = await getLessonVideo(hub.lesson.id);
   return (
-    <LessonHubScreen lesson={hub.lesson} current="video" files={hub.files}>
+    <LessonHubScreen lesson={hub.lesson} current="video" files={hub.files} exam={hub.exam}>
       <VideoPanel lessonId={hub.lesson.id} initial={video} actions={videoActions} />
     </LessonHubScreen>
   );

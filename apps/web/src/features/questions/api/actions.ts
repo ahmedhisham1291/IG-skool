@@ -151,6 +151,9 @@ export async function saveAssessment(input: unknown): Promise<ActionResult<Saved
     if (error?.code === '23505')
       return fail('conflict', assessment.section_id ? 'unitTaken' : 'lessonTaken');
     if (error?.code === 'IG001') return fail('conflict', 'keyRevealed');
+    // The question rules: a slot's alternatives carry equal marks (docs/adr/0115), and a question
+    // is in quizzes or in exams, never both. Both answer 23514; the builder names both.
+    if (error?.code === '23514') return fail('bad_request', 'itemRules');
     if (error) throw fromDbError('saveAssessment', error);
     return savedItem(data);
   } catch (error) {

@@ -42,7 +42,11 @@ export interface AssessmentListRow {
   kind: AssessmentKind;
   title: string;
   place: { kind: 'lesson' | 'section'; title: string } | null;
+  /** Questions in one attempt: one per slot (docs/adr/0115). */
   questions: number;
+  /** Every question it holds, the alternatives of each slot included. */
+  alternatives: number;
+  /** The marks of one attempt. */
   marks: number;
   published: boolean;
 }

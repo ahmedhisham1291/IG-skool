@@ -38,7 +38,15 @@ const columns = column.columns([
         <span className="text-text-muted">{info.getValue()}</span>
       ),
   }),
-  column.accessor('questions', { header: t.colQuestions, meta: { numeric: true, shrink: true } }),
+  // One question per slot a try (docs/adr/0115); a pool says how many it draws from.
+  column.accessor('questions', {
+    header: t.colQuestions,
+    meta: { numeric: true, shrink: true },
+    cell: (info) =>
+      info.row.original.alternatives > info.getValue()
+        ? t.pooledQuestions(info.getValue(), info.row.original.alternatives)
+        : info.getValue(),
+  }),
   column.accessor('marks', { header: t.colMarks, meta: { numeric: true, shrink: true } }),
   column.accessor('published', {
     header: t.colStatus,

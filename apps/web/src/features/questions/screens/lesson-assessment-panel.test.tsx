@@ -6,7 +6,7 @@ import type * as React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { strings } from '@/strings';
-import { mockExamValues } from '../model/gallery-mocks';
+import { mockExamValues, mockPooledItems } from '../model/gallery-mocks';
 import { QUESTION_ROUTES } from '../model/routes';
 import { LessonAssessmentPanel } from './lesson-assessment-panel';
 
@@ -26,7 +26,22 @@ const LESSON = '50000000-0000-4000-8000-000000000001';
 const EXAM = '50000000-0000-4000-8000-000000000002';
 
 describe('LessonAssessmentPanel', () => {
-  it('offers to create the exam for this lesson when it has none', () => {
+  it('offers to create the quiz for this lesson when it has none', () => {
+    render(
+      <LessonAssessmentPanel
+        lessonId={LESSON}
+        kind="quiz"
+        state={{ kind: 'ready', assessment: null }}
+      />,
+    );
+    expect(screen.getByRole('heading', { name: t.emptyTitle.quiz })).toBeTruthy();
+    expect(screen.getByRole('link', { name: t.createQuiz }).getAttribute('href')).toBe(
+      QUESTION_ROUTES.newLessonAssessment(LESSON, 'quiz'),
+    );
+  });
+
+  // docs/adr/0112: a one-topic lesson has no exam, so none is offered, and the panel says why.
+  it('offers no exam to a lesson without one, and says why', () => {
     render(
       <LessonAssessmentPanel
         lessonId={LESSON}
@@ -35,9 +50,29 @@ describe('LessonAssessmentPanel', () => {
       />,
     );
     expect(screen.getByRole('heading', { name: t.emptyTitle.exam })).toBeTruthy();
-    expect(screen.getByRole('link', { name: t.create.exam }).getAttribute('href')).toBe(
-      QUESTION_ROUTES.newLessonAssessment(LESSON, 'exam'),
+    expect(screen.getByText(t.emptyBody.exam)).toBeTruthy();
+    expect(screen.queryByRole('link')).toBeNull();
+  });
+
+  it('shows the alternatives of a slot as one question (docs/adr/0115)', () => {
+    render(
+      <LessonAssessmentPanel
+        lessonId={LESSON}
+        kind="quiz"
+        state={{
+          kind: 'ready',
+          assessment: {
+            id: EXAM,
+            values: { ...mockExamValues, kind: 'quiz', items: mockPooledItems },
+            updatedAt: '2026-12-07T10:00:00.000000+00:00',
+          },
+        }}
+      />,
     );
+    expect(
+      screen.getByText(strings.questions.builder.questionsCount(3, 2 + 3 + 1, 5)),
+    ).toBeTruthy();
+    expect(screen.getAllByText(strings.questions.builder.slotHeading(2))).toHaveLength(2);
   });
 
   it('shows the exam with its limits, its questions in order and its edit action', () => {
@@ -56,6 +91,7 @@ describe('LessonAssessmentPanel', () => {
       />,
     );
     expect(screen.getByRole('heading', { name: mockExamValues.title })).toBeTruthy();
+    expect(screen.getByText(t.oldExam)).toBeTruthy();
     expect(screen.getByText(strings.questions.assessments.published)).toBeTruthy();
     expect(screen.getByText(t.limits(30, 2))).toBeTruthy();
     const marks = mockExamValues.items.reduce((sum, item) => sum + Number(item.marks), 0);

@@ -2,12 +2,15 @@
 
 import {
   ASSESSMENT_QUESTIONS_MAX,
+  attemptMarks,
+  groupSlots,
   MAX_ATTEMPTS_MAX,
   QUESTION_MARKS_MAX,
   TIME_LIMIT_MAX_S,
   TIME_LIMIT_MIN_S,
   toAsciiDigits,
   type QuestionType,
+  type SlotItem,
 } from '@ig-skool/shared';
 import { z } from 'zod';
 
@@ -20,6 +23,11 @@ export interface BuilderItem {
   type: QuestionType;
   /** The mark in this assessment, as typed. */
   marks: string;
+  /**
+   * The question's slot (docs/adr/0115), read only: the content packs set it and the database
+   * keeps it on save. Null or absent: a slot of its own, as for every question added here.
+   */
+  slot?: number | null;
 }
 
 export interface AssessmentFormValues {
@@ -183,10 +191,68 @@ export function moveItem<T>(items: readonly T[], index: number, delta: -1 | 1): 
   return next;
 }
 
-/** The sum of the marks typed so far; unreadable marks count as 0. */
+/** What kids get of a quiz or exam: one question per slot (docs/adr/0115). */
+export interface PoolSize {
+  /** Questions in one attempt: one per slot. */
+  questions: number;
+  /** Every question of the assessment, alternatives included. */
+  alternatives: number;
+  /** The marks of one attempt: one alternative per slot. */
+  marks: number;
+}
+
+/** The size of an assessment's items, by the slot rules of packages/shared. */
+export function poolSize(items: readonly SlotItem[]): PoolSize {
+  return {
+    questions: groupSlots(items).length,
+    alternatives: items.length,
+    marks: attemptMarks(items),
+  };
+}
+
+/** The builder's items as slot items: their order is their position; unreadable marks are 0. */
+function asSlotItems(items: readonly BuilderItem[]) {
+  return items.map((item, position) => {
+    const marks = whole(item.marks);
+    return {
+      id: item.questionId,
+      position,
+      marks: Number.isNaN(marks) ? 0 : marks,
+      slot: item.slot ?? null,
+      item,
+    };
+  });
+}
+
+/** The builder's items grouped by slot, as kids meet them: one question of each group. */
+export function builderSlots(items: readonly BuilderItem[]): BuilderItem[][] {
+  return groupSlots(asSlotItems(items)).map((group) => group.map((g) => g.item));
+}
+
+export function builderSize(items: readonly BuilderItem[]): PoolSize {
+  return poolSize(asSlotItems(items));
+}
+
+/** The marks of one attempt as typed so far; unreadable marks count as 0. */
 export function totalMarks(items: ReadonlyArray<BuilderItem>): number {
-  return items.reduce((sum, item) => {
-    const n = whole(item.marks);
-    return sum + (Number.isNaN(n) ? 0 : n);
-  }, 0);
+  return builderSize(items).marks;
+}
+
+/** Moves one slot, with all its alternatives, up (-1) or down (+1). */
+export function moveSlot(
+  items: readonly BuilderItem[],
+  index: number,
+  delta: -1 | 1,
+): BuilderItem[] {
+  return moveItem(builderSlots(items), index, delta).flat();
+}
+
+/** Gives every alternative of one slot the same marks, as the database requires. */
+export function setSlotMarks(
+  items: readonly BuilderItem[],
+  index: number,
+  marks: string,
+): BuilderItem[] {
+  const ids = new Set(builderSlots(items)[index]?.map((i) => i.questionId));
+  return items.map((item) => (ids.has(item.questionId) ? { ...item, marks } : item));
 }

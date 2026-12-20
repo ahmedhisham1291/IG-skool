@@ -21,8 +21,8 @@ import { PlacementFields } from '../components/placement-fields';
 import { QuestionPicker } from '../components/question-picker';
 import { useNewItemRound } from '../hooks/use-new-item-round';
 import {
+  builderSize,
   checkAssessment,
-  totalMarks,
   type AssessmentFormValues,
   type AssessmentKind,
   type BuilderField,
@@ -38,9 +38,10 @@ function resolverFor(id: string | null): Resolver<AssessmentFormValues> {
   return (values) => {
     const check = checkAssessment(values, id);
     if (check.ok) return { values, errors: {} };
+    // A mark of the list has no field of its own: its message shows under the questions.
     const errors = Object.fromEntries(
       (Object.keys(check.errors) as BuilderField[]).map((field) => [
-        field,
+        field === 'marks' ? 'items' : field,
         { type: 'custom', message: t.errors[field] },
       ]),
     );
@@ -103,7 +104,12 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
     () => new Set(values.items.map((i) => i.questionId)),
     [values.items],
   );
-  const itemsError = (errors.items as { message?: string } | undefined)?.message;
+  // Under the questions: a published quiz without any, a mark that is not a whole number, or the
+  // question rules the database refused (a slot's equal marks, quizzes apart from exams).
+  const itemsError =
+    (errors.items as { message?: string } | undefined)?.message ??
+    (failed?.field === 'itemRules' ? t.errors.itemRules : undefined);
+  const size = builderSize(values.items);
   const err = (name: 'title' | 'timeLimitMin' | 'maxAttempts') =>
     errors[name] ? t.errors[name] : undefined;
 
@@ -152,7 +158,7 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
           ? t.errors.keyRevealed
           : failed?.code === 'conflict' && deleting.result?.ok === false
             ? t.deleteHasAttempts
-            : failed
+            : failed && failed.field !== 'itemRules'
               ? strings.errors[failed.code]
               : null;
 
@@ -230,7 +236,7 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
         <FormSection
           id="questions"
           title={t.questions}
-          description={t.questionsCount(values.items.length, totalMarks(values.items))}
+          description={t.questionsCount(size.questions, size.marks, size.alternatives)}
         >
           <BuilderItems form={form} />
           {itemsError ? <FieldMessage error>{itemsError}</FieldMessage> : null}

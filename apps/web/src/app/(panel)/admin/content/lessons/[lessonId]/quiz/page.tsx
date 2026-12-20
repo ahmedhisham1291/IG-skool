@@ -12,7 +12,7 @@ export default async function LessonQuizPage({
   const hub = await lessonHub((await params).lessonId);
   if (!hub) return <ContentNotFound />;
   return (
-    <LessonHubScreen lesson={hub.lesson} current="quiz" files={hub.files}>
+    <LessonHubScreen lesson={hub.lesson} current="quiz" files={hub.files} exam={hub.exam}>
       <AssessmentSection lessonId={hub.lesson.id} kind="quiz" />
     </LessonHubScreen>
   );

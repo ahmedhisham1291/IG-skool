@@ -16,7 +16,7 @@ import { contentPaths } from '../model/paths';
 import type { LessonDetail } from '../model/types';
 
 const t = strings.content.preview;
-const TABS = ['notes', 'quiz', 'exam', 'files', 'lab'] as const;
+const TABS = ['notes', 'quiz', 'lab', 'files'] as const;
 type Tab = (typeof TABS)[number];
 
 /**
