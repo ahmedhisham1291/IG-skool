@@ -298,6 +298,22 @@ export const familyGallery: GalleryEntry[] = [
     ),
   },
   {
+    id: 'kid-section-coming-soon',
+    title: 'Child, a chapter with lessons coming soon',
+    group: g,
+    render: () => (
+      <SectionView
+        title="Number"
+        subtitle="Laila"
+        state={{ status: 'ready', data: sampleLessons }}
+        onRetry={noop}
+        onBack={noop}
+        unitTest={sampleUnitTest}
+        comingSoon={new Set(sampleLessons.slice(3).map((l) => l.lesson_id))}
+      />
+    ),
+  },
+  {
     id: 'kid-section-unit-test-locked',
     title: 'Child, a section whose unit test is locked until all lessons are done',
     group: g,

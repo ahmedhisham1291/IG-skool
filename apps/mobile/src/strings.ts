@@ -414,6 +414,12 @@ export const strings = {
     sectionValue: (done: number, total: number) => `${done} of ${total}`,
     sectionArc: (title: string) => `${title} progress`,
     sectionSubtitle: (done: number, total: number) => `${done} of ${total} lessons done`,
+    /** A chapter or book with some lessons coming soon (docs/adr/0117). */
+    someReady: (done: number, ready: number, planned: number) =>
+      `${done} of ${ready} done, ${ready} of ${planned} ready`,
+    /** A chapter or book whose lessons are all coming soon. */
+    allSoon: (planned: number) =>
+      planned === 1 ? 'Coming soon: 1 lesson' : `Coming soon: ${planned} lessons`,
     /** A book unit as a chapter (docs/adr/0112): "Chapter 1: Integers". */
     chapter: (n: number, title: string) => `Chapter ${n}: ${title}`,
     outline: {
@@ -456,6 +462,15 @@ export const strings = {
       resumeAt: (time: string) => `Continue at ${time}`,
       watched: (pct: string) => `${pct} watched`,
       notStarted: 'Not started',
+      /** A lesson with nothing in it yet (docs/adr/0117). */
+      comingSoon: 'Coming soon',
+    },
+    /** A lesson opened before anything is in it (docs/adr/0117). */
+    comingSoon: {
+      title: 'This lesson is coming soon',
+      body: 'Its video, notes and quiz will appear here when they are ready. Nothing here counts yet.',
+      bodyRecap: 'Until then, the recap video of this chapter covers its topic.',
+      back: 'Back to the chapter',
     },
     empty: { title: 'Lessons arrive soon', body: 'Your first sections appear here.' },
     sectionEmpty: { title: 'No lessons here yet', body: 'Lessons of this section appear here.' },
@@ -738,6 +753,8 @@ export const strings = {
       completed: (day: string) => `Completed ${day}`,
       watched: (pct: string) => `Video ${pct} watched`,
       notStarted: 'Not started',
+      /** A lesson with nothing in it yet (docs/adr/0117). */
+      comingSoon: 'Coming soon',
       grade: 'Lesson grade',
       noLessons: {
         title: 'No lessons in this section',

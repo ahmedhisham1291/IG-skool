@@ -40,6 +40,11 @@ export interface OutlineLesson {
   recapId: string | null;
   /** A recap item: how many lessons it covers; a lesson: 0. */
   coversCount: number;
+  /**
+   * A one-topic lesson with nothing to complete yet (docs/adr/0117): shown quietly as coming
+   * soon, never counted and never the Continue card's target. False for a recap item.
+   */
+  comingSoon: boolean;
 }
 
 export interface OutlineSection {
@@ -52,8 +57,11 @@ export interface OutlineSection {
   number: number;
   /** Which book of its subject the unit follows (`bookNumber`, docs/adr/0108). */
   bookNumber: number;
+  /** Lessons with something to complete (the server's count); coming-soon ones are not in it. */
   lessonsTotal: number;
   lessonsCompleted: number;
+  /** Every one-topic lesson the chapter shows, coming-soon ones included (docs/adr/0117). */
+  lessonsPlanned: number;
   /** The chapter grade: the best chapter exam percentage; null before one counts. */
   avgGradePct: number | null;
   locked: boolean;
@@ -136,6 +144,7 @@ function toLesson(row: LessonProgressRow, open: boolean, x: Extras): OutlineLess
     completedAt: row.completed_at,
     kind,
     labSlug: facts?.labSlug ?? null,
+    comingSoon: kind === 'lesson' && facts?.completable === false,
     recapId: kind === 'lesson' ? (x.recaps.get(row.lesson_id) ?? null) : null,
     coversCount: kind === 'recap' ? (x.counts.get(row.lesson_id) ?? 0) : 0,
   };
@@ -154,11 +163,12 @@ export function pickNext(
   lessons: LessonProgressRow[],
   sectionTitles: ReadonlyMap<string, string>,
   open: boolean,
-  isRecap: (lessonId: string) => boolean = () => false,
+  skip: (lessonId: string) => boolean = () => false,
 ): ContinueTarget | null {
   if (!open) return null;
-  // A recap item is optional viewing: the Continue card leads to lessons only (docs/adr/0112).
-  lessons = lessons.filter((l) => !isRecap(l.lesson_id));
+  // A recap item is optional viewing and a coming-soon lesson has nothing to do yet: the
+  // Continue card leads to lessons with something to complete only (docs/adr/0112, 0117).
+  lessons = lessons.filter((l) => !skip(l.lesson_id));
   const started = lessons
     .filter((l) => l.status === 'in_progress')
     .sort((a, b) => (b.last_activity_at ?? '').localeCompare(a.last_activity_at ?? ''));
@@ -186,7 +196,10 @@ export function buildOutline({
   covers = [],
 }: OutlineInput): Outline {
   const extras: Extras = { facts, recaps: recapOf(covers), counts: coverCounts(covers) };
-  const isRecap = (id: string) => facts.get(id)?.kind === 'recap';
+  const skip = (id: string) => {
+    const f = facts.get(id);
+    return f?.kind === 'recap' || f?.completable === false;
+  };
   const ordered = [...lessons].sort(inCourseOrder);
   const tests = new Map(unitTests.map((t) => [t.section_id, t]));
   const sectionTitles = new Map(sections.map((s) => [s.section_id, s.section_title]));
@@ -201,29 +214,42 @@ export function buildOutline({
       sections: sections
         .filter((s) => s.subject_id === subject.subject_id)
         .sort((a, b) => a.section_position - b.section_position)
-        .map((s) => ({
-          id: s.section_id,
-          title: s.section_title,
-          subjectId: s.subject_id,
-          book: s.book ?? null,
-          number: chapterNumber(s.section_position),
-          bookNumber: bookNumber(s.section_position),
-          lessonsTotal: s.lessons_total,
-          lessonsCompleted: s.lessons_completed,
-          avgGradePct: s.avg_best_exam_pct,
-          locked: !open,
-          lessons: lessonsOfSection(ordered, placements, s.section_id).map((l) =>
-            toLesson(l, open, extras),
-          ),
-          unitTest: unitTestOf(tests, s.section_id, open),
-        })),
+        .map((s) => toSection(s, ordered, placements, tests, open, extras)),
     }))
     .filter((subject) => subject.sections.length > 0);
   return {
     subjects: outlineSubjects,
-    next: pickNext(lessons, sectionTitles, open, isRecap),
+    next: pickNext(lessons, sectionTitles, open, skip),
     open,
     lessonCount: lessons.length,
+  };
+}
+
+function toSection(
+  s: SectionProgressRow,
+  ordered: LessonProgressRow[],
+  placements: LessonPlacementRow[],
+  tests: ReadonlyMap<string, UnitTestProgressRow>,
+  open: boolean,
+  extras: Extras,
+): OutlineSection {
+  const lessons = lessonsOfSection(ordered, placements, s.section_id).map((l) =>
+    toLesson(l, open, extras),
+  );
+  return {
+    id: s.section_id,
+    title: s.section_title,
+    subjectId: s.subject_id,
+    book: s.book ?? null,
+    number: chapterNumber(s.section_position),
+    bookNumber: bookNumber(s.section_position),
+    lessonsTotal: s.lessons_total,
+    lessonsCompleted: s.lessons_completed,
+    lessonsPlanned: lessons.filter((l) => l.kind === 'lesson').length,
+    avgGradePct: s.avg_best_exam_pct,
+    locked: !open,
+    lessons,
+    unitTest: unitTestOf(tests, s.section_id, open),
   };
 }
 

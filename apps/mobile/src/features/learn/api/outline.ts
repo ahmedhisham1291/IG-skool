@@ -31,19 +31,28 @@ const factsRow = z.object({
   id: z.string(),
   kind: z.enum(['lesson', 'recap']),
   lab_slug: z.string().nullable(),
+  /** The server's lesson_completable() as a computed field (docs/adr/0117). */
+  completable: z.boolean(),
 });
 const coverRow = z.object({ recap_id: z.string(), lesson_id: z.string() });
 /** Every list asks for the exact total, which `readWholeList` checks the rows against. */
 const counted = { count: 'exact' } as const;
 
-/** Each live lesson's kind and lab, and the recap covers (docs/adr/0112); RLS decides which. */
+/**
+ * Each live lesson's kind, lab and whether it has something to complete (docs/adr/0112, 0117),
+ * and the recap covers; RLS decides which.
+ */
 async function fetchLessonFacts(): Promise<{
   facts: Map<string, LessonFacts>;
   covers: RecapCover[];
 }> {
   const [facts, covers] = await Promise.all([
     readWholeList(factsRow, 'lesson kinds', (from, to) =>
-      db().from('lessons').select('id, kind, lab_slug', counted).order('id').range(from, to),
+      db()
+        .from('lessons')
+        .select('id, kind, lab_slug, completable', counted)
+        .order('id')
+        .range(from, to),
     ),
     readWholeList(coverRow, 'recap covers', (from, to) =>
       db()
@@ -55,7 +64,9 @@ async function fetchLessonFacts(): Promise<{
     ),
   ]);
   return {
-    facts: new Map(facts.map((r) => [r.id, { kind: r.kind, labSlug: r.lab_slug }])),
+    facts: new Map(
+      facts.map((r) => [r.id, { kind: r.kind, labSlug: r.lab_slug, completable: r.completable }]),
+    ),
     covers: covers.map((r) => ({ recapId: r.recap_id, lessonId: r.lesson_id })),
   };
 }

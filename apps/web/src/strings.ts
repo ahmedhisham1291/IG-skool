@@ -353,6 +353,8 @@ export const strings = {
     lessonRow: {
       edit: (title: string) => `Edit ${title}`,
       noVideo: 'No video',
+      /** Nothing to complete yet: kids see it as coming soon (docs/adr/0117). */
+      comingSoon: 'Coming soon: no video or quiz yet',
       alsoIn: (units: string) => `Also in ${units}`,
     },
     order: {

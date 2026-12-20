@@ -225,7 +225,8 @@ export function packTexts(pack) {
 
 /**
  * The owner's size rules for a lesson under content/ (docs/adr/0112): a one-topic lesson has a
- * quiz of at least LESSON_MIN_QUIZ questions; a recap item has neither quiz nor exam; a lesson exam
+ * quiz of at least LESSON_MIN_QUIZ questions (none while it is coming soon, docs/adr/0117); a
+ * recap item has neither quiz nor exam; a lesson exam
  * left from before the chapter exams holds at least LESSON_ASSESSMENT_MIN_QUESTIONS questions and
  * exactly LESSON_EXAM_MARKS marks (an item's own `marks`, else its question's, else 1).
  */
@@ -236,6 +237,9 @@ export function assessmentProblems(pack) {
       if (pack[kind]) problems.push(`a recap item has no ${kind}; its questions go to its lessons`);
     return problems;
   }
+  // A coming-soon lesson (docs/adr/0117) has no quiz or exam yet; the pack schema refuses one, so
+  // a quiz of 1 or 2 questions is never published by marking its lesson coming soon.
+  if (pack.lesson?.coming_soon === true) return problems;
   const marksOf = new Map((pack.questions ?? []).map((q) => [q.ref, q.marks ?? 1]));
   // A quiz shows one question per slot (docs/adr/0115): its size is its number of slots.
   const quizItems = poolItems(pack.quiz?.questions, marksOf);

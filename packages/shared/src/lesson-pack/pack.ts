@@ -105,14 +105,36 @@ export const lessonPackSchema = z
       covers: z.array(coverKeySchema).min(1).max(20).optional(),
       /** The common mistakes of a one-topic lesson (docs/adr/0112). */
       mistakes: lessonMistakesSchema.default([]),
+      /**
+       * A one-topic lesson of the map shown before it has a quiz (docs/adr/0117): it may have no
+       * questions, and it has no quiz or exam until the flag is removed.
+       */
+      coming_soon: z.boolean().optional(),
     }),
     questions: packQuestionsSchema,
     quiz: packQuizSchema.optional(),
     exam: packExamSchema.optional(),
   })
   .superRefine((pack, ctx) => {
-    // A one-topic lesson has questions; a recap item may have none left (docs/adr/0112).
-    if (pack.lesson.kind !== 'recap' && pack.questions.length === 0) {
+    // A one-topic lesson has questions; a recap item may have none left (docs/adr/0112), and a
+    // coming-soon lesson none yet (docs/adr/0117).
+    const soon = pack.lesson.coming_soon === true;
+    if (soon && pack.lesson.kind === 'recap') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['lesson', 'coming_soon'],
+        message: 'Only a one-topic lesson is coming soon',
+      });
+    }
+    for (const kind of ['quiz', 'exam'] as const)
+      if (soon && pack[kind]) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [kind],
+          message: `A coming-soon lesson has no ${kind}; remove coming_soon once its quiz is ready`,
+        });
+      }
+    if (pack.lesson.kind !== 'recap' && !soon && pack.questions.length === 0) {
       ctx.addIssue({
         code: 'custom',
         path: ['questions'],

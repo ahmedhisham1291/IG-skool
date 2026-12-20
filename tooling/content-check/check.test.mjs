@@ -102,6 +102,12 @@ test('a lesson quiz holds at least 3 questions; a lesson exam, where one is left
     'a quiz of 3 and no exam',
   );
   assert.ok(assessmentProblems(pack(items(refs.slice(10, 12)))).some((p) => /quiz has 2/.test(p)));
+  // docs/adr/0117: a coming-soon lesson has no quiz yet; a quiz of 2 stays refused without it.
+  assert.deepEqual(assessmentProblems({ lesson: { coming_soon: true }, questions: [] }), []);
+  assert.ok(
+    assessmentProblems({ questions: [], lesson: {} }).some((p) => /quiz has 0/.test(p)),
+    'an empty lesson must say it is coming soon',
+  );
   assert.deepEqual(assessmentProblems(pack(items(refs.slice(10, 20)), exam)), []);
   assert.ok(
     assessmentProblems(pack(items(refs.slice(10, 20)), exam.slice(0, 19))).some((p) =>

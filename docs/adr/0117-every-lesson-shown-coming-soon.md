@@ -1,0 +1,63 @@
+# 0117 Every chapter and lesson shown: lessons coming soon
+
+- Status: accepted
+- Date: 2026-12-21
+- Work item: W204
+
+## Context
+
+After W197 the app showed only the one-topic lessons that had a quiz of at least 3 questions:
+Learner 8 had 73 of its 123 lessons, Learner 9 37 of 83, Learner 7 none of 72 yet, and four Learner
+8 chapters, two Learner 9 chapters and fifteen Learner 7 chapters were missing (adr 0112: "a lesson
+with nothing in it is not created"). The owner, 20 Dec 2026: "Chapter by chapter, I need you to
+show everything. And keep it empty, and we will fill it chapter by chapter." Chapter titles also
+lost the book's commas ("Expressions formulae and equations"): a main-book unit's title came from
+its folder name.
+
+## Decision
+
+- **A coming-soon lesson is a published one-topic lesson with nothing to complete.** Its pack says
+  `"lesson": { ..., "coming_soon": true }` and holds the map's title and idea only.
+  `tooling/lesson-map/fill.mjs` writes one for each of the map's lessons that has no folder (167:
+  71 in Learner 7, 50 in Learner 8, 46 in Learner 9), in its book's unit folder (new folders for
+  the chapters that had none), and keeps `books.json` in the map's order. CI checks that every map
+  lesson has its folder (`build.test.mjs`). Folders that exist are never touched.
+- **The quiz rule still protects real quizzes.** The pack schema refuses a quiz or an exam in a
+  coming-soon pack, and a pack without the flag still needs questions and, by the content check, a
+  quiz of at least `LESSON_MIN_QUIZ` (3). So a quiz of 1 or 2 questions is never published: its
+  questions stay bank questions in their old pack until the lesson reaches 3, and then the flag goes.
+- **What "empty" means for the server: not `lesson_completable()`** (no ready video, no published
+  quiz; unchanged since adr 0112). No new column or state: the flag is a content rule only, and the
+  server reads what the lesson has. Because every count already uses `lesson_completable()`, an
+  empty lesson is not completable, is not in a unit's, a subject's, a class's or the weekly
+  report's totals, does not lower a grade, does not lock a chapter exam (`v_unit_test_progress`)
+  and so neither the chapter lab. The apps read the same rule through one computed field,
+  `lessons.completable` (`public.completable(lessons)`), never a copy of it.
+- **No notification.** `notification_audience()` names no one for a `lesson_published` event of a
+  lesson that is not completable when the event is sent, so publishing 167 empty lessons sends
+  nothing. Filling a lesson later does not announce it either (the event is sent once per lesson);
+  an announcement on filling is left for later.
+- **Access is unchanged**: RLS, `can_access_lesson()`, `strong_session()`, the free period and the
+  payments helpers are not touched; the computed field runs as the caller.
+- **Chapter titles.** `books.json` `main.units` lists the main book's chapters by folder with the
+  book's own titles; the publishing tool uses them for the section title. The migration renames
+  the four units on the projects whose titles lost a comma (Learner 7 and 8 "Expressions, formulae
+  and equations", Learner 7 "Shapes, area and volume", Learner 8 "Distance, area and volume") in
+  place, so the next run finds them and nothing moves.
+- **Screens.** A coming-soon lesson row is quieter: muted title, a small "Coming soon" label, no
+  arc, an accessibility label, the 44-point target. It opens to a calm page: "This lesson is coming
+  soon" in the video frame, no tabs and no steps, and one way on: the recap that covers it, else
+  back to the chapter. A lesson with some parts shows them, and each missing part says it is on its
+  way. The Continue card never leads to one. Chapter and book rows read "2 of 5 lessons done" when
+  all are ready, "3 of 4 done, 4 of 6 ready" when some are coming soon, and "Coming soon: 6
+  lessons" (no arc) when none is. The parent's chapter and lesson lists do the same; the panel marks
+  such lessons "Coming soon: no video or quiz yet".
+
+## Consequences
+
+- The next publishing run imports 167 packs (no video, no voice) and updates many others in place:
+  positions in a unit shift where new lessons sit between, and the renamed units change their
+  lessons' hashes. Kids' progress is keyed by lesson and stays.
+- A Learner 8 recap whose old folder number sorts after a later lesson keeps that place (chapter 5:
+  its constructions recap after 5.3e); main-book order is folder order (adr 0108).
+- To fill a lesson: write its quiz (at least 3 questions) and remove `coming_soon`; it then counts.
