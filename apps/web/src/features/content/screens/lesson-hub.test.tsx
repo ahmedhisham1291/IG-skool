@@ -27,8 +27,25 @@ const ID = mockLesson.id;
 
 describe('lessonSections', () => {
   it('lists every section in order, with Files only when files are allowed', () => {
-    expect(lessonSections({ files: true })).toEqual([...LESSON_SECTIONS]);
-    expect(lessonSections({ files: false })).toEqual(['overview', 'video', 'quiz', 'exam', 'lab']);
+    expect(lessonSections({ files: true, exam: true })).toEqual([...LESSON_SECTIONS]);
+    expect(lessonSections({ files: false, exam: true })).toEqual([
+      'overview',
+      'video',
+      'quiz',
+      'exam',
+      'lab',
+    ]);
+  });
+
+  // docs/adr/0112: a one-topic lesson has a quiz and no exam; one made before stays reachable.
+  it('shows Exam only for a lesson that still has an exam', () => {
+    expect(lessonSections({ files: true, exam: false })).toEqual([
+      'overview',
+      'video',
+      'quiz',
+      'lab',
+      'files',
+    ]);
   });
 
   it('gives each section its own address under the lesson', () => {
@@ -41,7 +58,7 @@ describe('lessonSections', () => {
 describe('LessonHubScreen', () => {
   it('shows the lesson, its sections with the current one marked, and the section panel', () => {
     render(
-      <LessonHubScreen lesson={mockLesson} current="exam" files>
+      <LessonHubScreen lesson={mockLesson} current="exam" files exam>
         <p>Exam panel</p>
       </LessonHubScreen>,
     );
@@ -57,12 +74,13 @@ describe('LessonHubScreen', () => {
 
   it('hides Files for a role that cannot manage them', () => {
     render(
-      <LessonHubScreen lesson={mockLesson} current="quiz" files={false}>
+      <LessonHubScreen lesson={mockLesson} current="quiz" files={false} exam={false}>
         <p>Quiz panel</p>
       </LessonHubScreen>,
     );
     const nav = screen.getByRole('navigation', { name: t.tabsLabel });
     expect(within(nav).queryByRole('link', { name: t.tabs.files })).toBeNull();
+    expect(within(nav).queryByRole('link', { name: t.tabs.exam })).toBeNull();
   });
 });
 

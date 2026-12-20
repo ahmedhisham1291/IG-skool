@@ -21,6 +21,7 @@ import {
   mockAssessments,
   mockBankRows,
   mockExamValues,
+  mockPooledItems,
   mockMcqValues,
   mockNumericValues,
   mockPackPictures,
@@ -112,7 +113,7 @@ function Screen({ id }: { id: QuestionsGalleryId }) {
         <AssessmentEditorScreen
           id={mockAssessments[1]?.id ?? null}
           version={MOCK_VERSION}
-          initial={mockExamValues}
+          initial={{ ...mockExamValues, items: mockPooledItems }}
           sections={mockSections}
           save={mockSaveAssessment}
           remove={mockDelete}

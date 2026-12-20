@@ -4,10 +4,20 @@
 export const LESSON_SECTIONS = ['overview', 'video', 'quiz', 'exam', 'lab', 'files'] as const;
 export type LessonSection = (typeof LESSON_SECTIONS)[number];
 
-/**
- * The sections a staff member sees. Files only when the server lets them manage every
- * attachment of a lesson (the admins' attachments area); the hub only hides what is refused.
- */
-export function lessonSections({ files }: { files: boolean }): LessonSection[] {
-  return LESSON_SECTIONS.filter((section) => section !== 'files' || files);
+/** What the hub shows beyond the sections every lesson has. */
+export interface LessonHubParts {
+  /** Files only when the server lets them manage every attachment of a lesson. */
+  files: boolean;
+  /**
+   * Exam only for a lesson that still has an exam from before docs/adr/0112, so that it can be
+   * seen and deleted: a one-topic lesson has a quiz and no exam, each unit has one exam.
+   */
+  exam: boolean;
+}
+
+/** The sections a staff member sees; the hub only hides what is refused or no longer exists. */
+export function lessonSections({ files, exam }: LessonHubParts): LessonSection[] {
+  return LESSON_SECTIONS.filter(
+    (section) => (section !== 'files' || files) && (section !== 'exam' || exam),
+  );
 }

@@ -4,9 +4,9 @@ import { email, signInWithApp, staffWithApp } from './live-helpers';
 
 // The admin's content flow against the real local stack (W21): sign in with the second step,
 // add a lesson to the seeded section, a question to the bank, and a quiz with that question
-// attached to the new lesson. Then the lesson page leads to the lesson's quiz, exam and files
-// (W51), where a link is added for everyone and removed (W52), and the quiz leads back to its
-// lesson.
+// attached to the new lesson. Then the lesson page leads to the lesson's quiz and files and offers
+// no exam (docs/adr/0112), where a link is added for everyone and removed (W52), and the quiz
+// leads back to its lesson.
 //
 // With cacheComponents, Next.js keeps up to three earlier states of each route level mounted in a
 // hidden <Activity> (display: none) for back and forward navigation, so a page can briefly hold a
@@ -72,7 +72,7 @@ test('an admin creates a lesson, a question and a quiz, and reaches them from th
   await expect(row).toContainText(`Lesson: ${lesson}`);
   await expect(row).toContainText('Published');
 
-  // The lesson page: its quiz with the question, no exam yet, and its files.
+  // The lesson page: its quiz with the question, and its files.
   await page.goto(lessonPath);
   const parts = page.getByRole('navigation', { name: 'Parts of this lesson' });
   await parts.getByRole('link', { name: 'Quiz', exact: true }).click();
@@ -80,18 +80,11 @@ test('an admin creates a lesson, a question and a quiz, and reaches them from th
   await expect(page.getByRole('heading', { level: 2, name: quiz })).toBeVisible();
   await expect(page.getByRole('list', { name: `Questions of ${quiz}` })).toContainText('Share 20');
 
-  await parts.getByRole('link', { name: 'Exam', exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`${lessonPath}/exam$`));
-  await expect(page.getByRole('heading', { name: 'This lesson has no exam yet' })).toBeVisible();
-  await page.getByRole('link', { name: 'Create exam' }).click();
-  await expect(page).toHaveURL(
-    /\/admin\/questions\/assessments\/new\?lesson=[0-9a-f-]{36}&kind=exam$/,
-  );
-  await expect(page.getByRole('radio', { name: /^Exam/ })).toBeChecked();
-  await expect(page.getByRole('radio', { name: /^A lesson/ })).toBeChecked();
-  await expect(page.getByLabel('Lesson', { exact: true }).filter({ visible: true })).toHaveValue(
-    lessonPath.split('/').pop() ?? '',
-  );
+  // A one-topic lesson has a quiz and no exam (docs/adr/0112): no Exam part, nothing to build.
+  await expect(parts.getByRole('link', { name: 'Exam', exact: true })).toHaveCount(0);
+  await page.goto(`${lessonPath}/exam`);
+  await expect(page.getByRole('heading', { name: 'A lesson has no exam' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Create exam' })).toHaveCount(0);
 
   await page.goto(lessonPath);
   await parts.getByRole('link', { name: 'Files', exact: true }).click();

@@ -133,7 +133,8 @@ export const mockAssessments: AssessmentListRow[] = [
     kind: 'quiz',
     title: 'Area of a circle: practice',
     place: { kind: 'lesson', title: 'Area of a circle' },
-    questions: 6,
+    questions: 8,
+    alternatives: 24,
     marks: 8,
     published: true,
   },
@@ -143,6 +144,7 @@ export const mockAssessments: AssessmentListRow[] = [
     title: 'Area of a circle: exam',
     place: { kind: 'lesson', title: 'Area of a circle' },
     questions: 8,
+    alternatives: 8,
     marks: 20,
     published: true,
   },
@@ -152,6 +154,7 @@ export const mockAssessments: AssessmentListRow[] = [
     title: 'Mensuration: section test',
     place: { kind: 'section', title: 'Mensuration' },
     questions: 15,
+    alternatives: 15,
     marks: 40,
     published: false,
   },
@@ -161,6 +164,7 @@ export const mockAssessments: AssessmentListRow[] = [
     title: 'Standard form warm-up',
     place: { kind: 'lesson', title: 'Standard form' },
     questions: 5,
+    alternatives: 5,
     marks: 5,
     published: true,
   },
@@ -170,6 +174,7 @@ export const mockAssessments: AssessmentListRow[] = [
     title: 'Surds: extra practice',
     place: null,
     questions: 4,
+    alternatives: 4,
     marks: 6,
     published: false,
   },
@@ -191,6 +196,17 @@ export const mockExamValues: AssessmentFormValues = {
     marks: String(row.marks),
   })),
 };
+
+/** Two slots of two alternatives (docs/adr/0115) and one question of its own. */
+export const mockPooledItems: AssessmentFormValues['items'] = mockBankRows
+  .slice(0, 5)
+  .map((row, i) => ({
+    questionId: row.id,
+    stem: row.stem,
+    type: row.type,
+    marks: String(i < 2 ? 2 : i < 4 ? 3 : 1),
+    slot: i < 2 ? 1 : i < 4 ? 2 : null,
+  }));
 
 export const mockPackWithProblems = JSON.stringify({
   format: 'ig-skool/lesson-pack',

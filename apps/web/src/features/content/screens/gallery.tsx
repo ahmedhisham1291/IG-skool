@@ -68,7 +68,7 @@ function Body({ state }: { state: ContentState }) {
         <LessonEditorScreen
           lesson={mockLesson}
           actions={actions}
-          tabs={<LessonTabs lessonId={mockLesson.id} current="overview" files />}
+          tabs={<LessonTabs lessonId={mockLesson.id} current="overview" files exam={false} />}
         />
       );
     case 'lesson-placed':
@@ -76,7 +76,7 @@ function Body({ state }: { state: ContentState }) {
         <LessonEditorScreen
           lesson={mockPlacedLesson}
           actions={actions}
-          tabs={<LessonTabs lessonId={mockPlacedLesson.id} current="overview" files />}
+          tabs={<LessonTabs lessonId={mockPlacedLesson.id} current="overview" files exam={false} />}
         />
       );
     case 'lesson-loading':
@@ -124,7 +124,7 @@ function GalleryLessonHub({
 }) {
   return (
     <AdminFrame>
-      <LessonHubScreen lesson={lesson} current={current} files>
+      <LessonHubScreen lesson={lesson} current={current} files exam={current === 'exam'}>
         {children}
       </LessonHubScreen>
     </AdminFrame>

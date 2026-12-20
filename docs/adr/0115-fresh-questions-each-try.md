@@ -72,3 +72,23 @@ reach a client before an answer, and grades must stay comparable between attempt
   chapter exam 80 marks of exam questions (2 sets of 40).
 - No phone or panel screen changes: the phone shows the questions `start-attempt` returns, and the
   panel's review comes from `get-attempt-review`.
+
+## Addendum, 21 December 2026: slots in the panel
+
+Once lesson quizzes carried slots, the panel counted every row: "24 questions" and "80 marks"
+where kids get 8 questions and 40 marks.
+
+- **Counted as kids meet them.** The quiz and exam list, the builder, the lesson page's quiz and
+  the unit test line of a subject page count one question per slot and the marks of one
+  alternative per slot, with `groupSlots` and `attemptMarks` of `packages/shared` (the rule is not
+  written again in the panel). Where a slot has alternatives, they also say how many questions
+  each try draws from.
+- **Shown, not edited.** The builder and the lesson page show a slot's alternatives as one
+  question. In the builder the group moves as one, has one mark field that sets every
+  alternative, and each alternative can be removed; there is no control to make, join or split a
+  slot. Slots stay with the content packs, and `save_assessment` keeps the slot of a kept
+  question; a question added in the panel is a slot of its own.
+- **The refusal named.** `save_assessment` answers 23514 both for unequal marks in a slot and for
+  a question used in quizzes and in exams. The SQLSTATE cannot tell them apart, so the builder's
+  message under the questions names both rules instead of the generic "Something in the form is
+  not right". One mark field per slot keeps the first from being reached from the panel.

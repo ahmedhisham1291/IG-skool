@@ -8,7 +8,7 @@ import { readAllRows } from '@/lib/data/all-rows';
 import { fromDbError } from '@/lib/results';
 import { pathText } from '@/lib/utils';
 
-import type { AssessmentKind } from '../model/assessment-form';
+import { poolSize, type AssessmentKind } from '../model/assessment-form';
 import { PAGE_SIZE, likePattern, stemPreview, type QuestionFilters } from '../model/filters';
 import { IMAGE_LINK_SECONDS } from '../model/image';
 import type {
@@ -125,7 +125,7 @@ export async function listAssessments(): Promise<AssessmentListRow[]> {
     supabase
       .from('assessments')
       .select(
-        'id, kind, title, published, lessons(title), sections(title, book), assessment_questions(marks)',
+        'id, kind, title, published, lessons(title), sections(title, book), assessment_questions(question_id, position, marks, slot)',
         { count: 'exact' },
       )
       .order('updated_at', { ascending: false })
@@ -143,13 +143,20 @@ export async function listAssessments(): Promise<AssessmentListRow[]> {
       : row.sections
         ? { kind: 'section', title: pathText(row.sections.book ?? '', row.sections.title) }
         : null,
-    questions: row.assessment_questions.length,
-    marks: row.assessment_questions.reduce((sum, q) => sum + q.marks, 0),
+    // Kids get one question per slot (docs/adr/0115).
+    ...poolSize(
+      row.assessment_questions.map((q) => ({
+        id: q.question_id,
+        position: q.position,
+        marks: q.marks,
+        slot: q.slot,
+      })),
+    ),
   }));
 }
 
 const ASSESSMENT_COLUMNS =
-  'id, kind, title, lesson_id, section_id, time_limit_s, max_attempts, published, updated_at, assessment_questions(position, marks, questions(id, type, stem_md))';
+  'id, kind, title, lesson_id, section_id, time_limit_s, max_attempts, published, updated_at, assessment_questions(position, marks, slot, questions(id, type, stem_md))';
 
 export async function getAssessment(id: string): Promise<AssessmentDetail | null> {
   const supabase = await editorClient();
@@ -178,6 +185,21 @@ export async function getLessonAssessment(
   return data ? toDetail(data) : null;
 }
 
+/**
+ * Whether a lesson still has an exam from before docs/adr/0112 (a one-topic lesson has none now),
+ * for the lesson page to show it. When the read fails, true: the exam section shows its own error.
+ */
+export async function lessonHasExam(lessonId: string): Promise<boolean> {
+  const supabase = await editorClient();
+  const { data, error } = await supabase
+    .from('assessments')
+    .select('id')
+    .eq('lesson_id', lessonId)
+    .eq('kind', 'exam')
+    .maybeSingle();
+  return error ? true : data !== null;
+}
+
 interface AssessmentRow {
   id: string;
   kind: string;
@@ -191,6 +213,7 @@ interface AssessmentRow {
   assessment_questions: Array<{
     position: number;
     marks: number;
+    slot: number | null;
     questions: { id: string; type: string; stem_md: string } | null;
   }>;
 }
@@ -206,6 +229,7 @@ function toDetail(data: AssessmentRow): AssessmentDetail {
               stem: stemPreview(aq.questions.stem_md),
               type: aq.questions.type as QuestionType,
               marks: String(aq.marks),
+              slot: aq.slot,
             },
           ]
         : [],

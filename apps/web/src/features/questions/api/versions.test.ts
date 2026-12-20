@@ -168,6 +168,17 @@ describe('saveAssessment', () => {
       field: 'lessonTaken',
     });
   });
+
+  // A slot's alternatives carry equal marks, and a question is in quizzes or in exams, never
+  // both: save_assessment refuses either with 23514, which the builder names (docs/adr/0115).
+  it('names the question rules when the database refuses the questions together', async () => {
+    rpc.mockResolvedValueOnce({ data: null, error: { code: '23514' } } as never);
+    expect(await saveAssessment(quizInput(LOADED))).toEqual({
+      ok: false,
+      code: 'bad_request',
+      field: 'itemRules',
+    });
+  });
 });
 
 describe('saveQuestion', () => {
@@ -201,6 +212,17 @@ describe('the editors get the version they were loaded with', () => {
 
   it('getAssessment', async () => {
     expect(await getAssessment(QUIZ)).toMatchObject({ id: QUIZ, updatedAt: LOADED });
+  });
+
+  it('getAssessment keeps the slot of each question (docs/adr/0115)', async () => {
+    const question = { id: QUESTION, type: 'numeric', stem_md: 'Half of 8?' };
+    quizRow.assessment_questions = [
+      { position: 0, marks: 2, slot: 4, questions: question },
+      { position: 1, marks: 1, slot: null, questions: { ...question, id: QUIZ } },
+    ] as never;
+    const detail = await getAssessment(QUIZ);
+    quizRow.assessment_questions = [];
+    expect(detail?.values.items.map((i) => i.slot)).toEqual([4, null]);
   });
 });
 

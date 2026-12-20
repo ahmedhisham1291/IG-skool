@@ -33,7 +33,10 @@ function seed(count: number) {
       updated_at: new Date(Date.UTC(2026, 10, 1) + i * 60_000).toISOString(),
       lessons: { title: `Lesson ${i + 1}` },
       sections: null,
-      assessment_questions: [{ marks: 2 }, { marks: 3 }],
+      assessment_questions: [
+        { question_id: 'q1', position: 0, marks: 2, slot: null },
+        { question_id: 'q2', position: 1, marks: 3, slot: null },
+      ],
     })),
   };
 }
@@ -55,6 +58,31 @@ describe('listAssessments', () => {
       questions: 2,
       marks: 5,
     });
+  });
+
+  // docs/adr/0115: a quiz of 3 slots with 2 alternatives each and one question without a slot.
+  it('counts one question and the marks of one alternative per slot', async () => {
+    const aq = (n: number, slot: number | null, marks: number) => ({
+      question_id: `30000000-0000-4000-8000-${String(n).padStart(12, '0')}`,
+      position: n,
+      marks,
+      slot,
+    });
+    seed(1);
+    const [only] = server.tables.assessments ?? [];
+    Object.assign(only ?? {}, {
+      assessment_questions: [
+        aq(0, 1, 2),
+        aq(1, 1, 2),
+        aq(2, 2, 3),
+        aq(3, 2, 3),
+        aq(4, 3, 1),
+        aq(5, 3, 1),
+        aq(6, null, 2),
+      ],
+    });
+    const [row] = await listAssessments();
+    expect(row).toMatchObject({ questions: 4, alternatives: 7, marks: 8 });
   });
 
   it('fails loudly when the server answers fewer rows than it counted', async () => {

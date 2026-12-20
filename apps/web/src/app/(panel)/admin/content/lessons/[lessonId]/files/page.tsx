@@ -30,7 +30,7 @@ export default async function LessonFilesPage({
     (): AdminAttachmentsState => ({ kind: 'error', filters }),
   );
   return (
-    <LessonHubScreen lesson={hub.lesson} current="files" files={hub.files}>
+    <LessonHubScreen lesson={hub.lesson} current="files" files={hub.files} exam={hub.exam}>
       <LessonFilesPanel
         lesson={{ id: hub.lesson.id, title: hub.lesson.title }}
         state={state}

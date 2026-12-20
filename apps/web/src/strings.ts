@@ -499,12 +499,12 @@ export const strings = {
       videoLabel: 'Lesson video',
       videoReady: 'The video plays here, with the student’s username over it.',
       videoMissing: 'This lesson has no video yet.',
-      tabs: { notes: 'Notes', quiz: 'Quiz', exam: 'Exam', files: 'Files', lab: 'Lab' },
+      tabs: { notes: 'Notes', quiz: 'Quiz', files: 'Files', lab: 'Lab' },
       tabsLabel: 'Lesson parts',
       labFrame: (slug: string) => `Lab ${slug}, running in a sandbox`,
       labNote: 'The lab runs in a sandbox: it cannot reach the network or this panel.',
       notesEmpty: 'This lesson has no notes yet.',
-      elsewhere: 'Quizzes, exams and files are previewed in their own tools.',
+      elsewhere: 'Quizzes and files are previewed in their own tools.',
       draftBadge: 'Draft: students do not see this lesson yet.',
     },
     states: {
@@ -686,6 +686,8 @@ export const strings = {
       colKind: 'Kind',
       colPlace: 'Attached to',
       colQuestions: 'Questions',
+      pooledQuestions: (shown: number, alternatives: number) =>
+        `${shown} a try, of ${alternatives}`,
       colMarks: 'Marks',
       colStatus: 'Status',
       kinds: { quiz: 'Quiz', exam: 'Exam' },
@@ -701,12 +703,14 @@ export const strings = {
       errorBody: 'Something went wrong on our side. Try again in a moment.',
     },
     lessonPanel: {
-      emptyTitle: { quiz: 'This lesson has no quiz yet', exam: 'This lesson has no exam yet' },
+      emptyTitle: { quiz: 'This lesson has no quiz yet', exam: 'A lesson has no exam' },
       emptyBody: {
         quiz: 'Build its quiz from the questions in the bank. Students get unlimited tries.',
-        exam: 'Build its exam from the questions in the bank. It is timed, with a set number of attempts.',
+        exam: 'Each unit has one exam, its unit test, which students take after the unit’s lessons.',
       },
-      create: { quiz: 'Create quiz', exam: 'Create exam' },
+      createQuiz: 'Create quiz',
+      oldExam:
+        'Students never open a lesson’s exam: each unit has one exam, its unit test. Open this one to delete it.',
       edit: { quiz: 'Edit quiz', exam: 'Edit exam' },
       limits: (minutes: number, attempts: number) =>
         `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}, ${attempts} ${attempts === 1 ? 'attempt' : 'attempts'} allowed`,
@@ -740,13 +744,20 @@ export const strings = {
       limitDefault: 'Leave empty to use the default from the settings.',
       published: 'Published: students can take it',
       questions: 'Questions',
-      questionsCount: (count: number, marks: number) =>
-        `${count} ${count === 1 ? 'question' : 'questions'}, ${marks} ${marks === 1 ? 'mark' : 'marks'}`,
+      questionsCount: (count: number, marks: number, alternatives = count) =>
+        `${count} ${count === 1 ? 'question' : 'questions'}, ${marks} ${marks === 1 ? 'mark' : 'marks'}` +
+        (alternatives > count ? `; each try draws them from ${alternatives} alternatives` : ''),
+      slotHeading: (alternatives: number) =>
+        `${alternatives} alternatives: each try shows one of them`,
+      slotsNote:
+        'Grouped questions are alternatives with the same marks. The groups come from the lesson packs; a question added here stands on its own.',
       noQuestions: 'No questions yet. Find them in the bank below and add them.',
       itemMarks: (position: number) => `Marks for question ${position}`,
       moveUp: (position: number) => `Move question ${position} up`,
       moveDown: (position: number) => `Move question ${position} down`,
       remove: (position: number) => `Remove question ${position}`,
+      removeAlternative: (position: number, alternative: number) =>
+        `Remove alternative ${alternative} of question ${position}`,
       pickerTitle: 'Add from the bank',
       pickerSearch: 'Search the bank',
       pickerSearchPlaceholder: 'Words in the question, or a tag',
@@ -772,6 +783,8 @@ export const strings = {
         maxAttempts: 'Enter from 1 to 10 attempts.',
         items: 'Add at least one question before publishing.',
         marks: 'Marks are whole numbers from 1 to 100.',
+        itemRules:
+          'These questions cannot be saved together. Alternatives of one question carry the same marks, and a question is used in quizzes or in exams, never both.',
         lessonTaken:
           'This lesson already has one of these. Edit that one, or choose another lesson.',
         unitTaken:
