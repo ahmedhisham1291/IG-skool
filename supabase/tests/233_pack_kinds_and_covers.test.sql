@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(9);
+select plan(10);
 
 select tests.make_world();
 
@@ -31,6 +31,10 @@ select tests.authenticate_as(tests.uid('editor'));
 select throws_ok(format($$ select public.set_recap_covers(%L, '{}') $$,
   (select id from public.lessons where title = 'Recap: factors')), '42501', null,
   'only the service role may call it');
+
+select tests.clear_authentication();
+select throws_ok($$ update public.lessons set title = 'Factors again' where title = 'Recap: factors' $$,
+  '23514', null, 'a recap item''s title starts with "Recap: "');
 
 select * from finish();
 rollback;

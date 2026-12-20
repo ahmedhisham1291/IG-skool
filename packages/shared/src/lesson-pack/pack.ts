@@ -78,6 +78,9 @@ export const packQuestionsSchema = z
     return out;
   });
 
+/** Every recap item's title starts with this (the owner, 20 Dec 2026; docs/adr/0112). */
+export const RECAP_TITLE_PREFIX = 'Recap: ';
+
 // A lesson's key under content/: `year-<n>/<unit folder>/<lesson folder>`.
 const coverKeySchema = z.string().regex(/^year-(7|8|9|1[0-2])\/[a-z0-9-]{1,80}\/[a-z0-9-]{1,120}$/);
 
@@ -108,6 +111,13 @@ export const lessonPackSchema = z
         code: 'custom',
         path: ['lesson', 'covers'],
         message: 'Only a recap item covers lessons',
+      });
+    }
+    if (pack.lesson.kind === 'recap' && !pack.lesson.title.startsWith(RECAP_TITLE_PREFIX)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['lesson', 'title'],
+        message: `A recap item's title starts with "${RECAP_TITLE_PREFIX}"`,
       });
     }
     if (pack.lesson.kind === 'recap' && pack.lesson.mistakes.length > 0) {

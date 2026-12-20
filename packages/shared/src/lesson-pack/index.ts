@@ -24,6 +24,7 @@ export {
   packExamSchema,
   packQuizSchema,
   parseLessonPack,
+  RECAP_TITLE_PREFIX,
   TIME_LIMIT_MAX_S,
   TIME_LIMIT_MIN_S,
 } from './pack.ts';

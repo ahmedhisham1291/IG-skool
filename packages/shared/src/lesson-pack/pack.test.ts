@@ -212,13 +212,19 @@ describe('kinds, covers and common mistakes (docs/adr/0112)', () => {
 
   it('lets only a recap item cover lessons, by their content keys', () => {
     const keys = ['year-8/01-integers/l8-1-1a-factors'];
+    const recapTitle: [Path, unknown] = [['lesson', 'title'], 'Recap: Factors'];
     expect(
-      issuePaths(withChange([['lesson', 'kind'], 'recap'], [['lesson', 'covers'], keys])),
+      issuePaths(
+        withChange([['lesson', 'kind'], 'recap'], recapTitle, [['lesson', 'covers'], keys]),
+      ),
     ).toEqual([]);
     expect(issuePaths(withChange([['lesson', 'covers'], keys]))).toEqual(['lesson.covers']);
     expect(
       issuePaths(
-        withChange([['lesson', 'kind'], 'recap'], [['lesson', 'covers'], ['../etc/passwd']]),
+        withChange([['lesson', 'kind'], 'recap'], recapTitle, [
+          ['lesson', 'covers'],
+          ['../etc/passwd'],
+        ]),
       ),
     ).toEqual(['lesson.covers[0]']);
     expect(issuePaths(withChange([['lesson', 'kind'], 'review']))).toEqual(['lesson.kind']);
@@ -226,7 +232,19 @@ describe('kinds, covers and common mistakes (docs/adr/0112)', () => {
 
   it('gives a recap item no common mistakes', () => {
     expect(
-      issuePaths(withChange([['lesson', 'kind'], 'recap'], [['lesson', 'mistakes'], [mistake]])),
+      issuePaths(
+        withChange(
+          [['lesson', 'kind'], 'recap'],
+          [['lesson', 'title'], 'Recap: Factors'],
+          [['lesson', 'mistakes'], [mistake]],
+        ),
+      ),
     ).toEqual(['lesson.mistakes']);
+  });
+
+  it('refuses a recap item whose title does not start with "Recap: "', () => {
+    expect(
+      issuePaths(withChange([['lesson', 'kind'], 'recap'], [['lesson', 'title'], 'Factors'])),
+    ).toEqual(['lesson.title']);
   });
 });

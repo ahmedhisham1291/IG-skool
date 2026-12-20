@@ -1,7 +1,11 @@
 -- W193, docs/adr/0112: a lesson pack carries its kind (lesson or recap) and its common mistakes,
 -- and a recap item names the lessons it covers. The import and the sync of a pack write the two
 -- columns; set_recap_covers() sets a recap item's covers to exactly the given lessons. Everything
--- else of both functions is as in 20261214150100 (same signatures, same grants).
+-- else of both functions is as in 20261214150100 (same signatures, same grants). Every recap
+-- item's title starts with "Recap: " (the owner, 20 Dec 2026), checked here as in the pack schema.
+
+alter table public.lessons add constraint lessons_recap_title_check
+  check (kind <> 'recap' or title like 'Recap: %');
 
 create or replace function public.import_lesson_pack_with_refs(p_section_id uuid, p_pack jsonb)
 returns jsonb
