@@ -9,25 +9,40 @@
     L = window.CastLibrary,
     P = window.CastProps;
   const defs = {};
+  // 'natural' (the default for new videos): walks and runs with planted feet, hands that reach
+  // what they hold. 'classic': the stiff cycles of the first approved pilots, drawn as before.
+  let mode = 'natural';
+
+  // Where the shoulders and hips of a character sit in a pose (feet at 0, 0).
+  function joints(def, pose) {
+    const turn = Math.abs(pose.turn || 0),
+      F = R.frame(def, pose),
+      B = def.body,
+      side = turn >= 60 && turn <= 120;
+    const w = Math.abs(Math.cos(R.rad(turn)));
+    const sx = (B.shoulders / 2 - B.arm * 0.45) * (0.25 + 0.75 * w);
+    const hx = B.hips * 0.22 * (0.3 + 0.7 * w);
+    return {
+      F,
+      shL: [-sx - (side ? 4 : 0), F.shoulderY + 10],
+      shR: [sx, F.shoulderY + 10],
+      hipL: [-hx - (side ? 3 : 0), F.hipY],
+      hipR: [hx, F.hipY],
+    };
+  }
 
   function draw(name, p) {
     const def = typeof name === 'string' ? defs[name] : name;
     if (!def) throw new Error(`Cast: no character "${name}"`);
-    const pose = { turn: 0, blink: 0, ...p };
+    let pose = { turn: 0, blink: 0, ...p };
+    if (mode === 'natural' && window.CastMotion) pose = window.CastMotion.resolve(def, pose);
     const turn = Math.abs(pose.turn),
       flip = pose.turn < 0;
     const face = typeof pose.face === 'string' ? L.faces[pose.face] : pose.face || L.faces.happy;
-    const F = R.frame(def, pose);
     const B = def.body,
       side = turn >= 60 && turn <= 120,
       back = turn > 140;
-    const w = Math.abs(Math.cos(R.rad(turn)));
-    const sx = (B.shoulders / 2 - B.arm * 0.45) * (0.25 + 0.75 * w);
-    const shL = [-sx - (side ? 4 : 0), F.shoulderY + 10],
-      shR = [sx, F.shoulderY + 10];
-    const hx = B.hips * 0.22 * (0.3 + 0.7 * w);
-    const hipL = [-hx - (side ? 3 : 0), F.hipY],
-      hipR = [hx, F.hipY];
+    const { F, shL, shR, hipL, hipR } = joints(def, pose);
     const arms = pose.arms || L.poses.stand.arms,
       legs = pose.legs || L.poses.stand.legs;
     const legsSvg = R.leg(def, hipL, legs.L, side, side) + R.leg(def, hipR, legs.R, false, side);
@@ -40,8 +55,9 @@
     const backSvg = hairBack
       ? `<g transform="${tilt}">${window.CastHair.back(def, F.headC[0], F.headC[1], turn, pose)}</g>`
       : '';
-    const skirtSvg = R.skirt(def, F, hipL, hipR, legs, turn);
-    const card = pose.card ? P.chest(def, F, pose.card, turn) : '';
+    const skirtSvg = R.skirt(def, F, hipL, hipR, legs, turn, pose);
+    const card =
+      (pose.card ? P.chest(def, F, pose.card, turn) : '') + (pose.hold ? P.held(pose.hold) : '');
     const desk = pose.desk ? P.desk(def, { side, ...(pose.desk.width ? pose.desk : {}) }) : '';
     let torsoSvg = R.torso(def, F, turn);
     if (flip && def.outfit.top.number)
@@ -104,6 +120,11 @@
       return def;
     },
     ids: () => order.slice(),
+    mode: (m) => {
+      if (m) mode = m;
+      return mode;
+    },
+    joints: (id, p = {}) => joints(typeof id === 'string' ? defs[id] : id, { turn: 0, ...p }),
     frame: (id, p = {}) => R.frame(defs[id], { turn: 0, ...p }),
     chair: (id, turn = 0) => P.chair(defs[id], turn),
     desk: (id, o = {}) => P.desk(defs[id], o),
@@ -113,8 +134,12 @@
     pose,
     faces: L.faces,
     poses: L.poses,
-    run: L.run,
-    walk: L.walk,
+    // the cycles: classic in classic mode; in natural mode a marker that draw() turns into a
+    // stride with planted feet for the character being drawn (see motion.js)
+    run: (ph) => (mode === 'classic' ? L.run(ph) : { turn: 90, gait: { kind: 'run', phase: ph } }),
+    walk: (ph) =>
+      mode === 'classic' ? L.walk(ph) : { turn: 90, gait: { kind: 'walk', phase: ph } },
+    classic: { run: L.run, walk: L.walk },
     talk: L.talk,
     blink: L.blink,
   };

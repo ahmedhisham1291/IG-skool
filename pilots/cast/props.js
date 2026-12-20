@@ -23,6 +23,8 @@
   // Small objects for a hand of kind 'item': props.item names one, props.svg draws your own
   // (centred on 0,0, about 40 units across).
   const ITEMS = {
+    box: () =>
+      `<rect x="-26" y="-20" width="52" height="40" rx="4" fill="#D9A55E" stroke="${OUT}" stroke-width="3"/><path d="M -26 -6 H 26 M 0 -20 V 20" stroke="#B07E3C" stroke-width="3"/><rect x="-8" y="-20" width="16" height="40" fill="#E9C48A" opacity="0.6"/>`,
     ball: () =>
       `<circle r="17" fill="#FFFFFF" stroke="${OUT}" stroke-width="3"/><path d="M 0 -6 l 6 4 l -2 7 h -8 l -2 -7 Z" fill="${INK}"/><path d="M 0 -6 V -16 M 6 -2 L 15 -6 M 4 5 L 9 13 M -4 5 L -9 13 M -6 -2 L -15 -6" stroke="${INK}" stroke-width="2"/>`,
     book: () =>
@@ -109,5 +111,11 @@
     );
   }
 
-  window.CastProps = { inHand, chest, chair, desk, items: Object.keys(ITEMS) };
+  // An object held in both hands (pose.hold: { item, x, y, size }), drawn between body and arms.
+  function held(h) {
+    const draw = h.svg ? () => h.svg : ITEMS[h.item] || ITEMS.ball;
+    return `<g transform="translate(${f(h.x)} ${f(h.y)}) scale(${f(h.size || 1)})">${draw()}</g>`;
+  }
+
+  window.CastProps = { inHand, chest, held, chair, desk, items: Object.keys(ITEMS) };
 })();

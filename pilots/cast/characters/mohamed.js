@@ -10,18 +10,18 @@ Cast.define({
   skin: '#8A5532',
   blush: true,
   head: {
-    rx: 40,
-    ry: 41,
+    rx: 41,
+    ry: 42,
   },
   eyes: {
-    rx: 9.5,
-    ry: 11.5,
-    iris: 7.2,
+    rx: 8.6,
+    ry: 10,
+    iris: 6.8,
     color: '#2A1A10',
   },
   brows: {
     color: '#15121A',
-    w: 6,
+    w: 7,
   },
   hair: {
     style: 'coils',
@@ -30,6 +30,15 @@ Cast.define({
     puff: 4,
     line: 0.5,
     quiff: 0.5,
+  },
+  face: {
+    jaw: 0.35,
+    eyeSpread: 31,
+    browArch: 1,
+    browY: 1,
+    nose: { style: 'round', w: 8, shade: -0.3 },
+    mouthW: 0.6,
+    mouthY: 0.53,
   },
   beard: null,
   glasses: {

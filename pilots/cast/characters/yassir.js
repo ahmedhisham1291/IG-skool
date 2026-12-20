@@ -14,9 +14,9 @@ Cast.define({
     ry: 41,
   },
   eyes: {
-    rx: 9.5,
-    ry: 11.5,
-    iris: 7.2,
+    rx: 9.6,
+    ry: 11,
+    iris: 7.6,
     color: '#2A1A10',
   },
   brows: {
@@ -32,6 +32,15 @@ Cast.define({
     quiff: 0.5,
     fringe: 0.7,
     sweep: 0,
+  },
+  face: {
+    eyeShape: 'droopy',
+    eyeY: 0.09,
+    eyeSpread: 30,
+    browArch: 3,
+    nose: { style: 'button', w: 6 },
+    mouthW: 0.56,
+    mouthY: 0.52,
   },
   beard: null,
   glasses: null,

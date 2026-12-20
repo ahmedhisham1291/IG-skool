@@ -57,14 +57,16 @@ the story needs one (Yassin for a football problem); it then notes why in its RE
 ## Files and load order
 
 ```html
-<script src="/cast/rig.js"></script>      <!-- skeleton, limbs, torso and clothes -->
-<script src="/cast/hair.js"></script>     <!-- hair styles and the hijab -->
-<script src="/cast/head.js"></script>     <!-- face, eyes, mouths, glasses -->
-<script src="/cast/props.js"></script>    <!-- answer card, ball, book, chair, desk -->
-<script src="/cast/library.js"></script>  <!-- expressions, poses, walk, run, talk, blink, idle -->
-<script src="/cast/cast.js"></script>     <!-- Cast.draw and friends -->
+<script src="/cast/rig.js"></script>       <!-- skeleton, limbs, torso and clothes -->
+<script src="/cast/hair.js"></script>      <!-- hair styles and the hijab -->
+<script src="/cast/face.js"></script>      <!-- each kid's own face shape, eyes, brows, nose, mouth -->
+<script src="/cast/head.js"></script>      <!-- the head drawn through those features -->
+<script src="/cast/props.js"></script>     <!-- answer card, ball, book, box, chair, desk -->
+<script src="/cast/library.js"></script>   <!-- expressions, poses, classic cycles, talk, blink, idle -->
+<script src="/cast/cast.js"></script>      <!-- Cast.draw and friends -->
+<script src="/cast/motion.js"></script>    <!-- natural motion (leave it out only with classic.js) -->
 <script src="/cast/characters/omar.js"></script> <!-- one file per kid used, or all 14 -->
-<script src="/cast/roster.js"></script>   <!-- only with all 14 loaded: Cast.choose, Cast.roster -->
+<script src="/cast/roster.js"></script>    <!-- only with all 14 loaded: Cast.choose, Cast.roster -->
 ```
 
 A kid is only data: `characters/<id>.js` calls `Cast.define({...})` with height, build, skin,
@@ -82,8 +84,13 @@ proportions scaled to its height and build.
   `card: '3.5'`), `holdUp` (an answer card raised, `props: { card: '42' }`), `holdItem`
   (`props: { item: 'ball' | 'book' | 'apple' | 'ruler' }` or your own `props.svg`), `sit`
   (front), `sitSide`, `sitDesk`, `sitWrite` (front, behind a desk).
-- Per-kid face details (data only): `nose: { w, shade }`, `mouthY`, `mouthColor` (Ahmed uses
-  them so his grin does not read as a moustache on fair skin).
+- Each kid's own face is data in `face` (see the top of `face.js`): face shape (`jaw`, `chin`,
+  `chinLine`), eyes (`eyeShape` round, almond, droopy or upturned, `eyeSpread`, `eyeY`, `lashes`,
+  size in `eyes`), brows (`browArch`, `browLen`, `browY`, thickness in `brows.w`), `nose`
+  (`style` hook, long, button, round or small, `w`, `shade`), mouth (`mouthW`, `mouthY`, `lip`),
+  `ear`, `blush`, `freckles`, `dimple`. Every expression is drawn through these features. Omar
+  has no `face` settings: he is the reference and draws exactly as in the approved videos. Girls
+  have lashes and a soft lower lip; boys have heavier brows and larger noses.
 - Faces: `happy`, `explaining`, `thinking`, `surprised`, `confused`, `oops`, `proud`,
   `laughing`, `tired`, `deadpan`, `listening`, and new `puzzled`, `excited`, `worried`,
   `determined`, `smug`, `cheer`.
@@ -96,8 +103,32 @@ proportions scaled to its height and build.
 - Furniture: `Cast.chair(id, turn)` under a sitting kid (draw it first), the desk comes with
   `sitDesk` and `sitWrite`.
 
+## Motion: natural (default) and classic
+
+New videos get the natural motion. `Cast.run(phase)` and `Cast.walk(phase)` return a stride that
+`Cast.draw` solves for each kid: feet planted during each step, knee lift, hips that bounce, a
+forward lean, arms that swing with bent elbows, a skirt hem and hair that swing. Move a kid
+`Cast.stride(id, 'walk' | 'run') * scale` screen units per cycle (2 pi of phase), or the feet
+slide. Limbs are solved in 3-D and projected, so the same stride works from the side,
+three-quarter, toward the camera (`turn` near 0) and away from it (near 180): a run that changes
+direction only changes `turn` with the direction of travel.
+
+- `Cast.track(id, t, { kind, t0, x0, x1, speed, scale, end })`: walk or run from one place to
+  another with a small crouch and lean back before the start, speed that ramps up and down, and
+  a forward lean that settles after the stop.
+- `Cast.mix(id, p, q, k)`: blend two poses (strides included).
+- `squat` (0..1): bend the knees with the feet planted. `reach: { L, R: [fwd, y, side] }`: put a
+  hand on a point (feet at 0, up is negative y). `hold: { item, fwd, up, size }`: hold an object
+  in both hands with the elbows in. `card`: both hands on the card's lower corners.
+- Front sitting (`sit`) draws the knees toward the viewer.
+
+`classic.js` (`Cast.mode('classic')`) keeps the stiff cycles of the first pilots; the pilots load
+it, so they still draw as before (`Cast.classic.run` and `.walk` are there for comparisons). The
+approved videos are finished files and are not rendered again.
+
 ## Preview
 
-`preview/` holds the owner's cast sheet (`sheet.html`) and the school-yard test clip
-(`yard.html`), rendered by `node preview/render.mjs <page> <out.png|out.mp4>` (needs
+`preview/` holds the owner's cast sheet (`sheet.html`), the school-yard test clip (`yard.html`,
+with `yard2.js` for the motion part), a face review page (`faces.html`: every kid in seven
+expressions) and a motion review page (`moves.html`: cycles frame by frame, holding, sitting), rendered by `node preview/render.mjs <page> <out.png|out.mp4>` (needs
 `playwright-core` and the two font packages in `preview/node_modules`, as the pilots do).

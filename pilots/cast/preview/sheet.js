@@ -79,12 +79,21 @@
     s += text(x, base + 108, `${d.age}`, 28, { color: MUTED, anchor: 'middle' });
   });
 
+  // The faces side by side: every kid's own eyes, nose and mouth, large.
+  s += `<rect x="100" y="1060" width="${W - 200}" height="340" rx="20" fill="#FFFFFF" stroke="${LINE}" stroke-width="2"/>`;
+  s += text(140, 1112, 'Faces', 40, { font: 'Jost', weight: 600 });
+  kids.forEach((d, i) => {
+    const x = 100 + slot * (i + 0.5);
+    s += bust(d.id, { face: 'happy' }, x, 1238, 1.32);
+    s += text(x, 1372, d.name, 28, { font: 'Jost', weight: 600, anchor: 'middle' });
+  });
+
   // One panel per kid, in the rotation order: 3 columns, the closing note in the last place.
   const cols = 3,
     gap = 40,
     pw = (W - 200 - gap * (cols - 1)) / cols,
     ph = 820,
-    top0 = 1080;
+    top0 = 1440;
   const wrap = (t, n) => {
     const out = [''];
     for (const w of t.split(' '))

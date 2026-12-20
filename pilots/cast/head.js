@@ -5,7 +5,8 @@
 (function () {
   'use strict';
   const { f, rad, shade, stroke, OUT } = window.CastRig;
-  const Hair = window.CastHair;
+  const Hair = window.CastHair,
+    Face = window.CastFace;
   let uid = 0;
 
   function mouth(kind, x, y, w, k, def, open) {
@@ -66,15 +67,17 @@
       py = ey + ly * ry * 0.4,
       ir = E.iris * (kind === 'wide' ? 0.85 : 1);
     const lid = kind === 'half' ? 0.48 : face.lid || 0;
-    let s = `<clipPath id="${id}"><ellipse cx="${f(ex)}" cy="${f(ey)}" rx="${f(rx)}" ry="${f(ry)}"/></clipPath>
-      <ellipse cx="${f(ex)}" cy="${f(ey)}" rx="${f(rx)}" ry="${f(ry)}" fill="#fff"/>
+    const G = Face.eyeGeom(def.face || {}, ex, ey, rx, ry, side);
+    let s = `<clipPath id="${id}"><${G.tag} ${G.a}/></clipPath>
+      <${G.tag} ${G.a} fill="#fff"/>
       <g clip-path="url(#${id})"><circle cx="${f(px)}" cy="${f(py)}" r="${f(ir)}" fill="${E.color}"/><circle cx="${f(px)}" cy="${f(py)}" r="${f(ir * 0.5)}" fill="#120C0A"/>
       <circle cx="${f(px + ir * 0.35)}" cy="${f(py - ir * 0.4)}" r="${f(ir * 0.28)}" fill="#fff"/>`;
     if (lid)
       s += `<rect x="${f(ex - rx - 2)}" y="${f(ey - ry - 2)}" width="${f(rx * 2 + 4)}" height="${f(ry * 2 * lid + 2)}" fill="${def.skin}"/><path d="M ${f(ex - rx)} ${f(ey - ry + ry * 2 * lid)} H ${f(ex + rx)}" stroke="${OUT}" stroke-width="3"/>`;
     return (
       s +
-      `</g><ellipse cx="${f(ex)}" cy="${f(ey)}" rx="${f(rx)}" ry="${f(ry)}" fill="none" stroke="${OUT}" stroke-width="3"/>`
+      `</g><${G.tag} ${G.a} fill="none" stroke="${OUT}" stroke-width="3"/>` +
+      (kind === 'open' || kind === 'wide' ? Face.lashes(def.face || {}, ex, ey, rx, ry, side) : '')
     );
   }
 
@@ -86,42 +89,48 @@
     const X = (phi) => cx + rx * Math.sin(rad(phi) + th),
       V = (phi) => Math.cos(rad(phi) + th);
     const skin = def.skin,
-      back = Math.abs(turn) > 140;
+      back = Math.abs(turn) > 140,
+      F = def.face || {};
     const covered = def.hijab || (def.hair && def.hair.coversEars);
     let s = def.hijab ? Hair.hijabBack(def, cx, cy, turn) : '';
     for (const p of [-92, 92])
       if (!covered && V(p) > -0.45)
-        s += `<ellipse cx="${f(X(p) + Math.sign(Math.sin(rad(p) + th)) * 3)}" cy="${f(cy + ry * 0.08)}" rx="${f(rx * 0.17 * Math.max(0.55, Math.abs(Math.sin(rad(p) + th))))}" ry="${f(ry * 0.2)}" fill="${shade(skin, -0.08)}" stroke="${OUT}" stroke-width="3"/>`;
+        s += `<ellipse cx="${f(X(p) + Math.sign(Math.sin(rad(p) + th)) * 3)}" cy="${f(cy + ry * 0.08)}" rx="${f(rx * 0.17 * (F.ear ?? 1) * Math.max(0.55, Math.abs(Math.sin(rad(p) + th))))}" ry="${f(ry * 0.2 * (F.ear ?? 1))}" fill="${shade(skin, -0.08)}" stroke="${OUT}" stroke-width="3"/>`;
     if (def.hair && def.hair.braids) s += Hair.braids(def, cx, cy, turn, pose);
     const id = `hd${uid++}`;
-    s += `<clipPath id="${id}"><ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}"/></clipPath>`;
-    s += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="${skin}"/>`;
-    const mw = rx * 0.62,
+    const shapeD = Face.outline(def, cx, cy);
+    const headEl = shapeD
+      ? `path d="${shapeD}"`
+      : `ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}"`;
+    s += `<clipPath id="${id}"><${headEl}/></clipPath>`;
+    s += `<${headEl} fill="${skin}"/>`;
+    const mw = rx * (F.mouthW ?? 0.62),
       mx = X(0),
-      my = cy + ry * (def.mouthY ?? 0.5);
+      my = cy + ry * (F.mouthY ?? def.mouthY ?? 0.5);
     if (def.beard && !back) {
       const band = `M ${f(cx - rx - 2)} ${f(cy + ry * 0.36)} Q ${f(mx)} ${f(cy + ry * 0.28)} ${f(cx + rx + 2)} ${f(cy + ry * 0.36)} V ${f(cy + ry + 2)} H ${f(cx - rx - 2)} Z`;
       s += `<g clip-path="url(#${id})" opacity="${def.beard.opacity}"><path d="${band}" fill="${def.beard.color}" fill-rule="evenodd"/></g>`;
       s += `<ellipse cx="${f(mx)}" cy="${f(my - ry * 0.09)}" rx="${f(mw * 0.62 * Math.max(0.5, V(0)))}" ry="${f(ry * 0.06)}" fill="${def.beard.color}" opacity="${def.beard.opacity + 0.15}"/>`;
     }
-    s += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="none" stroke="${OUT}" stroke-width="3.5"/>`;
+    s += `<${headEl} fill="none" stroke="${OUT}" stroke-width="3.5"/>`;
     if (!back) {
+      const es = F.eyeSpread ?? 30;
       for (const [p, side] of [
-        [-30, -1],
-        [30, 1],
+        [-es, -1],
+        [es, 1],
       ]) {
         if (V(p) < 0.12) continue;
         const ex = X(p),
-          ey = cy + ry * 0.02,
+          ey = cy + ry * (F.eyeY ?? 0.02),
           k = V(p);
         s += eye(def, ex, ey, k, face, blink, side);
         const br = (face.brows || {})[side < 0 ? 'L' : 'R'] || [0, 0];
-        const len = def.eyes.rx * 1.25 * Math.max(0.45, k),
-          by = ey - def.eyes.ry * 1.45 - br[0];
+        const len = def.eyes.rx * 1.25 * (F.browLen ?? 1) * Math.max(0.45, k),
+          by = ey - def.eyes.ry * 1.45 - br[0] + (F.browY ?? 0);
         const tilt = rad(br[1]) * -side,
           dx = Math.cos(tilt) * len,
           dy = Math.sin(tilt) * len;
-        s += `<path d="M ${f(ex - dx)} ${f(by - dy)} Q ${f(ex)} ${f(by - 4)} ${f(ex + dx)} ${f(by + dy)}" fill="none" stroke="${def.brows.color}" stroke-width="${def.brows.w}" stroke-linecap="round"/>`;
+        s += `<path d="M ${f(ex - dx)} ${f(by - dy)} Q ${f(ex)} ${f(by - (F.browArch ?? 4))} ${f(ex + dx)} ${f(by + dy)}" fill="none" stroke="${def.brows.color}" stroke-width="${def.brows.w}" stroke-linecap="round"/>`;
         if (def.glasses)
           s +=
             def.glasses.shape === 'round'
@@ -137,21 +146,20 @@
           4,
           def.glasses.color,
         );
-      // def.nose: { w, shade } a narrower or lighter nostril line (Ahmed's fair skin)
-      const nw = def.nose ? def.nose.w : 6;
       const nk = Math.sin(th),
         nx = X(0),
-        ny = cy + ry * 0.26,
+        ny = cy + ry * (F.noseY ?? 0.26),
         sg = Math.sign(nk) || 1;
       if (Math.abs(nk) > 0.85)
         s += `<path d="M ${f(nx - sg * 2)} ${f(ny - ry * 0.24)} L ${f(nx + sg * rx * 0.2 * Math.abs(nk))} ${f(ny + 2)} Q ${f(nx + sg * rx * 0.12)} ${f(ny + 8)} ${f(nx - sg * 3)} ${f(ny + 6)}" fill="${skin}" stroke="${OUT}" stroke-width="3" stroke-linejoin="round"/>`;
-      else
-        s += `<path d="M ${f(nx + nk * 10)} ${f(ny - ry * 0.18)} Q ${f(nx + nk * 16)} ${f(ny)} ${f(nx + nk * 6)} ${f(ny + 5)} M ${f(nx - nw + nk * 6)} ${f(ny + 3)} Q ${f(nx + nk * 6)} ${f(ny + 8)} ${f(nx + nw + nk * 6)} ${f(ny + 3)}" fill="none" stroke="${shade(skin, def.nose ? def.nose.shade : -0.35)}" stroke-width="3" stroke-linecap="round"/>`;
+      else s += Face.nose(def, nx, ny, nk, ry);
       if (face.blush || def.blush)
         for (const p of [-48, 48])
           if (V(p) > 0.2)
-            s += `<ellipse cx="${f(X(p))}" cy="${f(cy + ry * 0.36)}" rx="${f(rx * 0.14 * V(p))}" ry="${f(ry * 0.07)}" fill="#E07A7A" opacity="0.38"/>`;
-      if (V(0) > 0.05) s += mouth(talk || face.mouth || 'smile', mx, my, mw, V(0), def, open);
+            s += `<ellipse cx="${f(X(p))}" cy="${f(cy + ry * 0.36)}" rx="${f(rx * 0.14 * (F.blush ?? 1) * V(p))}" ry="${f(ry * 0.07 * (F.blush ?? 1))}" fill="#E07A7A" opacity="0.38"/>`;
+      const mk = talk || face.mouth || 'smile';
+      if (V(0) > 0.05) s += mouth(mk, mx, my, mw, V(0), def, open);
+      if (def.face) s += Face.extras(def, X, V, cy, ry, mx, my, mw, mk);
     }
     s += def.hijab ? Hair.hijabFront(def, cx, cy, turn) : Hair.front(def, cx, cy, turn);
     if (face.sweat)

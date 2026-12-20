@@ -4,7 +4,8 @@
 (() => {
   const W = 1920,
     H = 1080,
-    DUR = 26,
+    P1 = 26.4,
+    DUR = 40,
     OUT = '#0A1A30',
     INK = '#0F2542';
   const f = (n) => n.toFixed(1);
@@ -98,8 +99,8 @@
     // back row enters from the left, front row from the right, the farthest first
     const order = k.row === 0 ? 6 - k.i : k.i;
     k.from = k.row === 0 ? -140 : W + 140;
-    k.start = 0.8 + order * 0.45 + k.row * 0.2;
-    k.speed = 300 * k.s;
+    k.start = 0.8 + order * 0.6 + k.row * 0.2;
+    k.speed = 230 * k.s;
     k.arrive = k.start + Math.abs(k.x - k.from) / k.speed;
   });
   const by = (id) => kids.find((k) => k.id === id);
@@ -107,11 +108,11 @@
     .slice()
     .sort((a, b) => a.x - b.x)
     .map((k) => k.id);
-  const WAVE0 = 8.2,
-    REACT0 = 13.6,
-    LAP0 = 15.6,
-    SIT0 = 15.8,
-    CHEER0 = 20.6;
+  const WAVE0 = 8.7,
+    REACT0 = 14.0,
+    LAP0 = 16.0,
+    SIT0 = 16.2,
+    CHEER0 = 21.0;
   const RUNNERS = ['noha', 'omar', 'yassin'];
   const REACT = {
     ahmed: () => Cast.pose('holdUp', { face: 'excited', props: { card: '42' } }),
@@ -130,32 +131,6 @@
     yassin: () => Cast.pose('holdItem', { face: 'excited', props: { item: 'ball' } }),
   };
 
-  // Blend two poses (limb angles, turn, bob, lean).
-  const mixLimb = (a, b, k) => ({
-    a: lerp(a.a, b.a, k),
-    b: lerp(a.b, b.b, k),
-    k: lerp(a.k ?? 1, b.k ?? 1, k),
-    hand: k < 0.5 ? a.hand : b.hand,
-  });
-  const mix = (p, q, k) => {
-    if (k <= 0) return p;
-    if (k >= 1) return q;
-    const base = k < 0.5 ? p : q;
-    const A = p.arms || Cast.poses.stand.arms,
-      B = q.arms || Cast.poses.stand.arms;
-    const La = p.legs || Cast.poses.stand.legs,
-      Lb = q.legs || Cast.poses.stand.legs;
-    return {
-      ...base,
-      turn: lerp(p.turn || 0, q.turn || 0, k),
-      bob: lerp(p.bob || 0, q.bob || 0, k),
-      lean: lerp(p.lean || 0, q.lean || 0, k),
-      headTilt: lerp(p.headTilt || 0, q.headTilt || 0, k),
-      squash: lerp(p.squash || 0, q.squash || 0, k),
-      arms: { L: mixLimb(A.L, B.L, k), R: mixLimb(A.R, B.R, k) },
-      legs: { L: mixLimb(La.L, Lb.L, k), R: mixLimb(La.R, Lb.R, k) },
-    };
-  };
   const stand = (k, t, face = 'happy') => ({
     ...Cast.pose('stand', { face }),
     ...Cast.idle(t, k.seed),
@@ -169,14 +144,18 @@
       s = k.s,
       pose;
     const blink = Cast.blink(t, 2.9 + (k.seed % 1), k.seed);
+    const mix = (p, q, a) => Cast.mix(k.id, p, q, a);
+    // the walk's phase follows the distance walked, so the feet stay planted
+    const phase = (dist, kind) => (2 * Math.PI * dist) / (Cast.stride(k.id, kind) * k.s);
     if (t < k.arrive) {
-      const ph = 2 * Math.PI * 2.0 * (t - k.start);
-      x = k.from + dir * k.speed * Math.max(0, t - k.start);
-      pose = { ...Cast.walk(ph), turn: 90 * dir, face: 'happy' };
+      const d = k.speed * Math.max(0, t - k.start);
+      x = k.from + dir * d;
+      pose = { ...Cast.walk(phase(d, 'walk')), turn: 90 * dir, face: 'happy' };
     } else {
-      const settle = clamp((t - k.arrive) / 0.35);
+      const settle = clamp((t - k.arrive) / 0.45);
       const end = { ...stand(k, t), turn: 0 };
-      pose = mix({ ...Cast.walk(0), turn: 90 * dir }, end, io(settle));
+      const last = { ...Cast.walk(phase(Math.abs(k.x - k.from), 'walk')), turn: 90 * dir };
+      pose = mix(last, end, io(settle));
       const w = WAVE0 + waveOrder.indexOf(k.id) * 0.36;
       if (t >= w && t < REACT0)
         pose = mix(
@@ -201,21 +180,20 @@
         sp = 620 * k.s;
       const outT = (W + 160 - k.x) / sp,
         backAt = LAP0 + 2.9 + n * 0.3;
-      const ph = 2 * Math.PI * 2.4 * t;
       const lane = clamp(Math.min((t - t0) / 0.3, (backAt + (W + 160 - k.x) / sp - t) / 0.3));
       if (t >= t0 && t < t0 + outT) {
         x = k.x + sp * (t - t0);
-        pose = { ...Cast.run(ph), turn: 90, face: 'laughing', hairSwing: Math.sin(ph) };
+        pose = { ...Cast.run(phase(x - k.x, 'run')), turn: 90, face: 'laughing' };
       } else if (t >= t0 + outT && t < backAt) x = -999;
       else if (t >= backAt) {
         const left = W + 160 - sp * (t - backAt);
         if (left > k.x) {
           x = left;
-          pose = { ...Cast.run(ph), turn: -90, face: 'happy', hairSwing: Math.sin(ph) };
+          pose = { ...Cast.run(phase(W + 160 - left, 'run')), turn: -90, face: 'happy' };
         } else {
           const st = clamp((k.x - left) / sp / 0.35);
           pose = mix(
-            { ...Cast.run(ph), turn: -90 },
+            { ...Cast.run(phase(W + 160 - k.x, 'run')), turn: -90 },
             { ...stand(k, t, 'tired'), ...Cast.pose('outOfBreath', { face: 'tired' }) },
             io(st),
           );
@@ -227,15 +205,22 @@
     // Youssef goes to sit on the bench
     if (k.id === 'youssef' && t >= SIT0) {
       const d = k.x - BENCH.x,
-        walkT = d / (300 * k.s);
+        walkT = d / (230 * k.s);
       if (t < SIT0 + walkT) {
-        x = k.x - 300 * k.s * (t - SIT0);
-        pose = { ...Cast.walk(2 * Math.PI * 2 * (t - SIT0)), turn: -90, face: 'happy' };
+        x = k.x - 230 * k.s * (t - SIT0);
+        pose = { ...Cast.walk(phase(k.x - x, 'walk')), turn: -90, face: 'happy' };
       } else {
         x = BENCH.x;
-        const st = clamp((t - SIT0 - walkT) / 0.45);
+        const st = clamp((t - SIT0 - walkT) / 0.8);
         const sit = Cast.pose('sit', { face: 'happy', ...Cast.idle(t, k.seed), bob: 0 });
-        pose = st < 1 ? mix({ ...Cast.walk(0), turn: -90 }, sit, io(st)) : sit;
+        // turn to the front, bend the knees, then sit
+        const down = { ...Cast.pose('stand'), turn: 0, squat: 0.55, face: 'happy' };
+        pose =
+          st < 0.5
+            ? mix({ ...Cast.walk(phase(d, 'walk')), turn: -90 }, down, io(st * 2))
+            : st < 1
+              ? mix(down, sit, io(st * 2 - 1))
+              : sit;
         if (t >= CHEER0) pose = { ...sit, arms: Cast.poses.cheer.arms, face: 'cheer' };
       }
     }
@@ -270,6 +255,7 @@
   }
 
   function frame(t) {
+    if (t >= P1) return window.Yard2.frame(t - P1);
     let s = BG + bench();
     const placed = kids.map((k) => ({ k, P: place(k, t) }));
     placed.sort((a, b) => a.P.y - b.P.y);
@@ -283,12 +269,13 @@
     const tt = clamp((t - CHEER0 - 0.8) / 0.5);
     if (tt > 0)
       s += `<g opacity="${f(tt)}" transform="translate(960 ${f(lerp(70, 96, back(tt)))})"><rect x="-330" y="-56" width="660" height="112" rx="28" fill="${INK}"/><text x="0" y="22" text-anchor="middle" font-family="Jost" font-weight="600" font-size="64" fill="#FFFFFF">IG Skool cast</text><path d="M -250 40 H 250" stroke="#C9A35B" stroke-width="3" stroke-linecap="round"/></g>`;
-    const fade = Math.max(1 - t / 0.5, (t - (DUR - 0.5)) / 0.5, 0);
+    const fade = Math.max(1 - t / 0.5, (t - (P1 - 0.4)) / 0.4, 0);
     if (fade > 0)
       s += `<rect width="${W}" height="${H}" fill="${INK}" opacity="${f(Math.min(1, fade))}"/>`;
     return s;
   }
 
+  window.Yard = { BG, bench, W, H, INK };
   const v = document.getElementById('v');
   v.setAttribute('width', W);
   v.setAttribute('height', H);

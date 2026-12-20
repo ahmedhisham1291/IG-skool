@@ -107,21 +107,23 @@
       dk = far ? -0.14 : 0;
     const skin = shade(def.skin, dk),
       top = shade(o.top.color, dk);
-    const el = at(sh, a.a, B.upperArm),
-      wr = at(el, a.b, B.foreArm);
+    // a.k, a.kb: the upper arm and forearm drawn shorter (foreshortened toward the viewer)
+    const UA = B.upperArm * (a.k ?? 1),
+      FA = B.foreArm * (a.kb ?? 1);
+    const el = at(sh, a.a, UA),
+      wr = at(el, a.b, FA);
     let s = outlined([sh, el, wr], B.arm, skin);
-    if (o.top.kind === 'hoodie')
-      s += outlined([sh, el, at(el, a.b, B.foreArm * 0.9)], B.arm + 6, top);
+    if (o.top.kind === 'hoodie') s += outlined([sh, el, at(el, a.b, FA * 0.9)], B.arm + 6, top);
     else if (o.top.sleeves === 'long')
       s +=
-        outlined([sh, el, at(el, a.b, B.foreArm * 0.86)], B.arm + 5, top) +
+        outlined([sh, el, at(el, a.b, FA * 0.86)], B.arm + 5, top) +
         stroke(
-          [at(el, a.b, B.foreArm * 0.74), at(el, a.b, B.foreArm * 0.86)],
+          [at(el, a.b, FA * 0.74), at(el, a.b, FA * 0.86)],
           B.arm + 3,
           shade(top, -0.12),
           'butt',
         );
-    else s += outlined([at(sh, a.a, 4), at(sh, a.a, B.upperArm * 0.46)], B.arm + 5, top);
+    else s += outlined([at(sh, a.a, 4), at(sh, a.a, UA * 0.46)], B.arm + 5, top);
     return s + hand(def, wr, a.b, a.hand || 'fist', skin, pose.props || {});
   }
   function leg(def, hip, l, far, side) {
@@ -130,30 +132,37 @@
       dk = far ? -0.14 : 0;
     const skin = shade(o.legs || def.skin, dk),
       kind = o.bottom.kind;
-    const kn = at(hip, l.a, B.thigh * (l.k ?? 1)),
-      an = at(kn, l.b, B.shin);
+    // l.k, l.kb: the thigh and shin drawn shorter (foreshortened toward the viewer)
+    const TH = B.thigh * (l.k ?? 1),
+      SH = B.shin * (l.kb ?? 1);
+    const kn = at(hip, l.a, TH),
+      an = at(kn, l.b, SH);
     let s = outlined([hip, kn, an], B.leg, skin);
     if (kind === 'trousers')
       s +=
         outlined(
-          [at(hip, l.a, -4), kn, at(kn, l.b, B.shin * 0.97)],
+          [at(hip, l.a, -4), kn, at(kn, l.b, SH * 0.97)],
           B.leg + 7,
           shade(o.bottom.color, dk),
         ) +
         stroke(
-          [at(kn, l.b, B.shin * 0.82), at(kn, l.b, B.shin * 0.97)],
+          [at(kn, l.b, SH * 0.82), at(kn, l.b, SH * 0.97)],
           B.leg + 5,
           shade(o.bottom.color, dk - 0.14),
           'butt',
         );
     else if (kind === 'shorts')
       s += outlined(
-        [at(hip, l.a, -4), at(hip, l.a, B.thigh * 0.72)],
+        [at(hip, l.a, -4), at(hip, l.a, TH * 0.72)],
         B.leg + 9,
         shade(o.bottom.color, dk),
       );
+    if ((l.k ?? 1) < 0.6) {
+      const kc = kind === 'trousers' ? shade(o.bottom.color, dk) : skin;
+      s += `<ellipse cx="${f(kn[0])}" cy="${f(kn[1] - 2)}" rx="${f(B.leg * 0.66 + (kind === 'trousers' ? 3 : 0))}" ry="${f(B.leg * 0.56)}" fill="${kc}" stroke="${OUT}" stroke-width="3"/>`;
+    }
     if (o.socks && kind !== 'trousers')
-      s += outlined([at(an, l.b + 180, B.shin * 0.14), an], B.leg - 1, shade(o.socks, dk));
+      s += outlined([at(an, l.b + 180, SH * 0.14), an], B.leg - 1, shade(o.socks, dk));
     const fw = B.foot * 2.6,
       toe = side ? 1 : Math.sign(hip[0] || 1) * 0.35;
     s += `<ellipse cx="${f(an[0] + toe * fw * 0.45)}" cy="${f(an[1] + B.foot * 0.35)}" rx="${f(side ? fw * 0.85 : fw * 0.62)}" ry="${f(B.foot * 0.95)}" fill="${shade(o.shoes.color, dk)}" stroke="${OUT}" stroke-width="3"/>`;
@@ -232,7 +241,7 @@
   }
 
   // A skirt or the lower part of a dress: from the waist over both thighs, wherever the legs are.
-  function skirt(def, F, hipL, hipR, legs, turn) {
+  function skirt(def, F, hipL, hipR, legs, turn, pose = {}) {
     const B = def.body,
       o = def.outfit,
       w = Math.abs(Math.cos(rad(turn)));
@@ -251,7 +260,8 @@
       hi = Math.max(ends[1][0], hw / 2) + flare;
     const yb = Math.max(ends[0][1], ends[1][1], y1 + 8);
     const top = piece === o.top ? y1 - 16 : y1 - 3;
-    const d = `M ${f(-hw / 2 - 1)} ${f(top)} L ${f(hw / 2 + 1)} ${f(top)} L ${f(hi)} ${f(yb)} Q ${f((lo + hi) / 2)} ${f(yb + 7)} ${f(lo)} ${f(yb)} Z`;
+    const sw = (pose.hemSwing || 0) * 7;
+    const d = `M ${f(-hw / 2 - 1)} ${f(top)} L ${f(hw / 2 + 1)} ${f(top)} L ${f(hi - sw)} ${f(yb + sw * 0.3)} Q ${f((lo + hi) / 2 - sw)} ${f(yb + 7)} ${f(lo - sw)} ${f(yb - sw * 0.3)} Z`;
     let s = `<path d="${d}" fill="${piece.color}" stroke="${OUT}" stroke-width="3.5" stroke-linejoin="round"/>`;
     if (piece.pleats)
       for (const k of [-0.5, 0, 0.5])
