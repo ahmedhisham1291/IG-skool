@@ -60,7 +60,8 @@ runs:
         command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
         ffmpeg -version | head -n 1
     # Rich videos (docs/adr/0116) are drawn by the Chrome for Testing build the approved videos
-    # were drawn with (tooling/rich-video/chromium.json), downloaded only when a lesson has one.
+    # were drawn with (tooling/rich-video/chromium.json), downloaded only when a lesson has one
+    # and run only when its sha256 is the pinned one (tooling/rich-video/chromium-sha256.json).
     - name: Install the Chrome of the rich videos
       shell: bash
       run: |
@@ -70,7 +71,8 @@ runs:
         dir="$RUNNER_TEMP/rich-chrome"
         mkdir -p "$dir"
         curl -fsSL --retry 3 -o "$dir/chrome.zip" "https://storage.googleapis.com/chrome-for-testing-public/$version/linux64/chrome-linux64.zip"
-        echo "rich chrome $version sha256 $(sha256sum "$dir/chrome.zip" | cut -d' ' -f1)"
+        # Prints the sha256 and refuses a download that is not the pinned one (chromium-sha256.json).
+        node tooling/rich-video/chrome-checksum.mjs "$dir/chrome.zip"
         unzip -q "$dir/chrome.zip" -d "$dir"
         "$dir/chrome-linux64/chrome" --version
         echo "RICH_CHROMIUM_PATH=$dir/chrome-linux64/chrome" >> "$GITHUB_ENV"
