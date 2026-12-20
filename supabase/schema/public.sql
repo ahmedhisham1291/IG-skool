@@ -237,13 +237,23 @@ begin
     from marked m
     group by m.question_id
   ),
-  used as (
+  places as (
+    -- A lesson's quiz or exam by the lesson's title; a chapter exam by its book and title.
     select aq.question_id,
-      string_agg(distinct l.title || ' (' || s.kind || ')', ', ' order by l.title || ' (' || s.kind || ')') as where_used
+      case
+        when l.id is not null then l.title || ' (' || s.kind || ')'
+        else coalesce(c.book || ' › ', '') || c.title || ' (chapter exam)'
+      end as place
     from public.assessment_questions aq
     join public.assessments s on s.id = aq.assessment_id
-    join public.lessons l on l.id = s.lesson_id
-    group by aq.question_id
+    left join public.lessons l on l.id = s.lesson_id
+    left join public.sections c on c.id = s.section_id and s.lesson_id is null and s.kind = 'exam'
+    where l.id is not null or c.id is not null
+  ),
+  used as (
+    select p.question_id, string_agg(distinct p.place, ', ' order by p.place) as where_used
+    from places p
+    group by p.question_id
   )
   select c.question_id, q.stem_md, q.type::text, coalesce(u.where_used, ''), c.answers, c.wrong,
     round(100.0 * c.wrong / c.answers, 1)
@@ -275,7 +285,7 @@ begin
       s.id as section_id, s.title as section_title, s.position as section_position, l.id as lesson_id
     from public.sections s
     join public.subjects su on su.id = s.subject_id and su.published
-    left join public.lessons l on l.section_id = s.id and l.status = 'published'
+    left join public.lessons l on l.section_id = s.id and l.status = 'published' and l.kind = 'lesson'
     where s.published
   ),
   shelf as (
@@ -296,20 +306,10 @@ begin
     join kids on kids.id = lp.kid_id
     group by lv.section_id
   ),
-  best as (
-    select a.kid_id, s.lesson_id, max(100.0 * a.score / a.max_score) as pct
-    from public.attempts a
-    join kids on kids.id = a.kid_id
-    join public.assessments s on s.id = a.assessment_id
-    where s.kind = 'exam' and s.lesson_id is not null and a.status = 'submitted'
-      and a.score is not null and a.max_score > 0
-    group by a.kid_id, s.lesson_id
-  ),
   exams as (
-    select lv.section_id, round(avg(b.pct), 1) as avg_exam_pct
-    from live lv
-    join best b on b.lesson_id = lv.lesson_id
-    group by lv.section_id
+    select b.section_id, round(avg(b.best_pct), 1) as avg_exam_pct
+    from public.chapter_exam_bests(array(select kids.id from kids)) b
+    group by b.section_id
   )
   select
     sh.subject_id,
@@ -393,12 +393,10 @@ begin
     select a.kid_id, coalesce(a.submitted_at, a.started_at) from public.attempts a
   ),
   best as (
-    select a.kid_id, s.lesson_id, max(100.0 * a.score / a.max_score) as pct
-    from public.attempts a
-    join public.assessments s on s.id = a.assessment_id
-    where s.kind = 'exam' and s.lesson_id is not null and a.status = 'submitted'
-      and a.score is not null and a.max_score > 0
-    group by a.kid_id, s.lesson_id
+    select b.best_pct as pct
+    from public.chapter_exam_bests(array(select kids.id from kids)) b
+    join public.sections s on s.id = b.section_id and s.published
+    join public.subjects su on su.id = s.subject_id and su.published
   )
   select
     (select count(*) from kids),
@@ -410,7 +408,7 @@ begin
       where lp.completed_at is not null),
     (select count(*) from public.lesson_progress lp join kids on kids.id = lp.kid_id
       where lp.completed_at >= now() - interval '30 days'),
-    (select round(avg(b.pct), 1) from best b join kids on kids.id = b.kid_id);
+    (select round(avg(b.pct), 1) from best b);
 end;
 $$;
 
@@ -941,15 +939,54 @@ CREATE OR REPLACE FUNCTION "public"."chapter_exam_best_pct"("p_kid" "uuid", "p_s
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
     AS $$
-  select max(round(100 * t.score / t.max_score, 2))
-  from public.attempts t
-  join public.assessments a on a.id = t.assessment_id
-  where t.kid_id = p_kid and a.section_id = p_section and a.lesson_id is null and a.kind = 'exam'
-    and t.status = 'submitted' and t.score is not null and t.max_score > 0
+  select b.best_pct from public.chapter_exam_bests(array[p_kid]) b where b.section_id = p_section
 $$;
 
 
 ALTER FUNCTION "public"."chapter_exam_best_pct"("p_kid" "uuid", "p_section" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) RETURNS TABLE("kid_id" "uuid", "section_id" "uuid", "best_pct" numeric)
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  -- The one rule of the chapter grade: the best submitted attempt of a section's exam (not a
+  -- lesson's), per kid and section. Runs as the caller, so the attempts policies decide.
+  select t.kid_id, a.section_id, max(round(100 * t.score / t.max_score, 2))
+  from public.attempts t
+  join public.assessments a on a.id = t.assessment_id
+  where t.kid_id = any (p_kids)
+    and a.section_id is not null and a.lesson_id is null and a.kind = 'exam'
+    and t.status = 'submitted' and t.score is not null and t.max_score > 0
+  group by t.kid_id, a.section_id
+$$;
+
+
+ALTER FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) IS 'Each listed kid''s best submitted percentage on each chapter exam (a section exam), in one pass; the caller''s policies apply (adr 0112).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."chapter_grades"("p_kids" "uuid"[], "p_subject" "uuid" DEFAULT NULL::"uuid") RETURNS TABLE("kid_id" "uuid", "grade_pct" numeric)
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select b.kid_id, round(avg(b.best_pct), 2)
+  from public.chapter_exam_bests(p_kids) b
+  join public.sections s on s.id = b.section_id and s.published
+  join public.subjects su on su.id = s.subject_id and su.published
+  where p_subject is null or su.id = p_subject
+  group by b.kid_id
+$$;
+
+
+ALTER FUNCTION "public"."chapter_grades"("p_kids" "uuid"[], "p_subject" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_grades"("p_kids" "uuid"[], "p_subject" "uuid") IS 'Each listed kid''s grade: the average of their best chapter exam percentages over the published sections of published subjects (of one subject when given); no row before a chapter exam is handed in (adr 0112).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."check_app_setting"() RETURNS "trigger"
@@ -1456,7 +1493,8 @@ CREATE OR REPLACE VIEW "public"."v_lesson_progress" WITH ("security_invoker"='tr
             "l"."id" AS "lesson_id",
             "l"."title" AS "lesson_title",
             "l"."position" AS "lesson_position",
-            "su"."school_year"
+            "su"."school_year",
+            "l"."kind"
            FROM (("public"."lessons" "l"
              JOIN "public"."sections" "s" ON (("s"."id" = "l"."section_id")))
              JOIN "public"."subjects" "su" ON (("su"."id" = "s"."subject_id")))
@@ -1495,7 +1533,8 @@ CREATE OR REPLACE VIEW "public"."v_lesson_progress" WITH ("security_invoker"='tr
             WHEN ("p"."completed_at" IS NOT NULL) THEN 'completed'::"text"
             WHEN ((COALESCE("p"."watched_s", 0) > 0) OR ("t"."lesson_id" IS NOT NULL)) THEN 'in_progress'::"text"
             ELSE 'not_started'::"text"
-        END AS "status"
+        END AS "status",
+    "live"."kind"
    FROM (((("public"."profiles" "k"
      CROSS JOIN "live")
      LEFT JOIN "public"."lesson_progress" "p" ON ((("p"."kid_id" = "k"."id") AND ("p"."lesson_id" = "live"."lesson_id"))))
@@ -1507,7 +1546,7 @@ CREATE OR REPLACE VIEW "public"."v_lesson_progress" WITH ("security_invoker"='tr
 ALTER VIEW "public"."v_lesson_progress" OWNER TO "postgres";
 
 
-COMMENT ON VIEW "public"."v_lesson_progress" IS 'Per kid and live lesson of any year (W191): video progress, best submitted quiz and exam percentages, exam attempts used, completion. RLS of the caller applies.';
+COMMENT ON VIEW "public"."v_lesson_progress" IS 'Per kid and live lesson of any year (W191): video progress, best submitted quiz and exam percentages, exam attempts used, completion, and the lesson''s kind (a recap item is never counted, adr 0112). RLS of the caller applies.';
 
 
 
@@ -2501,9 +2540,8 @@ CREATE OR REPLACE VIEW "public"."v_subject_progress" WITH ("security_invoker"='t
             WHEN ("count"("lp"."lesson_id") = 0) THEN (0)::numeric
             ELSE "round"(((100.0 * ("count"("lp"."completed_at"))::numeric) / ("count"("lp"."lesson_id"))::numeric), 2)
         END AS "completed_pct",
-    ( SELECT "round"("avg"("public"."chapter_exam_best_pct"("k"."id", "cs"."id")), 2) AS "round"
-           FROM "public"."sections" "cs"
-          WHERE (("cs"."subject_id" = "su"."id") AND "cs"."published")) AS "avg_best_exam_pct",
+    ( SELECT "g"."grade_pct"
+           FROM "public"."chapter_grades"(ARRAY["k"."id"], "su"."id") "g"("kid_id", "grade_pct")) AS "avg_best_exam_pct",
     "max"("lp"."last_activity_at") AS "last_activity_at"
    FROM (("public"."profiles" "k"
      CROSS JOIN "public"."subjects" "su")
@@ -2702,7 +2740,7 @@ begin
         and public.can_see_kid(k.id)
     ),
     rows as (
-      select lp.kid_id, lp.lesson_id, lp.completed_at, lp.best_exam_pct, lp.last_activity_at
+      select lp.kid_id, lp.lesson_id, lp.completed_at, lp.last_activity_at
       from public.lesson_progress_of_kids(array(select kd.id from kids kd), v_subject) lp
     ),
     lessons as materialized (
@@ -2715,11 +2753,14 @@ begin
       select rw.kid_id,
         count(rw.lesson_id) as n_total,
         count(rw.completed_at) as n_completed,
-        avg(rw.best_exam_pct) as avg_exam,
         max(rw.last_activity_at) as last_at
       from rows rw
       join completable cp on cp.lesson_id = rw.lesson_id
       group by rw.kid_id
+    ),
+    grades as (
+      select g.kid_id, g.grade_pct
+      from public.chapter_grades(array(select kd.id from kids kd), v_subject) g
     )
     select
       kd.id,
@@ -2729,10 +2770,11 @@ begin
       coalesce(s.n_completed, 0)::integer,
       case when coalesce(s.n_total, 0) = 0 then 0::numeric
            else round(100.0 * s.n_completed / s.n_total, 2) end,
-      round(s.avg_exam, 2),
+      gr.grade_pct,
       s.last_at
     from kids kd
     left join counted s on s.kid_id = kd.id
+    left join grades gr on gr.kid_id = kd.id
     order by kd.display_name, kd.username, kd.id;
 end;
 $$;
@@ -2769,7 +2811,7 @@ CREATE OR REPLACE FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[],
   with live as materialized (
     select su.id as subject_id, su.position as subject_position, s.id as section_id,
       s.position as section_position, l.id as lesson_id, l.title as lesson_title,
-      l.position as lesson_position, su.school_year,
+      l.position as lesson_position, su.school_year, l.kind,
       x.exam_max_attempts, x.quiz_id, x.exam_id
     from public.lessons l
     join public.sections s on s.id = l.section_id
@@ -2794,7 +2836,8 @@ CREATE OR REPLACE FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[],
       when p.completed_at is not null then 'completed'
       when coalesce(p.watched_s, 0) > 0 or t.tries > 0 then 'in_progress'
       else 'not_started'
-    end
+    end,
+    live.kind
   from public.profiles k
   cross join live
   left join public.lesson_progress p on p.kid_id = k.id and p.lesson_id = live.lesson_id
@@ -5088,7 +5131,7 @@ CREATE OR REPLACE FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_s
     k.id,
     coalesce(l.total, 0)::integer,
     coalesce(l.completed, 0)::integer,
-    l.avg_grade,
+    g.grade_pct,
     coalesce(l.week, 0)::integer,
     coalesce(e.pcts, '{}'::numeric[])
   from unnest(p_kids) as k(id)
@@ -5096,11 +5139,11 @@ CREATE OR REPLACE FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_s
     select
       count(*) as total,
       count(lp.completed_at) as completed,
-      round(avg(lp.best_exam_pct), 2) as avg_grade,
       count(*) filter (where lp.completed_at >= p_since and lp.completed_at < p_until) as week
     from public.v_lesson_progress lp
     where lp.kid_id = k.id and public.lesson_completable(lp.lesson_id)
   ) l on true
+  left join public.chapter_grades(p_kids) g on g.kid_id = k.id
   left join lateral (
     select array_agg(h.percent order by h.submitted_at) filter (where h.percent is not null) as pcts
     from public.v_attempt_history h
@@ -7505,7 +7548,7 @@ CREATE POLICY "sections: editor update" ON "public"."sections" FOR UPDATE TO "au
 
 
 
-CREATE POLICY "sections: published or editor read" ON "public"."sections" FOR SELECT TO "authenticated" USING (("published" OR ( SELECT "public"."is_editor"() AS "is_editor")));
+CREATE POLICY "sections: live or editor read" ON "public"."sections" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ( SELECT "public"."section_is_live"("sections"."id") AS "section_is_live")));
 
 
 
@@ -7919,6 +7962,18 @@ GRANT ALL ON FUNCTION "public"."can_see_kid"("kid" "uuid") TO "authenticated";
 REVOKE ALL ON FUNCTION "public"."chapter_exam_best_pct"("p_kid" "uuid", "p_section" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."chapter_exam_best_pct"("p_kid" "uuid", "p_section" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."chapter_exam_best_pct"("p_kid" "uuid", "p_section" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_grades"("p_kids" "uuid"[], "p_subject" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."chapter_grades"("p_kids" "uuid"[], "p_subject" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."chapter_grades"("p_kids" "uuid"[], "p_subject" "uuid") TO "service_role";
 
 
 
