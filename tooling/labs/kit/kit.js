@@ -244,7 +244,8 @@ var Kit = (function () {
   /**
    * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
    * A finger that starts on a piece drags it; anywhere else it scrolls the page.
-   * on.tap(id), on.move(p, id) while dragging, on.drop(p, id) at the end of a drag.
+   * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+   * (start is where the finger went down, in the scene's units).
    */
   function pieces(svg, name, on) {
     var attr = 'data-' + name;
@@ -272,13 +273,13 @@ var Kit = (function () {
       if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8) return;
       drag.moved = true;
       drag.g.classList.add('lifted');
-      on.move(p, drag.id);
+      on.move(p, drag.id, drag.start);
     });
     svg.addEventListener('pointerup', function (e) {
       if (!drag) return;
       var d = drag;
       drag = null;
-      if (d.moved) on.drop(point(svg, e), d.id);
+      if (d.moved) on.drop(point(svg, e), d.id, d.start);
       else on.tap(d.id);
     });
     svg.addEventListener('pointercancel', function () {

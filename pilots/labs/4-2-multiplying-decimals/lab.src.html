@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Multiplying decimals lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Multiplying decimals<small>Year 8, Unit 4</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Where does the point go?</h1>
+      <p class="intro">
+        Estimate first. Multiply without the points. Then put the point back: the answer has as many
+        digits after the point as the question has. Your estimate tells you if it is right.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="slide" aria-selected="true">
+          <span class="n">Step 1</span>Slide
+        </button>
+        <button class="tab" role="tab" data-tab="cloth" aria-selected="false">
+          <span class="n">Step 2</span>Cloth
+        </button>
+        <button class="tab" role="tab" data-tab="mistake" aria-selected="false">
+          <span class="n">Step 3</span>Oranges
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Free play
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 372"
+            role="group"
+            aria-label="Rounding rulers, a number line and a place value board"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="slide">
+            <h2>Same digits, the point moves</h2>
+          </div>
+          <div data-panel="cloth" hidden>
+            <h2>Omar's banner cloth</h2>
+          </div>
+          <div data-panel="mistake" hidden>
+            <h2>Is it really 425.5 pounds?</h2>
+          </div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden>
+            <h2>Your own shopping</h2>
+            <p>Choose a price and an amount, then work out the cost.</p>
+            <div id="setup"></div>
+          </div>
+          <p class="goal" id="goal"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Estimate</b
+            ><span class="f">Round each number first: 34 × 2.5 is about 30 × 3 = 90</span>
+          </li>
+          <li>
+            <b>Decimal places</b><span class="f">The digits after the point: 2.55 has 2</span>
+          </li>
+          <li><b>Multiply without the points</b><span class="f">34 × 25 = 850</span></li>
+          <li>
+            <b>Put the point back</b
+            ><span class="f">As many decimal places in the answer as in the question: 85.0</span>
+          </li>
+          <li>
+            <b>Check</b
+            ><span class="f">The answer is close to the estimate: 85 is close to 90</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="application/json" id="lab-data">
+      {
+        "slide": { "a": "4", "b": "3", "next": ["0.4", "0.03"] },
+        "steps": {
+          "cloth": {
+            "a": "34",
+            "b": "2.5",
+            "what": "metres of blue cloth at 34 pounds a metre",
+            "shop": "fabric"
+          },
+          "mistake": {
+            "a": "18.5",
+            "b": "2.3",
+            "what": "kilos of oranges at 18.5 pounds a kilo",
+            "shop": "juice",
+            "omar": 1
+          }
+        },
+        "practice": [
+          {
+            "a": "6.3",
+            "b": "3.4",
+            "what": "metres of gold ribbon at 6.3 pounds a metre",
+            "shop": "fabric"
+          },
+          { "a": "3.2", "b": "0.04", "shop": "juice" },
+          {
+            "a": "4.8",
+            "b": "0.6",
+            "what": "litres of mango juice at 4.8 pounds a litre",
+            "shop": "juice"
+          },
+          { "a": "2.75", "b": "1.2", "shop": "fabric" }
+        ],
+        "free": {
+          "prices": ["1.5", "2.25", "6.3", "12.5", "18.5", "34"],
+          "amounts": ["0.5", "1.2", "2.5", "3.4", "4"]
+        }
+      }
+    </script>
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data();
+
+        /* ---- Exact decimals: a number is { n, d } meaning n / 10^d, n a whole number ---- */
+        function dec(text) {
+          var parts = text.split('.');
+          var d = parts[1] ? parts[1].length : 0;
+          return { n: Number(parts[0] + (parts[1] || '')), d: d, text: text };
+        }
+        function show(n, d) {
+          var s = String(n);
+          while (s.length <= d) s = '0' + s;
+          return d ? s.slice(0, s.length - d) + '.' + s.slice(s.length - d) : s;
+        }
+        function tidy(n, d) {
+          while (d > 0 && n % 10 === 0) {
+            n /= 10;
+            d -= 1;
+          }
+          return show(n, d);
+        }
+        function value(n, d) {
+          return n / Math.pow(10, d);
+        }
+        /* Round to one significant figure, half up: the two ends of the ruler and the answer. */
+        function ruler(x) {
+          var digits = String(x.n).length;
+          var unit = Math.pow(10, digits - 1);
+          var low = Math.floor(x.n / unit) * unit;
+          var high = low + unit;
+          var near = x.n - low >= high - x.n ? high : low;
+          return {
+            low: { n: low, d: x.d },
+            high: { n: high, d: x.d },
+            near: x.n === low ? 'low' : near === high ? 'high' : 'low',
+            exact: x.n === low,
+          };
+        }
+        function product(a, b) {
+          return { n: a.n * b.n, d: a.d + b.d };
+        }
+        function solve(c) {
+          var a = dec(c.a);
+          var b = dec(c.b);
+          var ra = ruler(a);
+          var rb = ruler(b);
+          var ea = ra[ra.near];
+          var eb = rb[rb.near];
+          return {
+            a: a,
+            b: b,
+            whole: a.n * b.n,
+            places: a.d + b.d,
+            answer: tidy(a.n * b.n, a.d + b.d),
+            estimate: product(ea, eb),
+            ra: ra,
+            rb: rb,
+          };
+        }
+        function sound(c) {
+          var s = solve(c);
+          var ok =
+            s.whole > 0 && dec(s.answer).n * Math.pow(10, s.places - dec(s.answer).d) === s.whole;
+          var ratio = value(s.whole, s.places) / value(s.estimate.n, s.estimate.d);
+          return ok && ratio > 0.5 && ratio < 2 && String(s.whole).length <= 4 && s.places <= 3;
+        }
+        var ALL = [DATA.steps.cloth, DATA.steps.mistake].concat(DATA.practice);
+        ALL.push({ a: DATA.slide.next[0], b: DATA.slide.next[1] });
+        DATA.free.prices.forEach(function (a) {
+          DATA.free.amounts.forEach(function (b) {
+            ALL.push({ a: a, b: b });
+          });
+        });
+        if (!Kit.check('Multiplying decimals lab', ALL.map(sound))) return;
+
+        /* ---- State ---- */
+        var STEPS = ['slide', 'cloth', 'mistake'];
+        var TOTAL = STEPS.length + DATA.practice.length;
+        var S;
+        function fresh() {
+          return { tab: 'slide', pi: 0, free: { p: 4, q: 2 }, cur: null, done: {} };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function markDone() {
+          var k = S.tab === 'practice' ? 'p' + S.pi : S.tab;
+          if (S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(doneCount(), TOTAL);
+        }
+
+        /* ================= The scene ================= */
+        var svg = $('scene');
+        var COL = 44;
+        var DIGIT = { y: 300, h: 52 };
+        var NL = { x0: 30, x1: 330, y: 210 };
+        function colX(c) {
+          return 44 + c * COL + (c >= 4 ? 12 : 0);
+        }
+        var HEADS = ['Th', 'H', 'T', 'O', 't', 'h', 'th'];
+
+        function band(shop) {
+          var stripe = shop === 'juice' ? '#e8954a' : '#2f6fb5';
+          var h = '<rect width="360" height="372" fill="#f3e8d6"/>';
+          for (var i = 0; i < 15; i += 1) {
+            var col = i % 2 ? '#f5f7fa' : stripe;
+            h +=
+              '<rect x="' +
+              i * 24 +
+              '" y="0" width="24" height="14" fill="' +
+              col +
+              '"/><circle cx="' +
+              (i * 24 + 12) +
+              '" cy="14" r="6" fill="' +
+              col +
+              '"/>';
+          }
+          return '<g aria-hidden="true">' + h + '</g>';
+        }
+
+        /* The two rounding rulers: each number sits between its two one-figure neighbours. */
+        function rulerMarkup(which, x, row, chosen) {
+          var r = which === 'a' ? S.cur.s.ra : S.cur.s.rb;
+          var y = 66 + row * 62;
+          var lo = r.low;
+          var hi = r.high;
+          var f = (value(x.n, x.d) - value(lo.n, lo.d)) / (value(hi.n, hi.d) - value(lo.n, lo.d));
+          var x0 = 104;
+          var x1 = 300;
+          var px = x0 + (x1 - x0) * f;
+          var h =
+            '<text x="16" y="' +
+            (y + 6) +
+            '" font-family="Jost" font-size="20" fill="#0f2542">' +
+            x.text +
+            '</text><text x="16" y="' +
+            (y + 24) +
+            '" font-family="Inter" font-size="11" fill="#51607a">is about</text>' +
+            '<path d="M' +
+            x0 +
+            ' ' +
+            y +
+            ' H' +
+            x1 +
+            '" stroke="#0f2542" stroke-width="2"/><circle cx="' +
+            px +
+            '" cy="' +
+            y +
+            '" r="6" fill="#1c6fb7"/>';
+          ['low', 'high'].forEach(function (end) {
+            var v = r[end];
+            var ex = end === 'low' ? x0 : x1;
+            var on = chosen === end;
+            h +=
+              '<g' +
+              Kit.piece(
+                'round',
+                which + '-' + end,
+                x.text + ' is about ' + tidy(v.n, v.d) + (on ? ', chosen' : ''),
+              ) +
+              '><rect class="ring" x="' +
+              (ex - 28) +
+              '" y="' +
+              (y - 27) +
+              '" width="56" height="54" rx="12" fill="' +
+              (on ? '#c9a35b' : '#ffffff') +
+              '" stroke="#0f2542" stroke-width="1.5"/><text x="' +
+              ex +
+              '" y="' +
+              (y + 7) +
+              '" text-anchor="middle" font-family="Jost" font-size="19" fill="#0f2542">' +
+              tidy(v.n, v.d) +
+              '</text></g>';
+          });
+          return h;
+        }
+
+        function numberLine(c) {
+          var e = value(c.s.estimate.n, c.s.estimate.d);
+          var max = niceMax(e * 2);
+          var px = function (v) {
+            return NL.x0 + ((NL.x1 - NL.x0) * Math.min(v, max)) / max;
+          };
+          var h =
+            '<path d="M' +
+            NL.x0 +
+            ' ' +
+            NL.y +
+            ' H' +
+            NL.x1 +
+            '" stroke="#0f2542" stroke-width="2"/>';
+          for (var i = 0; i <= 4; i += 1) {
+            var tv = (max * i) / 4;
+            h +=
+              '<path d="M' +
+              px(tv) +
+              ' ' +
+              (NL.y - 6) +
+              ' V' +
+              (NL.y + 6) +
+              '" stroke="#0f2542"/><text x="' +
+              px(tv) +
+              '" y="' +
+              (NL.y + 22) +
+              '" text-anchor="middle" font-family="Inter" font-size="12" fill="#51607a">' +
+              tidy(Math.round(tv * 1e6), 6) +
+              '</text>';
+          }
+          if (c.estimated) {
+            h +=
+              '<path d="M' +
+              px(e) +
+              ' ' +
+              (NL.y - 34) +
+              ' V' +
+              NL.y +
+              '" stroke="#8a6a24" stroke-width="2"/><path d="M' +
+              px(e) +
+              ' ' +
+              (NL.y - 34) +
+              ' h22 l-6 7 l6 7 h-22 Z" fill="#c9a35b" stroke="#0f2542" stroke-width="1"/><text x="' +
+              (px(e) + 4) +
+              '" y="' +
+              (NL.y - 40) +
+              '" font-family="Inter" font-size="12" fill="#8a6a24">about ' +
+              tidy(c.s.estimate.n, c.s.estimate.d) +
+              '</text>';
+          }
+          if (c.multiplied) {
+            var v = value(c.s.whole, c.k);
+            var off = v > max;
+            var lx = Math.min(Math.max(px(v), 40), 320);
+            h +=
+              '<circle cx="' +
+              px(v) +
+              '" cy="' +
+              NL.y +
+              '" r="8" fill="' +
+              (c.solved ? '#0e7a5b' : '#1c6fb7') +
+              '" stroke="#fff" stroke-width="2"/><text x="' +
+              (off ? 340 : lx) +
+              '" y="' +
+              (NL.y + 40) +
+              '" text-anchor="' +
+              (off ? 'end' : 'middle') +
+              '" font-family="Jost" font-size="14" fill="#1c6fb7">' +
+              show(c.s.whole, c.k) +
+              (off ? ' is off the line →' : '') +
+              '</text>';
+          }
+          return h;
+        }
+        function niceMax(v) {
+          var p = Math.pow(10, Math.floor(Math.log10(v)));
+          var steps = [1, 2, 4, 5, 8, 10];
+          for (var i = 0; i < steps.length; i += 1)
+            if (steps[i] * p >= v - 1e-12) return steps[i] * p;
+          return 10 * p;
+        }
+
+        /* The place value board: the digits slide as one strip; the point stays between O and t. */
+        function board(c) {
+          var h = '';
+          HEADS.forEach(function (t, i) {
+            h +=
+              '<text x="' +
+              colX(i) +
+              '" y="' +
+              (DIGIT.y - 34) +
+              '" text-anchor="middle" font-family="Inter" font-size="12" fill="#51607a">' +
+              t +
+              '</text><rect x="' +
+              (colX(i) - 20) +
+              '" y="' +
+              (DIGIT.y - 26) +
+              '" width="40" height="' +
+              DIGIT.h +
+              '" rx="8" fill="#ffffff" stroke="#dce2ea"/>';
+          });
+          h +=
+            '<circle cx="' +
+            (colX(3) + 28) +
+            '" cy="' +
+            (DIGIT.y + 20) +
+            '" r="5" fill="#0f2542"/>';
+          if (!c.multiplied) return h;
+          var digits = String(c.s.whole).split('');
+          var last = 3 + c.k;
+          var first = last - digits.length + 1;
+          for (var z = 3; z < first; z += 1)
+            h +=
+              '<text x="' +
+              colX(z) +
+              '" y="' +
+              (DIGIT.y + 9) +
+              '" text-anchor="middle" font-family="Jost" font-size="26" fill="#9aa6b8">0</text>';
+          var tiles = '';
+          digits.forEach(function (dgt, i) {
+            var x = colX(first + i);
+            tiles +=
+              '<rect class="ring" x="' +
+              (x - 19) +
+              '" y="' +
+              (DIGIT.y - 25) +
+              '" width="38" height="' +
+              (DIGIT.h - 2) +
+              '" rx="8" fill="' +
+              (c.solved ? '#e3f6ef' : '#f6ead3') +
+              '" stroke="#0f2542" stroke-width="1.5"/><text x="' +
+              x +
+              '" y="' +
+              (DIGIT.y + 9) +
+              '" text-anchor="middle" font-family="Jost" font-size="26" fill="#0f2542">' +
+              dgt +
+              '</text>';
+          });
+          var live = !c.solved && (c.kind !== 'demo' || c.predict);
+          h +=
+            '<g' +
+            (live
+              ? Kit.piece(
+                  'strip',
+                  'digits',
+                  'The digits ' +
+                    digits.join(' ') +
+                    ' read ' +
+                    show(c.s.whole, c.k) +
+                    '. Drag left or right, or tap to move them one place right.',
+                )
+              : ' aria-hidden="true"') +
+            '><rect x="' +
+            (colX(first) - 22) +
+            '" y="' +
+            (DIGIT.y - 28) +
+            '" width="' +
+            (digits.length * COL + (first <= 3 && last >= 4 ? 12 : 0)) +
+            '" height="' +
+            (DIGIT.h + 4) +
+            '" fill="transparent"/>' +
+            tiles +
+            '</g>';
+          return h;
+        }
+
+        function cardMarkup(which, x, y) {
+          var c = S.cur;
+          var smaller = c.small[which];
+          var text = smaller ? show(Number(c.base[which]), 1) : c.base[which];
+          return (
+            '<g' +
+            (c.predict
+              ? ' aria-hidden="true"'
+              : Kit.piece(
+                  'card',
+                  which,
+                  'The number ' +
+                    text +
+                    '. Tap to make it ' +
+                    (smaller ? 'ten times bigger' : 'ten times smaller'),
+                )) +
+            '><rect class="ring" x="' +
+            (x - 50) +
+            '" y="' +
+            (y - 30) +
+            '" width="100" height="60" rx="14" fill="' +
+            (smaller ? '#c9a35b' : '#ffffff') +
+            '" stroke="#0f2542" stroke-width="1.5"/><text x="' +
+            x +
+            '" y="' +
+            (y + 9) +
+            '" text-anchor="middle" font-family="Jost" font-size="28" fill="#0f2542">' +
+            text +
+            '</text></g>'
+          );
+        }
+
+        function draw() {
+          var c = S.cur;
+          var h = band(c.shop);
+          if (c.kind === 'demo') {
+            h +=
+              cardMarkup('a', 90, 96) +
+              '<text x="180" y="105" text-anchor="middle" font-family="Jost" font-size="28" fill="#0f2542">×</text>' +
+              cardMarkup('b', 270, 96) +
+              '<text x="180" y="170" text-anchor="middle" font-family="Inter" font-size="13" fill="#51607a">Tap a number to make it ten times smaller</text>';
+          } else {
+            h += rulerMarkup('a', c.s.a, 0, c.round.a) + rulerMarkup('b', c.s.b, 1, c.round.b);
+            h += numberLine(c);
+          }
+          h += board(c);
+          svg.innerHTML = h;
+          var reading = c.multiplied ? show(c.s.whole, c.k) : '?';
+          var settled = c.kind === 'demo' ? !c.predict || c.solved : c.solved;
+          $('eq').innerHTML =
+            textA(c) +
+            ' × ' +
+            textB(c) +
+            ' = ' +
+            (c.multiplied && !settled ? '<span class="rel-bad">' + reading + '</span>' : reading);
+          $('hintline').textContent = hintline(c);
+          Kit.work(lines(c), c.checked ? c.check : '');
+          $('goal').innerHTML = goal(c);
+          actions(c);
+          $('hint').hidden = !!c.checked;
+          if (S.tab === 'practice') renderPick();
+          if (S.tab === 'free') renderSetup();
+        }
+        function textA(c) {
+          return c.kind === 'demo'
+            ? c.small.a
+              ? show(Number(c.base.a), 1)
+              : c.base.a
+            : c.s.a.text;
+        }
+        function textB(c) {
+          return c.kind === 'demo'
+            ? c.small.b
+              ? show(Number(c.base.b), 1)
+              : c.base.b
+            : c.s.b.text;
+        }
+        function hintline(c) {
+          if (c.kind === 'demo')
+            return c.predict
+              ? 'Drag the digits along the board, or tap them to slide one place right.'
+              : 'The point stays still. Watch the digits slide.';
+          if (!c.estimated) return 'Tap the nearer end of each ruler to round the number.';
+          if (!c.multiplied) return 'Now multiply without the points.';
+          if (c.solved) return 'Close to the estimate: the point is in the right place.';
+          return 'Drag the digits along the board. The blue dot shows where the answer lands.';
+        }
+        function lines(c) {
+          if (c.kind === 'demo') {
+            var sl = DATA.slide;
+            var out = [{ row: sl.a + ' × ' + sl.b + ' = ' + c.s0 }];
+            if (c.seen > 0)
+              out.push({ row: show(Number(sl.a), 1) + ' × ' + sl.b + ' = ' + show(c.s0, 1) });
+            if (c.seen > 1)
+              out.push({
+                row: show(Number(sl.a), 1) + ' × ' + show(Number(sl.b), 1) + ' = ' + show(c.s0, 2),
+              });
+            if (c.predict)
+              out.push({
+                row: sl.next[0] + ' × ' + sl.next[1] + ' = ' + (c.solved ? c.s.answer : '?'),
+                ans: c.solved,
+              });
+            return out;
+          }
+          var out2 = [];
+          if (c.estimated)
+            out2.push({
+              row:
+                'Estimate: ' +
+                tidy(c.s.ra[c.s.ra.near].n, c.s.a.d) +
+                ' × ' +
+                tidy(c.s.rb[c.s.rb.near].n, c.s.b.d) +
+                ' = ' +
+                tidy(c.s.estimate.n, c.s.estimate.d),
+            });
+          if (c.multiplied)
+            out2.push({
+              row: 'Without the points: ' + c.s.a.n + ' × ' + c.s.b.n + ' = ' + c.s.whole,
+            });
+          if (c.multiplied)
+            out2.push({
+              row:
+                'Decimal places: ' +
+                c.s.a.d +
+                ' + ' +
+                c.s.b.d +
+                ' = ' +
+                c.s.places +
+                (c.solved ? ', so ' + c.s.a.text + ' × ' + c.s.b.text + ' = ' + c.s.answer : ''),
+              ans: c.solved,
+            });
+          return out2;
+        }
+
+        /* ---- The method, one hand move at a time ---- */
+        function round(which, end) {
+          var c = S.cur;
+          if (c.estimated || c.kind === 'demo') return;
+          var r = which === 'a' ? c.s.ra : c.s.rb;
+          var x = which === 'a' ? c.s.a : c.s.b;
+          if (r.exact && end === 'high') {
+            say(
+              'omar',
+              'think',
+              x.text + ' has only one figure already, so it stays ' + x.text + '.',
+            );
+            return;
+          }
+          if (end !== r.near && !r.exact) {
+            var lo = value(r.low.n, r.low.d);
+            var hi = value(r.high.n, r.high.d);
+            var v = value(x.n, x.d);
+            say(
+              'omar',
+              'think',
+              x.text +
+                ' is ' +
+                tidy(Math.round((v - lo) * 1e6), 6) +
+                ' from ' +
+                tidy(r.low.n, r.low.d) +
+                ' and ' +
+                tidy(Math.round((hi - v) * 1e6), 6) +
+                ' from ' +
+                tidy(r.high.n, r.high.d) +
+                '. Which is nearer?' +
+                (v - lo === hi - v ? ' Halfway rounds up.' : ''),
+            );
+            return;
+          }
+          c.round[which] = r.exact ? 'low' : end;
+          if (c.round.a && c.round.b) {
+            c.estimated = true;
+            say(
+              'omar',
+              'happy',
+              'About ' +
+                tidy(c.s.estimate.n, c.s.estimate.d) +
+                '. The flag on the number line marks it.',
+            );
+          } else say('omar', 'calm', 'Good. Now round the other number.');
+          feedback('', '');
+          draw();
+        }
+        function multiply() {
+          var c = S.cur;
+          c.multiplied = true;
+          c.k = c.start === undefined ? 0 : c.start;
+          if (c.omar !== undefined) {
+            c.k = c.omar;
+            say(
+              'cat',
+              'look',
+              'Meow. ' + show(c.s.whole, c.k) + ' pounds? For oranges? Look where the blue dot is.',
+            );
+          } else
+            say(
+              'omar',
+              'calm',
+              c.s.a.n +
+                ' × ' +
+                c.s.b.n +
+                ' = ' +
+                c.s.whole +
+                '. Now slide the digits to put the point back.',
+            );
+          draw();
+        }
+        function setK(k) {
+          var c = S.cur;
+          var n = String(c.s.whole).length;
+          k = Math.max(Math.max(0, n - 4), Math.min(3, k));
+          if (k === c.k) return false;
+          c.k = k;
+          return true;
+        }
+        function judge() {
+          var c = S.cur;
+          if (c.k === c.s.places) {
+            c.solved = true;
+            say(
+              'omar',
+              'happy',
+              show(c.s.whole, c.k) +
+                ' has ' +
+                c.s.places +
+                (c.s.places === 1 ? ' digit' : ' digits') +
+                ' after the point, the same as the question. Close to the estimate.',
+            );
+            feedback('', '');
+            return;
+          }
+          var v = value(c.s.whole, c.k);
+          var e = value(c.s.estimate.n, c.s.estimate.d);
+          say(
+            'omar',
+            'wow',
+            show(c.s.whole, c.k) +
+              ' is ' +
+              (v > e ? 'much bigger' : 'much smaller') +
+              ' than the estimate of ' +
+              tidy(c.s.estimate.n, c.s.estimate.d) +
+              '. The question has ' +
+              c.s.places +
+              ' decimal ' +
+              (c.s.places === 1 ? 'place' : 'places') +
+              '.',
+          );
+        }
+        function check() {
+          var c = S.cur;
+          c.checked = true;
+          var ans = c.s.answer;
+          c.check =
+            'Check: ' +
+            ans +
+            ' is close to the estimate ' +
+            tidy(c.s.estimate.n, c.s.estimate.d) +
+            ' ✓';
+          feedback(
+            'Why it works: ' +
+              c.s.a.text +
+              ' × ' +
+              c.s.b.text +
+              ' is ' +
+              c.s.a.n +
+              ' × ' +
+              c.s.b.n +
+              ' made ten times smaller ' +
+              ['', 'once', 'twice', 'three times'][c.s.places] +
+              ', one for each decimal place. Each time, the digits slide one place right.',
+            'good',
+          );
+          if (S.tab !== 'free') markDone();
+          say('omar', 'happy', doneLine(c));
+          draw();
+        }
+        function doneLine(c) {
+          if (S.tab === 'cloth')
+            return 'Checked. The banner cloth costs ' + c.s.answer + ' pounds. Go, team.';
+          if (S.tab === 'mistake')
+            return (
+              'I counted the places in only one number. Now it is ' +
+              c.s.answer +
+              ' pounds, close to 40.'
+            );
+          if (S.tab === 'free') return 'That costs ' + c.s.answer + ' pounds. The estimate agrees.';
+          return 'Checked: ' + c.s.answer + '.';
+        }
+
+        /* Step 1: tap a number to make it ten times smaller; the digits slide one place right. */
+        function toggleCard(which) {
+          var c = S.cur;
+          if (c.predict) return;
+          c.small[which] = !c.small[which];
+          c.k = (c.small.a ? 1 : 0) + (c.small.b ? 1 : 0);
+          c.seen = Math.max(c.seen, c.k);
+          say(
+            'omar',
+            c.k === 2 ? 'happy' : 'calm',
+            c.k === 0
+              ? '4 × 3 = 12: one ten and two ones.'
+              : 'Same digits, 1 and 2. The answer is ' +
+                  show(12, c.k) +
+                  ': ' +
+                  c.k +
+                  (c.k === 1 ? ' digit' : ' digits') +
+                  ' after the point.',
+          );
+          draw();
+        }
+        function startPredict() {
+          var c = S.cur;
+          var p = { a: DATA.slide.next[0], b: DATA.slide.next[1] };
+          c.predict = true;
+          c.s = solve(p);
+          c.base = { a: p.a, b: p.b };
+          c.small = { a: false, b: false };
+          c.k = 2;
+          say(
+            'omar',
+            'think',
+            'Your turn: ' +
+              p.a +
+              ' × ' +
+              p.b +
+              '. Still the digits 1 and 2. Slide them to the right place.',
+          );
+          draw();
+        }
+
+        function actions(c) {
+          var act = $('act');
+          act.textContent = '';
+          if (c.kind === 'demo') {
+            if (!c.predict && c.small.a && c.small.b)
+              act.appendChild(button('Try one yourself', 'primary wide', startPredict));
+            if (c.solved)
+              act.appendChild(
+                button('Next: the cloth', 'primary wide', showTab.bind(null, 'cloth')),
+              );
+            return;
+          }
+          if (c.checked) {
+            var next = nextStep();
+            act.appendChild(button(next[0], 'primary wide', next[1]));
+            return;
+          }
+          if (c.estimated && !c.multiplied)
+            act.appendChild(
+              button(
+                'Multiply without the points: ' + c.s.a.n + ' × ' + c.s.b.n,
+                'primary wide',
+                multiply,
+              ),
+            );
+          if (c.solved) act.appendChild(button('Check with the estimate', 'primary wide', check));
+        }
+        function nextStep() {
+          if (S.tab === 'free')
+            return [
+              'Choose new numbers',
+              function () {
+                $('setup').scrollIntoView();
+              },
+            ];
+          if (S.tab === 'practice')
+            return S.pi < DATA.practice.length - 1
+              ? [
+                  'Next challenge',
+                  function () {
+                    S.pi += 1;
+                    open();
+                  },
+                ]
+              : ['Go to free play', showTab.bind(null, 'free')];
+          var order = ['cloth', 'mistake', 'practice'];
+          var to = order[order.indexOf(S.tab) + 1];
+          return [
+            { mistake: 'Next: the oranges', practice: 'Next: practice' }[to],
+            showTab.bind(null, to),
+          ];
+        }
+
+        /* ---- Steps, practice and free play ---- */
+        var GOALS = {
+          slide:
+            '4 × 3 = 12. Make each number ten times smaller and watch the digits on the board.',
+          cloth:
+            'Omar needs 2.5 metres of blue cloth at 34 pounds a metre. Estimate, multiply, then put the point.',
+          mistake:
+            'Omar bought 2.3 kilos of oranges at 18.5 pounds a kilo and wrote 425.5 pounds. Estimate, then fix it.',
+        };
+        function goal(c) {
+          if (GOALS[S.tab]) return GOALS[S.tab];
+          var p = S.tab === 'practice' ? DATA.practice[S.pi] : null;
+          if (p && p.what)
+            return 'Omar buys ' + p.b + ' ' + p.what + '. Work out ' + p.a + ' × ' + p.b + '.';
+          if (S.tab === 'free') return 'Work out ' + c.s.a.text + ' × ' + c.s.b.text + '.';
+          return 'Work out ' + c.s.a.text + ' × ' + c.s.b.text + '.';
+        }
+        function newChallenge(c, shop) {
+          return {
+            kind: 'sum',
+            shop: shop || c.shop || 'fabric',
+            s: solve(c),
+            round: {},
+            estimated: false,
+            multiplied: false,
+            k: 0,
+            omar: c.omar,
+            solved: false,
+            checked: false,
+          };
+        }
+        function open() {
+          if (S.tab === 'slide') {
+            S.cur = {
+              kind: 'demo',
+              shop: 'fabric',
+              base: { a: DATA.slide.a, b: DATA.slide.b },
+              small: { a: false, b: false },
+              multiplied: true,
+              k: 0,
+              s0: Number(DATA.slide.a) * Number(DATA.slide.b),
+              seen: 0,
+            };
+            S.cur.s = { whole: S.cur.s0, places: 0 };
+            say('omar', 'calm', '4 × 3 = 12. Tap the 4 to make it ten times smaller.');
+          } else if (S.tab === 'practice') {
+            S.cur = newChallenge(DATA.practice[S.pi]);
+            say(
+              'omar',
+              'calm',
+              [
+                'Gold ribbon for the banner.',
+                'This one has a tiny number. Watch the zeros.',
+                'Mango juice after training.',
+                'Last one. A zero at the end.',
+              ][S.pi],
+            );
+          } else if (S.tab === 'free') {
+            var f = DATA.free;
+            S.cur = newChallenge({ a: f.prices[S.free.p], b: f.amounts[S.free.q] }, 'juice');
+            say('omar', 'calm', 'You choose the price and the amount. I will pay.');
+          } else {
+            S.cur = newChallenge(DATA.steps[S.tab]);
+            say(
+              'omar',
+              'calm',
+              S.tab === 'cloth'
+                ? 'Thirty-four pounds a metre, and I need 2.5 metres. Round each number first.'
+                : 'I paid 425.5 pounds for oranges. Is that right? Round the numbers first.',
+            );
+          }
+          feedback('', '');
+          draw();
+        }
+        function renderPick() {
+          var pick = $('pick');
+          pick.textContent = '';
+          DATA.practice.forEach(function (c, n) {
+            var isDone = S.done['p' + n];
+            var b = button(
+              (isDone ? '✓ ' : '') + (n + 1),
+              n === S.pi ? 'chosen' : '',
+              function () {
+                S.pi = n;
+                open();
+              },
+              'Challenge ' + (n + 1) + (isDone ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', n === S.pi ? 'true' : 'false');
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+        function renderSetup() {
+          var box = $('setup');
+          box.textContent = '';
+          [
+            ['p', 'Price, pounds', DATA.free.prices],
+            ['q', 'Amount, kilos or metres', DATA.free.amounts],
+          ].forEach(function (row) {
+            var k = row[0];
+            var list = row[2];
+            var line = document.createElement('div');
+            line.className = 'stepper';
+            var name = document.createElement('span');
+            name.textContent = row[1];
+            var out = document.createElement('output');
+            out.textContent = list[S.free[k]];
+            var change = function (d) {
+              var v = S.free[k] + d;
+              if (v < 0 || v >= list.length) return;
+              S.free[k] = v;
+              open();
+            };
+            var minus = button(Kit.MINUS, '', change.bind(null, -1), 'Smaller: ' + row[1]);
+            minus.disabled = S.free[k] === 0;
+            var plus = button('+', '', change.bind(null, 1), 'Bigger: ' + row[1]);
+            plus.disabled = S.free[k] === list.length - 1;
+            [name, minus, out, plus].forEach(function (e) {
+              line.appendChild(e);
+            });
+            box.appendChild(line);
+          });
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          var c = S.cur;
+          var t;
+          if (c.kind === 'demo')
+            t = c.predict
+              ? 'Each number ten times smaller moves the digits one place right. 0.4 has 1 decimal place and 0.03 has 2: 3 in all.'
+              : 'Tap the 4, then the 3.';
+          else if (!c.estimated)
+            t =
+              'Round each number to one figure: is it nearer the left end or the right end of its ruler?';
+          else if (!c.multiplied) t = 'Press the button to multiply the whole numbers.';
+          else
+            t =
+              'Count the digits after the point in the question: ' +
+              c.s.a.d +
+              ' in ' +
+              c.s.a.text +
+              ' and ' +
+              c.s.b.d +
+              ' in ' +
+              c.s.b.text +
+              '. Slide until the answer has ' +
+              c.s.places +
+              '.';
+          feedback(t, '');
+        });
+        $('again').addEventListener('click', function () {
+          open();
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'round', {
+          tap: function (id) {
+            var p = id.split('-');
+            round(p[0], p[1]);
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'card', { tap: toggleCard, drop: function () {} });
+        var dragK = null;
+        function afterSlide() {
+          var c = S.cur;
+          if (c.kind === 'demo') {
+            if (c.k === c.s.places) {
+              c.solved = true;
+              markDone();
+              say(
+                'omar',
+                'happy',
+                '0.4 × 0.03 = ' + c.s.answer + '. Three digits after the point: one plus two.',
+              );
+            } else
+              say(
+                'omar',
+                'think',
+                show(12, c.k) + ' has ' + c.k + ' digits after the point. The question has 3.',
+              );
+          } else judge();
+          draw();
+        }
+        Kit.pieces(svg, 'strip', {
+          tap: function () {
+            var c = S.cur;
+            if (!setK(c.k + 1)) setK(Math.max(0, String(c.s.whole).length - 4));
+            afterSlide();
+          },
+          move: function (p, id, start) {
+            var c = S.cur;
+            if (dragK === null) dragK = c.k;
+            if (setK(dragK + Math.round((p.x - start.x) / COL))) draw();
+          },
+          drop: function () {
+            dragK = null;
+            afterSlide();
+          },
+          cancel: function () {
+            dragK = null;
+            draw();
+          },
+        });
+
+        showTab('slide');
+      })();
+    </script>
+  </body>
+</html>
