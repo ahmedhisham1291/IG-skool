@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Perimeter lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Perimeter<small>Year 7, Unit 15</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>All the way round</h1>
+      <p class="intro">
+        The perimeter is the distance all the way round the edge of a shape. Walk round and add
+        every side. Find missing sides first. Perimeter is the fence; area is the carpet.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="walk" aria-selected="true">
+          <span class="n">Step 1</span>Walk
+        </button>
+        <button class="tab" role="tab" data-tab="pitch" aria-selected="false">
+          <span class="n">Step 2</span>Pitch
+        </button>
+        <button class="tab" role="tab" data-tab="garden" aria-selected="false">
+          <span class="n">Step 3</span>Garden
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Free play
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A shape on squared paper to walk round"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="walk">
+            <h2>Count the edges, not the squares</h2>
+          </div>
+          <div data-panel="pitch" hidden>
+            <h2>Omar runs round the pitch</h2>
+          </div>
+          <div data-panel="garden" hidden>
+            <h2>Nour's L-shaped garden</h2>
+          </div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden>
+            <h2>Make your own pen</h2>
+            <p>Drag the corner to make any rectangle. Watch the fence and the carpet.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Perimeter</b><span class="f">The distance all the way round the edge</span></li>
+          <li><b>Add every side</b><span class="f">Walk round and keep a running total</span></li>
+          <li>
+            <b>Missing sides</b
+            ><span class="f">Find them first from the opposite sides: 10 − 6 = 4</span>
+          </li>
+          <li>
+            <b>Rectangle</b><span class="f">2 × (length + width): 2 × (50 + 30) = 160 m</span>
+          </li>
+          <li><b>Units</b><span class="f">A perimeter is a length: cm or m</span></li>
+          <li>
+            <b>Fence and carpet</b
+            ><span class="f">Perimeter is the fence; area is the carpet, in cm² or m²</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data({
+          steps: {
+            walk: {
+              unit: 'cm',
+              grid: 1,
+              pts: [
+                [0, 0],
+                [4, 0],
+                [4, 1],
+                [2, 1],
+                [2, 3],
+                [0, 3],
+              ],
+              count: true,
+            },
+            pitch: {
+              unit: 'm',
+              grid: 10,
+              pts: [
+                [0, 0],
+                [50, 0],
+                [50, 30],
+                [0, 30],
+              ],
+              look: 'pitch',
+            },
+            garden: {
+              unit: 'm',
+              grid: 1,
+              pts: [
+                [0, 0],
+                [10, 0],
+                [10, 4],
+                [6, 4],
+                [6, 8],
+                [0, 8],
+              ],
+              missing: [2, 3],
+              sticks: [
+                { from: 4, onto: 0, finds: 2 },
+                { from: 1, onto: 5, finds: 3 },
+              ],
+              look: 'garden',
+            },
+          },
+          practice: [
+            {
+              unit: 'm',
+              grid: 1,
+              pts: [
+                [0, 0],
+                [12, 0],
+                [12, 7],
+                [0, 7],
+              ],
+              look: 'goat',
+            },
+            {
+              unit: 'm',
+              grid: 1,
+              pts: [
+                [0, 0],
+                [6, 0],
+                [6, 4],
+                [0, 4],
+              ],
+              look: 'carpet',
+              tiles: true,
+            },
+            {
+              unit: 'm',
+              grid: 1,
+              pts: [
+                [0, 0],
+                [4, 0],
+                [0, 3],
+              ],
+              look: 'flowers',
+            },
+            {
+              unit: 'm',
+              grid: 1,
+              pts: [
+                [0, 0],
+                [12, 0],
+                [12, 3],
+                [5, 3],
+                [5, 9],
+                [0, 9],
+              ],
+              missing: [2, 3],
+              sticks: [
+                { from: 4, onto: 0, finds: 2 },
+                { from: 1, onto: 5, finds: 3 },
+              ],
+              look: 'garden',
+            },
+          ],
+          free: { unit: 'm', grid: 1, w: 6, h: 4, maxW: 12, maxH: 8 },
+        });
+
+        /* ---- The maths: side lengths from the corners, so every total is computed ---- */
+        function sides(pts) {
+          return pts.map(function (p, i) {
+            var q = pts[(i + 1) % pts.length];
+            return Math.sqrt((q[0] - p[0]) * (q[0] - p[0]) + (q[1] - p[1]) * (q[1] - p[1]));
+          });
+        }
+        function sum(list) {
+          return list.reduce(function (s, v) {
+            return s + v;
+          }, 0);
+        }
+        function area(pts) {
+          var a = 0;
+          pts.forEach(function (p, i) {
+            var q = pts[(i + 1) % pts.length];
+            a += p[0] * q[1] - q[0] * p[1];
+          });
+          return a / 2;
+        }
+        function sound(c) {
+          var s = sides(c.pts);
+          var whole = s.every(function (v) {
+            return Math.abs(v - Math.round(v)) < 1e-9 && v > 0;
+          });
+          var ccw = area(c.pts) > 0;
+          var sticks = (c.sticks || []).every(function (k) {
+            return Math.abs(s[k.onto] - s[k.from] - s[k.finds]) < 1e-9;
+          });
+          return whole && ccw && sticks;
+        }
+        var ALL = [DATA.steps.walk, DATA.steps.pitch, DATA.steps.garden].concat(DATA.practice);
+        if (!Kit.check('Perimeter lab', ALL.map(sound))) return;
+
+        var TOTAL = 3 + DATA.practice.length;
+        var S;
+        function fresh() {
+          return {
+            tab: 'walk',
+            pi: 0,
+            cur: null,
+            done: {},
+            free: { w: DATA.free.w, h: DATA.free.h },
+          };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function markDone() {
+          var k = S.tab === 'practice' ? 'p' + S.pi : S.tab;
+          if (S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(doneCount(), TOTAL);
+        }
+
+        var svg = $('scene');
+        var BOX = { x0: 40, x1: 320, y0: 36, y1: 252 };
+        function frame(pts) {
+          var xs = pts.map(function (p) {
+            return p[0];
+          });
+          var ys = pts.map(function (p) {
+            return p[1];
+          });
+          var w = Math.max.apply(null, xs);
+          var h = Math.max.apply(null, ys);
+          var k = Math.min((BOX.x1 - BOX.x0) / w, (BOX.y1 - BOX.y0) / h);
+          var ox = (BOX.x0 + BOX.x1) / 2 - (w * k) / 2;
+          var oy = (BOX.y0 + BOX.y1) / 2 + (h * k) / 2;
+          return {
+            k: k,
+            w: w,
+            h: h,
+            at: function (p) {
+              return { x: ox + p[0] * k, y: oy - p[1] * k };
+            },
+            back: function (q) {
+              return [(q.x - ox) / k, (oy - q.y) / k];
+            },
+          };
+        }
+
+        /* ---- A walk round the edge: s is the distance walked so far ---- */
+        function newWalk(c) {
+          var len = sides(c.pts);
+          return {
+            kind: 'walk',
+            c: c,
+            len: len,
+            P: sum(len),
+            s: 0,
+            found: {},
+            sticks: {},
+            tiles: 0,
+            fenceTiles: null,
+            done: false,
+            checked: false,
+          };
+        }
+        function pointAt(w, s) {
+          var pts = w.c.pts;
+          var acc = 0;
+          for (var i = 0; i < w.len.length; i += 1) {
+            if (s <= acc + w.len[i] + 1e-9 || i === w.len.length - 1) {
+              var t = Math.min(1, (s - acc) / w.len[i]);
+              var p = pts[i];
+              var q = pts[(i + 1) % pts.length];
+              return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+            }
+            acc += w.len[i];
+          }
+          return pts[0];
+        }
+        function cornersPassed(w) {
+          var acc = 0;
+          var n = 0;
+          for (var i = 0; i < w.len.length; i += 1) {
+            acc += w.len[i];
+            if (w.s >= acc - 1e-9) n += 1;
+          }
+          return n;
+        }
+        function blocked(w) {
+          return (w.c.missing || []).some(function (i) {
+            return !w.found[i];
+          });
+        }
+        /* The finger moves the walker forward along the edge only, a little at a time. */
+        function walkTo(w, q) {
+          var f = frame(w.c.pts);
+          var u = f.back(q);
+          var best = null;
+          var acc = 0;
+          w.c.pts.forEach(function (p, i) {
+            var r = w.c.pts[(i + 1) % w.c.pts.length];
+            var dx = r[0] - p[0];
+            var dy = r[1] - p[1];
+            var t = ((u[0] - p[0]) * dx + (u[1] - p[1]) * dy) / (dx * dx + dy * dy);
+            t = Math.max(0, Math.min(1, t));
+            var x = p[0] + dx * t;
+            var y = p[1] + dy * t;
+            var d = Math.sqrt((u[0] - x) * (u[0] - x) + (u[1] - y) * (u[1] - y));
+            var s = acc + t * w.len[i];
+            var ahead = s - w.s;
+            var reach = Math.max(2, w.P / 8);
+            if (ahead > -0.01 && ahead <= reach && (!best || d < best.d)) best = { d: d, s: s };
+            acc += w.len[i];
+          });
+          if (best && best.d * f.k < 60) w.s = Math.min(w.P, Math.max(w.s, best.s));
+          /* A finger near a corner is at the corner: the totals count whole sides. */
+          var corner = 0;
+          w.len.forEach(function (v) {
+            corner += v;
+            if (Math.abs(w.s - corner) < 0.05 * Math.max(1, w.c.grid)) w.s = corner;
+          });
+        }
+        function nextCorner(w) {
+          var acc = 0;
+          for (var i = 0; i < w.len.length; i += 1) {
+            acc += w.len[i];
+            if (acc > w.s + 1e-9) return acc;
+          }
+          return w.P;
+        }
+        function label(w, i) {
+          var v = w.len[i];
+          if ((w.c.missing || []).indexOf(i) >= 0 && !w.found[i]) return '?';
+          if (w.c.count) return '';
+          return v + ' ' + Kit.esc(w.c.unit);
+        }
+
+        function shapeFill(look) {
+          return (
+            {
+              pitch: '#cfe8c4',
+              garden: '#dcebc9',
+              goat: '#e3efcf',
+              carpet: '#ffffff',
+              flowers: '#f4dbe6',
+            }[look] || '#e8f1fb'
+          );
+        }
+        function goat(x, y) {
+          return (
+            '<g aria-hidden="true"><ellipse cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" rx="16" ry="10" fill="#fff" stroke="#0f2542" stroke-width="1.5"/><path d="M' +
+            (x - 10) +
+            ' ' +
+            (y + 8) +
+            ' v10 M' +
+            (x + 10) +
+            ' ' +
+            (y + 8) +
+            ' v10" stroke="#0f2542" stroke-width="2"/><circle cx="' +
+            (x + 18) +
+            '" cy="' +
+            (y - 8) +
+            '" r="8" fill="#fff" stroke="#0f2542" stroke-width="1.5"/><path d="M' +
+            (x + 14) +
+            ' ' +
+            (y - 15) +
+            ' l-4 -7 M' +
+            (x + 21) +
+            ' ' +
+            (y - 15) +
+            ' l3 -7" stroke="#8a6a24" stroke-width="2" stroke-linecap="round"/><circle cx="' +
+            (x + 20) +
+            '" cy="' +
+            (y - 9) +
+            '" r="1.5" fill="#0f2542"/></g>'
+          );
+        }
+
+        function drawWalk(w) {
+          var c = w.c;
+          var f = frame(c.pts);
+          var g = c.grid * f.k;
+          var h = '<rect width="360" height="300" fill="#f7f1e6"/>';
+          var gx0 = f.at([0, 0]);
+          for (var x = gx0.x % g; x < 360; x += g)
+            h += '<path d="M' + x + ' 0 V300" stroke="#e6dccb"/>';
+          for (var y = gx0.y % g; y < 300; y += g)
+            h += '<path d="M0 ' + y + ' H360" stroke="#e6dccb"/>';
+          var poly = c.pts
+            .map(function (p) {
+              var q = f.at(p);
+              return q.x + ',' + q.y;
+            })
+            .join(' ');
+          h +=
+            '<polygon points="' +
+            poly +
+            '" fill="' +
+            shapeFill(c.look) +
+            '" stroke="#0f2542" stroke-width="2" stroke-dasharray="' +
+            (c.look === 'goat' ? '5 5' : 'none') +
+            '"/>';
+          if (c.tiles && w.tiles) {
+            for (var row = 0; row < w.tiles; row += 1)
+              for (var col = 0; col < f.w; col += 1) {
+                var tl = f.at([col, f.h - row]);
+                h +=
+                  '<rect x="' +
+                  (tl.x + 2) +
+                  '" y="' +
+                  (tl.y + 2) +
+                  '" width="' +
+                  (f.k - 4) +
+                  '" height="' +
+                  (f.k - 4) +
+                  '" rx="4" fill="#c9a35b" opacity="0.55"/>';
+              }
+          }
+          /* The walked part of the edge, drawn as a fence or a trail. */
+          var trail = [];
+          var steps = 60;
+          for (var i = 0; i <= steps; i += 1) trail.push(f.at(pointAt(w, (w.s * i) / steps)));
+          h +=
+            '<polyline points="' +
+            trail
+              .map(function (q) {
+                return q.x + ',' + q.y;
+              })
+              .join(' ') +
+            '" fill="none" stroke="' +
+            (c.look === 'goat' ? '#8a6a24' : '#1c6fb7') +
+            '" stroke-width="' +
+            (c.look === 'goat' ? 5 : 4) +
+            '" stroke-linecap="round"/>';
+          if (c.count) {
+            for (var u = 1; u <= Math.floor(w.s + 1e-9); u += 1) {
+              var a = f.at(pointAt(w, u - 0.5));
+              var e = f.at(pointAt(w, u - 0.45));
+              var ex = e.x - a.x;
+              var ey = e.y - a.y;
+              var en = Math.sqrt(ex * ex + ey * ey) || 1;
+              h +=
+                '<text x="' +
+                (a.x - (ey / en) * 14) +
+                '" y="' +
+                (a.y + (ex / en) * 14 + 5) +
+                '" text-anchor="middle" font-family="Jost" font-size="13" fill="#1c6fb7">' +
+                u +
+                '</text>';
+            }
+          }
+          /* Side labels outside the shape. */
+          c.pts.forEach(function (p, i) {
+            var t = label(w, i);
+            if (!t) return;
+            var r = c.pts[(i + 1) % c.pts.length];
+            var m = f.at([(p[0] + r[0]) / 2, (p[1] + r[1]) / 2]);
+            var dx = r[0] - p[0];
+            var dy = r[1] - p[1];
+            var n = Math.sqrt(dx * dx + dy * dy);
+            var lx = m.x + (dy / n) * 16;
+            var ly = m.y + (dx / n) * 16 + 5;
+            h +=
+              '<text x="' +
+              lx +
+              '" y="' +
+              ly +
+              '" text-anchor="middle" font-family="Jost" font-size="15" fill="' +
+              (t === '?' ? '#c23b3b' : w.found[i] ? '#0e7a5b' : '#0f2542') +
+              '">' +
+              t +
+              '</text>';
+          });
+          if (c.look === 'goat') h += goat(f.at([6, 3.5]).x - 10, f.at([6, 3.5]).y);
+          /* The measuring sticks that find a missing side. */
+          (c.sticks || []).forEach(function (k, n) {
+            if (w.sticks[n]) return;
+            var p = c.pts[k.from];
+            var r = c.pts[(k.from + 1) % c.pts.length];
+            var g0 = w.ghost && w.ghost.n === n ? w.ghost : { dx: 0, dy: 0 };
+            var a = f.at(p);
+            var b = f.at(r);
+            a = { x: a.x + g0.dx, y: a.y + g0.dy };
+            b = { x: b.x + g0.dx, y: b.y + g0.dy };
+            var ox = 0;
+            h +=
+              '<g' +
+              Kit.piece(
+                'stick',
+                n,
+                'A copy of the ' +
+                  w.len[k.from] +
+                  ' ' +
+                  c.unit +
+                  ' side. Drag it onto the ' +
+                  w.len[k.onto] +
+                  ' ' +
+                  c.unit +
+                  ' side, or tap it.',
+              ) +
+              '><path d="M' +
+              (a.x + ox) +
+              ' ' +
+              a.y +
+              ' L' +
+              b.x +
+              ' ' +
+              b.y +
+              '" stroke="transparent" stroke-width="44" stroke-linecap="round"/><path class="ring" d="M' +
+              a.x +
+              ' ' +
+              a.y +
+              ' L' +
+              b.x +
+              ' ' +
+              b.y +
+              '" stroke="#c9a35b" stroke-width="8" stroke-linecap="round" opacity="0.9"/></g>';
+          });
+          (c.sticks || []).forEach(function (k, n) {
+            if (!w.sticks[n]) return;
+            var on = c.pts[k.onto];
+            var dir = c.pts[(k.onto + 1) % c.pts.length];
+            var len = w.len[k.onto];
+            var part = w.len[k.from] / len;
+            var A = f.at(on);
+            var B = f.at([on[0] + (dir[0] - on[0]) * part, on[1] + (dir[1] - on[1]) * part]);
+            var C = f.at(dir);
+            h +=
+              '<path d="M' +
+              A.x +
+              ' ' +
+              A.y +
+              ' L' +
+              B.x +
+              ' ' +
+              B.y +
+              '" stroke="#c9a35b" stroke-width="8" stroke-linecap="round" opacity="0.8"/><path d="M' +
+              B.x +
+              ' ' +
+              B.y +
+              ' L' +
+              C.x +
+              ' ' +
+              C.y +
+              '" stroke="#0e7a5b" stroke-width="8" stroke-linecap="round" opacity="0.8"/>';
+          });
+          if (c.tiles && !w.tilesDone) {
+            var top = f.at([0, f.h]);
+            var tr = f.at([f.w, f.h]);
+            h +=
+              '<g' +
+              Kit.piece(
+                'roller',
+                'tiles',
+                'The tile roller. Drag it down to cover the floor with tiles, or tap it.',
+              ) +
+              '><rect x="' +
+              (top.x - 6) +
+              '" y="' +
+              (top.y - 28 + w.tiles * f.k) +
+              '" width="' +
+              (tr.x - top.x + 12) +
+              '" height="48" fill="transparent"/><rect class="ring" x="' +
+              top.x +
+              '" y="' +
+              (top.y - 12 + w.tiles * f.k) +
+              '" width="' +
+              (tr.x - top.x) +
+              '" height="16" rx="8" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+          }
+          var start = f.at(c.pts[0]);
+          h +=
+            '<path d="M' +
+            (start.x - 6) +
+            ' ' +
+            (start.y + 14) +
+            ' l6 -8 l6 8 Z" fill="#8a6a24" pointer-events="none" aria-hidden="true"/>';
+          /* The walker: the ant, or Omar's football boot on the pitch. */
+          var at = f.at(pointAt(w, w.s));
+          var live = !w.done && !blocked(w);
+          h +=
+            '<g' +
+            (live
+              ? Kit.piece(
+                  'walker',
+                  'ant',
+                  'The walker, ' +
+                    fmt(w.s) +
+                    ' ' +
+                    c.unit +
+                    ' round. Drag it along the edge, or tap to walk to the next corner.',
+                )
+              : ' aria-hidden="true"') +
+            '><circle cx="' +
+            at.x +
+            '" cy="' +
+            at.y +
+            '" r="26" fill="transparent"/><circle class="ring" cx="' +
+            at.x +
+            '" cy="' +
+            at.y +
+            '" r="11" fill="' +
+            (w.done ? '#0e7a5b' : '#c23b3b') +
+            '" stroke="#0f2542" stroke-width="1.5"/><circle cx="' +
+            (at.x - 3) +
+            '" cy="' +
+            (at.y - 3) +
+            '" r="2" fill="#fff"/><circle cx="' +
+            (at.x + 3) +
+            '" cy="' +
+            (at.y - 3) +
+            '" r="2" fill="#fff"/></g>';
+          svg.innerHTML = h;
+          var passed = cornersPassed(w);
+          var so = w.len.slice(0, passed);
+          Kit.show(
+            $('eq'),
+            !so.length && !w.done
+              ? 'Perimeter = ?'
+              : [
+                  so.length ? so.map(fmt).join(' + ') + ' = ' : '',
+                  w.done ? { cls: 'rel-ok', t: fmt(w.P) + ' ' + c.unit } : fmt(sum(so)) + ' so far',
+                ],
+          );
+          $('hintline').textContent = blocked(w)
+            ? 'Two sides have no label. Drag a gold stick onto the side opposite it.'
+            : w.done
+              ? 'All the way round, back to the start.'
+              : 'Drag the red walker along the edge from the start, or tap it to go corner by corner.';
+        }
+        function fmt(v) {
+          return String(Math.round(v * 100) / 100);
+        }
+
+        function moved(w, before) {
+          var c = w.c;
+          var nowCorners = cornersPassed(w);
+          var then = before;
+          if (nowCorners > then && nowCorners <= w.len.length) {
+            var so = w.len.slice(0, nowCorners);
+            if (w.s >= w.P - 1e-9) {
+              w.done = true;
+              arrived(w);
+              return;
+            }
+            say(
+              'omar',
+              'calm',
+              (c.count
+                ? fmt(w.len[nowCorners - 1]) +
+                  (w.len[nowCorners - 1] === 1 ? ' edge' : ' edges') +
+                  '. '
+                : '') +
+                'Running total: ' +
+                fmt(sum(so)) +
+                ' ' +
+                c.unit +
+                '.' +
+                (c.look === 'goat' && nowCorners === 2
+                  ? ' Only two sides so far: the goat could walk out of the other two.'
+                  : ''),
+            );
+          }
+        }
+        function arrived(w) {
+          var c = w.c;
+          if (c.tiles && !w.tilesDone) {
+            say(
+              'omar',
+              'happy',
+              'The fence is ' + fmt(w.P) + ' m. Now roll the tiles to cover the floor.',
+            );
+            return;
+          }
+          finish(w);
+        }
+        function finish(w) {
+          var c = w.c;
+          w.checked = true;
+          markDone();
+          var rect = c.pts.length === 4 && c.look !== 'flowers';
+          var line;
+          if (rect)
+            line =
+              'Check: 2 × (' +
+              fmt(w.len[0]) +
+              ' + ' +
+              fmt(w.len[1]) +
+              ') = 2 × ' +
+              fmt(w.len[0] + w.len[1]) +
+              ' = ' +
+              fmt(w.P) +
+              ' ' +
+              c.unit +
+              ' ✓';
+          else
+            line =
+              'Perimeter = ' + w.len.map(fmt).join(' + ') + ' = ' + fmt(w.P) + ' ' + c.unit + ' ✓';
+          w.check = line;
+          feedback(
+            rect
+              ? 'Why it works: a rectangle has two lengths and two widths, so add one of each and double it.'
+              : 'Why it works: the perimeter is every side added once, all the way back to the start.',
+            'good',
+          );
+          say('omar', 'happy', doneLine(w));
+          if (c.look === 'goat')
+            say(
+              'omar',
+              'happy',
+              'Gate closed. The goat stays in. Grandma needs ' + fmt(w.P) + ' m of fence.',
+            );
+          draw();
+        }
+        function doneLine(w) {
+          var c = w.c;
+          if (S.tab === 'walk') return 'Fourteen edges, so 14 cm. We counted edges, not squares.';
+          if (S.tab === 'pitch') return 'I ran ' + fmt(w.P) + ' m. Phew.';
+          if (S.tab === 'garden')
+            return 'All six sides: ' + fmt(w.P) + ' m. My first try, 28 m, missed two sides.';
+          if (c.tiles)
+            return (
+              'Fence ' +
+              fmt(w.P) +
+              ' m, carpet ' +
+              fmt(area(c.pts)) +
+              ' m². Perimeter is the fence; area is the carpet.'
+            );
+          return 'The perimeter is ' + fmt(w.P) + ' ' + c.unit + '.';
+        }
+
+        /* ---- Missing sides: lay the opposite side's stick on the long side and see what is left ---- */
+        function useStick(n) {
+          var w = S.cur;
+          var k = w.c.sticks[n];
+          if (w.sticks[n]) return;
+          w.sticks[n] = true;
+          w.found[k.finds] = true;
+          say(
+            'omar',
+            'happy',
+            'The ' +
+              fmt(w.len[k.onto]) +
+              ' ' +
+              w.c.unit +
+              ' side minus the ' +
+              fmt(w.len[k.from]) +
+              ' ' +
+              w.c.unit +
+              ' side leaves ' +
+              fmt(w.len[k.finds]) +
+              ' ' +
+              w.c.unit +
+              '. That is the missing side.',
+          );
+          w.lines.push({
+            row:
+              fmt(w.len[k.onto]) +
+              ' − ' +
+              fmt(w.len[k.from]) +
+              ' = ' +
+              fmt(w.len[k.finds]) +
+              ' ' +
+              w.c.unit,
+          });
+          if (!blocked(w))
+            say('omar', 'happy', 'Both missing sides found. Now walk all the way round.');
+          draw();
+        }
+
+        /* ---- Free play: a rectangle with a corner to drag ---- */
+        function drawFree() {
+          var fr = S.free;
+          var pts = [
+            [0, 0],
+            [fr.w, 0],
+            [fr.w, fr.h],
+            [0, fr.h],
+          ];
+          var f = frame([
+            [0, 0],
+            [DATA.free.maxW, 0],
+            [DATA.free.maxW, DATA.free.maxH],
+            [0, DATA.free.maxH],
+          ]);
+          var h = '<rect width="360" height="300" fill="#f7f1e6"/>';
+          var o = f.at([0, 0]);
+          for (var i = 0; i <= DATA.free.maxW; i += 1)
+            h +=
+              '<path d="M' +
+              f.at([i, 0]).x +
+              ' ' +
+              f.at([0, DATA.free.maxH]).y +
+              ' V' +
+              o.y +
+              '" stroke="#e6dccb"/>';
+          for (var j = 0; j <= DATA.free.maxH; j += 1)
+            h +=
+              '<path d="M' +
+              o.x +
+              ' ' +
+              f.at([0, j]).y +
+              ' H' +
+              f.at([DATA.free.maxW, 0]).x +
+              '" stroke="#e6dccb"/>';
+          var tr = f.at([fr.w, fr.h]);
+          h +=
+            '<rect x="' +
+            o.x +
+            '" y="' +
+            tr.y +
+            '" width="' +
+            (tr.x - o.x) +
+            '" height="' +
+            (o.y - tr.y) +
+            '" fill="#e3efcf" stroke="#8a6a24" stroke-width="5"/>' +
+            goat((o.x + tr.x) / 2, (o.y + tr.y) / 2) +
+            '<g' +
+            Kit.piece(
+              'corner',
+              'tr',
+              'The corner of the pen, ' +
+                fr.w +
+                ' m by ' +
+                fr.h +
+                ' m. Drag it, or tap to make it wider.',
+            ) +
+            '><circle cx="' +
+            tr.x +
+            '" cy="' +
+            tr.y +
+            '" r="26" fill="transparent"/><circle class="ring" cx="' +
+            tr.x +
+            '" cy="' +
+            tr.y +
+            '" r="11" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+          svg.innerHTML = h;
+          var P = sum(sides(pts));
+          Kit.show($('eq'), 'Fence ' + P + ' m, carpet ' + fr.w * fr.h + ' m²');
+          $('hintline').textContent = 'Drag the gold corner. 1 square = 1 m.';
+          S.cur.frame = f;
+        }
+
+        /* ---- Steps, practice and free play ---- */
+        var GOALS = {
+          walk: 'Each square is 1 cm wide. Walk the ant all the way round and count the edges.',
+          pitch:
+            'The pitch is 50 m long and 30 m wide. Run Omar all the way round with a running total.',
+          garden:
+            'Two sides of Nour’s garden have no label. Find them with the gold sticks, then walk all the way round.',
+          free: 'Make a pen for the goat. Which rectangle uses 24 m of fence? Is there more than one?',
+        };
+        var PRACTICE = [
+          'Mona’s grandmother wants a fence round her 12 m by 7 m garden for the goat. How much fence?',
+          'A floor is 6 m by 4 m. Walk the edge for the skirting, then roll tiles to cover it.',
+          'A triangle flower bed has sides 3 m, 4 m and 5 m. Walk the ant round.',
+          'Another L-shaped garden. Find the two missing sides, then the perimeter.',
+        ];
+        function goal() {
+          return GOALS[S.tab] || PRACTICE[S.pi];
+        }
+        function open() {
+          if (S.tab === 'free') {
+            S.cur = { kind: 'free' };
+            say('omar', 'calm', 'The goat needs a pen. You build it.');
+          } else {
+            var c = S.tab === 'practice' ? DATA.practice[S.pi] : DATA.steps[S.tab];
+            S.cur = newWalk(c);
+            S.cur.lines = [];
+            if (S.tab === 'walk')
+              say('omar', 'calm', 'Our ant starts at the gold mark. Walk it round.');
+            else if (S.tab === 'pitch')
+              say('omar', 'calm', 'The coach blows the whistle. Once all the way round.');
+            else if (S.tab === 'garden')
+              say(
+                'omar',
+                'think',
+                'I added the numbers I could see: 10 + 8 + 6 + 4 = 28 m. Something is missing.',
+              );
+            else
+              say(
+                'omar',
+                'calm',
+                ['A fence for the goat.', 'Fence and carpet.', 'Back to the ant.', 'Last one.'][
+                  S.pi
+                ],
+              );
+          }
+          feedback('', '');
+          draw();
+        }
+        function draw() {
+          var c = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (c.kind === 'free') {
+            drawFree();
+            Kit.work([], '');
+          } else {
+            drawWalk(c);
+            var lines = c.lines.slice();
+            if (c.done && c.c.tiles && c.tilesDone)
+              lines.push({
+                row:
+                  'Tiles: ' +
+                  fmt(c.c.pts[1][0]) +
+                  ' × ' +
+                  fmt(c.c.pts[2][1]) +
+                  ' = ' +
+                  fmt(area(c.c.pts)) +
+                  ' m²',
+              });
+            Kit.work(lines, c.checked ? c.check : '');
+            if (c.checked) {
+              var next = nextStep();
+              act.appendChild(button(next[0], 'primary wide', next[1]));
+            }
+          }
+          Kit.show($('goal'), goal());
+          $('hint').hidden = !!c.checked;
+          if (S.tab === 'practice') renderPick();
+        }
+        function nextStep() {
+          if (S.tab === 'practice')
+            return S.pi < DATA.practice.length - 1
+              ? [
+                  'Next challenge',
+                  function () {
+                    S.pi += 1;
+                    open();
+                  },
+                ]
+              : ['Go to free play', showTab.bind(null, 'free')];
+          var order = ['walk', 'pitch', 'garden', 'practice'];
+          var to = order[order.indexOf(S.tab) + 1];
+          return [
+            { pitch: 'Next: the pitch', garden: 'Next: the garden', practice: 'Next: practice' }[
+              to
+            ],
+            showTab.bind(null, to),
+          ];
+        }
+        function renderPick() {
+          var pick = $('pick');
+          pick.textContent = '';
+          DATA.practice.forEach(function (c, n) {
+            var isDone = S.done['p' + n];
+            var b = button(
+              (isDone ? '✓ ' : '') + (n + 1),
+              n === S.pi ? 'chosen' : '',
+              function () {
+                S.pi = n;
+                open();
+              },
+              'Challenge ' + (n + 1) + (isDone ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', n === S.pi ? 'true' : 'false');
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          var w = S.cur;
+          if (w.kind === 'free')
+            return feedback(
+              '2 × (length + width) = 24 means length + width = 12: try 6 by 6, or 8 by 4.',
+              '',
+            );
+          if (blocked(w))
+            return feedback(
+              'The bottom is the top plus the step across. Lay the top stick on the bottom and see what is left.',
+              '',
+            );
+          if (w.done && w.c.tiles) return feedback('Drag the gold roller down over the floor.', '');
+          feedback(
+            'Keep the walker on the edge and go all the way back to the gold mark at the start.',
+            '',
+          );
+        });
+        $('again').addEventListener('click', function () {
+          open();
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'walker', {
+          tap: function () {
+            var w = S.cur;
+            var before = cornersPassed(w);
+            w.s = nextCorner(w);
+            moved(w, before);
+            draw();
+          },
+          move: function (p) {
+            var w = S.cur;
+            var before = cornersPassed(w);
+            walkTo(w, p);
+            moved(w, before);
+            if (!w.checked) drawWalk(w);
+          },
+          drop: function () {
+            draw();
+          },
+          cancel: draw,
+        });
+        Kit.pieces(svg, 'stick', {
+          tap: function (id) {
+            useStick(Number(id));
+          },
+          move: function (p, id, start) {
+            var w = S.cur;
+            w.ghost = { n: Number(id), dx: p.x - start.x, dy: p.y - start.y };
+            drawWalk(w);
+          },
+          drop: function (p, id) {
+            var w = S.cur;
+            w.ghost = null;
+            var k = w.c.sticks[Number(id)];
+            var f = frame(w.c.pts);
+            var a = f.at(w.c.pts[k.onto]);
+            var b = f.at(w.c.pts[(k.onto + 1) % w.c.pts.length]);
+            var mx = (a.x + b.x) / 2;
+            var my = (a.y + b.y) / 2;
+            var near = Math.abs(p.x - mx) + Math.abs(p.y - my) < 140;
+            if (near) useStick(Number(id));
+            else {
+              say(
+                'omar',
+                'think',
+                'Lay it on the long side opposite: the ' +
+                  fmt(w.len[k.onto]) +
+                  ' ' +
+                  w.c.unit +
+                  ' side.',
+              );
+              draw();
+            }
+          },
+          cancel: draw,
+        });
+        Kit.pieces(svg, 'roller', {
+          tap: function () {
+            var w = S.cur;
+            w.tiles = Math.min(frame(w.c.pts).h, w.tiles + 1);
+            rolled(w);
+          },
+          move: function (p, id, start) {
+            var w = S.cur;
+            var f = frame(w.c.pts);
+            if (w.t0 === undefined) w.t0 = w.tiles;
+            w.tiles = Math.max(0, Math.min(f.h, w.t0 + Math.round((p.y - start.y) / f.k)));
+            drawWalk(w);
+          },
+          drop: function () {
+            var w = S.cur;
+            w.t0 = undefined;
+            rolled(w);
+          },
+          cancel: draw,
+        });
+        function rolled(w) {
+          var f = frame(w.c.pts);
+          if (w.tiles >= f.h) {
+            w.tilesDone = true;
+            say(
+              'omar',
+              'happy',
+              f.h + ' rows of ' + f.w + ' tiles: ' + fmt(area(w.c.pts)) + ' m² of carpet.',
+            );
+            if (w.done) finish(w);
+            else draw();
+          } else {
+            say(
+              'omar',
+              'calm',
+              w.tiles + (w.tiles === 1 ? ' row' : ' rows') + ' of ' + f.w + ' tiles so far.',
+            );
+            draw();
+          }
+        }
+        Kit.pieces(svg, 'corner', {
+          tap: function () {
+            S.free.w = S.free.w >= DATA.free.maxW ? 1 : S.free.w + 1;
+            freeSaid();
+          },
+          move: function (p) {
+            var f = S.cur.frame;
+            var u = f.back(p);
+            S.free.w = Math.max(1, Math.min(DATA.free.maxW, Math.round(u[0])));
+            S.free.h = Math.max(1, Math.min(DATA.free.maxH, Math.round(u[1])));
+            drawFree();
+          },
+          drop: freeSaid,
+          cancel: draw,
+        });
+        function freeSaid() {
+          var fr = S.free;
+          var P = 2 * (fr.w + fr.h);
+          say(
+            'omar',
+            P === 24 ? 'happy' : 'calm',
+            fr.w +
+              ' m by ' +
+              fr.h +
+              ' m: fence 2 × (' +
+              fr.w +
+              ' + ' +
+              fr.h +
+              ') = ' +
+              P +
+              ' m, carpet ' +
+              fr.w * fr.h +
+              ' m².' +
+              (P === 24 ? ' Exactly 24 m of fence.' : ''),
+          );
+          draw();
+        }
+
+        showTab('walk');
+      })();
+    </script>
+  </body>
+</html>
