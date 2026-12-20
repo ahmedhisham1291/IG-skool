@@ -1,62 +1,57 @@
-# Builds the voiced timeline: the take (slowed by TEMPO) cut into sentences, laid on the scenes
-# with silences between them; writes voice.js for the page and voice.wav (unnormalised).
-import json, re, sys, wave, numpy as np
-sents_json, lines_json, slow_wav, out_js, out_wav = sys.argv[1:6]
-TEMPO = 0.9; SR = 48000; TARGET = float(sys.argv[6]) if len(sys.argv) > 6 else 420.0
-S = json.load(open(sents_json)); scenes = json.load(open(lines_json))
-holds = json.load(open(sys.argv[7] if len(sys.argv) > 7 else 'holds.json'))  # per scene: [hold per line], lead, tail
-w = wave.open(slow_wav); src = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32); w.close()
-for x in S: x['a'] /= TEMPO; x['b'] /= TEMPO
-# pad each sentence a little into its silences, never past half the silence
-for i, x in enumerate(S):
-  pg = x['a'] - (S[i-1]['b'] if i else 0); ng = (S[i+1]['a'] if i+1 < len(S) else len(src)/SR) - x['b']
-  x['pa'] = min(0.06, pg/2); x['pb'] = min(0.10, ng/2)
-def gaps(extra):
-  g = []
-  for i, x in enumerate(S):
-    last_of_line = i+1 == len(S) or S[i+1]['line'] != x['line'] or S[i+1]['scene'] != x['scene']
-    q = x['text'].endswith('?')
-    base = 1.0 if q else 0.6
-    if last_of_line:
-      h = holds[x['scene']]['holds'][x['line']]
-      base = max(base, h + 0.1) + extra
-      if 'Pause the video' in x['text']: base = 5.3
-    g.append(base)
-  return g
-def total(extra):
-  g = gaps(extra); t = 0
-  for si, h in enumerate(holds):
-    idx = [i for i, x in enumerate(S) if x['scene'] == si]
-    t += h['lead'] + sum(S[i]['b']-S[i]['a'] for i in idx) + sum(g[i] for i in idx[:-1]) + h['tail'] + 0.3
-  return t
-lo, hi = 0.0, 3.0
-for _ in range(40):
-  m = (lo+hi)/2
-  (lo, hi) = (m, hi) if total(m) < TARGET else (lo, m)
-extra = round(lo, 3); g = gaps(extra)
-out = {}; buf = np.zeros(int((total(extra)+5)*SR), dtype=np.float32); T0 = 0.0; report = []
+# Builds the voiced timeline from the take as recorded: each scene's speech is one continuous
+# piece of the take, untouched; silence is added only at scene boundaries (the scene's lead and
+# tail) and as a 5 s hold after "Pause the video". Writes lib/voice.js for the page, the voice
+# track (unnormalised, the take's own sample rate) and where every sentence lands.
+# Usage: plan.py take-sentences.json lines.json take.wav voice.js voice.wav holds.json times.json
+import json, sys, wave, numpy as np
+sents_json, lines_json, take_wav, out_js, out_wav, holds_json, times_json = sys.argv[1:8]
+PAUSE = 5.0
+S = json.load(open(sents_json)); scenes = json.load(open(lines_json)); holds = json.load(open(holds_json))
+w = wave.open(take_wav); SR = w.getframerate()
+src = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16); w.close()
+total_take = len(src) / SR
+pieces = []; out = {}; report = []; T0 = 0.0
 for si, h in enumerate(holds):
-  idx = [i for i, x in enumerate(S) if x['scene'] == si]
-  t = h['lead']; lines = {}
-  for k, i in enumerate(idx):
-    x = S[i]; d = x['b'] - x['a']
-    L = lines.setdefault(x['line'], {'a': round(t, 3), 'sents': []})
-    L['sents'].append([round(t, 3), round(t+d, 3), x['text']])
-    L['b'] = round(t+d, 3)
-    # copy audio
-    a0 = int((x['a']-x['pa'])*SR); a1 = int((x['b']+x['pb'])*SR); seg = src[a0:a1].copy()
-    f = int(0.008*SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
-    d0 = int((T0 + t - x['pa'])*SR); buf[d0:d0+len(seg)] += seg
-    report.append({'scene': si, 'text': x['text'], 'start': round(T0+t, 3), 'end': round(T0+t+d, 3), 'src': [round(x['a']*TEMPO, 3), round(x['b']*TEMPO, 3)]})
-    t += d + (g[i] if k+1 < len(idx) else 0)
-  for li, L in lines.items():
-    L['end'] = round(L['b'] + holds[si]['holds'][li], 3)
-  dur = round((t + h['tail'] + 0.1) * 30) / 30
-  out[scenes[si]['id']] = {'lines': [lines[k] for k in sorted(lines)], 'dur': dur}
+  idx = [i for i, x in enumerate(S) if S[i]['scene'] == si]
+  first, last = S[idx[0]], S[idx[-1]]
+  prev_b = S[idx[0]-1]['b'] if idx[0] else 0.0
+  next_a = S[idx[-1]+1]['a'] if idx[-1]+1 < len(S) else total_take
+  pa = min(0.15, (first['a'] - prev_b) / 2); pb = min(0.25, (next_a - last['b']) / 2)
+  # the scene's take span, split only after "Pause the video"
+  cuts = [i for i in idx if 'Pause the video' in S[i]['text']]
+  spans = []; start = first['a'] - pa
+  for c in cuts:
+    mid = (S[c]['b'] + S[c+1]['a']) / 2
+    spans.append((start, mid)); start = mid
+  spans.append((start, last['b'] + pb))
+  # local time of a take second: lead, then the take, plus PAUSE after each cut
+  def local(t):
+    shift = sum(PAUSE for c in cuts if t > (S[c]['b'] + S[c+1]['a']) / 2)
+    return h['lead'] + (t - first['a']) + shift
+  for k, (a, b) in enumerate(spans):
+    pieces.append((T0 + local(a + 1e-6) - 1e-6 if k else T0 + h['lead'] - pa, a, b))
+  lines = {}
+  for i in idx:
+    x = S[i]; a, b = local(x['a']), local(x['b'])
+    L = lines.setdefault(x['line'], {'a': round(a, 3), 'sents': []})
+    L['sents'].append([round(a, 3), round(b, 3), x['text']]); L['b'] = round(b, 3)
+    report.append({'scene': si + 1, 'text': x['text'], 'start': round(T0 + a, 3), 'end': round(T0 + b, 3), 'take': [x['a'], x['b']]})
+  keys = sorted(lines)
+  for n, li in enumerate(keys):
+    L = lines[li]; end = L['b'] + h['holds'][li]
+    if n + 1 < len(keys): end = min(end, lines[keys[n+1]]['a'] - 0.26)
+    L['end'] = round(end, 3)  # the caption shows until end + 0.25 s: never past the next line's start
+  dur = round((local(last['b']) + pb + h['tail']) * 30) / 30
+  out[scenes[si]['id']] = {'lines': [lines[k] for k in keys], 'dur': dur}
   T0 += dur
-buf = buf[:int(T0*SR)]
+buf = np.zeros(int(round(T0 * SR)), dtype=np.int16)
+samples = []
+for at, a, b in pieces:
+  i0, i1 = int(round(a * SR)), int(round(b * SR)); d0 = int(round(at * SR))
+  buf[d0:d0 + (i1 - i0)] = src[i0:i1]
+  samples.append({'at_sample': d0, 'take_samples': [i0, i1]})
 wv = wave.open(out_wav, 'wb'); wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(SR)
-wv.writeframes(np.clip(buf, -32768, 32767).astype(np.int16).tobytes()); wv.close()
-open(out_js, 'w').write('// Generated by the voice plan: when each narration line and sentence is spoken (seconds from the\n// scene start), from the recorded take. core.js times the scenes by it when it is loaded.\nwindow.VOICE = ' + json.dumps(out) + ';\n')
-json.dump(report, open(sys.argv[8] if len(sys.argv) > 8 else 'sentence-times.json', 'w'), indent=0)
-print('extra gap', extra, 'total', round(T0, 2), {k: v['dur'] for k, v in out.items()})
+wv.writeframes(buf.tobytes()); wv.close()
+open(out_js, 'w').write('// Generated by voice/plan.py: when each narration line and sentence is spoken (seconds from the\n// scene start), from the recorded take. core.js times the scenes by it when it is loaded.\nwindow.VOICE = ' + json.dumps(out) + ';\n')
+json.dump({'sample_rate': SR, 'pieces': samples, 'sentences': report}, open(times_json, 'w'), indent=0)
+print('total', round(T0, 2), {k: v['dur'] for k, v in out.items()}, 'pieces', len(pieces))
