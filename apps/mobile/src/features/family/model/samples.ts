@@ -102,9 +102,9 @@ function lesson(
     last_position_s: 0,
     quiz_attempts_submitted: grade === null ? 0 : 2,
     best_quiz_pct: grade,
-    exam_attempts_used: grade === null ? 0 : 1,
-    exam_max_attempts: 2,
-    best_exam_pct: grade,
+    exam_attempts_used: 0,
+    exam_max_attempts: null,
+    best_exam_pct: null,
     completed_at: completedAt,
     last_activity_at: completedAt,
     status,
@@ -162,7 +162,7 @@ export const sampleAttempts: AttemptHistoryRow[] = [
 /** A made-up code for the gallery: not a code anyone could use. */
 export const SAMPLE_CODE = '48207153';
 
-/** Laila's end-of-unit test of Number (W66c): one attempt used, best 72.5%. */
+/** Laila's chapter exam of Number (W66c): one attempt used, best 72.5%. */
 export const sampleUnitTest: UnitTestProgressRow = {
   kid_id: sampleLessons[0]!.kid_id,
   subject_id: sampleLessons[0]!.subject_id,
@@ -170,7 +170,7 @@ export const sampleUnitTest: UnitTestProgressRow = {
   section_id: sampleLessons[0]!.section_id,
   section_position: 1,
   assessment_id: '00000000-0000-4000-8000-000000000600',
-  title: 'Number: end-of-unit test',
+  title: 'Chapter 1: Number exam',
   time_limit_s: 2700,
   max_attempts: 2,
   attempts_used: 1,

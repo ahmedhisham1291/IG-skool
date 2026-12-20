@@ -29,7 +29,7 @@ describe('LearnView', () => {
         onRetry={jest.fn()}
         onOpenLesson={onOpenLesson}
         onOpenSection={onOpenSection}
-        openParts={{ [bookKey(sampleId(1), null)]: true }}
+        openParts={{ [bookKey(sampleId(1), 0)]: true }}
       />,
     );
     expect(screen.getByText('Ratio and proportion')).toBeTruthy();

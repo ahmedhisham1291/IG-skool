@@ -108,6 +108,13 @@ describe('progress words', () => {
     expect(lessonGrade(done)).toBe('92%');
     expect(lessonGrade(fresh)).toBeUndefined();
   });
+
+  it('grades a lesson by its best quiz: a one-topic lesson has no exam (docs/adr/0112)', () => {
+    const [done] = sampleLessons;
+    if (!done) throw new Error('samples');
+    expect(lessonGrade({ ...done, best_quiz_pct: 80, best_exam_pct: null })).toBe('80%');
+    expect(lessonGrade({ ...done, best_quiz_pct: null, best_exam_pct: 90 })).toBeUndefined();
+  });
 });
 
 describe('forms', () => {

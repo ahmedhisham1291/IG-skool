@@ -4,6 +4,7 @@ import {
   type LessonProgressRow,
   type SectionProgressRow,
   type UnitTestProgressRow,
+  lessonGradePct,
   lessonsOfSection,
 } from '@ig-skool/shared';
 import { formatDay, formatPercent, formatWatched } from '@/lib/format';
@@ -33,9 +34,10 @@ export function lessonStatus(row: LessonProgressRow): string {
   return words.lesson.watched(formatWatched(row.watched_pct));
 }
 
-/** The grade at the end of a lesson row, or nothing. */
+/** The lesson grade at the end of a lesson row (the best quiz, docs/adr/0112), or nothing. */
 export function lessonGrade(row: LessonProgressRow): string | undefined {
-  return row.best_exam_pct === null ? undefined : formatPercent(row.best_exam_pct);
+  const pct = lessonGradePct(row);
+  return pct === null ? undefined : formatPercent(pct);
 }
 
 /** The unit test's best result (W66c); undefined until one is submitted in time. */

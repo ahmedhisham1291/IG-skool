@@ -29,3 +29,24 @@ The saved answers of an exam (`exam-answers.<attempt id>`) were removed only by 
 ## Consequences
 
 Every iPhone that already has the app is signed out once by this update: it has a keychain session and no marker, exactly like a reinstall. Its queued exams and unsent video progress are removed with it. A kid whose phone could not read the marker stays signed in, and the check runs again at the next start. Video progress of a kid who was not the one signed in at the time stays in the keychain of a reinstalled iPhone until that kid signs in there again.
+
+## Addendum, 20 December 2026: the open books and chapters are named here too (D-26)
+
+The Learn page and the parent's page of a kid remember which books and chapters are open on the
+device (docs/adr/0112). Those entries (`learn-open-<kid id>` and `learn-open-parent-<kid id>`) were
+written to the keychain outside `keptKeys`, with no index, so a reinstalled iPhone kept them for
+good. They stay in the keychain and are now named in `keptKeys` with an index,
+`learn-open.index` (at most 50 owners; an owner pushed out loses its entry), that the first-run
+check reads; the signed-in user's own entry is also found through the kept session.
+
+- Why not plain storage: the phone app has none. Its other per-device state (the device id, the
+  rooted-device warning, the push offer) is in the same store, and plain storage would mean new
+  file code for one small list on iOS, Android and the web gallery. The entries hold no secret
+  (chapter ids and subject ids), but one store with one registry keeps the rule written once.
+- The index is written before the entry, and all writes of the store run one after another. An
+  entry kept by an earlier version without an index is named in it the first time it is read.
+- A book is keyed by its subject's id and its place among the subject's books (`bookNumber` of
+  @ig-skool/shared, from the unit's position, docs/adr/0108), never by its title, so any title
+  stays open. A book key of an earlier version held the title: it is dropped once, and that book
+  shows closed one time; open chapters are kept.
+- A tap made before the kept state is read is applied to it once it is, instead of replacing it.

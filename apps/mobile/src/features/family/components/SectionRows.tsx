@@ -1,7 +1,7 @@
 // A child's chapters as rows: lessons done, the arc, and the chapter's exam grade, under one
 // collapsible heading per book (W181, docs/adr/0112). Books start collapsed; what the parent opens
 // is remembered on this device, per child.
-import { groupByBook, type SectionProgressRow } from '@ig-skool/shared';
+import { bookNumber, chapterNumber, groupByBook, type SectionProgressRow } from '@ig-skool/shared';
 import { View } from 'react-native';
 import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
@@ -34,7 +34,8 @@ export function SectionRows({
           />
         ));
         if (!group.book) return <View key="">{lines}</View>;
-        const key = bookKey(group.units[0]?.subject_id ?? '', group.book);
+        const first = group.units[0];
+        const key = bookKey(first?.subject_id ?? '', bookNumber(first?.section_position ?? 0));
         const done = group.units.reduce((n, u) => n + u.lessons_completed, 0);
         const total = group.units.reduce((n, u) => n + u.lessons_total, 0);
         return (
@@ -66,7 +67,7 @@ function SectionLine({
 }) {
   const value = words.kid.section(section.lessons_completed, section.lessons_total);
   const title = section.book
-    ? strings.learn.chapter(section.section_position % 100, section.section_title)
+    ? strings.learn.chapter(chapterNumber(section.section_position), section.section_title)
     : section.section_title;
   return (
     <Row
@@ -74,7 +75,7 @@ function SectionLine({
       subtitle={
         section.avg_best_exam_pct === null
           ? words.kidCard.noGrade
-          : words.kidCard.average(formatPercent(section.avg_best_exam_pct))
+          : words.kid.chapterExam(formatPercent(section.avg_best_exam_pct))
       }
       value={value}
       trailing={

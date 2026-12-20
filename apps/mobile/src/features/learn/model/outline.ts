@@ -7,9 +7,12 @@ import {
   type SectionProgressRow,
   type SubjectProgressRow,
   type UnitTestProgressRow,
+  bookNumber,
+  chapterNumber,
+  lessonGradePct,
   lessonsOfSection,
 } from '@ig-skool/shared';
-import { chapterNumber, coverCounts, type LessonFacts, type RecapCover, recapOf } from './chapter';
+import { coverCounts, type LessonFacts, type RecapCover, recapOf } from './chapter';
 import { type OutlineUnitTest, toUnitTest } from './unitTest';
 
 export type LessonState = 'locked' | 'done' | 'in_progress' | 'not_started';
@@ -22,8 +25,8 @@ export interface OutlineLesson {
   /** 0 to 100. */
   watchedPct: number;
   lastPositionS: number;
-  /** The lesson grade; null until an exam is submitted in time. */
-  bestExamPct: number | null;
+  /** The lesson grade (`lessonGradePct`): the best quiz percentage; null until a quiz is done. */
+  gradePct: number | null;
   bestQuizPct: number | null;
   quizAttemptsSubmitted: number;
   examAttemptsUsed: number;
@@ -47,9 +50,11 @@ export interface OutlineSection {
   book: string | null;
   /** The chapter's number in its book. */
   number: number;
+  /** Which book of its subject the unit follows (`bookNumber`, docs/adr/0108). */
+  bookNumber: number;
   lessonsTotal: number;
   lessonsCompleted: number;
-  /** Average of the lesson grades so far; null before the first exam. */
+  /** The chapter grade: the best chapter exam percentage; null before one counts. */
   avgGradePct: number | null;
   locked: boolean;
   lessons: OutlineLesson[];
@@ -123,7 +128,7 @@ function toLesson(row: LessonProgressRow, open: boolean, x: Extras): OutlineLess
     state: lessonState(row, open),
     watchedPct: row.watched_pct,
     lastPositionS: row.last_position_s,
-    bestExamPct: row.best_exam_pct,
+    gradePct: lessonGradePct(row),
     bestQuizPct: row.best_quiz_pct,
     quizAttemptsSubmitted: row.quiz_attempts_submitted,
     examAttemptsUsed: row.exam_attempts_used,
@@ -202,6 +207,7 @@ export function buildOutline({
           subjectId: s.subject_id,
           book: s.book ?? null,
           number: chapterNumber(s.section_position),
+          bookNumber: bookNumber(s.section_position),
           lessonsTotal: s.lessons_total,
           lessonsCompleted: s.lessons_completed,
           avgGradePct: s.avg_best_exam_pct,

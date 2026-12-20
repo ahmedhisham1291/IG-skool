@@ -7,8 +7,15 @@ export type OpenState = Readonly<Record<string, true>>;
 /** At most this many keys are kept: far more than the books and chapters of every year. */
 export const OPEN_KEYS_MAX = 400;
 
-export const bookKey = (subjectId: string, book: string | null) => `b:${subjectId}:${book ?? ''}`;
+/**
+ * A book by its subject's id and its place among the subject's books (`bookNumber` of
+ * @ig-skool/shared), never by its title: any title, and a renamed book, keeps its key.
+ */
+export const bookKey = (subjectId: string, bookNumber: number) => `b:${subjectId}:${bookNumber}`;
 export const chapterKey = (sectionId: string) => `c:${sectionId}`;
+
+/** A book key or a chapter key. A book key of an earlier version held its title: it is dropped. */
+const KEY_PATTERN = /^(b:[\w-]{1,64}:\d{1,3}|c:[\w-]{1,64})$/;
 
 export function isOpen(state: OpenState, key: string): boolean {
   return state[key] === true;
@@ -33,7 +40,7 @@ export function parseOpenState(text: string | null): OpenState {
     const value: unknown = JSON.parse(text);
     if (!Array.isArray(value)) return {};
     const keys = value
-      .filter((k): k is string => typeof k === 'string' && /^[bc]:[\w: -]{1,200}$/.test(k))
+      .filter((k): k is string => typeof k === 'string' && KEY_PATTERN.test(k))
       .slice(0, OPEN_KEYS_MAX);
     return Object.fromEntries(keys.map((k) => [k, true as const]));
   } catch {

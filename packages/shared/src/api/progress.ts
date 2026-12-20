@@ -66,13 +66,16 @@ export const lessonProgressRow = z.object({
   watched_pct: pct,
   last_position_s: count,
   quiz_attempts_submitted: count,
-  /** Best submitted quiz; null until a quiz try is finished. */
+  /** Best submitted quiz: the lesson grade (`lessonGradePct`); null until a quiz try is finished. */
   best_quiz_pct: pct.nullable(),
   /** Every started exam attempt, expired ones included: compare with exam_max_attempts. */
   exam_attempts_used: count,
   /** Null when the lesson has no published exam. */
   exam_max_attempts: z.number().int().positive().nullable(),
-  /** The lesson grade: best submitted exam. Null until an exam is submitted in time. */
+  /**
+   * Best submitted exam whose lesson_id is this lesson; a one-topic lesson has none, so null
+   * (docs/adr/0112). Not the lesson grade: that is `lessonGradePct`.
+   */
   best_exam_pct: pct.nullable(),
   completed_at: timestamp.nullable(),
   last_activity_at: timestamp.nullable(),
@@ -92,7 +95,7 @@ export const sectionProgressRow = z.object({
   lessons_total: count,
   lessons_completed: count,
   completed_pct: pct,
-  /** Average of the lesson grades that exist; null when no exam is submitted yet. */
+  /** The chapter grade: the kid's best chapter exam percentage (W192); null before one counts. */
   avg_best_exam_pct: pct.nullable(),
   subject_id: z.uuid(),
   section_title: z.string(),
@@ -172,6 +175,14 @@ export type AttemptHistoryRow = z.infer<typeof attemptHistoryRow>;
 export type KidSummaryRow = z.infer<typeof kidSummaryRow>;
 
 /** Exam attempts the kid may still start; null when the lesson has no exam. */
+/**
+ * The lesson grade, written once for every screen (docs/adr/0112): the best submitted quiz
+ * percentage, null until a quiz try is finished. A one-topic lesson has no exam.
+ */
+export function lessonGradePct(row: { best_quiz_pct: number | null }): number | null {
+  return row.best_quiz_pct;
+}
+
 export function examAttemptsLeft(
   row: Pick<LessonProgressRow, 'exam_attempts_used' | 'exam_max_attempts'>,
 ): number | null {

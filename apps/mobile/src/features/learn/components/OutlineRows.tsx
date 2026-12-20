@@ -12,9 +12,9 @@ export function lessonLine(lesson: OutlineLesson): string {
     case 'locked':
       return strings.learn.lockedLesson;
     case 'done':
-      return lesson.bestQuizPct === null
+      return lesson.gradePct === null
         ? words.done
-        : words.doneWithGrade(formatPercent(lesson.bestQuizPct));
+        : words.doneWithGrade(formatPercent(lesson.gradePct));
     case 'in_progress':
       return lesson.lastPositionS > 0
         ? words.resumeAt(formatClock(lesson.lastPositionS))

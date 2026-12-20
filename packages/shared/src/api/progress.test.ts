@@ -6,6 +6,7 @@ import {
   kidProgressArgs,
   kidsSummaryArgs,
   kidSummaryRow,
+  lessonGradePct,
   lessonProgressRow,
   MAX_HISTORY_PAGE,
   sectionProgressRow,
@@ -119,6 +120,15 @@ describe('rows', () => {
         counts_for_grade: false,
       }).success,
     ).toBe(true);
+  });
+});
+
+describe('lessonGradePct', () => {
+  it('is the best quiz percentage: a one-topic lesson has no exam (docs/adr/0112)', () => {
+    const quizOnly = lessonProgressRow.parse({ ...lesson, best_quiz_pct: 80, best_exam_pct: null });
+    const examOnly = lessonProgressRow.parse({ ...lesson, best_quiz_pct: null, best_exam_pct: 90 });
+    expect(lessonGradePct(quizOnly)).toBe(80);
+    expect(lessonGradePct(examOnly)).toBeNull();
   });
 });
 

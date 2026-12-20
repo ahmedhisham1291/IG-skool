@@ -1,6 +1,6 @@
 // The teacher's numbers: each class with its kids' share of lessons done and their grades, and
 // one class by kid and by lesson. Pure; the per-kid numbers are computed in SQL (adr/0008).
-import type { KidSummaryRow, LessonProgressRow } from '@ig-skool/shared';
+import { type KidSummaryRow, type LessonProgressRow, lessonGradePct } from '@ig-skool/shared';
 
 export const ACTIVE_DAYS = 7;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -140,7 +140,7 @@ export function lessonItems(rows: readonly LessonProgressRow[]): LessonItem[] {
         title: first.lesson_title,
         done: group.filter((r) => r.status === 'completed').length,
         kids: group.length,
-        gradePct: average(group.map((r) => r.best_exam_pct)),
+        gradePct: average(group.map(lessonGradePct)),
       };
     });
 }

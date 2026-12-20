@@ -1,6 +1,5 @@
-// What a chapter (a book unit) shows besides its progress (docs/adr/0112): its number in the book,
-// its one-topic lessons and recap items in order, and the chapter lab built from its lessons' own
-// labs. Pure.
+// What a chapter (a book unit) shows besides its progress (docs/adr/0112): its one-topic lessons
+// and recap items in order, and the chapter lab built from its lessons' own labs. Pure.
 
 /** A lesson's kind and lab, and the recap item that covers it, from the content tables. */
 export interface LessonFacts {
@@ -11,14 +10,6 @@ export interface LessonFacts {
 export interface RecapCover {
   recapId: string;
   lessonId: string;
-}
-
-/**
- * A unit's chapter number in its book: Learner 8 units sit at their own number, another book's
- * at 100 plus its number (docs/adr/0108).
- */
-export function chapterNumber(sectionPosition: number): number {
-  return sectionPosition % 100;
 }
 
 /** The recap item covering each lesson: the first one listed, by lesson id. */

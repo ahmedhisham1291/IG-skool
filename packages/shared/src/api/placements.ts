@@ -49,3 +49,16 @@ export function groupByBook<T extends { book?: string | null }>(
   }
   return groups;
 }
+
+/**
+ * A unit's chapter number in its book: the main book's units sit at their own number, another
+ * book's at 100 plus its number (docs/adr/0108). "Chapter 3: Integers".
+ */
+export function chapterNumber(sectionPosition: number): number {
+  return sectionPosition % 100;
+}
+
+/** Which book of its subject a unit follows: 0 for the main book, 1 for the next (docs/adr/0108). */
+export function bookNumber(sectionPosition: number): number {
+  return Math.floor(sectionPosition / 100);
+}

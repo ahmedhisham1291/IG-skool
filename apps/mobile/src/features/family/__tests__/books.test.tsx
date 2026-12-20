@@ -37,4 +37,15 @@ describe("the parent's view of a child's books", () => {
     expect(onOpen).toHaveBeenCalledWith('00000000-0000-4000-8000-000000000010');
     expect(screen.queryByText(strings.learn.chapter(8, 'Fractions'))).toBeNull();
   });
+
+  it("gives a chapter its exam's best result, numbered in its own book", async () => {
+    const graded = rows.map((r) => ({ ...r, avg_best_exam_pct: 80 }));
+    await render(<SectionRows sections={graded} onOpen={jest.fn()} />);
+    await fireEvent.press(
+      screen.getByRole('button', { name: strings.kit.disclosure.expand('Learner 9') }),
+    );
+    expect(await screen.findByText('Chapter 8: Fractions')).toBeTruthy();
+    expect(screen.getAllByText('Chapter exam 80%').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Average 80%')).toBeNull();
+  });
 });

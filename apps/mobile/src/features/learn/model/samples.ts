@@ -106,7 +106,7 @@ export const sampleSubjectRows: SubjectProgressRow[] = [
   },
 ];
 
-/** The end-of-unit test of Number (W66c), in the state asked for. */
+/** The chapter exam of Number (W66c), in the state asked for. */
 export function sampleUnitTestRow(
   state: Pick<UnitTestProgressRow, 'attempts_used' | 'best_pct' | 'status'> &
     Partial<Pick<UnitTestProgressRow, 'lessons_done' | 'lessons_total' | 'locked'>> = {
@@ -122,7 +122,7 @@ export function sampleUnitTestRow(
     section_id: NUMBER,
     section_position: 1,
     assessment_id: sampleId(600),
-    title: 'Number: end-of-unit test',
+    title: 'Chapter 1: Number exam',
     time_limit_s: 2700,
     max_attempts: 2,
     last_attempt_at: null,

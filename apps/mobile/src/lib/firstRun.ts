@@ -7,7 +7,7 @@
 // entries with the app, so there the store is used as it is.
 
 import { File, Paths } from 'expo-file-system';
-import { keptKeys, readIndex, readSavedIndex, sessionUserId } from './keptKeys';
+import { keptKeys, readIndex, readOwnerIndex, readSavedIndex, sessionUserId } from './keptKeys';
 import { logger } from './logger';
 import type { KeyValueStore } from './secureStorage';
 
@@ -37,13 +37,16 @@ export async function forgetKeptData(store: KeyValueStore, authKeys: string[]): 
   const userId = sessionKey ? sessionUserId(await store.getItem(sessionKey)) : null;
   const submits = readIndex(await store.getItem(keptKeys.examSubmitIndex));
   const answers = readSavedIndex(await store.getItem(keptKeys.examAnswersIndex));
+  const owners = readOwnerIndex(await store.getItem(keptKeys.openPartsIndex));
   const keys = [
     ...authKeys,
-    ...(userId ? [keptKeys.videoProgress(userId)] : []),
+    ...(userId ? [keptKeys.videoProgress(userId), keptKeys.openParts(userId)] : []),
     ...submits.map(keptKeys.examSubmit),
     keptKeys.examSubmitIndex,
     ...answers.map((entry) => keptKeys.examAnswers(entry.id)),
     keptKeys.examAnswersIndex,
+    ...owners.map(keptKeys.openParts),
+    keptKeys.openPartsIndex,
   ];
   for (const key of keys) await store.removeItem(key);
 }
