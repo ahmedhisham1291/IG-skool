@@ -9,7 +9,7 @@
 #                          mux-webhook itself (W49; an empty project, or a failed server deploy),
 #                          otherwise goes on without them;
 #                          then makes a random run key, stores only its SHA-256 in
-#                          content_publish_tokens (valid 150 minutes), and hands the key and the
+#                          content_publish_tokens (valid 180 minutes), and hands the key and the
 #                          project address to the next steps through $GITHUB_ENV, masked.
 #   publish-run.sh close   removes this run's key (and any expired one).
 #
@@ -153,7 +153,7 @@ key=$(openssl rand -hex 32)
 [ -n "${GITHUB_ACTIONS:-}" ] && echo "::add-mask::$key"
 hash=$(printf '%s' "$key" | sha256sum | cut -d' ' -f1)
 sql "delete from public.content_publish_tokens where expires_at < now();
-     insert into public.content_publish_tokens (token_hash, expires_at) values ('$hash', now() + interval '150 minutes')" >/dev/null
+     insert into public.content_publish_tokens (token_hash, expires_at) values ('$hash', now() + interval '180 minutes')" >/dev/null
 to_env CONTENT_PUBLISH_KEY "$key"
 to_env CONTENT_PUBLISH_KEY_HASH "$hash"
 to_env CONTENT_PUBLISH_URL "https://$REF.supabase.co"
