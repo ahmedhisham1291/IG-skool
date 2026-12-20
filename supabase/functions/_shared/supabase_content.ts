@@ -110,11 +110,14 @@ export class SupabaseContentStore implements ContentStore {
     title: string,
     position: number,
     book?: string,
+    adopt?: boolean,
   ): Promise<string> {
     const own = await this.findSection(subjectId, title, book ?? null);
     if (own) return own;
-    // A unit made before its year had books is taken over by its book (W181).
-    const older = book === undefined ? null : await this.findSection(subjectId, title, null);
+    // A unit made before its year had books belongs to the year's main book: only that book takes
+    // it over (W181, A-27); another book makes a unit of its own.
+    const older =
+      book !== undefined && adopt === true ? await this.findSection(subjectId, title, null) : null;
     if (older) {
       check(await this.db.from('sections').update({ book }).eq('id', older), 'sections.update');
       return older;

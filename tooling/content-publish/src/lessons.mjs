@@ -73,6 +73,15 @@ function placeYear(yearLessons, books) {
   }
 }
 
+/**
+ * A unit of a request with its take-over sign (A-27, docs/adr/0108): a unit of the year's main
+ * book may take over a unit of its title made before the year had books, another book's never.
+ * Added after the hashes are taken, so the sign never makes a lesson or unit test import again.
+ */
+export function signed(section, mainBook) {
+  return section.book === undefined ? section : { ...section, adopt: section.book === mainBook };
+}
+
 /** Every lesson folder under `contentDir`, in course order. */
 export function discover(contentDir) {
   const lessons = [];

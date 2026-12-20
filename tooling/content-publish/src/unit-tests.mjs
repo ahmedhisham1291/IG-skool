@@ -14,7 +14,7 @@ import {
   UNIT_TEST_FILE,
 } from '@ig-skool/shared';
 import { hashOf, sha256 } from './hash.mjs';
-import { subjectOf } from './lessons.mjs';
+import { signed, subjectOf } from './lessons.mjs';
 
 const CHECKS_FILE = 'unit-test-checks.json';
 
@@ -70,6 +70,7 @@ export async function readUnitTest(unit, config, { publish }) {
     test_text: JSON.stringify(JSON.parse(text)),
   };
   request.test_hash = hashOf({ v: 1, ...request, test_text: sha256(request.test_text) });
+  request.section = signed(request.section, unit.book);
   return { ...request, publish: Boolean(publish) };
 }
 
