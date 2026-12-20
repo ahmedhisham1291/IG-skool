@@ -1581,6 +1581,7 @@ export type Database = {
           text_tracks: NonNullable<Json>;
           tracks_version: number;
           updated_at: string;
+          upload_started_at: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -1599,6 +1600,7 @@ export type Database = {
           text_tracks?: NonNullable<Json>;
           tracks_version?: number;
           updated_at?: string;
+          upload_started_at?: string | null;
         };
         Update: {
           created_at?: string;
@@ -1616,6 +1618,7 @@ export type Database = {
           text_tracks?: NonNullable<Json>;
           tracks_version?: number;
           updated_at?: string;
+          upload_started_at?: string | null;
         };
         Relationships: [
           {
@@ -3693,6 +3696,7 @@ export type Database = {
       unregister_push_token: { Args: { p_token: string }; Returns: boolean };
       use_kid_code: { Args: { p_code: string; p_kid: string }; Returns: boolean };
       use_totp_step: { Args: { p_step: number; p_user: string }; Returns: boolean };
+      video_upload_waits: { Args: Record<PropertyKey, never>; Returns: boolean };
       visible_kid_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       web_billing_apply: {
         Args: { p_environment: string; p_event_id: string; p_provider: string; p_txn: Json };

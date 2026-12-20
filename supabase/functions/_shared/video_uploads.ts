@@ -95,6 +95,7 @@ export async function startUpload(
     timeoutS: UPLOAD_URL_TTL_S,
   });
 
+  const upload_started_at = ctx.now().toISOString();
   let ok: boolean;
   let replacing = false;
   let stale: { upload: string | null; asset: string | null }[] = [];
@@ -103,6 +104,7 @@ export async function startUpload(
       lesson_id: lessonId,
       ...EMPTY_VIDEO,
       mux_upload_id: upload.id,
+      upload_started_at,
     });
   } else if (current.status === 'ready' && current.mux_playback_id) {
     replacing = true;
@@ -115,6 +117,7 @@ export async function startUpload(
         next_asset_id: null,
         next_status: 'uploading',
         next_error_message: null,
+        upload_started_at,
       },
     );
   } else {
@@ -125,7 +128,7 @@ export async function startUpload(
     ok = await videos.updateVideo(
       lessonId,
       { mux_upload_id: current.mux_upload_id },
-      { ...EMPTY_VIDEO, mux_upload_id: upload.id },
+      { ...EMPTY_VIDEO, mux_upload_id: upload.id, upload_started_at },
     );
   }
   if (!ok) {
@@ -164,15 +167,24 @@ export async function addCaptions(
   const url = await video.captions.signedUrl(body.storage_path, CAPTIONS_URL_TTL_S);
   if (!url) throw new AppError('not_found', 'No such caption file.');
 
+  // Mux wants a text track's name unique on the asset, so the old track goes first.
   const sameName = row.text_tracks.find((t) => t.name.toLowerCase() === body.name.toLowerCase());
   if (sameName) await mux.deleteTrack(row.mux_asset_id, sameName.id);
-  const created = await mux.createTextTrack(row.mux_asset_id, {
-    url,
-    languageCode: body.language_code,
-    name: body.name,
-    closedCaptions: body.closed_captions,
-    passthrough: lessonPassthrough(body.lesson_id),
-  });
+  let created: { id: string; status: string };
+  try {
+    created = await mux.createTextTrack(row.mux_asset_id, {
+      url,
+      languageCode: body.language_code,
+      name: body.name,
+      closedCaptions: body.closed_captions,
+      passthrough: lessonPassthrough(body.lesson_id),
+    });
+  } catch (error) {
+    // The old track is gone from Mux: the stored list must not offer it any more.
+    if (sameName)
+      await changeTracks(video.videos, row, (tracks) => tracks.filter((t) => t.id !== sameName.id));
+    throw error;
+  }
   const status = textTrackStatusSchema.safeParse(created.status);
   const track: TextTrack = {
     id: created.id,

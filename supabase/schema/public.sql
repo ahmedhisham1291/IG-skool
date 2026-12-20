@@ -2028,6 +2028,7 @@ begin
        where o.bucket_id in ('attachments', 'question-images', 'captions', 'lesson-images')
          and o.created_at < now() - interval '1 day'
          and not public.storage_path_in_use(o.bucket_id, o.name))
+     or public.video_upload_waits()
   then
     return public.invoke_scheduled_function('storage-cleanup');
   end if;
@@ -4579,6 +4580,22 @@ $$;
 ALTER FUNCTION "public"."use_totp_step"("p_user" "uuid", "p_step" bigint) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."video_upload_waits"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.lesson_videos v
+    where v.upload_started_at < now() - interval '75 minutes'
+      and ((v.status = 'uploading' and v.mux_asset_id is null)
+        or (v.next_status = 'uploading' and v.next_asset_id is null))
+  )
+$$;
+
+
+ALTER FUNCTION "public"."video_upload_waits"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."visible_kid_ids"() RETURNS "uuid"[]
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -5451,6 +5468,7 @@ CREATE TABLE IF NOT EXISTS "public"."lesson_videos" (
     "next_error_message" "text",
     "text_tracks" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
     "tracks_version" integer DEFAULT 0 NOT NULL,
+    "upload_started_at" timestamp with time zone,
     CONSTRAINT "lesson_videos_duration_s_check" CHECK (("duration_s" >= (0)::numeric)),
     CONSTRAINT "lesson_videos_error_message_check" CHECK (("char_length"("error_message") <= 500)),
     CONSTRAINT "lesson_videos_next_consistent" CHECK ((("next_upload_id" IS NULL) = ("next_status" IS NULL))),
@@ -5473,6 +5491,10 @@ COMMENT ON COLUMN "public"."lesson_videos"."text_tracks" IS 'Caption tracks of t
 
 
 COMMENT ON COLUMN "public"."lesson_videos"."tracks_version" IS 'Bumped on every write of text_tracks; writers compare and set on it (adr 0045).';
+
+
+
+COMMENT ON COLUMN "public"."lesson_videos"."upload_started_at" IS 'When the newest upload link of the row was made; storage-cleanup asks Mux about an upload still without an asset after the link''s life.';
 
 
 
@@ -8382,6 +8404,11 @@ GRANT ALL ON FUNCTION "public"."use_kid_code"("p_code" "uuid", "p_kid" "uuid") T
 
 REVOKE ALL ON FUNCTION "public"."use_totp_step"("p_user" "uuid", "p_step" bigint) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."use_totp_step"("p_user" "uuid", "p_step" bigint) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."video_upload_waits"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."video_upload_waits"() TO "service_role";
 
 
 

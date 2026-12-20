@@ -201,7 +201,7 @@ Files whose lesson, class or kid is deleted lose their row with it (cascade) but
 
 See `docs/SECURITY_REVIEW.md` for the full list before launch. The steps that need you:
 
-1. Deploy `storage-cleanup` with JWT verification off, like the other scheduled functions: `supabase functions deploy storage-cleanup --no-verify-jwt`. It uses the same `CRON_SECRET` and Vault secrets as the notifications above; the `housekeeping` cron job (every 10 minutes) calls it only when files wait.
+1. Deploy `storage-cleanup` with JWT verification off, like the other scheduled functions: `supabase functions deploy storage-cleanup --no-verify-jwt`. It uses the same `CRON_SECRET` and Vault secrets as the notifications above; the `housekeeping` cron job (every 10 minutes) calls it only when files wait or a video upload has had no asset for 75 minutes; it then asks Mux about that upload with the same Mux variables as the video functions (nothing new to set). Without them it asks Mux nothing and settles nothing, so while such an upload exists the cron job still calls `storage-cleanup` every 10 minutes.
 2. Authentication, Sessions (Pro plan): set a time box (for example 30 days) and an inactivity timeout (for example 14 days) for sessions. A signed-out or revoked session already stops working at once.
 3. Authentication, JWT Keys: use asymmetric signing keys (the default for new projects) and never publish the legacy JWT secret or the service role key.
 4. App integrity (later): to turn on App Attest and Play Integrity, enable App Attest for the bundle id in the Apple developer account and link a Google Cloud project to the app in the Play Console (App integrity). Then a work item adds `@expo/app-integrity` and server-side verification (docs/adr/0023).

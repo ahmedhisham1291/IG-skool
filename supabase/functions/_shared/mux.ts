@@ -19,10 +19,27 @@ export interface NewTextTrack {
   passthrough: string;
 }
 
+/** A direct upload as Mux holds it now (E-13). */
+export interface UploadState {
+  /** `waiting`, `asset_created`, `errored`, `cancelled`, `timed_out`, or UPLOAD_NOT_FOUND. */
+  status: string;
+  /** Set once the status is `asset_created`. */
+  assetId: string | null;
+}
+
+/**
+ * The state of an upload Mux does not know (it answers 404), as after a change of its
+ * environment or tokens: a dead upload with no asset.
+ */
+export const UPLOAD_NOT_FOUND = 'not_found';
+
 export interface MuxClient {
   /** A direct upload whose asset gets a signed playback id only. */
   createUpload(upload: NewUpload): Promise<{ id: string; url: string }>;
+  /** Mux refuses it (403) once the upload has left `waiting`. */
   cancelUpload(uploadId: string): Promise<void>;
+  /** A 404 is UPLOAD_NOT_FOUND; every other refusal or failure throws. */
+  uploadState(uploadId: string): Promise<UploadState>;
   deleteAsset(assetId: string): Promise<void>;
   createTextTrack(assetId: string, track: NewTextTrack): Promise<{ id: string; status: string }>;
   deleteTrack(assetId: string, trackId: string): Promise<void>;
@@ -92,6 +109,23 @@ export class MuxRestClient implements MuxClient {
     await this.#call('cancel upload', 'PUT', `/uploads/${encodeURIComponent(uploadId)}/cancel`);
   }
 
+  async uploadState(uploadId: string): Promise<UploadState> {
+    let data: Record<string, unknown>;
+    try {
+      data = await this.#call('get upload', 'GET', `/uploads/${encodeURIComponent(uploadId)}`);
+    } catch (error) {
+      if (error instanceof MuxApiError && error.status === 404)
+        return { status: UPLOAD_NOT_FOUND, assetId: null };
+      throw error;
+    }
+    if (typeof data.status !== 'string')
+      throw new Error('Mux get upload answered without a status');
+    return {
+      status: data.status,
+      assetId: typeof data.asset_id === 'string' ? data.asset_id : null,
+    };
+  }
+
   async deleteAsset(assetId: string): Promise<void> {
     try {
       await this.#call('delete asset', 'DELETE', `/assets/${encodeURIComponent(assetId)}`);
@@ -159,6 +193,14 @@ export class MockMuxClient implements MuxClient {
   readonly lostTracks = new Set<string>();
   /** Set to make every call fail, as when Mux is down. */
   failing = false;
+  /** What Mux says of an upload; `waiting` (or `cancelled` once cancelled) when not set. */
+  readonly uploadStates = new Map<string, UploadState>();
+  /** Uploads Mux no longer knows, as after a change of its environment or tokens. */
+  readonly forgottenUploads = new Set<string>();
+  /** Every upload id asked about, in order. */
+  readonly askedUploads: string[] = [];
+  /** Set to make only the creation of a text track fail. */
+  failingTrackCreate = false;
   #n = 0;
 
   #check(): void {
@@ -173,8 +215,20 @@ export class MockMuxClient implements MuxClient {
   }
   cancelUpload(uploadId: string) {
     this.#check();
+    const known = this.uploadStates.get(uploadId);
+    if (known && known.status !== 'waiting') throw new MuxApiError(403, 'cancel upload');
     this.cancelledUploads.push(uploadId);
+    this.uploadStates.set(uploadId, { status: 'cancelled', assetId: null });
     return Promise.resolve();
+  }
+  /** As Mux: an id it never gave out, or has forgotten, is not found. */
+  uploadState(uploadId: string): Promise<UploadState> {
+    this.#check();
+    this.askedUploads.push(uploadId);
+    const known = this.uploadStates.has(uploadId) || this.uploads.some((u) => u.id === uploadId);
+    if (!known || this.forgottenUploads.has(uploadId))
+      return Promise.resolve({ status: UPLOAD_NOT_FOUND, assetId: null });
+    return Promise.resolve(this.uploadStates.get(uploadId) ?? { status: 'waiting', assetId: null });
   }
   deleteAsset(assetId: string) {
     this.#check();
@@ -183,6 +237,7 @@ export class MockMuxClient implements MuxClient {
   }
   createTextTrack(assetId: string, track: NewTextTrack) {
     this.#check();
+    if (this.failingTrackCreate) throw new MuxApiError(503, 'mock');
     const id = `track${++this.#n}`;
     this.tracks.push({ ...track, id, assetId });
     return Promise.resolve({ id, status: 'preparing' });

@@ -72,6 +72,17 @@ export class FakeVideoStore implements VideoStore, CaptionFiles {
     this.rows.set(lessonId, { ...row, ...structuredClone(patch) });
     return true;
   }
+  waitingUploads(startedBefore: string, limit: number) {
+    const waits = (r: VideoRecord) =>
+      (r.status === 'uploading' && r.mux_asset_id === null) ||
+      (r.next_status === 'uploading' && r.next_asset_id === null);
+    const rows = [...this.rows.values()]
+      .filter(
+        (r) => r.upload_started_at !== null && r.upload_started_at < startedBefore && waits(r),
+      )
+      .sort((a, b) => (a.upload_started_at ?? '').localeCompare(b.upload_started_at ?? ''));
+    return Promise.resolve(structuredClone(rows.slice(0, limit)));
+  }
   signedUrl(path: string, expiresInS: number) {
     this.signed.push({ path, expiresInS });
     return Promise.resolve(

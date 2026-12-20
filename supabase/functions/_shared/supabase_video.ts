@@ -11,7 +11,8 @@ import type {
 
 const COLUMNS =
   'lesson_id, mux_upload_id, mux_asset_id, mux_playback_id, duration_s, status, error_message, ' +
-  'next_upload_id, next_asset_id, next_status, next_error_message, text_tracks, tracks_version';
+  'next_upload_id, next_asset_id, next_status, next_error_message, text_tracks, tracks_version, ' +
+  'upload_started_at';
 
 type Result<T> = { data: T; error: { message: string; code?: string } | null };
 
@@ -85,6 +86,21 @@ export class SupabaseVideoStore implements VideoStore {
     }
     const res = await query.select('lesson_id');
     return (check(res, 'lesson_videos.update') ?? []).length > 0;
+  }
+
+  async waitingUploads(startedBefore: string, limit: number): Promise<VideoRecord[]> {
+    const res = await this.db
+      .from('lesson_videos')
+      .select(COLUMNS)
+      .lt('upload_started_at', startedBefore)
+      .or(
+        'and(status.eq.uploading,mux_asset_id.is.null),' +
+          'and(next_status.eq.uploading,next_asset_id.is.null)',
+      )
+      .order('upload_started_at')
+      .limit(limit);
+    const rows = (check(res, 'lesson_videos.select') ?? []) as unknown as Record<string, unknown>[];
+    return rows.map((r) => toRecord(r) as VideoRecord);
   }
 }
 

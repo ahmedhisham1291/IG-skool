@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import type { FileCleanupStore, StoredFile } from '../_shared/file_cleanup.ts';
 import { createScheduledHandler } from '../_shared/scheduled.ts';
+import { LEARN } from '../_shared/testing/fake_learning.ts';
+import { setupVideo } from '../_shared/testing/fake_video.ts';
 import { BATCH, type CleanupDeps, spec } from './logic.ts';
 
 const SECRET = 'cron-secret-for-the-tests';
+const NONE = { adopted: 0, cleared: 0 };
 
 const key = (f: StoredFile) => `${f.bucket}:${f.path}`;
 
@@ -56,6 +59,9 @@ function setup(waiting: StoredFile[]) {
     files: fake,
     cronSecret: SECRET,
     log: { error: (event) => void errors.push(event) },
+    video: setupVideo().deps,
+    store: { audit: () => Promise.resolve() },
+    now: () => new Date(),
   };
   return { fake, deps, errors };
 }
@@ -65,7 +71,7 @@ Deno.test(
   async () => {
     const { fake, deps } = setup([...files(2), ...files(1, 'captions')]);
     const res = await run(deps, {});
-    assert.deepEqual(res.body, { data: { removed: 3, failed: 0, more: false } });
+    assert.deepEqual(res.body, { data: { removed: 3, failed: 0, more: false, uploads: NONE } });
     assert.deepEqual(fake.removed.map((f) => f.bucket).sort(), [
       'attachments',
       'attachments',
@@ -78,7 +84,9 @@ Deno.test(
 Deno.test('storage-cleanup: stops after max_batches and says there is more', async () => {
   const { fake, deps } = setup(files(BATCH * 3));
   const res = await run(deps, { max_batches: 2 });
-  assert.deepEqual(res.body, { data: { removed: BATCH * 2, failed: 0, more: true } });
+  assert.deepEqual(res.body, {
+    data: { removed: BATCH * 2, failed: 0, more: true, uploads: NONE },
+  });
   assert.equal(fake.waiting.length, BATCH);
 });
 
@@ -120,7 +128,9 @@ Deno.test(
     // Batch 1: the stuck file and 99 others; batch 2 the next 100; batch 3 the last one and the
     // stuck file again at the back of the line, which this run has tried already.
     const first = await run(deps, { max_batches: 3 });
-    assert.deepEqual(first.body, { data: { removed: BATCH * 2, failed: 1, more: true } });
+    assert.deepEqual(first.body, {
+      data: { removed: BATCH * 2, failed: 1, more: true, uploads: NONE },
+    });
     assert.deepEqual(fake.waiting, [stuck], 'the refused file stays queued');
     assert.deepEqual(logged, [
       {
@@ -133,7 +143,9 @@ Deno.test(
     // The next run lists every other file before the refused one.
     fake.waiting = [stuck, ...files(BATCH)];
     const second = await run(deps, { max_batches: 1 });
-    assert.deepEqual(second.body, { data: { removed: BATCH, failed: 0, more: true } });
+    assert.deepEqual(second.body, {
+      data: { removed: BATCH, failed: 0, more: true, uploads: NONE },
+    });
     assert.deepEqual(fake.waiting, [stuck]);
   },
 );
@@ -146,8 +158,36 @@ Deno.test('storage-cleanup: during a Storage outage each file is tried once per 
     return Promise.reject(new Error('storage.remove: unavailable'));
   };
   const res = await run(deps, {});
-  assert.deepEqual(res.body, { data: { removed: 0, failed: 120, more: true } });
+  assert.deepEqual(res.body, { data: { removed: 0, failed: 120, more: true, uploads: NONE } });
   assert.equal(calls, 2, 'one call per batch of new files, then the run ends');
   assert.equal(errors.length, 2);
   assert.equal(fake.waiting.length, 120, 'nothing is lost');
+});
+
+Deno.test('storage-cleanup: settles a replacement upload nobody finished (E-13)', async () => {
+  const { deps } = setup([]);
+  const video = setupVideo();
+  const audits: string[] = [];
+  const started = '2026-12-20T06:00:00.000Z';
+  const row = video.store.rows.get(LEARN.lesson1)!;
+  video.store.rows.set(LEARN.lesson1, {
+    ...row,
+    next_upload_id: 'upload9',
+    next_status: 'uploading',
+    upload_started_at: started,
+  });
+  video.mux.uploadStates.set('upload9', { status: 'timed_out', assetId: null });
+  const withVideo: CleanupDeps = {
+    ...deps,
+    video: video.deps,
+    store: { audit: (e) => (audits.push(e.action), Promise.resolve()) },
+    now: () => new Date('2026-12-20T08:00:00Z'),
+  };
+  const res = await run(withVideo, {});
+  assert.deepEqual(res.body, {
+    data: { removed: 0, failed: 0, more: false, uploads: { adopted: 0, cleared: 1 } },
+  });
+  assert.equal(video.store.rows.get(LEARN.lesson1)?.next_status, null);
+  assert.equal(video.store.rows.get(LEARN.lesson1)?.mux_asset_id, 'asset1');
+  assert.deepEqual(audits, ['video.upload_abandoned']);
 });

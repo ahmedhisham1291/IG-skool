@@ -198,6 +198,7 @@ async function assetEvent(deps: WebhookDeps, type: string, raw: unknown): Promis
         next_asset_id: row.next_asset_id,
         next_status: row.next_status,
         next_error_message: row.next_error_message,
+        upload_started_at: row.upload_started_at,
       },
     );
   } else {

@@ -2,11 +2,15 @@
 // of deleted attachments, questions, caption tracks, kids and families, and uploads that were
 // never attached, in batches of 100. Only the cron secret may call it. A group Storage refuses is
 // logged, counted in `failed`, kept queued and listed after every other file (adr 0094).
+// It also settles the video uploads nobody finished with Mux (E-13, _shared/video_leftovers.ts).
 import type { z } from 'zod';
 import type { FileCleanupStore, StoredFile } from '../_shared/file_cleanup.ts';
 import type { Logger } from '../_shared/handler.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
+import type { Store } from '../_shared/ports.ts';
 import type { ScheduledSpec } from '../_shared/scheduled.ts';
+import { settleWaitingUploads } from '../_shared/video_leftovers.ts';
+import type { VideoDeps } from '../_shared/video_ports.ts';
 import { input, type output } from './schema.ts';
 
 export const BATCH = 100;
@@ -16,6 +20,10 @@ export interface CleanupDeps {
   files: FileCleanupStore;
   cronSecret: string | null;
   log: Logger;
+  /** The lesson videos and Mux (null while Mux is not set up: no upload is asked about). */
+  video: Pick<VideoDeps, 'videos' | 'mux'>;
+  store: Pick<Store, 'audit'>;
+  now: () => Date;
 }
 
 function byBucket(files: StoredFile[]): Map<string, string[]> {
@@ -47,26 +55,37 @@ async function removeBatch(deps: CleanupDeps, files: StoredFile[]): Promise<numb
   return failed.length;
 }
 
+type Removed = Omit<z.infer<typeof output>, 'uploads'>;
+
+async function removeFiles(deps: CleanupDeps, body: z.infer<typeof input>): Promise<Removed> {
+  // A refused file goes to the back of the queue, so a later batch of this run may hand it out
+  // again: each file is tried once per run, and a batch with nothing new ends the run.
+  const tried = new Set<string>();
+  let removed = 0;
+  let failed = 0;
+  for (let i = 0; i < (body.max_batches ?? DEFAULT_BATCHES); i++) {
+    const files = await deps.files.batch(BATCH);
+    const fresh = files.filter((f) => !tried.has(fileKey(f)));
+    if (fresh.length === 0) return { removed, failed, more: files.length > 0 };
+    for (const f of fresh) tried.add(fileKey(f));
+    const refused = await removeBatch(deps, fresh);
+    failed += refused;
+    removed += fresh.length - refused;
+    const waiting = files.length - (fresh.length - refused);
+    if (files.length < BATCH) return { removed, failed, more: waiting > 0 };
+  }
+  return { removed, failed, more: true };
+}
+
 export const spec: ScheduledSpec<typeof input, z.infer<typeof output>, CleanupDeps> = {
   name: 'storage-cleanup',
   input,
   async run(deps, body) {
-    // A refused file goes to the back of the queue, so a later batch of this run may hand it out
-    // again: each file is tried once per run, and a batch with nothing new ends the run.
-    const tried = new Set<string>();
-    let removed = 0;
-    let failed = 0;
-    for (let i = 0; i < (body.max_batches ?? DEFAULT_BATCHES); i++) {
-      const files = await deps.files.batch(BATCH);
-      const fresh = files.filter((f) => !tried.has(fileKey(f)));
-      if (fresh.length === 0) return { removed, failed, more: files.length > 0 };
-      for (const f of fresh) tried.add(fileKey(f));
-      const refused = await removeBatch(deps, fresh);
-      failed += refused;
-      removed += fresh.length - refused;
-      const waiting = files.length - (fresh.length - refused);
-      if (files.length < BATCH) return { removed, failed, more: waiting > 0 };
-    }
-    return { removed, failed, more: true };
+    const files = await removeFiles(deps, body);
+    const uploads = await settleWaitingUploads(
+      { store: deps.store, log: deps.log, now: deps.now, actorId: null, name: 'storage-cleanup' },
+      deps.video,
+    );
+    return { ...files, uploads };
   },
 };
