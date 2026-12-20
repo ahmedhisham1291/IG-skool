@@ -1,6 +1,8 @@
-// Runs before every page (Next.js "proxy", formerly middleware): a fresh CSP nonce, the session
-// refresh and the route guard. Static files and /api/health (for an uptime monitor) are skipped
-// by the matcher below.
+// Runs before every request (Next.js "proxy", formerly middleware): a fresh CSP nonce, the session
+// refresh and the route guard. The matcher skips only what Next serves by name without a page:
+// the build's static files, the image optimizer, the favicon, robots.txt and /api/health (for an
+// uptime monitor). Nothing is skipped by its extension: a route segment may end in ".png" and
+// still render a page and run its actions (docs/adr/0049, addendum of 20 Dec).
 
 import type { NextRequest } from 'next/server';
 
@@ -31,7 +33,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|robots.txt|api/health$|.*\\.(?:png|jpg|jpeg|svg|webp|ico|woff2?)$).*)',
-  ],
+  matcher: ['/((?!_next/static/|_next/image$|favicon\\.ico$|robots\\.txt$|api/health$).*)'],
 };

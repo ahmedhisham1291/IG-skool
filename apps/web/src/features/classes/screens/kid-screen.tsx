@@ -55,16 +55,6 @@ const lessonColumns = lessonColumn.columns([
     meta: { numeric: true, shrink: true },
     cell: (info) => formatPct(info.getValue()),
   }),
-  lessonColumn.accessor('best_exam_pct', {
-    header: k.colExam,
-    meta: { numeric: true, shrink: true },
-    cell: (info) => formatPct(info.getValue()),
-  }),
-  lessonColumn.accessor('exam_attempts_used', {
-    header: k.colTries,
-    meta: { numeric: true, shrink: true },
-    cell: (info) => k.tries(info.getValue(), info.row.original.exam_max_attempts),
-  }),
 ]);
 
 const unitColumn = dataTableColumns<UnitTestProgressRow>();

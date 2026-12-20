@@ -149,9 +149,10 @@ function lessonRow(kidIndex: number, lessonIndex: number): LessonProgressRow {
     last_position_s: 0,
     quiz_attempts_submitted: done ? 2 : current ? 1 : 0,
     best_quiz_pct: done ? Math.min(100, (plan.grades[lessonIndex] ?? 60) + 5) : current ? 50 : null,
-    exam_attempts_used: done ? 1 : 0,
-    exam_max_attempts: 2,
-    best_exam_pct: done ? (plan.grades[lessonIndex] ?? null) : null,
+    // A one-topic lesson has no exam (docs/adr/0112).
+    exam_attempts_used: 0,
+    exam_max_attempts: null,
+    best_exam_pct: null,
     completed_at: done ? '2026-12-01T09:00:00Z' : null,
     last_activity_at: done || current ? '2026-12-06T16:20:00Z' : null,
     status: done ? 'completed' : current ? 'in_progress' : 'not_started',

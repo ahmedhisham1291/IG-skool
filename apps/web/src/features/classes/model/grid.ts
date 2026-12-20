@@ -1,6 +1,7 @@
 // The class table: kids by lessons, with class averages. Pure: built from the rows of
 // kids_progress_summary and class_lesson_progress, which compute every number in SQL. Here they
-// are only arranged and averaged across kids.
+// are only arranged and averaged across kids. A lesson's grade is its best quiz; the kid's grade
+// is their unit tests' (docs/adr/0112).
 
 import type { LessonProgressRow, LessonStatus } from '@ig-skool/shared';
 
@@ -17,7 +18,6 @@ export interface GridCell {
   status: LessonStatus;
   watchedPct: number;
   bestQuizPct: number | null;
-  bestExamPct: number | null;
 }
 
 export interface GridKid {
@@ -32,7 +32,7 @@ export interface GridKid {
 
 export interface LessonAverage {
   completedPct: number | null;
-  examPct: number | null;
+  quizPct: number | null;
 }
 
 export interface ClassGrid {
@@ -85,7 +85,6 @@ export function buildClassGrid({ sections, summary, lessons }: ClassProgress): C
       status: row.status,
       watchedPct: row.watched_pct,
       bestQuizPct: row.best_quiz_pct,
-      bestExamPct: row.best_exam_pct,
     };
     cellsByKid.set(row.kid_id, cells);
   }
@@ -105,7 +104,7 @@ export function buildClassGrid({ sections, summary, lessons }: ClassProgress): C
     const cells = kids.map((kid) => kid.cells[lesson.id]).filter((c) => c !== undefined);
     lessonAverages[lesson.id] = {
       completedPct: average(cells.map((c) => (c.status === 'completed' ? 100 : 0))),
-      examPct: average(cells.map((c) => c.bestExamPct)),
+      quizPct: average(cells.map((c) => c.bestQuizPct)),
     };
   }
 
