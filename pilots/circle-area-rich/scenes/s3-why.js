@@ -60,8 +60,15 @@
         tSq = S.said('That is pi r squared'),
         tThin = S.said('Thinner slices'),
         tWait = S.said('Omar, wait');
+      // The thinner slices and the camera's move back fit the time the voice gives them.
+      const gThin = tWait - tThin,
+        t32 = tThin + 0.3 * gThin,
+        t64 = tThin + 0.6 * gThin,
+        tBack = tThin + 0.85 * gThin;
+      // The 17 slices reach the row before the voice says it is almost a rectangle.
+      const step = clamp((tRect - tLay - 1.7) / N, 0.15, 0.36);
       const kc = ease.io(prog(t, tWhy - 0.5, 2.4)),
-        ke = ease.io(prog(t, tThin + 4.2, 2.2));
+        ke = ease.io(prog(t, tBack, 2.2));
       const C = W3.cam({
         pos: mix(mix(room.pos, near.pos, kc), end.pos, ke),
         tgt: mix(mix(room.tgt, near.tgt, kc), end.tgt, ke),
@@ -87,13 +94,13 @@
       s += Places.table(C, t, { trayX: CX, board: t > tLay - 0.6 ? [OX - 5, OZ - 4, OX + W + 5, OZ + R + 4] : null });
       s += Places.plate(C, 52, -10) + Places.dates(C, -30, 34) + Places.teaGlass(C, 52, 32) + Places.teaGlass(C, 62, 24) + Places.honeyJar(C, 30, 34);
       // the feteer: whole with cut lines, then the slices
-      const nNow = t < tThin + 1.6 ? N : t < tThin + 3.4 ? 32 : 64;
+      const nNow = t < t32 ? N : t < t64 ? 32 : 64;
       if (t < tCut + 2.2) {
         s += Round.wholeFeteer(C, CX, CZ, TY + 0.6, R, N, ease.io(prog(t, tCut + 0.3, 1.8)));
       } else {
         const move = (j) => {
           const order = j === N ? N : j;
-          return clamp((t - (tLay + 0.6 + order * 0.36)) / 0.9);
+          return clamp((t - (tLay + 0.6 + order * step)) / 0.9);
         };
         const rowOnly = nNow !== N;
         s += Round.feteer(C, {
@@ -135,9 +142,9 @@
       if (kB > 0) s += C.line([[OX, Y, OZ + R + 3], [OX + W * kB, Y, OZ + R + 3]], `stroke="${Round.BLUE}" stroke-width="8" stroke-linecap="round" opacity="0.8"`);
       if (fadeL > 0.01) {
         const p = C.P(OX + W / 2, Y, OZ - 8.5);
-        s += HUD.timedPill(t, p.x, p.y, 'πr', tHalf + 0.2, { tone: 'brass', size: 46, out: tThin + 4.2 });
+        s += HUD.timedPill(t, p.x, p.y, 'πr', tHalf + 0.2, { tone: 'brass', size: 46, out: tBack });
         const q = C.P(OX + W / 2, Y, OZ + R + 7.5);
-        s += HUD.timedPill(t, q.x, q.y, 'πr', tHalf + 0.9, { tone: 'sky', size: 40, out: tThin + 4.2 });
+        s += HUD.timedPill(t, q.x, q.y, 'πr', tHalf + 0.9, { tone: 'sky', size: 40, out: tBack });
       }
       // the rectangle outline, while it is called almost a rectangle
       const kRe = ease.out(prog(t, tRect, 0.5)) * (1 - prog(t, tTall, 0.4));

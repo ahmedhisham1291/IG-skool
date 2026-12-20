@@ -12,7 +12,7 @@ const out = execFileSync(
   'sh',
   [
     '-c',
-    `ffmpeg -hide_banner -nostats -i "${track}" -af silencedetect=noise=-38dB:d=0.25 -f null - 2>&1`,
+    `ffmpeg -hide_banner -nostats -i "${track}" -af silencedetect=noise=-38dB:d=0.08 -f null - 2>&1`,
   ],
   { encoding: 'utf8', maxBuffer: 1e8 },
 );
@@ -36,7 +36,10 @@ for (const [id, sc] of Object.entries(V)) {
     const a = start + L.a,
       b = start + L.b;
     // first run overlapping the line
-    const r = runs.find((x) => x[1] > a - 0.4 && x[0] < b);
+    // the speech run starting nearest to the caption (runs split at pauses of 0.08 s or more)
+    const r = runs
+      .filter((x) => x[0] > a - 0.5 && x[0] < b)
+      .sort((x, y) => Math.abs(x[0] - a) - Math.abs(y[0] - a))[0];
     const d = r ? Math.abs(r[0] - a) : 99;
     n++;
     if (d > worst) {

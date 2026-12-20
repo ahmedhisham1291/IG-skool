@@ -48,6 +48,11 @@
       t = a + dur + (o.hold || 0) + (o.gap ?? 0.15);
       return { text: o.text, a, b: a + dur, end: a + dur + (o.hold || 0), n: words(o.text) };
     });
+    // Spoken as recorded, a line's picture hold may run into the next line: it ends there.
+    lines.forEach((L, i) => {
+      L.stop = i + 1 < lines.length ? lines[i + 1].a : Infinity;
+      L.end = Math.min(L.end, L.stop);
+    });
     const dur = voice ? voice.dur : Math.round((t + (def.tail ?? 1.5)) * 30) / 30;
     const wordAt = (L, k) => {
       let w0 = 0,
@@ -95,7 +100,9 @@
       return { s, t: s.dur - 1e-3, start: a - s.dur };
     },
     caption(s, t) {
-      const L = s.lines.find((l) => t >= l.a && t < l.end + (l === s.lines.at(-1) ? 1.2 : 0.25));
+      const L = s.lines.find(
+        (l) => t >= l.a && t < Math.min(l.stop, l.end + (l === s.lines.at(-1) ? 1.2 : 0.25)),
+      );
       return L ? L.text : '';
     },
   };
