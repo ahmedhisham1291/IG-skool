@@ -3569,7 +3569,6 @@ export type Database = {
           isSetofReturn: false;
         };
       };
-      record_published_content_sources: { Args: Record<PropertyKey, never>; Returns: number };
       register_push_token: {
         Args: { p_platform: Database['public']['Enums']['push_platform']; p_token: string };
         Returns: undefined;

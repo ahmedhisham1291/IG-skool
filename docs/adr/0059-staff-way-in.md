@@ -30,3 +30,13 @@ The reset email (`supabase/templates/recovery.html`) carries a 6-digit code, not
 - Auth's own limits on email sends and token checks count the panel's server as one address (review C-1); docs/SETUP.md says what to check, and that production needs custom SMTP.
 - A parent who asks for a reset on the panel gets the same code email as in the app; using it on the panel gives nothing. Their password stays as it was.
 - If Auth ever adds a lock on wrong recovery codes per account, this page needs no change; today the limit on token checks per address applies.
+
+## Addendum (review of 20 December, morning): a kid's parent is a parent, in the database
+
+`set-role` read the parent's kids and then wrote the role, and `create-kid` never asked whether its
+caller was still a parent, so an admin and a parent acting in the same second could leave a kid
+under a teacher. Both orders are now closed in SQL: `check_family_kid_limit()`, which already locks
+the parent row, refuses a kid whose parent row is not a `parent`; the trigger
+`profiles_parent_keeps_role` refuses to move a row with kids away from `parent` (SQLSTATE `IG003`).
+The function store turns `IG003` into `conflict`, so `set-role` still answers "A parent with kids
+stays a parent." when the kid arrived after its check.

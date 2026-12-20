@@ -792,9 +792,9 @@ CREATE OR REPLACE FUNCTION "public"."auth_lock_check"("p_kind" "text", "p_subjec
 declare
   v_fail_key text := 'auth-fail:' || p_kind || ':' || p_subject::text;
   v_lock_key text := 'auth-lock:' || p_kind || ':' || p_subject::text;
-  v_window timestamptz := to_timestamp(floor(extract(epoch from now()) / p_lock_s) * p_lock_s);
   v_failures integer;
 begin
+  perform pg_advisory_xact_lock(hashtext(v_fail_key));
   -- A lock row's window_start is the moment the lock began.
   delete from public.rate_limits r
   where r.key = v_lock_key and r.window_start <= now() - make_interval(secs => p_lock_s);
@@ -802,16 +802,18 @@ begin
     return false;
   end if;
 
-  delete from public.rate_limits r where r.key = v_fail_key and r.window_start < v_window;
+  -- A failure row's window_start is the moment of the failure.
+  delete from public.rate_limits r
+  where r.key = v_fail_key and r.window_start <= now() - make_interval(secs => p_lock_s);
   if p_valid then
     delete from public.rate_limits r where r.key = v_fail_key;
     return true;
   end if;
 
   insert into public.rate_limits as r (key, window_start, count)
-  values (v_fail_key, v_window, 1)
-  on conflict (key, window_start) do update set count = r.count + 1
-  returning r.count into v_failures;
+  values (v_fail_key, now(), 1)
+  on conflict (key, window_start) do update set count = r.count + 1;
+  select coalesce(sum(r.count), 0) into v_failures from public.rate_limits r where r.key = v_fail_key;
 
   if v_failures >= p_max then
     delete from public.rate_limits r where r.key = v_fail_key;
@@ -827,7 +829,7 @@ $$;
 ALTER FUNCTION "public"."auth_lock_check"("p_kind" "text", "p_subject" "uuid", "p_valid" boolean, "p_max" integer, "p_lock_s" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."auth_lock_check"("p_kind" "text", "p_subject" "uuid", "p_valid" boolean, "p_max" integer, "p_lock_s" integer) IS 'Counts a failed sign-in step and locks after p_max failures for p_lock_s seconds. False while locked.';
+COMMENT ON FUNCTION "public"."auth_lock_check"("p_kind" "text", "p_subject" "uuid", "p_valid" boolean, "p_max" integer, "p_lock_s" integer) IS 'Counts a failed sign-in step and locks for p_lock_s seconds once p_max failures fall inside any p_lock_s seconds. False while locked.';
 
 
 
@@ -1054,6 +1056,7 @@ CREATE OR REPLACE FUNCTION "public"."check_family_kid_limit"() RETURNS "trigger"
     AS $$
 declare
   v_max integer := public.family_max_kids();
+  v_parent_role public.app_role;
 begin
   if new.role <> 'kid' or new.parent_id is null then
     return new;
@@ -1062,7 +1065,10 @@ begin
      and new.role = old.role then
     return new;
   end if;
-  perform 1 from public.profiles p where p.id = new.parent_id for update;
+  select p.role into v_parent_role from public.profiles p where p.id = new.parent_id for update;
+  if v_parent_role <> 'parent' then
+    raise exception 'a kid''s parent must be a parent' using errcode = '23514';
+  end if;
   if (select count(*) from public.profiles k
       where k.parent_id = new.parent_id and k.role = 'kid' and k.id <> new.id) >= v_max then
     raise exception 'a family can have at most % kids', v_max using errcode = '23514';
@@ -2177,6 +2183,7 @@ CREATE OR REPLACE FUNCTION "public"."issue_device_code"("p_kid" "uuid", "p_paren
 declare
   v_expires timestamptz := now() + interval '10 minutes';
 begin
+  perform 1 from public.profiles p where p.id = p_kid for no key update;
   delete from public.device_codes d where d.kid_id = p_kid and d.used_at is null;
   delete from public.device_codes d where d.expires_at < now() - interval '1 day';
   begin
@@ -2989,6 +2996,22 @@ $$;
 ALTER FUNCTION "public"."panel_idle_limit"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."parent_keeps_role"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if exists (select 1 from public.profiles k where k.parent_id = old.id and k.role = 'kid') then
+    raise exception 'a parent with kids stays a parent' using errcode = 'IG003';
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."parent_keeps_role"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."profiles_school_year"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -3432,28 +3455,6 @@ $$;
 ALTER FUNCTION "public"."record_lesson_progress"("p_kid" "uuid", "p_lesson" "uuid", "p_watched_s" integer, "p_watched_pct" numeric, "p_position_s" integer, "p_completed_at" timestamp with time zone) OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."record_published_content_sources"() RETURNS integer
-    LANGUAGE "plpgsql"
-    SET "search_path" TO ''
-    AS $$
-declare
-  v_count integer;
-begin
-  update public.content_sources s set
-    published_pack_hash = s.pack_hash,
-    published_video_hash = s.video_hash
-  from public.lessons l
-  where l.id = s.lesson_id and l.status = 'published'
-    and s.pack_hash is not null and s.published_pack_hash is null;
-  get diagnostics v_count = row_count;
-  return v_count;
-end;
-$$;
-
-
-ALTER FUNCTION "public"."record_published_content_sources"() OWNER TO "postgres";
-
-
 CREATE OR REPLACE FUNCTION "public"."refuse_consent_text_change"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -3672,14 +3673,22 @@ ALTER FUNCTION "public"."require_admin"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."restore_kid_code"("p_code" "uuid") RETURNS "void"
-    LANGUAGE "sql" SECURITY DEFINER
+    LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
+begin
+  perform 1 from public.profiles p
+  where p.id = (select d.kid_id from public.device_codes d where d.id = p_code)
+  for no key update;
   update public.device_codes d set used_at = null
   where d.id = p_code and d.used_at is not null
     and not exists (
       select 1 from public.notification_events e where e.kind = 'kid_signed_in' and e.entity_id = p_code
+    )
+    and not exists (
+      select 1 from public.device_codes n where n.kid_id = d.kid_id and n.used_at is null
     );
+end;
 $$;
 
 
@@ -6190,6 +6199,10 @@ CREATE INDEX "device_codes_kid_id_idx" ON "public"."device_codes" USING "btree" 
 
 
 
+CREATE UNIQUE INDEX "device_codes_one_unused_per_kid" ON "public"."device_codes" USING "btree" ("kid_id") WHERE ("used_at" IS NULL);
+
+
+
 CREATE UNIQUE INDEX "device_codes_unused_hash" ON "public"."device_codes" USING "btree" ("code_hash") WHERE ("used_at" IS NULL);
 
 
@@ -6483,6 +6496,10 @@ CREATE OR REPLACE TRIGGER "plans_audit" AFTER INSERT OR DELETE OR UPDATE ON "pub
 
 
 CREATE OR REPLACE TRIGGER "profiles_family_kid_limit" BEFORE INSERT OR UPDATE OF "parent_id", "role" ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."check_family_kid_limit"();
+
+
+
+CREATE OR REPLACE TRIGGER "profiles_parent_keeps_role" BEFORE UPDATE OF "role" ON "public"."profiles" FOR EACH ROW WHEN ((("old"."role" = 'parent'::"public"."app_role") AND ("new"."role" <> 'parent'::"public"."app_role"))) EXECUTE FUNCTION "public"."parent_keeps_role"();
 
 
 
@@ -8077,6 +8094,11 @@ GRANT ALL ON FUNCTION "public"."panel_idle_limit"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."parent_keeps_role"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."parent_keeps_role"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."profiles_school_year"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."profiles_school_year"() TO "service_role";
 
@@ -8144,11 +8166,6 @@ GRANT ALL ON FUNCTION "public"."record_consent_text"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."record_lesson_progress"("p_kid" "uuid", "p_lesson" "uuid", "p_watched_s" integer, "p_watched_pct" numeric, "p_position_s" integer, "p_completed_at" timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."record_lesson_progress"("p_kid" "uuid", "p_lesson" "uuid", "p_watched_s" integer, "p_watched_pct" numeric, "p_position_s" integer, "p_completed_at" timestamp with time zone) TO "service_role";
-
-
-
-REVOKE ALL ON FUNCTION "public"."record_published_content_sources"() FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."record_published_content_sources"() TO "service_role";
 
 
 

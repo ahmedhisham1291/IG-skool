@@ -90,6 +90,7 @@ export interface Store {
   getProfile(id: string): Promise<Profile | null>;
   usernameExists(username: string): Promise<boolean>;
   listKids(parentId: string): Promise<Profile[]>;
+  /** Throws AppError `conflict` when it would move a parent with kids to another role. */
   updateProfile(id: string, patch: ProfilePatch): Promise<void>;
 
   /** The version of the current guardian consent text (`consent.guardian`), or null if unset. */
@@ -117,7 +118,10 @@ export interface Store {
    * False when it is used, expired, another kid's, or the kid or parent is not active.
    */
   useKidCode(codeId: string, kidId: string): Promise<boolean>;
-  /** restore_kid_code(): gives the code back when Auth could not make the session. */
+  /**
+   * restore_kid_code(): gives the code back when Auth could not make the session, unless the
+   * parent made a newer code meanwhile (the kid has one unused code at most).
+   */
   restoreKidCode(codeId: string): Promise<void>;
   /**
    * complete_kid_sign_in(): registers the session made with a used code and raises the parent's
