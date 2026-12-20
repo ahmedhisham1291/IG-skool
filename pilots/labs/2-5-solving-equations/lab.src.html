@@ -565,7 +565,9 @@
           svgS.setAttribute(
             'aria-label',
             'Balance scale. Left pan ' +
-              Kit.plain(L) +
+              (s.a === 1 ? '' : s.a) +
+              'x' +
+              (w.sL ? ' + ' + w.sL : '') +
               ', right pan ' +
               R +
               (level ? '. It is level.' : '. It is tipped: the ' + lighter + ' pan is lighter.'),
