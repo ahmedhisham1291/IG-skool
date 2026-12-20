@@ -17,6 +17,13 @@
     tired: { eyes: 'half', mouth: 'pant', brows: brows(2, 10, 2, 10), sweat: true },
     deadpan: { eyes: 'half', mouth: 'flat', brows: brows(0, 0, 9, 0), look: [0, 0.1] },
     listening: { eyes: 'open', mouth: 'rest', brows: brows(3, 0, 3, 0) },
+    // added with the cast of fourteen
+    puzzled: { eyes: 'open', mouth: 'o', brows: brows(-4, -10, 10, 12), look: [0.5, -0.6] },
+    excited: { eyes: 'wide', mouth: 'grin', brows: brows(10, 0, 10, 0), blush: true },
+    worried: { eyes: 'open', mouth: 'wavy', brows: brows(6, 16, 6, 16), look: [0, 0.2] },
+    determined: { eyes: 'open', mouth: 'flat', brows: brows(-3, -12, -3, -12), look: [0.2, 0] },
+    smug: { eyes: 'half', mouth: 'smirk', brows: brows(2, 0, 9, 4) },
+    cheer: { eyes: 'happy', mouth: 'laugh', brows: brows(9, 0, 9, 0), blush: true },
   };
   const limb = (a, b, hand) => ({ a, b, hand });
   const stance = { L: limb(-4, 0), R: limb(4, 0) };
@@ -59,7 +66,67 @@
       legs: { L: limb(-32, 12), R: limb(32, -12) },
     },
     holdPen: { arms: { L: rest.L, R: limb(36, 150, 'pen') }, legs: stance },
+    // added with the cast of fourteen
+    cheer: {
+      arms: { L: limb(-150, -172, 'open'), R: limb(150, 172, 'open') },
+      legs: { L: limb(-12, -4), R: limb(12, 4) },
+      squash: -0.03,
+    },
+    jump: {
+      arms: { L: limb(-140, -160, 'fist'), R: limb(140, 160, 'fist') },
+      legs: { L: limb(-30, 20), R: limb(30, -20) },
+      bob: -40,
+      noShadow: false,
+    },
+    puzzled: {
+      arms: { L: rest.L, R: limb(135, -150, 'open') },
+      legs: stance,
+      headTilt: 7,
+      armsBehind: true,
+    },
+    oops: {
+      arms: { L: limb(-14, -6, 'open'), R: limb(140, -158, 'open') },
+      legs: { L: limb(-6, -2), R: limb(8, 3) },
+      headTilt: -6,
+      armsBehind: true,
+    },
+    handsOnHips: {
+      arms: { L: limb(-40, 40, 'fist'), R: limb(40, -40, 'fist') },
+      legs: { L: limb(-9, -4), R: limb(9, 4) },
+    },
+    holdCard: { arms: { L: limb(-75, 42, 'fist'), R: limb(75, -42, 'fist') }, legs: stance },
+    holdUp: { arms: { L: rest.L, R: limb(150, 174, 'card') }, legs: stance },
+    holdItem: { arms: { L: rest.L, R: limb(28, 120, 'item') }, legs: stance },
+    sit: {
+      sit: true,
+      arms: { L: limb(-14, 6, 'fist'), R: limb(14, -6, 'fist') },
+      legs: { L: limb(-35, -6), R: limb(35, 6) },
+    },
+    sitSide: {
+      sit: true,
+      turn: 90,
+      arms: { L: limb(8, 60, 'fist'), R: limb(14, 70, 'fist') },
+      legs: { L: limb(84, 2), R: limb(88, 6) },
+    },
+    sitDesk: {
+      sit: true,
+      desk: true,
+      arms: { L: limb(-24, 74, 'fist'), R: limb(24, -74, 'fist') },
+      legs: { L: limb(-10, -3), R: limb(10, 3) },
+    },
+    sitWrite: {
+      sit: true,
+      desk: true,
+      arms: { L: limb(-24, 74, 'fist'), R: limb(18, -62, 'pen') },
+      legs: { L: limb(-10, -3), R: limb(10, 3) },
+      headTilt: 4,
+    },
   };
+  // Front-view sitting: the thighs come toward the viewer, so they are drawn short.
+  for (const n of ['sit', 'sitDesk', 'sitWrite']) {
+    poses[n].legs.L.k = 0.45;
+    poses[n].legs.R.k = 0.45;
+  }
   // Side-view cycles (turn 90): phase in radians; one stride is 2 pi.
   function cycle(ph, A) {
     const leg = (p) => {
@@ -101,5 +168,11 @@
       w = 0.16 / every;
     return u > 1 - w ? Math.sin(((u - (1 - w)) / w) * Math.PI) : 0;
   };
-  window.CastLibrary = { faces, poses, run, walk, talk, blink };
+  // Idle: a slow breath and a small sway, different for each seed, so a group never moves in step.
+  const idle = (t, seed = 0) => ({
+    bob: Math.sin(t * 2.1 + seed * 1.7) * 1.6,
+    headTilt: Math.sin(t * 0.8 + seed * 2.3) * 2.2,
+    lean: Math.sin(t * 0.6 + seed) * 0.8,
+  });
+  window.CastLibrary = { faces, poses, run, walk, talk, blink, idle };
 })();

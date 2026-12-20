@@ -25,7 +25,7 @@ const TYPES = {
 const ROOTS = {
   'fonts/jost/': 'node_modules/@fontsource-variable/jost/files/',
   'fonts/inter/': 'node_modules/@fontsource-variable/inter/files/',
-  'cast/': 'cast/',
+  'cast/': '../cast/',
   '': '',
 };
 
@@ -46,7 +46,9 @@ await page.route('**/*', async (r) => {
   const rel = decodeURIComponent(url.slice(ORIGIN.length).split('?')[0]);
   const key = Object.keys(ROOTS).find((k) => rel.startsWith(k));
   const file = path.join(here, ROOTS[key], rel.slice(key.length));
-  if (!file.startsWith(path.resolve(here))) return r.abort();
+  // the shared cast (pilots/cast/) is the one folder outside the pilot that may be served
+  const roots = [path.resolve(here), path.resolve(here, '../cast')];
+  if (!roots.some((d) => file.startsWith(d + path.sep))) return r.abort();
   try {
     return r.fulfill({
       body: await readFile(file),

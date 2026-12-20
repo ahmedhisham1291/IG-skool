@@ -6,11 +6,13 @@
   'use strict';
   const R = window.CastRig,
     Hd = window.CastHead,
-    L = window.CastLibrary;
+    L = window.CastLibrary,
+    P = window.CastProps;
   const defs = {};
 
   function draw(name, p) {
     const def = typeof name === 'string' ? defs[name] : name;
+    if (!def) throw new Error(`Cast: no character "${name}"`);
     const pose = { turn: 0, blink: 0, ...p };
     const turn = Math.abs(pose.turn),
       flip = pose.turn < 0;
@@ -32,7 +34,15 @@
     const armL = R.arm(def, shL, arms.L, side || back, pose),
       armR = R.arm(def, shR, arms.R, false, pose);
     const neck = [0, F.shoulderY - B.neck * 0.5];
-    const headSvg = `<g transform="rotate(${R.f(pose.headTilt || 0)} ${R.f(neck[0])} ${R.f(neck[1])})">${Hd.head(def, F.headC, turn, face, pose.blink, pose.mouth, pose.open)}</g>`;
+    const tilt = `rotate(${R.f(pose.headTilt || 0)} ${R.f(neck[0])} ${R.f(neck[1])})`;
+    const headSvg = `<g transform="${tilt}">${Hd.head(def, F.headC, turn, face, pose.blink, pose.mouth, pose.open, pose)}</g>`;
+    const hairBack = def.hair && (def.hair.long || def.hair.ponytail) && !def.hijab;
+    const backSvg = hairBack
+      ? `<g transform="${tilt}">${window.CastHair.back(def, F.headC[0], F.headC[1], turn, pose)}</g>`
+      : '';
+    const skirtSvg = R.skirt(def, F, hipL, hipR, legs, turn);
+    const card = pose.card ? P.chest(def, F, pose.card, turn) : '';
+    const desk = pose.desk ? P.desk(def, { side, ...(pose.desk.width ? pose.desk : {}) }) : '';
     let torsoSvg = R.torso(def, F, turn);
     if (flip && def.outfit.top.number)
       torsoSvg = torsoSvg.replace(
@@ -40,24 +50,64 @@
         (m, x) => `<text transform="scale(-1,1)" x="${-Number(x)}"`,
       );
     const upper = side
-      ? armL + torsoSvg + headSvg + armR
+      ? backSvg + armL + torsoSvg + headSvg + card + desk + armR
       : back
-        ? armL + armR + torsoSvg + headSvg
-        : torsoSvg + (pose.armsBehind ? armL + armR + headSvg : headSvg + armL + armR);
+        ? armL + armR + torsoSvg + headSvg + backSvg
+        : backSvg +
+          torsoSvg +
+          (pose.armsBehind ? armL + armR + headSvg : headSvg + card + desk + armL + armR);
     const lean = `rotate(${R.f(pose.lean || 0)} 0 ${R.f(F.hipY)})`;
     const shadow = pose.noShadow
       ? ''
       : `<ellipse cx="0" cy="2" rx="${R.f(B.shoulders * 0.75)}" ry="9" fill="#0A1A30" opacity="0.16"/>`;
     const sq = pose.squash || 0;
-    return `${shadow}<g transform="${flip ? 'scale(-1,1) ' : ''}scale(${R.f(1 + sq)},${R.f(1 - sq)})">${legsSvg}<g transform="${lean}">${upper}</g></g>`;
+    return `${shadow}<g transform="${flip ? 'scale(-1,1) ' : ''}scale(${R.f(1 + sq)},${R.f(1 - sq)})">${legsSvg}<g transform="${lean}">${skirtSvg}${upper}</g></g>`;
+  }
+
+  // A character without its own body lengths gets Omar's proportions, scaled to its height
+  // (legs and body) and build (widths). Omar keeps his own numbers.
+  const BASE = {
+    foot: 8,
+    shin: 46,
+    thigh: 44,
+    torso: 70,
+    neck: 6,
+    neckW: 18,
+    shoulders: 74,
+    hips: 58,
+    upperArm: 42,
+    foreArm: 38,
+    hand: 10,
+    arm: 16,
+    leg: 18,
+  };
+  function derive(def) {
+    if (def.body) return def;
+    const k = (def.height - BASE.neck - 1.88 * def.head.ry) / 168,
+      w = def.build ?? 1;
+    const body = {};
+    for (const [key, v] of Object.entries(BASE))
+      body[key] = ['neckW', 'shoulders', 'hips', 'arm', 'leg', 'hand'].includes(key)
+        ? v * w * (0.5 + 0.5 * k)
+        : v * k;
+    body.neck = BASE.neck;
+    return { ...def, body };
   }
 
   const pose = (name, over = {}) => ({ ...L.poses[name], ...over });
+  const order = [];
   window.Cast = {
-    define: (def) => {
+    define: (d) => {
+      const def = derive(d);
       defs[def.id] = def;
+      if (!order.includes(def.id)) order.push(def.id);
       return def;
     },
+    ids: () => order.slice(),
+    frame: (id, p = {}) => R.frame(defs[id], { turn: 0, ...p }),
+    chair: (id, turn = 0) => P.chair(defs[id], turn),
+    desk: (id, o = {}) => P.desk(defs[id], o),
+    idle: L.idle,
     get: (id) => defs[id],
     draw,
     pose,
