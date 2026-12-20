@@ -1,4 +1,4 @@
-/* Mohamed: an invented pupil of about 13 in the IG Skool cast (drawn from no photo). Glasses, short tight curls, teal hoodie, grey shorts, teal trainers. */
+/* Mohamed: an invented pupil of about 13 in the IG Skool cast (drawn from no photo). A tall top of tight curls, teal hoodie, grey shorts, teal trainers. */
 /* global Cast */
 Cast.define({
   id: 'mohamed',
@@ -26,10 +26,10 @@ Cast.define({
   hair: {
     style: 'coils',
     color: '#15121A',
-    volume: 3,
-    puff: 4,
+    volume: 13,
+    puff: 5,
     line: 0.5,
-    quiff: 0.5,
+    quiff: 1.1,
   },
   face: {
     jaw: 0.35,
@@ -41,10 +41,7 @@ Cast.define({
     mouthY: 0.53,
   },
   beard: null,
-  glasses: {
-    color: '#0F2542',
-    shape: 'rect',
-  },
+  glasses: null,
   outfit: {
     top: {
       kind: 'hoodie',
@@ -63,5 +60,5 @@ Cast.define({
   signature: '#17A2A0',
   colour: 'teal',
   personality: 'The organiser: makes a table, keeps the list, times the race.',
-  look: 'Glasses, short tight curls, teal hoodie, grey shorts, teal trainers.',
+  look: 'A tall top of tight curls, teal hoodie, grey shorts, teal trainers.',
 });

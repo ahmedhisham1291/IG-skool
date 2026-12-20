@@ -26,6 +26,9 @@
     'rehab',
   ];
   for (const id of ROTATION) if (!C.get(id)) throw new Error(`roster: ${id} is not loaded`);
+  // The owner's rule: no kid wears glasses.
+  for (const id of ROTATION)
+    if (C.get(id).glasses) throw new Error(`roster: ${id} wears glasses; no kid does`);
 
   // The kids of lesson number `index` (its place in the course, from 0): `n` kids in a row of
   // the rotation, starting `n` places after the previous lesson's, so neighbouring lessons never

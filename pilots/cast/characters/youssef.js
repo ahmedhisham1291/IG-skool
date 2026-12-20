@@ -1,4 +1,4 @@
-/* Youssef: an invented pupil of about 11 in the IG Skool cast (drawn from no photo). The smallest, round glasses, wavy brown hair with a fringe, orange T-shirt, navy shorts, orange trainers. */
+/* Youssef: an invented pupil of about 11 in the IG Skool cast (drawn from no photo). The smallest, wavy brown hair with a fringe, orange T-shirt, navy shorts, orange trainers. */
 /* global Cast */
 Cast.define({
   id: 'youssef',
@@ -46,10 +46,7 @@ Cast.define({
     ear: 1.1,
   },
   beard: null,
-  glasses: {
-    color: '#0F2542',
-    shape: 'round',
-  },
+  glasses: null,
   outfit: {
     top: {
       kind: 'tee',
@@ -68,5 +65,5 @@ Cast.define({
   signature: '#F39C35',
   colour: 'orange',
   personality: 'The youngest, who asks "why?" about everything, and is often right to.',
-  look: 'The smallest, round glasses, wavy brown hair with a fringe, orange T-shirt, navy shorts, orange trainers.',
+  look: 'The smallest, wavy brown hair with a fringe, orange T-shirt, navy shorts, orange trainers.',
 });

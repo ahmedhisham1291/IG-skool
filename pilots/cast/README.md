@@ -15,7 +15,10 @@ Where it should live: here (`pilots/cast/`) while the rich videos are pilots. Wh
 becomes the production video pipeline, move the folder unchanged to `tooling/lesson-video/cast/`
 next to the renderer, so the publishing workflow and every lesson read the same files.
 
-## The rule
+## The rules
+
+No kid wears glasses (the owner's decision): a new kid is never given them, and `roster.js`
+stops the page if any character has `glasses` set.
 
 A character never changes between videos: same face, hair, skin, height, clothes and colour.
 Changing a character means changing its file here, and every video that is rendered again
@@ -28,12 +31,12 @@ book) are.
 | ------- | --- | -------------------------------------------------------------------------- | --------------- | --------------------------------------------------------------------- |
 | Omar    | 12  | Dark curly hair, sky-blue football shirt 7, navy shorts (unchanged)        | sky blue        | The keen one: tries first, makes the odd slip and learns from it      |
 | Yassin  | 13  | Tall, short straight hair with a side parting, green football shirt 10     | football green  | Loves football: turns every problem into a match or a score           |
-| Youssef | 11  | The smallest, round glasses, wavy brown hair, orange T-shirt               | orange          | The youngest, who asks "why?" about everything                        |
+| Youssef | 11  | The smallest, wavy brown hair with a fringe, orange T-shirt                | orange          | The youngest, who asks "why?" about everything                        |
 | Eslam   | 13  | Deep brown skin, buzz cut, red hoodie, grey joggers                        | red             | The joker: a pun for every number, but he checks his working          |
 | Mahmoud | 14  | Tallest and broadest, neat short hair, white school polo, navy trousers    | white and navy  | The calm, careful one: estimates first, checks units last             |
 | Ahmed   | 12  | Fair skin, spiky hair, yellow T-shirt with a navy stripe, khaki shorts     | yellow          | The fast guesser: first with an answer, then has to show why          |
 | Yassir  | 12  | Straight black hair with a fringe, purple T-shirt, jeans                   | purple          | The drawer: sketches a picture or a diagram for every problem         |
-| Mohamed | 13  | Glasses, short tight curls, teal hoodie, grey shorts                       | teal            | The organiser: makes a table, keeps the list, times the race          |
+| Mohamed | 13  | A tall top of tight curls, teal hoodie, grey shorts, teal trainers         | teal            | The organiser: makes a table, keeps the list, times the race          |
 | Hussein | 12  | A tall quiff with a side parting, charcoal long-sleeved top, brass band    | charcoal, brass | The pattern spotter: quiet, then sees the rule nobody else saw        |
 | Layla   | 12  | Long straight hair with a light fringe, pink dress, navy leggings          | pink            | The leader: reads the question twice and plans before anyone starts   |
 | Hadeer  | 13  | Lavender hijab, white long-sleeved tunic, navy trousers                    | lavender        | The careful checker: finds the slip in everyone's working, her own too |
