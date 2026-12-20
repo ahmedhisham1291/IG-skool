@@ -51,8 +51,8 @@ describe('cardParts', () => {
     const parts = cardParts('Intro text.\n\n### Small\n\n## Steps\nOne.');
     expect(parts.map((p) => p.look)).toEqual(['plain', 'plain']);
     expect(isStyledCard(parts)).toBe(false);
-    expect(plainMarkdown(parts[0]!)).toBe('Intro text.\n\n### Small');
-    expect(plainMarkdown(parts[1]!)).toBe('## Steps\n\nOne.');
+    expect(parts[0] && plainMarkdown(parts[0])).toBe('Intro text.\n\n### Small');
+    expect(parts[1] && plainMarkdown(parts[1])).toBe('## Steps\n\nOne.');
     expect(cardParts('')).toEqual([]);
   });
 
