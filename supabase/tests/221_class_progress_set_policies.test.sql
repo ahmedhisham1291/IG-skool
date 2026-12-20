@@ -6,11 +6,16 @@
 -- another class, a weak session, a direct call through the API), that the set is exactly the one
 -- can_see_kid() allows, and that the class functions still answer what v_lesson_progress says.
 -- World: parent1 (kid1, kid2), parent2 (kid3); teacher1 teaches kid1 in class1, teacher2 kid3 in
--- class2; kid2 is in no class. Every kid has progress and attempts.
+-- class2; kid2 is in no class. Every kid has progress and attempts. A third published lesson with a
+-- published quiz and an unpublished exam makes each counting rule of v_lesson_progress show in the
+-- same_as_view cases: kid1 has two submitted quiz attempts with different scores and submission
+-- times after their start, a quiz attempt at 0 of 0 and an expired exam attempt at full marks; kid2
+-- has an attempt in progress on the unpublished exam and a submitted exam attempt at 0 of 0; kid3
+-- has watched the third lesson and has no attempt on it.
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(38);
+select plan(42);
 
 select tests.make_world();
 
@@ -20,6 +25,26 @@ insert into public.attempts (id, assessment_id, kid_id, status, started_at, subm
   ('22100000-0000-4000-8000-000000000001', tests.uid('quiz1'), tests.uid('kid1'), 'submitted', now(), now(), 10, 10),
   ('22100000-0000-4000-8000-000000000002', tests.uid('quiz1'), tests.uid('kid2'), 'in_progress', now(), null, null, null),
   ('22100000-0000-4000-8000-000000000003', tests.uid('exam1'), tests.uid('kid3'), 'expired', now(), now(), 2, 10);
+insert into public.lessons (id, section_id, title, status) values
+  ('22100000-0000-4000-8000-0000000000a3', tests.uid('section'), 'Third lesson', 'published');
+insert into public.assessments (id, kind, lesson_id, title, published, max_attempts) values
+  ('22100000-0000-4000-8000-0000000000b1', 'quiz', '22100000-0000-4000-8000-0000000000a3', 'Quiz 3', true, null),
+  ('22100000-0000-4000-8000-0000000000b2', 'exam', '22100000-0000-4000-8000-0000000000a3', 'Exam 3', false, 5);
+insert into public.attempts (id, assessment_id, kid_id, status, started_at, submitted_at, score, max_score) values
+  ('22100000-0000-4000-8000-000000000011', '22100000-0000-4000-8000-0000000000b1', tests.uid('kid1'), 'submitted',
+    now() - interval '3 days', now() - interval '2 days', 3, 10),
+  ('22100000-0000-4000-8000-000000000012', '22100000-0000-4000-8000-0000000000b1', tests.uid('kid1'), 'submitted',
+    now() - interval '5 days', now() - interval '4 days', 9, 10),
+  ('22100000-0000-4000-8000-000000000013', '22100000-0000-4000-8000-0000000000b1', tests.uid('kid1'), 'submitted',
+    now() - interval '6 days', now() - interval '6 days', 0, 0),
+  ('22100000-0000-4000-8000-000000000014', tests.uid('exam1'), tests.uid('kid1'), 'expired',
+    now() - interval '7 days', null, 10, 10),
+  ('22100000-0000-4000-8000-000000000015', '22100000-0000-4000-8000-0000000000b2', tests.uid('kid2'), 'in_progress',
+    now() - interval '1 day', null, null, null),
+  ('22100000-0000-4000-8000-000000000016', tests.uid('exam1'), tests.uid('kid2'), 'submitted',
+    now() - interval '8 days', now() - interval '8 days', 0, 0);
+insert into public.lesson_progress (kid_id, lesson_id, watched_s, watched_pct, updated_at) values
+  (tests.uid('kid3'), '22100000-0000-4000-8000-0000000000a3', 60, 10, now() - interval '9 days');
 
 -- Answers that do not abort the file when a function is missing: rows as sorted text, or null.
 create function pg_temp.rows_of(p_q text)
@@ -208,6 +233,21 @@ select throws_ok($$ select * from public.kids_progress_summary(tests.uid('class2
 select tests.authenticate_as(tests.uid('parent1'));
 select throws_ok($$ select * from public.class_progress_by_kid(tests.uid('class1')) $$, '42501', null,
   'a parent cannot read a class grid, even with their own kid in it');
+
+-- A weak session calling lesson_progress_of_kids() directly, and a kid calling the class functions
+select tests.authenticate_as(tests.uid('parent1'), 'aal1');
+select is(
+  pg_temp.vals_of(format('select kid_id from public.lesson_progress_of_kids(%L::uuid[])', (select array_agg(id) from ids))),
+  '{}'::text[], 'a weak parent session calling lesson_progress_of_kids() gets no row');
+select tests.authenticate_as(tests.uid('teacher1'), 'aal1');
+select is(
+  pg_temp.vals_of(format('select kid_id from public.lesson_progress_of_kids(%L::uuid[])', (select array_agg(id) from ids))),
+  '{}'::text[], 'a weak teacher session calling lesson_progress_of_kids() gets no row');
+select tests.authenticate_kid(tests.uid('kid1'));
+select throws_ok($$ select * from public.class_progress_by_kid(tests.uid('class1')) $$, '42501', null,
+  'a kid cannot read the grid of their own class');
+select throws_ok($$ select * from public.kids_progress_summary(tests.uid('class1')) $$, '42501', null,
+  'a kid cannot read the summary of their own class');
 
 select * from finish();
 rollback;

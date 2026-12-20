@@ -38,12 +38,18 @@ catalogue, and 10.1 s and 5.5 s with full years, past the 8-second statement lim
   checks, refusals and answers are unchanged.
 
 The access rule still lives once, in `can_see_kid()`. pgTAP 221 also checks, for a kid, a parent,
-another family, a teacher, another teacher and an editor, that `visible_kid_ids()` equals the set
-`can_see_kid()` allows, and that an admin, a weak session and `anon` get nothing from it.
+a teacher and another teacher, that `visible_kid_ids()` equals the set `can_see_kid()` allows; for
+another family, that it is that family's own kid (a fixed list); for an editor, that both are empty;
+and that an admin, a weak session and `anon` get nothing from it.
 
 The counting rules now have two formulations, the view and `lesson_progress_of_kids()`. pgTAP 221
-checks that they answer the same rows for a teacher, a parent, a kid and an admin; anyone who
-changes `v_lesson_progress` changes the function with it.
+checks that they answer the same rows for a teacher, a parent, a kid and an admin, in a world built
+so that each rule shows: two submitted quiz attempts with different scores and a submission later
+than the start, a quiz attempt at 0 of 0, an expired exam attempt at full marks, an attempt in
+progress on an unpublished exam, and a watched lesson with no attempt. Changing any one of these
+rules in the function alone (best percentage, statuses counted, the published filter, the zero
+guard, the status, the last activity) fails at least one case of 221. Anyone who changes
+`v_lesson_progress` changes the function with it.
 
 ## Options considered
 
