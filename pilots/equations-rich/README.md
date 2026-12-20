@@ -54,19 +54,19 @@ Sources and licences: all script, drawings and animation are our own work; fonts
 
 ## Voice
 
-The voiced version (7 min 15 s) uses one take of the whole narration in the owner's "IG Skoool"
+The voiced version (5 min 17 s) uses one take of the whole narration in the owner's "IG Skoool"
 voice (ElevenLabs eleven_v4, generation `T3ZdCcTARMS3guhbmy5a`), made through the ElevenLabs
 connector; "x" was sent as `/ɛks/` so it is read as the letter. The recording is not in the
-repository. `lib/voice.js` holds the timings the page uses: when it is loaded, every caption line
-and every `S.said('phrase')` takes its time from the recording (a word's start), not from the
-130-words-a-minute estimate.
+repository. The voice is used as recorded: no change of speed, pitch or spacing. Each scene's
+speech is one continuous slice of the take; silence is added only at the start and end of a scene
+and for the 5-second pause after "Pause the video". `lib/voice.js` holds the timings the page uses:
+when it is loaded, every caption line and every `S.said('phrase')` takes its time from the
+recording (a word's start), not from the 130-words-a-minute estimate.
 
-`voice/build.py` makes `lib/voice.js` and the narration track from the take: it finds each
-sentence by the word timings the connector returned (`voice/words.json`), cuts it at the silence
-next to it, slows it with rubberband (to about 145 words a minute, at most to 0.72 of its speed),
-and lays the sentences out scene by scene with the authored holds plus at least 0.6 s after each
-sentence (1.2 s after a question, 5.6 s after "Pause the video"). Run it in a work folder that has
-`take44.raw` (the take as 44.1 kHz mono float), `sil07.txt` (ffmpeg silencedetect at -40 dB,
-0.07 s) and `lines.json` (`node voice/lines.mjs > lines.json`, the silent timings). Then normalise
-`timeline.raw` to -16 LUFS (two-pass loudnorm), render the picture and add the sound with
-`-c:v copy`. Delete `lib/voice.js` to go back to the silent timing.
+`voice/build.py` makes `lib/voice.js` and the narration track from the take, using the word
+timings the connector returned (`voice/words.json`) to find each sentence and the measured
+silences for exact times. Run it in a work folder that has `take44.raw` (the take as 44.1 kHz mono
+float), `sil07.txt` (ffmpeg silencedetect at -40 dB, 0.07 s) and `lines.json`
+(`node voice/lines.mjs > lines.json`, the silent timings); it checks that every slice of the
+written `timeline.raw` equals the take sample for sample. Then encode it to AAC, render the
+picture and add the sound with `-c:v copy`. Delete `lib/voice.js` to go back to the silent timing.

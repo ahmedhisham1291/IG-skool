@@ -1,98 +1,86 @@
-# Builds the voiced timeline: sentence clips from the take (cut at the silences found next to the
-# aligned sentence starts), slowed per sentence with rubberband, laid out scene by scene with the
-# authored holds plus longer pauses; writes voice.js (per-line word times) and timeline.wav.
-import json, re, subprocess, numpy as np, os, math
+# Untouched take: each scene's speech is one continuous slice of the take (cut inside the silence
+# at the scene boundary); silence is added only at scene starts/ends and 5 s after "Pause the video".
+import json, re, numpy as np, math, os
 R=44100
 HERE=os.path.dirname(os.path.abspath(__file__))
 D=json.load(open('lines.json'))
 W=json.load(open(os.path.join(HERE,'words.json')))['words'][2:]
 sil=[tuple(map(float,l.split())) for l in open('sil07.txt')]
-x=np.fromfile('take44.raw',dtype=np.float32)
-L=len(x)/R
-# sentences in order, with their word slices
+x=np.fromfile('take44.raw',dtype=np.float32); L=len(x)/R
 sents=[]; wi=0
 for si,s in enumerate(D):
     for li,l in enumerate(s['lines']):
-        for k,p in enumerate(re.split(r'(?<=[.!?])\s+',l['text'])):
+        for p in re.split(r'(?<=[.!?])\s+',l['text']):
             n=len(p.split()); sents.append(dict(si=si,li=li,text=p,w0=wi,n=n)); wi+=n
-assert wi==len(W)
-# boundaries: silence nearest each aligned sentence start (alignment runs 0 to 0.4 s late)
 cuts=[]
 for k in range(1,len(sents)):
     ns=W[sents[k]['w0']]['start']
     c=[s for s in sil if -0.1<=ns-s[1]<=0.45]
-    assert c, sents[k]['text']
-    best=max(c,key=lambda s:(s[1]-s[0]) - 0.3*abs(ns-s[1]))
-    cuts.append(best)
-assert all(cuts[i][1]<=cuts[i+1][0] for i in range(len(cuts)-1)), 'not monotonic'
-PAD=0.04
+    cuts.append(max(c,key=lambda s:(s[1]-s[0]) - 0.3*abs(ns-s[1])))
 for k,s in enumerate(sents):
     a=0.0 if k==0 else cuts[k-1][1]
     b=L if k==len(sents)-1 else cuts[k][0]
     if k==len(sents)-1:
-        # speech end: last frame above -50 dB
         env=[20*math.log10(max(1e-7,np.sqrt((x[int(t*R):int((t+0.01)*R)]**2).mean()))) for t in np.arange(a,L-0.01,0.01)]
         b=a+0.01*(max(i for i,v in enumerate(env) if v>-50)+1)
-    s['ca']=max(0,a-PAD); s['cb']=min(L,b+PAD); s['sa']=a; s['sb']=b
-    s['rate']=s['n']/(b-a)*60
-    # word starts relative to the acoustic start: shift by the sentence's alignment offset
     off=W[s['w0']]['start']-a
-    s['wrel']=[max(0.0,min(b-a-0.05,W[s['w0']+j]['start']-off-a)) for j in range(s['n'])]
-    s['f']=min(0.92,max(0.72 if s['n']>=5 else 0.82,145/s['rate']))
-os.makedirs('clips',exist_ok=True)
-for k,s in enumerate(sents):
-    raw=f'clips/{k:03d}.raw'; out=f'clips/{k:03d}s.raw'
-    x[int(s['ca']*R):int(s['cb']*R)].tofile(raw)
-    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(R),'-ac','1','-i',raw,
-        '-af',f"rubberband=tempo={s['f']:.4f}:formant=preserved:transients=smooth,afade=t=in:d=0.015,areverse,afade=t=in:d=0.015,areverse",
-        '-f','f32le','-ar',str(R),'-ac','1',out],check=True)
-    s['clip']=np.fromfile(out,dtype=np.float32)
-# layout
-voice={}; tracks=[]; total=0; report=[]
-k=0
+    s.update(sa=a,sb=b,wt=[min(b-0.05,max(a,W[s['w0']+j]['start']-off)) for j in range(s['n'])])
+    s['wt'][0]=a
+# pieces: per scene, slices of the take [ca, cb) in samples; split after the Pause sentence
+PAUSE='Pause the video now, and work it out.'
+voice={}; segs=[]; out=[]; g=0
 for si,sc in enumerate(D):
-    lines=sc['lines']; t=lines[0]['a']; out=[]
-    pieces=[]
-    for li,l in enumerate(lines):
-        mine=[s for s in sents if s['si']==si and s['li']==li]
-        words=[]; a=None
-        for j,s in enumerate(mine):
-            if j>0:
-                nat=(s['sa']-mine[j-1]['sb'])/mine[j-1]['f']
-                t+=max(0.6, nat) + (0.6 if mine[j-1]['text'].endswith('?') else 0)
-            start=t+PAD/s['f']   # acoustic start inside the padded clip
-            pieces.append((t-PAD/s['f']*0, s['clip']))
-            # clip starts PAD before the speech, so place the clip at t - PAD/f... keep speech at t
-            pieces[-1]=(t-PAD/s['f'], s['clip'])
-            if a is None: a=t
-            words+= [round(t+w/s['f'],3) for w in s['wrel']]
-            t+= (s['sb']-s['sa'])/s['f']
-            report.append(dict(text=s['text'],rate=round(s['rate']),f=round(s['f'],2),out_rate=round(s['rate']*s['f'])))
-        b=t
+    ss=[s for s in sents if s['si']==si]
+    first,last=ss[0],ss[-1]
+    k0=sents.index(first); k1=sents.index(last)
+    # cut points: middle-ish of the boundary silences (inside silence), samples exact
+    ca = 0.0 if k0==0 else (cuts[k0-1][0]+cuts[k0-1][1])/2
+    cb = L if k1==len(sents)-1 else (cuts[k1][0]+cuts[k1][1])/2
+    lead=sc['lines'][0]['a']
+    breaks=[]   # (take time after which extra silence is inserted, seconds)
+    for s in ss:
+        if s['text']==PAUSE:
+            k=sents.index(s); m=(cuts[k][0]+cuts[k][1])/2; breaks.append((m,5.0))
+    pre=max(0.0, lead-(first['sa']-ca))
+    def tm(tt): return pre + (tt-ca) + sum(d for m,d in breaks if tt>m)
+    lines=[]
+    for li,l in enumerate(sc['lines']):
+        mine=[s for s in ss if s['li']==li]
+        words=[round(tm(w),3) for s in mine for w in s['wt']]
+        a=tm(mine[0]['sa']); b=tm(mine[-1]['sb'])
         hold=l['end']-l['b']
-        nxt=lines[li+1]['a'] if li+1<len(lines) else sc['dur']
-        orig_after=nxt-l['b']
-        after=max(orig_after+0.45,0.6)
-        if l['text'].rstrip().endswith('?'): after=max(after,1.2+hold)
-        out.append(dict(a=round(a,3),b=round(b,3),end=round(b+hold,3),words=words))
-        t=b+after
-    dur=round(t*30)/30
-    voice[sc['id']]=dict(dur=dur,lines=out)
-    buf=np.zeros(int(round(dur*R))+R,dtype=np.float32)
-    for p,c in pieces:
-        i0=int(round(p*R)); buf[i0:i0+len(c)]+=c
-    tracks.append(buf[:int(round(dur*R))])
-    total+=dur
-full=np.concatenate(tracks)
-full.tofile('timeline.raw')
+        lines.append(dict(a=round(a,3),b=round(b,3),hold=hold,words=words,pause=mine[-1]['text']==PAUSE))
+    for i,Lr in enumerate(lines):
+        nxt = lines[i+1]['a'] if i+1<len(lines) else None
+        if Lr['pause']: end=Lr['b']+5.0
+        else:
+            end=Lr['b']+Lr['hold']
+            if nxt is not None: end=min(end, max(Lr['b'], nxt-0.3))
+        Lr['end']=round(end,3); del Lr['hold']; del Lr['pause']
+    piece_len=(cb-ca)+sum(d for m,d in breaks)
+    orig_after=sc['dur']-sc['lines'][-1]['b']
+    speech_end=tm(last['sb'])
+    dur=max(pre+piece_len, speech_end+orig_after)
+    dur=math.ceil(dur*30)/30
+    voice[sc['id']]=dict(dur=dur,lines=lines)
+    # audio for the scene
+    buf=np.zeros(int(round(dur*R)),dtype=np.float32)
+    marks=[ca]+[m for m,d in breaks]+[cb]
+    for j in range(len(marks)-1):
+        t0,t1=marks[j],marks[j+1]
+        i0=int(round(t0*R)); i1=int(round(t1*R)); p=int(round(tm(t0+1e-6)*R))
+        buf[p:p+(i1-i0)]=x[i0:i1]; segs.append(dict(take=[i0,i1],out=g+p))
+    out.append(buf); g+=len(buf)
+full=np.concatenate(out); full.tofile('timeline.raw')
+json.dump(segs,open('segs.json','w'))
 json.dump(voice,open('voice.json','w'))
-json.dump(report,open('rates.json','w'),indent=0)
 with open(os.path.join(HERE,'..','lib','voice.js'),'w') as f:
-    f.write('// Narration timings from the recorded voice (generated by the voice build; do not edit by hand):\n'
+    f.write('// Narration timings from the recorded voice (generated by voice/build.py; do not edit by hand):\n'
             '// per scene its length, and per caption line its start, speech end, end with hold, and the\n'
             '// start of every word, in seconds of scene time.\n'
             '(function (root) {\n  root.VOICE = '+json.dumps(voice,separators=(',',':'))+';\n})(typeof window !== \'undefined\' ? window : globalThis);\n')
-print('total',round(total,2),'s', [v['dur'] for v in voice.values()])
-over=[r for r in report if r['out_rate']>150 and len(r['text'].split())>=3]
-print('sentences above 150 wpm after slowing:',len(over),'of',len(report))
-for r in sorted(over,key=lambda r:-r['out_rate'])[:10]: print(r)
+print('total',round(len(full)/R,2),[round(v['dur'],2) for v in voice.values()])
+# exactness check
+ok=all(np.array_equal(full[s['out']:s['out']+s['take'][1]-s['take'][0]], x[s['take'][0]:s['take'][1]]) for s in segs)
+cover=sum(s['take'][1]-s['take'][0] for s in segs)
+print('slices identical:',ok,'take samples used',cover,'of',len(x))

@@ -58,7 +58,7 @@
         balance: { left, right, unit: E.x },
         omar: pose,
         omarAt: [ox, 0.2],
-        cat: { mode: t > tNo && t < tNo + 2.2 ? 'startle' : 'sleep' },
+        cat: { mode: t > tNo && t < tNo + 1.7 ? 'startle' : 'sleep' },
       });
       let s = sh.svg;
       const { L, R } = sh.bal.pans;
@@ -69,7 +69,7 @@
         size: 42,
         out: tBags,
       });
-      s += HUD.timedPill(t, (L.x + R.x) / 2, 170, 'Left side = right side', tLevel + 1.6, {
+      s += HUD.timedPill(t, (L.x + R.x) / 2, 170, 'Left side = right side', tLevel + 1.2, {
         tone: 'green',
         size: 40,
         out: tHow,
@@ -94,7 +94,7 @@
           sh.cat.head.y - 70,
           sh.cat.head.x,
           sh.cat.head.y,
-          { size: 36, out: tNo + 2.2 },
+          { size: 36, out: tNo + 1.7 },
         );
       s += HUD.card(t, {
         a: tBags,
