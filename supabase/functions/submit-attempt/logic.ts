@@ -4,9 +4,9 @@
 // its answers in answer-question; here it is closed only when every question of its draw that
 // still exists has an answer (the way out when an editor removed the last unanswered one), and
 // otherwise refused (adr 0050, addendum of 20 December). A closed attempt answers with its stored
-// result, so a repeated call changes nothing. An answer to a question that is no longer in the exam is left
-// out, and so is one whose key cannot be marked: score_attempt() counts neither in the score or
-// in max_score (adr 0047), and the unmarkable question is logged for staff to repair.
+// result, so a repeated call changes nothing. An answer to a question that is no longer in the
+// exam is left out, and so is one whose key cannot be marked: score_attempt() counts neither in
+// the score or in max_score (adr 0047), and the unmarkable question is logged for staff to repair.
 import type { z } from 'zod';
 import {
   type AnswerInput,
