@@ -42,7 +42,7 @@ book) are.
 | Rehab   | 13  | Burgundy hijab, cream long-sleeved top, long navy skirt                    | burgundy        | The bold one: volunteers first, says "let me try" out loud            |
 | Aya     | 13  | Olive hijab with a cream under-band, one end over the shoulder; sand tunic | olive           | The explainer: puts any idea into simple words for the others         |
 | Talia   | 12  | Big shoulder-length curls with a lime headband, lime T-shirt, jeans        | lime            | The builder: wants to measure it, cut it and make it for real         |
-| Nadeen  | 14  | Tallest girl, high bun, round blue glasses, royal-blue hoodie, grey skirt  | royal blue      | The quick calculator: loves mental maths and its shortcuts            |
+| Nadeen  | 14  | Tallest girl, high bun, royal-blue hoodie, grey pleated skirt              | royal blue      | The quick calculator: loves mental maths and its shortcuts            |
 
 Four girls wear a hijab (Hadeer, Rehab, Hana, Aya) and four do not (Layla, Noha, Talia, Nadeen); the owner chose this.
 

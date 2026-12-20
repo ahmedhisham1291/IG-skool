@@ -1,4 +1,4 @@
-/* Nadeen: an invented pupil of about 14 in the IG Skool cast (drawn from no photo). The tallest girl, high bun, round royal-blue glasses, royal-blue hoodie, grey pleated skirt over dark leggings. */
+/* Nadeen: an invented pupil of about 14 in the IG Skool cast (drawn from no photo). The tallest girl, high bun, royal-blue hoodie, grey pleated skirt over dark leggings. */
 /* global Cast */
 Cast.define({
   id: 'nadeen',
@@ -54,10 +54,7 @@ Cast.define({
     lip: '#C0566A',
   },
   beard: null,
-  glasses: {
-    color: '#3F5BC4',
-    shape: 'round',
-  },
+  glasses: null,
   outfit: {
     top: {
       kind: 'hoodie',
@@ -79,5 +76,5 @@ Cast.define({
   signature: '#3F5BC4',
   colour: 'royal blue',
   personality: 'The quick calculator: loves mental maths and its shortcuts.',
-  look: 'The tallest girl, high bun, round royal-blue glasses, royal-blue hoodie, grey pleated skirt over dark leggings.',
+  look: 'The tallest girl, high bun, royal-blue hoodie, grey pleated skirt over dark leggings.',
 });
