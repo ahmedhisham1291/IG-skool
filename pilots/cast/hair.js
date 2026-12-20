@@ -91,6 +91,7 @@
         s += `<path d="M ${f(a[0])} ${f(a[1] - 2)} Q ${f(a[0] + 2)} ${f((a[1] + b[1]) / 2)} ${f(b[0] + (b[0] - cx) * 0.1)} ${f(b[1] + 6)}" fill="none" stroke="${shade(H.color, 0.32)}" stroke-width="2.5" stroke-linecap="round"/>`;
       }
     }
+    if (H.headband) s += window.CastHair.headband(def, cx, cy, turn, outer);
     return s;
   }
 
@@ -102,7 +103,10 @@
       ry = def.head.ry,
       th = rad(turn);
     let s = '';
-    if (H.long) {
+    const X = window.CastHair;
+    if (H.bun) s += X.bun(def, cx, cy, turn);
+    if (H.long && H.style === 'curly') s += X.curls(def, cx, cy, turn, pose);
+    else if (H.long) {
       const w = (rx + H.puff) * (H.long.width ?? 1.08) * (0.8 + 0.2 * Math.abs(Math.cos(th))),
         bx = cx - Math.sin(th) * rx * 0.3,
         yb = cy + ry * H.long.length,
@@ -175,6 +179,7 @@
     const d = `M ${f(bx - rx - 9)} ${f(cy - ry * 0.2)} C ${f(bx - rx - 12)} ${f(cy + ry * 0.7)} ${f(bx - w)} ${f(cy + ry * 1.0)} ${f(bx - w)} ${f(cy + ry * 1.35)} Q ${f(bx - w * 0.6)} ${f(yb)} ${f(bx)} ${f(yb + ry * 0.08)} Q ${f(bx + w * 0.6)} ${f(yb)} ${f(bx + w)} ${f(cy + ry * 1.35)} C ${f(bx + w)} ${f(cy + ry * 1.0)} ${f(bx + rx + 12)} ${f(cy + ry * 0.7)} ${f(bx + rx + 9)} ${f(cy - ry * 0.2)} Z`;
     let s = `<path d="${d}" fill="${J.color}" stroke="${OUT}" stroke-width="3.5" stroke-linejoin="round"/>`;
     s += `<path d="M ${f(bx - w * 0.55)} ${f(cy + ry * 1.2)} Q ${f(bx - w * 0.2)} ${f(cy + ry * 1.55)} ${f(bx + w * 0.25)} ${f(cy + ry * 1.62)}" fill="none" stroke="${shade(J.color, -0.18)}" stroke-width="3" stroke-linecap="round"/>`;
+    if (J.drape) s += window.CastHair.drape(def, cx, cy, turn);
     return s;
   }
   function hijabFront(def, cx, cy, turn) {
@@ -197,6 +202,7 @@
       edge = `<ellipse cx="${f(fx)}" cy="${f(fy)}" rx="${f(fw + 3.5)}" ry="${f(fh + 3.5)}" fill="none" stroke="${J.edge || shade(J.color, -0.2)}" stroke-width="4"/>`;
     }
     let s = `<path d="${outer}${hole}" fill="${J.color}" fill-rule="evenodd" stroke="${OUT}" stroke-width="3.5"/>${edge}`;
+    if (J.band && v > -0.2) s += window.CastHair.underBand(def, cx, cy, turn);
     // a soft fold over the crown
     s += `<path d="M ${f(cx - rx * 0.5 + rx * Math.sin(th) * 0.3)} ${f(cy - ry * 0.98)} Q ${f(cx + rx * Math.sin(th) * 0.3)} ${f(cy - ry * 1.12)} ${f(cx + rx * 0.55 + rx * Math.sin(th) * 0.3)} ${f(cy - ry * 0.9)}" fill="none" stroke="${shade(J.color, 0.22)}" stroke-width="3" stroke-linecap="round"/>`;
     return s;

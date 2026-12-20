@@ -1,4 +1,4 @@
-// The cast sheet for the owner: all fourteen in a row at their heights, then one panel each with
+// The cast sheet for the owner: all seventeen in a row at their heights, then one panel each with
 // the front view, three expressions, one action pose, the colour and the personality.
 /* global Cast */
 (() => {
@@ -37,9 +37,14 @@
     mohamed: [['determined', 'explaining', 'happy'], 'count', 'Counting'],
     hussein: [['thinking', 'smug', 'surprised'], 'pointUp', 'Spotted the pattern'],
     rehab: [['determined', 'excited', 'laughing'], 'cheer', 'Let me try!'],
+    aya: [['explaining', 'happy', 'thinking'], 'present', 'Explaining it'],
+    talia: [['excited', 'determined', 'laughing'], 'ruler', 'Measuring it'],
+    nadeen: [['smug', 'thinking', 'proud'], 'card56', 'Seven eights? 56'],
   };
   const action = (id, a) => {
     if (a === 'run') return { ...Cast.run(1.1), face: 'happy' };
+    if (a === 'ruler') return Cast.pose('holdItem', { face: 'excited', props: { item: 'ruler' } });
+    if (a === 'card56') return Cast.pose('holdCard', { face: 'smug', card: '56' });
     if (a === 'ball') return Cast.pose('holdItem', { face: 'excited', props: { item: 'ball' } });
     if (a === 'card') return Cast.pose('holdCard', { face: 'proud', card: '3.5' });
     if (a === 'holdUp') return Cast.pose('holdUp', { face: 'excited', props: { card: '42' } });
@@ -57,7 +62,7 @@
   s += text(
     104,
     214,
-    'Fourteen invented school friends, about 11 to 14. One rig, one look each, the same in every video.',
+    'Seventeen invented school friends, about 11 to 14. One rig, one look each, the same in every video.',
     36,
     { color: MUTED },
   );
@@ -66,7 +71,7 @@
   const kids = Cast.roster(),
     byH = kids.slice().sort((a, b) => a.height - b.height);
   const base = 900,
-    K = 1.6,
+    K = 1.42,
     slot = (W - 200) / kids.length;
   for (const h of [100, 200, 300])
     s += `<path d="M 100 ${base - h * 1.6} H ${W - 100}" stroke="${LINE}" stroke-width="2" stroke-dasharray="6 10"/>`;
@@ -75,7 +80,7 @@
     const x = 100 + slot * (i + 0.5);
     s += fig(d.id, Cast.pose('stand', { face: 'happy', turn: i % 2 ? -12 : 12 }), x, base, K);
     s += `<rect x="${f(x - 40)}" y="${base + 18}" width="80" height="8" rx="4" fill="${d.signature}" stroke="${INK}" stroke-width="1.5"/>`;
-    s += text(x, base + 70, d.name, 36, { font: 'Jost', weight: 600, anchor: 'middle' });
+    s += text(x, base + 70, d.name, 32, { font: 'Jost', weight: 600, anchor: 'middle' });
     s += text(x, base + 108, `${d.age}`, 28, { color: MUTED, anchor: 'middle' });
   });
 
@@ -84,8 +89,8 @@
   s += text(140, 1112, 'Faces', 40, { font: 'Jost', weight: 600 });
   kids.forEach((d, i) => {
     const x = 100 + slot * (i + 0.5);
-    s += bust(d.id, { face: 'happy' }, x, 1238, 1.32);
-    s += text(x, 1372, d.name, 28, { font: 'Jost', weight: 600, anchor: 'middle' });
+    s += bust(d.id, { face: 'happy' }, x, 1238, 1.16);
+    s += text(x, 1372, d.name, 26, { font: 'Jost', weight: 600, anchor: 'middle' });
   });
 
   // One panel per kid, in the rotation order: 3 columns, the closing note in the last place.
@@ -135,8 +140,8 @@
     s += text(ax, y0 + 802, actLabel, 24, { color: MUTED, anchor: 'middle' });
   });
   // the closing note fills the last place of the grid
-  const nx = 100 + 2 * (pw + gap),
-    ny = top0 + 4 * (ph + gap);
+  const nx = 100 + (kids.length % cols) * (pw + gap),
+    ny = top0 + Math.floor(kids.length / cols) * (ph + gap);
   s += `<rect x="${f(nx)}" y="${ny}" width="${f(pw)}" height="${ph}" rx="20" fill="${INK}"/>`;
   [
     ['How the cast is used', 48, 'Jost', 600, '#FFFFFF'],
@@ -150,14 +155,14 @@
     ['who always gets it wrong.', 28],
     ['No teacher: the narrator speaks over the scenes.', 28],
     ['', 16],
-    ['Hadeer, Rehab and Hana wear a hijab;', 28, 'Inter', 600, '#C9A35B'],
-    ['Layla and Noha do not.', 28, 'Inter', 600, '#C9A35B'],
+    ['Hadeer, Rehab, Hana and Aya wear a hijab;', 28, 'Inter', 600, '#C9A35B'],
+    ['Layla, Noha, Talia and Nadeen do not.', 28, 'Inter', 600, '#C9A35B'],
   ].reduce((y, [t, size, font, weight, color]) => {
     if (t) s += text(nx + 56, y, t, size, { font, weight, color: color || '#DCE2EA' });
     return y + size * 1.7;
   }, ny + 110);
 
-  const H = top0 + 5 * (ph + gap) + 60;
+  const H = top0 + Math.ceil((kids.length + 1) / cols) * (ph + gap) + 60;
   const v = document.getElementById('v');
   v.setAttribute('width', W);
   v.setAttribute('height', H);

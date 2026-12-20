@@ -51,7 +51,7 @@
     const neck = [0, F.shoulderY - B.neck * 0.5];
     const tilt = `rotate(${R.f(pose.headTilt || 0)} ${R.f(neck[0])} ${R.f(neck[1])})`;
     const headSvg = `<g transform="${tilt}">${Hd.head(def, F.headC, turn, face, pose.blink, pose.mouth, pose.open, pose)}</g>`;
-    const hairBack = def.hair && (def.hair.long || def.hair.ponytail) && !def.hijab;
+    const hairBack = def.hair && (def.hair.long || def.hair.ponytail || def.hair.bun) && !def.hijab;
     const backSvg = hairBack
       ? `<g transform="${tilt}">${window.CastHair.back(def, F.headC[0], F.headC[1], turn, pose)}</g>`
       : '';

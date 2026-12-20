@@ -1,6 +1,6 @@
 # IG Skool cast (shared by every lesson video)
 
-Fourteen invented school friends, about 11 to 14, drawn by one rig. No character is drawn from a
+Seventeen invented school friends (nine boys, eight girls), about 11 to 14, drawn by one rig. No character is drawn from a
 photo of a person. There is no teacher character: the narrator speaks over the scenes.
 
 This folder is the one copy of the cast. Every lesson video loads these files; a lesson never
@@ -40,8 +40,11 @@ book) are.
 | Noha    | 12  | High ponytail, coral T-shirt, denim skirt over dark leggings               | coral           | The racer: fastest runner in the yard, loves timing and speed         |
 | Hana    | 11  | Soft mint hijab, mint dress with a white collar and long sleeves           | mint            | The dreamer: imagines the story behind the numbers                    |
 | Rehab   | 13  | Burgundy hijab, cream long-sleeved top, long navy skirt                    | burgundy        | The bold one: volunteers first, says "let me try" out loud            |
+| Aya     | 13  | Olive hijab with a cream under-band, one end over the shoulder; sand tunic | olive           | The explainer: puts any idea into simple words for the others         |
+| Talia   | 12  | Big shoulder-length curls with a lime headband, lime T-shirt, jeans        | lime            | The builder: wants to measure it, cut it and make it for real         |
+| Nadeen  | 14  | Tallest girl, high bun, round blue glasses, royal-blue hoodie, grey skirt  | royal blue      | The quick calculator: loves mental maths and its shortcuts            |
 
-Three girls wear a hijab (Hadeer, Rehab, Hana) and two do not (Layla, Noha); the owner chose this.
+Four girls wear a hijab (Hadeer, Rehab, Hana, Aya) and four do not (Layla, Noha, Talia, Nadeen); the owner chose this.
 
 Nobody is "the one who gets it wrong": the slip in a video goes to whoever is next in turn, and
 the kid who finds it is different from the kid who made it.
@@ -51,7 +54,7 @@ the kid who finds it is different from the kid who made it.
 Two or three kids per video. `Cast.choose(index, n)` gives the kids of lesson number `index`
 (its place in the course, from 0): `n` kids in a row of a fixed rotation (`roster.js`), moving on
 `n` places per lesson. Neighbouring lessons never share a kid, every kid appears as often as the
-others, and every group of three has at least one girl. A script may name its kids instead when
+others, and every group of three has at least one girl (with nine boys and eight girls a pair can be two boys; use three when a girl is wanted). A script may name its kids instead when
 the story needs one (Yassin for a football problem); it then notes why in its README.
 
 ## Files and load order
@@ -59,14 +62,15 @@ the story needs one (Yassin for a football problem); it then notes why in its RE
 ```html
 <script src="/cast/rig.js"></script>       <!-- skeleton, limbs, torso and clothes -->
 <script src="/cast/hair.js"></script>      <!-- hair styles and the hijab -->
+<script src="/cast/hair-extra.js"></script> <!-- bun, long curls, headband, scarf under-band and drape -->
 <script src="/cast/face.js"></script>      <!-- each kid's own face shape, eyes, brows, nose, mouth -->
 <script src="/cast/head.js"></script>      <!-- the head drawn through those features -->
 <script src="/cast/props.js"></script>     <!-- answer card, ball, book, box, chair, desk -->
 <script src="/cast/library.js"></script>   <!-- expressions, poses, classic cycles, talk, blink, idle -->
 <script src="/cast/cast.js"></script>      <!-- Cast.draw and friends -->
 <script src="/cast/motion.js"></script>    <!-- natural motion (leave it out only with classic.js) -->
-<script src="/cast/characters/omar.js"></script> <!-- one file per kid used, or all 14 -->
-<script src="/cast/roster.js"></script>    <!-- only with all 14 loaded: Cast.choose, Cast.roster -->
+<script src="/cast/characters/omar.js"></script> <!-- one file per kid used, or all 17 -->
+<script src="/cast/roster.js"></script>    <!-- only with all 17 loaded: Cast.choose, Cast.roster -->
 ```
 
 A kid is only data: `characters/<id>.js` calls `Cast.define({...})` with height, build, skin,

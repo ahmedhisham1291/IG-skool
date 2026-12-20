@@ -4,7 +4,8 @@
 (function () {
   'use strict';
   const C = window.Cast;
-  // The rotation: girls sit every third place, so any three kids in a row include a girl.
+  // The rotation: no three boys in a row (counting round the end), so any three kids in a row
+  // include a girl.
   const ROTATION = [
     'omar',
     'layla',
@@ -12,12 +13,15 @@
     'youssef',
     'hadeer',
     'eslam',
+    'aya',
     'mahmoud',
     'noha',
     'ahmed',
+    'talia',
     'yassir',
     'hana',
     'mohamed',
+    'nadeen',
     'hussein',
     'rehab',
   ];

@@ -1,4 +1,4 @@
-// The cast test clip: a school yard; the fourteen walk in, wave with their names, react, three
+// The cast test clip: a school yard; the seventeen walk in, wave with their names, react, three
 // run a lap, Youssef sits on the bench, and everyone cheers. Silent, 1920 x 1080, 26 seconds.
 /* global Cast */
 (() => {
@@ -89,17 +89,27 @@
   };
 
   // ----- who stands where ------------------------------------------------------------------
-  const BACK = ['youssef', 'hana', 'ahmed', 'layla', 'hadeer', 'eslam', 'mahmoud'];
-  const FRONT = ['hussein', 'noha', 'omar', 'rehab', 'yassin', 'mohamed', 'yassir'];
+  const BACK = [
+    'youssef',
+    'hana',
+    'ahmed',
+    'talia',
+    'layla',
+    'hadeer',
+    'nadeen',
+    'eslam',
+    'mahmoud',
+  ];
+  const FRONT = ['hussein', 'noha', 'omar', 'aya', 'rehab', 'yassin', 'mohamed', 'yassir'];
   const kids = [];
-  BACK.forEach((id, i) => kids.push({ id, row: 0, x: 300 + i * 220, y: 760, s: 1.0, i }));
-  FRONT.forEach((id, i) => kids.push({ id, row: 1, x: 410 + i * 220, y: 975, s: 1.2, i }));
+  BACK.forEach((id, i) => kids.push({ id, row: 0, x: 290 + i * 185, y: 760, s: 1.0, i }));
+  FRONT.forEach((id, i) => kids.push({ id, row: 1, x: 330 + i * 200, y: 975, s: 1.2, i }));
   kids.forEach((k, n) => {
     k.seed = n * 0.7;
     // back row enters from the left, front row from the right, the farthest first
-    const order = k.row === 0 ? 6 - k.i : k.i;
+    const order = k.row === 0 ? BACK.length - 1 - k.i : k.i;
     k.from = k.row === 0 ? -140 : W + 140;
-    k.start = 0.8 + order * 0.6 + k.row * 0.2;
+    k.start = 0.8 + order * 0.5 + k.row * 0.2;
     k.speed = 230 * k.s;
     k.arrive = k.start + Math.abs(k.x - k.from) / k.speed;
   });
@@ -129,6 +139,9 @@
     noha: () => Cast.pose('thumbsUp', { face: 'excited' }),
     omar: () => Cast.pose('celebrate', { face: 'laughing' }),
     yassin: () => Cast.pose('holdItem', { face: 'excited', props: { item: 'ball' } }),
+    aya: () => Cast.pose('present', { face: 'explaining' }),
+    talia: () => Cast.pose('holdItem', { face: 'excited', props: { item: 'ruler' } }),
+    nadeen: () => Cast.pose('holdCard', { face: 'smug', card: '56' }),
   };
 
   const stand = (k, t, face = 'happy') => ({
@@ -156,7 +169,7 @@
       const end = { ...stand(k, t), turn: 0 };
       const last = { ...Cast.walk(phase(Math.abs(k.x - k.from), 'walk')), turn: 90 * dir };
       pose = mix(last, end, io(settle));
-      const w = WAVE0 + waveOrder.indexOf(k.id) * 0.36;
+      const w = WAVE0 + waveOrder.indexOf(k.id) * 0.29;
       if (t >= w && t < REACT0)
         pose = mix(
           pose,
@@ -241,7 +254,7 @@
   // A name label over the head: a white pill with the kid's colour.
   function label(k, P, t) {
     const d = Cast.get(k.id),
-      w = WAVE0 + waveOrder.indexOf(k.id) * 0.36;
+      w = WAVE0 + waveOrder.indexOf(k.id) * 0.29;
     if (t < w || P.x < -200) return '';
     const p = back(clamp((t - w) / 0.4));
     // the back row's names sit over their heads, the front row's on the floor under their feet,
