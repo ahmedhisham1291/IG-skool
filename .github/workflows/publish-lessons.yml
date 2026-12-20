@@ -42,7 +42,9 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    # A rich video takes about an hour to draw on the runner (docs/adr/0116). The run key
+    # lasts 180 minutes, the longest the database allows (content_publish_tokens_short).
+    timeout-minutes: 175
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:

@@ -23,7 +23,7 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**`, `tooling/
    the migrations and deploy `content-publish`, `mux-upload-url` and `mux-webhook` itself;
    otherwise it deploys nothing, leaves a notice (a warning when GitHub could not be read) and
    goes on. Then it makes a random key for this run and stores only its SHA-256 in
-   `content_publish_tokens` (valid 150 minutes). Only this step sees `SUPABASE_ACCESS_TOKEN`.
+   `content_publish_tokens` (valid 180 minutes; a run may take 175). Only this step sees `SUPABASE_ACCESS_TOKEN`.
 2. **Check.** The repository's own checks run first (`tooling/labs/labs.mjs --check`,
    `tooling/diagrams/diagrams.mjs --check`; more can be listed in
    `tooling/content-publish/config.json`), then every pack is read by the same schema as the panel.
