@@ -67,10 +67,10 @@ Deno.test('weekly-report: each parent gets one email with a summary per kid', as
   assert.match(toParent1.text, /from 29 November to 6 December/);
   assert.match(toParent1.text, /Laila\n- Lessons completed this week: 2\n/);
   assert.match(toParent1.text, /Exams submitted this week: 2, average 85%/);
-  assert.match(toParent1.text, /All lessons: 5 of 12 completed, average grade 76%/);
+  assert.match(toParent1.text, /All lessons: 5 of 12 completed, average chapter exam grade 76%/);
   assert.match(
     toParent1.text,
-    /Omar\n- Lessons completed this week: 0\n- Exams submitted this week: none\n- All lessons: 0 of 0 completed, no grade yet/,
+    /Omar\n- Lessons completed this week: 0\n- Exams submitted this week: none\n- All lessons: 0 of 0 completed, no chapter exam yet/,
   );
   assert.ok(!toParent1.text.includes('Nour'), 'no other family in the email');
   const toParent2 = env.email.sent.find((m) => m.to === 'parent2@example.com')!;

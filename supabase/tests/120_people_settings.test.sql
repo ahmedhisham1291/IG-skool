@@ -147,16 +147,17 @@ select throws_ok(
 );
 
 -- Usage ----------------------------------------------------------------------------------------
+-- The world's exam is a lesson's own exam, which is no grade since W192 (adr 0112, pgTAP 236).
 select tests.authenticate_as(tests.uid('admin'));
 select results_eq(
   $$ select kids_total, active_30d, lessons_completed, avg_exam_pct from public.admin_usage_summary() $$,
-  $$ select (select count(*) from public.profiles where role = 'kid' and deactivated_at is null), 2::bigint, 1::bigint, 65.0::numeric $$,
+  $$ select (select count(*) from public.profiles where role = 'kid' and deactivated_at is null), 2::bigint, 1::bigint, null::numeric $$,
   'summary: kids, active kids, completed lessons and the average best exam'
 );
 select results_eq(
   $$ select section_title, lessons_live, kids_started, lessons_completed, avg_exam_pct from public.admin_section_usage()
      where section_id = tests.uid('section') $$,
-  $$ values ('Test section'::text, 1::bigint, 2::bigint, 1::bigint, 65.0::numeric) $$,
+  $$ values ('Test section'::text, 1::bigint, 2::bigint, 1::bigint, null::numeric) $$,
   'per section: live lessons, kids started, completed lessons and the average best exam'
 );
 select tests.authenticate_as(tests.uid('editor'));

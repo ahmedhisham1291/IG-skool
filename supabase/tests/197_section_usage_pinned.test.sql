@@ -1,5 +1,7 @@
 -- Review of 14 Dec, night (item 1): admin_section_usage() reads each table once. These figures
 -- were worked out by hand from the model below and hold for the old and the new body alike.
+-- Since the review of 20 Dec night (adr 0112) the exam figure is the chapter exam's and a recap
+-- item is not a live lesson.
 begin;
 create extension if not exists pgtap with schema extensions;
 
@@ -7,8 +9,8 @@ select plan(4);
 
 select tests.make_world();
 
--- A subject of its own: section A with two live lessons and a draft one, section B without
--- lessons, section C unpublished.
+-- A subject of its own: section A with two live lessons, a recap item and a draft lesson, section B
+-- without lessons, section C unpublished.
 insert into public.subjects (id, slug, title, published, school_year, position)
 values ('30000000-0000-4000-8000-000000001970', 'usage-pinned', 'Usage pinned', true, 7, 90);
 insert into public.sections (id, subject_id, title, published, position) values
@@ -20,9 +22,11 @@ insert into public.lessons (id, section_id, title, status, position) values
   ('30000000-0000-4000-8000-0000000019a2', '30000000-0000-4000-8000-0000000019a0', 'A2', 'published', 2),
   ('30000000-0000-4000-8000-0000000019a3', '30000000-0000-4000-8000-0000000019a0', 'A3 draft', 'draft', 3),
   ('30000000-0000-4000-8000-0000000019c1', '30000000-0000-4000-8000-0000000019c0', 'C1', 'published', 1);
+insert into public.lessons (id, section_id, title, status, position, kind) values
+  ('30000000-0000-4000-8000-0000000019a4', '30000000-0000-4000-8000-0000000019a0', 'Recap: A1 and A2', 'published', 4, 'recap');
 
 -- Exams on A1, A2 and the draft A3, a quiz on A1, and an end-of-unit test on section A (an exam
--- with no lesson): only lesson exams count.
+-- with no lesson): only the end-of-unit test (the chapter exam) counts.
 insert into public.assessments (id, kind, lesson_id, section_id, title, published, time_limit_s, max_attempts) values
   ('30000000-0000-4000-8000-0000000019e1', 'exam', '30000000-0000-4000-8000-0000000019a1', null, 'Exam A1', true, 1800, 9),
   ('30000000-0000-4000-8000-0000000019e2', 'exam', '30000000-0000-4000-8000-0000000019a2', null, 'Exam A2', true, 1800, 9),
@@ -46,19 +50,24 @@ insert into public.lesson_progress (kid_id, lesson_id, watched_s, watched_pct, c
   ('30000000-0000-4000-8000-0000000019d3', '30000000-0000-4000-8000-0000000019c1', 600, 100, now());
 
 insert into public.attempts (assessment_id, kid_id, status, submitted_at, score, max_score) values
-  -- u1: best 90 on A1, 50 on A2; the draft lesson, the unit test and the quiz do not count.
+  -- u1: 20 on the unit test, the chapter grade; lesson exams, the draft lesson and the quiz do not count.
   ('30000000-0000-4000-8000-0000000019e1', '30000000-0000-4000-8000-0000000019d1', 'submitted', now(), 6, 10),
   ('30000000-0000-4000-8000-0000000019e1', '30000000-0000-4000-8000-0000000019d1', 'submitted', now(), 9, 10),
   ('30000000-0000-4000-8000-0000000019e2', '30000000-0000-4000-8000-0000000019d1', 'submitted', now(), 5, 10),
   ('30000000-0000-4000-8000-0000000019e3', '30000000-0000-4000-8000-0000000019d1', 'submitted', now(), 10, 10),
   ('30000000-0000-4000-8000-0000000019e4', '30000000-0000-4000-8000-0000000019d1', 'submitted', now(), 2, 10),
   ('30000000-0000-4000-8000-0000000019f1', '30000000-0000-4000-8000-0000000019d1', 'submitted', now(), 0, 10),
-  -- u2: 70 on A1; an exam with max_score 0 and an expired one do not count.
+  -- u2: 70 on A1 (a lesson exam) and 60 on the unit test; a unit test with max_score 0 and an
+  -- expired one do not count.
   ('30000000-0000-4000-8000-0000000019e1', '30000000-0000-4000-8000-0000000019d2', 'submitted', now(), 7, 10),
+  ('30000000-0000-4000-8000-0000000019e4', '30000000-0000-4000-8000-0000000019d2', 'submitted', now(), 6, 10),
+  ('30000000-0000-4000-8000-0000000019e4', '30000000-0000-4000-8000-0000000019d2', 'submitted', now(), 0, 0),
+  ('30000000-0000-4000-8000-0000000019e4', '30000000-0000-4000-8000-0000000019d2', 'expired', null, 10, 10),
   ('30000000-0000-4000-8000-0000000019e2', '30000000-0000-4000-8000-0000000019d2', 'submitted', now(), 0, 0),
   ('30000000-0000-4000-8000-0000000019e2', '30000000-0000-4000-8000-0000000019d2', 'expired', null, 1, 10),
   -- u3 is deactivated.
-  ('30000000-0000-4000-8000-0000000019e1', '30000000-0000-4000-8000-0000000019d3', 'submitted', now(), 1, 10);
+  ('30000000-0000-4000-8000-0000000019e1', '30000000-0000-4000-8000-0000000019d3', 'submitted', now(), 1, 10),
+  ('30000000-0000-4000-8000-0000000019e4', '30000000-0000-4000-8000-0000000019d3', 'submitted', now(), 1, 10);
 
 select tests.authenticate_as(tests.uid('admin'));
 create temp table usage_rows as select * from public.admin_section_usage();
@@ -67,15 +76,15 @@ select tests.clear_authentication();
 select results_eq(
   $$ select section_title, lessons_live, kids_started, lessons_completed, avg_exam_pct from usage_rows
      where subject_id = '30000000-0000-4000-8000-000000001970' order by section_title $$,
-  $$ values ('Section A'::text, 2::bigint, 2::bigint, 2::bigint, 70.0::numeric),
+  $$ values ('Section A'::text, 2::bigint, 2::bigint, 2::bigint, 40.0::numeric),
             ('Section B'::text, 0::bigint, 0::bigint, 0::bigint, null::numeric) $$,
-  'per section: live lessons, active kids started, completed live lessons, average best lesson exam'
+  'per section: live lessons (no recap item), active kids started, completed live lessons, average best chapter exam'
 );
 select results_eq(
   $$ select section_title, lessons_live, kids_started, lessons_completed, avg_exam_pct from usage_rows
      where section_id = tests.uid('section') $$,
-  $$ values ('Test section'::text, 1::bigint, 2::bigint, 1::bigint, 65.0::numeric) $$,
-  'the fixture section keeps its figures'
+  $$ values ('Test section'::text, 1::bigint, 2::bigint, 1::bigint, null::numeric) $$,
+  'the fixture section keeps its figures; its exam is a lesson''s own, no grade'
 );
 select is(
   (select array_agg(section_title::text order by section_title) from usage_rows

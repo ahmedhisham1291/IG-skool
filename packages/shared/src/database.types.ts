@@ -2977,6 +2977,7 @@ export type Database = {
           exam_attempts_used: number | null;
           exam_max_attempts: number | null;
           kid_id: string;
+          kind: string;
           last_activity_at: string | null;
           last_position_s: number | null;
           lesson_id: string;
@@ -3200,6 +3201,21 @@ export type Database = {
       can_see_attempt: { Args: { attempt: string }; Returns: boolean };
       can_see_kid: { Args: { kid: string }; Returns: boolean };
       chapter_exam_best_pct: { Args: { p_kid: string; p_section: string }; Returns: number };
+      chapter_exam_bests: {
+        Args: { p_kids: string[] };
+        Returns: {
+          best_pct: number;
+          kid_id: string;
+          section_id: string;
+        }[];
+      };
+      chapter_grades: {
+        Args: { p_kids: string[]; p_subject?: string };
+        Returns: {
+          grade_pct: number;
+          kid_id: string;
+        }[];
+      };
       check_rate_limit: { Args: { key: string; max: number; window_s: number }; Returns: boolean };
       claim_notification_events: {
         Args: { p_limit?: number };
@@ -3229,6 +3245,7 @@ export type Database = {
           exam_attempts_used: number | null;
           exam_max_attempts: number | null;
           kid_id: string;
+          kind: string;
           last_activity_at: string | null;
           last_position_s: number | null;
           lesson_id: string;
@@ -3375,6 +3392,7 @@ export type Database = {
           exam_attempts_used: number | null;
           exam_max_attempts: number | null;
           kid_id: string;
+          kind: string;
           last_activity_at: string | null;
           last_position_s: number | null;
           lesson_id: string;
@@ -3498,6 +3516,7 @@ export type Database = {
           exam_attempts_used: number | null;
           exam_max_attempts: number | null;
           kid_id: string;
+          kind: string;
           last_activity_at: string | null;
           last_position_s: number | null;
           lesson_id: string;

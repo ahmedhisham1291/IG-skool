@@ -77,7 +77,10 @@ function kidBlock(s: KidWeekSummary): string {
     s.exams_submitted_week === 0
       ? 'none'
       : `${s.exams_submitted_week}, average ${s.avg_exam_pct_week}%`;
-  const grade = s.avg_grade_pct === null ? 'no grade yet' : `average grade ${s.avg_grade_pct}%`;
+  const grade =
+    s.avg_grade_pct === null
+      ? 'no chapter exam yet'
+      : `average chapter exam grade ${s.avg_grade_pct}%`;
   return [
     s.first_name,
     `- Lessons completed this week: ${s.lessons_completed_week}`,

@@ -219,13 +219,15 @@ select is(
     select k.id, k.username, k.display_name, count(lp.lesson_id)::integer, count(lp.completed_at)::integer,
       case when count(lp.lesson_id) = 0 then 0::numeric
            else round(100.0 * count(lp.completed_at) / count(lp.lesson_id), 2) end,
-      round(avg(lp.best_exam_pct), 2), max(lp.last_activity_at)
+      (select sp.avg_best_exam_pct from public.v_subject_progress sp
+        where sp.kid_id = k.id and sp.subject_id = tests.uid('subject')),
+      max(lp.last_activity_at)
     from public.class_members cm
     join public.profiles k on k.id = cm.kid_id
     left join public.v_lesson_progress lp on lp.kid_id = k.id and lp.subject_id = tests.uid('subject')
       and public.lesson_completable(lp.lesson_id)
     where cm.class_id = tests.uid('class1') group by k.id, k.username, k.display_name $$),
-  'the class summary: the numbers of v_lesson_progress');
+  'the class summary: the numbers of v_lesson_progress, the grade of v_subject_progress');
 select throws_ok($$ select * from public.class_progress_by_kid(tests.uid('class2')) $$, '42501', null,
   'a teacher cannot read another class''s grid');
 select throws_ok($$ select * from public.kids_progress_summary(tests.uid('class2')) $$, '42501', null,

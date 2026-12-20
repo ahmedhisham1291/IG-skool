@@ -28,7 +28,7 @@ Deno.test('an average of 99.5 reads 99% in the summary and the email', () => {
     [s],
   );
   assert.match(text, /Exams submitted this week: 2, average 99%/);
-  assert.match(text, /5 of 12 completed, average grade 99%/);
+  assert.match(text, /5 of 12 completed, average chapter exam grade 99%/);
   assert.doesNotMatch(text, /100%/);
 });
 

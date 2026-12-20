@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(24);
+select plan(26);
 
 select tests.make_world();
 
@@ -100,6 +100,21 @@ select is((select avg_best_exam_pct from public.kid_subject_progress(tests.uid('
 select is((select count(*)::integer from public.kid_section_progress(tests.uid('kid1'))
    where section_id = tests.uid('section') and lessons_total = 2), 1,
   'the unit counts its two one-topic lessons and not the recap');
+
+-- Only a submitted chapter exam sets the chapter grade: not an expired attempt at full marks, not
+-- an old lesson exam at full marks (review 20 Dec night, S-3).
+select tests.clear_authentication();
+insert into public.attempts (assessment_id, kid_id, status, started_at, deadline_at, score, max_score) values
+  ('23200000-0000-4000-8000-000000000031', tests.uid('kid1'), 'expired', now() - interval '3 hours', now() - interval '2 hours', 40, 40);
+select tests.authenticate_kid(tests.uid('kid1'));
+select is((select avg_best_exam_pct from public.kid_section_progress(tests.uid('kid1'))
+   where section_id = tests.uid('section')), 85.00::numeric, 'an expired chapter exam attempt sets no grade');
+select tests.clear_authentication();
+insert into public.attempts (assessment_id, kid_id, status, started_at, submitted_at, score, max_score) values
+  ('23200000-0000-4000-8000-000000000021', tests.uid('kid1'), 'submitted', now() - interval '1 hour', now(), 10, 10);
+select tests.authenticate_kid(tests.uid('kid1'));
+select is((select avg_best_exam_pct from public.kid_subject_progress(tests.uid('kid1'))
+   where subject_id = tests.uid('subject')), 85.00::numeric, 'nor does an old lesson exam at full marks');
 
 select * from finish();
 rollback;

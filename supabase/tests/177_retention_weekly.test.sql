@@ -61,7 +61,8 @@ select ok(
 );
 select is(public.setting_int('retention.audit_log_days', 730, 365, 3650), 365, 'setting_int clamps');
 
--- weekly_kid_summary: one row per kid asked for, numbers from the progress views.
+-- weekly_kid_summary: one row per kid asked for, numbers from the progress views. The world's exam
+-- is a lesson's own exam: it is an exam of the week but no grade since W192 (adr 0112, pgTAP 236).
 create function pg_temp.completable(p_kid text) returns integer language sql as $$
   select count(*)::integer from public.v_lesson_progress lp
   where lp.kid_id = tests.uid(p_kid) and public.lesson_completable(lp.lesson_id)
@@ -69,13 +70,13 @@ $$;
 select results_eq(
   $$ select kid_id, lessons_total, lessons_completed, avg_grade_pct, lessons_completed_week, exam_pcts_week
      from public.weekly_kid_summary(array[tests.uid('kid1')], now() - interval '7 days', now() + interval '1 minute') $$,
-  $$ values (tests.uid('kid1'), pg_temp.completable('kid1'), 1, 80.00::numeric, 1, array[80.00]::numeric[]) $$,
+  $$ values (tests.uid('kid1'), pg_temp.completable('kid1'), 1, null::numeric, 1, array[80.00]::numeric[]) $$,
   'a kid with a completed lesson and an exam this week'
 );
 select results_eq(
   $$ select lessons_total, lessons_completed, avg_grade_pct, lessons_completed_week, exam_pcts_week
      from public.weekly_kid_summary(array[tests.uid('kid1')], now() - interval '14 days', now() - interval '7 days') $$,
-  $$ values (pg_temp.completable('kid1'), 1, 80.00::numeric, 0, '{}'::numeric[]) $$,
+  $$ values (pg_temp.completable('kid1'), 1, null::numeric, 0, '{}'::numeric[]) $$,
   'outside the week: totals stay, weekly numbers are empty'
 );
 select is(

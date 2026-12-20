@@ -29,6 +29,9 @@ values ('30000000-0000-4000-8000-000000000183', '30000000-0000-4000-8000-0000000
 insert into public.attempts (assessment_id, kid_id, status, submitted_at, score, max_score)
 select tests.uid('quiz1'), tests.uid('kid3'), 'submitted', now() - make_interval(secs => g), 1, 10
 from generate_series(1, 3000) g;
+-- With statistics that know those 3000 rows, a plan that is not driven by the kid ids read them all
+-- (review of #300): the reads must stay low after analyze too.
+analyze public.attempts;
 set local enable_seqscan = off;
 
 create function pg_temp.attempt_reads() returns bigint language sql as $$
@@ -54,7 +57,7 @@ insert into reads values ('teacher class', pg_temp.attempt_reads());
 select is(
   (select array_agg((kid_id, lessons_completed, avg_best_exam_pct)::text order by kid_id) from parent_rows),
   array[
-    format('(%s,1,80.00)', tests.uid('kid1')),
+    format('(%s,1,)', tests.uid('kid1')), -- a lesson's own exam is no grade since W192 (adr 0112)
     format('(%s,0,)', tests.uid('kid2'))
   ], 'a parent''s summary still lists their own kids with the same figures'
 );

@@ -224,3 +224,45 @@ recording. The pull request gives the counts before and after.
 - Learner 8 chapters whose only old video is mixed show lessons without a recap until the owner
   decides on the a/b/c list. 86 Learner 8 and 36 Learner 9 lessons have no video yet, and all but 3
   await their rich video.
+
+## Addendum, 21 December 2026: the summaries follow the chapter exam
+
+The review of 20 December night found four figures that W192 left on the per-lesson exam, which no
+one-topic lesson has any more, so they were empty for every kid while the chapter screens showed a
+grade: `kids_progress_summary().avg_best_exam_pct` (the family list, the teacher's class list and
+its average), `weekly_kid_summary().avg_grade_pct` (the weekly email), and the exam figures of
+`admin_section_usage()` and `admin_usage_summary()`. Migration
+`20261221110000_summaries_follow_the_chapter_exam.sql` moves them; names, arguments and columns are
+unchanged.
+
+- The rule is written once. `chapter_exam_bests(kids)` gives each kid's best submitted percentage on
+  each published chapter exam (an exam with `section_id` and no `lesson_id`, as
+  `v_unit_test_progress.best_pct`), under the caller's policies. A draft exam counts for no caller:
+  the admin and the service role read drafts, so the policies alone would let one count. As in
+  `lesson_progress_of_kids()` (adr 0111), the exams are read once and each kid's attempts by key
+  (`attempts_kid_idx`, a lateral join over the kid ids), so a parent's or a class's read never
+  touches another family's attempts, whatever the statistics: a set-wide `kid_id = any(...)` was
+  planned without the values and, after `analyze`, read every attempt (pgTAP 182 now analyzes).
+  Reading the exams once keeps the admin's read over every kid as fast as on main; a lateral join
+  that also read the exams per kid paid their policies 30,000 times. `chapter_grades(kids, subject)` averages those bests
+  over the published sections of published subjects in scope (one subject when given, otherwise
+  all), rounded to 2 places, with no row before a chapter exam is handed in.
+  `chapter_exam_best_pct()` (and so `v_section_progress`) and `v_subject_progress` read through
+  them, with the same answers as before except for a draft chapter exam; the summaries and the weekly email read `chapter_grades()`,
+  so a kid's grade is the same figure on every screen.
+- A kid's grade with no subject (the family list, the weekly email) averages the chapters of every
+  published subject, as the lesson counts beside it already count every subject.
+- The admin's figures keep their 1-place rounding: per unit, the average of its kids' best chapter
+  exam; overall, the average over every kid and live chapter with a chapter exam handed in (the old
+  figure averaged every kid and lesson). `admin_section_usage()` counts one-topic lessons only:
+  `lessons_live`, and the progress behind `kids_started` and `lessons_completed`, leave recap items
+  out.
+- The weekly email says "average chapter exam grade Z%" or "no chapter exam yet".
+- `v_lesson_progress` gains the lesson's `kind` as its last column, and `lesson_progress_of_kids()`,
+  `kid_lesson_progress()`, `class_lesson_progress()` and `class_progress_by_kid()` carry it, so the
+  apps can tell a recap item from a lesson. Recap rows stay (their watch position is used).
+- `admin_question_misses()` names a chapter exam in "where used" as "Learner 8 › Integers (chapter
+  exam)", or "Integers (chapter exam)" for a section without a book.
+- Migration `20261221110100_sections_of_a_hidden_subject.sql`: a section is read when it is live
+  (published, in a published subject: `section_is_live()`), as a lesson is; editors and admins read
+  every section. Since W191 a published section of a hidden subject was listed to every kid.
