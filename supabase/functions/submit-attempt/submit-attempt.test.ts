@@ -261,10 +261,13 @@ Deno.test('submit-attempt: a choice padded past its length is refused', async ()
   assert.equal(env.learning.attempts[0]?.status, 'in_progress');
 });
 
-Deno.test('submit-attempt: a submitted lesson exam no longer completes a lesson (adr 0112)', async () => {
-  const env = setup();
-  watched(env, 95);
-  const { attempt } = await start(env, LEARN.exam1);
-  await submit(env, attempt.id, ALL_RIGHT);
-  assert.equal(env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`)?.completed_at, null);
-});
+Deno.test(
+  'submit-attempt: a submitted lesson exam no longer completes a lesson (adr 0112)',
+  async () => {
+    const env = setup();
+    watched(env, 95);
+    const { attempt } = await start(env, LEARN.exam1);
+    await submit(env, attempt.id, ALL_RIGHT);
+    assert.equal(env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`)?.completed_at, null);
+  },
+);

@@ -183,13 +183,16 @@ Deno.test('save-progress: refuses bad times and ranges, and the old watched_s fi
   assert.equal(env.learning.saveWatchCalls, 0);
 });
 
-Deno.test('save-progress: a recap item never completes, though watched to the end (adr 0112)', async () => {
-  const env = setup();
-  env.learning.assessments.delete(LEARN.quiz1);
-  env.learning.recaps.add(LEARN.lesson1);
-  await save(env, 10);
-  advance(env, 600_000);
-  const p = await save(env, 600);
-  assert.equal(p.watched_pct, 100, 'its watching is still saved');
-  assert.equal(p.completed_at, null);
-});
+Deno.test(
+  'save-progress: a recap item never completes, though watched to the end (adr 0112)',
+  async () => {
+    const env = setup();
+    env.learning.assessments.delete(LEARN.quiz1);
+    env.learning.recaps.add(LEARN.lesson1);
+    await save(env, 10);
+    advance(env, 600_000);
+    const p = await save(env, 600);
+    assert.equal(p.watched_pct, 100, 'its watching is still saved');
+    assert.equal(p.completed_at, null);
+  },
+);
