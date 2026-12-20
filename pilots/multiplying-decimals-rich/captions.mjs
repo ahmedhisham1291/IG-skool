@@ -11,7 +11,7 @@ const ctx = vm.createContext({ console });
 ctx.globalThis = ctx;
 ctx.window = ctx;
 for (const [, src] of html.matchAll(
-  /<script src="\/((?:lib\/(?:core|data|w3d)|scenes\/[^"]+)\.js)"/g,
+  /<script src="\/((?:lib\/(?:voice|core|data|w3d)|scenes\/[^"]+)\.js)"/g,
 ))
   vm.runInContext(readFileSync(path.join(here, src), 'utf8'), ctx, { filename: src });
 const { Lesson } = ctx;
@@ -46,7 +46,7 @@ const TITLES = {
   s7: 'Summary',
 };
 let md =
-  '# Narration: Multiplying decimals (rich look, silent pilot)\n\nThe captions are the narrator’s words. Timed at 130 words a minute; each scene ends on a 1.5 s hold. Generated from the scene files (`scenes/*.js`), which are the source.\n';
+  '# Narration: Multiplying decimals (rich look, voiced pilot)\n\nThe captions are the narrator’s words. Timed by the recorded voice (`lib/voice.js`); each scene ends on a 1.5 s hold. Generated from the scene files (`scenes/*.js`), which are the source.\n';
 Lesson.scenes.forEach((s, i) => {
   md += `\n## Scene ${i + 1}: ${TITLES[s.id]} (${s.dur.toFixed(1)} s)\n\n${s.lines.map((l) => l.text).join(' ')}\n`;
 });

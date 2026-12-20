@@ -32,12 +32,36 @@
       t = a + dur + (o.hold || 0) + (o.gap ?? 0.15);
       return { text: o.text, a, b: a + dur, end: a + dur + (o.hold || 0), n: words(o.text) };
     });
-    const dur = Math.round((t + (def.tail ?? 1.5)) * 30) / 30;
+    let dur = Math.round((t + (def.tail ?? 1.5)) * 30) / 30;
+    // With the recorded voice (lib/voice.js), each line and each sentence in it starts when the
+    // voice says it, and the scene is as long as its narration with its pauses.
+    const V = root.VOICE && root.VOICE[def.id];
+    if (V) {
+      if (V.lines.length !== lines.length) throw new Error(`${def.id}: voice has other lines`);
+      V.lines.forEach((v, i) => {
+        const L = lines[i];
+        if (v.sents.map((x) => x[2]).join(' ') !== L.text)
+          throw new Error(`${def.id}: voice line ${i} differs`);
+        Object.assign(L, { a: v.a, b: v.b, end: v.end, sents: v.sents });
+      });
+      dur = V.dur;
+    }
+    // The second at which word k of line L is said: by words within its sentence.
+    const wordAt = (L, k) => {
+      if (!L.sents) return L.a + ((L.b - L.a) * k) / L.n;
+      let w0 = 0;
+      for (const [a, b, text] of L.sents) {
+        const n = words(text);
+        if (k < w0 + n) return a + ((b - a) * (k - w0)) / n;
+        w0 += n;
+      }
+      return L.b;
+    };
     const said = (phrase, from = 0) => {
       for (let i = from; i < lines.length; i++) {
         const L = lines[i],
           k = L.text.indexOf(phrase);
-        if (k >= 0) return L.a + ((L.b - L.a) * words(L.text.slice(0, k))) / L.n;
+        if (k >= 0) return wordAt(L, words(L.text.slice(0, k)));
       }
       throw new Error(`${def.id}: no line says "${phrase}"`);
     };
