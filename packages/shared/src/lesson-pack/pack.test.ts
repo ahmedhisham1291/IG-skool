@@ -176,3 +176,57 @@ describe('parseLessonPack', () => {
     if (!result.ok) expect(result.issues.length).toBe(50);
   });
 });
+
+describe('kinds, covers and common mistakes (docs/adr/0112)', () => {
+  const mistake = {
+    wrong_md: '$2 + 3 \\times 4 = 20$',
+    why_md: 'Multiply first.',
+    right_md: '$2 + 12 = 14$',
+  };
+
+  it('reads a lesson as a one-topic lesson with no mistakes unless set', () => {
+    const result = parseLessonPack(documentedExample());
+    expect(result.ok && result.pack.lesson.kind).toBe('lesson');
+    expect(result.ok && result.pack.lesson.mistakes).toEqual([]);
+  });
+
+  it('takes up to four common mistakes and refuses a fifth, a missing part or an extra field', () => {
+    expect(
+      issuePaths(
+        withChange([
+          ['lesson', 'mistakes'],
+          [mistake, mistake, mistake, mistake],
+        ]),
+      ),
+    ).toEqual([]);
+    expect(issuePaths(withChange([['lesson', 'mistakes'], Array(5).fill(mistake)]))).toEqual([
+      'lesson.mistakes',
+    ]);
+    expect(
+      issuePaths(withChange([['lesson', 'mistakes'], [{ wrong_md: 'a', why_md: 'b' }]])),
+    ).toEqual(['lesson.mistakes[0].right_md']);
+    expect(
+      issuePaths(withChange([['lesson', 'mistakes'], [{ ...mistake, note: 'x' }]])).length,
+    ).toBeGreaterThan(0);
+  });
+
+  it('lets only a recap item cover lessons, by their content keys', () => {
+    const keys = ['year-8/01-integers/l8-1-1a-factors'];
+    expect(
+      issuePaths(withChange([['lesson', 'kind'], 'recap'], [['lesson', 'covers'], keys])),
+    ).toEqual([]);
+    expect(issuePaths(withChange([['lesson', 'covers'], keys]))).toEqual(['lesson.covers']);
+    expect(
+      issuePaths(
+        withChange([['lesson', 'kind'], 'recap'], [['lesson', 'covers'], ['../etc/passwd']]),
+      ),
+    ).toEqual(['lesson.covers[0]']);
+    expect(issuePaths(withChange([['lesson', 'kind'], 'review']))).toEqual(['lesson.kind']);
+  });
+
+  it('gives a recap item no common mistakes', () => {
+    expect(
+      issuePaths(withChange([['lesson', 'kind'], 'recap'], [['lesson', 'mistakes'], [mistake]])),
+    ).toEqual(['lesson.mistakes']);
+  });
+});

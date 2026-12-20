@@ -30,6 +30,7 @@ import {
 import {
   LESSON_ASSESSMENT_MIN_QUESTIONS,
   LESSON_EXAM_MARKS,
+  LESSON_MIN_QUIZ,
 } from '../../packages/shared/src/lesson-pack/course-rules.ts';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -221,25 +222,33 @@ export function packTexts(pack) {
 }
 
 /**
- * The owner's size rules for a lesson under content/: a quiz and an exam each with at least
- * LESSON_ASSESSMENT_MIN_QUESTIONS questions, and an exam of exactly LESSON_EXAM_MARKS marks (an
- * item's own `marks`, else its question's, else 1).
+ * The owner's size rules for a lesson under content/ (docs/adr/0112): a one-topic lesson has a
+ * quiz of at least LESSON_MIN_QUIZ questions; a recap item has neither quiz nor exam; a lesson exam
+ * left from before the chapter exams holds at least LESSON_ASSESSMENT_MIN_QUESTIONS questions and
+ * exactly LESSON_EXAM_MARKS marks (an item's own `marks`, else its question's, else 1).
  */
 export function assessmentProblems(pack) {
   const problems = [];
-  const marksOf = new Map((pack.questions ?? []).map((q) => [q.ref, q.marks ?? 1]));
-  for (const kind of ['quiz', 'exam']) {
-    const count = pack[kind]?.questions?.length ?? 0;
-    if (count < LESSON_ASSESSMENT_MIN_QUESTIONS)
-      problems.push(
-        `the ${kind} has ${count} questions; a lesson needs at least ${LESSON_ASSESSMENT_MIN_QUESTIONS}`,
-      );
+  if ((pack.lesson?.kind ?? 'lesson') === 'recap') {
+    for (const kind of ['quiz', 'exam'])
+      if (pack[kind]) problems.push(`a recap item has no ${kind}; its questions go to its lessons`);
+    return problems;
   }
-  const total = (pack.exam?.questions ?? []).reduce(
+  const quiz = pack.quiz?.questions?.length ?? 0;
+  if (quiz < LESSON_MIN_QUIZ)
+    problems.push(`the quiz has ${quiz} questions; a lesson needs at least ${LESSON_MIN_QUIZ}`);
+  if (!pack.exam) return problems;
+  const marksOf = new Map((pack.questions ?? []).map((q) => [q.ref, q.marks ?? 1]));
+  const count = pack.exam.questions?.length ?? 0;
+  if (count < LESSON_ASSESSMENT_MIN_QUESTIONS)
+    problems.push(
+      `the exam has ${count} questions; a lesson exam needs at least ${LESSON_ASSESSMENT_MIN_QUESTIONS}`,
+    );
+  const total = pack.exam.questions.reduce(
     (sum, item) => sum + (item.marks ?? marksOf.get(item.ref) ?? 1),
     0,
   );
-  if (pack.exam && total !== LESSON_EXAM_MARKS)
+  if (total !== LESSON_EXAM_MARKS)
     problems.push(`the exam totals ${total} marks; a lesson exam totals ${LESSON_EXAM_MARKS}`);
   return problems;
 }

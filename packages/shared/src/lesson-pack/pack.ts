@@ -5,6 +5,7 @@
 import { z } from 'zod';
 
 import { labSlugSchema } from '../labs/index.ts';
+import { lessonMistakesSchema } from './mistakes.ts';
 import { authoredQuestionSchema } from './question.ts';
 
 export const LESSON_PACK_FORMAT = 'ig-skool/lesson-pack';
@@ -77,6 +78,9 @@ export const packQuestionsSchema = z
     return out;
   });
 
+// A lesson's key under content/: `year-<n>/<unit folder>/<lesson folder>`.
+const coverKeySchema = z.string().regex(/^year-(7|8|9|1[0-2])\/[a-z0-9-]{1,80}\/[a-z0-9-]{1,120}$/);
+
 export const lessonPackSchema = z
   .strictObject({
     format: z.literal(LESSON_PACK_FORMAT),
@@ -87,12 +91,32 @@ export const lessonPackSchema = z
       notes_md: z.string().max(100_000).default(''),
       /** The lab bundled with the apps for this lesson (docs/adr/0034). */
       lab_slug: labSlugSchema.optional(),
+      /** A one-topic lesson, or a recap item over several lessons (docs/adr/0112). */
+      kind: z.enum(['lesson', 'recap']).default('lesson'),
+      /** A recap item's lessons, by their content keys (`year-8/<unit>/<lesson>`). */
+      covers: z.array(coverKeySchema).min(1).max(20).optional(),
+      /** The common mistakes of a one-topic lesson (docs/adr/0112). */
+      mistakes: lessonMistakesSchema.default([]),
     }),
     questions: packQuestionsSchema,
     quiz: packQuizSchema.optional(),
     exam: packExamSchema.optional(),
   })
   .superRefine((pack, ctx) => {
+    if (pack.lesson.covers && pack.lesson.kind !== 'recap') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['lesson', 'covers'],
+        message: 'Only a recap item covers lessons',
+      });
+    }
+    if (pack.lesson.kind === 'recap' && pack.lesson.mistakes.length > 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['lesson', 'mistakes'],
+        message: 'A recap item has no common mistakes',
+      });
+    }
     const refs = new Set<string>();
     pack.questions.forEach((q, index) => {
       if (refs.has(q.ref)) {

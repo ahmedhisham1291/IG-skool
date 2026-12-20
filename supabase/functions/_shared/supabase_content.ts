@@ -147,6 +147,13 @@ export class SupabaseContentStore implements ContentStore {
     return row?.id ?? null;
   }
 
+  async setRecapCovers(recapId: string, lessonIds: string[]): Promise<void> {
+    check(
+      await this.db.rpc('set_recap_covers', { p_recap: recapId, p_lessons: lessonIds }),
+      'set_recap_covers',
+    );
+  }
+
   async setPlacements(
     lessonId: string,
     places: { sectionId: string; position: number }[],

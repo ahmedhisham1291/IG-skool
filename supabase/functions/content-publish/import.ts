@@ -173,6 +173,20 @@ async function update(
   );
 }
 
+/**
+ * A recap item's covers (adr 0112): the lessons named by their content keys. A key not imported
+ * yet is left out; the next run, after that lesson's import, adds it. A one-topic lesson has none.
+ */
+async function setCovers(deps: PublishDeps, lessonId: string, pack: LessonPack): Promise<void> {
+  if (pack.lesson.kind !== 'recap') return;
+  const keys = pack.lesson.covers ?? [];
+  const known = keys.length > 0 ? await deps.content.sources(keys) : [];
+  await deps.content.setRecapCovers(
+    lessonId,
+    known.map((row) => row.lesson_id),
+  );
+}
+
 export async function importLesson(
   deps: PublishDeps,
   body: ImportInput,
@@ -187,6 +201,7 @@ export async function importLesson(
   } else {
     lessonId = await firstImport(deps, body, pack, pictures);
   }
+  await setCovers(deps, lessonId, pack);
   await deps.store.audit({
     actor_id: null,
     action: 'content.pack_published',

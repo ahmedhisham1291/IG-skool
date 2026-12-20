@@ -105,6 +105,11 @@ export class FakeContentStore implements ContentStore {
     if (!this.sections.has(key)) this.sections.set(key, this.#id('b000'));
     return Promise.resolve(this.sections.get(key)!);
   }
+  readonly covers = new Map<string, string[]>();
+  setRecapCovers(recapId: string, lessonIds: string[]) {
+    this.covers.set(recapId, [...lessonIds]);
+    return Promise.resolve();
+  }
   setPlacements(lessonId: string, places: { sectionId: string; position: number }[]) {
     this.placements.set(
       lessonId,

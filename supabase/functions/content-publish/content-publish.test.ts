@@ -654,3 +654,57 @@ Deno.test(
     assert.equal(w.content.lessons.get(second.lesson_id)!.sectionId, unit);
   },
 );
+
+// Recap items (adr 0112) -------------------------------------------------------------------------
+
+function recapPack(covers: string[]) {
+  return JSON.stringify({
+    format: 'ig-skool/lesson-pack',
+    version: 1,
+    lesson: { title: 'Recap: factors', kind: 'recap', covers },
+    questions: [
+      { ref: 'r1', type: 'numeric', stem_md: 'What is 5 + 5?', answer_key: { value: 10 } },
+    ],
+  });
+}
+
+Deno.test(
+  'content-publish: a recap item covers the imported lessons it names, and only those',
+  async () => {
+    const w = await world();
+    const lesson = await imported(w);
+    const recapKey = 'year-8/01-integers/1-2-recap';
+    const notYet = 'year-8/01-integers/l8-1-1b-multiples';
+    const recap = await imported(
+      w,
+      importBody({
+        source_key: recapKey,
+        pack_text: recapPack([SOURCE, notYet]),
+        pack_hash: 'c3'.repeat(32),
+        pictures: [],
+      }),
+    );
+    assert.deepEqual(
+      w.content.covers.get(recap.lesson_id),
+      [lesson.lesson_id],
+      'a lesson not imported yet waits',
+    );
+    assert.equal(
+      w.content.covers.has(lesson.lesson_id),
+      false,
+      'a one-topic lesson covers nothing',
+    );
+  },
+);
+
+Deno.test(
+  'content-publish: a pack that covers lessons without being a recap is refused',
+  async () => {
+    const w = await world();
+    const text = JSON.parse(pack());
+    text.lesson.covers = [SOURCE];
+    const res = await send(w, importBody({ pack_text: JSON.stringify(text) }));
+    assert.equal(res.code, 'bad_request');
+    assert.equal(w.content.covers.size, 0);
+  },
+);

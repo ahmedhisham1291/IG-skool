@@ -7,3 +7,5 @@
 export const LESSON_EXAM_MARKS = 30;
 /** Fewest questions in a lesson's quiz and in its exam. */
 export const LESSON_ASSESSMENT_MIN_QUESTIONS = 10;
+/** Fewest quiz questions a one-topic lesson under content/ needs (docs/adr/0112); a new lesson aims for 8. */
+export const LESSON_MIN_QUIZ = 3;
