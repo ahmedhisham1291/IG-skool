@@ -1,7 +1,7 @@
 // Plumbing for a feature's api/ folder: the Supabase client or "not configured", and rows read
 // with a shared zod schema, so a shape the app does not expect fails in one place.
 
-import { AppError } from '@ig-skool/shared';
+import { AppError, type PageAnswer, readAllRows } from '@ig-skool/shared';
 import { z } from 'zod';
 import { logger } from './logger';
 import { supabase, type AppSupabaseClient } from './supabase';
@@ -46,10 +46,29 @@ export function parseResult<S extends z.ZodType>(
   return parsed.data;
 }
 
+function logIncomplete(where: string, reason = 'incomplete_read'): void {
+  logger.error('A list read came back incomplete', { where, reason });
+}
+
 /** A read that did not bring everything it should: logged, and failed as `internal`. */
 export function incompleteRead(where: string, reason = 'incomplete_read'): never {
-  logger.error('A list read came back incomplete', { where, reason });
+  logIncomplete(where, reason);
   throw new AppError('internal', `${where}: incomplete read`);
+}
+
+/**
+ * Every row of a list of any length, read in pages of 1,000 through `readAllRows` of
+ * @ig-skool/shared (docs/adr/0079) and checked with `schema`. `page(from, to)` asks for
+ * `count: 'exact'`, a total order that is the same on every request, and `.range(from, to)`.
+ * A list that stays shorter than the server counted fails as `internal`.
+ */
+export async function readWholeList<S extends z.ZodType>(
+  schema: S,
+  where: string,
+  page: (from: number, to: number) => PromiseLike<PageAnswer<unknown, DbError>>,
+): Promise<z.infer<S>[]> {
+  const result = await readAllRows(where, page, { onIncomplete: (w) => logIncomplete(w) });
+  return parseResult(z.array(schema), result, where);
 }
 
 /**

@@ -1,10 +1,12 @@
 // The sign-in flows end to end on the local stack (W24): sign-up to a strong session, sign-in
 // with each second step, a kid signing in by code, an admin reset of a lost second step, and a
-// teacher invite whose link leads to the web panel's set-password page.
+// teacher invite whose link leads to the web panel's set-password page, and the exact counts the
+// phone's outline reads rely on.
 import assert from 'node:assert/strict';
 import {
   addTotp,
   addWhatsapp,
+  ANON,
   anonClient,
   callFn,
   captchaToken,
@@ -22,6 +24,7 @@ import {
   strong,
   testEmail,
   totp,
+  URL as API_URL,
   verifyStep,
   WHATSAPP_CODE,
   wrongCode,
@@ -148,6 +151,69 @@ Deno.test('kid: signs in with a code only; a new device signs the old one out', 
   assert.equal(out.status, 200, JSON.stringify(out.body));
   assert.equal(await strong(second.client), false);
 });
+
+// The phone reads its outline counted and in pages (docs/adr/0079): each list must answer an
+// exact count equal to its rows, also from a function, and a ranged read keeps the full count.
+Deno.test(
+  'kid: the outline lists answer an exact count, also when a function is ranged',
+  async () => {
+    const { parent, kidId } = await makeKid('kidcount');
+    const { answer, client } = await kidCodeSignIn(
+      await kidCode(parent, kidId),
+      'device-c-e2e-0000000003',
+    );
+    assert.equal(answer.status, 200, JSON.stringify(answer.body));
+    assert.equal(await strong(client), true);
+    const kid = { p_kid: kidId };
+    const counted = { count: 'exact' } as const;
+    const lists = {
+      kid_subject_progress: client.rpc('kid_subject_progress', kid, counted),
+      kid_section_progress: client.rpc('kid_section_progress', kid, counted),
+      kid_lesson_progress: client.rpc('kid_lesson_progress', kid, counted),
+      kid_lesson_placements: client.rpc('kid_lesson_placements', kid, counted),
+      kid_unit_test_progress: client.rpc('kid_unit_test_progress', kid, counted),
+      lessons: client.from('lessons').select('id, kind, lab_slug', counted),
+      lesson_recap_covers: client
+        .from('lesson_recap_covers')
+        .select('recap_id, lesson_id', counted),
+    };
+    for (const [name, read] of Object.entries(lists)) {
+      const { data, error, count } = await read;
+      assert.equal(error, null, `${name}: ${error?.code}`);
+      assert.equal(count, data?.length, `${name}: the count is the rows that arrived`);
+      console.log(`exact count ${name}: count ${count}, rows ${data?.length}`);
+    }
+
+    // A ranged read of a function, as the phone pages it (offset and limit), and with Range 0-0.
+    const whole = await client.rpc('kid_lesson_progress', kid, counted);
+    assert.ok((whole.count ?? 0) >= 2, 'the seed shows the kid at least two lessons');
+    const paged = await client
+      .rpc('kid_lesson_progress', kid, counted)
+      .order('lesson_id')
+      .range(0, 0);
+    assert.equal(paged.error, null);
+    assert.equal(paged.data?.length, 1);
+    assert.equal(paged.count, whole.count, 'a page keeps the full count');
+    const { data: session } = await client.auth.getSession();
+    const res = await fetch(`${API_URL}/rest/v1/rpc/kid_lesson_progress`, {
+      method: 'POST',
+      headers: {
+        apikey: ANON,
+        authorization: `Bearer ${session.session?.access_token}`,
+        'content-type': 'application/json',
+        prefer: 'count=exact',
+        range: '0-0',
+      },
+      body: JSON.stringify(kid),
+    });
+    const rows: unknown[] = await res.json();
+    assert.equal(rows.length, 1);
+    assert.equal(res.headers.get('content-range'), `0-0/${whole.count}`);
+    console.log(
+      `ranged kid_lesson_progress: page ${paged.data?.length}/${paged.count}, Range 0-0 ${res.status} ${res.headers.get('content-range')}`,
+    );
+  },
+);
 
 Deno.test('admin reset: a lost second step is removed, audited and enrolled again', async () => {
   const adminUser = await makeUser('admin');
