@@ -1,7 +1,8 @@
 // Core of the Solving equations lesson (rich look): easing, the scene list and the caption clock.
 // Every scene lists its narration lines; their times come from the reading pace (130 words a
-// minute), so a picture is timed to the words it goes with: S.said('phrase') is when the phrase
-// is read. Runs in the browser and in Node (check.mjs, captions.mjs).
+// minute), or from the recorded voice when lib/voice.js is loaded, so a picture is timed to the
+// words it goes with: S.said('phrase') is when the phrase is read. Runs in the browser and in
+// Node (check.mjs, captions.mjs).
 (function (root) {
   const WPM = 130;
   const ease = {
@@ -32,12 +33,22 @@
       t = a + dur + (o.hold || 0) + (o.gap ?? 0.15);
       return { text: o.text, a, b: a + dur, end: a + dur + (o.hold || 0), n: words(o.text) };
     });
-    const dur = Math.round((t + (def.tail ?? 1.5)) * 30) / 30;
+    let dur = Math.round((t + (def.tail ?? 1.5)) * 30) / 30;
+    // With a recorded voice (lib/voice.js), every line and word takes its time from the recording.
+    const v = root.VOICE && root.VOICE[def.id];
+    if (v) {
+      if (v.lines.length !== lines.length) throw new Error(`${def.id}: voice timings do not match`);
+      v.lines.forEach((r, i) => Object.assign(lines[i], { a: r.a, b: r.b, end: r.end, at: r.words }));
+      dur = v.dur;
+    }
     const said = (phrase, from = 0) => {
       for (let i = from; i < lines.length; i++) {
         const L = lines[i],
           k = L.text.indexOf(phrase);
-        if (k >= 0) return L.a + ((L.b - L.a) * words(L.text.slice(0, k))) / L.n;
+        if (k < 0) continue;
+        const w = words(L.text.slice(0, k));
+        if (L.at) return L.at[w];
+        return L.a + ((L.b - L.a) * w) / L.n;
       }
       throw new Error(`${def.id}: no line says "${phrase}"`);
     };
