@@ -76,3 +76,15 @@ natural motion and the Year 8 tone, so the path must not fix one look.
 - `voice.json` is written by whoever builds the track for a new rich lesson; it may use any of
   the forms above. A new form (another sample format, a second gain) is a change to `voice.mjs`,
   which renders every rich video again: check the four approved ones still match.
+
+## Addendum, 21 December 2026: the Chrome download is checked
+
+The publish workflow downloaded the pinned Chrome for Testing zip and ran it without comparing its
+checksum. Now `tooling/rich-video/chromium-sha256.json` pins the sha256 of `chrome-linux64.zip`
+for the version in `chromium.json`, and `tooling/rich-video/chrome-checksum.mjs` checks it before
+anything is unzipped or run: a missing or malformed checksum, one for another version, or a
+different download fails the step with an `::error::` line. The checksum sits in its own file
+because `chromium.json` is part of the renderer hash: a change there renders every rich video
+again. A new Chrome version needs its checksum in `chromium-sha256.json` too; the step "Install
+the Chrome of the rich videos" prints it (`rich chrome <version> sha256 <hex>`) before it refuses
+the download, so the first run after a version bump shows the value to pin.

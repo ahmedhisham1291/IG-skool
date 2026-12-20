@@ -175,7 +175,8 @@ A lesson folder may hold `video-rich/` instead of `video/`: a page in the rich 2
 (`index.html`, `lib/`, `scenes/`), `captions.vtt` and `script.md` for reading, and `voice.json`,
 the slice list of the lesson's one voice take. `tooling/rich-video` renders it: the track from
 the take with ffmpeg (each slice copied untouched, the approved gain and encoding), the picture
-from the page in Chrome for Testing (the version in `tooling/rich-video/chromium.json`), with the
+from the page in Chrome for Testing (the version in `tooling/rich-video/chromium.json`, its sha256 in
+`chromium-sha256.json`: a new version needs both, and the publish log prints the value), with the
 shared cast (`tooling/rich-video/cast`, classic or natural motion as the page chooses). Before
 the upload it checks 1080p, the lengths of picture, voice and audio (within one frame) and six
 frames against the page. The run log says `voice=take_handed_over` or `voice=take_kept` and

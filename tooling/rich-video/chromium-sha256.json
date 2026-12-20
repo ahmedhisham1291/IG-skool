@@ -1,0 +1,5 @@
+{
+  "comment": "The sha256 of Chrome for Testing's chrome-linux64.zip for the version in chromium.json (docs/adr/0116). The publish workflow refuses to unzip or run a download whose sha256 differs (chrome-checksum.mjs). A new version in chromium.json needs its value here too: the step 'Install the Chrome of the rich videos' prints it ('rich chrome <version> sha256 <hex>'). It sits outside chromium.json so that pinning it does not render every rich video again.",
+  "version": "158.0.8127.88",
+  "linux64": "59e3b43f8b3aaa292238fbdcfb36a93127debd53e212510dcdc2cc8812b4b57e"
+}
