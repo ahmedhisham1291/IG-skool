@@ -26,6 +26,7 @@ import { withLines } from './line-split.mjs';
 import { narrate } from './narration.mjs';
 import { prepareProvided } from './provided.mjs';
 import { obtainRecording, recordingsFor } from './recordings.mjs';
+import { richVideos } from './rich.mjs';
 import { runUnitTests } from './unit-tests.mjs';
 import { captionsFor, readScenes, stepsDriftFor } from './video.mjs';
 
@@ -208,12 +209,12 @@ export async function run(lessons, deps, options) {
   const recordings =
     videoOn && !deps.narrator && deps.provided !== false
       ? await recordingsFor(
-          ok().filter((l) => l.hasVideo),
+          ok().filter((l) => l.hasVideo && !l.rich),
           project,
         )
       : null;
   for (const l of ok()) {
-    if (!l.hasVideo) continue;
+    if (!l.hasVideo || l.rich) continue;
     if (!videoOn) {
       note(l, 'video=skipped');
       continue;
@@ -250,6 +251,22 @@ export async function run(lessons, deps, options) {
       fail(l, 'video', e);
     }
   }
+
+  // 4b. Rich videos, from their kept takes only (adr 0116).
+  const rich = ok().filter((l) => l.rich);
+  if (rich.length > 0 && !videoOn) for (const l of rich) note(l, 'video=skipped');
+  else if (rich.length > 0)
+    await richVideos(rich, {
+      deps,
+      options,
+      state,
+      recordings: await recordingsFor(rich, project),
+      wanted,
+      note,
+      fail,
+      obtain: obtainRecording,
+      upload: (l, file, hash) => uploadVideo(l, file, hash, deps, note, options),
+    });
 
   // 5. Caption tracks, once each video is ready (W49, adr 0052): the captions of a pipeline
   //    video are drawn in its frame, so it keeps no English track; other tracks are settled with
@@ -333,7 +350,7 @@ async function recordPublished(project, l, fail) {
 }
 
 async function produceAndUpload(l, hash, deps, note, options, entry) {
-  const { project, paths } = deps;
+  const { paths } = deps;
   const work = path.join(paths.work, l.folder);
   await mkdir(work, { recursive: true });
   await mkdir(path.join(paths.cache, 'renders'), { recursive: true });
@@ -400,12 +417,17 @@ async function produceAndUpload(l, hash, deps, note, options, entry) {
     const { copyFile } = await import('node:fs/promises');
     await copyFile(file, cached);
   }
+  await uploadVideo(l, cached, hash, deps, note, options);
+}
+
+/** Sends a checked video to Mux through the function's direct upload, for this lesson. */
+async function uploadVideo(l, file, hash, { project }, note, options) {
   const upload = await project.call({
     kind: 'video',
     source_key: l.key,
     replace_manual: Boolean(options.replaceManual),
   });
-  await project.upload(upload.upload_url, cached);
+  await project.upload(upload.upload_url, file);
   await project.call({
     kind: 'video_done',
     source_key: l.key,

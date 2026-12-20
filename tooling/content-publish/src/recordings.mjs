@@ -12,6 +12,7 @@ import {
   MAX_RECORDING_BYTES,
   readCapped,
 } from './provided.mjs';
+import { richVoiceHash } from './rich.mjs';
 import { readScenes } from './video.mjs';
 
 /** What the project holds of each lesson's recording: Map key -> { hash, item }. */
@@ -19,7 +20,8 @@ export async function recordingsFor(lessons, project) {
   const map = new Map();
   const items = [];
   for (const l of lessons) {
-    const hash = narrationHash(await readScenes(l.dir));
+    // A rich lesson's take is named by its voice.json (adr 0116), a scene video's by its text.
+    const hash = l.rich ? await richVoiceHash(l.dir) : narrationHash(await readScenes(l.dir));
     map.set(l.key, { hash });
     items.push({ source_key: l.key, narration_hash: hash });
   }

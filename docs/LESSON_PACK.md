@@ -77,6 +77,9 @@ refuses it). A question in neither is only added to the bank.
 A lesson's video is made from `video/script.md` and `video/scenes.js` (tooling/lesson-video) and a
 narration recording (docs/CONTENT_PIPELINE.md). Every rule below is checked; the check is named
 after it. A video that breaks one is not rendered or not uploaded, and the old one stays.
+A lesson may instead hold a rich video, `video-rich/` with its page and `voice.json`; the rules
+below are for `video/` only, and the rich video's own checks are in docs/CONTENT_PIPELINE.md,
+"Rich videos" (docs/adr/0116).
 
 1. **Time every step that goes with words by those words.** `.show(s.said('two goes in'))`, never
    `.show(14)`. Plain seconds are allowed only for the scene's opening set-up (its first 3 s) and

@@ -22,6 +22,8 @@ import { rendererHash } from './src/hash.mjs';
 import { discover, select } from './src/lessons.mjs';
 import { FunctionProject, MockProject } from './src/project.mjs';
 import { run, summaryNotes } from './src/publish.mjs';
+import { richRendererHash } from './src/rich.mjs';
+import { judgeRich, produceRich } from '../rich-video/src/produce.mjs';
 import { judge, render } from './src/video.mjs';
 
 const here = import.meta.dirname;
@@ -128,6 +130,8 @@ const report = await run(
       path.join(here, 'src', 'scene-split.mjs'),
       path.join(here, 'src', 'line-split.mjs'),
     ]),
+    richRendererHash: richRendererHash(path.join(root, 'tooling', 'rich-video')),
+    rich: { produce: produceRich, judge: judgeRich },
     paths: { cache, work, renderer: path.join(root, 'tooling', 'lesson-video') },
     config,
     log,

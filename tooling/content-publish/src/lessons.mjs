@@ -111,7 +111,11 @@ export function discover(contentDir) {
           unit: unitOf(unitFolder),
           course: courses.get(unitFolder) ?? null,
           position: index,
-          hasVideo: existsSync(path.join(dir, 'video', 'scenes.js')),
+          // A rich video (video-rich/, docs/adr/0116) takes the place of a scenes.js video.
+          rich: existsSync(path.join(dir, 'video-rich', 'voice.json')),
+          hasVideo:
+            existsSync(path.join(dir, 'video', 'scenes.js')) ||
+            existsSync(path.join(dir, 'video-rich', 'voice.json')),
           hasLab: existsSync(path.join(dir, 'lab.html')),
         });
       });
