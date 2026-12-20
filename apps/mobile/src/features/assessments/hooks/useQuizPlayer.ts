@@ -1,7 +1,9 @@
 // One quiz attempt: answer one question at a time, feedback after each, then the results.
+import { isAppError } from '@ig-skool/shared';
 import { router } from 'expo-router';
 import { useReducer, useState } from 'react';
 import { userMessage } from '@/lib/errors';
+import { strings } from '@/strings';
 import { haptics } from '@/ui';
 import { toAnswerInput, type Draft } from '../model/answers';
 import { applyKey, type KeypadKey } from '../model/keypad';
@@ -9,6 +11,12 @@ import { answeredCount, initialQuiz, nextUnanswered, quizReducer } from '../mode
 import { assessmentRoutes } from '../model/routes';
 import type { StartAttemptResponse } from '../model/types';
 import { useAnswerQuestion } from './useAttempts';
+
+/** A refused answer says why when the quiz's lesson is no longer open to the kid. */
+function answerMessage(error: unknown): string {
+  if (isAppError(error) && error.code === 'forbidden') return strings.assessments.quiz.noAccess;
+  return userMessage(error);
+}
 
 /** Mount once per attempt (keyed by its id): a resumed quiz starts from its answers. */
 export function useQuizPlayer(data: StartAttemptResponse) {
@@ -57,7 +65,7 @@ export function useQuizPlayer(data: StartAttemptResponse) {
       setDraft({ text: applyKey(draft && 'text' in draft ? draft.text : '', key) }),
     check,
     checking: answer.isPending,
-    error: answer.error ? userMessage(answer.error) : null,
+    error: answer.error ? answerMessage(answer.error) : null,
     isLast: nextUnanswered(questions, state.results, state.index) < 0,
     next: () => {
       answer.reset();

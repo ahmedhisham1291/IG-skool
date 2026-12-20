@@ -6,6 +6,7 @@ import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
+import { safeFailure } from '../_shared/log_safe.ts';
 import { input, type output } from './schema.ts';
 
 const taken = () => new AppError('conflict', 'This email address already has an account.');
@@ -24,10 +25,22 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     const invited = await auth.inviteUser(body.email, body.display_name);
     if (!invited || (existing && invited.id !== existing.id)) throw taken();
     // The profile starts as a parent (the trigger's default for users without app_metadata).
-    await auth.updateUser(invited.id, {
-      appMetadata: { role: 'teacher', display_name: body.display_name },
-    });
-    await store.updateProfile(invited.id, { role: 'teacher', display_name: body.display_name });
+    try {
+      await auth.updateUser(invited.id, {
+        appMetadata: { role: 'teacher', display_name: body.display_name },
+      });
+      await store.updateProfile(invited.id, { role: 'teacher', display_name: body.display_name });
+    } catch (error) {
+      // An account this call made is removed again, so that it is not left a parent and the
+      // address can be invited again; its emailed link then no longer works. An account that
+      // existed before (a pending teacher) is kept. The caller gets the first failure.
+      if (!existing) {
+        await auth.deleteUser(invited.id).catch((undo: unknown) => {
+          ctx.log.error('invite-teacher.undo_failed', { ...safeFailure(undo) });
+        });
+      }
+      throw error;
+    }
     await audit(store, caller, 'teacher.invite', 'profiles', invited.id);
     return { ok: true, user_id: invited.id };
   },
