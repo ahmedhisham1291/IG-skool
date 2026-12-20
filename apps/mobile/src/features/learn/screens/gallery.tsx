@@ -23,6 +23,7 @@ import {
   sampleChapterOutline,
   sampleComingLesson,
   sampleRecapLesson,
+  sampleCardLesson,
 } from '../model/samples';
 import { ChapterLabView } from './ChapterLabScreen';
 import { LearnView } from './LearnScreen';
@@ -314,6 +315,12 @@ export const learnGallery: GalleryEntry[] = [
           expires_at: '2099-01-01T00:00:00.000Z',
         },
       }),
+  },
+  {
+    id: 'lesson-notes-card',
+    title: 'Lesson, notes as a revision card: formula box and watch out',
+    group: g,
+    render: () => lesson('notes', { state: { status: 'ready', data: sampleCardLesson } }),
   },
   { id: 'lesson-quiz', title: 'Lesson, quiz', group: g, render: () => lesson('quiz') },
   {

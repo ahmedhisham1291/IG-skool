@@ -1,6 +1,12 @@
 // The parts under the lesson video: notes, common mistakes and quiz (docs/adr/0112); the lab and
 // the files come through their slots.
-import { splitNotes, type ImageUrlResponse, type LessonMistake } from '@ig-skool/shared';
+import {
+  cardParts,
+  isStyledCard,
+  splitNotes,
+  type ImageUrlResponse,
+  type LessonMistake,
+} from '@ig-skool/shared';
 import { AlertTriangle, FileText, ListChecks } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { formatPercent } from '@/lib/format';
@@ -8,6 +14,7 @@ import { strings } from '@/strings';
 import { Button, EmptyState, MathView, Row, Text, colors, radius, space } from '@/ui';
 import type { AssessmentInfo } from '../model/lesson';
 import type { OutlineLesson } from '../model/outline';
+import { NotesCard } from './NotesCard';
 import { LiveNotesPictures, NotesPictures, fixedLinks } from './NotesPictures';
 
 type Stats = Pick<OutlineLesson, 'bestQuizPct' | 'quizAttemptsSubmitted'> | null;
@@ -31,6 +38,33 @@ export function NotesPanel({
       />
     );
   }
+  // A revision card: its formula box and its warning card (docs/adr/0112); other notes as ever.
+  const parts = cardParts(notes);
+  if (isStyledCard(parts)) {
+    return (
+      <NotesCard
+        parts={parts}
+        render={(md, key) => (
+          <NotesBody key={key} lessonId={lessonId} notes={md} pictures={pictures} />
+        )}
+      />
+    );
+  }
+  return <NotesBody lessonId={lessonId} notes={notes} pictures={pictures} testID="lesson-notes" />;
+}
+
+/** Notes text, with the lesson's own pictures where the notes name them. */
+function NotesBody({
+  lessonId,
+  notes,
+  pictures,
+  testID,
+}: {
+  lessonId: string;
+  notes: string;
+  pictures?: ImageUrlResponse;
+  testID?: string;
+}) {
   const segments = splitNotes(notes);
   if (segments.some((s) => s.t === 'image')) {
     return pictures ? (
@@ -39,7 +73,7 @@ export function NotesPanel({
       <LiveNotesPictures lessonId={lessonId} segments={segments} />
     );
   }
-  return <MathView content={notes} testID="lesson-notes" />;
+  return <MathView content={notes} testID={testID} />;
 }
 
 export function QuizPanel({

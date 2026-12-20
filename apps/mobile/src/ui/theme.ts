@@ -12,6 +12,8 @@ export const palette = {
   textMuted: '#51607A',
   brass: '#C9A35B',
   brassDeep: '#8A6A24',
+  /** Behind a formula box of the notes (docs/DESIGN.md): brass at about 12% on white. */
+  brassSoft: '#FAF4E6',
   sky: '#3498DB',
   skyDeep: '#1C6FB7',
   success: '#0E7A5B',
@@ -40,6 +42,12 @@ export const colors = {
   successSoft: palette.successSoft,
   danger: palette.danger,
   dangerSoft: palette.dangerSoft,
+  /** A revision card's formula box and its hairline (docs/adr/0112). */
+  formulaSurface: palette.brassSoft,
+  formulaLine: palette.brass,
+  /** A revision card's "Watch out": the soft danger surface with a danger side line. */
+  warningSurface: palette.dangerSoft,
+  warningLine: palette.danger,
   /** Text and icons on ink surfaces. */
   onInk: palette.white,
   onInkMuted: 'rgba(255,255,255,0.72)',

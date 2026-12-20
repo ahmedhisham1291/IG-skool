@@ -486,6 +486,11 @@ export const strings = {
     },
     tabsLabel: 'Lesson parts',
     noNotes: { title: 'No notes yet', body: 'The notes for this lesson are on their way.' },
+    /** The revision card's boxes (docs/adr/0112): what a screen reader says for each. */
+    notesCard: {
+      formula: (heading: string) => `${heading}, formula box`,
+      watchOut: 'Watch out',
+    },
     files: {
       title: 'No files yet',
       body: 'Worksheets and links from your teacher for this lesson appear here.',

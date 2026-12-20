@@ -445,6 +445,9 @@ export const strings = {
       write: 'Write',
       preview: 'Preview',
       previewLabel: 'Notes preview',
+      /** A revision card's boxes (docs/adr/0112), as a screen reader names them. */
+      watchOut: 'Watch out',
+      formulaBox: (heading: string) => `${heading}, formula box`,
       viewLabel: 'Write or preview the notes',
       previewEmpty: 'The preview of your notes appears here.',
       save: 'Save changes',
@@ -1536,6 +1539,7 @@ export const strings = {
       'content-lesson': 'Content, lesson editor',
       'content-lesson-placed': 'Content, a lesson also shown in another book',
       'content-preview': 'Content, student preview',
+      'content-preview-card': 'Content, student preview of a revision card',
       'lesson-loading': 'Lesson page, loading',
       'lesson-lab': 'Lesson page, lab',
       'lesson-lab-none': 'Lesson page, no lab',

@@ -24,6 +24,7 @@ import {
 import {
   mockBooksTree,
   mockLesson,
+  mockCardLesson,
   mockPlacedLesson,
   mockSubjects,
   mockSubjectTree,
@@ -38,7 +39,8 @@ export type ContentState =
   | 'lesson'
   | 'lesson-placed'
   | 'lesson-loading'
-  | 'preview';
+  | 'preview'
+  | 'preview-card';
 
 const actions = {
   create: mockContentCreate,
@@ -83,6 +85,8 @@ function Body({ state }: { state: ContentState }) {
       return <LessonHubSkeleton />;
     case 'preview':
       return <LessonPreviewScreen lesson={mockLesson} signPictures={mockSignLessonImages} />;
+    case 'preview-card':
+      return <LessonPreviewScreen lesson={mockCardLesson} signPictures={mockSignLessonImages} />;
   }
 }
 
@@ -146,6 +150,7 @@ export const contentGallery: GalleryEntry[] = [
   galleryEntry('content-lesson', () => <GalleryContent state="lesson" />),
   galleryEntry('content-lesson-placed', () => <GalleryContent state="lesson-placed" />),
   galleryEntry('content-preview', () => <GalleryContent state="preview" />),
+  galleryEntry('content-preview-card', () => <GalleryContent state="preview-card" />),
   galleryEntry('lesson-loading', () => <GalleryContent state="lesson-loading" />),
   // The bundled lab runs in a frame from the lab route, which needs a signed-in session.
   galleryEntry('lesson-lab', () => lab(mockLesson.labSlug)),

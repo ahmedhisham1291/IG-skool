@@ -197,6 +197,29 @@ export const sampleComingLesson: LessonDetail = {
   recap: { id: sampleId(106), title: 'Recap: Number' },
 };
 
+/** A lesson whose notes are a revision card (docs/adr/0112): formula box and warning card. */
+export const sampleCardLesson: LessonDetail = {
+  ...sampleLesson,
+  title: 'The area of a circle',
+  notesMd: [
+    '## Remember',
+    'The area of a circle is pi times the radius squared.',
+    '',
+    '$${A = \\pi r^2}$$',
+    '',
+    '## Key points',
+    '- $r$ is the radius: half the diameter.',
+    '- Square the radius first, then multiply by $\\pi$.',
+    '- Area is in square units, such as ${\\text{cm}^2}$.',
+    '',
+    '## Example',
+    'A circle has radius ${5\\text{ cm}}$: ${A = \\pi \\times 25 \\approx 78.5\\text{ cm}^2}$.',
+    '',
+    '## Watch out',
+    'Halve the diameter before you square it: never square the diameter.',
+  ].join('\n'),
+};
+
 /** A recap item: an older video over several lessons (docs/adr/0112). */
 export const sampleRecapLesson: LessonDetail = {
   ...sampleLesson,

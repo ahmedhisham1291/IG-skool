@@ -1,6 +1,6 @@
 'use client';
 
-import { splitNotes } from '@ig-skool/shared';
+import { cardParts, isStyledCard, plainMarkdown, splitNotes } from '@ig-skool/shared';
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
@@ -25,6 +25,58 @@ interface NotesPreviewProps {
  * only from the lesson's own storage, by name, through signed links. Nothing else becomes an image.
  */
 function NotesPreview({ source, links, missing, onBroken, className }: NotesPreviewProps) {
+  const parts = React.useMemo(() => cardParts(source), [source]);
+  if (!isStyledCard(parts))
+    return (
+      <NotesText
+        source={source}
+        links={links}
+        missing={missing}
+        onBroken={onBroken}
+        className={className}
+      />
+    );
+  // A revision card: its formula box and its "Watch out" card (docs/adr/0112), by the one rule
+  // of packages/shared; each part's text renders as any notes do.
+  return (
+    <div className={cn('flex flex-col gap-4', className)}>
+      {parts.map((part, i) => {
+        if (part.look === 'plain')
+          return (
+            <NotesText
+              key={i}
+              source={plainMarkdown(part)}
+              links={links}
+              missing={missing}
+              onBroken={onBroken}
+            />
+          );
+        const warning = part.look === 'warning';
+        return (
+          <section
+            key={i}
+            aria-label={warning ? t.watchOut : t.formulaBox(part.heading ?? '')}
+            data-card-part={part.look}
+            className={cn(
+              'flex max-w-[68ch] flex-col gap-2 rounded-control p-4',
+              warning
+                ? 'border-l-[3px] border-danger bg-danger-soft'
+                : 'border border-brass bg-brass-soft',
+            )}
+          >
+            <h3 className={cn('type-label', warning ? 'text-danger' : 'text-ink')}>
+              {part.heading}
+            </h3>
+            <NotesText source={part.md} links={links} missing={missing} onBroken={onBroken} />
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Notes text and the lesson's own pictures, as a student sees them. */
+function NotesText({ source, links, missing, onBroken, className }: NotesPreviewProps) {
   const segments = React.useMemo(() => splitNotes(source), [source]);
   return (
     <div className={cn('flex flex-col gap-4', className)}>
