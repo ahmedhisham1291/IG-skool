@@ -382,14 +382,22 @@ Four parts, always in this order, `##` headings only:
 
 | Rule | Value | Enforced by |
 | --- | --- | --- |
-| Headings | exactly the four above, in that order; no `###`, no text before `## Remember` | content check (proposed) |
-| Length | 60 to 120 words in all; a `$...$` formula counts as one word, headings not counted (the four pilot cards: 74 to 91) | content check (proposed) |
-| Parts | Remember up to 30 words; Example up to 40 words and 3 lines; Watch out 1 line, up to 25 words; no lists in these three. Key points: 3 to 5 bullets only, each up to 20 words | content check (proposed) |
-| Formula, picture | at most one `$$...$$` line and at most one picture (under Remember, only when the topic needs a shape) | content check (proposed) |
+| Headings | exactly the four above, in that order; no `###`, no text before `## Remember` | content check (`tooling/content-check/card.mjs`) |
+| Length | 60 to 120 words in all; a `$...$` formula counts as one word, headings not counted (the four pilot cards: 74 to 91) | content check (`tooling/content-check/card.mjs`) |
+| Parts | Remember up to 30 words; Example up to 40 words and 3 lines; Watch out 1 line, up to 25 words; no lists in these three. Key points: 3 to 5 bullets only, each up to 20 words | content check (`tooling/content-check/card.mjs`) |
+| Formula, picture | at most one `$$...$$` line and at most one picture (under Remember, only when the topic needs a shape) | content check (`tooling/content-check/card.mjs`) |
 | Screen | fits one phone screen at 390 points wide and normal text size; never more than one and a half | by eye |
 | Words | the same words and symbols as the video; short sentences; no story, warm-up, derivation, second explanation, practice questions or summary | by eye |
 | Line breaks | wrap a formula in braces so it never breaks across lines (`${3x = 15}$`); keep a number with its unit (`${38\text{ m}}$`) | by eye |
 | Numbers | every number worked again before publishing | by eye |
+
+A recap item covers several lessons, so its card is a one-screen summary in its own shape: `## Remember`
+(one bullet per covered topic, at most 5, each up to 25 words), `## Key formulas` only when the
+topics have formulas (1 to 3 lines of formulas), `## Watch out` (1 line, up to 25 words); 60 to 120
+words, at most one picture; nothing else, the detail lives in each lesson's own card. An inline
+formula with an operator or a relation must be in braces (`${3x = 15}$`); the check fails without
+them. Empty notes pass (a lesson with no card yet). The old long notes of a recap item stay beside
+its pack as `notes-full.md`, for reference only: never imported, never shown.
 
 Samples: the four pilot lessons (Perimeter, Multiplying decimals, Area of a circle, Solving equations), sent to the owner for approval with phone renders.
 

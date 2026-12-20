@@ -34,6 +34,7 @@ import {
   LESSON_MIN_QUIZ,
 } from '../../packages/shared/src/lesson-pack/course-rules.ts';
 import { groupSlots, poolReport } from '../../packages/shared/src/pools/index.ts';
+import { cardProblems } from './card.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const katex = createRequire(join(ROOT, 'apps/mobile/package.json'))('katex');
@@ -220,6 +221,10 @@ export function packTexts(pack) {
     for (const o of q.options ?? []) md.push([`${q.ref}.options.${o.id}`, o.text_md]);
     if (q.solution_md) md.push([`${q.ref}.solution_md`, q.solution_md]);
   }
+  (pack.lesson?.mistakes ?? []).forEach((m, i) => {
+    for (const part of ['wrong_md', 'why_md', 'right_md'])
+      md.push([`lesson.mistakes.${i}.${part}`, m[part]]);
+  });
   return { plain, md };
 }
 
@@ -427,8 +432,12 @@ function main() {
   for (const [file, textsOf] of files) {
     const where = relative(ROOT, file);
     const parsed = JSON.parse(readFileSync(file, 'utf8'));
-    if (textsOf === packTexts)
+    if (textsOf === packTexts) {
       for (const p of assessmentProblems(parsed)) failures.push(`${where}: ${p}`);
+      // The revision card (card.mjs): notes are a one-screen card or nothing.
+      for (const p of cardProblems(parsed.lesson).problems)
+        failures.push(`${where} lesson.notes_md (revision card): ${p}`);
+    }
     if (textsOf === unitTestTexts) {
       const report = unitTestPool(parsed, (folder) => readPack(join(dirname(file), folder)));
       for (const p of report.problems) failures.push(`${where}: ${p}`);
