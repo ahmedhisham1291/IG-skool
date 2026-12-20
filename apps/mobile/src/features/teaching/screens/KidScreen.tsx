@@ -86,7 +86,7 @@ function Lessons({ outline }: { outline: Outline }) {
               key={lesson.id}
               title={lesson.title}
               subtitle={kidLessonLine(lesson)}
-              value={lesson.bestExamPct === null ? undefined : formatPercent(lesson.bestExamPct)}
+              value={lesson.gradePct === null ? undefined : formatPercent(lesson.gradePct)}
               last={i === section.lessons.length - 1 && !section.unitTest}
             />
           ))}

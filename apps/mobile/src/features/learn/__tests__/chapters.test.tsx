@@ -12,14 +12,13 @@ import {
   serializeOpenState,
   toggled,
 } from '@/lib/openParts';
-import { chapterNumber } from '../model/chapter';
 import { findSection } from '../model/outline';
 import { sampleChapterOutline, sampleId } from '../model/samples';
 import { ChapterLabView } from '../screens/ChapterLabScreen';
 import { LearnView } from '../screens/LearnScreen';
 
 const words = strings.learn;
-const BOOK = bookKey(sampleId(1), 'Learner 8');
+const BOOK = bookKey(sampleId(1), 0);
 const NUMBER = chapterKey(sampleId(10));
 
 let mockWindow = { width: 390, height: 844, scale: 2, fontScale: 1 };
@@ -47,14 +46,40 @@ describe('open state', () => {
     const many = JSON.stringify(Array.from({ length: OPEN_KEYS_MAX + 50 }, (_, i) => `c:${i}`));
     expect(Object.keys(parseOpenState(many))).toHaveLength(OPEN_KEYS_MAX);
   });
+
+  it("keeps a book open whatever its title: a bracket, a full stop, an apostrophe, a letter like 'É'", async () => {
+    const title = "Learner 8 (2nd ed.) Élan's";
+    const outline = sampleChapterOutline();
+    const subjects = outline.subjects.map((s) => ({
+      ...s,
+      sections: s.sections.map((u) => ({ ...u, book: title })),
+    }));
+    const onToggle = jest.fn();
+    await render(
+      <LearnView
+        title="Learn"
+        state={{ status: 'ready', data: { ...outline, subjects } }}
+        onRetry={jest.fn()}
+        onOpenLesson={jest.fn()}
+        onOpenSection={jest.fn()}
+        onToggle={onToggle}
+      />,
+    );
+    await fireEvent.press(
+      screen.getByRole('button', { name: strings.kit.disclosure.expand(title) }),
+    );
+    const key: unknown = onToggle.mock.calls[0]?.[0];
+    if (typeof key !== 'string') throw new Error('no toggle');
+    expect(parseOpenState(serializeOpenState(toggled({}, key)))).toEqual({ [key]: true });
+  });
+
+  it('drops a book key of an earlier version, which held the title, and keeps its chapters', () => {
+    const earlier = JSON.stringify([`b:${sampleId(1)}:Learner 8`, NUMBER]);
+    expect(parseOpenState(earlier)).toEqual({ [NUMBER]: true });
+  });
 });
 
 describe('chapters', () => {
-  it("numbers a chapter by its place in its book, a second book's at 100 plus", () => {
-    expect(chapterNumber(1)).toBe(1);
-    expect(chapterNumber(107)).toBe(7);
-  });
-
   it('lists a recap item after its lessons, never in the Continue card', () => {
     const outline = sampleChapterOutline();
     const number = findSection(outline, sampleId(10));

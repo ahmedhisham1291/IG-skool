@@ -20,7 +20,7 @@ export const strings = {
     code_expired: 'That code has expired or was already used. Ask for a new one.',
     code_locked: 'Too many wrong tries. Ask for a new code.',
     last_step: 'Keep at least one second step. Add another one before removing this one.',
-    unit_test_locked: 'Finish all the lessons in this unit to open the test.',
+    unit_test_locked: 'Finish all the lessons in this chapter to open the exam.',
     upgrade_required: 'Adding another child needs the next plan level. Move up in Plans first.',
     level_too_low: 'Choose a plan level that covers all your children.',
     too_many_kids: 'A plan covers up to 3 children. Remove a child first.',
@@ -581,7 +581,7 @@ export const strings = {
     sectionSubtitle: (done: number, total: number, grade: string | null) =>
       grade === null ? `${done} of ${total} done` : `${done} of ${total} done, grade ${grade}`,
     unitTestLine: (grade: string | null) =>
-      grade === null ? 'Unit test: not taken yet' : `Unit test: ${grade}`,
+      grade === null ? 'Chapter exam: not taken yet' : `Chapter exam: ${grade}`,
     sectionArc: (title: string) => `${title} lessons done`,
     attempts: 'Attempts',
     kind: { quiz: 'Quiz', exam: 'Exam' },
@@ -597,7 +597,7 @@ export const strings = {
       body: 'Take a quiz or an exam and it appears here.',
       action: 'Go to lessons',
     },
-    empty: { title: 'No grades yet', body: 'Finish a lesson exam to see your first grade.' },
+    empty: { title: 'No grades yet', body: 'Finish a chapter exam to see your first grade.' },
   },
   family: {
     home: {
@@ -710,6 +710,8 @@ export const strings = {
       },
       more: 'Show more',
       section: (done: number, total: number) => `${done} of ${total}`,
+      /** A chapter row's grade: the best of its chapter exam (docs/adr/0112). */
+      chapterExam: (pct: string) => `Chapter exam ${pct}`,
       device: {
         title: 'Device',
         signedIn: (since: string) => `Signed in on a device since ${since}`,
@@ -735,13 +737,13 @@ export const strings = {
       },
       unitTest: (used: number, max: number | null, inProgress: boolean) =>
         inProgress
-          ? 'Unit test in progress'
+          ? 'Chapter exam in progress'
           : used === 0
-            ? 'Unit test not taken yet'
+            ? 'Chapter exam not taken yet'
             : max === null
-              ? `Unit test, ${used} ${used === 1 ? 'attempt' : 'attempts'}`
-              : `Unit test, ${used} of ${max} attempts used`,
-      unitTestLocked: 'Unit test locked until all lessons are done',
+              ? `Chapter exam, ${used} ${used === 1 ? 'attempt' : 'attempts'}`
+              : `Chapter exam, ${used} of ${max} attempts used`,
+      unitTestLocked: 'Chapter exam locked until all lessons are done',
     },
     device: {
       title: 'Code for a new device',

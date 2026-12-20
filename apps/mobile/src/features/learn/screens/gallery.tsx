@@ -350,10 +350,7 @@ export const learnGallery: GalleryEntry[] = [
     title: 'Learn, one book open, its chapters collapsed',
     group: g,
     render: () =>
-      learn(
-        { status: 'ready', data: sampleChapterOutline() },
-        { [bookKey(sampleId(1), 'Learner 8')]: true },
-      ),
+      learn({ status: 'ready', data: sampleChapterOutline() }, { [bookKey(sampleId(1), 0)]: true }),
   },
   {
     id: 'learn-chapter-open',
@@ -362,7 +359,7 @@ export const learnGallery: GalleryEntry[] = [
     render: () =>
       learn(
         { status: 'ready', data: sampleChapterOutline() },
-        { [bookKey(sampleId(1), 'Learner 8')]: true, [chapterKey(sampleId(10))]: true },
+        { [bookKey(sampleId(1), 0)]: true, [chapterKey(sampleId(10))]: true },
       ),
   },
   {

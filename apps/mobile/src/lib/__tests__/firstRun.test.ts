@@ -40,6 +40,7 @@ jest.mock('expo-file-system', () => ({
 
 const SESSION_KEY = 'sb-project-auth-token';
 const KID = '7d0c8a52-3f1e-4a55-9b1e-0c2b5e6f7a81';
+const OTHER_KID = '7d0c8a52-3f1e-4a55-9b1e-0c2b5e6f7a82';
 const ATTEMPT = '70000000-0000-4000-8000-000000000001';
 const DEVICE_KEY = 'igskool.device_id';
 const session = JSON.stringify({
@@ -59,6 +60,11 @@ const left: Record<string, string> = {
   ]),
   [keptKeys.examAnswers(ATTEMPT)]: '{"v":1}',
   [keptKeys.videoProgress(KID)]: '[]',
+  // The open books and chapters, by the names phones already hold: the signed-in kid's own
+  // (found by the session), and a parent's page of a kid (found by the index).
+  [`learn-open-${KID}`]: '["c:a"]',
+  [`learn-open-parent-${OTHER_KID}`]: '["c:b"]',
+  ['learn-open.index']: JSON.stringify([`parent-${OTHER_KID}`]),
   [DEVICE_KEY]: 'sample device value',
 };
 

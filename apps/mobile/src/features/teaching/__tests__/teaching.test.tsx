@@ -11,6 +11,7 @@ import {
   sampleClassList,
   sampleId,
   sampleKidRows,
+  sampleLessonRows,
 } from '../model/samples';
 import { ClassView, type ClassViewProps } from '../screens/ClassScreen';
 import { ClassesView } from '../screens/ClassesScreen';
@@ -69,6 +70,17 @@ describe('class numbers', () => {
     expect(detail.lessons[0]).toMatchObject({ title: 'Fractions and decimals', kids: 4 });
     expect(detail.lessons.map((l) => l.title).at(-1)).toBe('Expressions and terms');
     expect(lessonItems([])).toEqual([]);
+  });
+
+  it('grades a lesson by its kids’ best quizzes: a one-topic lesson has no exam', () => {
+    const [first, second] = sampleKidRows;
+    const row = sampleLessonRows(sampleKidRows)[0];
+    if (!first || !second || !row) throw new Error('samples');
+    const rows = [
+      { ...row, kid_id: first.kid_id, best_quiz_pct: 80, best_exam_pct: null },
+      { ...row, kid_id: second.kid_id, best_quiz_pct: 60, best_exam_pct: null },
+    ];
+    expect(lessonItems(rows)[0]?.gradePct).toBe(70);
   });
 });
 
@@ -177,6 +189,13 @@ describe('KidView', () => {
     expect(screen.getByText('86')).toBeTruthy();
     expect(screen.getByText('Number')).toBeTruthy();
     expect(screen.getByText('Fractions and decimals')).toBeTruthy();
+  });
+
+  it('gives each lesson its grade, the best quiz (docs/adr/0112)', async () => {
+    await render(<KidView {...kidProps()} />);
+    // Fractions and decimals: best quiz 97%, while the sample's lesson exam figure says 92%.
+    expect(screen.getByText('97%')).toBeTruthy();
+    expect(screen.queryByText('92%')).toBeNull();
   });
 
   it('opens the review of closed attempts only', async () => {

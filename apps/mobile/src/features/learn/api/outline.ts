@@ -4,6 +4,8 @@
 // says whether the kid's lessons are open or the kid should ask the parent. billing-state answers
 // a parent or a kid only, so it is asked for the signed-in kid's own outline only; a teacher
 // looking at a kid sees the lessons as open, and the server decides what they may read.
+// Every list is counted and read whole (docs/adr/0079): the Data API answers at most 1,000 rows,
+// and an outline with lessons missing, or a recap read as a lesson, fails instead.
 
 import {
   type KidBillingState,
@@ -18,7 +20,7 @@ import {
   unitTestProgressRow,
 } from '@ig-skool/shared';
 import { z } from 'zod';
-import { db, parseResult } from '@/lib/db';
+import { db, parseResult, parseWholeList } from '@/lib/db';
 import { callFunction } from '@/lib/functions';
 import type { LessonFacts, RecapCover } from '../model/chapter';
 import { buildOutline, type Outline } from '../model/outline';
@@ -37,13 +39,13 @@ async function fetchLessonFacts(): Promise<{
 }> {
   const client = db();
   const [lessons, covers] = await Promise.all([
-    client.from('lessons').select('id, kind, lab_slug'),
-    client.from('lesson_recap_covers').select('recap_id, lesson_id'),
+    client.from('lessons').select('id, kind, lab_slug', { count: 'exact' }),
+    client.from('lesson_recap_covers').select('recap_id, lesson_id', { count: 'exact' }),
   ]);
-  const facts = parseResult(z.array(factsRow), lessons, 'lesson kinds');
+  const facts = parseWholeList(factsRow, lessons, 'lesson kinds');
   return {
     facts: new Map(facts.map((r) => [r.id, { kind: r.kind, labSlug: r.lab_slug }])),
-    covers: parseResult(z.array(coverRow), covers, 'recap covers').map((r) => ({
+    covers: parseWholeList(coverRow, covers, 'recap covers').map((r) => ({
       recapId: r.recap_id,
       lessonId: r.lesson_id,
     })),
@@ -78,21 +80,22 @@ export async function fetchLessonsOpen(): Promise<boolean> {
 /** `own` is true when `kidId` is the signed-in user, the kid reading their own outline. */
 export async function fetchOutline(kidId: string, own: boolean): Promise<Outline> {
   const client = db();
+  const counted = { count: 'exact' } as const;
   const [subjects, sections, lessons, placements, unitTests, open, extra] = await Promise.all([
-    client.rpc(PROGRESS_RPC.kidSubjects, { p_kid: kidId }),
-    client.rpc(PROGRESS_RPC.kidSections, { p_kid: kidId }),
-    client.rpc(PROGRESS_RPC.kidLessons, { p_kid: kidId }),
-    client.rpc(PROGRESS_RPC.kidPlacements, { p_kid: kidId }),
-    client.rpc(PROGRESS_RPC.kidUnitTests, { p_kid: kidId }),
+    client.rpc(PROGRESS_RPC.kidSubjects, { p_kid: kidId }, counted),
+    client.rpc(PROGRESS_RPC.kidSections, { p_kid: kidId }, counted),
+    client.rpc(PROGRESS_RPC.kidLessons, { p_kid: kidId }, counted),
+    client.rpc(PROGRESS_RPC.kidPlacements, { p_kid: kidId }, counted),
+    client.rpc(PROGRESS_RPC.kidUnitTests, { p_kid: kidId }, counted),
     own ? fetchLessonsOpen() : true,
     fetchLessonFacts(),
   ]);
   return buildOutline({
-    subjects: parseResult(z.array(subjectProgressRow), subjects, 'subject progress'),
-    sections: parseResult(z.array(sectionProgressRow), sections, 'section progress'),
-    lessons: parseResult(z.array(lessonProgressRow), lessons, 'lesson progress'),
-    placements: parseResult(z.array(lessonPlacementRow), placements, 'lesson placements'),
-    unitTests: parseResult(z.array(unitTestProgressRow), unitTests, 'unit test progress'),
+    subjects: parseWholeList(subjectProgressRow, subjects, 'subject progress'),
+    sections: parseWholeList(sectionProgressRow, sections, 'section progress'),
+    lessons: parseWholeList(lessonProgressRow, lessons, 'lesson progress'),
+    placements: parseWholeList(lessonPlacementRow, placements, 'lesson placements'),
+    unitTests: parseWholeList(unitTestProgressRow, unitTests, 'unit test progress'),
     open,
     facts: extra.facts,
     covers: extra.covers,

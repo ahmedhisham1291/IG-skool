@@ -27,7 +27,32 @@ export const keptKeys = {
   examAnswers: (attemptId: string) => `exam-answers.${attemptId}`,
   /** Video progress waiting for the server (docs/adr/0071), under the kid's id. */
   videoProgress: (kidId: string) => `video-progress.${kidId}`,
+  /**
+   * The open books and chapters of a list (docs/adr/0112), per owner: a kid's id for the kid's
+   * Learn page, `parent-<kid id>` for the parent's page of that kid; and their index.
+   */
+  openPartsIndex: 'learn-open.index',
+  openParts: (owner: string) => `learn-open-${owner}`,
 };
+
+/** The open parts' index keeps at most this many owners: eight kids, each on two pages, and more. */
+export const OPEN_PARTS_OWNERS_MAX = 50;
+
+const OWNER_PATTERN = /^(parent-)?[\w-]{1,64}$/;
+
+/** The owners in the open parts' index, read back; anything unexpected is dropped. */
+export function readOwnerIndex(text: string | null): string[] {
+  if (!text) return [];
+  try {
+    const list: unknown = JSON.parse(text);
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter((owner): owner is string => typeof owner === 'string' && OWNER_PATTERN.test(owner))
+      .slice(-OPEN_PARTS_OWNERS_MAX);
+  } catch {
+    return [];
+  }
+}
 
 /** The ids in the exam outbox's index, read back; anything unexpected reads as empty. */
 export function readIndex(text: string | null): string[] {

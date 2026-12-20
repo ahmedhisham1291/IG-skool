@@ -132,7 +132,7 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
       {outline.subjects.flatMap((subject) =>
         groupByBook(subject.sections).map((group) => {
           const heading = group.book ?? (several ? subject.title : words.sections);
-          const key = bookKey(subject.id, group.book);
+          const key = bookKey(subject.id, group.units[0]?.bookNumber ?? 0);
           const done = group.units.reduce((n, u) => n + u.lessonsCompleted, 0);
           const total = group.units.reduce((n, u) => n + u.lessonsTotal, 0);
           return (
