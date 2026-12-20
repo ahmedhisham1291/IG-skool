@@ -1,4 +1,7 @@
-// One kid's progress for the parent (docs/adr/0008): sections, lessons and attempts.
+// One kid's progress for the parent (docs/adr/0008): sections, lessons and attempts. Every list
+// of the kid is counted and read whole in pages of 1,000 (docs/adr/0079), in the order the kid's
+// own outline reads it (features/learn/api/outline.ts): the Data API answers at most 1,000 rows
+// per request and cuts the rest without an error.
 import {
   PROGRESS_RPC,
   attemptHistoryRow,
@@ -15,13 +18,21 @@ import {
   type UnitTestProgressRow,
 } from '@ig-skool/shared';
 import { z } from 'zod';
-import { db, parseResult } from '@/lib/db';
+import { db, parseResult, readWholeList } from '@/lib/db';
 
 export const ATTEMPTS_PAGE = 20;
+/** Every list asks for the exact total, which `readWholeList` checks the rows against. */
+const counted = { count: 'exact' } as const;
 
-export async function fetchSections(kidId: string): Promise<SectionProgressRow[]> {
-  const result = await db().rpc(PROGRESS_RPC.kidSections, { p_kid: kidId });
-  return parseResult(z.array(sectionProgressRow), result, 'kid sections');
+export function fetchSections(kidId: string): Promise<SectionProgressRow[]> {
+  return readWholeList(sectionProgressRow, 'kid sections', (from, to) =>
+    db()
+      .rpc(PROGRESS_RPC.kidSections, { p_kid: kidId }, counted)
+      .order('section_position')
+      .order('section_title')
+      .order('section_id')
+      .range(from, to),
+  );
 }
 
 /** Video watched and closed exam time (kid_time_spent); one row. */
@@ -31,21 +42,45 @@ export async function fetchTimeSpent(kidId: string): Promise<KidTimeSpentRow> {
   return rows[0] ?? { video_s: 0, exam_s: 0, exams: 0 };
 }
 
-export async function fetchLessons(kidId: string): Promise<LessonProgressRow[]> {
-  const result = await db().rpc(PROGRESS_RPC.kidLessons, { p_kid: kidId });
-  return parseResult(z.array(lessonProgressRow), result, 'kid lessons');
+export function fetchLessons(kidId: string): Promise<LessonProgressRow[]> {
+  return readWholeList(lessonProgressRow, 'kid lessons', (from, to) =>
+    db()
+      .rpc(PROGRESS_RPC.kidLessons, { p_kid: kidId }, counted)
+      .order('subject_position')
+      .order('section_position')
+      .order('lesson_position')
+      .order('lesson_title')
+      .order('lesson_id')
+      .range(from, to),
+  );
 }
 
-/** Where lessons are also shown besides their home unit (W181). */
-export async function fetchPlacements(kidId: string): Promise<LessonPlacementRow[]> {
-  const result = await db().rpc(PROGRESS_RPC.kidPlacements, { p_kid: kidId });
-  return parseResult(z.array(lessonPlacementRow), result, 'kid lesson placements');
+/**
+ * Where lessons are also shown besides their home unit (W181). (lesson, unit) is unique
+ * (lesson_placements_once), so the order is total; a unit sorts its lessons itself.
+ */
+export function fetchPlacements(kidId: string): Promise<LessonPlacementRow[]> {
+  return readWholeList(lessonPlacementRow, 'kid lesson placements', (from, to) =>
+    db()
+      .rpc(PROGRESS_RPC.kidPlacements, { p_kid: kidId }, counted)
+      .order('section_id')
+      .order('position')
+      .order('lesson_id')
+      .range(from, to),
+  );
 }
 
 /** The kid's end-of-unit tests with attempts and best result (W66c). */
-export async function fetchUnitTests(kidId: string): Promise<UnitTestProgressRow[]> {
-  const result = await db().rpc(PROGRESS_RPC.kidUnitTests, { p_kid: kidId });
-  return parseResult(z.array(unitTestProgressRow), result, 'kid unit tests');
+export function fetchUnitTests(kidId: string): Promise<UnitTestProgressRow[]> {
+  return readWholeList(unitTestProgressRow, 'kid unit tests', (from, to) =>
+    db()
+      .rpc(PROGRESS_RPC.kidUnitTests, { p_kid: kidId }, counted)
+      .order('subject_position')
+      .order('section_position')
+      .order('section_id')
+      .order('assessment_id')
+      .range(from, to),
+  );
 }
 
 /** A page of attempts, newest first; `before` is the started_at of the last row shown. */

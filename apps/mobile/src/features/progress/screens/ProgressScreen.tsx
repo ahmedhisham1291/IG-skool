@@ -52,21 +52,20 @@ function Failed({ state, onRetry }: { state: ViewState<unknown>; onRetry: () => 
   );
 }
 
-/** The section's share and grade, and its unit test result when it has one (W66c). */
+/**
+ * The section's share of lessons done, then its grade once: the chapter grade is the best chapter
+ * exam (docs/adr/0112), so a section with its exam says it on the exam line ("Chapter exam: 80%"),
+ * and only a section without one carries a grade on the first line.
+ */
 function sectionLines(s: OutlineSection): string[] {
   const words = strings.progress;
-  const lines = [
-    words.sectionSubtitle(
-      s.lessonsCompleted,
-      s.lessonsTotal,
-      s.avgGradePct === null ? null : formatPercent(s.avgGradePct),
-    ),
+  const pct = (value: number | null) => (value === null ? null : formatPercent(value));
+  if (!s.unitTest)
+    return [words.sectionSubtitle(s.lessonsCompleted, s.lessonsTotal, pct(s.avgGradePct))];
+  return [
+    words.sectionSubtitle(s.lessonsCompleted, s.lessonsTotal, null),
+    words.unitTestLine(pct(s.unitTest.bestPct)),
   ];
-  if (s.unitTest)
-    lines.push(
-      words.unitTestLine(s.unitTest.bestPct === null ? null : formatPercent(s.unitTest.bestPct)),
-    );
-  return lines;
 }
 
 function SectionGrades({

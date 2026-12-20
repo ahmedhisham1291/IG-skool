@@ -3,7 +3,7 @@
 // are only arranged and averaged across kids. A lesson's grade is its best quiz; the kid's grade
 // is their unit tests' (docs/adr/0112).
 
-import type { LessonProgressRow, LessonStatus } from '@ig-skool/shared';
+import { countedLessons, type LessonProgressRow, type LessonStatus } from '@ig-skool/shared';
 
 import { kidLabel } from './names';
 import type { ClassProgress, SectionInfo } from './types';
@@ -76,7 +76,12 @@ function lessonsInOrder(rows: readonly LessonProgressRow[]): GridLesson[] {
     .map((row) => ({ id: row.lesson_id, title: row.lesson_title, sectionId: row.section_id }));
 }
 
-export function buildClassGrid({ sections, summary, lessons }: ClassProgress): ClassGrid {
+/**
+ * The grid of the class's counted lessons. Recap items are left out, as the kids' "lessons
+ * completed" already leaves them out: they have no status or grade to report (docs/adr/0112).
+ */
+export function buildClassGrid({ sections, summary, lessons: rows }: ClassProgress): ClassGrid {
+  const lessons = countedLessons(rows);
   const gridLessons = lessonsInOrder(lessons);
   const cellsByKid = new Map<string, Record<string, GridCell>>();
   for (const row of lessons) {

@@ -602,7 +602,10 @@ export const strings = {
       body: 'Take a quiz or an exam and it appears here.',
       action: 'Go to lessons',
     },
-    empty: { title: 'No grades yet', body: 'Finish a chapter exam to see your first grade.' },
+    empty: {
+      title: 'No grades yet',
+      body: 'There are no lessons for you yet. Your grades show here after your first quiz.',
+    },
   },
   family: {
     home: {

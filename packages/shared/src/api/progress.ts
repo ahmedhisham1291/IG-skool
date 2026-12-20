@@ -34,6 +34,10 @@ const timestamp = z.string();
 export const lessonStatusSchema = z.enum(['not_started', 'in_progress', 'completed']);
 export type LessonStatus = z.infer<typeof lessonStatusSchema>;
 
+/** A one-topic lesson, or a recap item over several lessons (docs/adr/0112). */
+export const lessonKindSchema = z.enum(['lesson', 'recap']);
+export type LessonKind = z.infer<typeof lessonKindSchema>;
+
 // Arguments (strict: unknown fields refused) -------------------------------------------------
 
 export const kidProgressArgs = z.strictObject({ p_kid: z.uuid(), p_subject: z.uuid().optional() });
@@ -80,6 +84,8 @@ export const lessonProgressRow = z.object({
   completed_at: timestamp.nullable(),
   last_activity_at: timestamp.nullable(),
   status: lessonStatusSchema,
+  /** The lesson's kind (#300); missing from a server before it, which is read as 'lesson'. */
+  kind: lessonKindSchema.optional(),
 });
 
 /** class_progress_by_kid: one row per kid of the class, with that kid's class_lesson_progress rows. */
@@ -174,7 +180,23 @@ export type SubjectProgressRow = z.infer<typeof subjectProgressRow>;
 export type AttemptHistoryRow = z.infer<typeof attemptHistoryRow>;
 export type KidSummaryRow = z.infer<typeof kidSummaryRow>;
 
-/** Exam attempts the kid may still start; null when the lesson has no exam. */
+/**
+ * Whether a row is a one-topic lesson that counts, written once for every screen of a parent or
+ * a teacher (docs/adr/0112): a recap item is optional viewing that never completes and is never
+ * counted, so their lists, grids and exports leave it out, as their "X of Y" already does. A row
+ * without a kind (a server before #300) is a lesson.
+ */
+export function isCountedLesson(row: { kind?: LessonKind | null | undefined }): boolean {
+  return row.kind !== 'recap';
+}
+
+/** The rows that are counted lessons (`isCountedLesson`), in the order given. */
+export function countedLessons<T extends { kind?: LessonKind | null | undefined }>(
+  rows: readonly T[],
+): T[] {
+  return rows.filter(isCountedLesson);
+}
+
 /**
  * The lesson grade, written once for every screen (docs/adr/0112): the best submitted quiz
  * percentage, null until a quiz try is finished. A one-topic lesson has no exam.
@@ -183,6 +205,7 @@ export function lessonGradePct(row: { best_quiz_pct: number | null }): number | 
   return row.best_quiz_pct;
 }
 
+/** Exam attempts the kid may still start; null when the lesson has no exam. */
 export function examAttemptsLeft(
   row: Pick<LessonProgressRow, 'exam_attempts_used' | 'exam_max_attempts'>,
 ): number | null {

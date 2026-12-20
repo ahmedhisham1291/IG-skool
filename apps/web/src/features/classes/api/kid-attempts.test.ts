@@ -52,6 +52,32 @@ function attempt(n: number, subjectId: string) {
   };
 }
 
+/** One kid_lesson_progress row; a recap item (docs/adr/0112) has kind 'recap'. */
+function lessonRow(n: number, title: string, kind: 'lesson' | 'recap') {
+  return {
+    kid_id: KID,
+    subject_id: MATHS,
+    subject_position: 1,
+    section_id: id(4, 1),
+    section_position: 1,
+    lesson_id: id(6, n),
+    lesson_title: title,
+    lesson_position: n,
+    watched_pct: 0,
+    last_position_s: 0,
+    quiz_attempts_submitted: 0,
+    best_quiz_pct: null,
+    exam_attempts_used: 0,
+    exam_max_attempts: null,
+    best_exam_pct: null,
+    completed_at: null,
+    last_activity_at: null,
+    status: 'not_started',
+    kind,
+  };
+}
+let lessonRows: ReturnType<typeof lessonRow>[] = [];
+
 /** `maths` older attempts in the class's subject, then `other` newer ones in another subject. */
 function seed(maths: number, other: number) {
   const rows = [
@@ -77,7 +103,7 @@ function seed(maths: number, other: number) {
   const newest = [...rows].sort((a, b) => (a.started_at < b.started_at ? 1 : -1));
   server.rpcs = {
     kids_progress_summary: () => [],
-    kid_lesson_progress: () => [],
+    kid_lesson_progress: () => lessonRows,
     kid_unit_test_progress: () => [],
     // What the SQL function answers: the newest p_limit attempts of every subject.
     kid_attempt_history: (args) => newest.slice(0, Number(args.p_limit ?? 50)),
@@ -85,6 +111,7 @@ function seed(maths: number, other: number) {
 }
 
 beforeEach(() => {
+  lessonRows = [];
   server.maxRows = 1000;
   server.requests = [];
 });
@@ -109,5 +136,14 @@ describe('the teacher’s kid page lists every attempt in the class’s subject'
     seed(600, 0);
     server.maxRows = 500;
     await expect(getKidDetail(CLASS, KID)).rejects.toMatchObject({ code: 'internal' });
+  });
+});
+
+describe('the teacher’s kid page lists the counted lessons', () => {
+  it('leaves a recap item out, as the kid’s "lessons completed" does (docs/adr/0112)', async () => {
+    seed(1, 0);
+    lessonRows = [lessonRow(1, 'Fractions', 'lesson'), lessonRow(2, 'Recap: Number', 'recap')];
+    const lessons = (await getKidDetail(CLASS, KID))?.lessons ?? [];
+    expect(lessons.map((l) => l.lesson_title)).toEqual(['Fractions']);
   });
 });

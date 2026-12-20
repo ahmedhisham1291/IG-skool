@@ -99,6 +99,24 @@ describe('progress words', () => {
     );
   });
 
+  it('leaves recap items out of a unit, own or placed, so it agrees with its count (adr 0112)', () => {
+    const first = sampleLessons[0];
+    if (!first) throw new Error('samples');
+    const recap = {
+      ...first,
+      lesson_id: '00000000-0000-4000-8000-0000000000fa',
+      lesson_title: 'Recap: number',
+      status: 'not_started' as const,
+      kind: 'recap' as const,
+    };
+    const other = '00000000-0000-4000-8000-0000000000f9';
+    const rows = [...sampleLessons, recap];
+    expect(lessonsOf(rows, first.section_id)).toEqual(lessonsOf(sampleLessons, first.section_id));
+    expect(
+      lessonsOf(rows, other, [{ lesson_id: recap.lesson_id, section_id: other, position: 0 }]),
+    ).toEqual([]);
+  });
+
   it('describes a lesson and its grade', () => {
     const [done, , , started, fresh] = sampleLessons;
     if (!done || !started || !fresh) throw new Error('samples');

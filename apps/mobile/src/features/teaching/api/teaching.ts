@@ -57,10 +57,10 @@ export async function fetchClassDetail(
   );
   if (!cls) return null;
   const [kids, byKid] = await Promise.all([
-    client.rpc(PROGRESS_RPC.kidsSummary, { p_class: classId }),
+    client.rpc(PROGRESS_RPC.kidsSummary, { p_class: classId }, { count: 'exact' }),
     client.rpc(PROGRESS_RPC.classLessonsByKid, { p_class: classId }, { count: 'exact' }),
   ]);
-  const summary = parseResult(z.array(kidSummaryRow), kids, 'class kids');
+  const summary = parseWholeList(kidSummaryRow, kids, 'class kids');
   const lessons = parseWholeList(classKidLessonsRow, byKid, 'class lessons').flatMap(
     (kid) => kid.lessons,
   );

@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   attemptHistoryRow,
+  classKidLessonsRow,
+  countedLessons,
   examAttemptsLeft,
+  isCountedLesson,
   kidAttemptsArgs,
   kidProgressArgs,
   kidsSummaryArgs,
@@ -137,5 +140,33 @@ describe('examAttemptsLeft', () => {
     expect(examAttemptsLeft({ exam_attempts_used: 1, exam_max_attempts: 2 })).toBe(1);
     expect(examAttemptsLeft({ exam_attempts_used: 3, exam_max_attempts: 2 })).toBe(0);
     expect(examAttemptsLeft({ exam_attempts_used: 0, exam_max_attempts: null })).toBeNull();
+  });
+});
+
+describe('lesson kind (docs/adr/0112)', () => {
+  it('carries the kind of a row, and reads a row without one (a server before #300) as a lesson', () => {
+    const recap = lessonProgressRow.parse({ ...lesson, kind: 'recap' });
+    const plain = lessonProgressRow.parse(lesson);
+    expect(recap.kind).toBe('recap');
+    expect(lessonProgressRow.parse({ ...lesson, kind: 'lesson' }).kind).toBe('lesson');
+    expect(plain.kind).toBeUndefined();
+    expect(isCountedLesson(plain)).toBe(true);
+    expect(isCountedLesson(recap)).toBe(false);
+    expect(lessonProgressRow.safeParse({ ...lesson, kind: 'exam' }).success).toBe(false);
+  });
+
+  it('keeps the counted lessons of a class row, in order', () => {
+    const row = classKidLessonsRow.parse({
+      kid_id: KID,
+      lessons: [
+        { ...lesson, lesson_title: 'Recap: fractions', kind: 'recap' },
+        { ...lesson, kind: 'lesson' },
+        { ...lesson, lesson_title: 'Decimals' },
+      ],
+    });
+    expect(countedLessons(row.lessons).map((l) => l.lesson_title)).toEqual([
+      'Fractions',
+      'Decimals',
+    ]);
   });
 });

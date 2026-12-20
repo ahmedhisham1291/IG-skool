@@ -266,3 +266,20 @@ unchanged.
 - Migration `20261221110100_sections_of_a_hidden_subject.sql`: a section is read when it is live
   (published, in a published subject: `section_is_live()`), as a lesson is; editors and admins read
   every section. Since W191 a published section of a hidden subject was listed to every kid.
+
+## Addendum, 21 December 2026: recap items on the screens of parents and teachers
+
+- The progress rows carry `kind` since the migration above, and the shared row schema
+  (`lessonProgressRow` in `packages/shared/src/api/progress.ts`) keeps it, as an optional field: a
+  row without it (a server before that migration) is read as a lesson. The rule "which rows are
+  lessons that count" is written once there, `isCountedLesson()` and `countedLessons()`, and both
+  apps use it.
+- Choice: on the screens of a parent and a teacher, recap items are left out of progress lists,
+  grids and exports: the parent's chapter screen, the teacher's kid screen and class grid on the
+  phone, and the panel's class grid, its CSV and its kid page. A recap item has no status or grade
+  to report, and every "X of Y" beside these lists already leaves it out, so each list now agrees
+  with its own count. Showing recap items apart, marked as optional, was the other option; it adds
+  a row kind with no figure to these screens for no decision a parent or teacher can take, so the
+  simpler one was taken. The kid's own Learn page still lists recap items as optional viewing.
+- The class grid is checked whole (`isCompleteGrid`, adr 0079) on the rows as they arrive, recap
+  rows included, and the recap rows are left out after that check.
