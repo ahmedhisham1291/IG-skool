@@ -32,9 +32,13 @@ function byKid(rows: LessonProgressRow[], summary: KidSummaryRow[] = kids) {
     .filter((k) => k.lessons.length > 0);
 }
 
-function answer(grid: ReturnType<typeof byKid>, count: number | null = grid.length) {
+function answer(
+  grid: ReturnType<typeof byKid>,
+  count: number | null = grid.length,
+  kidCount: number | null = kids.length,
+) {
   mockRpc.mockImplementation(async (name) => {
-    if (name === 'kids_progress_summary') return { data: kids, error: null };
+    if (name === 'kids_progress_summary') return { data: kids, error: null, count: kidCount };
     if (name === 'class_progress_by_kid') return { data: grid, error: null, count };
     // The old function: the first 1,000 rows of the class, with status 200.
     return { data: sampleLessonRows(kids).slice(0, 7), error: null };
@@ -60,6 +64,11 @@ describe('fetchClassDetail', () => {
   it('fails when the server counted more kids than arrived', async () => {
     const grid = byKid(sampleLessonRows(kids));
     answer(grid.slice(0, 2), 3);
+    await expect(fetchClassDetail(CLASS, NOW)).rejects.toMatchObject({ code: 'internal' });
+  });
+
+  it('fails when the class summary is cut: the kids are counted too (docs/adr/0079)', async () => {
+    answer(byKid(sampleLessonRows(kids)), undefined, kids.length + 1);
     await expect(fetchClassDetail(CLASS, NOW)).rejects.toMatchObject({ code: 'internal' });
   });
 

@@ -32,7 +32,7 @@ import {
 import type { KidProfile } from '../api/teaching';
 import { SummaryPanel } from '../components/SummaryPanel';
 import { useKidProfile } from '../hooks/useTeaching';
-import { kidLessonLine, type KidTab } from '../model/kid';
+import { kidLessonLine, kidSections, type KidTab } from '../model/kid';
 import { teachingRoutes } from '../model/routes';
 
 const words = strings.teaching.kid;
@@ -67,7 +67,7 @@ function Failed({ state, onRetry }: { state: ViewState<unknown>; onRetry: () => 
 }
 
 function Lessons({ outline }: { outline: Outline }) {
-  const sections = outline.subjects.flatMap((s) => s.sections).filter((s) => s.lessons.length > 0);
+  const sections = kidSections(outline);
   if (sections.length === 0) return <EmptyState icon={BookOpen} {...words.noLessons} />;
   return (
     <View style={styles.sections}>

@@ -136,6 +136,37 @@ describe('class grid', () => {
   });
 });
 
+// A recap item over the lessons of the first section (docs/adr/0112): it never completes and is
+// never counted, so the grid, its averages and its export leave it out.
+const RECAP = '00000000-0000-4000-8000-0000000000c9';
+const withRecap = {
+  ...progress,
+  lessons: [
+    ...progress.lessons,
+    ...[K1, K2, K3].map((kid) => ({
+      ...lesson(kid, RECAP, SEC1, 9, 'not_started', null),
+      lesson_title: 'Recap: number',
+      kind: 'recap' as const,
+    })),
+  ],
+};
+
+describe('recap items', () => {
+  it('are left out of the grid, its cells and its averages', () => {
+    const grid = buildClassGrid(withRecap);
+    expect(grid.lessons.map((l) => l.id)).toEqual([L1, L2]);
+    expect(grid.kids[0]?.cells[RECAP]).toBeUndefined();
+    expect(grid.averages.lessons[RECAP]).toBeUndefined();
+    expect(grid).toEqual(buildClassGrid(progress));
+  });
+
+  it('are left out of the CSV', () => {
+    const csv = classCsv(buildClassGrid(withRecap));
+    expect(csv).not.toContain('Recap: number');
+    expect(csv).toBe(classCsv(buildClassGrid(progress)));
+  });
+});
+
 describe('csv', () => {
   it('quotes separators and neutralises formulas', () => {
     expect(csvCell('a,b')).toBe('"a,b"');

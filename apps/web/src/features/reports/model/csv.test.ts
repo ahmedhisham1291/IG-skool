@@ -41,8 +41,12 @@ describe('report CSV', () => {
   it('writes the usage summary and the sections, with formulas neutralised', () => {
     const lines = reportCsv('usage', usage).replace('﻿', '').split('\r\n');
     expect(lines[1]).toBe('Students,10');
-    expect(lines[6]).toBe('"Average exam grade, %",71.5');
+    // The figures are the unit tests' since #300 (docs/adr/0112), and the labels say so.
+    expect(lines[6]).toBe('"Average unit test grade, %",71.5');
     expect(lines[7]).toBe('');
+    expect(lines[8]).toBe(
+      'Subject,Section,Live lessons,Students started,Completed,Average unit test grade',
+    );
     expect(lines[9]).toBe(`Mathematics,"'=HYPERLINK(""x"")",3,4,6,`);
   });
 

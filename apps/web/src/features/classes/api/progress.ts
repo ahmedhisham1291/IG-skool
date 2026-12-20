@@ -13,6 +13,7 @@ import {
   attemptHistoryRow,
   attemptReviewResponse,
   classKidLessonsRow,
+  countedLessons,
   isCompleteGrid,
   kidSummaryRow,
   lessonProgressRow,
@@ -220,7 +221,8 @@ export async function getKidDetail(classId: string, kidId: string): Promise<KidD
     kid,
     summary: summaryRows.find((row) => row.kid_id === kidId) ?? null,
     sections,
-    lessons: lessonRows,
+    // A recap item has no status or grade to report and is never counted (docs/adr/0112).
+    lessons: countedLessons(lessonRows),
     unitTests: unitTestRows,
     attempts: attemptRows,
   };

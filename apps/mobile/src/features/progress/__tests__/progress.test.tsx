@@ -1,6 +1,7 @@
 import type { AttemptHistoryRow } from '@ig-skool/shared';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { learnSamples } from '@/features/learn';
+import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
 import { attemptSubtitle } from '../components/AttemptRow';
 import { attemptMark, nextCursor, summarize } from '../model/summary';
@@ -96,6 +97,29 @@ describe('ProgressView', () => {
     expect(p.onOpenSection).toHaveBeenCalledWith(sampleId(10));
     await fireEvent.press(screen.getByRole('button', { name: words.showOlder }));
     expect(p.onMore).toHaveBeenCalled();
+  });
+
+  it('shows the chapter exam figure once on a section row (docs/adr/0112)', async () => {
+    const exam = learnSamples.sampleUnitTestRow({ attempts_used: 1, best_pct: 80, status: 'done' });
+    const outline = sampleOutline(true, [exam]);
+    const number = outline.subjects[0]?.sections.find((s) => s.unitTest);
+    if (!number || number.avgGradePct === null) throw new Error('sample');
+    const grade = formatPercent(number.avgGradePct);
+    await render(<ProgressView {...props({ state: { status: 'ready', data: outline } })} />);
+    expect(screen.getAllByText(words.unitTestLine('80%'))).toHaveLength(1);
+    expect(
+      screen.getByText(words.sectionSubtitle(number.lessonsCompleted, number.lessonsTotal, null)),
+    ).toBeTruthy();
+    expect(
+      screen.queryByText(
+        words.sectionSubtitle(number.lessonsCompleted, number.lessonsTotal, grade),
+      ),
+    ).toBeNull();
+  });
+
+  it('says what is true when the kid has no lessons yet: a quiz gives the first grade', () => {
+    expect(words.empty.body).not.toMatch(/exam/i);
+    expect(words.empty.body).toMatch(/quiz/);
   });
 
   it('leads to the lessons when there are no attempts yet', async () => {

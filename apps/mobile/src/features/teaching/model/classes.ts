@@ -1,6 +1,11 @@
 // The teacher's numbers: each class with its kids' share of lessons done and their grades, and
 // one class by kid and by lesson. Pure; the per-kid numbers are computed in SQL (adr/0008).
-import { type KidSummaryRow, type LessonProgressRow, lessonGradePct } from '@ig-skool/shared';
+import {
+  type KidSummaryRow,
+  type LessonProgressRow,
+  countedLessons,
+  lessonGradePct,
+} from '@ig-skool/shared';
 
 export const ACTIVE_DAYS = 7;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -121,10 +126,14 @@ export function toKidItem(row: KidSummaryRow): KidItem {
   };
 }
 
-/** One row per lesson in course order, with how many of the class's kids completed it. */
+/**
+ * One row per lesson in course order, with how many of the class's kids completed it. Recap
+ * items are left out: they never complete and are never counted (docs/adr/0112).
+ */
 export function lessonItems(rows: readonly LessonProgressRow[]): LessonItem[] {
   const groups = new Map<string, LessonProgressRow[]>();
-  for (const r of rows) groups.set(r.lesson_id, [...(groups.get(r.lesson_id) ?? []), r]);
+  for (const r of countedLessons(rows))
+    groups.set(r.lesson_id, [...(groups.get(r.lesson_id) ?? []), r]);
   return [...groups.values()]
     .map((g) => g[0] as LessonProgressRow)
     .sort(

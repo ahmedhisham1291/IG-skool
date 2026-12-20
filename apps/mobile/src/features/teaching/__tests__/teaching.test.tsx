@@ -3,7 +3,7 @@ import { Text } from 'react-native';
 import { learnSamples, type OutlineLesson } from '@/features/learn';
 import { strings } from '@/strings';
 import { average, buildClassList, isActive, kidName, lessonItems } from '../model/classes';
-import { kidLessonLine } from '../model/kid';
+import { kidLessonLine, kidSections } from '../model/kid';
 import {
   NOW,
   sampleAttempts,
@@ -81,6 +81,30 @@ describe('class numbers', () => {
       { ...row, kid_id: second.kid_id, best_quiz_pct: 60, best_exam_pct: null },
     ];
     expect(lessonItems(rows)[0]?.gradePct).toBe(70);
+  });
+
+  it('leaves recap items out of the lessons, as the counts do (docs/adr/0112)', () => {
+    const rows = sampleLessonRows(sampleKidRows);
+    const recaps = sampleKidRows.map((kid) => ({
+      ...(rows[0] as (typeof rows)[number]),
+      kid_id: kid.kid_id,
+      lesson_id: sampleId(990),
+      lesson_title: 'Recap: Number',
+      status: 'not_started' as const,
+      kind: 'recap' as const,
+    }));
+    expect(lessonItems([...rows, ...recaps])).toEqual(lessonItems(rows));
+  });
+});
+
+describe('a kid’s sections', () => {
+  it('lists counted lessons only, so each section agrees with its "X of Y" (adr 0112)', () => {
+    const outline = learnSamples.sampleChapterOutline();
+    const all = outline.subjects.flatMap((s) => s.sections).flatMap((s) => s.lessons);
+    expect(all.some((l) => l.kind === 'recap')).toBe(true);
+    const shown = kidSections(outline);
+    expect(shown.flatMap((s) => s.lessons).map((l) => l.title)).not.toContain('Recap: Number');
+    for (const section of shown) expect(section.lessons.length).toBe(section.lessonsTotal);
   });
 });
 
@@ -189,6 +213,16 @@ describe('KidView', () => {
     expect(screen.getByText('86')).toBeTruthy();
     expect(screen.getByText('Number')).toBeTruthy();
     expect(screen.getByText('Fractions and decimals')).toBeTruthy();
+  });
+
+  it('does not list a recap item as a lesson not started (docs/adr/0112)', async () => {
+    await render(
+      <KidView
+        {...kidProps({ outline: { status: 'ready', data: learnSamples.sampleChapterOutline() } })}
+      />,
+    );
+    expect(screen.getByText('Fractions and decimals')).toBeTruthy();
+    expect(screen.queryByText('Recap: Number')).toBeNull();
   });
 
   it('gives each lesson its grade, the best quiz (docs/adr/0112)', async () => {

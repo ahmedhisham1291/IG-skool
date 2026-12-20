@@ -4,6 +4,7 @@ import {
   type LessonProgressRow,
   type SectionProgressRow,
   type UnitTestProgressRow,
+  countedLessons,
   lessonGradePct,
   lessonsOfSection,
 } from '@ig-skool/shared';
@@ -16,13 +17,17 @@ export function sortSections(rows: SectionProgressRow[]): SectionProgressRow[] {
   return [...rows].sort((a, b) => a.section_position - b.section_position);
 }
 
-/** The lessons a unit shows: its own and those of the other book placed in it (W181). */
+/**
+ * The lessons a unit shows the parent: its own and those of the other book placed in it (W181).
+ * Recap items are left out: they have no status or grade to report, and the unit's "X of Y"
+ * does not count them (docs/adr/0112).
+ */
 export function lessonsOf(
   rows: LessonProgressRow[],
   sectionId: string,
   placements: LessonPlacementRow[] = [],
 ): LessonProgressRow[] {
-  return lessonsOfSection(rows, placements, sectionId);
+  return lessonsOfSection(countedLessons(rows), placements, sectionId);
 }
 
 /** "Completed 6 Dec", "Video 40% watched" or "Not started". */
