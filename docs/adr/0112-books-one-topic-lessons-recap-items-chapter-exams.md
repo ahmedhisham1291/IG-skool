@@ -22,7 +22,9 @@ The owner's decisions of 20 December 2026, in order:
 6. Notes are rewritten as short revision cards (Remember, Key points, Example, Watch out); the old
    long notes are not split. The "Remember" formula is shown in a coloured box and "Watch out" as a
    warning, and each lesson gets a "Common mistakes" tab.
-7. The labs stay and get more attention: nothing is removed from them.
+7. The lab is the most important part. The existing labs stay and nothing is removed from them.
+   Every lesson has a Lab tab, and each chapter ends with one lab holding all its lessons' labs,
+   then the chapter exam.
 8. The app has not launched: kids' history (attempts, grades, progress) on the test project may be
    cleared and old records retired or removed, provided no content is lost: videos and their kept
    recordings, notes, questions with keys and solutions, labs and content files stay.
@@ -83,6 +85,23 @@ to use yet is not created. A recap item stays published.
 Refused: a second video inside each lesson (a role on `lesson_videos`). The owner wants the recap
 once, below the group, not repeated in every lesson; and one row per old video means one render
 and one asset per old video.
+
+### Labs (W192, W193, W194)
+
+- A lesson's lab is the lab of the old video that teaches it (`lessons.lab_slug`, several lessons
+  may share one), opened at the lesson's own tab when the lab has one: `lessons.lab_tab` (new,
+  nullable, the id of a tab button in that lab, such as `tab-multiply`). The map gives every
+  lesson its slug and tab: 48 lessons open at their own tab, 77 open the whole lab (the lab has no
+  tab for that topic, and the screen says so), 81 have no lab yet and hide the tab. The lab files
+  are never edited: the labs generator (`tooling/labs`) adds one small start script to the bundled
+  page that, given a tab id from the app's registry, presses that tab once on load; its test checks
+  that every `lab_tab` in the content names a tab that exists in its lab. Labs stay bundled and
+  offline, with the WebView rules of adr 0034 and 0082 (no zoom, close by X).
+- The chapter lab is a chapter-level item after the last lesson (and its recap) and before the
+  chapter exam: one screen that lists every lesson lab of the chapter in lesson order and opens
+  each at its tab. It is a view of the lessons' data, not stored content, so it stays right as labs
+  are added. It is never required: the chapter exam does not wait for it.
+- A recap item keeps its whole lab. New labs, one per lesson, come later from content agents.
 
 ### Common mistakes (W192, W193, W194)
 
@@ -161,8 +180,8 @@ recording. The pull request gives the counts before and after.
 ### Screens (W194)
 
 - Phone, Learn: book headings, then chapters; a chapter lists its lessons in book order with each
-  recap item below its group (marked as a recap, with its length), then the chapter exam row
-  (locked, open or done, as today). A lesson shows its video, or a card saying the video is coming
+  recap item below its group (marked as a recap, with its length), then the chapter lab, then the
+  chapter exam row (locked, open or done, as today). A lesson shows its video, or a card saying the video is coming
   with a link to its recap, then the tabs above. A recap screen shows the recap video, the lessons
   it covers, its old notes and its lab. Tablet widths follow adr 0106. Each new state goes in the
   gallery.
