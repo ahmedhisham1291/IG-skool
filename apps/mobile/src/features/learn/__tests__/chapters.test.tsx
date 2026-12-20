@@ -1,0 +1,160 @@
+// The Learn page as books and chapters (docs/adr/0112): everything collapsed at first, a chevron
+// opens a book or a chapter in place, a chapter's title enters it, recaps sit below their lessons
+// and never lead the Continue card, the chapter lab lists the lessons' own labs.
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { strings } from '@/strings';
+import { chapterLabs } from '../components/ChapterList';
+import {
+  OPEN_KEYS_MAX,
+  bookKey,
+  chapterKey,
+  parseOpenState,
+  serializeOpenState,
+  toggled,
+} from '../model/collapse';
+import { chapterNumber } from '../model/chapter';
+import { findSection } from '../model/outline';
+import { sampleChapterOutline, sampleId } from '../model/samples';
+import { ChapterLabView } from '../screens/ChapterLabScreen';
+import { LearnView } from '../screens/LearnScreen';
+
+const words = strings.learn;
+const BOOK = bookKey(sampleId(1), 'Learner 8');
+const NUMBER = chapterKey(sampleId(10));
+
+let mockWindow = { width: 390, height: 844, scale: 2, fontScale: 1 };
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+  __esModule: true,
+  default: () => mockWindow,
+}));
+
+describe('open state', () => {
+  it('starts closed, toggles, and survives a round trip through the device store', () => {
+    expect(parseOpenState(null)).toEqual({});
+    const one = toggled({}, BOOK);
+    expect(one).toEqual({ [BOOK]: true });
+    expect(toggled(one, BOOK)).toEqual({});
+    expect(parseOpenState(serializeOpenState(toggled(one, NUMBER)))).toEqual({
+      [BOOK]: true,
+      [NUMBER]: true,
+    });
+  });
+
+  it('reads anything unexpected as all closed, and keeps a bounded number of keys', () => {
+    expect(parseOpenState('not json')).toEqual({});
+    expect(parseOpenState('{"b:x": true}')).toEqual({});
+    expect(parseOpenState('["<script>", 3, "c:ok"]')).toEqual({ 'c:ok': true });
+    const many = JSON.stringify(Array.from({ length: OPEN_KEYS_MAX + 50 }, (_, i) => `c:${i}`));
+    expect(Object.keys(parseOpenState(many))).toHaveLength(OPEN_KEYS_MAX);
+  });
+});
+
+describe('chapters', () => {
+  it("numbers a chapter by its place in its book, a second book's at 100 plus", () => {
+    expect(chapterNumber(1)).toBe(1);
+    expect(chapterNumber(107)).toBe(7);
+  });
+
+  it('lists a recap item after its lessons, never in the Continue card', () => {
+    const outline = sampleChapterOutline();
+    const number = findSection(outline, sampleId(10));
+    expect(number?.lessons.at(-1)).toMatchObject({ kind: 'recap', coversCount: 6 });
+    expect(number?.lessons[0]).toMatchObject({ kind: 'lesson', recapId: sampleId(106) });
+    expect(outline.next?.lessonId).not.toBe(sampleId(106));
+  });
+
+  it('gathers the chapter lab from the lessons that have their own lab, not the recap', () => {
+    const number = findSection(sampleChapterOutline(), sampleId(10));
+    expect(number ? chapterLabs(number).map((l) => l.id) : []).toEqual([
+      sampleId(100),
+      sampleId(102),
+    ]);
+  });
+});
+
+async function renderLearn(openParts = {}, more: Partial<Parameters<typeof LearnView>[0]> = {}) {
+  const props = {
+    title: 'Learn',
+    state: { status: 'ready' as const, data: sampleChapterOutline() },
+    onRetry: jest.fn(),
+    onOpenLesson: jest.fn(),
+    onOpenSection: jest.fn(),
+    onOpenChapterLab: jest.fn(),
+    onOpenUnitTest: jest.fn(),
+    onToggle: jest.fn(),
+    openParts,
+    ...more,
+  };
+  await render(<LearnView {...props} />);
+  return { props };
+}
+
+describe.each([
+  ['phone', 390],
+  ['tablet', 1024],
+])('the Learn page on a %s', (_name, width) => {
+  beforeEach(() => {
+    mockWindow = { width, height: 900, scale: 2, fontScale: 1 };
+  });
+
+  it('starts with every book collapsed and says so', async () => {
+    const { props } = await renderLearn();
+    const toggle = await screen.findByRole('button', { name: words.outline.expand('Learner 8') });
+    expect(toggle.props.accessibilityState).toMatchObject({ expanded: false });
+    expect(screen.queryByText(words.chapter(1, 'Number'))).toBeNull();
+    await fireEvent.press(toggle);
+    expect(props.onToggle).toHaveBeenCalledWith(BOOK);
+  });
+
+  it('shows the chapters of an open book, "Chapter 1: Number", collapsed', async () => {
+    const { props } = await renderLearn({ [BOOK]: true });
+    expect(await screen.findByText(words.chapter(1, 'Number'))).toBeTruthy();
+    expect(screen.queryByTestId(`recap-${sampleId(106)}`)).toBeNull();
+    await fireEvent.press(
+      screen.getByRole('button', { name: words.outline.expand(words.chapter(1, 'Number')) }),
+    );
+    expect(props.onToggle).toHaveBeenCalledWith(NUMBER);
+    await fireEvent.press(
+      screen.getByRole('button', { name: words.outline.enter(words.chapter(1, 'Number')) }),
+    );
+    expect(props.onOpenSection).toHaveBeenCalledWith(sampleId(10));
+  });
+
+  it('shows an open chapter: lessons, the recap, the chapter lab and the chapter exam', async () => {
+    const { props } = await renderLearn({ [BOOK]: true, [NUMBER]: true });
+    expect(await screen.findByTestId(`recap-${sampleId(106)}`)).toBeTruthy();
+    expect(screen.getByText(words.recap.covers(6))).toBeTruthy();
+    await fireEvent.press(screen.getByTestId(`chapter-lab-${sampleId(10)}`));
+    expect(props.onOpenChapterLab).toHaveBeenCalledWith(sampleId(10));
+    expect(screen.getByText(words.unitTest.heading)).toBeTruthy();
+  });
+});
+
+describe('the chapter lab', () => {
+  it('lists the lesson labs the app carries, in order', async () => {
+    const number = findSection(sampleChapterOutline(), sampleId(10));
+    await render(
+      <ChapterLabView
+        state={{ status: 'ready', data: number }}
+        onBack={jest.fn()}
+        onRetry={jest.fn()}
+        carries={(slug) => slug === 'y8-1-4-indices'}
+      />,
+    );
+    expect(screen.getByText('Standard form')).toBeTruthy();
+    expect(screen.queryByText('Fractions and decimals')).toBeNull();
+  });
+
+  it('says so when the chapter has no lesson lab yet', async () => {
+    const number = findSection(sampleChapterOutline(), sampleId(11));
+    await render(
+      <ChapterLabView
+        state={{ status: 'ready', data: number }}
+        onBack={jest.fn()}
+        onRetry={jest.fn()}
+        carries={() => true}
+      />,
+    );
+    expect(screen.getByText(words.chapterLab.empty.title)).toBeTruthy();
+  });
+});

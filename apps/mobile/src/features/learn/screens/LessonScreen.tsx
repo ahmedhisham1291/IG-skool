@@ -1,6 +1,7 @@
 // One lesson: the video edge to edge at the top, the title, where the lesson stands, then one
-// segmented control for Notes, Quiz, Exam, Files and, when the app carries one, Lab, which stays
-// pinned at the top of the content while the notes scroll. With the
+// segmented control for Notes, Common mistakes, Quiz, Lab and Files (each when it has something;
+// docs/adr/0112), which stays pinned at the top of the content while the notes scroll. A recap item
+// shows its old notes and lab and the lessons it covers. With the
 // mini player on, the video keeps playing in a corner while the kid reads below it (docs/adr/0073).
 import { isAppError, type ImageUrlResponse } from '@ig-skool/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -24,15 +25,16 @@ import {
   slotShows,
 } from '@/ui';
 import { CompletionCard } from '../components/CompletionCard';
-import { ExamPanel, NotesPanel, QuizPanel } from '../components/LessonPanels';
+import { MistakesPanel, NotesPanel, QuizPanel, RecapPanel } from '../components/LessonPanels';
 import { LessonLayout } from '../components/LessonLayout';
 import { LessonVideo } from '../components/LessonVideo';
+import { VideoComing } from '../components/VideoComing';
 import { VideoFrame, VideoLoading } from '../components/VideoFrame';
 import { useLesson, useOutline } from '../hooks/useLearn';
 import { useMiniPlayer, type FloatingTop } from '../hooks/useMiniPlayer';
 import { idParam } from '@/lib/routeParams';
 import { toViewState, type ViewState } from '@/lib/viewState';
-import { LESSON_TABS, completionSteps, type LessonDetail, type LessonTab } from '../model/lesson';
+import { completionSteps, lessonTabs, type LessonDetail, type LessonTab } from '../model/lesson';
 import { findLesson, type OutlineLesson } from '../model/outline';
 import { learnRoutes } from '../model/routes';
 
@@ -51,7 +53,8 @@ export interface LessonViewProps {
   onBack: () => void;
   onRetry: () => void;
   onStartQuiz: (assessmentId: string) => void;
-  onStartExam: (assessmentId: string) => void;
+  /** Opens another lesson or recap item (a recap's lessons, a lesson's recap). */
+  onOpenLesson: (lessonId: string) => void;
   /** Links to the pictures in the notes, when already at hand (the gallery). */
   notePictures?: ImageUrlResponse;
   /** The Files tab: the lesson's attachments. Without it (switched off) the tab is not shown. */
@@ -62,17 +65,17 @@ export interface LessonViewProps {
   floating?: FloatingTop;
 }
 
-const TAB_OPTIONS = LESSON_TABS.map((value) => ({ value, label: strings.learn.tabs[value] }));
-
-/** The tabs this lesson shows: Files and Lab only when they have something to show. */
-function tabOptions(files: boolean, lab: boolean) {
-  return TAB_OPTIONS.filter(
-    (option) => (option.value !== 'files' || files) && (option.value !== 'lab' || lab),
-  );
+/** The tabs this lesson shows, labelled. */
+function tabOptions(lesson: LessonDetail, files: boolean, lab: boolean) {
+  return lessonTabs(lesson, { files, lab }).map((value) => ({
+    value,
+    label: strings.learn.tabs[value],
+  }));
 }
 
 /** Title, summary and where the lesson stands: before the pinned row. */
-function LessonLead({ lesson, stats, celebrate }: LessonViewProps & { lesson: LessonDetail }) {
+function LessonLead(props: LessonViewProps & { lesson: LessonDetail }) {
+  const { lesson, stats, celebrate } = props;
   return (
     <>
       <View style={styles.head}>
@@ -83,11 +86,15 @@ function LessonLead({ lesson, stats, celebrate }: LessonViewProps & { lesson: Le
           </Text>
         ) : null}
       </View>
-      <CompletionCard
-        steps={completionSteps(lesson, stats)}
-        gradePct={stats?.bestExamPct ?? null}
-        celebrate={celebrate}
-      />
+      {lesson.kind === 'recap' ? (
+        <RecapPanel covers={lesson.covers} onOpenLesson={props.onOpenLesson} />
+      ) : (
+        <CompletionCard
+          steps={completionSteps(lesson, stats)}
+          gradePct={stats?.bestQuizPct ?? null}
+          celebrate={celebrate}
+        />
+      )}
     </>
   );
 }
@@ -103,9 +110,7 @@ function LessonPart(props: LessonViewProps & { lesson: LessonDetail }) {
       {tab === 'quiz' ? (
         <QuizPanel quiz={lesson.quiz} stats={stats} onStart={props.onStartQuiz} />
       ) : null}
-      {tab === 'exam' ? (
-        <ExamPanel exam={lesson.exam} stats={stats} onStart={props.onStartExam} />
-      ) : null}
+      {tab === 'mistakes' ? <MistakesPanel mistakes={lesson.mistakes} /> : null}
       {tab === 'files' ? files : null}
       {tab === 'lab' ? lab : null}
     </>
@@ -126,7 +131,7 @@ export function LessonView(props: LessonViewProps) {
       pinned={
         lesson ? (
           <Segmented
-            options={tabOptions(Boolean(files), Boolean(lab))}
+            options={tabOptions(lesson, Boolean(files), Boolean(lab))}
             value={tab}
             onChange={onTab}
             accessibilityLabel={words.tabsLabel}
@@ -195,14 +200,18 @@ export function LessonScreen() {
   const detail = lesson.data;
   const labSlug = detail?.labSlug ?? null;
   const video = detail ? (
-    <LessonVideo
-      lessonId={detail.id}
-      ready={detail.video?.status === 'ready'}
-      locked={outline.data ? !outline.data.open : false}
-      durationS={detail.video?.durationS ?? null}
-      lastPositionS={detail.lastPositionS}
-      floating={miniOn ? mini.video : undefined}
-    />
+    detail.kind === 'lesson' && detail.video === null ? (
+      <VideoComing recap={detail.recap} onOpenRecap={(id) => router.push(learnRoutes.lesson(id))} />
+    ) : (
+      <LessonVideo
+        lessonId={detail.id}
+        ready={detail.video?.status === 'ready'}
+        locked={outline.data ? !outline.data.open : false}
+        durationS={detail.video?.durationS ?? null}
+        lastPositionS={detail.lastPositionS}
+        floating={miniOn ? mini.video : undefined}
+      />
+    )
   ) : (
     // When the lesson fails, the page below says so once, with Retry; the frame stays quiet.
     <VideoFrame>{state.status === 'error' ? null : <VideoLoading />}</VideoFrame>
@@ -221,7 +230,7 @@ export function LessonScreen() {
       onBack={() => (router.canGoBack() ? router.back() : router.replace(learnRoutes.home))}
       onRetry={() => void lesson.refetch()}
       onStartQuiz={(id) => router.push(assessmentRoutes.quiz(id))}
-      onStartExam={(id) => router.push(assessmentRoutes.exam(id))}
+      onOpenLesson={(id) => router.push(learnRoutes.lesson(id))}
       files={
         filesOn && lessonId && hasSlot('lessonFiles') ? (
           <Slot name="lessonFiles" lessonId={lessonId} />

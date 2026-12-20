@@ -20,7 +20,35 @@ import {
 import { z } from 'zod';
 import { db, parseResult } from '@/lib/db';
 import { callFunction } from '@/lib/functions';
+import type { LessonFacts, RecapCover } from '../model/chapter';
 import { buildOutline, type Outline } from '../model/outline';
+
+const factsRow = z.object({
+  id: z.string(),
+  kind: z.enum(['lesson', 'recap']),
+  lab_slug: z.string().nullable(),
+});
+const coverRow = z.object({ recap_id: z.string(), lesson_id: z.string() });
+
+/** Each live lesson's kind and lab, and the recap covers (docs/adr/0112); RLS decides which. */
+async function fetchLessonFacts(): Promise<{
+  facts: Map<string, LessonFacts>;
+  covers: RecapCover[];
+}> {
+  const client = db();
+  const [lessons, covers] = await Promise.all([
+    client.from('lessons').select('id, kind, lab_slug'),
+    client.from('lesson_recap_covers').select('recap_id, lesson_id'),
+  ]);
+  const facts = parseResult(z.array(factsRow), lessons, 'lesson kinds');
+  return {
+    facts: new Map(facts.map((r) => [r.id, { kind: r.kind, labSlug: r.lab_slug }])),
+    covers: parseResult(z.array(coverRow), covers, 'recap covers').map((r) => ({
+      recapId: r.recap_id,
+      lessonId: r.lesson_id,
+    })),
+  };
+}
 
 /** The kid's own answer of billing-state; null for any other role. */
 async function fetchKidBilling(): Promise<KidBillingState | null> {
@@ -50,13 +78,14 @@ export async function fetchLessonsOpen(): Promise<boolean> {
 /** `own` is true when `kidId` is the signed-in user, the kid reading their own outline. */
 export async function fetchOutline(kidId: string, own: boolean): Promise<Outline> {
   const client = db();
-  const [subjects, sections, lessons, placements, unitTests, open] = await Promise.all([
+  const [subjects, sections, lessons, placements, unitTests, open, extra] = await Promise.all([
     client.rpc(PROGRESS_RPC.kidSubjects, { p_kid: kidId }),
     client.rpc(PROGRESS_RPC.kidSections, { p_kid: kidId }),
     client.rpc(PROGRESS_RPC.kidLessons, { p_kid: kidId }),
     client.rpc(PROGRESS_RPC.kidPlacements, { p_kid: kidId }),
     client.rpc(PROGRESS_RPC.kidUnitTests, { p_kid: kidId }),
     own ? fetchLessonsOpen() : true,
+    fetchLessonFacts(),
   ]);
   return buildOutline({
     subjects: parseResult(z.array(subjectProgressRow), subjects, 'subject progress'),
@@ -65,5 +94,7 @@ export async function fetchOutline(kidId: string, own: boolean): Promise<Outline
     placements: parseResult(z.array(lessonPlacementRow), placements, 'lesson placements'),
     unitTests: parseResult(z.array(unitTestProgressRow), unitTests, 'unit test progress'),
     open,
+    facts: extra.facts,
+    covers: extra.covers,
   });
 }

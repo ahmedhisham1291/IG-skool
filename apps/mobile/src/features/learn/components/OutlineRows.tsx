@@ -1,49 +1,9 @@
-// Rows of the outline: a section with its share of lessons done, and a lesson with its state.
+// A lesson row of the outline, with its state.
 import { StyleSheet, View } from 'react-native';
 import { formatClock, formatPercent, formatWatched, wholeWatched } from '@/lib/format';
 import { strings } from '@/strings';
 import { Arc, Badge, Row, Text, space } from '@/ui';
-import type { OutlineLesson, OutlineSection } from '../model/outline';
-
-export function SectionRow({
-  section,
-  onOpen,
-  last,
-}: {
-  section: OutlineSection;
-  onOpen: (sectionId: string) => void;
-  last: boolean;
-}) {
-  const words = strings.learn;
-  if (section.locked) {
-    return (
-      <Row
-        title={section.title}
-        subtitle={words.lockedLesson}
-        trailing={<Badge label={words.locked} />}
-        onPress={() => onOpen(section.id)}
-        last={last}
-      />
-    );
-  }
-  const total = Math.max(1, section.lessonsTotal);
-  return (
-    <Row
-      title={section.title}
-      value={words.sectionValue(section.lessonsCompleted, section.lessonsTotal)}
-      trailing={
-        <Arc
-          progress={section.lessonsCompleted / total}
-          size={32}
-          accessibilityLabel={words.sectionArc(section.title)}
-        />
-      }
-      onPress={() => onOpen(section.id)}
-      last={last}
-      testID={`section-${section.id}`}
-    />
-  );
-}
+import type { OutlineLesson } from '../model/outline';
 
 /** What a lesson row says under its title. */
 export function lessonLine(lesson: OutlineLesson): string {
@@ -52,9 +12,9 @@ export function lessonLine(lesson: OutlineLesson): string {
     case 'locked':
       return strings.learn.lockedLesson;
     case 'done':
-      return lesson.bestExamPct === null
+      return lesson.bestQuizPct === null
         ? words.done
-        : words.doneWithGrade(formatPercent(lesson.bestExamPct));
+        : words.doneWithGrade(formatPercent(lesson.bestQuizPct));
     case 'in_progress':
       return lesson.lastPositionS > 0
         ? words.resumeAt(formatClock(lesson.lastPositionS))

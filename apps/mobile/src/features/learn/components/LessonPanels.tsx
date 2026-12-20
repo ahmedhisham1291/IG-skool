@@ -1,18 +1,16 @@
-// The four parts under the lesson video: notes, quiz, exam and files.
-import { splitNotes, type ImageUrlResponse } from '@ig-skool/shared';
-import { FileText, ListChecks, Timer } from 'lucide-react-native';
+// The parts under the lesson video: notes, common mistakes and quiz (docs/adr/0112); the lab and
+// the files come through their slots.
+import { splitNotes, type ImageUrlResponse, type LessonMistake } from '@ig-skool/shared';
+import { AlertTriangle, FileText, ListChecks } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import { formatMinutes, formatPercent } from '@/lib/format';
+import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
-import { Arc, Button, EmptyState, MathView, Notice, Row, Text, space } from '@/ui';
-import { examStanding, type AssessmentInfo } from '../model/lesson';
+import { Button, EmptyState, MathView, Row, Text, colors, radius, space } from '@/ui';
+import type { AssessmentInfo } from '../model/lesson';
 import type { OutlineLesson } from '../model/outline';
 import { LiveNotesPictures, NotesPictures, fixedLinks } from './NotesPictures';
 
-type Stats = Pick<
-  OutlineLesson,
-  'bestQuizPct' | 'quizAttemptsSubmitted' | 'bestExamPct' | 'examAttemptsUsed'
-> | null;
+type Stats = Pick<OutlineLesson, 'bestQuizPct' | 'quizAttemptsSubmitted'> | null;
 
 export function NotesPanel({
   lessonId,
@@ -76,60 +74,75 @@ export function QuizPanel({
   );
 }
 
-export function ExamPanel({
-  exam,
-  stats,
-  onStart,
+/** A lesson's common mistakes: each the wrong working, why, and the right working. */
+export function MistakesPanel({ mistakes }: { mistakes: readonly LessonMistake[] }) {
+  const words = strings.learn.mistakes;
+  if (mistakes.length === 0)
+    return <EmptyState icon={AlertTriangle} title={words.none.title} body={words.none.body} />;
+  return (
+    <View style={styles.panel} testID="lesson-mistakes">
+      {mistakes.map((m, i) => (
+        <View key={i} style={styles.mistake}>
+          <Text variant="heading">{words.item(i + 1)}</Text>
+          <Text variant="label" tone="danger">
+            {words.wrong}
+          </Text>
+          <MathView content={m.wrong_md} />
+          <Text variant="label" tone="textMuted">
+            {words.why}
+          </Text>
+          <MathView content={m.why_md} />
+          <Text variant="label" tone="success">
+            {words.right}
+          </Text>
+          <MathView content={m.right_md} />
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** A recap item: what it covers, and that it is for review only. */
+export function RecapPanel({
+  covers,
+  onOpenLesson,
 }: {
-  exam: AssessmentInfo | null;
-  stats: Stats;
-  onStart: (id: string) => void;
+  covers: readonly { id: string; title: string }[];
+  onOpenLesson: (id: string) => void;
 }) {
-  const words = strings.learn.exam;
-  if (!exam) return <EmptyState icon={Timer} title={words.none.title} body={words.none.body} />;
-  const standing = examStanding(exam, stats);
-  const grade = stats?.bestExamPct ?? null;
+  const words = strings.learn.recap;
   return (
     <View style={styles.panel}>
-      <Text variant="heading">{exam.title}</Text>
-      <View>
-        <Row
-          title={words.grade}
-          value={grade === null ? words.noGrade : formatPercent(grade)}
-          trailing={
-            grade === null ? undefined : (
-              <Arc progress={grade / 100} size={32} accessibilityLabel={words.grade} />
-            )
-          }
-        />
-        <Row
-          title={words.timeLimit}
-          value={exam.timeLimitS ? formatMinutes(exam.timeLimitS) : words.noLimit}
-        />
-        <Row
-          title={words.attemptsLeft}
-          value={
-            standing.left === null || standing.max === null
-              ? strings.learn.quiz.unlimited
-              : words.attemptsValue(standing.left, standing.max)
-          }
-          last
-        />
-      </View>
-      {standing.canStart ? (
-        <>
-          <Text variant="body" tone="textMuted">
-            {words.how}
+      <Text variant="body" tone="textMuted">
+        {words.optional}
+      </Text>
+      {covers.length > 0 ? (
+        <View>
+          <Text variant="label" tone="textMuted">
+            {words.coversHeading}
           </Text>
-          <Button label={words.start} onPress={() => onStart(exam.id)} testID="start-exam" />
-        </>
-      ) : (
-        <Notice message={words.usedAll} />
-      )}
+          {covers.map((c, i) => (
+            <Row
+              key={c.id}
+              title={c.title}
+              onPress={() => onOpenLesson(c.id)}
+              last={i === covers.length - 1}
+            />
+          ))}
+        </View>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   panel: { gap: space(4) },
+  mistake: {
+    gap: space(2),
+    padding: space(4),
+    borderLeftWidth: 3,
+    borderLeftColor: colors.danger,
+    backgroundColor: colors.surface,
+    borderRadius: radius.control,
+  },
 });

@@ -213,7 +213,7 @@ describe('pinned row of lesson parts', () => {
         onBack={noop}
         onRetry={noop}
         onStartQuiz={noop}
-        onStartExam={noop}
+        onOpenLesson={noop}
       />,
     );
     const scroll = screen.getByTestId('lesson-scroll');

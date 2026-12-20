@@ -2,7 +2,7 @@
 // decides completion (save-progress and submit-attempt); the steps only explain it, with the
 // threshold from packages/shared.
 
-import { COMPLETION_WATCHED_PCT, canStartAttempt, examAttemptsLeft } from '@ig-skool/shared';
+import { COMPLETION_WATCHED_PCT, type LessonMistake } from '@ig-skool/shared';
 import type { OutlineLesson } from './outline';
 
 export type VideoStatus = 'uploading' | 'ready' | 'errored';
@@ -24,7 +24,14 @@ export interface LessonDetail {
   labSlug: string | null;
   video: { status: VideoStatus; durationS: number | null } | null;
   quiz: AssessmentInfo | null;
-  exam: AssessmentInfo | null;
+  /** A one-topic lesson or a recap item (docs/adr/0112). */
+  kind: 'lesson' | 'recap';
+  /** The common mistakes of a one-topic lesson; empty hides the tab. */
+  mistakes: LessonMistake[];
+  /** A lesson: the recap item that covers it, if any. */
+  recap: { id: string; title: string } | null;
+  /** A recap item: the lessons it covers, in order. */
+  covers: { id: string; title: string }[];
   /** The kid's saved progress; zeros before the first save. */
   watchedS: number;
   watchedPct: number;
@@ -36,13 +43,13 @@ export interface CompletionSteps {
   completed: boolean;
   /** Null when the lesson has no ready video: that part is skipped. */
   video: { done: boolean; watchedPct: number } | null;
-  /** Null when the lesson has no exam. */
-  exam: { done: boolean } | null;
+  /** Null when the lesson has no quiz. */
+  quiz: { done: boolean } | null;
 }
 
 export function completionSteps(
   detail: LessonDetail,
-  stats: Pick<OutlineLesson, 'bestExamPct'> | null,
+  stats: Pick<OutlineLesson, 'quizAttemptsSubmitted'> | null,
 ): CompletionSteps {
   const hasVideo = detail.video?.status === 'ready';
   return {
@@ -50,25 +57,24 @@ export function completionSteps(
     video: hasVideo
       ? { done: detail.watchedPct >= COMPLETION_WATCHED_PCT, watchedPct: detail.watchedPct }
       : null,
-    exam: detail.exam ? { done: (stats?.bestExamPct ?? null) !== null } : null,
+    quiz: detail.quiz ? { done: (stats?.quizAttemptsSubmitted ?? 0) > 0 } : null,
   };
 }
 
-export interface ExamStanding {
-  /** Null when the exam allows unlimited attempts. */
-  left: number | null;
-  max: number | null;
-  canStart: boolean;
-}
+/** A lesson's parts in the owner's order (docs/adr/0112); a chapter's exam is not one of them. */
+export type LessonTab = 'notes' | 'mistakes' | 'quiz' | 'lab' | 'files';
+export const LESSON_TABS: readonly LessonTab[] = ['notes', 'mistakes', 'quiz', 'lab', 'files'];
 
-export function examStanding(
-  exam: AssessmentInfo,
-  stats: Pick<OutlineLesson, 'examAttemptsUsed'> | null,
-): ExamStanding {
-  const used = stats?.examAttemptsUsed ?? 0;
-  const left = examAttemptsLeft({ exam_attempts_used: used, exam_max_attempts: exam.maxAttempts });
-  return { left, max: exam.maxAttempts, canStart: canStartAttempt(used, exam.maxAttempts) };
+/** The tabs a lesson shows: each only when it has something to show, and Notes always. */
+export function lessonTabs(
+  detail: Pick<LessonDetail, 'kind' | 'mistakes'>,
+  has: { lab: boolean; files: boolean },
+): LessonTab[] {
+  if (detail.kind === 'recap') return ['notes', ...(has.lab ? (['lab'] as const) : [])];
+  return LESSON_TABS.filter(
+    (tab) =>
+      (tab !== 'mistakes' || detail.mistakes.length > 0) &&
+      (tab !== 'lab' || has.lab) &&
+      (tab !== 'files' || has.files),
+  );
 }
-
-export type LessonTab = 'notes' | 'quiz' | 'exam' | 'files' | 'lab';
-export const LESSON_TABS: readonly LessonTab[] = ['notes', 'quiz', 'exam', 'files', 'lab'];

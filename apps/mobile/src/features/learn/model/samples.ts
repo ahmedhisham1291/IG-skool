@@ -159,7 +159,16 @@ export const sampleLesson: LessonDetail = {
   labSlug: null,
   video: { status: 'ready', durationS: 520 },
   quiz: { id: sampleId(500), title: 'Ratio quiz', timeLimitS: null, maxAttempts: null },
-  exam: { id: sampleId(501), title: 'Ratio exam', timeLimitS: 1800, maxAttempts: 2 },
+  kind: 'lesson',
+  mistakes: [
+    {
+      wrong_md: 'Share 40 in the ratio $3 : 2$: $40 \\div 3$ and $40 \\div 2$.',
+      why_md: 'Divide by the total number of parts, not by each part.',
+      right_md: '$3 + 2 = 5$ parts, one part is $40 \\div 5 = 8$, so $24$ and $16$.',
+    },
+  ],
+  recap: null,
+  covers: [],
   watchedS: 208,
   watchedPct: 40,
   lastPositionS: 192,
@@ -178,8 +187,59 @@ export const sampleLabLesson: LessonDetail = {
   ].join('\n\n'),
   labSlug: 'y8-1-3-square-cube-roots',
   quiz: { id: sampleId(500), title: 'Roots quiz', timeLimitS: null, maxAttempts: null },
-  exam: { id: sampleId(501), title: 'Roots exam', timeLimitS: 1800, maxAttempts: 2 },
 };
+
+/** A one-topic lesson whose own video is not made yet, covered by a recap (docs/adr/0112). */
+export const sampleComingLesson: LessonDetail = {
+  ...sampleLesson,
+  video: null,
+  mistakes: [],
+  recap: { id: sampleId(106), title: 'Recap: Number' },
+};
+
+/** A recap item: an older video over several lessons (docs/adr/0112). */
+export const sampleRecapLesson: LessonDetail = {
+  ...sampleLesson,
+  id: sampleId(106),
+  title: 'Recap: Number',
+  summary: 'A review of the lessons above.',
+  kind: 'recap',
+  quiz: null,
+  mistakes: [],
+  covers: [100, 101, 102, 103].map((n) => ({
+    id: sampleId(n),
+    title: sampleLessonRows.find((l) => l.lesson_id === sampleId(n))?.lesson_title ?? '',
+  })),
+};
+
+/** Number as a chapter of Learner 8 with a recap item after its lessons and two lesson labs. */
+export function sampleChapterOutline(open = true): Outline {
+  const recapRow: LessonProgressRow = {
+    ...sampleLessonRows[5]!,
+    lesson_id: sampleId(106),
+    lesson_title: 'Recap: Number',
+    lesson_position: 7,
+    status: 'not_started',
+    watched_pct: 0,
+    best_exam_pct: null,
+  };
+  return buildOutline({
+    subjects: sampleSubjectRows,
+    sections: sampleSectionRows.map((row) => ({ ...row, book: 'Learner 8' })),
+    lessons: [...sampleLessonRows, recapRow],
+    unitTests: [sampleUnitTestRow()],
+    open,
+    facts: new Map([
+      [sampleId(106), { kind: 'recap', labSlug: 'y8-1-3-square-cube-roots' }],
+      [sampleId(100), { kind: 'lesson', labSlug: 'y8-1-3-square-cube-roots' }],
+      [sampleId(102), { kind: 'lesson', labSlug: 'y8-1-4-indices' }],
+    ]),
+    covers: [100, 101, 102, 103, 104, 105].map((n) => ({
+      recapId: sampleId(106),
+      lessonId: sampleId(n),
+    })),
+  });
+}
 
 /** Units of the second book (W181): a lesson of each first-book unit is also shown here. */
 const SECOND_BOOK = sampleId(13);

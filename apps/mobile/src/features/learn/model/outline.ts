@@ -9,6 +9,7 @@ import {
   type UnitTestProgressRow,
   lessonsOfSection,
 } from '@ig-skool/shared';
+import { chapterNumber, coverCounts, type LessonFacts, type RecapCover, recapOf } from './chapter';
 import { type OutlineUnitTest, toUnitTest } from './unitTest';
 
 export type LessonState = 'locked' | 'done' | 'in_progress' | 'not_started';
@@ -28,6 +29,14 @@ export interface OutlineLesson {
   examAttemptsUsed: number;
   examMaxAttempts: number | null;
   completedAt: string | null;
+  /** A one-topic lesson, or a recap item over several lessons (docs/adr/0112). */
+  kind: 'lesson' | 'recap';
+  /** The lesson's own lab, if the content names one. */
+  labSlug: string | null;
+  /** A lesson: the recap item that covers it; a recap item: null. */
+  recapId: string | null;
+  /** A recap item: how many lessons it covers; a lesson: 0. */
+  coversCount: number;
 }
 
 export interface OutlineSection {
@@ -36,6 +45,8 @@ export interface OutlineSection {
   subjectId: string;
   /** The book the unit follows (W181); null: the subject's units have no book heading. */
   book: string | null;
+  /** The chapter's number in its book. */
+  number: number;
   lessonsTotal: number;
   lessonsCompleted: number;
   /** Average of the lesson grades so far; null before the first exam. */
@@ -84,6 +95,10 @@ export interface OutlineInput {
   unitTests?: UnitTestProgressRow[];
   /** The free period (or later a plan): when false every lesson is locked, as on the server. */
   open: boolean;
+  /** Each lesson's kind and lab (docs/adr/0112); a lesson not listed is a one-topic lesson. */
+  facts?: ReadonlyMap<string, LessonFacts>;
+  /** Which recap item covers which lesson; none when left out. */
+  covers?: readonly RecapCover[];
 }
 
 export function lessonState(row: LessonProgressRow, open: boolean): LessonState {
@@ -92,7 +107,15 @@ export function lessonState(row: LessonProgressRow, open: boolean): LessonState 
   return row.status;
 }
 
-function toLesson(row: LessonProgressRow, open: boolean): OutlineLesson {
+interface Extras {
+  facts: ReadonlyMap<string, LessonFacts>;
+  recaps: ReadonlyMap<string, string>;
+  counts: ReadonlyMap<string, number>;
+}
+
+function toLesson(row: LessonProgressRow, open: boolean, x: Extras): OutlineLesson {
+  const facts = x.facts.get(row.lesson_id);
+  const kind = facts?.kind ?? 'lesson';
   return {
     id: row.lesson_id,
     title: row.lesson_title,
@@ -106,6 +129,10 @@ function toLesson(row: LessonProgressRow, open: boolean): OutlineLesson {
     examAttemptsUsed: row.exam_attempts_used,
     examMaxAttempts: row.exam_max_attempts,
     completedAt: row.completed_at,
+    kind,
+    labSlug: facts?.labSlug ?? null,
+    recapId: kind === 'lesson' ? (x.recaps.get(row.lesson_id) ?? null) : null,
+    coversCount: kind === 'recap' ? (x.counts.get(row.lesson_id) ?? 0) : 0,
   };
 }
 
@@ -122,8 +149,11 @@ export function pickNext(
   lessons: LessonProgressRow[],
   sectionTitles: ReadonlyMap<string, string>,
   open: boolean,
+  isRecap: (lessonId: string) => boolean = () => false,
 ): ContinueTarget | null {
   if (!open) return null;
+  // A recap item is optional viewing: the Continue card leads to lessons only (docs/adr/0112).
+  lessons = lessons.filter((l) => !isRecap(l.lesson_id));
   const started = lessons
     .filter((l) => l.status === 'in_progress')
     .sort((a, b) => (b.last_activity_at ?? '').localeCompare(a.last_activity_at ?? ''));
@@ -147,7 +177,11 @@ export function buildOutline({
   placements = [],
   unitTests = [],
   open,
+  facts = new Map(),
+  covers = [],
 }: OutlineInput): Outline {
+  const extras: Extras = { facts, recaps: recapOf(covers), counts: coverCounts(covers) };
+  const isRecap = (id: string) => facts.get(id)?.kind === 'recap';
   const ordered = [...lessons].sort(inCourseOrder);
   const tests = new Map(unitTests.map((t) => [t.section_id, t]));
   const sectionTitles = new Map(sections.map((s) => [s.section_id, s.section_title]));
@@ -167,12 +201,13 @@ export function buildOutline({
           title: s.section_title,
           subjectId: s.subject_id,
           book: s.book ?? null,
+          number: chapterNumber(s.section_position),
           lessonsTotal: s.lessons_total,
           lessonsCompleted: s.lessons_completed,
           avgGradePct: s.avg_best_exam_pct,
           locked: !open,
           lessons: lessonsOfSection(ordered, placements, s.section_id).map((l) =>
-            toLesson(l, open),
+            toLesson(l, open, extras),
           ),
           unitTest: unitTestOf(tests, s.section_id, open),
         })),
@@ -180,7 +215,7 @@ export function buildOutline({
     .filter((subject) => subject.sections.length > 0);
   return {
     subjects: outlineSubjects,
-    next: pickNext(lessons, sectionTitles, open),
+    next: pickNext(lessons, sectionTitles, open, isRecap),
     open,
     lessonCount: lessons.length,
   };
