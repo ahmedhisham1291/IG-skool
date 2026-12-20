@@ -23,21 +23,54 @@
   const words = (s) => s.split(/\s+/).filter(Boolean).length;
 
   // A scene: { id, lines: [text | { text, hold, gap }], lead, tail, draw(t, S) }.
+  // With the voice (lib/voice.js, written by voice/build.mjs from the recording), each line's
+  // times are where it is spoken; `marks` are the pauses inside a line ([word, start, end] after
+  // the line's start), so a phrase is timed between the pauses around it.
   function build(def) {
+    const voice = root.VOICE && root.VOICE[def.id];
     let t = def.lead ?? 0.8;
-    const lines = def.lines.map((l) => {
+    const lines = def.lines.map((l, i) => {
       const o = typeof l === 'string' ? { text: l } : l;
+      if (voice) {
+        const v = voice.lines[i];
+        if (v.text !== o.text) throw new Error(`${def.id}: voice line ${i} is not the script line`);
+        return {
+          text: o.text,
+          a: v.a,
+          b: v.b,
+          end: v.b + (o.hold || 0),
+          n: words(o.text),
+          marks: v.marks,
+        };
+      }
       const dur = Math.max(1.0, (words(o.text) * 60) / WPM + 0.08);
       const a = t;
       t = a + dur + (o.hold || 0) + (o.gap ?? 0.15);
       return { text: o.text, a, b: a + dur, end: a + dur + (o.hold || 0), n: words(o.text) };
     });
-    const dur = Math.round((t + (def.tail ?? 1.5)) * 30) / 30;
+    const dur = voice ? voice.dur : Math.round((t + (def.tail ?? 1.5)) * 30) / 30;
+    const wordAt = (L, k) => {
+      let w0 = 0,
+        t0 = L.a,
+        w1 = L.n,
+        t1 = L.b;
+      for (const [w, ps, pe] of L.marks || []) {
+        if (k >= w) {
+          w0 = w;
+          t0 = L.a + pe;
+        } else {
+          w1 = w;
+          t1 = L.a + ps;
+          break;
+        }
+      }
+      return t0 + ((t1 - t0) * (k - w0)) / Math.max(1, w1 - w0);
+    };
     const said = (phrase, from = 0) => {
       for (let i = from; i < lines.length; i++) {
         const L = lines[i],
           k = L.text.indexOf(phrase);
-        if (k >= 0) return L.a + ((L.b - L.a) * words(L.text.slice(0, k))) / L.n;
+        if (k >= 0) return wordAt(L, words(L.text.slice(0, k)));
       }
       throw new Error(`${def.id}: no line says "${phrase}"`);
     };

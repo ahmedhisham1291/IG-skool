@@ -51,5 +51,10 @@ flock /tmp/ig-render.lock node capture.mjs out/lesson.mp4              # full re
 node captions.mjs --print                                              # captions.vtt, script.md, timings
 ```
 
+The voiced version: `voice/README.md` (align the take, build `lib/voice.js` and the voice track,
+render, add the sound with `-c:v copy`).
+
 Sources and licences: all script, drawings and animation are our own work; fonts Jost and Inter
-(SIL Open Font License 1.1) from npm. No voice was recorded.
+(SIL Open Font License 1.1) from npm. The voice is one ElevenLabs take with the owner's voice "IG Skoool"
+(see `voice/README.md`); with `lib/voice.js` the pictures and captions follow it, without it the
+silent timings return.
