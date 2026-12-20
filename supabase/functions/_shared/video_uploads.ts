@@ -164,15 +164,24 @@ export async function addCaptions(
   const url = await video.captions.signedUrl(body.storage_path, CAPTIONS_URL_TTL_S);
   if (!url) throw new AppError('not_found', 'No such caption file.');
 
+  // Mux wants a text track's name unique on the asset, so the old track goes first.
   const sameName = row.text_tracks.find((t) => t.name.toLowerCase() === body.name.toLowerCase());
   if (sameName) await mux.deleteTrack(row.mux_asset_id, sameName.id);
-  const created = await mux.createTextTrack(row.mux_asset_id, {
-    url,
-    languageCode: body.language_code,
-    name: body.name,
-    closedCaptions: body.closed_captions,
-    passthrough: lessonPassthrough(body.lesson_id),
-  });
+  let created: { id: string; status: string };
+  try {
+    created = await mux.createTextTrack(row.mux_asset_id, {
+      url,
+      languageCode: body.language_code,
+      name: body.name,
+      closedCaptions: body.closed_captions,
+      passthrough: lessonPassthrough(body.lesson_id),
+    });
+  } catch (error) {
+    // The old track is gone from Mux: the stored list must not offer it any more.
+    if (sameName)
+      await changeTracks(video.videos, row, (tracks) => tracks.filter((t) => t.id !== sameName.id));
+    throw error;
+  }
   const status = textTrackStatusSchema.safeParse(created.status);
   const track: TextTrack = {
     id: created.id,

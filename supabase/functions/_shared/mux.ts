@@ -159,6 +159,8 @@ export class MockMuxClient implements MuxClient {
   readonly lostTracks = new Set<string>();
   /** Set to make every call fail, as when Mux is down. */
   failing = false;
+  /** Set to make only the creation of a text track fail. */
+  failingTrackCreate = false;
   #n = 0;
 
   #check(): void {
@@ -183,6 +185,7 @@ export class MockMuxClient implements MuxClient {
   }
   createTextTrack(assetId: string, track: NewTextTrack) {
     this.#check();
+    if (this.failingTrackCreate) throw new MuxApiError(503, 'mock');
     const id = `track${++this.#n}`;
     this.tracks.push({ ...track, id, assetId });
     return Promise.resolve({ id, status: 'preparing' });

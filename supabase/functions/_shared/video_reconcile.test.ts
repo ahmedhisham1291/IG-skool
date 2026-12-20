@@ -163,3 +163,20 @@ Deno.test('settleTracks waits while the video is not ready, and refuses without 
   const off = setupVideo({ mux: false });
   await assert.rejects(settleTracks(w.ctx, off.deps, LEARN.lesson1), { code: 'not_configured' });
 });
+
+Deno.test(
+  'addCaptions under a taken name keeps the stored list as Mux has it when the add fails',
+  async () => {
+    const w = world();
+    const old = await add(w);
+    w.video.mux.trackStates.set(old.id, 'ready');
+    w.video.mux.failingTrackCreate = true;
+    await assert.rejects(add(w));
+    const held = await w.video.mux.textTracks('asset1');
+    assert.deepEqual(
+      stored(w).map((t) => t.id),
+      [...held.keys()],
+    );
+    assert.deepEqual(stored(w), []);
+  },
+);
