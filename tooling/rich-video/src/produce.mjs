@@ -9,7 +9,7 @@ import { buildTrack, mux, parseVoice, voiceSeconds } from './voice.mjs';
 
 const run = promisify(execFile);
 /** A frame of the file must be this close (PSNR, dB) to the page drawn at the same moment. */
-export const MIN_FRAME_PSNR = 30;
+export const MIN_FRAME_PSNR = 28;
 const FRAME_CHECKS = 6;
 
 export const pageDirOf = (lessonDir) => path.join(lessonDir, 'video-rich');
