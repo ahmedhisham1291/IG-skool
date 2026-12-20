@@ -44,7 +44,7 @@ function unitTable(unit, book, recaps) {
     if (i.kind === 'recap') {
       const r = recaps.find((x) => x.source === i.source);
       rows.push(
-        `| | **${esc(i.title)}** (recap item, ${mmss(r.seconds)}${r.lab ? ', with its lab' : ''}) | covers ${r.covers.filter((c) => c.startsWith(book === 'Learner 8' ? 'L8' : 'L9')).length} lessons above | | | | | | yes |`,
+        `| | **${esc(i.title)}** (recap item, ${mmss(r.seconds)}${r.lab ? ', with its lab' : ''}) | covers ${r.covers.filter((c) => c.startsWith(book === 'Learner 8' ? 'L8' : 'L9')).length} lessons above | | | | | | | | yes |`,
       );
       continue;
     }
@@ -54,7 +54,7 @@ function unitTable(unit, book, recaps) {
         ? 'none here (its old video is a Learner 9 recap)'
         : 'none yet';
     rows.push(
-      `| ${i.section} ${esc(i.section_title)} | ${esc(i.title)} | ${esc(i.idea)} | ${recap} | ${i.quiz.length} | ${i.chapter_exam_pool.length} | ${i.lab ? (i.lab.tab ? `${i.lab.slug}, tab ${i.lab.tab.replace('tab-', '')}` : `${i.lab.slug}, whole lab`) : 'none yet'} | ${i.video ? `pilot (${i.video.pilot})` : 'not yet'} | ${i.notes} | ${i.common_mistakes} | ${i.state === 'publish' ? 'yes' : 'not yet'} |`,
+      `| ${i.section} ${esc(i.section_title)} | ${esc(i.title)} | ${esc(i.idea)} | ${recap} | ${i.quiz.length} | ${i.chapter_exam_pool.length} | ${i.lab} | ${i.video ? `pilot (${i.video.pilot})` : 'not yet'} | ${i.notes} | ${i.common_mistakes} | ${i.state === 'publish' ? 'yes' : 'not yet'} |`,
     );
   }
   return rows.join('\n');
@@ -74,7 +74,7 @@ export function toMarkdown(map) {
     `- **Shown now:** a lesson is shown once it has at least 3 quiz questions; until its rich video and its short notes card exist it says so and points to the recap. Lessons marked "not yet" have nothing to use yet.`,
     '- **Notes:** "none yet" everywhere: short revision cards will be written new. The old long notes stay in the old lesson files.',
     '- **Common mistakes:** "none yet" everywhere: each lesson gets a short tab of two to four mistakes, written new.',
-    '- **Lab:** each lesson opens the lab of the old video that teaches it, at its own tab where the lab has one ("whole lab" where it has none). Lab files are not changed. Each chapter ends with a chapter lab (every lesson lab of the chapter in order) and then the chapter exam.',
+    '- **Lab:** "none yet" everywhere: each lesson gets a new lab of its own topic, written later. The old labs stay whole on their recap items. A chapter ends with the chapter lab (its lessons\' labs, once there are some) and then the chapter exam.',
     '- Questions were sorted by their topic tags and wording; spot checks were done, not a full read. Editors can move any question.',
     '',
     '## Totals',

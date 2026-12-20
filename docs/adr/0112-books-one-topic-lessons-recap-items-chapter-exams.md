@@ -88,20 +88,17 @@ and one asset per old video.
 
 ### Labs (W192, W193, W194)
 
-- A lesson's lab is the lab of the old video that teaches it (`lessons.lab_slug`, several lessons
-  may share one), opened at the lesson's own tab when the lab has one: `lessons.lab_tab` (new,
-  nullable, the id of a tab button in that lab, such as `tab-multiply`). The map gives every
-  lesson its slug and tab: 48 lessons open at their own tab, 77 open the whole lab (the lab has no
-  tab for that topic, and the screen says so), 81 have no lab yet and hide the tab. The lab files
-  are never edited: the labs generator (`tooling/labs`) adds one small start script to the bundled
-  page that, given a tab id from the app's registry, presses that tab once on load; its test checks
-  that every `lab_tab` in the content names a tab that exists in its lab. Labs stay bundled and
-  offline, with the WebView rules of adr 0034 and 0082 (no zoom, close by X).
+- The existing labs stay as they are, whole, on their recap items (`lab_slug` of the old lesson):
+  nothing in them changes and the one-topic lessons do not open them.
+- Each one-topic lesson gets a new lab of its own topic only, written later to the lab standard,
+  in its own folder (`lab.html`, slug `y8-<lesson folder>` by the rule of adr 0034). Until it
+  exists the lesson's Lab tab is hidden.
 - The chapter lab is a chapter-level item after the last lesson (and its recap) and before the
-  chapter exam: one screen that lists every lesson lab of the chapter in lesson order and opens
-  each at its tab. It is a view of the lessons' data, not stored content, so it stays right as labs
-  are added. It is never required: the chapter exam does not wait for it.
-- A recap item keeps its whole lab. New labs, one per lesson, come later from content agents.
+  chapter exam: one screen listing the lesson labs of the chapter in lesson order. It holds no
+  content of its own (it reads the lessons' `lab_slug`), so it stays right as labs are added; it
+  does not include the recap labs; it is hidden while the chapter has no lesson lab; and the
+  chapter exam does not wait for it. Labs stay bundled and offline, with the WebView rules of adr
+  0034 and 0082 (no zoom, close by X).
 
 ### Common mistakes (W192, W193, W194)
 

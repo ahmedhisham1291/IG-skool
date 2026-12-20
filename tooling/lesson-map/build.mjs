@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BOOKS, OLD_BOOK, UNPLACED_PILOTS } from './books.mjs';
-import { RULES, RECAP_L8_CHECK, LAB_TABS, any } from './rules.mjs';
+import { RULES, RECAP_L8_CHECK, any } from './rules.mjs';
 import { toMarkdown } from './markdown.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -59,19 +59,6 @@ function readOld(folder) {
     examMarks,
     lab: fs.existsSync(path.join(yearDir, folder, 'lab.html')),
   };
-}
-
-// A lesson's lab: the lab of the old video that teaches it, at its tab when the lab has one.
-function labFor(lesson, id) {
-  if (!lesson.from || !fs.existsSync(path.join(yearDir, lesson.from, 'lab.html'))) return null;
-  const slug = `y8-${lesson.from.split('/')[1]}`;
-  const tab = LAB_TABS[lesson.from]?.[id];
-  if (
-    tab &&
-    !fs.readFileSync(path.join(yearDir, lesson.from, 'lab.html'), 'utf8').includes(`id="${tab}"`)
-  )
-    throw new Error(`${id}: ${slug} has no tab ${tab}`);
-  return tab ? { slug, tab } : { slug, tab: null };
 }
 
 export function build() {
@@ -157,7 +144,7 @@ export function build() {
             video: l.rich ? { pilot: l.rich } : null,
             notes: 'none yet',
             common_mistakes: 'none yet',
-            lab: labFor(l, id),
+            lab: 'none yet',
             recap_source: l.from ? `year-8/${l.from}` : null,
             quiz: quiz.get(id).map(({ source, ref }) => ({ source: `year-8/${source}`, ref })),
             chapter_exam_pool: p.map(({ source, ref, marks }) => ({
