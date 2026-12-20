@@ -1,4 +1,4 @@
-# IG Skool
+# IG Skoool
 
 A learning app for maths from Year 7 to Year 12: lesson videos, notes, quizzes and exams, with progress and grades for every kid. One phone app (iPhone and Android) and one web panel share a Supabase backend.
 

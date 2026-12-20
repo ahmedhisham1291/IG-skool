@@ -21,17 +21,17 @@ Deno.test('env: required variables, and optional services off while incomplete',
   });
   assert.equal(env.twilio, null);
   assert.equal(env.resend, null);
-  assert.equal(env.appName, 'IG Skool');
+  assert.equal(env.appName, 'IG Skoool');
   const full = parseEnv({
     ...BASE_ENV,
     TWILIO_ACCOUNT_SID: 'AC1',
     TWILIO_AUTH_TOKEN: 't',
     TWILIO_VERIFY_SERVICE_SID: 'VA1',
     RESEND_API_KEY: 're_1',
-    EMAIL_FROM: 'IG Skool <hello@example.com>',
+    EMAIL_FROM: 'IG Skoool <hello@example.com>',
   });
   assert.deepEqual(full.twilio, { accountSid: 'AC1', authToken: 't', verifyServiceSid: 'VA1' });
-  assert.equal(full.resend?.from, 'IG Skool <hello@example.com>');
+  assert.equal(full.resend?.from, 'IG Skoool <hello@example.com>');
 });
 
 Deno.test('env: names a missing or bad variable without its value', () => {

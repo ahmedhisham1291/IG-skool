@@ -7,7 +7,7 @@ describe('parseEnv', () => {
       supabase: null,
       turnstile: null,
       sentry: null,
-      appName: 'IG Skool',
+      appName: 'IG Skoool',
       gallery: false,
     });
   });

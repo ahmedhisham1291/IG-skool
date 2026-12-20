@@ -68,7 +68,7 @@ Deno.test(
   'log safe: Resend, Turnstile, Twilio and Expo refusals say which call and status',
   async () => {
     const resend = new ResendSender(
-      { apiKey: 'test resend value', from: 'IG Skool <hello@example.com>' },
+      { apiKey: 'test resend value', from: 'IG Skoool <hello@example.com>' },
       answer(422, { name: 'validation_error', message: PRIVATE, statusCode: 422 }),
     );
     const email = { to: PRIVATE, subject: 's', text: 't' };

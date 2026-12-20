@@ -1,6 +1,6 @@
 # Threat model
 
-What is worth stealing or breaking in IG Skool, who would try, and for each part of the system the
+What is worth stealing or breaking in IG Skoool, who would try, and for each part of the system the
 threats, the control that stops each one and the test that proves it. Written in the W20 security
 pass; findings and accepted risks are in `docs/SECURITY_REVIEW.md`, personal data in
 `docs/DATA_MAP.md`. Update a row when its control or test moves.

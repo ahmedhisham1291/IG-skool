@@ -9,7 +9,7 @@
 
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
-export const DEFAULTS = { name: 'IG Skool', bundleId: 'com.igskool.app' } as const;
+export const DEFAULTS = { name: 'IG Skoool', bundleId: 'com.igskool.app' } as const;
 export const VARIANTS = ['development', 'preview', 'production'] as const;
 export type Variant = (typeof VARIANTS)[number];
 

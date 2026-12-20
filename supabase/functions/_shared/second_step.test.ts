@@ -41,8 +41,8 @@ Deno.test('totp: base32 round trip and the otpauth link', () => {
   const bytes = crypto.getRandomValues(new Uint8Array(20));
   assert.equal(base32Encode(bytes).length, 32);
   assert.deepEqual(base32Decode(base32Encode(bytes)), bytes);
-  const uri = otpauthUri('IG Skool', 'parent@example.com', 'MZXW6YTBOI');
-  assert.match(uri, /^otpauth:\/\/totp\/IG%20Skool%3Aparent%40example\.com\?secret=MZXW6YTBOI&/);
+  const uri = otpauthUri('IG Skoool', 'parent@example.com', 'MZXW6YTBOI');
+  assert.match(uri, /^otpauth:\/\/totp\/IG%20Skoool%3Aparent%40example\.com\?secret=MZXW6YTBOI&/);
   assert.match(uri, /algorithm=SHA1&digits=6&period=30$/);
 });
 
@@ -60,7 +60,7 @@ Deno.test('step crypto: sealed per user with a fresh nonce, refused for another 
 
 Deno.test('qr: version sizes, finder patterns and SVG', () => {
   assert.equal(qrMatrix('hello').length, 21);
-  const long = qrMatrix(otpauthUri('IG Skool', 'a.long.name@example.com', 'A'.repeat(32)));
+  const long = qrMatrix(otpauthUri('IG Skoool', 'a.long.name@example.com', 'A'.repeat(32)));
   assert.ok(long.length >= 41 && (long.length - 17) % 4 === 0);
   for (const [x, y] of [
     [0, 0],

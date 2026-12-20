@@ -1,4 +1,4 @@
-// Local ESLint plugin for IG Skool. See docs/ARCHITECTURE.md for the layers it enforces.
+// Local ESLint plugin for IG Skoool. See docs/ARCHITECTURE.md for the layers it enforces.
 
 import appBoundaries from './rules/app-boundaries.mjs';
 import sharedPurity from './rules/shared-purity.mjs';

@@ -509,7 +509,7 @@ export function setup(
     captcha: options.captcha === true ? captcha : null,
     email: options.email === false ? null : email,
     codeSecret: 'test-secret',
-    appName: 'IG Skool',
+    appName: 'IG Skoool',
     now: () => new Date(world.clock),
     log: { error: (event, data) => errors.push({ event, data }) },
   };

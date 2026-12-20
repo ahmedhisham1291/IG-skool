@@ -30,9 +30,9 @@ check 'refuses the test project' fails 'This is the test project' -- CONFIRM=pro
 check 'needs EMAIL_FROM with the Resend key' fails 'EMAIL_FROM is not' -- CONFIRM=production "$panel" \
   RESEND_API_KEY='a spaced phrase'
 check 'refuses a sender without an address' fails 'EMAIL_FROM is not an email' -- CONFIRM=production "$panel" \
-  RESEND_API_KEY='a spaced phrase' EMAIL_FROM='IG Skool'
+  RESEND_API_KEY='a spaced phrase' EMAIL_FROM='IG Skoool'
 
-all=(CONFIRM=production "$panel" RESEND_API_KEY='a spaced phrase' EMAIL_FROM='IG Skool <no-reply@vehiclecoders.com>'
+all=(CONFIRM=production "$panel" RESEND_API_KEY='a spaced phrase' EMAIL_FROM='IG Skoool <no-reply@vehiclecoders.com>'
   TURNSTILE_SECRET_KEY='another spaced phrase')
 check 'exact redirect addresses, no wildcard' ok '"uri_allow_list":"https://ig-skool.vercel.app/auth/confirm,igskool://auth/callback"' -- "${all[@]}"
 check 'email confirmation required' ok '"mailer_autoconfirm":false' -- "${all[@]}"
@@ -40,7 +40,7 @@ check 'Supabase MFA off' ok '"mfa_totp_enroll_enabled":false,"mfa_totp_verify_en
 check 'IP forwarding on' ok '"security_sb_forwarded_for_enabled":true' -- "${all[@]}"
 check 'token refreshes sized for a school behind one address' ok '"rate_limit_token_refresh":1800' -- "${all[@]}"
 check 'leaked password protection on' ok '"password_hibp_enabled":true' -- "${all[@]}"
-check 'Resend as the auth email' ok '"smtp_host":"smtp.resend.com".*"smtp_pass":"\(hidden\)","smtp_admin_email":"no-reply@vehiclecoders.com","smtp_sender_name":"IG Skool"' -- "${all[@]}"
+check 'Resend as the auth email' ok '"smtp_host":"smtp.resend.com".*"smtp_pass":"\(hidden\)","smtp_admin_email":"no-reply@vehiclecoders.com","smtp_sender_name":"IG Skoool"' -- "${all[@]}"
 check 'CAPTCHA with Turnstile' ok '"security_captcha_enabled":true,"security_captcha_provider":"turnstile","security_captcha_secret":"\(hidden\)"' -- "${all[@]}"
 check 'authenticator key made on the runner' ok 'dry-run body: \["SECOND_STEP_KEY"\]' -- "${all[@]}"
 check 'service keys passed on, Sentry marked production' ok '"SENTRY_ENVIRONMENT","MUX_UPLOAD_CORS_ORIGIN","RESEND_API_KEY","EMAIL_FROM","TURNSTILE_SECRET_KEY"' -- "${all[@]}"

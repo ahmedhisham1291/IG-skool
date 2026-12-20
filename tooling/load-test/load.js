@@ -1,4 +1,4 @@
-// Load test of the IG Skool backend with k6 (https://k6.io), for a STAGING project only.
+// Load test of the IG Skoool backend with k6 (https://k6.io), for a STAGING project only.
 // Not run in CI and never against production: see README.md before running it.
 //
 //   k6 run -e TARGET_URL=https://<staging-ref>.supabase.co -e ANON_KEY=<publishable key> \

@@ -1,6 +1,6 @@
 # Content agent brief
 
-The one file to read before you make lesson content for IG Skool: notes, quizzes, exams, labs,
+The one file to read before you make lesson content for IG Skoool: notes, quizzes, exams, labs,
 diagrams and videos. Every rule you need is here, with its exact values. The linked documents
 only give more depth. Values were taken from the code on `main` on 14 Dec 2026; where a doc and
 the code disagree, the code wins.
@@ -8,7 +8,7 @@ the code disagree, the code wins.
 Each rule names what enforces it: a check that fails CI or the publish run, or "by eye" when no
 script can see it. "CI" means the pull request's checks.
 
-IG Skool is a maths app for kids aged about 11 to 18 in Egyptian IG schools, Year 7 to Year 12.
+IG Skoool is a maths app for kids aged about 11 to 18 in Egyptian IG schools, Year 7 to Year 12.
 Everything is in English. A lesson has notes, one video, one lab, one quiz and one exam.
 
 ## Rules that come first
@@ -343,7 +343,7 @@ Run `node tooling/content-check/check.mjs --dump` to print every maths fragment 
 
 | Rule | Enforced by |
 | --- | --- |
-| Never the words Cambridge, IGCSE or Checkpoint, the course numbers 0862, 0580 or 9709, objective codes such as `8Ni.03` or `8ni-03`, or "Stage 8", anywhere a user sees: notes, questions, tags, scripts, narration, captions, diagrams, labs, READMEs. Say "Year 8, Unit 1 Integers". "IG" alone is allowed ("IG Skool", "IG schools") | brand guard (`node tooling/brand-guard/check.mjs`, in `pnpm lint`; scans all of `content/`) |
+| Never the words Cambridge, IGCSE or Checkpoint, the course numbers 0862, 0580 or 9709, objective codes such as `8Ni.03` or `8ni-03`, or "Stage 8", anywhere a user sees: notes, questions, tags, scripts, narration, captions, diagrams, labs, READMEs. Say "Year 8, Unit 1 Integers". "IG" alone is allowed ("IG Skoool", "IG schools") | brand guard (`node tooling/brand-guard/check.mjs`, in `pnpm lint`; scans all of `content/`) |
 | Never name a publisher, exam board or curriculum, or a course stage name | brand guard (partly), by eye |
 | Never claim the content is official, endorsed or approved | by eye |
 | All content is original. Write from the topic list and standard facts only. Never from a textbook, past paper or other course: not its wording, worked examples, exercises, paragraph-by-paragraph order, figures, or a close paraphrase | originality review (by eye) |

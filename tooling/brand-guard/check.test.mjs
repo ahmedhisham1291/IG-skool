@@ -12,9 +12,9 @@ test('finds the curriculum names and codes', () => {
   assert.deepEqual(words, ['Cambridge', 'IGCSE', 'Checkpoint', '0580']);
 });
 
-test('allows IG, IG Skool, IG schools and ordinary words', () => {
+test('allows IG, IG Skoool, IG schools and ordinary words', () => {
   assert.deepEqual(
-    findForbidden('IG Skool for IG schools\nsave a checkpoint\nrow 10580 and 05800\n'),
+    findForbidden('IG Skoool for IG schools\nsave a checkpoint\nrow 10580 and 05800\n'),
     [],
   );
 });

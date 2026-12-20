@@ -17,7 +17,7 @@ Deno.test('two-step-app: first set-up from a first-step session makes it strong'
   const start = await call(spec, env, 'teacher:aal1', { action: 'start' });
   const data = start.body.data as { secret: string; uri: string; qr_svg: string };
   assert.match(data.secret, /^[A-Z2-7]{32}$/, '160 bits in base32');
-  assert.match(data.uri, /^otpauth:\/\/totp\/IG%20Skool%3Ateacher%40example\.com\?secret=/);
+  assert.match(data.uri, /^otpauth:\/\/totp\/IG%20Skoool%3Ateacher%40example\.com\?secret=/);
   assert.match(data.qr_svg, /^<svg /);
   const row = env.steps.totp.get(IDS.teacher);
   assert.ok(row?.pending_secret_enc?.startsWith('v1.'));
