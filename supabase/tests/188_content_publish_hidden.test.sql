@@ -1,11 +1,11 @@
 -- Review 14 Dec (A-10): publish_content_lesson publishes a pipeline lesson in one transaction (the
 -- lesson, its quiz and exam that have questions, its section and its subject) and records what it
 -- published; a lesson that staff set back to draft stays hidden until its pack or video changes.
--- record_published_content_sources is the migration's backfill. Service role only.
+-- The migration's one-time backfill, record_published_content_sources, is dropped (20261220100000).
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(37);
+select plan(34);
 
 select tests.make_world();
 create temporary table saved (name text primary key, j jsonb) on commit drop;
@@ -63,8 +63,6 @@ select throws_ok(format($$ select public.publish_content_lesson(%L) $$, pg_temp.
 select tests.authenticate_as(tests.uid('admin'));
 select throws_ok(format($$ select public.publish_content_lesson(%L) $$, pg_temp.lesson()), '42501', null,
   'an admin cannot call publish_content_lesson');
-select throws_ok($$ select public.record_published_content_sources() $$, '42501', null,
-  'an admin cannot call the backfill');
 select tests.authenticate_kid(tests.uid('kid1'));
 select throws_ok(format($$ select public.publish_content_lesson(%L) $$, pg_temp.lesson()), '42501', null,
   'a kid cannot call publish_content_lesson');
@@ -148,17 +146,12 @@ select throws_ok(format($$ select public.publish_content_lesson(%L) $$, pg_temp.
   'a lesson whose import has not finished is refused');
 reset role;
 
--- The backfill: a source whose lesson is live today gets its current hashes --------------------------
-insert into public.content_sources (source_key, lesson_id, pack_hash, video_hash) values
-  ('year-8/01-integers/1-1-live', tests.uid('lesson1'), repeat('e', 64), null),
-  ('year-8/01-integers/1-2-draft', tests.uid('lesson2'), repeat('f', 64), repeat('f', 64));
-set local role service_role;
-select is(public.record_published_content_sources(), 1, 'the backfill records one live source');
-reset role;
-select is((select published_pack_hash from public.content_sources where lesson_id = tests.uid('lesson1')),
-  repeat('e', 64), 'the live lesson gets its pack hash');
-select is((select published_pack_hash from public.content_sources where lesson_id = tests.uid('lesson2')),
-  null, 'the draft lesson gets none');
+-- A source whose lesson was live before the migration: its backfill recorded the current hashes once
+-- and is gone now ----------------------------------------------------------------------------------
+select hasnt_function('public', 'record_published_content_sources', 'the one-time backfill is dropped');
+insert into public.content_sources (source_key, lesson_id, pack_hash, video_hash, published_pack_hash) values
+  ('year-8/01-integers/1-1-live', tests.uid('lesson1'), repeat('e', 64), null, repeat('e', 64)),
+  ('year-8/01-integers/1-2-draft', tests.uid('lesson2'), repeat('f', 64), repeat('f', 64), null);
 update public.lessons set status = 'draft' where id = tests.uid('lesson1');
 insert into saved values ('lesson1', to_jsonb(tests.uid('lesson1'))), ('lesson2', to_jsonb(tests.uid('lesson2')));
 set local role service_role;

@@ -53,3 +53,15 @@ Deno.test('set-role: refuses kids, the role kid, the caller and a parent with ki
   );
   assert.equal(env.world.auditLog.length, 0);
 });
+
+Deno.test('set-role: a kid made after the check still keeps the parent a parent', async () => {
+  const env = setup();
+  // The kid is inserted between the read of the kids and the role write: the database refuses.
+  env.world.listKids = () => Promise.resolve([]);
+  const res = await call(spec, env, 'admin:aal2', { user_id: IDS.parent1, role: 'teacher' });
+  assert.equal(res.body.error?.code, 'conflict');
+  assert.equal(res.body.error?.message, 'A parent with kids stays a parent.');
+  assert.equal(env.world.profiles.get(IDS.parent1)?.role, 'parent');
+  assert.equal(env.world.appMetadata.get(IDS.parent1)?.role, undefined);
+  assert.equal(env.world.auditLog.length, 0);
+});

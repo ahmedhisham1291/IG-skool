@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(31);
+select plan(37);
 
 select tests.make_world();
 
@@ -99,6 +99,30 @@ select results_eq(
   format($$ select count(*)::integer from public.class_lesson_progress(%L) where lesson_id = %L $$,
     tests.uid('class1'), tests.uid('lesson1')),
   $$ values (1) $$, 'the class sees the lesson once, as before');
+select throws_ok(
+  $$ insert into public.lesson_placements (lesson_id, section_id) values
+     (tests.uid('lesson1'), '21600000-0000-4000-8000-000000000006') $$,
+  '42501', null, 'a teacher cannot place a lesson');
+
+-- Only an editor with a strong session writes placements -------------------------------------------
+select tests.authenticate_as(tests.uid('editor'));
+select lives_ok(
+  $$ insert into public.lesson_placements (lesson_id, section_id) values
+     (tests.uid('lesson1'), '21600000-0000-4000-8000-000000000006') $$,
+  'an editor places a lesson');
+select isnt_empty(
+  $$ delete from public.lesson_placements where section_id = '21600000-0000-4000-8000-000000000006' returning 1 $$,
+  'and removes the placement');
+select tests.authenticate_as(tests.uid('editor'), 'aal1');
+select throws_ok(
+  $$ insert into public.lesson_placements (lesson_id, section_id) values
+     (tests.uid('lesson1'), '21600000-0000-4000-8000-000000000006') $$,
+  '42501', null, 'an editor with a weak session cannot place a lesson');
+select is((select count(*)::integer from public.lesson_placements), 0,
+  'nor read a placement');
+select tests.authenticate_as(tests.uid('kid1'), 'aal1', gen_random_uuid());
+select is((select count(*)::integer from public.lesson_placements), 0,
+  'a kid session that is not the registered one reads no placement');
 
 -- A kid of another year sees nothing of this year -------------------------------------------------
 select tests.clear_authentication();
