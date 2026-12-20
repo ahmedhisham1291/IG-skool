@@ -950,22 +950,33 @@ CREATE OR REPLACE FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) RETU
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
     AS $$
-  -- The one rule of the chapter grade: the best submitted attempt of a section's exam (not a
-  -- lesson's), per kid and section. Runs as the caller, so the attempts policies decide.
-  select t.kid_id, a.section_id, max(round(100 * t.score / t.max_score, 2))
-  from public.attempts t
-  join public.assessments a on a.id = t.assessment_id
-  where t.kid_id = any (p_kids)
-    and a.section_id is not null and a.lesson_id is null and a.kind = 'exam'
-    and t.status = 'submitted' and t.score is not null and t.max_score > 0
-  group by t.kid_id, a.section_id
+  -- The one rule of the chapter grade: the best submitted attempt of a published section exam
+  -- (not a lesson's), per kid and section, as v_unit_test_progress.best_pct. Runs as the caller, so
+  -- the policies decide. As in lesson_progress_of_kids() (adr 0111), the exams are read once and
+  -- each kid's attempts by key (attempts_kid_idx), so a parent's or a class's read never touches
+  -- another family's attempts, whatever the statistics say.
+  with exams as materialized (
+    select a.id, a.section_id
+    from public.assessments a
+    where a.section_id is not null and a.lesson_id is null and a.kind = 'exam' and a.published
+  )
+  select k.id, b.section_id, b.best_pct
+  from (select distinct u.id from unnest(p_kids) as u(id)) k
+  cross join lateral (
+    select e.section_id, max(round(100 * t.score / t.max_score, 2)) as best_pct
+    from public.attempts t
+    join exams e on e.id = t.assessment_id
+    where t.kid_id = k.id
+      and t.status = 'submitted' and t.score is not null and t.max_score > 0
+    group by e.section_id
+  ) b
 $$;
 
 
 ALTER FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) IS 'Each listed kid''s best submitted percentage on each chapter exam (a section exam), in one pass; the caller''s policies apply (adr 0112).';
+COMMENT ON FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) IS 'Each listed kid''s best submitted percentage on each published chapter exam (a section exam), the exams read once and each kid''s attempts by key; the caller''s policies apply (adr 0112).';
 
 
 
