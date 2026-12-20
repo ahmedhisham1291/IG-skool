@@ -102,10 +102,13 @@ window.HUD = (() => {
       cy += (r.gap ?? 14) + size;
       if (r.rule)
         s += `<path d="M ${x + 36} ${cy - size - (r.gap ?? 14) / 2 + 4} H ${x + w - 36}" stroke="#24476F" stroke-width="3"/>`;
+      // a ringed part of the row is moved right a little so the ring clears its neighbours
+      const RD = 16;
       let segs = '',
         wsum = 0;
       for (const [txt, col] of r.segs) {
-        segs += `<tspan fill="${col || C.white}">${esc(txt)}</tspan>`;
+        const dx = r.ring != null && Math.abs(wsum - (r.ringX ?? 0)) < 1 ? ` dx="${RD}"` : '';
+        segs += `<tspan fill="${col || C.white}"${dx}>${esc(txt)}</tspan>`;
         wsum += tw(txt, size);
       }
       const rx = x + 40;
@@ -118,7 +121,7 @@ window.HUD = (() => {
         const rk = ease.out(prog(t, r.ring, 0.6));
         const rw = (r.ringW || 0) + 0,
           rxs = r.ringX ?? 0;
-        row += `<rect x="${rxs - 4}" y="${-size * 1.0}" width="${(rw + 18) * rk}" height="${size * 1.35}" rx="${size * 0.6}" fill="none" stroke="${C.successInk}" stroke-width="5"/>`;
+        row += `<rect x="${rxs - 2}" y="${-size * 1.0}" width="${(rw + RD + 26) * rk}" height="${size * 1.35}" rx="${size * 0.6}" fill="none" stroke="${C.successInk}" stroke-width="5"/>`;
       }
       s += `<g transform="translate(${rx},${cy}) scale(${k.toFixed(3)})">${row}</g>`;
     }

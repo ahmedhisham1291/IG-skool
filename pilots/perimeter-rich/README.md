@@ -1,6 +1,6 @@
 # Pilot video: Perimeter, rich 2D look (not a lesson)
 
-The complete Perimeter lesson as one silent video (about 8 minutes, 1920 × 1080, 30 fps, captions
+The complete Perimeter lesson as one voiced video (7 min 16 s, 1920 × 1080, 30 fps, captions
 drawn in the picture), in the look of "look sample A" that the owner chose on 19 December 2026.
 There is no teacher character: the captions are the narrator's words. It lives outside
 `content/`, so the publishing workflow never sees it and it can never reach the app.
@@ -46,4 +46,21 @@ node captions.mjs --print                                             # captions
 ```
 
 Sources and licences: all script, drawings and animation are our own work; fonts Jost and Inter
-(SIL Open Font License 1.1) from npm. No voice was recorded.
+(SIL Open Font License 1.1) from npm. The narration is one ElevenLabs take (see Voice).
+
+## Voice
+
+One take of the whole narration (voice "IG Skoool", model eleven_v4, made through the ElevenLabs
+connector on 20 Dec 2026; flow `JEk4BWtfdgUp7zH6LLcL`, generation `IlcR0qKeLixHitpy5pm5`). The
+recording itself is not in git (5 MB); keep it as `take.mp3` outside the repository.
+
+- `voice/sil.txt`: the pauses in the take (`ffmpeg -i take.mp3 -af silencedetect=noise=-38dB:d=0.08`),
+  `voice/lines.json`: the caption lines by scene. `python3 align.py` (in `voice/`) matches the
+  lines to the stretches of speech between pauses (dynamic programming on expected length) and
+  writes `align.json`; `python3 mkvoice.py ../lib/voice.js` writes each line's span, word onsets
+  and spoken chunks.
+- `lib/core.js` times every scene from `lib/voice.js`: a line lasts as long as it is spoken, then
+  at least 0.9 s of silence (1.2 s after a question; `hold`, `span` and `beats` in the scene files
+  keep runs and walks in step). The voice is never sped up or stretched.
+- `node voice/mix.mjs <take.mp3> <voice.m4a>` lays the take on that timeline and normalises it to
+  about -16 LUFS; then join: `ffmpeg -i out/lesson.mp4 -i voice.m4a -map 0:v -map 1:a -c:v copy -c:a copy -shortest <final.mp4>`.

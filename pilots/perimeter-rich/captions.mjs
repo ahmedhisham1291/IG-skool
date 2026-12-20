@@ -10,7 +10,7 @@ const ctx = vm.createContext({ console });
 ctx.globalThis = ctx;
 ctx.window = ctx;
 for (const [, src] of html.matchAll(
-  /<script src="\/((?:lib\/(?:core|data|w3d)|scenes\/[^"]+)\.js)"/g,
+  /<script src="\/((?:lib\/(?:core|voice|data|w3d)|scenes\/[^"]+)\.js)"/g,
 ))
   vm.runInContext(readFileSync(path.join(here, src), 'utf8'), ctx, { filename: src });
 const { Lesson } = ctx;

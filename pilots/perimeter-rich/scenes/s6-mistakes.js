@@ -242,8 +242,9 @@
           q += '</g>';
           p2 += q;
         }
-        p2 += `<defs><clipPath id="fence"><rect x="0" y="0" width="956" height="1080"/></clipPath><clipPath id="carpet"><rect x="964" y="0" width="956" height="1080"/></clipPath></defs>`;
-        p2 += `<rect x="956" y="0" width="8" height="1080" fill="#0F2542"/>`;
+        p2 += `<defs><clipPath id="fence"><rect x="0" y="0" width="960" height="1080"/></clipPath><clipPath id="carpet"><rect x="960" y="0" width="960" height="1080"/></clipPath></defs>`;
+        // the divider stops above the caption band
+        p2 += `<rect x="956" y="0" width="8" height="950" fill="#0F2542"/>`;
         // headers and results
         p2 += HUD.pill(
           480,

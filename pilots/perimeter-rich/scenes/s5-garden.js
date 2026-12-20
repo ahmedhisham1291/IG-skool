@@ -150,7 +150,12 @@
       'So the missing side going up is eight minus four.',
       'That is four metres too.',
       'Now walk all the way round and add.',
-      { text: 'Ten, plus four, plus four, plus four, plus six, plus eight.', hold: 3.2 },
+      {
+        text: 'Ten, plus four, plus four, plus four, plus six, plus eight.',
+        hold: 0.6,
+        // "plus four" is said as Omar reaches the end of that side
+        beats: sd.slice(1).map((v) => v / SPEED),
+      },
       { text: 'That is thirty-six metres.', hold: 0.6 },
     ],
     draw(t, S) {
@@ -165,7 +170,8 @@
         tWalk = S.said('Now walk all the way'),
         tAns = S.said('That is thirty-six'),
         tNo = S.said('Two sides have no label');
-      const tGo = tWalk + 1.2;
+      // Omar reaches the end of the first side as "Ten" is said
+      const tGo = S.said('Ten, plus') - sd[0] / SPEED + 0.05;
       const d = clamp((t - tGo) * SPEED, 0, P);
       const moving = d > 0 && d < P;
       const C = W3.cam({
@@ -222,7 +228,7 @@
       s += lab(5, -0.95, `${sd[0]} m`, S.said('The bottom is ten'));
       s += lab(1.1, 4.6, `${sd[5]} m`, S.said('The left side is eight'));
       s += lab(3, 9, `${sd[4]} m`, S.said('The top is six'));
-      s += lab(11.1, 2, `${sd[1]} m`, S.said('The short side on the right'));
+      s += lab(10.8, 2, `${sd[1]} m`, S.said('The short side on the right'));
       for (const [x, z, a, ok, v] of [
         [8.6, 4.75, tNo, tIt, sd[2]],
         [6.95, 6.9, tNo + 0.4, tToo, sd[3]],
@@ -242,9 +248,9 @@
       });
       s += HUD.card(t, {
         a: tStep,
-        x: 1330,
+        x: 1370,
         y: 40,
-        w: 540,
+        w: 520,
         title: 'Missing sides',
         rows: [
           miss(tStep + 0.8, tIt, sd[0], sd[4], sd[2]),
@@ -267,9 +273,9 @@
       });
       s += HUD.card(t, {
         a: tWalk,
-        x: 1330,
+        x: 1370,
         y: 330,
-        w: 540,
+        w: 520,
         title: 'Walk round and add',
         big: { text: `${Math.floor(d + 1e-6)} m`, colour: d >= P ? g.brass : g.white, ring: d / P },
         rows,

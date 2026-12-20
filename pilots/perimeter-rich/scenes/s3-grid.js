@@ -164,11 +164,11 @@
       'To find the perimeter, we count the edges all the way round.',
       'Our ant is back. Let’s walk round.',
       { text: 'Along the bottom: one, two, three, four.', hold: 0.2 },
-      { text: 'Up one.', hold: 0.1 },
-      { text: 'Back two.', hold: 0.3 },
-      { text: 'Up two more.', hold: 0.3 },
-      { text: 'Along the top, two.', hold: 0.2 },
-      { text: 'And down three, to the start.', hold: 0.3 },
+      { text: 'Up one.', hold: 0.1, span: EDGE + 0.25 },
+      { text: 'Back two.', hold: 0.3, span: 2 * EDGE + 0.25 },
+      { text: 'Up two more.', hold: 0.3, span: 2 * EDGE + 0.25 },
+      { text: 'Along the top, two.', hold: 0.2, span: 2 * EDGE + 0.25 },
+      { text: 'And down three, to the start.', hold: 0.3, span: 3 * EDGE + 0.25 },
       'Now add them up.',
       'Four, plus one, plus two, plus two, plus two, plus three.',
       'That is fourteen.',
@@ -178,7 +178,13 @@
       { text: 'We count edges, not squares.', hold: 0.6 },
     ],
     draw(t, S) {
+      // the bottom side keeps time with "one, two, three, four": the ant is half way along
+      // each edge as its number is said
+      const tNum = ['one,', 'two,', 'three,', 'four.'].map((w) => S.said(w));
+      const ED = sides.map(() => EDGE);
+      ED[0] = (tNum[3] - tNum[0]) / 3;
       const tSide = words.map((w) => S.said(w));
+      tSide[0] = tNum[0] - ED[0] / 2;
       const tShape = S.said('a shape on squared'),
         tUnit = S.said('one centimetre'),
         tAnt = S.said('Our ant'),
@@ -191,7 +197,7 @@
       let d = 0,
         moving = false;
       tSide.forEach((a, i) => {
-        const k = clamp((t - a) / (sides[i] * EDGE));
+        const k = clamp((t - a) / (sides[i] * ED[i]));
         if (k > 0 && k < 1) moving = true;
         d += sides[i] * k;
       });
@@ -253,7 +259,7 @@
         let side = 0,
           acc = 0;
         while (acc + sides[side] <= i) acc += sides[side++];
-        tEdge[i] = tSide[side] + (i - acc + 0.5) * EDGE;
+        tEdge[i] = tSide[side] + (i - acc + 0.5) * ED[side];
       });
       // corner square ring
       if (t > tCorner) {
@@ -295,7 +301,8 @@
       // the working
       const g = HUD.C;
       const terms = sides.map((v, i) => [i ? ` + ${v}` : `${v}`, g.white]);
-      const shown = terms.filter((_, i) => t >= tAdd + i * 0.95);
+      const addLine = S.lineOf('Four, plus');
+      const shown = terms.filter((_, i) => t >= S.word(addLine, 2 * i));
       const ans = [' = ', g.muted, `${P} cm`];
       const row1 = shown.length ? [...shown] : [];
       s += HUD.card(t, {
