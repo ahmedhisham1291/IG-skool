@@ -68,7 +68,7 @@
       'It is twelve metres long and seven metres wide.',
       'She wants a fence all the way round, to keep her goat inside.',
       'How many metres of fence does she need?',
-      { text: 'Pause the video now, and work it out.', hold: 5.0 },
+      { text: 'Pause the video now, and work it out.', hold: 5.0, pause: 5.0 },
       'Ready?',
       'The garden is a rectangle.',
       'Add the length and the width.',

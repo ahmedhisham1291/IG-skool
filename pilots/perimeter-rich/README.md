@@ -1,6 +1,6 @@
 # Pilot video: Perimeter, rich 2D look (not a lesson)
 
-The complete Perimeter lesson as one voiced video (7 min 16 s, 1920 × 1080, 30 fps, captions
+The complete Perimeter lesson as one voiced video (5 min 46 s, 1920 × 1080, 30 fps, captions
 drawn in the picture), in the look of "look sample A" that the owner chose on 19 December 2026.
 There is no teacher character: the captions are the narrator's words. It lives outside
 `content/`, so the publishing workflow never sees it and it can never reach the app.
@@ -13,16 +13,16 @@ There is no teacher character: the captions are the narrator's words. It lives o
 - Cast: Omar (the invented runner of sample A, drawn by the shared cast rig in `cast/`; no photo
   was used), the ant and the goat (`lib/critters.js`).
 
-| Scene | Setting | What it teaches |
-| --- | --- | --- |
-| 1 | Football pitch, stands, crowd | Omar runs round a 50 m × 30 m pitch. How far? "Perimeter" |
-| 2 | School garden, 3-4-5 flower bed | The ant walks round: 3 + 4 = 7, 7 + 5 = 12 m; always a unit |
-| 3 | Squared paper on a desk | Count unit edges round an L-shape, 1 to 14: 14 cm; edges, not squares |
-| 4 | The pitch from above | Running total 50, 80, 130, 160; colour pairs; 2 × (50 + 30) = 160 m |
-| 5 | Nour's L-shaped garden | Missing sides 10 − 6 = 4, 8 − 4 = 4 (red, then green); walk round: 36 m |
-| 6 | Garden, then a split desk view | 10 + 8 + 6 + 4 = 28 m is wrong; fence 20 cm against tiles 24 cm² |
-| 7 | Grandmother's garden and goat | Pause (5 s); 12 + 7 = 19, 2 × 19 = 38 m; two sides only: the goat leaves |
-| 8 | Pitch at sunset | Five rules; fence and carpet; next time: area |
+| Scene | Setting                         | What it teaches                                                          |
+| ----- | ------------------------------- | ------------------------------------------------------------------------ |
+| 1     | Football pitch, stands, crowd   | Omar runs round a 50 m × 30 m pitch. How far? "Perimeter"                |
+| 2     | School garden, 3-4-5 flower bed | The ant walks round: 3 + 4 = 7, 7 + 5 = 12 m; always a unit              |
+| 3     | Squared paper on a desk         | Count unit edges round an L-shape, 1 to 14: 14 cm; edges, not squares    |
+| 4     | The pitch from above            | Running total 50, 80, 130, 160; colour pairs; 2 × (50 + 30) = 160 m      |
+| 5     | Nour's L-shaped garden          | Missing sides 10 − 6 = 4, 8 − 4 = 4 (red, then green); walk round: 36 m  |
+| 6     | Garden, then a split desk view  | 10 + 8 + 6 + 4 = 28 m is wrong; fence 20 cm against tiles 24 cm²         |
+| 7     | Grandmother's garden and goat   | Pause (5 s); 12 + 7 = 19, 2 × 19 = 38 m; two sides only: the goat leaves |
+| 8     | Pitch at sunset                 | Five rules; fence and carpet; next time: area                            |
 
 ## Files
 
@@ -59,8 +59,10 @@ recording itself is not in git (5 MB); keep it as `take.mp3` outside the reposit
   lines to the stretches of speech between pauses (dynamic programming on expected length) and
   writes `align.json`; `python3 mkvoice.py ../lib/voice.js` writes each line's span, word onsets
   and spoken chunks.
-- `lib/core.js` times every scene from `lib/voice.js`: a line lasts as long as it is spoken, then
-  at least 0.9 s of silence (1.2 s after a question; `hold`, `span` and `beats` in the scene files
-  keep runs and walks in step). The voice is never sped up or stretched.
-- `node voice/mix.mjs <take.mp3> <voice.m4a>` lays the take on that timeline and normalises it to
-  about -16 LUFS; then join: `ffmpeg -i out/lesson.mp4 -i voice.m4a -map 0:v -map 1:a -c:v copy -c:a copy -shortest <final.mp4>`.
+- `lib/core.js` times every scene from `lib/voice.js`: each line starts where the voice says it,
+  so a scene's speech is the take as recorded, with its own rhythm. Silence is added only between
+  scenes and for the 5 s pause after "Pause the video" (`pause` on that line); runs, walks and the
+  counting are shortened to fit the voice's own gaps. The voice is never sped up, slowed,
+  stretched or re-spaced.
+- `node voice/mix.mjs <take.mp3> <voice.m4a>` copies each scene's piece of the take sample for sample
+  (it checks this and prints the count of differing samples, 0), then applies one overall gain; then join: `ffmpeg -i out/lesson.mp4 -i voice.m4a -map 0:v -map 1:a -c:v copy -c:a copy -shortest <final.mp4>`.

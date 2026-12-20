@@ -22,19 +22,21 @@
   const fade = (t, a, d = 0.5) => ease.out(prog(t, a, d));
   const words = (s) => s.split(/\s+/).filter(Boolean).length;
 
-  // A scene: { id, lines: [text | { text, hold, gap, span, beats }], lead, tail, draw(t, S) }.
-  // With the narration (globalThis.VOICE, from lib/voice.js) a line lasts as long as it is spoken
-  // and is followed by a pause: at least GAP after a sentence, Q_GAP after a question, none
-  // inside a sentence the voice reads without a break. `hold` keeps the picture going after the
-  // words, `span` is the least time from the start of a line to the next (a run or a walk that
-  // must finish first), and `beats` the least time between the starts of the line's spoken
-  // chunks (the take is split at its pauses; silence is added, the voice is never stretched).
+  // A scene: { id, lines: [text | { text, hold, gap, pause }], lead, tail, draw(t, S) }.
+  // With the narration (globalThis.VOICE, from lib/voice.js) the scene's speech is the take as
+  // recorded, one continuous piece: each line starts where the voice says it, with the voice's own
+  // rhythm. Silence is added only before the first line (`lead`), after the last (`tail`, or the
+  // last line's `hold` if longer) and where a line asks for a `pause` (seconds of silence after it,
+  // counting the take's own gap). Drawings fit the voice's gaps, never the other way round.
   // Without it the times come from the reading pace, as in the silent version.
-  const GAP = 0.9,
-    Q_GAP = 1.2;
   function build(def) {
     const voice = root.VOICE && root.VOICE[def.id];
     let t = def.lead ?? 0.8;
+    const lead = t;
+    let extra = 0,
+      clipFrom = voice ? voice[0].a : 0,
+      clipAt = lead;
+    const clips = [];
     const lines = def.lines.map((l, i) => {
       const o = typeof l === 'string' ? { text: l } : l;
       if (!voice) {
@@ -43,47 +45,26 @@
         t = a + dur + (o.hold || 0) + (o.gap ?? 0.15);
         return { text: o.text, a, b: a + dur, end: a + dur + (o.hold || 0), n: words(o.text) };
       }
-      const v = voice[i];
-      // chunk starts and the silence added before each chunk
-      const add = v.c.map(() => 0);
-      if (o.beats) {
-        if (o.beats.length !== v.c.length - 1)
-          throw new Error(`${def.id}: "${o.text}" has ${v.c.length} spoken chunks`);
-        let shift = 0;
-        for (let k = 1; k < v.c.length; k++) {
-          shift += Math.max(0, o.beats[k - 1] - (v.c[k][0] - v.c[k - 1][0]));
-          add[k] = shift;
-        }
+      const v = voice[i],
+        a = lead + (v.a - voice[0].a) + extra,
+        b = a + (v.b - v.a);
+      const next = voice[i + 1];
+      if (o.pause && next) {
+        // the take up to the end of this line, then silence, then the take again
+        clips.push({ at: clipAt, from: clipFrom, to: v.b });
+        extra += Math.max(0, o.pause - (next.a - v.b));
+        clipFrom = next.a;
+        clipAt = lead + (next.a - voice[0].a) + extra;
       }
-      const local = (x) => {
-        let k = 0;
-        while (k + 1 < v.c.length && x >= v.c[k + 1][0] - 1e-6) k++;
-        return x + add[k];
-      };
-      const a = t,
-        dur = v.b - v.a + add[add.length - 1],
-        end = a + dur + (o.hold || 0);
-      const joined = v.joined && /,$/.test(o.text);
-      const pause = joined ? 0 : /\?$/.test(o.text) ? Q_GAP : GAP;
-      t = Math.max(a + dur + Math.max(pause, (o.hold || 0) + (o.gap ?? 0.15)), a + (o.span || 0));
-      if (joined) t = a + dur;
-      const clips = v.c.map(([c0, c1], k) => ({
-        at: a + c0 + add[k],
-        from: v.a + c0,
-        to: v.a + c1,
-      }));
-      if (joined) clips[0] = { at: a, from: v.a, to: v.b };
-      return {
-        text: o.text,
-        a,
-        b: a + dur,
-        end,
-        n: words(o.text),
-        w: v.w.map((x) => a + local(x)),
-        clips,
-      };
+      t = b;
+      return { text: o.text, a, b, end: b, n: words(o.text), w: v.w.map((x) => a + x) };
     });
-    const dur = Math.round((t + (def.tail ?? 1.5)) * 30) / 30;
+    if (voice) {
+      clips.push({ at: clipAt, from: clipFrom, to: voice[voice.length - 1].b });
+      const last = def.lines[def.lines.length - 1];
+      t += Math.max(def.tail ?? 1.5, (typeof last === 'string' ? 0 : last.hold) || 0);
+    } else t += def.tail ?? 1.5;
+    const dur = Math.round(t * 30) / 30;
     const said = (phrase, from = 0) => {
       for (let i = from; i < lines.length; i++) {
         const L = lines[i],
@@ -99,7 +80,7 @@
     };
     const lineOf = (phrase) => lines.findIndex((L) => L.text.includes(phrase));
     const line = (i) => lines[i];
-    return { ...def, lines, dur, S: { said, word, lineOf, line, dur, lines } };
+    return { ...def, lines, clips, dur, S: { said, word, lineOf, line, dur, lines } };
   }
 
   const scenes = [];

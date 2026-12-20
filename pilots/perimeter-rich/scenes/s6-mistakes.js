@@ -219,8 +219,10 @@
               );
             q += f.rails.length ? W3.paint(f.items) + f.rails : W3.paint(f.items);
           } else {
-            q += tiles(C, { count: D.rectA, step: 2.4 / D.rectA }, t, tCount);
-            const n = Math.min(D.rectA, Math.floor(clamp((t - tCount) / 2.4) * D.rectA + 1e-6));
+            // the count ends as "twenty-four squares" is said
+            const cnt = Math.min(2.4, Math.max(0.8, S.said('twenty-four squares') - tCount));
+            q += tiles(C, { count: D.rectA, step: cnt / D.rectA }, t, tCount);
+            const n = Math.min(D.rectA, Math.floor(clamp((t - tCount) / cnt) * D.rectA + 1e-6));
             if (t > tCount) {
               const p = C.P(RL / 2, 0, RW + 1.1);
               q += HUD.pill(

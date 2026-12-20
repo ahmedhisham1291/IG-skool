@@ -43,7 +43,9 @@
         'Fifty plus thirty',
         'Eighty plus fifty',
         'One hundred and thirty plus',
-      ].map((p, i) => Math.max(S.said(p), tRun[i] + RUN[i]));
+      ].map((p) => S.said(p));
+      // a side takes RUN seconds, or less: Omar is at the corner when its sum is said
+      const R = RUN.map((r, i) => Math.min(r, (tRow[i] - tRun[i]) * 0.9));
       const tRan = S.said('So Omar ran'),
         tLook = S.said('Now look closely'),
         tLong = S.said('The two long'),
@@ -57,7 +59,7 @@
         side = 0,
         moving = false;
       tRun.forEach((a, i) => {
-        const k = clamp((t - a) / RUN[i]);
+        const k = clamp((t - a) / R[i]);
         if (k > 0) side = i;
         if (k > 0 && k < 1) moving = true;
         d += s4[i] * k;

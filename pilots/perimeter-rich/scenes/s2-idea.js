@@ -133,10 +133,10 @@
       'This side is four metres.',
       'And this long side is five metres.',
       'The ant starts at the top corner.',
-      { text: 'It walks down three metres.', hold: 0.6, span: WALK[0] + 0.3 },
-      { text: 'Then four more along the bottom.', hold: 0.9, span: WALK[1] + 0.3 },
+      { text: 'It walks down three metres.', hold: 0.6 },
+      { text: 'Then four more along the bottom.', hold: 0.9 },
       'Three plus four makes seven metres.',
-      { text: 'Then five more, back up to the start.', hold: 1.2, span: WALK[2] + 0.3 },
+      { text: 'Then five more, back up to the start.', hold: 1.2 },
       'Seven plus five makes twelve metres.',
       'The ant is back where it started.',
       'So the perimeter of the flower bed is twelve metres.',
@@ -155,7 +155,9 @@
         moving = false,
         side = 0;
       for (let i = 0; i < 3; i++) {
-        const k = clamp((t - tWalk[i]) / WALK[i]);
+        // a side takes WALK seconds, or less when its sum is said sooner
+        const by = [tWalk[1], tSum1, tSum2][i];
+        const k = clamp((t - tWalk[i]) / Math.min(WALK[i], (by - tWalk[i]) * 0.9));
         if (k > 0) side = i;
         if (k > 0 && k < 1) moving = true;
         d += sides[i] * k;

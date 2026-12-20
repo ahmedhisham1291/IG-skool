@@ -153,8 +153,6 @@
       {
         text: 'Ten, plus four, plus four, plus four, plus six, plus eight.',
         hold: 0.6,
-        // "plus four" is said as Omar reaches the end of that side
-        beats: sd.slice(1).map((v) => v / SPEED),
       },
       { text: 'That is thirty-six metres.', hold: 0.6 },
     ],
@@ -170,9 +168,20 @@
         tWalk = S.said('Now walk all the way'),
         tAns = S.said('That is thirty-six'),
         tNo = S.said('Two sides have no label');
-      // Omar reaches the end of the first side as "Ten" is said
-      const tGo = S.said('Ten, plus') - sd[0] / SPEED + 0.05;
-      const d = clamp((t - tGo) * SPEED, 0, P);
+      // Omar reaches the end of each side as its number is said ("Ten", "plus four", ...)
+      const addLine = S.lineOf('Ten, plus four');
+      const keys = [[Math.max(tWalk + 0.3, S.word(addLine, 0) - sd[0] / SPEED), 0]].concat(
+        sd.map((_, i) => [S.word(addLine, 2 * i), D.running(sd)[i]]),
+      );
+      const tGo = keys[0][0];
+      let d = 0;
+      for (let i = 1; i < keys.length; i++)
+        if (t > keys[i - 1][0])
+          d = K.lerp(
+            keys[i - 1][1],
+            keys[i][1],
+            clamp((t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])),
+          );
       const moving = d > 0 && d < P;
       const C = W3.cam({
         pos: mix([5, 13.6, -8.6], [5, 12.9, -7.9], ease.io(prog(t, 0, S.dur))),
