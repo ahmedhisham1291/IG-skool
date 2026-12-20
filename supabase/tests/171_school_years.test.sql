@@ -39,22 +39,22 @@ select throws_ok(
 
 -- A Year 7 kid. ------------------------------------------------------------------------------------
 select tests.authenticate_kid(tests.uid('kid1'));
-select is((select count(*) from public.subjects where school_year <> 7), 0::bigint,
-  'a Year 7 kid reads Year 7 subjects only');
-select is((select count(*) from public.sections where id = '30000000-0000-4000-8000-000000000082'), 0::bigint,
-  'a Year 7 kid cannot read a Year 8 section');
-select is((select count(*) from public.lessons where id = '30000000-0000-4000-8000-000000000083'), 0::bigint,
-  'a Year 7 kid cannot read a Year 8 lesson');
-select is((select count(*) from public.lesson_videos where lesson_id = '30000000-0000-4000-8000-000000000083'), 0::bigint,
-  'a Year 7 kid cannot read a Year 8 video');
+select ok((select count(*) from public.subjects where school_year <> 7) > 0,
+  'W191: a Year 7 kid reads the subjects of other years too');
+select is((select count(*) from public.sections where id = '30000000-0000-4000-8000-000000000082'), 1::bigint,
+  'W191: a Year 7 kid reads a Year 8 section');
+select is((select count(*) from public.lessons where id = '30000000-0000-4000-8000-000000000083'), 1::bigint,
+  'W191: a Year 7 kid reads a Year 8 lesson');
+select is((select count(*) from public.lesson_videos where lesson_id = '30000000-0000-4000-8000-000000000083'), 1::bigint,
+  'W191: a Year 7 kid reads a Year 8 video row');
 select is((select count(*) from public.assessments where id in (
-    '30000000-0000-4000-8000-000000000084', '30000000-0000-4000-8000-000000000085')), 0::bigint,
-  'a Year 7 kid cannot read Year 8 exams');
+    '30000000-0000-4000-8000-000000000084', '30000000-0000-4000-8000-000000000085')), 2::bigint,
+  'W191: a Year 7 kid reads Year 8 exams');
 select is((select count(*) from public.lessons where id = tests.uid('lesson1')), 1::bigint,
   'a Year 7 kid still reads their own year''s lesson');
 select is(
   (select count(*) from public.kid_lesson_progress(tests.uid('kid1')) where lesson_id = '30000000-0000-4000-8000-000000000083'),
-  0::bigint, 'a Year 8 lesson is not in a Year 7 kid''s progress');
+  1::bigint, 'W191: a Year 8 lesson is in a Year 7 kid''s progress');
 select throws_ok(
   format('update public.profiles set school_year = 8 where id = %L', tests.uid('kid1')),
   '42501', null, 'a kid cannot change their own school year');
@@ -65,8 +65,8 @@ select is((select count(*) from public.lessons where id = '30000000-0000-4000-80
   'a parent reads a Year 8 lesson');
 select is(
   (select lessons_total from public.kids_progress_summary(null, '30000000-0000-4000-8000-000000000081')
-   where kid_id = tests.uid('kid1')), 0,
-  'a parent''s summary counts no lesson of another year');
+   where kid_id = tests.uid('kid1')) > 0, true,
+  'W191: a parent''s summary counts the lessons of another year');
 select throws_ok(
   format('update public.profiles set school_year = 9 where id = %L', tests.uid('kid1')),
   '42501', null, 'a parent changes the year through update-kid only');
@@ -82,8 +82,8 @@ select is((select count(*) from public.assessments where id = '30000000-0000-400
 
 -- The functions' check. ----------------------------------------------------------------------------
 select tests.clear_authentication();
-select ok(not public.can_access_lesson(tests.uid('kid1'), '30000000-0000-4000-8000-000000000083'),
-  'can_access_lesson(): not a lesson of another year');
+select ok(public.can_access_lesson(tests.uid('kid1'), '30000000-0000-4000-8000-000000000083'),
+  'W191: can_access_lesson(): a lesson of another year too');
 select ok(public.can_access_lesson(tests.uid('kid1'), tests.uid('lesson1')),
   'can_access_lesson(): a lesson of the kid''s year');
 select ok(public.can_access_lesson(tests.uid('parent1'), '30000000-0000-4000-8000-000000000083'),
@@ -95,8 +95,8 @@ select ok(public.can_access_lesson(tests.uid('kid1'), '30000000-0000-4000-8000-0
   'can_access_lesson(): the new year''s lesson');
 select tests.authenticate_kid(tests.uid('kid1'));
 select is((select count(*) from public.lessons l join public.sections s on s.id = l.section_id
-    join public.subjects su on su.id = s.subject_id where su.school_year <> 8), 0::bigint,
-  'a Year 8 kid reads Year 8 lessons only');
+    join public.subjects su on su.id = s.subject_id where su.school_year <> 8) > 0, true,
+  'W191: a Year 8 kid reads the lessons of other years too');
 select is((select count(*) from public.lessons where id = '30000000-0000-4000-8000-000000000083'), 1::bigint,
   'a Year 8 kid reads the Year 8 lesson');
 

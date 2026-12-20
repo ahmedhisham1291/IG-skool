@@ -176,13 +176,13 @@ select isnt_empty(
 select tests.clear_authentication();
 update public.profiles set school_year = 9 where id = tests.uid('kid2');
 select tests.authenticate_kid(tests.uid('kid2'));
-select is_empty(format($$ select * from pg_temp.units(%L) $$, tests.uid('kid2')),
-  'a kid of another year has no row for these units');
-select is_empty(format($$ select 1 from public.kid_unit_test_progress(%L) $$, tests.uid('kid2')),
-  'nor for their unit test');
-select is_empty(
+select isnt_empty(format($$ select * from pg_temp.units(%L) $$, tests.uid('kid2')),
+  'W191: a kid of another year has rows for these units');
+select isnt_empty(format($$ select 1 from public.kid_unit_test_progress(%L) $$, tests.uid('kid2')),
+  'and for their unit test');
+select isnt_empty(
   format($$ select 1 from public.v_unit_test_progress where kid_id = %L $$, tests.uid('kid2')),
-  'nor through the view, once in another year');
+  'and through the view, once in another year');
 
 select * from finish();
 rollback;

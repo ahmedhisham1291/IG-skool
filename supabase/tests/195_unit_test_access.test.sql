@@ -25,8 +25,8 @@ values ('30000000-0000-4000-8000-0000000066c9', '30000000-0000-4000-8000-0000000
 -- The helpers (service role) ----------------------------------------------------------------------
 select ok(public.section_is_live(tests.uid('section')), 'a published section of a published subject is live');
 select ok(public.can_access_section(tests.uid('kid1'), tests.uid('section')), 'a kid of the year may open the unit');
-select ok(not public.can_access_section(tests.uid('kid1'), '30000000-0000-4000-8000-0000000066c8'),
-  'a kid of another year may not');
+select ok(public.can_access_section(tests.uid('kid1'), '30000000-0000-4000-8000-0000000066c8'),
+  'W191: so may a kid of another year');
 select ok(public.can_access_section(tests.uid('editor'), '30000000-0000-4000-8000-0000000066c8'),
   'an editor is not limited');
 update public.app_settings set value = 'false' where key = 'free_period';
@@ -46,15 +46,15 @@ update public.sections set published = true where id = tests.uid('section');
 select tests.authenticate_kid(tests.uid('kid1'));
 select is((select count(*) from public.assessments where id = '30000000-0000-4000-8000-0000000066c1'), 1::bigint,
   'a kid reads the unit test of a live section of their year');
-select is((select count(*) from public.assessments where id = '30000000-0000-4000-8000-0000000066c2'), 0::bigint,
-  'but not one of another year');
+select is((select count(*) from public.assessments where id = '30000000-0000-4000-8000-0000000066c2'), 1::bigint,
+  'W191: and one of another year');
 select throws_ok($$ select public.can_access_section(auth.uid(), gen_random_uuid()) $$, '42501', null,
   'a kid cannot call can_access_section');
 
 -- Progress ----------------------------------------------------------------------------------------
 select results_eq(
   format($$ select assessment_id, attempts_used, best_pct, status, max_attempts
-     from public.kid_unit_test_progress(%L) $$, tests.uid('kid1')),
+     from public.kid_unit_test_progress(%L) where assessment_id = '30000000-0000-4000-8000-0000000066c1' $$, tests.uid('kid1')),
   $$ values ('30000000-0000-4000-8000-0000000066c1'::uuid, 1, 70.00::numeric, 'done', 2) $$,
   'the kid sees their unit test with one attempt and their best result');
 select is(
@@ -62,12 +62,14 @@ select is(
    where assessment_id = '30000000-0000-4000-8000-0000000066c1'),
   tests.uid('section'), 'the attempt history names the unit test''s section');
 select tests.authenticate_as(tests.uid('parent1'));
-select is((select count(*) from public.kid_unit_test_progress(tests.uid('kid1'))), 1::bigint,
-  'the parent sees their kid''s unit test');
-select is((select status from public.kid_unit_test_progress(tests.uid('kid2'))), 'not_started',
+select is((select count(*) from public.kid_unit_test_progress(tests.uid('kid1'))), 2::bigint,
+  'the parent sees their kid''s unit tests (W191: of every year)');
+select is((select status from public.kid_unit_test_progress(tests.uid('kid2'))
+    where assessment_id = '30000000-0000-4000-8000-0000000066c1'), 'not_started',
   'and a kid who has not started it');
 select tests.authenticate_as(tests.uid('teacher1'));
-select is((select count(*) from public.kid_unit_test_progress(tests.uid('kid1'))), 1::bigint,
+select is((select count(*) from public.kid_unit_test_progress(tests.uid('kid1'))
+    where assessment_id = '30000000-0000-4000-8000-0000000066c1'), 1::bigint,
   'the kid''s teacher sees it');
 select tests.authenticate_as(tests.uid('teacher2'));
 select throws_ok(format($$ select * from public.kid_unit_test_progress(%L) $$, tests.uid('kid1')),

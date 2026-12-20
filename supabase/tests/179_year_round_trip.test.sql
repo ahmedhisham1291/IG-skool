@@ -25,10 +25,10 @@ update public.profiles set school_year = 8 where id = tests.uid('kid1');
 select tests.authenticate_as(tests.uid('parent1'));
 select is(
   (select count(*) from public.kid_lesson_progress(tests.uid('kid1')) where lesson_id = tests.uid('lesson1')),
-  0::bigint, 'Year 8: the Year 7 lesson is not in the progress');
+  1::bigint, 'W191: after a move to Year 8 the Year 7 lesson is still in the progress');
 select is(
-  coalesce((select lessons_completed from public.kids_progress_summary() where kid_id = tests.uid('kid1')), 0), 0,
-  'Year 8: the summary counts no Year 7 lesson');
+  coalesce((select lessons_completed from public.kids_progress_summary() where kid_id = tests.uid('kid1')), 0), 1,
+  'W191: after a move to Year 8 the summary still counts the completed Year 7 lesson');
 select is((select count(*) from public.attempts where kid_id = tests.uid('kid1')), 1::bigint,
   'Year 8: the parent still reads the stored attempt');
 select tests.clear_authentication();

@@ -124,17 +124,17 @@ select tests.authenticate_as(tests.uid('kid1'), 'aal1', gen_random_uuid());
 select is((select count(*)::integer from public.lesson_placements), 0,
   'a kid session that is not the registered one reads no placement');
 
--- A kid of another year sees nothing of this year -------------------------------------------------
+-- W191: a kid of another year sees this year too ------------------------------------------------
 select tests.clear_authentication();
 update public.profiles set school_year = 9 where id = tests.uid('kid2');
 select tests.authenticate_kid(tests.uid('kid2'));
-select is((select count(*)::integer from public.lesson_placements), 0,
-  'a kid of another year reads no placement');
-select is((select count(*)::integer from public.kid_lesson_placements(tests.uid('kid2'))), 0,
-  'and none in the outline');
+select ok((select count(*)::integer from public.lesson_placements) > 0,
+  'a kid of another year reads the placements');
+select ok((select count(*)::integer from public.kid_lesson_placements(tests.uid('kid2'))) > 0,
+  'and finds them in the outline');
 select is((select count(*)::integer from public.kid_section_progress(tests.uid('kid2'))
-           where section_id = '21600000-0000-4000-8000-000000000001'), 0,
-  'and not the other book''s unit');
+           where section_id = '21600000-0000-4000-8000-000000000001'), 1,
+  'and the other book''s unit');
 select tests.clear_authentication();
 update public.profiles set school_year = 7 where id = tests.uid('kid2');
 

@@ -1423,7 +1423,7 @@ CREATE OR REPLACE VIEW "public"."v_lesson_progress" WITH ("security_invoker"='tr
             ELSE 'not_started'::"text"
         END AS "status"
    FROM (((("public"."profiles" "k"
-     JOIN "live" ON (("live"."school_year" = "k"."school_year")))
+     CROSS JOIN "live")
      LEFT JOIN "public"."lesson_progress" "p" ON ((("p"."kid_id" = "k"."id") AND ("p"."lesson_id" = "live"."lesson_id"))))
      LEFT JOIN "tries" "t" ON ((("t"."kid_id" = "k"."id") AND ("t"."lesson_id" = "live"."lesson_id"))))
      LEFT JOIN "public"."assessments" "e" ON ((("e"."lesson_id" = "live"."lesson_id") AND ("e"."kind" = 'exam'::"public"."assessment_kind") AND "e"."published")))
@@ -1433,7 +1433,7 @@ CREATE OR REPLACE VIEW "public"."v_lesson_progress" WITH ("security_invoker"='tr
 ALTER VIEW "public"."v_lesson_progress" OWNER TO "postgres";
 
 
-COMMENT ON VIEW "public"."v_lesson_progress" IS 'Per kid and live lesson: video progress, best submitted quiz and exam percentages, exam attempts used, completion. RLS of the caller applies.';
+COMMENT ON VIEW "public"."v_lesson_progress" IS 'Per kid and live lesson of any year (W191): video progress, best submitted quiz and exam percentages, exam attempts used, completion. RLS of the caller applies.';
 
 
 
@@ -2372,7 +2372,7 @@ CREATE OR REPLACE VIEW "public"."v_section_progress" WITH ("security_invoker"='t
     "s"."book"
    FROM ((("public"."profiles" "k"
      CROSS JOIN "public"."sections" "s")
-     JOIN "public"."subjects" "su" ON ((("su"."id" = "s"."subject_id") AND "su"."published" AND ("su"."school_year" = "k"."school_year"))))
+     JOIN "public"."subjects" "su" ON ((("su"."id" = "s"."subject_id") AND "su"."published")))
      LEFT JOIN ( SELECT "v"."kid_id",
             "u"."unit_id",
             "count"("v"."lesson_id") AS "lessons_total",
@@ -2425,16 +2425,19 @@ CREATE OR REPLACE VIEW "public"."v_subject_progress" WITH ("security_invoker"='t
     "round"("avg"("lp"."best_exam_pct"), 2) AS "avg_best_exam_pct",
     "max"("lp"."last_activity_at") AS "last_activity_at"
    FROM (("public"."profiles" "k"
-     JOIN "public"."subjects" "su" ON (("su"."school_year" = "k"."school_year")))
+     CROSS JOIN "public"."subjects" "su")
      LEFT JOIN "public"."v_lesson_progress" "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."subject_id" = "su"."id") AND "public"."lesson_completable"("lp"."lesson_id"))))
-  WHERE (("k"."role" = 'kid'::"public"."app_role") AND "su"."published")
+  WHERE (("k"."role" = 'kid'::"public"."app_role") AND "su"."published" AND (EXISTS ( SELECT 1
+           FROM ("public"."lessons" "l"
+             JOIN "public"."sections" "s" ON (("s"."id" = "l"."section_id")))
+          WHERE (("s"."subject_id" = "su"."id") AND "s"."published" AND ("l"."status" = 'published'::"public"."lesson_status")))))
   GROUP BY "k"."id", "su"."id", "su"."slug", "su"."title", "su"."position";
 
 
 ALTER VIEW "public"."v_subject_progress" OWNER TO "postgres";
 
 
-COMMENT ON VIEW "public"."v_subject_progress" IS 'Per kid and published subject: live lessons, completed lessons, average of the best exam percentages. RLS of the caller applies.';
+COMMENT ON VIEW "public"."v_subject_progress" IS 'Per kid and published subject of any year that has a live lesson (W191): live lessons, completed lessons, average of the best exam percentages. RLS of the caller applies.';
 
 
 
@@ -2529,7 +2532,7 @@ CREATE OR REPLACE VIEW "public"."v_unit_test_progress" WITH ("security_invoker"=
     "lc"."lessons_total",
     ("lc"."lessons_done" < "lc"."lessons_total") AS "locked"
    FROM ((("public"."profiles" "k"
-     JOIN "tests" ON (("tests"."school_year" = "k"."school_year")))
+     CROSS JOIN "tests")
      LEFT JOIN "tries" "tr" ON ((("tr"."kid_id" = "k"."id") AND ("tr"."assessment_id" = "tests"."assessment_id"))))
      CROSS JOIN LATERAL ( SELECT ("count"(*))::integer AS "lessons_total",
             ("count"(*) FILTER (WHERE ("p"."completed_at" IS NOT NULL)))::integer AS "lessons_done"
@@ -2551,7 +2554,7 @@ CREATE OR REPLACE VIEW "public"."v_unit_test_progress" WITH ("security_invoker"=
 ALTER VIEW "public"."v_unit_test_progress" OWNER TO "postgres";
 
 
-COMMENT ON VIEW "public"."v_unit_test_progress" IS 'Each published unit test (a section exam) of a kid''s year with the kid''s attempts used, best percentage, status (W66c), and the lessons shown in the unit done (its own and the ones placed in it, W181); locked until all are done (W81), counting only live lessons (published, in a published home unit and subject) that can be completed (lesson_completable). RLS of the caller applies.';
+COMMENT ON VIEW "public"."v_unit_test_progress" IS 'Each published unit test (a section exam) of any year (W191) with the kid''s attempts used, best percentage, status (W66c), and the lessons shown in the unit done (its own and the ones placed in it, W181); locked until all are done (W81), counting only live lessons (published, in a published home unit and subject) that can be completed (lesson_completable). RLS of the caller applies.';
 
 
 
@@ -2679,7 +2682,7 @@ CREATE OR REPLACE FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[],
     SET "search_path" TO ''
     AS $$
   -- The rows of v_lesson_progress for these kids (and this subject), with the same counting rules.
-  -- The live lessons of the kids' years and their assessments are read once, under the caller's
+  -- The live lessons and their assessments are read once, under the caller's
   -- policies; each kid's progress and attempts are read by key. A lesson has at most one quiz and
   -- one exam (assessments_lesson_kind_idx), so its attempts are those on the two it shows.
   with live as materialized (
@@ -2699,9 +2702,6 @@ CREATE OR REPLACE FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[],
     ) x
     where l.status = 'published' and s.published and su.published
       and (p_subject is null or su.id = p_subject)
-      and su.school_year in (
-        select k.school_year from public.profiles k where k.id = any (p_kids) and k.role = 'kid'
-      )
   )
   select k.id, live.subject_id, live.subject_position, live.section_id, live.section_position,
     live.lesson_id, live.lesson_title, live.lesson_position,
@@ -2715,7 +2715,7 @@ CREATE OR REPLACE FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[],
       else 'not_started'
     end
   from public.profiles k
-  join live on live.school_year = k.school_year
+  cross join live
   left join public.lesson_progress p on p.kid_id = k.id and p.lesson_id = live.lesson_id
   cross join lateral (
     select count(*) as tries,
@@ -5015,25 +5015,14 @@ CREATE OR REPLACE FUNCTION "public"."year_allows_subject"("user" "uuid", "subjec
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select ((select auth.uid()) is null or (select auth.uid()) = year_allows_subject."user")
-  and (
-    not exists (
-      select 1 from public.profiles p where p.id = year_allows_subject."user" and p.role = 'kid'
-    )
-    or exists (
-      select 1
-      from public.profiles p
-      join public.subjects su on su.school_year = p.school_year
-      where p.id = year_allows_subject."user" and p.role = 'kid' and su.id = year_allows_subject.subject
-    )
-  )
+  select (select auth.uid()) is null or (select auth.uid()) = year_allows_subject."user"
 $$;
 
 
 ALTER FUNCTION "public"."year_allows_subject"("user" "uuid", "subject" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."year_allows_subject"("user" "uuid", "subject" "uuid") IS 'True when the user may see the subject by school year (only kids are limited). A signed-in caller gets an answer about themselves only; false for another user.';
+COMMENT ON FUNCTION "public"."year_allows_subject"("user" "uuid", "subject" "uuid") IS 'True for every user since W191 (every kid sees every book, adr 0112). A signed-in caller gets an answer about themselves only; false for another user.';
 
 
 

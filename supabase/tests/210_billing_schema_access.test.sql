@@ -94,8 +94,8 @@ insert into public.entitlements (user_id, kind, starts_at, ends_at)
 values (tests.uid('kid1'), 'trial', now() - interval '1 day', now() + interval '6 days');
 select ok(public.can_access_lesson(tests.uid('kid1'), tests.uid('lesson1')), 'off: a kid in the free week may open');
 select ok(public.can_access_section(tests.uid('kid1'), tests.uid('section')), 'off: and the unit test');
-select ok(not public.can_access_lesson(tests.uid('kid1'), '40000000-0000-4000-8000-000000000143'),
-  'off: the school year still applies');
+select ok(public.can_access_lesson(tests.uid('kid1'), '40000000-0000-4000-8000-000000000143'),
+  'off: W191 the school year no longer limits a kid in the free week');
 select ok(not public.can_access_lesson(tests.uid('kid2'), tests.uid('lesson1')), 'off: the sibling is not opened by it');
 select ok(public.can_access_lesson(tests.uid('parent1'), tests.uid('lesson1')), 'off: the parent of an open kid may open');
 select ok(not public.can_access_lesson(tests.uid('parent2'), tests.uid('lesson1')), 'off: another family''s parent may not');
