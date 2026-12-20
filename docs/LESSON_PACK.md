@@ -256,6 +256,7 @@ to that unit; a lesson listed with `"also": true` stays in its own unit and is s
 book's unit too: one lesson, one video, quiz, exam and lab, one set of progress and grades. Folders
 never move. The schema is `yearBooksSchema` in `packages/shared/src/lesson-pack/books.ts`; a
 lesson listed twice or a folder that does not exist stops the run before anything is sent.
+A year with one book lists no other book (`"books": []`) and only names it: Year 7, "Learner 7".
 
 ```json
 {

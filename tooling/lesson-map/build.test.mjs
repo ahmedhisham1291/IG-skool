@@ -31,10 +31,16 @@ function packs() {
   return out;
 }
 
+// Lessons grow after the map was applied (new questions, slots of alternatives: docs/adr/0115),
+// so the map's questions are checked as a floor: each one still in exactly one pack.
 test('every old question is in exactly one pack, none lost', () => {
   const all = [...packs().values()].flatMap((p) => p.questions);
-  const expected = lessons.reduce((n, l) => n + l.quiz.length + l.chapter_exam_pool.length, 0);
-  assert.equal(all.length, expected);
+  const mapped = lessons.flatMap((l) => [...l.quiz, ...l.chapter_exam_pool].map((q) => q.ref));
+  assert.ok(all.length >= mapped.length);
+  // A ref is unique in its pack, not across packs: count each ref as often as the map has it.
+  const count = (list) => list.reduce((m, r) => m.set(r, (m.get(r) ?? 0) + 1), new Map());
+  const inPacks = count(all.map((q) => q.ref));
+  for (const [ref, n] of count(mapped)) assert.equal(inPacks.get(ref), n, `${ref} kept`);
   assert.equal(new Set(all.map((q) => `${q.ref}\n${q.stem_md}`)).size, all.length);
 });
 
@@ -48,10 +54,9 @@ test('every lesson that was made has its quiz of at least the minimum, and no ex
     assert.ok(pack, `${id} has no folder`);
     assert.equal(pack.lesson.title, lesson.title);
     assert.ok(pack.quiz.questions.length >= LESSON_MIN_QUIZ, id);
-    assert.deepEqual(
-      pack.quiz.questions.map((q) => q.ref),
-      lesson.quiz.map((q) => q.ref),
-    );
+    // Its map questions are still in its pack (in the quiz, or kept in the bank by a slot pass).
+    const refs = new Set(pack.questions.map((q) => q.ref));
+    for (const q of lesson.quiz) assert.ok(refs.has(q.ref), `${id} keeps ${q.ref}`);
     assert.equal(pack.exam, undefined);
   }
   for (const l of lessons)

@@ -79,6 +79,10 @@ test('captions are WebVTT, in order and readable', () => {
       .length > 0,
   );
   assert.ok(captionProblems(good.replace('Next line.', 'x'.repeat(60))).length > 0);
+  // A rich video's record of its drawn captions: everything but the reading speed (adr 0116).
+  const fast = good.replace('Next line.', 'x'.repeat(60));
+  assert.deepEqual(captionProblems(fast, { speed: false }), []);
+  assert.ok(captionProblems(fast.replace('WEBVTT', 'VTT'), { speed: false }).length > 0);
 });
 
 test('a lesson quiz holds at least 3 questions; a lesson exam, where one is left, 10 questions and 30 marks', () => {

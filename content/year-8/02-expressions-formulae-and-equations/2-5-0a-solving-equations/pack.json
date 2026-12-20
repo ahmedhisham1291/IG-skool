@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Solving equations",
-    "summary": "Solve a two-step equation by doing the same to both sides."
+    "summary": "Solve a two-step equation by doing the same to both sides.",
+    "notes_md": "## Remember\n\nAn equation is a balance. **Whatever you do to one side, do the same to the other side.**\n\n## Key points\n\n- $3x$ means ${3 \\times x}$.\n- Undo with the opposite: $+$ and $-$ undo each other, $\\times$ and $\\div$ undo each other.\n- Undo the last step first: the $+$ or $-$, then the $\\times$ or $\\div$.\n- Write one line for each move.\n- Check: put your answer back in.\n\n## Example\n\n${3x + 4 = 19}$. Take $4$ from both sides: ${3x = 15}$.\n\nDivide both sides by $3$: ${x = 5}$.\n\nCheck: ${3 \\times 5 + 4 = 19}$ ✓\n\n## Watch out\n\n${4x + 8 = 32}$: take $8$ from **both** sides, so ${4x = 24}$ and ${x = 6}$. Not ${4x = 32}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${4x + 8 = 32}$, so ${4x = 32}$.",
+        "why_md": "The $8$ was taken from the left side only. The balance tips, and the answer ${x = 8}$ does not check: ${4 \\times 8 + 8 = 40}$.",
+        "right_md": "Take $8$ from **both** sides: ${4x = 24}$, so ${x = 6}$. Check: ${4 \\times 6 + 8 = 32}$ ✓"
+      },
+      {
+        "wrong_md": "${3x + 4 = 19}$, so ${x + 4 = 19 \\div 3}$.",
+        "why_md": "Dividing first must divide every part, the $4$ too. It is easier to undo the last step first: the $+ 4$.",
+        "right_md": "Take $4$ from both sides: ${3x = 15}$. Then divide both sides by $3$: ${x = 5}$."
+      },
+      {
+        "wrong_md": "${2x - 5 = 9}$, so ${2x = 4}$.",
+        "why_md": "A $- 5$ is undone by **adding** $5$, not by taking $5$ away again.",
+        "right_md": "Add $5$ to both sides: ${2x = 14}$, so ${x = 7}$. Check: ${2 \\times 7 - 5 = 9}$ ✓"
+      }
+    ]
   },
   "questions": [
     {
@@ -185,28 +203,439 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "formula expression equation", "equations"]
+    },
+    {
+      "ref": "eq50-plus-five",
+      "type": "exact",
+      "stem_md": "Solve $6x + 5 = 53$.",
+      "answer_key": {
+        "accepted": ["8", "x = 8", "8 = x"]
+      },
+      "solution_md": "Take $5$ from both sides: $6x = 48$. Divide both sides by $6$: **$x = 8$**.\n\nCheck: $6 \\times 8 + 5 = 53$ ✓. Adding $5$ instead gives $6x = 58$, which does not give a whole number and does not check.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two-step", "equations"]
+    },
+    {
+      "ref": "eq51-minus-four",
+      "type": "exact",
+      "stem_md": "Solve $7x - 4 = 31$.",
+      "answer_key": {
+        "accepted": ["5", "x = 5", "5 = x"]
+      },
+      "solution_md": "Add $4$ to both sides: $7x = 35$. Divide both sides by $7$: **$x = 5$**.\n\nCheck: $7 \\times 5 - 4 = 31$ ✓. Taking $4$ away instead gives $7x = 27$, which does not check.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two-step", "equations"]
+    },
+    {
+      "ref": "eq69-minus-three",
+      "type": "exact",
+      "stem_md": "Solve $8x - 3 = 45$.",
+      "answer_key": {
+        "accepted": ["6", "x = 6", "6 = x"]
+      },
+      "solution_md": "Add $3$ to both sides: $8x = 48$. Divide both sides by $8$: **$x = 6$**.\n\nCheck: $8 \\times 6 - 3 = 45$ ✓. Taking $3$ away instead gives $8x = 42$, which does not check.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two-step", "equations"]
+    },
+    {
+      "ref": "eq52-first-step-minus",
+      "type": "mcq",
+      "stem_md": "What is the first step to solve $4x - 9 = 23$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Take $9$ from both sides"
+        },
+        {
+          "id": "b",
+          "text_md": "Divide both sides by $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "Add $9$ to both sides"
+        },
+        {
+          "id": "d",
+          "text_md": "Add $9$ to the left side only"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The last thing done to $x$ was $- 9$, so undo it first with $+ 9$, on **both** sides: $4x = 32$. Then divide both sides by $4$: $x = 8$.\n\nTaking $9$ away makes it worse, dividing first would have to divide the $9$ too, and changing one side only breaks the balance.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse operations", "equations"]
+    },
+    {
+      "ref": "eq53-first-step-plus",
+      "type": "mcq",
+      "stem_md": "Laila wants to solve $2x + 15 = 41$. What should she do first?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Divide both sides by $2$"
+        },
+        {
+          "id": "b",
+          "text_md": "Take $15$ from both sides"
+        },
+        {
+          "id": "c",
+          "text_md": "Take $2$ from both sides"
+        },
+        {
+          "id": "d",
+          "text_md": "Take $15$ from the left side only"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The last step was $+ 15$, so undo it first: take $15$ from **both** sides, $2x = 26$. Then divide both sides by $2$: $x = 13$.\n\nThe $2$ multiplies $x$, so it is undone by dividing, not by taking away, and a move on one side only tips the balance.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse operations", "equations"]
+    },
+    {
+      "ref": "eq54-after-minus-nine",
+      "type": "exact",
+      "stem_md": "Solve $2x + 9 = 25$ one move at a time. Take $9$ from both sides. What equation do you get? Write it like $5x = 40$.",
+      "answer_key": {
+        "accepted": ["2x = 16", "16 = 2x"]
+      },
+      "solution_md": "Take $9$ from both sides: **$2x = 16$**. The next move, divide both sides by $2$, gives $x = 8$. Writing $2x = 25$ forgets the right side.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse operations", "one move a line", "equations"]
+    },
+    {
+      "ref": "eq55-after-plus-seven",
+      "type": "exact",
+      "stem_md": "Solve $5x - 7 = 18$ one move at a time. Add $7$ to both sides. What equation do you get? Write it like $5x = 40$.",
+      "answer_key": {
+        "accepted": ["5x = 25", "25 = 5x"]
+      },
+      "solution_md": "Add $7$ to both sides: **$5x = 25$**. Then divide both sides by $5$: $x = 5$. Taking $7$ away instead gives $5x = 11$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse operations", "one move a line", "equations"]
+    },
+    {
+      "ref": "eq56-after-minus-eleven",
+      "type": "exact",
+      "stem_md": "Solve $3x + 11 = 26$ one move at a time. Take $11$ from both sides. What equation do you get? Write it like $5x = 40$.",
+      "answer_key": {
+        "accepted": ["3x = 15", "15 = 3x"]
+      },
+      "solution_md": "Take $11$ from both sides: **$3x = 15$**. Then divide both sides by $3$: $x = 5$. Check: $3 \\times 5 + 11 = 26$ ✓",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse operations", "one move a line", "equations"]
+    },
+    {
+      "ref": "eq57-which-value-a",
+      "type": "mcq",
+      "stem_md": "Which value of $x$ makes $5x - 2 = 23$ true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$21$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4.2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Put each value back in. $5 \\times 5 - 2 = 23$ ✓, so **$x = 5$**. Solving: add $2$ to both sides, $5x = 25$, divide by $5$.\n\n$4.2$ comes from taking $2$ away instead of adding it; $5 \\times 4.2 - 2 = 19$, not $23$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "checking", "equations"]
+    },
+    {
+      "ref": "eq58-which-value-b",
+      "type": "mcq",
+      "stem_md": "Which value of $x$ makes $3x + 7 = 31$ true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$12.67$"
+        },
+        {
+          "id": "c",
+          "text_md": "$24$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Put each value back in. $3 \\times 8 + 7 = 31$ ✓, so **$x = 8$**. Solving: take $7$ from both sides, $3x = 24$, divide by $3$.\n\n$24$ is $3x$, not $x$: the last move was forgotten. $12.67$ comes from adding $7$ instead of taking it away.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "checking", "equations"]
+    },
+    {
+      "ref": "eq59-which-value-c",
+      "type": "mcq",
+      "stem_md": "Which value of $x$ makes $4x - 5 = 27$ true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5.5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$32$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Put each value back in. $4 \\times 8 - 5 = 27$ ✓, so **$x = 8$**. Solving: add $5$ to both sides, $4x = 32$, divide by $4$.\n\n$5.5$ comes from taking $5$ away instead of adding it, and $32$ is $4x$, not $x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "checking", "equations"]
+    },
+    {
+      "ref": "eq60-mistake-a",
+      "type": "exact",
+      "stem_md": "Omar solves $3x + 6 = 27$. He writes $3x = 27$, so $x = 9$. His check does not work. What is the correct value of $x$?",
+      "answer_key": {
+        "accepted": ["7", "x = 7", "7 = x"]
+      },
+      "solution_md": "Omar changed only the left side. Instead, take $6$ from **both** sides: $3x = 21$. Then divide both sides by $3$: **$x = 7$**.\n\nCheck: $3 \\times 7 + 6 = 27$ ✓",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "equations"]
+    },
+    {
+      "ref": "eq61-mistake-b",
+      "type": "exact",
+      "stem_md": "Karim solves $5x - 10 = 40$. He writes $5x = 40$, so $x = 8$. His check does not work. What is the correct value of $x$?",
+      "answer_key": {
+        "accepted": ["10", "x = 10", "10 = x"]
+      },
+      "solution_md": "Karim changed only the left side. Instead, add $10$ to **both** sides: $5x = 50$. Then divide both sides by $5$: **$x = 10$**.\n\nCheck: $5 \\times 10 - 10 = 40$ ✓",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "equations"]
+    },
+    {
+      "ref": "eq62-mistake-c",
+      "type": "exact",
+      "stem_md": "Youssef solves $2x + 12 = 30$. He writes $2x = 30$, so $x = 15$. His check does not work. What is the correct value of $x$?",
+      "answer_key": {
+        "accepted": ["9", "x = 9", "9 = x"]
+      },
+      "solution_md": "Youssef changed only the left side. Instead, take $12$ from **both** sides: $2x = 18$. Then divide both sides by $2$: **$x = 9$**.\n\nCheck: $2 \\times 9 + 12 = 30$ ✓",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "equations"]
+    },
+    {
+      "ref": "eq63-machine-a",
+      "type": "exact",
+      "stem_md": "I think of a number. I multiply it by $3$, then I add $4$. The answer is $25$. What was my number?",
+      "answer_key": {
+        "accepted": ["7", "x = 7"]
+      },
+      "solution_md": "Run the machine backwards, undoing the last step first: take away $4$, $25 \\to 21$. Then divide by $3$: $21 \\div 3 = 7$. So the number is **$7$**.\n\nCheck: $7 \\times 3 + 4 = 25$ ✓. As an equation: $3x + 4 = 25$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "number machine", "equations"]
+    },
+    {
+      "ref": "eq64-machine-b",
+      "type": "exact",
+      "stem_md": "I think of a number. I multiply it by $4$, then I take away $3$. The answer is $29$. What was my number?",
+      "answer_key": {
+        "accepted": ["8", "x = 8"]
+      },
+      "solution_md": "Run the machine backwards, undoing the last step first: add $3$, $29 \\to 32$. Then divide by $4$: $32 \\div 4 = 8$. So the number is **$8$**.\n\nCheck: $8 \\times 4 - 3 = 29$ ✓. As an equation: $4x - 3 = 29$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "number machine", "equations"]
+    },
+    {
+      "ref": "eq65-machine-c",
+      "type": "exact",
+      "stem_md": "I think of a number. I multiply it by $5$, then I add $6$. The answer is $41$. What was my number?",
+      "answer_key": {
+        "accepted": ["7", "x = 7"]
+      },
+      "solution_md": "Run the machine backwards, undoing the last step first: take away $6$, $41 \\to 35$. Then divide by $5$: $35 \\div 5 = 7$. So the number is **$7$**.\n\nCheck: $7 \\times 5 + 6 = 41$ ✓. As an equation: $5x + 6 = 41$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "number machine", "equations"]
+    },
+    {
+      "ref": "eq66-pencils",
+      "type": "numeric",
+      "stem_md": "Hana has $4$ boxes of pencils, with the same number in each box, and $6$ loose pencils. She has $38$ pencils in all. How many pencils are in one box?",
+      "answer_key": {
+        "value": 8,
+        "units": ["pencils", "pencil"]
+      },
+      "solution_md": "Let $x$ be the number of pencils in one box. Then $4x + 6 = 38$.\n\nTake $6$ from both sides: $4x = 32$. Divide both sides by $4$: $x = 8$.\n\nSo the answer is **8 pencils**. Check: $4 \\times 8 + 6 = 38$ ✓",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "equations"]
+    },
+    {
+      "ref": "eq67-rice",
+      "type": "numeric",
+      "stem_md": "Five bags of rice all weigh the same. The five bags and one $3$ kg bag of sugar weigh $28$ kg together. How heavy is one bag of rice, in kg?",
+      "answer_key": {
+        "value": 5,
+        "units": ["kg", "kilograms", "kilogram"]
+      },
+      "solution_md": "Let $x$ be the weight of one bag of rice in kg. Then $5x + 3 = 28$.\n\nTake $3$ from both sides: $5x = 25$. Divide both sides by $5$: $x = 5$.\n\nSo the answer is **5 kg**. Check: $5 \\times 5 + 3 = 28$ ✓",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "equations"]
+    },
+    {
+      "ref": "eq68-notebooks",
+      "type": "numeric",
+      "stem_md": "Mona buys $3$ notebooks, all at the same price, and a pen for $7$ pounds. She pays $52$ pounds in all. What is the price of one notebook, in pounds?",
+      "answer_key": {
+        "value": 15,
+        "units": ["pounds", "pound", "EGP", "LE", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Let $x$ be the price of one notebook in pounds. Then $3x + 7 = 52$.\n\nTake $7$ from both sides: $3x = 45$. Divide both sides by $3$: $x = 15$.\n\nSo the answer is **15 pounds**. Check: $3 \\times 15 + 7 = 52$ ✓",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "equations"]
     }
   ],
   "quiz": {
     "title": "Solving equations: quiz",
     "questions": [
       {
-        "ref": "eq01-two-step"
+        "ref": "eq01-two-step",
+        "slot": 1
       },
       {
-        "ref": "eq05-first-step"
+        "ref": "eq09-number-first",
+        "slot": 1
       },
       {
-        "ref": "eq09-number-first"
+        "ref": "eq50-plus-five",
+        "slot": 1
       },
       {
-        "ref": "eq32-spare-two-step"
+        "ref": "eq32-spare-two-step",
+        "slot": 2
       },
       {
-        "ref": "eq37-which-is-equation"
+        "ref": "eq69-minus-three",
+        "slot": 2
       },
       {
-        "ref": "eq40-negative-x-term"
+        "ref": "eq51-minus-four",
+        "slot": 2
+      },
+      {
+        "ref": "eq05-first-step",
+        "slot": 3
+      },
+      {
+        "ref": "eq52-first-step-minus",
+        "slot": 3
+      },
+      {
+        "ref": "eq53-first-step-plus",
+        "slot": 3
+      },
+      {
+        "ref": "eq54-after-minus-nine",
+        "slot": 4
+      },
+      {
+        "ref": "eq55-after-plus-seven",
+        "slot": 4
+      },
+      {
+        "ref": "eq56-after-minus-eleven",
+        "slot": 4
+      },
+      {
+        "ref": "eq57-which-value-a",
+        "slot": 5
+      },
+      {
+        "ref": "eq58-which-value-b",
+        "slot": 5
+      },
+      {
+        "ref": "eq59-which-value-c",
+        "slot": 5
+      },
+      {
+        "ref": "eq60-mistake-a",
+        "slot": 6
+      },
+      {
+        "ref": "eq61-mistake-b",
+        "slot": 6
+      },
+      {
+        "ref": "eq62-mistake-c",
+        "slot": 6
+      },
+      {
+        "ref": "eq63-machine-a",
+        "slot": 7
+      },
+      {
+        "ref": "eq64-machine-b",
+        "slot": 7
+      },
+      {
+        "ref": "eq65-machine-c",
+        "slot": 7
+      },
+      {
+        "ref": "eq66-pencils",
+        "slot": 8
+      },
+      {
+        "ref": "eq67-rice",
+        "slot": 8
+      },
+      {
+        "ref": "eq68-notebooks",
+        "slot": 8
       }
     ]
   }

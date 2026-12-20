@@ -45,7 +45,7 @@ export const yearBooksSchema = z
     version: z.literal(1),
     /** The book of every unit folder of the year. */
     main: z.strictObject({ title: bookTitle }),
-    books: z.array(bookSchema).min(1).max(4),
+    books: z.array(bookSchema).max(4),
   })
   .superRefine((value, ctx) => {
     const titles = new Set([value.main.title]);

@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "The area of a circle",
-    "summary": "Work out the area of a circle with A = πr²."
+    "summary": "Work out the area of a circle with A = πr².",
+    "notes_md": "## Remember\n\n$$A = \\pi r^2$$\n\n## Key points\n\n- $r$ is the **radius**, from the centre to the edge.\n- Given the diameter? Halve it first: ${r = d \\div 2}$.\n- $r^2$ means ${r \\times r}$, not ${r \\times 2}$.\n- \"In terms of $\\pi$\": stop at ${225\\pi}$. Otherwise use the $\\pi$ button and round.\n- Area is in square units: cm² or m². The circumference ${C = 2\\pi r}$ is a length.\n\n## Example\n\nA circle is ${30\\text{ cm}}$ across, so ${r = 30 \\div 2 = 15\\text{ cm}}$.\n\n${A = \\pi \\times 15^2 = 225\\pi\\text{ cm}^2}$\n\n${= 706.9\\text{ cm}^2}$ (1 d.p.)\n\n## Watch out\n\nUsing the diameter, ${\\pi \\times 30^2 = 900\\pi}$, is four times too big. Halve it first.\n",
+    "mistakes": [
+      {
+        "wrong_md": "A circle is $30$ cm across: ${A = \\pi \\times 30^2 = 900\\pi\\text{ cm}^2}$.",
+        "why_md": "$30$ cm is the **diameter**, not the radius. Using it makes the area four times too big.",
+        "right_md": "Halve it first: ${r = 15}$ cm, so ${A = \\pi \\times 15^2 = 225\\pi\\text{ cm}^2}$."
+      },
+      {
+        "wrong_md": "${A = \\pi \\times 15 \\times 2 = 30\\pi}$.",
+        "why_md": "Squared means times itself, not times two. ${15^2 = 15 \\times 15 = 225}$.",
+        "right_md": "${A = \\pi \\times 15^2 = 225\\pi\\text{ cm}^2}$."
+      },
+      {
+        "wrong_md": "${A = 706.9\\text{ cm}}$.",
+        "why_md": "An area needs **square** units. cm is a length, like the circumference.",
+        "right_md": "${A = 706.9\\text{ cm}^2}$ (1 d.p.)."
+      }
+    ]
   },
   "questions": [
     {
@@ -265,37 +283,372 @@
       "marks": 3,
       "calculator": true,
       "tags": ["level-3", "problem solving", "area", "multi-step", "context"]
+    },
+    {
+      "ref": "c01-what-is-r",
+      "type": "mcq",
+      "stem_md": "In the formula $A = \\pi r^2$ for the area of a circle, what does $r$ stand for?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The diameter"
+        },
+        {
+          "id": "b",
+          "text_md": "The radius"
+        },
+        {
+          "id": "c",
+          "text_md": "The circumference"
+        },
+        {
+          "id": "d",
+          "text_md": "The area"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$r$ is the **radius**: the distance from the centre to the edge. The diameter goes right across and is two radii, so halve a diameter before using the formula. The circumference is the distance round the edge.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "radius", "area"]
+    },
+    {
+      "ref": "c02-what-is-r-squared",
+      "type": "mcq",
+      "stem_md": "In $A = \\pi r^2$, what does $r^2$ mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$r \\times 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$r \\times r$"
+        },
+        {
+          "id": "c",
+          "text_md": "$r + 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\pi \\times r$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$r^2$ is \"$r$ squared\": **$r \\times r$**, the radius times itself. For $r = 15$, $r^2 = 225$, not $15 \\times 2 = 30$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "squared", "area"]
+    },
+    {
+      "ref": "c03-radius-seven",
+      "type": "numeric",
+      "stem_md": "A round mirror has radius $7$ cm. Work out its area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 153.9,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm", "square centimetres", "square centimeters"]
+      },
+      "solution_md": "$A = \\pi r^2 = \\pi \\times 7^2 = 49\\pi = 153.938...$ cm$^2$, so **$153.9$ cm$^2$** to $1$ decimal place. Using $7 \\times 2$ in place of $7^2$ gives $14\\pi = 44.0$, which is far too small.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "area"]
+    },
+    {
+      "ref": "c04-diameter-eighteen",
+      "type": "numeric",
+      "stem_md": "A round pond is $18$ m across. Work out the area of its surface. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 254.5,
+        "decimal_places": 1,
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "The diameter is $18$ m, so halve it first: $r = 18 \\div 2 = 9$ m. $A = \\pi r^2 = \\pi \\times 9^2 = 81\\pi = 254.469...$ m$^2$, so **$254.5$ m$^2$** to $1$ decimal place. Using $18$ as the radius gives $324\\pi = 1017.9$, four times too big.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "diameter", "area"]
+    },
+    {
+      "ref": "c05-in-terms-four",
+      "type": "exact",
+      "stem_md": "A circle has radius $4$ cm. Work out its area. Give your answer in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["16pi", "16π", "16 π", "16pi cm^2", "16π cm^2", "16π cm2"]
+      },
+      "solution_md": "$A = \\pi r^2 = \\pi \\times 4^2 = \\pi \\times 16$, so the area is **$16\\pi$ cm$^2$**. \"In terms of $\\pi$\" means stop here, without the $\\pi$ button. $8\\pi$ would be $r \\times 2$, not $r^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "in terms of pi", "area"]
+    },
+    {
+      "ref": "c06-in-terms-ten",
+      "type": "exact",
+      "stem_md": "A circle has radius $10$ m. Work out its area. Give your answer in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["100pi", "100π", "100 π", "100pi m^2", "100π m^2", "100π m2"]
+      },
+      "solution_md": "$A = \\pi r^2 = \\pi \\times 10^2 = \\pi \\times 100$, so the area is **$100\\pi$ m$^2$**. \"In terms of $\\pi$\" means stop here, without the $\\pi$ button. $20\\pi$ would be $r \\times 2$, not $r^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "in terms of pi", "area"]
+    },
+    {
+      "ref": "c07-in-terms-seven",
+      "type": "exact",
+      "stem_md": "A circle has radius $7$ cm. Work out its area. Give your answer in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["49pi", "49π", "49 π", "49pi cm^2", "49π cm^2", "49π cm2"]
+      },
+      "solution_md": "$A = \\pi r^2 = \\pi \\times 7^2 = \\pi \\times 49$, so the area is **$49\\pi$ cm$^2$**. \"In terms of $\\pi$\" means stop here, without the $\\pi$ button. $14\\pi$ would be $r \\times 2$, not $r^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "in terms of pi", "area"]
+    },
+    {
+      "ref": "c08-mat-units",
+      "type": "mcq",
+      "stem_md": "A round mat has radius $4$ m. Which is its area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$16\\pi$ m"
+        },
+        {
+          "id": "b",
+          "text_md": "$16\\pi$ m$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8\\pi$ m$^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$64\\pi$ m$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$A = \\pi \\times 4^2 = 16\\pi$, and an area is in square units: **$16\\pi$ m$^2$**. $16\\pi$ m has the wrong unit. $8\\pi$ uses $4 \\times 2$ in place of $4^2$ (it is the circumference). $64\\pi$ uses the diameter $8$ as the radius.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "units", "area"]
+    },
+    {
+      "ref": "c09-plate-units",
+      "type": "mcq",
+      "stem_md": "A circle has radius $5$ cm. Which is its area, correct to $1$ decimal place?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$78.5$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$31.4$ cm$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$78.5$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$314.2$ cm$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$A = \\pi \\times 5^2 = 25\\pi = 78.539...$, so **$78.5$ cm$^2$**. $78.5$ cm has the wrong unit: an area is in square units. $31.4$ is $2\\pi r$, the circumference. $314.2$ uses the diameter $10$ as the radius.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "units", "area"]
+    },
+    {
+      "ref": "c10-mistake-times-two",
+      "type": "mcq",
+      "stem_md": "Laila works out the area of a circle with radius $6$ cm. She writes $\\pi \\times 6 \\times 2 = 37.7$ cm$^2$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Laila is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Laila is wrong: $6^2$ means $6 \\times 6$, so the area is $36\\pi = 113.1$ cm$^2$."
+        },
+        {
+          "id": "c",
+          "text_md": "Laila is wrong: she should use the diameter, so the area is $\\pi \\times 12^2 = 452.4$ cm$^2$."
+        },
+        {
+          "id": "d",
+          "text_md": "Laila is wrong: the area is $\\pi \\times 6 = 18.8$ cm$^2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Squared means times itself: $6^2 = 6 \\times 6 = 36$, so $A = 36\\pi = 113.097...$, **$113.1$ cm$^2$**. Laila worked out $2\\pi r$, the circumference. The formula uses the radius, so the diameter $12$ would be four times too big.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "find the mistake", "squared", "area"]
+    },
+    {
+      "ref": "c11-area-22-7-seven",
+      "type": "numeric",
+      "stem_md": "A circle has radius $7$ cm. Use $\\pi = \\frac{22}{7}$ to find its area.",
+      "answer_key": {
+        "value": 154,
+        "units": ["cm^2", "cm2", "square cm", "sq cm", "square centimetres", "square centimeters"]
+      },
+      "solution_md": "$A = \\pi r^2 = \\frac{22}{7} \\times 7^2 = \\frac{22}{7} \\times 49 = 22 \\times 7 = 154$ cm$^2$. Using $7 \\times 2$ in place of $7^2$ gives $44$, which is the circumference.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area"]
+    },
+    {
+      "ref": "c12-area-314-ten",
+      "type": "numeric",
+      "stem_md": "A circle has radius $10$ cm. Use $\\pi = 3.14$ to find its area.",
+      "answer_key": {
+        "value": 314,
+        "units": ["cm^2", "cm2", "square cm", "sq cm", "square centimetres", "square centimeters"]
+      },
+      "solution_md": "$A = \\pi r^2 = 3.14 \\times 10^2 = 3.14 \\times 100 = 314$ cm$^2$. Using $10 \\times 2$ in place of $10^2$ gives $62.8$, which is the circumference.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area"]
+    },
+    {
+      "ref": "c13-compare-two-six",
+      "type": "numeric",
+      "stem_md": "Circle A has radius $2$ cm. Circle B has radius $6$ cm. How many times bigger is the area of circle B than the area of circle A?",
+      "answer_key": {
+        "value": 9,
+        "kind": "multiplier"
+      },
+      "solution_md": "Area of A: $\\pi \\times 2^2 = 4\\pi$. Area of B: $\\pi \\times 6^2 = 36\\pi$. $36\\pi \\div 4\\pi = 9$. The radius is $3$ times bigger, but the area is $3^2 = 9$ times bigger, so $3$ is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area"]
+    },
+    {
+      "ref": "c14-compare-two-ten",
+      "type": "numeric",
+      "stem_md": "Circle A has radius $2$ cm. Circle B has radius $10$ cm. How many times bigger is the area of circle B than the area of circle A?",
+      "answer_key": {
+        "value": 25,
+        "kind": "multiplier"
+      },
+      "solution_md": "Area of A: $\\pi \\times 2^2 = 4\\pi$. Area of B: $\\pi \\times 10^2 = 100\\pi$. $100\\pi \\div 4\\pi = 25$. The radius is $5$ times bigger, but the area is $5^2 = 25$ times bigger, so $5$ is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area"]
     }
   ],
   "quiz": {
     "title": "The area of a circle: quiz",
     "questions": [
       {
-        "ref": "q03-which-formula"
+        "ref": "q03-which-formula",
+        "slot": 1
       },
       {
-        "ref": "q05-area-decimal-radius"
+        "ref": "c01-what-is-r",
+        "slot": 1
       },
       {
-        "ref": "q06-area-from-diameter"
+        "ref": "c02-what-is-r-squared",
+        "slot": 1
       },
       {
-        "ref": "q07-slices-width"
+        "ref": "q05-area-decimal-radius",
+        "slot": 2
       },
       {
-        "ref": "q11-area-with-units"
+        "ref": "e03-area-decimal",
+        "slot": 2
       },
       {
-        "ref": "e15-double-radius"
+        "ref": "c03-radius-seven",
+        "slot": 2
       },
       {
-        "ref": "q14-area-22-7"
+        "ref": "q06-area-from-diameter",
+        "slot": 3
       },
       {
-        "ref": "q15-mistake-squared-pi"
+        "ref": "e04-plate-area",
+        "slot": 3
       },
       {
-        "ref": "s07-percentage-difference"
+        "ref": "c04-diameter-eighteen",
+        "slot": 3
+      },
+      {
+        "ref": "c05-in-terms-four",
+        "slot": 4
+      },
+      {
+        "ref": "c06-in-terms-ten",
+        "slot": 4
+      },
+      {
+        "ref": "c07-in-terms-seven",
+        "slot": 4
+      },
+      {
+        "ref": "q11-area-with-units",
+        "slot": 5
+      },
+      {
+        "ref": "c08-mat-units",
+        "slot": 5
+      },
+      {
+        "ref": "c09-plate-units",
+        "slot": 5
+      },
+      {
+        "ref": "q15-mistake-squared-pi",
+        "slot": 6
+      },
+      {
+        "ref": "e13-mistake-diameter",
+        "slot": 6
+      },
+      {
+        "ref": "c10-mistake-times-two",
+        "slot": 6
+      },
+      {
+        "ref": "q14-area-22-7",
+        "slot": 7
+      },
+      {
+        "ref": "c11-area-22-7-seven",
+        "slot": 7
+      },
+      {
+        "ref": "c12-area-314-ten",
+        "slot": 7
+      },
+      {
+        "ref": "e15-double-radius",
+        "slot": 8
+      },
+      {
+        "ref": "c13-compare-two-six",
+        "slot": 8
+      },
+      {
+        "ref": "c14-compare-two-ten",
+        "slot": 8
       }
     ]
   }
