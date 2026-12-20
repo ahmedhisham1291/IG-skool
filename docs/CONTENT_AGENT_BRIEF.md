@@ -360,17 +360,32 @@ it can name the banned words in order to ban them.
 
 ## 7. Notes and diagrams
 
-Notes structure (all four lessons):
+The notes are a **revision card** (the owner's rule, 20 December): what a kid needs the night
+before the exam and nothing else. The video teaches, the quiz practises, the card reminds. One
+topic per card, matching the book section. The old long notes (about 2 000 words, 12 phone
+screens) are replaced card by card.
+
+Four parts, always in this order, `##` headings only:
 
 ```
-## Getting started      a short hook in a context
-## Key words            **Word** — meaning, one per line
-## The idea             ### 1. ..., ### 2. ...: one sub-heading per idea, each with a diagram
-## Worked examples      ### Example 1 ... (about 6), each **Question:** **Method:** **Answer:**
-## Common mistakes
-## Check yourself
-## Summary
+## Remember     the one rule or formula: a short sentence and/or one $$...$$ line
+## Key points   3 to 5 bullets: steps, units, what a symbol means
+## Example      one small worked example, up to 3 lines, answer with its unit
+## Watch out    the one common mistake and how to avoid it, 1 line
 ```
+
+| Rule | Value | Enforced by |
+| --- | --- | --- |
+| Headings | exactly the four above, in that order; no `###`, no text before `## Remember` | content check (proposed) |
+| Length | 60 to 120 words in all; a `$...$` formula counts as one word, headings not counted (the four pilot cards: 74 to 91) | content check (proposed) |
+| Parts | Remember up to 30 words; Example up to 40 words and 3 lines; Watch out 1 line, up to 25 words; no lists in these three. Key points: 3 to 5 bullets only, each up to 20 words | content check (proposed) |
+| Formula, picture | at most one `$$...$$` line and at most one picture (under Remember, only when the topic needs a shape) | content check (proposed) |
+| Screen | fits one phone screen at 390 points wide and normal text size; never more than one and a half | by eye |
+| Words | the same words and symbols as the video; short sentences; no story, warm-up, derivation, second explanation, practice questions or summary | by eye |
+| Line breaks | wrap a formula in braces so it never breaks across lines (`${3x = 15}$`); keep a number with its unit (`${38\text{ m}}$`) | by eye |
+| Numbers | every number worked again before publishing | by eye |
+
+Samples: the four pilot lessons (Perimeter, Multiplying decimals, Area of a circle, Solving equations), sent to the owner for approval with phone renders.
 
 Diagrams:
 
@@ -383,7 +398,7 @@ Diagrams:
 | File | real PNG/JPEG/WebP of its named type, up to 2 MB each, all pictures of a pack up to 1.9 MB | `diagrams.mjs --check` |
 | Link | `![description](diagrams/<name>.png)` on a line of its own in `notes_md`. The import turns it into `lesson-image:<id>`; never write `lesson-image:` yourself | `diagrams.mjs --check`, content check |
 | Alt text | 1 to 200 characters describing the whole picture for someone who cannot see it, numbers in words where it helps ("3 to the 4 is 81") | `diagrams.mjs --check` (length), by eye (meaning) |
-| Count | up to 30 pictures in the notes (the four lessons: 4 or 5) | `diagrams.mjs --check` |
+| Count | up to 30 pictures in the notes (the four lessons: 4 or 5); a revision card has at most 1 | `diagrams.mjs --check` |
 
 **Every drawing is mathematically true** (the owner's rule, after a diameter in lesson 8.3 was
 drawn 80 px below the centre). This holds for diagrams, video scenes and labs alike. A picture that
@@ -894,8 +909,8 @@ Names and originality
 [ ] Written from the topic list only; own numbers, examples and diagrams
 
 Notes and diagrams
-[ ] Notes: Getting started, Key words, The idea, Worked examples, Common mistakes,
-    Check yourself, Summary
+[ ] Notes: a revision card (Remember, Key points, Example, Watch out), 60 to 120 words,
+    one phone screen, numbers worked again
 [ ] SVG source and generated PNG for each diagram; alt text describes the whole picture
 [ ] Every drawing (diagrams, video, lab) mathematically true and checked: diameters
     through the centre, ends on the circle, lengths and angles as labelled
