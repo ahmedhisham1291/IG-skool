@@ -1,12 +1,13 @@
-// The open books and chapters of the Learn page, per kid, kept on this device only (docs/adr/0112).
+// The open books and chapters of a list, per kid and per screen, kept on this device only
+// (docs/adr/0112).
 // Small client state: read once per kid from the device store, written back on every change.
 import { useEffect } from 'react';
 import { create } from 'zustand';
-import { logger } from '@/lib/logger';
-import { secureStorage } from '@/lib/secureStorage';
-import { type OpenState, parseOpenState, serializeOpenState, toggled } from '../model/collapse';
+import { logger } from './logger';
+import { type OpenState, parseOpenState, serializeOpenState, toggled } from './openParts';
+import { secureStorage } from './secureStorage';
 
-const keyFor = (kidId: string) => `learn-open-${kidId}`;
+const keyFor = (owner: string) => `learn-open-${owner}`;
 
 interface OpenStore {
   byKid: Readonly<Record<string, OpenState>>;
@@ -22,7 +23,7 @@ export const useOpenStore = create<OpenStore>((set, get) => ({
     try {
       text = await secureStorage.getItem(keyFor(kidId));
     } catch {
-      logger.error('learn.open_state_unread');
+      logger.error('open_parts.unread');
     }
     if (!get().byKid[kidId]) set((s) => ({ byKid: { ...s.byKid, [kidId]: parseOpenState(text) } }));
   },
@@ -30,7 +31,7 @@ export const useOpenStore = create<OpenStore>((set, get) => ({
     const next = toggled(get().byKid[kidId] ?? {}, key);
     set((s) => ({ byKid: { ...s.byKid, [kidId]: next } }));
     secureStorage.setItem(keyFor(kidId), serializeOpenState(next)).catch(() => {
-      logger.error('learn.open_state_unsaved');
+      logger.error('open_parts.unsaved');
     });
   },
 }));

@@ -19,12 +19,12 @@ import {
   SkeletonRow,
   Arc,
   radius,
-} from '@/ui';
+  Disclosure,
+} from "@/ui";
 import { ContinueCard } from '../components/ContinueCard';
 import { ChapterList } from '../components/ChapterList';
-import { Disclosure } from '../components/Disclosure';
-import { useOpenParts } from '../hooks/openStore';
-import { bookKey, chapterKey, isOpen, type OpenState } from '../model/collapse';
+import { useOpenParts } from '@/lib/openPartsStore';
+import { bookKey, chapterKey, isOpen, type OpenState } from '@/lib/openParts';
 import { useOutline } from '../hooks/useLearn';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';

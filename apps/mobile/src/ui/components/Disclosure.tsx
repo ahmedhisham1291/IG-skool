@@ -1,11 +1,14 @@
-// A collapsible heading for a book or a chapter of the Learn page (docs/adr/0112): the chevron
-// opens or closes it in place; a chapter's title also enters the chapter. Both are 44-point
+// A collapsible heading, such as a book or a chapter (docs/adr/0112): the chevron opens or closes
+// it in place; when the part can be entered, its title does that. Both are 44-point
 // targets, and the chevron's label says what it is and whether it is open.
 import { ChevronDown, ChevronRight } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { LayoutAnimation, Pressable, StyleSheet, View } from 'react-native';
-import { strings } from '@/strings';
-import { Icon, Text, colors, space, useReducedMotion } from '@/ui';
+import { strings } from '../../strings';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+import { colors, space } from '../theme';
+import { Icon } from './Icon';
+import { Text } from './Text';
 
 export interface DisclosureProps {
   title: string;
@@ -24,7 +27,7 @@ export interface DisclosureProps {
 export function Disclosure(props: DisclosureProps) {
   const { title, subtitle, trailing, open, onToggle, onEnter, level, testID, children } = props;
   const reduced = useReducedMotion();
-  const words = strings.learn.outline;
+  const words = strings.kit.disclosure;
   const toggle = () => {
     if (!reduced) LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     onToggle();

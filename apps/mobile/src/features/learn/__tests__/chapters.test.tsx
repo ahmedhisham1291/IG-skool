@@ -11,7 +11,7 @@ import {
   parseOpenState,
   serializeOpenState,
   toggled,
-} from '../model/collapse';
+} from '@/lib/openParts';
 import { chapterNumber } from '../model/chapter';
 import { findSection } from '../model/outline';
 import { sampleChapterOutline, sampleId } from '../model/samples';
@@ -99,7 +99,7 @@ describe.each([
 
   it('starts with every book collapsed and says so', async () => {
     const { props } = await renderLearn();
-    const toggle = await screen.findByRole('button', { name: words.outline.expand('Learner 8') });
+    const toggle = await screen.findByRole('button', { name: strings.kit.disclosure.expand('Learner 8') });
     expect(toggle.props.accessibilityState).toMatchObject({ expanded: false });
     expect(screen.queryByText(words.chapter(1, 'Number'))).toBeNull();
     await fireEvent.press(toggle);
@@ -111,11 +111,11 @@ describe.each([
     expect(await screen.findByText(words.chapter(1, 'Number'))).toBeTruthy();
     expect(screen.queryByTestId(`recap-${sampleId(106)}`)).toBeNull();
     await fireEvent.press(
-      screen.getByRole('button', { name: words.outline.expand(words.chapter(1, 'Number')) }),
+      screen.getByRole('button', { name: strings.kit.disclosure.expand(words.chapter(1, 'Number')) }),
     );
     expect(props.onToggle).toHaveBeenCalledWith(NUMBER);
     await fireEvent.press(
-      screen.getByRole('button', { name: words.outline.enter(words.chapter(1, 'Number')) }),
+      screen.getByRole('button', { name: strings.kit.disclosure.enter(words.chapter(1, 'Number')) }),
     );
     expect(props.onOpenSection).toHaveBeenCalledWith(sampleId(10));
   });
