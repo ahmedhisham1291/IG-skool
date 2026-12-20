@@ -107,22 +107,6 @@
       </section>
     </main>
 
-    <script type="application/json" id="lab-data">
-      {
-        "slices": [8, 16, 32],
-        "steps": {
-          "fountain": { "r": 3, "unit": "m", "grid": 1, "look": "fountain" },
-          "feteer": { "d": 30, "unit": "cm", "grid": 5, "look": "feteer", "omar": true }
-        },
-        "practice": [
-          { "r": 6, "unit": "m", "grid": 1, "look": "grass", "cat": true },
-          { "d": 7, "unit": "m", "grid": 1, "look": "fountain" },
-          { "r": 4, "unit": "cm", "grid": 1, "look": "plate" },
-          { "d": 10, "unit": "cm", "grid": 1, "look": "feteer" }
-        ],
-        "free": { "unit": "m", "grid": 1, "max": 7 }
-      }
-    </script>
     <!-- lab-kit: js -->
     <script>
       (function () {
@@ -131,7 +115,20 @@
         var say = Kit.say;
         var feedback = Kit.feedback;
         var button = Kit.button;
-        var DATA = Kit.data();
+        var DATA = Kit.data({
+          slices: [8, 16, 32],
+          steps: {
+            fountain: { r: 3, unit: 'm', grid: 1, look: 'fountain' },
+            feteer: { d: 30, unit: 'cm', grid: 5, look: 'feteer', omar: true },
+          },
+          practice: [
+            { r: 6, unit: 'm', grid: 1, look: 'grass', cat: true },
+            { d: 7, unit: 'm', grid: 1, look: 'fountain' },
+            { r: 4, unit: 'cm', grid: 1, look: 'plate' },
+            { d: 10, unit: 'cm', grid: 1, look: 'feteer' },
+          ],
+          free: { unit: 'm', grid: 1, max: 7 },
+        });
         var PI = 'π';
 
         /* ---- The maths: radius from the data, r squared exactly, the area to 1 d.p. ---- */
@@ -300,7 +297,7 @@
               '" font-family="Inter" font-style="italic" font-size="18" fill="#1c6fb7">r</text>';
           }
           svg.innerHTML = h;
-          $('eq').innerHTML = c.answered ? 'A = πr × r = πr²' : 'A = ?';
+          Kit.show($('eq'), c.answered ? 'A = πr × r = πr²' : 'A = ?');
           $('hintline').textContent =
             c.t < 1
               ? 'Drag the feteer down, or tap it, to lay the slices in a row.'
@@ -437,9 +434,9 @@
               '" r="' +
               2 * r * u +
               '" fill="none" stroke="#c23b3b" stroke-width="2" stroke-dasharray="6 5"/><text x="350" y="292" text-anchor="end" font-family="Inter" font-size="12" fill="#c23b3b">Omar’s feteer, radius ' +
-              c.c.d +
+              Number(c.c.d) +
               ' ' +
-              c.c.unit +
+              Kit.esc(c.c.unit) +
               '</text>';
           if (c.c.d !== undefined) {
             h +=
@@ -454,9 +451,9 @@
               '" y="' +
               (MID.y + r * u + 32) +
               '" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">' +
-              c.c.d +
+              Number(c.c.d) +
               ' ' +
-              c.c.unit +
+              Kit.esc(c.c.unit) +
               ' across</text>';
           }
           var len = c.free ? S.freeR : c.hand;
@@ -491,7 +488,7 @@
               '">r = ' +
               num(len) +
               ' ' +
-              c.c.unit +
+              Kit.esc(c.c.unit) +
               '</text>';
           if (c.cat && c.phase === 'done')
             h += '<g aria-hidden="true">' + Kit.catBody(MID.x - 40, MID.y + 50) + '</g>';
@@ -520,7 +517,7 @@
             '" r="10" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
           svg.innerHTML = h;
           var s = c.free ? solve({ r: S.freeR }) : c.s;
-          $('eq').innerHTML =
+          $('eq').textContent =
             c.phase === 'measure'
               ? 'A = πr²'
               : c.phase === 'square'
@@ -821,7 +818,7 @@
             Kit.work(circleLines(c), '');
             circleActions(c, act);
           }
-          $('goal').innerHTML = goal(c);
+          Kit.show($('goal'), goal(c));
           $('hint').hidden = !!c.checked || !!c.answered;
           if (S.tab === 'practice') renderPick();
         }

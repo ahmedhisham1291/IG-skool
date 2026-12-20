@@ -106,108 +106,6 @@
       </section>
     </main>
 
-    <script type="application/json" id="lab-data">
-      {
-        "steps": {
-          "walk": {
-            "unit": "cm",
-            "grid": 1,
-            "pts": [
-              [0, 0],
-              [4, 0],
-              [4, 1],
-              [2, 1],
-              [2, 3],
-              [0, 3]
-            ],
-            "count": true
-          },
-          "pitch": {
-            "unit": "m",
-            "grid": 10,
-            "pts": [
-              [0, 0],
-              [50, 0],
-              [50, 30],
-              [0, 30]
-            ],
-            "look": "pitch"
-          },
-          "garden": {
-            "unit": "m",
-            "grid": 1,
-            "pts": [
-              [0, 0],
-              [10, 0],
-              [10, 4],
-              [6, 4],
-              [6, 8],
-              [0, 8]
-            ],
-            "missing": [2, 3],
-            "sticks": [
-              { "from": 4, "onto": 0, "finds": 2 },
-              { "from": 1, "onto": 5, "finds": 3 }
-            ],
-            "look": "garden"
-          }
-        },
-        "practice": [
-          {
-            "unit": "m",
-            "grid": 1,
-            "pts": [
-              [0, 0],
-              [12, 0],
-              [12, 7],
-              [0, 7]
-            ],
-            "look": "goat"
-          },
-          {
-            "unit": "m",
-            "grid": 1,
-            "pts": [
-              [0, 0],
-              [6, 0],
-              [6, 4],
-              [0, 4]
-            ],
-            "look": "carpet",
-            "tiles": true
-          },
-          {
-            "unit": "m",
-            "grid": 1,
-            "pts": [
-              [0, 0],
-              [4, 0],
-              [0, 3]
-            ],
-            "look": "flowers"
-          },
-          {
-            "unit": "m",
-            "grid": 1,
-            "pts": [
-              [0, 0],
-              [12, 0],
-              [12, 3],
-              [5, 3],
-              [5, 9],
-              [0, 9]
-            ],
-            "missing": [2, 3],
-            "sticks": [
-              { "from": 4, "onto": 0, "finds": 2 },
-              { "from": 1, "onto": 5, "finds": 3 }
-            ],
-            "look": "garden"
-          }
-        ],
-        "free": { "unit": "m", "grid": 1, "w": 6, "h": 4, "maxW": 12, "maxH": 8 }
-      }
-    </script>
     <!-- lab-kit: js -->
     <script>
       (function () {
@@ -216,7 +114,106 @@
         var say = Kit.say;
         var feedback = Kit.feedback;
         var button = Kit.button;
-        var DATA = Kit.data();
+        var DATA = Kit.data({
+          steps: {
+            walk: {
+              unit: 'cm',
+              grid: 1,
+              pts: [
+                [0, 0],
+                [4, 0],
+                [4, 1],
+                [2, 1],
+                [2, 3],
+                [0, 3],
+              ],
+              count: true,
+            },
+            pitch: {
+              unit: 'm',
+              grid: 10,
+              pts: [
+                [0, 0],
+                [50, 0],
+                [50, 30],
+                [0, 30],
+              ],
+              look: 'pitch',
+            },
+            garden: {
+              unit: 'm',
+              grid: 1,
+              pts: [
+                [0, 0],
+                [10, 0],
+                [10, 4],
+                [6, 4],
+                [6, 8],
+                [0, 8],
+              ],
+              missing: [2, 3],
+              sticks: [
+                { from: 4, onto: 0, finds: 2 },
+                { from: 1, onto: 5, finds: 3 },
+              ],
+              look: 'garden',
+            },
+          },
+          practice: [
+            {
+              unit: 'm',
+              grid: 1,
+              pts: [
+                [0, 0],
+                [12, 0],
+                [12, 7],
+                [0, 7],
+              ],
+              look: 'goat',
+            },
+            {
+              unit: 'm',
+              grid: 1,
+              pts: [
+                [0, 0],
+                [6, 0],
+                [6, 4],
+                [0, 4],
+              ],
+              look: 'carpet',
+              tiles: true,
+            },
+            {
+              unit: 'm',
+              grid: 1,
+              pts: [
+                [0, 0],
+                [4, 0],
+                [0, 3],
+              ],
+              look: 'flowers',
+            },
+            {
+              unit: 'm',
+              grid: 1,
+              pts: [
+                [0, 0],
+                [12, 0],
+                [12, 3],
+                [5, 3],
+                [5, 9],
+                [0, 9],
+              ],
+              missing: [2, 3],
+              sticks: [
+                { from: 4, onto: 0, finds: 2 },
+                { from: 1, onto: 5, finds: 3 },
+              ],
+              look: 'garden',
+            },
+          ],
+          free: { unit: 'm', grid: 1, w: 6, h: 4, maxW: 12, maxH: 8 },
+        });
 
         /* ---- The maths: side lengths from the corners, so every total is computed ---- */
         function sides(pts) {
@@ -387,7 +384,7 @@
           var v = w.len[i];
           if ((w.c.missing || []).indexOf(i) >= 0 && !w.found[i]) return '?';
           if (w.c.count) return '';
-          return v + ' ' + w.c.unit;
+          return v + ' ' + Kit.esc(w.c.unit);
         }
 
         function shapeFill(look) {
@@ -672,13 +669,15 @@
           svg.innerHTML = h;
           var passed = cornersPassed(w);
           var so = w.len.slice(0, passed);
-          $('eq').innerHTML =
+          Kit.show(
+            $('eq'),
             !so.length && !w.done
               ? 'Perimeter = ?'
-              : (so.length ? so.map(fmt).join(' + ') + ' = ' : '') +
-                (w.done
-                  ? '<span class="rel-ok">' + fmt(w.P) + ' ' + c.unit + '</span>'
-                  : fmt(sum(so)) + ' so far');
+              : [
+                  so.length ? so.map(fmt).join(' + ') + ' = ' : '',
+                  w.done ? { cls: 'rel-ok', t: fmt(w.P) + ' ' + c.unit } : fmt(sum(so)) + ' so far',
+                ],
+          );
           $('hintline').textContent = blocked(w)
             ? 'Two sides have no label. Drag a gold stick onto the side opposite it.'
             : w.done
@@ -893,7 +892,7 @@
             '" r="11" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
           svg.innerHTML = h;
           var P = sum(sides(pts));
-          $('eq').innerHTML = 'Fence ' + P + ' m, carpet ' + fr.w * fr.h + ' m²';
+          Kit.show($('eq'), 'Fence ' + P + ' m, carpet ' + fr.w * fr.h + ' m²');
           $('hintline').textContent = 'Drag the gold corner. 1 square = 1 m.';
           S.cur.frame = f;
         }
@@ -973,7 +972,7 @@
               act.appendChild(button(next[0], 'primary wide', next[1]));
             }
           }
-          $('goal').innerHTML = goal();
+          Kit.show($('goal'), goal());
           $('hint').hidden = !!c.checked;
           if (S.tab === 'practice') renderPick();
         }

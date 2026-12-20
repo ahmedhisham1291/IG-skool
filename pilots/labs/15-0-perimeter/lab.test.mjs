@@ -9,9 +9,8 @@ import { labProblems } from '../../../tooling/labs/labs.mjs';
 
 // The built page (node tooling/labs/kit.mjs writes it from lab.src.html and the kit).
 const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = JSON.parse(
-  /<script type="application\/json" id="lab-data">([\s\S]*?)<\/script>/.exec(html)[1],
-);
+// The lab's numbers: the object literal given to Kit.data in its script, read without running it.
+const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
 const sides = (pts) =>
   pts.map((p, i) => {
     const q = pts[(i + 1) % pts.length];

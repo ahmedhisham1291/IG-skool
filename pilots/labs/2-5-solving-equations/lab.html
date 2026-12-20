@@ -528,22 +528,6 @@
       </section>
     </main>
 
-    <script type="application/json" id="lab-data">
-      {
-        "cat": 4,
-        "steps": {
-          "balance": { "kind": "scale", "a": 3, "b": 4, "right": [10, 5, 4] },
-          "mistake": { "kind": "scale", "a": 4, "b": 8, "right": [20, 8, 4], "mistake": true },
-          "machine": { "kind": "machine", "times": 2, "minus": 5, "out": 9 }
-        },
-        "practice": [
-          { "kind": "scale", "a": 2, "b": 6, "right": [8, 6] },
-          { "kind": "scale", "a": 5, "b": 3, "right": [20, 10, 5, 3], "cat": true },
-          { "kind": "machine", "times": 3, "minus": 4, "out": 11 },
-          { "kind": "scale", "a": 4, "b": 9, "right": [20, 9, 8] }
-        ]
-      }
-    </script>
     <script>
       /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
          the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
@@ -558,9 +542,9 @@
           window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
         );
 
-        /** The lab's numbers: one JSON block, so the answers are computed and the tests read the same. */
-        function data(id) {
-          return JSON.parse($(id || 'lab-data').textContent);
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
         }
         /** Stops the lab, loudly, when a challenge's numbers do not check. */
         function check(name, results) {
@@ -587,11 +571,51 @@
           b.addEventListener('click', fn);
           return b;
         }
-        /** Lab-authored markup only (fixed strings and computed numbers); never text from outside. */
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
         function feedback(text, kind) {
           var f = $('feedback');
           f.className = 'feedback' + (kind ? ' ' + kind : '');
-          f.innerHTML = text || '';
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
         }
         function el(tag, attrs, html) {
           var e = document.createElementNS(NS, tag);
@@ -703,8 +727,16 @@
         }
         /** One line from a character, in the bubble above the scene (it stays in view after a move). */
         function say(who, mood, text) {
-          $('say').innerHTML =
-            face(who, mood) + '<p class="bubble"><b>' + NAMES[who] + ':</b> ' + text + '</p>';
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
         }
         /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
         function catBody(x, yb) {
@@ -756,33 +788,26 @@
 
         /* ---- The working: one line per step, the move written under both sides ---- */
         function work(lines, check) {
-          var html = '';
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
           lines.forEach(function (ln, i) {
             var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
-            if (ln.row !== undefined) {
-              html += '<span class="row' + ans + '">' + ln.row + '</span>';
-              return;
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
             }
-            if (ln.mv)
-              html +=
-                '<span class="l mv">' +
-                ln.mv +
-                '</span><span class="m mv"></span><span class="mv">' +
-                (ln.mvR || ln.mv) +
-                '</span>';
-            html +=
-              '<span class="l' +
-              ans +
-              '">' +
-              ln.l +
-              '</span><span class="m">=</span><span class="' +
-              ans +
-              '">' +
-              ln.r +
-              '</span>';
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
           });
-          if (check) html += '<span class="ck">' + check + '</span>';
-          $('work').innerHTML = html;
+          if (check) add('ck', check);
         }
 
         /* ---- Touch, mouse and keys ---- */
@@ -885,7 +910,7 @@
 
         return {
           $: $,
-          X: '<i>x</i>',
+          X: '*x*',
           MINUS: '−',
           reduced: reduced,
           data: data,
@@ -893,6 +918,8 @@
           progress: progress,
           button: button,
           feedback: feedback,
+          show: show,
+          make: make,
           el: el,
           esc: esc,
           face: face,
@@ -915,7 +942,20 @@
         var say = Kit.say;
         var feedback = Kit.feedback;
         var button = Kit.button;
-        var DATA = Kit.data();
+        var DATA = Kit.data({
+          cat: 4,
+          steps: {
+            balance: { kind: 'scale', a: 3, b: 4, right: [10, 5, 4] },
+            mistake: { kind: 'scale', a: 4, b: 8, right: [20, 8, 4], mistake: true },
+            machine: { kind: 'machine', times: 2, minus: 5, out: 9 },
+          },
+          practice: [
+            { kind: 'scale', a: 2, b: 6, right: [8, 6] },
+            { kind: 'scale', a: 5, b: 3, right: [20, 10, 5, 3], cat: true },
+            { kind: 'machine', times: 3, minus: 4, out: 11 },
+            { kind: 'scale', a: 4, b: 9, right: [20, 9, 8] },
+          ],
+        });
         var CAT = DATA.cat;
         var GROUP = ['#1c6fb7', '#8a6a24', '#0e7a5b', '#c23b3b', '#6b4fa0', '#51607a'];
         var STROKE = ' stroke="#0f2542" stroke-width="1.5"';
@@ -1337,14 +1377,13 @@
               R +
               (level ? '. It is level.' : '. It is tipped: the ' + lighter + ' pan is lighter.'),
           );
-          $('eq').innerHTML =
-            L +
-            ' <span class="' +
-            (level ? 'rel-ok' : 'rel-bad') +
-            '">' +
-            (level ? '=' : w.L < w.R ? '&lt;' : '&gt;') +
-            '</span> ' +
-            R;
+          Kit.show($('eq'), [
+            L,
+            ' ',
+            { cls: level ? 'rel-ok' : 'rel-bad', t: level ? '=' : w.L < w.R ? '<' : '>' },
+            ' ',
+            R,
+          ]);
           $('hintline').textContent = s.catOn
             ? 'Tipped: the cat is on the right pan.'
             : s.checked
@@ -1799,7 +1838,7 @@
               '</g>';
           });
           svgM.innerHTML = h + '<g id="mdrag" pointer-events="none"></g>';
-          $('eq').innerHTML = c.times + X + ' ' + MINUS + ' ' + c.minus + ' = ' + c.out;
+          Kit.show($('eq'), c.times + X + ' ' + MINUS + ' ' + c.minus + ' = ' + c.out);
           $('hintline').textContent = m.checked
             ? m.x + ' goes in and ' + c.out + ' comes out.'
             : 'Drag a card into the backwards machine, or tap it.';
@@ -2067,7 +2106,7 @@
           if (isScale) drawScale(cur);
           else drawMachine(cur);
           Kit.work(isScale ? cur.lines : machineLines(cur), cur.checked ? cur.check : '');
-          $('goal').innerHTML = goal();
+          Kit.show($('goal'), goal());
           var act = $('act');
           act.textContent = '';
           if (cur.checked) {

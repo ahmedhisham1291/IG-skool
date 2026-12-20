@@ -124,22 +124,6 @@
       </section>
     </main>
 
-    <script type="application/json" id="lab-data">
-      {
-        "cat": 4,
-        "steps": {
-          "balance": { "kind": "scale", "a": 3, "b": 4, "right": [10, 5, 4] },
-          "mistake": { "kind": "scale", "a": 4, "b": 8, "right": [20, 8, 4], "mistake": true },
-          "machine": { "kind": "machine", "times": 2, "minus": 5, "out": 9 }
-        },
-        "practice": [
-          { "kind": "scale", "a": 2, "b": 6, "right": [8, 6] },
-          { "kind": "scale", "a": 5, "b": 3, "right": [20, 10, 5, 3], "cat": true },
-          { "kind": "machine", "times": 3, "minus": 4, "out": 11 },
-          { "kind": "scale", "a": 4, "b": 9, "right": [20, 9, 8] }
-        ]
-      }
-    </script>
     <!-- lab-kit: js -->
     <script>
       (function () {
@@ -150,7 +134,20 @@
         var say = Kit.say;
         var feedback = Kit.feedback;
         var button = Kit.button;
-        var DATA = Kit.data();
+        var DATA = Kit.data({
+          cat: 4,
+          steps: {
+            balance: { kind: 'scale', a: 3, b: 4, right: [10, 5, 4] },
+            mistake: { kind: 'scale', a: 4, b: 8, right: [20, 8, 4], mistake: true },
+            machine: { kind: 'machine', times: 2, minus: 5, out: 9 },
+          },
+          practice: [
+            { kind: 'scale', a: 2, b: 6, right: [8, 6] },
+            { kind: 'scale', a: 5, b: 3, right: [20, 10, 5, 3], cat: true },
+            { kind: 'machine', times: 3, minus: 4, out: 11 },
+            { kind: 'scale', a: 4, b: 9, right: [20, 9, 8] },
+          ],
+        });
         var CAT = DATA.cat;
         var GROUP = ['#1c6fb7', '#8a6a24', '#0e7a5b', '#c23b3b', '#6b4fa0', '#51607a'];
         var STROKE = ' stroke="#0f2542" stroke-width="1.5"';
@@ -572,14 +569,13 @@
               R +
               (level ? '. It is level.' : '. It is tipped: the ' + lighter + ' pan is lighter.'),
           );
-          $('eq').innerHTML =
-            L +
-            ' <span class="' +
-            (level ? 'rel-ok' : 'rel-bad') +
-            '">' +
-            (level ? '=' : w.L < w.R ? '&lt;' : '&gt;') +
-            '</span> ' +
-            R;
+          Kit.show($('eq'), [
+            L,
+            ' ',
+            { cls: level ? 'rel-ok' : 'rel-bad', t: level ? '=' : w.L < w.R ? '<' : '>' },
+            ' ',
+            R,
+          ]);
           $('hintline').textContent = s.catOn
             ? 'Tipped: the cat is on the right pan.'
             : s.checked
@@ -1034,7 +1030,7 @@
               '</g>';
           });
           svgM.innerHTML = h + '<g id="mdrag" pointer-events="none"></g>';
-          $('eq').innerHTML = c.times + X + ' ' + MINUS + ' ' + c.minus + ' = ' + c.out;
+          Kit.show($('eq'), c.times + X + ' ' + MINUS + ' ' + c.minus + ' = ' + c.out);
           $('hintline').textContent = m.checked
             ? m.x + ' goes in and ' + c.out + ' comes out.'
             : 'Drag a card into the backwards machine, or tap it.';
@@ -1302,7 +1298,7 @@
           if (isScale) drawScale(cur);
           else drawMachine(cur);
           Kit.work(isScale ? cur.lines : machineLines(cur), cur.checked ? cur.check : '');
-          $('goal').innerHTML = goal();
+          Kit.show($('goal'), goal());
           var act = $('act');
           act.textContent = '';
           if (cur.checked) {
