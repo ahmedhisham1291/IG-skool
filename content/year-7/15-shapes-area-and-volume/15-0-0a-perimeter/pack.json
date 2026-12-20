@@ -1,0 +1,543 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Perimeter",
+    "summary": "Find the distance all the way round a shape by adding every side.",
+    "notes_md": "## Remember\n\n**Perimeter** is the distance all the way round the edge of a shape.\n\n$$\\text{Rectangle: } P = 2 \\times (\\text{length} + \\text{width})$$\n\n## Key points\n\n- Walk round the edge and add **every** side.\n- Find any missing sides first.\n- A perimeter is a length, so write the unit: m or cm.\n- On squared paper, count the edges, not the squares.\n- Perimeter is the fence. Area is the carpet.\n\n## Example\n\nA rectangle is ${12\\text{ m}}$ long and ${7\\text{ m}}$ wide.\n\n${12 + 7 = 19}$, then ${2 \\times 19 = 38}$\n\nSo ${P = 38\\text{ m}}$.\n\n## Watch out\n\nCount the sides with no number too. If you add only the numbers you can see, the perimeter is too small.\n",
+    "mistakes": [
+      {
+        "wrong_md": "An L-shaped garden has sides $10$ m, $8$ m, $6$ m and $4$ m, and two sides with no number. ${10 + 8 + 6 + 4 = 28\\text{ m}}$.",
+        "why_md": "Only the numbers you can see were added. The two missing sides were left out.",
+        "right_md": "Find the missing sides first: ${10 - 6 = 4}$ m and ${8 - 4 = 4}$ m. Then ${10 + 8 + 6 + 4 + 4 + 4 = 36\\text{ m}}$."
+      },
+      {
+        "wrong_md": "A rectangle is $6$ cm by $4$ cm, so its perimeter is ${6 \\times 4 = 24\\text{ cm}^2}$.",
+        "why_md": "${6 \\times 4 = 24\\text{ cm}^2}$ is the **area**, the space inside. The perimeter is the distance round the edge.",
+        "right_md": "${6 + 4 + 6 + 4 = 20\\text{ cm}}$."
+      },
+      {
+        "wrong_md": "A garden is $12$ m long and $7$ m wide: ${12 + 7 = 19\\text{ m}}$ of fence.",
+        "why_md": "That fences only two sides. A rectangle has four: two lengths and two widths.",
+        "right_md": "${12 + 7 = 19}$, then double it: ${2 \\times 19 = 38\\text{ m}}$."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "p01-triangle",
+      "type": "numeric",
+      "stem_md": "A triangle has sides $5$, $7$ and $9$ cm long. What is its perimeter?",
+      "answer_key": {
+        "value": 21,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Walk round the edge and add every side: $5 + 7 + 9 = 21$. The perimeter is **$21$ cm**: a length, so the unit is cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "perimeter"]
+    },
+    {
+      "ref": "p02-triangle-m",
+      "type": "numeric",
+      "stem_md": "A triangle has sides $6$, $8$ and $11$ m long. What is its perimeter?",
+      "answer_key": {
+        "value": 25,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "Walk round the edge and add every side: $6 + 8 + 11 = 25$. The perimeter is **$25$ m**: a length, so the unit is m.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "perimeter"]
+    },
+    {
+      "ref": "p03-four-sides",
+      "type": "numeric",
+      "stem_md": "A shape with four sides has sides $4$, $6$, $5$ and $7$ cm long. What is its perimeter?",
+      "answer_key": {
+        "value": 22,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Walk round the edge and add every side: $4 + 6 + 5 + 7 = 22$. The perimeter is **$22$ cm**: a length, so the unit is cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "perimeter"]
+    },
+    {
+      "ref": "p04-rectangle-a",
+      "type": "numeric",
+      "stem_md": "A rectangle is $9$ cm long and $4$ cm wide. What is its perimeter?",
+      "answer_key": {
+        "value": 26,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "A rectangle has two lengths and two widths. Add one length and one width: $9 + 4 = 13$. Then double it: $2 \\times 13 = 26$. The perimeter is **$26$ cm**.\n\n$9 + 4 = 13$ alone counts only two of the four sides, and $9 \\times 4 = 36$ is the area, not the perimeter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rectangle", "perimeter"]
+    },
+    {
+      "ref": "p05-rectangle-b",
+      "type": "numeric",
+      "stem_md": "A rectangle is $15$ m long and $8$ m wide. What is its perimeter?",
+      "answer_key": {
+        "value": 46,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "A rectangle has two lengths and two widths. Add one length and one width: $15 + 8 = 23$. Then double it: $2 \\times 23 = 46$. The perimeter is **$46$ m**.\n\n$15 + 8 = 23$ alone counts only two of the four sides, and $15 \\times 8 = 120$ is the area, not the perimeter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rectangle", "perimeter"]
+    },
+    {
+      "ref": "p06-rectangle-c",
+      "type": "numeric",
+      "stem_md": "A rectangle is $11$ cm long and $6$ cm wide. What is its perimeter?",
+      "answer_key": {
+        "value": 34,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "A rectangle has two lengths and two widths. Add one length and one width: $11 + 6 = 17$. Then double it: $2 \\times 17 = 34$. The perimeter is **$34$ cm**.\n\n$11 + 6 = 17$ alone counts only two of the four sides, and $11 \\times 6 = 66$ is the area, not the perimeter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rectangle", "perimeter"]
+    },
+    {
+      "ref": "p07-square",
+      "type": "numeric",
+      "stem_md": "A square has sides of $7$ cm. What is its perimeter?",
+      "answer_key": {
+        "value": 28,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "A square has $4$ sides, all the same length. So the perimeter is $4 \\times 7 = 28$: **$28$ cm**. Every side counts, even the ones with no number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing sides", "perimeter"]
+    },
+    {
+      "ref": "p08-hexagon",
+      "type": "numeric",
+      "stem_md": "A regular hexagon has sides of $5$ cm. What is its perimeter?",
+      "answer_key": {
+        "value": 30,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "A regular hexagon has $6$ sides, all the same length. So the perimeter is $6 \\times 5 = 30$: **$30$ cm**. Every side counts, even the ones with no number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing sides", "perimeter"]
+    },
+    {
+      "ref": "p09-pentagon",
+      "type": "numeric",
+      "stem_md": "A regular pentagon has sides of $8$ m. What is its perimeter?",
+      "answer_key": {
+        "value": 40,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "A regular pentagon has $5$ sides, all the same length. So the perimeter is $5 \\times 8 = 40$: **$40$ m**. Every side counts, even the ones with no number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing sides", "perimeter"]
+    },
+    {
+      "ref": "p10-which-calc-a",
+      "type": "mcq",
+      "stem_md": "A rectangle is $13$ m long and $5$ m wide. Which calculation gives its perimeter?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$13 \\times 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$13 + 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2 \\times (13 + 5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2 \\times 13 + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Add one length and one width, then double it: **$2 \\times (13 + 5) = 36$** m. $13 \\times 5$ is the area. $13 + 5$ counts only two sides, and $2 \\times 13 + 5$ forgets the second width.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rectangle", "perimeter"]
+    },
+    {
+      "ref": "p11-which-calc-b",
+      "type": "mcq",
+      "stem_md": "A rectangle is $8$ cm long and $3$ cm wide. Which calculation gives its perimeter?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 \\times 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8 + 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2 \\times (8 + 3)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2 \\times 8 + 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Add one length and one width, then double it: **$2 \\times (8 + 3) = 22$** cm. $8 \\times 3$ is the area. $8 + 3$ counts only two sides, and $2 \\times 8 + 3$ forgets the second width.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rectangle", "perimeter"]
+    },
+    {
+      "ref": "p12-which-calc-c",
+      "type": "mcq",
+      "stem_md": "A rectangle is $20$ m long and $9$ m wide. Which calculation gives its perimeter?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$20 \\times 9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$20 + 9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2 \\times (20 + 9)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2 \\times 20 + 9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Add one length and one width, then double it: **$2 \\times (20 + 9) = 58$** m. $20 \\times 9$ is the area. $20 + 9$ counts only two sides, and $2 \\times 20 + 9$ forgets the second width.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rectangle", "perimeter"]
+    },
+    {
+      "ref": "p13-not-area-a",
+      "type": "mcq",
+      "stem_md": "A rectangle is $6$ cm long and $4$ cm wide. Which is its perimeter?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$24$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$20$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$24$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$10$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The perimeter is the distance round the edge: $6 + 4 + 6 + 4 = 20$, so **$20$ cm**. $24$ cm$^2$ is the area, the space inside, and $10$ cm goes round only half of the edge.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "perimeter and area", "perimeter"]
+    },
+    {
+      "ref": "p14-not-area-b",
+      "type": "mcq",
+      "stem_md": "A rectangle is $5$ cm long and $3$ cm wide. Which is its perimeter?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$15$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$16$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$15$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$8$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The perimeter is the distance round the edge: $5 + 3 + 5 + 3 = 16$, so **$16$ cm**. $15$ cm$^2$ is the area, the space inside, and $8$ cm goes round only half of the edge.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "perimeter and area", "perimeter"]
+    },
+    {
+      "ref": "p15-not-area-c",
+      "type": "mcq",
+      "stem_md": "A rectangle is $7$ cm long and $2$ cm wide. Which is its perimeter?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$14$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$18$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$14$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$9$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The perimeter is the distance round the edge: $7 + 2 + 7 + 2 = 18$, so **$18$ cm**. $14$ cm$^2$ is the area, the space inside, and $9$ cm goes round only half of the edge.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "perimeter and area", "perimeter"]
+    },
+    {
+      "ref": "p16-fence-field",
+      "type": "numeric",
+      "stem_md": "A field is a rectangle $25$ m long and $14$ m wide. How many metres of fence go all the way round it?",
+      "answer_key": {
+        "value": 78,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "A rectangle has two lengths and two widths. Add one length and one width: $25 + 14 = 39$. Then double it: $2 \\times 39 = 78$. The perimeter is **$78$ m**.\n\n$25 + 14 = 39$ alone counts only two of the four sides, and $25 \\times 14 = 350$ is the area, not the perimeter.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "rectangle", "perimeter"]
+    },
+    {
+      "ref": "p17-fence-garden",
+      "type": "numeric",
+      "stem_md": "A school garden is a rectangle $18$ m long and $9$ m wide. How many metres of fence go all the way round it?",
+      "answer_key": {
+        "value": 54,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "A rectangle has two lengths and two widths. Add one length and one width: $18 + 9 = 27$. Then double it: $2 \\times 27 = 54$. The perimeter is **$54$ m**.\n\n$18 + 9 = 27$ alone counts only two of the four sides, and $18 \\times 9 = 162$ is the area, not the perimeter.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "rectangle", "perimeter"]
+    },
+    {
+      "ref": "p18-ribbon-card",
+      "type": "numeric",
+      "stem_md": "Salma puts ribbon all the way round the edge of a rectangular card, $15$ cm long and $10$ cm wide. How many centimetres of ribbon does she need?",
+      "answer_key": {
+        "value": 50,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "A rectangle has two lengths and two widths. Add one length and one width: $15 + 10 = 25$. Then double it: $2 \\times 25 = 50$. The perimeter is **$50$ cm**.\n\n$15 + 10 = 25$ alone counts only two of the four sides, and $15 \\times 10 = 150$ is the area, not the perimeter.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "rectangle", "perimeter"]
+    },
+    {
+      "ref": "p19-mistake-a",
+      "type": "numeric",
+      "stem_md": "Sara finds the perimeter of a rectangle $12$ m long and $5$ m wide. She writes $12 + 5 = 17$ m. What is the correct perimeter?",
+      "answer_key": {
+        "value": 34,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "Sara added only two of the four sides. A rectangle has two lengths and two widths: $12 + 5 = 17$, then double it, $2 \\times 17 = 34$. The perimeter is **$34$ m**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "perimeter"]
+    },
+    {
+      "ref": "p20-mistake-b",
+      "type": "numeric",
+      "stem_md": "Nour finds the perimeter of a rectangle $9$ cm long and $4$ cm wide. She writes $9 + 4 = 13$ cm. What is the correct perimeter?",
+      "answer_key": {
+        "value": 26,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Nour added only two of the four sides. A rectangle has two lengths and two widths: $9 + 4 = 13$, then double it, $2 \\times 13 = 26$. The perimeter is **$26$ cm**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "perimeter"]
+    },
+    {
+      "ref": "p21-mistake-c",
+      "type": "numeric",
+      "stem_md": "Laila finds the perimeter of a rectangle $20$ m long and $6$ m wide. She writes $20 + 6 = 26$ m. What is the correct perimeter?",
+      "answer_key": {
+        "value": 52,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "Laila added only two of the four sides. A rectangle has two lengths and two widths: $20 + 6 = 26$, then double it, $2 \\times 26 = 52$. The perimeter is **$52$ m**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "perimeter"]
+    },
+    {
+      "ref": "p22-missing-l-a",
+      "type": "numeric",
+      "stem_md": "A shape has six sides, all at right angles. Going round it, the sides are: $10$ m along the bottom, $8$ m up, $6$ m along the top, then down $4$ m, then across and down to the start. What is its perimeter?",
+      "answer_key": {
+        "value": 36,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "The step across is $10 - 6 = 4$ m. The last side down is $8 - 4 = 4$ m. Then add every side: $10 + 8 + 6 + 4 + 4 + 4 = 36$. The perimeter is **$36$ m**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "missing sides", "multi-step", "perimeter"]
+    },
+    {
+      "ref": "p23-missing-l-b",
+      "type": "numeric",
+      "stem_md": "A shape has six sides, all at right angles. Going round it, the sides are: $12$ cm along the bottom, $9$ cm up, $5$ cm along the top, then down $3$ cm, then across and down to the start. What is its perimeter?",
+      "answer_key": {
+        "value": 42,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The step across is $12 - 5 = 7$ cm. The last side down is $9 - 3 = 6$ cm. Then add every side: $12 + 9 + 5 + 3 + 7 + 6 = 42$. The perimeter is **$42$ cm**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "missing sides", "multi-step", "perimeter"]
+    },
+    {
+      "ref": "p24-missing-l-c",
+      "type": "numeric",
+      "stem_md": "A shape has six sides, all at right angles. Going round it, the sides are: $14$ m along the bottom, $10$ m up, $8$ m along the top, then down $6$ m, then across and down to the start. What is its perimeter?",
+      "answer_key": {
+        "value": 48,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "The step across is $14 - 8 = 6$ m. The last side down is $10 - 6 = 4$ m. Then add every side: $14 + 10 + 8 + 6 + 6 + 4 = 48$. The perimeter is **$48$ m**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "missing sides", "multi-step", "perimeter"]
+    }
+  ],
+  "quiz": {
+    "title": "Perimeter: quiz",
+    "questions": [
+      {
+        "ref": "p01-triangle",
+        "slot": 1
+      },
+      {
+        "ref": "p02-triangle-m",
+        "slot": 1
+      },
+      {
+        "ref": "p03-four-sides",
+        "slot": 1
+      },
+      {
+        "ref": "p04-rectangle-a",
+        "slot": 2
+      },
+      {
+        "ref": "p05-rectangle-b",
+        "slot": 2
+      },
+      {
+        "ref": "p06-rectangle-c",
+        "slot": 2
+      },
+      {
+        "ref": "p07-square",
+        "slot": 3
+      },
+      {
+        "ref": "p08-hexagon",
+        "slot": 3
+      },
+      {
+        "ref": "p09-pentagon",
+        "slot": 3
+      },
+      {
+        "ref": "p10-which-calc-a",
+        "slot": 4
+      },
+      {
+        "ref": "p11-which-calc-b",
+        "slot": 4
+      },
+      {
+        "ref": "p12-which-calc-c",
+        "slot": 4
+      },
+      {
+        "ref": "p13-not-area-a",
+        "slot": 5
+      },
+      {
+        "ref": "p14-not-area-b",
+        "slot": 5
+      },
+      {
+        "ref": "p15-not-area-c",
+        "slot": 5
+      },
+      {
+        "ref": "p16-fence-field",
+        "slot": 6
+      },
+      {
+        "ref": "p17-fence-garden",
+        "slot": 6
+      },
+      {
+        "ref": "p18-ribbon-card",
+        "slot": 6
+      },
+      {
+        "ref": "p19-mistake-a",
+        "slot": 7
+      },
+      {
+        "ref": "p20-mistake-b",
+        "slot": 7
+      },
+      {
+        "ref": "p21-mistake-c",
+        "slot": 7
+      },
+      {
+        "ref": "p22-missing-l-a",
+        "slot": 8
+      },
+      {
+        "ref": "p23-missing-l-b",
+        "slot": 8
+      },
+      {
+        "ref": "p24-missing-l-c",
+        "slot": 8
+      }
+    ]
+  }
+}

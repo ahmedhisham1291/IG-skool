@@ -69,6 +69,21 @@ describe('books.json (W181)', () => {
     expect(parseYearBooks('{')).toEqual({ ok: false, issues: ['not JSON'] });
   });
 
+  it('reads a year with its main book only: every lesson stays in its own unit of that book', () => {
+    const parsed = parseYearBooks(
+      JSON.stringify({ ...minimal, main: { title: 'Learner 7' }, books: [] }),
+    );
+    if (!parsed.ok) throw new Error(parsed.issues.join('; '));
+    const places = placeLessons(parsed.books, [
+      { folder: 'perimeter', unit: { title: 'Shapes area and volume', position: 15 }, position: 0 },
+    ]);
+    expect(places.get('perimeter')?.section).toEqual({
+      title: 'Shapes area and volume',
+      position: 15,
+      book: 'Learner 7',
+    });
+  });
+
   it('moves a lesson to the other book, or shows it there too', () => {
     const parsed = parseYearBooks(JSON.stringify(minimal));
     if (!parsed.ok) throw new Error('books');

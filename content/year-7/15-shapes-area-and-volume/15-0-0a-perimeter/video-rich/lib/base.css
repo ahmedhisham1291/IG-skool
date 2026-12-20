@@ -1,0 +1,43 @@
+@font-face {
+  font-family: 'Jost';
+  font-weight: 100 900;
+  font-display: block;
+  src: url(/fonts/jost/jost-latin-wght-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-display: block;
+  src: url(/fonts/inter/inter-latin-wght-normal.woff2) format('woff2');
+}
+html,
+body {
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #0f2542;
+}
+#v {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+#cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 124px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, rgba(10, 26, 48, 0), rgba(10, 26, 48, 0.84) 26%);
+  color: #fff;
+  font: 500 44px Inter;
+  letter-spacing: -0.2px;
+  text-align: center;
+  padding: 10px 120px 0;
+  box-sizing: border-box;
+  line-height: 1.15;
+}

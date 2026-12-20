@@ -13,12 +13,13 @@
 // - A few style rules catch maths that renders but reads wrong (see `mathStyle` and `textStyle`).
 // - No option is empty, only its id or a bare letter, and no question is tagged with a school year
 //   (W121). A single-choice question worth more than 1 mark is a warning, not a failure.
-// - Every video/captions.vtt is WebVTT with cues in order, not overlapping, and slow enough to read.
+// - Every video/captions.vtt is WebVTT with cues in order, not overlapping, and slow enough to read;
+//   a video-rich/captions.vtt the same but for the speed (docs/adr/0116).
 // Node strips the types of the .ts files it imports (Node 22.18 or later).
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 
 import { parseMarkdown } from '../../apps/mobile/src/ui/math/markdown.ts';
 import { renderMathMarkdown } from '../../apps/web/src/ui/math-markdown-render.ts';
@@ -351,7 +352,7 @@ const seconds = (t) => {
 };
 
 /** The problems of one WebVTT file. */
-export function captionProblems(vtt) {
+export function captionProblems(vtt, { speed = true } = {}) {
   const problems = [];
   const text = vtt.replace(/\r\n?/g, '\n');
   if (!/^(?:\uFEFF)?WEBVTT(?:[ \t].*)?\n/.test(text)) problems.push('does not start with WEBVTT');
@@ -374,7 +375,7 @@ export function captionProblems(vtt) {
       problems.push(`a cue that starts before the last one ends: ${lines[at]}`);
     if (words === '') problems.push(`an empty cue: ${lines[at]}`);
     if (/[<>]/.test(words)) problems.push(`markup in a cue: ${words.slice(0, 40)}`);
-    if (to > from && words.length / (to - from) > MAX_CAPTION_CPS)
+    if (speed && to > from && words.length / (to - from) > MAX_CAPTION_CPS)
       problems.push(`a cue too fast to read: "${words.slice(0, 40)}"`);
     previousEnd = Math.max(previousEnd, to);
   }
@@ -409,7 +410,10 @@ function main() {
   const warnings = [];
   for (const file of contentFiles(join(ROOT, 'content'), 'captions.vtt')) {
     texts += 1;
-    for (const p of captionProblems(readFileSync(file, 'utf8')))
+    // A rich video draws its captions in the picture as the voice takes them (docs/adr/0116):
+    // its captions.vtt is a record of those times, so the reading speed is not checked there.
+    const rich = basename(dirname(file)) === 'video-rich';
+    for (const p of captionProblems(readFileSync(file, 'utf8'), { speed: !rich }))
       failures.push(`${relative(ROOT, file)}: ${p}`);
   }
   const files = [

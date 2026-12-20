@@ -102,5 +102,57 @@
   "md-e23-data": {
     "right": ["1.575", "1.575 GB", "1.575GB", "1.575 gigabytes"],
     "wrong": ["15.75", "0.1575", "1575", "1.575 MB"]
+  },
+  "md-n01-one-place-each": {
+    "right": ["0.63"],
+    "wrong": ["6.3", "0.063"]
+  },
+  "md-n02-two-digit-each": {
+    "right": ["6.72"],
+    "wrong": ["67.2", "0.672", "5.8"]
+  },
+  "md-n03-end-zero": {
+    "right": ["0.9"],
+    "wrong": ["0.09", "9", "0.009"]
+  },
+  "md-n04-four-places": {
+    "right": ["0.0063"],
+    "wrong": ["0.063", "0.63", "0.00063"]
+  },
+  "md-n07-tenths": {
+    "right": ["0.48"],
+    "wrong": ["4.8", "0.048", "1.4"]
+  },
+  "md-n08-whole-times-hundredths": {
+    "right": ["0.54"],
+    "wrong": ["5.4", "0.054", "54"]
+  },
+  "md-n09-two-digit-each": {
+    "right": ["7.68"],
+    "wrong": ["76.8", "0.768", "5.6"]
+  },
+  "md-n10-makes-three": {
+    "right": ["3"],
+    "wrong": ["0.3", "30", "0.03"]
+  },
+  "md-n11-four-places": {
+    "right": ["0.0012"],
+    "wrong": ["0.012", "0.12", "0.00012"]
+  },
+  "md-n12-cloth": {
+    "right": ["21", "21 pounds", "21.00"],
+    "wrong": ["2.1", "210", "10.9"]
+  },
+  "md-n13-tile": {
+    "right": ["0.1", "0.1 m²", "0.10"],
+    "wrong": ["1", "0.01", "0.001", "0.65"]
+  },
+  "md-n05-hanas-claim": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "md-n06-nours-estimate": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   }
 }
