@@ -58,8 +58,8 @@ select results_eq(
 select results_eq(
   format($$ select lessons_total, lessons_completed, avg_best_exam_pct from public.kid_subject_progress(%L)
      where subject_id = %L $$, tests.uid('kid1'), tests.uid('subject')),
-  $$ values (1::bigint, 1::bigint, 80.00::numeric) $$,
-  'the subject counts the lesson once');
+  $$ values (1::bigint, 1::bigint, null::numeric) $$,
+  'the subject counts the lesson once (its grade is the chapter exams'', none taken here, W192)');
 
 -- Placements of units that are not published are not given -------------------------------------
 select tests.clear_authentication();

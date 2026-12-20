@@ -101,16 +101,16 @@ Deno.test('save-progress: coverage grows no faster than the video can play', asy
 });
 
 Deno.test(
-  'save-progress: 90% watched completes the lesson once the exam is submitted',
+  'save-progress: 90% watched completes the lesson once the quiz is submitted',
   async () => {
     const env = setup();
     await save(env, 10);
     advance(env, 600_000);
     const watched = await save(env, 545);
     assert.equal(watched.watched_pct, 90.83);
-    assert.equal(watched.completed_at, null, 'the exam is not submitted yet');
+    assert.equal(watched.completed_at, null, 'the quiz is not submitted yet');
 
-    const { attempt } = await start(env, LEARN.exam1);
+    const { attempt } = await start(env, LEARN.quiz1);
     advance(env, 60_000);
     await submit(env, attempt.id, []);
     const doneAt = env.world.clock.toISOString();
@@ -119,9 +119,9 @@ Deno.test(
   },
 );
 
-Deno.test('save-progress: a submitted exam then 90% watched completes the lesson', async () => {
+Deno.test('save-progress: a submitted quiz then 90% watched completes the lesson', async () => {
   const env = setup();
-  const { attempt } = await start(env, LEARN.exam1);
+  const { attempt } = await start(env, LEARN.quiz1);
   await submit(env, attempt.id, []);
   await save(env, 10);
   advance(env, 600_000);
@@ -130,9 +130,9 @@ Deno.test('save-progress: a submitted exam then 90% watched completes the lesson
   assert.equal((await save(env, 560)).completed_at, env.world.clock.toISOString());
 });
 
-Deno.test('save-progress: a lesson without an exam completes on the video alone', async () => {
+Deno.test('save-progress: a lesson without a quiz completes on the video alone', async () => {
   const env = setup();
-  env.learning.assessments.delete(LEARN.exam1);
+  env.learning.assessments.delete(LEARN.quiz1);
   await save(env, 10);
   advance(env, 600_000);
   assert.notEqual((await save(env, 590)).completed_at, null);
@@ -182,3 +182,17 @@ Deno.test('save-progress: refuses bad times and ranges, and the old watched_s fi
   }
   assert.equal(env.learning.saveWatchCalls, 0);
 });
+
+Deno.test(
+  'save-progress: a recap item never completes, though watched to the end (adr 0112)',
+  async () => {
+    const env = setup();
+    env.learning.assessments.delete(LEARN.quiz1);
+    env.learning.recaps.add(LEARN.lesson1);
+    await save(env, 10);
+    advance(env, 600_000);
+    const p = await save(env, 600);
+    assert.equal(p.watched_pct, 100, 'its watching is still saved');
+    assert.equal(p.completed_at, null);
+  },
+);

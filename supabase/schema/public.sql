@@ -937,6 +937,21 @@ $$;
 ALTER FUNCTION "public"."can_see_kid"("kid" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."chapter_exam_best_pct"("p_kid" "uuid", "p_section" "uuid") RETURNS numeric
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select max(round(100 * t.score / t.max_score, 2))
+  from public.attempts t
+  join public.assessments a on a.id = t.assessment_id
+  where t.kid_id = p_kid and a.section_id = p_section and a.lesson_id is null and a.kind = 'exam'
+    and t.status = 'submitted' and t.score is not null and t.max_score > 0
+$$;
+
+
+ALTER FUNCTION "public"."chapter_exam_best_pct"("p_kid" "uuid", "p_section" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."check_app_setting"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -1107,6 +1122,30 @@ $$;
 ALTER FUNCTION "public"."check_lesson_placement"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."check_lesson_recap_cover"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not exists (select 1 from public.lessons where id = new.recap_id and kind = 'recap') then
+    raise exception 'a recap cover starts at a recap item' using errcode = '23514';
+  end if;
+  if not exists (select 1 from public.lessons where id = new.lesson_id and kind = 'lesson') then
+    raise exception 'a recap covers one-topic lessons only' using errcode = '23514';
+  end if;
+  if (select s.subject_id from public.lessons l join public.sections s on s.id = l.section_id where l.id = new.recap_id)
+     is distinct from
+     (select s.subject_id from public.lessons l join public.sections s on s.id = l.section_id where l.id = new.lesson_id) then
+    raise exception 'a recap covers lessons of its own subject' using errcode = '23514';
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."check_lesson_recap_cover"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."check_question_kind"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -1205,6 +1244,28 @@ $$;
 ALTER FUNCTION "public"."claim_notification_events"("p_limit" integer) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."lesson_mistakes_ok"("p" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_typeof(p) = 'array' and jsonb_array_length(p) <= 4
+    and not exists (
+      select 1 from jsonb_array_elements(p) m
+      where jsonb_typeof(m) <> 'object'
+        or (select count(*) from jsonb_object_keys(m)) <> 3
+        or jsonb_typeof(m -> 'wrong_md') is distinct from 'string'
+        or jsonb_typeof(m -> 'why_md') is distinct from 'string'
+        or jsonb_typeof(m -> 'right_md') is distinct from 'string'
+        or length(m ->> 'wrong_md') not between 1 and 2000
+        or length(m ->> 'why_md') not between 1 and 2000
+        or length(m ->> 'right_md') not between 1 and 2000
+    )
+$$;
+
+
+ALTER FUNCTION "public"."lesson_mistakes_ok"("p" "jsonb") OWNER TO "postgres";
+
+
 CREATE TABLE IF NOT EXISTS "public"."assessments" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "kind" "public"."assessment_kind" NOT NULL,
@@ -1286,7 +1347,11 @@ CREATE TABLE IF NOT EXISTS "public"."lessons" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "lab_slug" "text",
+    "kind" "text" DEFAULT 'lesson'::"text" NOT NULL,
+    "mistakes" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
+    CONSTRAINT "lessons_kind_check" CHECK (("kind" = ANY (ARRAY['lesson'::"text", 'recap'::"text"]))),
     CONSTRAINT "lessons_lab_slug_format" CHECK ((("char_length"("lab_slug") <= 80) AND ("lab_slug" ~ '^y(7|8|9|10|11|12)-[a-z0-9]+(-[a-z0-9]+)*$'::"text"))),
+    CONSTRAINT "lessons_mistakes_check" CHECK ("public"."lesson_mistakes_ok"("mistakes")),
     CONSTRAINT "lessons_title_check" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 160)))
 );
 
@@ -1295,6 +1360,14 @@ ALTER TABLE "public"."lessons" OWNER TO "postgres";
 
 
 COMMENT ON COLUMN "public"."lessons"."lab_slug" IS 'The lab bundled with the apps for this lesson, such as y8-1-3-square-cube-roots (W41).';
+
+
+
+COMMENT ON COLUMN "public"."lessons"."kind" IS 'lesson: a one-topic lesson; recap: an older video covering several lessons, never counted (W192, adr 0112).';
+
+
+
+COMMENT ON COLUMN "public"."lessons"."mistakes" IS 'Common mistakes of the lesson: at most 4 of { wrong_md, why_md, right_md } (W192, adr 0112).';
 
 
 
@@ -2321,13 +2394,16 @@ CREATE OR REPLACE FUNCTION "public"."lesson_completable"("p_lesson" "uuid") RETU
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
     AS $$
-  select exists (
-    select 1 from public.lesson_videos v
-    where v.lesson_id = p_lesson and v.status = 'ready' and coalesce(v.duration_s, 0) > 0
-  ) or exists (
-    select 1 from public.assessments a
-    where a.lesson_id = p_lesson and a.kind = 'exam' and a.published
-  );
+  select exists (select 1 from public.lessons l where l.id = p_lesson and l.kind = 'lesson')
+    and (
+      exists (
+        select 1 from public.lesson_videos v
+        where v.lesson_id = p_lesson and v.status = 'ready' and coalesce(v.duration_s, 0) > 0
+      ) or exists (
+        select 1 from public.assessments a
+        where a.lesson_id = p_lesson and a.kind = 'quiz' and a.published
+      )
+    );
 $$;
 
 
@@ -2364,7 +2440,7 @@ CREATE OR REPLACE VIEW "public"."v_section_progress" WITH ("security_invoker"='t
             WHEN (COALESCE("lp"."lessons_total", (0)::bigint) = 0) THEN (0)::numeric
             ELSE "round"(((100.0 * ("lp"."lessons_completed")::numeric) / ("lp"."lessons_total")::numeric), 2)
         END AS "completed_pct",
-    "lp"."avg_best_exam_pct",
+    "public"."chapter_exam_best_pct"("k"."id", "s"."id") AS "avg_best_exam_pct",
     "s"."subject_id",
     "s"."title" AS "section_title",
     "s"."position" AS "section_position",
@@ -2422,7 +2498,9 @@ CREATE OR REPLACE VIEW "public"."v_subject_progress" WITH ("security_invoker"='t
             WHEN ("count"("lp"."lesson_id") = 0) THEN (0)::numeric
             ELSE "round"(((100.0 * ("count"("lp"."completed_at"))::numeric) / ("count"("lp"."lesson_id"))::numeric), 2)
         END AS "completed_pct",
-    "round"("avg"("lp"."best_exam_pct"), 2) AS "avg_best_exam_pct",
+    ( SELECT "round"("avg"("public"."chapter_exam_best_pct"("k"."id", "cs"."id")), 2) AS "round"
+           FROM "public"."sections" "cs"
+          WHERE (("cs"."subject_id" = "su"."id") AND "cs"."published")) AS "avg_best_exam_pct",
     "max"("lp"."last_activity_at") AS "last_activity_at"
    FROM (("public"."profiles" "k"
      CROSS JOIN "public"."subjects" "su")
@@ -2437,7 +2515,7 @@ CREATE OR REPLACE VIEW "public"."v_subject_progress" WITH ("security_invoker"='t
 ALTER VIEW "public"."v_subject_progress" OWNER TO "postgres";
 
 
-COMMENT ON VIEW "public"."v_subject_progress" IS 'Per kid and published subject of any year that has a live lesson (W191): live lessons, completed lessons, average of the best exam percentages. RLS of the caller applies.';
+COMMENT ON VIEW "public"."v_subject_progress" IS 'Per kid and published subject of any year that has a live lesson (W191): completable lessons, completed lessons, and the average of the kid''s best chapter exam percentages (W192). RLS of the caller applies.';
 
 
 
@@ -5441,6 +5519,20 @@ COMMENT ON TABLE "public"."kid_sessions" IS 'The one registered device and auth 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."lesson_recap_covers" (
+    "recap_id" "uuid" NOT NULL,
+    "lesson_id" "uuid" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."lesson_recap_covers" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."lesson_recap_covers" IS 'The lessons a recap item covers, in the same subject (W192, adr 0112).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."lesson_videos" (
     "lesson_id" "uuid" NOT NULL,
     "mux_upload_id" "text",
@@ -5932,6 +6024,11 @@ ALTER TABLE ONLY "public"."lesson_progress"
 
 
 
+ALTER TABLE ONLY "public"."lesson_recap_covers"
+    ADD CONSTRAINT "lesson_recap_covers_pkey" PRIMARY KEY ("recap_id", "lesson_id");
+
+
+
 ALTER TABLE ONLY "public"."lesson_videos"
     ADD CONSTRAINT "lesson_videos_mux_asset_id_key" UNIQUE ("mux_asset_id");
 
@@ -6238,6 +6335,10 @@ CREATE INDEX "lesson_progress_lesson_idx" ON "public"."lesson_progress" USING "b
 
 
 
+CREATE INDEX "lesson_recap_covers_lesson_idx" ON "public"."lesson_recap_covers" USING "btree" ("lesson_id");
+
+
+
 CREATE INDEX "lesson_videos_text_tracks_idx" ON "public"."lesson_videos" USING "gin" ("text_tracks" "jsonb_path_ops");
 
 
@@ -6459,6 +6560,10 @@ CREATE OR REPLACE TRIGGER "lesson_placements_check" BEFORE INSERT OR UPDATE ON "
 
 
 CREATE OR REPLACE TRIGGER "lesson_progress_updated_at" BEFORE UPDATE ON "public"."lesson_progress" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "lesson_recap_covers_check" BEFORE INSERT OR UPDATE ON "public"."lesson_recap_covers" FOR EACH ROW EXECUTE FUNCTION "public"."check_lesson_recap_cover"();
 
 
 
@@ -6760,6 +6865,16 @@ ALTER TABLE ONLY "public"."lesson_progress"
 
 ALTER TABLE ONLY "public"."lesson_progress"
     ADD CONSTRAINT "lesson_progress_lesson_id_fkey" FOREIGN KEY ("lesson_id") REFERENCES "public"."lessons"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."lesson_recap_covers"
+    ADD CONSTRAINT "lesson_recap_covers_lesson_id_fkey" FOREIGN KEY ("lesson_id") REFERENCES "public"."lessons"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."lesson_recap_covers"
+    ADD CONSTRAINT "lesson_recap_covers_recap_id_fkey" FOREIGN KEY ("recap_id") REFERENCES "public"."lessons"("id") ON DELETE CASCADE;
 
 
 
@@ -7092,6 +7207,29 @@ CREATE POLICY "lesson_progress: kid, parent, teacher, admin read" ON "public"."l
 
 
 
+ALTER TABLE "public"."lesson_recap_covers" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "lesson_recap_covers: editor delete" ON "public"."lesson_recap_covers" FOR DELETE TO "authenticated" USING (( SELECT "public"."is_editor"() AS "is_editor"));
+
+
+
+CREATE POLICY "lesson_recap_covers: editor insert" ON "public"."lesson_recap_covers" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "public"."is_editor"() AS "is_editor"));
+
+
+
+CREATE POLICY "lesson_recap_covers: editor update" ON "public"."lesson_recap_covers" FOR UPDATE TO "authenticated" USING (( SELECT "public"."is_editor"() AS "is_editor")) WITH CHECK (( SELECT "public"."is_editor"() AS "is_editor"));
+
+
+
+CREATE POLICY "lesson_recap_covers: read with both lessons" ON "public"."lesson_recap_covers" FOR SELECT TO "authenticated" USING (((EXISTS ( SELECT 1
+   FROM "public"."lessons" "l"
+  WHERE ("l"."id" = "lesson_recap_covers"."recap_id"))) AND (EXISTS ( SELECT 1
+   FROM "public"."lessons" "l"
+  WHERE ("l"."id" = "lesson_recap_covers"."lesson_id")))));
+
+
+
 ALTER TABLE "public"."lesson_videos" ENABLE ROW LEVEL SECURITY;
 
 
@@ -7383,6 +7521,10 @@ CREATE POLICY "strong_session" ON "public"."lesson_placements" AS RESTRICTIVE TO
 
 
 CREATE POLICY "strong_session" ON "public"."lesson_progress" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."lesson_recap_covers" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -7694,6 +7836,12 @@ GRANT ALL ON FUNCTION "public"."can_see_kid"("kid" "uuid") TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."chapter_exam_best_pct"("p_kid" "uuid", "p_section" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."chapter_exam_best_pct"("p_kid" "uuid", "p_section" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."chapter_exam_best_pct"("p_kid" "uuid", "p_section" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."check_app_setting"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."check_app_setting"() TO "service_role";
 
@@ -7719,6 +7867,11 @@ GRANT ALL ON FUNCTION "public"."check_lesson_placement"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."check_lesson_recap_cover"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."check_lesson_recap_cover"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."check_question_kind"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."check_question_kind"() TO "service_role";
 
@@ -7735,6 +7888,12 @@ GRANT ALL ON TABLE "public"."notification_events" TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."claim_notification_events"("p_limit" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."claim_notification_events"("p_limit" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."lesson_mistakes_ok"("p" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."lesson_mistakes_ok"("p" "jsonb") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."lesson_mistakes_ok"("p" "jsonb") TO "service_role";
 
 
 
@@ -8607,6 +8766,11 @@ GRANT SELECT ON TABLE "public"."family_billing" TO "authenticated";
 
 GRANT ALL ON TABLE "public"."kid_sessions" TO "service_role";
 GRANT SELECT ON TABLE "public"."kid_sessions" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."lesson_recap_covers" TO "service_role";
+GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."lesson_recap_covers" TO "authenticated";
 
 
 

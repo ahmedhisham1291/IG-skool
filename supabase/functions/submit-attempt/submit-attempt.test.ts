@@ -139,10 +139,10 @@ Deno.test('submit-attempt: two submissions at once store one result', async () =
   assert.equal(env.learning.answers.length, 3);
 });
 
-Deno.test('submit-attempt: a submitted exam completes a watched lesson', async () => {
+Deno.test('submit-attempt: a submitted quiz completes a watched lesson (adr 0112)', async () => {
   const env = setup();
   watched(env, 92);
-  const { attempt } = await start(env, LEARN.exam1);
+  const { attempt } = await start(env, LEARN.quiz1);
   await submit(env, attempt.id, []);
   assert.equal(
     env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`)?.completed_at,
@@ -153,8 +153,8 @@ Deno.test('submit-attempt: a submitted exam completes a watched lesson', async (
 Deno.test('submit-attempt: an unwatched lesson is not completed', async () => {
   const env = setup();
   watched(env, 50);
-  const { attempt } = await start(env, LEARN.exam1);
-  await submit(env, attempt.id, ALL_RIGHT);
+  const { attempt } = await start(env, LEARN.quiz1);
+  await submit(env, attempt.id, []);
   assert.equal(env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`)?.completed_at, null);
 });
 
@@ -260,3 +260,14 @@ Deno.test('submit-attempt: a choice padded past its length is refused', async ()
   assert.equal(res.body.error?.code, 'bad_request');
   assert.equal(env.learning.attempts[0]?.status, 'in_progress');
 });
+
+Deno.test(
+  'submit-attempt: a submitted lesson exam no longer completes a lesson (adr 0112)',
+  async () => {
+    const env = setup();
+    watched(env, 95);
+    const { attempt } = await start(env, LEARN.exam1);
+    await submit(env, attempt.id, ALL_RIGHT);
+    assert.equal(env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`)?.completed_at, null);
+  },
+);

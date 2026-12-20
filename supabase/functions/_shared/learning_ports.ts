@@ -101,8 +101,10 @@ export type WatchOutcome =
 
 export interface LearningStore {
   getAssessment(id: string): Promise<Assessment | null>;
-  /** The published exam of a lesson, if any. */
-  getLessonExam(lessonId: string): Promise<Assessment | null>;
+  /** The published quiz of a lesson, if any (completion, adr 0112). */
+  getLessonQuiz(lessonId: string): Promise<Assessment | null>;
+  /** Whether the lesson is a recap item, which never completes (adr 0112). */
+  isRecap(lessonId: string): Promise<boolean>;
   /** Questions in order of position. */
   listQuestions(assessmentId: string): Promise<AssessmentQuestion[]>;
   getKeys(questionIds: string[]): Promise<Map<string, QuestionKey>>;

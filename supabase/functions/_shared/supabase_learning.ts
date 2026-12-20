@@ -71,15 +71,20 @@ export class SupabaseLearningStore implements LearningStore {
     return check(res, 'assessments.select') as Assessment | null;
   }
 
-  async getLessonExam(lessonId: string): Promise<Assessment | null> {
+  async getLessonQuiz(lessonId: string): Promise<Assessment | null> {
     const res = await this.db
       .from('assessments')
       .select(ASSESSMENT_COLUMNS)
       .eq('lesson_id', lessonId)
-      .eq('kind', 'exam')
+      .eq('kind', 'quiz')
       .eq('published', true)
       .maybeSingle();
-    return check(res, 'assessments.exam') as Assessment | null;
+    return check(res, 'assessments.quiz') as Assessment | null;
+  }
+
+  async isRecap(lessonId: string): Promise<boolean> {
+    const res = await this.db.from('lessons').select('kind').eq('id', lessonId).maybeSingle();
+    return (check(res, 'lessons.kind') as { kind: string } | null)?.kind === 'recap';
   }
 
   async listSharingExams(

@@ -178,11 +178,16 @@ export class FakeLearning implements LearningStore {
     const a = this.assessments.get(id);
     return Promise.resolve(a ? { ...a } : null);
   }
-  getLessonExam(lessonId: string) {
+  getLessonQuiz(lessonId: string) {
     const a = [...this.assessments.values()].find(
-      (x) => x.lesson_id === lessonId && x.kind === 'exam' && x.published,
+      (x) => x.lesson_id === lessonId && x.kind === 'quiz' && x.published,
     );
     return Promise.resolve(a ? { ...a } : null);
+  }
+  /** Lessons that are recap items (adr 0112). */
+  readonly recaps = new Set<string>();
+  isRecap(lessonId: string) {
+    return Promise.resolve(this.recaps.has(lessonId));
   }
   listQuestions(assessmentId: string) {
     const rows = [...(this.links.get(assessmentId) ?? [])].sort((a, b) => a.position - b.position);

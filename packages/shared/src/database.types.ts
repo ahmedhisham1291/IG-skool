@@ -1564,6 +1564,54 @@ export type Database = {
           },
         ];
       };
+      lesson_recap_covers: {
+        Row: {
+          created_at: string;
+          lesson_id: string;
+          recap_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          lesson_id: string;
+          recap_id: string;
+        };
+        Update: {
+          created_at?: string;
+          lesson_id?: string;
+          recap_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'lesson_recap_covers_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'lessons';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lesson_recap_covers_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'lesson_recap_covers_recap_id_fkey';
+            columns: ['recap_id'];
+            isOneToOne: false;
+            referencedRelation: 'lessons';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lesson_recap_covers_recap_id_fkey';
+            columns: ['recap_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
+        ];
+      };
       lesson_videos: {
         Row: {
           created_at: string;
@@ -1641,7 +1689,9 @@ export type Database = {
         Row: {
           created_at: string;
           id: string;
+          kind: string;
           lab_slug: string | null;
+          mistakes: NonNullable<Json>;
           notes_md: string;
           position: number;
           published_at: string | null;
@@ -1655,7 +1705,9 @@ export type Database = {
         Insert: {
           created_at?: string;
           id?: string;
+          kind?: string;
           lab_slug?: string | null;
+          mistakes?: NonNullable<Json>;
           notes_md?: string;
           position?: number;
           published_at?: string | null;
@@ -1668,7 +1720,9 @@ export type Database = {
         Update: {
           created_at?: string;
           id?: string;
+          kind?: string;
           lab_slug?: string | null;
+          mistakes?: NonNullable<Json>;
           notes_md?: string;
           position?: number;
           published_at?: string | null;
@@ -3142,6 +3196,7 @@ export type Database = {
       can_remove_attachment: { Args: { p_created_by: string }; Returns: boolean };
       can_see_attempt: { Args: { attempt: string }; Returns: boolean };
       can_see_kid: { Args: { kid: string }; Returns: boolean };
+      chapter_exam_best_pct: { Args: { p_kid: string; p_section: string }; Returns: number };
       check_rate_limit: { Args: { key: string; max: number; window_s: number }; Returns: boolean };
       claim_notification_events: {
         Args: { p_limit?: number };
@@ -3430,6 +3485,7 @@ export type Database = {
       };
       lesson_completable: { Args: { p_lesson: string }; Returns: boolean };
       lesson_is_live: { Args: { lesson: string }; Returns: boolean };
+      lesson_mistakes_ok: { Args: { p: Json }; Returns: boolean };
       lesson_progress_of_kids: {
         Args: { p_kids: string[]; p_subject?: string };
         Returns: {

@@ -4,7 +4,7 @@
 // grow at most as fast as the video can play since the last save (MAX_PLAYBACK_RATE, plus
 // HEARTBEAT_SLACK_S, both derived in the shared package from the player's speeds and heartbeat),
 // so a client cannot claim the whole video at once. Reaching
-// COMPLETION_WATCHED_PCT completes the lesson when its exam has been submitted.
+// COMPLETION_WATCHED_PCT completes the lesson when its quiz has been submitted (adr 0112).
 import type { z } from 'zod';
 import {
   AppError,
