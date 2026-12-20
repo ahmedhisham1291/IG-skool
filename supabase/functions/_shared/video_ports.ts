@@ -22,13 +22,18 @@ export interface VideoRecord {
   text_tracks: TextTrack[];
   /** Bumped on every write of text_tracks; a writer only applies its list to the version it read. */
   tracks_version: number;
+  /** When startUpload made the newest upload link of the row (E-13). */
+  upload_started_at: string | null;
 }
 
 export type VideoPatch = Partial<Omit<VideoRecord, 'lesson_id'>>;
 
 /** Columns that must still hold these values for a conditional update to apply. */
 export type VideoMatch = Partial<
-  Pick<VideoRecord, 'mux_upload_id' | 'next_upload_id' | 'tracks_version'>
+  Pick<
+    VideoRecord,
+    'mux_upload_id' | 'next_upload_id' | 'tracks_version' | 'mux_asset_id' | 'next_asset_id'
+  >
 >;
 
 export interface VideoStore {
@@ -44,6 +49,8 @@ export interface VideoStore {
   insertVideo(row: VideoRecord): Promise<boolean>;
   /** Updates the row while it still matches `match`. False when it no longer does. */
   updateVideo(lessonId: string, match: VideoMatch, patch: VideoPatch): Promise<boolean>;
+  /** Rows whose current or next upload has no asset and started before `startedBefore`. */
+  waitingUploads(startedBefore: string, limit: number): Promise<VideoRecord[]>;
 }
 
 export interface CaptionFiles {
@@ -74,6 +81,7 @@ export const EMPTY_VIDEO: Omit<VideoRecord, 'lesson_id'> = {
   next_error_message: null,
   text_tracks: [],
   tracks_version: 0,
+  upload_started_at: null,
 };
 
 export const PASSTHROUGH_PREFIX = 'igskool:lesson:';

@@ -13,4 +13,9 @@ export const output = z.object({
   /** Removals Storage refused in this run: the files stay queued and are listed last. */
   failed: z.number().int().min(0),
   more: z.boolean(),
+  /** Video uploads nobody finished, settled with Mux in this run (E-13). */
+  uploads: z.object({
+    adopted: z.number().int().min(0),
+    cleared: z.number().int().min(0),
+  }),
 });

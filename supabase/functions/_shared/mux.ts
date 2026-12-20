@@ -19,10 +19,20 @@ export interface NewTextTrack {
   passthrough: string;
 }
 
+/** A direct upload as Mux holds it now (E-13). */
+export interface UploadState {
+  /** `waiting`, `asset_created`, `errored`, `cancelled` or `timed_out`. */
+  status: string;
+  /** Set once the status is `asset_created`. */
+  assetId: string | null;
+}
+
 export interface MuxClient {
   /** A direct upload whose asset gets a signed playback id only. */
   createUpload(upload: NewUpload): Promise<{ id: string; url: string }>;
+  /** Mux refuses it (403) once the upload has left `waiting`. */
   cancelUpload(uploadId: string): Promise<void>;
+  uploadState(uploadId: string): Promise<UploadState>;
   deleteAsset(assetId: string): Promise<void>;
   createTextTrack(assetId: string, track: NewTextTrack): Promise<{ id: string; status: string }>;
   deleteTrack(assetId: string, trackId: string): Promise<void>;
@@ -92,6 +102,16 @@ export class MuxRestClient implements MuxClient {
     await this.#call('cancel upload', 'PUT', `/uploads/${encodeURIComponent(uploadId)}/cancel`);
   }
 
+  async uploadState(uploadId: string): Promise<UploadState> {
+    const data = await this.#call('get upload', 'GET', `/uploads/${encodeURIComponent(uploadId)}`);
+    if (typeof data.status !== 'string')
+      throw new Error('Mux get upload answered without a status');
+    return {
+      status: data.status,
+      assetId: typeof data.asset_id === 'string' ? data.asset_id : null,
+    };
+  }
+
   async deleteAsset(assetId: string): Promise<void> {
     try {
       await this.#call('delete asset', 'DELETE', `/assets/${encodeURIComponent(assetId)}`);
@@ -159,6 +179,8 @@ export class MockMuxClient implements MuxClient {
   readonly lostTracks = new Set<string>();
   /** Set to make every call fail, as when Mux is down. */
   failing = false;
+  /** What Mux says of an upload; `waiting` (or `cancelled` once cancelled) when not set. */
+  readonly uploadStates = new Map<string, UploadState>();
   /** Set to make only the creation of a text track fail. */
   failingTrackCreate = false;
   #n = 0;
@@ -175,8 +197,15 @@ export class MockMuxClient implements MuxClient {
   }
   cancelUpload(uploadId: string) {
     this.#check();
+    const known = this.uploadStates.get(uploadId);
+    if (known && known.status !== 'waiting') throw new MuxApiError(403, 'cancel upload');
     this.cancelledUploads.push(uploadId);
+    this.uploadStates.set(uploadId, { status: 'cancelled', assetId: null });
     return Promise.resolve();
+  }
+  uploadState(uploadId: string) {
+    this.#check();
+    return Promise.resolve(this.uploadStates.get(uploadId) ?? { status: 'waiting', assetId: null });
   }
   deleteAsset(assetId: string) {
     this.#check();

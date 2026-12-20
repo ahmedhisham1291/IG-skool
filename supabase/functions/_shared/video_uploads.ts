@@ -95,6 +95,7 @@ export async function startUpload(
     timeoutS: UPLOAD_URL_TTL_S,
   });
 
+  const upload_started_at = ctx.now().toISOString();
   let ok: boolean;
   let replacing = false;
   let stale: { upload: string | null; asset: string | null }[] = [];
@@ -103,6 +104,7 @@ export async function startUpload(
       lesson_id: lessonId,
       ...EMPTY_VIDEO,
       mux_upload_id: upload.id,
+      upload_started_at,
     });
   } else if (current.status === 'ready' && current.mux_playback_id) {
     replacing = true;
@@ -115,6 +117,7 @@ export async function startUpload(
         next_asset_id: null,
         next_status: 'uploading',
         next_error_message: null,
+        upload_started_at,
       },
     );
   } else {
@@ -125,7 +128,7 @@ export async function startUpload(
     ok = await videos.updateVideo(
       lessonId,
       { mux_upload_id: current.mux_upload_id },
-      { ...EMPTY_VIDEO, mux_upload_id: upload.id },
+      { ...EMPTY_VIDEO, mux_upload_id: upload.id, upload_started_at },
     );
   }
   if (!ok) {
