@@ -381,6 +381,16 @@ export function captionProblems(vtt) {
   return problems;
 }
 
+/** A lesson folder's pack.json, or null when the folder has none (read once, no check first). */
+function readPack(folder) {
+  try {
+    return JSON.parse(readFileSync(join(folder, 'pack.json'), 'utf8'));
+  } catch (error) {
+    if (error?.code === 'ENOENT' || error?.code === 'ENOTDIR') return null;
+    throw error;
+  }
+}
+
 function contentFiles(dir, name) {
   const found = [];
   for (const entry of readdirSync(dir).sort()) {
@@ -412,12 +422,7 @@ function main() {
     if (textsOf === packTexts)
       for (const p of assessmentProblems(parsed)) failures.push(`${where}: ${p}`);
     if (textsOf === unitTestTexts) {
-      const report = unitTestPool(parsed, (folder) => {
-        const path = join(dirname(file), folder, 'pack.json');
-        return statSync(path, { throwIfNoEntry: false })
-          ? JSON.parse(readFileSync(path, 'utf8'))
-          : null;
-      });
+      const report = unitTestPool(parsed, (folder) => readPack(join(dirname(file), folder)));
       for (const p of report.problems) failures.push(`${where}: ${p}`);
       for (const w of report.warnings) warnings.push(`${where} ${w}`);
     }
