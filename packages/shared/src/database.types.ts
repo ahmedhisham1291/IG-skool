@@ -3717,6 +3717,7 @@ export type Database = {
           weekly_email: boolean;
         }[];
       };
+      set_recap_covers: { Args: { p_lessons: string[]; p_recap: string }; Returns: number };
       setting_int: {
         Args: { p_default: number; p_key: string; p_max: number; p_min: number };
         Returns: number;
