@@ -29,6 +29,9 @@ values ('30000000-0000-4000-8000-000000000183', '30000000-0000-4000-8000-0000000
 insert into public.attempts (assessment_id, kid_id, status, submitted_at, score, max_score)
 select tests.uid('quiz1'), tests.uid('kid3'), 'submitted', now() - make_interval(secs => g), 1, 10
 from generate_series(1, 3000) g;
+-- With statistics that know those 3000 rows, a plan that is not driven by the kid ids read them all
+-- (review of #300): the reads must stay low after analyze too.
+analyze public.attempts;
 set local enable_seqscan = off;
 
 create function pg_temp.attempt_reads() returns bigint language sql as $$

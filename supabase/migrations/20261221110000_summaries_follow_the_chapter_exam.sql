@@ -2,11 +2,12 @@
 -- that W192 left on the old per-lesson exam, which no one-topic lesson has any more.
 --
 -- 1. The chapter grade is written once. chapter_exam_bests(kids) is a kid's best percentage on
---    each chapter's exam (a submitted attempt of a section exam), read in one pass over the
---    attempts of the listed kids. chapter_grades(kids, subject) is the average of those bests over
---    the published sections of published subjects in scope (the subject when one is given), null
---    while no chapter exam was handed in. chapter_exam_best_pct() and v_subject_progress read
---    through them, with the same answers as before.
+--    each chapter's exam (a submitted attempt of a published section exam, as
+--    v_unit_test_progress), read kid by kid through the attempts' kid index. chapter_grades(kids,
+--    subject) is the average of those bests over the published sections of published subjects in
+--    scope (the subject when one is given), null while no chapter exam was handed in.
+--    chapter_exam_best_pct() and v_subject_progress read through them, with the same answers as
+--    before except that a draft chapter exam no longer counts for the callers who can read it.
 -- 2. kids_progress_summary().avg_best_exam_pct, weekly_kid_summary().avg_grade_pct and the exam
 --    figures of admin_section_usage() and admin_usage_summary() now read the chapter exams.
 --    admin_section_usage().lessons_live counts one-topic lessons only (a recap item is never
@@ -22,20 +23,31 @@ language sql
 stable
 set search_path = ''
 as $$
-  -- The one rule of the chapter grade: the best submitted attempt of a section's exam (not a
-  -- lesson's), per kid and section. Runs as the caller, so the attempts policies decide.
-  select t.kid_id, a.section_id, max(round(100 * t.score / t.max_score, 2))
-  from public.attempts t
-  join public.assessments a on a.id = t.assessment_id
-  where t.kid_id = any (p_kids)
-    and a.section_id is not null and a.lesson_id is null and a.kind = 'exam'
-    and t.status = 'submitted' and t.score is not null and t.max_score > 0
-  group by t.kid_id, a.section_id
+  -- The one rule of the chapter grade: the best submitted attempt of a published section exam
+  -- (not a lesson's), per kid and section, as v_unit_test_progress.best_pct. Runs as the caller, so
+  -- the policies decide. As in lesson_progress_of_kids() (adr 0111), the exams are read once and
+  -- each kid's attempts by key (attempts_kid_idx), so a parent's or a class's read never touches
+  -- another family's attempts, whatever the statistics say.
+  with exams as materialized (
+    select a.id, a.section_id
+    from public.assessments a
+    where a.section_id is not null and a.lesson_id is null and a.kind = 'exam' and a.published
+  )
+  select k.id, b.section_id, b.best_pct
+  from (select distinct u.id from unnest(p_kids) as u(id)) k
+  cross join lateral (
+    select e.section_id, max(round(100 * t.score / t.max_score, 2)) as best_pct
+    from public.attempts t
+    join exams e on e.id = t.assessment_id
+    where t.kid_id = k.id
+      and t.status = 'submitted' and t.score is not null and t.max_score > 0
+    group by e.section_id
+  ) b
 $$;
 revoke all on function public.chapter_exam_bests(uuid[]) from public, anon;
 grant execute on function public.chapter_exam_bests(uuid[]) to authenticated, service_role;
 comment on function public.chapter_exam_bests(uuid[]) is
-  'Each listed kid''s best submitted percentage on each chapter exam (a section exam), in one pass; the caller''s policies apply (adr 0112).';
+  'Each listed kid''s best submitted percentage on each published chapter exam (a section exam), the exams read once and each kid''s attempts by key; the caller''s policies apply (adr 0112).';
 
 create function public.chapter_grades(p_kids uuid[], p_subject uuid default null)
 returns table (kid_id uuid, grade_pct numeric)

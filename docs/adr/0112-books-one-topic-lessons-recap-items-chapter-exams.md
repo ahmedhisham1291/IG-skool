@@ -236,18 +236,27 @@ its average), `weekly_kid_summary().avg_grade_pct` (the weekly email), and the e
 unchanged.
 
 - The rule is written once. `chapter_exam_bests(kids)` gives each kid's best submitted percentage on
-  each chapter exam (an exam with `section_id` and no `lesson_id`), in one pass over the attempts of
-  the listed kids, under the caller's policies. `chapter_grades(kids, subject)` averages those bests
+  each published chapter exam (an exam with `section_id` and no `lesson_id`, as
+  `v_unit_test_progress.best_pct`), under the caller's policies. A draft exam counts for no caller:
+  the admin and the service role read drafts, so the policies alone would let one count. As in
+  `lesson_progress_of_kids()` (adr 0111), the exams are read once and each kid's attempts by key
+  (`attempts_kid_idx`, a lateral join over the kid ids), so a parent's or a class's read never
+  touches another family's attempts, whatever the statistics: a set-wide `kid_id = any(...)` was
+  planned without the values and, after `analyze`, read every attempt (pgTAP 182 now analyzes).
+  Reading the exams once keeps the admin's read over every kid as fast as on main; a lateral join
+  that also read the exams per kid paid their policies 30,000 times. `chapter_grades(kids, subject)` averages those bests
   over the published sections of published subjects in scope (one subject when given, otherwise
   all), rounded to 2 places, with no row before a chapter exam is handed in.
   `chapter_exam_best_pct()` (and so `v_section_progress`) and `v_subject_progress` read through
-  them, with the same answers as before; the summaries and the weekly email read `chapter_grades()`,
+  them, with the same answers as before except for a draft chapter exam; the summaries and the weekly email read `chapter_grades()`,
   so a kid's grade is the same figure on every screen.
 - A kid's grade with no subject (the family list, the weekly email) averages the chapters of every
   published subject, as the lesson counts beside it already count every subject.
 - The admin's figures keep their 1-place rounding: per unit, the average of its kids' best chapter
   exam; overall, the average over every kid and live chapter with a chapter exam handed in (the old
-  figure averaged every kid and lesson). `lessons_live` counts one-topic lessons only.
+  figure averaged every kid and lesson). `admin_section_usage()` counts one-topic lessons only:
+  `lessons_live`, and the progress behind `kids_started` and `lessons_completed`, leave recap items
+  out.
 - The weekly email says "average chapter exam grade Z%" or "no chapter exam yet".
 - `v_lesson_progress` gains the lesson's `kind` as its last column, and `lesson_progress_of_kids()`,
   `kid_lesson_progress()`, `class_lesson_progress()` and `class_progress_by_kid()` carry it, so the
