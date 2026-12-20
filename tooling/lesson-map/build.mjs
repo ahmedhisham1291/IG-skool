@@ -18,7 +18,8 @@ export const CHAPTER_EXAM_SIZES = [
   { marks: 40, time_limit_s: 45 * 60, max_attempts: 2 },
   { marks: 30, time_limit_s: 35 * 60, max_attempts: 2 },
 ];
-// Fewest quiz questions a one-topic lesson needs before it is shown to kids.
+// Fewest quiz questions a one-topic lesson needs before it is shown to kids (a lesson with its
+// own video is shown with fewer, its quiz coming).
 export const LESSON_MIN_QUIZ = 3;
 
 const shortBook = (title) => `L${title.replace(/\D/g, '')}`;
@@ -140,7 +141,7 @@ export function build() {
             section_title: sec.title,
             title: l.title,
             idea: l.idea,
-            state: quiz.get(id).length >= LESSON_MIN_QUIZ ? 'publish' : 'not_yet',
+            state: quiz.get(id).length >= LESSON_MIN_QUIZ || l.rich ? 'publish' : 'not_yet',
             video: l.rich ? { pilot: l.rich } : null,
             notes: 'none yet',
             common_mistakes: 'none yet',

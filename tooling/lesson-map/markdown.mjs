@@ -71,7 +71,7 @@ export function toMarkdown(map) {
     '- **One topic per lesson.** Each book section is split into lessons of one idea each.',
     '- **Recap item.** Each old video becomes one recap item, listed directly below the lessons it covers. A video of Learner 8 only is a recap under Learner 8; a video of Learner 9 only, or a mixed video of both books, is a recap under Learner 9 only (your rule). Whether a mixed video may also serve Learner 8 is in the table "Mixed videos and Learner 8" for you to decide.',
     '- **Quiz questions** are the old quiz questions and the old spare questions of that topic. **Chapter exam questions** are the old exam questions of that topic: they go into the one exam of the chapter, never into a quiz.',
-    `- **Shown now:** a lesson is shown once it has at least 3 quiz questions; until its rich video and its short notes card exist it says so and points to the recap. Lessons marked "not yet" have nothing to use yet.`,
+    `- **Shown now:** a lesson is shown once it has at least 3 quiz questions or its own video; until its rich video and its short notes card exist it says so and points to the recap. Lessons marked "not yet" have nothing to use yet.`,
     '- **Notes:** "none yet" everywhere: short revision cards will be written new. The old long notes stay in the old lesson files.',
     '- **Common mistakes:** "none yet" everywhere: each lesson gets a short tab of two to four mistakes, written new.',
     '- **Lab:** "none yet" everywhere: each lesson gets a new lab of its own topic, written later. The old labs stay whole on their recap items. A chapter ends with the chapter lab (its lessons\' labs, once there are some) and then the chapter exam.',
@@ -88,7 +88,11 @@ export function toMarkdown(map) {
       `| ${b.title} | ${t.chapters} | ${t.lessons} | ${t.shown} | ${t.withRecap} | ${t.noVideo} | ${t.awaitingRich} | ${t.pilots} | ${t.recapItems} | ${t.quiz} | ${t.pool} | ${t.exams} |`,
     );
   }
-  out.push('', 'Learner 7: no lessons yet; the book is not shown until it has some.', '');
+  out.push(
+    '',
+    'Learner 7 is a book of its own from now on; it shows only the chapters that have a shown lesson (today: chapter 15, with Perimeter, once its video is in). Perimeter has no numbered section in the Learner 7 book (the book uses it in 2.2, unit 8 and unit 15), so it opens chapter 15 "Shapes, area and volume" as its own lesson, listed as 15.0.',
+    '',
+  );
   out.push(
     '## Mixed videos and Learner 8',
     '',

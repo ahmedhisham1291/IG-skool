@@ -85,7 +85,643 @@ export const OLD = {
 
 const one = (letter, title, idea, from) => [L(letter, title, idea, from ? { from } : {})];
 
+// Learner 7: no old lessons, so no recaps and no questions yet. Perimeter is used throughout the
+// book (2.2 formulae, 8 shapes, 15 area) but has no numbered section; by the owner's decision of
+// 20 Dec its one-topic lesson opens chapter 15, "Shapes, area and volume" (`section: '15.0'`).
+const LEARNER_7 = {
+  book: 'Learner 7',
+  units: [
+    {
+      number: 1,
+      title: 'Integers',
+      sections: [
+        {
+          number: '1.1',
+          title: 'Adding and subtracting integers',
+          lessons: one(
+            'a',
+            'Adding and subtracting integers',
+            'Add and subtract positive and negative integers on a number line.',
+          ),
+        },
+        {
+          number: '1.2',
+          title: 'Multiplying and dividing integers',
+          lessons: one(
+            'a',
+            'Multiplying and dividing integers',
+            'Multiply and divide an integer by a positive or negative integer.',
+          ),
+        },
+        {
+          number: '1.3',
+          title: 'Lowest common multiples',
+          lessons: one(
+            'a',
+            'Lowest common multiples',
+            'Find the lowest common multiple of two numbers by listing.',
+          ),
+        },
+        {
+          number: '1.4',
+          title: 'Highest common factors',
+          lessons: one(
+            'a',
+            'Highest common factors',
+            'Find the highest common factor of two numbers by listing.',
+          ),
+        },
+        {
+          number: '1.5',
+          title: 'Tests for divisibility',
+          lessons: one(
+            'a',
+            'Tests for divisibility',
+            'Use divisibility tests to find factors of large numbers.',
+          ),
+        },
+        {
+          number: '1.6',
+          title: 'Square roots and cube roots',
+          lessons: [
+            L(
+              'a',
+              'Square numbers and square roots',
+              'Know square numbers and their square roots.',
+            ),
+            L('b', 'Cube numbers and cube roots', 'Know cube numbers and their cube roots.'),
+          ],
+        },
+      ],
+    },
+    {
+      number: 2,
+      title: 'Expressions, formulae and equations',
+      sections: [
+        {
+          number: '2.1',
+          title: 'Constructing expressions',
+          lessons: one(
+            'a',
+            'Writing expressions',
+            'Use a letter for an unknown and write an expression.',
+          ),
+        },
+        {
+          number: '2.2',
+          title: 'Using expressions and formulae',
+          lessons: [
+            L(
+              'a',
+              'Substituting into expressions',
+              'Put numbers into an expression and work it out.',
+            ),
+            L('b', 'Writing and using formulae', 'Write a formula from words and use it.'),
+          ],
+        },
+        {
+          number: '2.3',
+          title: 'Collecting like terms',
+          lessons: one(
+            'a',
+            'Collecting like terms',
+            'Simplify an expression by collecting like terms.',
+          ),
+        },
+        {
+          number: '2.4',
+          title: 'Expanding brackets',
+          lessons: one(
+            'a',
+            'Expanding brackets',
+            'Multiply every term in a bracket by the term outside.',
+          ),
+        },
+        {
+          number: '2.5',
+          title: 'Constructing and solving equations',
+          lessons: one(
+            'a',
+            'Solving simple equations',
+            'Write and solve a one-step or two-step equation.',
+          ),
+        },
+        {
+          number: '2.6',
+          title: 'Inequalities',
+          lessons: one(
+            'a',
+            'Inequalities',
+            'Use a letter and an inequality sign for a range of numbers.',
+          ),
+        },
+      ],
+    },
+    {
+      number: 3,
+      title: 'Place value and rounding',
+      sections: [
+        {
+          number: '3.1',
+          title: 'Multiplying and dividing by powers of 10',
+          lessons: one(
+            'a',
+            'Powers of 10',
+            'Multiply and divide whole numbers and decimals by 10, 100 and 1000.',
+          ),
+        },
+        {
+          number: '3.2',
+          title: 'Rounding',
+          lessons: one(
+            'a',
+            'Rounding to decimal places',
+            'Round a number to a given number of decimal places.',
+          ),
+        },
+      ],
+    },
+    {
+      number: 4,
+      title: 'Decimals',
+      sections: [
+        {
+          number: '4.1',
+          title: 'Ordering decimals',
+          lessons: one('a', 'Ordering decimals', 'Compare and order decimals.'),
+        },
+        {
+          number: '4.2',
+          title: 'Adding and subtracting decimals',
+          lessons: one(
+            'a',
+            'Adding and subtracting decimals',
+            'Add and subtract decimals mentally and on paper.',
+          ),
+        },
+        {
+          number: '4.3',
+          title: 'Multiplying decimals',
+          lessons: one(
+            'a',
+            'Multiplying a decimal by a whole number',
+            'Multiply a decimal by a whole number.',
+          ),
+        },
+        {
+          number: '4.4',
+          title: 'Dividing decimals',
+          lessons: one(
+            'a',
+            'Dividing a decimal by a whole number',
+            'Divide a decimal by a whole number with short division.',
+          ),
+        },
+        {
+          number: '4.5',
+          title: 'Making decimal calculations easier',
+          lessons: one(
+            'a',
+            'Making decimal calculations easier',
+            'Choose a method that makes a decimal calculation easier.',
+          ),
+        },
+      ],
+    },
+    {
+      number: 5,
+      title: 'Angles and constructions',
+      sections: [
+        {
+          number: '5.1',
+          title: 'A sum of 360°',
+          lessons: [
+            L(
+              'a',
+              'Angles around a point',
+              'Use the fact that angles around a point add up to 360°.',
+            ),
+            L(
+              'b',
+              'Angles in a quadrilateral',
+              'Use the fact that the angles of a quadrilateral add up to 360°.',
+            ),
+          ],
+        },
+        {
+          number: '5.2',
+          title: 'Intersecting lines',
+          lessons: one(
+            'a',
+            'Intersecting and parallel lines',
+            'Find angles where lines cross and on parallel lines.',
+          ),
+        },
+        {
+          number: '5.3',
+          title: 'Drawing lines and quadrilaterals',
+          lessons: one(
+            'a',
+            'Drawing lines and quadrilaterals',
+            'Draw perpendicular and parallel lines and quadrilaterals accurately.',
+          ),
+        },
+      ],
+    },
+    {
+      number: 6,
+      title: 'Collecting data',
+      sections: [
+        {
+          number: '6.1',
+          title: 'Conducting an investigation',
+          lessons: one(
+            'a',
+            'Statistical questions',
+            'Plan how to collect data to answer a statistical question.',
+          ),
+        },
+        {
+          number: '6.2',
+          title: 'Taking a sample',
+          lessons: one('a', 'Taking a sample', 'Take a sample and see how its size matters.'),
+        },
+      ],
+    },
+    {
+      number: 7,
+      title: 'Fractions',
+      sections: [
+        {
+          number: '7.1',
+          title: 'Ordering fractions',
+          lessons: one('a', 'Ordering fractions', 'Compare and order fractions.'),
+        },
+        {
+          number: '7.2',
+          title: 'Adding mixed numbers',
+          lessons: one('a', 'Adding mixed numbers', 'Add two mixed numbers.'),
+        },
+        {
+          number: '7.3',
+          title: 'Multiplying fractions',
+          lessons: one('a', 'Multiplying fractions', 'Multiply two proper fractions.'),
+        },
+        {
+          number: '7.4',
+          title: 'Dividing fractions',
+          lessons: one('a', 'Dividing fractions', 'Divide one proper fraction by another.'),
+        },
+        {
+          number: '7.5',
+          title: 'Making fraction calculations easier',
+          lessons: one(
+            'a',
+            'Making fraction calculations easier',
+            'Choose a method that makes a fraction calculation easier.',
+          ),
+        },
+      ],
+    },
+    {
+      number: 8,
+      title: 'Shapes and symmetry',
+      sections: [
+        {
+          number: '8.1',
+          title: 'Identifying the symmetry of 2D shapes',
+          lessons: [
+            L('a', 'Line symmetry', 'Find the lines of symmetry of a shape.'),
+            L('b', 'Rotational symmetry', 'Find the order of rotational symmetry of a shape.'),
+          ],
+        },
+        {
+          number: '8.2',
+          title: 'Circles and polygons',
+          lessons: [
+            L('a', 'Parts of a circle', 'Name the parts of a circle.'),
+            L('b', 'Regular polygons', 'Recognise, describe and sketch regular polygons.'),
+          ],
+        },
+        {
+          number: '8.3',
+          title: 'Recognising congruent shapes',
+          lessons: one('a', 'Congruent shapes', 'Tell whether two shapes are congruent.'),
+        },
+        {
+          number: '8.4',
+          title: '3D shapes',
+          lessons: one(
+            'a',
+            '3D shapes and their views',
+            'Describe a 3D shape and draw its front, side and top views.',
+          ),
+        },
+      ],
+    },
+    {
+      number: 9,
+      title: 'Sequences and functions',
+      sections: [
+        {
+          number: '9.1',
+          title: 'Generating sequences (1)',
+          lessons: one('a', 'Term-to-term rules', 'Use a term-to-term rule to make a sequence.'),
+        },
+        {
+          number: '9.2',
+          title: 'Generating sequences (2)',
+          lessons: one(
+            'a',
+            'Sequences of patterns',
+            'Find the term-to-term rule of a sequence of patterns.',
+          ),
+        },
+        {
+          number: '9.3',
+          title: 'Using the nth term',
+          lessons: one('a', 'The nth term', 'Use algebra to describe the nth term of a sequence.'),
+        },
+        {
+          number: '9.4',
+          title: 'Representing simple functions',
+          lessons: one(
+            'a',
+            'Function machines',
+            'Work out inputs and outputs of a function machine.',
+          ),
+        },
+      ],
+    },
+    {
+      number: 10,
+      title: 'Percentages',
+      sections: [
+        {
+          number: '10.1',
+          title: 'Fractions, decimals and percentages',
+          lessons: one(
+            'a',
+            'Fractions, decimals and percentages',
+            'Change between fractions, decimals and percentages.',
+          ),
+        },
+        {
+          number: '10.2',
+          title: 'Percentages large and small',
+          lessons: one(
+            'a',
+            'Percentages large and small',
+            'Use percentages below 1% and above 100%.',
+          ),
+        },
+      ],
+    },
+    {
+      number: 11,
+      title: 'Graphs',
+      sections: [
+        {
+          number: '11.1',
+          title: 'Functions',
+          lessons: one(
+            'a',
+            'Linear functions',
+            'Describe a situation in words or as a linear function.',
+          ),
+        },
+        {
+          number: '11.2',
+          title: 'Graphs of functions',
+          lessons: one(
+            'a',
+            'Plotting a linear graph',
+            'Plot the graph of a linear function from a table.',
+          ),
+        },
+        {
+          number: '11.3',
+          title: 'Lines parallel to the axes',
+          lessons: one(
+            'a',
+            'Lines parallel to the axes',
+            'Recognise lines such as x = 2 and y = −1.',
+          ),
+        },
+        {
+          number: '11.4',
+          title: 'Interpreting graphs',
+          lessons: one('a', 'Rates of change', 'Read a graph that shows a rate of change.'),
+        },
+      ],
+    },
+    {
+      number: 12,
+      title: 'Ratio and proportion',
+      sections: [
+        {
+          number: '12.1',
+          title: 'Simplifying ratios',
+          lessons: one('a', 'Simplifying ratios', 'Simplify and compare ratios.'),
+        },
+        {
+          number: '12.2',
+          title: 'Sharing in a ratio',
+          lessons: one(
+            'a',
+            'Sharing in a ratio',
+            'Divide an amount in two parts in a given ratio.',
+          ),
+        },
+        {
+          number: '12.3',
+          title: 'Using direct proportion',
+          lessons: one(
+            'a',
+            'The unitary method',
+            'Solve a direct proportion problem by finding one unit first.',
+          ),
+        },
+      ],
+    },
+    {
+      number: 13,
+      title: 'Probability',
+      sections: [
+        {
+          number: '13.1',
+          title: 'The probability scale',
+          lessons: one('a', 'The probability scale', 'Place a probability on a scale from 0 to 1.'),
+        },
+        {
+          number: '13.2',
+          title: 'Mutually exclusive outcomes',
+          lessons: one(
+            'a',
+            'Equally likely outcomes',
+            'Find a theoretical probability from equally likely outcomes.',
+          ),
+        },
+        {
+          number: '13.3',
+          title: 'Experimental probabilities',
+          lessons: one(
+            'a',
+            'Experimental probabilities',
+            'Estimate a probability from an experiment.',
+          ),
+        },
+      ],
+    },
+    {
+      number: 14,
+      title: 'Position and transformation',
+      sections: [
+        {
+          number: '14.1',
+          title: 'Maps and plans',
+          lessons: one(
+            'a',
+            'Scales on maps and plans',
+            'Use a scale to change between drawing and real lengths.',
+          ),
+        },
+        {
+          number: '14.2',
+          title: 'The distance between two points',
+          lessons: one(
+            'a',
+            'Distance between two points',
+            'Find the distance between two points on a horizontal or vertical line.',
+          ),
+        },
+        {
+          number: '14.3',
+          title: 'Translating 2D shapes',
+          lessons: one('a', 'Translations', 'Find the coordinates of a shape after a translation.'),
+        },
+        {
+          number: '14.4',
+          title: 'Reflecting shapes',
+          lessons: one(
+            'a',
+            'Reflections in the axes',
+            'Reflect a shape in the x-axis or the y-axis.',
+          ),
+        },
+        {
+          number: '14.5',
+          title: 'Rotating shapes',
+          lessons: one('a', 'Rotations', 'Rotate a shape 90° or 180° about a centre.'),
+        },
+        {
+          number: '14.6',
+          title: 'Enlarging shapes',
+          lessons: one('a', 'Enlargements', 'Enlarge a shape by a whole-number scale factor.'),
+        },
+      ],
+    },
+    {
+      number: 15,
+      title: 'Shapes, area and volume',
+      sections: [
+        {
+          number: '15.0',
+          title: 'Perimeter',
+          lessons: [
+            L('a', 'Perimeter', 'Find the perimeter: the distance all the way round a shape.', {
+              rich: 'w185-perimeter-rich',
+            }),
+          ],
+        },
+        {
+          number: '15.1',
+          title: 'Converting between units for area',
+          lessons: one('a', 'Units of area', 'Convert between mm², cm² and m².'),
+        },
+        {
+          number: '15.2',
+          title: 'Using hectares',
+          lessons: one('a', 'Hectares', 'Convert between hectares and square metres.'),
+        },
+        {
+          number: '15.3',
+          title: 'The area of a triangle',
+          lessons: one(
+            'a',
+            'Area of a triangle',
+            'Work out the area of a triangle as half base times height.',
+          ),
+        },
+        {
+          number: '15.4',
+          title: 'Calculating the volume of cubes and cuboids',
+          lessons: one('a', 'Volume of a cuboid', 'Work out the volume of a cube or cuboid.'),
+        },
+        {
+          number: '15.5',
+          title: 'Calculating the surface area of cubes and cuboids',
+          lessons: one(
+            'a',
+            'Surface area of a cuboid',
+            'Work out the surface area of a cube or cuboid.',
+          ),
+        },
+      ],
+    },
+    {
+      number: 16,
+      title: 'Interpreting results',
+      sections: [
+        {
+          number: '16.1',
+          title: 'Two-way tables',
+          lessons: one('a', 'Two-way tables', 'Draw and read a two-way table.'),
+        },
+        {
+          number: '16.2',
+          title: 'Dual and compound bar charts',
+          lessons: one(
+            'a',
+            'Dual and compound bar charts',
+            'Draw and read dual and compound bar charts.',
+          ),
+        },
+        {
+          number: '16.3',
+          title: 'Pie charts and waffle diagrams',
+          lessons: one(
+            'a',
+            'Pie charts and waffle diagrams',
+            'Draw and read pie charts and waffle diagrams.',
+          ),
+        },
+        {
+          number: '16.4',
+          title: 'Infographics',
+          lessons: one('a', 'Infographics', 'Read and draw an infographic.'),
+        },
+        {
+          number: '16.5',
+          title: 'Representing data',
+          lessons: one('a', 'Choosing a diagram', 'Choose how to represent a set of data.'),
+        },
+        {
+          number: '16.6',
+          title: 'Using statistics',
+          lessons: one(
+            'a',
+            'Averages and range',
+            'Describe data with the mode, median, mean and range.',
+          ),
+        },
+      ],
+    },
+  ],
+};
+
 export const BOOKS = [
+  LEARNER_7,
   {
     book: 'Learner 8',
     units: [
@@ -1838,11 +2474,4 @@ export const OLD_BOOK = {
   [D9]: 'mixed',
 };
 
-// The Perimeter pilot teaches an idea that is not a section of either book.
-export const UNPLACED_PILOTS = [
-  {
-    rich: 'w185-perimeter-rich',
-    title: 'Perimeter',
-    idea: 'The perimeter is the distance all the way round a shape.',
-  },
-];
+export const UNPLACED_PILOTS = [];
