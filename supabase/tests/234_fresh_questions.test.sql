@@ -93,7 +93,7 @@ select tests.clear_authentication();
 update public.attempts set question_ids = array[tests.uid('question1')] where id = tests.uid('attempt1');
 update public.attempts set question_ids = array[tests.uid('question1')] where id = tests.uid('attempt3');
 
-select tests.authenticate_as(tests.uid('kid1'));
+select tests.authenticate_kid(tests.uid('kid1'));
 select results_eq(
   $$ select id, question_ids from public.attempts where question_ids is not null $$,
   $$ values (tests.uid('attempt1'), array[tests.uid('question1')]) $$,
