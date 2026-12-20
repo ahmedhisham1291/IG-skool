@@ -4,6 +4,7 @@ export * from './coverage.ts';
 export * from './progress.ts';
 export * from './placements.ts';
 export * from './class-grid.ts';
+export * from './all-rows.ts';
 export * from './unit-test-progress.ts';
 export * from './video.ts';
 export * from './notifications.ts';

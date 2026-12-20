@@ -4,8 +4,10 @@
 // says whether the kid's lessons are open or the kid should ask the parent. billing-state answers
 // a parent or a kid only, so it is asked for the signed-in kid's own outline only; a teacher
 // looking at a kid sees the lessons as open, and the server decides what they may read.
-// Every list is counted and read whole (docs/adr/0079): the Data API answers at most 1,000 rows,
-// and an outline with lessons missing, or a recap read as a lesson, fails instead.
+// Every list is counted and read whole in pages of 1,000 (docs/adr/0079): the Data API answers at
+// most 1,000 rows per request. Each read orders by its function's own order with a unique key
+// last, so the pages of one list never overlap or skip; a list that stays shorter than the server
+// counted fails instead of an outline with lessons missing, or a recap read as a lesson.
 
 import {
   type KidBillingState,
@@ -20,7 +22,7 @@ import {
   unitTestProgressRow,
 } from '@ig-skool/shared';
 import { z } from 'zod';
-import { db, parseResult, parseWholeList } from '@/lib/db';
+import { db, parseResult, readWholeList } from '@/lib/db';
 import { callFunction } from '@/lib/functions';
 import type { LessonFacts, RecapCover } from '../model/chapter';
 import { buildOutline, type Outline } from '../model/outline';
@@ -31,24 +33,30 @@ const factsRow = z.object({
   lab_slug: z.string().nullable(),
 });
 const coverRow = z.object({ recap_id: z.string(), lesson_id: z.string() });
+/** Every list asks for the exact total, which `readWholeList` checks the rows against. */
+const counted = { count: 'exact' } as const;
 
 /** Each live lesson's kind and lab, and the recap covers (docs/adr/0112); RLS decides which. */
 async function fetchLessonFacts(): Promise<{
   facts: Map<string, LessonFacts>;
   covers: RecapCover[];
 }> {
-  const client = db();
-  const [lessons, covers] = await Promise.all([
-    client.from('lessons').select('id, kind, lab_slug', { count: 'exact' }),
-    client.from('lesson_recap_covers').select('recap_id, lesson_id', { count: 'exact' }),
+  const [facts, covers] = await Promise.all([
+    readWholeList(factsRow, 'lesson kinds', (from, to) =>
+      db().from('lessons').select('id, kind, lab_slug', counted).order('id').range(from, to),
+    ),
+    readWholeList(coverRow, 'recap covers', (from, to) =>
+      db()
+        .from('lesson_recap_covers')
+        .select('recap_id, lesson_id', counted)
+        .order('recap_id')
+        .order('lesson_id')
+        .range(from, to),
+    ),
   ]);
-  const facts = parseWholeList(factsRow, lessons, 'lesson kinds');
   return {
     facts: new Map(facts.map((r) => [r.id, { kind: r.kind, labSlug: r.lab_slug }])),
-    covers: parseWholeList(coverRow, covers, 'recap covers').map((r) => ({
-      recapId: r.recap_id,
-      lessonId: r.lesson_id,
-    })),
+    covers: covers.map((r) => ({ recapId: r.recap_id, lessonId: r.lesson_id })),
   };
 }
 
@@ -79,23 +87,62 @@ export async function fetchLessonsOpen(): Promise<boolean> {
 
 /** `own` is true when `kidId` is the signed-in user, the kid reading their own outline. */
 export async function fetchOutline(kidId: string, own: boolean): Promise<Outline> {
-  const client = db();
-  const counted = { count: 'exact' } as const;
+  const kid = { p_kid: kidId };
   const [subjects, sections, lessons, placements, unitTests, open, extra] = await Promise.all([
-    client.rpc(PROGRESS_RPC.kidSubjects, { p_kid: kidId }, counted),
-    client.rpc(PROGRESS_RPC.kidSections, { p_kid: kidId }, counted),
-    client.rpc(PROGRESS_RPC.kidLessons, { p_kid: kidId }, counted),
-    client.rpc(PROGRESS_RPC.kidPlacements, { p_kid: kidId }, counted),
-    client.rpc(PROGRESS_RPC.kidUnitTests, { p_kid: kidId }, counted),
+    readWholeList(subjectProgressRow, 'subject progress', (from, to) =>
+      db()
+        .rpc(PROGRESS_RPC.kidSubjects, kid, counted)
+        .order('subject_position')
+        .order('subject_title')
+        .order('subject_id')
+        .range(from, to),
+    ),
+    readWholeList(sectionProgressRow, 'section progress', (from, to) =>
+      db()
+        .rpc(PROGRESS_RPC.kidSections, kid, counted)
+        .order('section_position')
+        .order('section_title')
+        .order('section_id')
+        .range(from, to),
+    ),
+    readWholeList(lessonProgressRow, 'lesson progress', (from, to) =>
+      db()
+        .rpc(PROGRESS_RPC.kidLessons, kid, counted)
+        .order('subject_position')
+        .order('section_position')
+        .order('lesson_position')
+        .order('lesson_title')
+        .order('lesson_id')
+        .range(from, to),
+    ),
+    // The function orders by the unit's position, which it does not answer; (lesson, unit) is
+    // unique (lesson_placements_once), and the outline sorts a unit's lessons itself.
+    readWholeList(lessonPlacementRow, 'lesson placements', (from, to) =>
+      db()
+        .rpc(PROGRESS_RPC.kidPlacements, kid, counted)
+        .order('section_id')
+        .order('position')
+        .order('lesson_id')
+        .range(from, to),
+    ),
+    readWholeList(unitTestProgressRow, 'unit test progress', (from, to) =>
+      db()
+        .rpc(PROGRESS_RPC.kidUnitTests, kid, counted)
+        .order('subject_position')
+        .order('section_position')
+        .order('section_id')
+        .order('assessment_id')
+        .range(from, to),
+    ),
     own ? fetchLessonsOpen() : true,
     fetchLessonFacts(),
   ]);
   return buildOutline({
-    subjects: parseWholeList(subjectProgressRow, subjects, 'subject progress'),
-    sections: parseWholeList(sectionProgressRow, sections, 'section progress'),
-    lessons: parseWholeList(lessonProgressRow, lessons, 'lesson progress'),
-    placements: parseWholeList(lessonPlacementRow, placements, 'lesson placements'),
-    unitTests: parseWholeList(unitTestProgressRow, unitTests, 'unit test progress'),
+    subjects,
+    sections,
+    lessons,
+    placements,
+    unitTests,
     open,
     facts: extra.facts,
     covers: extra.covers,

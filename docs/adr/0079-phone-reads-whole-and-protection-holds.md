@@ -44,3 +44,32 @@
 - A class of more than 1,000 kids fails loudly on the phone; no real class is that size.
 - After protection holds, the module's own tag keeps later calls from reaching native code, so a
   key window that changes later is not re-protected by this code (unchanged from before).
+
+## Addendum, 21 December 2026: the kid's outline is read in pages
+
+- Context: since docs/adr/0112 every kid sees every published year, and the lesson map plans
+  about 280 lessons and 36 recap items for Years 7 to 9 alone, with Years 10 to 12 to follow. The
+  outline's lists (#301: `lessons`, `lesson_recap_covers` and the five progress functions) were
+  each one counted request, so the day one passed 1,000 rows every kid's Learn and Progress pages
+  would show the error and Retry for ever.
+- Decision: the panel's paged reader moves to `packages/shared` (`api/all-rows.ts`,
+  `readAllRows`), and both apps read through it: the panel through its thin wrapper in
+  `apps/web/src/lib/data/all-rows.ts` (its logger), the phone through `readWholeList` in
+  `src/lib/db.ts`. The first page is the one request of before (`.range(0, 999)`); only a list
+  past 1,000 rows asks for more pages, four at a time. When the count and the rows disagree the
+  whole list is read once more, and if they still disagree the read fails as `internal`.
+- Each paged read names a total order that is the same on every request, because PostgREST
+  applies `offset` and `limit` (what `.range()` sends, on a table and on a function call alike)
+  to the outer query: the progress functions keep their own order (subject, section and lesson
+  positions, titles, then the id), `kid_unit_test_progress` adds `assessment_id`, and
+  `kid_lesson_placements`, whose own order uses a unit position it does not answer, is ordered by
+  `section_id, position, lesson_id` (unique by `lesson_placements_once`; the outline sorts a
+  unit's lessons itself). `lessons` orders by `id`, `lesson_recap_covers` by its key.
+- The e2e suite (`supabase/functions/e2e/flows.e2e.ts`) proves on the local stack that each of
+  these reads, asked as a kid with a strong session, answers a count equal to its rows, and that
+  a function read ranged to one row by `offset` and `limit` (what `.range()` sends) keeps the full
+  count. A `Range: 0-0` header is honoured on a GET call of a function only: on a POST, which
+  supabase-js sends for `rpc()`, the stack answered every row (seen in CI), so the reader never
+  relies on that header.
+- Option not taken: one request with a larger `max_rows`. It moves the cliff instead of removing
+  it, and the hosted project's limit is not ours to rely on.
