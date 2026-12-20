@@ -54,7 +54,7 @@ insert into reads values ('teacher class', pg_temp.attempt_reads());
 select is(
   (select array_agg((kid_id, lessons_completed, avg_best_exam_pct)::text order by kid_id) from parent_rows),
   array[
-    format('(%s,1,80.00)', tests.uid('kid1')),
+    format('(%s,1,)', tests.uid('kid1')), -- a lesson's own exam is no grade since W192 (adr 0112)
     format('(%s,0,)', tests.uid('kid2'))
   ], 'a parent''s summary still lists their own kids with the same figures'
 );

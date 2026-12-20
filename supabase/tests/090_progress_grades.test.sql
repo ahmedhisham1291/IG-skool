@@ -102,15 +102,16 @@ select throws_ok(
   '22023', null, 'p_limit above 200 is refused'
 );
 
--- Summaries.
+-- Summaries. The world's exam is a lesson's own exam, which is no grade since W192: the grade is
+-- the chapter exam's (adr 0112, pgTAP 236).
 select results_eq(
   $$ select kid_id, lessons_total, lessons_completed, completed_pct, avg_best_exam_pct
      from public.kids_progress_summary(p_subject => tests.uid('subject'))
      where kid_id in (tests.uid('kid1'), tests.uid('kid2'), tests.uid('kid3')) order by kid_id $$,
   $$ values
-       (tests.uid('kid1'), 2, 1, 50.00::numeric, 80.00::numeric),
+       (tests.uid('kid1'), 2, 1, 50.00::numeric, null::numeric),
        (tests.uid('kid2'), 2, 0, 0.00::numeric, null::numeric),
-       (tests.uid('kid3'), 2, 0, 0.00::numeric, 50.00::numeric) $$,
+       (tests.uid('kid3'), 2, 0, 0.00::numeric, null::numeric) $$,
   'admin summary: every active kid with their numbers in a subject'
 );
 select results_eq(

@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(14);
+select plan(16);
 
 select tests.make_world();
 
@@ -87,6 +87,43 @@ select throws_ok(
   $$ insert into public.assessment_questions (assessment_id, question_id, position, marks, slot)
      values ((select id from pool_exam), '71000000-0000-4000-8000-000000000003'::uuid, 9, 3, 101) $$,
   '23514', null, 'a slot is between 1 and 100');
+
+-- sync_unit_test() carries each item's slot, and an item sent with slot null loses it (review 20 Dec
+-- night, S-3).
+select tests.clear_authentication();
+create temp table synced (n integer primary key, j jsonb);
+grant all on synced to service_role;
+create function pg_temp.slots() returns setof record language sql as $$
+  select aq.question_id, aq.slot from public.assessment_questions aq
+  where aq.assessment_id = (select (j ->> 'assessment_id')::uuid from synced where n = 1)
+  order by aq.position
+$$;
+set local role service_role;
+insert into synced select 1, public.sync_unit_test('year-8/234-slots', '20000000-0000-4000-8000-000000000002',
+  '{"title": "Slots test", "time_limit_s": 1800, "max_attempts": 2}'::jsonb,
+  '[{"question_id": "71000000-0000-4000-8000-000000000001", "slot": 4},
+    {"question_id": "71000000-0000-4000-8000-000000000002", "slot": 4},
+    {"question_id": "71000000-0000-4000-8000-000000000003"}]'::jsonb,
+  repeat('d', 64));
+reset role;
+select results_eq(
+  $$ select * from pg_temp.slots() as s(question_id uuid, slot integer) $$,
+  $$ values ('71000000-0000-4000-8000-000000000001'::uuid, 4), ('71000000-0000-4000-8000-000000000002'::uuid, 4),
+            ('71000000-0000-4000-8000-000000000003'::uuid, null::integer) $$,
+  'a unit test synced with slots keeps them');
+set local role service_role;
+insert into synced select 2, public.sync_unit_test('year-8/234-slots', '20000000-0000-4000-8000-000000000002',
+  '{"title": "Slots test", "time_limit_s": 1800, "max_attempts": 2}'::jsonb,
+  '[{"question_id": "71000000-0000-4000-8000-000000000001", "slot": 4},
+    {"question_id": "71000000-0000-4000-8000-000000000002", "slot": null},
+    {"question_id": "71000000-0000-4000-8000-000000000003"}]'::jsonb,
+  repeat('e', 64));
+reset role;
+select results_eq(
+  $$ select * from pg_temp.slots() as s(question_id uuid, slot integer) $$,
+  $$ values ('71000000-0000-4000-8000-000000000001'::uuid, 4), ('71000000-0000-4000-8000-000000000002'::uuid, null::integer),
+            ('71000000-0000-4000-8000-000000000003'::uuid, null::integer) $$,
+  'an item sent with slot null loses its slot');
 
 -- The draw of an attempt is on the attempt row: the kid's own, never another family's.
 select tests.clear_authentication();
